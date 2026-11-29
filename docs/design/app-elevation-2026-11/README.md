@@ -19,6 +19,7 @@ This folder holds what Paper cannot give you: the icon sources, the photo crops,
 | `blister-*.png`, `tile-*.png`, `halftone.png` | Circular cuts of the pack photos the app already ships, used on the pack card boards. |
 | `patch-ring/` | Dish photo crops and cycle strip marks for the patch and ring Home card (ENG-249, built in ENG-267). |
 | `icons-test/` | The custom icon set. See below. |
+| `fonts/` | The Allo Variable font file and its license. See Type below. |
 
 ## The icon set (`icons-test/`)
 
@@ -48,11 +49,20 @@ Tones are a line colour and, for the four state tones, a fill colour:
 
 ### Adding or changing an icon
 
-The set is drawn with the `draw-icons` agent skill (https://skills.ronykax.com/draw-icons, repo `ronykax/skills`). It is not in this repo. Install it at user level, then from `icons-test/`:
+The set is drawn with the `draw-icons` agent skill. It is in this repo at `.agents/skills/draw-icons` (Apache-2.0, copied unchanged from https://skills.ronykax.com/draw-icons, repo `ronykax/skills`), so agents that load repo skills see it. Read its `SKILL.md` before drawing.
+
+Install its two dependencies once, from the repo root:
 
 ```bash
-node ~/.claude/skills/draw-icons/scripts/icons.js lint <name> --config duotone.yaml --source source
-node ~/.claude/skills/draw-icons/scripts/icons.js render <name> --config duotone.yaml --source source
+npm install --prefix .agents/skills/draw-icons/scripts
+```
+
+Then, from `icons-test/`:
+
+```bash
+ICONS="$(git rev-parse --show-toplevel)/.agents/skills/draw-icons/scripts/icons.js"
+node "$ICONS" lint <name> --config duotone.yaml --source source
+node "$ICONS" render <name> --config duotone.yaml --source source
 python3 build_tones.py <name>
 ```
 
@@ -62,4 +72,4 @@ Do not run the skill's `build` command here. It writes plain `currentColor` file
 
 ## Type
 
-The boards use Allo Variable (OFL, from allo.joshpuckett.me). The font file is not in this repo. ENG-247 bundles it into the app.
+The boards use Allo Variable 1.101 (SIL Open Font License, from allo.joshpuckett.me, repo `joshpuckett/allo`). The font file is in `fonts/AlloVariable.ttf` with its license in `fonts/OFL.txt`. It has a `wght` axis from 100 to 900 and a `ROND` axis. ENG-247 bundles it into the app. Keep the license file next to the font wherever it goes.

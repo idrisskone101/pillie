@@ -5,7 +5,10 @@ house, lock, pill, sliders. After changing or adding an icon, lint and render it
 draw-icons CLI (--config duotone.yaml --source source), then run build_tones.py.
 """
 import subprocess, math, os
-CLI=os.path.expanduser("~/.claude/skills/draw-icons/scripts/icons.js")
+HERE=os.path.dirname(os.path.abspath(__file__))
+# the skill ships in this repo on the redesign branch; fall back to a user-level install
+REPO_CLI=os.path.normpath(os.path.join(HERE,"../../../../.agents/skills/draw-icons/scripts/icons.js"))
+CLI=REPO_CLI if os.path.exists(REPO_CLI) else os.path.expanduser("~/.claude/skills/draw-icons/scripts/icons.js")
 def shape(*a):
     r=subprocess.run(["node",CLI,"shape",*map(str,a),"--config","duotone.yaml","--source","source"],capture_output=True,text=True)
     assert r.returncode==0, r.stderr+r.stdout
