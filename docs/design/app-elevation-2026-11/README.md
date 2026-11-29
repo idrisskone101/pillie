@@ -1,0 +1,65 @@
+# A2 redesign: design files
+
+Working files for the A2 redesign of Home, History and Settings (Linear epic ENG-245).
+
+Paper is the source of truth. Read boards through the Paper MCP and match them 1:1.
+This folder holds what Paper cannot give you: the icon sources, the photo crops, and captures of the boards.
+
+- Paper page: https://app.paper.design/file/01M0CY46QC0KP5Q2YY1VB87H28/p-V-0
+- Specs: each child ticket of ENG-245 names its board and lists what to build.
+- Branch: all redesign work targets `redesign`, never `main`.
+
+## What is here
+
+| Path | What it is |
+|---|---|
+| `A2-*.jpg` | Captures of the Paper boards, one per review round. They show how a decision was reached. When a capture and Paper disagree, Paper wins. |
+| `handoff/` | The ten captures attached to ENG-245. |
+| `today/` | Simulator captures of the live app, used on the Settings sub-screens board. |
+| `blister-*.png`, `tile-*.png`, `halftone.png` | Circular cuts of the pack photos the app already ships, used on the pack card boards. |
+| `patch-ring/` | Dish photo crops and cycle strip marks for the patch and ring Home card (ENG-249, built in ENG-267). |
+| `icons-test/` | The custom icon set. See below. |
+
+## The icon set (`icons-test/`)
+
+47 icons plus the kept tap hand. All geometry is original. Do not copy paths from Lucide, Feather or any other library.
+
+| Path | What it is |
+|---|---|
+| `source/` | The truth. One geometry-only SVG per icon (24 grid, centrelines, roles for silhouette and detail). |
+| `tones/` | Every icon in each of the ten tones, as `<name>-<tone>.svg`. These are what the boards use. `cup` and `moon` are leftovers from drawings that were dropped. They have no source and are not part of the set. |
+| `built/` | Every icon in the coral tone, as `<name>.svg`. |
+| `kept/` | The tap hand, kept as drawn. It is outside the set because it was drawn for a thinner line. |
+| `options/` | Drawings that were tried and passed over, with their sources. |
+| `paper/`, `sheet*.svg`, `*-sheet.png` | Early look tests and overview sheets. Reference only. |
+| `duotone.yaml` | The set's rules: 2 pt line, 24 grid, rounded squircle corners, round caps, 0/45/90 angles, 2 pt minimum gap. `outline.yaml` and `filled.yaml` are the same rules in the other two styles. |
+| `gen.py` | Writes 40 of the sources. Seven are hand-written: calendar, clock, flame, house, lock, pill, sliders. |
+| `build_tones.py` | Rebuilds `tones/` and `built/` from `source/`. |
+
+Tones are a line colour and, for the four state tones, a fill colour:
+
+| Tone | Line | Fill | Used for |
+|---|---|---|---|
+| `coral` | `#292524` | `#FFB7B2` | Pillie's own things |
+| `sage` | `#4F7A4D` | `#CFE0CE` | Done |
+| `amber` | `#9A5B2E` | `#F6CFAE` | Late, missed |
+| `lav` | `#6B6394` | `#DDD8EE` | Break |
+| `ink`, `white`, `muted`, `coralw`, `sagel`, `amberl` | line only | none | Line icons on any surface |
+
+### Adding or changing an icon
+
+The set is drawn with the `draw-icons` agent skill (https://skills.ronykax.com/draw-icons, repo `ronykax/skills`). It is not in this repo. Install it at user level, then from `icons-test/`:
+
+```bash
+node ~/.claude/skills/draw-icons/scripts/icons.js lint <name> --config duotone.yaml --source source
+node ~/.claude/skills/draw-icons/scripts/icons.js render <name> --config duotone.yaml --source source
+python3 build_tones.py <name>
+```
+
+Look at the render before you use the icon. `python3 build_tones.py --check` confirms the files on disk match the sources.
+
+Do not run the skill's `build` command here. It writes plain `currentColor` files to its own folder and is not how `tones/` and `built/` are made.
+
+## Type
+
+The boards use Allo Variable (OFL, from allo.joshpuckett.me). The font file is not in this repo. ENG-247 bundles it into the app.

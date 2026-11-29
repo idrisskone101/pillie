@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="method dose">
+  <path d="M4 14L14 4a4.243 4.243 0 0 1 6 6L10 20a4.243 4.243 0 0 1-6-6Z"/>
+  <path d="M9 9l6 6" data-role="detail"/>
+  <path d="M4 14L14 4a4.243 4.243 0 0 1 6 6L10 20a4.243 4.243 0 0 1-6-6Z" data-role="silhouette"/>
+</svg>
