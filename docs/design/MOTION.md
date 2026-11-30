@@ -47,7 +47,7 @@ Short fades of 80 to 200 ms with no curve named are linear.
 
 **A stretching pill.** Give the two edges their own springs: the edge facing the destination on Pill front, the other on Pill back. The control stretches, lands, dips slightly under its width and rests. Its height does not change. Whatever sits under it takes its "selected" look from a mask, with no timing of its own.
 
-**A container that breathes.** When the pill moves, its container widens from the centre in 85 ms (8 pt for one step, 12 for two), then comes back on Capsule return. Only its padding grows. What is inside stays put.
+**A container that breathes.** When the pill moves, its container widens from the centre in 85 ms (8 pt for one step, 12 for two), then comes back on Capsule return. Only its padding grows. What is inside stays put. The tab capsule is dark liquid glass, so it widens as one piece of glass with the pill stretching on top of it (board **A2 · Tab capsule · liquid glass**).
 
 **A fold driven by the finger.** Map the pull to a progress from 0 to 1 and derive every position and opacity from it. The piece under the finger moves one point per point. Rows that leave slide out under a pinned edge and are clipped, not faded. On release, settle to the nearer state on Surface close. A flick faster than 500 pt a second decides the direction.
 

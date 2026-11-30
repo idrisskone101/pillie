@@ -23,6 +23,12 @@ This folder holds what Paper cannot give you: the icon sources, the photo crops,
 | `type-fallback/` | The non-Latin type study (ENG-250): text drawn by iOS in the simulator, and the scripts that made it. See Type below. |
 | `motion/` | The playable preview behind the motion specs board (ENG-251), its layers and the frames on the board. See `motion/README.md`. |
 
+## The tab capsule is dark liquid glass
+
+Decided Nov 29, 2026. The floating tab capsule is a piece of dark glass: what is under it shows through blurred, it has a thin light along its top edge, and the coral pill inside is solid and glossy. The recipe, layer by layer, and the notes for the build (system Liquid Glass where the SDK offers it, Reduce Transparency fallback) are on the Paper board **A2 · Tab capsule · liquid glass**. `A2-tab-capsule-liquid-glass.jpg` is its capture. Every tab capsule on the A2 boards carries it. Captures taken before that date show the older flat capsule.
+
+How the capsule and its pill move is in `docs/design/MOTION.md` and on the board **A2 · Motion specs (ENG-251)**.
+
 ## The icon set (`icons-test/`)
 
 47 icons plus the kept tap hand. All geometry is original. Do not copy paths from Lucide, Feather or any other library.
