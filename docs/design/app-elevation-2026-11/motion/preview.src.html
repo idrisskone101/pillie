@@ -297,12 +297,12 @@ function draw(o) {
   el.pill.style.left = c.x + 'px'; el.pill.style.width = (c.w || 60) + 'px'; op(el.pill, c.pa); $('pillIcons').style.left = (-c.x) + 'px';
   if (o.view === 'tabs') { ['pg0', 'pg1', 'pg2'].forEach((id, i) => { const p = o.pages[i]; show(el[id], !!p); if (p) { el[id].style.transform = `translateX(${p.x}px)`; el[id].style.opacity = p.a; } }); return; }
   if (o.view === 'hist') {
-    const p = o.p, dayTop = 362 - 195 * p;
-    el.calCard.style.height = lerp(478, 539, p) + 'px'; el.calFade.style.opacity = o.fade;
+    const p = o.p, dayTop = 383 - 216 * p;
+    el.calCard.style.height = lerp(499, 539, p) + 'px'; el.calFade.style.opacity = o.fade;
     el.calGrid.style.transform = `translateY(${-108 * p}px)`;
-    weeks.forEach((w, i) => { w.style.opacity = i <= 2 ? 1 : 1 - seg(p, .1, .5); });
+    weeks.forEach((w, i) => { w.style.opacity = i <= 2 ? 1 : 1 - seg(p, .05, .35); });
     el.calDay.style.top = dayTop + 'px'; el.calList.style.top = (dayTop + 112) + 'px'; op(el.calList, seg(p, .15, .5));
-    el.calGrab.style.top = (dayTop - 18) + 'px'; op(el.calGrab, seg(p, .6, .4)); return;
+    el.calGrab.style.top = (dayTop - 18) + 'px'; return;
   }
   const k = o.card;
   box(el.card, k.x, k.y, k.w, k.h); el.card.style.borderRadius = k.r + 'px'; el.card.style.background = rgb(k.col); el.card.style.boxShadow = `0 12px 24px ${rgb(k.sh)}`;
@@ -358,11 +358,11 @@ const SCENES = {
     T('Pages', 0, 250, 'full-width slide, ease in out (as today)'), T('Pill, front edge', 0, 300, 'spring 0.28 / 0.72', 1), T('Pill, back edge', 0, 445, 'spring 0.4 / 0.72', 1), T('Capsule widens', 0, 85, 'ease out, +8 pt'), T('Capsule returns', 85, 540, 'spring 0.45 / 0.5', 1), T('Icons', 0, 445, 'no timing: ink inside the pill, white outside', 1)],
     notes: ['<b>Same springs in both directions.</b> The front edge is always the one facing the tab you tapped.'] },
   fold: { g: 'fold', label: 'Fold to the week', dur: 520, tl: [
-    T('Week rows, up 108', 0, 345, 'spring 0.42 / 0.9', 1), T('Day card, up 195', 0, 345, 'same spring', 1), T('Weeks above', 0, 345, 'no fade, clipped under the weekday letters', 1), T('Weeks below', 40, 130, 'fade out, 10% to 60% of the way'),
-    T('Day list', 50, 140, 'fade in, 15% to 65%'), T('Grabber', 130, 345, 'fade in, 60% to 100%'), T('Card height 478 to 539', 0, 345, 'same spring', 1)],
-    notes: ['<b>Drag the card in the phone.</b> The day card follows the finger one to one, 195 pt for the full fold.', '<b>The week you are in rides up under the weekday letters.</b> Weeks above slide out under them. The day card slides up over the weeks below.', '<b>On release</b> it settles with the spring, to the nearer state, or to the direction of a flick.', '<b>Reduce Motion:</b> no tracking. A pull of 24 pt cross-fades month and week in 200 ms.'] },
+    T('Week rows, up 108', 0, 345, 'spring 0.42 / 0.9', 1), T('Day card and grabber, up 216', 0, 345, 'same spring', 1), T('Weeks above', 0, 345, 'no fade, clipped under the weekday letters', 1), T('Weeks below', 20, 90, 'fade out, 5% to 40% of the way'),
+    T('Day list', 50, 140, 'fade in, 15% to 65%'), T('Card height 499 to 539', 0, 345, 'same spring', 1)],
+    notes: ['<b>Drag the card in the phone.</b> The day card follows the finger one to one, 216 pt for the full fold. The grabber rides with it.', '<b>Tap the grabber</b> to fold or open without pulling.', '<b>The week you are in rides up under the weekday letters.</b> Weeks above slide out under them. The day card slides up over the weeks below.', '<b>On release</b> it settles with the spring, to the nearer state, or to the direction of a flick.', '<b>Reduce Motion:</b> no tracking. A pull of 24 pt, or a tap on the grabber, cross-fades month and week in 200 ms.'] },
   unfold: { g: 'fold', label: 'Open the month', dur: 520, tl: [
-    T('Week rows, down 108', 0, 345, 'spring 0.42 / 0.9', 1), T('Day card, down 195', 0, 345, 'same spring', 1), T('Day list', 75, 200, 'fade out, 65% to 15%'), T('Grabber', 0, 85, 'fade out, 100% to 60%'), T('Weeks below', 85, 200, 'fade in, 60% to 10%')],
+    T('Week rows, down 108', 0, 345, 'spring 0.42 / 0.9', 1), T('Day card and grabber, down 216', 0, 345, 'same spring', 1), T('Day list', 75, 200, 'fade out, 65% to 15%'), T('Weeks below', 125, 270, 'fade in, 40% to 5%')],
     notes: ['<b>The exact reverse,</b> by pulling down or tapping the grabber.'] },
   late: { g: 'color', label: 'Goes late', dur: 500, tl: [
     T('Card colour, coral to amber', 0, 400, 'ease in out'), T('Card height 416 to 395', 0, 400, 'ease in out'), T('Pack and button, up 21', 0, 400, 'ease in out'), T('Due tag', 0, 160, 'fade out'), T('Late tag and line', 160, 360, 'fade in')],
@@ -405,10 +405,10 @@ $('speed').addEventListener('click', e => { const b = e.target.closest('[data-v]
 $('rm').addEventListener('change', e => { rm = e.target.checked; render(); });
 $('scrub').addEventListener('input', e => { playing = false; dragP = null; t = +e.target.value; render(); });
 
-/* Drag the calendar card: the day card tracks the finger, 195 pt for the full fold. */
+/* Drag the calendar card: the day card tracks the finger, 216 pt for the full fold. */
 let d0 = null, scale = 1;
 el.calCard.addEventListener('pointerdown', e => { if (rm) return; playing = false; const p = dragP ?? fnOf(cur)(t / 1000, false).p; d0 = { y: e.clientY, p, ly: e.clientY, lt: e.timeStamp, v: 0 }; el.calCard.setPointerCapture(e.pointerId); });
-el.calCard.addEventListener('pointermove', e => { if (!d0) return; const dt = e.timeStamp - d0.lt; if (dt > 0) d0.v = (e.clientY - d0.ly) / dt; d0.ly = e.clientY; d0.lt = e.timeStamp; dragP = clamp(d0.p - (e.clientY - d0.y) / scale / 195); render(); });
+el.calCard.addEventListener('pointermove', e => { if (!d0) return; const dt = e.timeStamp - d0.lt; if (dt > 0) d0.v = (e.clientY - d0.ly) / dt; d0.ly = e.clientY; d0.lt = e.timeStamp; dragP = clamp(d0.p - (e.clientY - d0.y) / scale / 216); render(); });
 const drop = () => { if (!d0) return; const v = d0.v * 1000 / scale, target = Math.abs(v) > 500 ? (v < 0 ? 1 : 0) : (dragP > .5 ? 1 : 0), from = dragP ?? d0.p, start = performance.now(); d0 = null;
   const step = now => { if (dragP == null) return; const k = spring((now - start) / 1000 * speed, ...CLOSE); dragP = lerp(from, target, k); render(); if ((now - start) * speed < 500) requestAnimationFrame(step); else { cur = target ? 'unfold' : 'fold'; select(cur, false); } };
   requestAnimationFrame(step); };

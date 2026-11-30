@@ -23,6 +23,10 @@ This folder holds what Paper cannot give you: the icon sources, the photo crops,
 | `type-fallback/` | The non-Latin type study (ENG-250): text drawn by iOS in the simulator, and the scripts that made it. See Type below. |
 | `motion/` | The playable preview behind the motion specs board (ENG-251), its layers and the frames on the board. See `motion/README.md`. |
 
+## History: the month has a grabber
+
+Decided Nov 29, 2026. The month card carries the same small grabber as the week view, under the last week and above the day card. Pull it or tap it to fold the month to the week, and again to open it. It rides with the day card and never fades. Every month state on the boards has it. `A2-history-month-grabber.jpg` shows it next to the old month. Captures taken before that date show the month without it.
+
 ## Liquid glass
 
 Decided Nov 29, 2026. Glass is for small things that float over the screen and that you touch. Everything you read stays solid.
