@@ -21,6 +21,7 @@ This folder holds what Paper cannot give you: the icon sources, the photo crops,
 | `icons-test/` | The custom icon set. See below. |
 | `fonts/` | The Allo Variable font file and its license. See Type below. |
 | `type-fallback/` | The non-Latin type study (ENG-250): text drawn by iOS in the simulator, and the scripts that made it. See Type below. |
+| `motion/` | The playable preview behind the motion specs board (ENG-251), its layers and the frames on the board. See `motion/README.md`. |
 
 ## The icon set (`icons-test/`)
 

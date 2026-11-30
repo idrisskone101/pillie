@@ -27,6 +27,10 @@ Pillie targets the Xcode 27 / iOS 27 SDK. Consult the matching skill before writ
 - `audit-xcode-security-settings` — hardening build settings and static analysis.
 - `c-bounds-safety` — C `-fbounds-safety`.
 
+## Motion
+
+Before you add or change an animation, read `docs/design/MOTION.md`. It is the app's motion language: the rules, the curves and the patterns, with worked examples on Paper. Build from its numbers, never guess a timing, and judge the feel on a phone in a Release build.
+
 ## Mission
 
 Own technical execution: ship features, fix bugs, keep the app shippable. Prefer existing Swift, SwiftUI, service, and view-model patterns. Scope the diff to the task.

@@ -1,0 +1,424 @@
+<title>Pillie Motion Specs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/*FONT*/
+/* Layout: the phone stage on the left, the controls and the timeline on the right. One column on a phone. */
+:root {
+  --bg: #EFEDE8; --panel: #FDFCF8; --ink: #292524; --muted: #6B645F; --line: #DFDAD1;
+  --coral: #FFB7B2; --on-coral: #292524; --bar: #292524; --bar-soft: #C9C3BA; --focus: #B4534C;
+  --font: "Allo Variable", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #171514; --panel: #23201E; --ink: #F5F2EC; --muted: #A69E97; --line: #3A3531; --bar: #F5F2EC; --bar-soft: #5A534D; --focus: #FFB7B2; color-scheme: dark }
+}
+:root[data-theme="dark"] { --bg: #171514; --panel: #23201E; --ink: #F5F2EC; --muted: #A69E97; --line: #3A3531; --bar: #F5F2EC; --bar-soft: #5A534D; --focus: #FFB7B2; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.45;
+  padding-block: 28px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1040px; margin-inline: auto; display: flex; flex-direction: column; gap: 22px; }
+header { display: flex; flex-direction: column; gap: 6px; }
+h1 { font-size: 30px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+header p { margin: 0; color: var(--muted); max-width: 62ch; }
+.scenes { display: flex; flex-wrap: wrap; gap: 8px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.chip { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 9px 16px; font-weight: 600; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.main { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+.stage { flex: 0 0 auto; }
+#phoneBox { position: relative; }
+#phone { position: absolute; left: 0; top: 0; width: 390px; height: 844px; transform-origin: 0 0; background: #FDFCF8; border-radius: 48px; overflow: hidden;
+  box-shadow: 0 20px 40px rgb(41 37 36 / 0.14); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+#phone * { position: absolute; }
+#phone img { max-width: none; pointer-events: none; }
+.view, .page, #shakeLayer { left: 0; top: 0; width: 390px; height: 844px; }
+.panel { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.play { background: var(--coral); color: var(--on-coral); border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 700; }
+.play[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--on-coral); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.seg button { border: 0; background: transparent; padding: 7px 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+label.sw { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; }
+.lab { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.scrub { display: flex; gap: 12px; align-items: center; }
+.scrub input { flex: 1; min-width: 0; accent-color: var(--ink); }
+.ms { font-family: var(--mono); font-size: 13px; font-variant-numeric: tabular-nums; min-width: 9ch; text-align: right; }
+.tl { display: flex; flex-direction: column; gap: 7px; position: relative; }
+.tr { display: grid; grid-template-columns: minmax(96px, 34%) 1fr; gap: 10px; align-items: center; font-size: 13px; }
+.tr .nm { min-width: 0; overflow-wrap: anywhere; }
+.tr .lane { position: relative; height: 16px; background: color-mix(in srgb, var(--bar-soft) 30%, transparent); border-radius: 999px; }
+.tr .bar { position: absolute; top: 0; bottom: 0; background: var(--bar); border-radius: 999px; min-width: 4px; }
+.tr .bar.spring { background: var(--coral); }
+.tr .cv { grid-column: 2; font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: -3px; }
+.head { position: absolute; top: 0; bottom: 0; width: 1.5px; background: var(--focus); pointer-events: none; }
+.notes { margin: 0; padding-left: 18px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+.notes b { color: var(--ink); font-weight: 700; }
+.key { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
+.key i { display: inline-block; width: 18px; height: 8px; border-radius: 999px; margin-right: 6px; vertical-align: middle; }
+body.bare { padding: 0; background: #EDEBE7; }
+body.bare .wrap > :not(.main), body.bare .panel { display: none; }
+body.bare .wrap { max-width: none; margin: 0; }
+body.bare #phone { box-shadow: none; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Pillie motion specs</h1>
+    <p>The four movements of the A2 redesign, playing at their specified timings. Slow them down, scrub them, or switch Reduce Motion on. The numbers on the Paper board come from this file.</p>
+  </header>
+  <div class="scenes" id="groups" role="group" aria-label="Movement"></div>
+  <div class="main">
+    <div class="stage"><div id="phoneBox"><div id="phone">
+      <div class="view" id="vHome">
+        <img src="{{layers/home-top.png}}" style="left:0;top:62px;width:390px" alt="">
+        <img src="{{layers/home-chip.png}}" style="left:0;top:178px;width:390px" alt="">
+        <img id="blocking" src="{{layers/home-blocking.png}}" style="left:20px;top:680px;width:350px" alt="">
+      </div>
+      <div class="view" id="vTabs">
+        <div class="page" id="pg0"><img src="{{layers/home-top.png}}" style="left:0;top:62px;width:390px" alt=""><img src="{{layers/home-chip.png}}" style="left:0;top:178px;width:390px" alt=""><img src="{{layers/home-body.png}}" style="left:0;top:226px;width:390px" alt=""></div>
+        <div class="page" id="pg1"><img src="{{layers/history-top.png}}" style="left:0;top:62px;width:390px" alt=""><img src="{{layers/history-calendar.png}}" style="left:0;top:194px;width:390px" alt=""></div>
+        <div class="page" id="pg2"><img src="{{layers/settings-top.png}}" style="left:0;top:62px;width:390px" alt=""><img src="{{layers/settings-body.png}}" style="left:0;top:178px;width:390px" alt=""></div>
+      </div>
+      <div class="view" id="vHist">
+        <img src="{{layers/history-top.png}}" style="left:0;top:62px;width:390px" alt="">
+        <div id="calCard" style="left:6px;top:208px;width:378px;height:478px;border-radius:32px;background:#fff;box-shadow:0 8px 20px rgb(41 37 36 / 0.06);overflow:hidden;touch-action:none;cursor:grab">
+          <div id="calFade" style="left:0;top:0;width:378px;height:600px">
+            <div id="calClip" style="left:0;top:92px;width:378px;height:520px;overflow:hidden">
+              <div id="calGrid" style="left:0;top:0;width:378px;height:270px">
+                <img class="wk" src="{{layers/cal-week1.png}}" style="left:14px;top:0;width:350px" alt="">
+                <img class="wk" src="{{layers/cal-week2.png}}" style="left:14px;top:54px;width:350px" alt="">
+                <img class="wk" src="{{layers/cal-week3.png}}" style="left:14px;top:108px;width:350px" alt="">
+                <img class="wk" src="{{layers/cal-week4.png}}" style="left:14px;top:162px;width:350px" alt="">
+                <img class="wk" src="{{layers/cal-week5.png}}" style="left:14px;top:216px;width:350px" alt="">
+              </div>
+            </div>
+            <img src="{{layers/cal-month-row.png}}" style="left:14px;top:22px;width:350px" alt="">
+            <img src="{{layers/cal-weekdays.png}}" style="left:14px;top:66px;width:350px" alt="">
+            <img id="calList" src="{{layers/cal-day-list.png}}" style="left:14px;top:474px;width:350px" alt="">
+            <img id="calDay" src="{{layers/cal-day-card.png}}" style="left:14px;top:362px;width:350px" alt="">
+            <div id="calGrab" style="left:171px;top:344px;width:36px;height:5px;border-radius:999px;background:#E7E5E4"></div>
+          </div>
+        </div>
+      </div>
+      <div id="capsule" style="left:92px;top:755px;width:206px;height:62px;border-radius:999px;background:rgb(41 37 36 / 0.92);border:1px solid rgb(255 255 255 / 0.14);box-shadow:0 10px 24px rgb(41 37 36 / 0.28);box-sizing:border-box">
+        <div id="capIn" style="left:0;top:0;width:204px;height:60px">
+        <img class="ic" src="{{../icons-test/tones/house-white.svg}}" style="left:23.5px;top:17.5px;width:25px;height:25px" alt="">
+        <img class="ic" src="{{../icons-test/tones/calendar-white.svg}}" style="left:89.5px;top:17.5px;width:25px;height:25px" alt="">
+        <img class="ic" src="{{../icons-test/tones/sliders-white.svg}}" style="left:155.5px;top:17.5px;width:25px;height:25px" alt="">
+        <div id="pill" style="left:6px;top:6px;width:60px;height:48px;border-radius:999px;background:#FFB7B2;overflow:hidden">
+          <div id="pillIcons" style="left:-6px;top:-6px;width:206px;height:62px">
+            <img src="{{../icons-test/tones/house-ink.svg}}" style="left:23.5px;top:17.5px;width:25px;height:25px" alt="">
+            <img src="{{../icons-test/tones/calendar-ink.svg}}" style="left:89.5px;top:17.5px;width:25px;height:25px" alt="">
+            <img src="{{../icons-test/tones/sliders-ink.svg}}" style="left:155.5px;top:17.5px;width:25px;height:25px" alt="">
+          </div>
+        </div>
+      </div></div>
+      <div class="view" id="vCard">
+        <div id="card"></div>
+        <div id="wash" style="background:#E8EFE8"></div>
+        <div id="content" style="left:0;top:0;width:390px;height:844px">
+          <img id="grid" src="{{layers/card-grid.png}}" style="left:20px;top:244px;width:350px" alt="">
+          <img id="hdrDue" src="{{layers/header-due.png}}" style="left:36px;top:260px;width:318px" alt="">
+          <img id="hdrLate" src="{{layers/header-late.png}}" style="left:36px;top:260px;width:318px" alt="">
+          <img id="hdrTaken" src="{{layers/header-taken.png}}" style="left:36px;top:260px;width:318px" alt="">
+          <img id="btn" src="{{layers/take-button.png}}" style="left:36px;top:588px;width:318px" alt="">
+          <img id="foot" src="{{layers/footer-taken.png}}" style="left:36px;top:557px;width:318px" alt="">
+        </div>
+        <div id="ring" style="width:46px;height:46px;border-radius:999px;border:2.5px solid #292524;box-sizing:border-box"></div>
+        <img id="smSealed" src="{{layers/today-plate.png}}" alt="">
+        <img id="smTaken" src="{{layers/taken-plate.png}}" alt="">
+        <img id="cue" src="{{layers/tap-cue.png}}" style="width:22px;height:22px" alt="">
+        <img id="cueLate" src="{{layers/tap-cue-late.png}}" style="width:22px;height:22px" alt="">
+        <img id="badge" src="{{layers/check-badge.png}}" style="width:18px;height:18px" alt="">
+        <div id="cover" style="left:0;top:0;width:390px;height:844px;background:#FFB7B2"></div>
+        <div id="shakeLayer">
+          <img id="half" src="{{../halftone.png}}" style="left:8px;top:156px;width:374px;height:372px" alt="">
+          <img id="shHead" src="{{layers/shake-heading.png}}" style="left:85.5px;top:62px;width:219px" alt="">
+          <div id="shStreak" style="left:82px;top:528px;width:226px;height:84px;border-radius:24px;box-shadow:0 8px 15px rgb(0 0 0 / 0.05)"><img src="{{layers/shake-streak.png}}" style="left:0;top:0;width:226px" alt=""></div>
+          <div id="shTap" style="left:20px;top:656px;width:350px;height:64px;border-radius:24px;box-shadow:0 10px 18px rgb(41 37 36 / 0.22)"><img src="{{layers/shake-tap-button.png}}" style="left:0;top:0;width:350px" alt=""></div>
+          <img id="shCancel" src="{{layers/shake-cancel.png}}" style="left:169px;top:738px;width:52px" alt="">
+        </div>
+        <div id="plate" style="border-radius:999px;background:#fff"></div>
+        <img id="blSealed" src="{{../blister-sealed.png}}" alt="">
+        <img id="blEmpty" src="{{../blister-empty.png}}" alt="">
+      </div>
+      <img id="status" src="{{layers/status.png}}" style="left:0;top:0;width:390px" alt="">
+    </div></div></div>
+
+    <div class="panel">
+      <div class="box">
+        <div class="row" id="actions" role="group" aria-label="Play"></div>
+        <div class="row">
+          <span class="lab">Speed</span>
+          <div class="seg" id="speed" role="group" aria-label="Speed"></div>
+          <label class="sw"><input type="checkbox" id="rm"> Reduce Motion</label>
+        </div>
+        <div class="scrub"><input type="range" id="scrub" min="0" max="700" step="1" value="0" aria-label="Time"><span class="ms" id="ms">0 ms</span></div>
+      </div>
+      <div class="box">
+        <div class="lab" id="tlTitle">Timeline</div>
+        <div class="tl" id="tl"></div>
+        <div class="key"><span><i style="background:var(--coral)"></i>spring, drawn to where it settles</span><span><i style="background:var(--bar)"></i>timed curve</span></div>
+      </div>
+      <div class="box">
+        <div class="lab">What happens</div>
+        <ul class="notes" id="notes"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (s, delay, dur) => clamp((s - delay) / dur);
+function spring(s, response, damping) {
+  if (s <= 0) return 0;
+  const w = 2 * Math.PI / response, z = damping, wd = w * Math.sqrt(1 - z * z);
+  return 1 - Math.exp(-z * w * s) * (Math.cos(wd * s) + (z * w / wd) * Math.sin(wd * s));
+}
+function bezier(x1, y1, x2, y2) {
+  const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  return x => { if (x <= 0) return 0; if (x >= 1) return 1; let t = x;
+    for (let i = 0; i < 8; i++) { const f = ((ax * t + bx) * t + cx) * t - x, d = (3 * ax * t + 2 * bx) * t + cx; if (Math.abs(f) < 1e-5 || !d) break; t -= f / d; }
+    return ((ay * t + by) * t + cy) * t; };
+}
+const easeInOut = bezier(.42, 0, .58, 1), easeOut = bezier(0, 0, .58, 1), easeIn = bezier(.42, 0, 1, 1), entrance = bezier(.2, .8, .2, 1);
+const mix = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
+const rgb = c => `rgb(${c[0].toFixed(0)} ${c[1].toFixed(0)} ${c[2].toFixed(0)}${c.length > 3 ? ' / ' + c[3].toFixed(3) : ''})`;
+
+/* Geometry, read from the A2 boards (points, 390 x 844). */
+const H = { due: 416, late: 395, taken: 359 }, DY = { due: 0, late: -21, taken: -23 };
+const COL = { due: [255, 183, 178], late: [244, 179, 131], taken: [232, 239, 232] };
+const SHD = { due: [240, 140, 134, .28], late: [232, 168, 124, .4], taken: [232, 239, 232, 0] };
+const INK = [41, 37, 36], GREEN = [125, 163, 123];
+const SLOT_X = 148.66, SLOT_Y = 500, PLATE = { cx: 195, cy: 342, size: 236 }, TABX = [6, 72, 138];
+/* Springs: response, damping. */
+const OPEN = [.5, .86], CLOSE = [.42, .9], LEAD = [.28, .72], TRAIL = [.4, .72], CAPSULE = [.45, .5], REWARD = [.35, .6];
+
+function restHome(st) {
+  return {
+    view: 'home', card: { x: 20, y: 244, w: 350, h: H[st], r: 28, col: COL[st], sh: SHD[st] },
+    dy: DY[st], content: 1, hdr: { due: +(st === 'due'), late: +(st === 'late'), taken: +(st === 'taken') },
+    btn: { a: st === 'taken' ? 0 : 1, s: 1 }, foot: st === 'taken' ? 1 : 0,
+    small: { a: 1, kind: st === 'taken' ? 'taken' : 'sealed' }, fly: null,
+    ring: { a: 1, col: st === 'taken' ? GREEN : INK, s: 1 }, cue: { a: st === 'taken' ? 0 : 1, late: +(st === 'late') }, badge: st === 'taken' ? 1 : 0,
+    plate: { a: 0, kind: 'sealed' }, sh: { head: [0, 0], streak: [0, 0], tap: [0, 0], cancel: [0, 0], half: [0, 1] },
+    cap: { a: 1, dy: 0, x: TABX[0], tone: [1, 0, 0], pa: 1 }, wash: 0, block: st === 'taken' ? 0 : 1, cover: 0
+  };
+}
+const shakeFull = o => { o.sh = { head: [1, 0], streak: [1, 0], tap: [1, 0], cancel: [1, 0], half: [1, 1] }; return o; };
+const grow = (o, g, h0) => { o.card.x = lerp(20, 0, g); o.card.y = lerp(244, 0, g); o.card.w = lerp(350, 390, g); o.card.h = lerp(h0, 844, g); o.card.r = lerp(28, 48, g);
+  o.fly = { cx: lerp(SLOT_X, PLATE.cx, g), cy: lerp(SLOT_Y + o.dy, PLATE.cy, g), size: lerp(40, PLATE.size, g) }; };
+
+const S = {};
+S.open = (s, rm) => {
+  const o = restHome('due');
+  if (rm) { const f = easeInOut(seg(s, 0, .22)); o.cover = f; shakeFull(o); for (const k in o.sh) o.sh[k][0] = f; o.plate.a = f; o.fly = { ...PLATE }; o.small.a = 1; o.rmFly = true; return o; }
+  const g = spring(s, ...OPEN); grow(o, g, 416);
+  o.card.sh = [240, 140, 134, .28 * (1 - seg(s, 0, .2))];
+  o.content = 1 - easeOut(seg(s, 0, .12));
+  o.ring.a = o.cue.a = 1 - seg(s, 0, .08);
+  o.plate.a = seg(s, .05, .13); o.small.a = s < .18 ? 1 : 0;
+  const hf = entrance(seg(s, .12, .4)); o.sh.half = [hf, lerp(.7, 1, hf)];
+  const enter = d => { const e = entrance(seg(s, d, .32)); return [e, 10 * (1 - e)]; };
+  o.sh.head = enter(.16); o.sh.streak = enter(.22); o.sh.tap = enter(.26); o.sh.cancel = enter(.30);
+  const c = easeIn(seg(s, 0, .16)); o.cap.a = 1 - c; o.cap.dy = 12 * c;
+  return o;
+};
+function close(s, rm, done) {
+  const st = done ? 'taken' : 'due', o = restHome(st);
+  o.plate.kind = done ? 'empty' : 'sealed';
+  if (rm) { const f = 1 - easeInOut(seg(s, 0, .22)); o.cover = f; shakeFull(o); for (const k in o.sh) o.sh[k][0] = f; o.plate.a = f; o.fly = { ...PLATE }; o.rmFly = true; return o; }
+  const g = 1 - spring(s, ...CLOSE); grow(o, g, H[st]);
+  o.card.col = COL.due; o.card.sh = [240, 140, 134, .28 * seg(s, .2, .2)];
+  const out = 1 - seg(s, 0, .12); for (const k of ['head', 'streak', 'tap', 'cancel']) o.sh[k] = [out, 0]; o.sh.half = [out, 1];
+  o.plate.a = 1 - seg(s, .14, .1); o.small.a = s >= .12 ? 1 : 0;
+  o.content = seg(s, .18, .2);
+  const c = easeOut(seg(s, .2, .2)); o.cap.a = c; o.cap.dy = 12 * (1 - c);
+  if (!done) { o.ring.a = o.cue.a = seg(s, .28, .16); o.ring.s = lerp(1.2, 1, easeOut(seg(s, .28, .2))); }
+  else {
+    o.ring.a = seg(s, .24, .12); o.ring.s = lerp(1.2, 1, easeOut(seg(s, .24, .2)));
+    o.badge = spring(s - .30, ...REWARD);
+    const w = entrance(seg(s, .26, .45)); o.wash = s >= .26 ? lerp(23, 330, w) : 0;
+    o.card.sh = [240, 140, 134, .28 * seg(s, .2, .06) * (1 - w)];
+  }
+  return o;
+}
+S.cancel = (s, rm) => close(s, rm, false);
+S.done = (s, rm) => close(s, rm, true);
+S.late = (s, rm) => {
+  const o = restHome('due'), e = easeInOut(seg(s, 0, rm ? .16 : .4));
+  o.card.h = lerp(416, 395, e); o.card.col = mix(COL.due, COL.late, e); o.card.sh = mix(SHD.due, SHD.late, e); o.dy = lerp(0, -21, e);
+  o.hdr = rm ? { due: 1 - e, late: e, taken: 0 } : { due: 1 - seg(s, 0, .16), late: seg(s, .16, .2), taken: 0 };
+  o.cue.late = e; return o;
+};
+S.undo = (s, rm) => {
+  const o = restHome('taken'), e = easeInOut(seg(s, 0, rm ? .16 : .25));
+  o.card.h = lerp(359, 416, e); o.card.col = mix(COL.taken, COL.due, e); o.card.sh = mix(SHD.taken, SHD.due, e); o.dy = lerp(-23, 0, e);
+  o.hdr = { due: seg(s, .09, .16), late: 0, taken: 1 - seg(s, 0, .1) }; o.foot = 1 - seg(s, 0, .1);
+  o.btn = { a: seg(s, .05, .2), s: lerp(.97, 1, e) }; o.badge = 1 - seg(s, 0, .12);
+  o.ring.col = mix(GREEN, INK, seg(s, 0, .16)); o.small.kind = s >= .09 ? 'sealed' : 'taken';
+  o.cue.a = seg(s, .2, .16); o.block = seg(s, .1, .2); return o;
+};
+const tab = (a, b) => (s, rm) => {
+  const o = { view: 'tabs', pages: [null, null, null], cap: { a: 1, dy: 0, x: TABX[a], tone: [0, 0, 0], pa: 1 } }, dir = Math.sign(b - a);
+  if (rm) { const e = easeInOut(seg(s, 0, .16)); o.pages[a] = { x: 0, a: 1 - e }; o.pages[b] = { x: 0, a: e };
+    o.cap.x = s < .08 ? TABX[a] : TABX[b]; o.cap.pa = s < .08 ? 1 - seg(s, 0, .08) : seg(s, .08, .08); return o; }
+  const e = easeInOut(seg(s, 0, .25));
+  o.pages[a] = { x: -390 * dir * e, a: 1 }; o.pages[b] = { x: 390 * dir * (1 - e), a: 1 };
+  const dist = TABX[b] - TABX[a], lead = spring(s, ...LEAD), trail = spring(s, ...TRAIL);
+  const L = TABX[a] + dist * (dir > 0 ? trail : lead), R = TABX[a] + 60 + dist * (dir > 0 ? lead : trail);
+  o.cap.x = L; o.cap.w = R - L;
+  const amp = Math.abs(b - a) > 1 ? 12 : 8; o.cap.cw = s < .085 ? amp * easeOut(s / .085) : amp * (1 - spring(s - .085, ...CAPSULE));
+  return o;
+};
+S.tab01 = tab(0, 1); S.tab02 = tab(0, 2); S.tab10 = tab(1, 0);
+const hist = (p, fade = 1) => ({ view: 'hist', p, fade, cap: { a: 1, dy: 0, x: TABX[1], tone: [0, 1, 0], pa: 1 } });
+S.fold = (s, rm) => rm ? hist(s < .1 ? 0 : 1, s < .1 ? 1 - s / .1 : clamp((s - .1) / .1)) : hist(spring(s, ...CLOSE));
+S.unfold = (s, rm) => rm ? hist(s < .1 ? 1 : 0, s < .1 ? 1 - s / .1 : clamp((s - .1) / .1)) : hist(1 - spring(s, ...CLOSE));
+
+/* Drawing */
+const el = {}; for (const id of ['vHome', 'vTabs', 'vHist', 'vCard', 'capsule', 'pill', 'card', 'wash', 'content', 'grid', 'hdrDue', 'hdrLate', 'hdrTaken', 'btn', 'foot', 'ring', 'smSealed', 'smTaken', 'cue', 'cueLate', 'badge', 'cover', 'shakeLayer', 'half', 'shHead', 'shStreak', 'shTap', 'shCancel', 'plate', 'blSealed', 'blEmpty', 'blocking', 'calCard', 'calFade', 'calGrid', 'calList', 'calDay', 'calGrab', 'pg0', 'pg1', 'pg2']) el[id] = $(id);
+const weeks = [...document.querySelectorAll('.wk')];
+const box = (e, x, y, w, h) => { e.style.left = x + 'px'; e.style.top = y + 'px'; if (w != null) { e.style.width = w + 'px'; e.style.height = (h ?? w) + 'px'; } };
+const op = (e, a) => { e.style.opacity = a; e.style.visibility = a <= 0.001 ? 'hidden' : 'visible'; };
+const show = (e, on) => { e.style.display = on ? '' : 'none'; };
+
+function draw(o) {
+  show(el.vHome, o.view === 'home'); show(el.vCard, o.view === 'home'); show(el.vTabs, o.view === 'tabs'); show(el.vHist, o.view === 'hist');
+  const c = o.cap; op(el.capsule, c.a); el.capsule.style.transform = `translateY(${c.dy}px)`;
+  const cw = c.cw || 0; el.capsule.style.left = (92 - cw / 2) + 'px'; el.capsule.style.width = (206 + cw) + 'px'; $('capIn').style.left = (cw / 2) + 'px';
+  el.pill.style.left = c.x + 'px'; el.pill.style.width = (c.w || 60) + 'px'; op(el.pill, c.pa); $('pillIcons').style.left = (-c.x) + 'px';
+  if (o.view === 'tabs') { ['pg0', 'pg1', 'pg2'].forEach((id, i) => { const p = o.pages[i]; show(el[id], !!p); if (p) { el[id].style.transform = `translateX(${p.x}px)`; el[id].style.opacity = p.a; } }); return; }
+  if (o.view === 'hist') {
+    const p = o.p, dayTop = 362 - 195 * p;
+    el.calCard.style.height = lerp(478, 539, p) + 'px'; el.calFade.style.opacity = o.fade;
+    el.calGrid.style.transform = `translateY(${-108 * p}px)`;
+    weeks.forEach((w, i) => { w.style.opacity = i <= 2 ? 1 : 1 - seg(p, .1, .5); });
+    el.calDay.style.top = dayTop + 'px'; el.calList.style.top = (dayTop + 112) + 'px'; op(el.calList, seg(p, .15, .5));
+    el.calGrab.style.top = (dayTop - 18) + 'px'; op(el.calGrab, seg(p, .6, .4)); return;
+  }
+  const k = o.card;
+  box(el.card, k.x, k.y, k.w, k.h); el.card.style.borderRadius = k.r + 'px'; el.card.style.background = rgb(k.col); el.card.style.boxShadow = `0 12px 24px ${rgb(k.sh)}`;
+  const sx = SLOT_X, sy = SLOT_Y + o.dy;
+  box(el.wash, k.x, k.y, k.w, k.h); el.wash.style.borderRadius = k.r + 'px'; show(el.wash, o.wash > 0);
+  el.wash.style.clipPath = `circle(${o.wash}px at ${sx - k.x}px ${sy - k.y}px)`;
+  el.content.style.opacity = o.content; el.grid.style.transform = `translateY(${o.dy}px)`;
+  op(el.hdrDue, o.hdr.due); op(el.hdrLate, o.hdr.late); op(el.hdrTaken, o.hdr.taken);
+  const restH = o.fly && !o.rmFly ? H[o.hdr.taken ? 'taken' : 'due'] : k.h;
+  op(el.btn, o.btn.a); el.btn.style.top = (244 + restH - 72) + 'px'; el.btn.style.transform = `scale(${o.btn.s})`;
+  op(el.foot, o.foot); el.foot.style.top = (244 + restH - 46) + 'px';
+  op(el.blocking, o.block); el.blocking.style.top = (244 + restH + 20) + 'px';
+  const f = o.fly && !o.rmFly ? o.fly : { cx: sx, cy: sy, size: 40 };
+  for (const [e, kind] of [[el.smSealed, 'sealed'], [el.smTaken, 'taken']]) { box(e, f.cx - f.size / 2, f.cy - f.size / 2, f.size); op(e, o.small.kind === kind ? o.small.a : 0); }
+  box(el.ring, sx - 23, sy - 23); op(el.ring, o.ring.a); el.ring.style.borderColor = rgb(o.ring.col); el.ring.style.transform = `scale(${o.ring.s})`;
+  box(el.cue, sx + 6, sy + 6); op(el.cue, o.cue.a * (1 - o.cue.late)); box(el.cueLate, sx + 6, sy + 6); op(el.cueLate, o.cue.a * o.cue.late);
+  box(el.badge, sx + 11, sy - 29); op(el.badge, o.badge > 0.01 ? 1 : 0); el.badge.style.transform = `scale(${Math.max(0, o.badge)})`;
+  op(el.cover, o.cover);
+  el.shakeLayer.style.clipPath = o.rmFly ? 'none' : `inset(${k.y}px ${390 - k.x - k.w}px ${844 - k.y - k.h}px ${k.x}px round ${k.r}px)`;
+  const part = (e, v) => { op(e, v[0]); e.style.transform = `translateY(${v[1]}px)`; };
+  part(el.shHead, o.sh.head); part(el.shStreak, o.sh.streak); part(el.shTap, o.sh.tap); part(el.shCancel, o.sh.cancel);
+  op(el.half, o.sh.half[0]); el.half.style.transform = `scale(${o.sh.half[1]})`;
+  const pf = o.fly || PLATE, bs = pf.size * 224 / 236;
+  box(el.plate, pf.cx - pf.size / 2, pf.cy - pf.size / 2, pf.size); op(el.plate, o.plate.a);
+  el.plate.style.boxShadow = `0 ${14 * pf.size / 236}px ${24 * pf.size / 236}px rgb(214 110 104 / 0.35)`;
+  for (const [e, kind] of [[el.blSealed, 'sealed'], [el.blEmpty, 'empty']]) { box(e, pf.cx - bs / 2, pf.cy - bs / 2, bs); op(e, o.plate.kind === kind ? o.plate.a : 0); }
+}
+
+/* Scenes: what the page offers, and the timeline shown for each. Times in ms. */
+const T = (n, a, b, cv, sp) => ({ n, a, b, cv, sp });
+const SCENES = {
+  open: { g: 'shake', label: 'Open', dur: 700, tl: [
+    T('Card surface', 0, 365, 'spring 0.5 / 0.86', 1), T('Today\'s pill to the plate', 0, 365, 'same spring', 1), T('Pack, header, button', 0, 120, 'fade out, ease out'),
+    T('Ring and tap badge', 0, 80, 'fade out, linear'), T('Tab capsule', 0, 160, 'fade out, down 12, ease in'), T('Small pill to big blister', 50, 180, 'cross-fade, linear'),
+    T('Halftone', 120, 520, 'fade in, 0.7 to 1, entrance'), T('Subtitle and title', 160, 480, 'fade in, up 10, entrance'), T('Streak tile', 220, 540, 'same'), T('Tap button', 260, 580, 'same'), T('Cancel', 300, 620, 'same')],
+    notes: ['<b>The card is the screen.</b> Its frame grows from the card to the full screen and its corners open to the screen corner. The coral never changes.', '<b>Today\'s pill is the only thing that travels.</b> It grows out of its slot into the white plate, and the foil blister fades in over it while it is still small.', '<b>The pack stays where it is and fades.</b> Nothing else in the card moves.', '<b>Reduce Motion:</b> the shake screen fades in over Home in 220 ms. Nothing grows.'] },
+  cancel: { g: 'shake', label: 'Cancel', dur: 560, tl: [
+    T('Title, tile, buttons, halftone', 0, 120, 'fade out, linear'), T('Card surface', 0, 345, 'spring 0.42 / 0.9', 1), T('Plate back to the slot', 0, 345, 'same spring', 1), T('Big blister to small pill', 140, 240, 'cross-fade, linear'),
+    T('Pack, header, button', 180, 380, 'fade in, linear'), T('Tab capsule', 200, 400, 'fade in, up 12, ease out'), T('Card shadow', 200, 400, 'fade in'), T('Ring and tap badge', 280, 480, 'fade in, 1.2 to 1')],
+    notes: ['<b>The same path, backwards and a little faster.</b> The screen content goes first, then the surface shrinks to the card.', '<b>The pill lands, then the ring closes around it.</b>', '<b>Reduce Motion:</b> the shake screen fades out in 220 ms.'] },
+  done: { g: 'shake', label: 'Check in', dur: 860, tl: [
+    T('Title, tile, buttons, halftone', 0, 120, 'fade out, linear'), T('Card surface', 0, 345, 'spring 0.42 / 0.9', 1), T('Popped blister to the slot', 0, 345, 'same spring', 1),
+    T('Pack, taken header, footer', 180, 380, 'fade in, linear'), T('Tab capsule', 200, 400, 'fade in, up 12, ease out'), T('Green ring', 240, 440, 'fade in, 1.2 to 1'),
+    T('Sage wash from the pill', 260, 710, 'circle 23 to 330, entrance'), T('Check badge', 300, 650, 'spring 0.35 / 0.6', 1)],
+    notes: ['<b>Starts when the shake screen\'s done state ends,</b> as it does today. The done state itself is not redrawn here.', '<b>The surface lands coral, on the taken layout.</b> Then sage spreads from the pill you just took.', '<b>Reduce Motion:</b> the shake screen fades out over a card that is already sage.'] },
+  tab01: { g: 'tabs', label: 'Today to History', dur: 640, tl: [
+    T('Pages', 0, 250, 'full-width slide, ease in out (as today)'), T('Pill, front edge', 0, 300, 'spring 0.28 / 0.72', 1), T('Pill, back edge', 0, 445, 'spring 0.4 / 0.72', 1), T('Capsule widens', 0, 85, 'ease out, +8 pt'), T('Capsule returns', 85, 540, 'spring 0.45 / 0.5', 1), T('Icons', 0, 445, 'no timing: ink inside the pill, white outside', 1)],
+    notes: ['<b>The pill slides, the pages keep their slide.</b> Both start on the same frame.', '<b>Icons have no animation of their own.</b> The ink icons are masked by the pill, so an icon is ink exactly where the coral is under it.', '<b>The pill stretches as it goes.</b> Its front edge leaves first and its back edge catches up, so it is 76 pt wide at 100 ms, dips to 58 as it lands, and rests at 60.', '<b>The capsule breathes with it.</b> It widens 8 pt in 85 ms and springs back, dipping 1 pt under before it rests. The tabs inside do not move.', '<b>Reduce Motion:</b> the pill fades out and in at the new tab, 160 ms. Pages cross-fade as they do today.'] },
+  tab02: { g: 'tabs', label: 'Today to Settings', dur: 640, tl: [
+    T('Pages', 0, 250, 'full-width slide, ease in out (as today)'), T('Pill, front edge', 0, 300, 'spring 0.28 / 0.72', 1), T('Pill, back edge', 0, 445, 'spring 0.4 / 0.72', 1), T('Capsule widens', 0, 85, 'ease out, +12 pt'), T('Capsule returns', 85, 540, 'spring 0.45 / 0.5', 1), T('Icons', 0, 445, 'no timing: ink inside the pill, white outside', 1)],
+    notes: ['<b>Two tabs take the same time as one.</b> The pill stretches to 91 pt and passes the middle tab without stopping. The middle icon is ink only while the coral is under it.', '<b>The capsule widens 12 pt for two tabs.</b> The front edge passes its mark by 5 pt, inside the widened capsule.'] },
+  tab10: { g: 'tabs', label: 'History to Today', dur: 640, tl: [
+    T('Pages', 0, 250, 'full-width slide, ease in out (as today)'), T('Pill, front edge', 0, 300, 'spring 0.28 / 0.72', 1), T('Pill, back edge', 0, 445, 'spring 0.4 / 0.72', 1), T('Capsule widens', 0, 85, 'ease out, +8 pt'), T('Capsule returns', 85, 540, 'spring 0.45 / 0.5', 1), T('Icons', 0, 445, 'no timing: ink inside the pill, white outside', 1)],
+    notes: ['<b>Same springs in both directions.</b> The front edge is always the one facing the tab you tapped.'] },
+  fold: { g: 'fold', label: 'Fold to the week', dur: 520, tl: [
+    T('Week rows, up 108', 0, 345, 'spring 0.42 / 0.9', 1), T('Day card, up 195', 0, 345, 'same spring', 1), T('Weeks above', 0, 345, 'no fade, clipped under the weekday letters', 1), T('Weeks below', 40, 130, 'fade out, 10% to 60% of the way'),
+    T('Day list', 50, 140, 'fade in, 15% to 65%'), T('Grabber', 130, 345, 'fade in, 60% to 100%'), T('Card height 478 to 539', 0, 345, 'same spring', 1)],
+    notes: ['<b>Drag the card in the phone.</b> The day card follows the finger one to one, 195 pt for the full fold.', '<b>The week you are in rides up under the weekday letters.</b> Weeks above slide out under them. The day card slides up over the weeks below.', '<b>On release</b> it settles with the spring, to the nearer state, or to the direction of a flick.', '<b>Reduce Motion:</b> no tracking. A pull of 24 pt cross-fades month and week in 200 ms.'] },
+  unfold: { g: 'fold', label: 'Open the month', dur: 520, tl: [
+    T('Week rows, down 108', 0, 345, 'spring 0.42 / 0.9', 1), T('Day card, down 195', 0, 345, 'same spring', 1), T('Day list', 75, 200, 'fade out, 65% to 15%'), T('Grabber', 0, 85, 'fade out, 100% to 60%'), T('Weeks below', 85, 200, 'fade in, 60% to 10%')],
+    notes: ['<b>The exact reverse,</b> by pulling down or tapping the grabber.'] },
+  late: { g: 'color', label: 'Goes late', dur: 500, tl: [
+    T('Card colour, coral to amber', 0, 400, 'ease in out'), T('Card height 416 to 395', 0, 400, 'ease in out'), T('Pack and button, up 21', 0, 400, 'ease in out'), T('Due tag', 0, 160, 'fade out'), T('Late tag and line', 160, 360, 'fade in')],
+    notes: ['<b>Nobody tapped anything,</b> so this one is slow and quiet. No haptic.', '<b>Only plays if Home is on screen when the pill goes late.</b> If it happened while the app was away, the card is simply amber when it opens.', '<b>Reduce Motion:</b> a 160 ms cross-fade.'] },
+  done2: { g: 'color', label: 'Check in', alias: 'done' },
+  undo: { g: 'color', label: 'Undo', dur: 420, tl: [
+    T('Card colour, sage to coral', 0, 250, 'ease in out (standard)'), T('Card height 359 to 416', 0, 250, 'ease in out'), T('Taken header, footer, badge', 0, 120, 'fade out'), T('Pill reseals', 90, 100, 'snap, no fade'),
+    T('Due header', 90, 250, 'fade in'), T('Take button', 50, 250, 'fade in, 0.97 to 1'), T('Blocking line', 100, 300, 'fade in'), T('Tap badge', 200, 360, 'fade in')],
+    notes: ['<b>Undo is a correction, not a reward.</b> It gets the plain 250 ms change the app already uses, with no wash.', '<b>If the pill is late,</b> the card returns to amber instead of coral.', '<b>Reduce Motion:</b> a 160 ms cross-fade.'] },
+};
+const GROUPS = [['shake', 'Card into shake'], ['tabs', 'Tab pill'], ['fold', 'Calendar fold'], ['color', 'Card colour']];
+const sceneOf = id => SCENES[id].alias ? SCENES[SCENES[id].alias] : SCENES[id];
+const fnOf = id => S[SCENES[id].alias || id];
+
+let cur = 'open', t = 0, playing = false, speed = 1, last = 0, rm = false, dragP = null;
+const q = new URLSearchParams(location.search);
+function render() {
+  const sc = sceneOf(cur);
+  draw(dragP != null ? hist(dragP) : fnOf(cur)(t / 1000, rm));
+  $('scrub').value = t; $('ms').textContent = Math.round(t) + ' ms';
+  const h = $('head'); if (h) h.style.left = `calc(${$('tl').dataset.x0}px + (100% - ${$('tl').dataset.x0}px) * ${clamp(t / sc.dur)})`;
+}
+function loop(now) { if (!playing) return; t += (now - last) * speed; last = now; const d = sceneOf(cur).dur; if (t >= d) { t = d; playing = false; } render(); if (playing) requestAnimationFrame(loop); }
+function play() { dragP = null; t = 0; playing = true; last = performance.now(); requestAnimationFrame(loop); }
+function select(id, autoplay) {
+  cur = id; t = 0; playing = false; dragP = null; const sc = sceneOf(id);
+  $('scrub').max = sc.dur;
+  $('groups').innerHTML = GROUPS.map(([g, n]) => `<button class="chip" data-g="${g}" aria-pressed="${SCENES[id].g === g}">${n}</button>`).join('');
+  $('actions').innerHTML = Object.entries(SCENES).filter(([, v]) => v.g === SCENES[id].g).map(([k, v]) => `<button class="play" data-s="${k}" aria-pressed="${k === id}">${v.label}</button>`).join('');
+  $('tlTitle').textContent = `Timeline, ${SCENES[id].label.toLowerCase()} (${sc.dur} ms shown)`;
+  $('tl').innerHTML = sc.tl.map(r => `<div class="tr"><span class="nm">${r.n}</span><span class="lane"><span class="bar${r.sp ? ' spring' : ''}" style="left:${100 * r.a / sc.dur}%;width:${100 * (r.b - r.a) / sc.dur}%"></span></span><span class="cv">${r.a} to ${r.b} ms, ${r.cv}</span></div>`).join('') + '<div class="head" id="head"></div>';
+  const lane = document.querySelector('.tr .lane'); $('tl').dataset.x0 = lane ? lane.offsetLeft : 0;
+  $('notes').innerHTML = sc.notes.map(n => `<li>${n}</li>`).join('');
+  render(); if (autoplay) play();
+}
+$('groups').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) select(Object.keys(SCENES).find(k => SCENES[k].g === b.dataset.g), true); });
+$('actions').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) select(b.dataset.s, true); });
+$('speed').innerHTML = [1, .5, .25, .1].map(v => `<button data-v="${v}" aria-pressed="${v === 1}">${v}&times;</button>`).join('');
+$('speed').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; speed = +b.dataset.v; for (const x of $('speed').children) x.setAttribute('aria-pressed', x === b); });
+$('rm').addEventListener('change', e => { rm = e.target.checked; render(); });
+$('scrub').addEventListener('input', e => { playing = false; dragP = null; t = +e.target.value; render(); });
+
+/* Drag the calendar card: the day card tracks the finger, 195 pt for the full fold. */
+let d0 = null, scale = 1;
+el.calCard.addEventListener('pointerdown', e => { if (rm) return; playing = false; const p = dragP ?? fnOf(cur)(t / 1000, false).p; d0 = { y: e.clientY, p, ly: e.clientY, lt: e.timeStamp, v: 0 }; el.calCard.setPointerCapture(e.pointerId); });
+el.calCard.addEventListener('pointermove', e => { if (!d0) return; const dt = e.timeStamp - d0.lt; if (dt > 0) d0.v = (e.clientY - d0.ly) / dt; d0.ly = e.clientY; d0.lt = e.timeStamp; dragP = clamp(d0.p - (e.clientY - d0.y) / scale / 195); render(); });
+const drop = () => { if (!d0) return; const v = d0.v * 1000 / scale, target = Math.abs(v) > 500 ? (v < 0 ? 1 : 0) : (dragP > .5 ? 1 : 0), from = dragP ?? d0.p, start = performance.now(); d0 = null;
+  const step = now => { if (dragP == null) return; const k = spring((now - start) / 1000 * speed, ...CLOSE); dragP = lerp(from, target, k); render(); if ((now - start) * speed < 500) requestAnimationFrame(step); else { cur = target ? 'unfold' : 'fold'; select(cur, false); } };
+  requestAnimationFrame(step); };
+el.calCard.addEventListener('pointerup', drop); el.calCard.addEventListener('pointercancel', drop);
+
+function fit() { const w = $('phoneBox').parentElement.parentElement.clientWidth; scale = q.get('bare') ? 1 : Math.min(1, w / 390); $('phone').style.transform = `scale(${scale})`; $('phoneBox').style.width = 390 * scale + 'px'; $('phoneBox').style.height = 844 * scale + 'px'; }
+addEventListener('resize', fit); fit();
+if (q.get('bare')) { document.body.classList.add('bare'); $('phone').style.borderRadius = q.get('round') === '0' ? '0' : '48px'; }
+rm = q.get('rm') === '1'; $('rm').checked = rm;
+select(SCENES[q.get('scene')] ? q.get('scene') : 'open', false);
+if (q.get('t') != null) { t = +q.get('t'); render(); }
+})();
+</script>
