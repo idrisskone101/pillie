@@ -92,4 +92,29 @@ PT=shape("rect",3,3,18,18)
 w("patch",[P(PT),P(shape("rect",8,8,8,8,2),"detail"),P(PT,"silhouette")],"method contraceptive patch")
 RG="M2 12a10 8.5 0 1 0 20 0a10 8.5 0 1 0 -20 0ZM6 12a6 4.25 0 1 1 12 0a6 4.25 0 1 1 -12 0Z"
 w("ring",['<ellipse cx="12" cy="12" rx="10" ry="8.5"/>','<ellipse cx="12" cy="12" rx="6" ry="4.25"/>',P(RG,"silhouette")],"method vaginal ring")
+# onboarding icons (Nov 29 2026, ENG-252): the glyphs the live onboarding shows that the set did not have.
+# Nine more were drawn for answer lists that no screen shows today (bolt, game, feed, hourglass, wind,
+# alert, question-circle, chat-alert, face-neutral); their sources are in options/ as <name>.source.svg.
+NT=shape("poly","10,17 10,4 20,4 20,17","--r",2)
+w("music",[P(NT),C(7,17,3),C(17,17,3),C(7,17,3,"silhouette"),C(17,17,3,"silhouette")],"sound short video app tile")
+CA=shape("poly","2,7 8,7 11,4 13,4 16,7 22,7 22,21 2,21","--closed","--r","4,1,1,1,1,4,4,4")
+w("camera",[P(CA),C(12,14,3,"detail"),P(CA,"silhouette")],"photo app tile")
+w("hash",[P("M9 4v16"),P("M15 4v16"),P("M4 9h16"),P("M4 15h16")],"number pill number today")
+w("moon",[P(M),P(M,"silhouette")],"evening night snooze")
+w("sun",[C(12,12,4),P("M12 2v2"),P("M12 20v2"),P("M2 12h2"),P("M20 12h2"),P("M4.929 4.929l1.414 1.414"),P("M17.657 17.657l1.414 1.414"),P("M4.929 19.071l1.414-1.414"),P("M17.657 6.343l1.414-1.414"),C(12,12,4,"silhouette")],"morning day",{"detail-budget":"a sun needs its eight rays to read as a sun","off-grid":"the diagonal rays sit on the same two radii as the straight ones"})
+# scenery for the rehearsal's mini Home Screen
+PF=shape("rect",2,4,20,16)
+w("photo",[P(PF),P(shape("poly","2,16 7,11 11,15 13,13 19.5,19.5","--r",1),"detail"),P("M17 8h.01","detail"),P(PF,"silhouette")],"photos app tile")
+MP=shape("poly","3,5 9,3 15,5 21,3 21,19 15,21 9,19 3,21","--closed","--r",1)
+w("map",[P(MP),P("M9 3v16","detail"),P("M15 5v16","detail"),P(MP,"silhouette")],"maps app tile",{"angle":"the panels of a folded map tilt a little","radius":"the folds need a tighter radius than the set's corners"})
+NO=shape("rect",3,3,18,18)
+w("note",[P(NO),P("M7 8h10","detail"),P("M7 12h10","detail"),P("M7 16h5","detail"),P(NO,"silhouette")],"notes app tile")
+HS=shape("poly","2,8 16,22 22,16 18,12 15,15 9,9 12,6 8,2","--closed","--r","4,4,2,2,2,2,2,2")
+w("handset",[P(HS),P(HS,"silhouette")],"phone call app tile")
+ND=shape("poly","16,8 13.5,13.5 8,16 10.5,10.5","--closed","--r",1)
+w("compass",[C(12,12,10),P(ND,"detail"),C(12,12,10,"silhouette")],"browser app tile",{"angle":"a compass needle is a narrow diamond","radius":"the needle's points need a tighter radius than the set's corners"})
+EN=shape("rect",2,5,20,14)
+w("mail",[P(EN),P(shape("poly","3,6 12,15 21,6","--r",2),"detail"),P(EN,"silhouette")],"mail app tile")
+HC=[shape("rect",4,14,4,7),shape("rect",16,14,4,7)]
+w("headphones",[P("M4 14v-2a8 8 0 0 1 16 0v2")]+[P(d) for d in HC]+[P(d,"silhouette") for d in HC],"audio app tile")
 print(len(os.listdir("source")), "sources")

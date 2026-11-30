@@ -22,6 +22,7 @@ This folder holds what Paper cannot give you: the icon sources, the photo crops,
 | `fonts/` | The Allo Variable font file and its license. See Type below. |
 | `type-fallback/` | The non-Latin type study (ENG-250): text drawn by iOS in the simulator, and the scripts that made it. See Type below. |
 | `motion/` | The playable preview behind the motion specs board (ENG-251), its layers and the frames on the board. See `motion/README.md`. |
+| `onboarding-icons/` | For the board **A2 · Onboarding icons (ENG-252)**: `today/` holds simulator crops of the onboarding pieces as they ship now, `grey/` holds the tile icons in the grey line (`#78716C`) the practice run's white tiles use, `proof/` holds simulator captures from the Nov 30 proof build (the welcome lock closing, the paywalls before and after). |
 
 ## History: the month has a grabber
 
@@ -40,20 +41,37 @@ The recipes, layer by layer, and the notes for the build (system Liquid Glass wh
 
 How the capsule and its pill move is in `docs/design/MOTION.md` and on the board **A2 · Motion specs (ENG-251)**.
 
+## Onboarding takes the set (ENG-252)
+
+Decided Nov 29 and 30, 2026. Allo and the custom icons are used across the whole app, onboarding included.
+
+- **Paywall:** the design stays as it is while its test runs. It takes Allo, and its five small symbols swap one for one.
+- **Handwriting:** the handwriting font stays on the onboarding notes and the classic paywall header.
+- **Shield:** left as it is.
+- **Copy:** untouched everywhere.
+
+Twelve icons were drawn for onboarding: `hash`, `sun`, `moon`, `music`, `camera`, `photo`, `map`, `note`, `handset`, `compass`, `mail`, `headphones`. The board **A2 · Onboarding icons (ENG-252)** (`A2-onboarding-icons.jpg`) shows them in their places next to today's screens, with the rules: each icon keeps the colour its symbol has today, white on coral becomes ink on coral, and sizes are 16, 20, 24 or 28. The full symbol to icon list is in the decision comment on ENG-252.
+
+A proof build checked three things on the simulator. Its captures are in `onboarding-icons/proof/`, and the details are in the second comment on ENG-252.
+
+- **Allo:** the font file has named weights (`AlloVariable-Regular` to `AlloVariable-Black`), so the nine Outfit names map one to one.
+- **The welcome lock:** Apple's symbol effects do not apply to custom icons. The lock is drawn in code from the set's geometry and its shackle closes with a path trim, on the spring the screen already uses.
+- **Review stars on the paywall:** a solid star at 12 pt, the one exception to the four sizes. The set does not have a solid star twin yet.
+
 ## The icon set (`icons-test/`)
 
-47 icons plus the kept tap hand. All geometry is original. Do not copy paths from Lucide, Feather or any other library.
+59 icons plus the kept tap hand. All geometry is original. Do not copy paths from Lucide, Feather or any other library.
 
 | Path | What it is |
 |---|---|
 | `source/` | The truth. One geometry-only SVG per icon (24 grid, centrelines, roles for silhouette and detail). |
-| `tones/` | Every icon in each of the ten tones, as `<name>-<tone>.svg`. These are what the boards use. `cup` and `moon` are leftovers from drawings that were dropped. They have no source and are not part of the set. |
+| `tones/` | Every icon in each of the ten tones, as `<name>-<tone>.svg`. These are what the boards use. `cup` is a leftover from a drawing that was dropped. It has no source and is not part of the set. |
 | `built/` | Every icon in the coral tone, as `<name>.svg`. |
 | `kept/` | The tap hand, kept as drawn. It is outside the set because it was drawn for a thinner line. |
-| `options/` | Drawings that were tried and passed over, with their sources. |
+| `options/` | Drawings that were tried and passed over, with their sources. Also nine icons drawn for onboarding answer lists that no screen shows today (`alert`, `bolt`, `chat-alert`, `face-neutral`, `feed`, `game`, `hourglass`, `question-circle`, `wind`), as `<name>.source.svg`. Move one into `source/` if a screen needs it. |
 | `paper/`, `sheet*.svg`, `*-sheet.png` | Early look tests and overview sheets. Reference only. |
 | `duotone.yaml` | The set's rules: 2 pt line, 24 grid, rounded squircle corners, round caps, 0/45/90 angles, 2 pt minimum gap. `outline.yaml` and `filled.yaml` are the same rules in the other two styles. |
-| `gen.py` | Writes 40 of the sources. Seven are hand-written: calendar, clock, flame, house, lock, pill, sliders. |
+| `gen.py` | Writes 52 of the sources. Seven are hand-written: calendar, clock, flame, house, lock, pill, sliders. |
 | `build_tones.py` | Rebuilds `tones/` and `built/` from `source/`. |
 
 Tones are a line colour and, for the four state tones, a fill colour:
