@@ -20,6 +20,7 @@ This folder holds what Paper cannot give you: the icon sources, the photo crops,
 | `patch-ring/` | Dish photo crops and cycle strip marks for the patch and ring Home card (ENG-249, built in ENG-267). |
 | `icons-test/` | The custom icon set. See below. |
 | `fonts/` | The Allo Variable font file and its license. See Type below. |
+| `type-fallback/` | The non-Latin type study (ENG-250): text drawn by iOS in the simulator, and the scripts that made it. See Type below. |
 
 ## The icon set (`icons-test/`)
 
@@ -73,3 +74,26 @@ Do not run the skill's `build` command here. It writes plain `currentColor` file
 ## Type
 
 The boards use Allo Variable 1.101 (SIL Open Font License, from allo.joshpuckett.me, repo `joshpuckett/allo`). The font file is in `fonts/AlloVariable.ttf` with its license in `fonts/OFL.txt`. It has a `wght` axis from 100 to 900 and a `ROND` axis. ENG-247 bundles it into the app. Keep the license file next to the font wherever it goes.
+
+### Non-Latin languages (`type-fallback/`, ENG-250)
+
+Allo has no Cyrillic, Greek, Arabic, Indic, Thai or CJK letters. The board "A2 · Type fallback · non-Latin languages (ENG-250)" compares what iOS draws for those 20 languages today with what it draws when the rounded system font sits behind Allo. Paper cannot load Apple's hidden system fonts, so every non-Latin sample on that board is a picture drawn by CoreText inside the iOS simulator.
+
+Decision (Nov 29, 2026): option B. Allo first, then the rounded system font at the mapped weight, then that font's own fallback list for the app language. Digits and Latin words stay in Allo. No font files are added. The build spec is in the decision comment on ENG-250. For the font each language gets, read `type-fallback/r/all.json` (`fonts` field) or run the probe, not Paper.
+
+| Path | What it is |
+|---|---|
+| `probe.swift` | A command-line tool for the simulator. `report` prints which font draws each script and the stem weights. `render` draws lines of text to PNG from a jobs file. |
+| `copy_table.py` | The Home and Settings strings in Russian, Arabic, Hindi and Japanese. Catalog strings where the app has them, drafts otherwise. |
+| `gen.py`, `compose.py`, `plates.py` | Build the render jobs, run the probe, and stack the results into the table and weight ladder on the board. |
+| `phones.py` | Sets the rendered text into the A2 Home and Settings layout with headless Chrome. `slices/` holds the 3x exports of the A2 phones it uses. |
+| `r/`, `phones/` | The output. |
+
+To run it again, from `type-fallback/`:
+
+```bash
+swiftc -O -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" -target arm64-apple-ios17.0-simulator probe.swift -o /tmp/probe-sim
+python3 gen.py /tmp/probe-sim ../fonts/AlloVariable.ttf booted
+python3 compose.py && python3 plates.py /tmp/probe-sim ../fonts/AlloVariable.ttf booted && python3 phones.py
+```
+
