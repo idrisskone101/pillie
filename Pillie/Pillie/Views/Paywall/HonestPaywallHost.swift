@@ -12,10 +12,7 @@ struct HonestPaywallHost: View {
     let entry: PaywallEntryPoint
     let surface: AnalyticsPaywallSurface
     var trialStats: TrialEndOwnStats? = nil
-    var declineFeedbackContent: TrialDeclineFeedbackContent? = nil
-    var routeContinueFree: (() -> TrialDeclineFeedbackRoute)? = nil
     let onDismiss: () -> Void
-    var onResolved: (() -> Void)? = nil
 
     /// The board and arm this presentation opened on. A purchase turns Plus on,
     /// which resolves to no board, and the success screen must outlive that.
@@ -30,10 +27,7 @@ struct HonestPaywallHost: View {
                     board: presentation.board,
                     surface: surface,
                     onDismiss: onDismiss,
-                    onResolved: onResolved,
-                    trialStats: trialStats,
-                    declineFeedbackContent: declineFeedbackContent,
-                    routeContinueFree: routeContinueFree
+                    trialStats: trialStats
                 )
                 .onAppear {
                     guard opened == nil else { return }
