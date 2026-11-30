@@ -14,10 +14,7 @@ struct HonestPaywallScreen: View {
     let board: HonestPaywallBoard
     let surface: AnalyticsPaywallSurface
     let onDismiss: () -> Void
-    var onResolved: (() -> Void)? = nil
     var trialStats: TrialEndOwnStats? = nil
-    var declineFeedbackContent: TrialDeclineFeedbackContent? = nil
-    var routeContinueFree: (() -> TrialDeclineFeedbackRoute)? = nil
 
     @State private var selection: PaywallPurchaseIntent = .subscribe(.year)
     @State private var offerings: Offerings?
@@ -25,7 +22,6 @@ struct HonestPaywallScreen: View {
     @State private var isPurchasing = false
     @State private var isRestoring = false
     @State private var success: PaywallSuccessContent?
-    @State private var showDeclineFeedback = false
     @State private var extendCandidate: TrialEndExtendCandidate?
     @State private var extendOffer: TrialEndExtendOffer?
     @State private var showsExtendOffer = false
@@ -58,7 +54,6 @@ struct HonestPaywallScreen: View {
             screenContent
         }
         .interactiveDismissDisabled(!board.chrome.allowsInteractiveDismiss)
-        .animation(PillieTheme.fadeInUpCurve, value: showDeclineFeedback)
         .onAppear {
             trackViewed()
         }
@@ -85,39 +80,29 @@ struct HonestPaywallScreen: View {
         .paywallAlert($activeAlert, surface: surface, onRetryRestore: restorePurchases)
     }
 
-    @ViewBuilder
     private var screenContent: some View {
-        if showDeclineFeedback, let declineFeedbackContent {
-            TrialDeclineFeedbackView(
-                content: declineFeedbackContent,
-                onResolve: { onResolved?() }
-            )
-            .transition(.opacity)
-        } else {
-            ZStack {
-                paywallLayout
+        ZStack {
+            paywallLayout
 
-                if let extendOffer {
-                    TrialEndExtendOfferSheet(
-                        card: TrialEndExtendOfferCard.make(
-                            offer: extendOffer,
-                            remindersAllowed: notificationPermission.remindersAllowed,
-                            calendar: .current,
-                            locale: locale
-                        ),
-                        isPresented: showsExtendOffer,
-                        isPurchasing: isPurchasing,
-                        onStart: startExtendTrial,
-                        onNotNow: declineExtendOffer
-                    )
-                }
-
-                if let success {
-                    PaywallSuccessSheet(content: success, onDone: onDismiss)
-                        .transition(PaywallSuccessSheet.transition(reduceMotion: accessibilityReduceMotion))
-                }
+            if let extendOffer {
+                TrialEndExtendOfferSheet(
+                    card: TrialEndExtendOfferCard.make(
+                        offer: extendOffer,
+                        remindersAllowed: notificationPermission.remindersAllowed,
+                        calendar: .current,
+                        locale: locale
+                    ),
+                    isPresented: showsExtendOffer,
+                    isPurchasing: isPurchasing,
+                    onStart: startExtendTrial,
+                    onNotNow: declineExtendOffer
+                )
             }
-            .transition(.opacity)
+
+            if let success {
+                PaywallSuccessSheet(content: success, onDone: onDismiss)
+                    .transition(PaywallSuccessSheet.transition(reduceMotion: accessibilityReduceMotion))
+            }
         }
     }
 
@@ -253,19 +238,10 @@ struct HonestPaywallScreen: View {
     }
 
     private func continueFree() {
-        guard let routeContinueFree else {
-            onDismiss()
-            return
+        if surface == .trialEnd {
+            trackContinueFree()
         }
-        trackContinueFree()
-        switch routeContinueFree() {
-        case .enterFreeApp:
-            onDismiss()
-        case .presentFeedback:
-            withAnimation(accessibilityReduceMotion ? nil : PillieTheme.fadeInUpCurve) {
-                showDeclineFeedback = true
-            }
-        }
+        onDismiss()
     }
 
     private func loadOfferings() async {

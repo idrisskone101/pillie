@@ -1236,14 +1236,6 @@
     {
       "issue": "ENG-72",
       "table": "Commerce",
-      "key": "trial.decline_feedback.detail.done",
-      "en": "Done",
-      "de": "Fertig",
-      "it": "Fatto"
-    },
-    {
-      "issue": "ENG-72",
-      "table": "Commerce",
       "key": "trial.granted.badge",
       "create": true,
       "comment": "Trial duration badge names 14 calendar days",
@@ -1350,86 +1342,6 @@
       "en": "Continue",
       "de": "Weiter",
       "it": "Continua"
-    },
-    {
-      "issue": "ENG-73",
-      "table": "Commerce",
-      "key": "trial.decline_feedback.title",
-      "en": "One quick question.",
-      "de": "Eine kurze Frage.",
-      "it": "Una domanda veloce."
-    },
-    {
-      "issue": "ENG-73",
-      "table": "Commerce",
-      "key": "trial.decline_feedback.prompt",
-      "en": "Why wasn’t Pillie Plus right for you?",
-      "de": "Warum hat Pillie Plus nicht zu dir gepasst?",
-      "it": "Perché Pillie Plus non faceva per te?"
-    },
-    {
-      "issue": "ENG-73",
-      "table": "Commerce",
-      "key": "trial.decline_feedback.optional_note",
-      "en": "This is optional. You can skip and keep using Pillie for free.",
-      "de": "Das ist optional. Du kannst überspringen und Pillie weiter kostenlos nutzen.",
-      "it": "Questo è facoltativo. Puoi saltare e continuare a usare Pillie gratis."
-    },
-    {
-      "issue": "ENG-73",
-      "table": "Commerce",
-      "key": "trial.decline_feedback.reason.too_expensive",
-      "en": "Too expensive.",
-      "de": "Zu teuer.",
-      "it": "Troppo caro."
-    },
-    {
-      "issue": "ENG-73",
-      "table": "Commerce",
-      "key": "trial.decline_feedback.reason.not_used_enough",
-      "en": "I don’t use it enough.",
-      "de": "Ich nutze es nicht genug.",
-      "it": "Non lo uso abbastanza."
-    },
-    {
-      "issue": "ENG-73",
-      "table": "Commerce",
-      "key": "trial.decline_feedback.reason.missing_feature",
-      "en": "It’s missing a feature.",
-      "de": "Da fehlt eine Funktion.",
-      "it": "Manca una funzione."
-    },
-    {
-      "issue": "ENG-73",
-      "table": "Commerce",
-      "key": "trial.decline_feedback.reason.just_trying",
-      "en": "I was just trying it.",
-      "de": "Ich hab’s nur ausprobiert.",
-      "it": "Lo stavo solo provando."
-    },
-    {
-      "issue": "ENG-73",
-      "table": "Commerce",
-      "key": "trial.decline_feedback.reason.prefer_another_app",
-      "en": "I use something else.",
-      "de": "Ich nutze was anderes.",
-      "it": "Uso un’altra app."
-    },
-    {
-      "issue": "ENG-73",
-      "table": "Commerce",
-      "key": "trial.decline_feedback.reason.technical_issue",
-      "en": "Something broke.",
-      "de": "Irgendwas ist kaputtgegangen.",
-      "it": "Qualcosa si è rotto."
-    },
-    {
-      "issue": "ENG-73",
-      "table": "Commerce",
-      "key": "trial.decline_feedback.reason.other",
-      "en": "Other.",
-      "de": "Sonstiges.",
-      "it": "Altro."
     },
     {
       "issue": "ENG-73",

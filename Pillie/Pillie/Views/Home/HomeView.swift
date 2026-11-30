@@ -53,7 +53,6 @@ struct HomeView: View {
             }
         )
     }
-    @State private var showTrialDeclineThankYou = false
     @State private var reviewPromptShownLogged = false
     @AppStorage(BlockingCardDismissal.dismissedKey) private var blockingCardDismissed = false
     /// Seconds since the reference date; 0 while there is no dated dismissal.
@@ -62,7 +61,6 @@ struct HomeView: View {
     @AppStorage(PlusSetupProgress.finishedStorageKey) private var plusSetupFinished = false
     @Bindable private var blockingManager = AppBlockingManager.shared
     private let homeFeedback = HomeActionInteractionFeedback()
-    private let trialDeclineFeedbackStore = KeychainTrialDeclineFeedbackResolutionStore()
 
     private var unifiedStateTransition: Animation {
         PillieMotion.animation(
@@ -255,32 +253,6 @@ struct HomeView: View {
     private func presentTrialEndPaywall(_ content: TrialEndPaywallContent) {
         DispatchQueue.main.async {
             trialEndPaywallPresentation.present(content)
-        }
-    }
-
-    private func routeTrialDeclineFeedback() -> TrialDeclineFeedbackRoute {
-        let manager = SubscriptionManager.shared
-        return TrialDeclineFeedbackRoute.evaluate(
-            action: .continueFree,
-            state: manager.plusAccessState,
-            entitlementResolved: manager.hasResolvedEntitlement,
-            questionnaireResolved: trialDeclineFeedbackStore.isResolved(),
-            calendar: Calendar.current,
-            now: Date()
-        )
-    }
-
-    private func resolveTrialDeclineFeedback() {
-        trialDeclineFeedbackStore.markResolved()
-        trialEndPaywallPresentation.dismiss()
-        withAnimation(unifiedStateTransition) {
-            showTrialDeclineThankYou = true
-        }
-        Task {
-            try? await Task.sleep(for: .seconds(2.5))
-            withAnimation(unifiedStateTransition) {
-                showTrialDeclineThankYou = false
-            }
         }
     }
 
@@ -544,21 +516,6 @@ HomePackCard(holdsTodayLog: holdsPackCardLog)
             }
         }
         .background(PillieTheme.bg.ignoresSafeArea())
-        .overlay(alignment: .top) {
-            if showTrialDeclineThankYou {
-                TrialDeclineThankYouBanner(
-                    message: TrialDeclineFeedbackContent.make(locale: locale).thankYou
-                )
-                .padding(.horizontal, 20)
-                .padding(.top, 12)
-                .transition(
-                    accessibilityReduceMotion
-                        ? .opacity
-                        : .move(edge: .top).combined(with: .opacity)
-                )
-                .allowsHitTesting(false)
-            }
-        }
         .onAppear {
             autoPresentTrialEndPaywallIfNeeded()
             StreakChangeReport.record(store)
@@ -656,10 +613,7 @@ HomePackCard(holdsTodayLog: holdsPackCardLog)
                 entry: .trialEndAutoPresent,
                 surface: .trialEnd,
                 trialStats: trialEndOwnStats,
-                declineFeedbackContent: .make(locale: locale),
-                routeContinueFree: routeTrialDeclineFeedback,
-                onDismiss: { trialEndPaywallPresentation.dismiss() },
-                onResolved: resolveTrialDeclineFeedback
+                onDismiss: { trialEndPaywallPresentation.dismiss() }
             )
         }
         .sheet(isPresented: $showPlusSetup) {
@@ -987,28 +941,6 @@ private extension View {
             .frame(height: PillieTheme.ctaHeight)
             .background(PillieTheme.sage)
             .clipShape(Capsule())
-    }
-}
-
-private struct TrialDeclineThankYouBanner: View {
-    let message: String
-
-    var body: some View {
-        HStack(spacing: 10) {
-            Image(systemName: "checkmark.circle.fill")
-                .foregroundStyle(PillieTheme.verifiedGreen)
-                .accessibilityHidden(true)
-            Text(message)
-                .font(.system(.subheadline, design: .rounded, weight: .semibold))
-                .foregroundStyle(.white)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(.horizontal, 18)
-        .padding(.vertical, 14)
-        .background(PillieTheme.dark, in: Capsule())
-        .shadow(color: PillieTheme.dark.opacity(0.22), radius: 12, y: 6)
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("trialDeclineFeedbackThankYou")
     }
 }
 

@@ -694,46 +694,6 @@ struct ProductAnalyticsTelemetry {
     )
   }
 
-  func trialDeclineFeedbackViewed() {
-    trackTrialDeclineFeedback(.viewed)
-  }
-
-  func trialDeclineFeedbackSkipped() {
-    trackTrialDeclineFeedback(.skipped)
-  }
-
-  func trialDeclineFeedbackReasonSelected(_ reason: TrialDeclineFeedbackReason) {
-    trackTrialDeclineFeedback(.reasonSelected(reason))
-  }
-
-  func trialDeclineFeedbackSubmitted(_ reason: TrialDeclineFeedbackReason) {
-    trialDeclineFeedbackSubmitted(
-      TrialDeclineFeedbackSubmission(reason: reason, hasText: false)
-    )
-  }
-
-  func trialDeclineFeedbackSubmitted(_ submission: TrialDeclineFeedbackSubmission) {
-    if submission.hasText {
-      trackTrialDeclineFeedback(.textSubmitted(submission.reason))
-    }
-    trackTrialDeclineFeedback(.completedSubmitted(submission))
-  }
-
-  func trialDeclineFeedbackCompleted(outcome: AnalyticsTrialDeclineFeedbackOutcome) {
-    guard outcome == .skipped else { return }
-    trackTrialDeclineFeedback(.completedSkipped)
-  }
-
-  private func trackTrialDeclineFeedback(_ event: TrialDeclineFeedbackTelemetryEvent) {
-    analytics.track(
-      event.analyticsEvent,
-      declineFeedbackOutcome: event.outcome,
-      declineFeedbackReason: event.reason,
-      declineFeedbackHasText: event.hasText,
-      isPlus: isPlus()
-    )
-  }
-
   func paywallViewed(isFromOnboarding: Bool) {
     track(
       .paywallViewed,
