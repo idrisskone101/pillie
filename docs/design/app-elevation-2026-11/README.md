@@ -41,6 +41,15 @@ The recipes, layer by layer, and the notes for the build (system Liquid Glass wh
 
 How the capsule and its pill move is in `docs/design/MOTION.md` and on the board **A2 · Motion specs (ENG-251)**.
 
+## Pack card: other packs, small phones, large text (ENG-253)
+
+Decided Nov 30, 2026. The board **A2 · Pack card · pack sizes, small phones, large text (ENG-253)** (`A2-pack-sizes-small-phones-large-text.jpg`) shows the due card on a 21 pill pack, a 24 + 4 pack, a custom pack and a long pack, on an iPhone SE, and at the largest text size. The full rules with their numbers are in the decision comment on ENG-253.
+
+- **The pills fill the card width and never change size for any other reason.** 38 at 375 wide, 40 at 390, 42 at 402, 46 at 430.
+- **A long pack pages, four weeks at a time.** It does not scroll inside the card and it does not shrink. The pager is drawn for the coral card. The last page shows the last four weeks, so it is never a lone week.
+- **At standard text sizes the Take button is always on screen.** When the card runs past the tab capsule, the button rides up inside the card and stays 10 above the capsule while the pack slides under it.
+- **At the five accessibility sizes the button sits under the time, above the pack.** The time and the button label grow all the way, the title stops at 36, and the pills do not grow.
+
 ## Onboarding takes the set (ENG-252)
 
 Decided Nov 29 and 30, 2026. Allo and the custom icons are used across the whole app, onboarding included.
