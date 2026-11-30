@@ -54,7 +54,6 @@ final class GermanLocalizationContractTests: XCTestCase {
         let expectedByKeyAndTable = [
             ("onboarding.cycle_position.calculated", "Localizable", "Anhand des Tages, den du gewählt hast"),
             ("onboarding.regimen.name.custom", "Localizable", "Eigener Zyklus"),
-            ("trial.decline_feedback.optional_note", "Commerce", "Das ist optional. Du kannst überspringen und Pillie weiter kostenlos nutzen."),
         ]
 
         for (key, table, expected) in expectedByKeyAndTable {

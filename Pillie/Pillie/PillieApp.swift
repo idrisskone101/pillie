@@ -818,12 +818,6 @@ struct PillieApp: App {
             func query(_ name: String) -> String? {
                 queryItems?.first(where: { $0.name == name })?.value
             }
-            let feedbackStore = KeychainTrialDeclineFeedbackResolutionStore()
-            switch query("feedback") {
-            case "resolved": feedbackStore.markResolved()
-            case "unresolved": feedbackStore.clearResolution()
-            default: break
-            }
             let blocker = query("cohort") == "blocker"
             let scenario: DebugQAScenario = switch (query("terms") == "soft", blocker) {
             case (false, true): .trialExpiredNewUserBlocker

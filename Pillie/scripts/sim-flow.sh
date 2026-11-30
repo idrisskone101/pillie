@@ -302,8 +302,7 @@ run_pseudo() {
       while IFS=$'\t' read -r _ group; do
         [[ -d "$group" ]] && find "$group" -mindepth 1 -maxdepth 1 -exec rm -rf {} +
       done < <(xcrun simctl get_app_container "$UDID" "$BUNDLE_ID" groups 2>/dev/null || true)
-      # TrialGrantStore and TrialDeclineFeedbackResolutionStore use the keychain,
-      # which also outlives uninstall.
+      # TrialGrantStore uses the keychain, which also outlives uninstall.
       xcrun simctl keychain "$UDID" reset >/dev/null 2>&1 || true
       xcrun simctl uninstall "$UDID" "$BUNDLE_ID" >/dev/null 2>&1 || true
       # `simctl spawn defaults write` (measure-frames.sh seeds onboardingStep)

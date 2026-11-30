@@ -323,20 +323,6 @@ protocol AnalyticsTracking {
     isPlus: Bool?
   )
 
-  func track(
-    _ event: AnalyticsEvent,
-    declineFeedbackOutcome: AnalyticsTrialDeclineFeedbackOutcome?,
-    isPlus: Bool?
-  )
-
-  func track(
-    _ event: AnalyticsEvent,
-    declineFeedbackOutcome: AnalyticsTrialDeclineFeedbackOutcome?,
-    declineFeedbackReason: TrialDeclineFeedbackReason?,
-    declineFeedbackHasText: Bool?,
-    isPlus: Bool?
-  )
-
   /// The Trial-End extend offer card (ENG-172). Always `source: trial_end`.
   func track(
     _ event: AnalyticsEvent,
@@ -435,24 +421,6 @@ extension AnalyticsTracking {
   func track(
     _ event: AnalyticsEvent,
     streakChange: StreakChangeReport.Change,
-    isPlus: Bool?
-  ) {
-    trackLegacy(event, isPlus: isPlus)
-  }
-
-  func track(
-    _ event: AnalyticsEvent,
-    declineFeedbackOutcome: AnalyticsTrialDeclineFeedbackOutcome?,
-    isPlus: Bool?
-  ) {
-    trackLegacy(event, isPlus: isPlus)
-  }
-
-  func track(
-    _ event: AnalyticsEvent,
-    declineFeedbackOutcome: AnalyticsTrialDeclineFeedbackOutcome?,
-    declineFeedbackReason: TrialDeclineFeedbackReason?,
-    declineFeedbackHasText: Bool?,
     isPlus: Bool?
   ) {
     trackLegacy(event, isPlus: isPlus)
@@ -770,11 +738,6 @@ enum AnalyticsEvent: String, CaseIterable {
   case winbackNotificationScheduled = "winback_notification_scheduled"
   /// A win-back push was tapped. Carries `slot` and `variant`.
   case winbackNotificationOpened = "winback_notification_opened"
-  case trialDeclineFeedbackViewed = "trial_decline_feedback_viewed"
-  case trialDeclineFeedbackReasonSelected = "trial_decline_feedback_reason_selected"
-  case trialDeclineFeedbackTextSubmitted = "trial_decline_feedback_text_submitted"
-  case trialDeclineFeedbackSkipped = "trial_decline_feedback_skipped"
-  case trialDeclineFeedbackCompleted = "trial_decline_feedback_completed"
   case notificationPermissionRequested = "notification_permission_requested"
   /// The notification authorization prompt resolved (#175). Carries
   /// `result: granted | denied` — the symmetric partner of the requested
@@ -898,66 +861,6 @@ enum AnalyticsSmartReminderOutcome: String, CaseIterable {
   case snoozed
 }
 
-enum AnalyticsTrialDeclineFeedbackOutcome: String, Equatable {
-  case skipped
-  case submitted
-}
-
-enum TrialDeclineFeedbackTelemetryEvent {
-  case viewed
-  case reasonSelected(TrialDeclineFeedbackReason)
-  case textSubmitted(TrialDeclineFeedbackReason)
-  case skipped
-  case completedSkipped
-  case completedSubmitted(TrialDeclineFeedbackSubmission)
-
-  var analyticsEvent: AnalyticsEvent {
-    switch self {
-    case .viewed: return .trialDeclineFeedbackViewed
-    case .reasonSelected: return .trialDeclineFeedbackReasonSelected
-    case .textSubmitted: return .trialDeclineFeedbackTextSubmitted
-    case .skipped: return .trialDeclineFeedbackSkipped
-    case .completedSkipped, .completedSubmitted: return .trialDeclineFeedbackCompleted
-    }
-  }
-
-  var outcome: AnalyticsTrialDeclineFeedbackOutcome? {
-    switch self {
-    case .viewed, .reasonSelected, .textSubmitted, .skipped: return nil
-    case .completedSkipped: return .skipped
-    case .completedSubmitted: return .submitted
-    }
-  }
-
-  var reason: TrialDeclineFeedbackReason? {
-    switch self {
-    case .reasonSelected(let reason), .textSubmitted(let reason):
-      return reason
-    case .completedSubmitted(let submission):
-      return submission.reason
-    case .viewed, .skipped, .completedSkipped: return nil
-    }
-  }
-
-  var hasText: Bool? {
-    switch self {
-    case .textSubmitted: return true
-    case .completedSubmitted(let submission): return submission.hasText
-    case .viewed, .reasonSelected, .skipped, .completedSkipped: return nil
-    }
-  }
-
-  func payload(isPlus: Bool) -> AnalyticsPayload {
-    AnalyticsPayload(
-      source: .trialEnd,
-      isPlus: isPlus,
-      declineFeedbackOutcome: outcome,
-      declineFeedbackReason: reason,
-      declineFeedbackHasText: hasText
-    )
-  }
-}
-
 enum AnalyticsStep: String {
   case welcome
   case analyticsConsent = "analytics_consent"
@@ -1059,9 +962,6 @@ struct AnalyticsPayload {
   let authorizationState: AnalyticsAuthorizationState?
   let retryCount: Int?
   let smartReminderOutcome: AnalyticsSmartReminderOutcome?
-  let declineFeedbackOutcome: AnalyticsTrialDeclineFeedbackOutcome?
-  let declineFeedbackReason: TrialDeclineFeedbackReason?
-  let declineFeedbackHasText: Bool?
   let titleCustomized: Bool?
   let bodyCustomized: Bool?
   let retryTitleCustomized: Bool?
@@ -1099,9 +999,6 @@ struct AnalyticsPayload {
     authorizationState: AnalyticsAuthorizationState? = nil,
     retryCount: Int? = nil,
     smartReminderOutcome: AnalyticsSmartReminderOutcome? = nil,
-    declineFeedbackOutcome: AnalyticsTrialDeclineFeedbackOutcome? = nil,
-    declineFeedbackReason: TrialDeclineFeedbackReason? = nil,
-    declineFeedbackHasText: Bool? = nil,
     titleCustomized: Bool? = nil,
     bodyCustomized: Bool? = nil,
     retryTitleCustomized: Bool? = nil,
@@ -1138,9 +1035,6 @@ struct AnalyticsPayload {
     self.authorizationState = authorizationState
     self.retryCount = retryCount
     self.smartReminderOutcome = smartReminderOutcome
-    self.declineFeedbackOutcome = declineFeedbackOutcome
-    self.declineFeedbackReason = declineFeedbackReason
-    self.declineFeedbackHasText = declineFeedbackHasText
     self.titleCustomized = titleCustomized
     self.bodyCustomized = bodyCustomized
     self.retryTitleCustomized = retryTitleCustomized
@@ -1204,15 +1098,6 @@ struct AnalyticsPayload {
     }
     if let smartReminderOutcome {
       properties["outcome"] = .string(smartReminderOutcome.rawValue)
-    }
-    if let declineFeedbackOutcome {
-      properties["outcome"] = .string(declineFeedbackOutcome.rawValue)
-    }
-    if let declineFeedbackReason {
-      properties["reason"] = .string(declineFeedbackReason.analyticsValue)
-    }
-    if let declineFeedbackHasText {
-      properties["has_text"] = .bool(declineFeedbackHasText)
     }
     if let titleCustomized {
       properties["title_customized"] = .bool(titleCustomized)
@@ -1633,38 +1518,6 @@ final class AnalyticsManager: AnalyticsTracking {
     )
 
     capture(event, payload: payload, source: .home)
-  }
-
-  func track(
-    _ event: AnalyticsEvent,
-    declineFeedbackOutcome: AnalyticsTrialDeclineFeedbackOutcome?,
-    isPlus: Bool?
-  ) {
-    let payload = AnalyticsPayload(
-      source: .trialEnd,
-      isPlus: isPlus,
-      declineFeedbackOutcome: declineFeedbackOutcome
-    )
-
-    capture(event, payload: payload, source: .trialEnd)
-  }
-
-  func track(
-    _ event: AnalyticsEvent,
-    declineFeedbackOutcome: AnalyticsTrialDeclineFeedbackOutcome?,
-    declineFeedbackReason: TrialDeclineFeedbackReason?,
-    declineFeedbackHasText: Bool?,
-    isPlus: Bool?
-  ) {
-    let payload = AnalyticsPayload(
-      source: .trialEnd,
-      isPlus: isPlus,
-      declineFeedbackOutcome: declineFeedbackOutcome,
-      declineFeedbackReason: declineFeedbackReason,
-      declineFeedbackHasText: declineFeedbackHasText
-    )
-
-    capture(event, payload: payload, source: .trialEnd)
   }
 
   func track(

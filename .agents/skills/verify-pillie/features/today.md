@@ -180,10 +180,8 @@ blocking/trial status surfaces, and (when eligible) the review ask.
 - Not covered by an authored flow, and why: `ProtectionOffCard` needs an
   expired trial with a saved blocker config (reachable by combining
   `/trial-eve-of-break` with a larger `/trial-age?days=N`, past the 14-day
-  clock); `RefillBannerCard` needs the pack's last elapsed day (reachable
-  via `/trial-break-week`, which lands on cycle day 28 of a 21/7 pack); and
-  `TrialDeclineFeedbackView` sits behind the Trial-End Paywall's "Continue
-  Free" path, several steps past what these three flows set up.
+  clock); and `RefillBannerCard` needs the pack's last elapsed day (reachable
+  via `/trial-break-week`, which lands on cycle day 28 of a 21/7 pack).
 
 ## Gotchas
 
