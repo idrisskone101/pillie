@@ -23,9 +23,16 @@ This folder holds what Paper cannot give you: the icon sources, the photo crops,
 | `type-fallback/` | The non-Latin type study (ENG-250): text drawn by iOS in the simulator, and the scripts that made it. See Type below. |
 | `motion/` | The playable preview behind the motion specs board (ENG-251), its layers and the frames on the board. See `motion/README.md`. |
 
-## The tab capsule is dark liquid glass
+## Liquid glass
 
-Decided Nov 29, 2026. The floating tab capsule is a piece of dark glass: what is under it shows through blurred, it has a thin light along its top edge, and the coral pill inside is solid and glossy. The recipe, layer by layer, and the notes for the build (system Liquid Glass where the SDK offers it, Reduce Transparency fallback) are on the Paper board **A2 · Tab capsule · liquid glass**. `A2-tab-capsule-liquid-glass.jpg` is its capture. Every tab capsule on the A2 boards carries it. Captures taken before that date show the older flat capsule.
+Decided Nov 29, 2026. Glass is for small things that float over the screen and that you touch. Everything you read stays solid.
+
+- **Tab capsule: dark glass.** What is under it shows through blurred, it has a thin light along its top edge, and the coral pill inside is solid and glossy.
+- **Menu button on the pack card, and back and close buttons: clear glass.** Back and close stay pinned at the top with the title while the page fades out under them.
+- **Not glass:** cards, rows, the time tag, the Take button, the shake screen's streak tile.
+- **The time ruler in Settings has no thumb.** You drag the ruler itself under the pointer. The white circle was removed from the design.
+
+The recipes, layer by layer, and the notes for the build (system Liquid Glass where the SDK offers it, Reduce Transparency fallback) are on the Paper board **A2 · Tab capsule · liquid glass** (`A2-tab-capsule-liquid-glass.jpg`). The board **A2 · Liquid glass · four more places** (`A2-liquid-glass-four-more-places.jpg`) shows the four candidates that were considered and which were picked. Captures taken before that date show the older flat capsule, flat buttons and the ruler thumb.
 
 How the capsule and its pill move is in `docs/design/MOTION.md` and on the board **A2 · Motion specs (ENG-251)**.
 
