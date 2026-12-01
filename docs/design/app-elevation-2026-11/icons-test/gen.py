@@ -62,6 +62,8 @@ wa={"angle":"the shield's shoulders slope gently by design"}
 w("shield",[P(SH),P(SH,"silhouette")],"protection",wa)
 w("shield-check",[P(SH),P("M8.5 12l2.5 2.5 4.5-4.5","detail"),P(SH,"silhouette")],"protection on",wa)
 w("shield-alert",[P(SH),P("M12 8v4","detail"),P("M12 16h.01","detail"),P(SH,"silhouette")],"protection off",wa)
+# shield-off (Nov 30 2026, ENG-254): the shield's outline is cut back on both sides of the same slash bell-off uses
+w("shield-off",[P("M8.54 4.297L12 3L20 6V12C20 13.178 19.806 14.245 19.45 15.207"),P("M15.577 19.82C14.508 20.512 13.295 21.068 12 21.5C7.5 20 4 17 4 12V8.243"),P("M4 4L20 20"),P(SH,"silhouette")],"app blocking off not set up plus ended",{"angle":"the shield's shoulders slope gently by design","gap":"the slash has to cross the shield; the outline is cut back on both sides of it by the same amount as bell-off"})
 w("check-circle",[C(12,12,10),P("M7.5 12.5l3 3 6-6","detail"),C(12,12,10,"silhouette")],"setup done")
 OC=shape("poly","7.86,2 16.14,2 22,7.86 22,16.14 16.14,22 7.86,22 2,16.14 2,7.86","--closed","--r",3)
 w("seal-check",[P(OC),P("M7.5 12.5l3 3 6-6","detail"),P(OC,"silhouette")],"verified granted")

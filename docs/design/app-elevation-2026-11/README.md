@@ -67,9 +67,24 @@ A proof build checked three things on the simulator. Its captures are in `onboar
 - **The welcome lock:** Apple's symbol effects do not apply to custom icons. The lock is drawn in code from the set's geometry and its shackle closes with a path trim, on the spring the screen already uses.
 - **Review stars on the paywall:** a solid star at 12 pt, the one exception to the four sizes. The set does not have a solid star twin yet.
 
+## The missing icons (ENG-254)
+
+Drawn Nov 30, 2026. The board **A2 · Icon test (draw-icons)** has a section "The missing pieces" (`A2-missing-icons-eng-254.jpg`).
+
+- **Shield-off** is new (`icons-test/source/shield-off.svg`). It is the set's shield, cut back on both sides of the same slash `bell-off` uses. Coral on the "App blocking isn't set up" strip, plain dark line on the "App blocking is off" strip that shows after Plus ends.
+- **Patch and ring** were drawn Nov 29 for the Settings Method row. They are now in the full set on that board.
+- **The three-dot menu** keeps today's items, order and words. Pill pack card: "Change pack type" (`pill`), then "Start new" (`refresh`). Patch and ring card: "Start new" (`refresh`). The button is `more` at 20 in the clear glass circle. It is the system menu, so the icons go in as plain line images.
+- **The row of paused apps is decided (Nov 30, 2026).**
+  - It shows the person's real app icons, drawn by iOS from the sealed tokens Pillie holds (FamilyControls `Label(token)`, icon only). The first four, then "+N". A picked category shows iOS's own category icon and is never opened up into its apps.
+  - The tiles overlap by 10 with a 2 point gap cut out of the tile underneath. No border is painted, so the row looks the same on the dark card and on white.
+  - iOS draws every icon in a 32 point box and will not draw it larger. An app icon fills about two thirds of that box, so the tile enlarges it to 36. On the simulator iOS returns nothing and the row shows grey tiles.
+  - The words count apps and categories separately: "4 apps", "1 app", "4 apps and 1 category", "4 apps and 2 categories", "2 categories". This is on every board that shows the count: the Home line under the pack (now two lines, the count on top), the Settings row (icons above the words), the App blocking card, the Pick apps row, and the onboarding line that said "Your picks".
+  - The drawn music, camera, video and chat tiles are gone from Settings. They stay in the onboarding practice run.
+  - `eng-254-proof/` has captures of the two Settings screens from the board and simulator captures of the proof build. The proof build is the branch `idrisskone/eng-254-proof` (debug link `pillie://debug/app-icons`); it is a test, not for merge.
+
 ## The icon set (`icons-test/`)
 
-59 icons plus the kept tap hand. All geometry is original. Do not copy paths from Lucide, Feather or any other library.
+60 icons plus the kept tap hand. All geometry is original. Do not copy paths from Lucide, Feather or any other library.
 
 | Path | What it is |
 |---|---|
@@ -80,7 +95,7 @@ A proof build checked three things on the simulator. Its captures are in `onboar
 | `options/` | Drawings that were tried and passed over, with their sources. Also nine icons drawn for onboarding answer lists that no screen shows today (`alert`, `bolt`, `chat-alert`, `face-neutral`, `feed`, `game`, `hourglass`, `question-circle`, `wind`), as `<name>.source.svg`. Move one into `source/` if a screen needs it. |
 | `paper/`, `sheet*.svg`, `*-sheet.png` | Early look tests and overview sheets. Reference only. |
 | `duotone.yaml` | The set's rules: 2 pt line, 24 grid, rounded squircle corners, round caps, 0/45/90 angles, 2 pt minimum gap. `outline.yaml` and `filled.yaml` are the same rules in the other two styles. |
-| `gen.py` | Writes 52 of the sources. Seven are hand-written: calendar, clock, flame, house, lock, pill, sliders. |
+| `gen.py` | Writes 53 of the sources. Seven are hand-written: calendar, clock, flame, house, lock, pill, sliders. |
 | `build_tones.py` | Rebuilds `tones/` and `built/` from `source/`. |
 
 Tones are a line colour and, for the four state tones, a fill colour:
