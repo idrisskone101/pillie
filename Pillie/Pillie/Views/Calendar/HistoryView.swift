@@ -9,7 +9,6 @@ import SwiftData
 struct HistoryView: View {
     @Environment(PillStore.self) private var store
     @Environment(\.locale) private var locale
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var appeared = false
     @State private var hasAnimatedIn = false
     @State private var correctionTarget: HistoryEditableDay?
@@ -17,18 +16,9 @@ struct HistoryView: View {
 
     var body: some View {
         ScrollView(.vertical, showsIndicators: false) {
-            VStack(alignment: .leading, spacing: 16) {
-                PrimaryTitleAnchor(
-                    title: PillieLocalization.string("history.navigation.title", locale: locale),
-                    titleFont: .pillieExtraBold(36),
-                    showsAccessorySlot: true,
-                    accessory: nil
-                )
-                .modifier(FadeInUp(appeared: appeared, delay: 0))
-
-                Text(PillieLocalization.string("history.title", locale: locale))
-                    .font(.pillieBody())
-                    .foregroundStyle(PillieTheme.textMuted)
+            VStack(alignment: .leading, spacing: 14) {
+                header
+                    .padding(.horizontal, PillieTheme.screenHorizontalPadding)
                     .modifier(FadeInUp(appeared: appeared, delay: 0))
 
                 if !discoveryDismissed {
@@ -37,40 +27,19 @@ struct HistoryView: View {
                             discoveryDismissed = true
                         }
                     }
+                    .padding(.horizontal, PillieTheme.screenHorizontalPadding)
                     .transition(.opacity)
                     .modifier(FadeInUp(appeared: appeared, delay: 0.05))
                 }
 
-                VStack(alignment: .leading, spacing: 6) {
-                    primaryLegend
-                    if store.pack.method == .patch {
-                        HStack(spacing: 16) {
-                            legendItem(
-                                color: PillieTheme.patchChangeRose,
-                                label: PillieLocalization.string("history.legend.patch_change", locale: locale)
-                            )
-                        }
-                    }
-                    if store.pack.method == .ring {
-                        HStack(spacing: 16) {
-                            legendItem(
-                                color: PillieTheme.ringReinsertCoral,
-                                label: PillieLocalization.string("history.legend.ring_reinsert", locale: locale)
-                            )
-                        }
-                    }
-                }
-                .padding(.top, 4)
-                .modifier(FadeInUp(appeared: appeared, delay: 0.1))
-
                 HistoryMonthSlideHost(
                     onEditableDayActivate: { correctionTarget = $0 }
                 )
-                .modifier(FadeInUp(appeared: appeared, delay: 0.2))
+                .modifier(FadeInUp(appeared: appeared, delay: 0.1))
             }
-            .padding(.horizontal, PillieTheme.screenHorizontalPadding)
-            .padding(.top, PillieTheme.scrollTopPadding)
-            .padding(.bottom, PillieTheme.scrollBottomPaddingDefault)
+            .padding(.top, 36)
+            // Room for the floating tab capsule, so the day card never sits under it.
+            .padding(.bottom, PillieTheme.scrollBottomPaddingDefault + 20)
         }
         .background(PillieTheme.bg.ignoresSafeArea())
         .onAppear {
@@ -87,12 +56,22 @@ struct HistoryView: View {
         }
     }
 
-    private var legendLabels: (active: String, missed: String, rest: String) {
-        (
-            PillieLocalization.string("history.legend.completed", locale: locale),
-            PillieLocalization.string("history.legend.unlogged", locale: locale),
-            PillieLocalization.string("history.legend.break", locale: locale)
-        )
+    private var header: some View {
+        HStack(alignment: .center, spacing: 12) {
+            Text(PillieLocalization.string("history.navigation.title", locale: locale))
+                .font(.pillie(42, weight: .extraBold))
+                .tracking(-0.84)
+                .foregroundStyle(PillieTheme.textPrimary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.65)
+                .accessibilityAddTraits(.isHeader)
+                .frame(maxWidth: .infinity, alignment: .leading)
+
+            let streak = store.currentStreak
+            if streak > 0 {
+                HistoryStreakChip(streak: streak)
+            }
+        }
     }
 
     private func applyCorrection(_ outcome: DayCorrectionOutcome, to day: HistoryEditableDay) {
@@ -100,34 +79,33 @@ struct HistoryView: View {
         InteractionFeedback.live.perform(.meaningfulCommit)
         discoveryDismissed = true
     }
+}
 
-    @ViewBuilder
-    private var primaryLegend: some View {
-        if dynamicTypeSize.isAccessibilitySize {
-            VStack(alignment: .leading, spacing: 8) {
-                legendItem(color: PillieTheme.sage, label: legendLabels.active)
-                legendItem(color: PillieTheme.amber, label: legendLabels.missed)
-                legendItem(color: PillieTheme.lavender, label: legendLabels.rest)
-            }
-        } else {
-            HStack(spacing: 16) {
-                legendItem(color: PillieTheme.sage, label: legendLabels.active)
-                legendItem(color: PillieTheme.amber, label: legendLabels.missed)
-                legendItem(color: PillieTheme.lavender, label: legendLabels.rest)
-            }
-        }
-    }
+/// The streak beside the title. Hidden at zero (ENG-256).
+private struct HistoryStreakChip: View {
+    let streak: Int
+    @Environment(\.locale) private var locale
 
-    private func legendItem(color: Color, label: String) -> some View {
+    var body: some View {
         HStack(spacing: 6) {
-            Circle()
-                .fill(color)
-                .frame(width: 10, height: 10)
-            Text(label)
-                .font(.pillieBody())
-                .foregroundStyle(PillieTheme.textMuted)
-                .fixedSize(horizontal: false, vertical: true)
+            PillieIcon(.flame, tone: .coral, size: 20)
+            Text(streak.formatted(.number.locale(locale)))
+                .font(.pillie(20, weight: .bold))
+                .foregroundStyle(PillieTheme.textPrimary)
+                .monospacedDigit()
         }
+        .padding(.vertical, 8)
+        .padding(.leading, 12)
+        .padding(.trailing, 16)
+        .background {
+            Capsule()
+                .fill(PillieTheme.cardWhite)
+                .overlay(Capsule().strokeBorder(Color(hex: "F0EEEA"), lineWidth: 1))
+                .shadow(color: .black.opacity(0.05), radius: 5, y: 4)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(PillieLocalization.formatted("history.day.streak", locale: locale, arguments: Int64(streak)))
+        .accessibilityIdentifier("historyStreakChip")
     }
 }
 

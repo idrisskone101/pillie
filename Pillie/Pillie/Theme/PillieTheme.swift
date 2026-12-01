@@ -60,6 +60,14 @@ enum PillieTheme {
     static let lateAmberText = Color(hex: "9A5B2E")
     static let breakLavender = lavender
     static let breakLavenderText = Color(hex: "6B6394")
+    /// The dashed outline of a break week that has not come yet.
+    static let breakLavenderLine = Color(hex: "D5CFE6")
+    /// Day numbers before pill 1 and in a coming break, weekday initials.
+    static let textFaint = Color(hex: "A8A29E")
+    /// Day numbers that carry no state: days ahead, pills taken before Pillie.
+    static let textSoft = Color(hex: "57534E")
+    /// The day card's surface inside History's white month card.
+    static let daySurface = Color(hex: "FAF8F3")
 
     /// A2 icon tones: an icon's line color and the lighter fill from the same family.
     struct IconTone {

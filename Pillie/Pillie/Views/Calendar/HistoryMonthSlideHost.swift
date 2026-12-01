@@ -6,44 +6,51 @@
 import SwiftUI
 import UIKit
 
-/// Owns month snapshots, chrome, and the month card. The strip itself lives
-/// in UIKit so a drag does not rebuild History's title, legend, or card.
+/// Owns the displayed month, its cached models and the white month card. The
+/// strip itself lives in UIKit so a drag does not rebuild the chips, the header
+/// or the day slot.
 struct HistoryMonthSlideHost: View {
     @Environment(PillStore.self) private var store
     @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var onEditableDayActivate: (HistoryEditableDay) -> Void
 
     @State private var displayedMonth: Date = MonthCursor.monthStart(for: Date())
-    @State private var committedAdherence = MonthAdherence(completed: 0, due: 0, percentage: 0)
+    @State private var committed = CommittedMonth.empty
+    @State private var breakIn: Int?
     @State private var pageCache = HistoryMonthPageCache()
-    @State private var calendarContainerHeight: CGFloat?
     @State private var pagerControl = HistoryMonthPagerControl()
 
     private let performanceTier = PerformanceTier.current
 
-    private var infoTransition: Animation {
-        .easeInOut(duration: performanceTier == .constrained ? 0.14 : 0.2)
+    private var source: HistoryMonthSource {
+        HistoryMonthSource(store: store, locale: locale)
     }
 
     var body: some View {
-        VStack(spacing: 16) {
-            VStack(spacing: 0) {
-                monthChrome
-                monthPages
-            }
+        VStack(alignment: .leading, spacing: 14) {
+            HistoryStatChips(done: committed.doneCount, missed: committed.missedCount, breakIn: breakIn)
+                .equatable()
+                .padding(.horizontal, PillieTheme.screenHorizontalPadding)
+                .animation(PillieMotion.animation(for: .quick, accessibilityReduceMotion: reduceMotion), value: committed.doneCount)
+                .animation(PillieMotion.animation(for: .quick, accessibilityReduceMotion: reduceMotion), value: committed.missedCount)
+
             monthCard
+                .padding(.horizontal, 6)
         }
         .onAppear {
-            let currentMonth = MonthCursor.monthStart(for: store.today)
-            displayedMonth = currentMonth
-            warmVisibleMonths()
-            publishCommittedAdherence(for: currentMonth)
+            displayedMonth = MonthCursor.monthStart(for: store.today)
+            reloadAll()
         }
         .onChange(of: store.protocolChangeVersion) { _, _ in
-            resetToCurrentMonthForProtocolChange()
+            displayedMonth = MonthCursor.monthStart(for: store.today)
+            reloadAll()
         }
         .onChange(of: store.dayRecordsRevision) { _, _ in
-            refreshCachedMonthSnapshots()
+            reloadAll()
+        }
+        .onChange(of: locale) { _, _ in
+            reloadAll()
         }
         #if DEBUG || PILLIE_FRAME_PROBE
         .onReceive(NotificationCenter.default.publisher(for: .pillieMeasureNavigateMonth)) { note in
@@ -53,51 +60,68 @@ struct HistoryMonthSlideHost: View {
         #endif
     }
 
-    private var monthYearString: String {
-        displayedMonth.formatted(
-            Date.FormatStyle().month(.wide).year().locale(locale)
-        )
+    private var monthCard: some View {
+        VStack(spacing: HistoryMonthMetrics.rowSpacing) {
+            monthHeader
+                .padding(.bottom, 10)
+            weekdayRow
+            monthPages
+            HistoryMonthGrabber()
+            HistoryDaySlot(content: committed.slot)
+                .equatable()
+        }
+        .padding(.top, 22)
+        .padding(.bottom, 14)
+        .padding(.horizontal, 14)
+        .background {
+            RoundedRectangle(cornerRadius: 32, style: .continuous)
+                .fill(PillieTheme.cardWhite)
+                .shadow(color: PillieTheme.textPrimary.opacity(0.06), radius: 10, y: 8)
+        }
     }
 
-    private var monthChrome: some View {
-        HStack {
-            Button {
-                pagerControl.navigate(by: -1)
-            } label: {
-                Image(systemName: "chevron.left")
-                    .foregroundStyle(PillieTheme.textMuted)
-            }
-
-            Spacer()
-
-            Text(monthYearString)
-                .font(.pillieBodyBold())
+    private var monthHeader: some View {
+        HStack(spacing: 0) {
+            Text(committed.title)
+                .font(.pillie(20, weight: .bold))
                 .foregroundStyle(PillieTheme.textPrimary)
                 .contentTransition(.opacity)
-                .animation(infoTransition, value: displayedMonth)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("historyMonthTitle")
 
-            Spacer()
-
-            Button {
-                pagerControl.navigate(by: 1)
-            } label: {
-                Image(systemName: "chevron.right")
-                    .foregroundStyle(PillieTheme.textMuted)
+            HStack(spacing: 18) {
+                chevron(.chevronLeft, delta: -1, faint: committed.isBeforeStart, key: "history.month.previous")
+                chevron(.chevronRight, delta: 1, faint: committed.isCurrent, key: "history.month.next")
             }
         }
-        .padding(.vertical, 8)
     }
 
-    private var monthCard: some View {
-        AdherenceCard(
-            displayedMonth: displayedMonth,
-            completed: committedAdherence.completed,
-            due: committedAdherence.due,
-            percentage: committedAdherence.percentage
-        )
-        .equatable()
-        .animation(infoTransition, value: displayedMonth)
-        .animation(infoTransition, value: committedAdherence)
+    private func chevron(_ glyph: PillieIcon.Glyph, delta: Int, faint: Bool, key: String) -> some View {
+        Button {
+            pagerControl.navigate(by: delta)
+        } label: {
+            PillieIcon(glyph, tone: faint ? .muted : .ink, size: 20)
+                .frame(width: 32, height: 32)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .padding(-6)
+        .accessibilityLabel(PillieLocalization.string(key, locale: locale))
+        .accessibilityIdentifier(delta < 0 ? "historyMonthPrevious" : "historyMonthNext")
+    }
+
+    private var weekdayRow: some View {
+        HStack(spacing: 0) {
+            // Localized initials can repeat; the fixed weekday position is the stable identity.
+            ForEach(Array(committed.weekdays.enumerated()), id: \.offset) { _, symbol in
+                Text(symbol)
+                    .font(.pillie(12, weight: .bold))
+                    .foregroundStyle(PillieTheme.textFaint)
+                    .frame(maxWidth: .infinity)
+            }
+        }
+        .accessibilityHidden(true)
     }
 
     private var monthPages: some View {
@@ -108,10 +132,13 @@ struct HistoryMonthSlideHost: View {
             makePage: pageView(for:),
             control: pagerControl,
             onCommit: commitMonth,
-            onMeasuredHeight: freezeCalendarHeight,
+            onSettle: warmAroundDisplayedMonth,
             constrainedMotion: performanceTier == .constrained
         )
-        .frame(height: calendarContainerHeight ?? 360, alignment: .top)
+        // Every page is laid out at the tallest month, so a page never relayouts;
+        // the card shows only the displayed month's weeks.
+        .frame(height: HistoryMonthMetrics.tallestWeeksHeight, alignment: .top)
+        .frame(height: HistoryMonthMetrics.weeksHeight(weekCount: committed.weekCount), alignment: .top)
         .clipped()
         .contentShape(Rectangle())
         .overlay {
@@ -126,130 +153,136 @@ struct HistoryMonthSlideHost: View {
     }
 
     private func pageView(for month: Date) -> AnyView {
-        AnyView(
-            CalendarGrid(
-                displayedMonth: month,
-                monthSnapshots: snapshots(for: month),
-                recordsRevision: store.dayRecordsRevision,
-                protocolChangeVersion: store.protocolChangeVersion,
-                onEditableDayActivate: onEditableDayActivate
-            )
+        let entry = pageCache.entry(for: month, source: source)
+        let snapshots = entry.snapshots
+        let activate = onEditableDayActivate
+        return AnyView(
+            HistoryMonthPage(model: entry.model) { day in
+                guard let snapshot = snapshots[day],
+                      let editable = HistoryEditableDay(snapshot: snapshot, relation: .past) else { return }
+                activate(editable)
+            }
             .equatable()
-            .environment(store)
             .environment(\.locale, locale)
         )
     }
 
-    private func snapshots(for month: Date) -> [Int: PillScheduleSnapshot] {
-        pageCache.snapshots(for: month, store: store)
-    }
-
     private func commitMonth(_ nextMonth: Date) {
         displayedMonth = nextMonth
-        publishCommittedAdherence(for: nextMonth)
-        #if DEBUG || PILLIE_FRAME_PROBE
-        if let height = calendarContainerHeight {
-            TabSwitchFrameProbe.shared.recordLayout(
-                name: "calendar",
-                key: MonthCursor.identity(for: nextMonth),
-                value: height
-            )
+        let next = committedMonth(for: nextMonth)
+        withAnimation(PillieMotion.animation(for: .standard, accessibilityReduceMotion: reduceMotion, performanceTier: performanceTier)) {
+            committed = next
         }
-        #endif
-        warmVisibleMonths()
+        recordProbeHeight()
     }
 
-    private func publishCommittedAdherence(for month: Date) {
-        committedAdherence = pageCache.adherence(for: month, store: store)
-    }
-
-    private func freezeCalendarHeight(_ height: CGFloat) {
-        guard height > 0 else { return }
-        #if DEBUG || PILLIE_FRAME_PROBE
-        TabSwitchFrameProbe.shared.recordLayout(
-            name: "calendar",
-            key: MonthCursor.identity(for: displayedMonth),
-            value: height
+    private func committedMonth(for month: Date) -> CommittedMonth {
+        let entry = pageCache.entry(for: month, source: source)
+        let currentMonth = MonthCursor.monthStart(for: store.today)
+        return CommittedMonth(
+            title: month.formatted(Date.FormatStyle().month(.wide).year().locale(locale)),
+            weekdays: pageCache.weekdays(source: source),
+            weekCount: max(entry.model.weeks.count, 1),
+            doneCount: entry.model.doneCount,
+            missedCount: entry.model.missedCount,
+            slot: entry.slot,
+            isCurrent: month == currentMonth,
+            isBeforeStart: { if case .beforeStart = entry.slot { true } else { false } }()
         )
-        #endif
-        guard calendarContainerHeight == nil else { return }
-        calendarContainerHeight = height
     }
 
-    private func refreshCachedMonthSnapshots() {
+    private func reloadAll() {
         pageCache.reset()
-        warmVisibleMonths()
-        publishCommittedAdherence(for: displayedMonth)
+        committed = committedMonth(for: displayedMonth)
+        breakIn = source.daysUntilNextBreak()
+        recordProbeHeight()
+        warmAroundDisplayedMonth()
     }
 
-    private func warmVisibleMonths() {
-        for offset in -2...2 {
-            pageCache.warm(MonthCursor.month(byAdding: offset, to: displayedMonth), store: store)
+    /// Builds the neighbours after a page settles, so the frame that starts a slide
+    /// only moves layers.
+    private func warmAroundDisplayedMonth() {
+        let source = source
+        for offset in [-1, 1, -2, 2] {
+            _ = pageCache.entry(for: MonthCursor.month(byAdding: offset, to: displayedMonth), source: source)
         }
         pageCache.trim(around: displayedMonth)
     }
 
-    private func resetToCurrentMonthForProtocolChange() {
-        let currentMonth = MonthCursor.monthStart(for: store.today)
-        pageCache.reset()
-        displayedMonth = currentMonth
-        pageCache.warm(currentMonth, store: store)
-        publishCommittedAdherence(for: currentMonth)
-        calendarContainerHeight = nil
-    }
-}
-
-private struct MonthAdherence: Equatable {
-    var completed: Int
-    var due: Int
-    var percentage: Int
-}
-
-private final class HistoryMonthPageCache {
-    private var snapshotsByMonth: [String: [Int: PillScheduleSnapshot]] = [:]
-    private var adherenceByMonth: [String: MonthAdherence] = [:]
-
-    func snapshots(for month: Date, store: PillStore) -> [Int: PillScheduleSnapshot] {
-        let key = MonthCursor.identity(for: month)
-        if let cached = snapshotsByMonth[key] {
-            return cached
-        }
-        let value = store.monthSnapshots(for: month)
-        snapshotsByMonth[key] = value
-        return value
-    }
-
-    func adherence(for month: Date, store: PillStore) -> MonthAdherence {
-        let key = MonthCursor.identity(for: month)
-        if let cached = adherenceByMonth[key] {
-            return cached
-        }
-        let stats = store.monthAdherence(for: month)
-        let value = MonthAdherence(
-            completed: stats.completed,
-            due: stats.due,
-            percentage: stats.percentage
+    private func recordProbeHeight() {
+        #if DEBUG || PILLIE_FRAME_PROBE
+        TabSwitchFrameProbe.shared.recordLayout(
+            name: "calendar",
+            key: MonthCursor.identity(for: displayedMonth),
+            value: HistoryMonthMetrics.weeksHeight(weekCount: committed.weekCount)
         )
-        adherenceByMonth[key] = value
-        return value
+        #endif
+    }
+}
+
+private struct CommittedMonth: Equatable {
+    var title: String
+    var weekdays: [String]
+    var weekCount: Int
+    var doneCount: Int
+    var missedCount: Int
+    var slot: HistoryDaySlotContent
+    var isCurrent: Bool
+    var isBeforeStart: Bool
+
+    static let empty = CommittedMonth(
+        title: "",
+        weekdays: [],
+        weekCount: 5,
+        doneCount: 0,
+        missedCount: 0,
+        slot: .today(.init(date: "", title: nil, streak: nil, mark: .pillTile("PackTileActive"))),
+        isCurrent: true,
+        isBeforeStart: false
+    )
+}
+
+@MainActor
+private final class HistoryMonthPageCache {
+    struct Entry {
+        let snapshots: [Int: PillScheduleSnapshot]
+        let model: HistoryMonthModel
+        let slot: HistoryDaySlotContent
     }
 
-    func warm(_ month: Date, store: PillStore) {
-        _ = snapshots(for: month, store: store)
-        _ = adherence(for: month, store: store)
+    private var entries: [String: Entry] = [:]
+    private var cachedWeekdays: [String]?
+
+    func entry(for month: Date, source: HistoryMonthSource) -> Entry {
+        let key = MonthCursor.identity(for: month)
+        if let cached = entries[key] { return cached }
+        let snapshots = source.store.monthSnapshots(for: month)
+        let entry = Entry(
+            snapshots: snapshots,
+            model: source.model(for: month, snapshots: snapshots),
+            slot: source.slotContent(for: month)
+        )
+        entries[key] = entry
+        return entry
+    }
+
+    func weekdays(source: HistoryMonthSource) -> [String] {
+        if let cachedWeekdays { return cachedWeekdays }
+        let value = source.weekdaySymbols
+        cachedWeekdays = value
+        return value
     }
 
     func reset() {
-        snapshotsByMonth.removeAll(keepingCapacity: true)
-        adherenceByMonth.removeAll(keepingCapacity: true)
+        entries.removeAll(keepingCapacity: true)
+        cachedWeekdays = nil
     }
 
     func trim(around month: Date) {
         let keep = Set((-2...2).map { offset in
             MonthCursor.identity(for: MonthCursor.month(byAdding: offset, to: month))
         })
-        snapshotsByMonth = snapshotsByMonth.filter { keep.contains($0.key) }
-        adherenceByMonth = adherenceByMonth.filter { keep.contains($0.key) }
+        entries = entries.filter { keep.contains($0.key) }
     }
 }
 
