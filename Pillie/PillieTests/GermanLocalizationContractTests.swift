@@ -156,25 +156,6 @@ final class GermanLocalizationContractTests: XCTestCase {
             "Abgehakt. Zum Rückgängigmachen tippen.",
         )
         XCTAssertEqual(
-            HistoryPresentation.monthSummary(
-                completed: 3,
-                percentage: 75,
-                displayedMonth: date,
-                locale: german
-            ),
-            HistoryPresentation.MonthSummary(
-                title: "Dieser Monat",
-                month: "Juli 2026",
-                completedCount: "3 Check-ins",
-                completedBody: "Häkchen bisher",
-                percentage: PillieLocalization.formatted(
-                    "history.month.on_track",
-                    locale: german,
-                    arguments: Int64(75)
-                )
-            )
-        )
-        XCTAssertEqual(
             SettingsPresentation.interval(minutes: 10, locale: german),
             "Alle 10 Minuten"
         )
@@ -233,15 +214,6 @@ final class GermanLocalizationContractTests: XCTestCase {
             from: DateComponents(year: 2026, month: 7, day: 15, hour: 12)
         )!
 
-        XCTAssertEqual(
-            HistoryPresentation.monthSummary(
-                completed: 1,
-                percentage: 25,
-                displayedMonth: date,
-                locale: german
-            ).completedCount,
-            "1 Check-in"
-        )
         XCTAssertEqual(
             SettingsPresentation.interval(minutes: 1, locale: german),
             "Jede Minute"

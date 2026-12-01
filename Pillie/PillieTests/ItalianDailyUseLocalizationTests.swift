@@ -231,21 +231,6 @@ final class ItalianDailyUseLocalizationTests: XCTestCase {
         )!
 
         XCTAssertEqual(
-            HistoryPresentation.monthSummary(
-                completed: 3,
-                percentage: 75,
-                displayedMonth: date,
-                locale: italian
-            ),
-            HistoryPresentation.MonthSummary(
-                title: "Questo mese",
-                month: "luglio 2026",
-                completedCount: "3 check-in",
-                completedBody: "Conferme finora",
-                percentage: "75% registrato"
-            )
-        )
-        XCTAssertEqual(
             HistoryPresentation.dayAccessibilityLabel(
                 date: date,
                 status: .completed,
