@@ -332,6 +332,7 @@ struct HomeView: View {
         let isLate = if case .late = store.doseStanding(on: today) { true } else { false }
         let card = HomeCard(method: store.pack.method)
         let actionState = todayActionState
+        let take = card == .pack ? HomeTakeAction(actionState) : nil
         return HomeScreenState(
             streak: store.currentStreak,
             strip: HomeStrip.first(
@@ -356,11 +357,14 @@ struct HomeView: View {
             ),
             // `blockingEnabled` outlives Plus, so the line also needs access.
             showsBlockingLine: blockingManager.isEffectivelyOn && SubscriptionManager.shared.hasPlusAccess,
-            take: card == .pack ? HomeTakeAction(actionState) : nil,
+            take: take,
             dueTag: HomeDueTag.resolve(
                 awaitsFirstReminder: { if case .dueActionAwaitingFirstReminder = actionState { true } else { false } }(),
-                startedAfterReminder: store.reminderClock.reminder(on: today).map {
-                    DoseStanding.startedAfterReminder(packStartedAt: store.pack.startedAt, day: today, reminder: $0)
+                startedAfterReminder: store.reminderClock.reminder(on: today).map { reminder in
+                    // A pack started now, from new pack day's button, starts after a passed reminder.
+                    take == .startPackAndTake
+                        ? PillieClock.now >= reminder
+                        : DoseStanding.startedAfterReminder(packStartedAt: store.pack.startedAt, day: today, reminder: reminder)
                 } ?? false
             )
         )

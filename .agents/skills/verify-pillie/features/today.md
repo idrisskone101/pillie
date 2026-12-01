@@ -190,6 +190,11 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
 - `flows/today-long-pack.flow` — onboarding picks a Custom 88 + 3 pack, then
   Home opens its card on the page with today ("Weeks 5 to 8 of 13"). The last
   page shows the pack's last four weeks ("Weeks 10 to 13 of 13", ENG-253).
+- `flows/today-scroll-perf.flow` — restarts the pack at pill 1 so a pill is
+  due, then `frames homescroll` scrolls Home down and up at the largest
+  standard text size, where the card runs past the tab capsule and
+  `#homeTakeButton` rides 10 above it. `frames.json` holds the dropped frames;
+  the shots show the button riding over the pack and back in its place.
 - `flows/today-sugar-pill.flow` — a 21 + 7 sugar day is due ("Take sugar pill 7"),
   logs, undoes and logs again without moving the streak; History reads the
   open sugar day as "Today" (never "Break") and as "Done" once taken; a

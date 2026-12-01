@@ -258,8 +258,7 @@ private struct HomeDueTagView: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 6) {
             PillieIcon(tag == .firstReminder ? .bell : .clock, tone: .ink, size: 16)
-                .dynamicTypeSize(.large)
-                .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + 5 }
+                .alignmentGuide(.firstTextBaseline) { $0[.bottom] - $0.height * 0.14 }
             text
                 .font(.pillie(16, weight: .bold))
                 .foregroundStyle(PillieTheme.textPrimary)
