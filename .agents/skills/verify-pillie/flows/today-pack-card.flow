@@ -1,5 +1,5 @@
 # Home pack card (HomePackCard.swift, ENG-145) across the pack's days: the last
-# hormone pill, the sugar week, and a finished pack. Headers come from
+# hormone pill, the sugar week, and new pack day. Headers come from
 # HomePackProgress (home.pack.* in Localizable.xcstrings). The clock is pinned
 # so the seeded packs never depend on the real date.
 fresh
@@ -21,10 +21,18 @@ wait text "Sugar pill 7 of 7" 10
 shot sugar-pill-week
 
 # One live day later every pill is out. An unlogged sugar pill closes as a
-# break, never a miss, so the card reads finished rather than missed.
+# break, never a miss. New pack day is one tap (ENG-256): the card shows the
+# next pack sealed with pill 1 ringed, and "Take pill 1" starts it and takes it.
 openurl pillie://debug/fixed-now?at=2026-09-29T20:00:00Z
-wait text "Pack finished" 10
-expect text "Every pill is out"
+wait text "Pill 1 of 28" 10
+expect label "Take pill 1"
+expect-not text "Pack finished"
 gone text "not checked in yesterday" 5
-shot pack-finished
+shot new-pack-day
+tap --id homeTakeButton
+wait id shakeTapToConfirmFallback 10
+tap --id shakeTapToConfirmFallback
+wait text "Taken today" 15
+expect text "Pill 1 of 28"
+shot new-pack-taken
 openurl pillie://debug/fixed-now?at=off

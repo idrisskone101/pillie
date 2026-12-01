@@ -64,6 +64,12 @@ struct PackCardLayout: Hashable, Sendable {
         return min(max(todayIndex, 0) / Self.daysPerPage, pageCount - 1)
     }
 
+    /// The page's first week. The last page shows the pack's last four weeks,
+    /// so it is never a lone week (ENG-253): 13 weeks page 1-4, 5-8, 9-12, 10-13.
+    func firstWeek(onPage page: Int) -> Int {
+        max(0, min(page * Self.weeksPerPage, regimen.weekCount - Self.weeksPerPage))
+    }
+
     var states: [PackTileState] {
         (0..<totalDays).map(state(at:))
     }
@@ -84,7 +90,7 @@ struct PackCardLayout: Hashable, Sendable {
     }
 
     func dayIndices(onPage page: Int) -> Range<Int> {
-        let start = page * Self.daysPerPage
+        let start = firstWeek(onPage: page) * Self.daysPerWeek
         return start..<min(start + Self.daysPerPage, totalDays)
     }
 
@@ -97,7 +103,7 @@ struct PackCardLayout: Hashable, Sendable {
     }
 
     func pageLabel(forPage page: Int) -> PackPageLabel {
-        let firstWeek = page * Self.weeksPerPage + 1
+        let firstWeek = firstWeek(onPage: page) + 1
         let lastWeek = min(firstWeek + Self.weeksPerPage - 1, regimen.weekCount)
         if firstWeek == lastWeek {
             return .week(firstWeek, total: regimen.weekCount)
@@ -107,10 +113,10 @@ struct PackCardLayout: Hashable, Sendable {
 
     /// One tone per week, relative to the page being viewed.
     func trackTones(viewedPage: Int) -> [PackTrackTone] {
-        (0..<regimen.weekCount).map { week in
-            let page = week / Self.weeksPerPage
-            if page < viewedPage { return .passed }
-            if page == viewedPage { return .viewed }
+        let viewed = firstWeek(onPage: viewedPage)..<(firstWeek(onPage: viewedPage) + Self.weeksPerPage)
+        return (0..<regimen.weekCount).map { week in
+            if week < viewed.lowerBound { return .passed }
+            if viewed.contains(week) { return .viewed }
             let days = (week * Self.daysPerWeek)..<min((week + 1) * Self.daysPerWeek, totalDays)
             let hasBreak = days.contains { regimen.day(atIndex: $0).kind != .active }
             return hasBreak ? .upcomingBreak : .upcoming

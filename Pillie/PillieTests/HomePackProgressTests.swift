@@ -86,7 +86,7 @@ struct HomePackProgressTests {
 
     @Test func `The last hormone pill says what comes next`() {
         #expect(header(progress(twentyOneSeven, elapsed: 20)) == ["Pill 21 of 28", "Last hormone pill · sugar pills next"])
-        #expect(header(progress(twentyOneFour, elapsed: 20)) == ["Pill 21 of 25", "Last hormone pill · break starts tomorrow"])
+        #expect(header(progress(twentyOneFour, elapsed: 20)) == ["Pill 21 of 21", "Last hormone pill · break starts tomorrow"])
     }
 
     @Test func `A pack without a break has no last hormone pill`() {

@@ -9,6 +9,11 @@ struct PackCardGalleryView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 20) {
+                    ForEach(HomeGalleryCard.all) { card in
+                        card.view
+                            .accessibilityElement(children: .contain)
+                            .accessibilityIdentifier("pack-card-\(card.id)")
+                    }
                     InteractivePackCard()
                     ForEach(GalleryCard.all) { card in
                         PackCard(
@@ -159,5 +164,62 @@ private struct GalleryCard: Identifiable {
         ),
         GalleryCard(id: "21-7-finished", title: "21+7 · finished", regimen: twentyOneSeven, todayIndex: 28),
     ]
+}
+
+/// Home's A2 card (ENG-263) in its state colours, with the tag and the Take button.
+/// "375" is the due card at an iPhone SE's width, for checking it on a 402 wide simulator.
+private struct HomeGalleryCard: Identifiable {
+    let id: String
+    let caption: String
+    let tone: HomeCardTone
+    let regimen: PackRegimen
+    let todayIndex: Int
+    var marks: [Int: PackTileMark] = [:]
+    var line: HomePackHeader.Line = .tag(.due, time: "8:00\u{202F}AM")
+    var take: HomeTakeAction? = .take(requiresShakeConfirm: false)
+    var width: CGFloat?
+
+    private static let twentyEight = PackRegimen(activeDays: 21, breakDays: 7)
+
+    static let all: [HomeGalleryCard] = [
+        HomeGalleryCard(id: "a2-due", caption: "A2 due · pill 17 of 28", tone: .due, regimen: twentyEight, todayIndex: 16, marks: [3: .missed, 8: .missed]),
+        HomeGalleryCard(id: "a2-due-375", caption: "A2 due · 375 wide", tone: .due, regimen: twentyEight, todayIndex: 16, width: 335),
+        HomeGalleryCard(id: "a2-first-reminder", caption: "A2 day one · first reminder", tone: .due, regimen: twentyEight, todayIndex: 0, line: .tag(.firstReminder, time: "8:00\u{202F}AM")),
+        HomeGalleryCard(id: "a2-due-today", caption: "A2 day one · due today", tone: .due, regimen: twentyEight, todayIndex: 8, line: .tag(.dueToday, time: "8:00\u{202F}AM")),
+        HomeGalleryCard(id: "a2-21-only", caption: "A2 21 then a week off", tone: .due, regimen: PackRegimen(activeDays: 21, breakDays: 7, breakKind: .noPills), todayIndex: 16),
+        HomeGalleryCard(id: "a2-24-4", caption: "A2 24 + 4", tone: .due, regimen: PackRegimen(activeDays: 24, breakDays: 4), todayIndex: 16),
+        HomeGalleryCard(id: "a2-long", caption: "A2 long 84 + 7 · pill 38", tone: .due, regimen: PackRegimen(activeDays: 84, breakDays: 7, breakKind: .noPills), todayIndex: 37),
+        HomeGalleryCard(id: "a2-late", caption: "A2 late (ENG-265 restyles)", tone: .late, regimen: twentyEight, todayIndex: 16, marks: [16: .late], line: .subtitle("Late · still time until 8:00\u{202F}AM tomorrow")),
+        HomeGalleryCard(id: "a2-taken", caption: "A2 taken (ENG-265 restyles)", tone: .done, regimen: twentyEight, todayIndex: 16, marks: [16: .taken], line: .subtitle("Taken today"), take: .undo),
+        HomeGalleryCard(id: "a2-break", caption: "A2 break (ENG-265 restyles)", tone: .rest, regimen: PackRegimen(activeDays: 21, breakDays: 7, breakKind: .noPills), todayIndex: 23, line: .subtitle("Nothing to take · new pack Sunday"), take: nil),
+    ]
+
+    @ViewBuilder
+    var view: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            GalleryTitle(text: caption)
+            PackCard(regimen: regimen, dayOneWeekday: 1, todayIndex: todayIndex, marks: marks) {
+                HomePackHeader(
+                    title: HomePackProgress.title(for: regimen.day(atIndex: todayIndex), in: regimen, locale: .current),
+                    line: line,
+                    onExplainLate: nil,
+                    onChangeType: {},
+                    onStartNew: {}
+                )
+            } footer: {
+                if let take {
+                    HomeTakeFooter(action: take, label: label(take), onTake: { _ in })
+                }
+            }
+            .environment(\.packCardSurface, tone.surface)
+            .frame(width: width)
+        }
+    }
+
+    private func label(_ take: HomeTakeAction) -> String {
+        if take == .undo { return PillieLocalization.string("today.action.undo_complete") }
+        let day = regimen.day(atIndex: todayIndex)
+        return PillieLocalization.formatted("home.pack.take_pill", arguments: day.pillNumber ?? day.number)
+    }
 }
 #endif

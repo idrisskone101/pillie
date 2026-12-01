@@ -47,7 +47,7 @@ Flow steps (one per line):
   record start|stop         axe record-video to NN-record.mp4 (keep flows short)
   log start|stop            app OSLog (subsystem com.idrisskone.pillie) to app.log
   perf-launch N             N cold launches, ms from `simctl launch` to first settled ax tree
-  frames WORKLOAD           Pillie/scripts/measure-frames.sh WORKLOAD (idle|tabs|calendar|all)
+  frames WORKLOAD           Pillie/scripts/measure-frames.sh WORKLOAD (idle|tabs|calendar|all|homescroll)
   note TEXT                 record a note in the report
   tap … / swipe … / gesture … / touch … / type … / button … / key … / sleep N
                             axe batch steps, same syntax as `axe batch --step`

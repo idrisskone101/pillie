@@ -45,7 +45,9 @@ sleep 2
 shot home-after-onboarding
 expect-not text "Your first reminder"  # the catch-up reminder fires within a minute
 expect-not id firstReminderTookIt
-expect label "Take pill"
+expect id homeTakeButton
+expect label "Take pill 1"
+expect text "Due today"  # setup ended after the 8 AM reminder: the first day is not late (ENG-256)
 openurl pillie://debug/dump-pending-notifications
 sleep 5
 log stop
