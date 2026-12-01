@@ -251,13 +251,25 @@ struct HistoryFoldWeeksLift: ViewModifier {
     }
 }
 
-/// Weeks under the staying one fade where they stand. Weeks above are clipped, not faded.
-struct HistoryFoldRowFade: ViewModifier {
+/// One week row in a folding month. Weeks under the staying one fade where they
+/// stand; weeks above are clipped, not faded. Folded, only the staying week is
+/// on screen, so the others leave VoiceOver and stop taking taps.
+struct HistoryFoldWeek: ViewModifier {
+    enum Place {
+        case above
+        case stays
+        case below
+    }
+
     let fold: HistoryFold
-    let isBelow: Bool
+    let place: Place
 
     func body(content: Content) -> some View {
-        content.opacity(isBelow ? HistoryFoldGeometry.weeksBelowOpacity(at: fold.progress) : 1)
+        let leaves = fold.isFolded && place != .stays
+        content
+            .opacity(place == .below ? HistoryFoldGeometry.weeksBelowOpacity(at: fold.progress) : 1)
+            .allowsHitTesting(!leaves)
+            .accessibilityHidden(leaves)
     }
 }
 

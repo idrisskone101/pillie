@@ -72,7 +72,6 @@ struct HistoryMonthPage: View, Equatable {
     var body: some View {
         let selected = selection.selectedDay(inMonth: model.id)
         let stayIndex = model.weekIndex(holdingDay: selected) ?? model.restingWeek
-        let isFolded = fold.isFolded
         VStack(spacing: HistoryMonthMetrics.rowSpacing) {
             ForEach(model.weeks) { row in
                 HistoryWeekRowView(
@@ -82,10 +81,7 @@ struct HistoryMonthPage: View, Equatable {
                     onDayTap: onDayTap
                 )
                 .equatable()
-                .modifier(HistoryFoldRowFade(fold: fold, isBelow: row.index > stayIndex))
-                // Folded, only the staying week is on screen.
-                .allowsHitTesting(!isFolded || row.index == stayIndex)
-                .accessibilityHidden(isFolded && row.index != stayIndex)
+                .modifier(HistoryFoldWeek(fold: fold, place: row.index == stayIndex ? .stays : (row.index > stayIndex ? .below : .above)))
             }
         }
         .animation(changeAnimation, value: model)
