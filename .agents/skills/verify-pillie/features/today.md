@@ -145,7 +145,7 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   German, Japanese and Arabic right to left), Plus setup over blocking
   (`/trial-activation-hub`), the review prompt after the blocking X, "App
   blocking is off" (`/trial-end-paywall?terms=soft&cohort=blocker&picks=4,2`,
-  then "Continue with free reminders") and the patch supply strip
+  then the wall's close button) and the patch supply strip
   (`/routine-day?method=patch&day=28`, then one day later). German and
   Japanese shots for each strip with words that can wrap. "Reminders are off"
   is in `today-first-reminder-denied.flow`.
