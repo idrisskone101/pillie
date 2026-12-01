@@ -80,7 +80,10 @@ openurl "pillie://debug/plus-home?lang=en"
 
 # Right to left on real Home: Arabic needs the launch language, not only the in-app one.
 launch -AppleLanguages "(ar)" -AppleLocale ar
-openurl "pillie://debug/plus-home?lang=ar"
-wait label "حظر التطبيقات غير مُعدّ" 15
-shot blocking-setup-ar-rtl
+openurl "pillie://debug/fixed-now?at=2026-09-29T16:00:00Z&lang=ar"
+wait id homeRefillStrip 15
+expect label "انتهت هذه الدورة"
+shot supply-ar-rtl
+openurl pillie://debug/fixed-now?at=off
+openurl "pillie://debug/plus-home?lang=en"
 launch

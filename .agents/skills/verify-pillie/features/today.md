@@ -142,12 +142,13 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   `homeReviewPromptCard`, then dismisses it.
 - `flows/today-slot-strips.flow` — every strip in the slot on real Home, one
   at a time (ENG-264): "App blocking isn't set up" (`/plus-home`, also in
-  German, Japanese and Arabic right to left), Plus setup over blocking
+  German and Japanese), Plus setup over blocking
   (`/trial-activation-hub`), the review prompt after the blocking X, "App
   blocking is off" (`/trial-end-paywall?terms=soft&cohort=blocker&picks=4,2`,
   then the wall's close button) and the patch supply strip
   (`/routine-day?method=patch&day=28`, then one day later). German and
-  Japanese shots for each strip with words that can wrap. "Reminders are off"
+  Japanese shots for each strip with words that can wrap, and the supply strip
+  again after an Arabic launch for right to left. "Reminders are off"
   is in `today-first-reminder-denied.flow`.
 - `flows/today-first-reminder.flow` — real onboarding on pill 1 with "Not yet"
   at a pinned 12:30 PM and an 8 PM reminder. The card's tag reads "First

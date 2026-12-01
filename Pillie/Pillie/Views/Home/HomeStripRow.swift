@@ -58,9 +58,8 @@ struct HomeStripRow<Mark: View, Line: View, Action: View>: View {
                 // Only the title decides whether the button fits beside it; the line wraps.
                 WrapsToProposal { line }
             }
-            .frame(maxWidth: oneLineTitle ? nil : .infinity, alignment: .leading)
-            if oneLineTitle { Spacer(minLength: 0) }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
