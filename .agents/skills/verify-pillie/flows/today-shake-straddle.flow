@@ -15,7 +15,7 @@ expect text "Pill 21 of 28"
 openurl pillie://debug/fixed-now?at=2026-09-29T11:59:00Z
 wait text "Pill 21 of 28" 10
 shot before-reminder
-tap --label "Take pill"
+tap --id homeTakeButton
 wait id shakeConfirmStage 10
 shot cover-pill-21
 
@@ -28,7 +28,8 @@ shot cover-logged
 
 wait text "Sugar pill 1 of 7" 15
 gone id shakeConfirmStage 10
-expect text "Take pill"
+expect id homeTakeButton
+expect text "Take sugar pill 1"
 gone text "not checked in yesterday" 5
 gone text "Taken today" 5
 shot home-after

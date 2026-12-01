@@ -8,6 +8,8 @@ launch
 wait text "Get started" 15
 openurl "pillie://debug/plus-home?lang=en"
 openurl pillie://debug/trial-grant?lang=en
+# Pinned past the 8:00 AM reminder: before it the live day is still yesterday's pill.
+openurl pillie://debug/fixed-now?at=2026-09-28T16:00:00Z
 # DebugQA.trialEveOfBreak: today is pill 21, due and untaken.
 openurl pillie://debug/trial-eve-of-break?lang=en
 wait text "Late · still time until" 10
@@ -19,3 +21,4 @@ wait text "Checked in. Tap to undo." 10
 wait text "Taken today" 10
 gone text "Take pill" 5
 shot completed
+openurl pillie://debug/fixed-now?at=off

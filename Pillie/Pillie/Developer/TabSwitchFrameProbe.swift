@@ -6,6 +6,7 @@
 #if DEBUG || PILLIE_FRAME_PROBE
 import Foundation
 import QuartzCore
+import UIKit
 import os
 
 extension Notification.Name {
@@ -26,6 +27,11 @@ final class TabSwitchFrameProbe: NSObject {
 
     static var isIdleProbeRequested: Bool {
         UserDefaults.standard.bool(forKey: "PillieIdleFrameProbe")
+    }
+
+    /// Scrolls Home down and up while measuring, for the card's riding Take button (ENG-263).
+    static var isHomeScrollLoopRequested: Bool {
+        UserDefaults.standard.bool(forKey: "PillieHomeScrollLoop")
     }
 
     static var isMonitorRequested: Bool {
@@ -193,6 +199,58 @@ final class TabSwitchFrameProbe: NSObject {
             finishWindow()
         }
         emitSummary()
+    }
+
+    func runHomeScrollLoop(rounds: Int = 3) async {
+        results.removeAll()
+        layoutSamples.removeAll()
+        try? await Task.sleep(for: .seconds(3))
+        guard let scrollView = Self.visibleScrollView() else {
+            emit("PILLIE_FRAMES home scroll view not found")
+            emitSummary()
+            return
+        }
+        let top = -scrollView.adjustedContentInset.top
+        let bottom = max(top, scrollView.contentSize.height + scrollView.adjustedContentInset.bottom - scrollView.bounds.height)
+        recordLayout(name: "home", key: "scroll_range", value: bottom - top)
+        emit("PILLIE_FRAMES home scroll view \(type(of: scrollView)) frame=\(scrollView.frame) content=\(scrollView.contentSize)")
+        for _ in 0..<rounds {
+            for (label, y) in [("home-down", bottom), ("home-up", top)] {
+                beginTransition(label: label, duration: 0.5)
+                scrollView.setContentOffset(CGPoint(x: 0, y: y), animated: true)
+                try? await Task.sleep(for: .milliseconds(900))
+            }
+        }
+        try? await Task.sleep(for: .milliseconds(400))
+        if windowEnd > 0 {
+            finishWindow()
+        }
+        emitSummary()
+    }
+
+    /// The on-screen vertical scroll view with the most to scroll: the selected tab's page.
+    private static func visibleScrollView() -> UIScrollView? {
+        let window = UIApplication.shared.connectedScenes
+            .compactMap { ($0 as? UIWindowScene)?.keyWindow }
+            .first
+        guard let window else { return nil }
+        func range(_ scrollView: UIScrollView) -> CGFloat {
+            scrollView.contentSize.height + scrollView.adjustedContentInset.bottom
+                + scrollView.adjustedContentInset.top - scrollView.bounds.height
+        }
+        var best: UIScrollView?
+        var stack: [UIView] = [window]
+        while let view = stack.popLast() {
+            if let scrollView = view as? UIScrollView,
+               !scrollView.isHidden, scrollView.window != nil,
+               scrollView.contentSize.width <= scrollView.bounds.width + 1,
+               window.bounds.insetBy(dx: -1, dy: -1).contains(scrollView.convert(scrollView.bounds, to: window)),
+               range(scrollView) > (best.map(range) ?? 0) {
+                best = scrollView
+            }
+            stack.append(contentsOf: view.subviews)
+        }
+        return best
     }
 
     func runIdleWindow(seconds: TimeInterval = 2) async {

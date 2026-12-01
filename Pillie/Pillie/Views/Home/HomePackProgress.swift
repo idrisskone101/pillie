@@ -103,8 +103,9 @@ struct HomePackProgress: Hashable, Sendable {
     static func title(for day: PackDay, in regimen: PackRegimen, locale: Locale) -> String {
         switch day.kind {
         case .active:
+            // Counts the pills in the pack: a week off is no pills (ENG-253, "Pill 17 of 21").
             PillieLocalization.formatted(
-                "home.pack.title.pill", locale: locale, arguments: day.number, regimen.totalDays
+                "home.pack.title.pill", locale: locale, arguments: day.number, regimen.pillCount
             )
         case .sugarPill:
             PillieLocalization.formatted(

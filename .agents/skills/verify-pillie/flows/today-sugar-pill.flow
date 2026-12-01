@@ -1,6 +1,6 @@
 # Sugar pills are a due dose (PillDay.ActionType.pillSugar): on a 21 + 7 sugar
-# day Home shows "Take pill", logging pops the tile and turns the status card to
-# taken, undo brings the CTA back, and the streak does not move. History reads
+# day Home's card shows "Take sugar pill 7", logging pops the tile and turns the card to
+# taken, undo brings the button back, and the streak does not move. History reads
 # the open sugar pill as today, never as a break, and as done once taken.
 # A 21 only pack's pill-free break stays "Nothing to take" with nothing due.
 fresh
@@ -11,30 +11,30 @@ openurl pillie://debug/trial-grant?lang=en
 openurl pillie://debug/fixed-now?at=2026-09-28T20:00:00Z
 openurl pillie://debug/trial-break-week?lang=en
 wait text "Sugar pill 7 of 7" 10
-wait text "Take pill" 10
+wait text "Take sugar pill 7" 10
 shot sugar-due
 tap --label History
-wait text "Your month so far" 10
+wait id historyMonthTitle 10  # History since ENG-260
 expect label "September 28, 2026: Today"
 shot history-sugar-due
 tap --label Today
-wait text "Take pill" 10
-tap --label "Take pill"
+wait text "Take sugar pill 7" 10
+tap --id homeTakeButton
 wait text "Shake to check in" 10
 tap --id shakeTapToConfirmFallback
 wait text "Taken today" 15
-gone text "Take pill" 5
+gone id homeTakeButton 5
 shot sugar-taken
 tap --label "Checked in. Tap to undo."
-wait text "Take pill" 10
+wait text "Take sugar pill 7" 10
 gone text "Taken today" 5
 shot sugar-undone
-tap --label "Take pill"
+tap --id homeTakeButton
 wait text "Shake to check in" 10
 tap --id shakeTapToConfirmFallback
 wait text "Taken today" 15
 tap --label History
-wait text "Your month so far" 10
+wait id historyMonthTitle 10  # History since ENG-260
 expect label "September 28, 2026: Done"
 shot history
 tap --label Today
@@ -45,7 +45,7 @@ wait id packSheet.21_only 10
 tap --id packSheet.21_only
 wait text "Clear your history?" 10
 tap --label "Clear and save"
-wait text "Pill 1 of 28" 10
+wait text "Pill 1 of 21" 10  # the title counts pills: a 21 only pack's week off has none (ENG-253)
 openurl pillie://debug/fixed-now?at=2026-10-20T20:00:00Z
 wait text "Nothing to take" 10
 shot no-pill-break

@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// Callers change `todayIndex` / `marks` and the card plays the pop cascade. Haptics are the caller's.
-struct PackCard<Header: View>: View {
+struct PackCard<Header: View, Footer: View>: View {
     let regimen: PackRegimen
     /// Calendar weekday (1 = Sunday) of day index 0. nil while the start day is unknown,
     /// which keeps the weekday row's space but shows no names.
@@ -16,11 +16,15 @@ struct PackCard<Header: View>: View {
     let onSelectDay: ((Int) -> Void)?
     let onSelectMissedDay: ((Int) -> Void)?
     let header: Header
+    /// Under the pack. With `packCardFooterCeiling` set it rides up inside the card
+    /// to stay above the tab capsule while the card runs past it (ENG-253).
+    let footer: Footer
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.layoutDirection) private var layoutDirection
     @Environment(\.locale) private var locale
     @Environment(\.packCardSurface) private var surface
+    @Environment(\.packCardFooterCeiling) private var footerCeiling
 
     /// What the tiles show right now. nil until the first render settles on the inputs.
     @State private var displayed: [PackTileState]?
@@ -29,6 +33,9 @@ struct PackCard<Header: View>: View {
     @State private var chosenPage: Int?
     @State private var pageForward = true
     @State private var gridWidth: CGFloat = 330
+    /// How far the footer may ride: from its place up to the top of the pack.
+    @State private var footerRideLimit: CGFloat = 0
+    @State private var rideTop: CGFloat = 0
 
     init(
         regimen: PackRegimen,
@@ -37,7 +44,8 @@ struct PackCard<Header: View>: View {
         marks: [Int: PackTileMark] = [:],
         onSelectDay: ((Int) -> Void)? = nil,
         onSelectMissedDay: ((Int) -> Void)? = nil,
-        @ViewBuilder header: () -> Header
+        @ViewBuilder header: () -> Header,
+        @ViewBuilder footer: () -> Footer
     ) {
         self.regimen = regimen
         self.dayOneWeekday = dayOneWeekday
@@ -46,7 +54,12 @@ struct PackCard<Header: View>: View {
         self.onSelectDay = onSelectDay
         self.onSelectMissedDay = onSelectMissedDay
         self.header = header()
+        self.footer = footer()
     }
+
+    private var hasFooter: Bool { Footer.self != EmptyView.self }
+
+    private var palette: PackCardPalette? { surface.palette }
 
     private var flagIndex: Int? {
         onSelectDay != nil ? todayIndex : nil
@@ -60,6 +73,10 @@ struct PackCard<Header: View>: View {
         min(chosenPage ?? layout.todayPage, layout.pageCount - 1)
     }
 
+    private var tileScale: CGFloat {
+        tileSide / PackTile.designSide(a2: palette != nil)
+    }
+
     private var tileSide: CGFloat {
         let columns = CGFloat(PackCardLayout.daysPerWeek)
         return (gridWidth - Self.columnGap * (columns - 1)) / columns
@@ -67,15 +84,17 @@ struct PackCard<Header: View>: View {
 
     private var pageHeight: CGFloat {
         let rows = CGFloat(PackCardLayout.weeksPerPage)
-        return tileSide * rows + Self.rowGap * (rows - 1)
+        return tileSide * rows + rowGap * (rows - 1)
     }
 
     private static var columnGap: CGFloat { 6 }
-    private static var rowGap: CGFloat { 7 }
+    /// The A2 card spaces its rows like its other parts, 10 apart.
+    private var rowGap: CGFloat { palette == nil ? 7 : 10 }
+    private static var coordinateSpace: String { "packCard" }
 
     var body: some View {
         let layout = layout
-        VStack(spacing: Self.rowGap) {
+        VStack(spacing: rowGap) {
             header
                 .padding(.top, 2)
                 .padding(.horizontal, 2)
@@ -83,6 +102,7 @@ struct PackCard<Header: View>: View {
 
             if layout.showsPager {
                 PackCardPager(
+                    palette: palette,
                     tones: layout.trackTones(viewedPage: viewedPage),
                     label: layout.pageLabel(forPage: viewedPage),
                     canGoBack: viewedPage > 0,
@@ -94,15 +114,50 @@ struct PackCard<Header: View>: View {
             weekdayRow
 
             grid(layout: layout, states: displayed ?? layout.states)
+                .onGeometryChange(for: CGFloat.self) {
+                    $0.frame(in: .named(Self.coordinateSpace)).minY
+                } action: { gridTop in
+                    rideTop = gridTop
+                }
+
+            if hasFooter {
+                // Holds the footer's place; the visible footer is the overlay that rides.
+                footer
+                    .padding(.top, 8)
+                    .hidden()
+                    .onGeometryChange(for: CGFloat.self) {
+                        $0.frame(in: .named(Self.coordinateSpace)).minY + 8
+                    } action: { footerTop in
+                        footerRideLimit = max(0, footerTop - rideTop)
+                    }
+            }
         }
         .padding(.top, 16)
         .padding(.horizontal, 16)
         .padding(.bottom, 18)
+        .coordinateSpace(.named(Self.coordinateSpace))
         .background(
             RoundedRectangle(cornerRadius: PillieTheme.cardRadius, style: .continuous)
                 .fill(surface.fill)
                 .shadow(color: surface.shadow, radius: surface.shadowRadius, y: surface.shadowY)
         )
+        .overlay {
+            if hasFooter {
+                ZStack(alignment: .bottom) {
+                    Color.clear
+                    PackCardFooterRide(
+                        fill: surface.fill,
+                        ceiling: footerCeiling,
+                        rideLimit: footerRideLimit
+                    ) {
+                        footer
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 18)
+                }
+                .clipShape(RoundedRectangle(cornerRadius: PillieTheme.cardRadius, style: .continuous))
+            }
+        }
         .task(id: layout) {
             await play(to: layout.states)
         }
@@ -117,13 +172,15 @@ struct PackCard<Header: View>: View {
         var calendar = Calendar(identifier: .gregorian)
         calendar.locale = locale
         let symbols = calendar.shortStandaloneWeekdaySymbols
+        let todayColumn = palette != nil ? todayIndex.flatMap { $0 < regimen.totalDays ? $0 % PackCardLayout.daysPerWeek : nil } : nil
         return HStack(spacing: Self.columnGap) {
             ForEach(0..<PackCardLayout.daysPerWeek, id: \.self) { column in
+                let isToday = column == todayColumn
                 Text(symbols[((dayOneWeekday ?? 1) - 1 + column) % PackCardLayout.daysPerWeek].uppercased(with: locale))
                     .contentTransition(.opacity)
-                    .font(.pillie(11, weight: .semibold))
+                    .font(.pillie(11, weight: isToday ? .bold : .semibold))
                     .tracking(11 * 0.06)
-                    .foregroundStyle(PackCardColor.weekday)
+                    .foregroundStyle(weekdayColor(isToday: isToday))
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
                     .frame(maxWidth: .infinity, minHeight: 14)
@@ -136,12 +193,17 @@ struct PackCard<Header: View>: View {
         .accessibilityHidden(true)
     }
 
+    private func weekdayColor(isToday: Bool) -> Color {
+        guard let palette else { return PackCardColor.weekday }
+        return isToday ? palette.weekdayToday : palette.weekday
+    }
+
     // MARK: Grid
 
     private func grid(layout: PackCardLayout, states: [PackTileState]) -> some View {
         // The outgoing and incoming pages overlap while paging, so they share a ZStack.
         ZStack(alignment: .top) {
-            VStack(spacing: Self.rowGap) {
+            VStack(spacing: rowGap) {
                 ForEach(layout.rows(onPage: viewedPage), id: \.lowerBound) { row in
                     HStack(spacing: Self.columnGap) {
                         ForEach(0..<PackCardLayout.daysPerWeek, id: \.self) { column in
@@ -181,7 +243,7 @@ struct PackCard<Header: View>: View {
     private func tile(at index: Int, state: PackTileState) -> some View {
         let day = regimen.day(atIndex: index)
         let face = PackTile(kind: day.kind, state: state, isCrunching: crunching.contains(index))
-            .scaleEffect(tileSide / PackTile.designSide)
+            .scaleEffect(tileScale)
             .frame(width: tileSide, height: tileSide)
         if let onSelectDay {
             tileButton(face, day: day, state: state) { onSelectDay(index) }
@@ -212,14 +274,14 @@ struct PackCard<Header: View>: View {
     @ViewBuilder
     private func flag(layout: PackCardLayout) -> some View {
         if let flagIndex, layout.dayIndices(onPage: viewedPage).contains(flagIndex) {
-            let slot = flagIndex - viewedPage * PackCardLayout.daysPerPage
+            let slot = flagIndex - layout.dayIndices(onPage: viewedPage).lowerBound
             let column = CGFloat(slot % PackCardLayout.daysPerWeek)
             let row = CGFloat(slot / PackCardLayout.daysPerWeek)
             let day = regimen.day(atIndex: flagIndex)
             PackFlag(number: day.pillNumber ?? day.number)
                 .position(
                     x: column * (tileSide + Self.columnGap) + tileSide / 2,
-                    y: row * (tileSide + Self.rowGap) - Self.flagLift - PackFlag.height / 2
+                    y: row * (tileSide + rowGap) - Self.flagLift - PackFlag.height / 2
                 )
                 .transition(.offset(y: reduceMotion ? 0 : -8).combined(with: .opacity))
                 .allowsHitTesting(false)
@@ -366,6 +428,7 @@ private struct FlagPointer: Shape {
 // MARK: - Pager
 
 private struct PackCardPager: View {
+    let palette: PackCardPalette?
     let tones: [PackTrackTone]
     let label: PackPageLabel
     let canGoBack: Bool
@@ -375,6 +438,62 @@ private struct PackCardPager: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
+        if let palette {
+            a2(palette)
+        } else {
+            classic
+        }
+    }
+
+    /// ENG-253: a 5 tall week track, then a 25 tall row with the icon set's chevrons
+    /// at 20 and the label at 14, 36 in all.
+    private func a2(_ palette: PackCardPalette) -> some View {
+        VStack(spacing: 6) {
+            HStack(spacing: 3) {
+                ForEach(Array(tones.enumerated()), id: \.offset) { _, tone in
+                    Capsule()
+                        .fill(PackCardColor.track(tone, palette: palette))
+                        .frame(height: 5)
+                }
+            }
+            .accessibilityHidden(true)
+
+            HStack(spacing: 8) {
+                a2Arrow(back: true)
+                Text(labelText)
+                    .font(.pillie(14, weight: .bold))
+                    .foregroundStyle(PillieTheme.textPrimary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .frame(maxWidth: .infinity)
+                    .contentTransition(.numericText())
+                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                a2Arrow(back: false)
+            }
+            .frame(minHeight: 25)
+        }
+        .padding(.horizontal, 2)
+    }
+
+    private func a2Arrow(back: Bool) -> some View {
+        let enabled = back ? canGoBack : canGoForward
+        return Button {
+            onStep(back ? -1 : 1)
+        } label: {
+            PillieIcon(back ? .chevronLeft : .chevronRight, tone: .ink, size: 20)
+                .dynamicTypeSize(.large)
+                .frame(width: 20, height: 25)
+                .contentShape(Rectangle().inset(by: -12))
+        }
+        .buttonStyle(.plain)
+        .disabled(!enabled)
+        .opacity(enabled ? 1 : 0.3)
+        .accessibilityLabel(PillieLocalization.string(
+            back ? "pack_card.pager.previous" : "pack_card.pager.next", locale: locale
+        ))
+    }
+
+    private var classic: some View {
         VStack(spacing: 8) {
             HStack(spacing: 3) {
                 ForEach(Array(tones.enumerated()), id: \.offset) { _, tone in
@@ -450,6 +569,15 @@ private enum PackCardColor {
     static let weekday = Color(hex: "A8A29E")
     static let pagerButton = Color(hex: "F5F5F4")
 
+    static func track(_ tone: PackTrackTone, palette: PackCardPalette) -> Color {
+        switch tone {
+        case .passed: palette.trackPassed
+        case .viewed: palette.trackViewed
+        case .upcoming: palette.trackAhead
+        case .upcomingBreak: palette.trackAheadBreak
+        }
+    }
+
     static func track(_ tone: PackTrackTone) -> Color {
         switch tone {
         case .passed: return PillieTheme.hairlineStrong
@@ -457,6 +585,66 @@ private enum PackCardColor {
         case .upcoming: return Color(hex: "FFE1DE")
         case .upcomingBreak: return Color(hex: "E3EBE2")
         }
+    }
+}
+
+extension PackCard where Footer == EmptyView {
+    init(
+        regimen: PackRegimen,
+        dayOneWeekday: Int?,
+        todayIndex: Int?,
+        marks: [Int: PackTileMark] = [:],
+        onSelectDay: ((Int) -> Void)? = nil,
+        onSelectMissedDay: ((Int) -> Void)? = nil,
+        @ViewBuilder header: () -> Header
+    ) {
+        self.init(
+            regimen: regimen,
+            dayOneWeekday: dayOneWeekday,
+            todayIndex: todayIndex,
+            marks: marks,
+            onSelectDay: onSelectDay,
+            onSelectMissedDay: onSelectMissedDay,
+            header: header,
+            footer: { EmptyView() }
+        )
+    }
+}
+
+// MARK: - Riding footer
+
+/// The footer as drawn, lifted to stay under `ceiling` (global y) while the card's
+/// end is below it. Scroll geometry drives the lift through `visualEffect`, so a
+/// scroll re-renders nothing. The pack slides under it through a 16 pt fade into
+/// the card colour, which fills down to the card's end; the card's clip cuts the rest.
+private struct PackCardFooterRide<Content: View>: View {
+    let fill: Color
+    let ceiling: CGFloat?
+    let rideLimit: CGFloat
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        content
+            .background(alignment: .top) {
+                VStack(spacing: 0) {
+                    LinearGradient(colors: [fill.opacity(0), fill], startPoint: .top, endPoint: .bottom)
+                        .frame(height: Self.fade)
+                    fill.frame(height: 600)
+                }
+                .padding(.horizontal, -16)
+                .offset(y: -Self.fade)
+                .allowsHitTesting(false)
+            }
+            .visualEffect { [ceiling, rideLimit] content, proxy in
+                content.offset(y: -Self.lift(maxY: proxy.frame(in: .global).maxY, ceiling: ceiling, limit: rideLimit))
+            }
+    }
+
+    private static var fade: CGFloat { 16 }
+
+    nonisolated static func lift(maxY: CGFloat, ceiling: CGFloat?, limit: CGFloat) -> CGFloat {
+        guard let ceiling else { return 0 }
+        return min(max(0, maxY - ceiling), limit)
     }
 }
 
