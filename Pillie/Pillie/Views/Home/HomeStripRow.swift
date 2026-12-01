@@ -8,10 +8,10 @@ import SwiftUI
 /// Every strip in Home's slot is this row: a round mark, a title, one line, and
 /// one trailing action (board "A2 · States and modules", ENG-264).
 ///
-/// A strip with a button keeps its title on one line: when the title and the
-/// button do not fit side by side, as in German and Japanese, the button drops
-/// under the words instead of breaking the title (Japanese breaks mid-word).
-/// At the accessibility text sizes every action drops under the words.
+/// A long title wraps beside the button. Japanese and Chinese break a title
+/// mid-word, so in those languages a button that does not fit beside a
+/// one-line title drops under the words instead. At the accessibility text
+/// sizes every action drops under the words.
 struct HomeStripRow<Mark: View, Line: View, Action: View>: View {
     let title: String
     var actionDropsWhenTight = false
@@ -20,11 +20,12 @@ struct HomeStripRow<Mark: View, Line: View, Action: View>: View {
     @ViewBuilder let action: Action
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.locale) private var locale
 
     var body: some View {
         if dynamicTypeSize.isAccessibilitySize {
             stacked
-        } else if actionDropsWhenTight {
+        } else if actionDropsWhenTight, breaksTitlesMidWord {
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 14) {
                     words(oneLineTitle: true)
@@ -38,6 +39,10 @@ struct HomeStripRow<Mark: View, Line: View, Action: View>: View {
                 action
             }
         }
+    }
+
+    private var breaksTitlesMidWord: Bool {
+        ["ja", "zh"].contains(locale.language.languageCode?.identifier ?? "")
     }
 
     private var stacked: some View {
@@ -58,8 +63,8 @@ struct HomeStripRow<Mark: View, Line: View, Action: View>: View {
                 // Only the title decides whether the button fits beside it; the line wraps.
                 WrapsToProposal { line }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
