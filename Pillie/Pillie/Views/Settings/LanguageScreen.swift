@@ -23,9 +23,11 @@ struct LanguageScreen: View {
                         }
                     }
                 }
-                .onAppear {
+                .task {
                     // A language far down the list is the one the person came to change.
-                    // The ForEach id, so a lazy row not drawn yet is still found.
+                    // After the first layout, by the ForEach id, so a lazy row not drawn
+                    // yet is still found.
+                    await Task.yield()
                     proxy.scrollTo(languagePreference.selection.id, anchor: .center)
                 }
             }
