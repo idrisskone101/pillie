@@ -17,9 +17,22 @@ shot blocking-setup-de
 openurl "pillie://debug/plus-home?lang=ja"
 wait label "アプリブロックが未設定です" 15
 shot blocking-setup-ja
-openurl "pillie://debug/plus-home?lang=ar"
-wait label "حظر التطبيقات غير مُعدّ" 15
-shot blocking-setup-ar-rtl
+
+# Review prompt, once the blocking strip above it is closed.
+openurl "pillie://debug/review-prompt?lang=en"
+wait id homeBlockingStatusCard 15
+tap --id homeBlockingStatusCardDismiss
+gone id homeBlockingStatusCard 10
+wait id homeReviewPromptCard 15
+expect id homeReviewPromptCardPositive
+expect id homeReviewPromptCardNegative
+shot review-en
+openurl "pillie://debug/fixed-now?at=off&lang=de"
+wait text "Magst du Pillie?" 15
+shot review-de
+openurl "pillie://debug/fixed-now?at=off&lang=ja"
+wait id homeReviewPromptCard 15
+shot review-ja
 
 # Plus setup wins over blocking setup during the trial.
 openurl "pillie://debug/trial-activation-hub?state=unconfigured&lang=en"
@@ -32,22 +45,6 @@ shot plus-setup-de
 openurl "pillie://debug/trial-activation-hub?state=unconfigured&lang=ja"
 wait id plusSetupStrip 15
 shot plus-setup-ja
-
-# Review prompt, once the blocking strip above it is closed.
-openurl "pillie://debug/review-prompt?lang=en"
-wait id homeBlockingStatusCard 15
-tap --id homeBlockingStatusCardDismiss
-gone id homeBlockingStatusCard 10
-wait id homeReviewPromptCard 15
-expect id homeReviewPromptCardPositive
-expect id homeReviewPromptCardNegative
-shot review-en
-openurl "pillie://debug/review-prompt?lang=de"
-wait text "Magst du Pillie?" 15
-shot review-de
-openurl "pillie://debug/review-prompt?lang=ja"
-wait id homeReviewPromptCard 15
-shot review-ja
 
 # App blocking is off: Plus ended with apps still picked.
 openurl "pillie://debug/trial-end-paywall?terms=soft&cohort=blocker&picks=4,2&lang=en"
@@ -80,3 +77,10 @@ wait text "Dieser Zyklus ist vorbei" 15
 shot supply-de
 openurl pillie://debug/fixed-now?at=off
 openurl "pillie://debug/plus-home?lang=en"
+
+# Right to left on real Home: Arabic needs the launch language, not only the in-app one.
+launch -AppleLanguages "(ar)" -AppleLocale ar
+openurl "pillie://debug/plus-home?lang=ar"
+wait label "حظر التطبيقات غير مُعدّ" 15
+shot blocking-setup-ar-rtl
+launch
