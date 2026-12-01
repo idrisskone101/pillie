@@ -235,6 +235,7 @@ struct SettingsView: View {
                         glyph: .grid,
                         title: string("settings.section.blocking"),
                         value: .text(string("empty.blocked_apps.title")),
+                        stacksLongValue: true,
                         action: openBlockedApps
                     )
                     .accessibilityIdentifier("settingsAppBlockingRow")
@@ -333,7 +334,7 @@ struct SettingsView: View {
         case .supplyReminder:
             SupplyReminderScreen(store: store)
         case .appBlocking:
-            BlockedAppsEditor(surface: .settings)
+            BlockedAppsEditor(surface: .settings, presentation: .push)
         case .language:
             LanguageScreen()
         case .upsell(let upsell):

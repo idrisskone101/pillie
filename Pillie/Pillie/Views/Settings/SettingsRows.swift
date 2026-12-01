@@ -74,6 +74,9 @@ struct SettingsNavigationRow: View {
     let title: String
     var value: SettingsRowValue = .none
     var trailing: CGFloat = 20
+    /// A long value moves under the title instead of shrinking to an
+    /// ellipsis ("No apps selected" in Japanese on the App blocking row).
+    var stacksLongValue = false
     let action: () -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -83,16 +86,14 @@ struct SettingsNavigationRow: View {
             HStack(spacing: SettingsRowMetrics.iconGap) {
                 PillieIcon(glyph, tone: tone, size: SettingsRowMetrics.iconSize)
                 if dynamicTypeSize.isAccessibilitySize {
-                    VStack(alignment: .leading, spacing: 4) {
-                        titleText
-                        valueText
+                    stacked
+                } else if stacksLongValue {
+                    ViewThatFits(in: .horizontal) {
+                        inline
+                        stacked
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
                 } else {
-                    titleText
-                        .layoutPriority(1)
-                    Spacer(minLength: 4)
-                    valueText
+                    inline
                 }
                 PillieIcon(.chevronRight, tone: .muted, size: 16)
             }
@@ -102,6 +103,24 @@ struct SettingsNavigationRow: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+    }
+
+    @ViewBuilder
+    private var inline: some View {
+        HStack(spacing: SettingsRowMetrics.iconGap) {
+            titleText
+                .layoutPriority(1)
+            Spacer(minLength: 4)
+            valueText
+        }
+    }
+
+    private var stacked: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            titleText
+            valueText
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var titleText: some View {
@@ -250,6 +269,9 @@ struct SettingsToggleRow: View {
 /// The ink switch from the board: 52 by 32, a 26 white thumb. The thumb
 /// moves on Commit; Reduce Motion fades it on the calmer timing.
 struct PillieSwitchStyle: ToggleStyle {
+    /// Ink on white rows; coral on the dark App blocking card.
+    var onTrack: Color = PillieTheme.textPrimary
+
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
 
     func makeBody(configuration: Configuration) -> some View {
@@ -260,7 +282,7 @@ struct PillieSwitchStyle: ToggleStyle {
                 configuration.label
                 Spacer(minLength: 8)
                 Capsule()
-                    .fill(configuration.isOn ? PillieTheme.textPrimary : PillieTheme.hairline)
+                    .fill(configuration.isOn ? onTrack : PillieTheme.hairline)
                     .frame(width: 52, height: 32)
                     .overlay(alignment: configuration.isOn ? .trailing : .leading) {
                         Circle()

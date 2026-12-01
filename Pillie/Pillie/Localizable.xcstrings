@@ -77742,6 +77742,1351 @@
         }
       }
     },
+    "settings.blocked_apps.card.on_title.one": {
+      "comment": "App blocking screen, dark card title while blocking is on. %@ is the count of picked apps and categories (\"1 app\", \"1 category\"); used when the total is exactly 1. Line break after the count. [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nwaits for you"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nبانتظارك"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nআপনার অপেক্ষায়"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nt’espera"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nna tebe čeká"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nventer på dig"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nwartet auf dich"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nσε περιμένει"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nte espera"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nodottaa sinua"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nt’attend"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nતમારી રાહ જુએ છે"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nआपके इंतज़ार में"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nte čeka"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nvár rád"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nmenunggumu"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nti aspetta"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@が\n記録を待っています"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nನಿಮಗಾಗಿ ಕಾಯುತ್ತಿದೆ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\n기다리고 있어요"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nനിങ്ങൾക്കായി കാത്തിരിക്കുന്നു"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nतुमच्या प्रतीक्षेत"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nmenunggu kamu"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nventer på deg"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nwacht op je"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nଆପଣଙ୍କ ଅପେକ୍ଷାରେ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nਤੁਹਾਡੀ ਉਡੀਕ ਵਿੱਚ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nczeka na ciebie"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nespera por você"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nestá à tua espera"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nte așteaptă"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nждёт тебя"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nna teba čaká"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nte čaka"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nväntar på dig"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nஉங்களுக்காகக் காத்திருக்கிறது"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nమీ కోసం ఎదురుచూస్తోంది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nรอคุณอยู่"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nseni bekliyor"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nчекає на тебе"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nآپ کے انتظار میں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nđang chờ bạn"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\n在等你"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\n在等你"
+          }
+        }
+      }
+    },
+    "settings.blocked_apps.card.on_title.other": {
+      "comment": "App blocking screen, dark card title while blocking is on. %@ is the count of picked apps and categories (\"4 apps\", \"4 apps and 2 categories\"); used when the total is 2 or more. Line break after the count. [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nwait for you"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nبانتظارك"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nআপনার অপেক্ষায়"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nt’esperen"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nna pauze, dokud neodškrtneš"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nventer på dig"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nwarten auf dich"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nσε περιμένουν"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nte esperan"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\ntauolla, kunnes kuittaat"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nt’attendent"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nતમારી રાહ જુએ છે"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nआपके इंतज़ार में"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nna pauzi dok se ne javiš"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nvár rád"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nmenunggumu"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nti aspettano"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@が\n記録を待っています"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nನಿಮಗಾಗಿ ಕಾಯುತ್ತಿವೆ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\n기다리고 있어요"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nനിങ്ങൾക്കായി കാത്തിരിക്കുന്നു"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nतुमच्या प्रतीक्षेत"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nmenunggu kamu"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nventer på deg"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nwachten op je"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nଆପଣଙ୍କ ଅପେକ୍ଷାରେ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nਤੁਹਾਡੀ ਉਡੀਕ ਵਿੱਚ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nw pauzie, aż odhaczysz"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nesperam por você"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nestão à tua espera"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nte așteaptă"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nждут тебя"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nna pauze, kým neodškrtneš"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nna pavzi, dokler ne odkljukaš"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nväntar på dig"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nஉங்களுக்காகக் காத்திருக்கின்றன"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nమీ కోసం ఎదురుచూస్తున్నాయి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nรอคุณอยู่"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nseni bekliyor"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nчекають на тебе"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nآپ کے انتظار میں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\nđang chờ bạn"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\n在等你"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\n在等你"
+          }
+        }
+      }
+    },
+    "settings.blocked_apps.card.on_body": {
+      "comment": "App blocking screen, line under the dark card title. %@ is her reminder time (\"8:00 AM\"). The picked apps pause then and open again once she logs her dose. [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They pause at %@ and open again once you’ve checked in."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تتوقف مؤقتًا عند %@، وتُفتح من جديد بعد أن تسجّلي."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@-এ সেগুলো পজ হবে, আর টিক দেওয়ার পর আবার খোলা যাবে।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es posen en pausa a les %@ i es tornen a obrir quan hagis confirmat."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pozastaví se v %@ a znovu se otevřou, jakmile odškrtneš."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De sættes på pause kl. %@ og åbner igen, når du har krydset af."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie pausieren um %@ und öffnen sich wieder, sobald du abgehakt hast."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μπαίνουν σε παύση στις %@ και ανοίγουν ξανά μόλις το σημειώσεις."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se pausan a las %@ y se vuelven a abrir cuando lo hayas marcado."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne menevät tauolle klo %@ ja aukeavat taas, kun olet kuitannut."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elles se mettent en pause à %@ et se rouvrent dès que tu as validé."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ સમયે તે થોભી જશે અને તમે નોંધ કરી લો પછી ફરી ખૂલશે."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ पर वे रुक जाते हैं और दर्ज करने के बाद फिर से खुल जाते हैं।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pauziraju se u %@ i ponovno se otvaraju čim se javiš."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szünetelnek ekkor: %@, és újra megnyílnak, amint kipipáltad."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikasinya dijeda pukul %@ dan terbuka lagi setelah kamu check-in."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vanno in pausa alle %@ e si riaprono appena hai confermato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@に一時停止し、記録するとまた開けるようになります。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ಸಮಯದಲ್ಲಿ ಅವು ತಡೆಹಿಡಿಯಲ್ಪಡುತ್ತವೆ, ನೀವು ದಾಖಲಿಸಿದ ನಂತರ ಮತ್ತೆ ತೆರೆಯುತ್ತವೆ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@에 일시 중지되고, 체크하면 다시 열려요."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ സമയത്ത് അവ പോസ് ആകും, നിങ്ങൾ രേഖപ്പെടുത്തിക്കഴിഞ്ഞാൽ വീണ്ടും തുറക്കാം."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ला ती थांबतात आणि नोंद केल्यानंतर पुन्हा उघडता येतात."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apl itu dijeda pada %@ dan dibuka semula selepas kamu sahkan."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De settes på pause kl. %@ og åpnes igjen når du har krysset av."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ze pauzeren om %@ en gaan weer open zodra je hebt afgevinkt."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ସମୟରେ ସେଗୁଡ଼ିକ ବିରାମରେ ରହିବ, ଏବଂ ଦର୍ଜ କରିସାରିବା ପରେ ପୁଣି ଖୋଲିବ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ’ਤੇ ਉਹ ਰੁਕ ਜਾਂਦੀਆਂ ਹਨ ਅਤੇ ਦਰਜ ਕਰਨ ਤੋਂ ਬਾਅਦ ਮੁੜ ਖੁੱਲ੍ਹ ਜਾਂਦੀਆਂ ਹਨ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wstrzymują się o %@ i otwierają znowu, gdy odhaczysz."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eles pausam às %@ e abrem de novo assim que você registrar."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ficam em pausa às %@ e voltam a abrir assim que registares."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se pun pe pauză la %@ și se redeschid după ce bifezi."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В %@ они встают на паузу и снова открываются, как только ты отметишься."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pozastavia sa o %@ a znova sa otvoria, keď odškrtneš."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ob %@ se zaustavijo in se znova odprejo, ko odkljukaš."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De pausas kl. %@ och öppnas igen när du har bockat av."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ நேரத்தில் அவை இடைநிறுத்தப்படும், நீங்கள் பதிவு செய்த பிறகு மீண்டும் திறக்கும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ సమయంలో అవి పాజ్ అవుతాయి, మీరు నమోదు చేశాక మళ్లీ తెరుచుకుంటాయి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แอปจะหยุดชั่วคราวตอน %@ และเปิดได้อีกครั้งเมื่อคุณเช็กอินแล้ว"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saat %@ olunca duraklar, işaretledikten sonra yeniden açılırlar."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "О %@ вони стають на паузу й знову відкриваються, щойно ти відмітишся."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ پر یہ رک جاتی ہیں اور درج کرنے کے بعد پھر سے کھل جاتی ہیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chúng tạm dừng lúc %@ và mở lại khi bạn đã điểm danh."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "它们会在 %@ 暂停，打卡后就能再次打开。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "它們會在 %@ 暫停，打卡後就能再次開啟。"
+          }
+        }
+      }
+    },
+    "settings.blocked_apps.card.off_title": {
+      "comment": "App blocking screen, white card title while blocking is switched off but apps are still picked. [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blocking is off"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حظر التطبيقات متوقف"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "অ্যাপ ব্লকিং বন্ধ"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El bloqueig està desactivat"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blokování je vypnuté"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appblokering er slået fra"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die App-Sperre ist aus"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ο αποκλεισμός είναι ανενεργός"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El bloqueo está apagado"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sovellusesto on pois päältä"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le blocage est désactivé"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ઍપ બ્લૉકિંગ બંધ છે"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऐप ब्लॉकिंग बंद है"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blokiranje je isključeno"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az appblokkolás ki van kapcsolva"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blokir aplikasi mati"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il blocco è disattivo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリブロックはオフです"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಆ್ಯಪ್ ನಿರ್ಬಂಧ ಆಫ್ ಆಗಿದೆ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱 차단이 꺼져 있어요"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ആപ്പ് ബ്ലോക്കിംഗ് ഓഫാണ്"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ॲप ब्लॉकिंग बंद आहे"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sekatan apl dimatikan"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appblokkering er av"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appblokkering staat uit"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆପ୍ ବ୍ଲକିଂ ବନ୍ଦ ଅଛି"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਐਪ ਬਲੌਕਿੰਗ ਬੰਦ ਹੈ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blokowanie jest wyłączone"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O bloqueio está desligado"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O bloqueio está desligado"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blocarea e oprită"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Блокировка выключена"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blokovanie je vypnuté"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blokiranje je izklopljeno"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appblockering är av"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ஆப் தடுப்பு ஆஃப் ஆக உள்ளது"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "యాప్ బ్లాకింగ్ ఆఫ్‌లో ఉంది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การบล็อกแอปปิดอยู่"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulama engelleme kapalı"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Блокування вимкнене"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ایپ بلاکنگ بند ہے"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã tắt chặn ứng dụng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用屏蔽已关闭"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 封鎖已關閉"
+          }
+        }
+      }
+    },
+    "settings.blocked_apps.card.off_body": {
+      "comment": "App blocking screen, line under \"Blocking is off\". %@ is her reminder time (\"8:00 AM\"). Her picked apps are kept for when she turns blocking back on. [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing pauses at %@. Your picks are kept for when you turn it back on."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لن يتوقف شيء عند %@. اختياراتك محفوظة لحين تشغيله من جديد."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@-এ কিছুই পজ হবে না। আবার চালু করলে কাজে লাগবে বলে আপনার বাছাইগুলো রাখা আছে।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A les %@ no es posa res en pausa. Les teves tries es guarden per quan el tornis a activar."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "V %@ se nic nepozastaví. Tvůj výběr zůstane uložený, až blokování zase zapneš."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intet sættes på pause kl. %@. Dine valg gemmes, til du slår den til igen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um %@ pausiert nichts. Deine Auswahl bleibt gespeichert, bis du die Sperre wieder einschaltest."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Τίποτα δεν μπαίνει σε παύση στις %@. Οι επιλογές σου μένουν αποθηκευμένες για όταν τον ενεργοποιήσεις ξανά."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada se pausa a las %@. Tus elecciones se guardan para cuando lo vuelvas a activar."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikään ei mene tauolle klo %@. Valintasi pysyvät tallessa siihen, kun otat eston taas käyttöön."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien ne se met en pause à %@. Tes choix sont gardés pour quand tu le réactiveras."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ સમયે કંઈ થોભશે નહીં. તમે ફરી ચાલુ કરો ત્યારે માટે તમારી પસંદગીઓ સાચવેલી રહેશે."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ पर कुछ भी नहीं रुकेगा। आपकी चुनी हुई चीज़ें तब के लिए सहेजी रहेंगी, जब आप इसे फिर से चालू करेंगी।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "U %@ se ništa ne pauzira. Tvoj odabir ostaje spremljen za kad ponovno uključiš blokiranje."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekkor semmi sem szünetel: %@. A választásaid megmaradnak arra az időre, amikor újra bekapcsolod."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak ada yang dijeda pukul %@. Pilihanmu tetap disimpan untuk saat kamu menyalakannya lagi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle %@ non va in pausa nulla. Le tue scelte restano salvate per quando lo riattivi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@になっても何も一時停止しません。選んだアプリは、またオンにするときのために残しておきます。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ಸಮಯದಲ್ಲಿ ಯಾವುದೂ ತಡೆಹಿಡಿಯಲ್ಪಡುವುದಿಲ್ಲ. ನೀವು ಮತ್ತೆ ಆನ್ ಮಾಡಿದಾಗ ಬಳಸಲು ನಿಮ್ಮ ಆಯ್ಕೆಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@에 아무것도 일시 중지되지 않아요. 고른 항목은 다시 켤 때를 위해 그대로 남아 있어요."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ സമയത്ത് ഒന്നും പോസ് ആകില്ല. വീണ്ടും ഓണാക്കുമ്പോഴേക്ക് നിങ്ങളുടെ തിരഞ്ഞെടുപ്പുകൾ സൂക്ഷിച്ചിട്ടുണ്ട്."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ला काहीही थांबणार नाही. पुन्हा चालू कराल तेव्हासाठी तुमच्या निवडी जपून ठेवल्या आहेत."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiada apa yang dijeda pada %@. Pilihan kamu disimpan untuk bila kamu hidupkannya semula."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingenting settes på pause kl. %@. Valgene dine er lagret til du slår den på igjen."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Om %@ pauzeert er niets. Je keuzes blijven bewaard voor als je het weer aanzet."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ସମୟରେ କିଛି ବିରାମରେ ରହିବ ନାହିଁ। ଆପଣ ବାଛିଥିବା ଆପ୍ ସାଇତା ହୋଇ ରହିବ, ପୁଣି ଚାଲୁ କଲେ କାମରେ ଆସିବ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ’ਤੇ ਕੁਝ ਨਹੀਂ ਰੁਕੇਗਾ। ਜਦੋਂ ਤੁਸੀਂ ਇਸਨੂੰ ਮੁੜ ਚਾਲੂ ਕਰੋਗੇ, ਉਦੋਂ ਲਈ ਤੁਹਾਡੀਆਂ ਚੋਣਾਂ ਸਾਂਭੀਆਂ ਰਹਿਣਗੀਆਂ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O %@ nic się nie wstrzyma. Twoje wybory zostaną zachowane na czas, gdy znów włączysz blokowanie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada pausa às %@. Suas escolhas ficam guardadas para quando você ligar de novo."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada fica em pausa às %@. As tuas escolhas ficam guardadas para quando o voltares a ligar."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nimic nu se pune pe pauză la %@. Alegerile tale rămân păstrate pentru când o pornești din nou."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В %@ ничего не встанет на паузу. Твой выбор сохранён на случай, если снова её включишь."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O %@ sa nič nepozastaví. Tvoj výber zostane uložený, kým blokovanie znova nezapneš."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ob %@ se nič ne zaustavi. Tvoja izbira ostane shranjena za takrat, ko blokiranje spet vklopiš."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inget pausas kl. %@. Dina val sparas tills du slår på den igen."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ நேரத்தில் எதுவும் இடைநிறுத்தப்படாது. மீண்டும் ஆன் செய்யும்போது பயன்படுத்த உங்கள் தேர்வுகள் சேமிக்கப்பட்டுள்ளன."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ సమయంలో ఏదీ పాజ్ కాదు. మీరు మళ్లీ ఆన్ చేసినప్పుడు వాడేందుకు మీ ఎంపికలు అలాగే ఉంటాయి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตอน %@ จะไม่มีอะไรหยุดชั่วคราว แอปที่คุณเลือกยังเก็บไว้สำหรับตอนที่เปิดอีกครั้ง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saat %@ olunca hiçbir şey durmaz. Seçimlerin, tekrar açtığın zamana kadar saklı kalır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "О %@ ніщо не стане на паузу. Твій вибір збережено на випадок, якщо знову ввімкнеш блокування."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ پر کچھ نہیں رکے گا۔ آپ کے انتخاب تب کے لیے محفوظ رہیں گے جب آپ اسے دوبارہ آن کریں گی۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có gì tạm dừng lúc %@. Lựa chọn của bạn vẫn được giữ cho lần bật lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 不会暂停任何应用。你选的项目会保留，等你再次开启时使用。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 不會暫停任何 App。你選的項目會保留，等你再次開啟時使用。"
+          }
+        }
+      }
+    },
     "settings.blocked_apps.edit": {
       "comment": "Editor action [standard]",
       "localizations": {
