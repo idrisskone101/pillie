@@ -1,0 +1,15 @@
+# Cycle day sheet in Arabic (ENG-270): the week reads right to left, and a
+# swipe from left to right shows the next week.
+launch -AppleLanguages "(ar)" -AppleLocale ar
+openurl "pillie://debug/fixed-now?at=2026-12-01T15:00:00Z"
+openurl "pillie://debug/pill-pack?active=21&break=7&day=17&lang=ar"
+wait id developerMenuAvatarButton 15
+tap --label الإعدادات
+wait id settingsReminderRuler 10
+gesture scroll-down
+tap --id settingsCycleDayRow
+wait id cycleDayTitle
+shot ar-cycle-open
+swipe --start-x 80 --start-y 600 --end-x 330 --end-y 600 --duration 0.3
+wait id cycleDayTile.22
+shot ar-cycle-next-week

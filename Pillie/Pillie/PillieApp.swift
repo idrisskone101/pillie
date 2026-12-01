@@ -930,6 +930,22 @@ struct PillieApp: App {
             }
             DebugQA.applyRoutineDay(method.contraceptiveMethod, cycleDay: day, store: store)
             reconcileScreenTimeState()
+        case "/pill-pack":
+            // QA shortcut: an onboarded Plus pill user on any pack, at cycle day `day`.
+            let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+            func value(_ name: String) -> Int? { query.first(where: { $0.name == name })?.value.flatMap(Int.init) }
+            guard let active = value("active") else {
+                os.Logger(subsystem: "com.idrisskone.pillie", category: "qa")
+                    .error("Pillie QA pill-pack ignored unreadable query \(url.query ?? "nil", privacy: .public)")
+                return
+            }
+            let breakKind: PackRegimen.BreakKind = query.first(where: { $0.name == "kind" })?.value == "none" ? .noPills : .sugarPills
+            DebugQA.applyPillPack(
+                PackRegimen(activeDays: active, breakDays: value("break") ?? 0, breakKind: breakKind),
+                cycleDay: value("day") ?? 1,
+                store: store
+            )
+            reconcileScreenTimeState()
         case "/history-state":
             let state = URLComponents(url: url, resolvingAgainstBaseURL: false)?
                 .queryItems?

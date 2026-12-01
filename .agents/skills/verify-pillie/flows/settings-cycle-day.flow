@@ -1,0 +1,83 @@
+# Cycle day sheet (ENG-270, CycleDaySheet.swift) on every pack shape, then the
+# patch and ring stepper, then Arabic. The clock is pinned so weekdays are stable.
+# Pill 17 of 21 + 7 on Tue 1 Dec: tap pill 19, Save, and Home reads pill 19.
+launch
+openurl "pillie://debug/fixed-now?at=2026-12-01T15:00:00Z"
+openurl "pillie://debug/pill-pack?active=21&break=7&day=17&lang=en"
+wait text Today 15
+tap --label Settings
+wait id settingsCycleDayRow
+gesture scroll-up
+gesture scroll-down
+tap --id settingsCycleDayRow
+wait label "Pill 17, of 28"
+shot pill-17-open
+tap --id cycleDayTile.19
+wait label "Pill 19, of 28"
+shot pill-19-picked
+tap --id cycleDaySave
+gone id cycleDayTitle
+wait label "Cycle day, Day 19"
+tap --label Today
+wait text "Pill 19 of 28"
+shot home-after-save
+
+# 24 + 4 on a sugar pill: the last week shows four sugar pills.
+openurl "pillie://debug/pill-pack?active=24&break=4&day=26&lang=en"
+tap --label Settings
+wait id settingsCycleDayRow
+gesture scroll-up
+gesture scroll-down
+tap --id settingsCycleDayRow
+wait label "Sugar pill 2, of 4"
+shot pack-24-4
+swipe --start-x 200 --start-y 470 --end-x 200 --end-y 860 --duration 0.4
+gone id cycleDayTitle
+
+# A custom 30 + 5 with no-pill breaks: five weeks, a short last week.
+openurl "pillie://debug/pill-pack?active=30&break=5&kind=none&day=33&lang=en"
+tap --label Settings
+wait id settingsCycleDayRow
+gesture scroll-up
+gesture scroll-down
+tap --id settingsCycleDayRow
+wait label "Break day 3, of 5"
+shot pack-custom
+swipe --start-x 200 --start-y 470 --end-x 200 --end-y 860 --duration 0.4
+gone id cycleDayTitle
+
+# A long 88 + 3 pack: 13 weeks read "Week 6 of 13"; swipe to week 7.
+openurl "pillie://debug/pill-pack?active=88&break=3&day=40&lang=en"
+tap --label Settings
+wait id settingsCycleDayRow
+gesture scroll-up
+gesture scroll-down
+tap --id settingsCycleDayRow
+wait label "Pill 40, of 91"
+shot pack-long
+swipe --start-x 330 --start-y 600 --end-x 80 --end-y 600 --duration 0.3
+wait id cycleDayTile.43
+shot pack-long-next-week
+swipe --start-x 200 --start-y 470 --end-x 200 --end-y 860 --duration 0.4
+gone id cycleDayTitle
+
+# Patch and ring keep the day stepper (the board is pill only).
+openurl "pillie://debug/routine-day?method=patch&day=10&lang=en"
+tap --label Settings
+wait id settingsCycleDayRow
+gesture scroll-up
+gesture scroll-down
+tap --id settingsCycleDayRow
+wait label Save
+expect-not id cycleDayTitle
+shot patch-stepper
+swipe --start-x 200 --start-y 300 --end-x 200 --end-y 860 --duration 0.4
+gone label Save
+openurl "pillie://debug/routine-day?method=ring&day=10&lang=en"
+tap --label Settings
+wait id settingsCycleDayRow
+gesture scroll-up
+gesture scroll-down
+tap --id settingsCycleDayRow
+wait label Save
+shot ring-stepper
