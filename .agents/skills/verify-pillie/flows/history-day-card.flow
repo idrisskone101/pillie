@@ -40,7 +40,7 @@ wait text "Pill 17 is due at" 10
 shot deselected-back-to-today
 tap --id historyEditableDay.2026-11.4
 wait text "Pill 4 is still in the pack" 10
-tap --id historyEditableDay.2026-11.17
+tap --id historyDay.2026-11.17
 wait text "Pill 17 is due at" 10
 shot today-tap-goes-back
 tap --id historyMonthPrevious
