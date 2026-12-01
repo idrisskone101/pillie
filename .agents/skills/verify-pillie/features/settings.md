@@ -166,6 +166,16 @@ navigation bar is hidden; the left-edge swipe still goes back.
   never asked, refused; the sheet from the Home card; Japanese (with the
   Settings row), German, and Arabic right to left. `/blocking-picks?picks=4,2`
   changes the stand-in picks under an open screen.
+- `flows/type-fallback-latin-cjk-cyrillic.flow` and
+  `flows/type-fallback-rtl-indic-thai.flow` (ENG-250) — Home, History,
+  Settings and the App blocking screen in 13 languages (en, de, ja, zh-Hans,
+  ko, ru, el; ar, ur, hi, bn, ta, th). Run them after touching `Font.pillie`,
+  `ScriptFontCascade` or `pillieTracking`: non-Latin text draws in Apple's
+  rounded system font behind Allo, digits stay in Allo, and Arabic, Urdu,
+  Indic and Thai lose letter spacing. Give each its own locked run.
+- `flows/perf-script-fallback.flow` (ENG-250) — `perf.flow` in Russian, where
+  every Allo call site goes through `ScriptFontCascade`. Compare its
+  `frames.json` and `perf-launch.json` with `perf.flow` on the same build.
 - `flows/settings-reminder-messages.flow` — opens Reminder messages on the
   default copy, switches tone to Direct then Gentle (both banners change),
   then in the pencil's edit sheet blanks the daily title and cancels with X
