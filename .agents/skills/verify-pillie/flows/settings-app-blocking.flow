@@ -1,0 +1,128 @@
+# App blocking screen (ENG-255, BlockedAppsEditor.swift): one shot per state
+# on the board (A2 · App blocking sub-screen · all states). Pushed from
+# Settings with the glass back button, a sheet with the glass close button
+# from the Home card. The simulator cannot pick apps, so `picks=4,2` on any
+# debug link stands in for 4 apps and 2 categories, `picks=0` for none
+# (`/blocking-picks` changes nothing else). The switch saves on tap; there is no Done.
+fresh
+launch
+wait text "Get started" 15
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+
+# Nothing picked: no switch and no Pick apps row, Pick apps in the card.
+tap --label Settings
+wait id settingsLanguageRow
+gesture scroll-down
+tap --id settingsAppBlockingRow
+wait id blockedAppsNothingPicked
+expect id settingsSubScreenBack
+expect id blockedAppsPickApps
+expect-not id blockedAppsEnabledToggle
+expect-not id blockedAppsPickAppsRow
+shot nothing-picked
+
+# On with apps and categories: the dark card.
+openurl "pillie://debug/blocking-picks?picks=4,2"
+wait id blockedAppsCardOn
+expect text "They pause at 8:00 AM"
+expect id blockedAppsPickAppsRow
+shot on-apps-and-categories
+
+# On with apps only.
+openurl "pillie://debug/blocking-picks?picks=4"
+wait id blockedAppsCardOn
+shot on-apps
+
+# Off: the switch turns the card white and saves at once.
+openurl "pillie://debug/blocking-picks?picks=4,2"
+tap --id blockedAppsEnabledToggle
+wait id blockedAppsCardOff
+expect text "Nothing pauses at 8:00 AM"
+shot off
+# The setting outlives the screen: back, in again, still off.
+tap --id settingsSubScreenBack
+wait id settingsAppBlockingRow
+tap --id settingsAppBlockingRow
+wait id blockedAppsCardOff
+tap --id blockedAppsEnabledToggle
+wait id blockedAppsCardOn
+tap --id settingsSubScreenBack
+wait id settingsAppBlockingRow
+
+# Screen Time never asked: the lead-in, then Continue (the simulator approves).
+openurl pillie://debug/screen-time-unasked
+tap --id settingsAppBlockingRow
+wait id blockedAppsLeadIn
+expect text "Apple asks next"
+shot never-asked
+tap --id blockedAppsLeadInContinue
+wait id blockedAppsCardOn
+tap --id settingsSubScreenBack
+wait id settingsAppBlockingRow
+
+# Screen Time refused: the reason and Try again.
+openurl "pillie://debug/screen-time-refused?reason=conflict"
+tap --id settingsAppBlockingRow
+wait id blockedAppsScreenTimeRefused
+expect id blockedAppsTryAgain
+shot refused
+openurl "pillie://debug/screen-time-refused?reason=none"
+tap --id blockedAppsTryAgain
+wait id blockedAppsCardOn
+tap --id settingsSubScreenBack
+wait id settingsAppBlockingRow
+
+# The sheet form from the Home card, nothing picked, then picked.
+openurl "pillie://debug/blocking-picks?picks=0"
+tap --label Today
+wait id homeBlockingStatusCardCTA 10
+tap --id homeBlockingStatusCardCTA
+wait id blockedAppsNothingPicked
+expect id settingsSubScreenClose
+shot sheet-home-nothing-picked
+openurl "pillie://debug/blocking-picks?picks=4,2"
+wait id blockedAppsCardOn
+shot sheet-home-on
+tap --id settingsSubScreenClose
+gone id blockedAppsCardOn
+
+# German and Japanese, on and off. Japanese also shows the Settings row's
+# "No apps selected" under the title instead of cut off.
+openurl "pillie://debug/blocking-picks?picks=0&lang=ja"
+tap --label 設定
+wait id settingsLanguageRow
+gesture scroll-down
+wait id settingsAppBlockingRow
+shot ja-settings-row
+tap --id settingsAppBlockingRow
+wait id blockedAppsNothingPicked
+shot ja-nothing-picked
+openurl "pillie://debug/blocking-picks?picks=4,2"
+wait id blockedAppsCardOn
+shot ja-on
+tap --id blockedAppsEnabledToggle
+wait id blockedAppsCardOff
+shot ja-off
+tap --id blockedAppsEnabledToggle
+wait id blockedAppsCardOn
+openurl "pillie://debug/blocking-picks?lang=de"
+wait id blockedAppsCardOn
+shot de-on
+tap --id blockedAppsEnabledToggle
+wait id blockedAppsCardOff
+shot de-off
+tap --id blockedAppsEnabledToggle
+wait id blockedAppsCardOn
+
+# Right to left.
+launch -AppleLanguages "(ar)" -AppleLocale ar
+openurl "pillie://debug/plus-home?lang=ar&picks=4,2"
+wait id developerMenuAvatarButton 15
+tap --label الإعدادات
+wait id settingsLanguageRow
+gesture scroll-down
+tap --id settingsAppBlockingRow
+wait id blockedAppsCardOn
+shot ar-on
+openurl "pillie://debug/blocking-picks?picks=0&lang=en"
