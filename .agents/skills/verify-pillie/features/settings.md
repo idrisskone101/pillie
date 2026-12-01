@@ -84,8 +84,8 @@ navigation bar is hidden; the left-edge swipe still goes back.
   Plus accounts; a free account gets a `PlusUpsellSheet`. With picks the row
   shows the paused-app icon row (`PausedAppsRow.swift`: real icons from iOS,
   grey tiles on the simulator) over "4 apps and 2 categories" and "wait until
-  you check in"; with none it reads "No apps selected", under the title when
-  it does not fit beside it (Japanese). The screen has one card and no Done
+  you check in"; with none it reads "No apps selected", on two lines when it is
+  long (Japanese). The screen has one card and no Done
   button. With picks the card is dark while blocking is on
   (`#blockedAppsCardOn`, "4 apps and 2 categories wait for you" and the
   reminder time) and white while it is off (`#blockedAppsCardOff`); the

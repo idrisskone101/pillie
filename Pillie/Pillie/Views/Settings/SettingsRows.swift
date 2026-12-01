@@ -74,9 +74,9 @@ struct SettingsNavigationRow: View {
     let title: String
     var value: SettingsRowValue = .none
     var trailing: CGFloat = 20
-    /// A long value moves under the title instead of shrinking to an
+    /// A long value wraps to a second line instead of shrinking to an
     /// ellipsis ("No apps selected" in Japanese on the App blocking row).
-    var stacksLongValue = false
+    var wrapsValue = false
     let action: () -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -86,14 +86,17 @@ struct SettingsNavigationRow: View {
             HStack(spacing: SettingsRowMetrics.iconGap) {
                 PillieIcon(glyph, tone: tone, size: SettingsRowMetrics.iconSize)
                 if dynamicTypeSize.isAccessibilitySize {
-                    stacked
-                } else if stacksLongValue {
-                    ViewThatFits(in: .horizontal) {
-                        inline
-                        stacked
+                    VStack(alignment: .leading, spacing: 4) {
+                        titleText
+                        valueText
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 } else {
-                    inline
+                    titleText
+                        .layoutPriority(1)
+                    Spacer(minLength: 4)
+                    valueText
+                        .multilineTextAlignment(.trailing)
                 }
                 PillieIcon(.chevronRight, tone: .muted, size: 16)
             }
@@ -103,24 +106,6 @@ struct SettingsNavigationRow: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-    }
-
-    @ViewBuilder
-    private var inline: some View {
-        HStack(spacing: SettingsRowMetrics.iconGap) {
-            titleText
-                .layoutPriority(1)
-            Spacer(minLength: 4)
-            valueText
-        }
-    }
-
-    private var stacked: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            titleText
-            valueText
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var titleText: some View {
@@ -140,7 +125,7 @@ struct SettingsNavigationRow: View {
             Text(text)
                 .font(.pillie(15))
                 .foregroundStyle(PillieTheme.textMuted)
-                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : (wrapsValue ? 2 : 1))
                 .minimumScaleFactor(0.75)
         case .plus:
             HStack(spacing: 4) {

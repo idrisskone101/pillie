@@ -88,7 +88,7 @@ tap --id settingsSubScreenClose
 gone id blockedAppsCardOn
 
 # German and Japanese, on and off. Japanese also shows the Settings row's
-# "No apps selected" under the title instead of cut off.
+# "No apps selected" on two lines instead of cut off.
 openurl "pillie://debug/blocking-picks?picks=0&lang=ja"
 tap --label 設定
 wait id settingsLanguageRow
