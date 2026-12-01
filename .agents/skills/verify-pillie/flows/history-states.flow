@@ -1,0 +1,36 @@
+# History calendar states from the ENG-260 / ENG-256 boards: a normal month with
+# done runs, missed days and the coming break, the month ahead, months before the
+# start (one of them six weeks tall), pills taken before Pillie, a passed break,
+# and day one. Each state is seeded by /history-state and pinned with /fixed-now.
+launch
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl pillie://debug/history-state?state=board&lang=en
+wait text Today 15
+tap --label History
+wait id historyMonthTitle 10
+wait text "November 2026" 10
+shot board-november
+tap --id historyMonthNext
+wait text "December 2026" 10
+shot ahead-december
+tap --id historyMonthPrevious
+wait text "November 2026" 10
+tap --id historyMonthPrevious
+wait text "October 2026" 10
+shot before-start-october
+tap --id historyMonthPrevious
+wait text "September 2026" 10
+tap --id historyMonthPrevious
+wait text "August 2026" 10
+# August 2026 starts on a Saturday: six week rows with a Sunday week start.
+shot six-week-august
+openurl pillie://debug/history-state?state=midpack&lang=en
+wait text "November 2026" 10
+shot midpack-november
+openurl pillie://debug/history-state?state=dayone&lang=en
+wait text "November 2026" 10
+shot dayone-november
+openurl pillie://debug/fixed-now?at=2026-11-29T15:00:00Z
+openurl pillie://debug/history-state?state=afterbreak&lang=en
+wait text "November 2026" 10
+shot afterbreak-november

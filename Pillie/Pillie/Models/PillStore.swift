@@ -1748,44 +1748,42 @@ class PillStore {
     /// pack, marketing calendar). Sets `appActivatedDate` to the pack start so
     /// unmarked past due days resolve as missed instead of no-data.
     func replacePack(with plan: DebugPackHistoryPlan) {
+        replacePacks(with: [plan])
+    }
+
+    /// Replaces every pack with the given plans, oldest first; the last one is live.
+    /// A plan's `firstLiveDaysAgo` marks the days before it as backfilled before Pillie.
+    func replacePacks(with plans: [DebugPackHistoryPlan]) {
         try? modelContext.delete(model: PillDay.self)
         try? modelContext.delete(model: PillPack.self)
 
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: PillieClock.now)
-        let startDate = calendar.date(
-            byAdding: .day,
-            value: -plan.startDaysAgo,
-            to: today
-        ) ?? today
+        var earliestStart = today
 
-        let pack = PillPack(
-            method: .pill,
-            pillRegimen: .twentyOneSeven,
-            startDate: startDate,
-            packNumber: 1,
-            isCurrent: true
-        )
-        modelContext.insert(pack)
-
-        for (offset, status) in plan.pastStatuses.enumerated() {
-            guard let date = calendar.date(
-                byAdding: .day,
-                value: offset,
-                to: startDate
-            ) else { continue }
-            let action: PillDay.ActionType = status == .breakDay ? .pillBreak : .pillActive
-            modelContext.insert(
-                PillDay(
-                    date: date,
-                    status: status,
-                    actionType: action,
-                    pack: pack
-                )
+        for (index, plan) in plans.enumerated() {
+            let startDate = calendar.date(byAdding: .day, value: -plan.startDaysAgo, to: today) ?? today
+            earliestStart = min(earliestStart, startDate)
+            let pack = PillPack(
+                method: .pill,
+                pillRegimen: .twentyOneSeven,
+                startDate: startDate,
+                packNumber: index + 1,
+                isCurrent: index == plans.count - 1,
+                firstLiveDay: plan.firstLiveDaysAgo.flatMap {
+                    calendar.date(byAdding: .day, value: -$0, to: today)
+                }
             )
+            modelContext.insert(pack)
+
+            for (offset, status) in plan.pastStatuses.enumerated() {
+                guard let date = calendar.date(byAdding: .day, value: offset, to: startDate) else { continue }
+                let action: PillDay.ActionType = status == .breakDay ? .pillBreak : .pillActive
+                modelContext.insert(PillDay(date: date, status: status, actionType: action, pack: pack))
+            }
         }
 
-        appActivatedDate = startDate
+        appActivatedDate = earliestStart
         try? modelContext.save()
         refreshPacks()
         rebuildReadIndexes()
