@@ -28,7 +28,8 @@ shot cover-logged
 
 wait text "Sugar pill 1 of 7" 15
 gone id shakeConfirmStage 10
-expect text "Take pill"
+expect id homeTakeButton
+expect text "Take sugar pill 1"
 gone text "not checked in yesterday" 5
 gone text "Taken today" 5
 shot home-after

@@ -14,7 +14,7 @@ wait text "Sugar pill 7 of 7" 10
 wait text "Take sugar pill 7" 10
 shot sugar-due
 tap --label History
-wait text "Your month so far" 10
+wait id historyMonthTitle 10  # History since ENG-260
 expect label "September 28, 2026: Today"
 shot history-sugar-due
 tap --label Today
@@ -34,7 +34,7 @@ wait text "Shake to check in" 10
 tap --id shakeTapToConfirmFallback
 wait text "Taken today" 15
 tap --label History
-wait text "Your month so far" 10
+wait id historyMonthTitle 10  # History since ENG-260
 expect label "September 28, 2026: Done"
 shot history
 tap --label Today

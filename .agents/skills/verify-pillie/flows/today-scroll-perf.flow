@@ -1,5 +1,6 @@
 # Home scrolls smoothly while the pill card's Take button rides above the tab
-# capsule (ENG-263). The pack type sheet restarts the pack at pill 1 today, so
+# capsule (ENG-263). The pack type sheet restarts the pack at pill 1 today (24 + 4,
+# since a fresh pack is already the standard one), so
 # a pill stays due across the probe's relaunch. `frames homescroll` relaunches at
 # the largest standard text size, where the card runs past the capsule, and
 # scrolls Home down and up three times (TabSwitchFrameProbe.runHomeScrollLoop).
@@ -11,8 +12,8 @@ wait text "Today" 15
 tap --id homePackOptions
 wait id homePackChangeType 5
 tap --id homePackChangeType
-wait id packSheet.21_7 10
-tap --id packSheet.21_7
+wait id packSheet.24_4 10
+tap --id packSheet.24_4
 wait text "Clear your history?" 10
 tap --label "Clear and save"
 wait id homeTakeButton 10

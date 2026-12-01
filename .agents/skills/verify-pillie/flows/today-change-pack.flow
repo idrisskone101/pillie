@@ -34,14 +34,14 @@ tap --id packSheet.24_4
 wait text "Clear your history?" 10
 tap --label "Clear and save"
 wait text "Pill 1 of 28" 10
-expect text "New pack · 24/4"
+expect text "Due today"  # started after the day's reminder: the first day is never late (ENG-256)
 gone text "Late · still time until" 2
 shot after-24-4
 
 # A pack started after the day's reminder is not late before its first reminder.
 openurl pillie://debug/fixed-now?at=2026-09-29T07:00:00Z
 wait text "Pill 1 of 28" 10
-expect text "New pack · 24/4"
+expect text "Due 8:00 AM"
 shot before-first-reminder
 
 # The first reminder closes pill 1's window unlogged.
@@ -60,8 +60,8 @@ wait id packSheet.custom 10
 tap --id packSheet.21_7
 wait text "Clear your history?" 10
 tap --label "Clear and save"
-wait text "New pack · Standard" 10
-expect text "Pill 1 of 28"
+wait text "Pill 1 of 28" 10
+expect text "Due 8:00 AM"
 gone text "Late · still time until" 2
 shot new-pack-before-reminder
 openurl pillie://debug/fixed-now?at=off
