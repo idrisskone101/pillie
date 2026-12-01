@@ -10,6 +10,8 @@ enum HistoryMonthMetrics {
     static let rowSpacing: CGFloat = 10
     static let circleSize: CGFloat = 44
     static let runInset: CGFloat = 3
+    /// The selected day's ring (a 2 pt cream gap and a 2 pt ink line) reaches this far past its row.
+    static let selectionOutset: CGFloat = 4
 
     static func weeksHeight(weekCount: Int) -> CGFloat {
         guard weekCount > 0 else { return 0 }
@@ -21,23 +23,63 @@ enum HistoryMonthMetrics {
     }
 }
 
-/// One month's week rows. It is a pure function of its model, so the pager can
-/// rebind a page without touching the store.
+/// Which day the History month has selected (ENG-268). Pages read it in their
+/// body, so a tap redraws the one or two week rows whose cells changed and never
+/// rebuilds a month's models.
+@MainActor
+@Observable
+final class HistoryDaySelection {
+    private(set) var date: Date?
+    private(set) var monthID: String?
+    private(set) var day: Int?
+
+    func select(_ date: Date, monthID: String, day: Int) {
+        self.date = date
+        self.monthID = monthID
+        self.day = day
+    }
+
+    func clear() {
+        date = nil
+        monthID = nil
+        day = nil
+    }
+
+    func selectedDay(inMonth id: String) -> Int? {
+        monthID == id ? day : nil
+    }
+}
+
+/// One month's week rows. It is a pure function of its model and the selection,
+/// so the pager can rebind a page without touching the store.
 struct HistoryMonthPage: View, Equatable {
     let model: HistoryMonthModel
+    let selection: HistoryDaySelection
+    /// Set only on the rebind that follows a correction, so a recycled page never animates.
+    var changeAnimation: Animation?
     var onDayTap: ((Int) -> Void)?
 
     static func == (lhs: HistoryMonthPage, rhs: HistoryMonthPage) -> Bool {
-        lhs.model == rhs.model && (lhs.onDayTap == nil) == (rhs.onDayTap == nil)
+        lhs.model == rhs.model && lhs.selection === rhs.selection
+            && lhs.changeAnimation == rhs.changeAnimation
+            && (lhs.onDayTap == nil) == (rhs.onDayTap == nil)
     }
 
     var body: some View {
+        let selected = selection.selectedDay(inMonth: model.id)
         VStack(spacing: HistoryMonthMetrics.rowSpacing) {
             ForEach(model.weeks) { row in
-                HistoryWeekRowView(row: row, monthID: model.id, onDayTap: onDayTap)
-                    .equatable()
+                HistoryWeekRowView(
+                    row: row,
+                    monthID: model.id,
+                    selectedDay: row.cells.contains { $0.day == selected } ? selected : nil,
+                    onDayTap: onDayTap
+                )
+                .equatable()
             }
         }
+        .animation(changeAnimation, value: model)
+        .padding(.vertical, HistoryMonthMetrics.selectionOutset)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }
 }
@@ -46,12 +88,14 @@ struct HistoryMonthPage: View, Equatable {
 struct HistoryWeekRowView: View, Equatable {
     let row: HistoryWeekRow
     let monthID: String
+    /// The selected day when it sits in this row, nil otherwise.
+    var selectedDay: Int?
     var onDayTap: ((Int) -> Void)?
 
     @Environment(\.locale) private var locale
 
     static func == (lhs: HistoryWeekRowView, rhs: HistoryWeekRowView) -> Bool {
-        lhs.row == rhs.row && lhs.monthID == rhs.monthID
+        lhs.row == rhs.row && lhs.monthID == rhs.monthID && lhs.selectedDay == rhs.selectedDay
             && (lhs.onDayTap == nil) == (rhs.onDayTap == nil)
     }
 
@@ -100,21 +144,23 @@ struct HistoryWeekRowView: View, Equatable {
 
     @ViewBuilder
     private func dayView(_ cell: HistoryDayCell) -> some View {
-        let content = HistoryDayMark(cell: cell)
+        let isSelected = cell.day == selectedDay
+        let content = HistoryDayMark(cell: cell, isSelected: isSelected)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .contentShape(Rectangle())
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(cell.accessibilityLabel)
 
-        if cell.isEditable, let onDayTap {
+        if cell.isSelectable, let onDayTap {
             Button {
                 onDayTap(cell.day)
             } label: {
                 content
             }
             .buttonStyle(.plain)
-            .accessibilityHint(PillieLocalization.string("history.dayCorrection.accessibilityHint", locale: locale))
-            .accessibilityIdentifier("historyEditableDay.\(monthID).\(cell.day)")
+            .accessibilityAddTraits(isSelected ? .isSelected : [])
+            .accessibilityHint(cell.isEditable ? PillieLocalization.string("history.dayCorrection.accessibilityHint", locale: locale) : "")
+            .accessibilityIdentifier(cell.isEditable ? "historyEditableDay.\(monthID).\(cell.day)" : "historyDay.\(monthID).\(cell.day)")
         } else {
             content
         }
@@ -123,10 +169,23 @@ struct HistoryWeekRowView: View, Equatable {
 
 private struct HistoryDayMark: View {
     let cell: HistoryDayCell
+    let isSelected: Bool
 
     var body: some View {
         ZStack {
-            if cell.isToday {
+            if isSelected {
+                // The board's selected look: the day's colour in a 44 pt circle, a
+                // 2 pt cream gap, then a 2 pt ink ring.
+                Circle()
+                    .fill(selectedFill)
+                    .frame(width: HistoryMonthMetrics.circleSize, height: HistoryMonthMetrics.circleSize)
+                Circle()
+                    .strokeBorder(PillieTheme.bg, lineWidth: 2)
+                    .frame(width: HistoryMonthMetrics.circleSize + 4, height: HistoryMonthMetrics.circleSize + 4)
+                Circle()
+                    .strokeBorder(PillieTheme.textPrimary, lineWidth: 2)
+                    .frame(width: HistoryMonthMetrics.circleSize + 8, height: HistoryMonthMetrics.circleSize + 8)
+            } else if cell.isToday {
                 Circle()
                     .fill(cell.tone == .done ? PillieTheme.doneGreen : .clear)
                     .strokeBorder(PillieTheme.textPrimary, lineWidth: 2.5)
@@ -151,8 +210,19 @@ private struct HistoryDayMark: View {
         }
     }
 
+    private var selectedFill: Color {
+        switch cell.tone {
+        case .missed: PillieTheme.amber
+        case .done: PillieTheme.doneGreen
+        case .doneBefore: PillieTheme.sage
+        case .breakPast: PillieTheme.breakLavender
+        case .faint, .plain, .breakAhead: .clear
+        }
+    }
+
     private var weight: PillieFontWeight {
         if cell.isToday { return .bold }
+        if isSelected && cell.tone == .missed { return .semibold }
         switch cell.tone {
         case .done, .missed: return .semibold
         case .faint, .plain, .doneBefore, .breakPast, .breakAhead: return .medium
@@ -161,6 +231,7 @@ private struct HistoryDayMark: View {
 
     private var color: Color {
         if cell.isToday { return PillieTheme.textPrimary }
+        if isSelected && cell.tone == .missed { return .white }
         switch cell.tone {
         case .faint, .breakAhead: return PillieTheme.textFaint
         case .plain, .doneBefore: return PillieTheme.textSoft

@@ -68,6 +68,8 @@ enum PillieTheme {
     static let textSoft = Color(hex: "57534E")
     /// The day card's surface inside History's white month card.
     static let daySurface = Color(hex: "FAF8F3")
+    /// The taken, missed and break buttons on the day card.
+    static let dayButton = Color(hex: "EFEDE8")
 
     /// A2 icon tones: an icon's line color and the lighter fill from the same family.
     struct IconTone {

@@ -141,6 +141,23 @@ final class CorrectPastDayTests: XCTestCase {
         XCTAssertEqual(store.packs.count, packCount)
     }
 
+    func testCheckInStoresItsTimeAndACorrectionClearsIt() throws {
+        let today = InMemoryStoreFactory.fixedDate("2026-05-26")
+        let fixture = try InMemoryStoreFactory.makeStore(now: today, startDate: InMemoryStoreFactory.fixedDate("2026-05-20"))
+        let store = fixture.store
+        let yesterday = InMemoryStoreFactory.fixedDate("2026-05-25")
+
+        store.markActionAsTaken(on: store.today)
+        XCTAssertEqual(store.takenAt(on: store.today), PillieClock.now)
+
+        store.markActionAsTaken(on: yesterday)
+        XCTAssertNil(store.takenAt(on: yesterday), "a dose logged on a later day has no check-in time")
+
+        XCTAssertTrue(store.correctPastDay(on: yesterday, to: .unlogged))
+        XCTAssertTrue(store.correctPastDay(on: yesterday, to: .taken))
+        XCTAssertNil(store.takenAt(on: yesterday))
+    }
+
     func testCorrectPastDayRejectsToday() throws {
         let today = InMemoryStoreFactory.fixedDate("2026-05-26")
         let fixture = try InMemoryStoreFactory.makeStore(now: today, startDate: today)
