@@ -88,8 +88,8 @@ struct PackCardLayoutTests {
         #expect(layout.dayIndices(onPage: 0) == 0..<28)
         #expect(layout.dayIndices(onPage: 1) == 28..<56)
         #expect(layout.dayIndices(onPage: 2) == 56..<84)
-        #expect(layout.dayIndices(onPage: 3) == 84..<91)
-        #expect(layout.rows(onPage: 3) == [84..<91])
+        #expect(layout.dayIndices(onPage: 3) == 63..<91)
+        #expect(layout.rows(onPage: 3) == [63..<70, 70..<77, 77..<84, 84..<91])
         #expect(layout.todayPage == 1)
     }
 
@@ -97,17 +97,17 @@ struct PackCardLayoutTests {
         let layout = PackCardLayout(regimen: PackRegimen(activeDays: 365, breakDays: 0), todayIndex: 500)
 
         #expect(layout.pageCount == 14)
-        #expect(layout.dayIndices(onPage: 13) == 364..<365)
-        #expect(layout.rows(onPage: 13) == [364..<365])
+        #expect(layout.dayIndices(onPage: 13) == 343..<365)
+        #expect(layout.rows(onPage: 13) == [343..<350, 350..<357, 357..<364, 364..<365])
         #expect(layout.todayPage == 13)
     }
 
-    @Test func `Page labels name a week range or a single week`() {
+    @Test func `The last page shows the last four weeks`() {
         let layout = PackCardLayout(regimen: eightyEightThree, todayIndex: 39)
 
         #expect(layout.pageLabel(forPage: 0) == .weeks(first: 1, last: 4, total: 13))
         #expect(layout.pageLabel(forPage: 1) == .weeks(first: 5, last: 8, total: 13))
-        #expect(layout.pageLabel(forPage: 3) == .week(13, total: 13))
+        #expect(layout.pageLabel(forPage: 3) == .weeks(first: 10, last: 13, total: 13))
     }
 
     @Test func `Track tones follow the viewed page and flag upcoming break weeks`() {
@@ -118,6 +118,10 @@ struct PackCardLayoutTests {
             .viewed, .viewed, .viewed, .viewed,
             .upcoming, .upcoming, .upcoming, .upcoming,
             .upcomingBreak,
+        ])
+        #expect(layout.trackTones(viewedPage: 3) == [
+            .passed, .passed, .passed, .passed, .passed, .passed, .passed, .passed, .passed,
+            .viewed, .viewed, .viewed, .viewed,
         ])
     }
 

@@ -5,7 +5,9 @@
 #   Pillie/scripts/measure-frames.sh calendar
 #   WORKLOAD=tabs Pillie/scripts/measure-frames.sh
 #
-# Workloads: tabs | calendar | fold | idle | all
+# Workloads: tabs | calendar | fold | idle | all, and homescroll (not in all): Home
+# scrolled down and up at the largest standard text size, so the pill card's
+# Take button rides above the tab capsule (ENG-263).
 # Writes /tmp/pillie_frames.json (override with PILLIE_FRAME_JSON).
 
 set -euo pipefail
@@ -28,13 +30,13 @@ usage() {
 }
 
 case "$WORKLOAD" in
-  tabs|calendar|fold|idle|all) ;;
+  tabs|calendar|fold|idle|all|homescroll) ;;
   -h|--help)
     usage
     exit 0
     ;;
   *)
-    echo "Unknown workload: $WORKLOAD (tabs|calendar|fold|idle|all)" >&2
+    echo "Unknown workload: $WORKLOAD (tabs|calendar|fold|idle|all|homescroll)" >&2
     usage >&2
     exit 2
     ;;
@@ -112,6 +114,8 @@ elif [[ "$WORKLOAD" == "calendar" ]]; then
   names=(calendar)
 elif [[ "$WORKLOAD" == "fold" ]]; then
   names=(fold)
+elif [[ "$WORKLOAD" == "homescroll" ]]; then
+  names=(homescroll)
 else
   names=(idle)
 fi
@@ -129,6 +133,9 @@ for name in "${names[@]}"; do
       ;;
     idle)
       run_one idle 20 -PillieIdleFrameProbe 1
+      ;;
+    homescroll)
+      run_one homescroll 30 -PillieHomeScrollLoop 1 -UIPreferredContentSizeCategoryName UICTContentSizeCategoryXXXL
       ;;
   esac
   cat "$LOG.$name" >>"$COMBINED"

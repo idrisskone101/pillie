@@ -1,5 +1,5 @@
 # Today: the A2 header, the blocking card in the slot, the pill pack card, then the real
-# mark-taken path (floating CTA -> Shake to Confirm -> its tap fallback),
+# mark-taken path (the card's Take button -> Shake to Confirm -> its tap fallback),
 # proving the taken state and undoing it.
 #
 # `fresh` (not `launch`) so PillStore seeds a brand-new pack: packNumber 1,
@@ -29,8 +29,8 @@ wait id homePackOptions 10
 shot today-pill-pack-card
 
 # Due-action CTA label. DueActionCopy.swift today.action.take_pill, value
-# "Take pill". Home has no status card since ENG-259, so the floating
-# button is the only "Take pill" on screen.
+# "Take pill 11". Since ENG-263 the dark button sits in the card under the pack
+# (#homeTakeButton).
 # A new install's default pack lands on its break day (Day 28 of 28, nothing
 # due). Pin the clock and seed a pack whose today is due (DebugQA.swift
 # missedRecentDays; proven in history-correction.flow).
@@ -41,9 +41,9 @@ openurl pillie://debug/fixed-now?at=2026-09-15T15:00:00Z
 tap --id developerMenuAvatarButton
 wait text "PACK & CALENDAR" 10
 tap --label "Missed the last 2 days"  # row id leaks onto its children (DeveloperMenuView.swift:114)
-wait text "Take pill" 10
+wait id homeTakeButton 10
 shot today-status-due
-tap --label "Take pill"
+tap --id homeTakeButton
 
 # Plus (from /plus-home) requires shake confirm: HomeView.swift:299 (Plus &&
 # !reduceMotion) -> ShakeConfirmView. Headline "Shake to check in":
@@ -57,8 +57,8 @@ shot today-shake-confirm
 tap --id shakeTapToConfirmFallback
 
 # Completion runs a ~1.2s celebration before dismissing
-# (ShakeConfirmView.swift:220-237), then the floating CTA becomes the undo
-# control. TodayActionState.swift:45-46 today.action.undo_complete;
+# (ShakeConfirmView.swift:220-237), then the card's button becomes the undo
+# line (#homeUndoButton) until ENG-265 draws the taken footer. TodayActionState.swift:45-46 today.action.undo_complete;
 # Localizable.xcstrings:61329, value "Checked in. Tap to undo."
 wait text "Checked in. Tap to undo." 15
 # The card holds the log until the shake cover is gone, then pops today's tile

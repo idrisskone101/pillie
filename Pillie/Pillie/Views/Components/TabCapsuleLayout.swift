@@ -31,8 +31,12 @@ struct TabCapsuleLayout: Equatable {
         )
     }
 
+    static var capsuleHeight: CGFloat {
+        tabSize.height + (padding + rim) * 2
+    }
+
     static var barHeight: CGFloat {
-        topInset + tabSize.height + (padding + rim) * 2 + bottomInset
+        topInset + capsuleHeight + bottomInset
     }
 
     func slot(for index: Int) -> Int {

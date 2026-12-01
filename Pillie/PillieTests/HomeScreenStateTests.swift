@@ -90,3 +90,36 @@ struct HomeScreenStateTests {
         #expect(HomeCard(method: .ring) == .countdown(.ring))
     }
 }
+
+struct HomeTakeActionTests {
+    private let pill = DoseScheduleAction(
+        date: Date(timeIntervalSince1970: 1_779_840_000),
+        type: .pillActive,
+        method: .pill,
+        cycleDay: 17,
+        cycleLength: 28
+    )
+
+    @Test func `a due pill takes, through the shake screen when the state asks for it`() {
+        #expect(HomeTakeAction(.dueAction(pill, requiresShakeConfirm: true)) == .take(requiresShakeConfirm: true))
+        #expect(HomeTakeAction(.dueAction(pill, requiresShakeConfirm: false)) == .take(requiresShakeConfirm: false))
+    }
+
+    @Test func `before the first reminder the card still takes, with no Took it chip`() {
+        #expect(HomeTakeAction(.dueActionAwaitingFirstReminder(pill, requiresShakeConfirm: true)) == .take(requiresShakeConfirm: true))
+    }
+
+    @Test func `new pack day starts the pack and takes pill 1, taken is undo, nothing due has no button`() {
+        #expect(HomeTakeAction(.refillDue) == .startPackAndTake)
+        #expect(HomeTakeAction(.completed) == .undo)
+        #expect(HomeTakeAction(.noActionDue) == nil)
+    }
+}
+
+struct HomeDueTagTests {
+    @Test func `the first reminder wins, then a start after the reminder, then the time`() {
+        #expect(HomeDueTag.resolve(awaitsFirstReminder: true, startedAfterReminder: true) == .firstReminder)
+        #expect(HomeDueTag.resolve(awaitsFirstReminder: false, startedAfterReminder: true) == .dueToday)
+        #expect(HomeDueTag.resolve(awaitsFirstReminder: false, startedAfterReminder: false) == .due)
+    }
+}

@@ -55,6 +55,8 @@ struct HomeView: View {
         )
     }
     @State private var reviewPromptShownLogged = false
+    /// The screen's bottom edge in global points, read once per layout for the Take button's ride.
+    @State private var screenBottom: CGFloat?
     @AppStorage(BlockingCardDismissal.dismissedKey) private var blockingCardDismissed = false
     /// Seconds since the reference date; 0 while there is no dated dismissal.
     @AppStorage(BlockingCardDismissal.dismissedAtKey) private var blockingCardDismissedAt = 0.0
@@ -328,6 +330,9 @@ struct HomeView: View {
         let today = store.today
         let dueAction = store.dueAction(on: today)
         let isLate = if case .late = store.doseStanding(on: today) { true } else { false }
+        let card = HomeCard(method: store.pack.method)
+        let actionState = todayActionState
+        let take = card == .pack ? HomeTakeAction(actionState) : nil
         return HomeScreenState(
             streak: store.currentStreak,
             strip: HomeStrip.first(
@@ -338,10 +343,11 @@ struct HomeView: View {
                 ) ? plusSetupProgress : nil,
                 protectionOff: protectionOffContent,
                 blockingSetup: blockingCardContent,
-                refill: store.isRefillDue,
+                // A finished pill pack restarts from its card's button (ENG-256).
+                refill: store.isRefillDue && card != .pack,
                 reviewPrompt: reviewPromptContent
             ),
-            card: HomeCard(method: store.pack.method),
+            card: card,
             tone: HomeCardTone.resolve(
                 isDone: store.isTodayTaken || store.isCaughtUpToday,
                 isRefillDue: store.isRefillDue,
@@ -350,8 +356,26 @@ struct HomeView: View {
                 isBreak: dueAction?.type.isBreakType == true
             ),
             // `blockingEnabled` outlives Plus, so the line also needs access.
-            showsBlockingLine: blockingManager.isEffectivelyOn && SubscriptionManager.shared.hasPlusAccess
+            showsBlockingLine: blockingManager.isEffectivelyOn && SubscriptionManager.shared.hasPlusAccess,
+            take: take,
+            dueTag: HomeDueTag.resolve(
+                awaitsFirstReminder: { if case .dueActionAwaitingFirstReminder = actionState { true } else { false } }(),
+                startedAfterReminder: store.reminderClock.reminder(on: today).map { reminder in
+                    // A pack started now, from new pack day's button, starts after a passed reminder.
+                    if take == .startPackAndTake { return PillieClock.now >= reminder }
+                    // Past midnight the pill is due at the next reminder, so the tag says its time again.
+                    guard let startedAt = store.pack.startedAt,
+                          Calendar.current.isDate(startedAt, inSameDayAs: PillieClock.now) else { return false }
+                    return DoseStanding.startedAfterReminder(packStartedAt: startedAt, day: today, reminder: reminder)
+                } ?? false
+            )
         )
+    }
+
+    /// The Take button rides 10 above the tab capsule (ENG-253).
+    private var takeButtonCeiling: CGFloat? {
+        guard let screenBottom, !dynamicTypeSize.isAccessibilitySize else { return nil }
+        return screenBottom - TabCapsuleLayout.bottomInset - TabCapsuleLayout.capsuleHeight - 10
     }
 
     var body: some View {
@@ -389,15 +413,17 @@ struct HomeView: View {
                         // At Accessibility Dynamic Type sizes the primary action belongs
                         // in the scroll flow. Keeping the regular floating treatment here
                         // would cover the expanded card below it and squeeze the long
-                        // localized label into the edge of the screen.
-                        if dynamicTypeSize.isAccessibilitySize {
+                        // localized label into the edge of the screen. The pill card
+                        // carries its own button.
+                        if dynamicTypeSize.isAccessibilitySize, state.card != .pack {
                             floatingButton
                                 .padding(.bottom, 16)
                                 .modifier(FadeInUp(appeared: appeared, delay: 0.12))
                         }
 
-                        homeCard(state.card)
+                        homeCard(state)
                             .environment(\.packCardSurface, state.tone.surface)
+                            .environment(\.packCardFooterCeiling, takeButtonCeiling)
                             .animation(unifiedStateTransition, value: state.tone)
                             .modifier(FadeInUp(appeared: appeared, delay: 0.15))
 
@@ -417,7 +443,7 @@ struct HomeView: View {
                 .padding(.horizontal, PillieTheme.screenHorizontalPadding)
                 .padding(
                     .bottom,
-                    dynamicTypeSize.isAccessibilitySize
+                    dynamicTypeSize.isAccessibilitySize || state.card == .pack
                         ? PillieTheme.scrollBottomPaddingDefault
                         : PillieTheme.scrollBottomPaddingWithCTA
                 )
@@ -425,13 +451,19 @@ struct HomeView: View {
 
             // The compact layout keeps the action persistently reachable. At large
             // accessibility sizes it is rendered above in document order instead.
-            if !dynamicTypeSize.isAccessibilitySize {
+            // The pill card's button lives in the card (ENG-263).
+            if !dynamicTypeSize.isAccessibilitySize, state.card != .pack {
                 floatingButton
                     .padding(.horizontal, 24)
                     .padding(.bottom, 100)
             }
         }
         .background(PillieTheme.bg.ignoresSafeArea())
+        .onGeometryChange(for: CGFloat.self) { proxy in
+            proxy.frame(in: .global).maxY + proxy.safeAreaInsets.bottom
+        } action: { bottom in
+            screenBottom = bottom
+        }
         .onAppear {
             autoPresentTrialEndPaywallIfNeeded()
             StreakChangeReport.record(store)
@@ -623,18 +655,7 @@ struct HomeView: View {
                 .transition(ctaStateTransition)
             case .completed:
                 Button {
-                    let feedbackResponse = homeFeedback.undoTodayAction(
-                        accessibilityReduceMotion: accessibilityReduceMotion
-                    )
-                    withAnimation(feedbackResponse.motionProfile.animation) {
-                        if store.isTodayTaken {
-                            store.unmarkTodayAsTaken()
-                        } else {
-                            store.undoCatchUp()
-                        }
-                    }
-                    ProductAnalyticsTelemetry.live.todayActionUndone()
-                    StreakChangeReport.record(store, reason: .undone)
+                    undoTodayAction()
                 } label: {
                     Group {
                         if dynamicTypeSize.isAccessibilitySize {
@@ -756,13 +777,48 @@ struct HomeView: View {
     /// The card sits straight in the scroll content, never in a lazy container, so the
     /// shake screen (ENG-266) can grow it from its own frame.
     @ViewBuilder
-    private func homeCard(_ card: HomeCard) -> some View {
-        switch card {
+    private func homeCard(_ state: HomeScreenState) -> some View {
+        switch state.card {
         case .pack:
-            HomePackCard(holdsTodayLog: holdsPackCardLog)
+            HomePackCard(
+                holdsTodayLog: holdsPackCardLog,
+                take: state.take,
+                dueTag: state.dueTag,
+                onTake: handleTake
+            )
         case .countdown(let method):
             HomeCountdownCard(method: method, holdsTodayLog: holdsPackCardLog)
         }
+    }
+
+    private func handleTake(_ take: HomeTakeAction) {
+        switch take {
+        case .take(let requiresShakeConfirm):
+            startTodayAction(requiresShakeConfirm: requiresShakeConfirm)
+        case .startPackAndTake:
+            store.startNewPack()
+            ProductAnalyticsTelemetry.live.newPackOrCycleStarted()
+            if case .take(let requiresShakeConfirm)? = HomeTakeAction(todayActionState) {
+                startTodayAction(requiresShakeConfirm: requiresShakeConfirm)
+            }
+        case .undo:
+            undoTodayAction()
+        }
+    }
+
+    private func undoTodayAction() {
+        let feedbackResponse = homeFeedback.undoTodayAction(
+            accessibilityReduceMotion: accessibilityReduceMotion
+        )
+        withAnimation(feedbackResponse.motionProfile.animation) {
+            if store.isTodayTaken {
+                store.unmarkTodayAsTaken()
+            } else {
+                store.undoCatchUp()
+            }
+        }
+        ProductAnalyticsTelemetry.live.todayActionUndone()
+        StreakChangeReport.record(store, reason: .undone)
     }
 
     private func handleStripAction(_ action: HomeStrip.Action) {

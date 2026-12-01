@@ -232,6 +232,10 @@ struct MainTabView: View {
                 }
                 return
             }
+            if TabSwitchFrameProbe.isHomeScrollLoopRequested {
+                await TabSwitchFrameProbe.shared.runHomeScrollLoop()
+                return
+            }
             if TabSwitchFrameProbe.isIdleProbeRequested {
                 await TabSwitchFrameProbe.shared.runIdleWindow()
             }

@@ -1,6 +1,6 @@
 # Day-0 hand-off (ENG-140): finish real onboarding on pill 1 with "Not yet" at 12:30 PM
-# with an 8 PM reminder, so Today's floating bar says "Your first reminder is tonight" and
-# carries a "Took it" chip (the default `split` log style), which takes the normal
+# with an 8 PM reminder. Since ENG-263 the card's tag reads "First reminder 8:00 PM" with
+# the bell, there is no "Took it" chip, and the card's Take button takes the normal
 # shake-confirm path.
 fresh
 launch
@@ -41,9 +41,11 @@ tap --id blockingRehearsalPrimary
 wait id protectionPlanReadyStartButton
 tap --id protectionPlanReadyStartButton
 sleep 2
-wait text "Your first reminder is tonight" 10
+wait id homePackDueTag 10  # ENG-256: the first reminder lives in the card's tag
+expect text "First reminder 8:00 PM"
+expect-not id firstReminderTookIt
 shot first-reminder-home
-tap --id firstReminderTookIt
+tap --id homeTakeButton
 wait id shakeTapToConfirmFallback 10
 tap --id shakeTapToConfirmFallback
 wait text "Checked in. Tap to undo." 15
