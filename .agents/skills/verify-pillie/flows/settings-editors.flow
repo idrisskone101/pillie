@@ -95,5 +95,5 @@ gone id supplyReminderToggle
 wait label "Supply reminder, 5 days before"
 
 tap --id settingsAppBlockingRow
-wait id blockedAppsEnabledToggle                # BlockedAppsEditor.swift
+wait id blockedAppsNothingPicked                # BlockedAppsEditor.swift, pushed
 shot editor-blocked-apps

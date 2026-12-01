@@ -80,20 +80,29 @@ navigation bar is hidden; the left-edge swipe still goes back.
   the "Break-week notice" switch (`#settingsBreakNoticeToggle`) beside it is
   free for everyone (no lock).
 - `settings-blocking` - the App blocking card (`#settingsAppBlockingRow`)
-  opens `BlockedAppsEditor` for Plus accounts (status toggle +
-  FamilyActivityPicker); a free account gets a `PlusUpsellSheet`. With picks
-  it shows the paused-app icon row (`PausedAppsRow.swift`: real icons from
-  iOS, grey tiles on the simulator) over "4 apps and 2 categories" and "wait
-  until you check in"; with none it reads "No apps selected". `BlockedAppsEditor.swift`.
-  The editor asks for Screen Time itself. An install iOS has never asked
-  reads a lead-in first (`#blockedAppsLeadIn`), and its Continue
-  (`#blockedAppsLeadInContinue`) raises Apple's alert. When iOS refuses, it
-  shows why (`#blockedAppsScreenTimeRefused`) and a Try again
-  (`#blockedAppsTryAgain`) instead of the toggle and Choose apps. Home's
-  blocking card, the Plus setup strip, and the update-trial announcement open
-  the same editor. `blocking-lead-in` drives the first three with
-  `/screen-time-unasked`, `blocking-screen-time-refused` with
-  `/screen-time-refused`.
+  pushes the App blocking screen (`BlockedAppsEditor.swift`, ENG-255) for
+  Plus accounts; a free account gets a `PlusUpsellSheet`. With picks the row
+  shows the paused-app icon row (`PausedAppsRow.swift`: real icons from iOS,
+  grey tiles on the simulator) over "4 apps and 2 categories" and "wait until
+  you check in"; with none it reads "No apps selected", on two lines when it is
+  long (Japanese). The screen has one card and no Done
+  button. With picks the card is dark while blocking is on
+  (`#blockedAppsCardOn`, "4 apps and 2 categories wait for you" and the
+  reminder time) and white while it is off (`#blockedAppsCardOff`); the
+  switch on it (`#blockedAppsEnabledToggle`) saves on tap, and the Pick apps
+  row under it (`#blockedAppsPickAppsRow`) opens Apple's picker, whose
+  closing saves the picks. With nothing picked the card
+  (`#blockedAppsNothingPicked`) holds Pick apps (`#blockedAppsPickApps`) and
+  there is no switch. The screen asks for Screen Time itself. An install iOS
+  has never asked reads a lead-in first (`#blockedAppsLeadIn`), and its
+  Continue (`#blockedAppsLeadInContinue`) raises Apple's alert. When iOS
+  refuses, it shows why (`#blockedAppsScreenTimeRefused`) and a Try again
+  (`#blockedAppsTryAgain`). Home's blocking card, the Plus setup strip, and
+  the update-trial announcement open the same content as a sheet with the
+  glass close button (`#settingsSubScreenClose`). `settings-app-blocking`
+  covers every state, `blocking-lead-in` the lead-in from the first three
+  with `/screen-time-unasked`, `blocking-screen-time-refused` the refusal
+  with `/screen-time-refused`.
 - `settings-subscription` — "Pillie Plus" row opens the system manage-
   subscriptions sheet for an active subscriber, or the honest paywall
   (`entry: .settingsSubscription`) for everyone else.
@@ -144,15 +153,19 @@ navigation bar is hidden; the left-edge swipe still goes back.
 - `flows/settings-cycle-day-rtl.flow` (ENG-270) — the same sheet in Arabic:
   the week reads right to left and a left-to-right swipe shows the next week.
 - `flows/blocking-screen-time-refused.flow` — makes Screen Time refuse
-  (`/screen-time-refused`), then opens the blocked-apps editor from the Home
+  (`/screen-time-refused`), then opens the App blocking screen from the Home
   card, Settings, and the Plus setup strip. Each must show the refusal and
-  Try again; Try again after `reason=none`
-  lands on the working editor.
+  Try again; Try again after `reason=none` lands on the working screen.
 - `flows/blocking-lead-in.flow` — puts Screen Time back to never-asked
-  (`/screen-time-unasked`), then opens the blocked-apps editor from the Home
+  (`/screen-time-unasked`), then opens the App blocking screen from the Home
   card, Settings, and the Plus setup strip. Each opens on the lead-in;
-  Continue lands on the working editor, or on the refusal when
+  Continue lands on the working screen, or on the refusal when
   `/screen-time-refused` is set.
+- `flows/settings-app-blocking.flow` (ENG-255) — one shot per state on the
+  board: nothing picked, on with apps and categories, on with apps, off,
+  never asked, refused; the sheet from the Home card; Japanese (with the
+  Settings row), German, and Arabic right to left. `/blocking-picks?picks=4,2`
+  changes the stand-in picks under an open screen.
 - `flows/settings-reminder-messages.flow` — opens Reminder messages on the
   default copy, switches tone to Direct then Gentle (both banners change),
   then in the pencil's edit sheet blanks the daily title and cancels with X

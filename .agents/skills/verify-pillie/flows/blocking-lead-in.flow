@@ -1,5 +1,5 @@
 # After onboarding, an install iOS has never asked for Screen Time reads a
-# lead-in in the blocked-apps editor, and its Continue is what raises Apple's
+# lead-in on the App blocking screen, and its Continue is what raises Apple's
 # alert. Covers the Home blocking card, Settings, and the Today Plus setup
 # strip, then the refusal that can follow the lead-in. The simulator is
 # approved from first launch, so /screen-time-unasked puts it back to
@@ -19,23 +19,24 @@ expect text "Apple asks next"
 expect-not id blockedAppsEnabledToggle
 shot home-card-lead-in
 
-# Continue is the request. The simulator approves, so the editor follows.
+# Continue is the request. The simulator approves, so the screen follows,
+# on nothing picked because the simulator holds no picks.
 tap --id blockedAppsLeadInContinue
-wait id blockedAppsEnabledToggle
+wait id blockedAppsNothingPicked
 gone id blockedAppsLeadIn
 shot lead-in-continued
-swipe --start-x 200 --start-y 200 --end-x 200 --end-y 860 --duration 0.4
-gone id blockedAppsEnabledToggle
+tap --id settingsSubScreenClose
+gone id blockedAppsNothingPicked
 
-# Asked once: Settings opens straight on the editor.
+# Asked once: Settings pushes straight to the screen.
 tap --label Settings
 wait id settingsLanguageRow
 gesture scroll-down
 tap --id settingsAppBlockingRow
-wait id blockedAppsEnabledToggle
+wait id blockedAppsNothingPicked
 expect-not id blockedAppsLeadIn
-swipe --start-x 200 --start-y 200 --end-x 200 --end-y 860 --duration 0.4
-gone id blockedAppsEnabledToggle
+tap --id settingsSubScreenBack
+gone id blockedAppsNothingPicked
 
 # Never asked again, and this time iOS refuses after Continue: the lead-in
 # hands over to the reason and Try again.

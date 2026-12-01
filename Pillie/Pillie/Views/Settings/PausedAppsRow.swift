@@ -62,6 +62,8 @@ enum PausedAppTile: Hashable {
 struct PausedAppsIconRow: View {
     let tiles: [PausedAppTile]
     let overflow: Int
+    var overflowFill: Color = SettingsRowMetrics.control
+    var overflowInk: Color = PillieTheme.textPrimary
 
     static let tileSize: CGFloat = 36
     static let overlap: CGFloat = 10
@@ -77,9 +79,9 @@ struct PausedAppsIconRow: View {
             if overflow > 0 {
                 Text(verbatim: "+\(overflow)")
                     .font(.pillie(13, weight: .bold))
-                    .foregroundStyle(PillieTheme.textPrimary)
+                    .foregroundStyle(overflowInk)
                     .frame(width: Self.tileSize, height: Self.tileSize)
-                    .background(SettingsRowMetrics.control, in: tileShape)
+                    .background(overflowFill, in: tileShape)
             }
         }
         .accessibilityHidden(true)
