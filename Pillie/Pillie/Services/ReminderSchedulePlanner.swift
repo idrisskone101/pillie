@@ -79,6 +79,8 @@ struct ReminderSchedulePlanner {
         /// informational notice and is deliberately independent of
         /// `smartRemindersEnabled`.
         let cycleTransitionEnabled: Bool
+        /// Whether the supply reminder is planned (Settings, Supply reminder).
+        var supplyReminderEnabled: Bool = true
         /// The Reverse Trial grant moment, if any (ADR 0007). Drives the day-10/13
         /// expiry warnings and the day-15 expiry-day notice (#168); `nil` when no
         /// trial was ever granted.
@@ -456,20 +458,63 @@ struct ReminderSchedulePlanner {
     }
 
     private func planSupplyReminder(_ input: Input) -> SupplyReminderIntent? {
-        let today = input.calendar.startOfDay(for: input.scheduleDay)
-        let cycleLength = max(1, input.pack.cycleLength)
-        let currentDayIndex = input.pack.cycleDayIndex(on: today, calendar: input.calendar)
+        guard input.supplyReminderEnabled, let moment = Self.supplyReminderMoment(
+            pack: input.pack,
+            scheduleDay: input.scheduleDay,
+            refillReminderThresholdDays: input.refillReminderThresholdDays,
+            patchRestockReminderThresholdPatches: input.patchRestockReminderThresholdPatches,
+            clock: input.clock,
+            calendar: input.calendar
+        ) else { return nil }
+
+        // One-shot, like the Cycle Transition Notice: once the threshold day's
+        // reminder moment passes, a rebuild must not turn it into a catch-up
+        // that re-fires after every foreground, check-in, or background refresh.
+        guard moment.fireDate > input.now else { return nil }
+
+        let dueDayEpoch = Int(input.calendar.startOfDay(for: moment.triggerDay).timeIntervalSince1970)
+        return SupplyReminderIntent(
+            fireDate: moment.fireDate,
+            dueDayEpoch: dueDayEpoch,
+            supplyUnitsLeft: moment.supplyUnitsLeft,
+            method: input.pack.method
+        )
+    }
+
+    struct SupplyReminderMoment: Equatable {
+        /// The threshold day on or after the schedule day.
+        let triggerDay: Date
+        /// The reminder moment on `triggerDay`. It can be in the past on the threshold day itself.
+        let fireDate: Date
+        let supplyUnitsLeft: Int
+        /// The threshold day already passed in this pack, so `triggerDay` is in the next one.
+        let isInNextPack: Bool
+    }
+
+    /// When the supply reminder lands for a pack. Settings shows this date, so it
+    /// has to stay the one the notification uses. Nil for the ring, which has none.
+    static func supplyReminderMoment(
+        pack: PillPack,
+        scheduleDay: Date,
+        refillReminderThresholdDays: Int,
+        patchRestockReminderThresholdPatches: Int,
+        clock: ReminderClock,
+        calendar: Calendar
+    ) -> SupplyReminderMoment? {
+        let today = calendar.startOfDay(for: scheduleDay)
+        let cycleLength = max(1, pack.cycleLength)
+        let currentDayIndex = pack.cycleDayIndex(on: today, calendar: calendar)
 
         let supplyUnitsLeft: Int
         let thresholdDayIndex: Int
 
-        switch input.pack.method {
+        switch pack.method {
         case .pill:
-            let pillsLeft = min(input.refillReminderThresholdDays, cycleLength)
+            let pillsLeft = min(refillReminderThresholdDays, cycleLength)
             supplyUnitsLeft = pillsLeft
             thresholdDayIndex = max(0, cycleLength - pillsLeft)
         case .patch:
-            let patchesLeft = input.patchRestockReminderThresholdPatches
+            let patchesLeft = patchRestockReminderThresholdPatches
             supplyUnitsLeft = patchesLeft
             thresholdDayIndex = patchesLeft == 2 ? 0 : 7 // cycle day 1 or 8
         case .ring:
@@ -478,22 +523,15 @@ struct ReminderSchedulePlanner {
 
         let deltaToThresholdDay = (thresholdDayIndex - currentDayIndex + cycleLength) % cycleLength
 
-        guard let triggerDay = input.calendar.date(byAdding: .day, value: deltaToThresholdDay, to: today) else {
+        guard let triggerDay = calendar.date(byAdding: .day, value: deltaToThresholdDay, to: today) else {
             return nil
         }
 
-        let fireDate = input.clock.reminder(on: triggerDay) ?? triggerDay
-        // One-shot, like the Cycle Transition Notice: once the threshold day's
-        // reminder moment passes, a rebuild must not turn it into a catch-up
-        // that re-fires after every foreground, check-in, or background refresh.
-        guard fireDate > input.now else { return nil }
-
-        let dueDayEpoch = Int(input.calendar.startOfDay(for: triggerDay).timeIntervalSince1970)
-        return SupplyReminderIntent(
-            fireDate: fireDate,
-            dueDayEpoch: dueDayEpoch,
+        return SupplyReminderMoment(
+            triggerDay: triggerDay,
+            fireDate: clock.reminder(on: triggerDay) ?? triggerDay,
             supplyUnitsLeft: supplyUnitsLeft,
-            method: input.pack.method
+            isInNextPack: thresholdDayIndex < currentDayIndex
         )
     }
 

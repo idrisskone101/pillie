@@ -104,6 +104,10 @@ class PillStore {
     var cycleTransitionNoticeEnabled: Bool {
         didSet { UserDefaults.standard.set(cycleTransitionNoticeEnabled, forKey: Self.cycleTransitionNoticeEnabledKey) }
     }
+    /// Whether the supply reminder is planned (Settings, Supply reminder). Defaults ON.
+    var supplyReminderEnabled: Bool {
+        didSet { UserDefaults.standard.set(supplyReminderEnabled, forKey: Self.supplyReminderEnabledKey) }
+    }
     var contraceptiveMethod: ContraceptiveMethod {
         didSet { UserDefaults.standard.set(contraceptiveMethod.rawValue, forKey: Self.contraceptiveMethodKey) }
     }
@@ -238,6 +242,7 @@ class PillStore {
     private static let patchRestockReminderThresholdPatchesKey = "pillie_patch_restock_threshold_patches"
     private static let contraceptiveMethodKey = "pillie_contraceptive_method"
     private static let cycleTransitionNoticeEnabledKey = "pillie_cycle_transition_notice_enabled"
+    private static let supplyReminderEnabledKey = "pillie_supply_reminder_enabled"
     private static let customDueReminderTitleKey = "pillie_custom_due_reminder_title"
     private static let customDueReminderBodyKey = "pillie_custom_due_reminder_body"
     private static let customRetryReminderTitleKey = "pillie_custom_retry_reminder_title"
@@ -1523,6 +1528,7 @@ class PillStore {
 
         // Default ON: the Cycle Transition Notice is a free clarity aid (#123).
         self.cycleTransitionNoticeEnabled = defaults.object(forKey: Self.cycleTransitionNoticeEnabledKey) as? Bool ?? true
+        self.supplyReminderEnabled = defaults.object(forKey: Self.supplyReminderEnabledKey) as? Bool ?? true
 
         self.customDueReminderTitle = defaults.string(forKey: Self.customDueReminderTitleKey) ?? ""
         self.customDueReminderBody = defaults.string(forKey: Self.customDueReminderBodyKey) ?? ""
