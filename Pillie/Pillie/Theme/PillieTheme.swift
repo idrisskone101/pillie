@@ -52,6 +52,26 @@ enum PillieTheme {
     /// Slightly darker hairline for unselected radio/check rings.
     static let hairlineStrong = Color(hex: "D6D3D1")
 
+    // A2 state colors
+    /// The one green for done, everywhere.
+    static let doneGreen = Color(hex: "CFE0CE")
+    static let lateAmber = Color(hex: "F4B383")
+    /// Text and tags on `lateAmber`.
+    static let lateAmberText = Color(hex: "9A5B2E")
+    static let breakLavender = lavender
+    static let breakLavenderText = Color(hex: "6B6394")
+
+    /// A2 icon tones: an icon's line color and the lighter fill from the same family.
+    struct IconTone {
+        let line: Color
+        let fill: Color
+
+        static let coral = IconTone(line: PillieTheme.textPrimary, fill: PillieTheme.coral)
+        static let sage = IconTone(line: Color(hex: "4F7A4D"), fill: PillieTheme.doneGreen)
+        static let amber = IconTone(line: PillieTheme.lateAmberText, fill: Color(hex: "F6CFAE"))
+        static let lavender = IconTone(line: PillieTheme.breakLavenderText, fill: Color(hex: "DDD8EE"))
+    }
+
     // Dark background (for CTA + pill pack)
     static let dark = Color(hex: "292524")
 
