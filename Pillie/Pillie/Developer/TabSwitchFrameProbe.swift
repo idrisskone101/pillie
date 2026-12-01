@@ -11,6 +11,8 @@ import os
 
 extension Notification.Name {
     static let pillieMeasureNavigateMonth = Notification.Name("pillieMeasureNavigateMonth")
+    /// Drives the History fold: `progress` pins it, `action` is toggle, drag-fold or drag-unfold.
+    static let pillieHistoryFold = Notification.Name("pillieHistoryFold")
 }
 
 @MainActor
@@ -23,6 +25,10 @@ final class TabSwitchFrameProbe: NSObject {
 
     static var isCalendarLoopRequested: Bool {
         UserDefaults.standard.bool(forKey: "PillieCalendarSwipeLoop")
+    }
+
+    static var isFoldLoopRequested: Bool {
+        UserDefaults.standard.bool(forKey: "PillieFoldLoop")
     }
 
     static var isIdleProbeRequested: Bool {
@@ -192,6 +198,26 @@ final class TabSwitchFrameProbe: NSObject {
                 beginTransition(label: delta > 0 ? "month+1" : "month-1", duration: 0.55)
                 swipe(delta)
                 try? await Task.sleep(for: .milliseconds(800))
+            }
+        }
+        try? await Task.sleep(for: .milliseconds(400))
+        if windowEnd > 0 {
+            finishWindow()
+        }
+        emitSummary()
+    }
+
+    /// Folds and opens the History month by tap, then by a scripted finger.
+    func runFoldLoop(rounds: Int = 3, perform: @escaping (String) -> Void) async {
+        results.removeAll()
+        layoutSamples.removeAll()
+        try? await Task.sleep(for: .seconds(1))
+        let sequence = [("fold-tap", "toggle"), ("unfold-tap", "toggle"), ("fold-drag", "drag-fold"), ("unfold-drag", "drag-unfold")]
+        for _ in 0..<rounds {
+            for (label, action) in sequence {
+                beginTransition(label: label, duration: 0.7)
+                perform(action)
+                try? await Task.sleep(for: .milliseconds(1000))
             }
         }
         try? await Task.sleep(for: .milliseconds(400))

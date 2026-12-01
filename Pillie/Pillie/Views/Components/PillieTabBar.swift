@@ -219,6 +219,19 @@ struct MainTabView: View {
                 }
                 return
             }
+            if TabSwitchFrameProbe.isFoldLoopRequested {
+                try? await Task.sleep(for: .seconds(2))
+                switchTab(to: .history)
+                try? await Task.sleep(for: .seconds(1))
+                await TabSwitchFrameProbe.shared.runFoldLoop { action in
+                    NotificationCenter.default.post(
+                        name: .pillieHistoryFold,
+                        object: nil,
+                        userInfo: ["action": action]
+                    )
+                }
+                return
+            }
             if TabSwitchFrameProbe.isHomeScrollLoopRequested {
                 await TabSwitchFrameProbe.shared.runHomeScrollLoop()
                 return

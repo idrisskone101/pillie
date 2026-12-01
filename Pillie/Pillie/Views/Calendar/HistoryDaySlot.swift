@@ -226,16 +226,30 @@ private struct HistoryDayCorrectionButtons: View {
     }
 }
 
-/// The small mark under the last week. Inert until ENG-269 gives it the fold.
+/// The small mark under the last week. Tapping it folds the month to the week
+/// and opens it again (ENG-269); pulling the card does the same.
 struct HistoryMonthGrabber: View {
+    let isFolded: Bool
+    let action: () -> Void
+
+    @Environment(\.locale) private var locale
+
     var body: some View {
-        Capsule()
-            .fill(PillieTheme.hairline)
-            .frame(width: 36, height: 5)
-            .padding(.top, 2)
-            .padding(.bottom, 4)
-            .frame(maxWidth: .infinity)
-            .accessibilityHidden(true)
+        Button(action: action) {
+            Capsule()
+                .fill(PillieTheme.hairline)
+                .frame(width: 36, height: 5)
+                .padding(.top, 2)
+                .padding(.bottom, 4)
+                .frame(maxWidth: .infinity)
+                // The gaps above and below take the tap too.
+                .padding(.vertical, HistoryMonthMetrics.rowSpacing)
+                .contentShape(Rectangle())
+                .padding(.vertical, -HistoryMonthMetrics.rowSpacing)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(PillieLocalization.string(isFolded ? "history.fold.show_month" : "history.fold.show_week", locale: locale))
+        .accessibilityIdentifier("historyFoldGrabber")
     }
 }
 
@@ -317,7 +331,7 @@ struct HistoryStreakChip: View {
         .background {
             Capsule()
                 .fill(PillieTheme.cardWhite)
-                .overlay(Capsule().strokeBorder(Color(hex: "F0EEEA"), lineWidth: 1))
+                .overlay(Capsule().strokeBorder(PillieTheme.listLine, lineWidth: 1))
                 .shadow(color: .black.opacity(0.05), radius: 5, y: 4)
         }
         .accessibilityElement(children: .ignore)

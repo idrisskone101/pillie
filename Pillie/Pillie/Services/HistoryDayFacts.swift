@@ -66,8 +66,65 @@ struct HistoryDayFacts: Equatable {
         return PillieLocalization.formatted("history.catch_up.logged_late", locale: locale, arguments: Int64(daysLate))
     }
 
+    /// The short line at the end of a day list row, or nil for a day with nothing to report.
+    func rowStatus(locale: Locale) -> HistoryDayListRow.Status? {
+        func string(_ key: String) -> String { PillieLocalization.string(key, locale: locale) }
+
+        switch (method, outcome) {
+        case (.pill, .taken(let at?)):
+            let text = PillieLocalization.formatted("history.list.taken_at", locale: locale, arguments: Self.time(at, locale: locale))
+            return .init(text: text, tone: .done)
+        case (.pill, .taken(nil)):
+            return .init(text: string("history.dayCorrection.taken.title"), tone: .done)
+        case (.pill, .takenBefore):
+            return .init(text: string("history.dayCorrection.taken.title"), tone: .doneBefore)
+        case (_, .taken):
+            return .init(text: string("history.legend.completed"), tone: .done)
+        case (_, .takenBefore):
+            return .init(text: string("history.legend.completed"), tone: .doneBefore)
+        case (_, .missed):
+            return .init(text: string("history.legend.unlogged"), tone: .missed)
+        case (_, .sugarPill), (_, .breakDay):
+            return .init(text: string("history.legend.break"), tone: .breakDay)
+        case (_, .due), (_, .rest):
+            return nil
+        }
+    }
+
     private static func time(_ date: Date, locale: Locale) -> String {
         let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
         return SettingsPresentation.time(hour: parts.hour ?? 0, minute: parts.minute ?? 0, locale: locale)
     }
+}
+
+/// One past day in the list under the folded week (ENG-269).
+struct HistoryDayListRow: Equatable, Identifiable {
+    enum Tone: Equatable {
+        case done
+        /// Taken before Pillie tracked the pack.
+        case doneBefore
+        case missed
+        case breakDay
+    }
+
+    struct Status: Equatable {
+        let text: String
+        let tone: Tone
+    }
+
+    let date: Date
+    let monthID: String
+    let day: Int
+    /// "Monday 16"; a day outside this month carries its month too.
+    let label: String
+    let status: Status
+
+    var id: Date { date }
+}
+
+/// A run of day list rows, newest first, and where the next run starts.
+struct HistoryDayListPage: Equatable {
+    var rows: [HistoryDayListRow]
+    /// The newest day not read yet. Nil once the list has reached the first pack.
+    var next: Date?
 }

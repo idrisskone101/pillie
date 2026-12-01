@@ -3,7 +3,9 @@
 History is the calendar tab (A2 redesign, ENG-260). Under the title it shows
 stat chips, then one white card that holds the month and, under it, a day
 card. Tapping a day shows it in the day card; a past day the user can still
-correct gets taken / missed / break buttons there (ENG-268).
+correct gets taken / missed / break buttons there (ENG-268). Pulling the white
+card up, or tapping its grabber, folds the month to one week and lists the
+past days under the day card (ENG-269).
 
 ## Sub-features
 
@@ -35,6 +37,25 @@ correct gets taken / missed / break buttons there (ENG-268).
   or today, or paging the month goes back to today. Days before pill 1 are not
   tappable (ENG-256). The title comes from `Services/HistoryDayFacts.swift`,
   resolved by `HistoryMonthSource.dayContent(for:)`.
+- `history-fold` (ENG-269): a pull up on the white card, or a tap on the
+  grabber (`historyFoldGrabber`, label "Show this week" / "Show the month"),
+  folds the month to the selected day's week, or this week when nothing is
+  selected. A pull down from the top of the page, or another tap, opens it.
+  One progress value drives it (`Views/Calendar/HistoryFold.swift`, numbers in
+  `Services/HistoryFoldGeometry.swift`): the finger sets it, a spring settles
+  it, and layout changes only when the settle lands. With Reduce Motion
+  nothing tracks: a 24 pt pull or a tap cross-fades. Folded, the other weeks
+  are hidden from VoiceOver and taps. Paging the month keeps the fold; a month
+  without today rests on the week nearest today.
+- `history-day-list` (ENG-269): under the folded week's day card, the past
+  days newest first, from yesterday back to the first pack, 30 at a time.
+  Rows read "Taken 8:04 AM" (the time only for doses checked in on their day),
+  "Taken", "Missed" or "Break"; patch and ring days with no task are left out.
+  A row is a button, id `historyListDay.<monthID>.<day>`, label the day
+  ("Monday 16"), value the status. Tapping it selects that day as the month
+  does, and the week row moves to its week. A first day has no list.
+  `Views/Calendar/HistoryDayList.swift`, rows from
+  `HistoryMonthSource.dayList(from:limit:)`.
 - `history-discovery-banner` is a one-shot "Days are tappable now" banner
   shown until dismissed. `Views/Calendar/HistoryDiscoveryBanner.swift`,
   `Services/HistoryDiscoveryAnnouncement.swift`.
@@ -76,6 +97,15 @@ correct gets taken / missed / break buttons there (ENG-268).
   day after a passed break.
 - `flows/history-states-locale.flow` shoots the board month in German (Monday
   week start) and Arabic (right to left).
+- `flows/history-fold.flow` folds by a real pull and by the grabber, checks
+  the week row and the list, selects and corrects a day from the list, pages
+  the month while folded, opens by a pull down, runs the Reduce Motion path
+  (`rm=1`), and shoots the folded list
+  for pills from before Pillie, a first day (no list) and a passed break.
+- `flows/history-fold-rtl.flow` folds, selects from the list and opens in
+  Arabic.
+- `flows/history-fold-motion.flow` holds the fold at ten progresses with
+  `pillie://debug/history-fold?p=<0...1>` and records a real pull each way.
 - `monthID` is `MonthCursor.identity(for:)`, `"\(year)-\(month)"` with no
   zero-padding, e.g. `2026-9`.
 
@@ -88,6 +118,20 @@ correct gets taken / missed / break buttons there (ENG-268).
   `historyDay.<monthID>.<day>`; days before pill 1 have no id.
 - The flows pin `/fixed-now` to a 15:00 UTC instant and assume the simulator's
   local day matches it.
+- The fold's pan begins only inside the white card: a pull up while open, a
+  pull down while folded and the page is at its top. Any other vertical drag
+  scrolls the page. `/history-fold` and the fold state outlive a
+  `/history-state` reseed; open the month before changing seeds.
+- Writing `ReduceMotionEnabled` to the simulator's accessibility defaults did
+  not reach the app on this runtime. `pillie://debug/history-fold?rm=1` makes
+  the fold take its Reduce Motion path instead.
+- Folded, the weeks that left keep their day buttons (rebuilding them dropped
+  frames when a fold landed) and are gated with `allowsHitTesting(false)` and
+  `accessibilityHidden(true)`. `axe` still lists those buttons, so a flow cannot
+  assert they are gone: assert that a tap where one sits selects nothing. VoiceOver
+  on a phone is the real check.
+- Folded, the list runs under the tab capsule. Scroll a row clear of it before
+  tapping it by id, or the tap lands on the capsule.
 - The month drag only recognizes a horizontal pan that starts inside the week
   rows; a swipe elsewhere scrolls the page.
 - `/history-state` replaces every pack; run it after `/fixed-now`, since the

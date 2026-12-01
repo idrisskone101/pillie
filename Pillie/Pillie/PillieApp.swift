@@ -962,6 +962,19 @@ struct PillieApp: App {
                 .value ?? "board"
             SubscriptionManager.shared.setPlusForTesting(true)
             DebugQA.applyHistoryState(state, store: store)
+        case "/history-fold":
+            // QA control (ENG-269): `p` holds the History fold at a progress between 0
+            // (the month open) and 1 (folded to the week), for motion frames. `rm=1`
+            // makes the fold behave as it does with Reduce Motion, `rm=0` undoes it.
+            let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+            var info: [String: Any] = [:]
+            if let progress = items.first(where: { $0.name == "p" })?.value.flatMap(Double.init) {
+                info["progress"] = progress
+            }
+            if let reduced = items.first(where: { $0.name == "rm" })?.value {
+                info["reduceMotion"] = reduced == "1"
+            }
+            NotificationCenter.default.post(name: .pillieHistoryFold, object: nil, userInfo: info)
         case "/review-prompt":
             // QA shortcut (#133): land on Home with an unbroken Streak past the pill
             // threshold so the Review Prompt's Sentiment Gate card surfaces and the
