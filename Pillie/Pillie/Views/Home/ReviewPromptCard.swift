@@ -2,8 +2,8 @@
 //  ReviewPromptCard.swift
 //  Pillie
 //
-//  The Home Review Prompt's Sentiment Gate card (PRD #132 / ADR 0005). It appears after
-//  `StatsRow` only when `ReviewPromptEligibility.evaluate` returns `.show` — an unbroken
+//  The Home Review Prompt's Sentiment Gate card (PRD #132 / ADR 0005). It appears in
+//  Home's slot only when `ReviewPromptEligibility.evaluate` returns `.show` — an unbroken
 //  Streak past a method-aware threshold, never answered before, not in cooldown or
 //  capped, and no higher-priority card competing. Step one asks sentiment ("Enjoying
 //  Pillie?"); the positive choice routes to Apple's Native Review Request, the negative
