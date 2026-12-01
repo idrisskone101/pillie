@@ -264,6 +264,23 @@ struct HistoryFoldWeeksLift: ViewModifier {
     }
 }
 
+/// Folded, only the staying week is on screen, so the others take no taps and
+/// leave VoiceOver as one hidden element. It reads the landed state alone: a frame
+/// of the fold skips it, and a landing builds and tears down no day button.
+struct HistoryFoldWeekGate: ViewModifier {
+    let fold: HistoryFold
+    let stays: Bool
+
+    func body(content: Content) -> some View {
+        let leaves = fold.isFolded && !stays
+        content
+            .allowsHitTesting(!leaves)
+            // Hiding alone leaves the row's buttons in the accessibility tree.
+            .accessibilityElement(children: leaves ? .ignore : .contain)
+            .accessibilityHidden(leaves)
+    }
+}
+
 /// The grabber, the day card and the day list ride up with the finger, one point per point.
 struct HistoryFoldLowerLift: ViewModifier {
     let fold: HistoryFold
