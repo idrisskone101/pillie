@@ -33,13 +33,13 @@ struct PillieIcon: View {
         /// Nil draws the line in the current foreground style.
         var line: Color? {
             switch self {
-            case .coral, .ink: Color(hex: "292524")
-            case .sage, .sageLine: Color(hex: "4F7A4D")
-            case .amber, .amberLine: Color(hex: "9A5B2E")
-            case .lavender: Color(hex: "6B6394")
+            case .coral, .ink: PillieTheme.IconTone.coral.line
+            case .sage, .sageLine: PillieTheme.IconTone.sage.line
+            case .amber, .amberLine: PillieTheme.IconTone.amber.line
+            case .lavender: PillieTheme.IconTone.lavender.line
             case .white: .white
             case .muted: Color(hex: "A8A29E")
-            case .coralLine: Color(hex: "FFB7B2")
+            case .coralLine: PillieTheme.IconTone.coral.fill
             case .foreground: nil
             }
         }
@@ -47,10 +47,10 @@ struct PillieIcon: View {
         /// The body under the line. Only the four state tones have one.
         var fill: Color? {
             switch self {
-            case .coral: Color(hex: "FFB7B2")
-            case .sage: Color(hex: "CFE0CE")
-            case .amber: Color(hex: "F6CFAE")
-            case .lavender: Color(hex: "DDD8EE")
+            case .coral: PillieTheme.IconTone.coral.fill
+            case .sage: PillieTheme.IconTone.sage.fill
+            case .amber: PillieTheme.IconTone.amber.fill
+            case .lavender: PillieTheme.IconTone.lavender.fill
             case .ink, .white, .muted, .coralLine, .sageLine, .amberLine, .foreground: nil
             }
         }

@@ -177,7 +177,7 @@ PillieIcon(.starSolid, tone: .coralLine, size: 16)
 ```
 
 - **Glyphs** are the file names in camel case: `bell-off` is `.bellOff`, `x` is `.x`. Two kept drawings join them: `.tapHand` and `.starSolid`.
-- **Tones** are `coral`, `sage`, `amber`, `lavender` (line and fill), `ink`, `white`, `muted`, `coralLine`, `sageLine`, `amberLine` (line only, the `coralw`, `sagel`, `amberl` files) and `foreground`, which draws the line in whatever `foregroundStyle` the call site sets. Use `foreground` for theme colours such as `PillieTheme.textMuted`, the grey line on the practice run's white tiles. The colours live in `PillieIcon.Tone`; point them at the colour tokens once those land.
+- **Tones** are `coral`, `sage`, `amber`, `lavender` (line and fill), `ink`, `white`, `muted`, `coralLine`, `sageLine`, `amberLine` (line only, the `coralw`, `sagel`, `amberl` files) and `foreground`, which draws the line in whatever `foregroundStyle` the call site sets. Use `foreground` for theme colours such as `PillieTheme.textMuted`, the grey line on the practice run's white tiles. `PillieIcon.Tone` reads its colours from `PillieTheme.IconTone` (ENG-246).
 - A glyph with no body (the arrows, `check`, `x` and the other small marks, the tap hand, the solid star) draws its line only in every tone. The solid star takes the tone's line colour, so the review star is `.starSolid` in `.coralLine`.
 - **Size** is 16, 20, 24 or 28, the sizes the set is drawn for. It grows with Dynamic Type relative to body text, as the SF Symbols it replaces do. Pin it with `.dynamicTypeSize(_:)` where the layout cannot grow.
 - **Right to left:** `arrow-left`, `arrow-right`, `chevron-left`, `chevron-right` and `undo` flip. Nothing else does.
