@@ -1,0 +1,40 @@
+# Supply reminder (ENG-271): the date on the screen is the pending supply
+# notification's date, it moves with the stepper, and the switch removes it.
+# Pinned to Tue 1 Dec 10:00 local, pill 17 of 21 + 7 (pill 1 was 15 Nov),
+# reminder 08:00: 5 days before the end is Tue 8 Dec, 7 days is Sun 6 Dec.
+# app.log holds three dumps; grep pillie_refill_reminder_ in each.
+fresh
+launch
+log start
+openurl "pillie://debug/fixed-now?at=2026-12-01T15:00:00Z"
+openurl "pillie://debug/pill-pack?active=21&break=7&day=17&lang=en"
+wait text Today 15
+openurl pillie://debug/request-notification-permission
+tap --label Allow                               # iOS notification permission alert
+sleep 3
+tap --label Settings
+wait id settingsSupplyReminderRow
+gesture scroll-down
+tap --id settingsSupplyReminderRow
+wait text "With this pack, that is Tuesday, December 8."
+shot supply-5-days
+note pending after open (5 days, expect refill fire 2026-12-08 13:00 UTC)
+openurl "pillie://debug/dump-pending-notifications"
+sleep 2
+tap --label "Before the pack ends, 7 days" --element-type Button
+wait text "With this pack, that is Sunday, December 6."
+shot supply-7-days
+sleep 3
+note pending after 7 days (expect refill fire 2026-12-06 13:00 UTC)
+openurl "pillie://debug/dump-pending-notifications"
+sleep 2
+tap --id supplyReminderToggle
+gone id supplyReminderDate
+shot supply-off
+sleep 3
+note pending after switch off (expect no pillie_refill_reminder_)
+openurl "pillie://debug/dump-pending-notifications"
+sleep 2
+log stop
+tap --id supplyReminderToggle
+wait id supplyReminderDate

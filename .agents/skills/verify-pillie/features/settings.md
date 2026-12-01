@@ -130,6 +130,11 @@ navigation bar is hidden; the left-edge swipe still goes back.
   Supply reminder (clock pinned to 1 Dec): the date line follows each stepper
   tap, the switch hides it, the back button and the left-edge swipe both
   return to Settings with the new value on the row.
+- `flows/settings-supply-reminder.flow` (ENG-271) — pins the clock on pill
+  17 of 21 + 7, grants notifications, and dumps the pending requests to
+  `app.log` three times: the `pillie_refill_reminder_` request fires on the
+  date the screen prints (8 Dec at 5 days, 6 Dec at 7 days), and is gone
+  once the switch is off.
 - `flows/settings-cycle-day.flow` (ENG-270) — pins the clock, opens the
   Cycle day sheet on pill 17 of 21 + 7, taps pill 19 and saves (the row reads
   Day 19 and Home reads "Pill 19 of 28"), then opens it on a 24 + 4 sugar
