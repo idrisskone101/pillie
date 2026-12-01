@@ -193,9 +193,9 @@ struct SettingsView: View {
                     isOn: Binding(
                         get: { store.cycleTransitionNoticeEnabled },
                         set: { ScheduleCriticalSettingChange.saveCycleTransitionNoticeEnabled(store: store, enabled: $0) }
-                    ),
-                    identifier: "settingsBreakNoticeToggle"
+                    )
                 )
+                .accessibilityIdentifier("settingsBreakNoticeToggle")
                 if store.pack.method != .ring {
                     SettingsRowDivider()
                     SettingsNavigationRow(

@@ -222,7 +222,6 @@ struct SettingsToggleRow: View {
     var tone: PillieIcon.Tone = .coral
     let title: String
     let isOn: Binding<Bool>
-    let identifier: String
 
     var body: some View {
         Toggle(isOn: isOn) {
@@ -237,7 +236,6 @@ struct SettingsToggleRow: View {
         .toggleStyle(PillieSwitchStyle())
         .padding(.horizontal, SettingsRowMetrics.leading)
         .padding(.vertical, 14)
-        .accessibilityIdentifier(identifier)
     }
 }
 
