@@ -9,15 +9,15 @@ openurl pillie://debug/plus-home?lang=en
 wait text Today 15
 tap --label Settings
 wait id settingsReminderRuler
-wait text "8:00 AM"
+wait text "8:00"
 shot settings-open
 
 # The ruler: 135 pt to the left is two hours later. Slow, so no flick.
-swipe --start-x 330 --start-y 300 --end-x 195 --end-y 300 --duration 1.5
-wait text "10:00 AM"
+swipe --start-x 335 --start-y 360 --end-x 200 --end-y 360 --duration 1.5
+wait text "10:00"
 shot ruler-moved
-swipe --start-x 120 --start-y 300 --end-x 255 --end-y 300 --duration 1.5
-wait text "8:00 AM"
+swipe --start-x 65 --start-y 360 --end-x 200 --end-y 360 --duration 1.5
+wait text "8:00"
 
 # Steppers edit in place: 10 -> 15 minutes, 3 -> 5 times, then back.
 tap --label "Follow up every, 15 min" --element-type Button

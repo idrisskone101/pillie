@@ -182,25 +182,33 @@ struct ReminderTimeCard: View {
     private var ruler: some View {
         let shift = -direction * CGFloat(position - Double(anchorHour * 60)) * ReminderRulerScale.pointsPerMinute
         return ZStack(alignment: .top) {
+            // The strips are wider than the card, so they sit in overlays:
+            // they never size the card, and the clip and fade stay put.
             VStack(spacing: 6) {
-                RulerTicks()
-                    .frame(width: RulerHourLabels.stripWidth, height: 40)
-                    .offset(x: shift)
-                    .frame(maxWidth: .infinity, maxHeight: 40)
+                Color.clear
+                    .frame(height: 40)
+                    .overlay {
+                        RulerTicks()
+                            .frame(width: RulerHourLabels.stripWidth, height: 40)
+                            .offset(x: shift)
+                    }
                     .clipped()
                     .mask(RulerFade(edgeOpacity: 0.45))
                     .padding(.horizontal, 19)
-                RulerHourLabels(
-                    anchorHour: anchorHour,
-                    emphasizedHour: Int((position / 60).rounded()),
-                    direction: direction,
-                    locale: locale
-                )
-                .equatable()
-                .offset(x: shift)
-                .frame(maxWidth: .infinity, maxHeight: 16)
-                .clipped()
-                .mask(RulerFade(edgeOpacity: 0))
+                Color.clear
+                    .frame(height: 16)
+                    .overlay {
+                        RulerHourLabels(
+                            anchorHour: anchorHour,
+                            emphasizedHour: Int((position / 60).rounded()),
+                            direction: direction,
+                            locale: locale
+                        )
+                        .equatable()
+                        .offset(x: shift)
+                    }
+                    .clipped()
+                    .mask(RulerFade(edgeOpacity: 0))
             }
 
             RoundedRectangle(cornerRadius: 2, style: .continuous)
@@ -436,7 +444,10 @@ private struct RulerTouchSurface: UIViewRepresentable {
         pan.delegate = context.coordinator
         pan.maximumNumberOfTouches = 1
         view.addGestureRecognizer(pan)
-        view.onTouchDown = { context.coordinator.parent.onTouchDown() }
+        view.onTouchDown = { x in
+            context.coordinator.touchDownX = x
+            context.coordinator.parent.onTouchDown()
+        }
         return view
     }
 
@@ -447,16 +458,19 @@ private struct RulerTouchSurface: UIViewRepresentable {
     func makeCoordinator() -> Coordinator { Coordinator(parent: self) }
 
     final class TouchView: UIView {
-        var onTouchDown: (() -> Void)?
+        var onTouchDown: ((CGFloat) -> Void)?
 
         override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
-            onTouchDown?()
+            if let touch = touches.first { onTouchDown?(touch.location(in: self).x) }
             super.touchesBegan(touches, with: event)
         }
     }
 
     final class Coordinator: NSObject, UIGestureRecognizerDelegate {
         var parent: RulerTouchSurface
+        /// Measured from touch down, not from where the pan was recognised,
+        /// so the ruler stays under the finger once it starts moving.
+        var touchDownX: CGFloat?
 
         init(parent: RulerTouchSurface) { self.parent = parent }
 
@@ -464,7 +478,8 @@ private struct RulerTouchSurface: UIViewRepresentable {
             let view = recognizer.view
             switch recognizer.state {
             case .began, .changed:
-                parent.onChanged(recognizer.translation(in: view).x)
+                let x = recognizer.location(in: view).x
+                parent.onChanged(touchDownX.map { x - $0 } ?? recognizer.translation(in: view).x)
             case .ended, .cancelled, .failed:
                 parent.onEnded(recognizer.state == .ended ? recognizer.velocity(in: view).x : 0)
             default:
