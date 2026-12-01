@@ -4333,6 +4333,86 @@
       "it": "La pillola %lld conta come presa"
     },
     {
+      "issue": "ENG-265",
+      "table": "Localizable",
+      "key": "home.pack.late.until_tomorrow",
+      "create": true,
+      "comment": "Home pack card, amber Late state: line under the title. %@ is the clock time the late pill can still be taken until, tomorrow, e.g. 8:00 AM. A separate \"Late\" tag sits beside it, so do not repeat \"Late\". Calm, never scolding.",
+      "en": "Still time until %@ tomorrow",
+      "de": "Noch Zeit bis morgen um %@",
+      "it": "C’è ancora tempo fino alle %@ di domani"
+    },
+    {
+      "issue": "ENG-265",
+      "table": "Localizable",
+      "key": "home.pack.late.until_today",
+      "create": true,
+      "comment": "Home pack card, amber Late state after midnight: line under the title when the 24 hour window ends later the same day. %@ is that clock time, e.g. 8:00 AM. A separate \"Late\" tag sits beside it, so do not repeat \"Late\". Calm, never scolding.",
+      "en": "Still time until %@ today",
+      "de": "Noch Zeit bis heute um %@",
+      "it": "C’è ancora tempo fino alle %@ di oggi"
+    },
+    {
+      "issue": "ENG-265",
+      "table": "Localizable",
+      "key": "home.pack.subtitle.taken_at",
+      "create": true,
+      "comment": "Home pack card, sage Taken state: line under the title after today's pill was checked in. %@ is the clock time she checked in, e.g. 8:04 AM.",
+      "en": "Taken today at %@",
+      "de": "Heute um %@ eingenommen",
+      "it": "Presa oggi alle %@"
+    },
+    {
+      "issue": "ENG-265",
+      "table": "Localizable",
+      "key": "home.pack.next.tomorrow",
+      "create": true,
+      "comment": "Home pack card, Taken state: small line at the bottom. %@ is tomorrow's reminder time, e.g. 8:00 AM. \"One\" means the next pill.",
+      "en": "Next one tomorrow at %@",
+      "de": "Die nächste morgen um %@",
+      "it": "La prossima domani alle %@"
+    },
+    {
+      "issue": "ENG-265",
+      "table": "Localizable",
+      "key": "home.pack.next.break_tomorrow",
+      "create": true,
+      "comment": "Home pack card, Taken state: small line at the bottom on the last hormone pill of a pack whose pill-free week follows.",
+      "en": "Break starts tomorrow",
+      "de": "Morgen beginnt die Pause",
+      "it": "Domani inizia la pausa"
+    },
+    {
+      "issue": "ENG-265",
+      "table": "Localizable",
+      "key": "home.pack.undo",
+      "create": true,
+      "comment": "Home pack card, Taken state: short underlined text button that undoes today's check-in.",
+      "en": "Undo",
+      "de": "Rückgängig",
+      "it": "Annulla"
+    },
+    {
+      "issue": "ENG-265",
+      "table": "Localizable",
+      "key": "home.blocking.line.one",
+      "create": true,
+      "comment": "Home blocking card: second line under the count line (\"1 app\" / \"4 apps and 2 categories\"); starts lowercase because it continues the count above it. Number not shown. The picked apps stay paused until she checks in. Used when exactly one app or category is picked.",
+      "en": "stays paused until you check in",
+      "de": "bleibt pausiert, bis du abhakst",
+      "it": "resta in pausa finché non confermi"
+    },
+    {
+      "issue": "ENG-265",
+      "table": "Localizable",
+      "key": "home.blocking.line.other",
+      "create": true,
+      "comment": "Home blocking card: second line under the count line (\"1 app\" / \"4 apps and 2 categories\"); starts lowercase because it continues the count above it. Number not shown. The picked apps stay paused until she checks in. Used when two or more apps and categories are picked in total.",
+      "en": "stay paused until you check in",
+      "de": "bleiben pausiert, bis du abhakst",
+      "it": "restano in pausa finché non confermi"
+    },
+    {
       "issue": "ENG-270",
       "table": "Localizable",
       "key": "settings.cycle_day.of_total",

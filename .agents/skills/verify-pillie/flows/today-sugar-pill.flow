@@ -25,7 +25,7 @@ tap --id shakeTapToConfirmFallback
 wait text "Taken today" 15
 gone id homeTakeButton 5
 shot sugar-taken
-tap --label "Checked in. Tap to undo."
+tap --id homeUndoButton
 wait text "Take sugar pill 7" 10
 gone text "Taken today" 5
 shot sugar-undone

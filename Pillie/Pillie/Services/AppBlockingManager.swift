@@ -51,12 +51,14 @@ final class AppBlockingManager {
     /// in for a selection of that many. The onboarding picks card draws that
     /// many sample tiles. Set via `pillie://debug/plus-app-blocking-setup?selected=4`.
     var debugSelectionCountOverride: Int?
+    /// Categories to go with it: `pillie://debug/...?picks=4,2` is 4 apps and 2 categories.
+    var debugCategoryCountOverride = 0
     #endif
 
     var selectionState: BlockerSelectionState {
         #if DEBUG
         if let count = debugSelectionCountOverride, count > 0 {
-            return BlockerSelectionState(applicationCount: count, categoryCount: 0)
+            return BlockerSelectionState(applicationCount: count, categoryCount: debugCategoryCountOverride)
         }
         #endif
         return BlockerSelectionState(

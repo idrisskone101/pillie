@@ -23,6 +23,8 @@ enum PillieMotion {
         case pillBack
         /// A container springing back after it widened.
         case capsuleReturn
+        /// A state change nobody caused, such as a pill going late while Home is open.
+        case drift
     }
 
     enum Curve: Equatable {
@@ -113,6 +115,14 @@ enum PillieMotion {
             return spring(response: 0.4, dampingFraction: 0.72)
         case .capsuleReturn:
             return spring(response: 0.45, dampingFraction: 0.5)
+        case .drift:
+            return Profile(
+                curve: .easeInOut,
+                duration: 0.4,
+                response: nil,
+                dampingFraction: nil,
+                usesCalmerSpatialMotion: false
+            )
         }
     }
 
@@ -156,7 +166,7 @@ enum PillieMotion {
         case .quick:
             duration = 0.12
         case .standard, .commitSpring, .rewardSpring,
-             .surfaceOpen, .surfaceClose, .pillFront, .pillBack, .capsuleReturn:
+             .surfaceOpen, .surfaceClose, .pillFront, .pillBack, .capsuleReturn, .drift:
             duration = 0.16
         case .entrance:
             duration = 0.22

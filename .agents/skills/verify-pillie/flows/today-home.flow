@@ -57,17 +57,17 @@ shot today-shake-confirm
 tap --id shakeTapToConfirmFallback
 
 # Completion runs a ~1.2s celebration before dismissing
-# (ShakeConfirmView.swift:220-237), then the card's button becomes the undo
-# line (#homeUndoButton) until ENG-265 draws the taken footer. TodayActionState.swift:45-46 today.action.undo_complete;
-# Localizable.xcstrings:61329, value "Checked in. Tap to undo."
-wait text "Checked in. Tap to undo." 15
+# (ShakeConfirmView.swift:220-237), then the sage card's footer reads "Next one
+# tomorrow at ..." with Undo (#homeUndoButton, ENG-265).
+wait id homeUndoButton 15
+expect text "Next one tomorrow at"
 # The card holds the log until the shake cover is gone, then pops today's tile
-# and reads "Taken today" (HomePackCard.holdsTodayLog, home.pack.subtitle.taken).
+# and reads "Taken today at ..." (HomePackCard.holdsTodayLog, home.pack.subtitle.taken_at).
 wait text "Taken today" 10
 expect id homeStreakChip  # the chip appears with the first check-in
 shot today-taken
 
 # Undo path: HomeView.swift:689-698 calls store.unmarkTodayAsTaken().
-tap --label "Checked in. Tap to undo."
+tap --id homeUndoButton
 wait text "Take pill" 10
 shot today-undone

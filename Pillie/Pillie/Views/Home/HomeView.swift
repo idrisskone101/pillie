@@ -55,6 +55,8 @@ struct HomeView: View {
         )
     }
     @State private var reviewPromptShownLogged = false
+    /// The card colour last drawn, so its next change can pick its motion.
+    @State private var shownTone: HomeCardTone?
     /// The screen's bottom edge in global points, read once per layout for the Take button's ride.
     @State private var screenBottom: CGFloat?
     @AppStorage(BlockingCardDismissal.dismissedKey) private var blockingCardDismissed = false
@@ -68,6 +70,16 @@ struct HomeView: View {
     private var unifiedStateTransition: Animation {
         PillieMotion.animation(
             for: .standard,
+            accessibilityReduceMotion: accessibilityReduceMotion
+        )
+    }
+
+    /// The card's colour change, chosen from the colour it is leaving (ENG-251).
+    /// A change while the app is away is simply there when it opens.
+    private func toneChange(to tone: HomeCardTone) -> Animation? {
+        guard scenePhase == .active else { return nil }
+        return PillieMotion.animation(
+            for: HomeCardTone.change(from: shownTone ?? tone, to: tone),
             accessibilityReduceMotion: accessibilityReduceMotion
         )
     }
@@ -372,9 +384,10 @@ struct HomeView: View {
         )
     }
 
-    /// The Take button rides 10 above the tab capsule (ENG-253).
-    private var takeButtonCeiling: CGFloat? {
-        guard let screenBottom, !dynamicTypeSize.isAccessibilitySize else { return nil }
+    /// The Take button rides 10 above the tab capsule (ENG-253). The taken card's
+    /// note and Undo stay in place.
+    private func takeButtonCeiling(_ state: HomeScreenState) -> CGFloat? {
+        guard let screenBottom, !dynamicTypeSize.isAccessibilitySize, state.take != .undo else { return nil }
         return screenBottom - TabCapsuleLayout.bottomInset - TabCapsuleLayout.capsuleHeight - 10
     }
 
@@ -423,12 +436,13 @@ struct HomeView: View {
 
                         homeCard(state)
                             .environment(\.packCardSurface, state.tone.surface)
-                            .environment(\.packCardFooterCeiling, takeButtonCeiling)
-                            .animation(unifiedStateTransition, value: state.tone)
+                            .environment(\.packCardFooterCeiling, takeButtonCeiling(state))
+                            .animation(toneChange(to: state.tone), value: state.tone)
+                            .onChange(of: state.tone) { _, tone in shownTone = tone }
                             .modifier(FadeInUp(appeared: appeared, delay: 0.15))
 
                         if state.showsBlockingLine {
-                            HomeBlockingLine {
+                            HomeBlockingLine(selection: blockingManager.selectionState) {
                                 blockingEditorSurface = .homeBlockingLine
                                 showBlockingSetup = true
                             }

@@ -10,7 +10,7 @@ enum DayCorrectionOutcome: String, Equatable {
     case unlogged
     case breakDay
 
-    /// Suffix of the `history.dayCorrection.<key>.title` / `.subtitle` strings.
+    /// Suffix of the `history.dayCorrection.<key>.title` strings.
     var localizationKey: String {
         switch self {
         case .taken: "taken"

@@ -34,8 +34,9 @@ Springs are written `response / dampingFraction`.
 | Entrance | timing curve 0.2, 0.8, 0.2, 1 | Content arriving, a colour wash spreading | `entrance` (500 ms) |
 | Standard | ease in out, 250 ms | Plain state changes, the tab page slide | `standard` |
 | Quick | ease in out, 160 ms | Small fades | `quick` |
+| Drift | ease in out, 400 ms | A state change nobody caused (a pill going late) | `drift` |
 
-Reduce Motion and constrained devices use the calmer profiles in `PillieMotion`: 120 ms for quick, 160 ms for standard and the springs (every spring in the table), 220 ms for entrance.
+Reduce Motion and constrained devices use the calmer profiles in `PillieMotion`: 120 ms for quick, 160 ms for standard, drift and the springs (every spring in the table), 220 ms for entrance.
 
 Short fades of 80 to 200 ms with no curve named are linear.
 
