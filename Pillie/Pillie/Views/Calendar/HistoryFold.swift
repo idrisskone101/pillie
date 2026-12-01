@@ -264,6 +264,21 @@ struct HistoryFoldWeeksLift: ViewModifier {
     }
 }
 
+/// Folded, only the staying week is on screen, so the others leave VoiceOver and
+/// take no taps. It reads the landed state alone: a frame of the fold skips it,
+/// and a landing changes two flags a row, with no button built or torn down.
+struct HistoryFoldWeekGate: ViewModifier {
+    let fold: HistoryFold
+    let stays: Bool
+
+    func body(content: Content) -> some View {
+        let leaves = fold.isFolded && !stays
+        content
+            .allowsHitTesting(!leaves)
+            .accessibilityHidden(leaves)
+    }
+}
+
 /// The grabber, the day card and the day list ride up with the finger, one point per point.
 struct HistoryFoldLowerLift: ViewModifier {
     let fold: HistoryFold
@@ -459,18 +474,13 @@ struct HistoryFoldPanSurface: UIViewRepresentable {
         }
 
         private func handleReducedMotionPull(_ gesture: UIPanGestureRecognizer, translation: CGFloat) {
-            switch gesture.state {
-            case .began:
-                switchedThisPull = false
-            case .changed:
-                guard !switchedThisPull else { return }
-                let pull = fold.isFolded ? translation : -translation
-                guard pull >= HistoryFoldRelease.reduceMotionPull else { return }
-                switchedThisPull = true
-                fold.toggle(reduceMotion: true)
-            default:
-                break
-            }
+            // A quick pull can begin and end with no change between, so every state is checked.
+            if gesture.state == .began { switchedThisPull = false }
+            guard !switchedThisPull, [.began, .changed, .ended].contains(gesture.state) else { return }
+            let pull = fold.isFolded ? translation : -translation
+            guard pull >= HistoryFoldRelease.reduceMotionPull else { return }
+            switchedThisPull = true
+            fold.toggle(reduceMotion: true)
         }
     }
 }
