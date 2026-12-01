@@ -1,0 +1,73 @@
+# History day card (ENG-268): with no day selected the card shows today; tapping
+# a day shows that day, with taken / missed / break buttons when the correction
+# policy allows changing it. Seeded from the board: November 2026, pill 1 on the
+# 1st, pills 4 and 10 missed, today the 17th, break 22 to 28.
+launch
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl pillie://debug/history-state?state=board&lang=en
+wait text Today 15
+tap --label History
+wait id historyMonthTitle 10
+wait text "November 2026" 10
+wait text "Pill 17 is due at" 10
+expect-not id historyDayAction.taken
+shot no-selection
+tap --id historyEditableDay.2026-11.9
+wait text "Pill 9 taken" 10
+wait id historyDayAction.unlogged 10
+shot done-day
+tap --id historyEditableDay.2026-11.10
+wait text "Pill 10 is still in the pack" 10
+shot missed-day
+tap --id historyDayAction.taken
+wait text "Pill 10 taken" 10
+wait label "November 10, 2026: Done" 10
+shot missed-corrected-to-taken
+tap --id historyDayAction.unlogged
+wait text "Pill 10 is still in the pack" 10
+wait label "November 10, 2026: Missed" 10
+shot taken-corrected-back-to-missed
+tap --id historyDay.2026-11.19
+wait text "Pill 19 is due at" 10
+expect-not id historyDayAction.taken
+shot day-ahead
+tap --id historyDay.2026-11.23
+wait text "Monday, November 23" 10
+expect-not id historyDayAction.taken
+shot break-ahead
+tap --id historyDay.2026-11.23
+wait text "Pill 17 is due at" 10
+shot deselected-back-to-today
+tap --id historyEditableDay.2026-11.4
+wait text "Pill 4 is still in the pack" 10
+tap --id historyEditableDay.2026-11.17
+wait text "Pill 17 is due at" 10
+shot today-tap-goes-back
+tap --id historyMonthPrevious
+wait text "October 2026" 10
+expect-not id historyDay.2026-10.20
+expect-not id historyEditableDay.2026-10.20
+shot before-start-not-tappable
+tap --id historyMonthNext
+wait text "November 2026" 10
+openurl pillie://debug/notification-complete?lang=en
+wait text "Pill 17 taken at" 10
+shot today-taken-at
+openurl pillie://debug/history-state?state=midpack&lang=en
+wait text "November 2026" 10
+tap --id historyEditableDay.2026-11.16
+wait text "Pill 8 counts as done" 10
+wait id historyDayAction.unlogged 10
+shot before-pillie-day
+openurl pillie://debug/fixed-now?at=2026-11-29T15:00:00Z
+openurl pillie://debug/history-state?state=afterbreak&lang=en
+wait text "November 2026" 10
+tap --id historyDay.2026-11.24
+wait text "Tuesday, November 24" 10
+expect-not id historyDayAction.taken
+shot break-day-past
+tap --id historyEditableDay.2026-11.10
+wait text "Pill 10 is still in the pack" 10
+tap --id historyDayAction.breakDay
+wait label "November 10, 2026: Break" 10
+shot missed-corrected-to-break

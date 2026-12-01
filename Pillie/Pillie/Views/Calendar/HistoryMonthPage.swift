@@ -151,19 +151,31 @@ struct HistoryWeekRowView: View, Equatable {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(cell.accessibilityLabel)
 
-        if cell.isSelectable, let onDayTap {
-            Button {
-                onDayTap(cell.day)
-            } label: {
-                content
-            }
-            .buttonStyle(.plain)
-            .accessibilityAddTraits(isSelected ? .isSelected : [])
-            .accessibilityHint(cell.isEditable ? PillieLocalization.string("history.dayCorrection.accessibilityHint", locale: locale) : "")
-            .accessibilityIdentifier(cell.isEditable ? "historyEditableDay.\(monthID).\(cell.day)" : "historyDay.\(monthID).\(cell.day)")
+        if cell.isEditable, let onDayTap {
+            dayButton(cell, isSelected: isSelected, label: content, onTap: onDayTap)
+                .accessibilityHint(PillieLocalization.string("history.dayCorrection.accessibilityHint", locale: locale))
+                .accessibilityIdentifier("historyEditableDay.\(monthID).\(cell.day)")
+        } else if cell.isSelectable, let onDayTap {
+            dayButton(cell, isSelected: isSelected, label: content, onTap: onDayTap)
+                .accessibilityIdentifier("historyDay.\(monthID).\(cell.day)")
         } else {
             content
         }
+    }
+
+    private func dayButton(
+        _ cell: HistoryDayCell,
+        isSelected: Bool,
+        label: some View,
+        onTap: @escaping (Int) -> Void
+    ) -> some View {
+        Button {
+            onTap(cell.day)
+        } label: {
+            label
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
 
