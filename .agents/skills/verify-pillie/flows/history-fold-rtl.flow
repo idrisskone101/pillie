@@ -17,8 +17,8 @@ sleep 1
 tap --id historyListDay.2026-11.10
 wait id historyDayAction.taken 10
 wait id historyEditableDay.2026-11.10 10
+sleep 1
 shot list-day-selected
-# Opening from the grabber also brings the page back to its top.
 tap --id historyFoldGrabber
 wait id historyEditableDay.2026-11.1 10
 expect-not id historyListDay.2026-11.16

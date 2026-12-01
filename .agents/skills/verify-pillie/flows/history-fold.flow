@@ -28,9 +28,18 @@ swipe --start-x 200 --start-y 700 --end-x 200 --end-y 480 --duration 0.6
 sleep 1
 expect label "Show the month"
 shot list-scrolled
-# A row selects its day: the day card shows it and the week row moves to its week.
+# The page is scrolled, so a pull down scrolls it back and the month stays folded.
+swipe --start-x 200 --start-y 300 --end-x 200 --end-y 700 --duration 0.6
+sleep 1
+expect label "Show the month"
+expect id historyListDay.2026-11.16
+swipe --start-x 200 --start-y 700 --end-x 200 --end-y 480 --duration 0.6
+sleep 1
+# A row selects its day: the week row moves to its week, and the page goes back
+# to its top so the day card shows it.
 tap --id historyListDay.2026-11.10
 wait text "Pill 10 is still in the pack" 10
+sleep 1
 wait id historyEditableDay.2026-11.10 10
 expect-not id historyDay.2026-11.17
 shot list-day-selected
@@ -41,16 +50,11 @@ shot corrected-while-folded
 tap --id historyDayAction.unlogged
 wait text "Pill 10 is still in the pack" 10
 wait label "November 10, 2026: Missed" 10
-# The same row again goes back to today and this week.
-tap --id historyListDay.2026-11.10
+# The selected day again goes back to today and this week.
+tap --id historyEditableDay.2026-11.10
 wait text "Pill 17 is due at" 10
 wait id historyDay.2026-11.17 10
 shot back-to-this-week
-# The page is scrolled, so a pull down scrolls it back and the month stays folded.
-swipe --start-x 200 --start-y 300 --end-x 200 --end-y 700 --duration 0.6
-sleep 1
-expect label "Show the month"
-expect id historyListDay.2026-11.16
 # Paging the month keeps the fold: a past month rests on its last week.
 tap --id historyMonthPrevious
 wait text "October 2026" 10

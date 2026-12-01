@@ -162,7 +162,6 @@ struct HistoryWeekRowView: View, Equatable {
             .contentShape(Rectangle())
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(cell.accessibilityLabel)
-            .accessibilityHidden(isHidden)
 
         if cell.isEditable, let onDayTap {
             dayButton(cell, isSelected: isSelected, label: content, onTap: onDayTap)
@@ -171,6 +170,8 @@ struct HistoryWeekRowView: View, Equatable {
         } else if cell.isSelectable, let onDayTap {
             dayButton(cell, isSelected: isSelected, label: content, onTap: onDayTap)
                 .accessibilityIdentifier("historyDay.\(monthID).\(cell.day)")
+        } else if isHidden {
+            content.accessibilityHidden(true)
         } else {
             content
         }

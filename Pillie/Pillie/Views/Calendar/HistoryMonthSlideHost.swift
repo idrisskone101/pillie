@@ -261,8 +261,10 @@ struct HistoryMonthSlideHost: View {
         select(date)
     }
 
+    /// The day card sits above the list, so the page goes back to its top to show the day that was picked.
     private func selectListDay(_ row: HistoryDayListRow) {
         select(row.date)
+        fold.scrollToTop?()
     }
 
     /// Tapping a day shows it in the day card; tapping it again, or today, goes back to today.
