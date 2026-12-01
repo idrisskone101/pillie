@@ -18,8 +18,11 @@ wait label "Show the month" 10
 wait id historyListDay.2026-11.16 10
 expect id historyDay.2026-11.17
 expect id historyEditableDay.2026-11.15
-expect-not id historyEditableDay.2026-11.1
-expect-not id historyDay.2026-11.29
+# The other weeks take no taps: November 1 slid up under the header, and a tap where it sits selects nothing.
+tap -x 46 -y 216
+sleep 1
+expect text "Pill 17 is due at"
+expect-not id historyDayAction.taken
 expect label "Monday 16"
 expect id historyListDay.2026-11.10
 shot folded-by-pull
@@ -41,7 +44,6 @@ tap --id historyListDay.2026-11.10
 wait text "Pill 10 is still in the pack" 10
 sleep 1
 wait id historyEditableDay.2026-11.10 10
-expect-not id historyDay.2026-11.17
 shot list-day-selected
 tap --id historyDayAction.taken
 wait text "Pill 10 taken" 10

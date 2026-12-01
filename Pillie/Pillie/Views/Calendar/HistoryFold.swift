@@ -265,8 +265,8 @@ struct HistoryFoldWeeksLift: ViewModifier {
 }
 
 /// Folded, only the staying week is on screen, so the others take no taps and
-/// leave VoiceOver as one hidden element. It reads the landed state alone: a frame
-/// of the fold skips it, and a landing builds and tears down no day button.
+/// are hidden from VoiceOver. It reads the landed state alone: a frame of the
+/// fold skips it, and a landing builds and tears down no day button.
 struct HistoryFoldWeekGate: ViewModifier {
     let fold: HistoryFold
     let stays: Bool
@@ -275,8 +275,6 @@ struct HistoryFoldWeekGate: ViewModifier {
         let leaves = fold.isFolded && !stays
         content
             .allowsHitTesting(!leaves)
-            // Hiding alone leaves the row's buttons in the accessibility tree.
-            .accessibilityElement(children: leaves ? .ignore : .contain)
             .accessibilityHidden(leaves)
     }
 }

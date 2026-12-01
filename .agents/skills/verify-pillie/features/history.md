@@ -125,6 +125,11 @@ past days under the day card (ENG-269).
 - Writing `ReduceMotionEnabled` to the simulator's accessibility defaults did
   not reach the app on this runtime. `pillie://debug/history-fold?rm=1` makes
   the fold take its Reduce Motion path instead.
+- Folded, the weeks that left keep their day buttons (rebuilding them dropped
+  frames when a fold landed) and are gated with `allowsHitTesting(false)` and
+  `accessibilityHidden(true)`. `axe` still lists those buttons, so a flow cannot
+  assert they are gone: assert that a tap where one sits selects nothing. VoiceOver
+  on a phone is the real check.
 - Folded, the list runs under the tab capsule. Scroll a row clear of it before
   tapping it by id, or the tap lands on the capsule.
 - The month drag only recognizes a horizontal pan that starts inside the week
