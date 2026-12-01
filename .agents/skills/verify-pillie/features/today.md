@@ -156,6 +156,12 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   pinned `/fixed-now` one day later. An unlogged sugar pill closes as a
   break, so the day after never reads as missed. New pack day shows "Pill 1
   of 28" and "Take pill 1", which starts the pack and logs pill 1.
+- `flows/today-pack-card-states.flow` — one shot per A2 card state from
+  `pillie://debug/pack-card?card=<id>` (due, late, missed, taken, sugar,
+  break, taken on the last pill before a week off, new pack day), the taken
+  and late cards in Arabic, then real Home on a late pill with
+  `picks=4,2` ("4 apps and 2 categories / stay paused until you check in")
+  and `picks=1` ("stays paused").
 - `flows/today-late-missed.flow` — pins the clock to midday, then
   `/trial-eve-of-break` leaves pill 21 untaken past its reminder: the tile is
   late, the "Late" tag shows and the line reads "Still time until 8:00 AM

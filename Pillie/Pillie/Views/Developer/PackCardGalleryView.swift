@@ -2,20 +2,25 @@
 import SwiftUI
 
 /// `pillie://debug/pack-card`: every pack type and tile state from the Paper board, plus one card to drive the cascade.
+/// `?card=a2-late` shows only that Home card, for a one-card screenshot.
 struct PackCardGalleryView: View {
+    var only: String?
+
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 20) {
-                    ForEach(HomeGalleryCard.all) { card in
+                    ForEach(HomeGalleryCard.all.filter { only == nil || $0.id == only }) { card in
                         card.view
                             .accessibilityElement(children: .contain)
                             .accessibilityIdentifier("pack-card-\(card.id)")
                     }
-                    InteractivePackCard()
-                    ForEach(GalleryCard.all) { card in
+                    if only == nil {
+                        InteractivePackCard()
+                    }
+                    ForEach(only == nil ? GalleryCard.all : []) { card in
                         PackCard(
                             regimen: card.regimen,
                             dayOneWeekday: 2,

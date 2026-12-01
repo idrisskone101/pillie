@@ -1,0 +1,69 @@
+# Every A2 pack card state on its own (ENG-265, board "A2 · States and modules"),
+# from the gallery's one-card link `pillie://debug/pack-card?card=<id>`. Then the
+# taken and late cards right to left, and real Home with the blocking line's count
+# (`picks=4,2` stands in for apps the simulator cannot pick). First the blocking
+# setup card in German and Japanese, whose titles used to cut off.
+fresh
+launch
+wait text "Get started" 15
+openurl "pillie://debug/plus-home?lang=de"
+wait id homeBlockingStatusCard 15
+shot blocking-card-de
+openurl "pillie://debug/plus-home?lang=ja"
+wait id homeBlockingStatusCard 15
+shot blocking-card-ja
+
+openurl "pillie://debug/pack-card?card=a2-due&lang=en"
+wait id pack-card-a2-due 10
+shot due
+openurl "pillie://debug/pack-card?card=a2-late&lang=en"
+wait id pack-card-a2-late 10
+expect id homePackLateTag
+expect text "Still time until 8:00 AM tomorrow"
+shot late
+openurl "pillie://debug/pack-card?card=a2-missed&lang=en"
+wait id pack-card-a2-missed 10
+expect text "Pill 16 not checked in yesterday"
+shot missed
+openurl "pillie://debug/pack-card?card=a2-taken&lang=en"
+wait id pack-card-a2-taken 10
+expect text "Taken today at 8:02 AM"
+expect text "Next one tomorrow at 8:00 AM"
+expect id homeUndoButton
+shot taken
+openurl "pillie://debug/pack-card?card=a2-sugar&lang=en"
+wait id pack-card-a2-sugar 10
+expect text "Sugar pill 3 of 7"
+expect text "Take sugar pill 3"
+shot sugar
+openurl "pillie://debug/pack-card?card=a2-break&lang=en"
+wait id pack-card-a2-break 10
+expect text "Break day 3 of 7"
+expect-not id homeTakeButton
+shot break
+openurl "pillie://debug/pack-card?card=a2-last-taken&lang=en"
+wait id pack-card-a2-last-taken 10
+expect text "Break starts tomorrow"
+shot last-pill-taken
+openurl "pillie://debug/pack-card?card=a2-new-pack&lang=en"
+wait id pack-card-a2-new-pack 10
+expect text "Take pill 1"
+shot new-pack-day
+openurl "pillie://debug/pack-card?card=a2-taken&lang=ar"
+wait id pack-card-a2-taken 10
+shot taken-rtl
+openurl "pillie://debug/pack-card?card=a2-late&lang=ar"
+wait id pack-card-a2-late 10
+shot late-rtl
+tap --label Done
+
+openurl pillie://debug/fixed-now?at=2026-09-28T16:00:00Z
+openurl "pillie://debug/trial-eve-of-break?lang=en&picks=4,2"
+wait text "Still time until" 10
+wait text "4 apps and 2 categories" 10
+expect text "stay paused until you check in"
+shot home-blocking-line
+openurl "pillie://debug/trial-eve-of-break?lang=en&picks=1"
+wait text "stays paused until you check in" 10
+shot home-blocking-line-one
+openurl pillie://debug/fixed-now?at=off
