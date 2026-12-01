@@ -5,7 +5,8 @@
 
 import Foundation
 
-/// Where a patch or ring cycle stands today: what Home's countdown card draws and says.
+/// Where a patch or ring cycle stands today: what Home's patch and ring card draws and says
+/// (A2 · Patch and ring · Home card, ENG-249).
 /// The day table is `RoutineDialDay`; late comes from `DoseStanding`; missed from the store's day status.
 struct HomeCountdownProgress: Hashable, Sendable {
     enum Task: Hashable, Sendable {
@@ -28,33 +29,39 @@ struct HomeCountdownProgress: Hashable, Sendable {
         case newCycleDue(Task)
     }
 
-    enum Tint: Hashable, Sendable {
-        case method
-        case sage
-        case amber
-    }
-
-    enum Gauge: Hashable, Sendable {
-        case due
-        case late
-        case missed
-        case logged
-        case progress(Double, Tint)
-    }
-
-    enum Object: Hashable, Sendable {
+    /// What sits on the white dish.
+    enum Photo: Hashable, Sendable {
         case patch
-        case sachet
+        case patchPouch
         case ring
+        case ringPouch
     }
 
+    /// The ring around the dish.
+    enum Dial: Hashable, Sendable {
+        /// A day with nothing to do: one bead per day from the last task to the next,
+        /// `passed` of them filled and the next one ringed as today.
+        case beads(count: Int, passed: Int)
+        /// Today's task, not yet logged: the dark ring with the tap badge.
+        case due
+        /// Past the reminder: the amber ring.
+        case late
+        /// The window closed without a log: the amber ring in dashes.
+        case overdue
+        /// Today's task logged: the green ring with the check.
+        case logged
+    }
+
+    /// A step on the cycle strip.
     enum Mark: Hashable, Sendable {
         case done
+        /// Where the cycle stands: the ink ring.
         case current
         case late
-        case missed
+        case overdue
+        /// The week off: the lavender pause, ahead or under way.
+        case rest
         case upcoming
-        case offDashed
     }
 
     struct Milestone: Hashable, Sendable, Identifiable {
@@ -72,22 +79,28 @@ struct HomeCountdownProgress: Hashable, Sendable {
         let mark: Mark
         /// The milestone that owns today; its label is bold.
         let isFocus: Bool
-        let isPast: Bool
 
         var id: Int { cycleDay }
-        var position: Double { HomeCountdownProgress.position(ofCycleDay: cycleDay) }
+    }
+
+    /// The white tag under the title.
+    enum Tag: Hashable, Sendable {
+        /// Nothing to do: the calendar and when the next task is, "Nov 21 · 8:00 AM".
+        case next(String)
+        /// A task due today. Home words it from its `HomeDueTag`.
+        case due
+        /// Late: the amber clock and "Until tomorrow 8:00 AM", with the i beside it.
+        case late(String)
+        /// Overdue: the amber calendar and "Was due yesterday".
+        case overdue(String)
+        /// Logged: "On today" in green, with Undo beside it.
+        case logged(String)
     }
 
     /// A past task the store reads as missed: still waiting for a late log, or logged late.
     enum Miss: Hashable, Sendable {
         case pending
         case caughtUp(onLiveDay: Bool)
-    }
-
-    struct LineSegment: Hashable, Sendable {
-        let from: Double
-        let to: Double
-        let tint: Tint
     }
 
     static let cycleLength = RoutineDialDay.cycleLength
@@ -100,7 +113,7 @@ struct HomeCountdownProgress: Hashable, Sendable {
     /// Days until the next task; 0 while a task is today's.
     let daysLeft: Int
     let nextTaskDate: Date?
-    let gaugeFraction: Double
+    let dial: Dial
     let milestones: [Milestone]
 
     private let today: Date
@@ -135,20 +148,20 @@ struct HomeCountdownProgress: Hashable, Sendable {
         self.state = state
 
         let taskDays = Self.taskDays(for: method)
-        let hasOpenTask: Bool = switch state {
-        case .due, .late, .missed, .newCycleDue: true
-        case .logged, .wearing, .offWeek: false
+        let next = taskDays.first { $0 > cycleDay } ?? taskDays[taskDays.count - 1]
+        let previous = taskDays.last { $0 <= cycleDay } ?? 1
+        switch state {
+        case .due, .newCycleDue: dial = .due
+        case .late: dial = .late
+        case .missed: dial = .overdue
+        case .logged: dial = .logged
+        case .wearing, .offWeek: dial = .beads(count: max(1, next - previous), passed: cycleDay - previous)
         }
-        if hasOpenTask {
+        if state.hasOpenTask {
             daysLeft = 0
             nextTaskDate = nil
-            gaugeFraction = 1
         } else {
-            let next = taskDays.first { $0 > cycleDay } ?? taskDays[taskDays.count - 1]
-            let previous = taskDays.last { $0 <= cycleDay } ?? 1
-            let segment = max(1, next - previous)
             daysLeft = next - cycleDay
-            gaugeFraction = Double(segment - daysLeft) / Double(segment)
             nextTaskDate = calendar.date(byAdding: .day, value: daysLeft, to: self.today).flatMap {
                 calendar.date(bySettingHour: reminderHour, minute: reminderMinute, second: 0, of: $0)
             }
@@ -164,66 +177,37 @@ struct HomeCountdownProgress: Hashable, Sendable {
 
     // MARK: Drawing
 
-    var gauge: Gauge {
+    /// The card's colour (A2 · Patch and ring): coral due, amber late or overdue, sage logged and on
+    /// quiet days, lavender for the week off.
+    var tone: HomeCardTone {
         switch state {
         case .due, .newCycleDue: .due
-        case .late: .late
-        case .missed: .missed
-        case .logged: .logged
-        case .wearing: .progress(gaugeFraction, .method)
-        case .offWeek: .progress(gaugeFraction, .sage)
+        case .late, .missed: .late
+        case .logged, .wearing: .done
+        case .offWeek: .rest
         }
     }
 
-    var object: Object {
-        guard method == .patch else { return .ring }
+    /// The one being worn, or the next one waiting in its pouch: before a new one goes on, and
+    /// from the moment the old one comes off through the week off.
+    var showsPouch: Bool {
         switch state {
-        case .due(.changePatch), .late(.changePatch, _), .logged(.takeOffPatch), .offWeek, .newCycleDue:
-            return .sachet
-        default:
-            return .patch
+        case .wearing: false
+        case .offWeek: true
+        case .due(let task), .late(let task, _), .missed(let task), .newCycleDue(let task): task.putsOnANewOne
+        case .logged(let task): !task.putsOnANewOne
         }
     }
 
-    /// The art fades while it is off the body or overdue.
-    var isObjectFaded: Bool {
-        switch state {
-        case .missed: true
-        case .offWeek, .logged(.ringOut): method == .ring
-        default: false
+    var photo: Photo {
+        switch method {
+        case .patch: showsPouch ? .patchPouch : .patch
+        case .ring: showsPouch ? .ringPouch : .ring
         }
     }
 
-    /// Today's tick on the track, between milestones only.
-    var todayTick: (position: Double, tint: Tint)? {
-        switch state {
-        case .wearing: (Self.position(ofCycleDay: cycleDay), .method)
-        case .offWeek: (Self.position(ofCycleDay: cycleDay), .sage)
-        default: nil
-        }
-    }
-
-    /// The filled track: method color through the wearing weeks, sage through the free week.
-    var lineSegments: [LineSegment] {
-        let end: Double = if case .missed = state,
-                             let focus = milestones.first(where: \.isFocus) {
-            focus.position
-        } else {
-            Self.position(ofCycleDay: cycleDay)
-        }
-        let freeWeek = Self.position(ofCycleDay: Self.freeWeekStart)
-        var segments: [LineSegment] = []
-        if end > 0 {
-            segments.append(LineSegment(from: 0, to: min(end, freeWeek), tint: .method))
-        }
-        if end > freeWeek {
-            segments.append(LineSegment(from: freeWeek, to: end, tint: .sage))
-        }
-        return segments
-    }
-
-    static func position(ofCycleDay day: Int) -> Double {
-        min(1, Double(max(0, day - 1)) / Double(cycleLength))
+    var isLogged: Bool {
+        if case .logged = state { true } else { false }
     }
 
     // MARK: Copy
@@ -245,23 +229,7 @@ struct HomeCountdownProgress: Hashable, Sendable {
         return PillieLocalization.formatted(key, locale: locale, arguments: patchNumber, RoutineDialDay.patchCount)
     }
 
-    func subtitle(locale: Locale) -> String {
-        if case .logged(let task) = state {
-            let key = switch task {
-            case .putOnPatch, .changePatch: "home.countdown.subtitle.on_today"
-            case .takeOffPatch: "home.countdown.subtitle.off_today"
-            case .ringIn, .newRingIn: "home.countdown.subtitle.in_today"
-            case .ringOut: "home.countdown.subtitle.out_today"
-            }
-            return PillieLocalization.string(key, locale: locale)
-        }
-        if cycleDay > Self.cycleLength {
-            return PillieLocalization.formatted("home.countdown.subtitle.new_cycle", locale: locale, arguments: cycleDay)
-        }
-        return SettingsPresentation.cycleDay(day: cycleDay, total: Self.cycleLength, locale: locale)
-    }
-
-    /// "Today", "Late" or "Missed" while a task is open; nil when the card counts days.
+    /// "Today", "Late" or "Overdue" while a task is open; nil when the card counts days.
     func headline(locale: Locale) -> String? {
         let key: String? = switch state {
         case .due, .newCycleDue: "home.countdown.today"
@@ -277,40 +245,61 @@ struct HomeCountdownProgress: Hashable, Sendable {
         PillieLocalization.formatted("home.countdown.days", locale: locale, arguments: daysLeft)
     }
 
-    func detail(locale: Locale) -> String {
-        switch state {
-        case .due(let task), .late(let task, _), .newCycleDue(let task):
-            return taskPhrase(task, suffix: "", locale: locale)
-        case .missed(let task):
-            return taskPhrase(task, suffix: ".now", locale: locale)
-        case .logged, .wearing, .offWeek:
-            return PillieLocalization.string(untilKey, locale: locale)
-        }
+    /// The line under the day count, "until you change it".
+    func countdownLine(locale: Locale) -> String {
+        PillieLocalization.string(untilKey, locale: locale)
     }
 
-    func chip(reminderTime: String, locale: Locale) -> String? {
+    func tag(reminderTime: String, locale: Locale) -> Tag {
         switch state {
-        case .due:
-            return PillieLocalization.formatted("home.countdown.chip.due", locale: locale, arguments: reminderTime)
+        case .due, .newCycleDue:
+            return .due
         case .late(_, let endsTomorrow):
             let key = endsTomorrow ? "home.countdown.chip.until_tomorrow" : "home.countdown.chip.until_today"
-            return PillieLocalization.formatted(key, locale: locale, arguments: reminderTime)
+            return .late(PillieLocalization.formatted(key, locale: locale, arguments: reminderTime))
         case .missed:
             let taskDay = CatchUpWindow.taskDay(on: cycleDay, method: method) ?? cycleDay - 1
             guard cycleDay - taskDay > 1,
                   let dueDay = calendar.date(byAdding: .day, value: taskDay - cycleDay, to: today) else {
-                return PillieLocalization.string("home.countdown.chip.missed_yesterday", locale: locale)
+                return .overdue(PillieLocalization.string("home.countdown.chip.missed_yesterday", locale: locale))
             }
-            return PillieLocalization.formatted(
+            return .overdue(PillieLocalization.formatted(
                 "home.countdown.chip.missed_on", locale: locale, arguments: shortDate(dueDay, locale: locale)
-            )
-        case .newCycleDue:
-            return nil
-        case .logged, .wearing, .offWeek:
-            guard let nextTaskDate else { return nil }
-            return PillieLocalization.formatted(
+            ))
+        case .logged(let task):
+            let key = switch task {
+            case .putOnPatch, .changePatch: "home.countdown.subtitle.on_today"
+            case .takeOffPatch: "home.countdown.subtitle.off_today"
+            case .ringIn, .newRingIn: "home.countdown.subtitle.in_today"
+            case .ringOut: "home.countdown.subtitle.out_today"
+            }
+            return .logged(PillieLocalization.string(key, locale: locale))
+        case .wearing, .offWeek:
+            guard let nextTaskDate else { return .next(reminderTime) }
+            return .next(PillieLocalization.formatted(
                 "home.countdown.chip.when", locale: locale, arguments: shortDate(nextTaskDate, locale: locale), reminderTime
-            )
+            ))
+        }
+    }
+
+    /// The card's button while a task is open: "Change to patch 3", "Remove ring", "Insert a new ring".
+    func actionLabel(locale: Locale) -> String? {
+        let task: Task
+        switch state {
+        case .due(let open), .late(let open, _), .missed(let open), .newCycleDue(let open): task = open
+        case .logged, .wearing, .offWeek: return nil
+        }
+        return switch task {
+        case .putOnPatch:
+            PillieLocalization.formatted("home.countdown.task.put_on_patch", locale: locale, arguments: 1)
+        case .changePatch(let number):
+            PillieLocalization.formatted("home.countdown.task.change_patch", locale: locale, arguments: number)
+        case .takeOffPatch:
+            PillieLocalization.formatted("home.countdown.task.take_off_patch", locale: locale, arguments: RoutineDialDay.patchCount)
+        case .ringIn, .newRingIn:
+            PillieLocalization.string("home.countdown.task.new_ring", locale: locale)
+        case .ringOut:
+            PillieLocalization.string("today.action.remove_ring", locale: locale)
         }
     }
 
@@ -334,26 +323,6 @@ struct HomeCountdownProgress: Hashable, Sendable {
         }
     }
 
-    private func taskPhrase(_ task: Task, suffix: String, locale: Locale) -> String {
-        switch task {
-        case .putOnPatch:
-            PillieLocalization.formatted("home.countdown.task.put_on_patch\(suffix)", locale: locale, arguments: 1)
-        case .changePatch(let number):
-            PillieLocalization.formatted(
-                "home.countdown.task.\(Self.isLateOrMissed(state) ? "change_patch" : "put_on_patch")\(suffix)",
-                locale: locale,
-                arguments: number
-            )
-        case .takeOffPatch:
-            PillieLocalization.formatted(
-                "home.countdown.task.take_off_patch\(suffix)", locale: locale, arguments: RoutineDialDay.patchCount
-            )
-        case .ringIn: PillieLocalization.string("home.countdown.task.ring_in\(suffix)", locale: locale)
-        case .ringOut: PillieLocalization.string("home.countdown.task.ring_out\(suffix)", locale: locale)
-        case .newRingIn: PillieLocalization.string("home.countdown.task.new_ring\(suffix)", locale: locale)
-        }
-    }
-
     private var untilKey: String {
         let next = cycleDay + daysLeft
         switch method {
@@ -362,13 +331,6 @@ struct HomeCountdownProgress: Hashable, Sendable {
             return next > RoutineDialDay.wearingDays ? "home.countdown.until.take_off" : "home.countdown.until.change"
         case .ring:
             return next > Self.cycleLength ? "home.countdown.until.ring_in" : "home.countdown.until.ring_out"
-        }
-    }
-
-    private static func isLateOrMissed(_ state: State) -> Bool {
-        switch state {
-        case .late, .missed: true
-        default: false
         }
     }
 
@@ -478,22 +440,21 @@ struct HomeCountdownProgress: Hashable, Sendable {
             let mark: Mark
             if day == focusDay {
                 mark = switch state {
-                case .due, .newCycleDue: .current
+                case .due, .newCycleDue, .wearing, .logged: .current
                 case .late: .late
-                case .missed: .missed
-                case .logged, .wearing, .offWeek: misses[day] == .pending ? .missed : .done
+                case .missed: .overdue
+                case .offWeek: .rest
                 }
             } else if day < focusDay {
-                mark = misses[day] == .pending ? .missed : .done
+                mark = misses[day] == .pending ? .overdue : .done
             } else {
-                mark = method == .patch && day == freeWeekStart ? .offDashed : .upcoming
+                mark = day == freeWeekStart ? .rest : .upcoming
             }
             return Milestone(
                 cycleDay: day,
                 label: label(forTaskDay: day, method: method),
                 mark: mark,
-                isFocus: day == focusDay,
-                isPast: day < focusDay
+                isFocus: day == focusDay
             )
         }
     }
@@ -505,6 +466,24 @@ struct HomeCountdownProgress: Hashable, Sendable {
         case (.patch, _): day == 1 ? .patch(1) : .newPack
         case (.ring, .ringOut?): .ringOut
         case (.ring, _): day == 1 ? .ringIn : .backIn
+        }
+    }
+}
+
+private extension HomeCountdownProgress.Task {
+    var putsOnANewOne: Bool {
+        switch self {
+        case .putOnPatch, .changePatch, .ringIn, .newRingIn: true
+        case .takeOffPatch, .ringOut: false
+        }
+    }
+}
+
+private extension HomeCountdownProgress.State {
+    var hasOpenTask: Bool {
+        switch self {
+        case .due, .late, .missed, .newCycleDue: true
+        case .logged, .wearing, .offWeek: false
         }
     }
 }

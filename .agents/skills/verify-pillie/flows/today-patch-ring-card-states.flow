@@ -1,0 +1,78 @@
+# Every A2 patch and ring card state on its own (ENG-267, board "A2 · Patch and
+# ring · Home card (ENG-249)"), from the gallery's one-card link
+# `pillie://debug/countdown-card?card=<id>`. Each card is 350 pt wide like the
+# board, on the board's dates (Tuesday, November 17, 8:00 AM reminder).
+fresh
+launch
+wait text "Get started" 15
+openurl "pillie://debug/plus-home?lang=en"
+
+openurl "pillie://debug/countdown-card?card=patch-on&lang=en"
+wait id countdown-card-patch-on 10
+expect text "Nov 21 · 8:00 AM"
+expect text "until you change it"
+shot patch-on
+openurl "pillie://debug/countdown-card?card=patch-change&lang=en"
+wait id countdown-card-patch-change 10
+expect text "Due 8:00 AM"
+expect text "Change to patch 3"
+shot patch-change
+openurl "pillie://debug/countdown-card?card=patch-late&lang=en"
+wait id countdown-card-patch-late 10
+expect text "Until tomorrow 8:00 AM"
+expect id homeCountdownLateInfo
+shot patch-late
+openurl "pillie://debug/countdown-card?card=patch-changed&lang=en"
+wait id countdown-card-patch-changed 10
+expect text "On today"
+expect id homeUndoButton
+expect text "until you take it off"
+shot patch-changed
+openurl "pillie://debug/countdown-card?card=patch-take-off&lang=en"
+wait id countdown-card-patch-take-off 10
+expect text "Remove patch 3"
+shot patch-take-off
+openurl "pillie://debug/countdown-card?card=patch-free&lang=en"
+wait id countdown-card-patch-free 10
+expect text "Nov 22 · 8:00 AM"
+expect text "until a new patch"
+shot patch-free
+openurl "pillie://debug/countdown-card?card=patch-new-pack&lang=en"
+wait id countdown-card-patch-new-pack 10
+expect text "New pack"
+expect text "Apply patch 1"
+shot patch-new-pack
+openurl "pillie://debug/countdown-card?card=patch-overdue&lang=en"
+wait id countdown-card-patch-overdue 10
+expect text "Was due yesterday"
+expect text "Overdue"
+shot patch-overdue
+
+openurl "pillie://debug/countdown-card?card=ring-in&lang=en"
+wait id countdown-card-ring-in 10
+expect text "Nov 29 · 8:00 AM"
+expect text "until it comes out"
+shot ring-in
+openurl "pillie://debug/countdown-card?card=ring-out&lang=en"
+wait id countdown-card-ring-out 10
+expect text "Remove ring"
+shot ring-out
+openurl "pillie://debug/countdown-card?card=ring-late&lang=en"
+wait id countdown-card-ring-late 10
+expect text "Until tomorrow 8:00 AM"
+shot ring-late
+openurl "pillie://debug/countdown-card?card=ring-logged&lang=en"
+wait id countdown-card-ring-logged 10
+expect text "In today"
+expect text "until it comes out"
+shot ring-logged
+openurl "pillie://debug/countdown-card?card=ring-free&lang=en"
+wait id countdown-card-ring-free 10
+expect text "Ring-free week"
+expect text "until it goes back in"
+shot ring-free
+openurl "pillie://debug/countdown-card?card=ring-new&lang=en"
+wait id countdown-card-ring-new 10
+expect text "New ring"
+expect text "Insert a new ring"
+shot ring-new

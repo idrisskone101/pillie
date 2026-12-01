@@ -43,7 +43,6 @@ tap --id protectionPlanReadyStartButton
 sleep 2
 wait id homePackDueTag 10  # ENG-256: the first reminder lives in the card's tag
 expect text "First reminder 8:00 PM"
-expect-not id firstReminderTookIt
 shot first-reminder-home
 tap --id homeTakeButton
 wait id shakeTapToConfirmFallback 10

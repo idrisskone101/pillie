@@ -9,24 +9,24 @@ openurl pillie://debug/trial-grant?lang=en
 openurl pillie://debug/fixed-now?at=2026-09-28T16:00:00Z
 openurl "pillie://debug/routine-day?method=ring&day=1&lang=en"
 tap --id homeBlockingStatusCardDismiss
-wait text "Insert ring" 10
-tap --label "Insert ring"
+wait text "Insert a new ring" 10
+tap --id homeTakeButton
 wait id shakeTapToConfirmFallback 10
 tap --id shakeTapToConfirmFallback
 wait text "In today" 15
 
 openurl pillie://debug/fixed-now?at=2026-10-19T16:00:00Z
-tap --label "Remove ring"
+tap --id homeTakeButton
 wait id shakeTapToConfirmFallback 10
 tap --id shakeTapToConfirmFallback
 wait text "Out today" 15
 
 openurl pillie://debug/fixed-now?at=2026-10-26T16:00:00Z
-wait text "Change ring" 10
+wait text "Insert a new ring" 10
 expect label "Your streak, 2"
 shot home-before
 
-tap --label "Change ring"
+tap --id homeTakeButton
 wait id shakeTapToConfirmFallback 10
 shot cover
 tap --id shakeTapToConfirmFallback
