@@ -244,7 +244,8 @@ struct HistoryMonthSource {
     /// What happened on a day, or nil for a day no schedule owns.
     func facts(for snapshot: PillScheduleSnapshot, relation: CalendarDayRelation) -> HistoryDayFacts? {
         let method = snapshot.pack.method
-        let isSugarPill = method == .pill && snapshot.isBreak && snapshot.isDue
+        // A sugar pill she marked as a break reads as a break.
+        let isSugarPill = method == .pill && snapshot.isBreak && snapshot.isDue && snapshot.status != .breakDay
         let outcome: HistoryDayFacts.Outcome
         switch HistoryDayTone.resolve(snapshot: snapshot, relation: relation) {
         case .faint:

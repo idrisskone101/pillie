@@ -230,6 +230,7 @@ struct HistoryMonthSlideHost: View {
 
     private func commitMonth(_ nextMonth: Date) {
         displayedMonth = nextMonth
+        pageCache.cancelChangeAnimation()
         let next = committedMonth(for: nextMonth)
         withAnimation(standardAnimation) {
             committed = next
@@ -258,6 +259,8 @@ struct HistoryMonthSlideHost: View {
             protocolChangeVersion: store.protocolChangeVersion,
             dayRecordsRevision: store.dayRecordsRevision,
             today: store.today,
+            reminderHour: store.reminderHour,
+            reminderMinute: store.reminderMinute,
             locale: locale.identifier
         )
     }
@@ -323,6 +326,9 @@ private struct ReloadKey: Equatable {
     let protocolChangeVersion: Int
     let dayRecordsRevision: Int
     let today: Date
+    /// Today's card reads the reminder time, which a Settings edit changes without touching the records.
+    let reminderHour: Int
+    let reminderMinute: Int
     let locale: String
 }
 
@@ -386,6 +392,10 @@ private final class HistoryMonthPageCache {
     /// The next bind of this month animates its cells, once.
     func animateNextChange(of month: Date) {
         changeAnimationMonth = MonthCursor.identity(for: month)
+    }
+
+    func cancelChangeAnimation() {
+        changeAnimationMonth = nil
     }
 
     func takeChangeAnimation(for month: Date) -> Bool {
