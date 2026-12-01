@@ -19,12 +19,10 @@ struct TrialIndicatorBadge: View {
 
     var body: some View {
         Button(action: onTap) {
-            HStack(spacing: 6) {
-                Image(systemName: "sparkles")
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(PillieTheme.coral)
+            HStack(spacing: 8) {
+                PillieIcon(.sparkle, tone: .ink, size: 14)
                 Text(label)
-                    .font(.pillie(13, weight: .semibold))
+                    .font(.pillie(14, weight: .semibold))
                     .foregroundStyle(PillieTheme.textPrimary)
                     .pillieAdaptiveLineLimit(minimumScaleFactor: 0.72)
             }

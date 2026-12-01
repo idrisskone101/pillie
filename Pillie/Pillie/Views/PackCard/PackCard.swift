@@ -20,6 +20,7 @@ struct PackCard<Header: View>: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.layoutDirection) private var layoutDirection
     @Environment(\.locale) private var locale
+    @Environment(\.packCardSurface) private var surface
 
     /// What the tiles show right now. nil until the first render settles on the inputs.
     @State private var displayed: [PackTileState]?
@@ -99,8 +100,8 @@ struct PackCard<Header: View>: View {
         .padding(.bottom, 18)
         .background(
             RoundedRectangle(cornerRadius: PillieTheme.cardRadius, style: .continuous)
-                .fill(PillieTheme.cardWhite)
-                .shadow(color: PillieTheme.cardShadow, radius: PillieTheme.cardShadowRadius, y: PillieTheme.cardShadowY)
+                .fill(surface.fill)
+                .shadow(color: surface.shadow, radius: surface.shadowRadius, y: surface.shadowY)
         )
         .task(id: layout) {
             await play(to: layout.states)

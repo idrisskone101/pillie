@@ -841,6 +841,8 @@ enum AnalyticsBlockerSetupSurface: String, CaseIterable {
   case homeBlockingCard = "home_blocking_card"
   case plusSetup = "plus_setup"
   case updateTrial = "update_trial"
+  /// The line under Home's card while blocking is on (ENG-259).
+  case homeBlockingLine = "home_blocking_line"
 }
 
 enum AnalyticsPlusSetupAction: String, CaseIterable {

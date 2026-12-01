@@ -52,8 +52,7 @@ openurl pillie://debug/review-prompt?lang=en   # free user, Plus off, onboarding
 wait label "Checked in. Tap to undo." 10     # the seeded streak logged today
 expect-not text "Keep Pillie Plus"
 openurl pillie://debug/restore-outcome?result=error
-# Settings tab by its top edge: on this Home the "Pillie+, App blocking" card
-# (@206,816) overlaps the tab's center and a center tap opens the paywall.
+# Settings tab by its top edge, clear of the floating button above the tab bar.
 tap -x 319 -y 800
 wait id settingsLanguageRow
 gesture scroll-down                             # the Account row sits below the fold

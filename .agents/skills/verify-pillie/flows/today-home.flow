@@ -1,4 +1,4 @@
-# Today: status card, pill pack card, blocking card, then the real
+# Today: the A2 header, the blocking card in the slot, the pill pack card, then the real
 # mark-taken path (floating CTA -> Shake to Confirm -> its tap fallback),
 # proving the taken state and undoing it.
 #
@@ -15,10 +15,12 @@ wait text "Today" 15
 shot today-home
 
 # Blocking is never configured on a fresh install (no FamilyControls
-# selection), so the enable-later card always renders here.
+# selection), so the enable-later card fills the slot above the card. A
+# streak of zero has no chip (ENG-256).
 # BlockingStatusCard.swift:57; CTA text "Set up app blocking":
 # Localizable.xcstrings:105604 today.protection.setup.cta.
 wait id homeBlockingStatusCard 10
+expect-not id homeStreakChip
 shot today-blocking-card
 
 # Pill users get the V1 pack card (HomePackCard.swift, ENG-145); its "…" menu
@@ -26,12 +28,9 @@ shot today-blocking-card
 wait id homePackOptions 10
 shot today-pill-pack-card
 
-# Due-action CTA label. DueActionCopy.swift:6-7 today.action.take_pill;
-# Localizable.xcstrings:100654, value "Take pill". The identical string also
-# renders as the (non-interactive) StatusCard subtitle at the same time
-# (StatusCardTitle.swift:42-43) — only the floating Button answers hit
-# testing, the same shape already proven for the Today/History/Settings tab
-# labels in smoke.flow, so `tap --label` still resolves to the CTA.
+# Due-action CTA label. DueActionCopy.swift today.action.take_pill, value
+# "Take pill". Home has no status card since ENG-259, so the floating
+# button is the only "Take pill" on screen.
 # A new install's default pack lands on its break day (Day 28 of 28, nothing
 # due). Pin the clock and seed a pack whose today is due (DebugQA.swift
 # missedRecentDays; proven in history-correction.flow).
@@ -65,6 +64,7 @@ wait text "Checked in. Tap to undo." 15
 # The card holds the log until the shake cover is gone, then pops today's tile
 # and reads "Taken today" (HomePackCard.holdsTodayLog, home.pack.subtitle.taken).
 wait text "Taken today" 10
+expect id homeStreakChip  # the chip appears with the first check-in
 shot today-taken
 
 # Undo path: HomeView.swift:689-698 calls store.unmarkTodayAsTaken().

@@ -26,6 +26,7 @@ struct HomeView: View {
     @State private var holdsPackCardLog = false
     @State private var shakeStreakChange = StreakChange.none
     @State private var showBlockingSetup = false
+    @State private var blockingEditorSurface: AnalyticsBlockerSetupSurface = .homeBlockingCard
     @State private var showBlockingPaywall = false
     @State private var blockingPaywallSurface: AnalyticsPaywallSurface = .homeBlockingCard
     @State private var showTrialStatusSheet = false
@@ -101,6 +102,7 @@ struct HomeView: View {
 
     private func handleBlockingCardAction() {
         if SubscriptionManager.shared.hasPlusAccess {
+            blockingEditorSurface = .homeBlockingCard
             showBlockingSetup = true
         } else {
             // Free: go straight to the paywall (it reports paywallViewed itself).
@@ -321,43 +323,46 @@ struct HomeView: View {
         )
     }
 
+    /// Home in the A2 order: header, trial chip, the slot, the card, the blocking line.
+    private var screenState: HomeScreenState {
+        let today = store.today
+        let dueAction = store.dueAction(on: today)
+        let isLate = if case .late = store.doseStanding(on: today) { true } else { false }
+        return HomeScreenState(
+            streak: store.currentStreak,
+            strip: HomeStrip.first(
+                remindersOff: store.firstReminderHandoff == .remindersOff,
+                plusSetup: plusSetupProgress.showsStrip(
+                    inTrial: trialPresentation != nil,
+                    finished: plusSetupFinished
+                ) ? plusSetupProgress : nil,
+                protectionOff: protectionOffContent,
+                blockingSetup: blockingCardContent,
+                refill: store.isRefillDue,
+                reviewPrompt: reviewPromptContent
+            ),
+            card: HomeCard(method: store.pack.method),
+            tone: HomeCardTone.resolve(
+                isDone: store.isTodayTaken || store.isCaughtUpToday,
+                isRefillDue: store.isRefillDue,
+                hasDueAction: store.todayDueAction != nil || store.openCatchUp != nil,
+                isLate: isLate || (store.todayDueAction == nil && store.openCatchUp != nil),
+                isBreak: dueAction?.type.isBreakType == true
+            ),
+            // `blockingEnabled` outlives Plus, so the line also needs access.
+            showsBlockingLine: blockingManager.isEffectivelyOn && SubscriptionManager.shared.hasPlusAccess
+        )
+    }
+
     var body: some View {
         let _ = store.protocolChangeVersion
+        let state = screenState
         ZStack(alignment: .bottom) {
             ScrollView(.vertical, showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 16) {
-                    PrimaryTitleAnchor(
-                        title: PillieLocalization.string(
-                            "today.navigation.title",
-                            locale: locale
-                        ),
-                        titleFont: .pillieHeadline().weight(.bold),
-                        showsAccessorySlot: true,
-                        accessory: {
-                            AnyView(
-                                HStack {
-                                    Text(dateString)
-                                        .font(.pillieDate())
-                                        .foregroundStyle(PillieTheme.textMuted)
-
-                                    Spacer()
-
-                                    #if DEBUG
-                                    Button {
-                                        showDeveloperMenu = true
-                                    } label: {
-                                        HomeAvatarLogoBadge()
-                                    }
-                                    .buttonStyle(.plain)
-                                    .accessibilityLabel(Text(verbatim: "Developer menu"))
-                                    .accessibilityIdentifier("developerMenuAvatarButton")
-                                    #else
-                                    HomeAvatarLogoBadge()
-                                    #endif
-                                }
-                            )
-                        }
-                    )
+                VStack(alignment: .leading, spacing: 0) {
+                    HomeHeader(date: dateString, streak: state.streak, onAvatarTap: developerMenuAction)
+                        .animation(unifiedStateTransition, value: state.streak)
+                        .padding(.top, 10)
                         .modifier(FadeInUp(appeared: appeared, delay: 0))
 
                     if let trial = trialPresentation {
@@ -368,125 +373,48 @@ struct HomeView: View {
                                 showTrialStatusSheet = true
                             }
                         )
+                        .padding(.top, 14)
                         .modifier(FadeInUp(appeared: appeared, delay: 0.05))
                         .transition(ctaStateTransition)
                     }
 
-                    StatusCard()
-                        .modifier(FadeInUp(appeared: appeared, delay: 0.1))
-
-                    if plusSetupProgress.showsStrip(
-                        inTrial: trialPresentation != nil,
-                        finished: plusSetupFinished
-                    ) {
-                        PlusSetupStrip(progress: plusSetupProgress) {
-                            ProductAnalyticsTelemetry.live.plusSetupStripTapped(
-                                completedCount: plusSetupProgress.completedCount
-                            )
-                            showPlusSetup = true
+                    VStack(alignment: .leading, spacing: 0) {
+                        if let strip = state.strip {
+                            HomeSlot(strip: strip, onAction: handleStripAction)
+                                .padding(.bottom, 16)
+                                .modifier(FadeInUp(appeared: appeared, delay: 0.1))
+                                .transition(ctaStateTransition)
                         }
-                        .onAppear {
-                            ProductAnalyticsTelemetry.live.plusSetupStripViewed(
-                                completedCount: plusSetupProgress.completedCount
-                            )
+
+                        // At Accessibility Dynamic Type sizes the primary action belongs
+                        // in the scroll flow. Keeping the regular floating treatment here
+                        // would cover the expanded card below it and squeeze the long
+                        // localized label into the edge of the screen.
+                        if dynamicTypeSize.isAccessibilitySize {
+                            floatingButton
+                                .padding(.bottom, 16)
+                                .modifier(FadeInUp(appeared: appeared, delay: 0.12))
                         }
-                        .modifier(FadeInUp(appeared: appeared, delay: 0.12))
-                        .transition(ctaStateTransition)
-                    }
 
-                    // At Accessibility Dynamic Type sizes the primary action belongs
-                    // in the scroll flow. Keeping the regular floating treatment here
-                    // would cover the expanded cards below it and squeeze the long
-                    // localized label into the edge of the screen.
-                    if dynamicTypeSize.isAccessibilitySize {
-                        floatingButton
-                            .modifier(FadeInUp(appeared: appeared, delay: 0.12))
-                    }
+                        homeCard(state.card)
+                            .environment(\.packCardSurface, state.tone.surface)
+                            .animation(unifiedStateTransition, value: state.tone)
+                            .modifier(FadeInUp(appeared: appeared, delay: 0.15))
 
-                    if let protectionOff = protectionOffContent {
-                        ProtectionOffCard(
-                            content: protectionOff,
-                            onPrimaryAction: {
-                                // The Trial-End Paywall is this card's re-entry
-                                // point after expiry (#169); the Settings paywall
-                                // stays the fallback for lapsed payers with no
-                                // expired trial. Each reports paywallViewed itself.
-                                if let content = trialEndPaywallContent {
-                                    presentTrialEndPaywall(content)
-                                } else {
-                                    blockingPaywallSurface = .protectionOffCard
-                                    showBlockingPaywall = true
-                                }
+                        if state.showsBlockingLine {
+                            HomeBlockingLine {
+                                blockingEditorSurface = .homeBlockingLine
+                                showBlockingSetup = true
                             }
-                        )
-                        .modifier(FadeInUp(appeared: appeared, delay: 0.15))
-                        .transition(ctaStateTransition)
-                    }
-
-                    if let blockingCard = blockingCardContent {
-                        BlockingStatusCard(
-                            content: blockingCard,
-                            onPrimaryAction: {
-                                ProductAnalyticsTelemetry.live.homeBlockingCardTapped()
-                                handleBlockingCardAction()
-                            },
-                            onDismiss: {
-                                ProductAnalyticsTelemetry.live.homeBlockingCardDismissed()
-                                dismissBlockingCard()
-                            }
-                        )
-                        .onAppear {
-                            ProductAnalyticsTelemetry.live.homeBlockingCardViewed()
-                        }
-                        .modifier(FadeInUp(appeared: appeared, delay: 0.15))
-                        .transition(ctaStateTransition)
-                    }
-
-                    if store.isRefillDue {
-                        RefillBannerCard(onRefill: {
-                            showRefillConfirmation = true
-                            ProductAnalyticsTelemetry.live.newPackOrCyclePrompted()
-                        })
-                        .modifier(FadeInUp(appeared: appeared, delay: 0.15))
-                    }
-
-                    Group {
-                        if let method = RoutineDialMethod(store.pack.method) {
-                            HomeCountdownCard(method: method, holdsTodayLog: holdsPackCardLog)
-                        } else {
-HomePackCard(holdsTodayLog: holdsPackCardLog)
+                            .padding(.top, 20)
+                            .modifier(FadeInUp(appeared: appeared, delay: 0.2))
+                            .transition(.opacity)
                         }
                     }
-                        .modifier(FadeInUp(appeared: appeared, delay: 0.2))
-                        .animation(unifiedStateTransition, value: store.isTodayTaken)
-
-                    StatsRow()
-                        .modifier(FadeInUp(appeared: appeared, delay: 0.3))
-                        .animation(unifiedStateTransition, value: store.isTodayTaken)
-
-                    if let reviewContent = reviewPromptContent {
-                        ReviewPromptCard(
-                            content: reviewContent,
-                            onPositive: { handleReviewPromptPositive() },
-                            onNegative: { handleReviewPromptNegative() },
-                            onDismiss: {
-                                withAnimation(unifiedStateTransition) {
-                                    store.softDismissReviewPrompt()
-                                }
-                                ProductAnalyticsTelemetry.live.reviewPromptDismissed()
-                            }
-                        )
-                        .onAppear {
-                            guard !reviewPromptShownLogged else { return }
-                            reviewPromptShownLogged = true
-                            ProductAnalyticsTelemetry.live.reviewPromptShown()
-                        }
-                        .modifier(FadeInUp(appeared: appeared, delay: 0.3))
-                        .transition(ctaStateTransition)
-                    }
+                    .padding(.top, state.strip == nil ? 18 : 8)
+                    .animation(unifiedStateTransition, value: state.strip)
                 }
                 .padding(.horizontal, PillieTheme.screenHorizontalPadding)
-                .padding(.top, PillieTheme.scrollTopPadding)
                 .padding(
                     .bottom,
                     dynamicTypeSize.isAccessibilitySize
@@ -557,7 +485,7 @@ HomePackCard(holdsTodayLog: holdsPackCardLog)
             Text(startNewConfirmation.body)
         }
         .sheet(isPresented: $showBlockingSetup) {
-            BlockedAppsEditor(surface: .homeBlockingCard)
+            BlockedAppsEditor(surface: blockingEditorSurface)
         }
         .fullScreenCover(isPresented: $showBlockingPaywall) {
             HonestPaywallHost(
@@ -821,6 +749,63 @@ HomePackCard(holdsTodayLog: holdsPackCardLog)
             .minimumScaleFactor(0.55)
             .allowsTightening(true)
             .frame(maxWidth: .infinity)
+    }
+
+    // MARK: - Card and slot
+
+    /// The card sits straight in the scroll content, never in a lazy container, so the
+    /// shake screen (ENG-266) can grow it from its own frame.
+    @ViewBuilder
+    private func homeCard(_ card: HomeCard) -> some View {
+        switch card {
+        case .pack:
+            HomePackCard(holdsTodayLog: holdsPackCardLog)
+        case .countdown(let method):
+            HomeCountdownCard(method: method, holdsTodayLog: holdsPackCardLog)
+        }
+    }
+
+    private func handleStripAction(_ action: HomeStrip.Action) {
+        switch action {
+        case .openPlusSetup:
+            showPlusSetup = true
+        case .protectionOffPrimary:
+            // The Trial-End Paywall is this card's re-entry point after expiry
+            // (#169); the Settings paywall stays the fallback for lapsed payers
+            // with no expired trial. Each reports paywallViewed itself.
+            if let content = trialEndPaywallContent {
+                presentTrialEndPaywall(content)
+            } else {
+                blockingPaywallSurface = .protectionOffCard
+                showBlockingPaywall = true
+            }
+        case .blockingSetupPrimary:
+            handleBlockingCardAction()
+        case .blockingSetupDismiss:
+            dismissBlockingCard()
+        case .refill:
+            showRefillConfirmation = true
+        case .reviewPositive:
+            handleReviewPromptPositive()
+        case .reviewNegative:
+            handleReviewPromptNegative()
+        case .reviewDismiss:
+            withAnimation(unifiedStateTransition) {
+                store.softDismissReviewPrompt()
+            }
+        case .reviewShown:
+            guard !reviewPromptShownLogged else { return }
+            reviewPromptShownLogged = true
+            ProductAnalyticsTelemetry.live.reviewPromptShown()
+        }
+    }
+
+    private var developerMenuAction: (() -> Void)? {
+        #if DEBUG
+        { showDeveloperMenu = true }
+        #else
+        nil
+        #endif
     }
 
     // MARK: - Helpers

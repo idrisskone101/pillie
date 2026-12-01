@@ -23,7 +23,7 @@ wait text "Out today" 15
 
 openurl pillie://debug/fixed-now?at=2026-10-26T16:00:00Z
 wait text "Change ring" 10
-expect label "2"
+expect label "Your streak, 2"
 shot home-before
 
 tap --label "Change ring"
@@ -33,8 +33,6 @@ tap --id shakeTapToConfirmFallback
 wait id shakeStreakHero 10
 shot hero
 wait text "In today" 15
-# The undo toast covers the stats row; scroll it into view above the toast.
-gesture scroll-down
-expect label "3"
+expect label "Your streak, 3"  # the chip in the header
 shot home-after
 openurl pillie://debug/fixed-now?at=off
