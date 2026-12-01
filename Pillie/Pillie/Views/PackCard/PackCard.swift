@@ -248,6 +248,7 @@ struct PackCard<Header: View, Footer: View>: View {
         } else {
             face
                 .tileAccessibility(label: accessibilityLabel(for: day), value: accessibilityValue(for: day.kind, state: state))
+                .accessibilityIdentifier("packTile.\(day.pillNumber ?? day.number)")
         }
     }
 

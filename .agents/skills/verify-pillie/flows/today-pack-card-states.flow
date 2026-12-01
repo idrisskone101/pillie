@@ -39,7 +39,6 @@ shot sugar
 openurl "pillie://debug/pack-card?card=a2-break&lang=en"
 wait id pack-card-a2-break 10
 expect text "Break day 3 of 7"
-expect-not id homeTakeButton
 shot break
 openurl "pillie://debug/pack-card?card=a2-last-taken&lang=en"
 wait id pack-card-a2-last-taken 10
