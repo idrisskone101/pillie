@@ -349,7 +349,8 @@ struct HomeView: View {
                 isLate: isLate || (store.todayDueAction == nil && store.openCatchUp != nil),
                 isBreak: dueAction?.type.isBreakType == true
             ),
-            showsBlockingLine: blockingManager.isEffectivelyOn
+            // `blockingEnabled` outlives Plus, so the line also needs access.
+            showsBlockingLine: blockingManager.isEffectivelyOn && SubscriptionManager.shared.hasPlusAccess
         )
     }
 
