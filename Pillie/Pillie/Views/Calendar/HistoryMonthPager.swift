@@ -56,20 +56,6 @@ struct HistoryMonthRecyclePlan: Equatable {
         MonthCursor.month(byAdding: delta > 0 ? 2 : -2, to: center, calendar: calendar)
     }
 
-    static func prebindOutgoing(
-        delta: Int,
-        boundMonths: [Date?],
-        incomingMonth: Date
-    ) -> [Date?] {
-        var bounds = boundMonths.count == 3
-            ? boundMonths
-            : [Date?](repeating: nil, count: 3)
-        let index = outgoingIndex(for: delta)
-        guard bounds.indices.contains(index) else { return bounds }
-        bounds[index] = incomingMonth
-        return bounds
-    }
-
     static func apply(
         delta: Int,
         months: [Date],
@@ -100,12 +86,12 @@ struct HistoryMonthRecyclePlan: Equatable {
 
 struct HistoryMonthPager: UIViewControllerRepresentable {
     var displayedMonth: Date
-    var recordsRevision: Int
-    var protocolChangeVersion: Int
+    /// Bumped by the host whenever its month models were rebuilt.
+    var generation: Int
     var makePage: (Date) -> AnyView
     var control: HistoryMonthPagerControl
     var onCommit: (Date) -> Void
-    var onMeasuredHeight: (CGFloat) -> Void
+    var onSettle: () -> Void
     var constrainedMotion: Bool
 
     func makeUIViewController(context: Context) -> HistoryMonthPagerViewController {
@@ -114,8 +100,7 @@ struct HistoryMonthPager: UIViewControllerRepresentable {
         bind(controller)
         controller.configure(
             current: displayedMonth,
-            recordsRevision: recordsRevision,
-            protocolChangeVersion: protocolChangeVersion,
+            generation: generation,
             makePage: makePage
         )
         return controller
@@ -126,33 +111,30 @@ struct HistoryMonthPager: UIViewControllerRepresentable {
         bind(controller)
         controller.configure(
             current: displayedMonth,
-            recordsRevision: recordsRevision,
-            protocolChangeVersion: protocolChangeVersion,
+            generation: generation,
             makePage: makePage
         )
     }
 
     private func bind(_ controller: HistoryMonthPagerViewController) {
         controller.onCommit = onCommit
-        controller.onMeasuredHeight = onMeasuredHeight
+        controller.onSettle = onSettle
         controller.constrainedMotion = constrainedMotion
     }
 }
 
 final class HistoryMonthPagerViewController: UIViewController {
     var onCommit: ((Date) -> Void)?
-    var onMeasuredHeight: ((CGFloat) -> Void)?
+    var onSettle: (() -> Void)?
     var constrainedMotion = false
 
     private let strip = UIView()
     private var hosts: [UIHostingController<AnyView>] = []
     private var months: [Date] = []
-    private var recordsRevision = -1
-    private var protocolChangeVersion = -1
+    private var generation = -1
     private var makePage: (Date) -> AnyView = { _ in AnyView(EmptyView()) }
     private var animator: UIViewPropertyAnimator?
     private var isDragging = false
-    private var didReportHeight = false
     private var pendingIncoming: (index: Int, month: Date)?
     private var boundMonths: [Date?] = []
 
@@ -183,13 +165,11 @@ final class HistoryMonthPagerViewController: UIViewController {
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         layoutStrip(preservingOffset: true)
-        reportHeightIfNeeded()
     }
 
     func configure(
         current: Date,
-        recordsRevision: Int,
-        protocolChangeVersion: Int,
+        generation: Int,
         makePage: @escaping (Date) -> AnyView
     ) {
         self.makePage = makePage
@@ -199,10 +179,8 @@ final class HistoryMonthPagerViewController: UIViewController {
             MonthCursor.month(byAdding: 1, to: current),
         ]
         let monthsChanged = months != pages
-        let dataChanged = self.recordsRevision != recordsRevision
-            || self.protocolChangeVersion != protocolChangeVersion
-        self.recordsRevision = recordsRevision
-        self.protocolChangeVersion = protocolChangeVersion
+        let dataChanged = self.generation != generation
+        self.generation = generation
         if dataChanged {
             // A bound page is only current for the data it was built from.
             boundMonths = [Date?](repeating: nil, count: 3)
@@ -217,7 +195,6 @@ final class HistoryMonthPagerViewController: UIViewController {
             guard let self, self.animator == nil, !self.isDragging else { return }
             self.refreshHosts()
             self.layoutStrip(preservingOffset: false)
-            self.reportHeightIfNeeded()
         }
     }
 
@@ -282,22 +259,12 @@ final class HistoryMonthPagerViewController: UIViewController {
             self?.finishTransition(delta: commitDelta)
         }
         self.animator = animator
+        // The month two steps away is bound after the slide settles
+        // (`fillPendingIncoming`), so the first frame of the slide only moves layers.
         if commitDelta != 0, months.indices.contains(1) {
             onCommit?(MonthCursor.month(byAdding: commitDelta, to: months[1]))
-            prepareIncoming(for: commitDelta)
         }
         animator.startAnimation()
-    }
-
-    private func prepareIncoming(for delta: Int) {
-        pendingIncoming = nil
-        let incoming = HistoryMonthRecyclePlan.incomingMonth(delta: delta, center: months[1])
-        bindHost(at: HistoryMonthRecyclePlan.outgoingIndex(for: delta), to: incoming)
-        boundMonths = HistoryMonthRecyclePlan.prebindOutgoing(
-            delta: delta,
-            boundMonths: boundMonths,
-            incomingMonth: incoming
-        )
     }
 
     private func ensureNeighborsBound() {
@@ -340,6 +307,7 @@ final class HistoryMonthPagerViewController: UIViewController {
                 self.bindHost(at: 1, to: expected)
             }
             self.fillPendingIncoming(expectedCurrent: expected)
+            self.onSettle?()
         }
     }
 
@@ -388,18 +356,5 @@ final class HistoryMonthPagerViewController: UIViewController {
     private func resetStrip() {
         strip.transform = .identity
         isDragging = false
-    }
-
-    private func reportHeightIfNeeded() {
-        guard !didReportHeight, hosts.indices.contains(1), view.bounds.width > 0 else { return }
-        let size = hosts[1].sizeThatFits(
-            in: CGSize(width: view.bounds.width, height: UIView.layoutFittingExpandedSize.height)
-        )
-        guard size.height > 0 else { return }
-        didReportHeight = true
-        let height = size.height
-        DispatchQueue.main.async { [weak self] in
-            self?.onMeasuredHeight?(height)
-        }
     }
 }

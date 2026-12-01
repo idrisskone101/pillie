@@ -4141,6 +4141,166 @@
       "en": "Notes",
       "de": "Notizen",
       "it": "Note"
+    },
+    {
+      "issue": "ENG-260",
+      "table": "Localizable",
+      "key": "history.chip.break_in",
+      "create": true,
+      "comment": "History screen chip next to a pause icon: the next break week starts in N days. Keep it very short. %lld = number of days. Reads as a fragment, e.g. \"in 5 days\".",
+      "en": {
+        "one": "in %lld day",
+        "other": "in %lld days"
+      },
+      "de": {
+        "one": "in %lld Tag",
+        "other": "in %lld Tage"
+      },
+      "it": {
+        "one": "tra %lld giorno",
+        "many": "tra %lld giorni",
+        "other": "tra %lld giorni"
+      }
+    },
+    {
+      "issue": "ENG-260",
+      "table": "Localizable",
+      "key": "history.month.before_start.title",
+      "create": true,
+      "comment": "History: card title under a calendar month that is earlier than the person's first day with Pillie.",
+      "en": "Before your first pack",
+      "de": "Vor deiner ersten Packung",
+      "it": "Prima della tua prima confezione"
+    },
+    {
+      "issue": "ENG-260",
+      "table": "Localizable",
+      "key": "history.month.before_start.body",
+      "create": true,
+      "comment": "History: card body under a month before the person started. %@ is the already-formatted start date, e.g. \"November 1\".",
+      "en": "Pillie started with you on %@",
+      "de": "Pillie begann am %@ mit dir",
+      "it": "Pillie è iniziata con te il %@"
+    },
+    {
+      "issue": "ENG-260",
+      "table": "Localizable",
+      "key": "history.month.ahead.title",
+      "create": true,
+      "comment": "History: card title under a future month for pill users. %@ is the already-formatted date the break week starts, e.g. \"December 20\".",
+      "en": "Break week starts %@",
+      "de": "Die Pausenwoche beginnt am %@",
+      "it": "La settimana di pausa inizia il %@"
+    },
+    {
+      "issue": "ENG-260",
+      "table": "Localizable",
+      "key": "history.month.ahead.title.patch",
+      "create": true,
+      "comment": "History: card title under a future month for patch users. %@ is the already-formatted date the patch-free week starts.",
+      "en": "Patch-free week starts %@",
+      "de": "Die pflasterfreie Woche beginnt am %@",
+      "it": "La settimana senza cerotto inizia il %@"
+    },
+    {
+      "issue": "ENG-260",
+      "table": "Localizable",
+      "key": "history.month.ahead.title.ring",
+      "create": true,
+      "comment": "History: card title under a future month for ring users. %@ is the already-formatted date the ring-free week starts.",
+      "en": "Ring-free week starts %@",
+      "de": "Die ringfreie Woche beginnt am %@",
+      "it": "La settimana senza anello inizia il %@"
+    },
+    {
+      "issue": "ENG-260",
+      "table": "Localizable",
+      "key": "history.month.ahead.body.pill",
+      "create": true,
+      "comment": "History: card body under a future month for pill users. %@ is the already-formatted date the new pack starts.",
+      "en": "New pack on %@",
+      "de": "Neue Packung am %@",
+      "it": "Nuova confezione il %@"
+    },
+    {
+      "issue": "ENG-260",
+      "table": "Localizable",
+      "key": "history.month.ahead.body.cycle",
+      "create": true,
+      "comment": "History: card body under a future month for patch and ring users. %@ is the already-formatted date the new cycle starts.",
+      "en": "New cycle on %@",
+      "de": "Neuer Zyklus am %@",
+      "it": "Nuovo ciclo il %@"
+    },
+    {
+      "issue": "ENG-260",
+      "table": "Localizable",
+      "key": "history.day.today",
+      "create": true,
+      "comment": "History: small date line above today's status. %@ is the already-formatted date, e.g. \"November 17\". Same wording as onboarding.today_pill.plan.today_at.",
+      "en": "Today, %@",
+      "de": "Heute, %@",
+      "it": "Oggi, %@"
+    },
+    {
+      "issue": "ENG-260",
+      "table": "Localizable",
+      "key": "history.day.pill_due",
+      "create": true,
+      "comment": "History day detail: the pill for this day is due. %1$lld = pill number in the pack, %2$@ = reminder time, e.g. \"8:00 AM\".",
+      "en": "Pill %1$lld is due at %2$@",
+      "de": "Pille %1$lld ist um %2$@ fällig",
+      "it": "La pillola %1$lld è alle %2$@"
+    },
+    {
+      "issue": "ENG-260",
+      "table": "Localizable",
+      "key": "history.day.pill_taken",
+      "create": true,
+      "comment": "History day detail: this day's pill was taken. %lld = pill number in the pack.",
+      "en": "Pill %lld taken",
+      "de": "Pille %lld eingenommen",
+      "it": "Pillola %lld presa"
+    },
+    {
+      "issue": "ENG-260",
+      "table": "Localizable",
+      "key": "history.day.streak",
+      "create": true,
+      "comment": "History day detail: current streak length. %lld = number of days. Keep the number in its natural position.",
+      "en": {
+        "one": "%lld day in a row",
+        "other": "%lld days in a row"
+      },
+      "de": {
+        "one": "%lld Tag in Folge",
+        "other": "%lld Tage in Folge"
+      },
+      "it": {
+        "one": "%lld giorno di fila",
+        "many": "%lld giorni di fila",
+        "other": "%lld giorni di fila"
+      }
+    },
+    {
+      "issue": "ENG-260",
+      "table": "Localizable",
+      "key": "history.month.previous",
+      "create": true,
+      "comment": "History calendar: VoiceOver label for the left chevron button that shows the previous month.",
+      "en": "Previous month",
+      "de": "Vorheriger Monat",
+      "it": "Mese precedente"
+    },
+    {
+      "issue": "ENG-260",
+      "table": "Localizable",
+      "key": "history.month.next",
+      "create": true,
+      "comment": "History calendar: VoiceOver label for the right chevron button that shows the next month.",
+      "en": "Next month",
+      "de": "Nächster Monat",
+      "it": "Mese successivo"
     }
   ]
 }

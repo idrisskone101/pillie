@@ -29,22 +29,19 @@ wait text Today 15
 shot home-seeded
 tap --label History
 # PillieTabBar.swift:99-100, "history.navigation.title" -> "History".
-wait text "Your month so far" 10
-# HistoryView.swift:29, "history.title" -> "Your month so far".
+wait id historyMonthTitle 10
+# The month name inside the white month card (HistoryMonthSlideHost.monthHeader).
 shot history-seeded
 wait text "September 14, 2026: Missed" 10
-# Verified live: exact date rendering of Date.FormatStyle().day().month(.wide)
-# .year() for locale en (assumes "September 14, 2026"). The accessibility
-# label on the day button is built from this date text plus the day's
-# status: CalendarGrid.swift:212-215,270-293 (dayAccessibilityLabel) calls
-# HistoryPresentation.dayAccessibilityLabel (HistoryPresentation.swift:51-74),
-# format key "history.accessibility.day" = "%@: %@". A missed day maps to
-# status .unlogged (CalendarGrid.swift:283-287), key "history.legend.unlogged"
-# -> "Missed". 2026-09-14 is the more recent of the two missed days seeded
+# Exact date rendering of Date.FormatStyle().day().month(.wide).year() for
+# locale en. HistoryMonthSource.dayInput builds the label with
+# HistoryPresentation.dayAccessibilityLabel, format key
+# "history.accessibility.day" = "%@: %@". A missed day maps to status
+# .unlogged, key "history.legend.unlogged" -> "Missed". 2026-09-14 is the more recent of the two missed days seeded
 # above (today - 1 under the pinned clock).
 tap --id historyEditableDay.2026-9.14
-# CalendarGrid.swift:217-230. monthID = MonthCursor.identity(for:) ->
-# "\(year)-\(month)" (MonthCursor.swift:27-30), no zero-padding -> "2026-9".
+# HistoryWeekRowView.dayView. monthID = MonthCursor.identity(for:) ->
+# "\(year)-\(month)", no zero-padding -> "2026-9".
 wait id historyDayCorrection.taken 10
 # HistoryDayCorrectionSheet.swift:129, id "historyDayCorrection.<rawValue>".
 # DayCorrectionOutcome.taken rawValue "taken". DayCorrection.swift:8-11.
@@ -57,6 +54,5 @@ wait text "September 14, 2026: Done" 10
 # Verified live: same date-format assumption as above. HistoryView.applyCorrection
 # (HistoryView.swift:98-102) calls store.correctPastDay (PillStore.swift:748),
 # which rewrites the day's status to .taken. The cell's accessibility label
-# then maps to status .completed (CalendarGrid.swift:283-287), key
-# "history.legend.completed" -> "Done".
+# then maps to status .completed, key "history.legend.completed" -> "Done".
 shot correction-applied
