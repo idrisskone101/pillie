@@ -17,7 +17,7 @@ struct ProtectionOffCard: View {
     let onPrimaryAction: () -> Void
 
     var body: some View {
-        HomeStripRow(title: content.title) {
+        HomeStripRow(title: content.title, actionDropsWhenTight: true) {
             HomeStripMark(glyph: .shieldOff, tone: .ink, background: HomeStripStyle.quietFill)
         } line: {
             HomeStripLine(text: content.detail)

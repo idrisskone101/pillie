@@ -15,7 +15,7 @@ struct RefillBannerCard: View {
     let onRefill: () -> Void
 
     var body: some View {
-        HomeStripRow(title: SettingsPresentation.supplyReminderTitle(method: store.pack.method, locale: locale)) {
+        HomeStripRow(title: SettingsPresentation.supplyReminderTitle(method: store.pack.method, locale: locale), actionDropsWhenTight: true) {
             HomeStripMark(glyph: .refresh, tone: .ink, background: PillieTheme.coral)
         } line: {
             HomeStripLine(text: PillieLocalization.string("today.refill.detail.cycle", locale: locale))

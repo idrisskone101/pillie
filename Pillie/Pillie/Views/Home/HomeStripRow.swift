@@ -6,10 +6,15 @@
 import SwiftUI
 
 /// Every strip in Home's slot is this row: a round mark, a title, one line, and
-/// one trailing action (board "A2 · States and modules", ENG-264). At the
-/// accessibility text sizes the action drops under the words.
+/// one trailing action (board "A2 · States and modules", ENG-264).
+///
+/// A strip with a button keeps its title on one line: when the title and the
+/// button do not fit side by side, as in German and Japanese, the button drops
+/// under the words instead of breaking the title (Japanese breaks mid-word).
+/// At the accessibility text sizes every action drops under the words.
 struct HomeStripRow<Mark: View, Line: View, Action: View>: View {
     let title: String
+    var actionDropsWhenTight = false
     @ViewBuilder let mark: Mark
     @ViewBuilder let line: Line
     @ViewBuilder let action: Action
@@ -17,30 +22,64 @@ struct HomeStripRow<Mark: View, Line: View, Action: View>: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        let stacked = dynamicTypeSize.isAccessibilitySize
-        let layout = stacked
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12))
-            : AnyLayout(HStackLayout(spacing: 14))
-        layout {
-            HStack(spacing: 14) {
-                mark
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(title)
-                        .font(.pillie(16, weight: .semibold))
-                        .foregroundStyle(PillieTheme.textPrimary)
-                        .fixedSize(horizontal: false, vertical: true)
-                    line
+        if dynamicTypeSize.isAccessibilitySize {
+            stacked
+        } else if actionDropsWhenTight {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 14) {
+                    words(oneLineTitle: true)
+                    action
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
+                stacked
             }
-            action
+        } else {
+            HStack(spacing: 14) {
+                words(oneLineTitle: false)
+                action
+            }
+        }
+    }
+
+    private var stacked: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            words(oneLineTitle: false)
+            action.padding(.leading, 58)
+        }
+    }
+
+    private func words(oneLineTitle: Bool) -> some View {
+        HStack(spacing: 14) {
+            mark
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.pillie(16, weight: .semibold))
+                    .foregroundStyle(PillieTheme.textPrimary)
+                    .fixedSize(horizontal: oneLineTitle, vertical: true)
+                // Only the title decides whether the button fits beside it; the line wraps.
+                WrapsToProposal { line }
+            }
+            .frame(maxWidth: oneLineTitle ? nil : .infinity, alignment: .leading)
+            if oneLineTitle { Spacer(minLength: 0) }
         }
     }
 }
 
-extension HomeStripRow where Action == EmptyView {
-    init(title: String, @ViewBuilder mark: () -> Mark, @ViewBuilder line: () -> Line) {
-        self.init(title: title, mark: mark, line: line, action: { EmptyView() })
+/// Reports no ideal width, so `ViewThatFits` measures the title and the button
+/// alone, and wraps its content to whatever width it is given.
+private struct WrapsToProposal: Layout {
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) -> CGSize {
+        guard let subview = subviews.first else { return .zero }
+        guard let width = proposal.width, width.isFinite else {
+            return CGSize(width: 0, height: subview.sizeThatFits(.unspecified).height)
+        }
+        return subview.sizeThatFits(ProposedViewSize(width: width, height: nil))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) {
+        subviews.first?.place(
+            at: bounds.origin,
+            proposal: ProposedViewSize(width: bounds.width, height: bounds.height)
+        )
     }
 }
 

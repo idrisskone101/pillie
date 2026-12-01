@@ -20,7 +20,7 @@ struct RemindersOffStrip: View {
             minute: store.reminderMinute,
             locale: locale
         )
-        HomeStripRow(title: PillieLocalization.string("today.reminders_off", locale: locale)) {
+        HomeStripRow(title: PillieLocalization.string("today.reminders_off", locale: locale), actionDropsWhenTight: true) {
             HomeStripMark(
                 glyph: .bellOff,
                 tone: .amber,
