@@ -7,6 +7,86 @@ import SwiftUI
 import SwiftData
 import UIKit
 
+/// The three tabs in a floating capsule. `TabCapsuleView` paints the glass,
+/// the coral pill and the icons. The buttons here are the touch targets and
+/// what VoiceOver and the flows find.
+struct PillieTabBar: View {
+    @Binding var selectedTab: PillieTab
+    /// Tabs that show an unread pip on their icon. Owned by the caller so the
+    /// bar stays ignorant of which feature is being announced.
+    var badgedTabs: Set<PillieTab> = []
+    var calmMotion: Bool
+    var capsule: TabCapsuleControl
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        HStack(spacing: TabCapsuleLayout.tabGap) {
+            ForEach(PillieTab.allCases, id: \.rawValue) { tab in
+                Button {
+                    guard selectedTab != tab else { return }
+                    selectedTab = tab
+                } label: {
+                    Color.clear
+                        .frame(
+                            width: TabCapsuleLayout.iconSize,
+                            height: TabCapsuleLayout.iconSize
+                        )
+                        .overlay(alignment: .topTrailing) {
+                            if badgedTabs.contains(tab) {
+                                badgePip
+                            }
+                        }
+                        .frame(
+                            width: TabCapsuleLayout.tabSize.width,
+                            height: TabCapsuleLayout.tabSize.height
+                        )
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(tab.label(locale: locale))
+                .accessibilityIdentifier(tab.accessibilityIdentifier)
+                .accessibilityAddTraits(selectedTab == tab ? .isSelected : [])
+            }
+        }
+        .padding(TabCapsuleLayout.padding + TabCapsuleLayout.rim)
+        // A tap between two tabs stops at the capsule. Outside it, touches
+        // reach the page underneath.
+        .background {
+            Color.clear
+                .contentShape(Capsule())
+                .onTapGesture {}
+                .accessibilityHidden(true)
+        }
+        .padding(.top, TabCapsuleLayout.topInset)
+        .padding(.bottom, TabCapsuleLayout.bottomInset)
+        .frame(maxWidth: .infinity)
+        .background {
+            TabCapsule(
+                selectedTab: selectedTab,
+                calmMotion: calmMotion,
+                control: capsule
+            )
+            .allowsHitTesting(false)
+        }
+        .animation(PillieMotion.animation(for: .quick), value: badgedTabs)
+    }
+
+    /// Sits on the icon's top-trailing corner, nudged outward so it reads as a
+    /// badge rather than part of the glyph.
+    private var badgePip: some View {
+        Circle()
+            .fill(PillieTheme.coral)
+            .overlay {
+                Circle()
+                    .strokeBorder(PillieTheme.textPrimary, lineWidth: 1.5)
+            }
+            .frame(width: 8, height: 8)
+            .offset(x: 4, y: -2)
+            .accessibilityHidden(true)
+            .transition(.opacity)
+    }
+}
+
 enum PillieTab: Int, CaseIterable {
     case home
     case history
@@ -23,263 +103,69 @@ enum PillieTab: Int, CaseIterable {
         }
     }
 
-    var icon: String {
+    var glyph: PillieIcon.Glyph {
         switch self {
-        case .home: return "house.fill"
-        case .history: return "calendar"
-        case .settings: return "gearshape"
+        case .home: .house
+        case .history: .calendar
+        case .settings: .sliders
+        }
+    }
+
+    var accessibilityIdentifier: String {
+        switch self {
+        case .home: "tabBarToday"
+        case .history: "tabBarHistory"
+        case .settings: "tabBarSettings"
         }
     }
 }
 
+/// The pane container starts the capsule's movement through this in the same
+/// turn as the slide, so the pill does not wait on a later SwiftUI pass.
 @MainActor
-final class TabIndicatorControl {
-    weak var view: TabIndicatorView?
+final class TabCapsuleControl {
+    weak var view: TabCapsuleView?
 
-    func select(index: Int, tabCount: Int, duration: TimeInterval, animated: Bool) {
-        view?.select(index: index, tabCount: tabCount, duration: duration, animated: animated)
+    func select(_ tab: PillieTab, animated: Bool) {
+        view?.select(index: tab.rawValue, animated: animated)
     }
 }
 
-private enum TabIndicatorLayout {
-    static let iconSize: CGFloat = 22
-    static let iconSpacing: CGFloat = 8
-    static let size = CGSize(width: 20, height: 5)
-    static let labelSpacing: CGFloat = 4
+private struct TabCapsule: UIViewRepresentable {
+    var selectedTab: PillieTab
+    var calmMotion: Bool
+    var control: TabCapsuleControl
 
-    static var topInset: CGFloat { iconSize + iconSpacing }
-}
-
-struct PillieTabBar: View {
-    @Binding var selectedTab: PillieTab
-    /// Tabs that show an unread pip on their icon. Owned by the caller so the
-    /// bar stays ignorant of which feature is being announced.
-    var badgedTabs: Set<PillieTab> = []
-    var transitionDuration: TimeInterval = 0.25
-    var indicator: TabIndicatorControl
-    @Environment(\.locale) private var locale
-
-    var body: some View {
-        HStack(spacing: 0) {
-            ForEach(PillieTab.allCases, id: \.rawValue) { tab in
-                Button {
-                    guard selectedTab != tab else { return }
-                    selectedTab = tab
-                } label: {
-                    VStack(spacing: 0) {
-                        Image(systemName: tab.icon)
-                            .font(.system(size: TabIndicatorLayout.iconSize))
-                            .frame(
-                                width: TabIndicatorLayout.iconSize,
-                                height: TabIndicatorLayout.iconSize
-                            )
-                            .overlay(alignment: .topTrailing) {
-                                if badgedTabs.contains(tab) {
-                                    badgePip
-                                }
-                            }
-
-                        Color.clear
-                            .frame(height: TabIndicatorLayout.iconSpacing)
-
-                        Color.clear
-                            .frame(
-                                width: TabIndicatorLayout.size.width,
-                                height: TabIndicatorLayout.size.height
-                            )
-
-                        Color.clear
-                            .frame(height: TabIndicatorLayout.labelSpacing)
-
-                        Text(tab.label(locale: locale))
-                            .font(.pillie(10, weight: selectedTab == tab ? .bold : .medium))
-                    }
-                    .frame(maxWidth: .infinity)
-                    .foregroundStyle(selectedTab == tab ? PillieTheme.coral : PillieTheme.textMuted.opacity(0.5))
-                    // Color only — wrapping the bar would delay the UIKit capsule.
-                    .animation(.easeInOut(duration: transitionDuration), value: selectedTab)
-                }
-                .buttonStyle(.plain)
-            }
-        }
-        .overlay(alignment: .top) {
-            TabIndicatorCapsule(
-                selectedIndex: selectedTab.rawValue,
-                tabCount: PillieTab.allCases.count,
-                duration: transitionDuration,
-                control: indicator
-            )
-            .frame(height: TabIndicatorLayout.size.height)
-            .padding(.top, TabIndicatorLayout.topInset)
-            .allowsHitTesting(false)
-        }
-        .padding(.horizontal, 24)
-        .padding(.top, 16)
-        .padding(.bottom, 28)
-        .background(
-            ZStack {
-                // Flat fill: the previous material backdrop was 85% covered by white
-                // (visually inert) but forced a live blur of the sliding panes on
-                // every frame of a tab transition.
-                Rectangle()
-                    .fill(PillieTheme.bg)
-                Rectangle()
-                    .fill(.white.opacity(0.85))
-
-                VStack {
-                    Rectangle()
-                        .fill(Color.black.opacity(0.04))
-                        .frame(height: 0.5)
-                    Spacer()
-                }
-            }
+    func makeUIView(context: Context) -> TabCapsuleView {
+        let view = TabCapsuleView(
+            style: style(in: context),
+            glyphs: PillieTab.allCases.map(\.glyph)
         )
-        .animation(PillieMotion.animation(for: .quick), value: badgedTabs)
-    }
-
-    /// Sits on the icon's top-trailing corner, nudged outward so it reads as a
-    /// badge rather than part of the glyph.
-    private var badgePip: some View {
-        Circle()
-            .fill(PillieTheme.coral)
-            .overlay {
-                Circle()
-                    .strokeBorder(Color.white, lineWidth: 1.5)
-            }
-            .frame(width: 8, height: 8)
-            .offset(x: 4, y: -2)
-            .accessibilityHidden(true)
-            .transition(.opacity)
-    }
-}
-
-/// Slots are equal-width. The pane container starts this capsule in the same
-/// turn as the slide so the pink mark does not wait on a later SwiftUI pass.
-private struct TabIndicatorCapsule: UIViewRepresentable {
-    var selectedIndex: Int
-    var tabCount: Int
-    var duration: TimeInterval
-    var control: TabIndicatorControl
-
-    func makeUIView(context: Context) -> TabIndicatorView {
-        let view = TabIndicatorView()
         control.view = view
-        view.isRightToLeft = context.environment.layoutDirection == .rightToLeft
-        view.adopt(tabCount: tabCount, duration: duration)
-        view.place(at: selectedIndex, animated: false)
+        view.select(index: selectedTab.rawValue, animated: false)
         return view
     }
 
-    func updateUIView(_ view: TabIndicatorView, context: Context) {
+    func updateUIView(_ view: TabCapsuleView, context: Context) {
         control.view = view
-        view.isRightToLeft = context.environment.layoutDirection == .rightToLeft
-        view.adopt(tabCount: tabCount, duration: duration)
-    }
-}
-
-final class TabIndicatorView: UIView {
-    private let capsule = UIView()
-    private var selectedIndex = 0
-    private var tabCount = 1
-    private var duration: TimeInterval = 0.25
-    private var animator: UIViewPropertyAnimator?
-    private var pendingAnimated = false
-    /// SwiftUI mirrors the tab row in right-to-left languages, but this UIKit
-    /// view does not, so slots are counted from the trailing edge here.
-    var isRightToLeft = false {
-        didSet {
-            if isRightToLeft != oldValue { setNeedsLayout() }
-        }
+        view.adopt(style(in: context))
     }
 
-    override init(frame: CGRect) {
-        super.init(frame: frame)
-        isUserInteractionEnabled = false
-        backgroundColor = .clear
-        capsule.backgroundColor = UIColor(PillieTheme.coral)
-        capsule.layer.cornerRadius = 2.5
-        addSubview(capsule)
-    }
-
-    @available(*, unavailable)
-    required init?(coder: NSCoder) {
-        fatalError("TabIndicatorView is code-only")
-    }
-
-    func adopt(tabCount: Int, duration: TimeInterval) {
-        self.tabCount = max(tabCount, 1)
-        self.duration = duration
-    }
-
-    func place(at index: Int, animated: Bool) {
-        select(index: index, tabCount: tabCount, duration: duration, animated: animated)
-    }
-
-    func select(index: Int, tabCount: Int, duration: TimeInterval, animated: Bool) {
-        adopt(tabCount: tabCount, duration: duration)
-        let indexChanged = index != selectedIndex
-        selectedIndex = index
-        let shouldAnimate = animated && indexChanged
-        guard bounds.width > 0 else {
-            pendingAnimated = shouldAnimate
-            return
-        }
-        moveCapsule(animated: shouldAnimate)
-    }
-
-    private func moveCapsule(animated: Bool) {
-        pendingAnimated = false
-        let target = slotFrame(at: selectedIndex)
-        if !animated || capsule.bounds.isEmpty {
-            if let animator {
-                animator.stopAnimation(true)
-                self.animator = nil
-            }
-            capsule.frame = target
-            return
-        }
-
-        if let animator {
-            animator.stopAnimation(false)
-            animator.finishAnimation(at: .end)
-        }
-
-        let next = UIViewPropertyAnimator(duration: duration, curve: .easeInOut) { [capsule] in
-            capsule.frame = target
-        }
-        next.addCompletion { [weak self] _ in
-            self?.animator = nil
-        }
-        next.startAnimation()
-        animator = next
-    }
-
-    override func layoutSubviews() {
-        super.layoutSubviews()
-        guard bounds.width > 0 else { return }
-        if pendingAnimated {
-            moveCapsule(animated: true)
-            return
-        }
-        if animator?.state == .active {
-            return
-        }
-        capsule.frame = slotFrame(at: selectedIndex)
-    }
-
-    private func slotFrame(at index: Int) -> CGRect {
-        let count = CGFloat(tabCount)
-        let tabWidth = bounds.width / count
-        let width = TabIndicatorLayout.size.width
-        let slot = isRightToLeft ? tabCount - 1 - index : index
-        let x = tabWidth * (CGFloat(slot) + 0.5) - width / 2
-        return CGRect(x: x, y: 0, width: width, height: bounds.height)
+    private func style(in context: Context) -> TabCapsuleView.Style {
+        TabCapsuleView.Style(
+            layout: TabCapsuleLayout(
+                tabCount: PillieTab.allCases.count,
+                isRightToLeft: context.environment.layoutDirection == .rightToLeft
+            ),
+            reduceTransparency: context.environment.accessibilityReduceTransparency,
+            calmMotion: calmMotion
+        )
     }
 }
 
 struct MainTabView: View {
     @State private var selectedTab: PillieTab = .home
-    @State private var tabIndicator = TabIndicatorControl()
+    @State private var tabCapsule = TabCapsuleControl()
     @AppStorage(HistoryDiscoveryAnnouncement.storageKey) private var historyDiscoveryDismissed = false
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
     @Environment(PillStore.self) private var store
@@ -296,13 +182,8 @@ struct MainTabView: View {
                 crossfades: crossfadesTabs,
                 duration: tabTransitionDuration,
                 onEdgeSwipe: navigateTab(by:),
-                onTransitionStart: { tab, duration, animated in
-                    tabIndicator.select(
-                        index: tab.rawValue,
-                        tabCount: PillieTab.allCases.count,
-                        duration: duration,
-                        animated: animated
-                    )
+                onTransitionStart: { tab, _, animated in
+                    tabCapsule.select(tab, animated: animated)
                 },
                 makePane: pane(for:)
             )
@@ -313,8 +194,8 @@ struct MainTabView: View {
             PillieTabBar(
                 selectedTab: tabBinding,
                 badgedTabs: historyDiscoveryDismissed ? [] : [.history],
-                transitionDuration: tabTransitionDuration,
-                indicator: tabIndicator
+                calmMotion: crossfadesTabs,
+                capsule: tabCapsule
             )
         }
         .background(PillieTheme.bg.ignoresSafeArea())
@@ -348,7 +229,7 @@ struct MainTabView: View {
     /// Each pane is hosted in its own `UIHostingController`, which does not inherit
     /// the SwiftUI environment from this hierarchy, so the app-level values the
     /// panes depend on are re-applied here. The bottom safe area is dropped to
-    /// match the container's `ignoresSafeArea`; the tab bar floats over it.
+    /// match the container's `ignoresSafeArea`; the tab capsule floats over it.
     private func pane(for tab: PillieTab) -> AnyView {
         AnyView(
             paneContent(for: tab)
