@@ -1,0 +1,57 @@
+# Icon gallery (ENG-248, PillieIconGalleryView.swift): the custom set through
+# PillieIcon, grouped as on the Paper board "A2 · Icon test (draw-icons)", the
+# right-to-left flip, and every tone. Run with SCALE=100% for the pixel
+# comparison (Pillie/scripts/pillie-icons/compare_sim.py reads the tone shots).
+launch
+openurl pillie://debug/icons
+wait id icon-group-app 15
+expect id icon-group-glyphs
+shot board-groups
+gesture scroll-down
+shot board-onboarding-rtl
+gesture scroll-down
+shot tones-first
+gesture scroll-down
+gesture scroll-down
+shot tones-last
+
+openurl pillie://debug/icons?tone=coral
+wait id icon-grid-coral 10
+shot tone-coral
+openurl pillie://debug/icons?tone=sage
+wait id icon-grid-sage 10
+shot tone-sage
+openurl pillie://debug/icons?tone=amber
+wait id icon-grid-amber 10
+shot tone-amber
+openurl pillie://debug/icons?tone=lavender
+wait id icon-grid-lavender 10
+shot tone-lavender
+openurl pillie://debug/icons?tone=ink
+wait id icon-grid-ink 10
+shot tone-ink
+openurl pillie://debug/icons?tone=white
+wait id icon-grid-white 10
+shot tone-white
+openurl pillie://debug/icons?tone=muted
+wait id icon-grid-muted 10
+shot tone-muted
+openurl pillie://debug/icons?tone=coralLine
+wait id icon-grid-coralLine 10
+shot tone-coralLine
+openurl pillie://debug/icons?tone=sageLine
+wait id icon-grid-sageLine 10
+shot tone-sageLine
+openurl pillie://debug/icons?tone=amberLine
+wait id icon-grid-amberLine 10
+shot tone-amberLine
+openurl pillie://debug/icons?tone=foreground
+wait id icon-grid-foreground 10
+shot tone-foreground
+
+# Large text: the board icons grow with Dynamic Type like text does; the tone
+# grids are pinned to the default size so the comparison stays exact.
+launch -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL
+openurl pillie://debug/icons
+wait id icon-group-app 15
+shot board-groups-ax-large

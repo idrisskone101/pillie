@@ -22,6 +22,14 @@ not exist in a release build.
 - `developer-menu-done` — the toolbar "Done" button dismisses without
   applying anything. `DeveloperMenuView.swift:30-39`.
 
+- `developer-icon-gallery` — the custom icon set (ENG-248) through
+  `PillieIcon`: the Paper board's groups at 28 and 16, the right-to-left
+  flip, and every glyph in every tone. A NavigationLink row
+  `#developerIconGalleryRow` at the top of the menu pushes it; the deep link
+  `pillie://debug/icons` opens it as a cover, and `?tone=<case>` (`coral`,
+  `sageLine`, `foreground`, ...) shows one tone's grid alone
+  (`#icon-grid-<case>`). `Views/Developer/PillieIconGalleryView.swift`.
+
 ## How to get to it (user POV)
 
 - Settings tab > DEVELOPER section > "Jump to a QA state" row (debug builds
@@ -41,6 +49,11 @@ not exist in a release build.
   floating CTA switched to "Start new"
   (`today.pack.start_new.confirm`, `TodayActionState.swift:9,42-43`), i.e.
   the scenario actually changed Home, not just that a sheet closed.
+- `flows/icon-gallery.flow` — the icon gallery: board groups, the
+  right-to-left card, every tone grid one by one, and the board groups again
+  at accessibility large text. Run it with `SCALE=100%` and then
+  `python3 Pillie/scripts/pillie-icons/compare_sim.py /tmp/pillie-flow/icon-gallery`
+  to compare each tone shot with the design's tone SVGs pixel by pixel.
 - Not driven by a flow, and why: the other ~20 scenarios (trial/paywall
   states) are exercised indirectly by `flows/paywall-boards.flow` and the
   trial-related deep links in `references/state-setup.md`, which call the
