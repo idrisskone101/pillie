@@ -21,6 +21,7 @@ struct HistoryMonthSlideHost: View {
     @State private var breakIn: Int?
     @State private var streak = 0
     @State private var generation = 0
+    @State private var lastKey: ReloadKey?
     @State private var pageCache = HistoryMonthPageCache()
     @State private var pagerControl = HistoryMonthPagerControl()
 
@@ -49,23 +50,13 @@ struct HistoryMonthSlideHost: View {
             monthCard
                 .padding(.horizontal, 6)
         }
+        // A pane can be built before it is on screen, so the models follow a key read
+        // at render rather than change callbacks that may run while it is hidden.
+        .task(id: reloadKey) {
+            apply(reloadKey)
+        }
         .onAppear {
-            displayedMonth = MonthCursor.monthStart(for: store.today)
-            reloadAll()
-        }
-        .onChange(of: store.protocolChangeVersion) { _, _ in
-            displayedMonth = MonthCursor.monthStart(for: store.today)
-            reloadAll()
-        }
-        .onChange(of: store.today) { _, today in
-            displayedMonth = MonthCursor.monthStart(for: today)
-            reloadAll()
-        }
-        .onChange(of: store.dayRecordsRevision) { _, _ in
-            reloadAll()
-        }
-        .onChange(of: locale) { _, _ in
-            reloadAll()
+            showCurrentMonthIfNeeded()
         }
         #if DEBUG || PILLIE_FRAME_PROBE
         .onReceive(NotificationCenter.default.publisher(for: .pillieMeasureNavigateMonth)) { note in
@@ -225,6 +216,33 @@ struct HistoryMonthSlideHost: View {
         )
     }
 
+    private var reloadKey: ReloadKey {
+        ReloadKey(
+            protocolChangeVersion: store.protocolChangeVersion,
+            dayRecordsRevision: store.dayRecordsRevision,
+            today: store.today,
+            locale: locale.identifier
+        )
+    }
+
+    private func apply(_ key: ReloadKey) {
+        if lastKey?.protocolChangeVersion != key.protocolChangeVersion || lastKey?.today != key.today {
+            displayedMonth = MonthCursor.monthStart(for: key.today)
+        }
+        lastKey = key
+        reloadAll()
+    }
+
+    /// History opens on the current month, as it always has.
+    private func showCurrentMonthIfNeeded() {
+        let current = MonthCursor.monthStart(for: store.today)
+        guard lastKey != nil, displayedMonth != current else { return }
+        displayedMonth = current
+        committed = committedMonth(for: current)
+        recordProbeHeight()
+        warmAroundDisplayedMonth()
+    }
+
     private func reloadAll() {
         pageCache.reset()
         generation &+= 1
@@ -254,6 +272,13 @@ struct HistoryMonthSlideHost: View {
         )
         #endif
     }
+}
+
+private struct ReloadKey: Equatable {
+    let protocolChangeVersion: Int
+    let dayRecordsRevision: Int
+    let today: Date
+    let locale: String
 }
 
 private struct CommittedMonth: Equatable {
