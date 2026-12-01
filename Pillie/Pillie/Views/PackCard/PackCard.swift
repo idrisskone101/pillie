@@ -93,7 +93,8 @@ struct PackCard<Header: View>: View {
 
             weekdayRow
 
-            grid(layout: layout, states: displayed ?? layout.states)
+            // A pack swapped for one of another length renders once before `play` resets `displayed`.
+            grid(layout: layout, states: displayed.flatMap { $0.count == layout.totalDays ? $0 : nil } ?? layout.states)
         }
         .padding(.top, 16)
         .padding(.horizontal, 16)
