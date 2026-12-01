@@ -7,6 +7,9 @@ openurl pillie://debug/fixed-now?at=2026-09-15T15:00:00Z
 # context. PillieApp.swift:648-664 (case "/fixed-now").
 openurl pillie://debug/plus-home?lang=en
 # Onboarded Plus Home, English. PillieApp.swift:665-670 (case "/plus-home").
+openurl pillie://debug/history-state?state=board&lang=en
+# Seeds a pack that ends on the pinned day, so a pack left behind by an earlier
+# flow cannot start after it (store.today never precedes the live pack's start).
 wait text Today 15
 shot today
 tap --label History
