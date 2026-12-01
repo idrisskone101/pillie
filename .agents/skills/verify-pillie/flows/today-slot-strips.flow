@@ -66,9 +66,8 @@ shot plus-ended-ja
 openurl "pillie://debug/plus-home?lang=en"
 openurl pillie://debug/fixed-now?at=2026-09-28T16:00:00Z
 openurl "pillie://debug/routine-day?method=patch&day=28&lang=en"
-wait id homeBlockingStatusCard 15
-tap --id homeBlockingStatusCardDismiss
-gone id homeBlockingStatusCard 10
+wait id homeCountdownCard 15
+expect id homeBlockingLine  # picks=4,2 from the Plus ended step keeps blocking on, so no blocking strip
 openurl pillie://debug/fixed-now?at=2026-09-29T16:00:00Z
 wait id homeRefillStrip 15
 expect id homeRefillStripStart
