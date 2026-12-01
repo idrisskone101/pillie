@@ -6,12 +6,15 @@
 import SwiftUI
 
 enum HistoryMonthMetrics {
-    static let rowHeight: CGFloat = 44
-    static let rowSpacing: CGFloat = 10
+    static let rowHeight = HistoryFoldGeometry.rowHeight
+    static let rowSpacing = HistoryFoldGeometry.rowSpacing
     static let circleSize: CGFloat = 44
     static let runInset: CGFloat = 3
     /// The selected day's ring (a 2 pt cream gap and a 2 pt ink line) reaches this far past its row.
     static let selectionOutset: CGFloat = 4
+    /// The week rows are clipped this far above the first row, at the bottom edge of
+    /// the weekday letters, so a folding month slides out under them (ENG-269).
+    static let clipOutsetTop = rowSpacing
 
     static func weeksHeight(weekCount: Int) -> CGFloat {
         guard weekCount > 0 else { return 0 }
@@ -55,18 +58,21 @@ final class HistoryDaySelection {
 struct HistoryMonthPage: View, Equatable {
     let model: HistoryMonthModel
     let selection: HistoryDaySelection
+    let fold: HistoryFold
     /// Set only on the rebind that follows a correction, so a recycled page never animates.
     var changeAnimation: Animation?
     var onDayTap: ((Int) -> Void)?
 
     static func == (lhs: HistoryMonthPage, rhs: HistoryMonthPage) -> Bool {
-        lhs.model == rhs.model && lhs.selection === rhs.selection
+        lhs.model == rhs.model && lhs.selection === rhs.selection && lhs.fold === rhs.fold
             && lhs.changeAnimation == rhs.changeAnimation
             && (lhs.onDayTap == nil) == (rhs.onDayTap == nil)
     }
 
     var body: some View {
         let selected = selection.selectedDay(inMonth: model.id)
+        let stayIndex = model.weekIndex(holdingDay: selected) ?? model.restingWeek
+        let isFolded = fold.isFolded
         VStack(spacing: HistoryMonthMetrics.rowSpacing) {
             ForEach(model.weeks) { row in
                 HistoryWeekRowView(
@@ -76,10 +82,16 @@ struct HistoryMonthPage: View, Equatable {
                     onDayTap: onDayTap
                 )
                 .equatable()
+                .modifier(HistoryFoldRowFade(fold: fold, isBelow: row.index > stayIndex))
+                // Folded, only the staying week is on screen.
+                .allowsHitTesting(!isFolded || row.index == stayIndex)
+                .accessibilityHidden(isFolded && row.index != stayIndex)
             }
         }
         .animation(changeAnimation, value: model)
-        .padding(.vertical, HistoryMonthMetrics.selectionOutset)
+        .modifier(HistoryFoldWeeksLift(fold: fold, stayIndex: stayIndex))
+        .padding(.top, HistoryMonthMetrics.clipOutsetTop)
+        .padding(.bottom, HistoryMonthMetrics.selectionOutset)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }
 }

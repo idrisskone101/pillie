@@ -124,8 +124,16 @@ struct HistoryMonthModel: Equatable {
     let weeks: [HistoryWeekRow]
     let doneCount: Int
     let missedCount: Int
+    /// The week a folded month shows when no day is selected (ENG-269): this week,
+    /// or the week nearest today, the last of a past month and the first of a coming one.
+    let restingWeek: Int
 
-    static let empty = HistoryMonthModel(id: "", weeks: [], doneCount: 0, missedCount: 0)
+    static let empty = HistoryMonthModel(id: "", weeks: [], doneCount: 0, missedCount: 0, restingWeek: 0)
+
+    func weekIndex(holdingDay day: Int?) -> Int? {
+        guard let day else { return nil }
+        return weeks.first { row in row.cells.contains { $0.day == day } }?.index
+    }
 }
 
 extension HistoryMonthModel {
@@ -147,7 +155,8 @@ extension HistoryMonthModel {
         days: [DayInput],
         firstColumn: Int,
         toneBefore: HistoryDayTone?,
-        toneAfter: HistoryDayTone?
+        toneAfter: HistoryDayTone?,
+        isAhead: Bool = false
     ) -> HistoryMonthModel {
         let daysInWeek = CalendarMonthLayout.daysInWeek
         let weekCount = CalendarMonthLayout.weekCount(daysInMonth: days.count, firstWeekdayOffset: firstColumn)
@@ -182,7 +191,9 @@ extension HistoryMonthModel {
             id: id,
             weeks: weeks,
             doneCount: days.count(where: \.countsAsDone),
-            missedCount: days.count(where: \.countsAsMissed)
+            missedCount: days.count(where: \.countsAsMissed),
+            restingWeek: weeks.first { row in row.cells.contains(where: \.isToday) }?.index
+                ?? (isAhead ? 0 : max(weekCount - 1, 0))
         )
     }
 

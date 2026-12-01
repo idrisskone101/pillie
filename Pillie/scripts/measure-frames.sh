@@ -5,7 +5,7 @@
 #   Pillie/scripts/measure-frames.sh calendar
 #   WORKLOAD=tabs Pillie/scripts/measure-frames.sh
 #
-# Workloads: tabs | calendar | idle | all
+# Workloads: tabs | calendar | fold | idle | all
 # Writes /tmp/pillie_frames.json (override with PILLIE_FRAME_JSON).
 
 set -euo pipefail
@@ -28,13 +28,13 @@ usage() {
 }
 
 case "$WORKLOAD" in
-  tabs|calendar|idle|all) ;;
+  tabs|calendar|fold|idle|all) ;;
   -h|--help)
     usage
     exit 0
     ;;
   *)
-    echo "Unknown workload: $WORKLOAD (tabs|calendar|idle|all)" >&2
+    echo "Unknown workload: $WORKLOAD (tabs|calendar|fold|idle|all)" >&2
     usage >&2
     exit 2
     ;;
@@ -105,11 +105,13 @@ rm -f "$COMBINED"
 
 declare -a names=()
 if [[ "$WORKLOAD" == "all" ]]; then
-  names=(idle tabs calendar)
+  names=(idle tabs calendar fold)
 elif [[ "$WORKLOAD" == "tabs" ]]; then
   names=(tabs)
 elif [[ "$WORKLOAD" == "calendar" ]]; then
   names=(calendar)
+elif [[ "$WORKLOAD" == "fold" ]]; then
+  names=(fold)
 else
   names=(idle)
 fi
@@ -121,6 +123,9 @@ for name in "${names[@]}"; do
       ;;
     calendar)
       run_one calendar 50 -PillieCalendarSwipeLoop 1
+      ;;
+    fold)
+      run_one fold 50 -PillieFoldLoop 1
       ;;
     idle)
       run_one idle 20 -PillieIdleFrameProbe 1

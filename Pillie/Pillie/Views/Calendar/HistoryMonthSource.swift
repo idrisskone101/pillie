@@ -42,7 +42,8 @@ struct HistoryMonthSource {
                 at: calendar.date(byAdding: .day, value: dayRange.count, to: monthStart),
                 today: today,
                 calendar: calendar
-            )
+            ),
+            isAhead: monthStart > today
         )
     }
 
@@ -269,6 +270,44 @@ struct HistoryMonthSource {
             isToday: relation == .today,
             outcome: outcome
         )
+    }
+
+    // MARK: - Day list
+
+    /// Past days with something to report, newest first, from `start` back toward the
+    /// first pack. It stops after `limit` rows; patch and ring days with no task are skipped.
+    func dayList(from start: Date, limit: Int) -> HistoryDayListPage {
+        let calendar = calendar
+        let today = calendar.startOfDay(for: store.today)
+        guard let firstDay = firstTrackedDay(calendar: calendar) else {
+            return HistoryDayListPage(rows: [], next: nil)
+        }
+        let thisMonth = MonthCursor.monthStart(for: today, calendar: calendar)
+        var rows: [HistoryDayListRow] = []
+        var day = calendar.startOfDay(for: start)
+        while day >= firstDay {
+            if rows.count == limit { return HistoryDayListPage(rows: rows, next: day) }
+            if let snapshot = store.scheduleSnapshot(for: day),
+               let status = facts(for: snapshot, relation: .past)?.rowStatus(locale: locale) {
+                let monthStart = MonthCursor.monthStart(for: day, calendar: calendar)
+                let format = Date.FormatStyle().weekday(.wide).day().locale(locale)
+                rows.append(HistoryDayListRow(
+                    date: day,
+                    monthID: MonthCursor.identity(for: monthStart, calendar: calendar),
+                    day: calendar.component(.day, from: day),
+                    label: day.formatted(monthStart == thisMonth ? format : format.month(.abbreviated)),
+                    status: status
+                ))
+            }
+            guard let previous = calendar.date(byAdding: .day, value: -1, to: day) else { break }
+            day = previous
+        }
+        return HistoryDayListPage(rows: rows, next: nil)
+    }
+
+    /// The first day list run starts yesterday; today is in the day card.
+    var dayListStart: Date? {
+        calendar.date(byAdding: .day, value: -1, to: calendar.startOfDay(for: store.today))
     }
 
     /// Whole days between a missed patch or ring task and its late log from Home, as the day sheet counts them.

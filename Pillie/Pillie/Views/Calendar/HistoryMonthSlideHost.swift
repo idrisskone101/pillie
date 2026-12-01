@@ -28,6 +28,10 @@ struct HistoryMonthSlideHost: View {
     @State private var selection = HistoryDaySelection()
     /// The selected day's card. Nil shows the month's own slot, today's card in the current month.
     @State private var selectedDay: HistoryDaySlotContent.Day?
+    @State private var fold = HistoryFold()
+    /// The days under the folded week. Read from the store on reload and as the list nears its end, never in `body`.
+    @State private var dayList = HistoryDayListPage(rows: [], next: nil)
+    @State private var dayListHeight: CGFloat = 0
 
     private let performanceTier = PerformanceTier.current
 
@@ -53,6 +57,8 @@ struct HistoryMonthSlideHost: View {
 
             monthCard
                 .padding(.horizontal, 6)
+                // The page never gets shorter when a short list takes the place of the folded weeks.
+                .padding(.bottom, fold.isFolded ? max(0, foldTravel - dayListHeight) : 0)
         }
         // A pane can be built before it is on screen, so the models follow a key read
         // at render rather than change callbacks that may run while it is hidden.
@@ -60,12 +66,16 @@ struct HistoryMonthSlideHost: View {
             apply(reloadKey)
         }
         .onAppear {
+            fold.prepare()
             showCurrentMonthIfNeeded()
         }
         #if DEBUG || PILLIE_FRAME_PROBE
         .onReceive(NotificationCenter.default.publisher(for: .pillieMeasureNavigateMonth)) { note in
             guard let delta = note.userInfo?["delta"] as? Int else { return }
             pagerControl.navigate(by: delta)
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .pillieHistoryFold)) { note in
+            runFoldCommand(note.userInfo)
         }
         #endif
     }
@@ -93,17 +103,48 @@ struct HistoryMonthSlideHost: View {
                 .padding(.bottom, 10)
             weekdayRow
             monthPages
-            HistoryMonthGrabber()
-            HistoryDaySlot(content: selectedDay.map { .selected($0) } ?? committed.slot, onCorrect: correct)
-                .equatable()
+            belowTheWeeks
+                .modifier(HistoryFoldLowerLift(fold: fold, travel: foldTravel))
         }
         .padding(.top, 22)
         .padding(.bottom, 14)
         .padding(.horizontal, 14)
+        .modifier(HistoryFoldCardBackground(fold: fold, travel: foldTravel, listHeight: dayListHeight))
         .background {
-            RoundedRectangle(cornerRadius: 32, style: .continuous)
-                .fill(PillieTheme.cardWhite)
-                .shadow(color: PillieTheme.textPrimary.opacity(0.06), radius: 10, y: 8)
+            HistoryFoldPanSurface(fold: fold, travel: foldTravel, reduceMotion: reduceMotion, onNearEnd: loadMoreDays)
+                .accessibilityHidden(true)
+        }
+    }
+
+    /// The day card's travel for the displayed month.
+    private var foldTravel: CGFloat {
+        HistoryFoldGeometry(weekCount: committed.weekCount, stayIndex: 0).travel
+    }
+
+    /// The grabber, the day card and the day list ride together, one point per point of finger.
+    private var belowTheWeeks: some View {
+        VStack(spacing: 0) {
+            VStack(spacing: HistoryMonthMetrics.rowSpacing) {
+                HistoryMonthGrabber(isFolded: fold.isFolded) {
+                    fold.toggle(reduceMotion: reduceMotion)
+                }
+                HistoryDaySlot(content: selectedDay.map { .selected($0) } ?? committed.slot, onCorrect: correct)
+                    .equatable()
+            }
+            // On a first day there is nothing to list, so the day card ends the white card (ENG-256).
+            if !dayList.rows.isEmpty {
+                // The list takes room only once the month is folded; until then it is drawn over the open card's edge.
+                Color.clear
+                    .frame(height: fold.isFolded ? dayListHeight : 0)
+                    .overlay(alignment: .top) {
+                        HistoryDayList(rows: dayList.rows, selection: selection, onSelect: selectListDay)
+                            .equatable()
+                            .padding(.top, HistoryMonthMetrics.rowSpacing)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { dayListHeight = $0 }
+                            .modifier(HistoryFoldListReveal(fold: fold, height: dayListHeight))
+                    }
+            }
         }
     }
 
@@ -152,7 +193,7 @@ struct HistoryMonthSlideHost: View {
         .accessibilityHidden(true)
     }
 
-    private var monthPages: some View {
+    private var monthPager: some View {
         HistoryMonthPager(
             displayedMonth: displayedMonth,
             generation: generation,
@@ -163,12 +204,13 @@ struct HistoryMonthSlideHost: View {
             constrainedMotion: performanceTier == .constrained
         )
         // Every page is laid out at the tallest month, so a page never relayouts;
-        // the card shows only the displayed month's weeks.
-        .frame(height: HistoryMonthMetrics.tallestWeeksHeight + 2 * HistoryMonthMetrics.selectionOutset, alignment: .top)
-        .frame(height: HistoryMonthMetrics.weeksHeight(weekCount: committed.weekCount) + 2 * HistoryMonthMetrics.selectionOutset, alignment: .top)
-        .clipped()
-        // Room for the selected day's ring above the first row and below the last.
-        .padding(.vertical, -HistoryMonthMetrics.selectionOutset)
+        // the fold's clip shows only the displayed month's weeks.
+        .frame(
+            height: HistoryMonthMetrics.tallestWeeksHeight
+                + HistoryMonthMetrics.clipOutsetTop + HistoryMonthMetrics.selectionOutset,
+            alignment: .top
+        )
+        .modifier(HistoryFoldWeeksClip(fold: fold, weekCount: committed.weekCount))
         .contentShape(Rectangle())
         .overlay {
             HorizontalMonthDragSurface(
@@ -179,6 +221,17 @@ struct HistoryMonthSlideHost: View {
             .allowsHitTesting(false)
             .accessibilityHidden(true)
         }
+        .offset(y: -HistoryMonthMetrics.clipOutsetTop)
+    }
+
+    /// The room the weeks take in the card: the month open, one row folded. The
+    /// pager sits over it and is clipped by the fold, so a fold lays nothing out.
+    private var monthPages: some View {
+        Color.clear
+            .frame(height: fold.isFolded
+                ? HistoryMonthMetrics.rowHeight
+                : HistoryMonthMetrics.weeksHeight(weekCount: committed.weekCount))
+            .overlay(alignment: .top) { monthPager }
     }
 
     private func pageView(for month: Date) -> AnyView {
@@ -186,7 +239,7 @@ struct HistoryMonthSlideHost: View {
         let changeAnimation = pageCache.takeChangeAnimation(for: month) ? standardAnimation : nil
         let tap = { (day: Int) in selectDay(day, in: month) }
         return AnyView(
-            HistoryMonthPage(model: entry.model, selection: selection, changeAnimation: changeAnimation, onDayTap: tap)
+            HistoryMonthPage(model: entry.model, selection: selection, fold: fold, changeAnimation: changeAnimation, onDayTap: tap)
                 .equatable()
                 .environment(\.locale, locale)
         )
@@ -196,16 +249,35 @@ struct HistoryMonthSlideHost: View {
         PillieMotion.animation(for: .standard, accessibilityReduceMotion: reduceMotion, performanceTier: performanceTier)
     }
 
-    /// Tapping a day shows it in the day card; tapping it again, or today, goes back to today.
     private func selectDay(_ day: Int, in month: Date) {
         let monthStart = MonthCursor.monthStart(for: month)
         guard let date = Calendar.current.date(byAdding: .day, value: day - 1, to: monthStart) else { return }
+        select(date)
+    }
+
+    private func selectListDay(_ row: HistoryDayListRow) {
+        select(row.date)
+    }
+
+    /// Tapping a day shows it in the day card; tapping it again, or today, goes back to today.
+    private func select(_ date: Date) {
         let goesBack = Calendar.current.isDate(date, inSameDayAs: store.today) || selection.date == date
         let content = goesBack ? nil : source.dayContent(for: date)
         guard goesBack || content != nil else { return }
+        let monthStart = MonthCursor.monthStart(for: date)
         withAnimation(standardAnimation) {
-            if let content {
-                selection.select(date, monthID: MonthCursor.identity(for: monthStart), day: day)
+            if content != nil {
+                // A day picked from the list can sit in another month; the week row follows it.
+                if monthStart != displayedMonth {
+                    displayedMonth = monthStart
+                    pageCache.cancelChangeAnimation()
+                    committed = committedMonth(for: monthStart)
+                }
+                selection.select(
+                    date,
+                    monthID: MonthCursor.identity(for: monthStart),
+                    day: Calendar.current.component(.day, from: date)
+                )
             } else {
                 selection.clear()
             }
@@ -297,9 +369,39 @@ struct HistoryMonthSlideHost: View {
             selectedDay = source.dayContent(for: date)
             if selectedDay == nil { selection.clear() }
         }
+        reloadDayList()
         recordProbeHeight()
         warmAroundDisplayedMonth()
     }
+
+    private static let dayListRun = 30
+
+    /// Keeps as many rows as were loaded, so a correction far down the list does not lose its place.
+    private func reloadDayList() {
+        guard let start = source.dayListStart else { return }
+        dayList = source.dayList(from: start, limit: max(Self.dayListRun, dayList.rows.count))
+    }
+
+    private func loadMoreDays() {
+        guard let next = dayList.next else { return }
+        let more = source.dayList(from: next, limit: Self.dayListRun)
+        dayList = HistoryDayListPage(rows: dayList.rows + more.rows, next: more.next)
+    }
+
+    #if DEBUG || PILLIE_FRAME_PROBE
+    /// `pillie://debug/history-fold` pins a progress; the frame probe taps and drags.
+    private func runFoldCommand(_ info: [AnyHashable: Any]?) {
+        if let progress = info?["progress"] as? Double {
+            fold.pin(progress: progress)
+        }
+        switch info?["action"] as? String {
+        case "toggle": fold.toggle(reduceMotion: reduceMotion)
+        case "drag-fold": fold.runScriptedDrag(folding: true, travel: foldTravel)
+        case "drag-unfold": fold.runScriptedDrag(folding: false, travel: foldTravel)
+        default: break
+        }
+    }
+    #endif
 
     /// Builds the neighbours after a page settles, so the frame that starts a slide
     /// only moves layers.
