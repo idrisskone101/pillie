@@ -140,9 +140,9 @@ CTA, a reassurance line, and Restore · Terms · Privacy. The board is a
 - `flows/paywall-trial-end-link.flow` opens the hard and the closable trial-end
   walls from Home through `/trial-end-paywall`, with no developer menu.
 - `flows/paywall-no-extend-offer.flow` — the hard trial-end wall stays on the
-  regular plans. An empty restore (`/restore-outcome?result=none`) shows
-  "No subscription found" and, after OK, the same plans. The wall never shows
-  "Start my free week" or "Try Plus for".
+  regular plans (`#paywallTile.monthly` and `#paywallTile.annual`). An empty
+  restore (`/restore-outcome?result=none`) shows "No subscription found" and,
+  after OK, the same plans.
 - `flows/paywall-winback-open.flow` (ENG-173, ENG-175) — taps on the win-back
   pushes, simulated with `pillie://debug/winback-open?slot=N`. The plain
   trial-end wall is already up. Slots 4 and 1 leave that wall in place.

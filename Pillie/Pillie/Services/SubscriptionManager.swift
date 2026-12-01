@@ -199,8 +199,9 @@ final class SubscriptionManager: NSObject {
     static let annualProductID = "com.idrisskone.pillie.plus.annual"
     static let lifetimeProductID = "com.idrisskone.pillie.plus.lifetime"
     /// Retired extend annual (ENG-172). The app no longer sells it. RevenueCat
-    /// still attaches it to `pillie_plus`, and entitlement plus restore read
-    /// that entitlement rather than this id, so people who already own it keep Plus.
+    /// still attaches it to `pillie_plus`. Entitlement and restore read that
+    /// entitlement, and the day-5 reminder stays only while this product is
+    /// the active free week.
     static let extendAnnualProductID = "com.idrisskone.pillie.plus.annual.extend"
     private var isConfigured = false
 
@@ -740,10 +741,19 @@ final class SubscriptionManager: NSObject {
 
 extension SubscriptionManager: PurchasesDelegate {
     nonisolated func purchases(_ purchases: Purchases, receivedUpdated customerInfo: CustomerInfo) {
-        let active = customerInfo.entitlements[Self.entitlementID]?.isActive == true
+        let entitlement = customerInfo.entitlements[Self.entitlementID]
+        let active = entitlement?.isActive == true
+        let productID = entitlement?.productIdentifier
+        let willRenew = entitlement?.willRenew == true
+        let isTrial = entitlement?.periodType == .trial
         Task { @MainActor in
             self.setEntitlement(active)
-            NotificationManager.shared.removeRetiredTrialEndExtendReminder()
+            NotificationManager.shared.reconcileTrialEndExtendReminder(
+                isActive: active,
+                productID: productID,
+                willRenew: willRenew,
+                isTrial: isTrial
+            )
         }
     }
 }

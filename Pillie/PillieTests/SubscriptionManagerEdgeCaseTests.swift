@@ -101,20 +101,33 @@ final class SubscriptionManagerEdgeCaseTests: XCTestCase {
         XCTAssertTrue(SubscriptionManager.shared.hasEntitlement)
     }
 
-    func testRetiredExtendAnnualKeepsPlusThroughTheSharedEntitlement() {
-        XCTAssertEqual(
-            SubscriptionManager.extendAnnualProductID,
-            "com.idrisskone.pillie.plus.annual.extend"
-        )
+    func testExtendAnnualOwnerKeepsPlusAndTheFreeWeekReminder() {
         SubscriptionManager.shared.setPlusForTesting(false)
-
         let outcome = SubscriptionManager.shared.applyRestoreResult(
             isPlusEntitlementActive: true
         )
+        let now = Date()
+        let reminder = now.addingTimeInterval(86_400)
 
         XCTAssertEqual(outcome.analyticsEvent, .restoreSucceeded)
         XCTAssertTrue(SubscriptionManager.shared.hasEntitlement)
         XCTAssertTrue(SubscriptionManager.shared.hasPlusAccess)
+        XCTAssertTrue(TrialEndExtendReminder.shouldKeep(
+            isActive: SubscriptionManager.shared.hasEntitlement,
+            productID: SubscriptionManager.extendAnnualProductID,
+            willRenew: true,
+            isTrial: true,
+            fireDate: reminder,
+            now: now
+        ))
+        XCTAssertFalse(TrialEndExtendReminder.shouldKeep(
+            isActive: SubscriptionManager.shared.hasEntitlement,
+            productID: SubscriptionManager.monthlyProductID,
+            willRenew: true,
+            isTrial: true,
+            fireDate: reminder,
+            now: now
+        ))
     }
 
     func testLifetimeRestoreActivatesSharedPlusEntitlement() {

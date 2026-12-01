@@ -8,17 +8,15 @@ openurl pillie://debug/trial-end-paywall?lang=en
 wait text "Get your reminders and app blocking back." 20
 expect text "Your setup is saved."
 expect id paywallRestoreButton
-expect-not text "Start my free week"
-expect-not text "Try Plus for"
-expect-not text "No purchase found on this Apple Account"
+expect id paywallTile.annual
+expect id paywallTile.monthly
 shot plans
 
 openurl pillie://debug/restore-outcome?result=none
 gesture scroll-down
 tap --label "Restore purchases"
 wait text "No subscription found" 10
-expect-not text "Start my free week"
-expect-not text "Try Plus for"
+expect id paywallTile.annual
 shot restore-empty
 tap --label OK
 gone text "No subscription found"

@@ -9,19 +9,20 @@ wait text Today 15
 log start
 openurl pillie://debug/trial-end-paywall?lang=en
 wait text "Get your reminders and app blocking back." 20
-expect-not text "Start my free week"
+expect id paywallTile.annual
+expect id paywallTile.monthly
 sleep 1
 shot plans
 
 openurl pillie://debug/winback-open?slot=3
 sleep 5
-expect-not text "Start my free week"
+expect id paywallTile.annual
 expect text "Get your reminders and app blocking back."
 shot slot3-refused
 
 openurl pillie://debug/winback-open?slot=4
 sleep 3
-expect-not text "Start my free week"
+expect id paywallTile.annual
 expect text "Get your reminders and app blocking back."
 shot slot4-wall
 

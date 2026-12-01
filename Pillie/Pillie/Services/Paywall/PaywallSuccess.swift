@@ -210,22 +210,6 @@ struct PaywallSuccessReminder: Equatable {
     }
 }
 
-/// How the plans leave when the success sheet covers them.
-enum PaywallCoverMotion {
-    static let plansDrop: CGFloat = 560
-
-    /// The sheet that leaves drops on an ease-in; the one that arrives rises on
-    /// a spring that starts while the other is still falling.
-    static func animation(arriving: Bool, reduceMotion: Bool) -> Animation {
-        switch (arriving, reduceMotion) {
-        case (true, false): .spring(duration: 0.55, bounce: 0.12).delay(0.18)
-        case (false, false): .easeIn(duration: 0.22)
-        case (true, true): .easeOut(duration: 0.25).delay(0.15)
-        case (false, true): .easeOut(duration: 0.15)
-        }
-    }
-}
-
 /// The S2c motion table. Every delay counts from StoreKit's success, the moment
 /// the success sheet is inserted and the phone flips to `.plusOn`.
 enum PaywallSuccessMotion {
