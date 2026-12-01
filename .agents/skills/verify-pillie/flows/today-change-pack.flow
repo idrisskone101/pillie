@@ -35,7 +35,7 @@ wait text "Clear your history?" 10
 tap --label "Clear and save"
 wait text "Pill 1 of 28" 10
 expect text "Due today"  # started after the day's reminder: the first day is never late (ENG-256)
-gone text "Late · still time until" 2
+gone text "Still time until" 2
 shot after-24-4
 
 # A pack started after the day's reminder is not late before its first reminder.
@@ -62,6 +62,6 @@ wait text "Clear your history?" 10
 tap --label "Clear and save"
 wait text "Pill 1 of 28" 10
 expect text "Due 8:00 AM"
-gone text "Late · still time until" 2
+gone text "Still time until" 2
 shot new-pack-before-reminder
 openurl pillie://debug/fixed-now?at=off

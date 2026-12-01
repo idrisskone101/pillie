@@ -14,7 +14,7 @@ struct HomeScreenState: Equatable {
     let strip: HomeStrip?
     let card: HomeCard
     let tone: HomeCardTone
-    /// "The apps you chose stay paused until you check in", under the card.
+    /// "4 apps and 2 categories / stay paused until you check in", under the card.
     let showsBlockingLine: Bool
     /// The pill card's button under the pack. Nil when there is nothing to do.
     let take: HomeTakeAction?
@@ -46,7 +46,7 @@ enum HomeTakeAction: Equatable {
     case take(requiresShakeConfirm: Bool)
     /// The day after a pack ends: "Take pill 1" starts the new pack and takes the pill (ENG-256).
     case startPackAndTake
-    /// Taken today: the undo line until the taken card's footer (ENG-265).
+    /// Taken today: the sage card's "Next one tomorrow" line with Undo (ENG-265).
     case undo
 
     init?(_ state: TodayActionState) {
@@ -167,16 +167,25 @@ enum HomeCardTone: Equatable {
         }
     }
 
-    /// The pack's colours on this card. The coral values are the due board's;
-    /// ENG-265 sets the other states from their boards.
+    /// The pack's colours on this card (A2 · States and modules). Late shares the
+    /// due card's pack; only the surface and the header change.
     var palette: PackCardPalette {
         switch self {
         case .due, .late:
             PackCardPalette()
         case .done:
+            // No board draws a week off on the sage card; the dash is the lavender
+            // card's `#B5ADD3` moved to sage.
             PackCardPalette(subtitle: PillieTheme.IconTone.sage.line, breakAhead: Color(hex: "B9C9B8"))
         case .rest:
             PackCardPalette(subtitle: PillieTheme.breakLavenderText, breakAhead: Color(hex: "B5ADD3"))
         }
+    }
+
+    /// How the card moves from one colour to the next (ENG-251, MOTION.md). Coral going
+    /// amber happens on its own, so it drifts; every other change is the standard one.
+    /// Check-in's sage wash belongs to the shake screen's return (ENG-266).
+    static func change(from old: HomeCardTone, to new: HomeCardTone) -> PillieMotion.Semantic {
+        old == .due && new == .late ? .drift : .standard
     }
 }

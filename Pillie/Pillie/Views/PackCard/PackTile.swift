@@ -211,20 +211,16 @@ private enum TileColor {
 // MARK: - Badges
 
 private struct CheckBadge: View {
-    var ring: Color = .white
-    var side: CGFloat = 20
-
     var body: some View {
-        let glyph = 11 * side / 20
         Circle()
             .fill(PillieTheme.verifiedGreen)
-            .overlay(Circle().strokeBorder(ring, lineWidth: 2))
+            .overlay(Circle().strokeBorder(.white, lineWidth: 2))
             .overlay(
                 BadgeGlyph.check
-                    .stroke(.white, style: StrokeStyle(lineWidth: 3.4 * glyph / 24, lineCap: .round, lineJoin: .round))
-                    .frame(width: glyph, height: glyph)
+                    .stroke(.white, style: StrokeStyle(lineWidth: 3.4 * 11 / 24, lineCap: .round, lineJoin: .round))
+                    .frame(width: 11, height: 11)
             )
-            .frame(width: side, height: side)
+            .frame(width: 20, height: 20)
     }
 }
 
@@ -247,6 +243,8 @@ private struct ClockBadge: View {
 private enum BadgeGlyph: Shape {
     case check
     case clock
+    /// The taken badge's check: the board's 24 box cropped to the circle's outer edge (1 to 23).
+    case takenCheck
 
     func path(in rect: CGRect) -> Path {
         var path = Path()
@@ -260,6 +258,11 @@ private enum BadgeGlyph: Shape {
             path.move(to: CGPoint(x: 12, y: 7))
             path.addLine(to: CGPoint(x: 12, y: 12))
             path.addLine(to: CGPoint(x: 15, y: 14))
+        case .takenCheck:
+            path.move(to: CGPoint(x: 6.5, y: 11.5))
+            path.addLine(to: CGPoint(x: 9.5, y: 14.5))
+            path.addLine(to: CGPoint(x: 15.5, y: 8.5))
+            return path.applying(CGAffineTransform(scaleX: rect.width / 22, y: rect.height / 22))
         }
         return path.applying(CGAffineTransform(scaleX: rect.width / 24, y: rect.height / 24))
     }
@@ -362,13 +365,32 @@ private struct PackTileA2: View {
                     .offset(x: 17, y: 17)
                     .transition(.opacity)
             case .logged:
-                CheckBadge(ring: cutout, side: 22)
+                TakenBadge(cutout: cutout)
                     .offset(x: 20, y: -20)
                     .transition(reduceMotion ? .opacity : .scale(scale: 0.4).combined(with: .opacity))
             default:
                 EmptyView()
             }
         }
+    }
+}
+
+/// The check on today's taken pill: pale green with a sage line, cut out of the
+/// card by a 2 pt ring in the card's colour (ENG-257, "A2 · States and modules").
+private struct TakenBadge: View {
+    let cutout: Color
+
+    var body: some View {
+        Circle()
+            .fill(PillieTheme.IconTone.sage.fill)
+            .overlay(Circle().strokeBorder(PillieTheme.IconTone.sage.line, lineWidth: 1.5))
+            .overlay(
+                BadgeGlyph.takenCheck
+                    .stroke(PillieTheme.IconTone.sage.line, style: StrokeStyle(lineWidth: 1.5, lineCap: .round, lineJoin: .round))
+            )
+            .frame(width: 16.5, height: 16.5)
+            .padding(0.75)
+            .background(Circle().fill(cutout).padding(-2))
     }
 }
 

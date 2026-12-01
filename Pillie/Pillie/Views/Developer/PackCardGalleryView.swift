@@ -166,43 +166,75 @@ private struct GalleryCard: Identifiable {
     ]
 }
 
-/// Home's A2 card (ENG-263) in its state colours, with the tag and the Take button.
-/// "375" is the due card at an iPhone SE's width, for checking it on a 402 wide simulator.
+/// Home's A2 card in every state colour (ENG-263, ENG-265), with its header and footer
+/// resolved by `HomePackProgress` as Home does. "375" is the due card at an iPhone SE's
+/// width, for checking it on a 402 wide simulator.
 private struct HomeGalleryCard: Identifiable {
     let id: String
     let caption: String
     let tone: HomeCardTone
-    let regimen: PackRegimen
-    let todayIndex: Int
-    var marks: [Int: PackTileMark] = [:]
-    var line: HomePackHeader.Line = .tag(.due, time: "8:00\u{202F}AM")
+    let progress: HomePackProgress
+    var dueTag: HomeDueTag = .due
     var take: HomeTakeAction? = .take(requiresShakeConfirm: false)
     var width: CGFloat?
 
     private static let twentyEight = PackRegimen(activeDays: 21, breakDays: 7)
+    private static let twentyOneOnly = PackRegimen(activeDays: 21, breakDays: 7, breakKind: .noPills)
+    /// The board's misses: pills 4 and 10.
+    private static let boardMisses: Set<Int> = [3, 9]
+    private static let reminderTime = SettingsPresentation.time(hour: 8, minute: 0)
+
+    private static func progress(
+        _ regimen: PackRegimen,
+        day: Int,
+        taken: Bool = false,
+        missed: Set<Int> = boardMisses,
+        late: Bool = false
+    ) -> HomePackProgress {
+        let now = Date()
+        return HomePackProgress(
+            regimen: regimen,
+            elapsedDays: day,
+            isTodayTaken: taken,
+            missedDays: missed,
+            lateUntil: late ? Calendar.current.date(byAdding: .day, value: 1, to: now) : nil,
+            today: now,
+            now: now,
+            calendar: .current
+        )
+    }
 
     static let all: [HomeGalleryCard] = [
-        HomeGalleryCard(id: "a2-due", caption: "A2 due · pill 17 of 28", tone: .due, regimen: twentyEight, todayIndex: 16, marks: [3: .missed, 8: .missed]),
-        HomeGalleryCard(id: "a2-due-375", caption: "A2 due · 375 wide", tone: .due, regimen: twentyEight, todayIndex: 16, width: 335),
-        HomeGalleryCard(id: "a2-first-reminder", caption: "A2 day one · first reminder", tone: .due, regimen: twentyEight, todayIndex: 0, line: .tag(.firstReminder, time: "8:00\u{202F}AM")),
-        HomeGalleryCard(id: "a2-due-today", caption: "A2 day one · due today", tone: .due, regimen: twentyEight, todayIndex: 8, line: .tag(.dueToday, time: "8:00\u{202F}AM")),
-        HomeGalleryCard(id: "a2-21-only", caption: "A2 21 then a week off", tone: .due, regimen: PackRegimen(activeDays: 21, breakDays: 7, breakKind: .noPills), todayIndex: 16),
-        HomeGalleryCard(id: "a2-24-4", caption: "A2 24 + 4", tone: .due, regimen: PackRegimen(activeDays: 24, breakDays: 4), todayIndex: 16),
-        HomeGalleryCard(id: "a2-long", caption: "A2 long 84 + 7 · pill 38", tone: .due, regimen: PackRegimen(activeDays: 84, breakDays: 7, breakKind: .noPills), todayIndex: 37),
-        HomeGalleryCard(id: "a2-late", caption: "A2 late (ENG-265 restyles)", tone: .late, regimen: twentyEight, todayIndex: 16, marks: [16: .late], line: .subtitle("Late · still time until 8:00\u{202F}AM tomorrow")),
-        HomeGalleryCard(id: "a2-taken", caption: "A2 taken (ENG-265 restyles)", tone: .done, regimen: twentyEight, todayIndex: 16, marks: [16: .taken], line: .subtitle("Taken today"), take: .undo),
-        HomeGalleryCard(id: "a2-break", caption: "A2 break (ENG-265 restyles)", tone: .rest, regimen: PackRegimen(activeDays: 21, breakDays: 7, breakKind: .noPills), todayIndex: 23, line: .subtitle("Nothing to take · new pack Sunday"), take: nil),
+        HomeGalleryCard(id: "a2-due", caption: "Due · pill 17 of 28", tone: .due, progress: progress(twentyEight, day: 16)),
+        HomeGalleryCard(id: "a2-due-375", caption: "Due · 375 wide", tone: .due, progress: progress(twentyEight, day: 16), width: 335),
+        HomeGalleryCard(id: "a2-late", caption: "Late", tone: .late, progress: progress(twentyEight, day: 16, late: true)),
+        HomeGalleryCard(id: "a2-missed", caption: "Missed yesterday", tone: .due, progress: progress(twentyEight, day: 16, missed: boardMisses.union([15]))),
+        HomeGalleryCard(id: "a2-taken", caption: "Taken", tone: .done, progress: progress(twentyEight, day: 16, taken: true), take: .undo),
+        HomeGalleryCard(id: "a2-sugar", caption: "Sugar pill day", tone: .due, progress: progress(twentyEight, day: 23)),
+        HomeGalleryCard(id: "a2-break", caption: "Break day", tone: .rest, progress: progress(twentyOneOnly, day: 23), take: nil),
+        HomeGalleryCard(id: "a2-last-taken", caption: "Taken · last pill before a week off", tone: .done, progress: progress(twentyOneOnly, day: 20, taken: true), take: .undo),
+        HomeGalleryCard(id: "a2-new-pack", caption: "New pack day · one tap", tone: .due, progress: progress(twentyEight, day: 0, missed: []), take: .startPackAndTake),
+        HomeGalleryCard(id: "a2-first-reminder", caption: "Day one · first reminder", tone: .due, progress: progress(twentyEight, day: 0, missed: []), dueTag: .firstReminder),
+        HomeGalleryCard(id: "a2-due-today", caption: "Day one · due today", tone: .due, progress: progress(twentyEight, day: 8, missed: []), dueTag: .dueToday),
+        HomeGalleryCard(id: "a2-21-only", caption: "21 then a week off", tone: .due, progress: progress(twentyOneOnly, day: 16)),
+        HomeGalleryCard(id: "a2-24-4", caption: "24 + 4", tone: .due, progress: progress(PackRegimen(activeDays: 24, breakDays: 4), day: 16)),
+        HomeGalleryCard(id: "a2-long", caption: "Long 84 + 7 · pill 38", tone: .due, progress: progress(PackRegimen(activeDays: 84, breakDays: 7, breakKind: .noPills), day: 37)),
     ]
 
     @ViewBuilder
     var view: some View {
         VStack(alignment: .leading, spacing: 8) {
             GalleryTitle(text: caption)
-            PackCard(regimen: regimen, dayOneWeekday: 1, todayIndex: todayIndex, marks: marks) {
+            PackCard(regimen: progress.regimen, dayOneWeekday: 1, todayIndex: progress.todayIndex, marks: progress.marks) {
                 HomePackHeader(
-                    title: HomePackProgress.title(for: regimen.day(atIndex: todayIndex), in: regimen, locale: .current),
-                    line: line,
-                    onExplainLate: nil,
+                    title: progress.title(locale: PillieLocalization.appLocale),
+                    line: progress.line(
+                        dueTag: dueTag,
+                        reminderTime: Self.reminderTime,
+                        takenTime: SettingsPresentation.time(hour: 8, minute: 2),
+                        locale: PillieLocalization.appLocale
+                    ),
+                    onExplainLate: tone == .late ? {} : nil,
                     onChangeType: {},
                     onStartNew: {}
                 )
@@ -217,8 +249,11 @@ private struct HomeGalleryCard: Identifiable {
     }
 
     private func label(_ take: HomeTakeAction) -> String {
-        if take == .undo { return PillieLocalization.string("today.action.undo_complete") }
-        let day = regimen.day(atIndex: todayIndex)
+        if take == .undo { return progress.nextNote(reminderTime: Self.reminderTime, locale: PillieLocalization.appLocale) }
+        let day = progress.regimen.day(atIndex: min(progress.elapsedDays, progress.regimen.totalDays - 1))
+        if day.kind == .sugarPill {
+            return PillieLocalization.formatted("home.pack.take_sugar_pill", arguments: day.number - progress.regimen.activeDays)
+        }
         return PillieLocalization.formatted("home.pack.take_pill", arguments: day.pillNumber ?? day.number)
     }
 }

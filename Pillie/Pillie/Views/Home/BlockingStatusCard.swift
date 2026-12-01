@@ -26,7 +26,7 @@ struct BlockingStatusCard: View {
                     Text(content.title)
                         .font(.pillieBodyBold())
                         .foregroundStyle(PillieTheme.textPrimary)
-                        .pillieAdaptiveLineLimit(minimumScaleFactor: 0.7)
+                        .pillieAdaptiveLineLimit(regular: 2, minimumScaleFactor: 0.85)
 
                     Text(content.detail)
                         .font(.pillie(13, weight: .medium))
