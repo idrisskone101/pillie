@@ -18,7 +18,7 @@ tap --id homeBlockingStatusCardCTA
 wait id blockedAppsScreenTimeRefused
 expect text "Another app on this iPhone"
 shot home-card-refused
-swipe --start-x 200 --start-y 200 --end-x 200 --end-y 860 --duration 0.4
+tap --id settingsSubScreenClose
 gone id blockedAppsScreenTimeRefused
 
 tap --label Settings
@@ -33,12 +33,15 @@ tap --id blockedAppsTryAgain
 wait id blockedAppsScreenTimeRefused
 gone id blockedAppsEnabledToggle
 
-# Access freed up: Try again lands on the working editor.
+# Access freed up: Try again lands on the working screen (nothing picked on
+# the simulator).
 openurl "pillie://debug/screen-time-refused?reason=none"
 tap --id blockedAppsTryAgain
-wait id blockedAppsEnabledToggle
+wait id blockedAppsNothingPicked
 gone id blockedAppsScreenTimeRefused
 shot settings-try-again-granted
+tap --id settingsSubScreenBack
+gone id blockedAppsNothingPicked
 
 # Any other refusal (cancelled, passcode) keeps the generic sentence.
 launch

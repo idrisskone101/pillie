@@ -725,6 +725,10 @@ struct PillieApp: App {
         case "/notification-complete":
             // QA control: run the reminder's Complete action for today while Home is open.
             NotificationManager.shared.completeReminder(store: store, dueDate: store.today)
+        case "/blocking-picks":
+            // QA control (ENG-255): only `picks=`, applied above for every
+            // link, so an open screen can change picks without moving.
+            break
         case "/plus-home":
             // QA shortcut: land on the onboarded main app as a Plus subscriber so the
             // Plus-gated Settings surfaces (e.g. Reminder Messages) are reachable.
