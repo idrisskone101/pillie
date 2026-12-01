@@ -17,7 +17,7 @@ struct ScriptFallbackTests {
     ]
 
     @Test func `Every shipped non-Latin language has a fallback and every Latin one keeps plain Allo`() {
-        let shipped = AppLanguage.allCases.filter { $0 != .system }.map(\.catalogIdentifier)
+        let shipped = AppLanguage.allCases.compactMap(\.catalogIdentifier)
         let withFallback = shipped.filter { ScriptFallback.of(Locale(identifier: $0)) != nil }
 
         #expect(withFallback.sorted() == Self.nonLatin)

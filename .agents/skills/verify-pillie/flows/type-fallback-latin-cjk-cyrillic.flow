@@ -2,11 +2,12 @@
 # (ScriptFallback.swift, ScriptFontCascade.swift). Home, History, Settings and the
 # App blocking screen per language. en and de prove Latin is unchanged; ja, zh-Hans
 # and ko show the CJK interface cuts; ru and el show SF Rounded with letter spacing kept.
-# Tab labels are the localized navigation titles.
+# Tab labels are the localized navigation titles. `/pill-pack` pins Home to the
+# same pack and day on every run, so before and after shots line up.
 
 launch -AppleLanguages "(en)" -AppleLocale en
 openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
-openurl "pillie://debug/plus-home?lang=en&picks=4,2"
+openurl "pillie://debug/pill-pack?active=21&break=7&kind=sugar&day=12&lang=en&picks=4,2"
 wait id developerMenuAvatarButton 15
 sleep 1
 shot en-home
@@ -26,7 +27,7 @@ shot en-app-blocking
 
 launch -AppleLanguages "(de)" -AppleLocale de
 openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
-openurl "pillie://debug/plus-home?lang=de&picks=4,2"
+openurl "pillie://debug/pill-pack?active=21&break=7&kind=sugar&day=12&lang=de&picks=4,2"
 wait id developerMenuAvatarButton 15
 sleep 1
 shot de-home
@@ -46,7 +47,7 @@ shot de-app-blocking
 
 launch -AppleLanguages "(ja)" -AppleLocale ja
 openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
-openurl "pillie://debug/plus-home?lang=ja&picks=4,2"
+openurl "pillie://debug/pill-pack?active=21&break=7&kind=sugar&day=12&lang=ja&picks=4,2"
 wait id developerMenuAvatarButton 15
 sleep 1
 shot ja-home
@@ -66,7 +67,7 @@ shot ja-app-blocking
 
 launch -AppleLanguages "(zh-Hans)" -AppleLocale zh-Hans
 openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
-openurl "pillie://debug/plus-home?lang=zh-Hans&picks=4,2"
+openurl "pillie://debug/pill-pack?active=21&break=7&kind=sugar&day=12&lang=zh-Hans&picks=4,2"
 wait id developerMenuAvatarButton 15
 sleep 1
 shot zh-Hans-home
@@ -86,7 +87,7 @@ shot zh-Hans-app-blocking
 
 launch -AppleLanguages "(ko)" -AppleLocale ko
 openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
-openurl "pillie://debug/plus-home?lang=ko&picks=4,2"
+openurl "pillie://debug/pill-pack?active=21&break=7&kind=sugar&day=12&lang=ko&picks=4,2"
 wait id developerMenuAvatarButton 15
 sleep 1
 shot ko-home
@@ -106,7 +107,7 @@ shot ko-app-blocking
 
 launch -AppleLanguages "(ru)" -AppleLocale ru
 openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
-openurl "pillie://debug/plus-home?lang=ru&picks=4,2"
+openurl "pillie://debug/pill-pack?active=21&break=7&kind=sugar&day=12&lang=ru&picks=4,2"
 wait id developerMenuAvatarButton 15
 sleep 1
 shot ru-home
@@ -126,7 +127,7 @@ shot ru-app-blocking
 
 launch -AppleLanguages "(el)" -AppleLocale el
 openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
-openurl "pillie://debug/plus-home?lang=el&picks=4,2"
+openurl "pillie://debug/pill-pack?active=21&break=7&kind=sugar&day=12&lang=el&picks=4,2"
 wait id developerMenuAvatarButton 15
 sleep 1
 shot el-home
