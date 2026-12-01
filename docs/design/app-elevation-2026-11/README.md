@@ -92,6 +92,21 @@ Decided Nov 30, 2026: the draft on the Settings sub-screens board gets built. To
 - **Motion.** The card changes between dark and white on Standard (250 ms). The switch thumb moves on Commit. See `../MOTION.md`.
 - **Words.** Counts follow the ENG-254 rule above. Four lines are new and need every language: the two on the dark card and the two on the off card. The rest is copy the app already has.
 
+## Day one and empty states (ENG-256)
+
+Decided Nov 30, 2026. The board **A2 · Day one and empty states (ENG-256)** sits under the App blocking board and shows Home and History for a person on their first day, for a person who starts in the middle of a pack, and on the first day after a break week. `A2-day-one-and-empty-states-eng-256.jpg` is its capture.
+
+- **Zero is never shown.** The streak chip, the done chip, the missed chip and the "N days in a row" line each appear at 1. The break chip shows from the first day. Today's Home shows a streak of 0; that goes away.
+- **The first reminder lives in the tag on the card.** Until the first reminder goes out, the white tag reads "First reminder" and the time, with the bell icon. There is no first reminder strip in the slot, and today's "Your first reminder is tonight" line and "Took it" chip are not shown. If notifications were refused, the slot shows "Reminders are off" and the tag reads "Due 8:00 AM".
+- **The first day is never late.** When setup ends after the reminder time, the card stays coral and the tag reads "Due today". This follows the app's start day rule (`DoseStanding`, `PillPack.startedAt`).
+- **Days before pill 1** are plain, faint (`#A8A29E`) and cannot be tapped, as in the app today. Earlier months show the "Before your first pack" card from the calendar states board.
+- **Pills taken before installing are pale green.** The app backfills them as taken and starts the streak at the first check-in (`streakResetDate`). They are drawn as a run in `#E8EFE8` with numbers in `#57534E` at medium weight. Days checked in keep the full green `#CFE0CE`. Pale days can be tapped and fixed, and the done chip counts them.
+- **New pack day for the pill is one tap.** The card shows the new sealed pack with pill 1 ringed, and "Take pill 1" starts the pack and takes the pill together, as decided for patch and ring in ENG-249. "Pack finished" and "Start new" no longer come first. The three-dot menu keeps "Start new".
+- **A break week that has passed** is filled lavender (`#EFEDF4`, numbers `#6B6394`). A coming one stays a dashed outline. The streak carries over the break, as it does today.
+- **Words.** New in every language: "Due today" and "Pill 8 counts as done" (the card for a tapped day from before Pillie, listed on the board but not drawn). The History card lines "N days in a row" (with its singular), "Pill N is due at 8:00 AM" and "Pill N taken at 8:02 AM" are on the boards and not in the app yet.
+- **Not drawn:** History folded to the week on day one (the list is empty, so the card is the last thing in the white card), and patch and ring, which follow the same rules.
+- **For the build to settle:** what the card shows when pill 1 of a new pack is not taken on its day. The board assumes the pack starts on the day she takes it.
+
 ## The icon set (`icons-test/`)
 
 60 icons plus the kept tap hand. All geometry is original. Do not copy paths from Lucide, Feather or any other library.
