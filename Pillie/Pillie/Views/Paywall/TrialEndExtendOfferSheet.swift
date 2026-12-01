@@ -110,7 +110,7 @@ struct TrialEndExtendOfferSheet: View {
     /// SwiftUI ignores negative line spacing, so each authored line is its
     /// own Text, pulled together to Paper's 34pt line height.
     private var title: some View {
-        let lineGap = 34 - 32 * 1.26
+        let lineGap = 34 - 32 * Font.pillieNaturalLineHeight
         return VStack(alignment: .leading, spacing: lineGap) {
             ForEach(Array(card.title.components(separatedBy: "\n").enumerated()), id: \.offset) { _, line in
                 Text(line)
@@ -353,11 +353,11 @@ enum TrialEndExtendSwap {
 }
 
 extension View {
-    /// Paper's CSS line height for Outfit, whose natural line is 1.26 em: half
+    /// Paper's CSS line height on top of the app font's natural line: half
     /// the difference above and below, the rest between lines. SwiftUI drops
     /// negative line spacing, so a tighter multi-line block needs split lines.
     func paperLineHeight(_ lineHeight: CGFloat, fontSize: CGFloat) -> some View {
-        let extra = lineHeight - fontSize * 1.26
+        let extra = lineHeight - fontSize * Font.pillieNaturalLineHeight
         return lineSpacing(max(extra, 0)).padding(.vertical, extra / 2)
     }
 }
