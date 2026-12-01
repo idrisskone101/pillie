@@ -144,7 +144,9 @@ struct CycleDaySheet: View {
         }
         .padding(.vertical, 14)
         .padding(.horizontal, 12)
-        .background(PillieTheme.coral, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .background(Self.surface.fill, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        // The Home due card's blisters: round, cut into the coral.
+        .environment(\.packCardSurface, Self.surface)
         .contentShape(Rectangle())
         .simultaneousGesture(weekSwipe, including: regimen.weekCount > 1 ? .all : .subviews)
         .accessibilityElement(children: .contain)
@@ -172,7 +174,7 @@ struct CycleDaySheet: View {
                 Text(symbols[weekday].uppercased(with: locale))
                     .font(.pillie(11, weight: isToday ? .bold : .semibold))
                     .tracking(11 * 0.06)
-                    .foregroundStyle(isToday ? PillieTheme.textPrimary : PillieTheme.textPrimary.opacity(0.55))
+                    .foregroundStyle(isToday ? Self.palette.weekdayToday : Self.palette.weekday)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
                     .frame(width: Self.tileSide)
@@ -185,6 +187,8 @@ struct CycleDaySheet: View {
     }
 
     private static let tileSide: CGFloat = 40
+    private static let palette = PackCardPalette()
+    private static let surface = PackCardSurface(fill: PillieTheme.coral, shadow: .clear, palette: palette)
 
     private func tileRow(week: Int) -> some View {
         let start = week * PackCardLayout.daysPerWeek
@@ -210,7 +214,7 @@ struct CycleDaySheet: View {
             pick(index)
         } label: {
             PackTile(kind: day.kind, state: index < selected ? .popped : .sealed, isCrunching: false)
-                .scaleEffect(Self.tileSide / PackTile.designSide)
+                .scaleEffect(Self.tileSide / PackTile.designSide(a2: true))
                 .frame(width: Self.tileSide, height: Self.tileSide)
                 .overlay {
                     if isSelected {
@@ -232,8 +236,8 @@ struct CycleDaySheet: View {
     }
 
     private var selectionRing: some View {
-        RoundedRectangle(cornerRadius: 16, style: .continuous)
-            .strokeBorder(PillieTheme.textPrimary, lineWidth: 2.5)
+        Circle()
+            .strokeBorder(Self.palette.todayRing, lineWidth: 2.5)
             .frame(width: 46, height: 46)
             .overlay {
                 Circle()
