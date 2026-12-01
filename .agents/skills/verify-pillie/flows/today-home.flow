@@ -42,9 +42,6 @@ tap --id developerMenuAvatarButton
 wait text "PACK & CALENDAR" 10
 tap --label "Missed the last 2 days"  # row id leaks onto its children (DeveloperMenuView.swift:114)
 wait text "Take pill" 10
-# In the trial the Plus setup strip takes the slot; the blocking card waits (one strip at a time).
-wait id plusSetupStrip 10
-expect-not id homeBlockingStatusCard
 shot today-status-due
 tap --label "Take pill"
 

@@ -81,9 +81,8 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
 
 - `flows/today-home.flow` — `fresh` + `/plus-home` for a deterministic
   day-1 due pill (a fresh pack always starts untaken). Proves the header
-  with no streak chip, the blocking card in the slot, the pill pack card, and
-  that the Plus setup strip replaces the blocking card once a trial starts
-  (one strip at a time). Then marks the pill taken through the real path
+  with no streak chip, the blocking card alone in the slot, and the pill pack
+  card (amber once the pinned clock makes pill 11 late). Then marks the pill taken through the real path
   (floating CTA -> Shake to Confirm -> its tap fallback), proves the taken
   state and the streak chip, and undoes it.
 - `flows/today-trial.flow` — `/trial-eve-of-break` for the pack's last
