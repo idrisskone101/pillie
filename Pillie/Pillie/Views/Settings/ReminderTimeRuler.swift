@@ -71,9 +71,8 @@ struct ReminderTimeText: Equatable {
     let periodLeads: Bool
 
     static func make(minutes: Int, locale: Locale) -> ReminderTimeText {
-        let full = SettingsPresentation.time(hour: minutes / 60, minute: minutes % 60, locale: locale)
-        let formatter = DateFormatter()
-        formatter.locale = locale
+        let formatter = Formatters.shared.formatter(for: locale)
+        let full = string(minutes: minutes, locale: locale)
         let period = minutes < 720 ? formatter.amSymbol : formatter.pmSymbol
         guard let period, !period.isEmpty, let range = full.range(of: period) else {
             return ReminderTimeText(time: full, period: nil, periodLeads: false)
@@ -83,6 +82,36 @@ struct ReminderTimeText: Equatable {
         time.removeSubrange(range)
         let trimmed = time.trimmingCharacters(in: .whitespaces.union(CharacterSet(charactersIn: "\u{202F}\u{00A0}")))
         return ReminderTimeText(time: trimmed, period: period, periodLeads: leads)
+    }
+
+    /// The whole time, as `SettingsPresentation.time` writes it, from a cached
+    /// formatter: the ruler asks for it on every frame of a drag.
+    static func string(minutes: Int, locale: Locale) -> String {
+        let wrapped = ReminderRulerScale.wrapped(minutes)
+        return Formatters.shared.formatter(for: locale).string(from: Date(timeIntervalSinceReferenceDate: Double(wrapped * 60)))
+    }
+
+    private final class Formatters: @unchecked Sendable {
+        static let shared = Formatters()
+        private let lock = NSLock()
+        private var byLocale: [String: DateFormatter] = [:]
+
+        func formatter(for locale: Locale) -> DateFormatter {
+            lock.lock()
+            defer { lock.unlock() }
+            if let cached = byLocale[locale.identifier] { return cached }
+            var calendar = Calendar(identifier: .gregorian)
+            calendar.locale = locale
+            calendar.timeZone = .gmt
+            let formatter = DateFormatter()
+            formatter.locale = locale
+            formatter.calendar = calendar
+            formatter.timeZone = .gmt
+            formatter.dateStyle = .none
+            formatter.timeStyle = .short
+            byLocale[locale.identifier] = formatter
+            return formatter
+        }
     }
 }
 
@@ -127,7 +156,7 @@ struct ReminderTimeCard: View {
         .shadow(color: Color(hex: "F08C86").opacity(0.28), radius: 12, y: 12)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(PillieLocalization.string("settings.reminder_time.title", locale: locale))
-        .accessibilityValue(SettingsPresentation.time(hour: shownMinutes / 60, minute: shownMinutes % 60, locale: locale))
+        .accessibilityValue(ReminderTimeText.string(minutes: shownMinutes, locale: locale))
         .accessibilityAdjustableAction { adjustment in
             let next: Int
             switch adjustment {
@@ -282,15 +311,16 @@ private struct ReminderTimeLabel: View, Equatable {
 }
 
 /// The hour labels, laid out once per anchor hour and moved as one piece
-/// with an offset. The strip covers four hours either side of the anchor, so
-/// the finger can drift two hours before the anchor moves.
+/// with an offset. The strip covers six hours either side of the anchor:
+/// two hours of drift before the anchor moves, two more for a flick, and the
+/// two hours the card shows.
 private struct RulerHourLabels: View, Equatable {
     let anchorHour: Int
     let emphasizedHour: Int
     let direction: CGFloat
     let locale: Locale
 
-    static let hoursEachSide = 4
+    static let hoursEachSide = 6
     static var stripWidth: CGFloat { ReminderRulerScale.pointsPerHour * CGFloat(hoursEachSide * 2) + 4 }
 
     var body: some View {
