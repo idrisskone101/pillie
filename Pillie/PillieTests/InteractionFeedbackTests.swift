@@ -19,8 +19,21 @@ final class InteractionFeedbackTests: XCTestCase {
     func testSharedMotionSemanticsIncludeCalmerReducedAndConstrainedProfiles() {
         XCTAssertEqual(
             PillieMotion.Semantic.allCases,
-            [.quick, .standard, .entrance, .commitSpring, .rewardSpring]
+            [
+                .quick, .standard, .entrance, .commitSpring, .rewardSpring,
+                .surfaceOpen, .surfaceClose, .pillFront, .pillBack, .capsuleReturn,
+            ]
         )
+        XCTAssertEqual(PillieMotion.profile(for: .surfaceOpen).response, 0.5)
+        XCTAssertEqual(PillieMotion.profile(for: .surfaceOpen).dampingFraction, 0.86)
+        XCTAssertEqual(PillieMotion.profile(for: .surfaceClose).response, 0.42)
+        XCTAssertEqual(PillieMotion.profile(for: .surfaceClose).dampingFraction, 0.9)
+        XCTAssertEqual(PillieMotion.profile(for: .pillFront).response, 0.28)
+        XCTAssertEqual(PillieMotion.profile(for: .pillFront).dampingFraction, 0.72)
+        XCTAssertEqual(PillieMotion.profile(for: .pillBack).response, 0.4)
+        XCTAssertEqual(PillieMotion.profile(for: .pillBack).dampingFraction, 0.72)
+        XCTAssertEqual(PillieMotion.profile(for: .capsuleReturn).response, 0.45)
+        XCTAssertEqual(PillieMotion.profile(for: .capsuleReturn).dampingFraction, 0.5)
 
         XCTAssertEqual(PillieMotion.profile(for: .quick).duration, 0.16)
         XCTAssertEqual(PillieMotion.profile(for: .standard).duration, 0.25)

@@ -1,7 +1,8 @@
-# Tab bar in Arabic: SwiftUI mirrors the row (Today on the right), and the
-# UIKit indicator, pane slide, and edge swipe must follow the same order
-# (PillieTabBar.swift TabIndicatorView, TabPaneContainer.swift).
-# In every shot the pink capsule sits under the pink selected icon.
+# Tab capsule in Arabic: SwiftUI mirrors the buttons (Today on the right), and
+# the UIKit capsule, pane slide, and edge swipe must follow the same order
+# (TabCapsuleLayout.swift slot(for:), TabCapsuleView.swift, TabPaneContainer.swift).
+# In every shot the coral pill sits behind the selected tab's icon, and that
+# icon is the dark one.
 launch -AppleLanguages "(ar)" -AppleLocale ar
 openurl "pillie://debug/plus-home?lang=ar"
 wait id developerMenuAvatarButton 15

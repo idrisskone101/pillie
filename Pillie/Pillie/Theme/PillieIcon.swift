@@ -89,3 +89,10 @@ struct PillieIcon: View {
             .resizable()
     }
 }
+
+extension PillieIcon.Glyph {
+    /// The line layer as a template image, for a UIKit surface that tints it itself.
+    var lineTemplateImage: UIImage? {
+        UIImage(named: "PillieIcons/\(rawValue)")?.withRenderingMode(.alwaysTemplate)
+    }
+}

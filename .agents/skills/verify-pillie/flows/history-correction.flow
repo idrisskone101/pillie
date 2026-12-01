@@ -28,7 +28,7 @@ wait text Today 15
 # DeveloperMenuView.swift:44-47.
 shot home-seeded
 tap --label History
-# PillieTabBar.swift:19-20, "history.navigation.title" -> "History".
+# PillieTabBar.swift:99-100, "history.navigation.title" -> "History".
 wait id historyMonthTitle 10
 # The month name inside the white month card (HistoryMonthSlideHost.monthHeader).
 shot history-seeded
