@@ -180,3 +180,31 @@ struct HistoryStatChips: View, Equatable {
         .accessibilityElement(children: .ignore)
     }
 }
+
+/// The streak beside the title. Hidden at zero (ENG-256).
+struct HistoryStreakChip: View {
+    let streak: Int
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        HStack(spacing: 6) {
+            PillieIcon(.flame, tone: .coral, size: 20)
+            Text(streak.formatted(.number.locale(locale)))
+                .font(.pillie(20, weight: .bold))
+                .foregroundStyle(PillieTheme.textPrimary)
+                .monospacedDigit()
+        }
+        .padding(.vertical, 8)
+        .padding(.leading, 12)
+        .padding(.trailing, 16)
+        .background {
+            Capsule()
+                .fill(PillieTheme.cardWhite)
+                .overlay(Capsule().strokeBorder(Color(hex: "F0EEEA"), lineWidth: 1))
+                .shadow(color: .black.opacity(0.05), radius: 5, y: 4)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(PillieLocalization.formatted("history.day.streak", locale: locale, arguments: Int64(streak)))
+        .accessibilityIdentifier("historyStreakChip")
+    }
+}

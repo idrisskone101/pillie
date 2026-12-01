@@ -106,7 +106,7 @@ struct HistoryMonthSource {
         let day = calendar.startOfDay(for: date)
         let relation = relation(of: day, today: today)
         let tone = HistoryDayTone.resolve(snapshot: store.scheduleSnapshot(for: day), relation: relation)
-        guard tone.fuses, !(relation == .today && tone == .done) else { return nil }
+        guard tone.fuses, relation != .today else { return nil }
         return tone
     }
 
@@ -129,7 +129,7 @@ struct HistoryMonthSource {
 
     private func isBreak(_ snapshot: PillScheduleSnapshot?) -> Bool {
         guard let snapshot else { return false }
-        return snapshot.status == .breakDay || (snapshot.isBreak && !snapshot.isDue)
+        return snapshot.status == .breakDay || snapshot.isBreak
     }
 
     // MARK: - Day slot

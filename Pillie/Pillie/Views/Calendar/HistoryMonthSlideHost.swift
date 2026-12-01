@@ -13,11 +13,14 @@ struct HistoryMonthSlideHost: View {
     @Environment(PillStore.self) private var store
     @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    var banner: AnyView?
     var onEditableDayActivate: (HistoryEditableDay) -> Void
 
     @State private var displayedMonth: Date = MonthCursor.monthStart(for: Date())
     @State private var committed = CommittedMonth.empty
     @State private var breakIn: Int?
+    @State private var streak = 0
+    @State private var generation = 0
     @State private var pageCache = HistoryMonthPageCache()
     @State private var pagerControl = HistoryMonthPagerControl()
 
@@ -29,11 +32,19 @@ struct HistoryMonthSlideHost: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
+            header
+                .padding(.horizontal, PillieTheme.screenHorizontalPadding)
+
             HistoryStatChips(done: committed.doneCount, missed: committed.missedCount, breakIn: breakIn)
                 .equatable()
                 .padding(.horizontal, PillieTheme.screenHorizontalPadding)
                 .animation(PillieMotion.animation(for: .quick, accessibilityReduceMotion: reduceMotion), value: committed.doneCount)
                 .animation(PillieMotion.animation(for: .quick, accessibilityReduceMotion: reduceMotion), value: committed.missedCount)
+
+            if let banner {
+                banner
+                    .padding(.horizontal, PillieTheme.screenHorizontalPadding)
+            }
 
             monthCard
                 .padding(.horizontal, 6)
@@ -44,6 +55,10 @@ struct HistoryMonthSlideHost: View {
         }
         .onChange(of: store.protocolChangeVersion) { _, _ in
             displayedMonth = MonthCursor.monthStart(for: store.today)
+            reloadAll()
+        }
+        .onChange(of: store.today) { _, today in
+            displayedMonth = MonthCursor.monthStart(for: today)
             reloadAll()
         }
         .onChange(of: store.dayRecordsRevision) { _, _ in
@@ -58,6 +73,23 @@ struct HistoryMonthSlideHost: View {
             pagerControl.navigate(by: delta)
         }
         #endif
+    }
+
+    private var header: some View {
+        HStack(alignment: .center, spacing: 12) {
+            Text(PillieLocalization.string("history.navigation.title", locale: locale))
+                .font(.pillie(42, weight: .extraBold))
+                .tracking(-0.84)
+                .foregroundStyle(PillieTheme.textPrimary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.65)
+                .accessibilityAddTraits(.isHeader)
+                .frame(maxWidth: .infinity, alignment: .leading)
+
+            if streak > 0 {
+                HistoryStreakChip(streak: streak)
+            }
+        }
     }
 
     private var monthCard: some View {
@@ -128,8 +160,7 @@ struct HistoryMonthSlideHost: View {
     private var monthPages: some View {
         HistoryMonthPager(
             displayedMonth: displayedMonth,
-            recordsRevision: store.dayRecordsRevision,
-            protocolChangeVersion: store.protocolChangeVersion,
+            generation: generation,
             makePage: pageView(for:),
             control: pagerControl,
             onCommit: commitMonth,
@@ -155,11 +186,13 @@ struct HistoryMonthSlideHost: View {
 
     private func pageView(for month: Date) -> AnyView {
         let entry = pageCache.entry(for: month, source: source)
-        let snapshots = entry.snapshots
         let activate = onEditableDayActivate
+        let store = store
         return AnyView(
             HistoryMonthPage(model: entry.model) { day in
-                guard let snapshot = snapshots[day],
+                guard let date = Calendar.current.date(byAdding: .day, value: day - 1, to: MonthCursor.monthStart(for: month)),
+                      date < store.today,
+                      let snapshot = store.scheduleSnapshot(for: date),
                       let editable = HistoryEditableDay(snapshot: snapshot, relation: .past) else { return }
                 activate(editable)
             }
@@ -194,8 +227,10 @@ struct HistoryMonthSlideHost: View {
 
     private func reloadAll() {
         pageCache.reset()
+        generation &+= 1
         committed = committedMonth(for: displayedMonth)
         breakIn = source.daysUntilNextBreak()
+        streak = store.currentStreak
         recordProbeHeight()
         warmAroundDisplayedMonth()
     }
@@ -246,7 +281,6 @@ private struct CommittedMonth: Equatable {
 @MainActor
 private final class HistoryMonthPageCache {
     struct Entry {
-        let snapshots: [Int: PillScheduleSnapshot]
         let model: HistoryMonthModel
         let slot: HistoryDaySlotContent
     }
@@ -259,7 +293,6 @@ private final class HistoryMonthPageCache {
         if let cached = entries[key] { return cached }
         let snapshots = source.store.monthSnapshots(for: month)
         let entry = Entry(
-            snapshots: snapshots,
             model: source.model(for: month, snapshots: snapshots),
             slot: source.slotContent(for: month)
         )

@@ -86,8 +86,8 @@ struct HistoryMonthRecyclePlan: Equatable {
 
 struct HistoryMonthPager: UIViewControllerRepresentable {
     var displayedMonth: Date
-    var recordsRevision: Int
-    var protocolChangeVersion: Int
+    /// Bumped by the host whenever its month models were rebuilt.
+    var generation: Int
     var makePage: (Date) -> AnyView
     var control: HistoryMonthPagerControl
     var onCommit: (Date) -> Void
@@ -100,8 +100,7 @@ struct HistoryMonthPager: UIViewControllerRepresentable {
         bind(controller)
         controller.configure(
             current: displayedMonth,
-            recordsRevision: recordsRevision,
-            protocolChangeVersion: protocolChangeVersion,
+            generation: generation,
             makePage: makePage
         )
         return controller
@@ -112,8 +111,7 @@ struct HistoryMonthPager: UIViewControllerRepresentable {
         bind(controller)
         controller.configure(
             current: displayedMonth,
-            recordsRevision: recordsRevision,
-            protocolChangeVersion: protocolChangeVersion,
+            generation: generation,
             makePage: makePage
         )
     }
@@ -133,8 +131,7 @@ final class HistoryMonthPagerViewController: UIViewController {
     private let strip = UIView()
     private var hosts: [UIHostingController<AnyView>] = []
     private var months: [Date] = []
-    private var recordsRevision = -1
-    private var protocolChangeVersion = -1
+    private var generation = -1
     private var makePage: (Date) -> AnyView = { _ in AnyView(EmptyView()) }
     private var animator: UIViewPropertyAnimator?
     private var isDragging = false
@@ -172,8 +169,7 @@ final class HistoryMonthPagerViewController: UIViewController {
 
     func configure(
         current: Date,
-        recordsRevision: Int,
-        protocolChangeVersion: Int,
+        generation: Int,
         makePage: @escaping (Date) -> AnyView
     ) {
         self.makePage = makePage
@@ -183,10 +179,8 @@ final class HistoryMonthPagerViewController: UIViewController {
             MonthCursor.month(byAdding: 1, to: current),
         ]
         let monthsChanged = months != pages
-        let dataChanged = self.recordsRevision != recordsRevision
-            || self.protocolChangeVersion != protocolChangeVersion
-        self.recordsRevision = recordsRevision
-        self.protocolChangeVersion = protocolChangeVersion
+        let dataChanged = self.generation != generation
+        self.generation = generation
         if dataChanged {
             // A bound page is only current for the data it was built from.
             boundMonths = [Date?](repeating: nil, count: 3)

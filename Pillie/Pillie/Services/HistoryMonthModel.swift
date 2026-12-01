@@ -5,7 +5,7 @@ import Foundation
 enum HistoryDayTone: Equatable {
     /// No schedule owns the day: before pill 1.
     case faint
-    /// Nothing to colour: a day ahead, today before check-in, a passive patch or ring day.
+    /// Nothing to colour: a day ahead, today before check-in, a patch or ring day with no task.
     case plain
     case done
     /// Backfilled as taken before Pillie tracked the pack (ENG-256 pale green).
@@ -48,8 +48,9 @@ enum HistoryDayTone: Equatable {
             case .neutral, .plannedInserted, .plannedReinserted: return .plain
             }
         case .pill:
+            // A coming sugar pill still reads as due, but it belongs to the break week.
             if relation == .future {
-                return presentation.isBreakDay ? .breakAhead : .plain
+                return snapshot.isBreak ? .breakAhead : .plain
             }
             switch snapshot.status {
             case .taken:
@@ -84,8 +85,8 @@ struct HistoryDayCell: Equatable, Identifiable {
 
     var id: Int { day }
 
-    /// Today never fuses into a done run: it is drawn as its own filled circle in a ring.
-    var fusesIntoRun: Bool { tone.fuses && !(isToday && tone == .done) }
+    /// Today never fuses into a run: it is drawn as its own circle in a ring.
+    var fusesIntoRun: Bool { tone.fuses && !isToday }
 
     /// A cell that draws its own 44 pt circle, so a neighbouring run keeps a gap from it.
     var drawsCircle: Bool { isToday || tone == .missed }
@@ -195,8 +196,7 @@ extension HistoryMonthModel {
             if day < 1 { return toneBefore }
             if day > days.count { return toneAfter }
             let input = days[day - 1]
-            let fuses = input.tone.fuses && !(input.isToday && input.tone == .done)
-            return fuses ? input.tone : nil
+            return input.tone.fuses && !input.isToday ? input.tone : nil
         }
 
         var runs: [HistoryRun] = []

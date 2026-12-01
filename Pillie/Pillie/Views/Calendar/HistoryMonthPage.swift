@@ -193,6 +193,11 @@ struct HistoryRunShape: Shape {
         let isOutline = outlineInset > 0
 
         var path = Path()
+        // A lone day on a narrow phone can be thinner than the row is tall.
+        if maxX - minX < radius * 2 {
+            path.addEllipse(in: CGRect(x: minX, y: minY, width: max(maxX - minX, 0), height: maxY - minY))
+            return mirrored ? path.applying(CGAffineTransform(a: -1, b: 0, c: 0, d: 1, tx: rect.width, ty: 0)) : path
+        }
         if run.opensBefore {
             path.move(to: CGPoint(x: minX, y: maxY))
             if isOutline { path.move(to: CGPoint(x: minX, y: minY)) } else { path.addLine(to: CGPoint(x: minX, y: minY)) }
