@@ -91467,265 +91467,265 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overrides the iPhone language for Pillie only. Notifications stay on the system language."
+            "value": "Overrides the iPhone language for Pillie only, including its reminders."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Überschreibt die iPhone-Sprache nur für Pillie. Mitteilungen bleiben in der Systemsprache."
+            "value": "Überschreibt die iPhone-Sprache nur für Pillie, auch bei den Erinnerungen."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sostituisce la lingua dell’iPhone solo in Pillie. Le notifiche restano nella lingua di sistema."
+            "value": "Sostituisce la lingua dell’iPhone solo in Pillie, promemoria inclusi."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ça remplace la langue de l’iPhone pour Pillie seulement. Tes notifications restent dans la langue du système."
+            "value": "Ça remplace la langue de l’iPhone pour Pillie seulement, rappels compris."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reemplaza el idioma del iPhone solo en Pillie. Tus notificaciones siguen en el idioma del sistema."
+            "value": "Reemplaza el idioma del iPhone solo en Pillie, también en tus recordatorios."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Substitui o idioma do iPhone só no Pillie. Suas notificações continuam no idioma do sistema."
+            "value": "Substitui o idioma do iPhone só no Pillie, inclusive nos lembretes."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vervangt de iPhone-taal alleen in Pillie. Je meldingen blijven in de systeemtaal."
+            "value": "Vervangt de iPhone-taal alleen in Pillie, ook voor je herinneringen."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Byter bara språket i Pillie. Notiser stannar på systemspråket."
+            "value": "Byter bara språket i Pillie, även i påminnelserna."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skifter kun sproget i Pillie. Notifikationer bliver på systemsproget."
+            "value": "Skifter kun sproget i Pillie, også i påmindelserne."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bytter bare språket i Pillie. Varsler blir på systemspråket."
+            "value": "Bytter bare språket i Pillie, også i påminnelsene."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vaihtaa kielen vain Pillie-sovelluksessa. Ilmoitukset jäävät järjestelmän kielelle."
+            "value": "Vaihtaa kielen vain Pillie-sovelluksessa, myös muistutuksissa."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Só muda o idioma no Pillie. As notificações ficam no idioma do sistema."
+            "value": "Só muda o idioma no Pillie, incluindo nos lembretes."
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Només canvia la llengua a Pillie. Les notificacions es queden en la del sistema."
+            "value": "Només canvia la llengua a Pillie, també als recordatoris."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zmienia język tylko w Pillie. Powiadomienia zostają w języku systemu."
+            "value": "Zmienia język tylko w Pillie, także w przypomnieniach."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Změní jazyk jen v Pillie. Oznámení zůstanou v jazyce systému."
+            "value": "Změní jazyk jen v Pillie, včetně připomínek."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zmení jazyk len v Pillie. Oznámenia ostanú v jazyku systému."
+            "value": "Zmení jazyk len v Pillie, vrátane pripomienok."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Csak a Pillie nyelvét váltja. Az értesítések a rendszer nyelvén maradnak."
+            "value": "Csak a Pillie nyelvét váltja, az emlékeztetőkét is."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schimbă limba doar în Pillie. Notificările rămân în limba sistemului."
+            "value": "Schimbă limba doar în Pillie, inclusiv în mementouri."
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mijenja jezik samo u Pillie. Obavijesti ostaju na jeziku sustava."
+            "value": "Mijenja jezik samo u Pillie, uključujući podsjetnike."
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spremeni jezik samo v Pillie. Obvestila ostanejo v jeziku sistema."
+            "value": "Spremeni jezik samo v Pillie, vključno z opomniki."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Αλλάζει τη γλώσσα μόνο στο Pillie. Οι ειδοποιήσεις μένουν στη γλώσσα του συστήματος."
+            "value": "Αλλάζει τη γλώσσα μόνο στο Pillie, μαζί με τις υπενθυμίσεις του."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yalnızca Pillie’nin dilini değiştirir. Bildirimler sistem dilinde kalır."
+            "value": "Yalnızca Pillie’nin dilini değiştirir, hatırlatmalar dahil."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Меняет язык только в Pillie. Уведомления остаются на языке системы."
+            "value": "Меняет язык только в Pillie, включая напоминания."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Змінює мову лише в Pillie. Сповіщення лишаються мовою системи."
+            "value": "Змінює мову лише в Pillie, зокрема в нагадуваннях."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يغيّر لغة Pillie فقط. الإشعارات تبقى بلغة النظام."
+            "value": "يغيّر لغة Pillie فقط، بما في ذلك التذكيرات."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pillieの言語だけ変わります。通知はシステムの言語のままです。"
+            "value": "Pillieの言語だけ変わります。リマインダーも同じ言語になります。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pillie 언어만 바꿔요. 알림은 시스템 언어로 유지돼요."
+            "value": "Pillie 언어만 바꿔요. 알림도 같은 언어로 와요."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "只改 Pillie 的语言。通知仍用系统语言。"
+            "value": "只改 Pillie 的语言，提醒也一样。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "只改 Pillie 的語言。通知仍用系統語言。"
+            "value": "只改 Pillie 的語言，提醒也一樣。"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เปลี่ยนภาษาเฉพาะใน Pillie การแจ้งเตือนยังเป็นภาษาของระบบ"
+            "value": "เปลี่ยนภาษาเฉพาะใน Pillie รวมถึงการแจ้งเตือนด้วย"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chỉ đổi ngôn ngữ trong Pillie. Thông báo vẫn theo ngôn ngữ hệ thống."
+            "value": "Chỉ đổi ngôn ngữ trong Pillie, kể cả lời nhắc."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hanya ganti bahasa di Pillie. Notifikasi tetap pakai bahasa sistem."
+            "value": "Hanya ganti bahasa di Pillie, termasuk pengingat."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tukar bahasa di Pillie sahaja. Pemberitahuan kekal dalam bahasa sistem."
+            "value": "Tukar bahasa di Pillie sahaja, termasuk peringatan."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "सिर्फ़ Pillie के लिए iPhone की भाषा बदलता है। नोटिफ़िकेशन सिस्टम की भाषा में ही रहते हैं।"
+            "value": "सिर्फ़ Pillie के लिए iPhone की भाषा बदलता है, रिमाइंडर भी इसी भाषा में आएँगे।"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone-এর ভাষা যা-ই হোক, শুধু Pillie এই ভাষায় চলবে। নোটিফিকেশন সিস্টেমের ভাষাতেই থাকে।"
+            "value": "শুধু Pillie অ্যাপের জন্য iPhone ভাষা বদলায়, রিমাইন্ডারও এই ভাষায় আসবে।"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "صرف Pillie کے لیے iPhone کی زبان بدلتا ہے۔ نوٹیفکیشن سسٹم کی زبان میں ہی رہتے ہیں۔"
+            "value": "صرف Pillie کے لیے iPhone کی زبان بدلتا ہے، یاد دہانیاں بھی اسی زبان میں آئیں گی۔"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhoneની ભાષાને બદલે ફક્ત Pillie માં આ ભાષા વપરાય છે. નોટિફિકેશન સિસ્ટમની ભાષામાં જ રહે છે."
+            "value": "iPhoneની ભાષાને બદલે ફક્ત Pillie માં આ ભાષા વપરાય છે, રિમાઇન્ડર પણ આ ભાષામાં આવે છે."
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone ಭಾಷೆಯ ಬದಲು Pillie ನಲ್ಲಿ ಮಾತ್ರ ಈ ಭಾಷೆ ಬಳಕೆಯಾಗುತ್ತದೆ. ಅಧಿಸೂಚನೆಗಳು ಸಿಸ್ಟಮ್ ಭಾಷೆಯಲ್ಲೇ ಇರುತ್ತವೆ."
+            "value": "iPhone ಭಾಷೆಯ ಬದಲು Pillie ನಲ್ಲಿ ಮಾತ್ರ ಈ ಭಾಷೆ ಬಳಕೆಯಾಗುತ್ತದೆ, ಜ್ಞಾಪನೆಗಳೂ ಇದೇ ಭಾಷೆಯಲ್ಲಿ ಬರುತ್ತವೆ."
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone ഭാഷയ്ക്ക് പകരം Pillie-യിൽ മാത്രം ഈ ഭാഷ ഉപയോഗിക്കും. അറിയിപ്പുകൾ സിസ്റ്റം ഭാഷയിൽ തന്നെ തുടരും."
+            "value": "iPhone ഭാഷയ്ക്ക് പകരം Pillieയിൽ മാത്രം ഈ ഭാഷ ഉപയോഗിക്കും, റിമൈൻഡറുകളും ഇതേ ഭാഷയിൽ വരും."
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "फक्त Pillie साठी iPhone ची भाषा बदलते. सूचना सिस्टमच्या भाषेतच राहतात."
+            "value": "फक्त Pillie साठी iPhone ची भाषा बदलते, रिमाइंडरही याच भाषेत येतात."
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone ଭାଷା ବଦଳରେ କେବଳ Pillie ରେ ଏହି ଭାଷା ବ୍ୟବହାର ହୁଏ। ନୋଟିଫିକେସନ୍ ସିଷ୍ଟମ୍ ଭାଷାରେ ରହେ।"
+            "value": "iPhone ଭାଷା ବଦଳରେ କେବଳ Pillie ରେ ଏହି ଭାଷା ବ୍ୟବହାର ହୁଏ, ରିମାଇଣ୍ଡର୍ ମଧ୍ୟ ଏହି ଭାଷାରେ ଆସେ।"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone ਦੀ ਭਾਸ਼ਾ ਦੀ ਥਾਂ ਸਿਰਫ਼ Pillie ਵਿੱਚ ਇਹ ਭਾਸ਼ਾ ਵਰਤੀ ਜਾਂਦੀ ਹੈ। ਨੋਟੀਫ਼ਿਕੇਸ਼ਨ ਸਿਸਟਮ ਦੀ ਭਾਸ਼ਾ ਵਿੱਚ ਹੀ ਰਹਿੰਦੇ ਹਨ।"
+            "value": "iPhone ਦੀ ਭਾਸ਼ਾ ਦੀ ਥਾਂ ਸਿਰਫ਼ Pillie ਵਿੱਚ ਇਹ ਭਾਸ਼ਾ ਵਰਤੀ ਜਾਂਦੀ ਹੈ, ਰਿਮਾਈਂਡਰ ਵੀ ਇਸੇ ਭਾਸ਼ਾ ਵਿੱਚ ਆਉਂਦੇ ਹਨ।"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone மொழிக்குப் பதிலாக Pillie-இல் மட்டும் இந்த மொழி பயன்படும். அறிவிப்புகள் கணினி மொழியிலேயே இருக்கும்."
+            "value": "iPhone மொழிக்குப் பதிலாக Pillieஇல் மட்டும் இந்த மொழி பயன்படும், நினைவூட்டல்களும் இதே மொழியில் வரும்."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone భాషకు బదులుగా Pillieలో మాత్రమే ఈ భాష వాడబడుతుంది. నోటిఫికేషన్లు సిస్టమ్ భాషలోనే ఉంటాయి."
+            "value": "iPhone భాషకు బదులుగా Pillieలో మాత్రమే ఈ భాష వాడబడుతుంది, రిమైండర్లు కూడా ఇదే భాషలో వస్తాయి."
           }
         }
       }

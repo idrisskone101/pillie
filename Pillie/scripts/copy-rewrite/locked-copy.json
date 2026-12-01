@@ -4471,6 +4471,14 @@
       "en": "With your next pack, that is %@.",
       "de": "Mit deiner nächsten Packung ist das am %@.",
       "it": "Con la prossima confezione, sarà %@."
+    },
+    {
+      "issue": "ENG-272",
+      "table": "Localizable",
+      "key": "settings.language.helper",
+      "en": "Overrides the iPhone language for Pillie only, including its reminders.",
+      "de": "Überschreibt die iPhone-Sprache nur für Pillie, auch bei den Erinnerungen.",
+      "it": "Sostituisce la lingua dell’iPhone solo in Pillie, promemoria inclusi."
     }
   ]
 }
