@@ -7,6 +7,11 @@ launch
 wait text "Get started" 15
 openurl "pillie://debug/plus-home?lang=en"
 
+# The first open can lay the card out before the one-card width applies; open it twice.
+openurl "pillie://debug/countdown-card?card=patch-on&lang=en"
+wait id countdown-card-patch-on 10
+openurl "pillie://debug/countdown-card?card=ring-in&lang=en"
+wait id countdown-card-ring-in 10
 openurl "pillie://debug/countdown-card?card=patch-on&lang=en"
 wait id countdown-card-patch-on 10
 expect text "Nov 21 · 8:00 AM"

@@ -1,7 +1,10 @@
 # Patch users' A2 Home card (HomeCountdownCard, ENG-267, board ENG-249) on
 # real Home through one cycle. /routine-day seeds an established 21 + 7 patch
-# routine on a cycle day (DebugQA.applyRoutineDay, no start-day grace). 11:00Z
-# is 7:00 AM EDT, before the default 8:00 AM reminder; 16:00Z is past it.
+# routine on a cycle day (DebugQA.applyRoutineDay, no start-day grace). 16:00Z
+# is past the default 8:00 AM reminder, so an untaken task is late. A task day
+# only reads "Due" in the start-day grace (ENG-148): before its reminder the
+# live day is still the day before. The gallery flow
+# (today-patch-ring-card-states) shows the due cards.
 fresh
 launch
 wait text "Get started" 15
@@ -19,14 +22,6 @@ expect id homeCountdownDays
 expect-not id homeTakeButton
 shot patch-on
 
-openurl pillie://debug/fixed-now?at=2026-09-28T11:00:00Z
-openurl "pillie://debug/routine-day?method=patch&day=15&lang=en"
-wait text "Change to patch 3" 10
-expect text "Due 8:00 AM"
-expect text "Today"
-shot change-day
-
-openurl pillie://debug/fixed-now?at=2026-09-28T16:00:00Z
 openurl "pillie://debug/routine-day?method=patch&day=15&lang=en"
 wait text "Until tomorrow 8:00 AM" 10
 expect id homeCountdownLateInfo
@@ -54,10 +49,9 @@ expect text "Overdue"
 expect text "Change to patch 3"
 shot overdue
 
-openurl pillie://debug/fixed-now?at=2026-09-28T11:00:00Z
+openurl pillie://debug/fixed-now?at=2026-09-28T16:00:00Z
 openurl "pillie://debug/routine-day?method=patch&day=22&lang=en"
 wait text "Remove patch 3" 10
-expect text "Due 8:00 AM"
 shot take-off-day
 
 openurl "pillie://debug/routine-day?method=patch&day=24&lang=en"
@@ -67,12 +61,12 @@ expect text "Oct 3 · 8:00 AM"
 shot patch-free-week
 
 # Past day 28 the engine wants a new cycle. One tap on the card starts it and applies patch 1.
-openurl pillie://debug/fixed-now?at=2026-09-28T16:00:00Z
 openurl "pillie://debug/routine-day?method=patch&day=28&lang=en"
 wait text "until a new patch" 10
 openurl pillie://debug/fixed-now?at=2026-09-29T16:00:00Z
 wait text "New pack" 10
 expect text "Apply patch 1"
+expect text "Due today"  # a cycle started past the reminder is never late on its first day (ENG-256)
 shot new-pack-day
 tap --id homeTakeButton
 wait id shakeTapToConfirmFallback 10

@@ -320,7 +320,7 @@ private struct CountdownDial: View {
         case .overdue:
             Circle().strokeBorder(
                 PillieTheme.lateAmberText,
-                style: StrokeStyle(lineWidth: 3, dash: [9, 6])
+                style: StrokeStyle(lineWidth: 3, dash: [6, 3.3])
             )
         case .late:
             Circle().strokeBorder(PillieTheme.lateAmberText, lineWidth: 3.5)
@@ -439,11 +439,14 @@ private struct CountdownHero: View {
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(Text(verbatim: dayCount))
                     .accessibilityIdentifier("homeCountdownDays")
-                Text(line)
-                    .font(.pillie(16, weight: .medium))
-                    .foregroundStyle(PillieTheme.textPrimary)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("homeCountdownLine")
+                // Paper sets "until you take it off" on one line in a 138 pt column; iOS draws Allo a
+                // hair wider, so a line that misses by a point or two tightens before it wraps.
+                ViewThatFits(in: .horizontal) {
+                    lineText.lineLimit(1)
+                    lineText.tracking(-0.2).lineLimit(1)
+                    lineText.fixedSize(horizontal: false, vertical: true)
+                }
+                .accessibilityIdentifier("homeCountdownLine")
             }
         }
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
@@ -469,6 +472,12 @@ private struct CountdownHero: View {
         } else {
             unit(dayCount)
         }
+    }
+
+    private var lineText: some View {
+        Text(line)
+            .font(.pillie(16, weight: .medium))
+            .foregroundStyle(PillieTheme.textPrimary)
     }
 
     private func unit(_ text: String) -> some View {
