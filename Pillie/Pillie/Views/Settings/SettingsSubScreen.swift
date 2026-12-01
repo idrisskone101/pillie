@@ -36,7 +36,7 @@ struct SettingsSubScreen<Content: View>: View {
             SettingsGlassButton(kind: dismissKind) { dismiss() }
             Text(title)
                 .font(.pillieExtraBold(24))
-                .tracking(-0.24)
+                .pillieTracking(-0.24)
                 .foregroundStyle(PillieTheme.textPrimary)
                 .lineLimit(2)
                 .minimumScaleFactor(0.8)

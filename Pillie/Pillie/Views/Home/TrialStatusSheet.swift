@@ -92,7 +92,7 @@ private struct TrialStatusHeader: View {
             }
             Text(headline)
                 .font(.pillieExtraBold(40))
-                .tracking(-0.8)
+                .pillieTracking(-0.8)
                 .foregroundStyle(PillieTheme.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)

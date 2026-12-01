@@ -114,7 +114,7 @@ struct CycleDaySheet: View {
         return HStack(alignment: .firstTextBaseline, spacing: 8) {
             Text(PillieLocalization.formatted(key, locale: locale, arguments: number))
                 .font(.pillieExtraBold(46))
-                .tracking(-0.92)
+                .pillieTracking(-0.92)
                 .foregroundStyle(PillieTheme.textPrimary)
                 .contentTransition(.numericText(value: Double(number)))
             Text(PillieLocalization.formatted("settings.cycle_day.of_total", locale: locale, arguments: Int64(total)))
@@ -173,7 +173,7 @@ struct CycleDaySheet: View {
                 let isToday = column == selectedColumn
                 Text(symbols[weekday].uppercased(with: locale))
                     .font(.pillie(11, weight: isToday ? .bold : .semibold))
-                    .tracking(11 * 0.06)
+                    .pillieTracking(11 * 0.06)
                     .foregroundStyle(isToday ? Self.palette.weekdayToday : Self.palette.weekday)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
