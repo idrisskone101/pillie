@@ -14,7 +14,8 @@ struct HistoryMonthSlideHost: View {
     @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var banner: AnyView?
-    var onEditableDayActivate: (HistoryEditableDay) -> Void
+    /// Rewrites a past day. Returns false when the store refused the correction.
+    var onCorrect: (DayCorrectionOutcome, HistoryEditableDay) -> Bool
 
     @State private var displayedMonth: Date = MonthCursor.monthStart(for: Date())
     @State private var committed = CommittedMonth.empty
@@ -24,6 +25,9 @@ struct HistoryMonthSlideHost: View {
     @State private var lastKey: ReloadKey?
     @State private var pageCache = HistoryMonthPageCache()
     @State private var pagerControl = HistoryMonthPagerControl()
+    @State private var selection = HistoryDaySelection()
+    /// The selected day's card. Nil shows the month's own slot, today's card in the current month.
+    @State private var selectedDay: HistoryDaySlotContent.Day?
 
     private let performanceTier = PerformanceTier.current
 
@@ -90,7 +94,7 @@ struct HistoryMonthSlideHost: View {
             weekdayRow
             monthPages
             HistoryMonthGrabber()
-            HistoryDaySlot(content: committed.slot)
+            HistoryDaySlot(content: selectedDay.map { .selected($0) } ?? committed.slot, onCorrect: correct)
                 .equatable()
         }
         .padding(.top, 22)
@@ -160,9 +164,11 @@ struct HistoryMonthSlideHost: View {
         )
         // Every page is laid out at the tallest month, so a page never relayouts;
         // the card shows only the displayed month's weeks.
-        .frame(height: HistoryMonthMetrics.tallestWeeksHeight, alignment: .top)
-        .frame(height: HistoryMonthMetrics.weeksHeight(weekCount: committed.weekCount), alignment: .top)
+        .frame(height: HistoryMonthMetrics.tallestWeeksHeight + 2 * HistoryMonthMetrics.selectionOutset, alignment: .top)
+        .frame(height: HistoryMonthMetrics.weeksHeight(weekCount: committed.weekCount) + 2 * HistoryMonthMetrics.selectionOutset, alignment: .top)
         .clipped()
+        // Room for the selected day's ring above the first row and below the last.
+        .padding(.vertical, -HistoryMonthMetrics.selectionOutset)
         .contentShape(Rectangle())
         .overlay {
             HorizontalMonthDragSurface(
@@ -177,26 +183,58 @@ struct HistoryMonthSlideHost: View {
 
     private func pageView(for month: Date) -> AnyView {
         let entry = pageCache.entry(for: month, source: source)
-        let activate = onEditableDayActivate
-        let store = store
+        let changeAnimation = pageCache.takeChangeAnimation(for: month) ? standardAnimation : nil
+        let tap = { (day: Int) in selectDay(day, in: month) }
         return AnyView(
-            HistoryMonthPage(model: entry.model) { day in
-                guard let date = Calendar.current.date(byAdding: .day, value: day - 1, to: MonthCursor.monthStart(for: month)),
-                      date < store.today,
-                      let snapshot = store.scheduleSnapshot(for: date),
-                      let editable = HistoryEditableDay(snapshot: snapshot, relation: .past) else { return }
-                activate(editable)
-            }
-            .equatable()
-            .environment(\.locale, locale)
+            HistoryMonthPage(model: entry.model, selection: selection, changeAnimation: changeAnimation, onDayTap: tap)
+                .equatable()
+                .environment(\.locale, locale)
         )
+    }
+
+    private var standardAnimation: Animation? {
+        PillieMotion.animation(for: .standard, accessibilityReduceMotion: reduceMotion, performanceTier: performanceTier)
+    }
+
+    /// Tapping a day shows it in the day card; tapping it again, or today, goes back to today.
+    private func selectDay(_ day: Int, in month: Date) {
+        let monthStart = MonthCursor.monthStart(for: month)
+        guard let date = Calendar.current.date(byAdding: .day, value: day - 1, to: monthStart) else { return }
+        let goesBack = Calendar.current.isDate(date, inSameDayAs: store.today) || selection.date == date
+        let content = goesBack ? nil : source.dayContent(for: date)
+        guard goesBack || content != nil else { return }
+        withAnimation(standardAnimation) {
+            if let content {
+                selection.select(date, monthID: MonthCursor.identity(for: monthStart), day: day)
+            } else {
+                selection.clear()
+            }
+            selectedDay = content
+        }
+    }
+
+    private func clearSelection() {
+        selection.clear()
+        selectedDay = nil
+    }
+
+    /// A correction is the standard change (MOTION.md): the month cell, the chips and
+    /// the day card move together in 250 ms, with no wash and no bounce.
+    private func correct(_ outcome: DayCorrectionOutcome, _ day: HistoryEditableDay) {
+        withAnimation(standardAnimation) {
+            guard onCorrect(outcome, day) else { return }
+            pageCache.animateNextChange(of: displayedMonth)
+            apply(reloadKey)
+        }
     }
 
     private func commitMonth(_ nextMonth: Date) {
         displayedMonth = nextMonth
+        pageCache.cancelChangeAnimation()
         let next = committedMonth(for: nextMonth)
-        withAnimation(PillieMotion.animation(for: .standard, accessibilityReduceMotion: reduceMotion, performanceTier: performanceTier)) {
+        withAnimation(standardAnimation) {
             committed = next
+            clearSelection()
         }
         recordProbeHeight()
     }
@@ -221,13 +259,18 @@ struct HistoryMonthSlideHost: View {
             protocolChangeVersion: store.protocolChangeVersion,
             dayRecordsRevision: store.dayRecordsRevision,
             today: store.today,
+            reminderHour: store.reminderHour,
+            reminderMinute: store.reminderMinute,
             locale: locale.identifier
         )
     }
 
     private func apply(_ key: ReloadKey) {
+        // A correction applies its key right away, so the task that follows has nothing to do.
+        guard key != lastKey else { return }
         if lastKey?.protocolChangeVersion != key.protocolChangeVersion || lastKey?.today != key.today {
             displayedMonth = MonthCursor.monthStart(for: key.today)
+            clearSelection()
         }
         lastKey = key
         reloadAll()
@@ -239,6 +282,7 @@ struct HistoryMonthSlideHost: View {
         guard lastKey != nil, displayedMonth != current else { return }
         displayedMonth = current
         committed = committedMonth(for: current)
+        clearSelection()
         recordProbeHeight()
         warmAroundDisplayedMonth()
     }
@@ -249,6 +293,10 @@ struct HistoryMonthSlideHost: View {
         committed = committedMonth(for: displayedMonth)
         breakIn = source.daysUntilNextBreak()
         streak = store.currentStreak
+        if let date = selection.date {
+            selectedDay = source.dayContent(for: date)
+            if selectedDay == nil { selection.clear() }
+        }
         recordProbeHeight()
         warmAroundDisplayedMonth()
     }
@@ -278,6 +326,9 @@ private struct ReloadKey: Equatable {
     let protocolChangeVersion: Int
     let dayRecordsRevision: Int
     let today: Date
+    /// Today's card reads the reminder time, which a Settings edit changes without touching the records.
+    let reminderHour: Int
+    let reminderMinute: Int
     let locale: String
 }
 
@@ -297,7 +348,7 @@ private struct CommittedMonth: Equatable {
         weekCount: 5,
         doneCount: 0,
         missedCount: 0,
-        slot: .today(.init(date: "", title: nil, streak: nil, mark: .pillTile("PackTileActive"))),
+        slot: .today(.init(date: "", title: nil, detail: nil, mark: .pillTile("PackTileActive"), ring: .today, correction: nil)),
         isCurrent: true,
         isBeforeStart: false
     )
@@ -312,6 +363,7 @@ private final class HistoryMonthPageCache {
 
     private var entries: [String: Entry] = [:]
     private var cachedWeekdays: [String]?
+    private var changeAnimationMonth: String?
 
     func entry(for month: Date, source: HistoryMonthSource) -> Entry {
         let key = MonthCursor.identity(for: month)
@@ -335,6 +387,21 @@ private final class HistoryMonthPageCache {
     func reset() {
         entries.removeAll(keepingCapacity: true)
         cachedWeekdays = nil
+    }
+
+    /// The next bind of this month animates its cells, once.
+    func animateNextChange(of month: Date) {
+        changeAnimationMonth = MonthCursor.identity(for: month)
+    }
+
+    func cancelChangeAnimation() {
+        changeAnimationMonth = nil
+    }
+
+    func takeChangeAnimation(for month: Date) -> Bool {
+        guard changeAnimationMonth == MonthCursor.identity(for: month) else { return false }
+        changeAnimationMonth = nil
+        return true
     }
 
     func trim(around month: Date) {

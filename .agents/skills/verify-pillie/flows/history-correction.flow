@@ -1,6 +1,6 @@
-# History: seed a missed day via the developer menu, open the day-correction
-# sheet for that past day, mark it Taken, and prove the calendar cell's
-# accessible state changed from "not checked in" to "done".
+# History: seed a missed day via the developer menu, select that past day,
+# mark it Taken with the day card's button, and prove the calendar cell's
+# accessible state changed from "missed" to "done".
 launch
 openurl pillie://debug/fixed-now?at=2026-09-15T15:00:00Z
 # Pins PillieClock.now to 2026-09-15 15:00 UTC so the seeded scenario's missed
@@ -41,18 +41,19 @@ wait text "September 14, 2026: Missed" 10
 # above (today - 1 under the pinned clock).
 tap --id historyEditableDay.2026-9.14
 # HistoryWeekRowView.dayView. monthID = MonthCursor.identity(for:) ->
-# "\(year)-\(month)", no zero-padding -> "2026-9".
-wait id historyDayCorrection.taken 10
-# HistoryDayCorrectionSheet.swift:129, id "historyDayCorrection.<rawValue>".
-# DayCorrectionOutcome.taken rawValue "taken". DayCorrection.swift:8-11.
-shot correction-sheet
-tap --id historyDayCorrection.taken
-gone id historyDayCorrection.taken 10
-# The row's action calls onSelect then dismiss().
-# HistoryDayCorrectionSheet.swift:87-92.
+# "\(year)-\(month)", no zero-padding -> "2026-9". The tap selects the day:
+# the day card under the month shows it with taken / missed / break buttons.
+wait text "Pill 10 is still in the pack" 10
+# The scenario's pack started ten days back, 2026-09-05, so the 14th is pill 10;
+# a missed pill day reads "history.day.pill_in_pack".
+wait id historyDayAction.taken 10
+# HistoryDaySlot.swift, id "historyDayAction.<DayCorrectionOutcome rawValue>".
+shot day-selected
+tap --id historyDayAction.taken
+wait text "Pill 10 taken" 10
+# The button runs HistoryView.applyCorrection -> store.correctPastDay, the
+# same call the old sheet made; the day card keeps the day selected.
 wait text "September 14, 2026: Done" 10
-# Verified live: same date-format assumption as above. HistoryView.applyCorrection
-# (HistoryView.swift:98-102) calls store.correctPastDay (PillStore.swift:748),
-# which rewrites the day's status to .taken. The cell's accessibility label
-# then maps to status .completed, key "history.legend.completed" -> "Done".
+# The cell's accessibility label now maps to status .completed,
+# key "history.legend.completed" -> "Done".
 shot correction-applied

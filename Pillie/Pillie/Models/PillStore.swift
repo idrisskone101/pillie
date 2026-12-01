@@ -824,7 +824,8 @@ class PillStore {
             in: targetPack,
             day: day,
             status: .taken,
-            actionType: due.type
+            actionType: due.type,
+            takenAt: isToday ? PillieClock.now : nil
         )
 
         pinRingInsertionAnchorIfNeeded(for: targetPack)
@@ -1011,6 +1012,12 @@ class PillStore {
         let day = startOfDaySafe(date)
         guard let snapshot = scheduleSnapshot(for: day) else { return nil }
         return dayRecord(forPackID: snapshot.pack.id, epochDay: epochDay(for: day))?.caughtUpAt
+    }
+
+    func takenAt(on date: Date) -> Date? {
+        let day = startOfDaySafe(date)
+        guard let snapshot = scheduleSnapshot(for: day) else { return nil }
+        return dayRecord(forPackID: snapshot.pack.id, epochDay: epochDay(for: day))?.takenAt
     }
 
     func isOnLiveDay(_ instant: Date) -> Bool {
@@ -1962,13 +1969,14 @@ class PillStore {
             })
     }
 
-    /// Every write sets `caughtUpAt`, so a log or a History correction clears an earlier catch-up.
+    /// Every write sets `caughtUpAt` and `takenAt`, so a log or a History correction clears an earlier catch-up or check-in time.
     private func upsertDayRecord(
         in pack: PillPack,
         day: Date,
         status: PillDay.Status,
         actionType: PillDay.ActionType,
-        caughtUpAt: Date? = nil
+        caughtUpAt: Date? = nil,
+        takenAt: Date? = nil
     ) {
         let dayEpoch = epochDay(for: day)
         if let existing = existingDayRecord(in: pack, day: day, epochDay: dayEpoch) {
@@ -1976,6 +1984,7 @@ class PillStore {
             existing.status = status
             existing.actionType = actionType
             existing.caughtUpAt = caughtUpAt
+            existing.takenAt = takenAt
             index(dayRecord: existing, forPackID: pack.id, epochDay: dayEpoch)
         } else {
             let newDay = PillDay(
@@ -1985,6 +1994,7 @@ class PillStore {
                 pack: pack
             )
             newDay.caughtUpAt = caughtUpAt
+            newDay.takenAt = takenAt
             modelContext.insert(newDay)
             index(dayRecord: newDay, forPackID: pack.id, epochDay: dayEpoch)
         }

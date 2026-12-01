@@ -4303,6 +4303,36 @@
       "it": "Mese successivo"
     },
     {
+      "issue": "ENG-268",
+      "table": "Localizable",
+      "key": "history.day.pill_taken_at",
+      "create": true,
+      "comment": "History day card: this day's pill was checked in at a time. %1$lld = pill number in the pack, %2$@ = check-in time, e.g. \"8:02 AM\".",
+      "en": "Pill %1$lld taken at %2$@",
+      "de": "Pille %1$lld um %2$@ eingenommen",
+      "it": "Pillola %1$lld presa alle %2$@"
+    },
+    {
+      "issue": "ENG-268",
+      "table": "Localizable",
+      "key": "history.day.pill_in_pack",
+      "create": true,
+      "comment": "History day card: a past pill that was never checked in, so it is still in the blister. %lld = pill number in the pack.",
+      "en": "Pill %lld is still in the pack",
+      "de": "Pille %lld ist noch in der Packung",
+      "it": "La pillola %lld è ancora nella confezione"
+    },
+    {
+      "issue": "ENG-268",
+      "table": "Localizable",
+      "key": "history.day.pill_counts_done",
+      "create": true,
+      "comment": "History day card: a pill taken before the person started using Pillie, backfilled as taken. %lld = pill number in the pack.",
+      "en": "Pill %lld counts as done",
+      "de": "Pille %lld zählt als eingenommen",
+      "it": "La pillola %lld conta come presa"
+    },
+    {
       "issue": "ENG-270",
       "table": "Localizable",
       "key": "settings.cycle_day.of_total",

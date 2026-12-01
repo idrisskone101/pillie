@@ -88,6 +88,9 @@ struct HistoryDayCell: Equatable, Identifiable {
     /// Today never fuses into a run: it is drawn as its own circle in a ring.
     var fusesIntoRun: Bool { tone.fuses && !isToday }
 
+    /// Days before pill 1 stay inert (ENG-256); every other day opens in the day card.
+    var isSelectable: Bool { isToday || tone != .faint }
+
     /// A cell that draws its own 44 pt circle, so a neighbouring run keeps a gap from it.
     var drawsCircle: Bool { isToday || tone == .missed }
 }

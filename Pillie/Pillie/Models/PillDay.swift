@@ -15,6 +15,9 @@ final class PillDay: Identifiable {
     var pack: PillPack?
     /// When a missed patch or ring task was logged late from Home. The day stays `.missed`.
     var caughtUpAt: Date?
+    /// When the day's dose was checked in on that day, for "Pill 8 taken at 8:02 AM" in History.
+    /// Nil for days logged before ENG-268, logged on a later day, or corrected from History.
+    var takenAt: Date?
 
     enum Status: String, Codable, Hashable {
         case taken
