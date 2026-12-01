@@ -11,7 +11,7 @@ wait text Today 15
 shot today
 tap --label History
 # Tab label = PillieTab.history.label() = "history.navigation.title" ->
-# "History". PillieTabBar.swift:19-20; Localizable.xcstrings.
+# "History". PillieTabBar.swift:99-100; Localizable.xcstrings.
 wait text "Your month so far" 10
 # HistoryView.swift:29, key "history.title" -> "Your month so far".
 shot history-open

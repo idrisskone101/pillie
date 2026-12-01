@@ -8,7 +8,7 @@ support mailto rows and (debug builds only) the developer menu.
 ## Sub-features
 
 - `settings-open` selects the Settings tab; nav title `settings.navigation.title`
-  -> "Settings" (`PillieTabBar.swift:13,22`; `SettingsView.swift:44-51`).
+  -> "Settings" (`PillieTabBar.swift:93,102`; `SettingsView.swift:44-51`).
 - `settings-method` — "Method" row opens `ProtocolEditor`
   (`Views/Settings/ProtocolEditor.swift`): a header with a close button
   (`#protocolEditorClose`), a method card (`#protocolEditorMethodCard`, "Your
