@@ -136,6 +136,7 @@ enum DebugQAScenario: String, CaseIterable, Identifiable {
 struct DebugPackHistoryPlan: Equatable {
     let startDaysAgo: Int
     let pastStatuses: [PillDay.Status]
+    var firstLiveDaysAgo: Int?
 
     static func missedRecentDays(historyDays: Int = 10, missedCount: Int = 2) -> DebugPackHistoryPlan {
         let count = max(missedCount, historyDays)
@@ -308,6 +309,30 @@ enum DebugQA {
     }
 
     /// `pillie://debug/routine-day?method=patch|ring&day=N`: an onboarded Plus user on cycle day N.
+    /// History board states (ENG-260). Pair with `/fixed-now`: `board` and
+    /// `midpack` and `dayone` are drawn on November 17, 2026, `afterbreak` on November 29.
+    static func applyHistoryState(_ state: String, store: PillStore) {
+        completeOnboarding()
+        func pack(days: Int, missed: Set<Int> = [], firstLiveDaysAgo: Int? = nil) -> DebugPackHistoryPlan {
+            let regimen = PackRegimen(activeDays: 21, breakDays: 7)
+            let statuses: [PillDay.Status] = (0..<days).map { index in
+                if regimen.day(atIndex: index % regimen.totalDays).kind != .active { return .breakDay }
+                return missed.contains(index) ? .missed : .taken
+            }
+            return DebugPackHistoryPlan(startDaysAgo: days, pastStatuses: statuses, firstLiveDaysAgo: firstLiveDaysAgo)
+        }
+        switch state {
+        case "midpack":
+            store.replacePacks(with: [pack(days: 8, firstLiveDaysAgo: 0)])
+        case "afterbreak":
+            store.replacePacks(with: [pack(days: 28, missed: [3, 9]), pack(days: 0)])
+        case "dayone":
+            store.replacePacks(with: [pack(days: 0, firstLiveDaysAgo: 0)])
+        default:
+            store.replacePacks(with: [pack(days: 16, missed: [3, 9])])
+        }
+    }
+
     static func applyRoutineDay(_ method: ContraceptiveMethod, cycleDay: Int, store: PillStore) {
         completeOnboarding()
         SubscriptionManager.shared.setPlusForTesting(true)

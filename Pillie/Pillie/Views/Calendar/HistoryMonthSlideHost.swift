@@ -92,7 +92,9 @@ struct HistoryMonthSlideHost: View {
 
             HStack(spacing: 18) {
                 chevron(.chevronLeft, delta: -1, faint: committed.isBeforeStart, key: "history.month.previous")
+                    .accessibilityIdentifier("historyMonthPrevious")
                 chevron(.chevronRight, delta: 1, faint: committed.isCurrent, key: "history.month.next")
+                    .accessibilityIdentifier("historyMonthNext")
             }
         }
     }
@@ -108,7 +110,6 @@ struct HistoryMonthSlideHost: View {
         .buttonStyle(.plain)
         .padding(-6)
         .accessibilityLabel(PillieLocalization.string(key, locale: locale))
-        .accessibilityIdentifier(delta < 0 ? "historyMonthPrevious" : "historyMonthNext")
     }
 
     private var weekdayRow: some View {
