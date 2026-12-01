@@ -274,15 +274,12 @@ private struct AppBlockingCard: View {
                 )
                 .opacity(isOn ? 1 : 0.45)
                 Spacer(minLength: 0)
-                Toggle(isOn: switchValue) {
-                    Text(PillieLocalization.string("settings.section.blocking", locale: locale))
-                }
-                .toggleStyle(PillieSwitchStyle(onTrack: PillieTheme.coral))
-                .labelsHidden()
-                .fixedSize()
-                .accessibilityLabel(PillieLocalization.string("settings.section.blocking", locale: locale))
-                .accessibilityValue(SettingsPresentation.blockingToggleStatus(isEnabled: isOn, locale: locale))
-                .accessibilityIdentifier("blockedAppsEnabledToggle")
+                Toggle(isOn: switchValue) { EmptyView() }
+                    .toggleStyle(PillieSwitchStyle(onTrack: PillieTheme.coral))
+                    .fixedSize()
+                    .accessibilityLabel(PillieLocalization.string("settings.section.blocking", locale: locale))
+                    .accessibilityValue(SettingsPresentation.blockingToggleStatus(isEnabled: isOn, locale: locale))
+                    .accessibilityIdentifier("blockedAppsEnabledToggle")
             }
             if isOn {
                 words.accessibilityIdentifier("blockedAppsCardOn")
