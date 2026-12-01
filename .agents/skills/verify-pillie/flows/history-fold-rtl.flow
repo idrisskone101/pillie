@@ -1,0 +1,22 @@
+# History fold in Arabic, right to left (ENG-269): fold with the grabber, read
+# the list, select a day from it, open the month again.
+launch -AppleLanguages "(ar)" -AppleLocale ar
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl pillie://debug/history-state?state=board&lang=ar
+wait id developerMenuAvatarButton 15
+tap --label السجل
+wait id historyFoldGrabber 10
+shot open
+tap --id historyFoldGrabber
+wait id historyListDay.2026-11.16 10
+expect id historyDay.2026-11.17
+expect-not id historyEditableDay.2026-11.1
+shot folded
+tap --id historyListDay.2026-11.10
+wait id historyDayAction.taken 10
+wait id historyEditableDay.2026-11.10 10
+shot list-day-selected
+tap --id historyFoldGrabber
+wait id historyEditableDay.2026-11.1 10
+expect-not id historyListDay.2026-11.16
+shot open-again

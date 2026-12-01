@@ -1,0 +1,90 @@
+# History fold (ENG-269): pulling the white month card up, or tapping its
+# grabber, folds the month to one week and lists the past days under the day
+# card, newest first. Board seed: November 2026, pills 4 and 10 missed, today
+# the 17th, break 22 to 28.
+launch
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl pillie://debug/history-state?state=board&lang=en
+wait text Today 15
+tap --label History
+wait id historyMonthTitle 10
+wait text "Pill 17 is due at" 10
+wait label "Show this week" 10
+expect-not id historyListDay.2026-11.16
+shot open
+# A pull up that starts on the day card: the fold's own pan takes it, the page does not scroll.
+swipe --start-x 200 --start-y 640 --end-x 200 --end-y 400 --duration 0.5
+wait label "Show the month" 10
+wait id historyListDay.2026-11.16 10
+expect id historyDay.2026-11.17
+expect id historyEditableDay.2026-11.15
+expect-not id historyEditableDay.2026-11.1
+expect-not id historyDay.2026-11.29
+expect label "Monday 16"
+expect id historyListDay.2026-11.10
+shot folded-by-pull
+# A row selects its day: the day card shows it and the week row moves to its week.
+tap --id historyListDay.2026-11.10
+wait text "Pill 10 is still in the pack" 10
+wait id historyEditableDay.2026-11.10 10
+expect-not id historyDay.2026-11.17
+shot list-day-selected
+tap --id historyDayAction.taken
+wait text "Pill 10 taken" 10
+wait label "November 10, 2026: Done" 10
+shot corrected-while-folded
+tap --id historyDayAction.unlogged
+wait text "Pill 10 is still in the pack" 10
+wait label "November 10, 2026: Missed" 10
+# The same row again goes back to today and this week.
+tap --id historyListDay.2026-11.10
+wait text "Pill 17 is due at" 10
+wait id historyDay.2026-11.17 10
+shot back-to-this-week
+# Paging the month keeps the fold: a past month rests on its last week.
+tap --id historyMonthPrevious
+wait text "October 2026" 10
+expect label "Show the month"
+shot folded-previous-month
+tap --id historyMonthNext
+wait text "November 2026" 10
+wait id historyDay.2026-11.17 10
+# A pull down from the top of the page opens the month again.
+swipe --start-x 200 --start-y 430 --end-x 200 --end-y 680 --duration 0.5
+wait label "Show this week" 10
+wait id historyEditableDay.2026-11.1 10
+expect id historyDay.2026-11.29
+expect-not id historyListDay.2026-11.16
+shot open-by-pull
+tap --id historyFoldGrabber
+wait label "Show the month" 10
+wait id historyListDay.2026-11.16 10
+shot folded-by-grabber
+tap --id historyFoldGrabber
+wait label "Show this week" 10
+expect-not id historyListDay.2026-11.16
+shot open-by-grabber
+# Pills from before Pillie are listed as taken, with the pale dot.
+openurl pillie://debug/history-state?state=midpack&lang=en
+wait text "November 2026" 10
+tap --id historyFoldGrabber
+wait id historyListDay.2026-11.16 10
+shot folded-before-pillie
+tap --id historyFoldGrabber
+wait label "Show this week" 10
+# A first day has nothing to list: the day card ends the white card (ENG-256).
+openurl pillie://debug/history-state?state=dayone&lang=en
+wait text "November 2026" 10
+tap --id historyFoldGrabber
+wait label "Show the month" 10
+expect-not id historyListDay.2026-11.16
+shot folded-day-one
+tap --id historyFoldGrabber
+wait label "Show this week" 10
+# A passed break week is listed as break days.
+openurl pillie://debug/fixed-now?at=2026-11-29T15:00:00Z
+openurl pillie://debug/history-state?state=afterbreak&lang=en
+wait text "November 2026" 10
+tap --id historyFoldGrabber
+wait id historyListDay.2026-11.24 10
+shot folded-after-break

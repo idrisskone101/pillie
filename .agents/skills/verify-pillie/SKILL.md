@@ -65,7 +65,7 @@ Check `app_sha` in `report.json` against the commit you meant to prove. Flows ru
 `make ns-mac-flow FLOW=perf` (Mac: `make flow FLOW=perf`) writes:
 
 - `perf-launch.json`: 5 warm relaunches, ms from `simctl launch` until the accessibility tree is non-empty. It is a regression signal, not a cold-start number.
-- `frames.json`: the app's own frame probes (`Pillie/Pillie/Developer/TabSwitchFrameProbe.swift`) for idle, tab switching, and calendar paging, with dropped frames and the worst gap. Its `sha` field is the checkout, not the build; trust `app_sha`.
+- `frames.json`: the app's own frame probes (`Pillie/Pillie/Developer/TabSwitchFrameProbe.swift`) for idle, tab switching, calendar paging, and the History fold (by tap and by a scripted finger), with dropped frames and the worst gap. Its `sha` field is the checkout, not the build; trust `app_sha`.
 
 Compare against the same flow on `main` before you claim a perf change. `Pillie/PERF_CHECKLIST.md` holds the Instruments gates that need a real device or Xcode.
 

@@ -1,0 +1,52 @@
+# The fold's motion, frame by frame (ENG-269, spec ENG-251). `/history-fold`
+# holds the progress, so each shot is one point of the pull: week rows rising
+# under the weekday letters, weeks below fading between 5% and 40%, the day list
+# fading in between 15% and 65%. Then a real pull each way, recorded.
+launch
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl pillie://debug/history-state?state=board&lang=en
+wait text Today 15
+tap --label History
+wait text "Pill 17 is due at" 10
+statusbar clean
+shot p000
+openurl pillie://debug/history-fold?p=0.05
+sleep 1
+shot p005
+openurl pillie://debug/history-fold?p=0.15
+sleep 1
+shot p015
+openurl pillie://debug/history-fold?p=0.25
+sleep 1
+shot p025
+openurl pillie://debug/history-fold?p=0.4
+sleep 1
+shot p040
+openurl pillie://debug/history-fold?p=0.5
+sleep 1
+shot p050
+openurl pillie://debug/history-fold?p=0.65
+sleep 1
+shot p065
+openurl pillie://debug/history-fold?p=0.8
+sleep 1
+shot p080
+openurl pillie://debug/history-fold?p=0.999
+sleep 1
+shot p0999
+openurl pillie://debug/history-fold?p=1
+wait label "Show the month" 10
+shot p100
+openurl pillie://debug/history-fold?p=0
+wait label "Show this week" 10
+record start
+swipe --start-x 200 --start-y 640 --end-x 200 --end-y 400 --duration 0.6
+sleep 1
+swipe --start-x 200 --start-y 430 --end-x 200 --end-y 680 --duration 0.6
+sleep 1
+tap --id historyFoldGrabber
+sleep 1
+tap --id historyFoldGrabber
+sleep 1
+record stop
+statusbar clear

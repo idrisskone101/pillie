@@ -380,6 +380,7 @@ struct HistoryMonthSlideHost: View {
     private func reloadDayList() {
         guard let start = source.dayListStart else { return }
         dayList = source.dayList(from: start, limit: max(Self.dayListRun, dayList.rows.count))
+        if dayList.rows.isEmpty { dayListHeight = 0 }
     }
 
     private func loadMoreDays() {
