@@ -57,6 +57,9 @@ final class NotificationManager {
     private let cycleTransitionPrefix = "pillie_cycle_notice_"
     private let trialWarningPrefix = "pillie_trial_warning_"
     private let winbackPrefix = "pillie_winback_"
+    /// ENG-172 scheduled this outside the managed prefixes. Nothing schedules
+    /// it anymore; every rebuild cancels a copy that is still pending.
+    private let retiredTrialEndExtendReminderID = "pillie_trial_end_extend_renewal"
     private let categoryID = "PILL_REMINDER"
     /// The same reminder with Snooze, a Plus perk (ADR 0004).
     private let plusCategoryID = "PILL_REMINDER_PLUS"
@@ -183,6 +186,7 @@ final class NotificationManager {
         defer { os_signpost(.end, log: Self.perfLog, name: "reminderRebuild", signpostID: signpostID) }
 
         os_signpost(.event, log: Self.perfLog, name: "reminderRebuildReason", "%{public}s", reason)
+        removeRetiredTrialEndExtendReminder()
 
         // Ensure the extension has the latest taken state before scheduling
         store.syncTodayTakenToAppGroup()
@@ -659,30 +663,11 @@ final class NotificationManager {
         return UNNotificationRequest(identifier: id, content: content, trigger: trigger)
     }
 
-    // MARK: - Trial-end extend reminder (ENG-172)
-
-    /// Schedules the renewal reminder the extend card promised. Skipped when
-    /// notifications are not allowed: the card then showed the last day to
-    /// cancel instead of a reminder.
-    func scheduleTrialEndExtendReminder(
-        for offer: TrialEndExtendOffer,
-        calendar: Calendar = .current,
-        locale: Locale = PillieLocalization.appLocale
-    ) {
-        guard !isRunningTests,
-              let request = TrialEndExtendReminder.request(offer: offer, calendar: calendar, locale: locale)
-        else { return }
-        center.getAuthorizationStatus { [weak self] status in
-            guard let self, status.permitsNotificationScheduling else { return }
-            self.center.add(request) { [trackSchedulingError] error in
-                if let error { trackSchedulingError(error) }
-            }
-        }
-    }
-
-    func removeTrialEndExtendReminder() {
-        center.removePendingNotificationRequests(withIdentifiers: [TrialEndExtendReminder.identifier])
-        center.removeDeliveredNotifications(withIdentifiers: [TrialEndExtendReminder.identifier])
+    /// Cancels the retired extend-offer reminder. Pending and delivered copies
+    /// no-op once removed; a missing id is a no-op too.
+    func removeRetiredTrialEndExtendReminder() {
+        center.removePendingNotificationRequests(withIdentifiers: [retiredTrialEndExtendReminderID])
+        center.removeDeliveredNotifications(withIdentifiers: [retiredTrialEndExtendReminderID])
     }
 
     // MARK: - Removal

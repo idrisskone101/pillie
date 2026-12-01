@@ -16,7 +16,7 @@ struct HonestPaywallView: View {
     let onRestore: () -> Void
     let onDismiss: () -> Void
     let onContinueFree: (() -> Void)?
-    /// The extend offer or the purchase success sheet has taken the plans' place.
+    /// The purchase success sheet has taken the plans' place.
     var isSheetAway = false
     var phoneShield: PaywallPhoneShield = .paused
 
@@ -28,13 +28,13 @@ struct HonestPaywallView: View {
     }
 
     private var awayOffset: CGFloat {
-        isSheetAway && !accessibilityReduceMotion ? TrialEndExtendSwap.plansDrop : 0
+        isSheetAway && !accessibilityReduceMotion ? PaywallCoverMotion.plansDrop : 0
     }
 
     /// Below the sheet's edge the phone is clipped; once the sheet has gone,
     /// the whole phone shows behind the offer, so the clip lifts too.
     private var heroClipExtra: CGFloat {
-        sheetOffset + (isSheetAway ? TrialEndExtendSwap.plansDrop : 0)
+        sheetOffset + (isSheetAway ? PaywallCoverMotion.plansDrop : 0)
     }
 
     private var phoneOffset: CGFloat {
@@ -64,7 +64,7 @@ struct HonestPaywallView: View {
             }
         }
         .animation(
-            TrialEndExtendSwap.animation(arriving: !isSheetAway, reduceMotion: accessibilityReduceMotion),
+            PaywallCoverMotion.animation(arriving: !isSheetAway, reduceMotion: accessibilityReduceMotion),
             value: isSheetAway
         )
         .onAppear {

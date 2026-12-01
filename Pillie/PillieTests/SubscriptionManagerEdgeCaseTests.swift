@@ -101,6 +101,22 @@ final class SubscriptionManagerEdgeCaseTests: XCTestCase {
         XCTAssertTrue(SubscriptionManager.shared.hasEntitlement)
     }
 
+    func testRetiredExtendAnnualKeepsPlusThroughTheSharedEntitlement() {
+        XCTAssertEqual(
+            SubscriptionManager.extendAnnualProductID,
+            "com.idrisskone.pillie.plus.annual.extend"
+        )
+        SubscriptionManager.shared.setPlusForTesting(false)
+
+        let outcome = SubscriptionManager.shared.applyRestoreResult(
+            isPlusEntitlementActive: true
+        )
+
+        XCTAssertEqual(outcome.analyticsEvent, .restoreSucceeded)
+        XCTAssertTrue(SubscriptionManager.shared.hasEntitlement)
+        XCTAssertTrue(SubscriptionManager.shared.hasPlusAccess)
+    }
+
     func testLifetimeRestoreActivatesSharedPlusEntitlement() {
         SubscriptionManager.shared.setPlusForTesting(false)
 
