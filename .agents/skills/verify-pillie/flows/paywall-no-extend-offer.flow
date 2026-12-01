@@ -1,6 +1,8 @@
 # The trial-end wall no longer raises the 7-more-days extend card.
 # An empty restore stays on the regular plans and shows the usual alert.
+# plus-home first: a fresh simulator launch is still onboarding.
 launch
+openurl pillie://debug/plus-home?lang=en
 wait text Today 15
 openurl pillie://debug/trial-end-paywall?lang=en
 wait text "Get your reminders and app blocking back." 20
@@ -12,6 +14,7 @@ expect-not text "No purchase found on this Apple Account"
 shot plans
 
 openurl pillie://debug/restore-outcome?result=none
+gesture scroll-down
 tap --label "Restore purchases"
 wait text "No subscription found" 10
 expect-not text "Start my free week"
