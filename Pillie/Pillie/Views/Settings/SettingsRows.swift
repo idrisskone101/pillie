@@ -74,6 +74,9 @@ struct SettingsNavigationRow: View {
     let title: String
     var value: SettingsRowValue = .none
     var trailing: CGFloat = 20
+    /// A long value wraps to a second line instead of shrinking to an
+    /// ellipsis ("No apps selected" in Japanese on the App blocking row).
+    var wrapsValue = false
     let action: () -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -93,6 +96,7 @@ struct SettingsNavigationRow: View {
                         .layoutPriority(1)
                     Spacer(minLength: 4)
                     valueText
+                        .multilineTextAlignment(.trailing)
                 }
                 PillieIcon(.chevronRight, tone: .muted, size: 16)
             }
@@ -121,7 +125,7 @@ struct SettingsNavigationRow: View {
             Text(text)
                 .font(.pillie(15))
                 .foregroundStyle(PillieTheme.textMuted)
-                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : (wrapsValue ? 2 : 1))
                 .minimumScaleFactor(0.75)
         case .plus:
             HStack(spacing: 4) {
@@ -250,6 +254,9 @@ struct SettingsToggleRow: View {
 /// The ink switch from the board: 52 by 32, a 26 white thumb. The thumb
 /// moves on Commit; Reduce Motion fades it on the calmer timing.
 struct PillieSwitchStyle: ToggleStyle {
+    /// Ink on white rows; coral on the dark App blocking card.
+    var onTrack: Color = PillieTheme.textPrimary
+
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
 
     func makeBody(configuration: Configuration) -> some View {
@@ -260,7 +267,7 @@ struct PillieSwitchStyle: ToggleStyle {
                 configuration.label
                 Spacer(minLength: 8)
                 Capsule()
-                    .fill(configuration.isOn ? PillieTheme.textPrimary : PillieTheme.hairline)
+                    .fill(configuration.isOn ? onTrack : PillieTheme.hairline)
                     .frame(width: 52, height: 32)
                     .overlay(alignment: configuration.isOn ? .trailing : .leading) {
                         Circle()

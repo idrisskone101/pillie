@@ -36,9 +36,9 @@ enum SettingsDestination: Hashable, Identifiable {
 
     var presentation: Presentation {
         switch self {
-        case .supplyReminder, .language:
+        case .supplyReminder, .language, .appBlocking:
             return .push
-        case .method, .reminderMessages, .cycleDay, .appBlocking, .upsell:
+        case .method, .reminderMessages, .cycleDay, .upsell:
             return .sheet
         #if DEBUG
         case .developerMenu:
