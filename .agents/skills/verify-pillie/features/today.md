@@ -1,14 +1,27 @@
 # Today
 
-Today is the home tab: the due action, this cycle's pill strip, the
-blocking/trial status surfaces, and (when eligible) the review ask.
+Today is the home tab. Since ENG-259 it is the A2 frame, top to bottom:
+the header (date, avatar, "Today" and the streak chip), the trial chip, one
+slot that holds a single strip, the card (pack for pills, countdown for patch
+and ring) painted in its state colour, and the blocking line under the card.
+The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
 
 ## Sub-features
 
-- `today-open` shows the home tab after launch, with the due action
-  reflected in the status card and the floating CTA.
-- `today-status-card` shows the reminder time and the due-action line; it
-  goes coral and reads "Checked in. Tap to undo." once taken.
+- `today-open` shows the home tab after launch, with the due action on the
+  floating CTA. There is no status card: the time lives on the card.
+- `today-header` shows the date, the avatar (`#developerMenuAvatarButton` in
+  Debug) and "Today" with `#homeStreakChip` ("Your streak, N"). A streak of
+  zero has no chip (ENG-256); it appears with the first check-in.
+- `today-slot` shows the first strip that applies, in `HomeStrip.first`
+  order: "Reminders are off" (today's status card, only while notifications
+  were refused before the first reminder), Plus setup, Protection off,
+  blocking setup, refill, review prompt. Never two at once.
+- `today-card-tone` paints the pack card coral when a pill is due, amber when
+  late, sage once taken, lavender on a break with nothing to take
+  (`HomeCardTone`). The countdown card stays white until ENG-267.
+- `today-blocking-line` (`#homeBlockingLine`) sits under the card while app
+  blocking is on and opens the blocked-apps editor.
 - `today-pill-pack-card` shows the V1 pack card for pill users
   (`HomePackCard`, ENG-145): "Pill 12 of 28" header, weekdays, grid, today
   ringed, an untaken pill past its reminder late (amber) and missed once the
@@ -43,7 +56,7 @@ blocking/trial status surfaces, and (when eligible) the review ask.
 - `today-trial-sheet` is status and commerce only: countdown hero, expiry
   date, a 14-day bar, a "What happens next" timeline (day-10 and day-13
   notices, then the expiry day), and the quiet `#trialKeepPlus` buy-early CTA.
-- `today-plus-setup` shows `#plusSetupStrip` under the status card during
+- `today-plus-setup` shows `#plusSetupStrip` in the slot during
   the trial until setup is complete or the sheet reaches Done. It opens the
   Plus setup sheet: Blocking, Messages, Reminders (inline
   `#plusSetupIntervalMenu` / `#plusSetupRepeatsMenu`), then Done. Steps carry
@@ -67,10 +80,12 @@ blocking/trial status surfaces, and (when eligible) the review ask.
 ## Driving it with flows
 
 - `flows/today-home.flow` — `fresh` + `/plus-home` for a deterministic
-  day-1 due pill (a fresh pack always starts untaken). Proves the status
-  card, the pill pack card, and the blocking card, then marks the pill
-  taken through the real path (floating CTA -> Shake to Confirm -> its tap
-  fallback), proves the taken state, and undoes it.
+  day-1 due pill (a fresh pack always starts untaken). Proves the header
+  with no streak chip, the blocking card in the slot, the pill pack card, and
+  that the Plus setup strip replaces the blocking card once a trial starts
+  (one strip at a time). Then marks the pill taken through the real path
+  (floating CTA -> Shake to Confirm -> its tap fallback), proves the taken
+  state and the streak chip, and undoes it.
 - `flows/today-trial.flow` — `/trial-eve-of-break` for the pack's last
   pill before the break week, then `/trial-clear` + `/trial-grant` +
   `/trial-age?days=5` for a deterministic mid-trial day. Proves
@@ -90,10 +105,10 @@ blocking/trial status surfaces, and (when eligible) the review ask.
   a fresh, unconfigured pack and outranks the review ask) before proving
   `homeReviewPromptCard`, then dismisses it.
 - `flows/today-first-reminder.flow` — real onboarding on pill 1 with "Not yet"
-  at a pinned 12:30 PM and an 8 PM reminder. Today's status card reads "8:00 PM" over
-  "First reminder" and the floating bar says "Your first reminder is tonight"
-  with a `#firstReminderTookIt` chip, which goes through shake confirm to the
-  logged state. The bar itself is not a button.
+  at a pinned 12:30 PM and an 8 PM reminder. The floating bar says "Your
+  first reminder is tonight" with a `#firstReminderTookIt` chip, which goes
+  through shake confirm to the logged state ("Taken today" on the card). The
+  bar itself is not a button. ENG-263 moves this into the card's tag.
 - `flows/today-first-reminder-due.flow` — the same onboarding at a pinned
   9 PM with an 8 AM reminder (ENG-163). Pill 1 is already past its reminder,
   so the planner's catch-up reminder fires within a minute. Today shows the
@@ -102,8 +117,9 @@ blocking/trial status surfaces, and (when eligible) the review ask.
   to `app.log`.
 - `flows/today-first-reminder-denied.flow` — the same onboarding as
   `today-first-reminder.flow`, but the notification prompt is denied
-  (ENG-169). The floating bar is the normal Take pill, and the status card
-  reads "8:00 PM" over "Reminders are off" with a `#remindersOffTurnOn` chip.
+  (ENG-169). The floating bar is the normal Take pill, and the slot holds
+  the "Reminders are off" strip (today's status card) with a
+  `#remindersOffTurnOn` chip.
   The flow does not tap the chip: the simulator's Settings reopens wherever
   it was last left.
 - `flows/today-pack-card.flow` — the pack card's last hormone pill, sugar
@@ -144,7 +160,7 @@ blocking/trial status surfaces, and (when eligible) the review ask.
   with an evening reminder and, before that reminder, logs the day-1 insert
   from Home's "Took it" chip (`#firstReminderTookIt`). The streak starts at 1.
 - `flows/today-ring-new-cycle-streak.flow` — logs a ring insert and removal,
-  then the on-time day-29 change: Home's streak reads 2, the shake hero
+  then the on-time day-29 change: Home's streak chip reads 2, the shake hero
   (`#shakeStreakHero`) promises 3, and Home reads 3 once the new cycle starts.
 - `flows/today-catch-up.flow` — a missed patch change stays loggable from
   Home until the next task day: day 16 reads Overdue with "Change patch" on
@@ -161,8 +177,8 @@ blocking/trial status surfaces, and (when eligible) the review ask.
   open sugar day as "Today" (never "Break") and as "Done" once taken; a
   21 only pill-free day stays "Nothing to take".
 - `flows/today-notification-complete.flow` — `/notification-complete` runs
-  the reminder's Complete action while Home is open; the status card, CTA and
-  pack card all flip to taken.
+  the reminder's Complete action while Home is open; the CTA and pack card
+  both flip to taken.
 - `flows/shake-confirm-stages.flow` steps the shake confirm's stop-motion clip
   for every method (pill with and without a streak, patch apply, change and
   remove, ring insert and remove, sugar pill), one shot per shake, then the streak
@@ -185,11 +201,6 @@ blocking/trial status surfaces, and (when eligible) the review ask.
 
 ## Gotchas
 
-- The floating CTA and the StatusCard subtitle can show the identical
-  due-action label (e.g. "Take pill") on screen at once; only the floating
-  Button answers hit testing, the same shape already proven for the
-  Today/History/Settings tab labels, so `tap --label` still resolves to the
-  CTA.
 - Shake detection cannot be driven on the simulator. Tap
   `#shakeConfirmStage` once per shake to step the stages, or
   `#shakeTapToConfirmFallback` ("Tap to check in instead") to finish at once.
@@ -199,9 +210,9 @@ blocking/trial status surfaces, and (when eligible) the review ask.
   whenever it needs the blocking card in its default (not dismissed) state.
   A Plus flow that taps the X and then moves the clock to a later day with
   something late or missed gets the card back once.
-- The Review Prompt card is gated behind every higher-priority card
-  (`ProtectionOffCard`, `BlockingStatusCard`, the refill banner) — dismiss
-  those first or the review card never renders.
+- The slot shows one strip. The Review Prompt card is last in
+  `HomeStrip.first`, so dismiss the blocking card (and finish or leave the
+  trial's Plus setup) first or the review card never renders.
 - `/trial-eve-of-break` and `/trial-break-week` are about the pill pack's
   break week (hormone-active vs. placebo days), not the trial clock. The
   trial counts 14 calendar days, so the break week does not pause it. Don't

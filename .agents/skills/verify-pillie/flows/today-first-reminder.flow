@@ -47,6 +47,6 @@ tap --id firstReminderTookIt
 wait id shakeTapToConfirmFallback 10
 tap --id shakeTapToConfirmFallback
 wait text "Checked in. Tap to undo." 15
-wait text "Your next one is" 10
+wait text "Taken today" 10  # the pack card; Home has no status card since ENG-259
 shot logged
 openurl pillie://debug/fixed-now?at=off
