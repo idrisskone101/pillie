@@ -213,6 +213,7 @@ final class TabSwitchFrameProbe: NSObject {
         let top = -scrollView.adjustedContentInset.top
         let bottom = max(top, scrollView.contentSize.height + scrollView.adjustedContentInset.bottom - scrollView.bounds.height)
         recordLayout(name: "home", key: "scroll_range", value: bottom - top)
+        emit("PILLIE_FRAMES home scroll view \(type(of: scrollView)) frame=\(scrollView.frame) content=\(scrollView.contentSize)")
         for _ in 0..<rounds {
             for (label, y) in [("home-down", bottom), ("home-up", top)] {
                 beginTransition(label: label, duration: 0.5)
@@ -227,19 +228,24 @@ final class TabSwitchFrameProbe: NSObject {
         emitSummary()
     }
 
-    /// The on-screen scroll view with the most to scroll: the selected tab's page.
+    /// The on-screen vertical scroll view with the most to scroll: the selected tab's page.
     private static func visibleScrollView() -> UIScrollView? {
         let window = UIApplication.shared.connectedScenes
             .compactMap { ($0 as? UIWindowScene)?.keyWindow }
             .first
         guard let window else { return nil }
+        func range(_ scrollView: UIScrollView) -> CGFloat {
+            scrollView.contentSize.height + scrollView.adjustedContentInset.bottom
+                + scrollView.adjustedContentInset.top - scrollView.bounds.height
+        }
         var best: UIScrollView?
         var stack: [UIView] = [window]
         while let view = stack.popLast() {
             if let scrollView = view as? UIScrollView,
-               !scrollView.isHidden,
-               window.bounds.contains(scrollView.convert(scrollView.bounds, to: window).integral.insetBy(dx: 1, dy: 1)),
-               scrollView.contentSize.height > (best?.contentSize.height ?? 0) {
+               !scrollView.isHidden, scrollView.window != nil,
+               scrollView.contentSize.width <= scrollView.bounds.width + 1,
+               window.bounds.insetBy(dx: -1, dy: -1).contains(scrollView.convert(scrollView.bounds, to: window)),
+               range(scrollView) > (best.map(range) ?? 0) {
                 best = scrollView
             }
             stack.append(contentsOf: view.subviews)

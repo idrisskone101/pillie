@@ -130,7 +130,7 @@ for name in "${names[@]}"; do
       run_one idle 20 -PillieIdleFrameProbe 1
       ;;
     homescroll)
-      run_one homescroll 30 -PillieHomeScrollLoop 1 -UIPreferredContentSizeCategoryName UICTContentSizeCategoryExtraExtraExtraLarge
+      run_one homescroll 30 -PillieHomeScrollLoop 1 -UIPreferredContentSizeCategoryName UICTContentSizeCategoryXXXL
       ;;
   esac
   cat "$LOG.$name" >>"$COMBINED"

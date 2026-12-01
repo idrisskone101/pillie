@@ -18,7 +18,7 @@ wait text "Clear your history?" 10
 tap --label "Clear and save"
 wait id homeTakeButton 10
 frames homescroll
-launch -UIPreferredContentSizeCategoryName UICTContentSizeCategoryExtraExtraExtraLarge
+launch -UIPreferredContentSizeCategoryName UICTContentSizeCategoryXXXL
 wait id homeTakeButton 15
 shot riding-top
 gesture scroll-down
