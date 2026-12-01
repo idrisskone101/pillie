@@ -188,7 +188,7 @@ private struct HomeGalleryCard: Identifiable {
         HomeGalleryCard(id: "a2-due-today", caption: "A2 day one · due today", tone: .due, regimen: twentyEight, todayIndex: 8, line: .tag(.dueToday, time: "8:00\u{202F}AM")),
         HomeGalleryCard(id: "a2-21-only", caption: "A2 21 then a week off", tone: .due, regimen: PackRegimen(activeDays: 21, breakDays: 7, breakKind: .noPills), todayIndex: 16),
         HomeGalleryCard(id: "a2-24-4", caption: "A2 24 + 4", tone: .due, regimen: PackRegimen(activeDays: 24, breakDays: 4), todayIndex: 16),
-        HomeGalleryCard(id: "a2-long", caption: "A2 long 84 + 7 · pill 38", tone: .due, regimen: PackRegimen(activeDays: 84, breakDays: 7), todayIndex: 37),
+        HomeGalleryCard(id: "a2-long", caption: "A2 long 84 + 7 · pill 38", tone: .due, regimen: PackRegimen(activeDays: 84, breakDays: 7, breakKind: .noPills), todayIndex: 37),
         HomeGalleryCard(id: "a2-late", caption: "A2 late (ENG-265 restyles)", tone: .late, regimen: twentyEight, todayIndex: 16, marks: [16: .late], line: .subtitle("Late · still time until 8:00\u{202F}AM tomorrow")),
         HomeGalleryCard(id: "a2-taken", caption: "A2 taken (ENG-265 restyles)", tone: .done, regimen: twentyEight, todayIndex: 16, marks: [16: .taken], line: .subtitle("Taken today"), take: .undo),
         HomeGalleryCard(id: "a2-break", caption: "A2 break (ENG-265 restyles)", tone: .rest, regimen: PackRegimen(activeDays: 21, breakDays: 7, breakKind: .noPills), todayIndex: 23, line: .subtitle("Nothing to take · new pack Sunday"), take: nil),

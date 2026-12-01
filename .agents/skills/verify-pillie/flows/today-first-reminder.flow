@@ -41,9 +41,11 @@ tap --id blockingRehearsalPrimary
 wait id protectionPlanReadyStartButton
 tap --id protectionPlanReadyStartButton
 sleep 2
-wait text "Your first reminder is tonight" 10
+wait id homePackDueTag 10  # ENG-256: the first reminder lives in the card's tag
+expect text "First reminder 8:00 PM"
+expect-not id firstReminderTookIt
 shot first-reminder-home
-tap --id firstReminderTookIt
+tap --id homeTakeButton
 wait id shakeTapToConfirmFallback 10
 tap --id shakeTapToConfirmFallback
 wait text "Checked in. Tap to undo." 15

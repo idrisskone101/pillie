@@ -8,8 +8,9 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
 
 ## Sub-features
 
-- `today-open` shows the home tab after launch, with the due action on the
-  floating CTA. There is no status card: the time lives on the card.
+- `today-open` shows the home tab after launch. Pill users take the dose from
+  the card's own button (ENG-263); patch and ring users keep the floating CTA.
+  There is no status card: the time lives on the card.
 - `today-header` shows the date, the avatar (`#developerMenuAvatarButton` in
   Debug) and "Today" with `#homeStreakChip` ("Your streak, N"). A streak of
   zero has no chip (ENG-256); it appears with the first check-in.
@@ -22,21 +23,34 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   (`HomeCardTone`). The countdown card stays white until ENG-267.
 - `today-blocking-line` (`#homeBlockingLine`) sits under the card while app
   blocking is on and opens the blocked-apps editor.
-- `today-pill-pack-card` shows the V1 pack card for pill users
-  (`HomePackCard`, ENG-145): "Pill 12 of 28" header, weekdays, grid, today
-  ringed, an untaken pill past its reminder late (amber) and missed once the
-  next reminder fires (ENG-148), "…" menu (`#homePackOptions`) with Change pack type
-  (`#homePackChangeType`, the onboarding pack sheet) and Start new. A log pops today's
-  tile once Home is visible again.
+- `today-pill-pack-card` shows the A2 pack card for pill users
+  (`HomePackCard`, ENG-263): "Pill 17 of 28" title, a white tag
+  (`#homePackDueTag`) reading "Due 8:00 AM", "Due today" when setup ended
+  after the day's reminder, or the bell and "First reminder 8:00 AM" until the
+  first reminder goes out (ENG-256). Under it the weekdays (today's bold),
+  the round blisters with today ringed and the hand badge, and the dark
+  `#homeTakeButton` "Take pill N" ("Take sugar pill N" on a sugar day). When
+  the card runs past the tab capsule the button rides 10 above the capsule
+  and the pack slides under it. At the five accessibility sizes the button
+  sits under the tag, above the pack. The "…" glass menu (`#homePackOptions`)
+  has Change pack type (`#homePackChangeType`, the onboarding pack sheet) and
+  Start new. Late, missed, taken, sugar and break keep their V1 lines in the
+  card's colours until ENG-265; taken shows `#homeUndoButton` ("Checked in.
+  Tap to undo.") under the pack. On new pack day the card shows the next pack
+  sealed with pill 1 ringed, and "Take pill 1" starts it and takes the pill.
+  A log pops today's tile once Home is visible again. `pillie://debug/pack-card`
+  opens with the A2 cards (due, 375 wide, first reminder, due today, 21 then a
+  week off, 24 + 4, long pack, and the late, taken and break cards).
 - `today-countdown-card` shows the V4 countdown card for patch and ring
   users (`HomeCountdownCard`, ENG-149): gauge with the patch, sachet or ring
   art, a day countdown or "Today" / "Late" / "Overdue", and the milestone
   track (Patch 1, Patch 2, Patch 3, Off, New pack; or In, Out, Back in).
   States come from `HomeCountdownProgress`. The "…" menu
   (`#homeCountdownOptions`) starts a new cycle. It has no log button.
-- `today-mark-taken` is the real user path: tap the floating CTA, then
-  Shake to Confirm (or its tap-to-confirm fallback), which marks today taken
-  — and the same button undoes it.
+- `today-mark-taken` is the real user path: tap the card's Take button
+  (patch and ring: the floating CTA), then Shake to Confirm (or its
+  tap-to-confirm fallback), which marks today taken. The undo line in the
+  card (patch and ring: the same floating button) undoes it.
 - `today-blocking-card` shows `homeBlockingStatusCard` while app blocking
   isn't set up yet. Its X hides it until a check-in next goes late or is
   missed, when the setup card comes back once; a second X is final
@@ -45,8 +59,9 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   setup sheet and trial day 3.
 - `today-protection-off` shows `homeProtectionOffCard` once Plus Access ends
   for a user who had saved blocker config — persistent, no dismissal.
-- `today-refill-banner` shows the refill/new-cycle card once the pack is
-  fully elapsed.
+- `today-refill-banner` shows the refill strip once a patch or ring cycle is
+  fully elapsed. A finished pill pack has no strip: its card starts the next
+  pack (ENG-256).
 - `today-review-prompt` shows `homeReviewPromptCard` once an unbroken Streak
   clears the method-aware threshold and no higher-priority card is showing;
   it can be soft-dismissed.
@@ -67,7 +82,8 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
 ## How to get to it (user POV)
 
 - Launch the app. Today is the default tab.
-- Tap the floating action button to log today's dose. Plus users confirm
+- Tap "Take pill N" under the pack (patch and ring: the floating button) to
+  log today's dose. Plus users confirm
   with a physical shake, or its "Tap to check in instead" fallback for
   accessibility.
 - Tap "Checked in. Tap to undo." to undo a mistaken tap.
@@ -83,7 +99,7 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   day-1 due pill (a fresh pack always starts untaken). Proves the header
   with no streak chip, the blocking card alone in the slot, and the pill pack
   card (amber once the pinned clock makes pill 11 late). Then marks the pill taken through the real path
-  (floating CTA -> Shake to Confirm -> its tap fallback), proves the taken
+  (`#homeTakeButton` -> Shake to Confirm -> its tap fallback), proves the taken
   state and the streak chip, and undoes it.
 - `flows/today-trial.flow` — `/trial-eve-of-break` for the pack's last
   pill before the break week, then `/trial-clear` + `/trial-grant` +
@@ -104,27 +120,29 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   a fresh, unconfigured pack and outranks the review ask) before proving
   `homeReviewPromptCard`, then dismisses it.
 - `flows/today-first-reminder.flow` — real onboarding on pill 1 with "Not yet"
-  at a pinned 12:30 PM and an 8 PM reminder. The floating bar says "Your
-  first reminder is tonight" with a `#firstReminderTookIt` chip, which goes
-  through shake confirm to the logged state ("Taken today" on the card). The
-  bar itself is not a button. ENG-263 moves this into the card's tag.
+  at a pinned 12:30 PM and an 8 PM reminder. The card's tag reads "First
+  reminder 8:00 PM" with the bell, there is no `#firstReminderTookIt` chip,
+  and `#homeTakeButton` goes through shake confirm to the logged state
+  ("Taken today" on the card).
 - `flows/today-first-reminder-due.flow` — the same onboarding at a pinned
   9 PM with an 8 AM reminder (ENG-163). Pill 1 is already past its reminder,
   so the planner's catch-up reminder fires within a minute. Today shows the
   normal Take state, with no "Your first reminder" line and no
-  `#firstReminderTookIt` chip. The flow ends by dumping pending notifications
+  `#firstReminderTookIt` chip, and the tag reads "Due today": the first day
+  is never late. The flow ends by dumping pending notifications
   to `app.log`.
 - `flows/today-first-reminder-denied.flow` — the same onboarding as
   `today-first-reminder.flow`, but the notification prompt is denied
-  (ENG-169). The floating bar is the normal Take pill, and the slot holds
-  the "Reminders are off" strip (today's status card) with a
-  `#remindersOffTurnOn` chip.
+  (ENG-169). The card shows the normal "Take pill 1" and a "Due 8:00 PM"
+  tag, and the slot holds the "Reminders are off" strip (today's status card)
+  with a `#remindersOffTurnOn` chip.
   The flow does not tap the chip: the simulator's Settings reopens wherever
   it was last left.
 - `flows/today-pack-card.flow` — the pack card's last hormone pill, sugar
-  week, and finished pack headers via `/trial-eve-of-break`,
-  `/trial-break-week`, and a pinned `/fixed-now` one day later. An unlogged
-  sugar pill closes as a break, so the finished pack never reads as missed.
+  week, and new pack day via `/trial-eve-of-break`, `/trial-break-week`, and a
+  pinned `/fixed-now` one day later. An unlogged sugar pill closes as a
+  break, so the day after never reads as missed. New pack day shows "Pill 1
+  of 28" and "Take pill 1", which starts the pack and logs pill 1.
 - `flows/today-late-missed.flow` — pins the clock to midday, then
   `/trial-eve-of-break` leaves pill 21 untaken past its reminder: the tile is
   late and the header reads "Late · still time until 8:00 AM tomorrow". One
@@ -170,8 +188,9 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
 - `pillie://debug/countdown-card` opens a gallery of the 16 Paper lifecycle
   cards built from fixed `HomeCountdownProgress` values.
 - `flows/today-long-pack.flow` — onboarding picks a Custom 88 + 3 pack, then
-  Home opens its card on the page with today ("Weeks 5 to 8 of 13").
-- `flows/today-sugar-pill.flow` — a 21 + 7 sugar day is due ("Take pill"),
+  Home opens its card on the page with today ("Weeks 5 to 8 of 13"). The last
+  page shows the pack's last four weeks ("Weeks 10 to 13 of 13", ENG-253).
+- `flows/today-sugar-pill.flow` — a 21 + 7 sugar day is due ("Take sugar pill 7"),
   logs, undoes and logs again without moving the streak; History reads the
   open sugar day as "Today" (never "Break") and as "Done" once taken; a
   21 only pill-free day stays "Nothing to take".
