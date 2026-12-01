@@ -4411,6 +4411,74 @@
       "en": "stay paused until you check in",
       "de": "bleiben pausiert, bis du abhakst",
       "it": "restano in pausa finché non confermi"
+    },
+    {
+      "issue": "ENG-270",
+      "table": "Localizable",
+      "key": "settings.cycle_day.of_total",
+      "create": true,
+      "comment": "Small trailing count after the big pill name on the Cycle day sheet: \"Pill 17\" then \"of 28\"",
+      "en": "of %lld",
+      "de": "von %lld",
+      "it": "di %lld"
+    },
+    {
+      "issue": "ENG-270",
+      "table": "Localizable",
+      "key": "settings.cycle_day.swipe_hint",
+      "create": true,
+      "comment": "Cycle day sheet hint under the week of pills [health]",
+      "en": "Swipe for another week. Earlier days count as done. Nothing gets marked missed.",
+      "de": "Wische für eine andere Woche. Frühere Tage gelten als erledigt. Kein Tag wird als verpasst markiert.",
+      "it": "Scorri per vedere un'altra settimana. I giorni precedenti contano come fatti. Nessuno viene segnato come saltato."
+    },
+    {
+      "issue": "ENG-271",
+      "table": "Localizable",
+      "key": "settings.supply_reminder.toggle",
+      "create": true,
+      "comment": "Supply reminder screen: switch that turns the restock reminder on and off",
+      "en": "Remind me to restock",
+      "de": "Ans Nachkaufen erinnern",
+      "it": "Ricordami di fare scorta"
+    },
+    {
+      "issue": "ENG-271",
+      "table": "Localizable",
+      "key": "settings.supply_reminder.before_end",
+      "create": true,
+      "comment": "Supply reminder screen: stepper label; its value reads \"3 days\" or \"1 patch left\"",
+      "en": "Before the pack ends",
+      "de": "Bevor die Packung endet",
+      "it": "Prima che finisca la confezione"
+    },
+    {
+      "issue": "ENG-271",
+      "table": "Localizable",
+      "key": "settings.supply_reminder.date.this_pack",
+      "create": true,
+      "comment": "Supply reminder screen: the date the reminder arrives, in the current pack. %@ is a date like \"Wednesday, November 25\"",
+      "en": "With this pack, that is %@.",
+      "de": "Mit dieser Packung ist das am %@.",
+      "it": "Con questa confezione, sarà %@."
+    },
+    {
+      "issue": "ENG-271",
+      "table": "Localizable",
+      "key": "settings.supply_reminder.date.next_pack",
+      "create": true,
+      "comment": "Supply reminder screen: the date the reminder arrives, in the next pack. %@ is a date like \"Wednesday, November 25\"",
+      "en": "With your next pack, that is %@.",
+      "de": "Mit deiner nächsten Packung ist das am %@.",
+      "it": "Con la prossima confezione, sarà %@."
+    },
+    {
+      "issue": "ENG-272",
+      "table": "Localizable",
+      "key": "settings.language.helper",
+      "en": "Overrides the iPhone language for Pillie only, including its reminders.",
+      "de": "Überschreibt die iPhone-Sprache nur für Pillie, auch bei den Erinnerungen.",
+      "it": "Sostituisce la lingua dell’iPhone solo in Pillie, promemoria inclusi."
     }
   ]
 }

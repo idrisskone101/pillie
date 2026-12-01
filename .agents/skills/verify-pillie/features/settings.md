@@ -14,6 +14,11 @@ open their editor through one table, `SettingsDestination`
 or push, and `SettingsView.destination(_:)` builds the screen. The root sits
 in a `NavigationStack`, so a row can push a sub-screen; the tab pane's edge
 swipe stands down while a screen is pushed (`TabPaneContainer.swift`).
+Pushed sub-screens (Supply reminder, Language) are built on
+`SettingsSubScreen` (`Views/Settings/SettingsSubScreen.swift`): the clear
+glass back button (`#settingsSubScreenBack`, VoiceOver "Back") and the title
+stay pinned at the top while the page scrolls under them. The system
+navigation bar is hidden; the left-edge swipe still goes back.
 
 - `settings-open` selects the Settings tab; title `settings.navigation.title`
   -> "Settings".
@@ -44,16 +49,34 @@ swipe stands down while a screen is pushed (`TabPaneContainer.swift`).
   `#reminder-words-cancel`, checkmark `#reminder-words-done`, Reset
   `#reminder-words-reset`), a Tone control (`#reminder-tone-gentle` …) and
   pinned Save/Cancel; a free account gets a `PlusUpsellSheet` instead. `CustomReminderMessagesEditor.swift`.
-- `settings-supply-reminder` - "Supply reminder" ("5 days before", or "1 patch
-  left" for the patch; hidden entirely for the ring method) opens
-  `RefillReminderThresholdEditor`.
+- `settings-supply-reminder` - "Supply reminder" ("5 days before", "1 patch
+  left" for the patch, "Off" when switched off; hidden entirely for the ring
+  method) pushes `SupplyReminderScreen` (ENG-271): a switch
+  (`#supplyReminderToggle`, "Remind me to restock"), a stepper
+  (`#supplyReminderThreshold`, "Before the pack ends", 3/5/7 days or 1/2
+  patches, buttons labeled "Before the pack ends, 7 days") and a line
+  (`#supplyReminderDate`) with the real date the reminder arrives: "With this
+  pack, that is Wednesday, November 25." or "With your next pack, ..." once
+  this pack's moment passed. The date comes from
+  `ReminderSchedulePlanner.supplyReminderMoment`, the same function that plans
+  the notification. Every change saves and reschedules at once; off hides the
+  stepper and the line and plans no supply notification.
 - `settings-smart-reminders` - "Follow up every" and "Repeat up to" edit in
   place with minus and plus (`SettingsStepperRow`): ids
   `#settingsFollowUpInterval` and `#settingsFollowUpRepeats` (the adjustable
   label), with `.increase` / `.decrease` on the buttons. Each tap saves and
   reschedules. A free account sees "Plus" with a lock, and either row opens
   the follow-ups `PlusUpsellSheet`.
-- `settings-cycle-day` - "Cycle day" row ("Day 17") opens `CycleDayEditor`;
+- `settings-cycle-day` - "Cycle day" row ("Day 17") opens, for the pill,
+  `CycleDaySheet` (ENG-270): "Pill 17 of 28" (`#cycleDayTitle`) over one week
+  of the pack as the Home blisters (`#cycleDayTile.N`, N = day in the pack),
+  the picked pill ringed in ink with a tap badge and the weekday row
+  relabeled so its column is today. Earlier pills show as taken. Swipe the
+  week card (`#cycleDayWeek`) for another week; the dots (or "Week 3 of 14"
+  past 12 weeks, `#cycleDayWeekIndicator`) follow. Save (`#cycleDaySave`)
+  calls `store.updateCycleDay`; dragging the sheet down changes nothing.
+  The patch and ring keep the old `CycleDayEditor` stepper (the board is
+  pill only);
   the "Break-week notice" switch (`#settingsBreakNoticeToggle`) beside it is
   free for everyone (no lock).
 - `settings-blocking` - the App blocking card (`#settingsAppBlockingRow`)
@@ -74,8 +97,12 @@ swipe stands down while a screen is pushed (`TabPaneContainer.swift`).
 - `settings-subscription` — "Pillie Plus" row opens the system manage-
   subscriptions sheet for an active subscriber, or the honest paywall
   (`entry: .settingsSubscription`) for everyone else.
-- `settings-language` — "Language" row (`#settingsLanguageRow`) opens
-  `LanguagePickerSheet`.
+- `settings-language` — "Language" row (`#settingsLanguageRow`) pushes
+  `LanguageScreen` (ENG-272): all 44 rows in one white card
+  (`#languageRow.<code>`, `#languageRow.system` for Match iPhone), the
+  current one bold with an ink check, scrolled into view on open. A tap
+  switches the app language and the screen stays, already re-rendered in the
+  new language.
 - `settings-support` — "Share an idea" / "Report a problem" rows open a
   `mailto:` composer via `OpenLine`, with a copy-address fallback alert when
   no mail client is configured.
@@ -98,8 +125,24 @@ swipe stands down while a screen is pushed (`TabPaneContainer.swift`).
   Plus-gated rows show their real controls, not a `PlusUpsellSheet`), drags
   the ruler two hours later and back, steps both follow-up steppers up and
   down, flips the break-week switch off and on, then opens Reminder messages,
-  Method, Cycle day, Supply reminder and App blocking in turn, shooting each
-  open sheet and closing it without saving.
+  Method, Cycle day, Supply reminder and App blocking in turn. Cycle day: tap
+  pill 3, swipe a week, drag the sheet away, and the row still reads Day 1.
+  Supply reminder (clock pinned to 1 Dec): the date line follows each stepper
+  tap, the switch hides it, the back button and the left-edge swipe both
+  return to Settings with the new value on the row.
+- `flows/settings-supply-reminder.flow` (ENG-271) — pins the clock on pill
+  17 of 21 + 7, grants notifications, and dumps the pending requests to
+  `app.log` three times: the `pillie_refill_reminder_` request fires on the
+  date the screen prints (8 Dec at 5 days, 6 Dec at 7 days), and is gone
+  once the switch is off.
+- `flows/settings-cycle-day.flow` (ENG-270) — pins the clock, opens the
+  Cycle day sheet on pill 17 of 21 + 7, taps pill 19 and saves (the row reads
+  Day 19 and Home reads "Pill 19 of 28"), then opens it on a 24 + 4 sugar
+  pill, a custom 30 + 5 no-pill break day, and a long 88 + 3 pack ("Week 6 of
+  13", swiped to the next week), and finally the patch and ring stepper.
+  Packs are set with `/pill-pack?active=&break=&kind=sugar|none&day=`.
+- `flows/settings-cycle-day-rtl.flow` (ENG-270) — the same sheet in Arabic:
+  the week reads right to left and a left-to-right swipe shows the next week.
 - `flows/blocking-screen-time-refused.flow` — makes Screen Time refuse
   (`/screen-time-refused`), then opens the blocked-apps editor from the Home
   card, Settings, and the Plus setup strip. Each must show the refusal and
@@ -121,8 +164,9 @@ swipe stands down while a screen is pushed (`TabPaneContainer.swift`).
   closes it on the current method, switches to Patch and Ring through it, saves the ring, then reopens on an established patch
   routine (day 10) to prove the dial seeds on patch 2, and closes with ✕.
 - `flows/settings-language.flow` — opens the Language row, switches to
-  German, proves German strings appear (nav title "Einstellungen", sheet
-  header "Sprache"), then switches back to English.
+  German (the screen stays and its title becomes "Sprache", the tab bar
+  "Einstellungen"), then Arabic, then English, scrolls to the end of the list
+  and goes back.
 - `flows/notifications-app-language.flow` — on an English simulator, grants
   notifications, dumps the pending reminders to `app.log`, picks Deutsch in
   the Language row, and dumps again. Every pending reminder keeps its
@@ -154,10 +198,11 @@ swipe stands down while a screen is pushed (`TabPaneContainer.swift`).
   without saving through its ✕ button (`#protocolEditorClose`).
   `CustomReminderMessagesEditor` is also `.large` and has an explicit "Cancel"
   button (`global.action.cancel` -> "Cancel").
-- `RefillReminderThresholdEditor` and `CycleDayEditor` present at a partial `.height(N)` detent with no Cancel or
-  Close button and no `.interactiveDismissDisabled()` — dismiss by tapping
-  the dimmed area above the sheet, not by hunting for a label that isn't
-  there.
+- `CycleDaySheet` (and the patch and ring `CycleDayEditor`) present at a
+  partial `.height(N)` detent with no Cancel or Close button: dismiss by
+  dragging it down or tapping the dimmed area above it.
+- Supply reminder and Language are pushed, not sheets: leave them with
+  `tap --id settingsSubScreenBack` (or a left-edge swipe).
 - `BlockedAppsEditor`'s "Done" button (`global.action.done` -> "Done") calls
   `saveSelectionAndReconcile` even with an empty selection — prefer the
   scrim-tap dismiss above if you only want to look at it.

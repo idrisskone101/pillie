@@ -110,7 +110,8 @@ struct PackCard<Header: View, Footer: View>: View {
 
             weekdayRow
 
-            grid(layout: layout, states: displayed ?? layout.states)
+            // A pack swapped for one of another length renders once before `play` resets `displayed`.
+            grid(layout: layout, states: displayed.flatMap { $0.count == layout.totalDays ? $0 : nil } ?? layout.states)
                 .onGeometryChange(for: CGFloat.self) {
                     $0.frame(in: .named(Self.coordinateSpace)).minY
                 } action: { gridTop in
