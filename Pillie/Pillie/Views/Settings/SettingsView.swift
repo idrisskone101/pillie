@@ -16,444 +16,22 @@ struct SettingsView: View {
     @Environment(\.openURL) private var openURL
     @State private var appeared = false
     @State private var hasAnimatedIn = false
-    @State private var showTimeEditor = false
-    @State private var showIntervalEditor = false
-    @State private var showRetryLimitEditor = false
-    @State private var showRefillReminderEditor = false
-    @State private var showProtocolEditor = false
-    @State private var showCycleDayEditor = false
-    @State private var showBlockedAppsEditor = false
-    @State private var showBlockingUpsell = false
-    @State private var showSmartRemindersUpsell = false
-    @State private var showCustomRemindersEditor = false
-    @State private var showCustomRemindersUpsell = false
+    /// Pushed sub-screens. See `SettingsDestination.presentation`.
+    @State private var path: [SettingsDestination] = []
+    @State private var sheet: SettingsDestination?
     @State private var showPaywall = false
-    @State private var showLanguagePicker = false
     @State private var showManageSubscription = false
     @State private var showOpenLineMailFallback = false
-    #if DEBUG
-    @State private var showDeveloperMenu = false
-    #endif
 
     private let settingsFeedback = SettingsInteractionFeedback()
 
-    private var greeting: String { PillieLocalization.string("today.greeting", locale: locale) }
-
     var body: some View {
-        ScrollView(.vertical, showsIndicators: false) {
-            VStack(alignment: .leading, spacing: 24) {
-                PrimaryTitleAnchor(
-                    title: PillieLocalization.string(
-                        "settings.navigation.title",
-                        locale: locale
-                    ),
-                    titleFont: .pillieExtraBold(36),
-                    showsAccessorySlot: true,
-                    accessory: nil
-                )
-                    .modifier(FadeInUp(appeared: appeared, delay: 0))
-
-                // MARK: - My Pillie
-                sectionHeader(PillieLocalization.string(
-                    "settings.section.my_pillie",
-                    locale: locale
-                ))
-                    .modifier(FadeInUp(appeared: appeared, delay: 0))
-
-                settingsCard {
-                    Button {
-                        openSettingSheet { showProtocolEditor = true }
-                        ProductAnalyticsTelemetry.live.protocolSettingsOpened()
-                    } label: {
-                        settingsRow(
-                            PillieLocalization.string("settings.method.title", locale: locale),
-                            value: protocolSummary
-                        )
-                    }
-                    .buttonStyle(.plain)
-                    divider
-                    Button {
-                        openSettingSheet { showTimeEditor = true }
-                        ProductAnalyticsTelemetry.live.reminderTimeSettingsOpened()
-                    } label: {
-                        settingsRow(
-                            PillieLocalization.string(
-                                "settings.reminder_time.title",
-                                locale: locale
-                            ),
-                            value: SettingsPresentation.time(
-                                hour: store.reminderHour,
-                                minute: store.reminderMinute,
-                                locale: locale
-                            )
-                        )
-                    }
-                    .buttonStyle(.plain)
-                    divider
-                    if SubscriptionManager.shared.hasPlusAccess {
-                        Button {
-                            openSettingSheet { showCustomRemindersEditor = true }
-                        } label: {
-                            settingsRow(PillieLocalization.string(
-                                "settings.custom_messages.title",
-                                locale: locale
-                            ), value: reminderMessagesSummary)
-                        }
-                        .buttonStyle(.plain)
-                    } else {
-                        Button {
-                            openSettingSheet { showCustomRemindersUpsell = true }
-                        } label: {
-                            settingsRow(PillieLocalization.string(
-                                "settings.custom_messages.title",
-                                locale: locale
-                            ), value: "Plus", valueColor: PillieTheme.coral, showLock: true)
-                        }
-                        .buttonStyle(.plain)
-                        .sheet(isPresented: $showCustomRemindersUpsell) {
-                            PlusUpsellSheet.customReminders()
-                                .presentationDetents([.height(PlusUpsellSheet.compactPresentationHeight)])
-                                .presentationDragIndicator(.hidden)
-                                .presentationBackground(PillieTheme.bg)
-                        }
-                    }
-                    if store.pack.method != .ring {
-                        divider
-                        Button {
-                            openSettingSheet { showRefillReminderEditor = true }
-                            ProductAnalyticsTelemetry.live.supplyReminderSettingsOpened()
-                        } label: {
-                            settingsRow(supplyReminderTitle, value: supplyReminderValue)
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-                .modifier(FadeInUp(appeared: appeared, delay: 0.1))
-
-                // MARK: - Smart Notifications
-                sectionHeader(PillieLocalization.string(
-                    "settings.section.reminders",
-                    locale: locale
-                ))
-                    .modifier(FadeInUp(appeared: appeared, delay: 0.12))
-
-                settingsCard {
-                    if SubscriptionManager.shared.hasPlusAccess {
-                        Button {
-                            openSettingSheet { showIntervalEditor = true }
-                            ProductAnalyticsTelemetry.live.autoReminderIntervalSettingsOpened()
-                        } label: {
-                            settingsRow(PillieLocalization.string(
-                                "settings.followup.interval_title",
-                                locale: locale
-                            ), value: SettingsPresentation.interval(
-                                minutes: store.autoReminderIntervalMinutes,
-                                locale: locale
-                            ))
-                        }
-                        .buttonStyle(.plain)
-                        divider
-                        Button {
-                            openSettingSheet { showRetryLimitEditor = true }
-                            ProductAnalyticsTelemetry.live.autoReminderRetryLimitSettingsOpened()
-                        } label: {
-                            settingsRow(PillieLocalization.string(
-                                "settings.followup.retry_limit_title",
-                                locale: locale
-                            ), value: store.autoReminderRetryLimit.formatted(.number.locale(locale)))
-                        }
-                        .buttonStyle(.plain)
-                    } else {
-                        Button {
-                            openSettingSheet { showSmartRemindersUpsell = true }
-                        } label: {
-                            settingsRow(PillieLocalization.string(
-                                "settings.followup.interval_title",
-                                locale: locale
-                            ), value: "Plus", valueColor: PillieTheme.coral, showLock: true)
-                        }
-                        .buttonStyle(.plain)
-                        divider
-                        Button {
-                            openSettingSheet { showSmartRemindersUpsell = true }
-                        } label: {
-                            settingsRow(PillieLocalization.string(
-                                "settings.followup.retry_limit_title",
-                                locale: locale
-                            ), value: "Plus", valueColor: PillieTheme.coral, showLock: true)
-                        }
-                        .buttonStyle(.plain)
-                        .sheet(isPresented: $showSmartRemindersUpsell) {
-                            PlusUpsellSheet.smartReminders()
-                                .presentationDetents([.height(PlusUpsellSheet.compactPresentationHeight)])
-                                .presentationDragIndicator(.hidden)
-                                .presentationBackground(PillieTheme.bg)
-                        }
-                    }
-                }
-                .modifier(FadeInUp(appeared: appeared, delay: 0.12))
-
-                // MARK: - Cycle
-                sectionHeader(PillieLocalization.string(
-                    "settings.section.cycle",
-                    locale: locale
-                ))
-                    .modifier(FadeInUp(appeared: appeared, delay: 0.15))
-
-                settingsCard {
-                    Button {
-                        openSettingSheet { showCycleDayEditor = true }
-                        ProductAnalyticsTelemetry.live.cycleDaySettingsOpened()
-                    } label: {
-                        settingsRow(PillieLocalization.string(
-                            "settings.cycle_day.title",
-                            locale: locale
-                        ), value: SettingsPresentation.cycleDay(
-                            day: store.currentDayIndex + 1,
-                            total: store.pack.cycleLength,
-                            locale: locale
-                        ))
-                    }
-                    .buttonStyle(.plain)
-                    divider
-                    cycleTransitionNoticeToggleRow
-                }
-                .modifier(FadeInUp(appeared: appeared, delay: 0.15))
-
-                // MARK: - Blocking
-                sectionHeader(PillieLocalization.string(
-                    "settings.section.blocking",
-                    locale: locale
-                ))
-                    .modifier(FadeInUp(appeared: appeared, delay: 0.1))
-
-                settingsCard {
-                    if SubscriptionManager.shared.hasPlusAccess {
-                        Button {
-                            openSensitiveSetting { showBlockedAppsEditor = true }
-                            ProductAnalyticsTelemetry.live.blockedAppsSettingsOpened(
-                                hasSelection: AppBlockingManager.shared.hasAppsSelected
-                            )
-                        } label: {
-                            settingsRow(PillieLocalization.string(
-                                "settings.blocked_apps.title",
-                                locale: locale
-                            ), value: blockingStatusSummary)
-                        }
-                        .buttonStyle(.plain)
-                    } else {
-                        Button {
-                            openSensitiveSetting { showBlockingUpsell = true }
-                        } label: {
-                            settingsRow(PillieLocalization.string(
-                                "settings.blocked_apps.title",
-                                locale: locale
-                            ), value: "Plus", valueColor: PillieTheme.coral, showLock: true)
-                        }
-                        .buttonStyle(.plain)
-                        .sheet(isPresented: $showBlockingUpsell) {
-                            PlusUpsellSheet.appBlocking(
-                                action: store.dueAction(on: store.today),
-                                method: store.pack.method
-                            )
-                                .presentationDetents([.height(PlusUpsellSheet.compactPresentationHeight)])
-                                .presentationDragIndicator(.hidden)
-                                .presentationBackground(PillieTheme.bg)
-                        }
-                    }
-                }
-                .modifier(FadeInUp(appeared: appeared, delay: 0.2))
-
-                // MARK: - Account
-                sectionHeader(PillieLocalization.string(
-                    "settings.section.account",
-                    locale: locale
-                ))
-                    .modifier(FadeInUp(appeared: appeared, delay: 0.2))
-
-                settingsCard {
-                    Button {
-                        openSensitiveSetting {
-                            if SubscriptionManager.shared.hasEntitlement {
-                                showManageSubscription = true
-                            } else {
-                                showPaywall = true
-                            }
-                        }
-                        ProductAnalyticsTelemetry.live.subscriptionSettingsOpened()
-                    } label: {
-                        settingsRow(
-                            PillieLocalization.string("settings.subscription.title", locale: locale),
-                            value: subscriptionRowValue,
-                            valueColor: subscriptionRowValueColor
-                        )
-                    }
-                    .buttonStyle(.plain)
-                }
-                .modifier(FadeInUp(appeared: appeared, delay: 0.3))
-
-                // MARK: - Preferences
-                sectionHeader(PillieLocalization.string(
-                    "settings.section.preferences",
-                    locale: locale
-                ))
-                    .modifier(FadeInUp(appeared: appeared, delay: 0.3))
-
-                VStack(alignment: .leading, spacing: 8) {
-                    settingsCard {
-                        Button {
-                            openSettingSheet { showLanguagePicker = true }
-                        } label: {
-                            settingsRow(
-                                PillieLocalization.string("settings.language.title", locale: locale),
-                                value: languageRowValue
-                            )
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("settingsLanguageRow")
-                    }
-
-                    Text(PillieLocalization.string("settings.language.helper", locale: locale))
-                        .font(.pillieCaption())
-                        .foregroundStyle(PillieTheme.textMuted)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.horizontal, 24)
-                }
-                .modifier(FadeInUp(appeared: appeared, delay: 0.3))
-
-                // MARK: - Support (Open Line, #152 / #153)
-                // Always-available, identical for free and Plus. The warm label is
-                // UI-only copy; the mailto subject and telemetry name are stable
-                // contracts owned by `OpenLine` and the telemetry service.
-                sectionHeader(PillieLocalization.string(
-                    "settings.section.support",
-                    locale: locale
-                ))
-                    .modifier(FadeInUp(appeared: appeared, delay: 0.3))
-
-                settingsCard {
-                    Button {
-                        openMailOrFallback(OpenLine.mailURL(for: .suggestion, locale: locale))
-                        ProductAnalyticsTelemetry.live.openLineSuggestionTapped()
-                    } label: {
-                        settingsRow(PillieLocalization.string(
-                            "settings.support.suggestion",
-                            locale: locale
-                        ), value: "")
-                    }
-                    .buttonStyle(.plain)
-                    divider
-                    Button {
-                        // Diagnostics are gathered live here and injected as plain
-                        // values; `OpenLine` composes a deterministic body that
-                        // carries device/app info only, never routine data.
-                        openMailOrFallback(OpenLine.mailURL(
-                            for: .issueReport(.current()),
-                            locale: locale
-                        ))
-                        ProductAnalyticsTelemetry.live.openLineIssueReportTapped()
-                    } label: {
-                        settingsRow(PillieLocalization.string(
-                            "settings.support.issue_report",
-                            locale: locale
-                        ), value: "")
-                    }
-                    .buttonStyle(.plain)
-                }
-                .modifier(FadeInUp(appeared: appeared, delay: 0.3))
-
-                #if DEBUG
-                sectionHeader("DEVELOPER")
-                    .modifier(FadeInUp(appeared: appeared, delay: 0.3))
-
-                settingsCard {
-                    Button {
-                        showDeveloperMenu = true
-                    } label: {
-                        settingsRow("Jump to a QA state", value: "Simulator only")
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("settingsDeveloperMenuRow")
-                }
-                .modifier(FadeInUp(appeared: appeared, delay: 0.3))
-                .sheet(isPresented: $showDeveloperMenu) {
-                    DeveloperMenuView()
-                }
-                #endif
-
-                // Handwriting accent
-                Text(greeting)
-                    .font(.pillieHandwriting(for: greeting))
-                    .foregroundStyle(PillieTheme.textMuted)
-                    .frame(maxWidth: .infinity)
-                    .rotationEffect(.degrees(-2))
-                    .padding(.top, 8)
-                    .modifier(FadeInUp(appeared: appeared, delay: 0.3))
-            }
-            .padding(.horizontal, PillieTheme.screenHorizontalPadding)
-            .padding(.top, PillieTheme.scrollTopPadding)
-            .padding(.bottom, PillieTheme.scrollBottomPaddingDefault)
+        NavigationStack(path: $path) {
+            root
+                .toolbar(.hidden, for: .navigationBar)
+                .navigationDestination(for: SettingsDestination.self) { destination($0) }
         }
-        .background(PillieTheme.bg.ignoresSafeArea())
-        .onAppear {
-            guard !hasAnimatedIn else { return }
-            hasAnimatedIn = true
-            withAnimation(PillieTheme.fadeInUpCurve) {
-                appeared = true
-            }
-        }
-        .sheet(isPresented: $showLanguagePicker) {
-            LanguagePickerSheet()
-                .presentationDetents([.large])
-                .presentationDragIndicator(.hidden)
-                .presentationBackground(PillieTheme.bg)
-        }
-        .sheet(isPresented: $showTimeEditor) {
-            ReminderTimeEditor(store: store)
-                .presentationDetents([.height(320)])
-                .presentationDragIndicator(.hidden)
-                .presentationBackground(PillieTheme.bg)
-        }
-        .sheet(isPresented: $showIntervalEditor) {
-            AutoReminderIntervalEditor(store: store)
-                .presentationDetents([.height(440)])
-                .presentationDragIndicator(.hidden)
-                .presentationBackground(PillieTheme.bg)
-        }
-        .sheet(isPresented: $showRetryLimitEditor) {
-            AutoReminderRetryLimitEditor(store: store)
-                .presentationDetents([.height(500)])
-                .presentationDragIndicator(.hidden)
-                .presentationBackground(PillieTheme.bg)
-        }
-        .sheet(isPresented: $showRefillReminderEditor) {
-            RefillReminderThresholdEditor(store: store)
-                .presentationDetents([.height(410)])
-                .presentationDragIndicator(.hidden)
-                .presentationBackground(PillieTheme.bg)
-        }
-        .sheet(isPresented: $showProtocolEditor) {
-            ProtocolEditor(store: store)
-                .presentationDetents([.large])
-                .presentationDragIndicator(.hidden)
-        }
-        .sheet(isPresented: $showCycleDayEditor) {
-            CycleDayEditor(store: store)
-                .presentationDetents([
-                    dynamicTypeSize.isAccessibilitySize ? .large : .height(400)
-                ])
-                .presentationDragIndicator(.hidden)
-                .presentationBackground(PillieTheme.bg)
-        }
-        .sheet(isPresented: $showBlockedAppsEditor) {
-            BlockedAppsEditor(surface: .settings)
-        }
-        .sheet(isPresented: $showCustomRemindersEditor) {
-            CustomReminderMessagesEditor(store: store)
-                .presentationDetents([.large])
-                .presentationDragIndicator(.hidden)
-                .presentationBackground(PillieTheme.bg)
-        }
+        .sheet(item: $sheet) { destination($0) }
         .fullScreenCover(isPresented: $showPaywall) {
             HonestPaywallHost(
                 entry: .settingsSubscription,
@@ -465,40 +43,344 @@ struct SettingsView: View {
         .openLineMailFallbackAlert(isPresented: $showOpenLineMailFallback)
     }
 
-    // MARK: - Components
+    private var root: some View {
+        ScrollView(.vertical, showsIndicators: false) {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(PillieLocalization.string("settings.navigation.title", locale: locale))
+                    .font(.pillieExtraBold(42))
+                    .tracking(-0.84)
+                    .foregroundStyle(PillieTheme.textPrimary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.65)
+                    .accessibilityAddTraits(.isHeader)
+                    .padding(.bottom, 10)
+                    .modifier(FadeInUp(appeared: appeared, delay: 0))
 
-    private func sectionHeader(_ title: String) -> some View {
-        Text(title)
-            .font(.pillieCaptionMedium())
-            .foregroundStyle(PillieTheme.textMuted)
-            .tracking(2)
+                reminderSection
+                    .modifier(FadeInUp(appeared: appeared, delay: 0.05))
+                messagesSection
+                    .modifier(FadeInUp(appeared: appeared, delay: 0.1))
+                routineSection
+                    .modifier(FadeInUp(appeared: appeared, delay: 0.15))
+                blockingSection
+                    .modifier(FadeInUp(appeared: appeared, delay: 0.2))
+                moreSection
+                    .modifier(FadeInUp(appeared: appeared, delay: 0.25))
+                #if DEBUG
+                developerSection
+                    .modifier(FadeInUp(appeared: appeared, delay: 0.25))
+                #endif
+            }
+            .padding(.horizontal, PillieTheme.screenHorizontalPadding)
+            .padding(.top, 68)
+            // Clears the floating tab capsule (95 pt) with the board's 28 pt margin.
+            .padding(.bottom, 123)
+        }
+        .background(PillieTheme.bg.ignoresSafeArea())
+        .onAppear {
+            guard !hasAnimatedIn else { return }
+            hasAnimatedIn = true
+            withAnimation(PillieTheme.fadeInUpCurve) {
+                appeared = true
+            }
+        }
     }
 
-    private func settingsCard<Content: View>(@ViewBuilder content: () -> Content) -> some View {
-        VStack(spacing: 0) {
+    // MARK: - Sections
+
+    private var reminderSection: some View {
+        section("settings.section.reminder", first: true) {
+            ReminderTimeCard(minutes: store.reminderHour * 60 + store.reminderMinute) { minutes in
+                guard minutes != store.reminderHour * 60 + store.reminderMinute else { return }
+                ScheduleCriticalSettingChange.saveSettingsReminderTime(
+                    store: store,
+                    hour: minutes / 60,
+                    minute: minutes % 60
+                )
+            }
+        }
+    }
+
+    private var messagesSection: some View {
+        section("settings.section.messages_followups") {
+            SettingsCard {
+                let hasPlus = SubscriptionManager.shared.hasPlusAccess
+                SettingsNavigationRow(
+                    glyph: .chat,
+                    title: string("settings.custom_messages.title"),
+                    value: hasPlus ? .none : .plus,
+                    trailing: 16
+                ) {
+                    open(hasPlus ? .reminderMessages : .upsell(.reminderMessages))
+                }
+                SettingsRowDivider()
+                if hasPlus {
+                    intervalStepper
+                    SettingsRowDivider()
+                    retryStepper
+                } else {
+                    SettingsNavigationRow(glyph: .bell, title: string("settings.followup.every"), value: .plus, trailing: 16) {
+                        open(.upsell(.followUps))
+                    }
+                    SettingsRowDivider()
+                    SettingsNavigationRow(glyph: .alarm, title: string("settings.followup.repeat_up_to"), value: .plus, trailing: 16) {
+                        open(.upsell(.followUps))
+                    }
+                }
+            }
+        }
+    }
+
+    private var intervalStepper: some View {
+        let options = PillStore.autoReminderIntervalOptions
+        let current = store.autoReminderIntervalMinutes
+        return SettingsStepperRow(
+            glyph: .bell,
+            title: string("settings.followup.every"),
+            value: intervalText(current),
+            lower: SettingsStepper.neighbor(of: current, in: options, up: false).map(intervalText),
+            higher: SettingsStepper.neighbor(of: current, in: options, up: true).map(intervalText),
+            identifier: "settingsFollowUpInterval"
+        ) { up in
+            guard let next = SettingsStepper.neighbor(of: current, in: options, up: up) else { return }
+            settingsFeedback.chooseOption(accessibilityReduceMotion: accessibilityReduceMotion)
+            ScheduleCriticalSettingChange.saveSettingsAutoReminderInterval(store: store, intervalMinutes: next)
+        }
+    }
+
+    private var retryStepper: some View {
+        let options = PillStore.autoReminderRetryLimitOptions
+        let current = store.autoReminderRetryLimit
+        return SettingsStepperRow(
+            glyph: .alarm,
+            title: string("settings.followup.repeat_up_to"),
+            value: retryText(current),
+            lower: SettingsStepper.neighbor(of: current, in: options, up: false).map(retryText),
+            higher: SettingsStepper.neighbor(of: current, in: options, up: true).map(retryText),
+            identifier: "settingsFollowUpRepeats"
+        ) { up in
+            guard let next = SettingsStepper.neighbor(of: current, in: options, up: up) else { return }
+            settingsFeedback.chooseOption(accessibilityReduceMotion: accessibilityReduceMotion)
+            ScheduleCriticalSettingChange.saveSettingsAutoReminderRetryLimit(store: store, retryLimit: next)
+        }
+    }
+
+    private var routineSection: some View {
+        section("settings.section.cycle") {
+            SettingsCard {
+                SettingsNavigationRow(glyph: methodGlyph, title: string("settings.method.title"), value: .text(protocolSummary)) {
+                    open(.method)
+                    ProductAnalyticsTelemetry.live.protocolSettingsOpened()
+                }
+                SettingsRowDivider()
+                SettingsNavigationRow(
+                    glyph: .calendar,
+                    title: string("settings.cycle_day.title"),
+                    value: .text(PillieLocalization.formatted(
+                        "settings.cycle_day.value",
+                        locale: locale,
+                        arguments: Int64(store.currentDayIndex + 1)
+                    ))
+                ) {
+                    open(.cycleDay)
+                    ProductAnalyticsTelemetry.live.cycleDaySettingsOpened()
+                }
+                SettingsRowDivider()
+                SettingsToggleRow(
+                    glyph: .pauseCircle,
+                    tone: .lavender,
+                    title: string("settings.break_notice.title"),
+                    isOn: Binding(
+                        get: { store.cycleTransitionNoticeEnabled },
+                        set: { ScheduleCriticalSettingChange.saveCycleTransitionNoticeEnabled(store: store, enabled: $0) }
+                    ),
+                    identifier: "settingsBreakNoticeToggle"
+                )
+                if store.pack.method != .ring {
+                    SettingsRowDivider()
+                    SettingsNavigationRow(
+                        glyph: .refresh,
+                        tone: .ink,
+                        title: string("settings.supply_reminder.title"),
+                        value: .text(supplyReminderValue)
+                    ) {
+                        open(.supplyReminder)
+                        ProductAnalyticsTelemetry.live.supplyReminderSettingsOpened()
+                    }
+                }
+            }
+        }
+    }
+
+    private var blockingSection: some View {
+        section("settings.section.blocking") {
+            SettingsCard {
+                let blocking = AppBlockingManager.shared
+                if !SubscriptionManager.shared.hasPlusAccess {
+                    SettingsNavigationRow(glyph: .grid, title: string("settings.section.blocking"), value: .plus) {
+                        openSensitive(.upsell(.appBlocking))
+                    }
+                } else if blocking.hasAppsSelected {
+                    PausedAppsSummaryRow(
+                        state: blocking.selectionState,
+                        tiles: PausedAppTile.tiles(for: blocking.activitySelection, count: blocking.selectionState.selectedCount),
+                        isOn: blocking.isEffectivelyOn,
+                        action: openBlockedApps
+                    )
+                    .accessibilityIdentifier("settingsAppBlockingRow")
+                } else {
+                    SettingsNavigationRow(
+                        glyph: .grid,
+                        title: string("settings.section.blocking"),
+                        value: .text(string("empty.blocked_apps.title")),
+                        action: openBlockedApps
+                    )
+                    .accessibilityIdentifier("settingsAppBlockingRow")
+                }
+            }
+        }
+    }
+
+    private var moreSection: some View {
+        section("settings.section.more") {
+            SettingsCard {
+                SettingsNavigationRow(glyph: .sparkle, title: string("settings.subscription.title"), value: .text(subscriptionRowValue)) {
+                    let response = settingsFeedback.sensitiveOrDestructiveChange(accessibilityReduceMotion: accessibilityReduceMotion)
+                    withAnimation(response.motionProfile.animation) {
+                        if SubscriptionManager.shared.hasEntitlement {
+                            showManageSubscription = true
+                        } else {
+                            showPaywall = true
+                        }
+                    }
+                    ProductAnalyticsTelemetry.live.subscriptionSettingsOpened()
+                }
+                SettingsRowDivider()
+                SettingsNavigationRow(glyph: .globe, title: string("settings.language.title"), value: .text(languageRowValue)) {
+                    open(.language)
+                }
+                .accessibilityIdentifier("settingsLanguageRow")
+                SettingsRowDivider()
+                SettingsNavigationRow(glyph: .bulb, title: string("settings.support.suggestion")) {
+                    openMailOrFallback(OpenLine.mailURL(for: .suggestion, locale: locale))
+                    ProductAnalyticsTelemetry.live.openLineSuggestionTapped()
+                }
+                SettingsRowDivider()
+                SettingsNavigationRow(glyph: .flag, title: string("settings.support.issue_report")) {
+                    // Diagnostics are gathered live here and injected as plain
+                    // values; `OpenLine` composes a deterministic body that
+                    // carries device/app info only, never routine data.
+                    openMailOrFallback(OpenLine.mailURL(for: .issueReport(.current()), locale: locale))
+                    ProductAnalyticsTelemetry.live.openLineIssueReportTapped()
+                }
+            }
+        }
+    }
+
+    #if DEBUG
+    private var developerSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SettingsSectionHeader(title: "Developer")
+                .padding(.top, 14)
+            SettingsCard {
+                SettingsNavigationRow(glyph: .sliders, tone: .ink, title: "Jump to a QA state", value: .text("Simulator only")) {
+                    sheet = .developerMenu
+                }
+                .accessibilityIdentifier("settingsDeveloperMenuRow")
+            }
+        }
+    }
+    #endif
+
+    private func section<Content: View>(
+        _ titleKey: String,
+        first: Bool = false,
+        @ViewBuilder content: () -> Content
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SettingsSectionHeader(title: string(titleKey))
+                .padding(.top, first ? 0 : 14)
             content()
         }
-        .background(PillieTheme.cardWhite)
-        .clipShape(RoundedRectangle(cornerRadius: PillieTheme.cardRadius))
-        .overlay(
-            RoundedRectangle(cornerRadius: PillieTheme.cardRadius)
-                .stroke(PillieTheme.sageHalf, lineWidth: 1)
-        )
-        .shadow(color: PillieTheme.cardShadow, radius: PillieTheme.cardShadowRadius, y: PillieTheme.cardShadowY)
     }
 
-    private func openSettingSheet(_ update: () -> Void) {
+    // MARK: - Destinations
+
+    @ViewBuilder
+    private func destination(_ destination: SettingsDestination) -> some View {
+        switch destination {
+        case .method:
+            ProtocolEditor(store: store)
+                .presentationDetents([.large])
+                .presentationDragIndicator(.hidden)
+        case .reminderMessages:
+            CustomReminderMessagesEditor(store: store)
+                .presentationDetents([.large])
+                .presentationDragIndicator(.hidden)
+                .presentationBackground(PillieTheme.bg)
+        case .cycleDay:
+            CycleDayEditor(store: store)
+                .presentationDetents([dynamicTypeSize.isAccessibilitySize ? .large : .height(400)])
+                .presentationDragIndicator(.hidden)
+                .presentationBackground(PillieTheme.bg)
+        case .supplyReminder:
+            RefillReminderThresholdEditor(store: store)
+                .presentationDetents([.height(410)])
+                .presentationDragIndicator(.hidden)
+                .presentationBackground(PillieTheme.bg)
+        case .appBlocking:
+            BlockedAppsEditor(surface: .settings)
+        case .language:
+            LanguagePickerSheet()
+                .presentationDetents([.large])
+                .presentationDragIndicator(.hidden)
+                .presentationBackground(PillieTheme.bg)
+        case .upsell(let upsell):
+            upsellSheet(upsell)
+                .presentationDetents([.height(PlusUpsellSheet.compactPresentationHeight)])
+                .presentationDragIndicator(.hidden)
+                .presentationBackground(PillieTheme.bg)
+        #if DEBUG
+        case .developerMenu:
+            DeveloperMenuView()
+        #endif
+        }
+    }
+
+    @ViewBuilder
+    private func upsellSheet(_ upsell: SettingsDestination.PlusUpsell) -> some View {
+        switch upsell {
+        case .reminderMessages:
+            PlusUpsellSheet.customReminders()
+        case .followUps:
+            PlusUpsellSheet.smartReminders()
+        case .appBlocking:
+            PlusUpsellSheet.appBlocking(action: store.dueAction(on: store.today), method: store.pack.method)
+        }
+    }
+
+    private func open(_ destination: SettingsDestination) {
         let response = settingsFeedback.openRow(accessibilityReduceMotion: accessibilityReduceMotion)
-        withAnimation(response.motionProfile.animation) {
-            update()
+        withAnimation(response.motionProfile.animation) { show(destination) }
+    }
+
+    private func openSensitive(_ destination: SettingsDestination) {
+        let response = settingsFeedback.sensitiveOrDestructiveChange(accessibilityReduceMotion: accessibilityReduceMotion)
+        withAnimation(response.motionProfile.animation) { show(destination) }
+    }
+
+    private func show(_ destination: SettingsDestination) {
+        switch destination.presentation {
+        case .sheet: sheet = destination
+        case .push: path.append(destination)
         }
     }
 
-    private func openSensitiveSetting(_ update: () -> Void) {
-        let response = settingsFeedback.sensitiveOrDestructiveChange(accessibilityReduceMotion: accessibilityReduceMotion)
-        withAnimation(response.motionProfile.animation) {
-            update()
-        }
+    private func openBlockedApps() {
+        openSensitive(.appBlocking)
+        ProductAnalyticsTelemetry.live.blockedAppsSettingsOpened(
+            hasSelection: AppBlockingManager.shared.hasAppsSelected
+        )
     }
 
     private func openMailOrFallback(_ mailURL: URL?) {
@@ -507,378 +389,85 @@ struct SettingsView: View {
         }
     }
 
-    @ViewBuilder
-    private func settingsRow(_ label: String, value: String, valueColor: Color = PillieTheme.textMuted, showChevron: Bool = true, showLock: Bool = false) -> some View {
-        if dynamicTypeSize.isAccessibilitySize {
-            HStack(alignment: .top, spacing: 8) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(label)
-                        .font(.pillieSubtitleBold())
-                        .foregroundStyle(PillieTheme.textPrimary)
-                        .fixedSize(horizontal: false, vertical: true)
+    // MARK: - Values
 
-                    if !value.isEmpty {
-                        Text(value)
-                            .font(.pillie(15, weight: .regular))
-                            .foregroundStyle(valueColor)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
+    private func string(_ key: String) -> String {
+        PillieLocalization.string(key, locale: locale)
+    }
 
-                if showLock {
-                    Image(systemName: "lock.fill")
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(PillieTheme.coral)
-                }
+    private func intervalText(_ minutes: Int) -> String {
+        PillieLocalization.formatted("plus_setup.reminders.interval_chip", locale: locale, arguments: Int64(minutes))
+    }
 
-                if showChevron {
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(PillieTheme.textMuted.opacity(0.4))
-                }
-            }
-            .padding(.horizontal, 20)
-            .padding(.vertical, 16)
-            .contentShape(Rectangle())
-        } else {
-            HStack(spacing: 8) {
-                Text(label)
-                    .font(.pillieSubtitleBold())
-                    .foregroundStyle(PillieTheme.textPrimary)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.72)
-                    .allowsTightening(true)
-                    .layoutPriority(1)
+    private func retryText(_ count: Int) -> String {
+        count == 0
+            ? string("global.status.off")
+            : PillieLocalization.formatted("plus_setup.reminders.repeats_chip", locale: locale, arguments: Int64(count))
+    }
 
-                Spacer(minLength: 4)
-
-                if showLock {
-                    Image(systemName: "lock.fill")
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(PillieTheme.coral)
-                }
-
-                if !value.isEmpty {
-                    Text(value)
-                        .font(.pillie(15, weight: .regular))
-                        .foregroundStyle(valueColor)
-                        .multilineTextAlignment(.trailing)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.68)
-                        .allowsTightening(true)
-                }
-
-                if showChevron {
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(PillieTheme.textMuted.opacity(0.4))
-                }
-            }
-            .padding(.horizontal, 20)
-            .padding(.vertical, 16)
-            .contentShape(Rectangle())
+    private var methodGlyph: PillieIcon.Glyph {
+        switch store.pack.method {
+        case .pill: .pill
+        case .patch: .patch
+        case .ring: .ring
         }
     }
 
-    private var divider: some View {
-        Rectangle()
-            .fill(PillieTheme.sage.opacity(0.3))
-            .frame(height: 0.5)
-            .padding(.leading, 20)
+    private var protocolSummary: String {
+        let method = store.pack.method.localizedTitle(locale: locale)
+        guard store.pack.method == .pill else { return method }
+        return PillieLocalization.formatted(
+            "settings.method.summary",
+            locale: locale,
+            arguments: method,
+            Int64(store.pack.activeDays),
+            Int64(store.pack.breakDays)
+        )
     }
 
-    /// Free Cycle Transition Notice toggle (#123). Default ON. Not a Pillie+ perk, so it
-    /// has no lock and is shown to every user.
-    private var cycleTransitionNoticeToggleRow: some View {
-        HStack(alignment: .top) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(PillieLocalization.string("settings.break_notice.title", locale: locale))
-                    .font(.pillieSubtitleBold())
-                    .foregroundStyle(PillieTheme.textPrimary)
-                Text(PillieLocalization.string("settings.break_notice.body", locale: locale))
-                    .font(.pillie(13, weight: .regular))
-                    .foregroundStyle(PillieTheme.textMuted)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-
-            Spacer()
-
-            Toggle("", isOn: Binding(
-                get: { store.cycleTransitionNoticeEnabled },
-                set: { ScheduleCriticalSettingChange.saveCycleTransitionNoticeEnabled(store: store, enabled: $0) }
-            ))
-                .labelsHidden()
-                .tint(PillieTheme.coral)
-        }
-        .padding(.horizontal, 20)
-        .padding(.vertical, 16)
-        .contentShape(Rectangle())
-    }
-
-    /// The Subscription row's value. `hasEntitlement` is deliberately false
-    /// during a Reverse Trial (only `hasPlusAccess` includes it), so trial
-    /// users need their own label instead of a misleading "Free Plan".
     private var languageRowValue: String {
         switch languagePreference.selection {
         case .system:
-            return PillieLocalization.string("settings.language.system", locale: locale)
+            return string("settings.language.system")
         default:
             return languagePreference.selection.nativeName
         }
     }
 
+    /// `hasEntitlement` is false during a Reverse Trial (only `hasPlusAccess`
+    /// includes it), so a trial shows its countdown instead of "Free".
     private var subscriptionRowValue: String {
         let manager = SubscriptionManager.shared
-        if manager.hasEntitlement { return "Pillie Plus" }
+        if manager.hasEntitlement { return string("global.status.on") }
         if manager.hasPlusAccess {
-            return PillieLocalization.string(
-                "trial.status.active_short",
-                table: "Commerce",
-                locale: locale
+            let trial = TrialStatusPresentation.make(
+                state: manager.plusAccessState,
+                calendar: .current,
+                now: Date(),
+                locale: locale,
+                hardPaywallEnabled: manager.hardPaywallEnabled,
+                termsCohort: manager.trialTermsCohort
             )
+            return trial?.countdownLabel
+                ?? PillieLocalization.string("trial.status.active_short", table: "Commerce", locale: locale)
         }
-        return PillieLocalization.string("global.status.free", locale: locale)
-    }
-
-    private var subscriptionRowValueColor: Color {
-        SubscriptionManager.shared.hasPlusAccess ? PillieTheme.coral : PillieTheme.textPrimary
-    }
-
-    private var blockingStatusSummary: String {
-        PillieLocalization.string(
-            AppBlockingManager.shared.isEffectivelyOn ? "global.status.on" : "global.status.off",
-            locale: locale
-        )
-    }
-
-    private var reminderMessagesSummary: String {
-        let hasCustom = [
-            store.customDueReminderTitle,
-            store.customDueReminderBody,
-            store.customRetryReminderTitle,
-            store.customRetryReminderBody
-        ].contains { CustomReminderCopy.isCustomized($0) }
-        return SettingsPresentation.reminderMessagesSummary(
-            hasCustom: hasCustom,
-            locale: locale
-        )
-    }
-
-    private var protocolSummary: String {
-        switch store.pack.method {
-        case .pill:
-            return "\(store.pack.method.localizedTitle(locale: locale)) (\(store.pack.pillRegimen.localizedRoutineDisplayName(locale: locale)))"
-        case .patch:
-            return store.pack.method.localizedTitle(locale: locale)
-        case .ring:
-            return store.pack.method.localizedTitle(locale: locale)
-        }
-    }
-
-    private var supplyReminderTitle: String {
-        SettingsPresentation.supplyReminderTitle(
-            method: store.pack.method,
-            locale: locale
-        )
+        return string("global.status.free")
     }
 
     private var supplyReminderValue: String {
         switch store.pack.method {
         case .patch:
-            return store.patchRestockReminderThresholdPatches.formatted(.number.locale(locale))
-        case .pill, .ring:
-            return store.refillReminderThresholdDays.formatted(.number.locale(locale))
-        }
-    }
-}
-
-// MARK: - Reminder Time Editor
-
-private struct ReminderTimeEditor: View {
-    @Bindable var store: PillStore
-    @Environment(\.dismiss) private var dismiss
-    @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
-    @Environment(\.locale) private var locale
-
-    @State private var selectedTime = Date()
-
-    private let settingsFeedback = SettingsInteractionFeedback()
-
-    var body: some View {
-        SettingsSheetContainer(
-            title: PillieLocalization.string("settings.reminder_time.title", locale: locale),
-            bottomPadding: 0
-        ) {
-            DatePicker(
-                "",
-                selection: $selectedTime,
-                displayedComponents: .hourAndMinute
+            return PillieLocalization.formatted(
+                "settings.supply_reminder.patches_left",
+                locale: locale,
+                arguments: Int64(store.patchRestockReminderThresholdPatches)
             )
-            .datePickerStyle(.wheel)
-            .labelsHidden()
-            .environment(\.locale, locale)
-            .frame(height: 170)
-
-            Button {
-                settingsFeedback.commitScheduleSave(accessibilityReduceMotion: accessibilityReduceMotion)
-                saveReminderTime()
-                dismiss()
-            } label: {
-                Text(PillieLocalization.string("global.action.save", locale: locale))
-            }
-            .buttonStyle(.pillieDark)
-            .padding(.horizontal, 28)
-        }
-        .onAppear { seedFromStore() }
-    }
-
-    private func seedFromStore() {
-        selectedTime = ReminderTimeConverter.dateForPicker(
-            hour: store.reminderHour,
-            minute: store.reminderMinute
-        )
-    }
-
-    private func saveReminderTime() {
-        let selection = ReminderTimeConverter.hourAndMinute(from: selectedTime)
-        ScheduleCriticalSettingChange.saveSettingsReminderTime(
-            store: store,
-            hour: selection.hour,
-            minute: selection.minute
-        )
-    }
-}
-
-// MARK: - Auto Reminder Interval Editor
-
-private struct AutoReminderIntervalEditor: View {
-    @Bindable var store: PillStore
-    @Environment(\.dismiss) private var dismiss
-    @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
-    @Environment(\.locale) private var locale
-
-    @State private var selectedInterval: Int = 10
-
-    private let settingsFeedback = SettingsInteractionFeedback()
-
-    var body: some View {
-        SettingsSheetContainer(
-            title: PillieLocalization.string("settings.followup.interval_title", locale: locale),
-            bottomPadding: 0
-        ) {
-            VStack(spacing: 16) {
-                ForEach(PillStore.autoReminderIntervalOptions, id: \.self) { option in
-                    Button {
-                        selectedInterval = option
-                    } label: {
-                        HStack {
-                            Text(SettingsPresentation.interval(minutes: option, locale: locale))
-                                .font(.pillieBodyBold())
-                                .foregroundStyle(PillieTheme.textPrimary)
-                            Spacer()
-                            Image(systemName: selectedInterval == option ? "checkmark.circle.fill" : "circle")
-                                .foregroundStyle(selectedInterval == option ? PillieTheme.coral : PillieTheme.textMuted)
-                        }
-                        .padding(14)
-                        .background(PillieTheme.cardWhite)
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 14)
-                                .stroke(PillieTheme.sageHalf, lineWidth: 1)
-                        )
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-            .padding(.horizontal, 20)
-
-            Button {
-                settingsFeedback.commitScheduleSave(accessibilityReduceMotion: accessibilityReduceMotion)
-                ScheduleCriticalSettingChange.saveSettingsAutoReminderInterval(
-                    store: store,
-                    intervalMinutes: selectedInterval
-                )
-                dismiss()
-            } label: {
-                Text(PillieLocalization.string("global.action.save", locale: locale))
-            }
-            .buttonStyle(.pillieDark)
-            .padding(.horizontal, 28)
-        }
-        .onAppear {
-            selectedInterval = store.autoReminderIntervalMinutes
-        }
-    }
-}
-
-// MARK: - Auto Reminder Retry Limit Editor
-
-private struct AutoReminderRetryLimitEditor: View {
-    @Bindable var store: PillStore
-    @Environment(\.dismiss) private var dismiss
-    @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
-    @Environment(\.locale) private var locale
-
-    @State private var selectedLimit: Int = 3
-
-    private let settingsFeedback = SettingsInteractionFeedback()
-
-    var body: some View {
-        SettingsSheetContainer(
-            title: PillieLocalization.string("settings.followup.retry_limit_title", locale: locale),
-            bottomPadding: 0
-        ) {
-            VStack(spacing: 16) {
-                ForEach(PillStore.autoReminderRetryLimitOptions, id: \.self) { option in
-                    Button {
-                        selectedLimit = option
-                    } label: {
-                        HStack {
-                            Text(optionLabel(for: option))
-                                .font(.pillieBodyBold())
-                                .foregroundStyle(PillieTheme.textPrimary)
-                            Spacer()
-                            Image(systemName: selectedLimit == option ? "checkmark.circle.fill" : "circle")
-                                .foregroundStyle(selectedLimit == option ? PillieTheme.coral : PillieTheme.textMuted)
-                        }
-                        .padding(14)
-                        .background(PillieTheme.cardWhite)
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 14)
-                                .stroke(PillieTheme.sageHalf, lineWidth: 1)
-                        )
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-            .padding(.horizontal, 20)
-
-            Button {
-                settingsFeedback.commitScheduleSave(accessibilityReduceMotion: accessibilityReduceMotion)
-                ScheduleCriticalSettingChange.saveSettingsAutoReminderRetryLimit(
-                    store: store,
-                    retryLimit: selectedLimit
-                )
-                dismiss()
-            } label: {
-                Text(PillieLocalization.string("global.action.save", locale: locale))
-            }
-            .buttonStyle(.pillieDark)
-            .padding(.horizontal, 28)
-        }
-        .onAppear {
-            selectedLimit = store.autoReminderRetryLimit
-        }
-    }
-
-    private func optionLabel(for option: Int) -> String {
-        switch option {
-        case 0:
-            return PillieLocalization.string("global.status.off", locale: locale)
-        default:
-            return option.formatted(.number.locale(locale))
+        case .pill, .ring:
+            return PillieLocalization.formatted(
+                "settings.supply_reminder.days_before",
+                locale: locale,
+                arguments: Int64(store.refillReminderThresholdDays)
+            )
         }
     }
 }
