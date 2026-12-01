@@ -31,7 +31,7 @@ gone id blockedAppsEnabledToggle
 tap --label Settings
 wait id settingsLanguageRow
 gesture scroll-down
-tap --label "Your apps, Off"
+tap --id settingsAppBlockingRow
 wait id blockedAppsEnabledToggle
 expect-not id blockedAppsLeadIn
 swipe --start-x 200 --start-y 200 --end-x 200 --end-y 860 --duration 0.4
@@ -41,7 +41,7 @@ gone id blockedAppsEnabledToggle
 # hands over to the reason and Try again.
 openurl pillie://debug/screen-time-unasked
 openurl "pillie://debug/screen-time-refused?reason=conflict"
-tap --label "Your apps, Off"
+tap --id settingsAppBlockingRow
 wait id blockedAppsLeadIn
 shot settings-lead-in
 tap --id blockedAppsLeadInContinue

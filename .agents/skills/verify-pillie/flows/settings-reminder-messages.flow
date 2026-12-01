@@ -1,7 +1,7 @@
 # Settings › Reminder messages (ENG-159, ENG-160): the Lock Screen stage shows
 # both reminders, a tone segment rewrites both banners, the pencil opens the edit
 # sheet (X drops, Reset restores the tone, the checkmark keeps), and Save
-# persists so the row reads "Customized".
+# persists: reopening the row shows "Your own words."
 fresh
 launch
 openurl pillie://debug/plus-home?lang=en
@@ -9,7 +9,7 @@ wait text Today 15
 tap --label Settings
 wait id settingsLanguageRow
 
-tap --label "Reminder messages, Default"
+tap --label "Reminder messages"
 wait id reminder-tone-gentle                    # CustomReminderMessagesEditor.swift
 wait text "Pillie’s own wording."
 shot opened-default
@@ -72,5 +72,7 @@ wait text "A gentle reminder for your routine."
 shot own-words
 
 tap --label Save
-wait label "Reminder messages, Customized"
+gone id reminder-tone-gentle
+tap --label "Reminder messages"                 # reopen: the saved words come back
+wait text "Your own words."
 shot saved

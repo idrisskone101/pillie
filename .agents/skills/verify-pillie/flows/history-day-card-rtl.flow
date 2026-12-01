@@ -1,0 +1,24 @@
+# History day card in Arabic, right to left (ENG-268): select a missed day,
+# correct it to taken and back, and read the buttons' labels and the selected
+# state in the outline. Same board seed as history-day-card.
+# Right to left comes from the system language, so Arabic launches with it.
+launch -AppleLanguages "(ar)" -AppleLocale ar
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl pillie://debug/history-state?state=board&lang=ar
+wait id developerMenuAvatarButton 15
+tap --label السجل
+wait id historyEditableDay.2026-11.10 10
+shot no-selection
+tap --id historyEditableDay.2026-11.10
+wait id historyDayAction.taken 10
+shot missed-day
+tap --id historyDayAction.taken
+wait id historyDayAction.taken 10
+sleep 1
+shot missed-corrected-to-taken
+tap --id historyDayAction.unlogged
+sleep 1
+shot taken-corrected-back-to-missed
+tap --id historyDay.2026-11.19
+gone id historyDayAction.taken 10
+shot day-ahead

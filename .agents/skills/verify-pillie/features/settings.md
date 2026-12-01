@@ -7,8 +7,23 @@ support mailto rows and (debug builds only) the developer menu.
 
 ## Sub-features
 
-- `settings-open` selects the Settings tab; nav title `settings.navigation.title`
-  -> "Settings" (`PillieTabBar.swift:93,102`; `SettingsView.swift:44-51`).
+The root is the A2 redesign (ENG-261, Paper board "A2 · Touch, refined"): a
+coral reminder card, then four groups of rows with a custom icon each. Rows
+open their editor through one table, `SettingsDestination`
+(`Views/Settings/SettingsDestination.swift`): its `presentation` says sheet
+or push, and `SettingsView.destination(_:)` builds the screen. The root sits
+in a `NavigationStack`, so a row can push a sub-screen; the tab pane's edge
+swipe stands down while a screen is pushed (`TabPaneContainer.swift`).
+
+- `settings-open` selects the Settings tab; title `settings.navigation.title`
+  -> "Settings".
+- `settings-reminder-time` - the coral card (`#settingsReminderRuler`,
+  `Views/Settings/ReminderTimeRuler.swift`). No thumb: a horizontal drag moves
+  the ruler under a fixed pointer, one tick per 10 minutes, 11.25 pt apart, and
+  the time saves once on release (`saveSettingsReminderTime`). VoiceOver reads
+  it as one adjustable element ("Reminder time", value "8:00 AM") that steps
+  five minutes. Flows set a time with a slow swipe on it: 67.5 pt is one hour,
+  dragging left goes later.
 - `settings-method` — "Method" row opens `ProtocolEditor`
   (`Views/Settings/ProtocolEditor.swift`): a header with a close button
   (`#protocolEditorClose`), a method card (`#protocolEditorMethodCard`, "Your
@@ -21,8 +36,6 @@ support mailto rows and (debug builds only) the developer menu.
   from the store, so the pinned Save (`#protocolEditorSave`) works without a
   tap. The line above Save (`#protocolEditorSaveNote`) says what saving clears;
   Save has no confirm alert.
-- `settings-reminder-time` — "Reminder time" row opens `ReminderTimeEditor`
-  (wheel picker). `SettingsView.swift:73-89,412-417,1005-1058`.
 - `settings-reminder-messages` — "Reminder messages" row opens
   `CustomReminderMessagesEditor` for Plus accounts: a mock Lock Screen with
   both reminders (`#reminder-preview-daily`, `#reminder-preview-followup`), a
@@ -30,21 +43,25 @@ support mailto rows and (debug builds only) the developer menu.
   `CustomReminderWordsEditor` (live banner, Title/Message card, X
   `#reminder-words-cancel`, checkmark `#reminder-words-done`, Reset
   `#reminder-words-reset`), a Tone control (`#reminder-tone-gentle` …) and
-  pinned Save/Cancel; a free account gets a `PlusUpsellSheet` instead.
-  `SettingsView.swift:91-117,455-460`; `CustomReminderMessagesEditor.swift`.
-- `settings-supply-reminder` — "Pill supply reminder" (or the patch restock
-  equivalent; hidden entirely for the ring method) opens
-  `RefillReminderThresholdEditor`. `SettingsView.swift:118-127,430-435,1195-1271`.
-- `settings-smart-reminders` — "Interval" and "Repeats" rows open
-  `AutoReminderIntervalEditor` / `AutoReminderRetryLimitEditor` for Plus
-  accounts; a free account gets a `PlusUpsellSheet` on either row.
-  `SettingsView.swift:138-192,418-429,1062-1191`.
-- `settings-cycle-day` — "Cycle day" row opens `CycleDayEditor`; the
-  "Break-week notice" toggle beside it is free for everyone (no lock).
-  `SettingsView.swift:201-219,441-448,1275-1333`.
-- `settings-blocking` — "Your apps" row opens `BlockedAppsEditor` for Plus
-  accounts (status toggle + FamilyActivityPicker); a free account gets a
-  `PlusUpsellSheet`. `SettingsView.swift:228-266,449-454`; `BlockedAppsEditor.swift`.
+  pinned Save/Cancel; a free account gets a `PlusUpsellSheet` instead. `CustomReminderMessagesEditor.swift`.
+- `settings-supply-reminder` - "Supply reminder" ("5 days before", or "1 patch
+  left" for the patch; hidden entirely for the ring method) opens
+  `RefillReminderThresholdEditor`.
+- `settings-smart-reminders` - "Follow up every" and "Repeat up to" edit in
+  place with minus and plus (`SettingsStepperRow`): ids
+  `#settingsFollowUpInterval` and `#settingsFollowUpRepeats` (the adjustable
+  label), with `.increase` / `.decrease` on the buttons. Each tap saves and
+  reschedules. A free account sees "Plus" with a lock, and either row opens
+  the follow-ups `PlusUpsellSheet`.
+- `settings-cycle-day` - "Cycle day" row ("Day 17") opens `CycleDayEditor`;
+  the "Break-week notice" switch (`#settingsBreakNoticeToggle`) beside it is
+  free for everyone (no lock).
+- `settings-blocking` - the App blocking card (`#settingsAppBlockingRow`)
+  opens `BlockedAppsEditor` for Plus accounts (status toggle +
+  FamilyActivityPicker); a free account gets a `PlusUpsellSheet`. With picks
+  it shows the paused-app icon row (`PausedAppsRow.swift`: real icons from
+  iOS, grey tiles on the simulator) over "4 apps and 2 categories" and "wait
+  until you check in"; with none it reads "No apps selected". `BlockedAppsEditor.swift`.
   The editor asks for Screen Time itself. An install iOS has never asked
   reads a lead-in first (`#blockedAppsLeadIn`), and its Continue
   (`#blockedAppsLeadInContinue`) raises Apple's alert. When iOS refuses, it
@@ -57,31 +74,32 @@ support mailto rows and (debug builds only) the developer menu.
 - `settings-subscription` — "Pillie Plus" row opens the system manage-
   subscriptions sheet for an active subscriber, or the honest paywall
   (`entry: .settingsSubscription`) for everyone else.
-  `SettingsView.swift:275-294,461-468`.
 - `settings-language` — "Language" row (`#settingsLanguageRow`) opens
-  `LanguagePickerSheet`. `SettingsView.swift:303-322,406-411`.
+  `LanguagePickerSheet`.
 - `settings-support` — "Share an idea" / "Report a problem" rows open a
   `mailto:` composer via `OpenLine`, with a copy-address fallback alert when
-  no mail client is configured. `SettingsView.swift:335-364,469-486`.
+  no mail client is configured.
 - `settings-developer` (Debug builds only) — "Jump to a QA state" row
-  (`#settingsDeveloperMenuRow`) opens the developer menu.
-  `SettingsView.swift:366-383`. See `features/developer-menu.md`.
+  (`#settingsDeveloperMenuRow`) opens the developer menu. See `features/developer-menu.md`.
 
 ## How to get to it (user POV)
 
 - Tap the Settings tab.
-- Scroll down: Cycle day, Break-week ping, Your apps, Pillie Plus, Language,
-  Support, and (debug) Developer sit below the first screen's fold.
-- Tap any row to open its editor sheet; each editor has its own Save/Done/
-  Cancel, or (a few) no button at all — see Gotchas.
+- Scroll down: Supply reminder, App blocking, the More group (Pillie Plus,
+  Language, Share an idea, Report a problem) and (debug) Developer sit below
+  the first screen's fold.
+- The ruler, the two steppers and the break-week switch change in place. Any
+  other row opens its editor sheet; each editor has its own Save/Done/Cancel,
+  or (a few) no button at all - see Gotchas.
 
 ## Driving it with flows
 
-- `flows/settings-editors.flow` — lands on Settings via `/plus-home` (so the
-  Plus-gated rows show their real editor, not a `PlusUpsellSheet`), then opens
-  Method, Reminder time, Reminder messages, Pill supply reminder, Interval,
-  Repeats, Cycle day, and Your apps in turn, shooting each open sheet and
-  closing it without saving.
+- `flows/settings-editors.flow` - lands on Settings via `/plus-home` (so the
+  Plus-gated rows show their real controls, not a `PlusUpsellSheet`), drags
+  the ruler two hours later and back, steps both follow-up steppers up and
+  down, flips the break-week switch off and on, then opens Reminder messages,
+  Method, Cycle day, Supply reminder and App blocking in turn, shooting each
+  open sheet and closing it without saving.
 - `flows/blocking-screen-time-refused.flow` — makes Screen Time refuse
   (`/screen-time-refused`), then opens the blocked-apps editor from the Home
   card, Settings, and the Plus setup strip. Each must show the refusal and
@@ -97,7 +115,7 @@ support mailto rows and (debug builds only) the developer menu.
   then in the pencil's edit sheet blanks the daily title and cancels with X
   (Gentle stays), blanks it again and taps Reset (the Gentle title returns),
   blanks it once more and keeps it with the checkmark so the line reads
-  "Your own words.", and saves so the row reads "Customized".
+  "Your own words.", saves, and reopens the row to find "Your own words."
 - `flows/settings-schedule.flow` — opens Method on a pill account, taps a
   pill, swaps the pack through the Change sheet, opens the method picker,
   closes it on the current method, switches to Patch and Ring through it, saves the ring, then reopens on an established patch
@@ -136,25 +154,22 @@ support mailto rows and (debug builds only) the developer menu.
   without saving through its ✕ button (`#protocolEditorClose`).
   `CustomReminderMessagesEditor` is also `.large` and has an explicit "Cancel"
   button (`global.action.cancel` -> "Cancel").
-- `ReminderTimeEditor`, `AutoReminderIntervalEditor`,
-  `AutoReminderRetryLimitEditor`, `RefillReminderThresholdEditor`, and
-  `CycleDayEditor` present at a partial `.height(N)` detent with no Cancel or
+- `RefillReminderThresholdEditor` and `CycleDayEditor` present at a partial `.height(N)` detent with no Cancel or
   Close button and no `.interactiveDismissDisabled()` — dismiss by tapping
   the dimmed area above the sheet, not by hunting for a label that isn't
   there.
 - `BlockedAppsEditor`'s "Done" button (`global.action.done` -> "Done") calls
   `saveSelectionAndReconcile` even with an empty selection — prefer the
   scrim-tap dismiss above if you only want to look at it.
-- The Reminder messages / Interval / Repeats / Your apps rows render a
+- The Reminder messages / Follow up every / Repeat up to / App blocking rows render a
   `PlusUpsellSheet` instead of their real editor whenever
   `SubscriptionManager.shared.hasPlusAccess` is false — land on `/plus-home`
   first if you want the editor, not the upsell.
 - The whole `#settingsDeveloperMenuRow` section only exists behind
-  `#if DEBUG` (`SettingsView.swift:366`) — it is not in a release build.
-- The pill-supply row's title and options switch on `store.pack.method`
-  (`SettingsPresentation.supplyReminderTitle`) — it reads "Pill supply
-  reminder" for pill/ring and a patch-specific string for patch, and is
-  missing entirely for ring. Match whichever method the deep link you used
+  `#if DEBUG` — it is not in a release build.
+- The supply row's value and options switch on `store.pack.method`: days
+  before for the pill, patches left for the patch, and the row is missing
+  entirely for the ring. Match whichever method the deep link you used
   seeded, not the `.qa-artifacts/flows/smoke/03-settings.ax.txt` outline's
   pill-method labels by default.
 - Row and section labels are localized (`PillieLocalization.string`, default

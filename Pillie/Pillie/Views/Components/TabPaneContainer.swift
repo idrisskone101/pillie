@@ -160,6 +160,20 @@ final class TabPaneContainerViewController: UIViewController {
         }
     }
 
+    /// A pane with a pushed screen (Settings sub-screens) owns its edge swipe:
+    /// it goes back instead of switching tabs.
+    private func selectedPaneShowsPushedScreen() -> Bool {
+        guard let controller = panes.first(where: { $0.tab == selectedTab })?.controller else { return false }
+        return Self.hasPushedScreen(in: controller)
+    }
+
+    private static func hasPushedScreen(in controller: UIViewController) -> Bool {
+        if let navigation = controller as? UINavigationController, navigation.viewControllers.count > 1 {
+            return true
+        }
+        return controller.children.contains { hasPushedScreen(in: $0) }
+    }
+
     private func paneView(for tab: PillieTab) -> UIView? {
         panes.first { $0.tab == tab }?.controller.view
     }
@@ -181,7 +195,8 @@ extension TabPaneContainerViewController: UIGestureRecognizerDelegate {
     /// everything else fails immediately so pane scroll views behave normally.
     func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
         guard let pan = gestureRecognizer as? UIPanGestureRecognizer,
-              startedEdge(of: pan) != nil else { return false }
+              startedEdge(of: pan) != nil,
+              !selectedPaneShowsPushedScreen() else { return false }
         let translation = pan.translation(in: view)
         return abs(translation.x) > abs(translation.y)
     }

@@ -24,7 +24,7 @@ gone id blockedAppsScreenTimeRefused
 tap --label Settings
 wait id settingsLanguageRow
 gesture scroll-down
-tap --label "Your apps, Off"
+tap --id settingsAppBlockingRow
 wait id blockedAppsScreenTimeRefused
 shot settings-refused
 
