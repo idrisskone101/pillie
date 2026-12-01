@@ -49,6 +49,8 @@ enum PillieTheme {
     static let cardWhite = Color.white
     /// Neutral 1px borders and grab handles on white surfaces.
     static let hairline = Color(hex: "E7E5E4")
+    /// The line between rows of a list on a white card, and the streak chip's edge.
+    static let listLine = Color(hex: "F0EEEA")
     /// Slightly darker hairline for unselected radio/check rings.
     static let hairlineStrong = Color(hex: "D6D3D1")
 

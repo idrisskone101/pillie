@@ -4333,6 +4333,36 @@
       "it": "La pillola %lld conta come presa"
     },
     {
+      "issue": "ENG-269",
+      "table": "Localizable",
+      "key": "history.fold.show_week",
+      "create": true,
+      "comment": "History: VoiceOver label of the grabber under the month calendar. Activating it folds the month down to the current week.",
+      "en": "Show this week",
+      "de": "Diese Woche anzeigen",
+      "it": "Mostra questa settimana"
+    },
+    {
+      "issue": "ENG-269",
+      "table": "Localizable",
+      "key": "history.fold.show_month",
+      "create": true,
+      "comment": "History: VoiceOver label of the grabber when the month is folded to one week. Activating it opens the full month again.",
+      "en": "Show the month",
+      "de": "Monat anzeigen",
+      "it": "Mostra il mese"
+    },
+    {
+      "issue": "ENG-269",
+      "table": "Localizable",
+      "key": "history.list.taken_at",
+      "create": true,
+      "comment": "History day list under the folded week: trailing status of a day whose pill was checked in. %@ = check-in time, e.g. \"8:04 AM\". Sits beside rows reading \"Missed\" and \"Break\".",
+      "en": "Taken %@",
+      "de": "Eingenommen um %@",
+      "it": "Presa alle %@"
+    },
+    {
       "issue": "ENG-265",
       "table": "Localizable",
       "key": "home.pack.late.until_tomorrow",

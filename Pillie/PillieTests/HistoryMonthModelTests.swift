@@ -69,6 +69,29 @@ struct HistoryMonthModelTests {
         #expect(model.missedCount == 2)
     }
 
+    @Test func aFoldedMonthRestsOnThisWeek() {
+        let model = november(tones: boardTones)
+
+        #expect(model.restingWeek == 2)
+        #expect(model.weekIndex(holdingDay: 10) == 1)
+        #expect(model.weekIndex(holdingDay: 30) == 4)
+        #expect(model.weekIndex(holdingDay: nil) == nil)
+    }
+
+    @Test func aFoldedMonthWithoutTodayRestsOnTheWeekNearestToday() {
+        let days = (1...30).map { day in
+            HistoryMonthModel.DayInput(
+                tone: .plain, isToday: false, marker: nil, isEditable: false,
+                accessibilityLabel: "\(day)", countsAsDone: false, countsAsMissed: false
+            )
+        }
+        let past = HistoryMonthModel.layout(id: "2026-11", days: days, firstColumn: 0, toneBefore: nil, toneAfter: nil)
+        let ahead = HistoryMonthModel.layout(id: "2026-11", days: days, firstColumn: 0, toneBefore: nil, toneAfter: nil, isAhead: true)
+
+        #expect(past.restingWeek == 4)
+        #expect(ahead.restingWeek == 0)
+    }
+
     @Test func todayIsNeverPartOfARun() {
         var tones = boardTones
         tones[17] = .done
