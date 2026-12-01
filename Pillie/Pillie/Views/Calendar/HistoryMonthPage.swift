@@ -48,7 +48,6 @@ struct HistoryWeekRowView: View, Equatable {
     let monthID: String
     var onDayTap: ((Int) -> Void)?
 
-    @Environment(\.layoutDirection) private var layoutDirection
     @Environment(\.locale) private var locale
 
     static func == (lhs: HistoryWeekRowView, rhs: HistoryWeekRowView) -> Bool {
@@ -81,7 +80,7 @@ struct HistoryWeekRowView: View, Equatable {
 
     @ViewBuilder
     private func runView(_ run: HistoryRun) -> some View {
-        let shape = HistoryRunShape(run: run, mirrored: layoutDirection == .rightToLeft)
+        let shape = HistoryRunShape(run: run)
         switch run.tone {
         case .done:
             shape.fill(PillieTheme.doneGreen)
@@ -90,7 +89,7 @@ struct HistoryWeekRowView: View, Equatable {
         case .breakPast:
             shape.fill(PillieTheme.breakLavender)
         case .breakAhead:
-            HistoryRunShape(run: run, mirrored: layoutDirection == .rightToLeft, outlineInset: 0.75)
+            HistoryRunShape(run: run, outlineInset: 0.75)
                 .stroke(PillieTheme.breakLavenderLine, style: Self.dash)
         case .faint, .plain, .missed:
             EmptyView()
@@ -172,11 +171,11 @@ private struct HistoryDayMark: View {
     }
 }
 
-/// A fused run across whole columns. Rounded ends unless the run carries on past
-/// the row's edge; an outline leaves those cut ends open.
+/// A fused run across whole columns, drawn left to right; SwiftUI mirrors it with
+/// the row in right to left. Rounded ends unless the run carries on past the row's
+/// edge; an outline leaves those cut ends open.
 struct HistoryRunShape: Shape {
     let run: HistoryRun
-    var mirrored = false
     var outlineInset: CGFloat = 0
 
     func path(in rect: CGRect) -> Path {
@@ -196,7 +195,7 @@ struct HistoryRunShape: Shape {
         // A lone day on a narrow phone can be thinner than the row is tall.
         if maxX - minX < radius * 2 {
             path.addEllipse(in: CGRect(x: minX, y: minY, width: max(maxX - minX, 0), height: maxY - minY))
-            return mirrored ? path.applying(CGAffineTransform(a: -1, b: 0, c: 0, d: 1, tx: rect.width, ty: 0)) : path
+            return path
         }
         if run.opensBefore {
             path.move(to: CGPoint(x: minX, y: maxY))
@@ -226,8 +225,6 @@ struct HistoryRunShape: Shape {
         }
         path.addLine(to: CGPoint(x: run.opensBefore ? minX : minX + radius, y: maxY))
         if !isOutline { path.closeSubpath() }
-
-        guard mirrored else { return path }
-        return path.applying(CGAffineTransform(a: -1, b: 0, c: 0, d: 1, tx: rect.width, ty: 0))
+        return path
     }
 }
