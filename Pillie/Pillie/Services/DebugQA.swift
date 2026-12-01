@@ -344,6 +344,22 @@ enum DebugQA {
         NotificationCenter.default.post(name: .pillieDebugQADidApply, object: nil)
     }
 
+    static func applyPillPack(_ regimen: PackRegimen, cycleDay: Int, store: PillStore) {
+        completeOnboarding()
+        SubscriptionManager.shared.setPlusForTesting(true)
+        let choice = PackChoice(regimen)
+        store.resetAndStartFresh(
+            method: .pill,
+            regimen: choice.preset,
+            customRegimen: choice.preset == .custom ? choice.regimen : nil,
+            cycleDay: 1,
+            anchorDay: store.anchorDay(for: nil)
+        )
+        if cycleDay > 1 { store.updateCycleDay(cycleDay) }
+        reconcile(store: store)
+        NotificationCenter.default.post(name: .pillieDebugQADidApply, object: nil)
+    }
+
     private static func completeOnboarding(selectedFreePlan: Bool = false) {
         UserDefaults.standard.set(
             OnboardingFlow.Step.complete.rawValue,
