@@ -321,8 +321,6 @@ struct HomeView: View {
         )
     }
 
-    private var greeting: String { PillieLocalization.string("today.greeting", locale: locale) }
-
     var body: some View {
         let _ = store.protocolChangeVersion
         ZStack(alignment: .bottom) {
@@ -486,16 +484,6 @@ HomePackCard(holdsTodayLog: holdsPackCardLog)
                         .modifier(FadeInUp(appeared: appeared, delay: 0.3))
                         .transition(ctaStateTransition)
                     }
-
-                    // Handwriting motivation
-                    Text(greeting)
-                        .font(.pillieHandwriting(for: greeting))
-                        .foregroundStyle(PillieTheme.textMuted)
-                        .frame(maxWidth: .infinity)
-                        .rotationEffect(.degrees(-2))
-                        .padding(.top, 8)
-                        .modifier(FadeInUp(appeared: appeared, delay: 0.3))
-                        .animation(unifiedStateTransition, value: store.isTodayTaken)
                 }
                 .padding(.horizontal, PillieTheme.screenHorizontalPadding)
                 .padding(.top, PillieTheme.scrollTopPadding)

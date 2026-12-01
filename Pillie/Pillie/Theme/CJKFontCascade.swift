@@ -2,7 +2,7 @@
 import CoreText
 import UIKit
 
-/// Outfit has no CJK glyphs. With `Font.custom`, SwiftUI measures the implicit
+/// Allo has no CJK glyphs. With `Font.custom`, SwiftUI measures the implicit
 /// fallback narrower than it draws it, so a wrapped CJK title sizes itself to
 /// its measured width and then ellipsizes the last line. Naming the system's
 /// own cascade for the language makes measurement and drawing agree.
@@ -10,7 +10,7 @@ enum CJKFontCascade {
     private static let languageCodes: Set<String> = ["ja", "ko", "zh"]
     private static let cache = NSCache<NSString, UIFont>()
 
-    /// Outfit with the system CJK cascade attached, or nil outside CJK languages.
+    /// The app font with the system CJK cascade attached, or nil outside CJK languages.
     static func font(name: String, size: CGFloat) -> UIFont? {
         guard let language = cjkLanguage() else { return nil }
         // Matches the body-relative scaling `Font.custom(_:size:)` applies.
