@@ -13,6 +13,19 @@ struct DeveloperMenuView: View {
                         .font(.pillie(14, weight: .regular))
                         .foregroundStyle(PillieTheme.textMuted)
 
+                    NavigationLink {
+                        PillieIconGalleryView(route: .init())
+                    } label: {
+                        Text(verbatim: "Icon gallery")
+                            .font(.pillie(16, weight: .semibold))
+                            .foregroundStyle(PillieTheme.textPrimary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 20)
+                            .padding(.vertical, 16)
+                            .background(PillieTheme.cardWhite, in: .rect(cornerRadius: PillieTheme.cardRadius))
+                    }
+                    .accessibilityIdentifier("developerIconGalleryRow")
+
                     ForEach(DebugQASection.allCases) { section in
                         DeveloperMenuSectionView(
                             section: section,
