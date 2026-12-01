@@ -5,28 +5,46 @@
 
 import SwiftUI
 
-/// What sits in the white month card under the month. ENG-268 adds the day card
-/// for a selected day as another case.
+/// What sits in the white month card under the month.
 enum HistoryDaySlotContent: Equatable {
-    case today(Today)
+    case today(Day)
+    /// A day tapped in the month (ENG-268). Tapping it again, or today, goes back to today.
+    case selected(Day)
     case beforeStart(month: String, started: String)
     case ahead(month: String, title: String, body: String?)
 
-    struct Today: Equatable {
+    struct Day: Equatable {
         enum Mark: Equatable {
             case pillTile(String)
-            case icon(PillieIcon.Glyph)
+            case icon(PillieIcon.Glyph, PillieIcon.Tone)
+        }
+
+        enum Ring: Equatable {
+            case today
+            case done
+            case missed
+            case breakDay
+            case plain
+        }
+
+        enum Detail: Equatable {
+            case streak(String)
+            case late(String)
         }
 
         let date: String
         let title: String?
-        let streak: String?
+        let detail: Detail?
         let mark: Mark
+        let ring: Ring
+        /// The day's correction choices. Nil for today and for a day that cannot be corrected.
+        let correction: HistoryEditableDay?
     }
 }
 
 struct HistoryDaySlot: View, Equatable {
     let content: HistoryDaySlotContent
+    var onCorrect: (DayCorrectionOutcome, HistoryEditableDay) -> Void = { _, _ in }
 
     @Environment(\.locale) private var locale
 
@@ -37,57 +55,63 @@ struct HistoryDaySlot: View, Equatable {
     var body: some View {
         Group {
             switch content {
-            case .today(let today):
-                todayCard(today)
+            case .today(let day):
+                dayCard(day, padding: 18)
+            case .selected(let day):
+                dayCard(day, padding: 16)
             case .beforeStart(let month, let started):
                 edgeCard(month: month, title: PillieLocalization.string("history.month.before_start.title", locale: locale), body: started, bodyColor: PillieTheme.textMuted)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("historyDaySlot")
             case .ahead(let month, let title, let body):
                 edgeCard(month: month, title: title, body: body, bodyColor: PillieTheme.breakLavenderText)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("historyDaySlot")
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(PillieTheme.daySurface, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("historyDaySlot")
     }
 
-    private func todayCard(_ today: HistoryDaySlotContent.Today) -> some View {
-        HStack(spacing: 16) {
-            ZStack {
-                switch today.mark {
-                case .pillTile(let asset):
-                    Image(asset)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 56, height: 56)
-                case .icon(let glyph):
-                    PillieIcon(glyph, tone: .coral, size: 28)
-                }
-                Circle()
-                    .strokeBorder(PillieTheme.textPrimary, lineWidth: 2.5)
-            }
-            .frame(width: 64, height: 64)
-            .accessibilityHidden(true)
+    private func dayCard(_ day: HistoryDaySlotContent.Day, padding: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 16) {
+                HistoryDayMarkView(mark: day.mark, ring: day.ring)
+                    .accessibilityHidden(true)
 
-            VStack(alignment: .leading, spacing: 2) {
-                Text(today.date)
-                    .font(.pillie(13, weight: .semibold))
-                    .foregroundStyle(PillieTheme.textMuted)
-                if let title = today.title {
-                    Text(title)
-                        .font(.pillie(18, weight: .bold))
-                        .foregroundStyle(PillieTheme.textPrimary)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(day.date)
+                        .font(.pillie(13, weight: .semibold))
+                        .foregroundStyle(PillieTheme.textMuted)
+                    if let title = day.title {
+                        Text(title)
+                            .font(.pillie(18, weight: .bold))
+                            .foregroundStyle(PillieTheme.textPrimary)
+                    }
+                    switch day.detail {
+                    case .streak(let text):
+                        Text(text)
+                            .font(.pillie(14, weight: .medium))
+                            .foregroundStyle(PillieTheme.IconTone.sage.line)
+                    case .late(let text):
+                        Text(text)
+                            .font(.pillie(14, weight: .medium))
+                            .foregroundStyle(PillieTheme.amberText)
+                    case nil:
+                        EmptyView()
+                    }
                 }
-                if let streak = today.streak {
-                    Text(streak)
-                        .font(.pillie(14, weight: .medium))
-                        .foregroundStyle(PillieTheme.IconTone.sage.line)
-                }
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .fixedSize(horizontal: false, vertical: true)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("historyDaySlot")
+
+            if let correction = day.correction {
+                HistoryDayCorrectionButtons(day: correction, onCorrect: onCorrect)
+            }
         }
-        .padding(18)
+        .padding(padding)
     }
 
     private func edgeCard(month: String, title: String, body: String?, bodyColor: Color) -> some View {
@@ -106,6 +130,99 @@ struct HistoryDaySlot: View, Equatable {
         }
         .fixedSize(horizontal: false, vertical: true)
         .padding(20)
+    }
+}
+
+/// The blister or method icon in its ring, 64 pt.
+private struct HistoryDayMarkView: View {
+    let mark: HistoryDaySlotContent.Day.Mark
+    let ring: HistoryDaySlotContent.Day.Ring
+
+    var body: some View {
+        ZStack {
+            switch mark {
+            case .pillTile(let asset):
+                Image(asset)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 56, height: 56)
+            case .icon(let glyph, let tone):
+                PillieIcon(glyph, tone: tone, size: 28)
+            }
+            ringView
+        }
+        .frame(width: 64, height: 64)
+    }
+
+    @ViewBuilder
+    private var ringView: some View {
+        switch ring {
+        case .today:
+            Circle().strokeBorder(PillieTheme.textPrimary, lineWidth: 2.5)
+        case .done:
+            Circle().strokeBorder(PillieTheme.verifiedGreen, lineWidth: 2.5)
+        case .missed:
+            Circle().strokeBorder(PillieTheme.amberText, style: StrokeStyle(lineWidth: 1.5, dash: [3.5, 3]))
+        case .breakDay:
+            Circle().strokeBorder(PillieTheme.breakLavenderLine, lineWidth: 1.5)
+        case .plain:
+            Circle().strokeBorder(PillieTheme.hairlineStrong, lineWidth: 1.5)
+        }
+    }
+}
+
+/// Taken, missed and break for a selected past day. Each choice runs the same
+/// correction the day sheet runs; the day's current state wears the ink ring.
+private struct HistoryDayCorrectionButtons: View {
+    let day: HistoryEditableDay
+    let onCorrect: (DayCorrectionOutcome, HistoryEditableDay) -> Void
+
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        HStack(spacing: 10) {
+            ForEach(day.options.selectableOutcomes, id: \.self) { outcome in
+                button(outcome)
+            }
+        }
+    }
+
+    private func button(_ outcome: DayCorrectionOutcome) -> some View {
+        let isCurrent = day.options.currentOutcome == outcome
+        return Button {
+            guard day.options.allows(outcome) else { return }
+            onCorrect(outcome, day)
+        } label: {
+            PillieIcon(glyph(outcome), tone: tone(outcome), size: 24)
+                .frame(maxWidth: .infinity)
+                .frame(height: 48)
+                .background {
+                    Capsule()
+                        .fill(isCurrent ? PillieTheme.cardWhite : PillieTheme.dayButton)
+                        .strokeBorder(isCurrent ? PillieTheme.textPrimary : .clear, lineWidth: 2)
+                }
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(PillieLocalization.string("history.dayCorrection.\(outcome.localizationKey).title", locale: locale))
+        .accessibilityAddTraits(isCurrent ? .isSelected : [])
+        .accessibilityIdentifier("historyDayAction.\(outcome.rawValue)")
+    }
+
+    private func glyph(_ outcome: DayCorrectionOutcome) -> PillieIcon.Glyph {
+        switch outcome {
+        case .taken: .checkCircle
+        case .unlogged: .xCircle
+        case .breakDay: .pauseCircle
+        }
+    }
+
+    private func tone(_ outcome: DayCorrectionOutcome) -> PillieIcon.Tone {
+        switch outcome {
+        case .taken: .sage
+        case .unlogged: .amber
+        case .breakDay: .lavender
+        }
     }
 }
 

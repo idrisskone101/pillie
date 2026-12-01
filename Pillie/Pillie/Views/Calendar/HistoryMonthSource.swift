@@ -157,7 +157,7 @@ struct HistoryMonthSource {
             return ahead
         }
 
-        return .today(todayContent(calendar: calendar))
+        return .today(dayContent(for: store.today) ?? emptyToday(calendar: calendar))
     }
 
     private func firstTrackedDay(calendar: Calendar) -> Date? {
@@ -207,65 +207,119 @@ struct HistoryMonthSource {
         return PillieLocalization.formatted(key, locale: locale, arguments: dayAndMonth(start))
     }
 
-    private func todayContent(calendar: Calendar) -> HistoryDaySlotContent.Today {
-        let today = calendar.startOfDay(for: store.today)
-        let snapshot = store.scheduleSnapshot(for: today)
+    // MARK: - Day card
+
+    /// The day card for one day, or nil for a day before pill 1, which stays inert (ENG-256).
+    func dayContent(for date: Date) -> HistoryDaySlotContent.Day? {
+        let calendar = calendar
+        let day = calendar.startOfDay(for: date)
+        let relation = relation(of: day, today: calendar.startOfDay(for: store.today))
+        guard let snapshot = store.scheduleSnapshot(for: day),
+              let facts = facts(for: snapshot, relation: relation) else { return nil }
+        let isToday = relation == .today
         let streak = store.currentStreak
-        let method = snapshot?.pack.method ?? store.pack.method
 
-        return HistoryDaySlotContent.Today(
-            date: PillieLocalization.formatted("history.day.today", locale: locale, arguments: dayAndMonth(today)),
-            title: todayTitle(snapshot: snapshot, method: method),
-            streak: streak > 0
-                ? PillieLocalization.formatted("history.day.streak", locale: locale, arguments: Int64(streak))
-                : nil,
-            mark: todayMark(snapshot: snapshot, method: method)
-        )
-    }
-
-    private func todayMark(snapshot: PillScheduleSnapshot?, method: ContraceptiveMethod) -> HistoryDaySlotContent.Today.Mark {
-        switch method {
-        case .patch: return .icon(.patch)
-        case .ring: return .icon(.ring)
-        case .pill:
-            if snapshot?.status == .taken { return .pillTile("PackTilePopped") }
-            if snapshot?.isBreak == true { return .pillTile("PackTilePlacebo") }
-            return .pillTile("PackTileActive")
-        }
-    }
-
-    private func todayTitle(snapshot: PillScheduleSnapshot?, method: ContraceptiveMethod) -> String? {
-        guard let snapshot else { return nil }
-        let time = SettingsPresentation.time(hour: store.reminderHour, minute: store.reminderMinute, locale: locale)
-
-        if method == .pill {
-            let number = Int64(snapshot.pack.regimen.day(atIndex: snapshot.cycleDayIndex).number)
-            if snapshot.status == .taken {
-                return PillieLocalization.formatted("history.day.pill_taken", locale: locale, arguments: number)
-            }
-            if snapshot.isBreak {
-                return snapshot.isDue
-                    ? PillieLocalization.formatted("pack_card.tile.sugar_pill", locale: locale, arguments: number)
-                    : PillieLocalization.string("history.legend.break", locale: locale)
-            }
-            return PillieLocalization.formatted("history.day.pill_due", locale: locale, arguments: number, time)
+        let detail: HistoryDaySlotContent.Day.Detail?
+        if isToday {
+            detail = streak > 0
+                ? .streak(PillieLocalization.formatted("history.day.streak", locale: locale, arguments: Int64(streak)))
+                : nil
+        } else {
+            detail = facts.lateLine(locale: locale).map { .late($0) }
         }
 
-        if snapshot.status == .taken {
-            return PillieLocalization.string("history.legend.completed", locale: locale)
-        }
-        if snapshot.isBreak || snapshot.status == .breakDay {
-            return PillieLocalization.string(
-                method == .patch ? "home.countdown.title.patch_free" : "home.countdown.title.ring_free",
+        return HistoryDaySlotContent.Day(
+            date: dateLine(day, isToday: isToday),
+            title: facts.title(
+                reminderTime: SettingsPresentation.time(hour: store.reminderHour, minute: store.reminderMinute, locale: locale),
                 locale: locale
-            )
-        }
-        if snapshot.isDue {
-            return PillieLocalization.formatted("home.countdown.chip.due", locale: locale, arguments: time)
-        }
-        return PillieLocalization.string(
-            method == .patch ? "home.countdown.subtitle.on_today" : "home.countdown.subtitle.in_today",
-            locale: locale
+            ),
+            detail: detail,
+            mark: mark(for: facts, snapshot: snapshot),
+            ring: ring(for: facts),
+            correction: HistoryEditableDay(snapshot: snapshot, relation: relation)
         )
+    }
+
+    /// What happened on a day, or nil for a day no schedule owns.
+    func facts(for snapshot: PillScheduleSnapshot, relation: CalendarDayRelation) -> HistoryDayFacts? {
+        let method = snapshot.pack.method
+        // A sugar pill she marked as a break reads as a break.
+        let isSugarPill = method == .pill && snapshot.isBreak && snapshot.isDue && snapshot.status != .breakDay
+        let outcome: HistoryDayFacts.Outcome
+        switch HistoryDayTone.resolve(snapshot: snapshot, relation: relation) {
+        case .faint:
+            return nil
+        case .done:
+            outcome = .taken(at: store.takenAt(on: snapshot.date))
+        case .doneBefore:
+            outcome = .takenBefore
+        case .missed:
+            outcome = .missed(daysLate: daysLate(snapshot))
+        case .breakPast, .breakAhead:
+            outcome = isSugarPill ? .sugarPill : .breakDay(scheduled: snapshot.isBreak)
+        case .plain:
+            outcome = isSugarPill ? .sugarPill : (snapshot.isDue ? .due : .rest)
+        }
+        return HistoryDayFacts(
+            method: method,
+            number: method == .pill
+                ? snapshot.pack.regimen.day(atIndex: snapshot.cycleDayIndex).number
+                : snapshot.cycleDayIndex + 1,
+            isToday: relation == .today,
+            outcome: outcome
+        )
+    }
+
+    /// Whole days between a missed patch or ring task and its late log from Home, as the day sheet counts them.
+    private func daysLate(_ snapshot: PillScheduleSnapshot) -> Int? {
+        guard let caughtUpAt = store.caughtUpAt(on: snapshot.date) else { return nil }
+        let loggedOn = LiveDoseDay.on(caughtUpAt, reminderHour: store.reminderHour, reminderMinute: store.reminderMinute)
+        let days = Calendar.current.dateComponents([.day], from: snapshot.date, to: loggedOn).day ?? 0
+        return max(1, days)
+    }
+
+    private func dateLine(_ day: Date, isToday: Bool) -> String {
+        if isToday {
+            return PillieLocalization.formatted("history.day.today", locale: locale, arguments: dayAndMonth(day))
+        }
+        return day.formatted(Date.FormatStyle().weekday(.wide).month(.wide).day().locale(locale))
+    }
+
+    private func emptyToday(calendar: Calendar) -> HistoryDaySlotContent.Day {
+        let streak = store.currentStreak
+        return HistoryDaySlotContent.Day(
+            date: dateLine(calendar.startOfDay(for: store.today), isToday: true),
+            title: nil,
+            detail: streak > 0
+                ? .streak(PillieLocalization.formatted("history.day.streak", locale: locale, arguments: Int64(streak)))
+                : nil,
+            mark: store.pack.method == .pill ? .pillTile("PackTileActive") : .icon(store.pack.method == .patch ? .patch : .ring, .coral),
+            ring: .today,
+            correction: nil
+        )
+    }
+
+    private func mark(for facts: HistoryDayFacts, snapshot: PillScheduleSnapshot) -> HistoryDaySlotContent.Day.Mark {
+        switch facts.method {
+        case .patch: return .icon(.patch, .coral)
+        case .ring: return .icon(.ring, .coral)
+        case .pill:
+            switch facts.outcome {
+            case .taken, .takenBefore: return .pillTile("PackTilePopped")
+            case .sugarPill: return .pillTile("PackTilePlacebo")
+            case .breakDay(let scheduled): return .pillTile(scheduled ? "PackTilePlacebo" : "PackTileActive")
+            case .missed, .due, .rest: return .pillTile(snapshot.isBreak ? "PackTilePlacebo" : "PackTileActive")
+            }
+        }
+    }
+
+    private func ring(for facts: HistoryDayFacts) -> HistoryDaySlotContent.Day.Ring {
+        switch facts.outcome {
+        case .taken, .takenBefore: return .done
+        case .missed: return facts.isToday ? .today : .missed
+        case .sugarPill, .breakDay: return facts.isToday ? .today : .breakDay
+        case .due, .rest: return facts.isToday ? .today : .plain
+        }
     }
 }
