@@ -279,7 +279,8 @@ struct HistoryMonthSource {
     func dayList(from start: Date, limit: Int) -> HistoryDayListPage {
         let calendar = calendar
         let today = calendar.startOfDay(for: store.today)
-        guard let firstDay = firstTrackedDay(calendar: calendar) else {
+        // The list goes back to the first pack's first pill: pills from before Pillie count as taken.
+        guard let firstDay = store.packs.map({ calendar.startOfDay(for: $0.startDate) }).min() else {
             return HistoryDayListPage(rows: [], next: nil)
         }
         let thisMonth = MonthCursor.monthStart(for: today, calendar: calendar)
