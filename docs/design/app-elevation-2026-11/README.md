@@ -107,6 +107,14 @@ Decided Nov 30, 2026. The board **A2 · Day one and empty states (ENG-256)** sit
 - **Not drawn:** History folded to the week on day one (the list is empty, so the card is the last thing in the white card), and patch and ring, which follow the same rules.
 - **For the build to settle:** what the card shows when pill 1 of a new pack is not taken on its day. The board assumes the pack starts on the day she takes it.
 
+## Small polish calls (ENG-257)
+
+Decided Nov 30, 2026. The board **A2 · Small polish calls (ENG-257)** sits under the pack sizes board and shows each call before and after, with the options that were passed over. `A2-small-polish-calls-eng-257.jpg` is its capture. The States and modules board, the main Home board and the day one board now match. Captures taken before that date show the old star and the badge without its ring.
+
+- **The star in the review button is solid coral at 16.** The old one had a dark line around a coral fill in a 14 box, and the line was lost on the dark button. The solid star is the set's star outline, filled and stroked in the same colour (`icons-test/kept/star-solid-coralw.svg`). It is kept outside the set because the tones cannot make it. The paywall's review stars (ENG-252) need the same drawing.
+- **The taken badge has a 2 ring in the card's colour** (`#E8EFE8` on the sage card), the same way the tap badge is cut out of the coral card. It is not white.
+- **Yesterday's missed pill cannot be tapped on Home.** A missed day stays missed there, so the card has no cue and the pill is not a button. The app today opens the day's sheet when a missed pill is tapped on Home (`onSelectMissedDay` in `HomePackCard`); the redesign's Home card drops that, and the VoiceOver hint with it.
+
 ## The icon set (`icons-test/`)
 
 60 icons plus the kept tap hand. All geometry is original. Do not copy paths from Lucide, Feather or any other library.
