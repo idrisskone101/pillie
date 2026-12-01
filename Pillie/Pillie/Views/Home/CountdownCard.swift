@@ -22,7 +22,13 @@ struct CountdownCard<Menu: View>: View {
     @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.packCardFooterCeiling) private var footerCeiling
     @State private var shownTone: HomeCardTone?
+    /// How far the button may ride: from its place up to the top of the dial.
+    @State private var footerRideLimit: CGFloat = 0
+    @State private var heroTop: CGFloat = 0
+
+    private static var coordinateSpace: String { "countdownCard" }
 
     var body: some View {
         let tone = progress.tone
@@ -56,6 +62,9 @@ struct CountdownCard<Menu: View>: View {
                 )
             }
             .padding(2)
+            .onGeometryChange(for: CGFloat.self) {
+                $0.frame(in: .named(Self.coordinateSpace)).minY
+            } action: { heroTop = $0 }
 
             CycleStrip(
                 steps: progress.milestones.map { milestone in
@@ -65,12 +74,32 @@ struct CountdownCard<Menu: View>: View {
             )
 
             if let action, let actionLabel {
+                // Holds the button's place; the visible button is the overlay that rides.
                 HomeTakeFooter(action: action, label: actionLabel, onTake: onTake)
+                    .hidden()
+                    .onGeometryChange(for: CGFloat.self) {
+                        $0.frame(in: .named(Self.coordinateSpace)).minY
+                    } action: { footerRideLimit = max(0, $0 - heroTop) }
             }
         }
         .padding(.horizontal, 16)
         .padding(.top, 16)
         .padding(.bottom, action == nil ? 16 : 18)
+        .coordinateSpace(.named(Self.coordinateSpace))
+        .overlay {
+            // When the card runs past the tab capsule the button rides 10 above it, like the pill card's (ENG-253).
+            if let action, let actionLabel {
+                ZStack(alignment: .bottom) {
+                    Color.clear
+                    PackCardFooterRide(fill: tone.surface.fill, ceiling: footerCeiling, rideLimit: footerRideLimit) {
+                        HomeTakeFooter(action: action, label: actionLabel, onTake: onTake)
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 18)
+                }
+                .clipShape(RoundedRectangle(cornerRadius: PillieTheme.cardRadius, style: .continuous))
+            }
+        }
         .background {
             let surface = tone.surface
             RoundedRectangle(cornerRadius: PillieTheme.cardRadius, style: .continuous)

@@ -611,7 +611,8 @@ extension PackCard where Footer == EmptyView {
 /// end is below it. Scroll geometry drives the lift through `visualEffect`, so a
 /// scroll re-renders nothing. The pack slides under it through a 16 pt fade into
 /// the card colour, which fills down to the card's end; the card's clip cuts the rest.
-private struct PackCardFooterRide<Content: View>: View {
+/// The Take button riding above the tab capsule (ENG-253), on the pill card and the patch and ring card.
+struct PackCardFooterRide<Content: View>: View {
     let fill: Color
     let ceiling: CGFloat?
     let rideLimit: CGFloat
