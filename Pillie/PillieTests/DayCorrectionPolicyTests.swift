@@ -91,7 +91,7 @@ final class DayCorrectionPolicyTests: XCTestCase {
 
     func testOutcomeLocalizationKeysResolve() {
         for outcome in [DayCorrectionOutcome.taken, .unlogged, .breakDay] {
-            for field in ["title", "subtitle"] {
+            for field in ["title"] {
                 let key = "history.dayCorrection.\(outcome.localizationKey).\(field)"
                 XCTAssertNotEqual(PillieLocalization.string(key, locale: Locale(identifier: "en")), key)
             }

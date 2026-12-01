@@ -120,18 +120,44 @@ struct HomePackProgress: Hashable, Sendable {
         }
     }
 
-    func subtitle(reminderTime: String, locale: Locale) -> String {
+    /// What sits under the title (A2 · States and modules): the white time tag on a
+    /// pill to take, the Late line on amber, or a plain line.
+    func line(dueTag: HomeDueTag, reminderTime: String, takenTime: String?, locale: Locale) -> HomePackHeader.Line {
+        switch status {
+        case .pill, .firstPill, .lastHormonePill:
+            .tag(dueTag, time: reminderTime)
+        case .late:
+            .late(subtitle(reminderTime: reminderTime, locale: locale))
+        case .taken:
+            .subtitle(subtitle(reminderTime: reminderTime, takenTime: takenTime, locale: locale), emphasized: true)
+        case .finished, .missedYesterday, .breakDay, .sugarPill:
+            .subtitle(subtitle(reminderTime: reminderTime, locale: locale), emphasized: false)
+        }
+    }
+
+    /// The taken card's line beside Undo: tomorrow's pill, or a week with no pills starting.
+    func nextNote(reminderTime: String, locale: Locale) -> String {
+        let tomorrow = elapsedDays + 1
+        if tomorrow < regimen.totalDays, regimen.day(atIndex: tomorrow).kind == .noPill {
+            return PillieLocalization.string("home.pack.next.break_tomorrow", locale: locale)
+        }
+        return PillieLocalization.formatted("home.pack.next.tomorrow", locale: locale, arguments: reminderTime)
+    }
+
+    /// `takenTime` is today's check-in time; days logged before ENG-268 have none.
+    func subtitle(reminderTime: String, takenTime: String? = nil, locale: Locale) -> String {
         switch status {
         case .finished:
             return PillieLocalization.string("home.pack.subtitle.finished", locale: locale)
         case .taken:
-            return PillieLocalization.string("home.pack.subtitle.taken", locale: locale)
+            guard let takenTime else { return PillieLocalization.string("home.pack.subtitle.taken", locale: locale) }
+            return PillieLocalization.formatted("home.pack.subtitle.taken_at", locale: locale, arguments: takenTime)
         case .missedYesterday(let pillNumber):
             return PillieLocalization.formatted(
                 "home.pack.subtitle.missed_yesterday", locale: locale, arguments: pillNumber
             )
         case .late(let endsTomorrow):
-            let key = endsTomorrow ? "home.pack.subtitle.late_tomorrow" : "home.pack.subtitle.late_today"
+            let key = endsTomorrow ? "home.pack.late.until_tomorrow" : "home.pack.late.until_today"
             return PillieLocalization.formatted(key, locale: locale, arguments: reminderTime)
         case .breakDay:
             return PillieLocalization.formatted(

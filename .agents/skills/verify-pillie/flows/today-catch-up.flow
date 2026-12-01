@@ -47,7 +47,7 @@ shot caught-up-day-17
 tap --label History
 wait text "September 28, 2026: Missed" 10
 tap --label "September 28, 2026: Missed"
-wait id historyDayCatchUp 10
+wait text "Checked in 2 days late" 10
 expect text "Checked in 2 days late"
 shot history-logged-late
 openurl pillie://debug/fixed-now?at=off

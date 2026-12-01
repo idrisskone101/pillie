@@ -8,7 +8,7 @@ openurl pillie://debug/trial-grant?lang=en
 openurl pillie://debug/fixed-now?at=2026-09-28T16:00:00Z
 
 openurl pillie://debug/trial-eve-of-break?lang=en
-wait text "Late · still time until 8:00 AM tomorrow" 10
+wait text "Still time until 8:00 AM tomorrow" 10
 wait id homePackLateInfo
 shot late-info-button
 
@@ -27,7 +27,7 @@ gone id doseWindowExplainer 10
 # Past midnight the same pill is still late, and the sheet says so. 07:00Z is
 # past midnight on a UTC Mac and in Toronto, so the hours left differ by zone.
 openurl pillie://debug/fixed-now?at=2026-09-29T07:00:00Z
-wait text "Late · still time until 8:00 AM today" 10
+wait text "Still time until 8:00 AM today" 10
 tap --id homePackLateInfo
 wait id doseWindowExplainer 10
 expect text "8:00 AM yesterday"

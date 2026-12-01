@@ -105,21 +105,21 @@ struct HomePackProgressTests {
         let late = progress(twentyOneSeven, elapsed: 11, lateUntil: deadline, now: mondayEvening)
 
         #expect(late.status == .late(endsTomorrow: true))
-        #expect(header(late) == ["Pill 12 of 28", "Late · still time until 9:00 PM tomorrow"])
+        #expect(header(late) == ["Pill 12 of 28", "Still time until 9:00 PM tomorrow"])
     }
 
     @Test func `A late pill says today once midnight has passed`() {
         let pastMidnight = calendar.date(from: DateComponents(year: 2026, month: 9, day: 29, hour: 1))!
         let late = progress(twentyOneSeven, elapsed: 11, lateUntil: deadline, now: pastMidnight)
 
-        #expect(header(late) == ["Pill 12 of 28", "Late · still time until 9:00 PM today"])
+        #expect(header(late) == ["Pill 12 of 28", "Still time until 9:00 PM today"])
     }
 
     @Test func `Late overrides the first and last pill lines`() {
         #expect(header(progress(twentyOneSeven, elapsed: 0, lateUntil: deadline, now: mondayEvening))
-            == ["Pill 1 of 28", "Late · still time until 9:00 PM tomorrow"])
+            == ["Pill 1 of 28", "Still time until 9:00 PM tomorrow"])
         #expect(header(progress(twentyOneSeven, elapsed: 20, lateUntil: deadline, now: mondayEvening))
-            == ["Pill 21 of 28", "Late · still time until 9:00 PM tomorrow"])
+            == ["Pill 21 of 28", "Still time until 9:00 PM tomorrow"])
     }
 
     @Test func `A pill missed yesterday names it under the live day's title`() {
@@ -139,6 +139,51 @@ struct HomePackProgressTests {
 
     @Test func `An older miss leaves the header on the live pill`() {
         #expect(header(progress(twentyOneSeven, elapsed: 11, missed: [4])) == ["Pill 12 of 28", "Standard · due 9:00 PM"])
+    }
+
+    @Test func `A logged pill names its check-in time when there is one`() {
+        let taken = progress(twentyOneSeven, elapsed: 11, taken: true)
+
+        #expect(taken.subtitle(reminderTime: reminderTime, takenTime: "8:02 AM", locale: english) == "Taken today at 8:02 AM")
+    }
+
+    // MARK: Header line
+
+    private func line(_ progress: HomePackProgress) -> HomePackHeader.Line {
+        progress.line(dueTag: .due, reminderTime: reminderTime, takenTime: "8:02 AM", locale: english)
+    }
+
+    @Test func `A pill to take shows the time tag, late shows the Late line`() {
+        #expect(line(progress(twentyOneSeven, elapsed: 11)) == .tag(.due, time: reminderTime))
+        #expect(line(progress(twentyOneSeven, elapsed: 0)) == .tag(.due, time: reminderTime))
+        #expect(line(progress(twentyOneSeven, elapsed: 20)) == .tag(.due, time: reminderTime))
+        #expect(line(progress(twentyOneSeven, elapsed: 11, lateUntil: deadline, now: mondayEvening))
+            == .late("Still time until 9:00 PM tomorrow"))
+    }
+
+    @Test func `Taken is the one emphasised line`() {
+        #expect(line(progress(twentyOneSeven, elapsed: 11, taken: true)) == .subtitle("Taken today at 8:02 AM", emphasized: true))
+        #expect(line(progress(twentyOneSeven, elapsed: 11, missed: [10])) == .subtitle("Pill 11 not checked in yesterday", emphasized: false))
+        #expect(line(progress(twentyOneSeven, elapsed: 23)) == .subtitle("Pill 24 of 28 · new pack Saturday", emphasized: false))
+        #expect(line(progress(twentyOneFour, elapsed: 22)) == .subtitle("Nothing to take · new pack Thursday", emphasized: false))
+    }
+
+    @Test func `The taken card's note names tomorrow's pill, or the week off starting`() {
+        #expect(progress(twentyOneSeven, elapsed: 11, taken: true).nextNote(reminderTime: reminderTime, locale: english)
+            == "Next one tomorrow at 9:00 PM")
+        #expect(progress(twentyOneSeven, elapsed: 20, taken: true).nextNote(reminderTime: reminderTime, locale: english)
+            == "Next one tomorrow at 9:00 PM")
+        #expect(progress(twentyOneFour, elapsed: 20, taken: true).nextNote(reminderTime: reminderTime, locale: english)
+            == "Break starts tomorrow")
+        #expect(progress(twentyOneSeven, elapsed: 27, taken: true).nextNote(reminderTime: reminderTime, locale: english)
+            == "Next one tomorrow at 9:00 PM")
+    }
+
+    @Test func `Only coral going amber drifts`() {
+        #expect(HomeCardTone.change(from: .due, to: .late) == .drift)
+        #expect(HomeCardTone.change(from: .done, to: .late) == .standard)
+        #expect(HomeCardTone.change(from: .done, to: .due) == .standard)
+        #expect(HomeCardTone.change(from: .late, to: .done) == .standard)
     }
 
     // MARK: Card inputs
