@@ -62,9 +62,12 @@ shot before-pillie-day
 openurl pillie://debug/fixed-now?at=2026-11-29T15:00:00Z
 openurl pillie://debug/history-state?state=afterbreak&lang=en
 wait text "November 2026" 10
-tap --id historyDay.2026-11.24
+# The board seed logs the 21/7 pack's sugar pills as breaks, so a passed break
+# day can be changed to taken or break, never to missed.
+tap --id historyEditableDay.2026-11.24
 wait text "Tuesday, November 24" 10
-expect-not id historyDayAction.taken
+wait id historyDayAction.taken 10
+expect-not id historyDayAction.unlogged
 shot break-day-past
 tap --id historyEditableDay.2026-11.10
 wait text "Pill 10 is still in the pack" 10
