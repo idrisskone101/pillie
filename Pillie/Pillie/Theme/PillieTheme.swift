@@ -128,17 +128,18 @@ enum PillieFontWeight {
     case extraBold
     case black
 
-    fileprivate var outfitName: String {
+    /// Named instances of the bundled Allo variable font, one per `wght` stop.
+    fileprivate var fontName: String {
         switch self {
-        case .thin: return "Outfit-Thin"
-        case .extraLight: return "Outfit-ExtraLight"
-        case .light: return "Outfit-Light"
-        case .regular: return "Outfit-Regular"
-        case .medium: return "Outfit-Medium"
-        case .semibold: return "Outfit-SemiBold"
-        case .bold: return "Outfit-Bold"
-        case .extraBold: return "Outfit-ExtraBold"
-        case .black: return "Outfit-Black"
+        case .thin: return "AlloVariable-Thin"
+        case .extraLight: return "AlloVariable-ExtraLight"
+        case .light: return "AlloVariable-Light"
+        case .regular: return "AlloVariable-Regular"
+        case .medium: return "AlloVariable-Medium"
+        case .semibold: return "AlloVariable-SemiBold"
+        case .bold: return "AlloVariable-Bold"
+        case .extraBold: return "AlloVariable-ExtraBold"
+        case .black: return "AlloVariable-Black"
         }
     }
 
@@ -158,6 +159,9 @@ enum PillieFontWeight {
 }
 
 extension Font {
+    /// Allo's natural line height (ascent plus descent) as a multiple of the point size.
+    static let pillieNaturalLineHeight: CGFloat = 1.21
+
     private static func pillieCustomFont(
         _ name: String,
         size: CGFloat,
@@ -177,7 +181,7 @@ extension Font {
 
     static func pillie(_ size: CGFloat, weight: PillieFontWeight = .regular) -> Font {
         pillieCustomFont(
-            weight.outfitName,
+            weight.fontName,
             size: size,
             fallbackWeight: weight.fallbackWeight
         )
