@@ -164,6 +164,39 @@ Look at the render before you use the icon. `python3 build_tones.py --check` con
 
 Do not run the skill's `build` command here. It writes plain `currentColor` files to its own folder and is not how `tones/` and `built/` are made.
 
+### In the app (ENG-248)
+
+The app draws every icon with one view:
+
+```swift
+PillieIcon(_ glyph: PillieIcon.Glyph, tone: PillieIcon.Tone = .foreground, size: CGFloat = 24)
+
+PillieIcon(.bell, tone: .coral)                 // ink line on a coral body
+PillieIcon(.chevronRight, size: 16)             // line in the current foregroundStyle
+PillieIcon(.starSolid, tone: .coralLine, size: 16)
+```
+
+- **Glyphs** are the file names in camel case: `bell-off` is `.bellOff`, `x` is `.x`. Two kept drawings join them: `.tapHand` and `.starSolid`.
+- **Tones** are `coral`, `sage`, `amber`, `lavender` (line and fill), `ink`, `white`, `muted`, `coralLine`, `sageLine`, `amberLine` (line only, the `coralw`, `sagel`, `amberl` files) and `foreground`, which draws the line in whatever `foregroundStyle` the call site sets. Use `foreground` for theme colours such as `PillieTheme.textMuted`, the grey line on the practice run's white tiles. The colours live in `PillieIcon.Tone`; point them at the colour tokens once those land.
+- A glyph with no body (the arrows, `check`, `x` and the other small marks, the tap hand, the solid star) draws its line only in every tone. The solid star takes the tone's line colour, so the review star is `.starSolid` in `.coralLine`.
+- **Size** is 16, 20, 24 or 28, the sizes the set is drawn for. It grows with Dynamic Type relative to body text, as the SF Symbols it replaces do. Pin it with `.dynamicTypeSize(_:)` where the layout cannot grow.
+- **Right to left:** `arrow-left`, `arrow-right`, `chevron-left`, `chevron-right` and `undo` flip. Nothing else does.
+- **VoiceOver** skips the icon. Put the label on the button or row that holds it.
+- **Animation:** SF Symbol effects (`symbolEffect`) do not work on these images. An icon that must move (the welcome lock) is drawn in code from the source geometry, as the ENG-252 proof did.
+
+How it is built: each icon is two black template SVGs in `Pillie/Pillie/Assets.xcassets/PillieIcons/`, the line (`<name>`) and, if the icon has a body, the silhouette (`<name>-fill`). `PillieIcon` tints and stacks them, so ten tones cost two files per icon and any colour works. Xcode compiles them into the asset catalog as vectors, so they are sharp at every size, there are no filters, and the app never reads SVG text.
+
+To add or change an icon, draw it into `icons-test/source/` as above, then from the repo root:
+
+```bash
+make icons           # rewrites Assets.xcassets/PillieIcons and Theme/PillieIconGlyph.swift
+make icons-check     # fails if the catalog and the sources disagree
+```
+
+To add a kept drawing, put it in `icons-test/kept/` and add it to `KEPT` in `Pillie/scripts/pillie-icons/build_icons.py`. A new arrow that points along the reading direction goes in `MIRRORED` there.
+
+`pillie://debug/icons` (or Developer menu, "Icon gallery") shows every icon in every tone. `python3 Pillie/scripts/pillie-icons/compare_sim.py` checks that the two layers stack to exactly the files in `tones/`; give it the output of `make flow FLOW=icon-gallery SCALE=100%` and it also compares the simulator's pixels with them.
+
 ## Type
 
 The boards use Allo Variable 1.101 (SIL Open Font License, from allo.joshpuckett.me, repo `joshpuckett/allo`). The font file is in `fonts/AlloVariable.ttf` with its license in `fonts/OFL.txt`. It has a `wght` axis from 100 to 900 and a `ROND` axis. ENG-247 bundles it into the app. Keep the license file next to the font wherever it goes.

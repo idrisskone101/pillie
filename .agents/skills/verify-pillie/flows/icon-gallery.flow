@@ -7,12 +7,12 @@ openurl pillie://debug/icons
 wait id icon-group-app 15
 expect id icon-group-glyphs
 shot board-groups
-gesture scroll-down
+swipe --start-x 200 --start-y 760 --end-x 200 --end-y 160 --duration 0.5
 shot board-onboarding-rtl
-gesture scroll-down
+swipe --start-x 200 --start-y 760 --end-x 200 --end-y 160 --duration 0.5
 shot tones-first
-gesture scroll-down
-gesture scroll-down
+swipe --start-x 200 --start-y 760 --end-x 200 --end-y 160 --duration 0.5
+swipe --start-x 200 --start-y 760 --end-x 200 --end-y 160 --duration 0.5
 shot tones-last
 
 openurl pillie://debug/icons?tone=coral
@@ -55,3 +55,16 @@ launch -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL
 openurl pillie://debug/icons
 wait id icon-group-app 15
 shot board-groups-ax-large
+swipe --start-x 200 --start-y 760 --end-x 200 --end-y 160 --duration 0.5
+shot board-rtl-ax-large
+
+# The same gallery from the Developer menu (Home's avatar button), pushed.
+launch
+openurl "pillie://debug/plus-home?lang=en"
+wait id developerMenuAvatarButton 15
+tap --id developerMenuAvatarButton
+wait id developerIconGalleryRow 10
+shot developer-menu-row
+tap --id developerIconGalleryRow
+wait id icon-group-app 10
+shot from-developer-menu

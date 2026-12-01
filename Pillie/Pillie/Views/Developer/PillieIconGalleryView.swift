@@ -148,6 +148,7 @@ private struct RightToLeftCard: View {
                     }
                 }
                 .environment(\.layoutDirection, direction)
+                .dynamicTypeSize(.large)
             }
         }
         .padding(.vertical, 28)
