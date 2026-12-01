@@ -82,6 +82,16 @@ Drawn Nov 30, 2026. The board **A2 · Icon test (draw-icons)** has a section "Th
   - The drawn music, camera, video and chat tiles are gone from Settings. They stay in the onboarding practice run.
   - `eng-254-proof/` has captures of the two Settings screens from the board and simulator captures of the proof build. The proof build is the branch `idrisskone/eng-254-proof` (debug link `pillie://debug/app-icons`); it is a test, not for merge.
 
+## App blocking sub-screen (ENG-255)
+
+Decided Nov 30, 2026: the draft on the Settings sub-screens board gets built. Today's sheet (`BlockedAppsEditor`) is replaced. The board **A2 · App blocking sub-screen · all states (ENG-255)** sits under the Settings sub-screens board and shows every state. `A2-app-blocking-sub-screen-eng-255.jpg` is its capture. The dimmed row at the bottom of that board is today's sheet, kept as a record. Do not build from it.
+
+- **States.** On is the dark card with the icon row, the switch, the count and the line with the reminder time. Off is the same card in white with the icons at 45%. With nothing picked there is no switch and no Pick apps row, only the button in the card. Screen Time never asked and Screen Time refused keep today's cards, words and buttons.
+- **How it opens.** From Settings it is a pushed screen with the clear glass back button. From the Home card and from Plus setup the same content opens as a sheet with a clear glass close button. Without Plus the Settings row still opens the Plus sheet.
+- **What saves when.** Picks save when Apple's picker closes and the switch saves on tap. There is no Done button. Today both wait for Done.
+- **Motion.** The card changes between dark and white on Standard (250 ms). The switch thumb moves on Commit. See `../MOTION.md`.
+- **Words.** Counts follow the ENG-254 rule above. Four lines are new and need every language: the two on the dark card and the two on the off card. The rest is copy the app already has.
+
 ## The icon set (`icons-test/`)
 
 60 icons plus the kept tap hand. All geometry is original. Do not copy paths from Lucide, Feather or any other library.
