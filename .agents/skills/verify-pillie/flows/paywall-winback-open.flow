@@ -1,29 +1,28 @@
-# ENG-173 / ENG-175: a tapped win-back push opens the plain trial-end wall
-# and never raises the extend card, even after "Not now" on it. Slot 3 is
-# retired, so /winback-open?slot=3 is refused (app.log: "slot must be 1, 2
-# or 4"). `pillie://debug/winback-open?slot=N` runs the banner-tap path (the
-# simulator cannot tap a banner). app.log carries the analytics mirror:
-# winback_notification_opened, paywall_viewed with source winback.
+# ENG-173 / ENG-175: a tapped win-back push opens the plain trial-end wall.
+# Slot 3 is retired, so /winback-open?slot=3 is refused (app.log: "slot must
+# be 1, 2 or 4"). `pillie://debug/winback-open?slot=N` runs the banner-tap
+# path (the simulator cannot tap a banner). app.log carries the analytics
+# mirror: winback_notification_opened, paywall_viewed with source winback.
 launch
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
 log start
-openurl pillie://debug/trial-end-extend?trigger=cancel&notifications=on&clear=1&lang=en
-wait id extendOfferTitle 20
-tap --id extendOfferNotNowButton
-wait text "Get your reminders and app blocking back." 10
+openurl pillie://debug/trial-end-paywall?lang=en
+wait text "Get your reminders and app blocking back." 20
+expect id paywallTile.annual
+expect id paywallTile.monthly
 sleep 1
-shot not-now-plans
+shot plans
 
 openurl pillie://debug/winback-open?slot=3
 sleep 5
-expect-not id extendOfferTitle
+expect id paywallTile.annual
 expect text "Get your reminders and app blocking back."
 shot slot3-refused
 
 openurl pillie://debug/winback-open?slot=4
 sleep 3
-expect-not id extendOfferTitle
+expect id paywallTile.annual
 expect text "Get your reminders and app blocking back."
 shot slot4-wall
 

@@ -659,30 +659,51 @@ final class NotificationManager {
         return UNNotificationRequest(identifier: id, content: content, trigger: trigger)
     }
 
-    // MARK: - Trial-end extend reminder (ENG-172)
-
-    /// Schedules the renewal reminder the extend card promised. Skipped when
-    /// notifications are not allowed: the card then showed the last day to
-    /// cancel instead of a reminder.
-    func scheduleTrialEndExtendReminder(
-        for offer: TrialEndExtendOffer,
-        calendar: Calendar = .current,
-        locale: Locale = PillieLocalization.appLocale
+    /// Drops the extend free-week reminder once it no longer matches the
+    /// subscription. A future warning for an active, renewing extend trial stays.
+    /// Reminder rebuilds do not call this: the id sits outside the managed
+    /// prefixes, so a replan must not cancel a promise that is still true.
+    func reconcileTrialEndExtendReminder(
+        isActive: Bool,
+        productID: String?,
+        willRenew: Bool,
+        isTrial: Bool,
+        now: Date = Date()
     ) {
-        guard !isRunningTests,
-              let request = TrialEndExtendReminder.request(offer: offer, calendar: calendar, locale: locale)
-        else { return }
-        center.getAuthorizationStatus { [weak self] status in
-            guard let self, status.permitsNotificationScheduling else { return }
-            self.center.add(request) { [trackSchedulingError] error in
-                if let error { trackSchedulingError(error) }
+        let stillInExtendTrial = TrialEndExtendReminder.shouldKeep(
+            isActive: isActive,
+            productID: productID,
+            willRenew: willRenew,
+            isTrial: isTrial,
+            fireDate: nil,
+            now: now
+        )
+        guard stillInExtendTrial else {
+            removeTrialEndExtendReminder()
+            return
+        }
+        center.getPendingNotificationRequests { [weak self] pending in
+            guard let self else { return }
+            let request = pending.first { $0.identifier == TrialEndExtendReminder.identifier }
+            let fireDate = request.flatMap { Self.fireDate(from: $0) }
+            guard TrialEndExtendReminder.shouldKeep(
+                isActive: isActive,
+                productID: productID,
+                willRenew: willRenew,
+                isTrial: isTrial,
+                fireDate: fireDate,
+                now: now
+            ) else {
+                self.removeTrialEndExtendReminder()
+                return
             }
         }
     }
 
-    func removeTrialEndExtendReminder() {
-        center.removePendingNotificationRequests(withIdentifiers: [TrialEndExtendReminder.identifier])
-        center.removeDeliveredNotifications(withIdentifiers: [TrialEndExtendReminder.identifier])
+    private func removeTrialEndExtendReminder() {
+        let identifier = TrialEndExtendReminder.identifier
+        center.removePendingNotificationRequests(withIdentifiers: [identifier])
+        center.removeDeliveredNotifications(withIdentifiers: [identifier])
     }
 
     // MARK: - Removal
