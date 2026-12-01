@@ -84,6 +84,11 @@ struct HomeView: View {
         )
     }
 
+    /// A strip arriving or leaving. A change while the app is away is simply there when it opens.
+    private var slotChange: Animation? {
+        scenePhase == .active ? unifiedStateTransition : nil
+    }
+
     private var ctaStateTransition: AnyTransition {
         if accessibilityReduceMotion {
             return .opacity
@@ -168,8 +173,6 @@ struct HomeView: View {
                 trialDay: trialPresentation?.currentDay,
                 finished: plusSetupFinished
             ),
-            method: store.pack.method,
-            action: store.dueAction(on: store.today),
             locale: locale
         )
     }
@@ -353,8 +356,8 @@ struct HomeView: View {
                     inTrial: trialPresentation != nil,
                     finished: plusSetupFinished
                 ) ? plusSetupProgress : nil,
-                protectionOff: protectionOffContent,
                 blockingSetup: blockingCardContent,
+                protectionOff: protectionOffContent,
                 // A finished pill pack restarts from its card's button (ENG-256).
                 refill: store.isRefillDue && card != .pack,
                 reviewPrompt: reviewPromptContent
@@ -417,10 +420,12 @@ struct HomeView: View {
 
                     VStack(alignment: .leading, spacing: 0) {
                         if let strip = state.strip {
+                            // One thing travels: the strip fades where it stands and the card
+                            // moves into or out of its place (MOTION.md).
                             HomeSlot(strip: strip, onAction: handleStripAction)
                                 .padding(.bottom, 16)
                                 .modifier(FadeInUp(appeared: appeared, delay: 0.1))
-                                .transition(ctaStateTransition)
+                                .transition(.opacity)
                         }
 
                         // At Accessibility Dynamic Type sizes the primary action belongs
@@ -452,7 +457,7 @@ struct HomeView: View {
                         }
                     }
                     .padding(.top, state.strip == nil ? 18 : 8)
-                    .animation(unifiedStateTransition, value: state.strip)
+                    .animation(slotChange, value: state.strip)
                 }
                 .padding(.horizontal, PillieTheme.screenHorizontalPadding)
                 .padding(

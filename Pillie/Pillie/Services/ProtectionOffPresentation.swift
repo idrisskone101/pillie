@@ -13,7 +13,7 @@
 
 import Foundation
 
-/// Copy for the Protection Off card. `nil` when the card must not show.
+/// Copy for the "App blocking is off" strip. `nil` when it must not show.
 struct ProtectionOffCardContent: Equatable {
     let title: String
     let detail: String
@@ -31,14 +31,8 @@ struct ProtectionOffCardContent: Equatable {
         guard !hasPlusAccess, blockerConfigSaved else { return nil }
         return ProtectionOffCardContent(
             title: PillieLocalization.string("today.protection.inactive", locale: locale),
-            detail: PillieLocalization.string(
-                "today.protection.ended.detail",
-                locale: locale
-            ),
-            ctaTitle: PillieLocalization.string(
-                "today.protection.ended.cta",
-                locale: locale
-            )
+            detail: PillieLocalization.string("today.protection.ended.saved", locale: locale),
+            ctaTitle: PillieLocalization.string("today.protection.ended.turn_on", locale: locale)
         )
     }
 }
