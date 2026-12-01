@@ -24,6 +24,7 @@ gesture scroll-down
 gesture scroll-down
 wait id languageRow.ko
 shot language-end
+gesture scroll-up                       # Arabic sits just above the last screenful
 tap --id languageRow.ar
 wait label اللغة
 shot language-arabic
@@ -36,3 +37,18 @@ wait label Language
 tap --id settingsSubScreenBack
 wait id settingsLanguageRow
 shot settings-english-restored
+
+# On a language far down the list, the screen opens scrolled to it.
+openurl pillie://debug/plus-home?lang=tr
+wait id settingsLanguageRow
+gesture scroll-down
+gesture scroll-down
+tap --id settingsLanguageRow
+tap --id languageRow.tr                 # on screen without scrolling; already selected, so a no-op
+shot language-opens-on-turkish
+gesture scroll-up
+gesture scroll-up
+gesture scroll-up
+gesture scroll-up
+tap --id languageRow.en
+wait label Language

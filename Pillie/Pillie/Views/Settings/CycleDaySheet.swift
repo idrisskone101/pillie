@@ -136,9 +136,8 @@ struct CycleDaySheet: View {
             ZStack {
                 tileRow(week: week)
                     .id(week)
-                    .transition(accessibilityReduceMotion
-                        ? .opacity
-                        : .push(from: weekForward == (layoutDirection == .leftToRight) ? .trailing : .leading))
+                    // Leading and trailing already follow the layout direction.
+                    .transition(accessibilityReduceMotion ? .opacity : .push(from: weekForward ? .trailing : .leading))
             }
             .frame(maxWidth: .infinity)
             .clipped()

@@ -48,9 +48,10 @@ struct SettingsSubScreen<Content: View>: View {
     }
 }
 
-/// UIKit turns the left-edge swipe back off when the navigation bar is hidden.
-/// This hands the pop gesture a delegate that allows it whenever there is a
-/// screen to go back to, and keeps it on the root refusing.
+/// UIKit turns the swipe back off when the navigation bar is hidden. This
+/// hands both pop gestures (the edge one, and iOS 26's swipe from anywhere in
+/// the content) a delegate that allows them whenever there is a screen to go
+/// back to and no push or pop is running, and refuses on the root.
 private struct SwipeBackKeeper: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> Controller { Controller() }
     func updateUIViewController(_ controller: Controller, context: Context) {}
@@ -64,6 +65,9 @@ private struct SwipeBackKeeper: UIViewControllerRepresentable {
             let delegate = PopDelegate(navigation: navigation)
             objc_setAssociatedObject(navigation, &PopDelegate.key, delegate, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
             pop.delegate = delegate
+            if #available(iOS 26.0, *) {
+                navigation.interactiveContentPopGestureRecognizer?.delegate = delegate
+            }
         }
     }
 
@@ -75,8 +79,10 @@ private struct SwipeBackKeeper: UIViewControllerRepresentable {
             self.navigation = navigation
         }
 
+        /// Not mid-push or mid-pop, the check UIKit's own delegate makes.
         func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
-            (navigation?.viewControllers.count ?? 0) > 1
+            guard let navigation, navigation.transitionCoordinator == nil else { return false }
+            return navigation.viewControllers.count > 1
         }
     }
 }

@@ -20,13 +20,13 @@ struct LanguageScreen: View {
                                 SettingsRowDivider()
                             }
                             row(language)
-                                .id(language)
                         }
                     }
                 }
                 .onAppear {
                     // A language far down the list is the one the person came to change.
-                    proxy.scrollTo(languagePreference.selection, anchor: .center)
+                    // The ForEach id, so a lazy row not drawn yet is still found.
+                    proxy.scrollTo(languagePreference.selection.id, anchor: .center)
                 }
             }
 
