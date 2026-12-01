@@ -16,19 +16,65 @@ struct HomeScreenState: Equatable {
     let tone: HomeCardTone
     /// "The apps you chose stay paused until you check in", under the card.
     let showsBlockingLine: Bool
+    /// The pill card's button under the pack. Nil when there is nothing to do.
+    let take: HomeTakeAction?
+    /// What the white tag on a due pill card says.
+    let dueTag: HomeDueTag
 
     init(
         streak: Int,
         strip: HomeStrip?,
         card: HomeCard,
         tone: HomeCardTone,
-        showsBlockingLine: Bool
+        showsBlockingLine: Bool,
+        take: HomeTakeAction? = nil,
+        dueTag: HomeDueTag = .due
     ) {
         self.streak = streak > 0 ? streak : nil
         self.strip = strip
         self.card = card
         self.tone = tone
         self.showsBlockingLine = showsBlockingLine
+        self.take = take
+        self.dueTag = dueTag
+    }
+}
+
+/// The dark button under the pill pack (ENG-263), and what tapping it does.
+enum HomeTakeAction: Equatable {
+    /// "Take pill N": the shake screen, or the log at once.
+    case take(requiresShakeConfirm: Bool)
+    /// The day after a pack ends: "Take pill 1" starts the new pack and takes the pill (ENG-256).
+    case startPackAndTake
+    /// Taken today: the undo line until the taken card's footer (ENG-265).
+    case undo
+
+    init?(_ state: TodayActionState) {
+        switch state {
+        case .dueAction(_, let requiresShakeConfirm), .dueActionAwaitingFirstReminder(_, let requiresShakeConfirm):
+            self = .take(requiresShakeConfirm: requiresShakeConfirm)
+        case .refillDue:
+            self = .startPackAndTake
+        case .completed:
+            self = .undo
+        case .noActionDue:
+            return nil
+        }
+    }
+}
+
+/// The white tag under the title of a due pill card (ENG-263, ENG-256).
+enum HomeDueTag: Equatable {
+    /// "Due 8:00 AM".
+    case due
+    /// Setup ended after today's reminder: the first day is never late.
+    case dueToday
+    /// Until the first reminder goes out: the bell and "First reminder 8:00 AM".
+    case firstReminder
+
+    static func resolve(awaitsFirstReminder: Bool, startedAfterReminder: Bool) -> HomeDueTag {
+        if awaitsFirstReminder { return .firstReminder }
+        return startedAfterReminder ? .dueToday : .due
     }
 }
 
@@ -111,13 +157,26 @@ enum HomeCardTone: Equatable {
     var surface: PackCardSurface {
         switch self {
         case .due:
-            PackCardSurface(fill: PillieTheme.coral, shadow: Color(hex: "F08C86").opacity(0.28))
+            PackCardSurface(fill: PillieTheme.coral, shadow: Color(hex: "F08C86").opacity(0.28), palette: palette)
         case .late:
-            PackCardSurface(fill: PillieTheme.lateAmber, shadow: PillieTheme.amber.opacity(0.4))
+            PackCardSurface(fill: PillieTheme.lateAmber, shadow: PillieTheme.amber.opacity(0.4), palette: palette)
         case .done:
-            PackCardSurface(fill: PillieTheme.sage, shadow: .clear)
+            PackCardSurface(fill: PillieTheme.sage, shadow: .clear, palette: palette)
         case .rest:
-            PackCardSurface(fill: PillieTheme.breakLavender, shadow: .clear)
+            PackCardSurface(fill: PillieTheme.breakLavender, shadow: .clear, palette: palette)
+        }
+    }
+
+    /// The pack's colours on this card. The coral values are the due board's;
+    /// ENG-265 sets the other states from their boards.
+    var palette: PackCardPalette {
+        switch self {
+        case .due, .late:
+            PackCardPalette()
+        case .done:
+            PackCardPalette(subtitle: PillieTheme.IconTone.sage.line, breakAhead: Color(hex: "B9C9B8"))
+        case .rest:
+            PackCardPalette(subtitle: PillieTheme.breakLavenderText, breakAhead: Color(hex: "B5ADD3"))
         }
     }
 }
