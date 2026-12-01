@@ -106,6 +106,15 @@ enum ScheduleCriticalSettingChange {
         ProductAnalyticsTelemetry.live.supplyReminderSaved()
     }
 
+    static func saveSettingsSupplyReminderEnabled(
+        store: PillStore,
+        enabled: Bool
+    ) {
+        store.supplyReminderEnabled = enabled
+        NotificationManager.shared.requestReschedule(from: store, reason: "settings-supply-enabled")
+        ProductAnalyticsTelemetry.live.supplyReminderSaved()
+    }
+
     /// Saves the Custom Reminder Message copy (Pillie+) for the Due Action Reminder and
     /// the Auto-Reminder Retry, then reschedules so the new words take effect on the next
     /// build. Words never affect timing, snooze, retry cadence, or supply scheduling —

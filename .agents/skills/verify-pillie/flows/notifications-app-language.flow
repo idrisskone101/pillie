@@ -15,8 +15,8 @@ wait id settingsLanguageRow
 gesture scroll-down
 gesture scroll-down
 tap --id settingsLanguageRow
-wait label Deutsch
-tap --label Deutsch --element-type Button
+wait id languageRow.de
+tap --id languageRow.de
 wait label Einstellungen
 shot settings-german
 sleep 3
@@ -24,7 +24,5 @@ note pending reminders after the switch (German)
 openurl "pillie://debug/dump-pending-notifications"
 sleep 2
 log stop
-tap --id settingsLanguageRow
-wait label English
-tap --label English --element-type Button
+tap --id languageRow.en
 wait label Settings

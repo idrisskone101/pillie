@@ -63,9 +63,9 @@ past days under the day card (ENG-269).
   allows editing shows one icon button per allowed outcome, ids
   `historyDayAction.taken`, `historyDayAction.unlogged`,
   `historyDayAction.breakDay`; the day's current state wears the ink ring.
-  A tap runs `store.correctPastDay`, as the old sheet did. History no longer
-  opens `HistoryDayCorrectionSheet`; Home's pack card still does until
-  ENG-265. `HistoryDaySlot.swift`, `Models/DayCorrection.swift`.
+  A tap runs `store.correctPastDay`. The old correction sheet is gone: Home's
+  pack card no longer opens a missed day (ENG-257, ENG-265).
+  `HistoryDaySlot.swift`, `Models/DayCorrection.swift`.
 
 ## How to get to it (user POV)
 

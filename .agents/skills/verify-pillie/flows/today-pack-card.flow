@@ -11,7 +11,7 @@ openurl pillie://debug/fixed-now?at=2026-09-28T20:00:00Z
 
 # DebugQA.trialEveOfBreak: today is pill 21 of a 21/7 pack.
 openurl pillie://debug/trial-eve-of-break?lang=en
-wait text "Late · still time until" 10
+wait text "Still time until" 10
 expect text "Pill 21 of 28"
 shot last-hormone-pill
 

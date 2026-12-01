@@ -121,12 +121,13 @@ enum AppLanguage: String, CaseIterable, Identifiable {
 
     /// Picker order: System first, English second, then every other language
     /// sorted by its native name so users can scan the list.
-    static var pickerOrder: [AppLanguage] {
+    /// Sorted once: the Language screen reads it on every render.
+    static let pickerOrder: [AppLanguage] = {
         let rest = allCases
             .filter { $0 != .system && $0 != .english }
             .sorted { $0.nativeName.localizedStandardCompare($1.nativeName) == .orderedAscending }
         return [.system, .english] + rest
-    }
+    }()
 }
 
 @Observable

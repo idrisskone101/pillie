@@ -23,7 +23,6 @@ struct HomePackCard: View {
     @State private var pickedPack: PackChoice?
     @State private var showsResetConfirmation = false
     @State private var heldTaken: Bool?
-    @State private var correctionTarget: HistoryEditableDay?
     @State private var explainer: DoseWindowExplainer?
     private let homeFeedback = HomeActionInteractionFeedback()
 
@@ -43,10 +42,12 @@ struct HomePackCard: View {
             minute: store.reminderMinute,
             locale: locale
         )
-        let showsTag = switch progress.status {
-        case .pill, .firstPill, .lastHormonePill: true
-        default: false
-        }
+        let line = progress.line(
+            dueTag: dueTag,
+            reminderTime: reminderTime,
+            takenTime: store.takenAt(on: today).map(takenTime),
+            locale: locale
+        )
         let takeInHeader = dynamicTypeSize.isAccessibilitySize
         let lateExplainer: DoseWindowExplainer? = if case .late = progress.status {
             DoseWindowExplainer(
@@ -63,28 +64,24 @@ struct HomePackCard: View {
             regimen: progress.regimen,
             dayOneWeekday: progress.dayOneWeekday,
             todayIndex: progress.todayIndex,
-            marks: progress.marks,
-            onSelectMissedDay: { index in
-                correctionTarget = editableDay(atIndex: index, elapsedDays: elapsedDays, today: today)
-            }
+            marks: progress.marks
         ) {
             VStack(alignment: .leading, spacing: 16) {
                 HomePackHeader(
                     title: progress.title(locale: locale),
-                    line: showsTag
-                        ? .tag(dueTag, time: reminderTime)
-                        : .subtitle(progress.subtitle(reminderTime: reminderTime, locale: locale)),
+                    line: line,
                     onExplainLate: lateExplainer.map { built in { explainer = built } },
                     onChangeType: { showsPackSheet = true },
                     onStartNew: { showsNewPackConfirmation = true }
                 )
-                if takeInHeader, let take {
-                    HomeTakeFooter(action: take, label: takeLabel(take, progress: progress), onTake: onTake)
+                if takeInHeader, let take, take != .undo {
+                    HomeTakeFooter(action: take, label: takeLabel(take, progress: progress, reminderTime: reminderTime), onTake: onTake)
                 }
             }
         } footer: {
-            if !takeInHeader, let take {
-                HomeTakeFooter(action: take, label: takeLabel(take, progress: progress), onTake: onTake)
+            // The taken card's note and Undo stay under the pack at every text size.
+            if let take, !takeInHeader || take == .undo {
+                HomeTakeFooter(action: take, label: takeLabel(take, progress: progress, reminderTime: reminderTime), onTake: onTake)
             }
         }
         .sheet(isPresented: $showsPackSheet, onDismiss: {
@@ -93,12 +90,6 @@ struct HomePackCard: View {
             PackTypeSheet(current: PackChoice(pack.regimen)) { pickedPack = $0 }
         }
         .sheet(item: $explainer) { DoseWindowExplainerSheet(explainer: $0) }
-        .sheet(item: $correctionTarget) { target in
-            HistoryDayCorrectionSheet(day: target) { outcome in
-                guard store.correctPastDay(on: target.date, to: outcome) else { return }
-                InteractionFeedback.live.perform(.meaningfulCommit)
-            }
-        }
         .onChange(of: holdsTodayLog || scenePhase != .active, initial: true) { _, holds in
             heldTaken = holds ? store.isTodayTaken : nil
         }
@@ -123,19 +114,15 @@ struct HomePackCard: View {
         }
     }
 
-    private func date(ofIndex index: Int, elapsedDays: Int, today: Date) -> Date? {
-        Calendar.current.date(byAdding: .day, value: index - elapsedDays, to: today)
+    private func takenTime(_ date: Date) -> String {
+        let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
+        return SettingsPresentation.time(hour: parts.hour ?? 0, minute: parts.minute ?? 0, locale: locale)
     }
 
-    private func editableDay(atIndex index: Int, elapsedDays: Int, today: Date) -> HistoryEditableDay? {
-        guard let day = date(ofIndex: index, elapsedDays: elapsedDays, today: today),
-              let snapshot = store.scheduleSnapshot(for: day) else { return nil }
-        return HistoryEditableDay(snapshot: snapshot, relation: .past)
-    }
-
-    private func takeLabel(_ take: HomeTakeAction, progress: HomePackProgress) -> String {
+    /// The button's words, or on the taken card the note beside Undo.
+    private func takeLabel(_ take: HomeTakeAction, progress: HomePackProgress, reminderTime: String) -> String {
         guard take != .undo else {
-            return PillieLocalization.string("today.action.undo_complete", locale: locale)
+            return progress.nextNote(reminderTime: reminderTime, locale: locale)
         }
         let day = progress.regimen.day(atIndex: min(progress.elapsedDays, progress.regimen.totalDays - 1))
         if day.kind == .sugarPill {
@@ -177,8 +164,12 @@ struct HomePackCard: View {
 
 struct HomePackHeader: View {
     enum Line: Equatable {
+        /// A pill to take: the white tag with the time.
         case tag(HomeDueTag, time: String)
-        case subtitle(String)
+        /// Past the reminder: the amber "Late" tag beside the title, and this line with the i.
+        case late(String)
+        /// Taken is the one emphasised line (semibold, in the card's text colour).
+        case subtitle(String, emphasized: Bool)
     }
 
     let title: String
@@ -189,34 +180,30 @@ struct HomePackHeader: View {
 
     @Environment(\.locale) private var locale
     @Environment(\.packCardSurface) private var surface
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var isLate: Bool {
+        if case .late = line { true } else { false }
+    }
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            VStack(alignment: .leading, spacing: 3) {
-                Text(title)
-                    .font(.pillie(22, weight: .bold))
-                    .tracking(-0.22)
-                    .foregroundStyle(PillieTheme.textPrimary)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-                    .accessibilityAddTraits(.isHeader)
-                switch line {
-                case let .tag(tag, time):
-                    HomeDueTagView(tag: tag, time: time)
-                        .padding(.top, 7)
-                        .padding(.bottom, 4)
-                case .subtitle(let subtitle):
-                    HStack(spacing: 6) {
-                        Text(subtitle)
-                            .font(.pillie(15, weight: .semibold))
-                            .foregroundStyle(surface.palette?.subtitle ?? PillieTheme.textMuted)
-                            .fixedSize(horizontal: false, vertical: true)
-                        if let onExplainLate {
-                            LateInfoButton(action: onExplainLate)
-                                .accessibilityIdentifier("homePackLateInfo")
-                        }
+            VStack(alignment: .leading, spacing: isLate ? 5 : 3) {
+                HStack(spacing: 10) {
+                    Text(title)
+                        .font(.pillie(22, weight: .bold))
+                        .tracking(-0.22)
+                        .foregroundStyle(PillieTheme.textPrimary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                        .accessibilityAddTraits(.isHeader)
+                    if isLate {
+                        HomeLateTag()
+                            .transition(lineTransition)
                     }
                 }
+                lineView
+                    .transition(lineTransition)
             }
             .contentTransition(.opacity)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -245,6 +232,87 @@ struct HomePackHeader: View {
             .accessibilityLabel(PillieLocalization.string("home.pack.options", locale: locale))
             .accessibilityIdentifier("homePackOptions")
         }
+    }
+}
+
+extension HomePackHeader {
+    @ViewBuilder
+    private var lineView: some View {
+        switch line {
+        case let .tag(tag, time):
+            HomeDueTagView(tag: tag, time: time)
+                .padding(.top, 7)
+                .padding(.bottom, 4)
+        case .late(let text):
+            HStack(spacing: 8) {
+                Text(text)
+                    .font(.pillie(15, weight: .medium))
+                    .foregroundStyle(PillieTheme.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let onExplainLate {
+                    HomePackInfoButton(action: onExplainLate)
+                        .accessibilityIdentifier("homePackLateInfo")
+                }
+            }
+        case let .subtitle(text, emphasized):
+            Text(text)
+                .font(.pillie(15, weight: emphasized ? .semibold : .medium))
+                .foregroundStyle(surface.palette?.subtitle ?? PillieTheme.textMuted)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    /// Going late: the due tag fades out in 160 ms, the Late tag and line fade in from
+    /// 160 to 360 ms (ENG-251). Reduce Motion keeps one plain cross-fade.
+    private var lineTransition: AnyTransition {
+        guard !reduceMotion else { return .opacity }
+        return .asymmetric(
+            insertion: .opacity.animation(.easeInOut(duration: 0.2).delay(0.16)),
+            removal: .opacity.animation(PillieMotion.animation(for: .quick))
+        )
+    }
+}
+
+/// The amber "Late" tag beside the title (A2 · States and modules).
+private struct HomeLateTag: View {
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        HStack(spacing: 5) {
+            PillieIcon(.clock, tone: .amberLine, size: 14)
+            Text(PillieLocalization.string("home.countdown.late", locale: locale))
+                .font(.pillie(13, weight: .bold))
+                .foregroundStyle(PillieTheme.lateAmberText)
+                .lineLimit(1)
+        }
+        .padding(.vertical, 3)
+        .padding(.leading, 7)
+        .padding(.trailing, 10)
+        .background(Capsule().fill(Self.fill))
+        .fixedSize()
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("homePackLateTag")
+    }
+
+    private static let fill = Color(hex: "FFF3E6")
+}
+
+/// The ink i after the late line. It opens today's 24 hour sheet. 20 pt drawn, 44 pt to touch.
+private struct HomePackInfoButton: View {
+    let action: () -> Void
+
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        Button(action: action) {
+            PillieIcon(.info, tone: .ink, size: 20)
+                .dynamicTypeSize(.large)
+                .padding(12)
+                .contentShape(Rectangle())
+                .padding(-12)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(PillieLocalization.string("home.window.info", locale: locale))
     }
 }
 
@@ -320,28 +388,42 @@ private struct ClearGlassCircle: ViewModifier {
     }
 }
 
-/// The dark "Take pill N" button under the pack, or the undo line once taken.
+/// The dark "Take pill N" button under the pack, or once taken the note
+/// "Next one tomorrow at 8:00 AM" with Undo. `label` is the button's words or that note.
 struct HomeTakeFooter: View {
     let action: HomeTakeAction
     let label: String
     let onTake: (HomeTakeAction) -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @Environment(\.packCardSurface) private var surface
+    @Environment(\.locale) private var locale
 
     var body: some View {
         Group {
             if action == .undo {
-                Button { onTake(action) } label: {
+                HStack(alignment: .firstTextBaseline, spacing: 12) {
                     Text(label)
-                        .font(.pillie(15, weight: .semibold))
-                        .foregroundStyle(surface.palette?.subtitle ?? PillieTheme.textPrimary)
-                        .multilineTextAlignment(.center)
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                        .contentShape(Rectangle())
+                        .font(.pillie(14, weight: .medium))
+                        .foregroundStyle(PillieTheme.textSoft)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .accessibilityIdentifier("homeNextNote")
+                    Button { onTake(action) } label: {
+                        Text(PillieLocalization.string("home.pack.undo", locale: locale))
+                            .font(.pillie(14, weight: .bold))
+                            .underline()
+                            .foregroundStyle(PillieTheme.textPrimary)
+                            .padding(.vertical, 13)
+                            .padding(.horizontal, 8)
+                            .contentShape(Rectangle())
+                            .padding(.vertical, -13)
+                            .padding(.horizontal, -8)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("homeUndoButton")
                 }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("homeUndoButton")
+                .padding(.horizontal, 4)
+                .padding(.top, 2)
             } else {
                 Button { onTake(action) } label: {
                     HStack(spacing: 10) {

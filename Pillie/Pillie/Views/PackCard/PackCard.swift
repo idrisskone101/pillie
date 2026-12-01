@@ -14,7 +14,6 @@ struct PackCard<Header: View, Footer: View>: View {
     let todayIndex: Int?
     let marks: [Int: PackTileMark]
     let onSelectDay: ((Int) -> Void)?
-    let onSelectMissedDay: ((Int) -> Void)?
     let header: Header
     /// Under the pack. With `packCardFooterCeiling` set it rides up inside the card
     /// to stay above the tab capsule while the card runs past it (ENG-253).
@@ -43,7 +42,6 @@ struct PackCard<Header: View, Footer: View>: View {
         todayIndex: Int?,
         marks: [Int: PackTileMark] = [:],
         onSelectDay: ((Int) -> Void)? = nil,
-        onSelectMissedDay: ((Int) -> Void)? = nil,
         @ViewBuilder header: () -> Header,
         @ViewBuilder footer: () -> Footer
     ) {
@@ -52,7 +50,6 @@ struct PackCard<Header: View, Footer: View>: View {
         self.todayIndex = todayIndex
         self.marks = marks
         self.onSelectDay = onSelectDay
-        self.onSelectMissedDay = onSelectMissedDay
         self.header = header()
         self.footer = footer()
     }
@@ -113,7 +110,8 @@ struct PackCard<Header: View, Footer: View>: View {
 
             weekdayRow
 
-            grid(layout: layout, states: displayed ?? layout.states)
+            // A pack swapped for one of another length renders once before `play` resets `displayed`.
+            grid(layout: layout, states: displayed.flatMap { $0.count == layout.totalDays ? $0 : nil } ?? layout.states)
                 .onGeometryChange(for: CGFloat.self) {
                     $0.frame(in: .named(Self.coordinateSpace)).minY
                 } action: { gridTop in
@@ -248,12 +246,10 @@ struct PackCard<Header: View, Footer: View>: View {
         if let onSelectDay {
             tileButton(face, day: day, state: state) { onSelectDay(index) }
                 .accessibilityAddTraits(index == flagIndex ? .isSelected : [])
-        } else if state == .missed, let onSelectMissedDay {
-            tileButton(face, day: day, state: state) { onSelectMissedDay(index) }
-                .accessibilityHint(PillieLocalization.string("history.dayCorrection.accessibilityHint", locale: locale))
         } else {
             face
                 .tileAccessibility(label: accessibilityLabel(for: day), value: accessibilityValue(for: day.kind, state: state))
+                .accessibilityIdentifier("packTile.\(day.pillNumber ?? day.number)")
         }
     }
 
@@ -595,7 +591,6 @@ extension PackCard where Footer == EmptyView {
         todayIndex: Int?,
         marks: [Int: PackTileMark] = [:],
         onSelectDay: ((Int) -> Void)? = nil,
-        onSelectMissedDay: ((Int) -> Void)? = nil,
         @ViewBuilder header: () -> Header
     ) {
         self.init(
@@ -604,7 +599,6 @@ extension PackCard where Footer == EmptyView {
             todayIndex: todayIndex,
             marks: marks,
             onSelectDay: onSelectDay,
-            onSelectMissedDay: onSelectMissedDay,
             header: header,
             footer: { EmptyView() }
         )

@@ -24,6 +24,8 @@ struct SettingsSectionHeader: View {
 
 /// A white card of rows. Rows are separated with `SettingsRowDivider`.
 struct SettingsCard<Content: View>: View {
+    /// The root's cards are 28; the sub-screens' are 24.
+    var cornerRadius: CGFloat = PillieTheme.cardRadius
     @ViewBuilder let content: Content
 
     var body: some View {
@@ -31,9 +33,9 @@ struct SettingsCard<Content: View>: View {
             content
         }
         .background(PillieTheme.cardWhite)
-        .clipShape(RoundedRectangle(cornerRadius: PillieTheme.cardRadius, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: PillieTheme.cardRadius, style: .continuous)
+            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                 .stroke(PillieTheme.sageHalf, lineWidth: 1)
         )
         .shadow(color: PillieTheme.cardShadow, radius: PillieTheme.cardShadowRadius, y: PillieTheme.cardShadowY)
@@ -144,7 +146,8 @@ enum SettingsStepper {
 /// Repeat up to). VoiceOver reads it as one adjustable control; each button
 /// is labeled with the value it moves to.
 struct SettingsStepperRow: View {
-    let glyph: PillieIcon.Glyph
+    /// nil on a sub-screen, whose rows carry no icon.
+    let glyph: PillieIcon.Glyph?
     let title: String
     let value: String
     /// The value one step down and up, or nil at the end of the range.
@@ -161,7 +164,9 @@ struct SettingsStepperRow: View {
             : AnyLayout(HStackLayout(spacing: SettingsRowMetrics.iconGap))
         layout {
             HStack(spacing: SettingsRowMetrics.iconGap) {
-                PillieIcon(glyph, tone: .coral, size: SettingsRowMetrics.iconSize)
+                if let glyph {
+                    PillieIcon(glyph, tone: .coral, size: SettingsRowMetrics.iconSize)
+                }
                 Text(title)
                     .font(.pillie(16, weight: .bold))
                     .foregroundStyle(PillieTheme.textPrimary)
@@ -218,7 +223,8 @@ struct SettingsStepperRow: View {
 
 /// A row with a switch (Break-week notice).
 struct SettingsToggleRow: View {
-    let glyph: PillieIcon.Glyph
+    /// nil on a sub-screen, whose rows carry no icon.
+    let glyph: PillieIcon.Glyph?
     var tone: PillieIcon.Tone = .coral
     let title: String
     let isOn: Binding<Bool>
@@ -226,7 +232,9 @@ struct SettingsToggleRow: View {
     var body: some View {
         Toggle(isOn: isOn) {
             HStack(spacing: SettingsRowMetrics.iconGap) {
-                PillieIcon(glyph, tone: tone, size: SettingsRowMetrics.iconSize)
+                if let glyph {
+                    PillieIcon(glyph, tone: tone, size: SettingsRowMetrics.iconSize)
+                }
                 Text(title)
                     .font(.pillie(16, weight: .bold))
                     .foregroundStyle(PillieTheme.textPrimary)

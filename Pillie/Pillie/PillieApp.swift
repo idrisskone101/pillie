@@ -254,6 +254,8 @@ struct PillieApp: App {
     @State private var showFirstInterventionConfirmation = false
     #if DEBUG
     @State private var showsPackCardGallery = false
+    /// `pillie://debug/pack-card?card=a2-late` shows that one card.
+    @State private var packCardGalleryCard: String?
     @State private var iconGalleryRoute: PillieIconGalleryView.Route?
     @State private var showsCountdownCardGallery = false
     #endif
@@ -375,7 +377,7 @@ struct PillieApp: App {
                     handleDebugDeepLink(url)
                 }
                 .fullScreenCover(isPresented: $showsPackCardGallery) {
-                    PackCardGalleryView()
+                    PackCardGalleryView(only: packCardGalleryCard)
                 }
                 .fullScreenCover(isPresented: $showsCountdownCardGallery) {
                     CountdownCardGalleryView()
@@ -546,6 +548,7 @@ struct PillieApp: App {
         guard url.scheme == "pillie", url.host == "debug" else { return }
         applyDebugLanguage(from: url)
         applyDebugTrialDayRule(from: url)
+        applyDebugBlockingPicks(from: url)
         BlockingRehearsalDebugSeed.arm(with: url)
         // After the link runs, so a grant the link writes takes the length.
         defer { applyDebugTrialLength(from: url) }
@@ -913,6 +916,8 @@ struct PillieApp: App {
                 UserDefaults.standard.removeObject(forKey: HonestPaywallScreen.debugLifetimeDisplayKey)
             }
         case "/pack-card":
+            packCardGalleryCard = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?.first(where: { $0.name == "card" })?.value
             showsPackCardGallery = true
         case "/countdown-card":
             showsCountdownCardGallery = true
@@ -929,6 +934,22 @@ struct PillieApp: App {
                 return
             }
             DebugQA.applyRoutineDay(method.contraceptiveMethod, cycleDay: day, store: store)
+            reconcileScreenTimeState()
+        case "/pill-pack":
+            // QA shortcut: an onboarded Plus pill user on any pack, at cycle day `day`.
+            let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+            func value(_ name: String) -> Int? { query.first(where: { $0.name == name })?.value.flatMap(Int.init) }
+            guard let active = value("active") else {
+                os.Logger(subsystem: "com.idrisskone.pillie", category: "qa")
+                    .error("Pillie QA pill-pack ignored unreadable query \(url.query ?? "nil", privacy: .public)")
+                return
+            }
+            let breakKind: PackRegimen.BreakKind = query.first(where: { $0.name == "kind" })?.value == "none" ? .noPills : .sugarPills
+            DebugQA.applyPillPack(
+                PackRegimen(activeDays: active, breakDays: value("break") ?? 0, breakKind: breakKind),
+                cycleDay: value("day") ?? 1,
+                store: store
+            )
             reconcileScreenTimeState()
         case "/history-state":
             let state = URLComponents(url: url, resolvingAgainstBaseURL: false)?
@@ -971,6 +992,15 @@ struct PillieApp: App {
               let language = AppLanguage(rawValue: lang)
         else { return }
         languagePreference.selection = language
+    }
+
+    /// `picks=4,2` stands in for 4 picked apps and 2 categories, which the simulator cannot pick.
+    private func applyDebugBlockingPicks(from url: URL) {
+        guard let value = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+            .queryItems?.first(where: { $0.name == "picks" })?.value else { return }
+        let counts = value.split(separator: ",").compactMap { Int($0) }
+        AppBlockingManager.shared.debugSelectionCountOverride = counts.first
+        AppBlockingManager.shared.debugCategoryCountOverride = counts.count > 1 ? counts[1] : 0
     }
 
     /// `trialDays=active|calendar` picks which ENG-242 trial rule the install follows.

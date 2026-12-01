@@ -22,7 +22,9 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   late, sage once taken, lavender on a break with nothing to take
   (`HomeCardTone`). The countdown card stays white until ENG-267.
 - `today-blocking-line` (`#homeBlockingLine`) sits under the card while app
-  blocking is on and opens the blocked-apps editor.
+  blocking is on and opens the blocked-apps editor. It counts the picks as
+  Settings does ("4 apps and 2 categories", `PausedAppsWording`) over "stay
+  paused until you check in" ("stays" for one pick).
 - `today-pill-pack-card` shows the A2 pack card for pill users
   (`HomePackCard`, ENG-263): "Pill 17 of 28" title, a white tag
   (`#homePackDueTag`) reading "Due 8:00 AM", "Due today" when setup ended
@@ -34,13 +36,23 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   and the pack slides under it. At the five accessibility sizes the button
   sits under the tag, above the pack. The "…" glass menu (`#homePackOptions`)
   has Change pack type (`#homePackChangeType`, the onboarding pack sheet) and
-  Start new. Late, missed, taken, sugar and break keep their V1 lines in the
-  card's colours until ENG-265; taken shows `#homeUndoButton` ("Checked in.
-  Tap to undo.") under the pack. On new pack day the card shows the next pack
+  Start new. The other states (ENG-265, board "A2 · States and modules"):
+  late is amber with an amber "Late" tag (`#homePackLateTag`) beside the title
+  and "Still time until 8:00 AM tomorrow" with an ink i (`#homePackLateInfo`)
+  that opens the 24 hour sheet; missed yesterday stays coral with "Pill 16 not
+  checked in yesterday" and a faded, dashed pill that is not a button
+  (ENG-257); taken is sage with "Taken today at 8:02 AM", a green ring and a
+  check badge, and under the pack "Next one tomorrow at 8:00 AM"
+  (`#homeNextNote`; "Break starts tomorrow" before a week with no pills) with
+  Undo (`#homeUndoButton`); a sugar pill day stays coral with "Pill 24 of 28 ·
+  new pack Sunday"; a break day is lavender with "Nothing to take · new pack
+  Sunday" and no button. Coral going amber drifts over 400 ms; other colour
+  changes take 250 ms. On new pack day the card shows the next pack
   sealed with pill 1 ringed, and "Take pill 1" starts it and takes the pill.
   A log pops today's tile once Home is visible again. `pillie://debug/pack-card`
-  opens with the A2 cards (due, 375 wide, first reminder, due today, 21 then a
-  week off, 24 + 4, long pack, and the late, taken and break cards).
+  opens with every A2 card (due, 375 wide, late, missed, taken, sugar, break,
+  taken on the last pill before a week off, new pack day, first reminder, due
+  today, 21 then a week off, 24 + 4, long pack).
 - `today-countdown-card` shows the V4 countdown card for patch and ring
   users (`HomeCountdownCard`, ENG-149): gauge with the patch, sachet or ring
   art, a day countdown or "Today" / "Late" / "Overdue", and the milestone
@@ -49,8 +61,8 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   (`#homeCountdownOptions`) starts a new cycle. It has no log button.
 - `today-mark-taken` is the real user path: tap the card's Take button
   (patch and ring: the floating CTA), then Shake to Confirm (or its
-  tap-to-confirm fallback), which marks today taken. The undo line in the
-  card (patch and ring: the same floating button) undoes it.
+  tap-to-confirm fallback), which marks today taken. Undo on the taken
+  card (patch and ring: the floating button) undoes it.
 - `today-blocking-card` shows `homeBlockingStatusCard` while app blocking
   isn't set up yet. Its X hides it until a check-in next goes late or is
   missed, when the setup card comes back once; a second X is final
@@ -86,7 +98,8 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   log today's dose. Plus users confirm
   with a physical shake, or its "Tap to check in instead" fallback for
   accessibility.
-- Tap "Checked in. Tap to undo." to undo a mistaken tap.
+- Tap Undo on the taken card (patch and ring: "Checked in. Tap to undo.") to
+  undo a mistaken tap.
 - Tap the small trial chip near the top (only visible during an active
   Reverse Trial) to open its status sheet; its own "Keep Plus" button is a
   real, quiet buy-early entry point.
@@ -143,12 +156,18 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   pinned `/fixed-now` one day later. An unlogged sugar pill closes as a
   break, so the day after never reads as missed. New pack day shows "Pill 1
   of 28" and "Take pill 1", which starts the pack and logs pill 1.
+- `flows/today-pack-card-states.flow` — one shot per A2 card state from
+  `pillie://debug/pack-card?card=<id>` (due, late, missed, taken, sugar,
+  break, taken on the last pill before a week off, new pack day), the taken
+  and late cards in Arabic, then real Home on a late pill with
+  `picks=4,2` ("4 apps and 2 categories / stay paused until you check in")
+  and `picks=1` ("stays paused").
 - `flows/today-late-missed.flow` — pins the clock to midday, then
   `/trial-eve-of-break` leaves pill 21 untaken past its reminder: the tile is
-  late and the header reads "Late · still time until 8:00 AM tomorrow". One
-  live day later (`/fixed-now`) pill 21 is missed ("Pill 21 missed
-  yesterday"), its tile `#packTile.21` opens the History day sheet, and
-  marking it taken redraws the card.
+  late, the "Late" tag shows and the line reads "Still time until 8:00 AM
+  tomorrow". One live day later (`/fixed-now`) pill 21 is missed ("Pill 21
+  not checked in yesterday"). Tapping its tile `#packTile.21` does nothing:
+  a missed day stays missed on Home (ENG-257); History corrects it.
 - `flows/today-blocking-card-return.flow` — on a Plus patch routine, the X
   hides the blocking card, a late change one live day on (`/fixed-now`)
   brings it back, and after a second X a missed change and a later late

@@ -391,6 +391,7 @@ final class NotificationManager {
                 snoozeOverride: snoozeOverride,
                 smartRemindersEnabled: hasPlusAccess(),
                 cycleTransitionEnabled: store.cycleTransitionNoticeEnabled,
+                supplyReminderEnabled: store.supplyReminderEnabled,
                 trialGrantDate: SubscriptionManager.shared.trialGrantDate,
                 hasEntitlement: SubscriptionManager.shared.hasEntitlement,
                 trialCohort: hasBlockerSetup() ? .blockerConfigured : .reminderOnly,

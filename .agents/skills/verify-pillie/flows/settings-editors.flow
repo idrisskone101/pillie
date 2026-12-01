@@ -3,8 +3,10 @@
 # stepper buttons are labeled "<title>, <value they move to>"; the break-week
 # switch flips off and on. Nav rows read "<title>, <value>" (SettingsRows.swift).
 # Close = drag the sheet down (no sheet here disables interactive dismiss).
+# Supply reminder is a pushed screen: back button, or the left-edge swipe.
 fresh
 launch
+openurl "pillie://debug/fixed-now?at=2026-12-01T15:00:00Z"
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
 tap --label Settings
@@ -47,17 +49,50 @@ tap --id settingsBreakNoticeToggle
 shot break-notice-off
 tap --id settingsBreakNoticeToggle
 
+# Cycle day (ENG-270): the sheet opens on pill 1's week with pill 1 ringed.
+# Tap pill 3, swipe to the next week, then drag the sheet away: nothing changes.
 tap --label "Cycle day, Day 1"
-wait label Save
+wait id cycleDayTitle
+expect label "Pill 1, of 28"
 shot editor-cycle-day
-swipe --start-x 200 --start-y 200 --end-x 200 --end-y 860 --duration 0.4
-gone label Save
+tap --id cycleDayTile.3
+wait label "Pill 3, of 28"
+swipe --start-x 330 --start-y 600 --end-x 80 --end-y 600 --duration 0.3
+wait id cycleDayTile.8
+shot cycle-day-next-week
+swipe --start-x 200 --start-y 470 --end-x 200 --end-y 860 --duration 0.4
+gone id cycleDayTitle
+wait label "Cycle day, Day 1"
 
+# Supply reminder (ENG-271) is pushed. The clock is pinned to 1 Dec, pill 1 of
+# 21 + 7: 5 days before the end is 24 Dec, 7 is 22 Dec, 3 is 26 Dec.
 tap --label "Supply reminder, 5 days before"
-wait label Save
-shot editor-supply-reminder
-swipe --start-x 200 --start-y 200 --end-x 200 --end-y 860 --duration 0.4
-gone label Save
+wait id supplyReminderToggle
+wait text "Thursday, December 24"
+shot supply-reminder-on
+tap --label "Before the pack ends, 7 days" --element-type Button
+wait text "Tuesday, December 22"
+tap --label "Before the pack ends, 5 days" --element-type Button
+wait text "Thursday, December 24"
+tap --label "Before the pack ends, 3 days" --element-type Button
+wait text "With this pack, that is Saturday, December 26."
+shot supply-reminder-two-taps
+tap --id supplyReminderToggle
+gone id supplyReminderDate
+shot supply-reminder-off
+tap --id supplyReminderToggle
+wait id supplyReminderDate
+tap --id settingsSubScreenBack
+gone id supplyReminderToggle
+wait label "Supply reminder, 3 days before"
+tap --label "Supply reminder, 3 days before"
+wait id supplyReminderToggle
+tap --label "Before the pack ends, 5 days" --element-type Button
+wait text "December 24"
+# The left-edge swipe goes back too.
+swipe --start-x 5 --start-y 450 --end-x 300 --end-y 450 --duration 0.5
+gone id supplyReminderToggle
+wait label "Supply reminder, 5 days before"
 
 tap --id settingsAppBlockingRow
 wait id blockedAppsEnabledToggle                # BlockedAppsEditor.swift
