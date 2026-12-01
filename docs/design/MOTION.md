@@ -24,18 +24,18 @@ Springs are written `response / dampingFraction`.
 
 | Name | Value | Use it for | In `PillieMotion` |
 |---|---|---|---|
-| Surface open | spring 0.5 / 0.86, settles in about 365 ms | A surface growing to fill the screen | to add |
-| Surface close | spring 0.42 / 0.9, about 345 ms | The way back, and a pulled sheet or fold settling on release | to add |
-| Pill front | spring 0.28 / 0.72 | The leading edge of a stretching control | to add |
-| Pill back | spring 0.4 / 0.72 | Its trailing edge | to add |
-| Capsule return | spring 0.45 / 0.5, dips 16% under | A container springing back after it widened | to add |
+| Surface open | spring 0.5 / 0.86, settles in about 365 ms | A surface growing to fill the screen | `surfaceOpen` |
+| Surface close | spring 0.42 / 0.9, about 345 ms | The way back, and a pulled sheet or fold settling on release | `surfaceClose` |
+| Pill front | spring 0.28 / 0.72 | The leading edge of a stretching control | `pillFront` |
+| Pill back | spring 0.4 / 0.72 | Its trailing edge | `pillBack` |
+| Capsule return | spring 0.45 / 0.5, dips 16% under | A container springing back after it widened | `capsuleReturn` |
 | Reward | spring 0.35 / 0.6 | A badge or mark popping in after a success | `rewardSpring` |
 | Commit | spring 0.3 / 0.7 | A press or a commit on a small control | `commitSpring` |
 | Entrance | timing curve 0.2, 0.8, 0.2, 1 | Content arriving, a colour wash spreading | `entrance` (500 ms) |
 | Standard | ease in out, 250 ms | Plain state changes, the tab page slide | `standard` |
 | Quick | ease in out, 160 ms | Small fades | `quick` |
 
-Reduce Motion and constrained devices use the calmer profiles in `PillieMotion`: 120 ms for quick, 160 ms for standard and the springs, 220 ms for entrance.
+Reduce Motion and constrained devices use the calmer profiles in `PillieMotion`: 120 ms for quick, 160 ms for standard and the springs (every spring in the table), 220 ms for entrance.
 
 Short fades of 80 to 200 ms with no curve named are linear.
 
