@@ -185,6 +185,7 @@ struct SettingsView: View {
                     open(.cycleDay)
                     ProductAnalyticsTelemetry.live.cycleDaySettingsOpened()
                 }
+                .accessibilityIdentifier("settingsCycleDayRow")
                 SettingsRowDivider()
                 SettingsToggleRow(
                     glyph: .pauseCircle,
@@ -207,6 +208,7 @@ struct SettingsView: View {
                         open(.supplyReminder)
                         ProductAnalyticsTelemetry.live.supplyReminderSettingsOpened()
                     }
+                    .accessibilityIdentifier("settingsSupplyReminderRow")
                 }
             }
         }
@@ -319,22 +321,21 @@ struct SettingsView: View {
                 .presentationDragIndicator(.hidden)
                 .presentationBackground(PillieTheme.bg)
         case .cycleDay:
-            CycleDayEditor(store: store)
-                .presentationDetents([dynamicTypeSize.isAccessibilitySize ? .large : .height(400)])
-                .presentationDragIndicator(.hidden)
-                .presentationBackground(PillieTheme.bg)
+            if store.pack.method == .pill {
+                CycleDaySheet(store: store)
+            } else {
+                // The board draws the pill only; the patch and ring keep the day stepper.
+                CycleDayEditor(store: store)
+                    .presentationDetents([dynamicTypeSize.isAccessibilitySize ? .large : .height(400)])
+                    .presentationDragIndicator(.hidden)
+                    .presentationBackground(PillieTheme.bg)
+            }
         case .supplyReminder:
-            RefillReminderThresholdEditor(store: store)
-                .presentationDetents([.height(410)])
-                .presentationDragIndicator(.hidden)
-                .presentationBackground(PillieTheme.bg)
+            SupplyReminderScreen(store: store)
         case .appBlocking:
             BlockedAppsEditor(surface: .settings)
         case .language:
-            LanguagePickerSheet()
-                .presentationDetents([.large])
-                .presentationDragIndicator(.hidden)
-                .presentationBackground(PillieTheme.bg)
+            LanguageScreen()
         case .upsell(let upsell):
             upsellSheet(upsell)
                 .presentationDetents([.height(PlusUpsellSheet.compactPresentationHeight)])
@@ -455,6 +456,7 @@ struct SettingsView: View {
     }
 
     private var supplyReminderValue: String {
+        guard store.supplyReminderEnabled else { return string("global.status.off") }
         switch store.pack.method {
         case .patch:
             return PillieLocalization.formatted(
@@ -469,86 +471,6 @@ struct SettingsView: View {
                 arguments: Int64(store.refillReminderThresholdDays)
             )
         }
-    }
-}
-
-// MARK: - Refill Reminder Threshold Editor
-
-private struct RefillReminderThresholdEditor: View {
-    @Bindable var store: PillStore
-    @Environment(\.dismiss) private var dismiss
-    @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
-    @Environment(\.locale) private var locale
-
-    @State private var selectedThreshold: Int = 5
-
-    private let settingsFeedback = SettingsInteractionFeedback()
-
-    private var isPatchMethod: Bool {
-        store.pack.method == .patch
-    }
-
-    private var editorTitle: String {
-        SettingsPresentation.supplyReminderTitle(
-            method: store.pack.method,
-            locale: locale
-        )
-    }
-
-    private var thresholdOptions: [Int] {
-        isPatchMethod ? PillStore.patchRestockReminderThresholdOptions : PillStore.refillReminderThresholdOptions
-    }
-
-    var body: some View {
-        SettingsSheetContainer(title: editorTitle, bottomPadding: 0) {
-            VStack(spacing: 16) {
-                ForEach(thresholdOptions, id: \.self) { option in
-                    Button {
-                        selectedThreshold = option
-                    } label: {
-                        HStack {
-                            Text(thresholdLabel(for: option))
-                                .font(.pillieBodyBold())
-                                .foregroundStyle(PillieTheme.textPrimary)
-                            Spacer()
-                            Image(systemName: selectedThreshold == option ? "checkmark.circle.fill" : "circle")
-                                .foregroundStyle(selectedThreshold == option ? PillieTheme.coral : PillieTheme.textMuted)
-                        }
-                        .padding(14)
-                        .background(PillieTheme.cardWhite)
-                        .clipShape(RoundedRectangle(cornerRadius: 14))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 14)
-                                .stroke(PillieTheme.sageHalf, lineWidth: 1)
-                        )
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-            .padding(.horizontal, 20)
-
-            Button {
-                settingsFeedback.commitScheduleSave(accessibilityReduceMotion: accessibilityReduceMotion)
-                ScheduleCriticalSettingChange.saveSettingsSupplyReminderThreshold(
-                    store: store,
-                    threshold: selectedThreshold
-                )
-                dismiss()
-            } label: {
-                Text(PillieLocalization.string("global.action.save", locale: locale))
-            }
-            .buttonStyle(.pillieDark)
-            .padding(.horizontal, 28)
-        }
-        .onAppear {
-            selectedThreshold = isPatchMethod
-                ? store.patchRestockReminderThresholdPatches
-                : store.refillReminderThresholdDays
-        }
-    }
-
-    private func thresholdLabel(for option: Int) -> String {
-        option.formatted(.number.locale(locale))
     }
 }
 

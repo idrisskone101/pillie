@@ -1,71 +1,71 @@
 import SwiftUI
 
-struct LanguagePickerSheet: View {
+/// Settings > Language (Paper, A2 · Settings sub-screens): every language in
+/// one white card. A tap switches the app language at once and the screen
+/// stays, already in the new language.
+struct LanguageScreen: View {
     @Environment(AppLanguagePreference.self) private var languagePreference
-    @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
+
+    private let settingsFeedback = SettingsInteractionFeedback()
 
     var body: some View {
-        SettingsSheetContainer(
-            title: PillieLocalization.string("settings.language.title", locale: locale),
-            bottomPadding: 8
-        ) {
-            ScrollView {
-                VStack(spacing: 24) {
-                    VStack(spacing: 0) {
-                        ForEach(Array(AppLanguage.pickerOrder.enumerated()), id: \.element.id) { index, language in
-                            if index > 0 {
-                                Rectangle()
-                                    .fill(PillieTheme.textMuted.opacity(0.12))
-                                    .frame(height: 1)
-                                    .padding(.horizontal, 20)
+        SettingsSubScreen(title: PillieLocalization.string("settings.language.title", locale: locale)) {
+            ScrollViewReader { proxy in
+                SettingsCard(cornerRadius: 24) {
+                    LazyVStack(spacing: 0) {
+                        ForEach(AppLanguage.pickerOrder) { language in
+                            if language != .system {
+                                SettingsRowDivider()
                             }
-                            languageRow(language)
+                            row(language)
+                                .id(language)
                         }
                     }
-                    .background(PillieTheme.cardWhite)
-                    .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-                    .padding(.horizontal, 20)
-
-                    Text(PillieLocalization.string("settings.language.helper", locale: locale))
-                        .font(.pillieCaption())
-                        .foregroundStyle(PillieTheme.textMuted)
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.horizontal, 28)
-                        .padding(.bottom, 24)
+                }
+                .onAppear {
+                    // A language far down the list is the one the person came to change.
+                    proxy.scrollTo(languagePreference.selection, anchor: .center)
                 }
             }
-            .scrollIndicators(.hidden)
+
+            Text(PillieLocalization.string("settings.language.helper", locale: locale))
+                .font(.pillie(14))
+                .foregroundStyle(PillieTheme.textMuted)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 4)
         }
     }
 
-    private func languageRow(_ language: AppLanguage) -> some View {
+    private func row(_ language: AppLanguage) -> some View {
         let selected = languagePreference.selection == language
         return Button {
+            guard !selected else { return }
+            settingsFeedback.chooseOption(accessibilityReduceMotion: accessibilityReduceMotion)
             languagePreference.selection = language
-            dismiss()
         } label: {
-            HStack(spacing: 8) {
+            HStack(spacing: 12) {
                 Text(rowTitle(for: language))
-                    .font(.pillieSubtitleBold())
+                    .font(.pillie(16, weight: selected ? .bold : .medium))
                     .foregroundStyle(PillieTheme.textPrimary)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
                     .frame(maxWidth: .infinity, alignment: .leading)
-
+                    .fixedSize(horizontal: false, vertical: true)
                 if selected {
-                    Image(systemName: "checkmark")
-                        .font(.system(size: 15, weight: .bold))
-                        .foregroundStyle(PillieTheme.coral)
+                    PillieIcon(.check, tone: .white, size: 14)
+                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                        .frame(width: 24, height: 24)
+                        .background(PillieTheme.textPrimary, in: Circle())
                 }
             }
-            .padding(.horizontal, 20)
-            .padding(.vertical, 14)
+            .padding(.leading, SettingsRowMetrics.leading)
+            .padding(.trailing, 16)
+            .padding(.vertical, 16)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(selected ? [.isSelected] : [])
+        .accessibilityIdentifier("languageRow.\(language.rawValue)")
     }
 
     private func rowTitle(for language: AppLanguage) -> String {
