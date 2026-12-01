@@ -72,16 +72,17 @@ struct HistoryMonthPage: View, Equatable {
     var body: some View {
         let selected = selection.selectedDay(inMonth: model.id)
         let stayIndex = model.weekIndex(holdingDay: selected) ?? model.restingWeek
+        let isFolded = fold.isFolded
         VStack(spacing: HistoryMonthMetrics.rowSpacing) {
             ForEach(model.weeks) { row in
                 HistoryWeekRowView(
                     row: row,
                     monthID: model.id,
                     selectedDay: row.cells.contains { $0.day == selected } ? selected : nil,
-                    onDayTap: onDayTap
+                    onDayTap: onDayTap,
+                    isHidden: isFolded && row.index != stayIndex
                 )
                 .equatable()
-                .modifier(HistoryFoldWeekGate(fold: fold, stays: row.index == stayIndex))
             }
         }
         .animation(changeAnimation, value: model)
@@ -99,12 +100,15 @@ struct HistoryWeekRowView: View, Equatable {
     /// The selected day when it sits in this row, nil otherwise.
     var selectedDay: Int?
     var onDayTap: ((Int) -> Void)?
+    /// Folded, only the staying week is on screen: the others leave VoiceOver and take
+    /// no taps. The row keeps its buttons, so a landing fold builds and tears down nothing.
+    var isHidden = false
 
     @Environment(\.locale) private var locale
 
     static func == (lhs: HistoryWeekRowView, rhs: HistoryWeekRowView) -> Bool {
         lhs.row == rhs.row && lhs.monthID == rhs.monthID && lhs.selectedDay == rhs.selectedDay
-            && (lhs.onDayTap == nil) == (rhs.onDayTap == nil)
+            && (lhs.onDayTap == nil) == (rhs.onDayTap == nil) && lhs.isHidden == rhs.isHidden
     }
 
     var body: some View {
@@ -121,6 +125,7 @@ struct HistoryWeekRowView: View, Equatable {
             }
         }
         .frame(height: HistoryMonthMetrics.rowHeight)
+        .allowsHitTesting(!isHidden)
         .background {
             ZStack {
                 ForEach(row.runs) { run in
@@ -163,11 +168,13 @@ struct HistoryWeekRowView: View, Equatable {
             dayButton(cell, isSelected: isSelected, label: content, onTap: onDayTap)
                 .accessibilityHint(PillieLocalization.string("history.dayCorrection.accessibilityHint", locale: locale))
                 .accessibilityIdentifier("historyEditableDay.\(monthID).\(cell.day)")
+                .accessibilityHidden(isHidden)
         } else if cell.isSelectable, let onDayTap {
             dayButton(cell, isSelected: isSelected, label: content, onTap: onDayTap)
                 .accessibilityIdentifier("historyDay.\(monthID).\(cell.day)")
+                .accessibilityHidden(isHidden)
         } else {
-            content
+            content.accessibilityHidden(isHidden)
         }
     }
 
