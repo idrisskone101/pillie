@@ -32,6 +32,8 @@ struct HistoryMonthSlideHost: View {
     /// The days under the folded week. Read from the store on reload and as the list nears its end, never in `body`.
     @State private var dayList = HistoryDayListPage(rows: [], next: nil)
     @State private var dayListHeight: CGFloat = 0
+    /// Set by `pillie://debug/history-fold?rm=1`: the simulator has no Reduce Motion switch a flow can reach.
+    @State private var forcesReduceMotion = false
 
     private let performanceTier = PerformanceTier.current
 
@@ -111,9 +113,13 @@ struct HistoryMonthSlideHost: View {
         .padding(.horizontal, 14)
         .modifier(HistoryFoldCardBackground(fold: fold, travel: foldTravel, listHeight: dayListHeight))
         .background {
-            HistoryFoldPanSurface(fold: fold, travel: foldTravel, reduceMotion: reduceMotion, onNearEnd: loadMoreDays)
+            HistoryFoldPanSurface(fold: fold, travel: foldTravel, reduceMotion: foldsWithoutMotion, onNearEnd: loadMoreDays)
                 .accessibilityHidden(true)
         }
+    }
+
+    private var foldsWithoutMotion: Bool {
+        reduceMotion || forcesReduceMotion
     }
 
     /// The day card's travel for the displayed month.
@@ -126,7 +132,7 @@ struct HistoryMonthSlideHost: View {
         VStack(spacing: 0) {
             VStack(spacing: HistoryMonthMetrics.rowSpacing) {
                 HistoryMonthGrabber(isFolded: fold.isFolded) {
-                    fold.toggle(reduceMotion: reduceMotion)
+                    fold.toggle(reduceMotion: foldsWithoutMotion)
                 }
                 HistoryDaySlot(content: selectedDay.map { .selected($0) } ?? committed.slot, onCorrect: correct)
                     .equatable()
@@ -395,8 +401,11 @@ struct HistoryMonthSlideHost: View {
         if let progress = info?["progress"] as? Double {
             fold.pin(progress: progress)
         }
+        if let reduced = info?["reduceMotion"] as? Bool {
+            forcesReduceMotion = reduced
+        }
         switch info?["action"] as? String {
-        case "toggle": fold.toggle(reduceMotion: reduceMotion)
+        case "toggle": fold.toggle(reduceMotion: foldsWithoutMotion)
         case "drag-fold": fold.runScriptedDrag(folding: true, travel: foldTravel)
         case "drag-unfold": fold.runScriptedDrag(folding: false, travel: foldTravel)
         default: break

@@ -23,6 +23,11 @@ expect-not id historyDay.2026-11.29
 expect label "Monday 16"
 expect id historyListDay.2026-11.10
 shot folded-by-pull
+# Folded, a pull up scrolls the list; it brings Tuesday 10 out from under the tab capsule.
+swipe --start-x 200 --start-y 700 --end-x 200 --end-y 480 --duration 0.6
+sleep 1
+expect label "Show the month"
+shot list-scrolled
 # A row selects its day: the day card shows it and the week row moves to its week.
 tap --id historyListDay.2026-11.10
 wait text "Pill 10 is still in the pack" 10
@@ -41,6 +46,11 @@ tap --id historyListDay.2026-11.10
 wait text "Pill 17 is due at" 10
 wait id historyDay.2026-11.17 10
 shot back-to-this-week
+# The page is scrolled, so a pull down scrolls it back and the month stays folded.
+swipe --start-x 200 --start-y 300 --end-x 200 --end-y 700 --duration 0.6
+sleep 1
+expect label "Show the month"
+expect id historyListDay.2026-11.16
 # Paging the month keeps the fold: a past month rests on its last week.
 tap --id historyMonthPrevious
 wait text "October 2026" 10
@@ -49,7 +59,7 @@ shot folded-previous-month
 tap --id historyMonthNext
 wait text "November 2026" 10
 wait id historyDay.2026-11.17 10
-# A pull down from the top of the page opens the month again.
+# From the top of the page, a pull down opens the month again.
 swipe --start-x 200 --start-y 430 --end-x 200 --end-y 680 --duration 0.5
 wait label "Show this week" 10
 wait id historyEditableDay.2026-11.1 10
@@ -64,6 +74,25 @@ tap --id historyFoldGrabber
 wait label "Show this week" 10
 expect-not id historyListDay.2026-11.16
 shot open-by-grabber
+# With Reduce Motion nothing tracks the finger: a pull of 24 pt or more, or a tap,
+# cross-fades between the month and the week. `rm=1` stands in for the system switch.
+openurl pillie://debug/history-fold?rm=1
+swipe --start-x 200 --start-y 640 --end-x 200 --end-y 590 --duration 0.4
+wait label "Show the month" 10
+wait id historyListDay.2026-11.16 10
+shot reduce-motion-folded-by-pull
+swipe --start-x 200 --start-y 430 --end-x 200 --end-y 480 --duration 0.4
+wait label "Show this week" 10
+tap --id historyFoldGrabber
+wait label "Show the month" 10
+tap --id historyFoldGrabber
+wait label "Show this week" 10
+shot reduce-motion-open
+openurl pillie://debug/history-fold?rm=0
+# Without it, the same short pull springs back to the open month.
+swipe --start-x 200 --start-y 640 --end-x 200 --end-y 590 --duration 0.4
+sleep 1
+expect label "Show this week"
 # Pills from before Pillie are listed as taken, with the pale dot.
 openurl pillie://debug/history-state?state=midpack&lang=en
 wait text "November 2026" 10

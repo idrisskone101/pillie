@@ -99,7 +99,8 @@ past days under the day card (ENG-269).
   week start) and Arabic (right to left).
 - `flows/history-fold.flow` folds by a real pull and by the grabber, checks
   the week row and the list, selects and corrects a day from the list, pages
-  the month while folded, opens by a pull down, and shoots the folded list
+  the month while folded, opens by a pull down, runs the Reduce Motion path
+  (`rm=1`), and shoots the folded list
   for pills from before Pillie, a first day (no list) and a passed break.
 - `flows/history-fold-rtl.flow` folds, selects from the list and opens in
   Arabic.
@@ -121,9 +122,11 @@ past days under the day card (ENG-269).
   pull down while folded and the page is at its top. Any other vertical drag
   scrolls the page. `/history-fold` and the fold state outlive a
   `/history-state` reseed; open the month before changing seeds.
-- A flow cannot switch Reduce Motion. Set it by hand inside the simulator lock
-  (`xcrun simctl spawn <udid> defaults write com.apple.Accessibility ReduceMotionEnabled -bool true`,
-  relaunch, and `-bool false` after).
+- Writing `ReduceMotionEnabled` to the simulator's accessibility defaults did
+  not reach the app on this runtime. `pillie://debug/history-fold?rm=1` makes
+  the fold take its Reduce Motion path instead.
+- Folded, the list runs under the tab capsule. Scroll a row clear of it before
+  tapping it by id, or the tap lands on the capsule.
 - The month drag only recognizes a horizontal pan that starts inside the week
   rows; a swipe elsewhere scrolls the page.
 - `/history-state` replaces every pack; run it after `/fixed-now`, since the
