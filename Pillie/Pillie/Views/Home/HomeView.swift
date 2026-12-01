@@ -362,9 +362,11 @@ struct HomeView: View {
                 awaitsFirstReminder: { if case .dueActionAwaitingFirstReminder = actionState { true } else { false } }(),
                 startedAfterReminder: store.reminderClock.reminder(on: today).map { reminder in
                     // A pack started now, from new pack day's button, starts after a passed reminder.
-                    take == .startPackAndTake
-                        ? PillieClock.now >= reminder
-                        : DoseStanding.startedAfterReminder(packStartedAt: store.pack.startedAt, day: today, reminder: reminder)
+                    if take == .startPackAndTake { return PillieClock.now >= reminder }
+                    // Past midnight the pill is due at the next reminder, so the tag says its time again.
+                    guard let startedAt = store.pack.startedAt,
+                          Calendar.current.isDate(startedAt, inSameDayAs: PillieClock.now) else { return false }
+                    return DoseStanding.startedAfterReminder(packStartedAt: startedAt, day: today, reminder: reminder)
                 } ?? false
             )
         )
