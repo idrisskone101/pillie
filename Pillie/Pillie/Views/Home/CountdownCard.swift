@@ -136,7 +136,6 @@ private struct CountdownHeader<Menu: View>: View {
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("homeCountdownTitle")
                 line
-                    .transition(.opacity)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .contain)
@@ -154,6 +153,9 @@ private struct CountdownHeader<Menu: View>: View {
             CountdownTag(glyph: .calendar, text: text, isAmber: false)
         case .due:
             CountdownTag(glyph: dueTag == .firstReminder ? .bell : .clock, text: dueText, isAmber: false)
+                .onAppear {
+                    if dueTag == .firstReminder { ProductAnalyticsTelemetry.live.firstReminderStateShown() }
+                }
         case .late(let text):
             HStack(spacing: 8) {
                 CountdownTag(glyph: .clock, text: text, isAmber: true)
@@ -446,7 +448,6 @@ private struct CountdownHero: View {
         }
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .contentTransition(.opacity)
     }
 
     /// "4 days" with the number at 60 and the unit at 22, 7 apart, wherever the locale puts the number.
