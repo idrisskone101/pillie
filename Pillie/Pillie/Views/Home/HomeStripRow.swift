@@ -90,6 +90,7 @@ struct HomeStripLine: View {
         Text(text)
             .font(.pillie(13, weight: .medium))
             .foregroundStyle(PillieTheme.textMuted)
+            .homeStripLineHeight()
             .fixedSize(horizontal: false, vertical: true)
     }
 }
@@ -127,6 +128,7 @@ struct HomeStripButton: View {
                 .font(.pillie(14, weight: .semibold))
                 .foregroundStyle(style == .dark ? .white : PillieTheme.textPrimary)
                 .lineLimit(1)
+                .frame(minHeight: 18)
                 .padding(.horizontal, horizontalPadding)
                 .padding(.vertical, 9)
                 .background(style == .dark ? PillieTheme.dark : HomeStripStyle.quietFill, in: Capsule())
@@ -165,15 +167,21 @@ enum HomeStripStyle {
 }
 
 extension View {
-    /// The white strip surface. Only the slot's own row padding differs by strip.
+    /// The board's 18 point line height for the 13 point lines (Allo sets 16).
+    func homeStripLineHeight() -> some View {
+        lineSpacing(2).padding(.vertical, 1)
+    }
+
+    /// The white strip surface. The board's padding sits inside its 1 point
+    /// border (CSS border-box), so each side gets one point more here.
     func homeStripSurface(
         border: Color = HomeStripStyle.border,
         top: CGFloat = 14,
         bottom: CGFloat = 14
     ) -> some View {
-        padding(.top, top)
-            .padding(.bottom, bottom)
-            .padding(.horizontal, 16)
+        padding(.top, top + 1)
+            .padding(.bottom, bottom + 1)
+            .padding(.horizontal, 17)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(PillieTheme.cardWhite, in: RoundedRectangle(cornerRadius: HomeStripStyle.radius))
             .overlay(

@@ -27,6 +27,7 @@ struct BlockingStatusCard: View {
                         .font(.pillie(13, weight: .semibold))
                         .underline()
                         .foregroundStyle(PillieTheme.textPrimary)
+                        .homeStripLineHeight()
                         .fixedSize(horizontal: false, vertical: true)
                 } action: {
                     Color.clear.frame(width: 16, height: 16)
@@ -42,7 +43,7 @@ struct BlockingStatusCard: View {
             .accessibilityIdentifier("homeBlockingStatusCardCTA")
 
             HomeStripCloseButton(action: onDismiss)
-                .padding(.trailing, 16)
+                .padding(.trailing, 17)
                 .accessibilityIdentifier("homeBlockingStatusCardDismiss")
         }
         .accessibilityElement(children: .contain)
