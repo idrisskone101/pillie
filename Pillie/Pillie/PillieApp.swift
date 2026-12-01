@@ -254,6 +254,7 @@ struct PillieApp: App {
     @State private var showFirstInterventionConfirmation = false
     #if DEBUG
     @State private var showsPackCardGallery = false
+    @State private var iconGalleryRoute: PillieIconGalleryView.Route?
     @State private var showsCountdownCardGallery = false
     #endif
     private static var isRunningTests: Bool {
@@ -378,6 +379,11 @@ struct PillieApp: App {
                 }
                 .fullScreenCover(isPresented: $showsCountdownCardGallery) {
                     CountdownCardGalleryView()
+                }
+                .fullScreenCover(item: $iconGalleryRoute) { route in
+                    NavigationStack {
+                        PillieIconGalleryView(route: route)
+                    }
                 }
                 #endif
                 .onChange(of: languagePreference.selection) {
@@ -910,6 +916,8 @@ struct PillieApp: App {
             showsPackCardGallery = true
         case "/countdown-card":
             showsCountdownCardGallery = true
+        case "/icons":
+            iconGalleryRoute = PillieIconGalleryView.Route(url: url)
         case "/routine-day":
             let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
             guard
