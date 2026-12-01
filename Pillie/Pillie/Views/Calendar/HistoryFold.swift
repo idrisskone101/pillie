@@ -241,35 +241,26 @@ struct HistoryFoldWeeksClip: ViewModifier {
     }
 }
 
-/// Moves a month's rows up together until the staying week sits under the weekday letters.
+/// Moves a month's rows up together until the staying week sits under the
+/// weekday letters. Weeks above it slide out under the clip. Weeks below fade
+/// where they stand: the card's white comes up over them, one layer for the lot.
 struct HistoryFoldWeeksLift: ViewModifier {
     let fold: HistoryFold
     let stayIndex: Int
 
     func body(content: Content) -> some View {
-        content.offset(y: -HistoryFoldGeometry.rowPitch * CGFloat(stayIndex) * fold.progress)
-    }
-}
-
-/// One week row in a folding month. Weeks under the staying one fade where they
-/// stand; weeks above are clipped, not faded. Folded, only the staying week is
-/// on screen, so the others leave VoiceOver and stop taking taps.
-struct HistoryFoldWeek: ViewModifier {
-    enum Place {
-        case above
-        case stays
-        case below
-    }
-
-    let fold: HistoryFold
-    let place: Place
-
-    func body(content: Content) -> some View {
-        let leaves = fold.isFolded && place != .stays
+        let outset = HistoryMonthMetrics.selectionOutset
         content
-            .opacity(place == .below ? HistoryFoldGeometry.weeksBelowOpacity(at: fold.progress) : 1)
-            .allowsHitTesting(!leaves)
-            .accessibilityHidden(leaves)
+            .overlay {
+                PillieTheme.cardWhite
+                    .padding(.top, HistoryFoldGeometry.rowPitch * CGFloat(stayIndex + 1) - HistoryFoldGeometry.rowSpacing / 2)
+                    .padding(.horizontal, -outset)
+                    .padding(.bottom, -outset)
+                    .opacity(1 - HistoryFoldGeometry.weeksBelowOpacity(at: fold.progress))
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
+            .offset(y: -HistoryFoldGeometry.rowPitch * CGFloat(stayIndex) * fold.progress)
     }
 }
 

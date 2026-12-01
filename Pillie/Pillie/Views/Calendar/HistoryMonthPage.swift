@@ -72,16 +72,18 @@ struct HistoryMonthPage: View, Equatable {
     var body: some View {
         let selected = selection.selectedDay(inMonth: model.id)
         let stayIndex = model.weekIndex(holdingDay: selected) ?? model.restingWeek
+        let isFolded = fold.isFolded
         VStack(spacing: HistoryMonthMetrics.rowSpacing) {
             ForEach(model.weeks) { row in
                 HistoryWeekRowView(
                     row: row,
                     monthID: model.id,
                     selectedDay: row.cells.contains { $0.day == selected } ? selected : nil,
-                    onDayTap: onDayTap
+                    // Folded, only the staying week is on screen; the others leave VoiceOver and take no taps.
+                    onDayTap: isFolded && row.index != stayIndex ? nil : onDayTap,
+                    isHidden: isFolded && row.index != stayIndex
                 )
                 .equatable()
-                .modifier(HistoryFoldWeek(fold: fold, place: row.index == stayIndex ? .stays : (row.index > stayIndex ? .below : .above)))
             }
         }
         .animation(changeAnimation, value: model)
@@ -99,12 +101,14 @@ struct HistoryWeekRowView: View, Equatable {
     /// The selected day when it sits in this row, nil otherwise.
     var selectedDay: Int?
     var onDayTap: ((Int) -> Void)?
+    /// The row is off screen in a folded month.
+    var isHidden = false
 
     @Environment(\.locale) private var locale
 
     static func == (lhs: HistoryWeekRowView, rhs: HistoryWeekRowView) -> Bool {
         lhs.row == rhs.row && lhs.monthID == rhs.monthID && lhs.selectedDay == rhs.selectedDay
-            && (lhs.onDayTap == nil) == (rhs.onDayTap == nil)
+            && (lhs.onDayTap == nil) == (rhs.onDayTap == nil) && lhs.isHidden == rhs.isHidden
     }
 
     var body: some View {
@@ -158,6 +162,7 @@ struct HistoryWeekRowView: View, Equatable {
             .contentShape(Rectangle())
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(cell.accessibilityLabel)
+            .accessibilityHidden(isHidden)
 
         if cell.isEditable, let onDayTap {
             dayButton(cell, isSelected: isSelected, label: content, onTap: onDayTap)
