@@ -1,10 +1,8 @@
 # ENG-266: the Home card grows into the shake screen and back, for pill, patch and ring.
 # The card is amber here (yesterday was missed), so the surface also goes amber to coral.
 # Open and Cancel land on the same due card. A check-in lands on the taken card,
-# which turns sage from the pill. The reminder strip must not arrive while the
-# card is still on its way back. Then the app's own frame probe runs the three
-# movements three times each (TabSwitchFrameProbe.runShakeLoop): any dropped
-# frame in shake-open, shake-cancel or shake-done is a regression.
+# which turns sage from the pill. A strip that becomes due must not arrive while the
+# card is still on its way back. Frames: today-shake-perf.
 # The simulator cannot shake, so the tap fallback checks in.
 fresh
 launch
@@ -87,19 +85,3 @@ gone id shakeConfirmStage 10
 wait text "In today" 15
 sleep 1
 shot ring-after-check-in
-
-# The probe relaunches the app, which drops the pinned clock. A pack restarted from
-# the pack type sheet has pill 1 due today, so it opens, cancels, opens, checks in
-# and undoes on a real due card.
-openurl pillie://debug/fixed-now?at=off
-openurl "pillie://debug/plus-home?lang=en"
-wait id homePackOptions 15
-tap --id homePackOptions
-wait id homePackChangeType 5
-tap --id homePackChangeType
-wait id packSheet.24_4 10
-tap --id packSheet.24_4
-wait text "Clear your history?" 10
-tap --label "Clear and save"
-wait id homeTakeButton 10
-frames shake
