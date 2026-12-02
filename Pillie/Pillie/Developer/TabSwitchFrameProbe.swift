@@ -31,6 +31,11 @@ final class TabSwitchFrameProbe: NSObject {
         UserDefaults.standard.bool(forKey: "PillieFoldLoop")
     }
 
+    /// With `PillieFoldLoop`: folds the History month once, then pages the week strip (feedback F4).
+    static var isWeekLoopRequested: Bool {
+        UserDefaults.standard.bool(forKey: "PillieWeekSwipeLoop")
+    }
+
     static var isIdleProbeRequested: Bool {
         UserDefaults.standard.bool(forKey: "PillieIdleFrameProbe")
     }
@@ -212,12 +217,35 @@ final class TabSwitchFrameProbe: NSObject {
         results.removeAll()
         layoutSamples.removeAll()
         try? await Task.sleep(for: .seconds(1))
+        if Self.isWeekLoopRequested {
+            await runWeekLoop(rounds: rounds, perform: perform)
+            return
+        }
         let sequence = [("fold-tap", "toggle"), ("unfold-tap", "toggle"), ("fold-drag", "drag-fold"), ("unfold-drag", "drag-unfold")]
         for _ in 0..<rounds {
             for (label, action) in sequence {
                 beginTransition(label: label, duration: 0.7)
                 perform(action)
                 try? await Task.sleep(for: .milliseconds(1000))
+            }
+        }
+        try? await Task.sleep(for: .milliseconds(400))
+        if windowEnd > 0 {
+            finishWindow()
+        }
+        emitSummary()
+    }
+
+    /// The folded strip paged a week at a time, the calendar loop's sequence.
+    private func runWeekLoop(rounds: Int, perform: @escaping (String) -> Void) async {
+        perform("toggle")
+        try? await Task.sleep(for: .seconds(1))
+        let sequence = [1, 1, -1, -1, 1, -1]
+        for _ in 0..<rounds {
+            for delta in sequence {
+                beginTransition(label: delta > 0 ? "week+1" : "week-1", duration: 0.55)
+                perform(delta > 0 ? "page-next" : "page-previous")
+                try? await Task.sleep(for: .milliseconds(800))
             }
         }
         try? await Task.sleep(for: .milliseconds(400))
