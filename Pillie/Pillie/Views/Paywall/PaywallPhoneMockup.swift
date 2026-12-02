@@ -50,6 +50,9 @@ struct PaywallPhoneMockup: View {
                 .padding(.top, Self.screenOrigin.y)
             }
             .accessibilityHidden(true)
+            // A drawing of a phone at a fixed size: its copy stays at the
+            // default size so larger text cannot clip it inside the bezel.
+            .dynamicTypeSize(.large)
             .onChange(of: shield.isPlusOn) { _, isPlusOn in
                 if isPlusOn { plusArrivals += 1 }
             }
