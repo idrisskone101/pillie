@@ -340,8 +340,7 @@ private struct PlusSetupStepLabel: View {
     var body: some View {
         HStack(spacing: 4) {
             if isDone {
-                Image(systemName: "checkmark")
-                    .font(.system(size: 10, weight: .bold))
+                PillieIcon(.check, size: 16)
             }
             Text(name)
                 .font(.pillie(13, weight: isCurrent ? .bold : .semibold))
@@ -406,7 +405,7 @@ private struct PlusSetupTitle: View {
     var body: some View {
         Text(text)
             .font(.pillieExtraBold(26))
-            .tracking(-0.4)
+            .pillieTracking(-0.4)
             .foregroundStyle(PillieTheme.textPrimary)
             .lineLimit(2)
             .minimumScaleFactor(0.8)

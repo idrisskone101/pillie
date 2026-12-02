@@ -127,20 +127,20 @@ struct TrialStatusPresentation: Equatable {
                         to: expiry
                       )
                 else { return nil }
-                return row(date: date, key: key, symbol: "bell.fill")
+                return row(date: date, key: key, icon: .bell)
             }
         let expiryKey = trialEndTerms == .hardPaywall
             ? "trial.status.timeline.plus_pauses"
             : "trial.status.timeline.blocking_off"
-        return warnings + [row(date: expiry, key: expiryKey, symbol: "lock.fill")]
+        return warnings + [row(date: expiry, key: expiryKey, icon: .lock)]
     }
 
-    private func row(date: Date, key: String, symbol: String) -> TrialTimelineRow {
+    private func row(date: Date, key: String, icon: PillieIcon.Glyph) -> TrialTimelineRow {
         TrialTimelineRow(
             date: date,
             dateText: longDate(date),
             text: commerce(key),
-            symbol: symbol
+            icon: icon
         )
     }
 
@@ -218,5 +218,5 @@ struct TrialTimelineRow: Equatable {
     let date: Date
     let dateText: String
     let text: String
-    let symbol: String
+    let icon: PillieIcon.Glyph
 }

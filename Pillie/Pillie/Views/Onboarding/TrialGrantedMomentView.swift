@@ -22,17 +22,6 @@ struct TrialGrantedMomentContent {
     struct Perk {
         let title: String
         let icon: PillieIcon.Glyph
-
-        /// The SF Symbol `UpdateTrialAnnouncementView` still draws. It sits in the
-        /// Home lane, which ENG-262 left alone; delete this once that view takes `icon`.
-        var symbolName: String {
-            switch icon {
-            case .lock: "nosign"
-            case .phoneShake: "iphone.radiowaves.left.and.right"
-            case .chat: "text.bubble.fill"
-            default: "bell.fill"
-            }
-        }
     }
 
     struct TimelineDay {

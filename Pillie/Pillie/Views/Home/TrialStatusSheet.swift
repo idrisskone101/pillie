@@ -90,10 +90,8 @@ private struct TrialStatusHeader: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 6) {
-                Image(systemName: "sparkles")
-                    .font(.system(size: 13, weight: .semibold))
+                PillieIcon(.sparkle, size: 16)
                     .foregroundStyle(PillieTheme.coral)
-                    .accessibilityHidden(true)
                 Text(eyebrow)
                     .font(.pillie(14, weight: .semibold))
                     .foregroundStyle(PillieTheme.textMuted)
@@ -157,12 +155,10 @@ private struct TrialTimeline: View {
             VStack(alignment: .leading, spacing: 16) {
                 ForEach(rows, id: \.date) { row in
                     HStack(alignment: .top, spacing: 14) {
-                        Image(systemName: row.symbol)
-                            .font(.system(size: 13, weight: .semibold))
+                        PillieIcon(row.icon, size: 16)
                             .foregroundStyle(PillieTheme.textMuted)
                             .frame(width: 32, height: 32)
                             .background(TrialStatusPalette.iconWell, in: Circle())
-                            .accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: 1) {
                             Text(row.dateText)
                                 .font(.pillie(15, weight: .semibold))

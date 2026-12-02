@@ -218,9 +218,9 @@ CTA, a reassurance line, and Restore · Terms · Privacy. The board is a
   Restore tap never reaches RevenueCat until `result=clear` or a relaunch.
 - On a free Home the "Pillie+, App blocking" card (@206,816) overlaps the
   Settings tab's center, and a center tap can open the paywall with its
-  purchase CTA under your next tap. `paywall-restore.flow` taps the tab at
-  `-x 319 -y 800`. If a "Test Store Purchase" sheet ever appears, tap its
-  Cancel.
+  purchase CTA under your next tap. `paywall-restore.flow` taps the tab with
+  `tap --label Settings --element-type Button`. If a "Test Store Purchase"
+  sheet ever appears, tap its Cancel.
 - An install that already holds the hard-board state does not re-present it
   from the `board=trialEndedReturningHard` link alone; relaunch after the
   link (`paywall-restore.flow` does).

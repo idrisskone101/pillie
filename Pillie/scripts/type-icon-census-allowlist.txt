@@ -1,8 +1,8 @@
 # Findings type-icon-census.py accepts. One per line: path|snippet  # reason
 # path is relative to Pillie/Pillie/ (a folder ends in /). Snippet "*" covers every finding in the path.
 
-# Home lane: ENG-262 left Views/Home/ to the agents rebuilding it. A later pass sweeps these.
-Views/Home/|*  # Home lane owns these files during the A2 build; swept in a later pass
+# An emoji needs the system font to draw. The shake screen falls back to the method's emoji only for an action with no stop-motion clip.
+Views/Home/ShakeConfirmView.swift|.font(.system(size: 96))  # method emoji fallback, no clip for this action
 
 # Debug-only screens. No user ever sees them.
 Views/Developer/|*  # developer menu and galleries, Debug builds only
