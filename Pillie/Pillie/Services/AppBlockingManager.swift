@@ -53,6 +53,9 @@ final class AppBlockingManager {
     var debugSelectionCountOverride: Int?
     /// Categories to go with it: `pillie://debug/...?picks=4,2` is 4 apps and 2 categories.
     var debugCategoryCountOverride = 0
+    /// QA seam (F2): the simulator draws no token icons, so the tiles draw a
+    /// stand-in this many points wide inside iOS's 32 pt label. `picks=4,2&icon=20`.
+    var debugSampleIconSide: CGFloat?
     #endif
 
     var selectionState: BlockerSelectionState {

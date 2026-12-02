@@ -1,7 +1,8 @@
 # App blocking screen (ENG-255, BlockedAppsEditor.swift): one shot per state
-# on the board (A2 · App blocking sub-screen · all states). Pushed from
-# Settings with the glass back button, a sheet with the glass close button
-# from the Home card. The simulator cannot pick apps, so `picks=4,2` on any
+# on the board (A2 · App blocking sub-screen · all states). A sheet with the
+# glass close button from Settings and from the Home card (feedback F3). The
+# Settings row shows the grid icon and the count, never app icons (F10). The
+# simulator cannot pick apps, so `picks=4,2` on any
 # debug link stands in for 4 apps and 2 categories, `picks=0` for none
 # (`/blocking-picks` changes nothing else). The switch saves on tap; there is no Done.
 fresh
@@ -14,13 +15,26 @@ wait text Today 15
 tap --label Settings
 wait id settingsLanguageRow
 gesture scroll-down
+log start
 tap --id settingsAppBlockingRow
 wait id blockedAppsNothingPicked
-expect id settingsSubScreenBack
+expect id settingsSubScreenClose
+expect-not id settingsSubScreenBack
 expect id blockedAppsPickApps
 expect-not id blockedAppsEnabledToggle
 expect-not id blockedAppsPickAppsRow
 shot nothing-picked
+
+# Apple's picker opens over the sheet and closes back onto it. It is a remote
+# view with no accessibility tree here, so its close button is tapped by place.
+# app.log: settings_sheet_opened setting=blocked_apps, then settings_change_saved
+# source=settings when the picker closes.
+tap --id blockedAppsPickApps
+sleep 3
+shot picker-over-sheet
+tap -x 38 -y 110
+wait id blockedAppsNothingPicked
+log stop
 
 # On with apps and categories: the dark card.
 openurl "pillie://debug/blocking-picks?picks=4,2"
@@ -40,15 +54,21 @@ tap --id blockedAppsEnabledToggle
 wait id blockedAppsCardOff
 expect text "Nothing pauses at 8:00 AM"
 shot off
-# The setting outlives the screen: back, in again, still off.
-tap --id settingsSubScreenBack
-wait id settingsAppBlockingRow
+# The setting outlives the sheet: close, the row reads Off, in again, still off.
+tap --id settingsSubScreenClose
+gone id blockedAppsCardOff
+wait label "App blocking, Off"
+shot settings-row-off
 tap --id settingsAppBlockingRow
 wait id blockedAppsCardOff
 tap --id blockedAppsEnabledToggle
 wait id blockedAppsCardOn
-tap --id settingsSubScreenBack
+tap --id settingsSubScreenClose
+gone id blockedAppsCardOn
 wait id settingsAppBlockingRow
+
+wait label "App blocking, 4 apps and 2 categories"
+shot settings-row-on
 
 # Screen Time never asked: the lead-in, then Continue (the simulator approves).
 openurl pillie://debug/screen-time-unasked
@@ -58,7 +78,8 @@ expect text "Apple asks next"
 shot never-asked
 tap --id blockedAppsLeadInContinue
 wait id blockedAppsCardOn
-tap --id settingsSubScreenBack
+tap --id settingsSubScreenClose
+gone id blockedAppsCardOn
 wait id settingsAppBlockingRow
 
 # Screen Time refused: the reason and Try again.
@@ -70,7 +91,8 @@ shot refused
 openurl "pillie://debug/screen-time-refused?reason=none"
 tap --id blockedAppsTryAgain
 wait id blockedAppsCardOn
-tap --id settingsSubScreenBack
+tap --id settingsSubScreenClose
+gone id blockedAppsCardOn
 wait id settingsAppBlockingRow
 
 # The sheet form from the Home card, nothing picked, then picked.

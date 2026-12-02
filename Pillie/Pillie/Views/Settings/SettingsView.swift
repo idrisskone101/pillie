@@ -109,7 +109,7 @@ struct SettingsView: View {
                 SettingsNavigationRow(
                     glyph: .chat,
                     title: string("settings.custom_messages.title"),
-                    value: hasPlus ? .none : .plus,
+                    value: hasPlus ? .text(reminderMessagesSummary) : .plus,
                     trailing: 16
                 ) {
                     open(hasPlus ? .reminderMessages : .upsell(.reminderMessages))
@@ -192,6 +192,7 @@ struct SettingsView: View {
                     glyph: .pauseCircle,
                     tone: .lavender,
                     title: string("settings.break_notice.title"),
+                    detail: string("settings.break_notice.body"),
                     isOn: Binding(
                         get: { store.cycleTransitionNoticeEnabled },
                         set: { ScheduleCriticalSettingChange.saveCycleTransitionNoticeEnabled(store: store, enabled: $0) }
@@ -223,19 +224,11 @@ struct SettingsView: View {
                     SettingsNavigationRow(glyph: .grid, title: string("settings.section.blocking"), value: .plus) {
                         openSensitive(.upsell(.appBlocking))
                     }
-                } else if blocking.hasAppsSelected {
-                    PausedAppsSummaryRow(
-                        state: blocking.selectionState,
-                        tiles: PausedAppTile.tiles(for: blocking.activitySelection, count: blocking.selectionState.selectedCount),
-                        isOn: blocking.isEffectivelyOn,
-                        action: openBlockedApps
-                    )
-                    .accessibilityIdentifier("settingsAppBlockingRow")
                 } else {
                     SettingsNavigationRow(
                         glyph: .grid,
                         title: string("settings.section.blocking"),
-                        value: .text(string("empty.blocked_apps.title")),
+                        value: .text(blockingRowValue(blocking)),
                         action: openBlockedApps
                     )
                     .accessibilityIdentifier("settingsAppBlockingRow")
@@ -334,12 +327,14 @@ struct SettingsView: View {
         case .supplyReminder:
             SupplyReminderScreen(store: store)
         case .appBlocking:
-            BlockedAppsEditor(surface: .settings, presentation: .push)
+            BlockedAppsEditor(surface: .settings)
         case .language:
             LanguageScreen()
         case .upsell(let upsell):
             upsellSheet(upsell)
-                .presentationDetents([.height(PlusUpsellSheet.compactPresentationHeight)])
+                .presentationDetents([
+                    dynamicTypeSize.isAccessibilitySize ? .large : .height(PlusUpsellSheet.compactPresentationHeight),
+                ])
                 .presentationDragIndicator(.hidden)
                 .presentationBackground(PillieTheme.bg)
         #if DEBUG
@@ -405,6 +400,23 @@ struct SettingsView: View {
         count == 0
             ? string("global.status.off")
             : PillieLocalization.formatted("plus_setup.reminders.repeats_chip", locale: locale, arguments: Int64(count))
+    }
+
+    private var reminderMessagesSummary: String {
+        let hasCustom = [
+            store.customDueReminderTitle,
+            store.customDueReminderBody,
+            store.customRetryReminderTitle,
+            store.customRetryReminderBody,
+        ].contains { CustomReminderCopy.isCustomized($0) }
+        return SettingsPresentation.reminderMessagesSummary(hasCustom: hasCustom, locale: locale)
+    }
+
+    private func blockingRowValue(_ blocking: AppBlockingManager) -> String {
+        guard blocking.hasAppsSelected else { return string("empty.blocked_apps.title") }
+        return blocking.isEffectivelyOn
+            ? PausedAppsWording.count(blocking.selectionState, locale: locale)
+            : string("global.status.off")
     }
 
     private var protocolSummary: String {

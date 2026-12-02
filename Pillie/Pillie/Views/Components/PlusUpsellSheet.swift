@@ -89,7 +89,10 @@ struct PlusUpsellSheet: View {
                 Text(localizedFeatureName)
                     .font(.pillieExtraBold(24))
                     .foregroundStyle(PillieTheme.textPrimary)
-                    .pillieAdaptiveLineLimit(minimumScaleFactor: 0.72)
+                    .pillieAdaptiveLineLimit(minimumScaleFactor: 0.72, accessibility: 3)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 16)
 
                 Text(PillieLocalization.string(
                     subtitleKey,

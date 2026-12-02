@@ -252,37 +252,71 @@ private struct CustomReminderToneControl: View {
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
     @Namespace private var thumb
 
+    private static let smallestScale: CGFloat = 0.8
+
     var body: some View {
-        HStack(spacing: 2) {
-            ForEach(CustomReminderPreset.allCases) { preset in
-                segment(preset)
+        let presets = CustomReminderPreset.allCases
+        // One row while every name fits in equal segments; two rows of two
+        // otherwise (long languages, large text), so no name is cut.
+        ViewThatFits(in: .horizontal) {
+            row(presets)
+            VStack(spacing: 2) {
+                row(Array(presets.prefix(presets.count / 2)))
+                row(Array(presets.suffix(presets.count - presets.count / 2)))
             }
         }
         .padding(4)
-        .background(Capsule().fill(PillieTheme.sage))
+        .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(PillieTheme.sage))
         .animation(accessibilityReduceMotion ? nil : .snappy(duration: 0.25), value: selection)
+    }
+
+    private func row(_ presets: [CustomReminderPreset]) -> some View {
+        HStack(spacing: 2) {
+            ForEach(presets) { preset in
+                segment(preset)
+            }
+        }
+    }
+
+    /// Every segment asks for the width of the longest name, so `ViewThatFits`
+    /// measures the row the way it is drawn: in equal parts. Measured at the
+    /// smallest size a name may shrink to before the row gives up.
+    private var widestName: some View {
+        ZStack {
+            ForEach(CustomReminderPreset.allCases) { preset in
+                Text(preset.localizedDisplayName(locale: locale))
+                    .font(.pillie(14 * Self.smallestScale, weight: .semibold))
+                    .lineLimit(1)
+            }
+        }
+        .hidden()
+        .accessibilityHidden(true)
     }
 
     private func segment(_ preset: CustomReminderPreset) -> some View {
         let isSelected = selection == preset
         let name = preset.localizedDisplayName(locale: locale)
         return Button { onSelect(preset) } label: {
-            Text(name)
-                .font(.pillie(14, weight: isSelected ? .semibold : .medium))
-                .foregroundStyle(isSelected ? Color.white : CustomReminderToneColor.idle)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-                .padding(.horizontal, 6)
-                .frame(maxWidth: .infinity)
-                .frame(height: 40)
-                .background {
-                    if isSelected {
-                        Capsule()
-                            .fill(PillieTheme.dark)
-                            .matchedGeometryEffect(id: "thumb", in: thumb)
-                    }
+            ZStack {
+                widestName
+                Text(name)
+                    .font(.pillie(14, weight: isSelected ? .semibold : .medium))
+                    .foregroundStyle(isSelected ? Color.white : CustomReminderToneColor.idle)
+                    .lineLimit(1)
+                    .minimumScaleFactor(Self.smallestScale)
+            }
+            .padding(.horizontal, 6)
+            .padding(.vertical, 6)
+            .frame(maxWidth: .infinity)
+            .frame(minHeight: 40)
+            .background {
+                if isSelected {
+                    Capsule()
+                        .fill(PillieTheme.dark)
+                        .matchedGeometryEffect(id: "thumb", in: thumb)
                 }
-                .contentShape(Capsule())
+            }
+            .contentShape(Capsule())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(name)

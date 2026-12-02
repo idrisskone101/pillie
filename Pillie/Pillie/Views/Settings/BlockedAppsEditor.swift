@@ -3,8 +3,8 @@
 //  Pillie
 //
 //  The App blocking screen (Paper, A2 · App blocking sub-screen · all
-//  states, ENG-255). Pushed from Settings; a sheet from the Home card, Plus
-//  setup and the update-trial announcement. It asks for Screen Time itself,
+//  states, ENG-255). A sheet from Settings, the Home card, Plus setup and
+//  the update-trial announcement. It asks for Screen Time itself,
 //  so no entry point can open it dead, and an install that was never asked
 //  reads a lead-in before Apple's alert. There is no Done button: picks save
 //  when Apple's picker closes and the switch saves on tap.
@@ -14,16 +14,8 @@ import SwiftUI
 import FamilyControls
 
 struct BlockedAppsEditor: View {
-    enum Presentation {
-        /// Pushed on the Settings stack with the clear glass back button.
-        case push
-        /// A sheet with a grabber and the clear glass close button.
-        case sheet
-    }
-
     /// The surface that opened the screen, for its Screen Time and save events.
     let surface: AnalyticsBlockerSetupSurface
-    var presentation: Presentation = .sheet
 
     @Environment(\.locale) private var locale
     @Environment(PillStore.self) private var store
@@ -37,7 +29,7 @@ struct BlockedAppsEditor: View {
     @Bindable private var blockingManager = AppBlockingManager.shared
 
     var body: some View {
-        frame
+        SettingsEditorSheet(title: string("settings.section.blocking")) { content }
             .familyActivityPicker(
                 isPresented: $showPicker,
                 selection: Bindable(blockingManager).activitySelection
@@ -67,17 +59,6 @@ struct BlockedAppsEditor: View {
                 guard !blockingWasDone, PlusSetupProgress.live(store: store).isDone(.blocking) else { return }
                 ProductAnalyticsTelemetry.live.plusSetupStep(.blocking, action: .completed)
             }
-    }
-
-    @ViewBuilder
-    private var frame: some View {
-        let title = string("settings.section.blocking")
-        switch presentation {
-        case .push:
-            SettingsSubScreen(title: title) { content }
-        case .sheet:
-            AppBlockingSheetFrame(title: title) { content }
-        }
     }
 
     private var screenContent: AppBlockingScreenContent {
@@ -195,54 +176,6 @@ struct BlockedAppsEditor: View {
             method: store.pack.method,
             blockingSchedule: store.blockingScheduleMirror
         )
-    }
-}
-
-// MARK: - Sheet frame
-
-/// The sheet form (board, "Opened from the Home card or Plus setup"): a drawn
-/// grabber, the title with the clear glass close button on the trailing
-/// side, and the same content. The sheet is as tall as what it holds.
-private struct AppBlockingSheetFrame<Content: View>: View {
-    let title: String
-    @ViewBuilder let content: Content
-
-    @Environment(\.dismiss) private var dismiss
-    @State private var height: CGFloat = 430
-
-    var body: some View {
-        ScrollView(.vertical, showsIndicators: false) {
-            VStack(alignment: .leading, spacing: 16) {
-                Capsule()
-                    .fill(PillieTheme.hairline)
-                    .frame(width: 36, height: 5)
-                    .frame(maxWidth: .infinity)
-                    .accessibilityHidden(true)
-                HStack(spacing: 12) {
-                    Text(title)
-                        .font(.pillieExtraBold(24))
-                        .pillieTracking(-0.24)
-                        .foregroundStyle(PillieTheme.textPrimary)
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.8)
-                        .accessibilityAddTraits(.isHeader)
-                    Spacer(minLength: 0)
-                    SettingsGlassButton(kind: .close) { dismiss() }
-                }
-                .padding(.leading, 4)
-                .padding(.top, 6)
-                content
-            }
-            .padding(.horizontal, PillieTheme.screenHorizontalPadding)
-            .padding(.top, 12)
-            .padding(.bottom, 28)
-            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
-        }
-        .scrollBounceBehavior(.basedOnSize)
-        .background(PillieTheme.bg.ignoresSafeArea())
-        .presentationDetents([.height(height)])
-        .presentationDragIndicator(.hidden)
-        .presentationBackground(PillieTheme.bg)
     }
 }
 

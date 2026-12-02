@@ -40,7 +40,7 @@ tap --id blockedAppsTryAgain
 wait id blockedAppsNothingPicked
 gone id blockedAppsScreenTimeRefused
 shot settings-try-again-granted
-tap --id settingsSubScreenBack
+tap --id settingsSubScreenClose
 gone id blockedAppsNothingPicked
 
 # Any other refusal (cancelled, passcode) keeps the generic sentence.
