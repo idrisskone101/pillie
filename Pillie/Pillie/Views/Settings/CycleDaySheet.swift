@@ -73,6 +73,7 @@ struct CycleDaySheet: View {
                     .padding(.top, 12)
             }
 
+            // The swipe hint carries the history note's two sentences after its own.
             Text(PillieLocalization.string(
                 regimen.weekCount > 1 ? "settings.cycle_day.swipe_hint" : "settings.cycle_day.history_note",
                 locale: locale
@@ -140,11 +141,13 @@ struct CycleDaySheet: View {
                     .transition(accessibilityReduceMotion ? .opacity : .push(from: weekForward ? .trailing : .leading))
             }
             .frame(maxWidth: .infinity)
-            .clipped()
         }
         .padding(.vertical, 14)
         .padding(.horizontal, 12)
-        .background(Self.surface.fill, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .background(Self.surface.fill)
+        // The card is the clip for a sliding week. A clip on the row itself cut
+        // the ring and the hand badge, which sit outside their tile.
+        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         // The Home due card's blisters: round, cut into the coral.
         .environment(\.packCardSurface, Self.surface)
         .contentShape(Rectangle())
@@ -306,6 +309,10 @@ struct CycleDaySheet: View {
     private func step(_ delta: Int) {
         let target = min(max(week + delta, 0), regimen.weekCount - 1)
         guard target != week else { return }
+        settingsFeedback.chooseOption(accessibilityReduceMotion: accessibilityReduceMotion)
+        #if DEBUG
+        HapticTrace.note("cycleDayWeek \(target + 1)")
+        #endif
         weekForward = delta > 0
         withAnimation(PillieMotion.animation(for: .standard, accessibilityReduceMotion: accessibilityReduceMotion)) {
             chosenWeek = target

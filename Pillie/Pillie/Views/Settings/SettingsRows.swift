@@ -235,6 +235,8 @@ struct SettingsToggleRow: View {
     let glyph: PillieIcon.Glyph?
     var tone: PillieIcon.Tone = .coral
     let title: String
+    /// What the switch does, under the title.
+    var detail: String?
     let isOn: Binding<Bool>
 
     var body: some View {
@@ -243,10 +245,17 @@ struct SettingsToggleRow: View {
                 if let glyph {
                     PillieIcon(glyph, tone: tone, size: SettingsRowMetrics.iconSize)
                 }
-                Text(title)
-                    .font(.pillie(16, weight: .bold))
-                    .foregroundStyle(PillieTheme.textPrimary)
-                    .fixedSize(horizontal: false, vertical: true)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title)
+                        .font(.pillie(16, weight: .bold))
+                        .foregroundStyle(PillieTheme.textPrimary)
+                    if let detail {
+                        Text(detail)
+                            .font(.pillie(13))
+                            .foregroundStyle(PillieTheme.textMuted)
+                    }
+                }
+                .fixedSize(horizontal: false, vertical: true)
             }
         }
         .toggleStyle(PillieSwitchStyle())
@@ -265,6 +274,10 @@ struct PillieSwitchStyle: ToggleStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         Button {
+            InteractionFeedback.live.perform(.lowRiskTap)
+            #if DEBUG
+            HapticTrace.note("switch")
+            #endif
             configuration.isOn.toggle()
         } label: {
             HStack {
