@@ -66,9 +66,18 @@ struct HonestPaywallView: View {
                 // The sheet runs to the physical bottom, under the home indicator.
                 .ignoresSafeArea(edges: .bottom)
 
-                checkout
-                    .frame(maxHeight: .infinity, alignment: .bottom)
-                    .ignoresSafeArea(edges: .bottom)
+                // Leaves the tree while away so VoiceOver and axe never reach
+                // the dropped buttons behind the extend offer or success sheet.
+                if !isSheetAway {
+                    checkout
+                        .frame(maxHeight: .infinity, alignment: .bottom)
+                        .ignoresSafeArea(edges: .bottom)
+                        .transition(
+                            accessibilityReduceMotion
+                                ? .opacity
+                                : .offset(y: TrialEndExtendSwap.plansDrop)
+                        )
+                }
 
                 // Pinned outside the scroll so it never rides up into the status
                 // bar. Once Plus is on, the success sheet's button is the way out.
@@ -148,11 +157,10 @@ struct HonestPaywallView: View {
                     .fill(PillieTheme.bg)
                     .shadow(color: .black.opacity(0.06), radius: 20, y: -4)
             }
-            .sheetMotion(offset: sheetOffset + awayOffset, isShown: sheetIsShown, isAway: isSheetAway)
-    }
-
-    private var sheetIsShown: Bool {
-        isSheetRevealed && !(isSheetAway && accessibilityReduceMotion)
+            .offset(y: sheetOffset + awayOffset)
+            .opacity(isSheetRevealed && !(isSheetAway && accessibilityReduceMotion) ? 1 : 0)
+            .allowsHitTesting(!isSheetAway)
+            .accessibilityHidden(isSheetAway)
     }
 
     private var story: some View {
@@ -226,7 +234,8 @@ struct HonestPaywallView: View {
             }
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { checkoutHeight = $0 }
-        .sheetMotion(offset: sheetOffset + awayOffset, isShown: sheetIsShown, isAway: isSheetAway)
+        .offset(y: sheetOffset)
+        .opacity(isSheetRevealed ? 1 : 0)
     }
 
     private var planCards: some View {
@@ -397,23 +406,12 @@ struct HonestPaywallView: View {
     }
 }
 
-private extension View {
-    /// The story and the pinned checkout rise, drop and fade as one sheet.
-    func sheetMotion(offset: CGFloat, isShown: Bool, isAway: Bool) -> some View {
-        self
-            .offset(y: offset)
-            .opacity(isShown ? 1 : 0)
-            .allowsHitTesting(!isAway)
-            .accessibilityHidden(isAway)
-    }
-}
-
 private enum S3PaywallLayout {
     static let phoneTopInset: CGFloat = 12
     static let sheetTopPadding: CGFloat = 26
     /// The least space between the review and the purchase button.
     static let checkoutGap: CGFloat = 24
-    /// Keeps the shield on the phone in view.
+    /// Cuts the phone just under the shield's mark, clear of its title.
     static let minHeroHeight: CGFloat = 190
     static let backdropTop = Color(hex: "F9DED7")
     static let backdropSheetEdge = Color(hex: "F6E3DD")
@@ -427,14 +425,14 @@ private enum S3PaywallLayout {
         style: .continuous
     )
 
-    /// Visible hero, from the safe-area top to the sheet's top edge. It gives
-    /// up height, down to `minHeroHeight`, so a long story still fits above
-    /// the checkout; past that the story scrolls.
+    /// Visible hero, from the safe-area top to the sheet's top edge. When the
+    /// story does not fit above the checkout, the hero drops to
+    /// `minHeroHeight` rather than a height that would slice the shield's
+    /// copy; past that the story scrolls.
     static func heroHeight(safeAreaHeight: CGFloat, screenHeight: CGFloat, sheetHeight: CGFloat) -> CGFloat {
         let preferred = min(max(safeAreaHeight * 0.385, minHeroHeight), 300)
-        guard sheetHeight > 0 else { return preferred }
-        let fitting = screenHeight - sheetTopPadding - sheetHeight
-        return min(preferred, max(fitting, minHeroHeight))
+        let fits = screenHeight - sheetTopPadding - sheetHeight >= preferred
+        return sheetHeight == 0 || fits ? preferred : minHeroHeight
     }
 }
 
