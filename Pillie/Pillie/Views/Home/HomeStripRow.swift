@@ -59,6 +59,7 @@ struct HomeStripRow<Mark: View, Line: View, Action: View>: View {
                 Text(title)
                     .font(.pillie(16, weight: .semibold))
                     .foregroundStyle(PillieTheme.textPrimary)
+                    .paperLineHeight(20, fontSize: 16)
                     .fixedSize(horizontal: oneLineTitle, vertical: true)
                 // Only the title decides whether the button fits beside it; the line wraps.
                 WrapsToProposal { line }

@@ -10,6 +10,9 @@ struct HomeCountdownCard: View {
     let method: RoutineDialMethod
     /// A log made while Home is covered or in the background waits here, so the logged state lands in view.
     let holdsTodayLog: Bool
+    var logArrival = PackCardLogArrival.pops
+    /// The check-in's wash, used once the card is done (ENG-266).
+    var wash: PackCardWash?
     var take: HomeTakeAction?
     var dueTag: HomeDueTag = .due
     var onTake: (HomeTakeAction) -> Void = { _ in }
@@ -61,6 +64,8 @@ struct HomeCountdownCard: View {
                 locale: locale
             ),
             dueTag: dueTag,
+            logArrival: logArrival,
+            wash: wash,
             take: take,
             onTake: onTake,
             onExplainLate: lateExplainer.map { built in { explainer = built } }
@@ -87,7 +92,8 @@ struct HomeCountdownCard: View {
             let cycleDay = store.pack.elapsedCycleDays(on: store.today) + 1
             guard holds else {
                 // The log lands in view: the card changes colour and the check pops in.
-                withAnimation(PillieMotion.animation(for: .standard, accessibilityReduceMotion: accessibilityReduceMotion)) {
+                // Under the shake screen the card is simply in its new layout; the way back has its own motion.
+                withAnimation(logArrival == .pops ? PillieMotion.animation(for: .standard, accessibilityReduceMotion: accessibilityReduceMotion) : nil) {
                     held = nil
                 }
                 return

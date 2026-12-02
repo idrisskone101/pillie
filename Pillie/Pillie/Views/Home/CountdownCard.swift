@@ -12,6 +12,10 @@ struct CountdownCard<Menu: View>: View {
     let progress: HomeCountdownProgress
     let reminderTime: String
     var dueTag: HomeDueTag = .due
+    /// How today's log reaches the card: the shake screen lands it with the ring and check still to come.
+    var logArrival = PackCardLogArrival.pops
+    /// The check-in's wash from the dish, used once the card is done (ENG-266).
+    var wash: PackCardWash?
     /// Home's action for today. The button and the dish start it; `.undo` sits beside "On today".
     var take: HomeTakeAction?
     var onTake: (HomeTakeAction) -> Void = { _ in }
@@ -23,6 +27,9 @@ struct CountdownCard<Menu: View>: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.packCardFooterCeiling) private var footerCeiling
+    @Environment(\.packCardTodaySpot) private var dishSpot
+    @Environment(\.layoutDirection) private var layoutDirection
+    @State private var cardWidth: CGFloat = 0
     @State private var shownTone: HomeCardTone?
     /// How far the button may ride: from its place up to the top of the dial.
     @State private var footerRideLimit: CGFloat = 0
@@ -50,6 +57,8 @@ struct CountdownCard<Menu: View>: View {
                     dial: progress.dial,
                     photo: progress.photo,
                     tone: tone,
+                    holdsRing: logArrival == .lands,
+                    spot: dishSpot,
                     label: actionLabel,
                     onTap: action.map { action in { onTake(action) } }
                 )
@@ -101,11 +110,14 @@ struct CountdownCard<Menu: View>: View {
             }
         }
         .background {
-            let surface = tone.surface
-            RoundedRectangle(cornerRadius: PillieTheme.cardRadius, style: .continuous)
-                .fill(surface.fill)
-                .shadow(color: surface.shadow, radius: surface.shadowRadius, y: surface.shadowY)
+            // The dial sits at the leading edge: its middle is 98 in, 82 under the hero row's top.
+            PackCardBackground(
+                surface: surface(tone),
+                center: CGPoint(x: layoutDirection == .rightToLeft ? cardWidth - 98 : 98, y: heroTop + 82),
+                startRadius: 76
+            )
         }
+        .onGeometryChange(for: CGFloat.self, of: \.size.width) { cardWidth = $0 }
         .animation(change(to: tone), value: progress)
         .onChange(of: tone, initial: true) { _, tone in shownTone = tone }
         .accessibilityElement(children: .contain)
@@ -114,8 +126,15 @@ struct CountdownCard<Menu: View>: View {
 
     /// Coral drifting to amber happens on its own; every other change is the standard one (ENG-251).
     /// A change while the app is away is simply there when it opens.
+    private func surface(_ tone: HomeCardTone) -> PackCardSurface {
+        var surface = tone.surface
+        if tone == .done { surface.wash = wash }
+        return surface
+    }
+
     private func change(to tone: HomeCardTone) -> Animation? {
-        guard scenePhase == .active else { return nil }
+        // Under the shake screen the card changes unseen; its way back has its own motion.
+        guard scenePhase == .active, logArrival == .pops, wash == nil else { return nil }
         return PillieMotion.animation(
             for: HomeCardTone.change(from: shownTone ?? tone, to: tone),
             accessibilityReduceMotion: reduceMotion
@@ -286,6 +305,10 @@ private struct CountdownDial: View {
     let dial: HomeCountdownProgress.Dial
     let photo: HomeCountdownProgress.Photo
     let tone: HomeCardTone
+    /// The shake screen is landing on the dish: the green ring and the check wait for it.
+    var holdsRing = false
+    /// Where the task day's dish is on screen, for the shake screen that grows out of it.
+    var spot: ScreenSpot?
     /// What tapping the dish does, read by VoiceOver.
     let label: String?
     let onTap: (() -> Void)?
@@ -325,9 +348,14 @@ private struct CountdownDial: View {
                 Beads(count: count, range: passed..<(passed + 1), today: true, inset: 1.5)
                     .stroke(PillieTheme.textPrimary, lineWidth: 3)
             case .due, .late, .overdue, .logged:
-                ring.frame(width: 152, height: 152).padding(4)
-                dish(136).padding(12)
-                badge
+                if !holdsRing {
+                    ring.frame(width: 152, height: 152).padding(4)
+                        .transition(ringTransition)
+                }
+                dish(136)
+                    .modifier(ReportsSpot(spot: spot, photo: photo.assetName))
+                    .padding(12)
+                if !holdsRing { badge }
             }
         }
         .frame(width: Self.size, height: Self.size, alignment: .topLeading)
@@ -389,7 +417,19 @@ private extension CountdownDial {
     var checkTransition: AnyTransition {
         guard !reduceMotion else { return .opacity }
         return .scale(scale: 0.4).combined(with: .opacity)
-            .animation(PillieMotion.animation(for: .rewardSpring))
+            .animation(PillieMotion.animation(for: .rewardSpring).delay(holdsRingDelay))
+    }
+
+    /// After the shake screen lands, the check follows the ring by 60 ms.
+    private var holdsRingDelay: Double { ShakeMotion.badgeAfterRing }
+
+    /// The ring closes around the landed dish from 1.2 (ENG-251). Reduce Motion fades it.
+    var ringTransition: AnyTransition {
+        guard !reduceMotion else { return .opacity }
+        return .asymmetric(
+            insertion: .scale(scale: ShakeMotion.ringFrom).combined(with: .opacity).animation(ShakeMotion.ringIn),
+            removal: .opacity
+        )
     }
 }
 

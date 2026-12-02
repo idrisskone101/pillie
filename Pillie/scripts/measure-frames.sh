@@ -7,7 +7,9 @@
 #
 # Workloads: tabs | calendar | fold | idle | all, and homescroll (not in all): Home
 # scrolled down and up at the largest standard text size, so the pill card's
-# Take button rides above the tab capsule (ENG-263).
+# Take button rides above the tab capsule (ENG-263). And shake (not in all): the
+# Home card grows into the shake screen, back on Cancel, and back with the sage
+# wash after a check-in (ENG-266). It needs a pill due on Home.
 # Writes /tmp/pillie_frames.json (override with PILLIE_FRAME_JSON).
 
 set -euo pipefail
@@ -30,13 +32,13 @@ usage() {
 }
 
 case "$WORKLOAD" in
-  tabs|calendar|fold|idle|all|homescroll) ;;
+  tabs|calendar|fold|idle|all|homescroll|shake) ;;
   -h|--help)
     usage
     exit 0
     ;;
   *)
-    echo "Unknown workload: $WORKLOAD (tabs|calendar|fold|idle|all|homescroll)" >&2
+    echo "Unknown workload: $WORKLOAD (tabs|calendar|fold|idle|all|homescroll|shake)" >&2
     usage >&2
     exit 2
     ;;
@@ -116,6 +118,8 @@ elif [[ "$WORKLOAD" == "fold" ]]; then
   names=(fold)
 elif [[ "$WORKLOAD" == "homescroll" ]]; then
   names=(homescroll)
+elif [[ "$WORKLOAD" == "shake" ]]; then
+  names=(shake)
 else
   names=(idle)
 fi
@@ -136,6 +140,9 @@ for name in "${names[@]}"; do
       ;;
     homescroll)
       run_one homescroll 30 -PillieHomeScrollLoop 1 -UIPreferredContentSizeCategoryName UICTContentSizeCategoryXXXL
+      ;;
+    shake)
+      run_one shake 45 -PillieShakeLoop 1
       ;;
   esac
   cat "$LOG.$name" >>"$COMBINED"

@@ -16,13 +16,18 @@ struct HomeView: View {
     @Environment(\.requestReview) private var requestReview
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.tabCapsule) private var tabCapsule
     @State private var appeared = false
     @State private var hasAnimatedIn = false
     @State private var showShakeConfirm = false
     /// The log the shake cover confirms, kept while it closes: a late log clears `openCatchUp` at once.
     @State private var shakeLog: PillStore.TodayLog?
-    /// Holds the pack card's pop until the shake cover has slid away, so the log is seen landing.
-    @State private var holdsPackCardLog = false
+    /// The shake screen's life: what the card under the cover shows, and its way back (ENG-266).
+    @State private var shake = ShakeStage.idle
+    /// The slot as it was when the shake screen opened. It waits until the way back has settled.
+    @State private var stripAtShake: HomeStrip?
+    @State private var cardSpot = ScreenSpot()
+    @State private var pillSpot = ScreenSpot()
     @State private var shakeStreakChange = StreakChange.none
     @State private var showBlockingSetup = false
     @State private var blockingEditorSurface: AnalyticsBlockerSetupSurface = .homeBlockingCard
@@ -76,7 +81,8 @@ struct HomeView: View {
     /// The card's colour change, chosen from the colour it is leaving (ENG-251).
     /// A change while the app is away is simply there when it opens.
     private func toneChange(to tone: HomeCardTone) -> Animation? {
-        guard scenePhase == .active else { return nil }
+        // Under the shake screen the card changes unseen; its way back has its own motion.
+        guard scenePhase == .active, !shake.isActive else { return nil }
         return PillieMotion.animation(
             for: HomeCardTone.change(from: shownTone ?? tone, to: tone),
             accessibilityReduceMotion: accessibilityReduceMotion
@@ -383,6 +389,8 @@ struct HomeView: View {
     var body: some View {
         let _ = store.protocolChangeVersion
         let state = screenState
+        // One thing travels: a strip that became due under the shake screen waits for the card to land.
+        let strip = shake.isActive ? stripAtShake : state.strip
         ZStack(alignment: .bottom) {
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 0) {
@@ -405,7 +413,7 @@ struct HomeView: View {
                     }
 
                     VStack(alignment: .leading, spacing: 0) {
-                        if let strip = state.strip {
+                        if let strip {
                             // One thing travels: the strip fades where it stands and the card
                             // moves into or out of its place (MOTION.md).
                             HomeSlot(strip: strip, onAction: handleStripAction)
@@ -415,8 +423,14 @@ struct HomeView: View {
                         }
 
                         homeCard(state)
-                            .environment(\.packCardSurface, state.tone.surface)
+                            .environment(\.packCardSurface, cardSurface(state))
                             .environment(\.packCardFooterCeiling, takeButtonCeiling(state))
+                            .environment(\.packCardTodaySpot, pillSpot)
+                            .onGeometryChange(for: CGRect.self) {
+                                $0.frame(in: .global)
+                            } action: { frame in
+                                cardSpot.frame = frame
+                            }
                             .animation(toneChange(to: state.tone), value: state.tone)
                             .onChange(of: state.tone) { _, tone in shownTone = tone }
                             .modifier(FadeInUp(appeared: appeared, delay: 0.15))
@@ -431,8 +445,8 @@ struct HomeView: View {
                             .transition(.opacity)
                         }
                     }
-                    .padding(.top, state.strip == nil ? 18 : 8)
-                    .animation(slotChange, value: state.strip)
+                    .padding(.top, strip == nil ? 18 : 8)
+                    .animation(slotChange, value: strip)
                 }
                 .padding(.horizontal, PillieTheme.screenHorizontalPadding)
                 .padding(.bottom, PillieTheme.scrollBottomPaddingDefault)
@@ -546,23 +560,35 @@ struct HomeView: View {
             )
         }
         .fullScreenCover(isPresented: $showShakeConfirm, onDismiss: {
-            holdsPackCardLog = false
+            if shake == .covered || shake == .landed { shake = .idle }
             shakeLog = nil
         }) {
             if let shown = shakeLog ?? store.todayLog {
                 ShakeConfirmView(
                     action: shown.action,
                     streak: shakeStreakChange,
-                    onConfirm: {
-                        completeTodayAction(shown: shown)
-                        showShakeConfirm = false
-                    },
-                    onDismiss: {
-                        showShakeConfirm = false
-                    }
+                    origin: { shakeOrigin(tone: state.tone) },
+                    onConfirm: { landCheckIn(shown) },
+                    onLeave: shakeLeft,
+                    onDismiss: { withoutAnimation { showShakeConfirm = false } }
                 )
             }
         }
+        .task(id: shake) {
+            guard let next = shake.next else { return }
+            try? await Task.sleep(for: next.after)
+            guard !Task.isCancelled else { return }
+            advanceShake(to: next.stage)
+        }
+        #if DEBUG || PILLIE_FRAME_PROBE
+        .onReceive(NotificationCenter.default.publisher(for: .pillieShakeProbe)) { note in
+            switch note.object as? String {
+            case "open": startTodayAction(requiresShakeConfirm: true)
+            case "undo": undoTodayAction()
+            default: break
+            }
+        }
+        #endif
         #if DEBUG
         .sheet(isPresented: $showDeveloperMenu) {
             DeveloperMenuView()
@@ -602,7 +628,8 @@ struct HomeView: View {
         switch state.card {
         case .pack:
             HomePackCard(
-                holdsTodayLog: holdsPackCardLog,
+                holdsTodayLog: shake.holdsTodayLog,
+                logArrival: logArrival,
                 take: state.take,
                 dueTag: state.dueTag,
                 onTake: handleTake
@@ -610,7 +637,9 @@ struct HomeView: View {
         case .countdown(let method):
             HomeCountdownCard(
                 method: method,
-                holdsTodayLog: holdsPackCardLog,
+                holdsTodayLog: shake.holdsTodayLog,
+                logArrival: logArrival,
+                wash: shakeWash,
                 take: state.take,
                 dueTag: state.dueTag,
                 onTake: handleTake
@@ -705,12 +734,15 @@ struct HomeView: View {
         ProductAnalyticsTelemetry.live.todayActionStarted()
         if requiresShakeConfirm {
             shakeLog = store.todayLog
-            holdsPackCardLog = true
+            stripAtShake = screenState.strip
+            shake = .covered
             shakeStreakChange = StreakChange(
                 before: store.currentStreak,
                 after: store.streakAfterCompletingToday
             )
-            showShakeConfirm = true
+            // The card grows into the screen itself, so the cover arrives with no slide of its own.
+            withoutAnimation { showShakeConfirm = true }
+            tabCapsule?.setCovered(true)
         } else {
             completeTodayAction()
         }
@@ -727,12 +759,86 @@ struct HomeView: View {
         } else {
             .home
         }
-        let logged = withAnimation(feedbackResponse.motionProfile.animation) {
+        // Under the shake screen the card changes unseen, so it is simply in its new layout.
+        let logged = withAnimation(shake.isActive ? nil : feedbackResponse.motionProfile.animation) {
             store.complete(shown)
         }
         guard logged else { return }
         ProductAnalyticsTelemetry.live.todayActionCompleted(source: source)
         StreakChangeReport.record(store, reason: .logged)
+    }
+
+    // MARK: - Shake screen (ENG-266)
+
+    /// Where the shake screen grows from and lands: the card and today's pill as they are on screen now.
+    private func shakeOrigin(tone: HomeCardTone) -> ShakeOrigin? {
+        guard let card = cardSpot.frame, card.width > 0, card.height > 0 else { return nil }
+        return ShakeOrigin(
+            card: card,
+            pill: pillSpot.frame,
+            photo: pillSpot.photo,
+            fill: tone == .late ? PillieTheme.lateAmber : PillieTheme.coral
+        )
+    }
+
+    /// The shake screen cross-fades instead of growing: Reduce Motion, a constrained device, or no card frame.
+    private var isCalm: Bool {
+        accessibilityReduceMotion || PerformanceTier.current == .constrained || cardSpot.frame == nil
+    }
+
+    /// The check-in under the cover. The card takes its taken layout at once: still coral with
+    /// the pill popped, or with Reduce Motion already sage with its ring and check.
+    private func landCheckIn(_ shown: PillStore.TodayLog) {
+        withoutAnimation {
+            shake = .landed
+            completeTodayAction(shown: shown)
+        }
+    }
+
+    private func shakeLeft(_ leave: ShakeLeave) {
+        tabCapsule?.setCovered(false)
+        // With calm motion the card is already done under the fading cover.
+        if leave == .checkedIn, shake == .landed, !isCalm {
+            shake = .returning
+        }
+    }
+
+    private func advanceShake(to stage: ShakeStage) {
+        switch stage {
+        case .washing:
+            withAnimation(ShakeMotion.wash) { shake = .washing }
+        default:
+            // The wash has covered the card, so the plain sage surface takes over unseen.
+            // A strip that waited now fades in on the slot's own animation.
+            shake = stage
+        }
+    }
+
+    private var logArrival: PackCardLogArrival {
+        switch shake {
+        case .landed, .returning: isCalm ? .inPlace : .lands
+        case .idle, .covered, .washing: .pops
+        }
+    }
+
+    /// The card's surface, with the check-in's wash while the shake screen lands on it.
+    private func cardSurface(_ state: HomeScreenState) -> PackCardSurface {
+        var surface = state.tone.surface
+        if state.tone == .done { surface.wash = shakeWash }
+        return surface
+    }
+
+    /// Coral under a taken card while the shake screen lands on it, then sage spreading over it.
+    private var shakeWash: PackCardWash? {
+        guard shake.keepsCoral, !isCalm else { return nil }
+        let coral = HomeCardTone.due.surface
+        return PackCardWash(from: coral.fill, shadow: coral.shadow, spread: shake == .washing ? 1 : 0)
+    }
+
+    private func withoutAnimation(_ body: () -> Void) {
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        withTransaction(transaction, body)
     }
 
     /// Positive Sentiment Gate response: fire Apple's Native Review Request immediately

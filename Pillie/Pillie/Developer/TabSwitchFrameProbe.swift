@@ -13,6 +13,8 @@ extension Notification.Name {
     static let pillieMeasureNavigateMonth = Notification.Name("pillieMeasureNavigateMonth")
     /// Drives the History fold: `progress` pins it, `action` is toggle, drag-fold or drag-unfold.
     static let pillieHistoryFold = Notification.Name("pillieHistoryFold")
+    /// Drives the shake screen for the frame probe: "open", "cancel", "confirm", "undo".
+    static let pillieShakeProbe = Notification.Name("pillieShakeProbe")
 }
 
 @MainActor
@@ -40,6 +42,10 @@ final class TabSwitchFrameProbe: NSObject {
         UserDefaults.standard.bool(forKey: "PillieHomeScrollLoop")
     }
 
+    static var isShakeLoopRequested: Bool {
+        UserDefaults.standard.bool(forKey: "PillieShakeLoop")
+    }
+
     static var isMonitorRequested: Bool {
         UserDefaults.standard.bool(forKey: "PillieFrameMonitor")
     }
@@ -58,6 +64,7 @@ final class TabSwitchFrameProbe: NSObject {
     private var frames = 0
     private var dropped = 0
     private var worstGapMs = 0.0
+    private var windowStart: CFTimeInterval = 0
     private var label = ""
     private var results: [Result] = []
     private var layoutSamples: [String: [Double]] = [:]
@@ -81,7 +88,8 @@ final class TabSwitchFrameProbe: NSObject {
         dropped = 0
         worstGapMs = 0
         lastTimestamp = 0
-        windowEnd = CACurrentMediaTime() + duration + Self.settleTail
+        windowStart = CACurrentMediaTime()
+        windowEnd = windowStart + duration + Self.settleTail
     }
 
     /// Measures a live interaction, then the settled screen after it, when `PillieFrameMonitor` is set.
@@ -111,6 +119,9 @@ final class TabSwitchFrameProbe: NSObject {
             frames += 1
             if gap > expected * 1.5 {
                 dropped += max(Int((gap / expected).rounded()) - 1, 1)
+                // Where in the window the frame was lost, for telling a movement's hitch from its teardown.
+                let into = (link.timestamp - windowStart) * 1000
+                emit("PILLIE_GAP \(label) at=\(String(format: "%.0f", into))ms gap=\(String(format: "%.1f", gap * 1000))ms")
             }
             worstGapMs = max(worstGapMs, gap * 1000)
         }
@@ -221,6 +232,28 @@ final class TabSwitchFrameProbe: NSObject {
             }
         }
         try? await Task.sleep(for: .milliseconds(400))
+        if windowEnd > 0 {
+            finishWindow()
+        }
+        emitSummary()
+    }
+
+    /// The card grows into the shake screen and back (ENG-266): open, cancel, open, check in,
+    /// then undo for the next round. The shake screen opens each window itself.
+    func runShakeLoop(rounds: Int = 3) async {
+        results.removeAll()
+        layoutSamples.removeAll()
+        try? await Task.sleep(for: .seconds(3))
+        let steps: [(String, Duration)] = [
+            ("open", .milliseconds(1400)), ("cancel", .milliseconds(1200)),
+            ("open", .milliseconds(1400)), ("confirm", .milliseconds(1600)), ("undo", .milliseconds(900)),
+        ]
+        for _ in 0..<rounds {
+            for (step, wait) in steps {
+                NotificationCenter.default.post(name: .pillieShakeProbe, object: step)
+                try? await Task.sleep(for: wait)
+            }
+        }
         if windowEnd > 0 {
             finishWindow()
         }
