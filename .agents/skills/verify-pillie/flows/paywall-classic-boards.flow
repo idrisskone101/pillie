@@ -21,7 +21,7 @@ expect id paywallPlusIncludes
 # Terms and Privacy (ClassicPaywallCheckoutChrome footerRow) and the
 # "Included in Plus" list (guideline 3.1.2(c)).
 shot paywall-classic-during-trial
-tap --id xmark --element-type Button  # paywall close; a review-prompt "Close" can sit behind it
+tap --id paywallClose --element-type Button  # paywall close; a review-prompt "Close" can sit behind it
 
 launch
 wait text Today 15  # the link rebuilds Home, then posts; an early post is lost
@@ -34,7 +34,7 @@ expect id paywallTermsLink
 # No own-record stats on the fresh QA pack, so the legacy story falls back to
 # the Free / Pillie Plus comparison (ClassicPaywallStoryFactory.trialEnded).
 shot paywall-classic-trial-ended-legacy
-tap --id xmark --element-type Button  # paywall close; a review-prompt "Close" can sit behind it
+tap --id paywallClose --element-type Button  # paywall close; a review-prompt "Close" can sit behind it
 
 launch
 wait text Today 15  # the link rebuilds Home, then posts; an early post is lost
@@ -44,7 +44,7 @@ expect text "App blocking turns back on"
 expect text "pick up where you left off"
 expect id paywallPlusIncludes
 expect id paywallPrivacyLink
-expect-not id xmark
+expect-not id paywallClose
 shot paywall-classic-trial-ended-hard
 # Not dismissible (terms .hardPaywall); forget the arm and let the next
 # flow's own `launch` leave the wall.

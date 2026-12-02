@@ -235,7 +235,6 @@ struct SettingsView: View {
                         glyph: .grid,
                         title: string("settings.section.blocking"),
                         value: .text(string("empty.blocked_apps.title")),
-                        wrapsValue: true,
                         action: openBlockedApps
                     )
                     .accessibilityIdentifier("settingsAppBlockingRow")

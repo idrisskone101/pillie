@@ -149,7 +149,6 @@
   "Localizable:pack_card.tile.state.missed": "Not checked in",
   "Localizable:plus_setup.blocking.body": "Pick the apps you reach for first. They pause at reminder time and open again once you’ve checked in.",
   "Localizable:plus_setup.strip.subtitle": "App blocking, messages, follow-up reminders",
-  "Localizable:settings.blocked_apps.edit": "Choose apps",
   "Localizable:settings.break_notice.body": "A reminder when your break week starts, so you know why reminders pause.",
   "Localizable:settings.break_notice.title": "Break-week notice",
   "Localizable:settings.custom_messages.advanced": "Advanced editor",

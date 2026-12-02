@@ -428,14 +428,6 @@
     {
       "issue": "ENG-64",
       "table": "Localizable",
-      "key": "settings.blocked_apps.title",
-      "en": "Your apps",
-      "de": "Deine Apps",
-      "it": "Le tue app"
-    },
-    {
-      "issue": "ENG-64",
-      "table": "Localizable",
       "key": "settings.section.account",
       "en": "Account",
       "de": "Account",

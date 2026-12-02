@@ -226,8 +226,6 @@
   "Localizable:onboarding.welcome.next_action": "Nästa",
   "Localizable:onboarding.welcome.subtitle": "Sveper du bort påminnelsen förblir dina appar pausade tills du bockar av.",
   "Localizable:onboarding.welcome.title": "Väckarklockan för ditt p-piller.",
-  "Localizable:settings.blocked_apps.edit": "Välj appar",
-  "Localizable:settings.blocked_apps.title": "Dina appar",
   "Localizable:settings.break_notice.body": "En påminnelse när din pausvecka börjar, så att du vet varför påminnelserna pausar.",
   "Localizable:settings.break_notice.title": "Meddelande om pausvecka",
   "Localizable:settings.custom_messages.advanced": "Avancerad redigerare",

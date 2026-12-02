@@ -226,8 +226,6 @@
   "Localizable:onboarding.welcome.next_action": "Següent",
   "Localizable:onboarding.welcome.subtitle": "Si descartes el recordatori, les teves apps es queden en pausa fins que confirmis.",
   "Localizable:onboarding.welcome.title": "El despertador de la teva píndola.",
-  "Localizable:settings.blocked_apps.edit": "Triar apps",
-  "Localizable:settings.blocked_apps.title": "Les teves apps",
   "Localizable:settings.break_notice.body": "Un recordatori quan comença la setmana de pausa, perquè sàpigues per què s’aturen els recordatoris.",
   "Localizable:settings.break_notice.title": "Avís de la setmana de pausa",
   "Localizable:settings.custom_messages.advanced": "Editor avançat",

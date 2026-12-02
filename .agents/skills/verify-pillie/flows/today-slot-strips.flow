@@ -49,7 +49,7 @@ shot plus-setup-ja
 # App blocking is off: Plus ended with apps still picked.
 openurl "pillie://debug/trial-end-paywall?terms=soft&cohort=blocker&picks=4,2&lang=en"
 wait id paywallTile.annual 20
-tap --id xmark
+tap --id paywallClose
 gone id paywallTile.annual 10
 wait id homeProtectionOffCard 15
 expect label "Turn Plus on"

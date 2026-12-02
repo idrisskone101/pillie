@@ -226,8 +226,6 @@
   "Localizable:onboarding.welcome.next_action": "Дальше",
   "Localizable:onboarding.welcome.subtitle": "Смахнёшь напоминание, а приложения останутся на паузе, пока ты не отметишься.",
   "Localizable:onboarding.welcome.title": "Будильник для твоей таблетки.",
-  "Localizable:settings.blocked_apps.edit": "Выбрать приложения",
-  "Localizable:settings.blocked_apps.title": "Твои приложения",
   "Localizable:settings.break_notice.body": "Напоминание в начале недели перерыва, чтобы ты знала, почему напоминания на паузе.",
   "Localizable:settings.break_notice.title": "Уведомление о неделе перерыва",
   "Localizable:settings.custom_messages.advanced": "Расширенный редактор",

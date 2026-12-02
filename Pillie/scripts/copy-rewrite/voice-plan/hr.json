@@ -226,8 +226,6 @@
   "Localizable:onboarding.welcome.next_action": "Sljedeće",
   "Localizable:onboarding.welcome.subtitle": "Ako odbaciš podsjetnik, aplikacije ostaju pauzirane dok se ne javiš.",
   "Localizable:onboarding.welcome.title": "Budilica za tvoju pilulu.",
-  "Localizable:settings.blocked_apps.edit": "Odaberi aplikacije",
-  "Localizable:settings.blocked_apps.title": "Tvoje aplikacije",
   "Localizable:settings.break_notice.body": "Podsjetnik kad počne tvoj tjedan pauze, da znaš zašto podsjetnici privremeno stanu.",
   "Localizable:settings.break_notice.title": "Obavijest o tjednu pauze",
   "Localizable:settings.custom_messages.advanced": "Napredni uređivač",

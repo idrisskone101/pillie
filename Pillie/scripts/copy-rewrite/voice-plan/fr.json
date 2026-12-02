@@ -226,8 +226,6 @@
   "Localizable:onboarding.welcome.next_action": "Suivant",
   "Localizable:onboarding.welcome.subtitle": "Balaie le rappel, et tes apps restent en pause jusqu’à ce que tu valides.",
   "Localizable:onboarding.welcome.title": "Le réveil pour ta pilule.",
-  "Localizable:settings.blocked_apps.edit": "Choisir des apps",
-  "Localizable:settings.blocked_apps.title": "Tes apps",
   "Localizable:settings.break_notice.body": "Un rappel au début de ta semaine d’arrêt, pour que tu saches pourquoi tu ne reçois plus de rappels.",
   "Localizable:settings.break_notice.title": "Info semaine d’arrêt",
   "Localizable:settings.custom_messages.advanced": "Éditeur avancé",

@@ -226,8 +226,6 @@
   "Localizable:onboarding.welcome.next_action": "Következő",
   "Localizable:onboarding.welcome.subtitle": "Ha ellegyinted az emlékeztetőt, az appjaid szünetelnek, amíg ki nem pipálod.",
   "Localizable:onboarding.welcome.title": "Ébresztőóra a tablettádhoz.",
-  "Localizable:settings.blocked_apps.edit": "Appok kiválasztása",
-  "Localizable:settings.blocked_apps.title": "Az appjaid",
   "Localizable:settings.break_notice.body": "Emlékeztető a szünethét elején, hogy tudd, miért szünetelnek az emlékeztetők.",
   "Localizable:settings.break_notice.title": "Szünethét-értesítés",
   "Localizable:settings.custom_messages.advanced": "Részletes szerkesztő",

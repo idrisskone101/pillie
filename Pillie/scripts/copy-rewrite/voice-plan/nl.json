@@ -226,8 +226,6 @@
   "Localizable:onboarding.welcome.next_action": "Volgende",
   "Localizable:onboarding.welcome.subtitle": "Veeg je de herinnering weg, dan blijven je apps gepauzeerd tot je afvinkt.",
   "Localizable:onboarding.welcome.title": "De wekker voor je pil.",
-  "Localizable:settings.blocked_apps.edit": "Apps kiezen",
-  "Localizable:settings.blocked_apps.title": "Je apps",
   "Localizable:settings.break_notice.body": "Een herinnering als je stopweek begint, zodat je weet waarom herinneringen pauzeren.",
   "Localizable:settings.break_notice.title": "Melding stopweek",
   "Localizable:settings.custom_messages.advanced": "Geavanceerde editor",

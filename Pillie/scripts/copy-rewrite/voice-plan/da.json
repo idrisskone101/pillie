@@ -226,8 +226,6 @@
   "Localizable:onboarding.welcome.next_action": "Næste",
   "Localizable:onboarding.welcome.subtitle": "Stryger du påmindelsen væk, forbliver dine apps på pause, indtil du krydser af.",
   "Localizable:onboarding.welcome.title": "Vækkeuret til din p-pille.",
-  "Localizable:settings.blocked_apps.edit": "Vælg apps",
-  "Localizable:settings.blocked_apps.title": "Dine apps",
   "Localizable:settings.break_notice.body": "En påmindelse, når din pauseuge starter, så du ved, hvorfor påmindelserne holder pause.",
   "Localizable:settings.break_notice.title": "Besked om pauseuge",
   "Localizable:settings.custom_messages.advanced": "Avanceret editor",

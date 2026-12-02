@@ -83,8 +83,6 @@ final class ItalianDailyUseLocalizationTests: XCTestCase {
             "settings.tone.direct",
             "settings.tone.encouraging",
             "settings.tone.private",
-            "settings.blocked_apps.title",
-            "settings.blocked_apps.edit",
             "settings.subscription.manage",
             "settings.restore.title",
             "settings.support.email",

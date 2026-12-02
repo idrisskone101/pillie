@@ -226,8 +226,6 @@
   "Localizable:onboarding.welcome.next_action": "次",
   "Localizable:onboarding.welcome.subtitle": "リマインダーをスワイプで消しても、記録するまでアプリは一時停止したままです。",
   "Localizable:onboarding.welcome.title": "ピルのための目覚まし時計。",
-  "Localizable:settings.blocked_apps.edit": "アプリを選ぶ",
-  "Localizable:settings.blocked_apps.title": "あなたのアプリ",
   "Localizable:settings.break_notice.body": "リマインダーが止まる理由がわかるよう、休薬週の始まりにお知らせします。",
   "Localizable:settings.break_notice.title": "休薬週の通知",
   "Localizable:settings.custom_messages.advanced": "詳細エディタ",
