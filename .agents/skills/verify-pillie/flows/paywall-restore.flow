@@ -38,9 +38,10 @@ sleep 2
 expect id paywallSuccessDone
 shot trial-end-restored-success
 tap --id paywallSuccessDone
-# Home shows the Plus blocking-setup card instead of the free "App blocking is off" card.
+# Home shows the Plus blocking-setup card ("Set it up") instead of the free
+# "Add app blocking" card.
 gone id paywallSuccessTitle 10
-wait text "You haven’t set up app blocking yet." 10
+wait text "Set it up" 10
 shot trial-end-restored
 
 # Drop the expired grant before relaunching. Otherwise Home auto-presents the
@@ -52,8 +53,7 @@ openurl pillie://debug/review-prompt?lang=en   # free user, Plus off, onboarding
 wait id homeUndoButton 10     # the seeded streak logged today
 expect-not text "Keep Pillie Plus"
 openurl pillie://debug/restore-outcome?result=error
-# Settings tab by its top edge, clear of the floating button above the tab bar.
-tap -x 319 -y 800
+tap --label Settings --element-type Button
 wait id settingsLanguageRow
 gesture scroll-down                             # the Account row sits below the fold
 tap --label "Pillie Plus, Free"
