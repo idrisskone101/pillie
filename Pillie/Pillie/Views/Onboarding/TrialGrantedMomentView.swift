@@ -21,14 +21,25 @@ import SwiftUI
 struct TrialGrantedMomentContent {
     struct Perk {
         let title: String
-        let symbolName: String
+        let icon: PillieIcon.Glyph
+
+        /// The SF Symbol `UpdateTrialAnnouncementView` still draws. It sits in the
+        /// Home lane, which ENG-262 left alone; delete this once that view takes `icon`.
+        var symbolName: String {
+            switch icon {
+            case .lock: "nosign"
+            case .phoneShake: "iphone.radiowaves.left.and.right"
+            case .chat: "text.bubble.fill"
+            default: "bell.fill"
+            }
+        }
     }
 
     struct TimelineDay {
         let label: String
         let title: String
         let detail: String
-        let symbolName: String
+        let icon: PillieIcon.Glyph
         let circleBackground: Color
         let symbolColor: Color
     }
@@ -76,18 +87,18 @@ struct TrialGrantedMomentContent {
                 label: commerce("trial.timeline.today"),
                 title: commerce("trial.timeline.today_title"),
                 perks: [
-                    Perk(title: commerce("paywall.feature.app_blocking"), symbolName: "nosign"),
+                    Perk(title: commerce("paywall.feature.app_blocking"), icon: .lock),
                     Perk(
                         title: commerce("paywall.feature.shake"),
-                        symbolName: "iphone.radiowaves.left.and.right"
+                        icon: .phoneShake
                     ),
                     Perk(
                         title: commerce("paywall.feature.smart_reminders"),
-                        symbolName: "bell.fill"
+                        icon: .bell
                     ),
                     Perk(
                         title: commerce("paywall.feature.custom_messages"),
-                        symbolName: "text.bubble.fill"
+                        icon: .chat
                     ),
                 ]
             ),
@@ -96,7 +107,7 @@ struct TrialGrantedMomentContent {
                     label: commerce(trialLength.variantKey("trial.granted.warning.label")),
                     title: commerce("trial.granted.warning.title"),
                     detail: commerce("trial.granted.warning.detail"),
-                    symbolName: "bell.fill",
+                    icon: .bell,
                     circleBackground: PillieTheme.lavender,
                     symbolColor: PillieTheme.textPrimary
                 ),
@@ -108,7 +119,7 @@ struct TrialGrantedMomentContent {
                             ? "trial.granted.choice.detail.hard_paywall"
                             : "trial.granted.choice.detail"
                     ),
-                    symbolName: "leaf.fill",
+                    icon: .flag,
                     circleBackground: PillieTheme.sage,
                     symbolColor: PillieTheme.verifiedGreen
                 ),
@@ -221,7 +232,7 @@ struct TrialGrantedMomentView: View {
             Button(action: onContinue) {
                 HStack(spacing: 10) {
                     Text(content.primaryCTA)
-                    Image(systemName: "checkmark")
+                    PillieIcon(.check, size: 20)
                 }
             }
             .buttonStyle(.pillieDark)
@@ -241,11 +252,10 @@ private struct TrialGrantedHeadline: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 6) {
-                Image(systemName: "sparkles")
-                    .font(.system(size: 11, weight: .bold))
+                PillieIcon(.sparkle, size: 16)
                 Text(badge.uppercased())
                     .font(.pillie(10, weight: .black))
-                    .tracking(1.5)
+                    .pillieTracking(1.5)
             }
             .foregroundStyle(PillieTheme.textPrimary)
             .padding(.horizontal, 12)
@@ -257,7 +267,7 @@ private struct TrialGrantedHeadline: View {
              + Text(titleAccent)
                 .foregroundStyle(PillieTheme.coral))
             .font(.pillie(32, weight: .black))
-            .tracking(-0.5)
+            .pillieTracking(-0.5)
             .lineSpacing(1)
             .lineLimit(2)
             .minimumScaleFactor(0.85)
@@ -314,9 +324,7 @@ private struct TrialGrantedTodayHighlight: View {
                 Circle()
                     .fill(PillieTheme.coral)
                     .frame(width: 34, height: 34)
-                Image(systemName: "checkmark")
-                    .font(.system(size: 15, weight: .heavy))
-                    .foregroundStyle(PillieTheme.textPrimary)
+                PillieIcon(.check, tone: .ink, size: 16)
             }
             .background(
                 // The design's soft coral glow ring around today's marker.
@@ -329,7 +337,7 @@ private struct TrialGrantedTodayHighlight: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(today.label.uppercased())
                     .font(.pillie(10, weight: .black))
-                    .tracking(1.5)
+                    .pillieTracking(1.5)
                     .foregroundStyle(PillieTheme.patchChangeRose)
 
                 Text(today.title)
@@ -369,8 +377,7 @@ private struct TrialGrantedPerkChips: View {
 
     private func chip(_ perk: TrialGrantedMomentContent.Perk) -> some View {
         HStack(spacing: 5) {
-            Image(systemName: perk.symbolName)
-                .font(.system(size: 10, weight: .semibold))
+            PillieIcon(perk.icon, size: 16)
             Text(perk.title)
                 .font(.pillie(12, weight: .semibold))
                 .lineLimit(1)
@@ -394,8 +401,7 @@ private struct TrialGrantedTimelineRow: View {
                     Circle()
                         .fill(day.circleBackground)
                         .frame(width: 34, height: 34)
-                    Image(systemName: day.symbolName)
-                        .font(.system(size: 14, weight: .semibold))
+                    PillieIcon(day.icon, size: 16)
                         .foregroundStyle(day.symbolColor)
                 }
                 .accessibilityHidden(true)
@@ -411,7 +417,7 @@ private struct TrialGrantedTimelineRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(day.label.uppercased())
                     .font(.pillie(10, weight: .black))
-                    .tracking(1.5)
+                    .pillieTracking(1.5)
                     .foregroundStyle(PillieTheme.textMuted)
 
                 Text(day.title)

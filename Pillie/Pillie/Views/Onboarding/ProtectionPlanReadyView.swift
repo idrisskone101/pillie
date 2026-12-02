@@ -164,7 +164,7 @@ struct ProtectionPlanReadyView: View {
                 .foregroundStyle(PillieTheme.textPrimary)
                 + Text(content.titleAccent).foregroundStyle(PillieTheme.coral))
                 .font(.pillieTitle())
-                .tracking(-0.5)
+                .pillieTracking(-0.5)
                 .multilineTextAlignment(.center)
                 .lineLimit(2)
                 .minimumScaleFactor(0.7)
@@ -210,7 +210,7 @@ struct ProtectionPlanReadyView: View {
         Button(action: onContinue) {
             HStack(spacing: 8) {
                 Text(content.primaryCTA)
-                Image(systemName: "arrow.right")
+                PillieIcon(.arrowRight, size: 20)
             }
         }
         .buttonStyle(.pillieDark)

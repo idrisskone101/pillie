@@ -226,8 +226,6 @@
   "Localizable:onboarding.welcome.next_action": "Następne",
   "Localizable:onboarding.welcome.subtitle": "Odsuń przypomnienie, a aplikacje zostaną wstrzymane, aż odhaczysz dzień.",
   "Localizable:onboarding.welcome.title": "Budzik dla twojej tabletki.",
-  "Localizable:settings.blocked_apps.edit": "Wybierz aplikacje",
-  "Localizable:settings.blocked_apps.title": "Twoje aplikacje",
   "Localizable:settings.break_notice.body": "Przypomnienie, gdy zaczyna się tydzień przerwy, żeby było jasne, czemu przypomnienia milkną.",
   "Localizable:settings.break_notice.title": "Informacja o tygodniu przerwy",
   "Localizable:settings.custom_messages.advanced": "Edytor zaawansowany",

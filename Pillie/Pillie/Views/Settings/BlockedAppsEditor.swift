@@ -299,9 +299,11 @@ private struct AppBlockingCard: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title)
                 .font(.pillie(22, weight: .bold))
+                .pillieScriptLineSpacing(fontSize: 22)
                 .foregroundStyle(isOn ? .white : PillieTheme.textPrimary)
             Text(detail)
                 .font(.pillie(15))
+                .pillieScriptLineSpacing(fontSize: 15)
                 .foregroundStyle(isOn ? Self.onBody : PillieTheme.textMuted)
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -343,9 +345,11 @@ private struct AppBlockingEmptyCard: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(string("empty.blocked_apps.title"))
                     .font(.pillie(22, weight: .bold))
+                    .pillieScriptLineSpacing(fontSize: 22)
                     .foregroundStyle(PillieTheme.textPrimary)
                 Text(string("plus_setup.blocking.body"))
                     .font(.pillie(15))
+                    .pillieScriptLineSpacing(fontSize: 15)
                     .foregroundStyle(PillieTheme.textMuted)
             }
             .fixedSize(horizontal: false, vertical: true)

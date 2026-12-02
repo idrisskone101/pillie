@@ -84,9 +84,7 @@ struct PlusUpsellSheet: View {
                 .padding(.top, 12)
 
             VStack(spacing: 8) {
-                Image(systemName: "lock.fill")
-                    .font(.system(size: 32))
-                    .foregroundStyle(PillieTheme.coral)
+                PillieIcon(.lock, tone: .coral, size: 28)
 
                 Text(localizedFeatureName)
                     .font(.pillieExtraBold(24))

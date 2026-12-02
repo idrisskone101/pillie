@@ -9,6 +9,9 @@ struct ScriptFallback: Equatable {
     let hasMediumWeight: Bool
     /// Spacing breaks Arabic joins, the Devanagari headline and Thai marks.
     let keepsLetterSpacing: Bool
+    /// Extra space between lines, in ems. Lines take Allo's height, and Nastaliq
+    /// (Urdu) stacks far above and below it, so wrapped Urdu lines touch without it.
+    var extraLineSpacing: CGFloat = 0
 
     static func of(_ locale: Locale) -> ScriptFallback? {
         guard let code = locale.language.languageCode?.identifier else { return nil }
@@ -23,6 +26,7 @@ struct ScriptFallback: Equatable {
     private static let spaced = ScriptFallback(hasMediumWeight: true, keepsLetterSpacing: true)
     private static let unspaced = ScriptFallback(hasMediumWeight: true, keepsLetterSpacing: false)
     private static let twoWeightsUnspaced = ScriptFallback(hasMediumWeight: false, keepsLetterSpacing: false)
+    private static let nastaliq = ScriptFallback(hasMediumWeight: false, keepsLetterSpacing: false, extraLineSpacing: 0.6)
 
     private static let byLanguageCode: [String: ScriptFallback] = [
         "ru": spaced, "uk": spaced, "el": spaced,
@@ -30,7 +34,7 @@ struct ScriptFallback: Equatable {
         "ar": unspaced,
         "hi": unspaced, "mr": unspaced, "bn": unspaced, "gu": unspaced, "pa": unspaced,
         "or": unspaced, "ta": unspaced, "te": unspaced, "kn": unspaced, "ml": unspaced,
-        "th": twoWeightsUnspaced, "ur": twoWeightsUnspaced
+        "th": twoWeightsUnspaced, "ur": nastaliq
     ]
 }
 
@@ -38,6 +42,21 @@ extension View {
     /// Letter spacing that drops to zero for scripts it breaks (`ScriptFallback.keepsLetterSpacing`).
     func pillieTracking(_ tracking: CGFloat) -> some View {
         modifier(ScriptAwareTracking(tracking: tracking))
+    }
+
+    /// Room between wrapped lines for scripts taller than Allo (`ScriptFallback.extraLineSpacing`).
+    /// Latin and most scripts get none.
+    func pillieScriptLineSpacing(fontSize: CGFloat) -> some View {
+        modifier(ScriptAwareLineSpacing(fontSize: fontSize))
+    }
+}
+
+private struct ScriptAwareLineSpacing: ViewModifier {
+    let fontSize: CGFloat
+    @Environment(\.locale) private var locale
+
+    func body(content: Content) -> some View {
+        content.lineSpacing((ScriptFallback.of(locale)?.extraLineSpacing ?? 0) * fontSize)
     }
 }
 

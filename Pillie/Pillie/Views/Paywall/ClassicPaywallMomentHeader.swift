@@ -126,7 +126,7 @@ struct ClassicPaywallMomentHeader: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
                 .font(.pillie(28, weight: .black))
-                .tracking(-0.56)
+                .pillieTracking(-0.56)
                 .lineSpacing(0)
                 .foregroundStyle(PillieTheme.dark)
             Text(subtitle)
@@ -157,7 +157,7 @@ struct ClassicPaywallMomentHeader: View {
         VStack(alignment: .leading, spacing: 10) {
             Text(card.tierLabel)
                 .font(.pillie(12, weight: .bold))
-                .tracking(0.96)
+                .pillieTracking(0.96)
                 .textCase(.uppercase)
                 .foregroundStyle(card.background == .coralSoft ? PillieTheme.dark : PillieTheme.textMuted)
 

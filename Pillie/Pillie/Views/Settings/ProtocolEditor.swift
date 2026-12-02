@@ -92,8 +92,7 @@ struct ProtocolEditor: View {
                     ProductAnalyticsTelemetry.live.protocolChangeCancelled()
                     dismiss()
                 } label: {
-                    Image(systemName: "xmark")
-                        .font(.system(size: 12, weight: .bold))
+                    PillieIcon(.x, size: 16)
                         .foregroundStyle(PillieTheme.textMuted)
                         .frame(width: 36, height: 36)
                         .background(Self.chipFill, in: Circle())
@@ -151,8 +150,7 @@ struct ProtocolEditor: View {
             showMethodPicker = true
         } label: {
             HStack(spacing: 6) {
-                Image(systemName: "arrow.left.arrow.right")
-                    .font(.system(size: 12, weight: .bold))
+                PillieIcon(.swap, size: 16)
                 Text(PillieLocalization.string("settings.schedule.switch", locale: locale))
                     .font(.pillie(14, weight: .bold))
             }

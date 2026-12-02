@@ -168,7 +168,7 @@ struct SettingsView: View {
     private var routineSection: some View {
         section("settings.section.cycle") {
             SettingsCard {
-                SettingsNavigationRow(glyph: methodGlyph, title: string("settings.method.title"), value: .text(protocolSummary)) {
+                SettingsNavigationRow(glyph: store.pack.method.icon, title: string("settings.method.title"), value: .text(protocolSummary)) {
                     open(.method)
                     ProductAnalyticsTelemetry.live.protocolSettingsOpened()
                 }
@@ -235,7 +235,6 @@ struct SettingsView: View {
                         glyph: .grid,
                         title: string("settings.section.blocking"),
                         value: .text(string("empty.blocked_apps.title")),
-                        wrapsValue: true,
                         action: openBlockedApps
                     )
                     .accessibilityIdentifier("settingsAppBlockingRow")
@@ -405,14 +404,6 @@ struct SettingsView: View {
         count == 0
             ? string("global.status.off")
             : PillieLocalization.formatted("plus_setup.reminders.repeats_chip", locale: locale, arguments: Int64(count))
-    }
-
-    private var methodGlyph: PillieIcon.Glyph {
-        switch store.pack.method {
-        case .pill: .pill
-        case .patch: .patch
-        case .ring: .ring
-        }
     }
 
     private var protocolSummary: String {

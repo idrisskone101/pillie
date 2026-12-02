@@ -128,9 +128,7 @@ struct CustomReminderWordsEditor: View {
 
             HStack {
                 Button { dismiss() } label: {
-                    Image(systemName: "xmark")
-                        .font(.system(size: 14, weight: .bold))
-                        .foregroundStyle(PillieTheme.textPrimary)
+                    PillieIcon(.x, tone: .ink, size: 16)
                         .frame(width: 40, height: 40)
                         .background(Circle().fill(CustomReminderWordsColor.closeFill))
                 }
@@ -159,9 +157,7 @@ struct CustomReminderWordsEditor: View {
                     onCommit(words)
                     dismiss()
                 } label: {
-                    Image(systemName: "checkmark")
-                        .font(.system(size: 15, weight: .bold))
-                        .foregroundStyle(.white)
+                    PillieIcon(.check, tone: .white, size: 20)
                         .frame(width: 40, height: 40)
                         .background(Circle().fill(PillieTheme.dark))
                 }
@@ -208,7 +204,7 @@ struct CustomReminderWordsEditor: View {
                 Text(label)
                     .textCase(.uppercase)
                     .font(.pillie(12, weight: .bold))
-                    .tracking(0.72)
+                    .pillieTracking(0.72)
                     .foregroundStyle(tint)
                 Spacer()
                 if isFocused {

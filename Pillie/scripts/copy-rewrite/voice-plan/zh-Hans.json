@@ -226,8 +226,6 @@
   "Localizable:onboarding.welcome.next_action": "下一步",
   "Localizable:onboarding.welcome.subtitle": "就算划掉提醒，你的应用也会一直暂停，直到你打卡。",
   "Localizable:onboarding.welcome.title": "你的避孕药闹钟。",
-  "Localizable:settings.blocked_apps.edit": "选择应用",
-  "Localizable:settings.blocked_apps.title": "你的应用",
   "Localizable:settings.break_notice.body": "停药周开始时提醒你，让你知道提醒为什么暂停。",
   "Localizable:settings.break_notice.title": "停药周通知",
   "Localizable:settings.custom_messages.advanced": "高级编辑器",

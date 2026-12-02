@@ -431,7 +431,7 @@ struct ProtectionPlanMechanismProofContent {
         let phase: String
         let title: String
         let detail: String
-        let symbol: String
+        let icon: PillieIcon.Glyph
 
         // Stable identity — each step has a distinct phase.
         var id: String { phase }
@@ -488,19 +488,19 @@ struct ProtectionPlanMechanismProofContent {
             phase: localized("onboarding.mechanism.trigger.phase"),
             title: localized("onboarding.mechanism.trigger.title"),
             detail: localized("onboarding.mechanism.trigger.detail"),
-            symbol: "bell.fill"
+            icon: .bell
         )
         enforce = Step(
             phase: localized("onboarding.mechanism.enforce.phase"),
             title: localized("onboarding.mechanism.enforce.title"),
             detail: localized("onboarding.mechanism.enforce.detail"),
-            symbol: "lock.fill"
+            icon: .lock
         )
         release = Step(
             phase: localized("onboarding.mechanism.release.phase"),
             title: localized("onboarding.mechanism.release.title"),
             detail: localized("onboarding.mechanism.release.detail"),
-            symbol: "checkmark.seal.fill"
+            icon: .sealCheck
         )
         lockedLabel = localized("onboarding.mechanism.locked")
         markTakenCTA = localized(Self.markTakenKey(for: method))

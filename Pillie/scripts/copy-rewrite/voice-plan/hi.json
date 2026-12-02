@@ -226,8 +226,6 @@
   "Localizable:onboarding.welcome.next_action": "अगला",
   "Localizable:onboarding.welcome.subtitle": "रिमाइंडर स्वाइप करके हटा दें, तो भी आपके ऐप्स दर्ज करने तक रुके रहते हैं।",
   "Localizable:onboarding.welcome.title": "आपकी गोली के लिए अलार्म घड़ी।",
-  "Localizable:settings.blocked_apps.edit": "ऐप्स चुनें",
-  "Localizable:settings.blocked_apps.title": "आपके ऐप्स",
   "Localizable:settings.break_notice.body": "ब्रेक हफ़्ता शुरू होने पर एक रिमाइंडर, ताकि आपको पता रहे कि रिमाइंडर क्यों रुके हैं।",
   "Localizable:settings.break_notice.title": "ब्रेक हफ़्ते की सूचना",
   "Localizable:settings.custom_messages.advanced": "एडवांस्ड एडिटर",

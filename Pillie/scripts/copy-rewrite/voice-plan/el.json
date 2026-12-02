@@ -226,8 +226,6 @@
   "Localizable:onboarding.welcome.next_action": "Επόμενο",
   "Localizable:onboarding.welcome.subtitle": "Αν σβήσεις την υπενθύμιση, οι εφαρμογές σου μένουν σε παύση μέχρι να το σημειώσεις.",
   "Localizable:onboarding.welcome.title": "Το ξυπνητήρι για το χάπι σου.",
-  "Localizable:settings.blocked_apps.edit": "Επιλογή εφαρμογών",
-  "Localizable:settings.blocked_apps.title": "Οι εφαρμογές σου",
   "Localizable:settings.break_notice.body": "Μια υπενθύμιση όταν αρχίζει η εβδομάδα διαλείμματος, για να ξέρεις γιατί σταματούν προσωρινά οι υπενθυμίσεις.",
   "Localizable:settings.break_notice.title": "Ειδοποίηση εβδομάδας διαλείμματος",
   "Localizable:settings.custom_messages.advanced": "Προχωρημένη επεξεργασία",

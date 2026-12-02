@@ -74,9 +74,6 @@ struct SettingsNavigationRow: View {
     let title: String
     var value: SettingsRowValue = .none
     var trailing: CGFloat = 20
-    /// A long value wraps to a second line instead of shrinking to an
-    /// ellipsis ("No apps selected" in Japanese on the App blocking row).
-    var wrapsValue = false
     let action: () -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -85,18 +82,20 @@ struct SettingsNavigationRow: View {
         Button(action: action) {
             HStack(spacing: SettingsRowMetrics.iconGap) {
                 PillieIcon(glyph, tone: tone, size: SettingsRowMetrics.iconSize)
+                // Title and value share the line when both fit whole. Otherwise
+                // (long languages, large text) the value moves under the title and
+                // both wrap, so neither shrinks to an ellipsis.
                 if dynamicTypeSize.isAccessibilitySize {
-                    VStack(alignment: .leading, spacing: 4) {
-                        titleText
-                        valueText
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    stacked
                 } else {
-                    titleText
-                        .layoutPriority(1)
-                    Spacer(minLength: 4)
-                    valueText
-                        .multilineTextAlignment(.trailing)
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 4) {
+                            titleText.fixedSize()
+                            Spacer(minLength: 4)
+                            valueText.fixedSize()
+                        }
+                        stacked
+                    }
                 }
                 PillieIcon(.chevronRight, tone: .muted, size: 16)
             }
@@ -108,12 +107,18 @@ struct SettingsNavigationRow: View {
         .buttonStyle(.plain)
     }
 
+    private var stacked: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            titleText.fixedSize(horizontal: false, vertical: true)
+            valueText.fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
     private var titleText: some View {
         Text(title)
             .font(.pillie(16, weight: .bold))
             .foregroundStyle(PillieTheme.textPrimary)
-            .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
-            .minimumScaleFactor(0.8)
     }
 
     @ViewBuilder
@@ -125,8 +130,6 @@ struct SettingsNavigationRow: View {
             Text(text)
                 .font(.pillie(15))
                 .foregroundStyle(PillieTheme.textMuted)
-                .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : (wrapsValue ? 2 : 1))
-                .minimumScaleFactor(0.75)
         case .plus:
             HStack(spacing: 4) {
                 PillieIcon(.lock, tone: .coral, size: 16)
@@ -174,8 +177,7 @@ struct SettingsStepperRow: View {
                 Text(title)
                     .font(.pillie(16, weight: .bold))
                     .foregroundStyle(PillieTheme.textPrimary)
-                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
-                    .minimumScaleFactor(0.8)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(title)
@@ -201,6 +203,8 @@ struct SettingsStepperRow: View {
                     .accessibilityHidden(true)
                 stepButton(.plus, target: higher, up: true)
             }
+            // The controls keep their width; a long title wraps beside them.
+            .fixedSize()
         }
         .padding(.leading, SettingsRowMetrics.leading)
         .padding(.trailing, 16)

@@ -185,10 +185,7 @@ struct BlockingRehearsalPhoneCard: View {
     /// Holds the banner's place until the reminder drops in over it.
     private var practiceRunChip: some View {
         HStack(spacing: 8) {
-            Image(systemName: "play.circle.fill")
-                .font(.system(size: 16, weight: .semibold))
-                .foregroundStyle(PillieTheme.coral)
-                .accessibilityHidden(true)
+            PillieIcon(.play, tone: .coral, size: 16)
             Text(content.practiceRun)
                 .font(.pillie(15, weight: .semibold))
                 .foregroundStyle(PillieTheme.textPrimary.opacity(0.75))
@@ -395,14 +392,9 @@ struct BlockingRehearsalPhoneCard: View {
     }
 
     private var hand: some View {
-        ZStack {
-            Image(systemName: "hand.point.up.left.fill")
-                .foregroundStyle(.white)
-            Image(systemName: "hand.point.up.left")
-                .foregroundStyle(PillieTheme.textPrimary)
-        }
-        .font(.system(size: 34, weight: .medium))
-        .frame(width: 40, height: 40)
+        PillieIcon(.tapHand, tone: .white, size: 28)
+            .shadow(color: PillieTheme.dark.opacity(0.45), radius: 1.5, y: 0.5)
+            .frame(width: 40, height: 40)
         .keyframeAnimator(initialValue: HandPose(), repeating: tapCueRuns) { hand, pose in
             hand.scaleEffect(pose.scale, anchor: .topLeading).offset(pose.offset)
         } keyframes: { _ in
@@ -509,10 +501,7 @@ struct BlockingRehearsalPhoneCard: View {
 
     private var checkedInPill: some View {
         HStack(spacing: 10) {
-            Image(systemName: "checkmark.circle.fill")
-                .font(.system(size: 26, weight: .semibold))
-                .foregroundStyle(PillieTheme.verifiedGreen)
-                .frame(width: 28, height: 28)
+            PillieIcon(.checkCircle, tone: .sage, size: 28)
             Text(content.checkedIn)
                 .font(.pillie(16, weight: .semibold))
                 .foregroundStyle(PillieTheme.textPrimary)

@@ -32,9 +32,7 @@ struct ProtectionPlanSelectableChip: View {
         } label: {
             HStack(spacing: 7) {
                 if isSelected {
-                    Image(systemName: "checkmark")
-                        .font(.system(size: 12, weight: .bold))
-                        .foregroundStyle(PillieTheme.textPrimary)
+                    PillieIcon(.check, tone: .ink, size: 16)
                 }
                 Text(title)
                     .font(.pillie(15, weight: isSelected ? .bold : .semibold))

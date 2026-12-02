@@ -226,8 +226,6 @@
   "Localizable:onboarding.welcome.next_action": "التالي",
   "Localizable:onboarding.welcome.subtitle": "إذا أزحتِ التذكير، تبقى تطبيقاتك متوقفة مؤقتًا حتى تسجّلي.",
   "Localizable:onboarding.welcome.title": "المنبّه لحبتك.",
-  "Localizable:settings.blocked_apps.edit": "اختيار التطبيقات",
-  "Localizable:settings.blocked_apps.title": "تطبيقاتك",
   "Localizable:settings.break_notice.body": "تذكير عند بداية أسبوع الاستراحة، لتعرفي لماذا تتوقف التذكيرات مؤقتًا.",
   "Localizable:settings.break_notice.title": "إشعار أسبوع الاستراحة",
   "Localizable:settings.custom_messages.advanced": "المحرر المتقدم",

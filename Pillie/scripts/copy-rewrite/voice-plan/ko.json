@@ -226,8 +226,6 @@
   "Localizable:onboarding.welcome.next_action": "다음",
   "Localizable:onboarding.welcome.subtitle": "알림을 밀어서 없애도, 체크할 때까지 앱은 일시 중지된 상태로 있어요.",
   "Localizable:onboarding.welcome.title": "피임약을 위한 알람 시계.",
-  "Localizable:settings.blocked_apps.edit": "앱 선택",
-  "Localizable:settings.blocked_apps.title": "내 앱",
   "Localizable:settings.break_notice.body": "휴약 주가 시작될 때 알려 드려서, 알림이 왜 멈추는지 알 수 있어요.",
   "Localizable:settings.break_notice.title": "휴약 주 안내",
   "Localizable:settings.custom_messages.advanced": "고급 편집기",

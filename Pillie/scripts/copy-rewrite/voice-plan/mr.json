@@ -226,8 +226,6 @@
   "Localizable:onboarding.welcome.next_action": "पुढे",
   "Localizable:onboarding.welcome.subtitle": "रिमाइंडर स्वाइप करून काढला तरी, नोंद करेपर्यंत तुमची ॲप्स थांबलेली राहतात.",
   "Localizable:onboarding.welcome.title": "तुमच्या गोळीसाठी अलार्म घड्याळ.",
-  "Localizable:settings.blocked_apps.edit": "ॲप्स निवडा",
-  "Localizable:settings.blocked_apps.title": "तुमची ॲप्स",
   "Localizable:settings.break_notice.body": "ब्रेकचा आठवडा सुरू झाल्यावर एक रिमाइंडर, म्हणजे रिमाइंडर का थांबले ते तुम्हाला कळेल.",
   "Localizable:settings.break_notice.title": "ब्रेक आठवड्याची सूचना",
   "Localizable:settings.custom_messages.advanced": "प्रगत एडिटर",
