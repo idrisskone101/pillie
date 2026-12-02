@@ -93,7 +93,7 @@ struct ProtectionPlanReminderTimeView: View {
             progress: progress,
             onBack: onBack,
             primaryTitle: content.primaryCTA,
-            primaryIcon: "bell.fill",
+            primaryIcon: .bell,
             animatesPrimaryIcon: false,
             isPrimaryEnabled: true,
             isPrimaryLoading: isCommitting,
@@ -130,7 +130,7 @@ struct ProtectionPlanReminderTimeView: View {
         VStack(spacing: 18) {
             Text(content.pickerLabel.uppercased())
                 .font(.pillie(11, weight: .bold))
-                .tracking(1.8)
+                .pillieTracking(1.8)
                 .foregroundStyle(PillieTheme.coral)
 
             DatePicker(
@@ -150,7 +150,7 @@ struct ProtectionPlanReminderTimeView: View {
             )
 
             HStack(spacing: 0) {
-                quickToggle(title: PillieLocalization.string("onboarding.reminder_time.morning"), icon: "sun.max.fill", isSelected: selectedHour < 12) {
+                quickToggle(title: PillieLocalization.string("onboarding.reminder_time.morning"), icon: .sun, isSelected: selectedHour < 12) {
                     withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) {
                         selectedTime = ReminderTimeConverter.dateForPicker(
                             hour: 8,
@@ -159,7 +159,7 @@ struct ProtectionPlanReminderTimeView: View {
                         )
                     }
                 }
-                quickToggle(title: PillieLocalization.string("onboarding.reminder_time.evening"), icon: "moon.fill", isSelected: selectedHour >= 12) {
+                quickToggle(title: PillieLocalization.string("onboarding.reminder_time.evening"), icon: .moon, isSelected: selectedHour >= 12) {
                     withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) {
                         selectedTime = ReminderTimeConverter.dateForPicker(
                             hour: 20,
@@ -178,10 +178,10 @@ struct ProtectionPlanReminderTimeView: View {
         .overlay { RoundedRectangle(cornerRadius: PillieTheme.cardRadius).stroke(Color.black.opacity(0.06), lineWidth: 1) }
     }
 
-    private func quickToggle(title: String, icon: String, isSelected: Bool, action: @escaping () -> Void) -> some View {
+    private func quickToggle(title: String, icon: PillieIcon.Glyph, isSelected: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 6) {
-                Image(systemName: icon).font(.system(size: 13))
+                PillieIcon(icon, size: 16)
                 Text(title).font(.pillie(15, weight: .semibold))
             }
             .foregroundStyle(isSelected ? PillieTheme.textPrimary : PillieTheme.textMuted)

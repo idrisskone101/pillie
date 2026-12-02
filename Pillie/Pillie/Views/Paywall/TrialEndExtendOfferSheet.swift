@@ -115,7 +115,7 @@ struct TrialEndExtendOfferSheet: View {
             ForEach(Array(card.title.components(separatedBy: "\n").enumerated()), id: \.offset) { _, line in
                 Text(line)
                     .font(.pillie(32, weight: .black))
-                    .tracking(-0.96)
+                    .pillieTracking(-0.96)
                     .foregroundStyle(PillieTheme.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -125,10 +125,8 @@ struct TrialEndExtendOfferSheet: View {
 
     private func restoreChip(_ text: String) -> some View {
         HStack(spacing: 8) {
-            Image(systemName: "info.circle")
-                .font(.system(size: 15, weight: .regular))
+            PillieIcon(.info, size: 16)
                 .foregroundStyle(PillieTheme.textMuted)
-                .accessibilityHidden(true)
 
             Text(text)
                 .font(.pillie(13, weight: .semibold))

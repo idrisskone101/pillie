@@ -88,7 +88,7 @@ struct ProtectionPlanScaffold<Content: View>: View {
     var onBack: (() -> Void)? = nil
 
     let primaryTitle: String
-    var primaryIcon: String? = "arrow.right"
+    var primaryIcon: PillieIcon.Glyph? = .arrowRight
     /// Whether the primary icon gets the gentle horizontal "go" nudge. Directional
     /// arrows nudge; a static icon (e.g. a shield on a "Save" CTA) should not.
     var animatesPrimaryIcon: Bool = true
@@ -218,7 +218,7 @@ struct ProtectionPlanScaffold<Content: View>: View {
                     ProgressView()
                         .tint(.white)
                 } else if let primaryIcon {
-                    Image(systemName: primaryIcon)
+                    PillieIcon(primaryIcon, size: 20)
                         .offset(x: animatesPrimaryIcon ? arrowNudge : 0)
                 }
             }

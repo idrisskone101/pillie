@@ -28,7 +28,7 @@ struct MethodPickerSheet: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text(PillieLocalization.string("settings.schedule.method_picker.title", locale: locale))
                     .font(.pillie(24, weight: .bold))
-                    .tracking(-0.48)
+                    .pillieTracking(-0.48)
                     .foregroundStyle(PillieTheme.textPrimary)
                     .accessibilityAddTraits(.isHeader)
                 Text(PillieLocalization.string("settings.schedule.method_picker.subtitle", locale: locale))
@@ -98,8 +98,7 @@ struct MethodPickerSheet: View {
                         .frame(height: 26)
                         .background(PillieTheme.dark, in: Capsule())
                 } else {
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: 14, weight: .semibold))
+                    PillieIcon(.chevronRight, size: 16)
                         .foregroundStyle(Self.chevron)
                         .frame(width: 20, alignment: .trailing)
                         .accessibilityHidden(true)

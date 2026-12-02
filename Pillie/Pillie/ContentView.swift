@@ -869,9 +869,7 @@ private struct CommerceAccessVerificationView: View {
     VStack(spacing: 20) {
       Spacer()
 
-      Image(systemName: "checkmark.shield.fill")
-        .font(.system(size: 44, weight: .semibold))
-        .foregroundStyle(PillieTheme.coral)
+      PillieIcon(.shieldCheck, tone: .coral, size: 28)
 
       Text(PillieLocalization.string(
         "commerce.access_verification.title",

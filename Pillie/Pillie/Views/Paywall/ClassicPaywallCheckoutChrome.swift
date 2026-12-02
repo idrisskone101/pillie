@@ -98,7 +98,7 @@ struct ClassicPaywallCheckoutChrome: View {
                 if let badge = tile.savingsBadge {
                     Text(badge.label)
                         .font(.pillie(11, weight: .extraBold))
-                        .tracking(0.44)
+                        .pillieTracking(0.44)
                         .textCase(.uppercase)
                         .foregroundStyle(PillieTheme.dark)
                         .padding(.horizontal, 8)
@@ -139,9 +139,7 @@ struct ClassicPaywallCheckoutChrome: View {
                     .fill(PillieTheme.dark)
                     .frame(width: 22, height: 22)
                     .overlay {
-                        Image(systemName: "checkmark")
-                            .font(.system(size: 11, weight: .bold))
-                            .foregroundStyle(.white)
+                        PillieIcon(.check, tone: .white, size: 16)
                     }
             }
         }

@@ -54,17 +54,17 @@ struct TodayPillPlan: Equatable {
     var rows: [ProtectionPlanRoutineSummary.Row] {
         [
             ProtectionPlanRoutineSummary.Row(
-                symbol: "pills.fill",
+                icon: .pill,
                 label: PillieLocalization.string("today.pack.noun.pill", locale: locale),
                 value: pick.pack.displayName(locale: locale)
             ),
             ProtectionPlanRoutineSummary.Row(
-                symbol: "number",
+                icon: .hash,
                 label: PillieLocalization.string("today.navigation.title", locale: locale),
                 value: todayText
             ),
             ProtectionPlanRoutineSummary.Row(
-                symbol: "bell.fill",
+                icon: .bell,
                 label: PillieLocalization.string("onboarding.today_pill.plan.next_reminder", locale: locale),
                 value: nextReminderText
             ),

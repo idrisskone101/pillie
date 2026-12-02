@@ -1,0 +1,25 @@
+# Findings type-icon-census.py accepts. One per line: path|snippet  # reason
+# path is relative to Pillie/Pillie/ (a folder ends in /). Snippet "*" covers every finding in the path.
+
+# Home lane: ENG-262 left Views/Home/ to the agents rebuilding it. A later pass sweeps these.
+Views/Home/|*  # Home lane owns these files during the A2 build; swept in a later pass
+
+# Debug-only screens. No user ever sees them.
+Views/Developer/|*  # developer menu and galleries, Debug builds only
+
+# Views with no call site (ENG-252 "Found while counting"). Deleting them is its own cleanup.
+Views/Components/OnboardingStepHeader.swift|*  # no call site
+Views/Onboarding/PersonalizationOnboardingLayout.swift|*  # no call site
+Views/Onboarding/ProtectionPlanDraftThreadSummary.swift|*  # only ProtectionPlanDraftBlockedAppsView reads it, which has no call site
+Views/Onboarding/ReminderPlanView.swift|*  # no call site
+Views/Onboarding/ProtectionPlanSelectableRow.swift|Image(systemName: symbolName)  # symbolName rows come only from ProtectionPlanDelayConsequenceView (no call site) and previews
+Views/Onboarding/ProtectionPlanSelectableRow.swift|.font(.system(size: 19  # sizes the symbolName glyph above
+
+# The practice run draws iOS's own chrome: Home Screen labels and the system alert use Apple's font on purpose.
+Views/Onboarding/BlockingSetup/BlockingRehearsalPhoneCard.swift|.font(.system(size: 12, weight: .medium))  # Home Screen app label, drawn as iOS draws it
+Views/Onboarding/BlockingSetup/BlockingRehearsalRefusedCard.swift|.font(.system(size: 16 * scale  # iOS permission alert button, drawn as iOS draws it
+
+# Letter spacing on digits stays: pillieTracking exists for scripts, and these lines are numbers only.
+Views/Paywall/ClassicPaywallMomentHeader.swift|.tracking(-0.8)  # days-left number and stat values, digits only
+Views/Settings/CustomReminderLockScreen.swift|.tracking(clockSize * -0.04)  # lock screen clock, digits only
+Views/Settings/ReminderTimeRuler.swift|.tracking(-1.08)  # reminder time, digits only

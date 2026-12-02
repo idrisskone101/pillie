@@ -112,9 +112,7 @@ struct HonestPaywallView: View {
 
     private var closeButton: some View {
         Button(action: onDismiss) {
-            Image(systemName: "xmark")
-                .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(PillieTheme.textPrimary)
+            PillieIcon(.x, tone: .ink, size: 16)
                 .frame(width: 32, height: 32)
                 .background(Color.white.opacity(0.9), in: Circle())
         }
@@ -122,6 +120,7 @@ struct HonestPaywallView: View {
             "global.action.close",
             locale: locale
         ))
+        .accessibilityIdentifier("paywallClose")
     }
 
     // MARK: - Sheet
@@ -130,7 +129,7 @@ struct HonestPaywallView: View {
         VStack(alignment: .leading, spacing: 0) {
             Text(scene.story.title)
                 .font(.pillie(30, weight: .black))
-                .tracking(-0.6)
+                .pillieTracking(-0.6)
                 .foregroundStyle(PillieTheme.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -236,7 +235,7 @@ struct HonestPaywallView: View {
                 if let badge = card.savingsBadge {
                     Text(badge)
                         .font(.pillie(10, weight: .extraBold))
-                        .tracking(0.4)
+                        .pillieTracking(0.4)
                         .textCase(.uppercase)
                         .foregroundStyle(.white)
                         .padding(.horizontal, 8)
@@ -267,8 +266,7 @@ struct HonestPaywallView: View {
             HStack(spacing: 6) {
                 HStack(spacing: 2) {
                     ForEach(0..<5, id: \.self) { _ in
-                        Image(systemName: "star.fill")
-                            .font(.system(size: 9))
+                        PillieIcon(.starSolid, size: 12)
                     }
                 }
                 .foregroundStyle(S3PaywallLayout.starInk)
