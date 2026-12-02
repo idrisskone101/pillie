@@ -32,7 +32,9 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
 - `today-blocking-line` (`#homeBlockingLine`) sits under the card while app
   blocking is on and opens the blocked-apps editor. It counts the picks as
   Settings does ("4 apps and 2 categories", `PausedAppsWording`) over "stay
-  paused until you check in" ("stays" for one pick).
+  paused until you check in" ("stays" for one pick). With apps picked and the
+  switch off it reads "App blocking" over "Off" (`HomeBlockingLineState`), so
+  a Plus user always sees what blocking is doing.
 - `today-pill-pack-card` shows the A2 pack card for pill users
   (`HomePackCard`, ENG-263): "Pill 17 of 28" title, a white tag
   (`#homePackDueTag`) reading "Due 8:00 AM", "Due today" when setup ended
@@ -243,7 +245,7 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   Home until the next task day: day 16 reads Overdue with "Change to patch 3"
   on the card's button, the Shake fallback logs it late ("On today"), Undo
   restores Overdue, day 17 shows "Was due Sep 28" and logs again, and the History
-  sheet for the missed day says "Checked in 2 days late" (`#historyDayCatchUp`)
+  day card for the missed day says "Checked in 2 days late" (in `#historyDaySlot`)
   while the day stays "Missed".
 - `pillie://debug/countdown-card` opens a gallery of the 14 board states
   built from fixed `HomeCountdownProgress` values; `?card=<id>` shows one.
@@ -285,6 +287,14 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   ("Today", "History", "Settings") or by id (`#tabBarToday`, `#tabBarHistory`,
   `#tabBarSettings`), and the selected one carries the selected trait
   (`Views/Components/PillieTabBar.swift`, `TabCapsuleView.swift`).
+- `flows/today-blocking-line-off.flow` — the line under the card with the
+  blocking switch on, off (through the editor the line opens) and on again.
+- `flows/today-trial-large-text.flow` — the trial status sheet at
+  accessibility-large text scrolls: the title is whole and Done is reachable.
+- `flows/tab-root-tops.flow` — Today, History and Settings start at the same
+  x and y (`PillieTheme.tabRootTopPadding`). `Pillie/scripts/tab-root-tops.py
+  /tmp/pillie-flow/tab-root-tops` prints the frames and fails when they differ.
+  Run it on the iPhone 16e too (`PILLIE_SIMULATOR_UDID`).
 - `flows/tab-bar-rtl.flow` — the same capsule in Arabic: taps and edge
   swipes land on the tab in the mirrored order, and each shot shows the coral
   pill behind the selected tab.

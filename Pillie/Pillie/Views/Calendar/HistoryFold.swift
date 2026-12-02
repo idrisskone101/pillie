@@ -16,6 +16,10 @@ final class HistoryFold {
     private(set) var progress: CGFloat = 0
     /// The layout the month card is in. It flips when a settle lands.
     private(set) var isFolded = false
+    /// The fold is at rest on one week, so the week strip stands in for the month
+    /// (feedback F4). It goes false the moment an unfold starts, where `isFolded`
+    /// waits for the landing.
+    private(set) var showsWeek = false
     /// Reduce Motion's fade-through.
     private(set) var veil: Double = 1
 
@@ -46,6 +50,7 @@ final class HistoryFold {
     func beginDrag() {
         stopMotion()
         dragStart = progress
+        hideWeek()
     }
 
     /// `translation` is the finger's travel since the grab, positive downward.
@@ -83,6 +88,7 @@ final class HistoryFold {
             return
         }
         prepare()
+        hideWeek()
         motion = .spring(from: progress, to: target, velocity: velocity, start: nil)
         ticker?.isPaused = false
     }
@@ -94,6 +100,7 @@ final class HistoryFold {
         if value == 0 || value == 1 {
             land(folded: value == 1)
         } else {
+            hideWeek()
             progress = value
         }
     }
@@ -171,6 +178,11 @@ final class HistoryFold {
         ticker?.isPaused = true
         progress = folded ? 1 : 0
         isFolded = folded
+        if showsWeek != folded { showsWeek = folded }
+    }
+
+    private func hideWeek() {
+        if showsWeek { showsWeek = false }
     }
 
     private func stopMotion() {
@@ -264,18 +276,30 @@ struct HistoryFoldWeeksLift: ViewModifier {
     }
 }
 
-/// Folded, only the staying week is on screen, so the others take no taps and
-/// are hidden from VoiceOver. It reads the landed state alone: a frame of the
-/// fold skips it, and a landing builds and tears down no day button.
-struct HistoryFoldWeekGate: ViewModifier {
-    let fold: HistoryFold
-    let stays: Bool
+/// One of the two strips, the month or the week. At rest on a week, the week
+/// strip is drawn, takes the touches and is read by VoiceOver; the month under
+/// it is none of those. They swap on the frame a fold lands or an unfold starts,
+/// with no fade: the strip's week is drawn exactly where the month's staying
+/// row is. This view reads the fold so the host's body does not, and the swap
+/// redraws nothing else.
+struct HistoryFoldStrip: View {
+    enum Kind {
+        case month
+        case week
+    }
 
-    func body(content: Content) -> some View {
-        let leaves = fold.isFolded && !stays
-        content
-            .allowsHitTesting(!leaves)
-            .accessibilityHidden(leaves)
+    let fold: HistoryFold
+    let kind: Kind
+    let pager: HistoryMonthPager
+
+    var body: some View {
+        let shows = fold.showsWeek == (kind == .week)
+        var pager = pager
+        // One flag on one UIKit view: hiding each day button cost a fold its frames.
+        pager.isHiddenFromAccessibility = !shows
+        return pager
+            .opacity(shows ? 1 : 0)
+            .allowsHitTesting(shows)
     }
 }
 
@@ -333,8 +357,6 @@ struct HistoryFoldPanSurface: UIViewRepresentable {
     let fold: HistoryFold
     var travel: CGFloat
     var reduceMotion: Bool
-    /// The folded page was scrolled close to its end.
-    var onNearEnd: () -> Void
 
     func makeCoordinator() -> Coordinator {
         Coordinator(fold: fold)
@@ -356,7 +378,6 @@ struct HistoryFoldPanSurface: UIViewRepresentable {
     func updateUIView(_ uiView: FoldSurfaceView, context: Context) {
         context.coordinator.travel = travel
         context.coordinator.reduceMotion = reduceMotion
-        context.coordinator.onNearEnd = onNearEnd
         context.coordinator.attach(toScrollViewFrom: uiView)
     }
 
@@ -369,12 +390,9 @@ struct HistoryFoldPanSurface: UIViewRepresentable {
         let fold: HistoryFold
         var travel: CGFloat = 0
         var reduceMotion = false
-        var onNearEnd: () -> Void = {}
         let panGesture = UIPanGestureRecognizer()
         weak var surfaceView: UIView?
         private weak var scrollView: UIScrollView?
-        private var offsetObservation: NSKeyValueObservation?
-        private var reportedEndHeight: CGFloat = 0
         private var switchedThisPull = false
 
         init(fold: HistoryFold) {
@@ -398,9 +416,6 @@ struct HistoryFoldPanSurface: UIViewRepresentable {
                         guard let found, found.contentOffset.y > -found.adjustedContentInset.top else { return }
                         found.setContentOffset(CGPoint(x: 0, y: -found.adjustedContentInset.top), animated: true)
                     }
-                    offsetObservation = found.observe(\.contentOffset) { [weak self] scrollView, _ in
-                        MainActor.assumeIsolated { self?.reportEndIfNear(scrollView) }
-                    }
                     return
                 }
                 ancestor = candidate.superview
@@ -408,7 +423,6 @@ struct HistoryFoldPanSurface: UIViewRepresentable {
         }
 
         func detach() {
-            offsetObservation = nil
             scrollView?.removeGestureRecognizer(panGesture)
             scrollView = nil
         }
@@ -416,15 +430,6 @@ struct HistoryFoldPanSurface: UIViewRepresentable {
         func tearDown() {
             detach()
             panGesture.removeTarget(self, action: nil)
-        }
-
-        /// Once per content height, so a longer list is asked for one time as its end comes up.
-        private func reportEndIfNear(_ scrollView: UIScrollView) {
-            guard fold.isFolded, scrollView.contentSize.height != reportedEndHeight else { return }
-            let bottom = scrollView.contentOffset.y + scrollView.bounds.height
-            guard bottom > scrollView.contentSize.height - 600 else { return }
-            reportedEndHeight = scrollView.contentSize.height
-            onNearEnd()
         }
 
         func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {

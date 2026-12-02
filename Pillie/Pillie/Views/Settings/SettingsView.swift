@@ -72,7 +72,7 @@ struct SettingsView: View {
                 #endif
             }
             .padding(.horizontal, PillieTheme.screenHorizontalPadding)
-            .padding(.top, 68)
+            .padding(.top, PillieTheme.tabRootTopPadding)
             // Clears the floating tab capsule (95 pt) with the board's 28 pt margin.
             .padding(.bottom, 123)
         }
