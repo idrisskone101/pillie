@@ -221,7 +221,7 @@ private struct AppBlockingSheetFrame<Content: View>: View {
                 HStack(spacing: 12) {
                     Text(title)
                         .font(.pillieExtraBold(24))
-                        .tracking(-0.24)
+                        .pillieTracking(-0.24)
                         .foregroundStyle(PillieTheme.textPrimary)
                         .lineLimit(2)
                         .minimumScaleFactor(0.8)

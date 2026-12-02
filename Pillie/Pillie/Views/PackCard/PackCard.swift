@@ -234,7 +234,7 @@ struct PackCard<Header: View, Footer: View>: View {
                 Text(symbols[((dayOneWeekday ?? 1) - 1 + column) % PackCardLayout.daysPerWeek].uppercased(with: locale))
                     .contentTransition(.opacity)
                     .font(.pillie(11, weight: isToday ? .bold : .semibold))
-                    .tracking(11 * 0.06)
+                    .pillieTracking(11 * 0.06)
                     .foregroundStyle(weekdayColor(isToday: isToday))
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)

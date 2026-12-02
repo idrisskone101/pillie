@@ -29,7 +29,7 @@ struct HomeHeader: View {
             HStack(spacing: 12) {
                 Text(PillieLocalization.string("today.navigation.title", locale: locale))
                     .font(.pillie(42, weight: .extraBold))
-                    .tracking(42 * -0.02)
+                    .pillieTracking(42 * -0.02)
                     .foregroundStyle(PillieTheme.textPrimary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.65)

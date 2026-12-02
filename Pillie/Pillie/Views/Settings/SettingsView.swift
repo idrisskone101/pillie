@@ -48,7 +48,7 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 12) {
                 Text(PillieLocalization.string("settings.navigation.title", locale: locale))
                     .font(.pillieExtraBold(42))
-                    .tracking(-0.84)
+                    .pillieTracking(-0.84)
                     .foregroundStyle(PillieTheme.textPrimary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.65)

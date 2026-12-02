@@ -86,7 +86,7 @@ struct HistoryMonthSlideHost: View {
         HStack(alignment: .center, spacing: 12) {
             Text(PillieLocalization.string("history.navigation.title", locale: locale))
                 .font(.pillie(42, weight: .extraBold))
-                .tracking(-0.84)
+                .pillieTracking(-0.84)
                 .foregroundStyle(PillieTheme.textPrimary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.65)

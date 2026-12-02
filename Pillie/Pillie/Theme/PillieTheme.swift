@@ -141,7 +141,7 @@ enum PillieFontWeight {
     case black
 
     /// Named instances of the bundled Allo variable font, one per `wght` stop.
-    fileprivate var fontName: String {
+    var fontName: String {
         switch self {
         case .thin: return "AlloVariable-Thin"
         case .extraLight: return "AlloVariable-ExtraLight"
@@ -154,6 +154,23 @@ enum PillieFontWeight {
         case .black: return "AlloVariable-Black"
         }
     }
+
+    #if os(iOS)
+    /// The system weight whose stems match this Allo stop (400 to 800 = Regular to Heavy).
+    var systemWeight: UIFont.Weight {
+        switch self {
+        case .thin: return .thin
+        case .extraLight: return .ultraLight
+        case .light: return .light
+        case .regular: return .regular
+        case .medium: return .medium
+        case .semibold: return .semibold
+        case .bold: return .bold
+        case .extraBold: return .heavy
+        case .black: return .black
+        }
+    }
+    #endif
 
     fileprivate var fallbackWeight: Font.Weight {
         switch self {
@@ -182,9 +199,6 @@ extension Font {
     ) -> Font {
         #if os(iOS)
         if UIFont(name: name, size: size) != nil {
-            if let cjk = CJKFontCascade.font(name: name, size: size) {
-                return Font(cjk)
-            }
             return .custom(name, size: size)
         }
         #endif
@@ -192,7 +206,12 @@ extension Font {
     }
 
     static func pillie(_ size: CGFloat, weight: PillieFontWeight = .regular) -> Font {
-        pillieCustomFont(
+        #if os(iOS)
+        if let cascaded = ScriptFontCascade.font(weight: weight, size: size) {
+            return Font(cascaded)
+        }
+        #endif
+        return pillieCustomFont(
             weight.fontName,
             size: size,
             fallbackWeight: weight.fallbackWeight
