@@ -301,7 +301,8 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
 - `flows/tab-bar-drag.flow` — a finger moving along the capsule carries the
   pill and selects the nearest tab on release (feedback F7,
   `TabCapsuleTouchPad.swift`): two tabs in one drag, one tab back, a drag that
-  returns to its tab, a drag past the end, then plain taps. `app.log` has one
+  returns to its tab, a drag past the end, plain taps, then a drag that starts
+  on a tab that is not selected. `app.log` has one
   "tab drag crossed" line per tab crossed, which is the selection tick.
 - Not covered by an authored flow, and why: `ProtectionOffCard` needs an
   expired trial with a saved blocker config (reachable by combining
