@@ -158,7 +158,7 @@ private struct CountdownHeader<Menu: View>: View {
             VStack(alignment: .leading, spacing: 7) {
                 Text(title)
                     .font(.pillie(22, weight: .bold))
-                    .tracking(-0.22)
+                    .pillieTracking(-0.22)
                     .foregroundStyle(PillieTheme.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
                     .dynamicTypeSize(...DynamicTypeSize.accessibility1)
@@ -457,7 +457,7 @@ private struct CountdownHero: View {
                 // "Overdue" is longer than "Today" and "Late", so the board sets it at 34.
                 Text(headline)
                     .font(.pillie(isOverdue ? 34 : 40, weight: .extraBold))
-                    .tracking(isOverdue ? -0.68 : -0.8)
+                    .pillieTracking(isOverdue ? -0.68 : -0.8)
                     .foregroundStyle(PillieTheme.textPrimary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
@@ -472,7 +472,7 @@ private struct CountdownHero: View {
                 // hair wider, so a line that misses by a point or two tightens before it wraps.
                 ViewThatFits(in: .horizontal) {
                     lineText.lineLimit(1)
-                    lineText.tracking(-0.2).lineLimit(1)
+                    lineText.pillieTracking(-0.2).lineLimit(1)
                     lineText.fixedSize(horizontal: false, vertical: true)
                 }
                 .accessibilityIdentifier("homeCountdownLine")
@@ -490,7 +490,7 @@ private struct CountdownHero: View {
                 if !parts.before.isEmpty { unit(parts.before) }
                 Text(verbatim: parts.number)
                     .font(.pillie(60, weight: .extraBold))
-                    .tracking(-1.8)
+                    .pillieTracking(-1.8)
                     .foregroundStyle(PillieTheme.textPrimary)
                     .contentTransition(.numericText(value: Double(daysLeft)))
                     .frame(height: 58)
