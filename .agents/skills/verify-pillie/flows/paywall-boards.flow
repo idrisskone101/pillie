@@ -9,6 +9,7 @@
 launch
 openurl pillie://debug/plus-home?lang=en  # any earlier flow may have left onboarding open
 wait text Today 15  # the link rebuilds Home, then posts; an early post is lost
+openurl pillie://debug/honest-paywall?design=none  # forget an arm an earlier flow left pinned
 openurl pillie://debug/honest-paywall?board=duringTrial&lang=en
 wait text "Keep Plus after your trial ends." 10
 expect text "days left"

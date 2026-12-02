@@ -166,8 +166,10 @@ struct SettingsStepperRow: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
+        // Large text stacks the controls under the title, starting where the
+        // title starts, so the icon keeps the column the other rows use.
         let layout = dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
+            ? AnyLayout(VStackLayout(alignment: .settingsRowTitle, spacing: 10))
             : AnyLayout(HStackLayout(spacing: SettingsRowMetrics.iconGap))
         layout {
             HStack(spacing: SettingsRowMetrics.iconGap) {
@@ -178,7 +180,11 @@ struct SettingsStepperRow: View {
                     .font(.pillie(16, weight: .bold))
                     .foregroundStyle(PillieTheme.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
+                    .alignmentGuide(.settingsRowTitle) { $0[.leading] }
             }
+            // Takes the whole gap to the controls (no spacer), so "Follow up
+            // every" stays on one line on a 390 pt wide iPhone.
+            .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(title)
             .accessibilityValue(value)
@@ -190,7 +196,6 @@ struct SettingsStepperRow: View {
                 }
             }
             .accessibilityIdentifier(identifier)
-            if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: 4) }
             HStack(spacing: 4) {
                 stepButton(.minus, target: lower, up: false)
                 Text(value)
@@ -316,4 +321,12 @@ struct SettingsPressStyle: ButtonStyle {
             .scaleEffect(configuration.isPressed && !accessibilityReduceMotion ? 0.92 : 1)
             .animation(PillieMotion.animation(for: .commitSpring), value: configuration.isPressed)
     }
+}
+
+private extension HorizontalAlignment {
+    enum SettingsRowTitle: AlignmentID {
+        static func defaultValue(in context: ViewDimensions) -> CGFloat { context[.leading] }
+    }
+
+    static let settingsRowTitle = HorizontalAlignment(SettingsRowTitle.self)
 }

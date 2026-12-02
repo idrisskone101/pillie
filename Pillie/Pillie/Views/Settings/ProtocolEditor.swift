@@ -53,10 +53,12 @@ struct ProtocolEditor: View {
                             reveal(in: scroll)
                         }
                     }
-                    .clipped()
+                    // Content scrolls on under the footer's fade instead of
+                    // stopping at a hard edge above it.
                     .safeAreaInset(edge: .bottom, spacing: 0) {
                         footer(draft)
                     }
+                    .clipped()
                     .onChange(of: draft.method) {
                         scroll.scrollTo(Self.topAnchor, anchor: .top)
                     }

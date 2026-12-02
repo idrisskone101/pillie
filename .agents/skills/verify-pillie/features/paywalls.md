@@ -183,7 +183,19 @@ CTA, a reassurance line, and Restore · Terms · Privacy. The board is a
 - `flows/paywall-classic-boards.flow` — the `classic` arm through
   `design=classic`: `duringTrial`, `trialEndedReturningLegacy` and
   `trialEndedReturningHard`, each checked for its 2c8062a title and the
-  Terms and Privacy links, then `design=none` so later flows see S3.
+  Terms and Privacy links, then `design=none` so later flows see S3. A run
+  that fails early leaves `classic` pinned, so every S3 paywall flow opens
+  `/honest-paywall?design=none` first.
+- `flows/paywall-large-text.flow` — both designs at AccessibilityL (the
+  `-UIPreferredContentSizeCategoryName` launch argument), English and German:
+  the S3 purchase label wraps inside the capsule, scrolled copy fades out under
+  the top fade before the status bar and the X, and the classic days badge
+  grows with its digits.
+- `paywall-restore.flow` and `paywall-lifetime-tile.flow` use up the one-time
+  extend offer first (`/trial-end-extend?clear=1`, then Not now). With the offer
+  unseen, a restore that finds nothing raises the offer, not "No subscription
+  found", so these flows no longer depend on running after
+  `paywall-extend-offer.flow`.
 - Not driven by a flow, and why:
   - `paywall-plus-upsell` is reachable only from `features/settings.md`'s
     locked rows on a free account, not from a debug deep link, and its

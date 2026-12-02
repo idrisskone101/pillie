@@ -4,6 +4,7 @@
 # the same cancel path without clear=1 shows only the plans (ENG-175).
 launch
 wait text Today 15
+openurl pillie://debug/honest-paywall?design=none  # forget an arm an earlier flow left pinned
 openurl pillie://debug/trial-end-extend?trigger=cancel&notifications=on&clear=1&lang=en
 wait id extendOfferTitle 20
 wait text "Renews every year until you cancel." 5

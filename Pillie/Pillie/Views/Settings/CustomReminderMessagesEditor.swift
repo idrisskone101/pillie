@@ -251,18 +251,32 @@ private struct CustomReminderToneControl: View {
     @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
     @Namespace private var thumb
+    /// Picked once when the control first lays out, so a tone tap does not
+    /// re-run the ladder (Settings bugs #371).
+    @State private var fit: Fit?
 
-    private static let smallestScale: CGFloat = 0.8
+    /// One font size for all four names: the largest that fits every name in
+    /// equal segments on one row, then on two rows of two (long languages,
+    /// large text), so no name is cut and none is smaller than the others.
+    private struct Fit: Hashable {
+        let fontSize: CGFloat
+        let rows: Int
+    }
+
+    private static let ladder: [Fit] =
+        [14, 13, 12, 11.2].map { Fit(fontSize: $0, rows: 1) }
+        + [14, 12, 11.2].map { Fit(fontSize: $0, rows: 2) }
 
     var body: some View {
-        let presets = CustomReminderPreset.allCases
-        // One row while every name fits in equal segments; two rows of two
-        // otherwise (long languages, large text), so no name is cut.
-        ViewThatFits(in: .horizontal) {
-            row(presets)
-            VStack(spacing: 2) {
-                row(Array(presets.prefix(presets.count / 2)))
-                row(Array(presets.suffix(presets.count - presets.count / 2)))
+        Group {
+            if let fit {
+                layout(fit)
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    ForEach(Self.ladder, id: \.self) { candidate in
+                        layout(candidate).onAppear { fit = candidate }
+                    }
+                }
             }
         }
         .padding(4)
@@ -270,22 +284,34 @@ private struct CustomReminderToneControl: View {
         .animation(accessibilityReduceMotion ? nil : .snappy(duration: 0.25), value: selection)
     }
 
-    private func row(_ presets: [CustomReminderPreset]) -> some View {
+    @ViewBuilder
+    private func layout(_ fit: Fit) -> some View {
+        let presets = CustomReminderPreset.allCases
+        if fit.rows == 1 {
+            row(presets, fontSize: fit.fontSize)
+        } else {
+            VStack(spacing: 2) {
+                row(Array(presets.prefix(presets.count / 2)), fontSize: fit.fontSize)
+                row(Array(presets.suffix(presets.count - presets.count / 2)), fontSize: fit.fontSize)
+            }
+        }
+    }
+
+    private func row(_ presets: [CustomReminderPreset], fontSize: CGFloat) -> some View {
         HStack(spacing: 2) {
             ForEach(presets) { preset in
-                segment(preset)
+                segment(preset, fontSize: fontSize)
             }
         }
     }
 
     /// Every segment asks for the width of the longest name, so `ViewThatFits`
-    /// measures the row the way it is drawn: in equal parts. Measured at the
-    /// smallest size a name may shrink to before the row gives up.
-    private var widestName: some View {
+    /// measures the row the way it is drawn: in equal parts.
+    private func widestName(fontSize: CGFloat) -> some View {
         ZStack {
             ForEach(CustomReminderPreset.allCases) { preset in
                 Text(preset.localizedDisplayName(locale: locale))
-                    .font(.pillie(14 * Self.smallestScale, weight: .semibold))
+                    .font(.pillie(fontSize, weight: .semibold))
                     .lineLimit(1)
             }
         }
@@ -293,17 +319,19 @@ private struct CustomReminderToneControl: View {
         .accessibilityHidden(true)
     }
 
-    private func segment(_ preset: CustomReminderPreset) -> some View {
+    private func segment(_ preset: CustomReminderPreset, fontSize: CGFloat) -> some View {
         let isSelected = selection == preset
         let name = preset.localizedDisplayName(locale: locale)
         return Button { onSelect(preset) } label: {
             ZStack {
-                widestName
+                widestName(fontSize: fontSize)
+                // Only the last rung (two rows at the smallest size) can still
+                // be too narrow, at the largest text sizes.
                 Text(name)
-                    .font(.pillie(14, weight: isSelected ? .semibold : .medium))
+                    .font(.pillie(fontSize, weight: isSelected ? .semibold : .medium))
                     .foregroundStyle(isSelected ? Color.white : CustomReminderToneColor.idle)
                     .lineLimit(1)
-                    .minimumScaleFactor(Self.smallestScale)
+                    .minimumScaleFactor(0.8)
             }
             .padding(.horizontal, 6)
             .padding(.vertical, 6)

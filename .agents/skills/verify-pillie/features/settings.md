@@ -153,6 +153,9 @@ navigation bar is hidden; the left-edge swipe still goes back.
   Supply reminder (clock pinned to 1 Dec): the date line follows each stepper
   tap, the switch hides it, the close button and a drag down both
   return to Settings with the new value on the row.
+- `flows/settings-large-text.flow` - Settings at AccessibilityL, top, middle
+  and bottom. The two stepper rows stack with the icon in the rows' icon
+  column and the stepper under the title.
 - `flows/settings-supply-reminder.flow` (ENG-271) — pins the clock on pill
   17 of 21 + 7, grants notifications, and dumps the pending requests to
   `app.log` three times: the `pillie_refill_reminder_` request fires on the
