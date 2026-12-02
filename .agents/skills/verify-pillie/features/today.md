@@ -243,7 +243,7 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   Home until the next task day: day 16 reads Overdue with "Change to patch 3"
   on the card's button, the Shake fallback logs it late ("On today"), Undo
   restores Overdue, day 17 shows "Was due Sep 28" and logs again, and the History
-  sheet for the missed day says "Checked in 2 days late" (`#historyDayCatchUp`)
+  day card for the missed day says "Checked in 2 days late" (in `#historyDaySlot`)
   while the day stays "Missed".
 - `pillie://debug/countdown-card` opens a gallery of the 14 board states
   built from fixed `HomeCountdownProgress` values; `?card=<id>` shows one.

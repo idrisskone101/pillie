@@ -10,13 +10,12 @@ shot open
 tap --id historyFoldGrabber
 wait id historyListDay.2026-11.16 10
 expect id historyDay.2026-11.17
-# The other weeks take no taps: a tap where November 1 sits, under the header, selects nothing.
-tap -x 356 -y 216
-sleep 1
-expect-not id historyDayAction.taken
+expect-not id historyEditableDay.2026-11.1
+expect-not id historyListDay.2026-11.13
 shot folded
-swipe --start-x 200 --start-y 700 --end-x 200 --end-y 480 --duration 0.6
-sleep 1
+# Right to left, last week waits on the right: a swipe to the left shows it.
+swipe --start-x 330 --start-y 324 --end-x 80 --end-y 324 --duration 0.4
+wait id historyListDay.2026-11.10 10
 tap --id historyListDay.2026-11.10
 wait id historyDayAction.taken 10
 wait id historyEditableDay.2026-11.10 10

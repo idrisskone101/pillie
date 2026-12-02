@@ -274,20 +274,22 @@ struct HistoryMonthSource {
 
     // MARK: - Day list
 
-    /// Past days with something to report, newest first, from `start` back toward the
-    /// first pack. It stops after `limit` rows; patch and ring days with no task are skipped.
-    func dayList(from start: Date, limit: Int) -> HistoryDayListPage {
+    /// The past days of one week with something to report, newest first (feedback
+    /// F4). Today is in the day card, so the list starts at yesterday; patch and
+    /// ring days with no task are skipped, as are days before the first pack.
+    func dayList(weekStarting weekStart: Date) -> [HistoryDayListRow] {
         let calendar = calendar
         let today = calendar.startOfDay(for: store.today)
-        // The list goes back to the first pack's first pill: pills from before Pillie count as taken.
-        guard let firstDay = store.packs.map({ calendar.startOfDay(for: $0.startDate) }).min() else {
-            return HistoryDayListPage(rows: [], next: nil)
+        // Pills from before Pillie count as taken, so the list reaches the first pack's first pill.
+        guard let firstDay = store.packs.map({ calendar.startOfDay(for: $0.startDate) }).min(),
+              let yesterday = calendar.date(byAdding: .day, value: -1, to: today) else {
+            return []
         }
         let thisMonth = MonthCursor.monthStart(for: today, calendar: calendar)
+        let oldest = max(calendar.startOfDay(for: weekStart), firstDay)
         var rows: [HistoryDayListRow] = []
-        var day = calendar.startOfDay(for: start)
-        while day >= firstDay {
-            if rows.count == limit { return HistoryDayListPage(rows: rows, next: day) }
+        var day = min(HistoryWeekCursor.lastDay(ofWeek: weekStart, calendar: calendar), yesterday)
+        while day >= oldest {
             if let snapshot = store.scheduleSnapshot(for: day),
                let status = facts(for: snapshot, relation: .past)?.rowStatus(locale: locale) {
                 let monthStart = MonthCursor.monthStart(for: day, calendar: calendar)
@@ -303,12 +305,7 @@ struct HistoryMonthSource {
             guard let previous = calendar.date(byAdding: .day, value: -1, to: day) else { break }
             day = previous
         }
-        return HistoryDayListPage(rows: rows, next: nil)
-    }
-
-    /// The first day list run starts yesterday; today is in the day card.
-    var dayListStart: Date? {
-        calendar.date(byAdding: .day, value: -1, to: calendar.startOfDay(for: store.today))
+        return rows
     }
 
     /// Whole days between a missed patch or ring task and its late log from Home, as the day sheet counts them.
