@@ -288,7 +288,7 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   `#tabBarSettings`), and the selected one carries the selected trait
   (`Views/Components/PillieTabBar.swift`, `TabCapsuleView.swift`).
 - `flows/today-blocking-line-off.flow` — the line under the card with the
-  blocking switch off, on (through the editor the line opens) and off again.
+  blocking switch on, off (through the editor the line opens) and on again.
 - `flows/today-trial-large-text.flow` — the trial status sheet at
   accessibility-large text scrolls: the title is whole and Done is reachable.
 - `flows/tab-root-tops.flow` — Today, History and Settings start at the same
