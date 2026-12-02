@@ -1,0 +1,45 @@
+# History month paging (ENG-273): only the month on screen is in the
+# accessibility tree, right to left the next month
+# comes from the left, and with Reduce Motion (`rm=1`) a month fades in place.
+launch
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl pillie://debug/history-state?state=board&lang=en
+openurl pillie://debug/history-fold?rm=0
+wait id developerMenuAvatarButton 15
+tap --label History
+wait id historyMonthTitle 10
+wait label "Show this week" 10
+# The neighbour months wait off screen, out of VoiceOver's reach.
+expect id historyEditableDay.2026-11.1
+expect-not id historyDay.2026-12.1
+expect-not label "October 1, 2026"
+shot open
+# Reduce Motion: the month fades through, and a short swipe is enough.
+openurl pillie://debug/history-fold?rm=1
+tap --id historyMonthPrevious
+wait text "October 2026" 10
+sleep 0.5
+shot reduce-motion-previous
+swipe --start-x 140 --start-y 330 --end-x 80 --end-y 330 --duration 0.3
+wait text "November 2026" 10
+sleep 0.5
+shot reduce-motion-short-swipe-next
+openurl pillie://debug/history-fold?rm=0
+# Right to left: a swipe to the right shows the next month, as in the Cycle day sheet.
+launch -AppleLanguages "(ar)" -AppleLocale ar
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl pillie://debug/history-state?state=board&lang=ar
+wait id developerMenuAvatarButton 15
+tap --label السجل
+wait id historyMonthTitle 10
+swipe --start-x 80 --start-y 330 --end-x 330 --end-y 330 --duration 0.4
+wait label "ديسمبر 2026" 10
+sleep 0.5
+shot ar-swipe-right-next
+swipe --start-x 330 --start-y 330 --end-x 80 --end-y 330 --duration 0.4
+wait label "نوفمبر 2026" 10
+swipe --start-x 330 --start-y 330 --end-x 80 --end-y 330 --duration 0.4
+wait label "أكتوبر 2026" 10
+sleep 0.5
+shot ar-swipe-left-previous
+openurl pillie://debug/plus-home?lang=en
