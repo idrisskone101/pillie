@@ -1009,6 +1009,9 @@ struct PillieApp: App {
         let counts = value.split(separator: ",").compactMap { Int($0) }
         AppBlockingManager.shared.debugSelectionCountOverride = counts.first
         AppBlockingManager.shared.debugCategoryCountOverride = counts.count > 1 ? counts[1] : 0
+        AppBlockingManager.shared.debugSampleIconSide = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+            .queryItems?.first(where: { $0.name == "icon" })?.value
+            .flatMap(Double.init).map { CGFloat($0) }
     }
 
     /// `trialDays=active|calendar` picks which ENG-242 trial rule the install follows.

@@ -26,15 +26,6 @@ enum PausedAppsWording {
             return apps
         }
     }
-
-    /// "wait until you check in", agreeing with the total. Two keys rather
-    /// than a plural, because the line does not show the number.
-    static func waitLine(_ state: BlockerSelectionState, locale: Locale) -> String {
-        PillieLocalization.string(
-            state.selectedCount == 1 ? "settings.blocking.wait_line.one" : "settings.blocking.wait_line.other",
-            locale: locale
-        )
-    }
 }
 
 /// One tile in the row: a real app or category icon drawn by iOS from its
@@ -91,24 +82,65 @@ struct PausedAppsIconRow: View {
         RoundedRectangle(cornerRadius: Self.radius, style: .continuous)
     }
 
+    /// iOS draws a token's icon in a 32 pt label and will not draw it larger.
+    /// An app's icon covers 20 to 22 pt of that label, so this scale lands it
+    /// 2 to 4 pt past each tile edge and the tile's clip cuts the icon's own
+    /// edge and corners. Nothing of the backing shows around it (F2).
+    static let appIconScale = (tileSize + 4) / 20
+    /// A category's icon fills the label with its own platter, so it keeps the scale it had.
+    static let categoryIconScale = tileSize / 32 * 1.5
+
     @ViewBuilder
     private func tileView(_ tile: PausedAppTile) -> some View {
         ZStack {
             tileShape.fill(PillieTheme.hairline)
-            switch tile {
-            case .app(let token):
-                // iOS draws the icon in a 32 pt box and fills about two thirds of it.
-                Label(token).labelStyle(.iconOnly).scaleEffect(Self.tileSize / 32 * 1.5)
-            case .category(let token):
-                Label(token).labelStyle(.iconOnly).scaleEffect(Self.tileSize / 32 * 1.5)
-            case .placeholder:
-                EmptyView()
+            Group {
+                switch tile {
+                case .app(let token):
+                    Label(token).labelStyle(.iconOnly).scaleEffect(Self.appIconScale)
+                case .category(let token):
+                    Label(token).labelStyle(.iconOnly).scaleEffect(Self.categoryIconScale)
+                case .placeholder(let index):
+                    Self.standIn(index)
+                }
             }
+            // The label's size must not follow the text size, or the scale is wrong.
+            .dynamicTypeSize(.large)
         }
         .frame(width: Self.tileSize, height: Self.tileSize)
         .clipShape(tileShape)
     }
+
+    /// Grey where iOS draws nothing, or the QA stand-in through the app icon's scale.
+    @ViewBuilder
+    private static func standIn(_ index: Int) -> some View {
+        #if DEBUG
+        if let side = AppBlockingManager.shared.debugSampleIconSide {
+            SampleTokenIcon(side: side, index: index).scaleEffect(appIconScale)
+        }
+        #endif
+    }
 }
+
+#if DEBUG
+/// What iOS hands back for an app token, redrawn for the simulator: a 32 pt
+/// label with the icon `side` points wide in its middle. The white edge is the
+/// icon's own border, so a shot shows whether the tile cuts into it.
+private struct SampleTokenIcon: View {
+    let side: CGFloat
+    let index: Int
+
+    private static let fills = [PillieTheme.coral, PillieTheme.textPrimary, Color(hex: "3B82F6"), Color(hex: "16A34A")]
+
+    var body: some View {
+        RoundedRectangle(cornerRadius: side * 0.225, style: .continuous)
+            .fill(Self.fills[index % Self.fills.count])
+            .strokeBorder(.white, lineWidth: 0.5)
+            .frame(width: side, height: side)
+            .frame(width: 32, height: 32)
+    }
+}
+#endif
 
 private struct TileCutout: ViewModifier {
     let isCovered: Bool
@@ -135,46 +167,5 @@ private struct TileCutout: ViewModifier {
         } else {
             content
         }
-    }
-}
-
-/// The App blocking card on the Settings root when apps are picked: the icon
-/// row with a chevron, then the count and what happens to them.
-struct PausedAppsSummaryRow: View {
-    let state: BlockerSelectionState
-    let tiles: [PausedAppTile]
-    let isOn: Bool
-    let action: () -> Void
-
-    @Environment(\.locale) private var locale
-
-    var body: some View {
-        Button(action: action) {
-            VStack(alignment: .leading, spacing: 12) {
-                HStack {
-                    PausedAppsIconRow(tiles: tiles, overflow: max(0, state.selectedCount - tiles.count))
-                        .opacity(isOn ? 1 : 0.45)
-                    Spacer(minLength: 8)
-                    PillieIcon(.chevronRight, tone: .muted, size: 16)
-                }
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(PausedAppsWording.count(state, locale: locale))
-                        .font(.pillie(16, weight: .bold))
-                        .foregroundStyle(PillieTheme.textPrimary)
-                    Text(isOn
-                        ? PausedAppsWording.waitLine(state, locale: locale)
-                        : PillieLocalization.string("global.status.off", locale: locale))
-                        .font(.pillie(14))
-                        .foregroundStyle(PillieTheme.textMuted)
-                }
-                .fixedSize(horizontal: false, vertical: true)
-            }
-            .padding(.horizontal, 20)
-            .padding(.vertical, 16)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .combine)
     }
 }

@@ -83,11 +83,4 @@ struct SettingsRootValueTests {
         #expect(count(4, 2) == "4 apps and 2 categories")
         #expect(count(0, 2) == "2 categories")
     }
-
-    @Test func waitLineAgreesWithTheTotal() {
-        let one = BlockerSelectionState(applicationCount: 1, categoryCount: 0)
-        let many = BlockerSelectionState(applicationCount: 4, categoryCount: 2)
-        #expect(PausedAppsWording.waitLine(one, locale: english) == "waits until you check in")
-        #expect(PausedAppsWording.waitLine(many, locale: english) == "wait until you check in")
-    }
 }
