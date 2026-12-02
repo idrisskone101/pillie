@@ -39,7 +39,7 @@ wait id shakeLoggedNote 10
 shot shake-done
 gone id shakeConfirmStage 10
 wait id homeUndoButton 10
-expect text "Taken at"
+expect text "Taken today at"
 sleep 1
 shot home-after-check-in
 
