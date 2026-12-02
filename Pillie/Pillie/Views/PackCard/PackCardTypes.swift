@@ -149,6 +149,14 @@ enum PackPopSequence {
     }
 
     /// Tiles outside `visible` settle at once: nobody watches an off-page cascade.
+    /// The tiles while the shake screen lands today's pill: popped, with its ring and badge still to come.
+    static func landed(_ target: [PackTileState], today: Int?) -> [PackTileState] {
+        guard let today, target.indices.contains(today), target[today] == .logged else { return target }
+        var states = target
+        states[today] = .popped
+        return states
+    }
+
     static func steps(
         from displayed: [PackTileState],
         to target: [PackTileState],

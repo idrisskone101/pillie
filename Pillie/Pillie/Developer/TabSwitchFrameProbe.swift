@@ -13,6 +13,8 @@ extension Notification.Name {
     static let pillieMeasureNavigateMonth = Notification.Name("pillieMeasureNavigateMonth")
     /// Drives the History fold: `progress` pins it, `action` is toggle, drag-fold or drag-unfold.
     static let pillieHistoryFold = Notification.Name("pillieHistoryFold")
+    /// Drives the shake screen for the frame probe: "open", "cancel", "confirm", "undo".
+    static let pillieShakeProbe = Notification.Name("pillieShakeProbe")
 }
 
 @MainActor
@@ -38,6 +40,10 @@ final class TabSwitchFrameProbe: NSObject {
     /// Scrolls Home down and up while measuring, for the card's riding Take button (ENG-263).
     static var isHomeScrollLoopRequested: Bool {
         UserDefaults.standard.bool(forKey: "PillieHomeScrollLoop")
+    }
+
+    static var isShakeLoopRequested: Bool {
+        UserDefaults.standard.bool(forKey: "PillieShakeLoop")
     }
 
     static var isMonitorRequested: Bool {
@@ -221,6 +227,28 @@ final class TabSwitchFrameProbe: NSObject {
             }
         }
         try? await Task.sleep(for: .milliseconds(400))
+        if windowEnd > 0 {
+            finishWindow()
+        }
+        emitSummary()
+    }
+
+    /// The card grows into the shake screen and back (ENG-266): open, cancel, open, check in,
+    /// then undo for the next round. The shake screen opens each window itself.
+    func runShakeLoop(rounds: Int = 3) async {
+        results.removeAll()
+        layoutSamples.removeAll()
+        try? await Task.sleep(for: .seconds(3))
+        let steps: [(String, Duration)] = [
+            ("open", .milliseconds(1400)), ("cancel", .milliseconds(1200)),
+            ("open", .milliseconds(1400)), ("confirm", .milliseconds(1600)), ("undo", .milliseconds(900)),
+        ]
+        for _ in 0..<rounds {
+            for (step, wait) in steps {
+                NotificationCenter.default.post(name: .pillieShakeProbe, object: step)
+                try? await Task.sleep(for: wait)
+            }
+        }
         if windowEnd > 0 {
             finishWindow()
         }

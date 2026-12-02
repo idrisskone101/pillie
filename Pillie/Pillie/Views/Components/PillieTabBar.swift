@@ -129,6 +129,11 @@ final class TabCapsuleControl {
     func select(_ tab: PillieTab, animated: Bool) {
         view?.select(index: tab.rawValue, animated: animated)
     }
+
+    /// A screen grows over the capsule, or shrinks back off it (ENG-266).
+    func setCovered(_ covered: Bool) {
+        view?.setCovered(covered)
+    }
 }
 
 private struct TabCapsule: UIViewRepresentable {
@@ -232,6 +237,10 @@ struct MainTabView: View {
                 }
                 return
             }
+            if TabSwitchFrameProbe.isShakeLoopRequested {
+                await TabSwitchFrameProbe.shared.runShakeLoop()
+                return
+            }
             if TabSwitchFrameProbe.isHomeScrollLoopRequested {
                 await TabSwitchFrameProbe.shared.runHomeScrollLoop()
                 return
@@ -252,6 +261,7 @@ struct MainTabView: View {
             paneContent(for: tab)
                 .ignoresSafeArea(.container, edges: .bottom)
                 .font(.pillieBody())
+                .environment(\.tabCapsule, tabCapsule)
                 .environment(store)
                 .modelContainer(modelContext.container)
         )
