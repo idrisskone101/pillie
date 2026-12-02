@@ -47,7 +47,7 @@ struct ProtectionPlanRoutineSummary: Equatable {
     }
 
     struct Row: Equatable, Identifiable {
-        let symbol: String
+        let icon: PillieIcon.Glyph
         let label: String
         let value: String
 
@@ -71,7 +71,7 @@ struct ProtectionPlanRoutineSummary: Equatable {
         if let method {
             rows.append(
                 Row(
-                    symbol: "cross.case.fill",
+                    icon: method.icon,
                     label: PillieLocalization.string("onboarding.plan.method", locale: locale),
                     value: method.localizedTitle(locale: locale)
                 )
@@ -80,7 +80,7 @@ struct ProtectionPlanRoutineSummary: Equatable {
         if let scheduleSummary {
             rows.append(
                 Row(
-                    symbol: "calendar",
+                    icon: .calendar,
                     label: PillieLocalization.string("onboarding.plan.schedule", locale: locale),
                     value: scheduleSummary
                 )
@@ -89,7 +89,7 @@ struct ProtectionPlanRoutineSummary: Equatable {
         if let cycleDay {
             rows.append(
                 Row(
-                    symbol: "number",
+                    icon: .hash,
                     label: PillieLocalization.string("onboarding.plan.current_cycle", locale: locale),
                     value: PillieLocalization.formatted(
                         "onboarding.cycle_position.day",
@@ -102,7 +102,7 @@ struct ProtectionPlanRoutineSummary: Equatable {
         if let reminderTimeText {
             rows.append(
                 Row(
-                    symbol: "bell.fill",
+                    icon: .bell,
                     label: PillieLocalization.string("onboarding.demo.step.reminder", locale: locale),
                     value: reminderTimeText
                 )

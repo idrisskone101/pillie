@@ -226,8 +226,6 @@
   "Localizable:onboarding.welcome.next_action": "Seuraava",
   "Localizable:onboarding.welcome.subtitle": "Jos pyyhkäiset muistutuksen pois, sovelluksesi pysyvät tauolla, kunnes kuittaat.",
   "Localizable:onboarding.welcome.title": "Herätyskello pillerillesi.",
-  "Localizable:settings.blocked_apps.edit": "Valitse sovellukset",
-  "Localizable:settings.blocked_apps.title": "Sovelluksesi",
   "Localizable:settings.break_notice.body": "Muistutus, kun taukoviikkosi alkaa, jotta tiedät, miksi muistutukset ovat tauolla.",
   "Localizable:settings.break_notice.title": "Taukoviikon ilmoitus",
   "Localizable:settings.custom_messages.advanced": "Laajennettu muokkaus",

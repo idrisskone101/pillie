@@ -226,8 +226,6 @@
   "Localizable:onboarding.welcome.next_action": "ถัดไป",
   "Localizable:onboarding.welcome.subtitle": "ต่อให้ปัดการแจ้งเตือนทิ้ง แอปของคุณก็ยังหยุดชั่วคราวจนกว่าคุณจะเช็กอิน",
   "Localizable:onboarding.welcome.title": "นาฬิกาปลุกสำหรับยาคุมของคุณ",
-  "Localizable:settings.blocked_apps.edit": "เลือกแอป",
-  "Localizable:settings.blocked_apps.title": "แอปของคุณ",
   "Localizable:settings.break_notice.body": "การแจ้งเตือนเมื่อสัปดาห์พักของคุณเริ่มต้น เพื่อให้คุณรู้ว่าทำไมการแจ้งเตือนถึงหยุดไป",
   "Localizable:settings.break_notice.title": "แจ้งเตือนสัปดาห์พัก",
   "Localizable:settings.custom_messages.advanced": "ตัวแก้ไขขั้นสูง",

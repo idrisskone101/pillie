@@ -226,8 +226,6 @@
   "Localizable:onboarding.welcome.next_action": "Naslednje",
   "Localizable:onboarding.welcome.subtitle": "Če opomnik podrsaš stran, aplikacije ostanejo zaustavljene, dokler ne odkljukaš.",
   "Localizable:onboarding.welcome.title": "Budilka za tvojo tabletko.",
-  "Localizable:settings.blocked_apps.edit": "Izberi aplikacije",
-  "Localizable:settings.blocked_apps.title": "Tvoje aplikacije",
   "Localizable:settings.break_notice.body": "Opomnik ob začetku tedna premora, da veš, zakaj se opomniki začasno ustavijo.",
   "Localizable:settings.break_notice.title": "Obvestilo o tednu premora",
   "Localizable:settings.custom_messages.advanced": "Napredni urejevalnik",

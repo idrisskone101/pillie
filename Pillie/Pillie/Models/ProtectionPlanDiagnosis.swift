@@ -48,17 +48,17 @@ enum DistractionApp: String, CaseIterable, Equatable {
         }
     }
 
-    /// A generic, App-Store-safe SF Symbol — never a brand mark, but chosen to evoke
-    /// each app's category and to stay visually distinct from its neighbours on the
+    /// A generic, App-Store-safe icon from the set, never a brand mark, chosen to
+    /// evoke each app's category and to stay distinct from its neighbours on the
     /// protected-apps row.
-    var symbolName: String {
+    var icon: PillieIcon.Glyph {
         switch self {
-        case .tiktok: return "music.note"                          // short-form sound
-        case .instagram: return "camera.fill"                      // photos
-        case .snapchat: return "camera.viewfinder"                 // snap / camera-first
-        case .youtube: return "play.rectangle.fill"               // video
-        case .x: return "text.bubble.fill"                         // posts
-        case .messages: return "bubble.left.and.bubble.right.fill" // conversation
+        case .tiktok: .music
+        case .instagram: .photo
+        case .snapchat: .camera
+        case .youtube: .play
+        case .x: .hash
+        case .messages: .chat
         }
     }
 }
@@ -161,7 +161,7 @@ enum ProtectionPlanDiagnosisEngine {
 /// The visual value stays compact enough for one line while VoiceOver retains the
 /// complete regimen or routine detail that the tile previously displayed.
 struct ProtectionPlanCycleStatContent: Equatable {
-    let symbolName: String
+    let icon: PillieIcon.Glyph
     let compactValue: String
     let accessibilityValue: String
     let label: String
@@ -181,21 +181,21 @@ struct ProtectionPlanCycleStatContent: Equatable {
         switch method {
         case .pill:
             return ProtectionPlanCycleStatContent(
-                symbolName: "pills.fill",
+                icon: method.icon,
                 compactValue: "\(activeDays)/\(breakDays)",
                 accessibilityValue: regimen.localizedScheduleSummary(locale: locale),
                 label: label
             )
         case .patch:
             return ProtectionPlanCycleStatContent(
-                symbolName: "bandage.fill",
+                icon: method.icon,
                 compactValue: method.localizedTitle(locale: locale),
                 accessibilityValue: method.localizedRoutineDescriptor(locale: locale),
                 label: label
             )
         case .ring:
             return ProtectionPlanCycleStatContent(
-                symbolName: "circle.circle",
+                icon: method.icon,
                 compactValue: method.localizedTitle(locale: locale),
                 accessibilityValue: method.localizedRoutineDescriptor(locale: locale),
                 label: label

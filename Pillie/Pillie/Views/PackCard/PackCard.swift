@@ -14,6 +14,7 @@ struct PackCard<Header: View, Footer: View>: View {
     let todayIndex: Int?
     let marks: [Int: PackTileMark]
     let onSelectDay: ((Int) -> Void)?
+    let logArrival: PackCardLogArrival
     let header: Header
     /// Under the pack. With `packCardFooterCeiling` set it rides up inside the card
     /// to stay above the tab capsule while the card runs past it (ENG-253).
@@ -24,6 +25,7 @@ struct PackCard<Header: View, Footer: View>: View {
     @Environment(\.locale) private var locale
     @Environment(\.packCardSurface) private var surface
     @Environment(\.packCardFooterCeiling) private var footerCeiling
+    @Environment(\.packCardTodaySpot) private var todaySpot
 
     /// What the tiles show right now. nil until the first render settles on the inputs.
     @State private var displayed: [PackTileState]?
@@ -42,6 +44,7 @@ struct PackCard<Header: View, Footer: View>: View {
         todayIndex: Int?,
         marks: [Int: PackTileMark] = [:],
         onSelectDay: ((Int) -> Void)? = nil,
+        logArrival: PackCardLogArrival = .pops,
         @ViewBuilder header: () -> Header,
         @ViewBuilder footer: () -> Footer
     ) {
@@ -50,6 +53,7 @@ struct PackCard<Header: View, Footer: View>: View {
         self.todayIndex = todayIndex
         self.marks = marks
         self.onSelectDay = onSelectDay
+        self.logArrival = logArrival
         self.header = header()
         self.footer = footer()
     }
@@ -134,11 +138,7 @@ struct PackCard<Header: View, Footer: View>: View {
         .padding(.horizontal, 16)
         .padding(.bottom, 18)
         .coordinateSpace(.named(Self.coordinateSpace))
-        .background(
-            RoundedRectangle(cornerRadius: PillieTheme.cardRadius, style: .continuous)
-                .fill(surface.fill)
-                .shadow(color: surface.shadow, radius: surface.shadowRadius, y: surface.shadowY)
-        )
+        .background { background(layout: layout) }
         .overlay {
             if hasFooter {
                 ZStack(alignment: .bottom) {
@@ -156,12 +156,48 @@ struct PackCard<Header: View, Footer: View>: View {
                 .clipShape(RoundedRectangle(cornerRadius: PillieTheme.cardRadius, style: .continuous))
             }
         }
-        .task(id: layout) {
+        .task(id: PlayKey(layout: layout, arrival: logArrival)) {
             await play(to: layout.states)
         }
         .onChange(of: layout.todayPage) {
             chosenPage = nil
         }
+        .onChange(of: todaySlot(layout: layout) == nil, initial: true) { _, hidden in
+            if hidden { todaySpot?.frame = nil }
+        }
+    }
+
+    private struct PlayKey: Equatable {
+        let layout: PackCardLayout
+        let arrival: PackCardLogArrival
+    }
+
+    // MARK: Surface
+
+    private func background(layout: PackCardLayout) -> some View {
+        PackCardBackground(surface: surface, center: washCenter(layout: layout), startRadius: 23 * tileScale)
+    }
+
+    /// Today's place among the tiles on the page in view.
+    private func todaySlot(layout: PackCardLayout) -> Int? {
+        guard let todayIndex else { return nil }
+        let page = layout.dayIndices(onPage: viewedPage)
+        return page.contains(todayIndex) ? todayIndex - page.lowerBound : nil
+    }
+
+    /// Today's pill in the card's own space, or the pack's middle when the pill is on another page.
+    private func washCenter(layout: PackCardLayout) -> CGPoint {
+        let size = CGSize(width: gridWidth + 32, height: rideTop + pageHeight)
+        guard let slot = todaySlot(layout: layout) else {
+            return CGPoint(x: size.width / 2, y: rideTop + pageHeight / 2)
+        }
+        let column = CGFloat(slot % PackCardLayout.daysPerWeek)
+        let row = CGFloat(slot / PackCardLayout.daysPerWeek)
+        let x = 16 + column * (tileSide + Self.columnGap) + tileSide / 2
+        return CGPoint(
+            x: layoutDirection == .rightToLeft ? size.width - x : x,
+            y: rideTop + row * (tileSide + rowGap) + tileSide / 2
+        )
     }
 
     // MARK: Weekdays
@@ -243,6 +279,7 @@ struct PackCard<Header: View, Footer: View>: View {
         let face = PackTile(kind: day.kind, state: state, isCrunching: crunching.contains(index))
             .scaleEffect(tileScale)
             .frame(width: tileSide, height: tileSide)
+            .modifier(ReportsSpot(spot: index == todayIndex ? todaySpot : nil))
         if let onSelectDay {
             tileButton(face, day: day, state: state) { onSelectDay(index) }
                 .accessibilityAddTraits(index == flagIndex ? .isSelected : [])
@@ -312,8 +349,8 @@ struct PackCard<Header: View, Footer: View>: View {
 
     private func play(to target: [PackTileState]) async {
         crunching = []
-        guard let current = displayed, current.count == target.count else {
-            displayed = target
+        guard logArrival == .pops, let current = displayed, current.count == target.count else {
+            displayed = logArrival == .lands ? PackPopSequence.landed(target, today: todayIndex) : target
             return
         }
         if reduceMotion {
@@ -336,7 +373,7 @@ struct PackCard<Header: View, Footer: View>: View {
         case .crunch:
             crunching.insert(step.index)
         case .settle(let state):
-            withAnimation(state == .logged ? .spring(duration: 0.35, bounce: 0.35) : .easeOut(duration: 0.2)) {
+            withAnimation(state == .logged ? PillieMotion.animation(for: .rewardSpring) : .easeOut(duration: 0.2)) {
                 displayed?[step.index] = state
                 crunching.remove(step.index)
             }
@@ -591,6 +628,7 @@ extension PackCard where Footer == EmptyView {
         todayIndex: Int?,
         marks: [Int: PackTileMark] = [:],
         onSelectDay: ((Int) -> Void)? = nil,
+        logArrival: PackCardLogArrival = .pops,
         @ViewBuilder header: () -> Header
     ) {
         self.init(
@@ -599,6 +637,7 @@ extension PackCard where Footer == EmptyView {
             todayIndex: todayIndex,
             marks: marks,
             onSelectDay: onSelectDay,
+            logArrival: logArrival,
             header: header,
             footer: { EmptyView() }
         )
@@ -621,14 +660,17 @@ struct PackCardFooterRide<Content: View>: View {
     var body: some View {
         content
             .background(alignment: .top) {
-                VStack(spacing: 0) {
-                    LinearGradient(colors: [fill.opacity(0), fill], startPoint: .top, endPoint: .bottom)
-                        .frame(height: Self.fade)
-                    fill.frame(height: 600)
+                // A footer that cannot ride has no pack to hide, and draws nothing over a wash.
+                if ceiling != nil {
+                    VStack(spacing: 0) {
+                        LinearGradient(colors: [fill.opacity(0), fill], startPoint: .top, endPoint: .bottom)
+                            .frame(height: Self.fade)
+                        fill.frame(height: 600)
+                    }
+                    .padding(.horizontal, -16)
+                    .offset(y: -Self.fade)
+                    .allowsHitTesting(false)
                 }
-                .padding(.horizontal, -16)
-                .offset(y: -Self.fade)
-                .allowsHitTesting(false)
             }
             .visualEffect { [ceiling, rideLimit] content, proxy in
                 content.offset(y: -Self.lift(maxY: proxy.frame(in: .global).maxY, ceiling: ceiling, limit: rideLimit))

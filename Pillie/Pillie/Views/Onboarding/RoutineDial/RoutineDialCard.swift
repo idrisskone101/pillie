@@ -142,7 +142,7 @@ struct RoutineDialCard: View {
                     .accessibilityHidden(true)
                 Text(copy.dayLabel)
                     .font(.pillie(30, weight: .extraBold))
-                    .tracking(-0.9)
+                    .pillieTracking(-0.9)
                     .foregroundStyle(PillieTheme.textPrimary)
                     .contentTransition(.numericText())
                 Text(copy.centerSubtitle)
@@ -379,10 +379,8 @@ private struct RoutineDialQuestion: View {
         HStack(spacing: 8) {
             switch status {
             case .logged(let text):
-                Image(systemName: "checkmark")
-                    .font(.system(size: 12, weight: .heavy))
+                PillieIcon(.check, size: 16)
                     .foregroundStyle(PillieTheme.verifiedGreen)
-                    .frame(width: 14, height: 14)
                 statusText(text)
             case .notYet(let text):
                 Circle()

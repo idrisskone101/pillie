@@ -226,8 +226,6 @@
   "Localizable:onboarding.welcome.next_action": "Další",
   "Localizable:onboarding.welcome.subtitle": "Zavři připomínku a aplikace zůstanou pozastavené, dokud neodškrtneš dnešek.",
   "Localizable:onboarding.welcome.title": "Budík pro tvoji pilulku.",
-  "Localizable:settings.blocked_apps.edit": "Vybrat aplikace",
-  "Localizable:settings.blocked_apps.title": "Tvoje aplikace",
   "Localizable:settings.break_notice.body": "Připomínka na začátku týdne pauzy, ať víš, proč připomínky utichnou.",
   "Localizable:settings.break_notice.title": "Upozornění na týden pauzy",
   "Localizable:settings.custom_messages.advanced": "Pokročilý editor",

@@ -59,7 +59,7 @@ struct ProtectionPlanDraftThreadSummary: View {
 
             Text(content.summaryTitle.uppercased())
                 .font(.pillie(13, weight: .bold))
-                .tracking(0.6)
+                .pillieTracking(0.6)
                 .foregroundStyle(PillieTheme.textMuted)
 
             Spacer(minLength: 8)

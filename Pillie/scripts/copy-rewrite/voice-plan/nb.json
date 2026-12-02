@@ -226,8 +226,6 @@
   "Localizable:onboarding.welcome.next_action": "Neste",
   "Localizable:onboarding.welcome.subtitle": "Sveiper du bort påminnelsen, forblir appene dine pauset til du krysser av.",
   "Localizable:onboarding.welcome.title": "Vekkerklokken for pillen din.",
-  "Localizable:settings.blocked_apps.edit": "Velg apper",
-  "Localizable:settings.blocked_apps.title": "Appene dine",
   "Localizable:settings.break_notice.body": "En påminnelse når pauseuken starter, så du vet hvorfor påminnelsene tar pause.",
   "Localizable:settings.break_notice.title": "Varsel om pauseuke",
   "Localizable:settings.custom_messages.advanced": "Avansert redigering",

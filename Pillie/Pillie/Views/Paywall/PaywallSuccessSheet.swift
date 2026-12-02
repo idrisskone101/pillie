@@ -60,7 +60,7 @@ struct PaywallSuccessSheet: View {
         return VStack(alignment: .leading, spacing: 0) {
             Text(content.title)
                 .font(.pillie(30, weight: .black))
-                .tracking(-0.9)
+                .pillieTracking(-0.9)
                 .foregroundStyle(PillieTheme.textPrimary)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityAddTraits(.isHeader)

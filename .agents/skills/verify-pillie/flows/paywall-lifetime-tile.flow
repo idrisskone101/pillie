@@ -61,7 +61,7 @@ wait id paywallTile.lifetime 10
 expect id paywallTile.annual
 expect id paywallTile.monthly
 shot settings-paywall-three-tiles
-tap --id xmark --element-type Button
+tap --id paywallClose --element-type Button
 gone id paywallTile.lifetime
 openurl pillie://debug/paywall-lifetime?price=clear
 log stop

@@ -77,9 +77,7 @@ struct ClassicPaywallView: View {
         HStack {
             Spacer()
             Button(action: onDismiss) {
-                Image(systemName: "xmark")
-                    .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(PillieTheme.textPrimary)
+                PillieIcon(.x, tone: .ink, size: 16)
                     .frame(width: 32, height: 32)
                     .background(PillieTheme.sage, in: Circle())
             }
@@ -87,6 +85,7 @@ struct ClassicPaywallView: View {
                 "global.action.close",
                 locale: locale
             ))
+            .accessibilityIdentifier("paywallClose")
         }
         .frame(height: 32)
         .padding(.horizontal, ClassicPaywallMetrics.horizontalInset)

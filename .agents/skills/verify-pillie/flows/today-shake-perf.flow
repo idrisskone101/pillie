@@ -1,0 +1,20 @@
+# ENG-266: frames for the card growing into the shake screen and back.
+# A pack restarted from the pack type sheet has pill 1 due today, so the pill
+# stays due across the probe's relaunch. `frames shake` opens, cancels, opens,
+# checks in and undoes three times (TabSwitchFrameProbe.runShakeLoop) and
+# reports shake-open, shake-cancel and shake-done windows in frames.json.
+# The cover is torn down 380 ms into the way back, after the last moving pixel.
+fresh
+launch
+wait text "Get started" 15
+openurl "pillie://debug/plus-home?lang=en"
+wait text "Today" 15
+tap --id homePackOptions
+wait id homePackChangeType 5
+tap --id homePackChangeType
+wait id packSheet.24_4 10
+tap --id packSheet.24_4
+wait text "Clear your history?" 10
+tap --label "Clear and save"
+wait id homeTakeButton 10
+frames shake

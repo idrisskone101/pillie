@@ -96,3 +96,21 @@ extension PillieIcon.Glyph {
         UIImage(named: "PillieIcons/\(rawValue)")?.withRenderingMode(.alwaysTemplate)
     }
 }
+
+extension View {
+    /// Sits an icon on a text line's first baseline the way an SF Symbol does:
+    /// centred on the cap height of `fontSize` (Allo caps are 0.727 em).
+    func pillieIconBaseline(_ fontSize: CGFloat) -> some View {
+        alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + fontSize * 0.3635 }
+    }
+}
+
+extension ContraceptiveMethod {
+    var icon: PillieIcon.Glyph {
+        switch self {
+        case .pill: .pill
+        case .patch: .patch
+        case .ring: .ring
+        }
+    }
+}

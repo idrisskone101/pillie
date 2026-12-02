@@ -226,8 +226,6 @@
   "Localizable:onboarding.welcome.next_action": "Avanti",
   "Localizable:onboarding.welcome.subtitle": "Se scarti il promemoria, le app restano in pausa finché non confermi.",
   "Localizable:onboarding.welcome.title": "La sveglia per la tua pillola.",
-  "Localizable:settings.blocked_apps.edit": "Scegli le app",
-  "Localizable:settings.blocked_apps.title": "Le tue app",
   "Localizable:settings.break_notice.body": "Un promemoria quando inizia la settimana di pausa, così sai perché i promemoria si fermano.",
   "Localizable:settings.break_notice.title": "Avviso della settimana di pausa",
   "Localizable:settings.custom_messages.advanced": "Editor avanzato",

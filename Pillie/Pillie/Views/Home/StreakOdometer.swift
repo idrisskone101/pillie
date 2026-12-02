@@ -7,13 +7,14 @@ struct StreakOdometer: View {
 
         var cell: CGSize {
             switch self {
-            case .compact: CGSize(width: 48, height: 64)
+            case .compact: CGSize(width: 46, height: 60)
             case .hero: CGSize(width: 104, height: 140)
             }
         }
 
-        var cellRadius: CGFloat { self == .compact ? 12 : 24 }
-        var digitSize: CGFloat { self == .compact ? 44 : 100 }
+        var cellRadius: CGFloat { self == .compact ? 10 : 24 }
+        var digitSize: CGFloat { self == .compact ? 40 : 100 }
+        var digitWeight: PillieFontWeight { self == .compact ? .extraBold : .bold }
         var wheelSpacing: CGFloat { self == .compact ? 6 : 10 }
     }
 
@@ -43,7 +44,7 @@ struct StreakOdometer: View {
 
     private func digitFace(_ digit: Character?, isNew: Bool) -> some View {
         Text(digit.map { String($0) } ?? " ")
-            .font(.pillie(size.digitSize, weight: .bold))
+            .font(.pillie(size.digitSize, weight: size.digitWeight))
             .monospacedDigit()
             .foregroundStyle(isNew ? PillieTheme.coral : .white)
             .frame(width: size.cell.width, height: size.cell.height)

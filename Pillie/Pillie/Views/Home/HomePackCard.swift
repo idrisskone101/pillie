@@ -9,6 +9,7 @@ import SwiftUI
 struct HomePackCard: View {
     /// A log made while Home is covered or in the background waits here, so its pop plays once Home is seen.
     let holdsTodayLog: Bool
+    var logArrival = PackCardLogArrival.pops
     var take: HomeTakeAction?
     var dueTag: HomeDueTag = .due
     var onTake: (HomeTakeAction) -> Void = { _ in }
@@ -64,7 +65,8 @@ struct HomePackCard: View {
             regimen: progress.regimen,
             dayOneWeekday: progress.dayOneWeekday,
             todayIndex: progress.todayIndex,
-            marks: progress.marks
+            marks: progress.marks,
+            logArrival: logArrival
         ) {
             VStack(alignment: .leading, spacing: 16) {
                 HomePackHeader(

@@ -47,7 +47,7 @@ struct ProtectionPlanAcquisitionSourceView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(content.eyebrow.uppercased())
                         .font(.pillie(13, weight: .bold))
-                        .tracking(1.2)
+                        .pillieTracking(1.2)
                         .foregroundStyle(PillieTheme.coral)
 
                     ProtectionPlanQuestionHeader(title: content.title, subtitle: content.subtitle)

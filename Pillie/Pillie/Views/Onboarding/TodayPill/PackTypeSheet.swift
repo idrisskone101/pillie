@@ -57,7 +57,7 @@ struct PackTypeSheet: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(PillieLocalization.string("onboarding.pack_sheet.title"))
                         .font(.pillie(26, weight: .bold))
-                        .tracking(-0.52)
+                        .pillieTracking(-0.52)
                         .foregroundStyle(PillieTheme.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityAddTraits(.isHeader)

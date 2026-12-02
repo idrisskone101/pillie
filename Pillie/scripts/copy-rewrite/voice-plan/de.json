@@ -226,8 +226,6 @@
   "Localizable:onboarding.welcome.next_action": "Als Nächstes",
   "Localizable:onboarding.welcome.subtitle": "Wischst du die Erinnerung weg, bleiben deine Apps pausiert, bis du abhakst.",
   "Localizable:onboarding.welcome.title": "Der Wecker für deine Pille.",
-  "Localizable:settings.blocked_apps.edit": "Apps auswählen",
-  "Localizable:settings.blocked_apps.title": "Deine Apps",
   "Localizable:settings.break_notice.body": "Eine Erinnerung, wenn deine Pausenwoche beginnt, damit du weißt, warum die Erinnerungen pausieren.",
   "Localizable:settings.break_notice.title": "Hinweis zur Pausenwoche",
   "Localizable:settings.custom_messages.advanced": "Erweiterter Editor",

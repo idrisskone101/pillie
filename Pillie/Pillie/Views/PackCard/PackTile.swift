@@ -274,8 +274,6 @@ private enum BadgeGlyph: Shape {
 /// so it sits on the card's colour (Paper "A2 · Touch, refined").
 private struct PackTileA2: View {
     static let side: CGFloat = 40
-    /// The photos are 288 px with the blister 157 px across, so this draws it 40 wide.
-    private static let photoSide: CGFloat = side / 0.545
 
     let face: Face
     let palette: PackCardPalette
@@ -305,7 +303,12 @@ private struct PackTileA2: View {
         case .today, .late:
             Circle().strokeBorder(palette.todayRing, lineWidth: 2.5).padding(-3)
         case .logged:
+            // The green ring closes around the landed pill (ENG-251).
             Circle().strokeBorder(palette.takenRing, lineWidth: 2.5).padding(-3)
+                .transition(reduceMotion ? .opacity : .asymmetric(
+                    insertion: .scale(scale: ShakeMotion.ringFrom).combined(with: .opacity).animation(ShakeMotion.ringIn),
+                    removal: .opacity
+                ))
         default:
             EmptyView()
         }
@@ -348,12 +351,7 @@ private struct PackTileA2: View {
     }
 
     private func blister(_ asset: PillAsset) -> some View {
-        Image(asset.rawValue)
-            .resizable()
-            .interpolation(.high)
-            .frame(width: Self.photoSide, height: Self.photoSide)
-            .frame(width: Self.side, height: Self.side)
-            .clipShape(Circle())
+        PackBlisterPhoto(asset: asset, side: Self.side)
     }
 
     @ViewBuilder
@@ -365,13 +363,44 @@ private struct PackTileA2: View {
                     .offset(x: 17, y: 17)
                     .transition(.opacity)
             case .logged:
+                // Scales up on its own spot (the anchor follows the offset), once the ring is closing.
                 TakenBadge(cutout: cutout)
                     .offset(x: 20, y: -20)
-                    .transition(reduceMotion ? .opacity : .scale(scale: 0.4).combined(with: .opacity))
+                    .transition(reduceMotion ? .opacity : .asymmetric(
+                        insertion: .scale(scale: 0.01, anchor: UnitPoint(x: 0.5 + 20 / 18, y: 0.5 - 20 / 18))
+                            .animation(PillieMotion.animation(for: .rewardSpring).delay(ShakeMotion.badgeAfterRing)),
+                        removal: .opacity
+                    ))
             default:
                 EmptyView()
             }
         }
+    }
+}
+
+/// The A2 blister cut from its photo: the photos are 288 px with the blister 157 px across.
+private struct PackBlisterPhoto: View {
+    let asset: PillAsset
+    let side: CGFloat
+
+    var body: some View {
+        Image(asset.rawValue)
+            .resizable()
+            .interpolation(.high)
+            .frame(width: side / 0.545, height: side / 0.545)
+            .frame(width: side, height: side)
+            .clipShape(Circle())
+    }
+}
+
+/// Today's blister at any size, for the shake screen's travelling pill (ENG-266).
+struct PackTodayBlister: View {
+    let kind: PackDay.Kind
+    let isPopped: Bool
+    let side: CGFloat
+
+    var body: some View {
+        PackBlisterPhoto(asset: isPopped ? .popped : kind == .sugarPill ? .sugar : .active, side: side)
     }
 }
 
