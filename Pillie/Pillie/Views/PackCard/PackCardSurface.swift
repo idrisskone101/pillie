@@ -94,6 +94,7 @@ final class ScreenSpot {
 /// Writes its global frame into the spot on layout. Nil reports nothing.
 struct ReportsSpot: ViewModifier {
     let spot: ScreenSpot?
+    /// The dish's photo. A pack blister has none and leaves the spot's photo alone.
     var photo: String?
 
     func body(content: Content) -> some View {
@@ -105,7 +106,7 @@ struct ReportsSpot: ViewModifier {
                     spot.frame = frame
                 }
                 .onChange(of: photo, initial: true) { _, photo in
-                    spot.photo = photo
+                    if let photo { spot.photo = photo }
                 }
         } else {
             content

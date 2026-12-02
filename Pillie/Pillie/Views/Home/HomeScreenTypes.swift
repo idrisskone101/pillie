@@ -14,8 +14,8 @@ struct HomeScreenState: Equatable {
     let strip: HomeStrip?
     let card: HomeCard
     let tone: HomeCardTone
-    /// "4 apps and 2 categories / stay paused until you check in", under the card.
-    let showsBlockingLine: Bool
+    /// The line under the card. Nil without Plus, picked apps or Screen Time access.
+    let blockingLine: HomeBlockingLineState?
     /// The pill card's button under the pack. Nil when there is nothing to do.
     let take: HomeTakeAction?
     /// What the white tag on a due pill card says.
@@ -26,7 +26,7 @@ struct HomeScreenState: Equatable {
         strip: HomeStrip?,
         card: HomeCard,
         tone: HomeCardTone,
-        showsBlockingLine: Bool,
+        blockingLine: HomeBlockingLineState?,
         take: HomeTakeAction? = nil,
         dueTag: HomeDueTag = .due
     ) {
@@ -34,9 +34,24 @@ struct HomeScreenState: Equatable {
         self.strip = strip
         self.card = card
         self.tone = tone
-        self.showsBlockingLine = showsBlockingLine
+        self.blockingLine = blockingLine
         self.take = take
         self.dueTag = dueTag
+    }
+}
+
+/// What the line under Home's card says about app blocking.
+enum HomeBlockingLineState: Equatable {
+    /// "4 apps and 2 categories / stay paused until you check in".
+    case on
+    /// Apps are picked and the switch is off: "App blocking / Off".
+    case off
+
+    /// `blockingEnabled` outlives Plus, so the line needs access too. Without picked apps
+    /// or Screen Time access the setup strip speaks instead.
+    static func resolve(hasPlusAccess: Bool, hasAppsSelected: Bool, isAuthorized: Bool, isEnabled: Bool) -> Self? {
+        guard hasPlusAccess, hasAppsSelected, isAuthorized else { return nil }
+        return isEnabled ? .on : .off
     }
 }
 
