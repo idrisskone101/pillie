@@ -14,7 +14,7 @@ expect-not id historyEditableDay.2026-11.1
 expect-not id historyListDay.2026-11.13
 shot folded
 # Right to left, last week waits on the right: a swipe to the left shows it.
-swipe --start-x 330 --start-y 324 --end-x 80 --end-y 324 --duration 0.4
+swipe --start-x 330 --start-y 356 --end-x 80 --end-y 356 --duration 0.4
 wait id historyListDay.2026-11.10 10
 tap --id historyListDay.2026-11.10
 wait id historyDayAction.taken 10

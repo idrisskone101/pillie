@@ -26,7 +26,7 @@ struct HistoryView: View {
                 onCorrect: applyCorrection
             )
             .modifier(FadeInUp(appeared: appeared, delay: 0))
-            .padding(.top, 36)
+            .padding(.top, PillieTheme.tabRootTopPadding)
             // Room for the floating tab capsule, so the day card never sits under it.
             .padding(.bottom, PillieTheme.scrollBottomPaddingDefault + 20)
         }

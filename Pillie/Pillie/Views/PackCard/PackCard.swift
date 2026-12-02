@@ -255,7 +255,9 @@ struct PackCard<Header: View, Footer: View>: View {
             .transition(.push(from: pageForward == (layoutDirection == .leftToRight) ? .trailing : .leading))
         }
         // A short last page keeps the full page height so paging never shifts the screen below the card.
+        // Minimum width 0, or the tiles sized from the last width would hold the grid at that width.
         .frame(
+            minWidth: 0,
             maxWidth: .infinity,
             minHeight: layout.showsPager ? pageHeight : nil,
             alignment: .top

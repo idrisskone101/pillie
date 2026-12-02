@@ -14,7 +14,7 @@ wait id historyListDay.2026-11.14 10
 expect-not id historyListDay.2026-11.13
 expect-not id historyToday
 shot folded
-swipe --start-x 80 --start-y 324 --end-x 330 --end-y 324 --duration 0.4
+swipe --start-x 80 --start-y 356 --end-x 330 --end-y 356 --duration 0.4
 wait id historyDay.2026-11.21 10
 expect id historyDay.2026-11.27
 expect-not id historyDay.2026-11.17
@@ -22,10 +22,10 @@ expect-not id historyListDay.2026-11.16
 expect id historyToday
 sleep 0.5
 shot ar-swipe-right-next-week
-swipe --start-x 330 --start-y 324 --end-x 80 --end-y 324 --duration 0.4
+swipe --start-x 330 --start-y 356 --end-x 80 --end-y 356 --duration 0.4
 wait id historyDay.2026-11.17 10
 gone id historyToday 10
-swipe --start-x 330 --start-y 324 --end-x 80 --end-y 324 --duration 0.4
+swipe --start-x 330 --start-y 356 --end-x 80 --end-y 356 --duration 0.4
 wait id historyListDay.2026-11.13 10
 expect id historyListDay.2026-11.7
 expect-not id historyListDay.2026-11.16
