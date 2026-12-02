@@ -70,7 +70,8 @@ struct HonestPaywallView: View {
                     .frame(maxHeight: .infinity, alignment: .bottom)
                     .ignoresSafeArea(edges: .bottom)
 
-                // Pinned outside the scroll so it never rides up into the status bar.
+                // Pinned outside the scroll so it never rides up into the status
+                // bar. Once Plus is on, the success sheet's button is the way out.
                 if scene.chrome.showsClose && phoneShield == .paused {
                     closeButton
                         .padding(.top, S3PaywallLayout.phoneTopInset)
