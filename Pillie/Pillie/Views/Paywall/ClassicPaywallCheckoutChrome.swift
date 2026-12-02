@@ -16,6 +16,7 @@ enum ClassicPaywallCheckoutSection {
 enum ClassicPaywallMetrics {
     static let horizontalInset: CGFloat = 24
     static let ctaHeight: CGFloat = 56
+    static let closeSize: CGFloat = 32
     static let stackTileRadius: CGFloat = 24
     static let stackTilePadding: CGFloat = 16
 }
@@ -168,6 +169,7 @@ struct ClassicPaywallCheckoutChrome: View {
             .clipShape(Capsule())
         }
         .disabled(!checkout.isPurchaseEnabled || isPurchasing)
+        .accessibilityIdentifier("paywallPurchaseButton")
     }
 
     private var footerRow: some View {
