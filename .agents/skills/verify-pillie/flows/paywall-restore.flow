@@ -49,7 +49,7 @@ openurl pillie://debug/trial-clear
 launch
 wait text Today 15
 openurl pillie://debug/review-prompt?lang=en   # free user, Plus off, onboarding done
-wait label "Checked in. Tap to undo." 10     # the seeded streak logged today
+wait id homeUndoButton 10     # the seeded streak logged today
 expect-not text "Keep Pillie Plus"
 openurl pillie://debug/restore-outcome?result=error
 # Settings tab by its top edge, clear of the floating button above the tab bar.

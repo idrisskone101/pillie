@@ -51,7 +51,7 @@ openurl pillie://debug/trial-clear
 launch
 wait text Today 15
 openurl pillie://debug/review-prompt?lang=en   # free user, Plus off, onboarding done
-wait label "Checked in. Tap to undo." 10
+wait id homeUndoButton 10
 # Settings tab by its top edge; see paywall-restore.flow for why.
 tap -x 319 -y 800
 wait id settingsLanguageRow
