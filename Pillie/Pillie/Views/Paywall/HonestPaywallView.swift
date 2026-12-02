@@ -24,6 +24,7 @@ struct HonestPaywallView: View {
     @State private var isPhoneRevealed = false
     @State private var storyHeight: CGFloat = 0
     @State private var checkoutHeight: CGFloat = 0
+    @State private var topFadeOpacity: CGFloat = 0
 
     private var sheetOffset: CGFloat {
         isSheetRevealed || accessibilityReduceMotion ? 0 : PaywallEntrance.sheetRise
@@ -66,6 +67,13 @@ struct HonestPaywallView: View {
                 // The sheet runs to the physical bottom, under the home indicator.
                 .ignoresSafeArea(edges: .bottom)
 
+                // The sheet's copy slides under this once it reaches the close
+                // row, so it never runs under the status bar or the X.
+                topFade(statusBarHeight: proxy.safeAreaInsets.top)
+                    .opacity(isSheetAway ? 0 : topFadeOpacity)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+
                 // Leaves the tree while away so VoiceOver and axe never reach
                 // the dropped buttons behind the extend offer or success sheet.
                 if !isSheetAway {
@@ -88,6 +96,7 @@ struct HonestPaywallView: View {
                         .frame(maxWidth: .infinity, alignment: .trailing)
                 }
             }
+            .coordinateSpace(.named(S3PaywallLayout.space))
         }
         .animation(
             TrialEndExtendSwap.animation(arriving: !isSheetAway, reduceMotion: accessibilityReduceMotion),
@@ -98,6 +107,20 @@ struct HonestPaywallView: View {
             withAnimation(reduced ? PaywallEntrance.fade : PaywallEntrance.sheet) { isSheetRevealed = true }
             withAnimation(reduced ? PaywallEntrance.fade : PaywallEntrance.phone) { isPhoneRevealed = true }
         }
+    }
+
+    private func topFade(statusBarHeight: CGFloat) -> some View {
+        VStack(spacing: 0) {
+            PillieTheme.bg
+                .frame(height: statusBarHeight + S3PaywallLayout.closeRowBottom)
+            LinearGradient(
+                colors: [PillieTheme.bg, PillieTheme.bg.opacity(0)],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            .frame(height: S3PaywallLayout.topFadeHeight)
+        }
+        .ignoresSafeArea(edges: .top)
     }
 
     // MARK: - Hero
@@ -152,6 +175,9 @@ struct HonestPaywallView: View {
             .padding(.top, S3PaywallLayout.sheetTopPadding)
             .padding(.bottom, checkoutHeight)
             .frame(maxHeight: .infinity, alignment: .top)
+            .onGeometryChange(for: CGFloat.self) { geometry in
+                S3PaywallLayout.topFadeOpacity(sheetTop: geometry.frame(in: .named(S3PaywallLayout.space)).minY)
+            } action: { topFadeOpacity = $0 }
             .background {
                 S3PaywallLayout.sheetShape
                     .fill(PillieTheme.bg)
@@ -340,15 +366,20 @@ struct HonestPaywallView: View {
                     ProgressView()
                         .tint(.white)
                 } else {
+                    // Large text wraps to a second line before it shrinks,
+                    // and never runs into the capsule's rounded ends.
                     Text(scene.checkout.primaryCTA)
                         .font(.pillie(16, weight: .bold))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
+                        .multilineTextAlignment(.center)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.75)
+                        .padding(.horizontal, 24)
+                        .padding(.vertical, 8)
                 }
             }
             .foregroundStyle(.white)
             .frame(maxWidth: .infinity)
-            .frame(height: 56)
+            .frame(minHeight: 56)
             .background(scene.checkout.isPurchaseEnabled ? PillieTheme.dark : PillieTheme.textMuted)
             .clipShape(Capsule())
             .shadow(color: .black.opacity(0.18), radius: 12, y: 6)
@@ -407,7 +438,12 @@ struct HonestPaywallView: View {
 }
 
 private enum S3PaywallLayout {
+    static let space = "s3Paywall"
     static let phoneTopInset: CGFloat = 12
+    /// The pinned close button's bottom edge, under the safe area's top, plus a little air.
+    static let closeRowBottom: CGFloat = phoneTopInset + 32 + 6
+    /// Matches the fade above the pinned checkout.
+    static let topFadeHeight: CGFloat = checkoutGap
     static let sheetTopPadding: CGFloat = 26
     /// The least space between the review and the purchase button.
     static let checkoutGap: CGFloat = 24
@@ -416,6 +452,13 @@ private enum S3PaywallLayout {
     static let backdropTop = Color(hex: "F9DED7")
     static let backdropSheetEdge = Color(hex: "F6E3DD")
     static let starInk = Color(hex: "D8AA88")
+
+    /// The top fade shows once the sheet's top edge (in points under the safe
+    /// area's top) rises past the fade, and is solid once it reaches the close row.
+    static func topFadeOpacity(sheetTop: CGFloat) -> CGFloat {
+        let fadeEnd = closeRowBottom + topFadeHeight
+        return min(max((fadeEnd - sheetTop) / topFadeHeight, 0), 1)
+    }
 
     static let sheetShape = UnevenRoundedRectangle(
         topLeadingRadius: 32,

@@ -284,7 +284,7 @@ final class TrialStatusPresentationTests: XCTestCase {
 
         XCTAssertEqual(
             rows?.last?.text,
-            "Plus pauses until you choose a plan. Your setup stays saved."
+            "Your daily reminders and Plus pause until you choose a plan. Your setup stays saved."
         )
     }
 

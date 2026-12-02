@@ -4,6 +4,13 @@
 # the last step forgets it so later flows see S3. Never tap a purchase CTA or
 # a restore control.
 
+# Own state first: an earlier flow (paywall-boards ends on the hard wall) can
+# leave an expired trial whose wall auto-presents on launch and swallows the
+# board's post; a failed run can leave an arm pinned.
+launch
+openurl pillie://debug/honest-paywall?design=none
+openurl pillie://debug/trial-clear?lang=en
+
 launch
 openurl pillie://debug/plus-home?lang=en  # any earlier flow may have left onboarding open
 wait text Today 15  # the link rebuilds Home, then posts; an early post is lost
