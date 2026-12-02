@@ -26,12 +26,21 @@ navigation bar is hidden; the left-edge swipe still goes back.
 - `settings-open` selects the Settings tab; title `settings.navigation.title`
   -> "Settings".
 - `settings-reminder-time` - the coral card (`#settingsReminderRuler`,
-  `Views/Settings/ReminderTimeRuler.swift`). No thumb: a horizontal drag moves
-  the ruler under a fixed pointer, one tick per 10 minutes, 11.25 pt apart, and
-  the time saves once on release (`saveSettingsReminderTime`). VoiceOver reads
-  it as one adjustable element ("Reminder time", value "8:00 AM") that steps
-  five minutes. Flows set a time with a slow swipe on it: 67.5 pt is one hour,
-  dragging left goes later.
+  `Views/Settings/ReminderTimeRuler.swift`) and its wheel
+  (`ReminderTimeWheel.swift`, rules in `ReminderTimeWheelTypes.swift`,
+  feedback F6). No thumb and no ends: a horizontal drag turns the wheel under
+  a fixed pointer, one tick per minute, 10 pt apart, with a label every five
+  minutes. It snaps to whole minutes, coasts after a flick (not after a release
+  slower than 250 pt a second, and never with Reduce Motion), and saves once
+  when it rests (`saveSettingsReminderTime`). Each minute crossed plays a
+  selection tick, the hour a firmer one, and the rest a commit impact; a Debug
+  build logs one `wheel settled=` line per rest (category `haptics`) with the
+  minutes crossed and the ticks played. VoiceOver reads it as one adjustable
+  element ("Reminder time", value "8:00 AM") that steps one minute, with four
+  actions for an hour and ten minutes either way. Flows set a time with a slow
+  swipe on it: 10 pt is one minute, dragging left goes later.
+  `flows/settings-reminder-wheel.flow` sets 8:07 and a time across midnight
+  and reads both back.
 - `settings-method` — "Method" row opens `ProtocolEditor`
   (`Views/Settings/ProtocolEditor.swift`): a header with a close button
   (`#protocolEditorClose`), a method card (`#protocolEditorMethodCard`, "Your
@@ -129,7 +138,7 @@ navigation bar is hidden; the left-edge swipe still goes back.
 - Scroll down: Supply reminder, App blocking, the More group (Pillie Plus,
   Language, Share an idea, Report a problem) and (debug) Developer sit below
   the first screen's fold.
-- The ruler, the two steppers and the break-week switch change in place. Any
+- The time wheel, the two steppers and the break-week switch change in place. Any
   other row opens its editor sheet; each editor has its own Save/Done/Cancel,
   or (a few) no button at all - see Gotchas.
 
@@ -137,7 +146,7 @@ navigation bar is hidden; the left-edge swipe still goes back.
 
 - `flows/settings-editors.flow` - lands on Settings via `/plus-home` (so the
   Plus-gated rows show their real controls, not a `PlusUpsellSheet`), drags
-  the ruler two hours later and back, steps both follow-up steppers up and
+  the time wheel twelve minutes later and back, steps both follow-up steppers up and
   down, flips the break-week switch off and on, then opens Reminder messages,
   Method, Cycle day, Supply reminder and App blocking in turn. Cycle day: tap
   pill 3, swipe a week, drag the sheet away, and the row still reads Day 1.

@@ -1,5 +1,5 @@
 # Settings root (ENG-261): change the in-place controls, then open every row's
-# editor and close it. The ruler is dragged two hours later and back; the
+# editor and close it. The time wheel is turned twelve minutes later and back; the
 # stepper buttons are labeled "<title>, <value they move to>"; the break-week
 # switch flips off and on. Nav rows read "<title>, <value>" (SettingsRows.swift).
 # Close = drag the sheet down (no sheet here disables interactive dismiss).
@@ -17,11 +17,12 @@ wait id settingsReminderRuler
 wait text "8:00"
 shot settings-open
 
-# The ruler: 135 pt to the left is two hours later. Slow, so no flick.
-swipe --start-x 335 --start-y 360 --end-x 200 --end-y 360 --duration 1.5
-wait text "10:00"
-shot ruler-moved
-swipe --start-x 65 --start-y 360 --end-x 200 --end-y 360 --duration 1.5
+# The wheel: 10 pt is one minute, less the 10 pt a drag needs to start. A
+# 130 pt drag to the left is 12 minutes later. Slow, so it does not coast.
+swipe --start-x 335 --start-y 360 --end-x 205 --end-y 360 --duration 2 --delta 2
+wait text "8:12"
+shot wheel-moved
+swipe --start-x 65 --start-y 360 --end-x 195 --end-y 360 --duration 2 --delta 2
 wait text "8:00"
 
 # Steppers edit in place: 10 -> 15 minutes, 3 -> 5 times, then back.

@@ -36,6 +36,7 @@ Decided Nov 29, 2026. Glass is for small things that float over the screen and t
 - **Menu button on the pack card, and back and close buttons: clear glass.** Back and close stay pinned at the top with the title while the page fades out under them.
 - **Not glass:** cards, rows, the time tag, the Take button, the shake screen's streak tile.
 - **The time ruler in Settings has no thumb.** You drag the ruler itself under the pointer. The white circle was removed from the design.
+- **The ruler is a wheel, minute by minute (December 2, 2026).** Idriss asked for finer control: one tick is now one minute, 10 points apart, with a taller tick and a label every five minutes and the tallest on the hour. The card shows about half an hour instead of four. It has no ends, glides after a flick, snaps to whole minutes and ticks under the finger. The Paper board still draws the older ten-minute ruler.
 
 The recipes, layer by layer, and the notes for the build (system Liquid Glass where the SDK offers it, Reduce Transparency fallback) are on the Paper board **A2 · Tab capsule · liquid glass** (`A2-tab-capsule-liquid-glass.jpg`). The board **A2 · Liquid glass · four more places** (`A2-liquid-glass-four-more-places.jpg`) shows the four candidates that were considered and which were picked. Captures taken before that date show the older flat capsule, flat buttons and the ruler thumb.
 

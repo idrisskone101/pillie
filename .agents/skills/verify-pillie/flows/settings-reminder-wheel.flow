@@ -1,0 +1,78 @@
+# Reminder time wheel (feedback F6, ReminderTimeWheel.swift): one minute is
+# 10 pt, the wheel snaps to whole minutes, has no ends, and saves when it
+# rests. A swipe slower than 250 pt a second does not coast, so a scripted
+# drag lands where it stops. The card's big time is read back each time
+# ("8:07" and its "AM"). app.log holds one "wheel settled=" line per rest
+# with the minutes crossed and the ticks played (haptics cannot be felt here).
+fresh
+launch
+log start
+openurl "pillie://debug/fixed-now?at=2026-12-01T15:00:00Z"
+openurl "pillie://debug/pill-pack?active=21&break=7&day=1&lang=en"
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+tap --label Settings
+wait id settingsReminderRuler
+wait text "8:00"
+expect label "AM"
+shot wheel-8-00
+
+# 8:07. An 80 pt drag is 7 minutes: the first 10 pt only start the drag.
+swipe --start-x 300 --start-y 360 --end-x 220 --end-y 360 --duration 2 --delta 2
+wait text "8:07"
+expect label "AM"
+shot wheel-8-07
+
+# Back past midnight. Each 300 pt drag is 29 minutes earlier: sixteen of them
+# reach 12:23 AM, and 270 pt more is 11:57 PM the day before.
+swipe --start-x 60 --start-y 360 --end-x 360 --end-y 360 --duration 2 --delta 4
+swipe --start-x 60 --start-y 360 --end-x 360 --end-y 360 --duration 2 --delta 4
+swipe --start-x 60 --start-y 360 --end-x 360 --end-y 360 --duration 2 --delta 4
+swipe --start-x 60 --start-y 360 --end-x 360 --end-y 360 --duration 2 --delta 4
+swipe --start-x 60 --start-y 360 --end-x 360 --end-y 360 --duration 2 --delta 4
+swipe --start-x 60 --start-y 360 --end-x 360 --end-y 360 --duration 2 --delta 4
+swipe --start-x 60 --start-y 360 --end-x 360 --end-y 360 --duration 2 --delta 4
+swipe --start-x 60 --start-y 360 --end-x 360 --end-y 360 --duration 2 --delta 4
+swipe --start-x 60 --start-y 360 --end-x 360 --end-y 360 --duration 2 --delta 4
+swipe --start-x 60 --start-y 360 --end-x 360 --end-y 360 --duration 2 --delta 4
+swipe --start-x 60 --start-y 360 --end-x 360 --end-y 360 --duration 2 --delta 4
+swipe --start-x 60 --start-y 360 --end-x 360 --end-y 360 --duration 2 --delta 4
+swipe --start-x 60 --start-y 360 --end-x 360 --end-y 360 --duration 2 --delta 4
+swipe --start-x 60 --start-y 360 --end-x 360 --end-y 360 --duration 2 --delta 4
+swipe --start-x 60 --start-y 360 --end-x 360 --end-y 360 --duration 2 --delta 4
+swipe --start-x 60 --start-y 360 --end-x 360 --end-y 360 --duration 2 --delta 4
+wait text "12:23"
+expect label "AM"
+swipe --start-x 60 --start-y 360 --end-x 330 --end-y 360 --duration 2 --delta 4
+wait text "11:57"
+expect label "PM"
+shot wheel-11-57-pm
+
+# Forward over midnight again: 130 pt is 12 minutes later.
+swipe --start-x 300 --start-y 360 --end-x 170 --end-y 360 --duration 2 --delta 2
+wait text "12:09"
+expect label "AM"
+shot wheel-12-09-am
+
+# The time is saved: it is still there after a relaunch.
+log stop
+launch
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+tap --label Settings
+wait id settingsReminderRuler
+wait text "12:09"
+expect label "AM"
+shot saved-after-relaunch
+
+# Arabic: the wheel runs right to left, so a drag to the right is later.
+launch -AppleLanguages "(ar)" -AppleLocale ar
+openurl "pillie://debug/plus-home?lang=ar"
+wait id developerMenuAvatarButton 15
+tap --label الإعدادات
+wait id settingsReminderRuler 10
+wait text "12:09"
+swipe --start-x 100 --start-y 360 --end-x 180 --end-y 360 --duration 2 --delta 2
+wait text "12:16"
+shot ar-wheel-12-16
+openurl "pillie://debug/plus-home?lang=en"
