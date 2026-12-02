@@ -35,7 +35,7 @@ gesture scroll-down
 tap --id settingsAppBlockingRow
 wait id blockedAppsNothingPicked
 expect-not id blockedAppsLeadIn
-tap --id settingsSubScreenBack
+tap --id settingsSubScreenClose
 gone id blockedAppsNothingPicked
 
 # Never asked again, and this time iOS refuses after Continue: the lead-in

@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// Settings > Supply reminder (Paper, A2 · Settings sub-screens): a switch,
+/// Settings > Supply reminder, a sheet (Paper, A2 · Settings sub-screens): a switch,
 /// one stepper, and a line that turns the setting into the real date the
 /// reminder arrives. Each change saves and reschedules at once.
 struct SupplyReminderScreen: View {
@@ -28,7 +28,7 @@ struct SupplyReminderScreen: View {
 
     var body: some View {
         let enabled = store.supplyReminderEnabled
-        SettingsSubScreen(title: string("settings.supply_reminder.title")) {
+        SettingsEditorSheet(title: string("settings.supply_reminder.title")) {
             SettingsCard(cornerRadius: 24) {
                 SettingsToggleRow(
                     glyph: nil,

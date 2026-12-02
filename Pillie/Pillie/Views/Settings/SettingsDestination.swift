@@ -4,9 +4,7 @@
 //
 
 /// Everything a Settings row opens. `SettingsView.destination(_:)` builds the
-/// screen for each case, and `presentation` decides how it arrives. A
-/// sub-screen ticket that turns a sheet into a pushed screen changes its case
-/// here and nothing else on the root.
+/// screen for each case, and `presentation` decides how it arrives.
 enum SettingsDestination: Hashable, Identifiable {
     case method
     case reminderMessages
@@ -36,9 +34,9 @@ enum SettingsDestination: Hashable, Identifiable {
 
     var presentation: Presentation {
         switch self {
-        case .supplyReminder, .language, .appBlocking:
+        case .language:
             return .push
-        case .method, .reminderMessages, .cycleDay, .upsell:
+        case .method, .reminderMessages, .cycleDay, .supplyReminder, .appBlocking, .upsell:
             return .sheet
         #if DEBUG
         case .developerMenu:
