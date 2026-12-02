@@ -174,7 +174,7 @@ moves one week. A Today button in the card's header comes back to today.
   the fold probe (ENG-273).
 - The neighbour pages each pager keeps off screen are hidden the same way:
   `history-month-paging` asserts they are gone.
-- Folded, the strip is the first week row's place, y about 324 on iPhone 17
+- Folded, the strip is the first week row's place, y about 356 on iPhone 17
   Pro. A horizontal pan pages whichever strip is at rest and nothing mid-fold;
   a swipe elsewhere scrolls the page.
 - The haptic log line is Debug only and proves the code path, not the feel.

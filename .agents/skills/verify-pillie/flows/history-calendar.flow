@@ -24,7 +24,7 @@ wait text "September 2026" 10
 # (committedMonth title). With the clock pinned above, the starting displayed
 # month is MonthCursor.monthStart(for: store.today), i.e. September 2026.
 shot history-month-current
-swipe --start-x 70 --start-y 480 --end-x 340 --end-y 480
+swipe --start-x 70 --start-y 512 --end-x 340 --end-y 512
 # y=480 is inside the week rows of the white month card (title, chips, card
 # header and weekday initials sit above it). Dragging right gives a positive
 # translation, which HistoryMonthPagerViewController.endDrag maps to
@@ -32,7 +32,7 @@ swipe --start-x 70 --start-y 480 --end-x 340 --end-y 480
 wait text "August 2026" 10
 # Verified live: same month-format assumption as above, one month back.
 shot history-month-previous
-swipe --start-x 340 --start-y 480 --end-x 70 --end-y 480
+swipe --start-x 340 --start-y 512 --end-x 70 --end-y 512
 # Dragging left (end-x < start-x) gives commitDelta +1, i.e. forward one
 # month, back to the month the flow started on. HistoryMonthPager.swift:233-249.
 wait text "September 2026" 10

@@ -28,7 +28,7 @@ expect-not id historyEditableDay.2026-11.10
 expect-not id historyDay.2026-11.29
 shot folded-this-week
 # One swipe, one week: the break week, all ahead, so there is nothing to list.
-swipe --start-x 330 --start-y 324 --end-x 80 --end-y 324 --duration 0.4
+swipe --start-x 330 --start-y 356 --end-x 80 --end-y 356 --duration 0.4
 wait id historyDay.2026-11.22 10
 expect id historyDay.2026-11.28
 expect-not id historyDay.2026-11.17
@@ -39,7 +39,7 @@ expect id historyToday
 sleep 0.5
 shot next-week
 # The next week crosses into December. It is one week, and the title keeps November.
-swipe --start-x 330 --start-y 324 --end-x 80 --end-y 324 --duration 0.4
+swipe --start-x 330 --start-y 356 --end-x 80 --end-y 356 --duration 0.4
 wait id historyDay.2026-12.5 10
 expect id historyDay.2026-11.29
 expect id historyDay.2026-11.30
@@ -55,7 +55,7 @@ expect id historyDay.2026-11.30
 tap --id historyDay.2026-11.30
 wait text "November 2026" 10
 tap --id historyDay.2026-11.30
-swipe --start-x 330 --start-y 324 --end-x 80 --end-y 324 --duration 0.4
+swipe --start-x 330 --start-y 356 --end-x 80 --end-y 356 --duration 0.4
 wait text "December 2026" 10
 wait id historyDay.2026-12.6 10
 expect id historyDay.2026-12.12
@@ -63,18 +63,18 @@ expect-not id historyDay.2026-12.5
 sleep 0.5
 shot week-in-december
 # Back the same way: December keeps the edge week, then November returns.
-swipe --start-x 80 --start-y 324 --end-x 330 --end-y 324 --duration 0.4
+swipe --start-x 80 --start-y 356 --end-x 330 --end-y 356 --duration 0.4
 wait id historyDay.2026-11.29 10
 expect id historyDay.2026-12.5
 expect text "December 2026"
-swipe --start-x 80 --start-y 324 --end-x 330 --end-y 324 --duration 0.4
+swipe --start-x 80 --start-y 356 --end-x 330 --end-y 356 --duration 0.4
 wait id historyDay.2026-11.22 10
 wait text "November 2026" 10
-swipe --start-x 80 --start-y 324 --end-x 330 --end-y 324 --duration 0.4
+swipe --start-x 80 --start-y 356 --end-x 330 --end-y 356 --duration 0.4
 wait id historyDay.2026-11.17 10
 wait id historyListDay.2026-11.16 10
 gone id historyToday 10
-swipe --start-x 80 --start-y 324 --end-x 330 --end-y 324 --duration 0.4
+swipe --start-x 80 --start-y 356 --end-x 330 --end-y 356 --duration 0.4
 # Last week: the 8th to the 14th, all seven days, the missed 10th among them.
 wait id historyListDay.2026-11.14 10
 expect id historyListDay.2026-11.8
@@ -104,17 +104,17 @@ wait label "Show the month" 10
 wait id historyListDay.2026-11.14 10
 expect-not id historyListDay.2026-11.16
 # Two more weeks back crosses into October, before the pack began.
-swipe --start-x 80 --start-y 324 --end-x 330 --end-y 324 --duration 0.4
+swipe --start-x 80 --start-y 356 --end-x 330 --end-y 356 --duration 0.4
 wait id historyListDay.2026-11.7 10
 expect id historyListDay.2026-11.1
-swipe --start-x 80 --start-y 324 --end-x 330 --end-y 324 --duration 0.4
+swipe --start-x 80 --start-y 356 --end-x 330 --end-y 356 --duration 0.4
 wait text "October 2026" 10
 expect-not id historyListDay.2026-11.1
 sleep 0.5
 shot week-in-october
 # Reduce Motion: a short swipe is enough and the week fades in place.
 openurl pillie://debug/history-fold?rm=1
-swipe --start-x 230 --start-y 324 --end-x 170 --end-y 324 --duration 0.3
+swipe --start-x 230 --start-y 356 --end-x 170 --end-y 356 --duration 0.3
 wait text "November 2026" 10
 wait id historyListDay.2026-11.7 10
 sleep 0.5

@@ -40,9 +40,9 @@ shot p100
 openurl pillie://debug/history-fold?p=0
 wait label "Show this week" 10
 record start
-swipe --start-x 200 --start-y 640 --end-x 200 --end-y 400 --duration 0.6
+swipe --start-x 200 --start-y 672 --end-x 200 --end-y 432 --duration 0.6
 sleep 1
-swipe --start-x 200 --start-y 430 --end-x 200 --end-y 680 --duration 0.6
+swipe --start-x 200 --start-y 462 --end-x 200 --end-y 712 --duration 0.6
 sleep 1
 tap --id historyFoldGrabber
 sleep 1
