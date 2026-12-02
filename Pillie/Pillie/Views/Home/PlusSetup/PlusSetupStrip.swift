@@ -66,7 +66,6 @@ private struct PlusSetupRing: View {
             Text(label)
                 .font(.pillie(12, weight: .bold))
                 .foregroundStyle(PillieTheme.textPrimary)
-                .monospacedDigit()
         }
         .padding(4)
         .frame(width: 44, height: 44)
