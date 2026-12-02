@@ -2,7 +2,7 @@
 //  PlusSetupStrip.swift
 //  Pillie
 //
-//  ENG-135: the Today strip under the status card during the Reverse Trial.
+//  ENG-135: the slot's strip during the Reverse Trial until setup is done.
 //  A progress ring plus one line of what is left; tapping opens the setup sheet.
 //
 
@@ -16,7 +16,7 @@ struct PlusSetupStrip: View {
 
     var body: some View {
         Button(action: onTap) {
-            HStack(spacing: 14) {
+            HomeStripRow(title: PillieLocalization.string("plus_setup.strip.title", locale: locale)) {
                 PlusSetupRing(
                     completed: progress.completedCount,
                     total: progress.total,
@@ -27,35 +27,14 @@ struct PlusSetupStrip: View {
                         Int64(progress.total)
                     )
                 )
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(PillieLocalization.string("plus_setup.strip.title", locale: locale))
-                        .font(.pillieBodySemibold())
-                        .foregroundStyle(PillieTheme.textPrimary)
-                    Text(PillieLocalization.string("plus_setup.strip.subtitle", locale: locale))
-                        .font(.pillie(13, weight: .medium))
-                        .foregroundStyle(PillieTheme.textMuted)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(PillieTheme.textMuted)
+            } line: {
+                HomeStripLine(text: PillieLocalization.string("plus_setup.strip.subtitle", locale: locale))
+            } action: {
+                PillieIcon(.chevronRight, tone: .muted, size: 18)
+                    .frame(width: 8)
             }
-            .padding(.vertical, 14)
-            .padding(.horizontal, 16)
-            .background(
-                PillieTheme.cardWhite,
-                in: RoundedRectangle(cornerRadius: PillieTheme.cardRadius)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: PillieTheme.cardRadius)
-                    .stroke(PillieTheme.sageHalf, lineWidth: 1)
-            )
-            .shadow(
-                color: PillieTheme.cardShadow,
-                radius: PillieTheme.cardShadowRadius,
-                y: PillieTheme.cardShadowY
-            )
-            .contentShape(RoundedRectangle(cornerRadius: PillieTheme.cardRadius))
+            .homeStripSurface()
+            .contentShape(RoundedRectangle(cornerRadius: HomeStripStyle.radius))
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
@@ -85,11 +64,11 @@ private struct PlusSetupRing: View {
                 .rotationEffect(.degrees(-90))
                 .animation(.easeInOut(duration: 0.4), value: completed)
             Text(label)
-                .font(.pillieCaptionMedium())
+                .font(.pillie(12, weight: .bold))
                 .foregroundStyle(PillieTheme.textPrimary)
                 .monospacedDigit()
         }
-        .padding(3)
+        .padding(4)
         .frame(width: 44, height: 44)
     }
 }

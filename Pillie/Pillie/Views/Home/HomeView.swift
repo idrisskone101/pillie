@@ -18,7 +18,6 @@ struct HomeView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var appeared = false
     @State private var hasAnimatedIn = false
-    @State private var showRefillConfirmation = false
     @State private var showShakeConfirm = false
     /// The log the shake cover confirms, kept while it closes: a late log clears `openCatchUp` at once.
     @State private var shakeLog: PillStore.TodayLog?
@@ -82,6 +81,11 @@ struct HomeView: View {
             for: HomeCardTone.change(from: shownTone ?? tone, to: tone),
             accessibilityReduceMotion: accessibilityReduceMotion
         )
+    }
+
+    /// A strip arriving or leaving. A change while the app is away is simply there when it opens.
+    private var slotChange: Animation? {
+        scenePhase == .active ? unifiedStateTransition : nil
     }
 
     private var ctaStateTransition: AnyTransition {
@@ -168,8 +172,6 @@ struct HomeView: View {
                 trialDay: trialPresentation?.currentDay,
                 finished: plusSetupFinished
             ),
-            method: store.pack.method,
-            action: store.dueAction(on: store.today),
             locale: locale
         )
     }
@@ -272,8 +274,8 @@ struct HomeView: View {
         }
     }
 
-    /// Whether a higher-priority Home "ask" card (Refill or Blocking) would render this
-    /// pass. Feeds the Review Prompt's `higherPriorityCardShowing` input so the
+    /// Whether a higher-priority Home ask (Plus ended, blocking setup, or new pack day's
+    /// button) would show this pass. Feeds the Review Prompt's `higherPriorityCardShowing` input so the
     /// lowest-priority rating ask yields — at most one ask per Home visit (#132).
     private var higherPriorityCardShowing: Bool {
         protectionOffContent != nil || blockingCardContent != nil || store.isRefillDue
@@ -342,10 +344,8 @@ struct HomeView: View {
                     inTrial: trialPresentation != nil,
                     finished: plusSetupFinished
                 ) ? plusSetupProgress : nil,
-                protectionOff: protectionOffContent,
                 blockingSetup: blockingCardContent,
-                // A finished pack or cycle restarts from its card's button (ENG-256, ENG-267).
-                refill: false,
+                protectionOff: protectionOffContent,
                 reviewPrompt: reviewPromptContent
             ),
             card: card,
@@ -406,10 +406,12 @@ struct HomeView: View {
 
                     VStack(alignment: .leading, spacing: 0) {
                         if let strip = state.strip {
+                            // One thing travels: the strip fades where it stands and the card
+                            // moves into or out of its place (MOTION.md).
                             HomeSlot(strip: strip, onAction: handleStripAction)
                                 .padding(.bottom, 16)
                                 .modifier(FadeInUp(appeared: appeared, delay: 0.1))
-                                .transition(ctaStateTransition)
+                                .transition(.opacity)
                         }
 
                         homeCard(state)
@@ -430,7 +432,7 @@ struct HomeView: View {
                         }
                     }
                     .padding(.top, state.strip == nil ? 18 : 8)
-                    .animation(unifiedStateTransition, value: state.strip)
+                    .animation(slotChange, value: state.strip)
                 }
                 .padding(.horizontal, PillieTheme.screenHorizontalPadding)
                 .padding(.bottom, PillieTheme.scrollBottomPaddingDefault)
@@ -481,18 +483,6 @@ struct HomeView: View {
                 currentPlusAccess: current
             ) else { return }
             autoPresentTrialEndPaywallIfNeeded()
-        }
-        .alert(startNewConfirmation.title, isPresented: $showRefillConfirmation) {
-            Button(PillieLocalization.string(
-                "today.pack.start_new.confirm",
-                locale: locale
-            )) {
-                startNewPackOrCycle()
-                ProductAnalyticsTelemetry.live.newPackOrCycleStarted()
-            }
-            Button(PillieLocalization.string("global.action.not_now", locale: locale), role: .cancel) {}
-        } message: {
-            Text(startNewConfirmation.body)
         }
         .sheet(isPresented: $showBlockingSetup) {
             BlockedAppsEditor(surface: blockingEditorSurface)
@@ -633,7 +623,7 @@ struct HomeView: View {
         case .take(let requiresShakeConfirm):
             startTodayAction(requiresShakeConfirm: requiresShakeConfirm)
         case .startPackAndTake:
-            store.startNewPack()
+            startNewPackOrCycle()
             ProductAnalyticsTelemetry.live.newPackOrCycleStarted()
             if case .take(let requiresShakeConfirm)? = HomeTakeAction(todayActionState) {
                 startTodayAction(requiresShakeConfirm: requiresShakeConfirm)
@@ -676,8 +666,6 @@ struct HomeView: View {
             handleBlockingCardAction()
         case .blockingSetupDismiss:
             dismissBlockingCard()
-        case .refill:
-            showRefillConfirmation = true
         case .reviewPositive:
             handleReviewPromptPositive()
         case .reviewNegative:
@@ -710,13 +698,6 @@ struct HomeView: View {
                 .day()
                 .month(.wide)
                 .locale(locale)
-        )
-    }
-
-    private var startNewConfirmation: CycleNounPresentation.StartNewConfirmation {
-        CycleNounPresentation.startNewConfirmation(
-            for: store.pack.method,
-            locale: locale
         )
     }
 

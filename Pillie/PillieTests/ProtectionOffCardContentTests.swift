@@ -24,11 +24,8 @@ final class ProtectionOffCardContentTests: XCTestCase {
         )
 
         XCTAssertEqual(content?.title, "App blocking is off")
-        XCTAssertEqual(
-            content?.detail,
-            "Your Plus access ended, so your apps aren’t paused. Your setup is saved. Turn Plus back on and it picks up where you left off."
-        )
-        XCTAssertEqual(content?.ctaTitle, "Turn Plus back on")
+        XCTAssertEqual(content?.detail, "Your setup is saved")
+        XCTAssertEqual(content?.ctaTitle, "Turn Plus on")
     }
 
     // MARK: - The card disappears the moment access returns

@@ -2,13 +2,14 @@
 //  ReviewPromptCard.swift
 //  Pillie
 //
-//  The Home Review Prompt's Sentiment Gate card (PRD #132 / ADR 0005). It appears in
-//  Home's slot only when `ReviewPromptEligibility.evaluate` returns `.show` — an unbroken
-//  Streak past a method-aware threshold, never answered before, not in cooldown or
-//  capped, and no higher-priority card competing. Step one asks sentiment ("Enjoying
-//  Pillie?"); the positive choice routes to Apple's Native Review Request, the negative
-//  choice opens the Feedback Escape Hatch, and the close control soft-dismisses for a long
-//  cooldown. Copy + gating live in `ReviewPromptCardContent` (value-type tested).
+//  The Home Review Prompt's Sentiment Gate strip (PRD #132 / ADR 0005, ENG-264).
+//  It appears in Home's slot only when `ReviewPromptEligibility.evaluate` returns
+//  `.show`: an unbroken Streak past a method-aware threshold, never answered
+//  before, not in cooldown or capped, and no higher strip in the slot. It asks
+//  sentiment ("Enjoying Pillie?"); the positive choice routes to Apple's Native
+//  Review Request, the negative choice opens the Feedback Escape Hatch, and the
+//  X soft-dismisses for a long cooldown. Copy and gating live in
+//  `ReviewPromptCardContent` (value-type tested).
 //
 
 import SwiftUI
@@ -18,87 +19,43 @@ struct ReviewPromptCard: View {
     let onPositive: () -> Void
     let onNegative: () -> Void
     let onDismiss: () -> Void
-    @Environment(\.locale) private var locale
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            HStack(alignment: .top, spacing: 12) {
-                iconBadge
-
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(content.headline)
-                        .font(.pillieBodyBold())
-                        .foregroundStyle(PillieTheme.textPrimary)
-                        .pillieAdaptiveLineLimit(minimumScaleFactor: 0.75)
-
-                    Text(content.body)
-                        .font(.pillie(13, weight: .medium))
-                        .foregroundStyle(PillieTheme.textMuted)
-                        .lineSpacing(2)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-
-                Spacer(minLength: 4)
-
-                dismissButton
+        VStack(alignment: .leading, spacing: 14) {
+            HomeStripRow(title: content.headline) {
+                HomeStripMark(glyph: .heart, tone: .coral, background: PillieTheme.coralLight)
+            } line: {
+                HomeStripLine(text: content.body)
+            } action: {
+                HomeStripCloseButton(action: onDismiss)
+                    .accessibilityIdentifier("homeReviewPromptCardDismiss")
             }
 
-            HStack(spacing: 10) {
-                negativeButton
+            HStack(spacing: 8) {
                 positiveButton
+                negativeButton
             }
         }
-        .padding(18)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            RoundedRectangle(cornerRadius: PillieTheme.cardRadius)
-                .fill(PillieTheme.cardWhite)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: PillieTheme.cardRadius)
-                .stroke(PillieTheme.sageHalf, lineWidth: 1)
-        )
-        .shadow(color: PillieTheme.cardShadow, radius: PillieTheme.cardShadowRadius, y: PillieTheme.cardShadowY)
+        .homeStripSurface(bottom: 16)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("homeReviewPromptCard")
     }
 
-    private var iconBadge: some View {
-        Image(systemName: "heart.fill")
-            .font(.system(size: 20, weight: .semibold))
-            .foregroundStyle(PillieTheme.coral)
-            .frame(width: 42, height: 42)
-            .background(PillieTheme.coralLight, in: RoundedRectangle(cornerRadius: 14))
-            .accessibilityHidden(true)
-    }
-
-    private var dismissButton: some View {
-        Button(action: onDismiss) {
-            Image(systemName: "xmark")
-                .font(.system(size: 11, weight: .bold))
-                .foregroundStyle(PillieTheme.textMuted)
-                .frame(width: 26, height: 26)
-                .background(PillieTheme.bg, in: Circle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(PillieLocalization.string("global.action.close", locale: locale))
-        .accessibilityIdentifier("homeReviewPromptCardDismiss")
-    }
-
     private var positiveButton: some View {
         Button(action: onPositive) {
-            HStack(spacing: 6) {
+            HStack(spacing: 8) {
                 Text(content.positiveTitle)
-                    .font(.pillieBodySemibold())
-                    .pillieAdaptiveLineLimit(minimumScaleFactor: 0.72)
-                Image(systemName: "star.fill")
-                    .font(.system(size: 13, weight: .bold))
+                    .font(.pillie(14, weight: .semibold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                PillieIcon(.starSolid, tone: .coralLine, size: 16)
+                    .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
             }
             .foregroundStyle(.white)
             .padding(.horizontal, 14)
-            .frame(maxWidth: .infinity)
-            .frame(height: 48)
-            .background(PillieTheme.textPrimary, in: Capsule())
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .background(PillieTheme.dark, in: Capsule())
+            .contentShape(Capsule())
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("homeReviewPromptCardPositive")
@@ -107,17 +64,16 @@ struct ReviewPromptCard: View {
     private var negativeButton: some View {
         Button(action: onNegative) {
             Text(content.negativeTitle)
-                .font(.pillieBodySemibold())
+                .font(.pillie(14, weight: .semibold))
                 .foregroundStyle(PillieTheme.textPrimary)
-                .pillieAdaptiveLineLimit(minimumScaleFactor: 0.72)
-                .padding(.horizontal, 14)
-                .frame(maxWidth: .infinity)
-                .frame(height: 48)
-                .background(
-                    Capsule().stroke(PillieTheme.sageHalf, lineWidth: 1.5)
-                )
+                .lineLimit(1)
+                .padding(.horizontal, 18)
+                .frame(minHeight: 44)
+                .background(HomeStripStyle.quietFill, in: Capsule())
+                .contentShape(Capsule())
         }
         .buttonStyle(.plain)
+        .fixedSize()
         .accessibilityIdentifier("homeReviewPromptCardNegative")
     }
 }

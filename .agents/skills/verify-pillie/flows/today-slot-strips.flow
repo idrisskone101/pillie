@@ -1,0 +1,83 @@
+# ENG-264: each strip in Home's slot on real Home, one at a time, in the A2 style.
+# German and Japanese for the strips whose words can wrap, and Arabic for right to left.
+# "Reminders are off" needs a refused notification prompt in onboarding: today-first-reminder-denied.
+fresh
+launch
+wait text "Get started" 15
+
+# App blocking isn't set up: a Plus user who skipped blocking.
+openurl "pillie://debug/plus-home?lang=en"
+wait id homeBlockingStatusCard 15
+expect label "App blocking isn’t set up"
+expect-not id plusSetupStrip
+shot blocking-setup-en
+openurl "pillie://debug/plus-home?lang=de"
+wait label "App-Sperre ist nicht eingerichtet" 15
+shot blocking-setup-de
+openurl "pillie://debug/plus-home?lang=ja"
+wait label "アプリブロックが未設定です" 15
+shot blocking-setup-ja
+
+# Review prompt, once the blocking strip above it is closed.
+openurl "pillie://debug/review-prompt?lang=en"
+wait id homeBlockingStatusCard 15
+tap --id homeBlockingStatusCardDismiss
+gone id homeBlockingStatusCard 10
+wait id homeReviewPromptCard 15
+expect id homeReviewPromptCardPositive
+expect id homeReviewPromptCardNegative
+shot review-en
+openurl "pillie://debug/fixed-now?at=off&lang=de"
+wait text "Magst du Pillie?" 15
+shot review-de
+openurl "pillie://debug/fixed-now?at=off&lang=ja"
+wait id homeReviewPromptCard 15
+shot review-ja
+
+# Plus setup wins over blocking setup during the trial.
+openurl "pillie://debug/trial-activation-hub?state=unconfigured&lang=en"
+wait id plusSetupStrip 15
+expect-not id homeBlockingStatusCard
+shot plus-setup-en
+openurl "pillie://debug/trial-activation-hub?state=unconfigured&lang=de"
+wait text "Richte deine Plus-Funktionen ein" 15
+shot plus-setup-de
+openurl "pillie://debug/trial-activation-hub?state=unconfigured&lang=ja"
+wait id plusSetupStrip 15
+shot plus-setup-ja
+
+# App blocking is off: Plus ended with apps still picked.
+openurl "pillie://debug/trial-end-paywall?terms=soft&cohort=blocker&picks=4,2&lang=en"
+wait id paywallTile.annual 20
+tap --id xmark
+gone id paywallTile.annual 10
+wait id homeProtectionOffCard 15
+expect label "Turn Plus on"
+expect-not id homeBlockingStatusCard
+shot plus-ended-en
+openurl "pillie://debug/fixed-now?at=off&lang=de"
+wait label "Plus einschalten" 15
+shot plus-ended-de
+openurl "pillie://debug/fixed-now?at=off&lang=ja"
+wait label "Plusをオン" 15
+shot plus-ended-ja
+
+# A patch cycle that has run out has no strip: the card's button starts the new cycle (ENG-267).
+openurl "pillie://debug/plus-home?lang=en"
+openurl pillie://debug/fixed-now?at=2026-09-28T16:00:00Z
+openurl "pillie://debug/routine-day?method=patch&day=28&lang=en"
+wait id homeCountdownCard 15
+expect id homeBlockingLine  # picks=4,2 from the Plus ended step keeps blocking on, so no blocking strip
+openurl pillie://debug/fixed-now?at=2026-09-29T16:00:00Z
+wait text "Apply patch 1" 15
+expect id homeTakeButton
+shot new-cycle-no-strip
+openurl pillie://debug/fixed-now?at=off
+
+# Right to left on real Home: Arabic needs the launch language, not only the in-app one.
+launch -AppleLanguages "(ar)" -AppleLocale ar
+openurl "pillie://debug/plus-home?lang=ar"
+wait id homeBlockingStatusCard 15
+shot blocking-ar-rtl
+openurl "pillie://debug/plus-home?lang=en"
+launch

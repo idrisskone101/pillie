@@ -49,4 +49,13 @@ expect-not text "Your first reminder"
 expect id homeTakeButton
 expect label "Take pill 1"
 expect text "Due 8:00 PM"  # notifications refused: the tag never says First reminder
+expect id remindersOffTurnOn
+expect text "No nudge at 8:00 PM"
+openurl "pillie://debug/fixed-now?at=2026-09-15T12:30:00Z&lang=de"
+wait text "Kein Hinweis um" 15
+shot reminders-off-de
+openurl "pillie://debug/fixed-now?at=2026-09-15T12:30:00Z&lang=ja"
+wait text "の通知はありません" 15
+shot reminders-off-ja
+openurl "pillie://debug/fixed-now?at=2026-09-15T12:30:00Z&lang=en"
 openurl pillie://debug/fixed-now?at=off

@@ -38,24 +38,20 @@ enum BlockingStatusPresentation: Equatable {
     }
 }
 
-/// Copy for the enable-blocking-later card. `nil` when blocking is already active.
+/// Copy for the "App blocking isn't set up" strip (ENG-264). `nil` when blocking is already active.
 struct BlockingStatusCardContent: Equatable {
     let title: String
-    let detail: String
+    /// The underlined action under the title.
     let ctaTitle: String
-    /// Whether to show the Plus lock affordance (free users route to the paywall;
-    /// entitled users route straight to Screen Time setup).
+    /// Free users route to the paywall; entitled users route straight to Screen Time setup.
     let isLocked: Bool
-
-    var visibleCopy: [String] { [title, detail, ctaTitle] }
 
     static func make(
         for presentation: BlockingStatusPresentation,
         heldForPlusSetup: Bool = false,
-        method: ContraceptiveMethod = .pill,
-        action: DoseScheduleAction? = nil,
         locale: Locale = PillieLocalization.appLocale
     ) -> BlockingStatusCardContent? {
+        let title = PillieLocalization.string("today.protection.strip.title", locale: locale)
         switch presentation {
         case .active:
             return nil
@@ -63,34 +59,14 @@ struct BlockingStatusCardContent: Equatable {
             // The Plus setup strip owns this ask early in the Reverse Trial.
             if heldForPlusSetup { return nil }
             return BlockingStatusCardContent(
-                title: PillieLocalization.string(
-                    "today.protection.setup.title",
-                    locale: locale
-                ),
-                detail: PillieLocalization.string(
-                    MethodAwareCopy.key(.todaySetup, action: action, method: method),
-                    locale: locale
-                ),
-                ctaTitle: PillieLocalization.string(
-                    "today.protection.setup.cta",
-                    locale: locale
-                ),
+                title: title,
+                ctaTitle: PillieLocalization.string("today.protection.strip.set_up", locale: locale),
                 isLocked: false
             )
         case .incompleteFree:
             return BlockingStatusCardContent(
-                title: PillieLocalization.string(
-                    "today.protection.inactive",
-                    locale: locale
-                ),
-                detail: PillieLocalization.string(
-                    MethodAwareCopy.key(.todayOff, action: action, method: method),
-                    locale: locale
-                ),
-                ctaTitle: PillieLocalization.string(
-                    "today.protection.add",
-                    locale: locale
-                ),
+                title: title,
+                ctaTitle: PillieLocalization.string("today.protection.add", locale: locale),
                 isLocked: true
             )
         }

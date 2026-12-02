@@ -78,30 +78,30 @@ enum HomeDueTag: Equatable {
     }
 }
 
-/// What sits in the slot above the card. Home shows one at a time.
+/// What sits in the slot above the card. Home shows one at a time, in the
+/// order of the cases (ENG-264, board "A2 · States and modules").
 enum HomeStrip: Equatable {
     /// Notifications were refused before the first reminder (`FirstReminderHandoff.remindersOff`).
     case remindersOff
     case plusSetup(PlusSetupProgress)
-    case protectionOff(ProtectionOffCardContent)
     case blockingSetup(BlockingStatusCardContent)
-    case refill
+    /// Plus ended with apps still picked.
+    case protectionOff(ProtectionOffCardContent)
     case reviewPrompt(ReviewPromptCardContent)
 
     /// The first strip that applies. The argument order is the priority order.
+    /// The first reminder is not a strip: it lives in the card's tag (ENG-256).
     static func first(
         remindersOff: Bool,
         plusSetup: PlusSetupProgress?,
-        protectionOff: ProtectionOffCardContent?,
         blockingSetup: BlockingStatusCardContent?,
-        refill: Bool,
+        protectionOff: ProtectionOffCardContent?,
         reviewPrompt: @autoclosure () -> ReviewPromptCardContent?
     ) -> HomeStrip? {
         if remindersOff { return .remindersOff }
         if let plusSetup { return .plusSetup(plusSetup) }
-        if let protectionOff { return .protectionOff(protectionOff) }
         if let blockingSetup { return .blockingSetup(blockingSetup) }
-        if refill { return .refill }
+        if let protectionOff { return .protectionOff(protectionOff) }
         return reviewPrompt().map { .reviewPrompt($0) }
     }
 
@@ -111,7 +111,6 @@ enum HomeStrip: Equatable {
         case protectionOffPrimary
         case blockingSetupPrimary
         case blockingSetupDismiss
-        case refill
         case reviewPositive
         case reviewNegative
         case reviewDismiss

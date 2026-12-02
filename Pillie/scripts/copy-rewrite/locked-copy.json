@@ -4509,6 +4509,56 @@
       "en": "Overrides the iPhone language for Pillie only, including its reminders.",
       "de": "Überschreibt die iPhone-Sprache nur für Pillie, auch bei den Erinnerungen.",
       "it": "Sostituisce la lingua dell’iPhone solo in Pillie, promemoria inclusi."
+    },
+    {
+      "issue": "ENG-264",
+      "table": "Localizable",
+      "key": "today.reminders_off.detail",
+      "create": true,
+      "comment": "Home strip line under \"Reminders are off\": no reminder comes at the reminder time. %@ is the time, like 8:00 AM [standard]",
+      "en": "No nudge at %@",
+      "de": "Kein Hinweis um %@",
+      "it": "Nessun promemoria alle %@"
+    },
+    {
+      "issue": "ENG-264",
+      "table": "Localizable",
+      "key": "today.protection.strip.title",
+      "create": true,
+      "comment": "Home strip title when app blocking was never set up [standard]",
+      "en": "App blocking isn’t set up",
+      "de": "App-Sperre ist nicht eingerichtet",
+      "it": "Il blocco app non è impostato"
+    },
+    {
+      "issue": "ENG-264",
+      "table": "Localizable",
+      "key": "today.protection.strip.set_up",
+      "create": true,
+      "comment": "Underlined action under the app blocking strip title; opens app blocking setup [standard]",
+      "en": "Set it up",
+      "de": "Jetzt einrichten",
+      "it": "Impostalo"
+    },
+    {
+      "issue": "ENG-264",
+      "table": "Localizable",
+      "key": "today.protection.ended.saved",
+      "create": true,
+      "comment": "Home strip line after Plus ended: the picked apps are kept for when Plus comes back [standard]",
+      "en": "Your setup is saved",
+      "de": "Deine Einrichtung ist gespeichert",
+      "it": "La tua configurazione è salvata"
+    },
+    {
+      "issue": "ENG-264",
+      "table": "Localizable",
+      "key": "today.protection.ended.turn_on",
+      "create": true,
+      "comment": "Button on the Home strip after Plus ended; opens the Plus paywall [standard]",
+      "en": "Turn Plus on",
+      "de": "Plus einschalten",
+      "it": "Attiva Plus"
     }
   ]
 }
