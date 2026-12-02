@@ -22,6 +22,7 @@ struct ProtocolEditor: View {
     private static let topAnchor = "protocolEditorTop"
     private static let bottomAnchor = "protocolEditorBottom"
     private static let chipFill = Color(hex: "F5F5F4")
+    private static let footerFade: CGFloat = 36
 
     private var current: ScheduleDraft.Current {
         ScheduleDraft.Current(
@@ -188,17 +189,20 @@ struct ProtocolEditor: View {
             .accessibilityIdentifier("protocolEditorSave")
         }
         .padding(.horizontal, 28)
-        .padding(.top, 36)
+        .padding(.top, Self.footerFade)
         .padding(.bottom, 40)
         .background {
-            LinearGradient(
-                stops: [
-                    .init(color: PillieTheme.bg.opacity(0), location: 0),
-                    .init(color: PillieTheme.bg, location: 0.3)
-                ],
-                startPoint: .top,
-                endPoint: .bottom
-            )
+            // Fades only over the top padding; under the note it is solid, so
+            // the content scrolling behind never shows through the text.
+            VStack(spacing: 0) {
+                LinearGradient(
+                    colors: [PillieTheme.bg.opacity(0), PillieTheme.bg],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+                .frame(height: Self.footerFade)
+                PillieTheme.bg
+            }
         }
     }
 
