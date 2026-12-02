@@ -1,0 +1,72 @@
+# History's Today button (feedback F4): from three months away it returns to
+# today's month while the month is open and to this week while it is folded,
+# and it is only there away from today.
+launch
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl pillie://debug/history-state?state=board&lang=en
+openurl pillie://debug/history-fold?rm=0
+wait id developerMenuAvatarButton 15
+tap --label History
+wait id historyMonthTitle 10
+wait text "November 2026" 10
+expect-not id historyToday
+shot open-at-today
+tap --id historyMonthPrevious
+wait text "October 2026" 10
+wait id historyToday 10
+tap --id historyMonthPrevious
+wait text "September 2026" 10
+tap --id historyMonthPrevious
+wait text "August 2026" 10
+sleep 0.5
+shot open-three-months-back
+tap --id historyToday
+wait text "November 2026" 10
+wait id historyDay.2026-11.17 10
+gone id historyToday 10
+sleep 0.5
+shot open-back-at-today
+# Ahead of today as well.
+tap --id historyMonthNext
+wait text "December 2026" 10
+tap --id historyMonthNext
+wait text "January 2027" 10
+tap --id historyMonthNext
+wait text "February 2027" 10
+wait id historyToday 10
+tap --id historyToday
+wait text "November 2026" 10
+gone id historyToday 10
+# Folded: the chevrons still step a month, and Today comes back to this week.
+tap --id historyFoldGrabber
+wait label "Show the month" 10
+wait id historyListDay.2026-11.16 10
+expect-not id historyToday
+tap --id historyMonthPrevious
+wait text "October 2026" 10
+tap --id historyMonthPrevious
+wait text "September 2026" 10
+tap --id historyMonthPrevious
+wait text "August 2026" 10
+expect id historyToday
+expect label "Show the month"
+expect-not id historyListDay.2026-11.16
+sleep 0.5
+shot folded-three-months-back
+tap --id historyToday
+wait text "November 2026" 10
+wait id historyDay.2026-11.17 10
+wait id historyListDay.2026-11.16 10
+gone id historyToday 10
+expect label "Show the month"
+sleep 0.5
+shot folded-back-at-today
+# One week away is enough to bring the button out.
+swipe --start-x 80 --start-y 324 --end-x 330 --end-y 324 --duration 0.4
+wait id historyListDay.2026-11.14 10
+expect id historyToday
+tap --id historyToday
+wait id historyListDay.2026-11.16 10
+gone id historyToday 10
+tap --id historyFoldGrabber
+wait label "Show this week" 10

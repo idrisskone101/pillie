@@ -53,25 +53,51 @@ final class HistoryDaySelection {
     }
 }
 
-/// One month's week rows. It is a pure function of its model and the selection,
-/// so the pager can rebind a page without touching the store.
+/// The week the displayed month folds to (feedback F4): the row that stays
+/// under the weekday letters, and the week the strip shows once folded. Pages
+/// read it in their body, so moving it rebinds nothing.
+@MainActor
+@Observable
+final class HistoryStayWeek {
+    private(set) var monthID: String?
+    private(set) var row: Int?
+
+    func set(monthID: String, row: Int) {
+        self.monthID = monthID
+        self.row = row
+    }
+
+    func clear() {
+        monthID = nil
+        row = nil
+    }
+
+    func row(inMonth id: String) -> Int? {
+        monthID == id ? row : nil
+    }
+}
+
+/// One month's week rows. It is a pure function of its model, the selection and
+/// the staying week, so the pager can rebind a page without touching the store.
 struct HistoryMonthPage: View, Equatable {
     let model: HistoryMonthModel
     let selection: HistoryDaySelection
+    let stay: HistoryStayWeek
     let fold: HistoryFold
     /// Set only on the rebind that follows a correction, so a recycled page never animates.
     var changeAnimation: Animation?
     var onDayTap: ((Int) -> Void)?
 
     static func == (lhs: HistoryMonthPage, rhs: HistoryMonthPage) -> Bool {
-        lhs.model == rhs.model && lhs.selection === rhs.selection && lhs.fold === rhs.fold
+        lhs.model == rhs.model && lhs.selection === rhs.selection && lhs.stay === rhs.stay && lhs.fold === rhs.fold
             && lhs.changeAnimation == rhs.changeAnimation
             && (lhs.onDayTap == nil) == (rhs.onDayTap == nil)
     }
 
     var body: some View {
         let selected = selection.selectedDay(inMonth: model.id)
-        let stayIndex = model.weekIndex(holdingDay: selected) ?? model.restingWeek
+        // A month that is not the displayed one rests on its own week until it is shown.
+        let stayIndex = stay.row(inMonth: model.id) ?? model.restingWeek
         VStack(spacing: HistoryMonthMetrics.rowSpacing) {
             ForEach(model.weeks) { row in
                 HistoryWeekRowView(
@@ -81,13 +107,62 @@ struct HistoryMonthPage: View, Equatable {
                     onDayTap: onDayTap
                 )
                 .equatable()
-                .modifier(HistoryFoldWeekGate(fold: fold, stays: row.index == stayIndex))
             }
         }
         .animation(changeAnimation, value: model)
         .modifier(HistoryFoldWeeksLift(fold: fold, stayIndex: stayIndex))
         .padding(.top, HistoryMonthMetrics.clipOutsetTop)
         .padding(.bottom, HistoryMonthMetrics.selectionOutset)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+    }
+}
+
+/// One week for the folded strip (feedback F4). A week that crosses a month edge
+/// is each month's own row, one over the other: their days sit in different
+/// columns, and a run cut square at the edge meets its other half.
+struct HistoryWeekPage: View, Equatable {
+    struct Part: Equatable, Identifiable {
+        let month: Date
+        let monthID: String
+        let row: HistoryWeekRow
+
+        var id: String { monthID }
+    }
+
+    let parts: [Part]
+    let selection: HistoryDaySelection
+    let stay: HistoryStayWeek
+    let fold: HistoryFold
+    /// Set only on the rebind that follows a correction, so a recycled page never animates.
+    var changeAnimation: Animation?
+    var onDayTap: ((_ month: Date, _ day: Int) -> Void)?
+
+    static func == (lhs: HistoryWeekPage, rhs: HistoryWeekPage) -> Bool {
+        lhs.parts == rhs.parts && lhs.selection === rhs.selection && lhs.stay === rhs.stay && lhs.fold === rhs.fold
+            && lhs.changeAnimation == rhs.changeAnimation
+            && (lhs.onDayTap == nil) == (rhs.onDayTap == nil)
+    }
+
+    var body: some View {
+        ZStack {
+            ForEach(parts) { part in
+                let selected = selection.selectedDay(inMonth: part.monthID)
+                // The month under the strip draws its own days of this week. The
+                // other month's days are new when a fold lands, so they fade in.
+                let arrives = parts.count > 1 && part.monthID != stay.monthID
+                HistoryWeekRowView(
+                    row: part.row,
+                    monthID: part.monthID,
+                    selectedDay: part.row.cells.contains { $0.day == selected } ? selected : nil,
+                    onDayTap: onDayTap.map { tap in { tap(part.month, $0) } }
+                )
+                .equatable()
+                .opacity(arrives && !fold.showsWeek ? 0 : 1)
+                .animation(arrives && fold.showsWeek ? .linear(duration: 0.15) : nil, value: fold.showsWeek)
+            }
+        }
+        .animation(changeAnimation, value: parts)
+        .padding(.top, HistoryMonthMetrics.clipOutsetTop)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }
 }

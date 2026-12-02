@@ -5,7 +5,7 @@
 #   Pillie/scripts/measure-frames.sh calendar
 #   WORKLOAD=tabs Pillie/scripts/measure-frames.sh
 #
-# Workloads: tabs | calendar | fold | idle | all, and homescroll (not in all): Home
+# Workloads: tabs | calendar | week | fold | idle | all, and homescroll (not in all): Home
 # scrolled down and up at the largest standard text size, so the pill card's
 # Take button rides above the tab capsule (ENG-263). And shake (not in all): the
 # Home card grows into the shake screen, back on Cancel, and back with the sage
@@ -32,13 +32,13 @@ usage() {
 }
 
 case "$WORKLOAD" in
-  tabs|calendar|fold|idle|all|homescroll|shake) ;;
+  tabs|calendar|week|fold|idle|all|homescroll|shake) ;;
   -h|--help)
     usage
     exit 0
     ;;
   *)
-    echo "Unknown workload: $WORKLOAD (tabs|calendar|fold|idle|all|homescroll|shake)" >&2
+    echo "Unknown workload: $WORKLOAD (tabs|calendar|week|fold|idle|all|homescroll|shake)" >&2
     usage >&2
     exit 2
     ;;
@@ -109,11 +109,13 @@ rm -f "$COMBINED"
 
 declare -a names=()
 if [[ "$WORKLOAD" == "all" ]]; then
-  names=(idle tabs calendar fold)
+  names=(idle tabs calendar week fold)
 elif [[ "$WORKLOAD" == "tabs" ]]; then
   names=(tabs)
 elif [[ "$WORKLOAD" == "calendar" ]]; then
   names=(calendar)
+elif [[ "$WORKLOAD" == "week" ]]; then
+  names=(week)
 elif [[ "$WORKLOAD" == "fold" ]]; then
   names=(fold)
 elif [[ "$WORKLOAD" == "homescroll" ]]; then
@@ -131,6 +133,9 @@ for name in "${names[@]}"; do
       ;;
     calendar)
       run_one calendar 50 -PillieCalendarSwipeLoop 1
+      ;;
+    week)
+      run_one week 50 -PillieFoldLoop 1 -PillieWeekSwipeLoop 1
       ;;
     fold)
       run_one fold 50 -PillieFoldLoop 1
