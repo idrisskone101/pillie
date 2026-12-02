@@ -22,6 +22,8 @@ struct HonestPaywallView: View {
 
     @State private var isSheetRevealed = false
     @State private var isPhoneRevealed = false
+    @State private var storyHeight: CGFloat = 0
+    @State private var checkoutHeight: CGFloat = 0
 
     private var sheetOffset: CGFloat {
         isSheetRevealed || accessibilityReduceMotion ? 0 : PaywallEntrance.sheetRise
@@ -43,7 +45,12 @@ struct HonestPaywallView: View {
 
     var body: some View {
         GeometryReader { proxy in
-            let heroHeight = S3PaywallLayout.heroHeight(safeAreaHeight: proxy.size.height)
+            let screenHeight = proxy.size.height + proxy.safeAreaInsets.bottom
+            let heroHeight = S3PaywallLayout.heroHeight(
+                safeAreaHeight: proxy.size.height,
+                screenHeight: screenHeight,
+                sheetHeight: storyHeight + checkoutHeight
+            )
             ZStack(alignment: .top) {
                 backdrop(sheetEdge: proxy.safeAreaInsets.top + heroHeight)
 
@@ -52,15 +59,34 @@ struct HonestPaywallView: View {
                         hero(height: heroHeight)
                         sheet
                     }
-                    .frame(
-                        minHeight: proxy.size.height + proxy.safeAreaInsets.bottom,
-                        alignment: .top
-                    )
+                    .frame(minHeight: screenHeight, alignment: .top)
                 }
                 .scrollIndicators(.hidden)
                 .scrollBounceBehavior(.basedOnSize)
                 // The sheet runs to the physical bottom, under the home indicator.
                 .ignoresSafeArea(edges: .bottom)
+
+                // Leaves the tree while away so VoiceOver and axe never reach
+                // the dropped buttons behind the extend offer or success sheet.
+                if !isSheetAway {
+                    checkout
+                        .frame(maxHeight: .infinity, alignment: .bottom)
+                        .ignoresSafeArea(edges: .bottom)
+                        .transition(
+                            accessibilityReduceMotion
+                                ? .opacity
+                                : .offset(y: TrialEndExtendSwap.plansDrop)
+                        )
+                }
+
+                // Pinned outside the scroll so it never rides up into the status
+                // bar. Once Plus is on, the success sheet's button is the way out.
+                if scene.chrome.showsClose && phoneShield == .paused {
+                    closeButton
+                        .padding(.top, S3PaywallLayout.phoneTopInset)
+                        .padding(.trailing, 16)
+                        .frame(maxWidth: .infinity, alignment: .trailing)
+                }
             }
         }
         .animation(
@@ -100,14 +126,6 @@ struct HonestPaywallView: View {
             .frame(height: height + heroClipExtra, alignment: .top)
             .clipped()
             .frame(height: height, alignment: .top)
-            .overlay(alignment: .topTrailing) {
-                // Once Plus is on, the success sheet's button is the way out.
-                if scene.chrome.showsClose && phoneShield == .paused {
-                    closeButton
-                        .padding(.top, S3PaywallLayout.phoneTopInset)
-                        .padding(.trailing, 16)
-                }
-            }
     }
 
     private var closeButton: some View {
@@ -121,11 +139,31 @@ struct HonestPaywallView: View {
             locale: locale
         ))
         .accessibilityIdentifier("paywallClose")
+        .accessibilitySortPriority(1)
     }
 
     // MARK: - Sheet
 
+    /// Scrolls under the pinned checkout; its bottom padding keeps the last
+    /// line clear of the checkout when the copy runs long.
     private var sheet: some View {
+        story
+            .padding(.horizontal, 24)
+            .padding(.top, S3PaywallLayout.sheetTopPadding)
+            .padding(.bottom, checkoutHeight)
+            .frame(maxHeight: .infinity, alignment: .top)
+            .background {
+                S3PaywallLayout.sheetShape
+                    .fill(PillieTheme.bg)
+                    .shadow(color: .black.opacity(0.06), radius: 20, y: -4)
+            }
+            .offset(y: sheetOffset + awayOffset)
+            .opacity(isSheetRevealed && !(isSheetAway && accessibilityReduceMotion) ? 1 : 0)
+            .allowsHitTesting(!isSheetAway)
+            .accessibilityHidden(isSheetAway)
+    }
+
+    private var story: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(scene.story.title)
                 .font(.pillie(30, weight: .black))
@@ -149,9 +187,14 @@ struct HonestPaywallView: View {
 
             review
                 .padding(.top, 20)
+        }
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { storyHeight = $0 }
+    }
 
-            Spacer(minLength: 24)
-
+    /// Pinned to the bottom edge so the purchase button and Restore show at
+    /// rest in every locale and text size, whatever the story's length.
+    private var checkout: some View {
+        VStack(spacing: 0) {
             purchaseButton
 
             if let onContinueFree {
@@ -177,17 +220,22 @@ struct HonestPaywallView: View {
                 .padding(.top, 2)
         }
         .padding(.horizontal, 24)
-        .padding(.top, 26)
+        .padding(.top, S3PaywallLayout.checkoutGap)
         .padding(.bottom, 24)
         .background {
-            S3PaywallLayout.sheetShape
-                .fill(PillieTheme.bg)
-                .shadow(color: .black.opacity(0.06), radius: 20, y: -4)
+            VStack(spacing: 0) {
+                LinearGradient(
+                    colors: [PillieTheme.bg.opacity(0), PillieTheme.bg],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+                .frame(height: S3PaywallLayout.checkoutGap)
+                PillieTheme.bg
+            }
         }
-        .offset(y: sheetOffset + awayOffset)
-        .opacity(isSheetRevealed && !(isSheetAway && accessibilityReduceMotion) ? 1 : 0)
-        .allowsHitTesting(!isSheetAway)
-        .accessibilityHidden(isSheetAway)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { checkoutHeight = $0 }
+        .offset(y: sheetOffset)
+        .opacity(isSheetRevealed ? 1 : 0)
     }
 
     private var planCards: some View {
@@ -306,6 +354,7 @@ struct HonestPaywallView: View {
             .shadow(color: .black.opacity(0.18), radius: 12, y: 6)
         }
         .disabled(!scene.checkout.isPurchaseEnabled || isPurchasing)
+        .accessibilityIdentifier("paywallPurchaseButton")
     }
 
     private var reassurance: some View {
@@ -359,6 +408,11 @@ struct HonestPaywallView: View {
 
 private enum S3PaywallLayout {
     static let phoneTopInset: CGFloat = 12
+    static let sheetTopPadding: CGFloat = 26
+    /// The least space between the review and the purchase button.
+    static let checkoutGap: CGFloat = 24
+    /// Cuts the phone just under the shield's mark, clear of its title.
+    static let minHeroHeight: CGFloat = 190
     static let backdropTop = Color(hex: "F9DED7")
     static let backdropSheetEdge = Color(hex: "F6E3DD")
     static let starInk = Color(hex: "D8AA88")
@@ -371,9 +425,14 @@ private enum S3PaywallLayout {
         style: .continuous
     )
 
-    /// Visible hero, from the safe-area top to the sheet's top edge.
-    static func heroHeight(safeAreaHeight: CGFloat) -> CGFloat {
-        min(max(safeAreaHeight * 0.385, 190), 300)
+    /// Visible hero, from the safe-area top to the sheet's top edge. When the
+    /// story does not fit above the checkout, the hero drops to
+    /// `minHeroHeight` rather than a height that would slice the shield's
+    /// copy; past that the story scrolls.
+    static func heroHeight(safeAreaHeight: CGFloat, screenHeight: CGFloat, sheetHeight: CGFloat) -> CGFloat {
+        let preferred = min(max(safeAreaHeight * 0.385, minHeroHeight), 300)
+        let fits = screenHeight - sheetTopPadding - sheetHeight >= preferred
+        return sheetHeight == 0 || fits ? preferred : minHeroHeight
     }
 }
 

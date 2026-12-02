@@ -295,9 +295,15 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   x and y (`PillieTheme.tabRootTopPadding`). `Pillie/scripts/tab-root-tops.py
   /tmp/pillie-flow/tab-root-tops` prints the frames and fails when they differ.
   Run it on the iPhone 16e too (`PILLIE_SIMULATOR_UDID`).
-- `flows/tab-bar-rtl.flow` — the same capsule in Arabic: taps and edge
-  swipes land on the tab in the mirrored order, and each shot shows the coral
-  pill behind the selected tab.
+- `flows/tab-bar-rtl.flow` — the same capsule in Arabic: taps, edge swipes
+  and drags along the capsule land on the tab in the mirrored order, and each
+  shot shows the coral pill behind the selected tab.
+- `flows/tab-bar-drag.flow` — a finger moving along the capsule carries the
+  pill and selects the nearest tab on release (feedback F7,
+  `TabCapsuleTouchPad.swift`): two tabs in one drag, one tab back, a drag that
+  returns to its tab, a drag past the end, plain taps, then a drag that starts
+  on a tab that is not selected. `app.log` has one
+  "tab drag crossed" line per tab crossed, which is the selection tick.
 - Not covered by an authored flow, and why: `ProtectionOffCard` needs an
   expired trial with a saved blocker config (reachable by combining
   `/trial-eve-of-break` with a larger `/trial-age?days=N`, past the 14-day

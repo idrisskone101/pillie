@@ -78,7 +78,12 @@ CTA, a reassurance line, and Restore · Terms · Privacy. The board is a
   Lifetime. The footer's "Restore" (`#paywallRestoreButton`, a11y label
   "Restore purchases") is the only control that restores; Terms
   (`#paywallTermsLink`) and Privacy (`#paywallPrivacyLink`) open the GitHub
-  Pages legal docs. `Services/Paywall/PaywallCheckoutBuilder.swift`,
+  Pages legal docs. On S3 the purchase button (`#paywallPurchaseButton`),
+  continue-free, reassurance and footer are pinned to the bottom edge, and the
+  phone hero gives up height (down to 190 pt) so the story fits above them;
+  longer copy scrolls under the pinned checkout, so Restore is tappable at
+  rest. Close (`#paywallClose`) is pinned outside the scroll in both designs.
+  `Services/Paywall/PaywallCheckoutBuilder.swift`,
   `Views/Paywall/HonestPaywallView.swift`.
 - `paywall-success` (ENG-172, Paper S2c) — every honest-paywall purchase and
   restore, the extend offer included, ends on one screen: the plans drop, the

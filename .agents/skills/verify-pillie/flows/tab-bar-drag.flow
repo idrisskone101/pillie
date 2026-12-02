@@ -1,0 +1,51 @@
+# Feedback F7: a finger that moves along the tab capsule carries the pill, like
+# the system tab bar, and the nearest tab is selected when it lifts. A tap still
+# selects. Coordinates are the iPhone 17 Pro's: the capsule's tabs sit at
+# x 135, 201 and 267, y 816 (TabCapsuleLayout). Each tab crossed logs
+# "tab drag crossed" (category haptics) with its selection tick, which the
+# simulator cannot play.
+launch
+openurl "pillie://debug/plus-home?lang=en"
+wait id developerMenuAvatarButton 15
+sleep 1
+log start
+
+# Today to Settings in one drag: two tabs crossed, the pages slide once on release.
+swipe --start-x 135 --start-y 816 --end-x 267 --end-y 816 --duration 1.2
+wait id settingsLanguageRow 10
+sleep 1
+shot dragged-to-settings
+
+# Back one tab. The finger stops short of the icon: the nearest tab wins.
+swipe --start-x 267 --start-y 816 --end-x 215 --end-y 816 --duration 0.8
+gone id settingsLanguageRow 10
+sleep 1
+shot dragged-to-history
+
+# A drag that comes back to the tab it left changes nothing.
+swipe --start-x 201 --start-y 816 --end-x 185 --end-y 816 --duration 0.6
+sleep 1
+expect-not id developerMenuAvatarButton
+expect-not id settingsLanguageRow
+
+# Past the end of the capsule and off it: the pill stops at the first tab.
+swipe --start-x 201 --start-y 816 --end-x 30 --end-y 700 --duration 0.8
+wait id developerMenuAvatarButton 10
+sleep 1
+shot dragged-past-the-end-to-today
+
+# Taps still select.
+tap --label Settings
+wait id settingsLanguageRow 10
+tap --label Today
+wait id developerMenuAvatarButton 10
+sleep 1
+shot tapped-back
+
+# A drag that starts on a tab that is not selected: the pill comes to the finger.
+swipe --start-x 267 --start-y 816 --end-x 205 --end-y 816 --duration 0.8
+gone id developerMenuAvatarButton 10
+expect-not id settingsLanguageRow
+sleep 1
+log stop
+shot dragged-from-another-tab-to-history

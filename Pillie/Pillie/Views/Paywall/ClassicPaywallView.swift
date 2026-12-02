@@ -29,7 +29,8 @@ struct ClassicPaywallView: View {
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 0) {
                     if moment.chrome.showsClose {
-                        closeRow
+                        // Holds the close button's place; the button itself is pinned above.
+                        Color.clear.frame(height: ClassicPaywallMetrics.closeSize)
                     }
 
                     VStack(spacing: 0) {
@@ -47,6 +48,12 @@ struct ClassicPaywallView: View {
                     checkoutChrome(section: .footer)
                 }
                 .frame(minHeight: proxy.size.height, alignment: .top)
+            }
+        }
+        // Pinned outside the scroll so it never rides up into the status bar.
+        .overlay(alignment: .top) {
+            if moment.chrome.showsClose {
+                closeRow
             }
         }
         // Paper's footer sits 28pt from the physical bottom, including the home-indicator band.
@@ -78,7 +85,7 @@ struct ClassicPaywallView: View {
             Spacer()
             Button(action: onDismiss) {
                 PillieIcon(.x, tone: .ink, size: 16)
-                    .frame(width: 32, height: 32)
+                    .frame(width: ClassicPaywallMetrics.closeSize, height: ClassicPaywallMetrics.closeSize)
                     .background(PillieTheme.sage, in: Circle())
             }
             .accessibilityLabel(PillieLocalization.string(
@@ -86,8 +93,9 @@ struct ClassicPaywallView: View {
                 locale: locale
             ))
             .accessibilityIdentifier("paywallClose")
+            .accessibilitySortPriority(1)
         }
-        .frame(height: 32)
+        .frame(height: ClassicPaywallMetrics.closeSize)
         .padding(.horizontal, ClassicPaywallMetrics.horizontalInset)
     }
 

@@ -30,6 +30,7 @@ struct HistoryView: View {
             // Room for the floating tab capsule, so the day card never sits under it.
             .padding(.bottom, PillieTheme.scrollBottomPaddingDefault + 20)
         }
+        .modifier(TabRootStatusBarFade())
         .background(PillieTheme.bg.ignoresSafeArea())
         .onAppear {
             guard !hasAnimatedIn else { return }
