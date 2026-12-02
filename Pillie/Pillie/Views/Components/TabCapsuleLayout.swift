@@ -53,6 +53,17 @@ struct TabCapsuleLayout: Equatable {
         )
     }
 
+    /// The tab whose slot is nearest `x`, in the capsule's space.
+    func nearestTab(toX x: CGFloat) -> Int {
+        (0..<tabCount).min { abs(tabFrame(at: $0).midX - x) < abs(tabFrame(at: $1).midX - x) } ?? 0
+    }
+
+    /// Where a held pill may sit: no further out than the first and last slots.
+    func pillCenter(under x: CGFloat) -> CGFloat {
+        let ends = [tabFrame(at: 0).midX, tabFrame(at: tabCount - 1).midX]
+        return min(max(x, ends.min() ?? x), ends.max() ?? x)
+    }
+
     /// How far the capsule widens while the pill crosses `steps` tabs.
     static func breath(steps: Int) -> CGFloat {
         switch steps {

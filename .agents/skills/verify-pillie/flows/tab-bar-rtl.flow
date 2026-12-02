@@ -26,3 +26,15 @@ swipe --start-x 17 --start-y 450 --end-x 250 --end-y 450 --duration 0.6
 wait id settingsLanguageRow 10
 sleep 1
 shot ar-swipe-from-left-edge
+# Feedback F7 in Arabic: Settings is the leftmost tab and Today the rightmost.
+# A finger moving right along the capsule from Settings lands on Today, and
+# one tab back to the left is History.
+swipe --start-x 135 --start-y 816 --end-x 267 --end-y 816 --duration 1.0
+wait id developerMenuAvatarButton 10
+sleep 1
+shot ar-dragged-right-to-today
+swipe --start-x 267 --start-y 816 --end-x 201 --end-y 816 --duration 0.8
+gone id developerMenuAvatarButton 10
+expect-not id settingsLanguageRow
+sleep 1
+shot ar-dragged-left-to-history

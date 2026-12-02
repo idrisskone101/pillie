@@ -11,7 +11,8 @@ import UIKit
 /// It is UIKit so the pill and the capsule start in the same turn as the pane
 /// slide and are interpolated by the render server, like the slide itself.
 /// Every painted piece is one stretchable bitmap, so a movement only changes
-/// layer geometry. The tab buttons sit above it in SwiftUI (`PillieTabBar`).
+/// layer geometry. The tab buttons sit above it in SwiftUI (`PillieTabBar`),
+/// and `TabCapsuleTouchPad` hands it the finger.
 final class TabCapsuleView: UIView {
     struct Style: Equatable {
         var layout: TabCapsuleLayout
@@ -22,7 +23,18 @@ final class TabCapsuleView: UIView {
     }
 
     private var style: Style
+    /// Where the pill rests. Under a finger, the tab nearest to it.
     private var selectedIndex = 0
+    private var hold: Hold?
+
+    /// A finger on the capsule.
+    private struct Hold {
+        /// The tab the pill left.
+        let origin: Int
+        /// Where the finger holds the pill, in the capsule's space.
+        /// Nil with calm motion: the pill is not carried, it hops between tabs.
+        var x: CGFloat?
+    }
 
     private let shadowView = UIImageView(image: TabCapsuleArt.capsuleShadow)
     /// Widens and returns as one piece when the capsule breathes.
@@ -32,6 +44,8 @@ final class TabCapsuleView: UIView {
     /// Keeps its size while the glass breathes, so tabs and icons stay put.
     private let tabsView = UIView()
     private let pillView = UIView()
+    /// Clear glass over the held pill. Hidden at rest, so a tab switch still only moves layers.
+    private var lensView: UIView?
     private let inkIconsView = UIView()
     private let inkMask = CALayer()
     private var whiteIcons: [UIImageView] = []
@@ -67,6 +81,7 @@ final class TabCapsuleView: UIView {
         tabsView.addSubview(inkIconsView)
 
         installMaterial()
+        installLens()
     }
 
     @available(*, unavailable)
@@ -78,7 +93,10 @@ final class TabCapsuleView: UIView {
         guard newStyle != style else { return }
         let materialChanged = newStyle.reduceTransparency != style.reduceTransparency
         style = newStyle
-        if materialChanged { installMaterial() }
+        if materialChanged {
+            installMaterial()
+            installLens()
+        }
         setNeedsLayout()
     }
 
@@ -98,6 +116,81 @@ final class TabCapsuleView: UIView {
             stretchPill(by: to - from)
             breathe(by: TabCapsuleLayout.breath(steps: abs(index - previous)))
         }
+    }
+
+    // MARK: - A finger on the capsule (F7)
+
+    /// The pill lifts under the finger and follows it one to one.
+    /// Returns the tab under the finger when it is not the one the pill left.
+    func beginHold(at x: CGFloat) -> Int? {
+        guard hold == nil else { return nil }
+        let origin = selectedIndex
+        guard !style.calmMotion else {
+            hold = Hold(origin: origin, x: nil)
+            return moveHold(to: x)
+        }
+        let rest = pillGeometry
+        hold = Hold(origin: origin, x: style.layout.pillCenter(under: x))
+        selectedIndex = style.layout.nearestTab(toX: x)
+        placePill()
+        settlePill(from: rest, on: .commitSpring)
+        // The pill springs to the finger first. The lens waits until they are in register,
+        // so a touch that starts on another tab never shows glass ahead of the pill.
+        showLens(true, after: abs(rest.center.x - pillGeometry.center.x) > Self.inRegister ? Self.pillCatchUp : 0)
+        return selectedIndex == origin ? nil : selectedIndex
+    }
+
+    /// Returns the tab now nearest the finger, when that changed.
+    func moveHold(to x: CGFloat) -> Int? {
+        guard let hold else { return nil }
+        let previous = selectedIndex
+        let nearest = style.layout.nearestTab(toX: x)
+        selectedIndex = nearest
+        if hold.x == nil {
+            guard nearest != previous else { return nil }
+            placePill()
+            fadePill(
+                from: style.layout.tabFrame(at: previous).midX,
+                to: style.layout.tabFrame(at: nearest).midX
+            )
+            return nearest
+        }
+        self.hold?.x = style.layout.pillCenter(under: x)
+        placePill()
+        return nearest == previous ? nil : nearest
+    }
+
+    /// The finger lifts: the pill lands on the nearest tab, starting from the finger's speed.
+    func endHold(velocity: CGFloat) -> Int {
+        guard let hold else { return selectedIndex }
+        land(on: selectedIndex, from: hold, velocity: velocity)
+        breathe(by: style.calmMotion ? 0 : TabCapsuleLayout.breath(steps: abs(selectedIndex - hold.origin)))
+        return selectedIndex
+    }
+
+    /// The touch was taken away: the pill goes back to the tab it left.
+    func cancelHold() {
+        guard let hold else { return }
+        land(on: hold.origin, from: hold, velocity: 0)
+    }
+
+    private func land(on index: Int, from hold: Hold, velocity: CGFloat) {
+        let held = pillGeometry
+        let previous = selectedIndex
+        self.hold = nil
+        selectedIndex = index
+        placePill()
+        guard hold.x != nil else {
+            if index != previous {
+                fadePill(
+                    from: style.layout.tabFrame(at: previous).midX,
+                    to: style.layout.tabFrame(at: index).midX
+                )
+            }
+            return
+        }
+        settlePill(from: held, on: .pillBack, velocity: velocity)
+        showLens(false)
     }
 
     /// The shake screen grows over the capsule: it fades and drops 12 pt in 160 ms,
@@ -178,6 +271,55 @@ final class TabCapsuleView: UIView {
         material = view
     }
 
+    private func installLens() {
+        lensView?.removeFromSuperview()
+        lensView = nil
+        guard !style.reduceTransparency, #available(iOS 26.0, *) else { return }
+        let glass = UIGlassEffect(style: .clear)
+        glass.tintColor = TabCapsuleArt.coral.withAlphaComponent(TabCapsuleArt.lensTintAlpha)
+        let lens = UIVisualEffectView(effect: glass)
+        lens.cornerConfiguration = .capsule()
+        lens.isUserInteractionEnabled = false
+        lens.isHidden = true
+        lens.alpha = 0
+        tabsView.insertSubview(lens, aboveSubview: pillView)
+        lensView = lens
+    }
+
+    /// The glass samples what is behind its own frame, so it is sized, never scaled.
+    private func setLens(_ geometry: (center: CGPoint, scale: CGFloat)) {
+        lensView?.bounds = CGRect(
+            x: 0,
+            y: 0,
+            width: TabCapsuleLayout.tabSize.width * geometry.scale,
+            height: TabCapsuleLayout.tabSize.height * geometry.scale
+        )
+        lensView?.center = geometry.center
+    }
+
+    private func showLens(_ shown: Bool, after delay: TimeInterval = 0) {
+        guard let lensView else { return }
+        if shown { lensView.isHidden = false }
+        UIView.animate(
+            withDuration: shown ? Self.lensIn : Self.lensOut,
+            delay: delay,
+            options: [.beginFromCurrentState, .curveLinear]
+        ) {
+            lensView.alpha = shown ? 1 : 0
+        } completion: { _ in
+            if self.hold?.x == nil { lensView.isHidden = true }
+        }
+    }
+
+    private static let lensIn: TimeInterval = 0.12
+    private static let lensOut: TimeInterval = 0.16
+    /// How long the Commit spring takes to bring the pill under the finger.
+    private static let pillCatchUp: TimeInterval = 0.25
+    /// Closer than this, the pill is already under the finger.
+    private static let inRegister: CGFloat = 4
+    /// The held pill grows this much, like the system bar's lens.
+    private static let holdScale: CGFloat = 1.16
+
     // MARK: - Geometry
 
     private func setCapsuleWidth(_ width: CGFloat, around capsule: CGRect? = nil) {
@@ -190,16 +332,35 @@ final class TabCapsuleView: UIView {
         )
     }
 
-    private func placePill() {
+    /// The pill's centre and scale: on its tab, or lifted under the finger.
+    private var pillGeometry: (center: CGPoint, scale: CGFloat) {
         let slot = style.layout.tabFrame(at: selectedIndex)
-        let frame = slot.insetBy(dx: -TabCapsuleArt.pillOutset, dy: -TabCapsuleArt.pillOutset)
+        guard let x = hold?.x else { return (CGPoint(x: slot.midX, y: slot.midY), 1) }
+        return (CGPoint(x: x, y: slot.midY), Self.holdScale)
+    }
+
+    /// The pill and the ink mask that follows it.
+    private var pillLayers: [CALayer] { [pillView.layer, inkMask] }
+
+    private func placePill() {
+        let geometry = pillGeometry
+        let painted = TabCapsuleLayout.tabSize.width + TabCapsuleArt.pillOutset * 2
         CATransaction.begin()
         CATransaction.setDisableActions(true)
-        for layer in [pillView.layer, inkMask] {
-            layer.bounds = CGRect(origin: .zero, size: frame.size)
-            layer.position = CGPoint(x: frame.midX, y: frame.midY)
+        for layer in pillLayers {
+            layer.bounds = CGRect(
+                x: 0,
+                y: 0,
+                width: painted,
+                height: TabCapsuleLayout.tabSize.height + TabCapsuleArt.pillOutset * 2
+            )
+            layer.position = geometry.center
+            layer.setValue(geometry.scale, forKeyPath: "transform.scale")
         }
         CATransaction.commit()
+        // The lens follows a held pill only. On release it fades out where the finger left it.
+        guard hold?.x != nil else { return }
+        UIView.performWithoutAnimation { setLens(geometry) }
     }
 
     // MARK: - Motion
@@ -216,6 +377,32 @@ final class TabCapsuleView: UIView {
             layer.add(Self.spring(back, "position.x", from: -delta / 2), forKey: nil)
             layer.add(Self.spring(front, "bounds.size.width", from: -reach), forKey: nil)
             layer.add(Self.spring(back, "bounds.size.width", from: reach), forKey: nil)
+        }
+    }
+
+    /// The pill already sits where it is going. It springs there from `old`:
+    /// lifting under a finger, or landing on a tab from the finger's speed.
+    private func settlePill(
+        from old: (center: CGPoint, scale: CGFloat),
+        on semantic: PillieMotion.Semantic,
+        velocity: CGFloat = 0
+    ) {
+        let new = pillGeometry
+        let profile = PillieMotion.profile(for: semantic)
+        let travel = old.center.x - new.center.x
+        for layer in pillLayers {
+            if travel != 0 {
+                let move = Self.spring(profile, "position.x", from: travel)
+                // CASpringAnimation counts speed in travels per second, towards the end value.
+                if abs(travel) > 1 {
+                    move.initialVelocity = min(max(-velocity / travel, -20), 20)
+                    move.duration = move.settlingDuration
+                }
+                layer.add(move, forKey: nil)
+            }
+            if old.scale != new.scale {
+                layer.add(Self.spring(profile, "transform.scale", from: old.scale - new.scale), forKey: nil)
+            }
         }
     }
 
@@ -297,6 +484,8 @@ private enum TabCapsuleArt {
     static let ink = UIColor(PillieTheme.textPrimary)
     static let coral = UIColor(PillieTheme.coral)
     static let tintAlpha: CGFloat = 0.8
+    /// The held pill's clear glass, tinted so the pill stays coral under it.
+    static let lensTintAlpha: CGFloat = 0.4
 
     /// Room around the pill bitmap for its shadow.
     static let pillOutset: CGFloat = 10
