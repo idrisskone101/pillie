@@ -25,7 +25,7 @@ expect text "Follow-up reminders"
 # .pillieDebugPresentHonestPaywall(object: "duringTrial"), observed by
 # HomeView.swift:644-654, which sets showTrialKeepPlusPaywall = true.
 shot paywall-during-trial
-tap --id xmark --element-type Button  # paywall close; a review-prompt "Close" can sit behind it
+tap --id paywallClose --element-type Button  # paywall close; a review-prompt "Close" can sit behind it
 # HonestPaywallBoard.chrome for .duringTrial has showsClose: true.
 # HonestPaywallBoard.swift:26-31. Close's accessibilityLabel is
 # global.action.close -> "Close". HonestPaywallView.swift:46-63.
@@ -53,7 +53,7 @@ expect-not text "Get your reminders"
 # autoPresentTrialEndPaywallIfNeeded (HomeView.swift:180-201,511) presents it
 # once Home appears.
 shot paywall-trial-ended-legacy
-tap --id xmark --element-type Button  # paywall close; a review-prompt "Close" can sit behind it
+tap --id paywallClose --element-type Button  # paywall close; a review-prompt "Close" can sit behind it
 # terms .legacy -> HonestPaywallChrome(showsClose: true,
 # allowsInteractiveDismiss: true, showsContinueFree: true).
 # HonestPaywallStoryFactory.swift chrome(for:).
@@ -64,7 +64,7 @@ openurl pillie://debug/honest-paywall?board=trialEndedReturningHard&lang=en
 wait text "Get your reminders and app blocking back." 10
 expect text "Cancel anytime in Settings"
 expect id paywallPlusIncludes
-expect-not id xmark
+expect-not id paywallClose
 # paywall.board.trial_ended.title (en). PillieApp.swift case
 # "trialEndedReturningHard": DebugQA.apply(.trialExpiredNewUserReturning).
 shot paywall-trial-ended-hard

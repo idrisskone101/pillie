@@ -58,9 +58,7 @@ struct BlockingRehearsalPicksCard: View {
     /// in its own type, which this card cannot style, so it shows none.
     private var picksRow: some View {
         HStack(spacing: 12) {
-            Image(systemName: "checkmark.circle.fill")
-                .font(.system(size: 24, weight: .semibold))
-                .foregroundStyle(PillieTheme.verifiedGreen)
+            PillieIcon(.checkCircle, tone: .sage, size: 24)
                 .scaleEffect(checked || reduceMotion ? 1 : 0.5)
                 .opacity(checked ? 1 : 0)
                 .animation(
@@ -110,9 +108,9 @@ struct BlockingRehearsalPicksCard: View {
 
     private var privacyLine: some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
-            Image(systemName: "lock")
-                .font(.system(size: 13, weight: .medium))
+            PillieIcon(.lock, size: 16)
                 .foregroundStyle(PillieTheme.textMuted)
+                .pillieIconBaseline(13)
             Text(content.privacyLine)
                 .font(.pillie(13, weight: .medium))
                 .foregroundStyle(PillieTheme.textMuted)

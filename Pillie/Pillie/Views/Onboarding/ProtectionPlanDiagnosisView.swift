@@ -212,7 +212,7 @@ struct ProtectionPlanDiagnosisView: View {
                 sealHero
                 Text(content.eyebrow)
                     .font(.pillie(12, weight: .bold))
-                    .tracking(1.8)
+                    .pillieTracking(1.8)
                     .foregroundStyle(PillieTheme.coral)
                     .padding(.top, 8)
                 Text("\(content.analyzingTitle)\u{2026}")
@@ -367,15 +367,13 @@ struct ProtectionPlanDiagnosisView: View {
         VStack(alignment: .leading, spacing: 16) {
             Text(content.strategyHeader)
                 .font(.pillie(11, weight: .bold))
-                .tracking(1.1)
+                .pillieTracking(1.1)
                 .textCase(.uppercase)
                 .foregroundStyle(PillieTheme.textMuted.opacity(0.7))
 
             ForEach(Array(plan.strategyPoints.enumerated()), id: \.offset) { _, point in
                 HStack(alignment: .center, spacing: 13) {
-                    Image(systemName: "checkmark")
-                        .font(.system(size: 14, weight: .heavy))
-                        .foregroundStyle(.white)
+                    PillieIcon(.check, tone: .ink, size: 16)
                         .frame(width: 30, height: 30)
                         .background(PillieTheme.coral, in: Circle())
                         .accessibilityHidden(true)
@@ -401,7 +399,7 @@ struct ProtectionPlanDiagnosisView: View {
         )
         return HStack(spacing: 12) {
             statTile(
-                icon: "alarm.fill",
+                icon: .alarm,
                 tint: PillieTheme.coral,
                 background: PillieTheme.coralLight,
                 value: plan.windowValue,
@@ -409,7 +407,7 @@ struct ProtectionPlanDiagnosisView: View {
                 label: reminderLabel(hour: store.reminderHour)
             )
             statTile(
-                icon: cycle.symbolName,
+                icon: cycle.icon,
                 tint: Color(hex: "8B83A8"),
                 background: PillieTheme.lavender,
                 value: cycle.compactValue,
@@ -420,7 +418,7 @@ struct ProtectionPlanDiagnosisView: View {
     }
 
     private func statTile(
-        icon: String,
+        icon: PillieIcon.Glyph,
         tint: Color,
         background: Color,
         value: String,
@@ -428,8 +426,7 @@ struct ProtectionPlanDiagnosisView: View {
         label: String
     ) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Image(systemName: icon)
-                .font(.system(size: 18, weight: .semibold))
+            PillieIcon(icon, size: 20)
                 .foregroundStyle(tint)
             Text(value)
                 .font(.pillie(21, weight: .black))
@@ -438,7 +435,7 @@ struct ProtectionPlanDiagnosisView: View {
                 .minimumScaleFactor(0.7)
             Text(label)
                 .font(.pillie(10, weight: .bold))
-                .tracking(0.8)
+                .pillieTracking(0.8)
                 .textCase(.uppercase)
                 .foregroundStyle(PillieTheme.textMuted)
         }
@@ -459,7 +456,7 @@ struct ProtectionPlanDiagnosisView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(content.protectedAppsHeader)
                     .font(.pillie(11, weight: .bold))
-                    .tracking(1.1)
+                    .pillieTracking(1.1)
                     .textCase(.uppercase)
                     .foregroundStyle(PillieTheme.textMuted.opacity(0.7))
                 Text(plan.lockMechanismSummary)
@@ -483,9 +480,7 @@ struct ProtectionPlanDiagnosisView: View {
             genericAppTile(tint: PillieTheme.sage, rotation: 11, offset: CGSize(width: 17, height: 3))
             genericAppTile(tint: PillieTheme.coralLight, rotation: 0, offset: .zero)
 
-            Image(systemName: "lock.fill")
-                .font(.system(size: 16, weight: .bold))
-                .foregroundStyle(.white)
+            PillieIcon(.lock, tone: .ink, size: 16)
                 .frame(width: 34, height: 34)
                 .background(PillieTheme.coral, in: Circle())
                 .overlay(Circle().stroke(.white, lineWidth: 2))
@@ -500,8 +495,7 @@ struct ProtectionPlanDiagnosisView: View {
             .fill(tint)
             .frame(width: 46, height: 46)
             .overlay(
-                Image(systemName: "square.grid.2x2.fill")
-                    .font(.system(size: 16, weight: .semibold))
+                PillieIcon(.grid, size: 16)
                     .foregroundStyle(PillieTheme.textMuted.opacity(0.3))
             )
             .overlay(RoundedRectangle(cornerRadius: 13).stroke(.white, lineWidth: 1.5))
@@ -540,9 +534,9 @@ struct ProtectionPlanDiagnosisView: View {
     private var ctaBar: some View {
         Button(action: onContinue) {
             HStack(spacing: 9) {
-                Image(systemName: "sparkles")
+                PillieIcon(.sparkle, size: 20)
                 Text(content.primaryCTA)
-                Image(systemName: "arrow.right")
+                PillieIcon(.arrowRight, size: 20)
             }
         }
         .buttonStyle(.pillieDark)
@@ -683,8 +677,7 @@ struct ProtectionPlanBackBar: View {
     var body: some View {
         HStack {
             Button(action: onBack) {
-                Image(systemName: "chevron.left")
-                    .font(.system(size: 20, weight: .semibold))
+                PillieIcon(.chevronLeft, size: 24)
                     .foregroundStyle(PillieTheme.textMuted)
                     .frame(width: 52, height: 52)
                     .background(.white, in: Circle())

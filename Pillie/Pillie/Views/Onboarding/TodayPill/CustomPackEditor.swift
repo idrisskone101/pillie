@@ -76,9 +76,7 @@ struct CustomPackEditor: View {
                 commitTyping()
                 onBack()
             }) {
-                Image(systemName: "chevron.left")
-                    .font(.system(size: 16, weight: .heavy))
-                    .foregroundStyle(PillieTheme.textPrimary)
+                PillieIcon(.chevronLeft, tone: .ink, size: 20)
                     .frame(width: 40, height: 40)
                     .background(Circle().fill(PillieTheme.cardWhite).shadow(color: .black.opacity(0.06), radius: 4, y: 3))
                     .contentShape(Circle())
@@ -89,7 +87,7 @@ struct CustomPackEditor: View {
 
             Text(PillieLocalization.string("custom_pack.title"))
                 .font(.pillie(26, weight: .bold))
-                .tracking(-0.52)
+                .pillieTracking(-0.52)
                 .foregroundStyle(PillieTheme.textPrimary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
@@ -176,7 +174,7 @@ struct CustomPackEditor: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(PillieLocalization.string("custom_pack.break_kind.title").uppercased())
                 .font(.pillie(13, weight: .semibold))
-                .tracking(0.78)
+                .pillieTracking(0.78)
                 .foregroundStyle(PillieTheme.textMuted)
                 .accessibilityAddTraits(.isHeader)
                 .padding(.top, 4)

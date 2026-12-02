@@ -101,7 +101,12 @@ enum BlockingRehearsalApp: String, CaseIterable, Equatable {
     }
 
     var icon: BlockingRehearsalIcon {
-        .symbol(choice.symbolName)
+        switch self {
+        case .tiktok: .symbol(.music)
+        case .instagram: .symbol(.camera)
+        case .youtube: .symbol(.play)
+        case .messages: .symbol(.chat)
+        }
     }
 
     func name(locale: Locale) -> String {
@@ -118,10 +123,10 @@ enum BlockingRehearsalSystemApp: CaseIterable, Equatable {
 
     var icon: BlockingRehearsalIcon {
         switch self {
-        case .photos: .plain("photo.fill")
-        case .camera: .plain("camera.shutter.button.fill")
-        case .maps: .plain("map.fill")
-        case .notes: .plain("note.text")
+        case .photos: .plain(.photo)
+        case .camera: .plain(.camera)
+        case .maps: .plain(.map)
+        case .notes: .plain(.note)
         }
     }
 
@@ -138,12 +143,12 @@ enum BlockingRehearsalSystemApp: CaseIterable, Equatable {
 /// A tile on the mini Home Screen. The rehearsal ships no other company's
 /// artwork: apps are named in text and drawn as neutral tiles.
 enum BlockingRehearsalIcon: Hashable {
-    /// A dark tile with a coral SF Symbol, for an app the demo pauses.
-    case symbol(String)
-    /// A light tile with a muted SF Symbol, for the rest of the Home Screen.
-    case plain(String)
+    /// A dark tile with a coral line icon, for an app the demo pauses.
+    case symbol(PillieIcon.Glyph)
+    /// A light tile with a grey line icon, for the rest of the Home Screen.
+    case plain(PillieIcon.Glyph)
 
     static let dock: [BlockingRehearsalIcon] = [
-        .plain("phone.fill"), .plain("safari.fill"), .plain("envelope.fill"), .plain("headphones"),
+        .plain(.handset), .plain(.compass), .plain(.mail), .plain(.headphones),
     ]
 }

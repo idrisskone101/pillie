@@ -226,8 +226,6 @@
   "Localizable:onboarding.welcome.next_action": "Sonraki",
   "Localizable:onboarding.welcome.subtitle": "Hatırlatmayı kaydırıp geçsen de uygulamaların sen işaretleyene kadar duraklatılmış kalır.",
   "Localizable:onboarding.welcome.title": "Hapın için çalar saat.",
-  "Localizable:settings.blocked_apps.edit": "Uygulama seç",
-  "Localizable:settings.blocked_apps.title": "Uygulamaların",
   "Localizable:settings.break_notice.body": "Ara haftan başladığında bir hatırlatma, böylece hatırlatmaların neden durduğunu bilirsin.",
   "Localizable:settings.break_notice.title": "Ara haftası bildirimi",
   "Localizable:settings.custom_messages.advanced": "Gelişmiş düzenleyici",

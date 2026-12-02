@@ -68,7 +68,7 @@ wait text "We couldn’t open the mail app." 10
 shot settings-contact-support-fallback
 tap -x 201 -y 525                               # the alert's Close; the paywall's xmark is also "Close"
 gone text "We couldn’t open the mail app."
-tap --id xmark --element-type Button            # close the settings paywall
+tap --id paywallClose --element-type Button            # close the settings paywall
 gone label "Restore purchases"
 openurl pillie://debug/restore-outcome?result=clear
 log stop

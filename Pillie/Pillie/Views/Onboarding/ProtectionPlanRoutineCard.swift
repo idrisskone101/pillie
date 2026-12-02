@@ -18,12 +18,10 @@ struct ProtectionPlanRoutineCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 7) {
-                Image(systemName: "shield.lefthalf.filled")
-                    .font(.system(size: 12, weight: .bold))
-                    .foregroundStyle(PillieTheme.coral)
+                PillieIcon(.shield, tone: .coral, size: 16)
                 Text(summary.cardLabel.uppercased(with: summary.locale))
                     .font(.pillie(11, weight: .bold))
-                    .tracking(1.6)
+                    .pillieTracking(1.6)
                     .foregroundStyle(PillieTheme.textMuted)
                     .pillieAdaptiveLineLimit(minimumScaleFactor: 0.85)
             }
@@ -66,9 +64,7 @@ struct ProtectionPlanRoutineCard: View {
 
     private func rowView(_ row: ProtectionPlanRoutineSummary.Row) -> some View {
         HStack(spacing: 12) {
-            Image(systemName: row.symbol)
-                .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(PillieTheme.coral)
+            PillieIcon(row.icon, tone: .coral, size: 16)
                 .frame(width: 24)
             Text(row.label)
                 .font(.pillie(14, weight: .regular))

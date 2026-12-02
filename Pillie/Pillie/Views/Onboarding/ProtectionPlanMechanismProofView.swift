@@ -150,7 +150,7 @@ struct ProtectionPlanMechanismProofView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text(content.eyebrow)
                 .font(.pillie(12, weight: .bold))
-                .tracking(1.6)
+                .pillieTracking(1.6)
                 .textCase(.uppercase)
                 .foregroundStyle(PillieTheme.coral)
 
@@ -217,9 +217,7 @@ struct ProtectionPlanMechanismProofView: View {
     private var reminderBanner: some View {
         let ringing = !prefersStaticProof && phase == .ringing
         return HStack(spacing: 12) {
-            Image(systemName: "bell.fill")
-                .font(.system(size: 18, weight: .semibold))
-                .foregroundStyle(.white)
+            PillieIcon(.bell, tone: .ink, size: 20)
                 .frame(width: 40, height: 40)
                 .background(PillieTheme.coral, in: Circle())
                 .scaleEffect(ringing && bellPulse ? 1.08 : 1.0)
@@ -260,23 +258,22 @@ struct ProtectionPlanMechanismProofView: View {
     private var tileSpecs: [TileSpec] {
         if apps.isEmpty {
             return [
-                TileSpec(symbol: "play.rectangle.fill", name: nil),
-                TileSpec(symbol: "rectangle.stack.fill", name: nil),
-                TileSpec(symbol: "bubble.left.and.bubble.right.fill", name: nil),
+                TileSpec(icon: .play, name: nil),
+                TileSpec(icon: .grid, name: nil),
+                TileSpec(icon: .chat, name: nil),
             ]
         }
-        return apps.map { TileSpec(symbol: $0.symbolName, name: $0.displayName) }
+        return apps.map { TileSpec(icon: $0.icon, name: $0.displayName) }
     }
 
     private struct TileSpec {
-        let symbol: String
+        let icon: PillieIcon.Glyph
         let name: String?
     }
 
     private func proofTile(_ spec: TileSpec) -> some View {
         VStack(spacing: 6) {
-            Image(systemName: spec.symbol)
-                .font(.system(size: 20, weight: .semibold))
+            PillieIcon(spec.icon, size: 20)
                 .foregroundStyle(PillieTheme.textPrimary.opacity(0.7))
                 .frame(maxWidth: .infinity)
                 .frame(height: 56)
@@ -304,12 +301,10 @@ struct ProtectionPlanMechanismProofView: View {
             )
             .overlay {
                 VStack(spacing: 8) {
-                    Image(systemName: "lock.fill")
-                        .font(.system(size: 22, weight: .bold))
-                        .foregroundStyle(PillieTheme.coral)
+                    PillieIcon(.lock, tone: .coral, size: 24)
                     Text(content.lockedLabel)
                         .font(.pillie(13, weight: .bold))
-                        .tracking(1.0)
+                        .pillieTracking(1.0)
                         .textCase(.uppercase)
                         .foregroundStyle(PillieTheme.textPrimary)
                 }
@@ -325,7 +320,7 @@ struct ProtectionPlanMechanismProofView: View {
             }
         } label: {
             HStack(spacing: 8) {
-                Image(systemName: "checkmark.circle.fill")
+                PillieIcon(.checkCircle, tone: .white, size: 16)
                 Text(content.markTakenCTA)
             }
             .font(.pillie(15, weight: .bold))
@@ -358,9 +353,7 @@ struct ProtectionPlanMechanismProofView: View {
 
     private var unlockedMessage: some View {
         HStack(spacing: 10) {
-            Image(systemName: "checkmark.seal.fill")
-                .font(.system(size: 18, weight: .bold))
-                .foregroundStyle(Color(hex: "7DA37B"))
+            PillieIcon(.sealCheck, tone: .sage, size: 20)
             Text(content.unlockedConfirmation)
                 .font(.pillie(14, weight: .bold))
                 .foregroundStyle(PillieTheme.textPrimary)
@@ -371,7 +364,7 @@ struct ProtectionPlanMechanismProofView: View {
     private var replayButton: some View {
         Button(action: replay) {
             HStack(spacing: 5) {
-                Image(systemName: "arrow.counterclockwise")
+                PillieIcon(.undo, size: 16)
                 Text(content.replayCTA)
             }
             .font(.pillie(13, weight: .bold))
@@ -397,16 +390,14 @@ struct ProtectionPlanMechanismProofView: View {
 
     private func stepRow(_ step: ProtectionPlanMechanismProofContent.Step, isActive: Bool) -> some View {
         HStack(spacing: 14) {
-            Image(systemName: step.symbol)
-                .font(.system(size: 18, weight: .semibold))
-                .foregroundStyle(isActive ? .white : PillieTheme.coral)
+            PillieIcon(step.icon, tone: isActive ? .ink : .coral, size: 20)
                 .frame(width: 44, height: 44)
                 .background(isActive ? PillieTheme.coral : PillieTheme.coralLight, in: RoundedRectangle(cornerRadius: 14))
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(step.phase)
                     .font(.pillie(10, weight: .bold))
-                    .tracking(1.2)
+                    .pillieTracking(1.2)
                     .textCase(.uppercase)
                     .foregroundStyle(PillieTheme.coral.opacity(0.9))
                 Text(step.title)
@@ -448,7 +439,7 @@ struct ProtectionPlanMechanismProofView: View {
         Button(action: onContinue) {
             HStack(spacing: 10) {
                 Text(content.continueCTA)
-                Image(systemName: "arrow.right")
+                PillieIcon(.arrowRight, size: 20)
             }
         }
         .buttonStyle(.pillieDark)

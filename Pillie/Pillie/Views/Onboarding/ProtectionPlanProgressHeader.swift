@@ -52,8 +52,7 @@ struct ProtectionPlanBackButton: View {
 
     var body: some View {
         Button(action: action) {
-            Image(systemName: "chevron.left")
-                .font(.system(size: 20, weight: .semibold))
+            PillieIcon(.chevronLeft, size: 24)
                 .foregroundStyle(PillieTheme.textMuted)
                 .frame(width: 52, height: 52)
                 .background {

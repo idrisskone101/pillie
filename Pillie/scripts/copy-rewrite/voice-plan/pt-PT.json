@@ -226,8 +226,6 @@
   "Localizable:onboarding.welcome.next_action": "A seguir",
   "Localizable:onboarding.welcome.subtitle": "Se deslizares o lembrete para o lado, as tuas apps ficam em pausa até registares.",
   "Localizable:onboarding.welcome.title": "O despertador da tua pílula.",
-  "Localizable:settings.blocked_apps.edit": "Escolher apps",
-  "Localizable:settings.blocked_apps.title": "As tuas apps",
   "Localizable:settings.break_notice.body": "Um lembrete no início da tua semana de intervalo, para saberes porque é que os lembretes param.",
   "Localizable:settings.break_notice.title": "Aviso da semana de intervalo",
   "Localizable:settings.custom_messages.advanced": "Editor avançado",

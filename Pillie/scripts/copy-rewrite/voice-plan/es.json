@@ -226,8 +226,6 @@
   "Localizable:onboarding.welcome.next_action": "Siguiente",
   "Localizable:onboarding.welcome.subtitle": "Si quitas el recordatorio, tus apps siguen en pausa hasta que marques lo de hoy.",
   "Localizable:onboarding.welcome.title": "El despertador de tu píldora.",
-  "Localizable:settings.blocked_apps.edit": "Elegir apps",
-  "Localizable:settings.blocked_apps.title": "Tus apps",
   "Localizable:settings.break_notice.body": "Un recordatorio cuando empieza tu semana de descanso, para que sepas por qué no recibes recordatorios.",
   "Localizable:settings.break_notice.title": "Aviso de semana de descanso",
   "Localizable:settings.custom_messages.advanced": "Editor avanzado",

@@ -36,7 +36,7 @@ struct ProtectionPlanDraftBlockedAppsView: View {
             progress: progress,
             onBack: onBack,
             primaryTitle: content.primaryCTA,
-            primaryIcon: "checkmark.shield.fill",
+            primaryIcon: .shieldCheck,
             animatesPrimaryIcon: false,
             isPrimaryEnabled: !selected.isEmpty,
             onPrimary: commit
@@ -111,7 +111,7 @@ struct ProtectionPlanDraftBlockedAppsView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text(header.uppercased())
                 .font(.pillie(12, weight: .bold))
-                .tracking(1.1)
+                .pillieTracking(1.1)
                 .foregroundStyle(PillieTheme.textMuted)
 
             ProtectionPlanFlowLayout(horizontalSpacing: 10, verticalSpacing: 10) {

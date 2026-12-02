@@ -314,7 +314,7 @@ struct ReminderPlanView: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(item.title)
                     .font(.pillie(10, weight: .bold))
-                    .tracking(1.2)
+                    .pillieTracking(1.2)
                     .foregroundStyle(PillieTheme.textMuted.opacity(0.68))
                     .textCase(.uppercase)
 

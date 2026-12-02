@@ -142,9 +142,7 @@ struct ProtectionPlanSelectableRow: View {
                 )
                 .overlay {
                     if isSelected {
-                        Image(systemName: "checkmark")
-                            .font(.system(size: 12, weight: .bold))
-                            .foregroundStyle(.white)
+                        PillieIcon(.check, tone: .white, size: 16)
                     }
                 }
         case .radio:

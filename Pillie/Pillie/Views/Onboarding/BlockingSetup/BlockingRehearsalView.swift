@@ -244,7 +244,7 @@ struct BlockingRehearsalView: View {
         VStack(alignment: .leading, spacing: 10) {
             Text(chrome.title)
                 .font(.pillie(isCompact ? 32 : 38, weight: .extraBold))
-                .tracking(isCompact ? -0.96 : -1.14)
+                .pillieTracking(isCompact ? -0.96 : -1.14)
                 .foregroundStyle(PillieTheme.textPrimary)
                 .lineLimit(3)
                 .minimumScaleFactor(0.6)
@@ -339,7 +339,7 @@ struct BlockingRehearsalView: View {
                         } else {
                             Text(primary.title)
                             if primary.showsArrow {
-                                Image(systemName: "arrow.forward")
+                                PillieIcon(.arrowRight, size: 20)
                             }
                         }
                     }
@@ -367,9 +367,8 @@ struct BlockingRehearsalView: View {
         switch footnote {
         case .trial(let text):
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Image(systemName: "sparkles")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(PillieTheme.coral)
+                PillieIcon(.sparkle, tone: .coral, size: 16)
+                    .pillieIconBaseline(14)
                 Text(text)
                     .font(.pillie(14, weight: .medium))
                     .foregroundStyle(PillieTheme.textPrimary)
@@ -384,9 +383,9 @@ struct BlockingRehearsalView: View {
             .accessibilityIdentifier("appBlockingTrialLine")
         case .apple(let text):
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Image(systemName: "lock")
-                    .font(.system(size: 13, weight: .medium))
+                PillieIcon(.lock, size: 16)
                     .foregroundStyle(PillieTheme.textMuted)
+                    .pillieIconBaseline(13)
                 Text(text)
                     .font(.pillie(13, weight: .medium))
                     .foregroundStyle(PillieTheme.textMuted)

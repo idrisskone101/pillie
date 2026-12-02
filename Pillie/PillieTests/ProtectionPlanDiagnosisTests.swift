@@ -26,9 +26,11 @@ final class ProtectionPlanDiagnosisTests: XCTestCase {
             DistractionApp.allCases.map(\.displayName),
             ["TikTok", "Instagram", "Snapchat", "YouTube", "X", "Messages"]
         )
-        for app in DistractionApp.allCases {
-            XCTAssertFalse(app.symbolName.isEmpty, "\(app) needs an SF Symbol.")
-        }
+        XCTAssertEqual(
+            DistractionApp.allCases.map(\.icon),
+            [.music, .photo, .camera, .play, .hash, .chat],
+            "Each app gets its own neutral icon on the protected-apps row."
+        )
     }
 
     // MARK: - Primary Distraction: draft-blocked-apps tier (slice 1)

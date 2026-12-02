@@ -226,8 +226,6 @@
   "Localizable:onboarding.welcome.next_action": "Berikutnya",
   "Localizable:onboarding.welcome.subtitle": "Meski pengingatnya kamu tutup, aplikasimu tetap dijeda sampai kamu check-in.",
   "Localizable:onboarding.welcome.title": "Jam alarm untuk pilmu.",
-  "Localizable:settings.blocked_apps.edit": "Pilih aplikasi",
-  "Localizable:settings.blocked_apps.title": "Aplikasimu",
   "Localizable:settings.break_notice.body": "Pengingat saat minggu istirahatmu dimulai, supaya kamu tahu kenapa pengingat berhenti sementara.",
   "Localizable:settings.break_notice.title": "Pemberitahuan minggu istirahat",
   "Localizable:settings.custom_messages.advanced": "Editor lanjutan",
