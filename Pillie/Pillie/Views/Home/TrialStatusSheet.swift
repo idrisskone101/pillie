@@ -44,6 +44,18 @@ struct TrialStatusSheet: View {
     @State private var contentHeight: CGFloat = 600
 
     var body: some View {
+        // At the largest text sizes the sheet is taller than the screen, so it scrolls.
+        ScrollView(.vertical, showsIndicators: false) {
+            sheetContent
+                .onGeometryChange(for: CGFloat.self, of: \.size.height) { contentHeight = $0 }
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .ignoresSafeArea(.container, edges: .bottom)
+        .background(PillieTheme.bg)
+        .presentationDetents([.height(contentHeight)])
+    }
+
+    private var sheetContent: some View {
         VStack(alignment: .leading, spacing: 22) {
             Capsule()
                 .fill(PillieTheme.sage)
@@ -66,11 +78,7 @@ struct TrialStatusSheet: View {
         .padding(.top, 12)
         .padding(.horizontal, 28)
         .padding(.bottom, 24)
-        .fixedSize(horizontal: false, vertical: true)
-        .onGeometryChange(for: CGFloat.self, of: \.size.height) { contentHeight = $0 }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .background(PillieTheme.bg)
-        .presentationDetents([.height(contentHeight)])
+        .frame(maxWidth: .infinity)
     }
 }
 

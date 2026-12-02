@@ -91,9 +91,17 @@ struct HomeCardToneTests {
 }
 
 struct HomeScreenStateTests {
+    @Test func `the blocking line says off when apps are picked and the switch is off`() {
+        #expect(HomeBlockingLineState.resolve(hasPlusAccess: true, hasAppsSelected: true, isAuthorized: true, isEnabled: true) == .on)
+        #expect(HomeBlockingLineState.resolve(hasPlusAccess: true, hasAppsSelected: true, isAuthorized: true, isEnabled: false) == .off)
+        #expect(HomeBlockingLineState.resolve(hasPlusAccess: false, hasAppsSelected: true, isAuthorized: true, isEnabled: true) == nil)
+        #expect(HomeBlockingLineState.resolve(hasPlusAccess: true, hasAppsSelected: false, isAuthorized: true, isEnabled: false) == nil)
+        #expect(HomeBlockingLineState.resolve(hasPlusAccess: true, hasAppsSelected: true, isAuthorized: false, isEnabled: false) == nil)
+    }
+
     @Test func `a streak of zero has no chip, one shows it`() {
-        let zero = HomeScreenState(streak: 0, strip: nil, card: .pack, tone: .due, showsBlockingLine: false)
-        let one = HomeScreenState(streak: 1, strip: nil, card: .pack, tone: .done, showsBlockingLine: false)
+        let zero = HomeScreenState(streak: 0, strip: nil, card: .pack, tone: .due, blockingLine: nil)
+        let one = HomeScreenState(streak: 1, strip: nil, card: .pack, tone: .done, blockingLine: nil)
         #expect(zero.streak == nil)
         #expect(one.streak == 1)
     }

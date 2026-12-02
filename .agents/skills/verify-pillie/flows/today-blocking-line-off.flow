@@ -1,0 +1,30 @@
+# Parity H29: a Plus user with apps picked sees what blocking is doing under the
+# card. Switch off: "App blocking" over "Off", as main's status tile said.
+# Switch on: the paused count over "stay paused until you check in". The line
+# opens the editor either way, so the switch is one tap from Home.
+# A fresh install has the switch off.
+fresh
+launch
+wait text "Get started" 15
+openurl "pillie://debug/plus-home?lang=en&picks=4,2"
+wait id homeBlockingLine 15
+expect label "App blocking, Off"
+expect-not text "stay paused until you check in"
+shot line-off
+tap --id homeBlockingLine
+wait id blockedAppsEnabledToggle 10
+tap --id blockedAppsEnabledToggle
+wait id blockedAppsCardOn 5
+tap --id settingsSubScreenClose
+gone id blockedAppsEnabledToggle 10
+wait text "stay paused until you check in" 10
+expect text "4 apps and 2 categories"
+shot line-on
+tap --id homeBlockingLine
+wait id blockedAppsEnabledToggle 10
+tap --id blockedAppsEnabledToggle
+wait id blockedAppsCardOff 5
+tap --id settingsSubScreenClose
+gone id blockedAppsEnabledToggle 10
+wait label "App blocking, Off" 10
+shot line-off-again

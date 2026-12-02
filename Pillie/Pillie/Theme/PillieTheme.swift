@@ -113,6 +113,8 @@ enum PillieTheme {
     static let scrollBottomPaddingDefault: CGFloat = 100
     static let scrollTopPadding: CGFloat = 12
     static let screenHorizontalPadding: CGFloat = 20
+    /// Where the first content of Today, History and Settings starts, below the top safe area.
+    static let tabRootTopPadding: CGFloat = 68
     /// Bottom inset (above the safe area) for the fixed CTA stack on onboarding
     /// screens whose CTAs respect the safe area. Single source of truth so every
     /// such screen shares one baseline — and so the bottom button of a two-option

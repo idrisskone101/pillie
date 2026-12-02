@@ -1,0 +1,18 @@
+# Feedback F1: Today, History and Settings start at the same y and the same x
+# (PillieTheme.tabRootTopPadding, screenHorizontalPadding). Read the first
+# element's frame in each outline; `Pillie/scripts/tab-root-tops.py DIR` prints the table.
+launch
+openurl "pillie://debug/plus-home?lang=en"
+wait id developerMenuAvatarButton 15
+sleep 1
+shot today
+tap --label History
+gone id developerMenuAvatarButton 5
+sleep 1
+shot history
+tap --label Settings
+wait id settingsLanguageRow 10
+sleep 1
+shot settings
+tap --label Today
+wait id developerMenuAvatarButton 5
