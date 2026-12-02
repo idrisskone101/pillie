@@ -162,8 +162,8 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   then the wall's close button). A patch cycle that has run out
   (`/routine-day?method=patch&day=28`, then one day later) shows no strip:
   the card's "Apply patch 1" starts it (ENG-267). German and Japanese shots
-  for each strip with words that can wrap, and the blocking strip after an
-  Arabic launch for right to left. "Reminders are off"
+  for each strip with words that can wrap, and new pack day's card after an
+  Arabic launch for right to left (still no strip). "Reminders are off"
   is in `today-first-reminder-denied.flow`.
 - `flows/today-first-reminder.flow` — real onboarding on pill 1 with "Not yet"
   at a pinned 12:30 PM and an 8 PM reminder. The card's tag reads "First

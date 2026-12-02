@@ -72,12 +72,14 @@ openurl pillie://debug/fixed-now?at=2026-09-29T16:00:00Z
 wait text "Apply patch 1" 15
 expect id homeTakeButton
 shot new-cycle-no-strip
-openurl pillie://debug/fixed-now?at=off
 
 # Right to left on real Home: Arabic needs the launch language, not only the in-app one.
+# The same new pack day, with the card's button and no strip.
 launch -AppleLanguages "(ar)" -AppleLocale ar
-openurl "pillie://debug/plus-home?lang=ar"
-wait id homeBlockingStatusCard 15
-shot blocking-ar-rtl
+openurl "pillie://debug/fixed-now?at=2026-09-29T16:00:00Z&lang=ar"
+wait id homeCountdownCard 15
+expect id homeTakeButton
+shot new-cycle-ar-rtl
+openurl pillie://debug/fixed-now?at=off
 openurl "pillie://debug/plus-home?lang=en"
 launch
