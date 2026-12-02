@@ -9,7 +9,7 @@ wait text Today 15
 tap --label Settings
 wait id settingsLanguageRow
 
-tap --label "Reminder messages"
+tap --label "Reminder messages, Default"
 wait id reminder-tone-gentle                    # CustomReminderMessagesEditor.swift
 wait text "Pillie’s own wording."
 shot opened-default
@@ -73,6 +73,7 @@ shot own-words
 
 tap --label Save
 gone id reminder-tone-gentle
-tap --label "Reminder messages"                 # reopen: the saved words come back
+wait label "Reminder messages, Customized"          # the row says the words are yours (parity S6)
+tap --label "Reminder messages, Customized"         # reopen: the saved words come back
 wait text "Your own words."
 shot saved

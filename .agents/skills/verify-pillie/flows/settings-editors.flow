@@ -3,10 +3,13 @@
 # stepper buttons are labeled "<title>, <value they move to>"; the break-week
 # switch flips off and on. Nav rows read "<title>, <value>" (SettingsRows.swift).
 # Close = drag the sheet down (no sheet here disables interactive dismiss).
-# Supply reminder is a pushed screen: back button, or the left-edge swipe.
+# The clock is pinned and the pack is seeded after the pin, so pill 1 is
+# 1 Dec whatever the real date is (`fresh` alone starts the pack on the real day).
+# Supply reminder and App blocking are sheets with a glass close button.
 fresh
 launch
 openurl "pillie://debug/fixed-now?at=2026-12-01T15:00:00Z"
+openurl "pillie://debug/pill-pack?active=21&break=7&day=1&lang=en"
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
 tap --label Settings
@@ -32,7 +35,7 @@ wait label "Follow up every, 15 min"
 tap --label "Repeat up to, 3 times" --element-type Button
 wait label "Repeat up to, 5 times"
 
-tap --label "Reminder messages"
+tap --label "Reminder messages, Default"
 wait id reminder-tone-gentle                  # CustomReminderMessagesEditor.swift
 shot editor-reminder-messages
 swipe --start-x 200 --start-y 200 --end-x 200 --end-y 860 --duration 0.4
@@ -64,7 +67,7 @@ swipe --start-x 200 --start-y 470 --end-x 200 --end-y 860 --duration 0.4
 gone id cycleDayTitle
 wait label "Cycle day, Day 1"
 
-# Supply reminder (ENG-271) is pushed. The clock is pinned to 1 Dec, pill 1 of
+# Supply reminder (ENG-271) is a sheet (feedback F3). The clock is pinned to 1 Dec, pill 1 of
 # 21 + 7: 5 days before the end is 24 Dec, 7 is 22 Dec, 3 is 26 Dec.
 tap --label "Supply reminder, 5 days before"
 wait id supplyReminderToggle
@@ -82,18 +85,20 @@ gone id supplyReminderDate
 shot supply-reminder-off
 tap --id supplyReminderToggle
 wait id supplyReminderDate
-tap --id settingsSubScreenBack
+expect-not id settingsSubScreenBack
+tap --id settingsSubScreenClose
 gone id supplyReminderToggle
 wait label "Supply reminder, 3 days before"
 tap --label "Supply reminder, 3 days before"
 wait id supplyReminderToggle
 tap --label "Before the pack ends, 5 days" --element-type Button
 wait text "December 24"
-# The left-edge swipe goes back too.
-swipe --start-x 5 --start-y 450 --end-x 300 --end-y 450 --duration 0.5
+# Dragging the sheet down closes it too.
+swipe --start-x 200 --start-y 640 --end-x 200 --end-y 870 --duration 0.4
 gone id supplyReminderToggle
 wait label "Supply reminder, 5 days before"
 
 tap --id settingsAppBlockingRow
-wait id blockedAppsNothingPicked                # BlockedAppsEditor.swift, pushed
+wait id blockedAppsNothingPicked                # BlockedAppsEditor.swift, a sheet
+expect id settingsSubScreenClose
 shot editor-blocked-apps

@@ -14,7 +14,10 @@ open their editor through one table, `SettingsDestination`
 or push, and `SettingsView.destination(_:)` builds the screen. The root sits
 in a `NavigationStack`, so a row can push a sub-screen; the tab pane's edge
 swipe stands down while a screen is pushed (`TabPaneContainer.swift`).
-Pushed sub-screens (Supply reminder, Language) are built on
+Supply reminder and App blocking are sheets (feedback F3) built on
+`SettingsEditorSheet` (`Views/Settings/SettingsSheetContainer.swift`): a drawn
+grabber, the title, the clear glass close button (`#settingsSubScreenClose`),
+as tall as their content. The one pushed sub-screen (Language) is built on
 `SettingsSubScreen` (`Views/Settings/SettingsSubScreen.swift`): the clear
 glass back button (`#settingsSubScreenBack`, VoiceOver "Back") and the title
 stay pinned at the top while the page scrolls under them. The system
@@ -79,13 +82,16 @@ navigation bar is hidden; the left-edge swipe still goes back.
   pill only);
   the "Break-week notice" switch (`#settingsBreakNoticeToggle`) beside it is
   free for everyone (no lock).
-- `settings-blocking` - the App blocking card (`#settingsAppBlockingRow`)
-  pushes the App blocking screen (`BlockedAppsEditor.swift`, ENG-255) for
-  Plus accounts; a free account gets a `PlusUpsellSheet`. With picks the row
-  shows the paused-app icon row (`PausedAppsRow.swift`: real icons from iOS,
-  grey tiles on the simulator) over "4 apps and 2 categories" and "wait until
-  you check in"; with none it reads "No apps selected", on two lines when it is
-  long (Japanese). The screen has one card and no Done
+- `settings-blocking` - the App blocking row (`#settingsAppBlockingRow`)
+  opens the App blocking sheet (`BlockedAppsEditor.swift`, ENG-255) for
+  Plus accounts; a free account gets a `PlusUpsellSheet`. The row is a plain
+  row with the two-by-two grid icon and never shows app icons (feedback F10):
+  with picks its value is the count ("4 apps and 2 categories"), or "Off" when
+  blocking is switched off; with none it reads "No apps selected", on two lines
+  when it is long (Japanese). The sheet's card shows the paused-app icon row
+  (`PausedAppsRow.swift`: real icons from iOS, scaled past the tile edge so no
+  backing shows around them; grey tiles on the simulator, or a stand-in icon
+  with `picks=4,2&icon=20`). The sheet has one card and no Done
   button. With picks the card is dark while blocking is on
   (`#blockedAppsCardOn`, "4 apps and 2 categories wait for you" and the
   reminder time) and white while it is off (`#blockedAppsCardOff`); the
@@ -98,8 +104,7 @@ navigation bar is hidden; the left-edge swipe still goes back.
   Continue (`#blockedAppsLeadInContinue`) raises Apple's alert. When iOS
   refuses, it shows why (`#blockedAppsScreenTimeRefused`) and a Try again
   (`#blockedAppsTryAgain`). Home's blocking card, the Plus setup strip, and
-  the update-trial announcement open the same content as a sheet with the
-  glass close button (`#settingsSubScreenClose`). `settings-app-blocking`
+  the update-trial announcement open the same sheet. `settings-app-blocking`
   covers every state, `blocking-lead-in` the lead-in from the first three
   with `/screen-time-unasked`, `blocking-screen-time-refused` the refusal
   with `/screen-time-refused`.
@@ -137,7 +142,7 @@ navigation bar is hidden; the left-edge swipe still goes back.
   Method, Cycle day, Supply reminder and App blocking in turn. Cycle day: tap
   pill 3, swipe a week, drag the sheet away, and the row still reads Day 1.
   Supply reminder (clock pinned to 1 Dec): the date line follows each stepper
-  tap, the switch hides it, the back button and the left-edge swipe both
+  tap, the switch hides it, the close button and a drag down both
   return to Settings with the new value on the row.
 - `flows/settings-supply-reminder.flow` (ENG-271) — pins the clock on pill
   17 of 21 + 7, grants notifications, and dumps the pending requests to
@@ -224,8 +229,9 @@ navigation bar is hidden; the left-edge swipe still goes back.
 - `CycleDaySheet` (and the patch and ring `CycleDayEditor`) present at a
   partial `.height(N)` detent with no Cancel or Close button: dismiss by
   dragging it down or tapping the dimmed area above it.
-- Supply reminder and Language are pushed, not sheets: leave them with
-  `tap --id settingsSubScreenBack` (or a left-edge swipe).
+- Language is pushed, not a sheet: leave it with
+  `tap --id settingsSubScreenBack` (or a left-edge swipe). Supply reminder
+  and App blocking are sheets: `tap --id settingsSubScreenClose` or drag down.
 - `BlockedAppsEditor`'s "Done" button (`global.action.done` -> "Done") calls
   `saveSelectionAndReconcile` even with an empty selection — prefer the
   scrim-tap dismiss above if you only want to look at it.
