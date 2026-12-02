@@ -442,11 +442,7 @@ struct ShakeConfirmView: View {
 
             if travelFrom != nil {
                 // The pill as Home draws it, under the plate until the plate has faded away.
-                PackTodayBlister(
-                    kind: action.type == .pillSugar ? .sugarPill : .active,
-                    isPopped: motion.leave == .checkedIn,
-                    side: Self.plateDiameter
-                )
+                traveller
                 .opacity(motion.plated ? 0 : 1)
                 .animation(
                     .linear(duration: 0.01).delay(motion.plated ? ShakeMotion.smallPillHidesAt : ShakeMotion.smallPillShowsAt),
@@ -482,6 +478,24 @@ struct ShakeConfirmView: View {
                 .modifier(travel)
                 .accessibilityHidden(true)
             }
+        }
+    }
+
+    /// What Home draws in the slot: the patch or ring dish, or today's blister.
+    @ViewBuilder
+    private var traveller: some View {
+        if let photo = from?.photo {
+            Image(photo)
+                .resizable()
+                .scaledToFill()
+                .frame(width: Self.plateDiameter, height: Self.plateDiameter)
+                .clipShape(Circle())
+        } else {
+            PackTodayBlister(
+                kind: action.type == .pillSugar ? .sugarPill : .active,
+                isPopped: motion.leave == .checkedIn,
+                side: Self.plateDiameter
+            )
         }
     }
 

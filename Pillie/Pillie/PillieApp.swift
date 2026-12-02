@@ -258,6 +258,8 @@ struct PillieApp: App {
     @State private var packCardGalleryCard: String?
     @State private var iconGalleryRoute: PillieIconGalleryView.Route?
     @State private var showsCountdownCardGallery = false
+    /// `pillie://debug/countdown-card?card=patch-late` shows that one card.
+    @State private var countdownCardGalleryCard: String?
     #endif
     private static var isRunningTests: Bool {
         ProcessRuntime.isRunningTests
@@ -380,7 +382,7 @@ struct PillieApp: App {
                     PackCardGalleryView(only: packCardGalleryCard)
                 }
                 .fullScreenCover(isPresented: $showsCountdownCardGallery) {
-                    CountdownCardGalleryView()
+                    CountdownCardGalleryView(only: countdownCardGalleryCard)
                 }
                 .fullScreenCover(item: $iconGalleryRoute) { route in
                     NavigationStack {
@@ -924,6 +926,8 @@ struct PillieApp: App {
                 .queryItems?.first(where: { $0.name == "card" })?.value
             showsPackCardGallery = true
         case "/countdown-card":
+            countdownCardGalleryCard = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?.first(where: { $0.name == "card" })?.value
             showsCountdownCardGallery = true
         case "/icons":
             iconGalleryRoute = PillieIconGalleryView.Route(url: url)

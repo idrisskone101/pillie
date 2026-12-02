@@ -62,28 +62,24 @@ openurl "pillie://debug/fixed-now?at=off&lang=ja"
 wait label "Plusをオン" 15
 shot plus-ended-ja
 
-# Supply: a patch cycle that has run out.
+# A patch cycle that has run out has no strip: the card's button starts the new cycle (ENG-267).
 openurl "pillie://debug/plus-home?lang=en"
 openurl pillie://debug/fixed-now?at=2026-09-28T16:00:00Z
 openurl "pillie://debug/routine-day?method=patch&day=28&lang=en"
 wait id homeCountdownCard 15
 expect id homeBlockingLine  # picks=4,2 from the Plus ended step keeps blocking on, so no blocking strip
 openurl pillie://debug/fixed-now?at=2026-09-29T16:00:00Z
-wait id homeRefillStrip 15
-expect id homeRefillStripStart
-shot supply-en
-openurl "pillie://debug/fixed-now?at=2026-09-29T16:00:00Z&lang=de"
-wait text "Dieser Zyklus ist vorbei" 15
-shot supply-de
-openurl pillie://debug/fixed-now?at=off
-openurl "pillie://debug/plus-home?lang=en"
+wait text "Apply patch 1" 15
+expect id homeTakeButton
+shot new-cycle-no-strip
 
 # Right to left on real Home: Arabic needs the launch language, not only the in-app one.
+# The same new pack day, with the card's button and no strip.
 launch -AppleLanguages "(ar)" -AppleLocale ar
 openurl "pillie://debug/fixed-now?at=2026-09-29T16:00:00Z&lang=ar"
-wait id homeRefillStrip 15
-expect label "انتهت هذه الدورة"
-shot supply-ar-rtl
+wait id homeCountdownCard 15
+expect id homeTakeButton
+shot new-cycle-ar-rtl
 openurl pillie://debug/fixed-now?at=off
 openurl "pillie://debug/plus-home?lang=en"
 launch

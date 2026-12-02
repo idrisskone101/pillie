@@ -363,8 +363,9 @@ private struct HomeDueTagView: View {
     }
 }
 
-/// The menu's clear glass circle with the set's `more` (ENG-254, "A2 · Liquid glass").
-private struct HomePackMenuLabel: View {
+/// The menu's clear glass circle with the set's `more` (ENG-254, "A2 · Liquid glass"), on the
+/// pill card and the patch and ring card.
+struct HomePackMenuLabel: View {
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
     var body: some View {

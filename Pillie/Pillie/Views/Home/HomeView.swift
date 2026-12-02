@@ -19,7 +19,6 @@ struct HomeView: View {
     @Environment(\.tabCapsule) private var tabCapsule
     @State private var appeared = false
     @State private var hasAnimatedIn = false
-    @State private var showRefillConfirmation = false
     @State private var showShakeConfirm = false
     /// The log the shake cover confirms, kept while it closes: a late log clears `openCatchUp` at once.
     @State private var shakeLog: PillStore.TodayLog?
@@ -281,8 +280,8 @@ struct HomeView: View {
         }
     }
 
-    /// Whether a higher-priority Home "ask" card (Refill or Blocking) would render this
-    /// pass. Feeds the Review Prompt's `higherPriorityCardShowing` input so the
+    /// Whether a higher-priority Home ask (Plus ended, blocking setup, or new pack day's
+    /// button) would show this pass. Feeds the Review Prompt's `higherPriorityCardShowing` input so the
     /// lowest-priority rating ask yields — at most one ask per Home visit (#132).
     private var higherPriorityCardShowing: Bool {
         protectionOffContent != nil || blockingCardContent != nil || store.isRefillDue
@@ -320,17 +319,6 @@ struct HomeView: View {
         PlusSetupProgress.live(store: store)
     }
 
-    private var firstReminderLabel: String {
-        store.firstReminderHandoff?.localizedLine(locale: locale) ?? ""
-    }
-
-    /// The "Took it" chip's action while Today waits on the first reminder.
-    private var logBeforeFirstReminder: (() -> Void)? {
-        guard case .dueActionAwaitingFirstReminder(_, let requiresShakeConfirm) = todayActionState
-        else { return nil }
-        return { startTodayAction(requiresShakeConfirm: requiresShakeConfirm) }
-    }
-
     private var todayActionState: TodayActionState {
         TodayActionState.resolve(
             TodayActionState.Input(
@@ -353,7 +341,7 @@ struct HomeView: View {
         let isLate = if case .late = store.doseStanding(on: today) { true } else { false }
         let card = HomeCard(method: store.pack.method)
         let actionState = todayActionState
-        let take = card == .pack ? HomeTakeAction(actionState) : nil
+        let take = HomeTakeAction(actionState)
         return HomeScreenState(
             streak: store.currentStreak,
             strip: HomeStrip.first(
@@ -364,8 +352,6 @@ struct HomeView: View {
                 ) ? plusSetupProgress : nil,
                 blockingSetup: blockingCardContent,
                 protectionOff: protectionOffContent,
-                // A finished pill pack restarts from its card's button (ENG-256).
-                refill: store.isRefillDue && card != .pack,
                 reviewPrompt: reviewPromptContent
             ),
             card: card,
@@ -436,17 +422,6 @@ struct HomeView: View {
                                 .transition(.opacity)
                         }
 
-                        // At Accessibility Dynamic Type sizes the primary action belongs
-                        // in the scroll flow. Keeping the regular floating treatment here
-                        // would cover the expanded card below it and squeeze the long
-                        // localized label into the edge of the screen. The pill card
-                        // carries its own button.
-                        if dynamicTypeSize.isAccessibilitySize, state.card != .pack {
-                            floatingButton
-                                .padding(.bottom, 16)
-                                .modifier(FadeInUp(appeared: appeared, delay: 0.12))
-                        }
-
                         homeCard(state)
                             .environment(\.packCardSurface, cardSurface(state))
                             .environment(\.packCardFooterCeiling, takeButtonCeiling(state))
@@ -474,21 +449,7 @@ struct HomeView: View {
                     .animation(slotChange, value: strip)
                 }
                 .padding(.horizontal, PillieTheme.screenHorizontalPadding)
-                .padding(
-                    .bottom,
-                    dynamicTypeSize.isAccessibilitySize || state.card == .pack
-                        ? PillieTheme.scrollBottomPaddingDefault
-                        : PillieTheme.scrollBottomPaddingWithCTA
-                )
-            }
-
-            // The compact layout keeps the action persistently reachable. At large
-            // accessibility sizes it is rendered above in document order instead.
-            // The pill card's button lives in the card (ENG-263).
-            if !dynamicTypeSize.isAccessibilitySize, state.card != .pack {
-                floatingButton
-                    .padding(.horizontal, 24)
-                    .padding(.bottom, 100)
+                .padding(.bottom, PillieTheme.scrollBottomPaddingDefault)
             }
         }
         .background(PillieTheme.bg.ignoresSafeArea())
@@ -536,18 +497,6 @@ struct HomeView: View {
                 currentPlusAccess: current
             ) else { return }
             autoPresentTrialEndPaywallIfNeeded()
-        }
-        .alert(startNewConfirmation.title, isPresented: $showRefillConfirmation) {
-            Button(PillieLocalization.string(
-                "today.pack.start_new.confirm",
-                locale: locale
-            )) {
-                startNewPackOrCycle()
-                ProductAnalyticsTelemetry.live.newPackOrCycleStarted()
-            }
-            Button(PillieLocalization.string("global.action.not_now", locale: locale), role: .cancel) {}
-        } message: {
-            Text(startNewConfirmation.body)
         }
         .sheet(isPresented: $showBlockingSetup) {
             BlockedAppsEditor(surface: blockingEditorSurface)
@@ -670,153 +619,6 @@ struct HomeView: View {
         #endif
     }
 
-    // MARK: - Floating Button
-
-    @ViewBuilder
-    private var floatingButton: some View {
-        let state = todayActionState
-        Group {
-            switch state {
-            case .refillDue:
-                Button {
-                    showRefillConfirmation = true
-                    ProductAnalyticsTelemetry.live.newPackOrCyclePrompted()
-                } label: {
-                    Group {
-                        if dynamicTypeSize.isAccessibilitySize {
-                            accessibilityFloatingButtonLabel(
-                                state.localizedPrimaryLabel(locale: locale)
-                            )
-                        } else {
-                            HStack(spacing: 8) {
-                                Image(systemName: "arrow.triangle.2.circlepath")
-                                    .font(.system(size: 16, weight: .semibold))
-                                Text(state.localizedPrimaryLabel(locale: locale))
-                            }
-                        }
-                    }
-                }
-                .buttonStyle(.pillieDark)
-                .transition(ctaStateTransition)
-            case .completed:
-                Button {
-                    undoTodayAction()
-                } label: {
-                    Group {
-                        if dynamicTypeSize.isAccessibilitySize {
-                            accessibilityFloatingButtonLabel(
-                                state.localizedPrimaryLabel(locale: locale)
-                            )
-                        } else {
-                            HStack(spacing: 8) {
-                                Image(systemName: "arrow.uturn.backward")
-                                    .font(.system(size: 16, weight: .semibold))
-                                Text(state.localizedPrimaryLabel(locale: locale))
-                            }
-                        }
-                    }
-                }
-                .buttonStyle(PillieTakenButtonStyle())
-                .transition(ctaStateTransition)
-            case .noActionDue:
-                Button {
-                    // No due action for today.
-                } label: {
-                    Group {
-                        if dynamicTypeSize.isAccessibilitySize {
-                            accessibilityFloatingButtonLabel(
-                                state.localizedPrimaryLabel(locale: locale)
-                            )
-                        } else {
-                            HStack(spacing: 8) {
-                                Image(systemName: "calendar")
-                                    .font(.system(size: 16, weight: .semibold))
-                                Text(state.localizedPrimaryLabel(locale: locale))
-                            }
-                        }
-                    }
-                }
-                .buttonStyle(PillieTakenButtonStyle())
-                .allowsHitTesting(false)
-                .transition(ctaStateTransition)
-            case .dueAction(_, let requiresShakeConfirm):
-                Button {
-                    startTodayAction(requiresShakeConfirm: requiresShakeConfirm)
-                } label: {
-                    Group {
-                        if dynamicTypeSize.isAccessibilitySize {
-                            accessibilityFloatingButtonLabel(
-                                state.localizedPrimaryLabel(locale: locale)
-                            )
-                        } else {
-                            HStack(spacing: 8) {
-                                Circle()
-                                    .fill(.white.opacity(0.2))
-                                    .frame(width: 32, height: 32)
-                                    .overlay(
-                                        Image(systemName: "checkmark")
-                                            .font(.system(size: 14, weight: .semibold))
-                                            .foregroundStyle(.white)
-                                    )
-                                Text(state.localizedPrimaryLabel(locale: locale))
-                            }
-                        }
-                    }
-                }
-                .buttonStyle(.pillieDark)
-                .transition(ctaStateTransition)
-            case .dueActionAwaitingFirstReminder:
-                // The line is information; only the chip logs.
-                HStack(spacing: 8) {
-                    Group {
-                        if dynamicTypeSize.isAccessibilitySize {
-                            accessibilityFloatingButtonLabel(firstReminderLabel)
-                        } else {
-                            HStack(spacing: 8) {
-                                Image(systemName: "bell")
-                                    .font(.system(size: 16, weight: .semibold))
-                                Text(firstReminderLabel)
-                            }
-                        }
-                    }
-                    .accessibilityElement(children: .combine)
-
-                    if let log = logBeforeFirstReminder {
-                        Spacer(minLength: 0)
-                        Button(action: log) {
-                            Text(state.localizedPrimaryLabel(locale: locale))
-                                .font(.pillie(15, weight: .semibold))
-                                .foregroundStyle(.white)
-                                .padding(.horizontal, 18)
-                                .frame(height: PillieTheme.ctaHeight - 24)
-                                .background(PillieTheme.dark, in: Capsule())
-                        }
-                        .buttonStyle(.plain)
-                        .fixedSize()
-                        .accessibilityIdentifier("firstReminderTookIt")
-                    }
-                }
-                .padding(.leading, 22)
-                .padding(.trailing, 12)
-                .takenCapsule()
-                .onAppear { ProductAnalyticsTelemetry.live.firstReminderStateShown() }
-                .transition(ctaStateTransition)
-            }
-        }
-        .animation(unifiedStateTransition, value: store.isTodayTaken)
-        .animation(unifiedStateTransition, value: store.isRefillDue)
-        .animation(unifiedStateTransition, value: store.todayDueAction == nil)
-        .animation(unifiedStateTransition, value: store.openCatchUp == nil)
-    }
-
-    private func accessibilityFloatingButtonLabel(_ label: String) -> some View {
-        Text(label)
-            .lineLimit(1)
-            .minimumScaleFactor(0.55)
-            .allowsTightening(true)
-            .frame(maxWidth: .infinity)
-    }
-
     // MARK: - Card and slot
 
     /// The card sits straight in the scroll content, never in a lazy container, so the
@@ -833,7 +635,15 @@ struct HomeView: View {
                 onTake: handleTake
             )
         case .countdown(let method):
-            HomeCountdownCard(method: method, holdsTodayLog: shake.holdsTodayLog)
+            HomeCountdownCard(
+                method: method,
+                holdsTodayLog: shake.holdsTodayLog,
+                logArrival: logArrival,
+                wash: shakeWash,
+                take: state.take,
+                dueTag: state.dueTag,
+                onTake: handleTake
+            )
         }
     }
 
@@ -842,7 +652,7 @@ struct HomeView: View {
         case .take(let requiresShakeConfirm):
             startTodayAction(requiresShakeConfirm: requiresShakeConfirm)
         case .startPackAndTake:
-            store.startNewPack()
+            startNewPackOrCycle()
             ProductAnalyticsTelemetry.live.newPackOrCycleStarted()
             if case .take(let requiresShakeConfirm)? = HomeTakeAction(todayActionState) {
                 startTodayAction(requiresShakeConfirm: requiresShakeConfirm)
@@ -885,8 +695,6 @@ struct HomeView: View {
             handleBlockingCardAction()
         case .blockingSetupDismiss:
             dismissBlockingCard()
-        case .refill:
-            showRefillConfirmation = true
         case .reviewPositive:
             handleReviewPromptPositive()
         case .reviewNegative:
@@ -919,13 +727,6 @@ struct HomeView: View {
                 .day()
                 .month(.wide)
                 .locale(locale)
-        )
-    }
-
-    private var startNewConfirmation: CycleNounPresentation.StartNewConfirmation {
-        CycleNounPresentation.startNewConfirmation(
-            for: store.pack.method,
-            locale: locale
         )
     }
 
@@ -975,6 +776,7 @@ struct HomeView: View {
         return ShakeOrigin(
             card: card,
             pill: pillSpot.frame,
+            photo: pillSpot.photo,
             fill: tone == .late ? PillieTheme.lateAmber : PillieTheme.coral
         )
     }
@@ -1021,11 +823,15 @@ struct HomeView: View {
     /// The card's surface, with the check-in's wash while the shake screen lands on it.
     private func cardSurface(_ state: HomeScreenState) -> PackCardSurface {
         var surface = state.tone.surface
-        if shake.keepsCoral, state.tone == .done, !isCalm {
-            let coral = HomeCardTone.due.surface
-            surface.wash = PackCardWash(from: coral.fill, shadow: coral.shadow, spread: shake == .washing ? 1 : 0)
-        }
+        if state.tone == .done { surface.wash = shakeWash }
         return surface
+    }
+
+    /// Coral under a taken card while the shake screen lands on it, then sage spreading over it.
+    private var shakeWash: PackCardWash? {
+        guard shake.keepsCoral, !isCalm else { return nil }
+        let coral = HomeCardTone.due.surface
+        return PackCardWash(from: coral.fill, shadow: coral.shadow, spread: shake == .washing ? 1 : 0)
     }
 
     private func withoutAnimation(_ body: () -> Void) {
@@ -1067,26 +873,6 @@ struct HomeView: View {
         withAnimation(feedbackResponse.motionProfile.animation) {
             store.startNewPack()
         }
-    }
-}
-
-// MARK: - Taken Button Style
-
-private struct PillieTakenButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label.takenCapsule()
-    }
-}
-
-private extension View {
-    func takenCapsule() -> some View {
-        font(.pillie(18, weight: .semibold))
-            .foregroundStyle(PillieTheme.textPrimary)
-            .pillieAdaptiveLineLimit(minimumScaleFactor: 0.65)
-            .frame(maxWidth: .infinity)
-            .frame(height: PillieTheme.ctaHeight)
-            .background(PillieTheme.sage)
-            .clipShape(Capsule())
     }
 }
 

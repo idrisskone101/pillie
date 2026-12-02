@@ -87,6 +87,57 @@ struct PackCardWashShape: Shape {
 @MainActor
 final class ScreenSpot {
     var frame: CGRect?
+    /// The photo drawn there, when it is not a pack blister (the patch or ring dish).
+    var photo: String?
+}
+
+/// Writes its global frame into the spot on layout. Nil reports nothing.
+struct ReportsSpot: ViewModifier {
+    let spot: ScreenSpot?
+    var photo: String?
+
+    func body(content: Content) -> some View {
+        if let spot {
+            content
+                .onGeometryChange(for: CGRect.self) {
+                    $0.frame(in: .global)
+                } action: { frame in
+                    spot.frame = frame
+                }
+                .onChange(of: photo, initial: true) { _, photo in
+                    spot.photo = photo
+                }
+        } else {
+            content
+        }
+    }
+}
+
+/// A Home card's surface: its colour, and during a check-in's wash the new colour
+/// spreading from `center` (the pill or the dish) in the card's own space.
+struct PackCardBackground: View {
+    let surface: PackCardSurface
+    let center: CGPoint
+    let startRadius: CGFloat
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: PillieTheme.cardRadius, style: .continuous)
+        let wash = surface.wash
+        shape
+            .fill(wash?.from ?? surface.fill)
+            .shadow(
+                color: wash.map { $0.spread >= 1 ? surface.shadow : $0.shadow } ?? surface.shadow,
+                radius: surface.shadowRadius,
+                y: surface.shadowY
+            )
+            .overlay {
+                if let wash {
+                    PackCardWashShape(center: center, spread: wash.spread, startRadius: startRadius)
+                        .fill(surface.fill)
+                        .clipShape(shape)
+                }
+            }
+    }
 }
 
 /// How today's log reaches the card.

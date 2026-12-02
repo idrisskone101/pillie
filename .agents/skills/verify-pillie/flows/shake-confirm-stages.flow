@@ -61,7 +61,7 @@ openurl pillie://debug/fixed-now?at=2026-09-28T16:00:00Z
 openurl "pillie://debug/routine-day?method=patch&day=1&lang=en"
 tap --id homeBlockingStatusCardDismiss
 gone id homeBlockingStatusCard 10
-tap --label "Apply patch"
+tap --id homeTakeButton
 wait id shakeConfirmStage 10
 expect text "Apply patch · Day 1 of 28"
 shot patch-apply-open
@@ -89,7 +89,7 @@ wait text "On today" 15
 # carry the streak from the apply above.
 # The old patch folded on the new pouch, then the same tear.
 openurl pillie://debug/fixed-now?at=2026-10-05T16:00:00Z
-tap --label "Change patch"
+tap --id homeTakeButton
 wait text "Shake to keep it going" 10
 shot patch-change-open
 tap --id shakeConfirmStage
@@ -115,7 +115,7 @@ wait text "On today" 15
 # shut. Day 15's change was never logged, so the streak is broken and the
 # headline stays generic.
 openurl pillie://debug/fixed-now?at=2026-10-19T16:00:00Z
-tap --label "Remove patch"
+tap --id homeTakeButton
 wait id shakeConfirmStage 10
 expect text "Shake to check in"
 shot patch-remove-open
@@ -138,7 +138,7 @@ wait text "Off today" 15
 # Ring insert, day 1 of a new ring routine: no streak yet.
 openurl pillie://debug/fixed-now?at=2026-09-28T16:00:00Z
 openurl "pillie://debug/routine-day?method=ring&day=1&lang=en"
-tap --label "Insert ring"
+tap --id homeTakeButton
 wait id shakeConfirmStage 10
 shot ring-insert-open
 tap --id shakeConfirmStage
@@ -162,7 +162,7 @@ wait text "In today" 15
 
 # Ring remove, day 22: the ring comes out and is tucked back into its pouch.
 openurl pillie://debug/fixed-now?at=2026-10-19T16:00:00Z
-tap --label "Remove ring"
+tap --id homeTakeButton
 wait text "Shake to keep it going" 10
 shot ring-remove-open
 tap --id shakeConfirmStage

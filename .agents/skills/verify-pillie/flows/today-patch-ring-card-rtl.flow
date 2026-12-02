@@ -1,0 +1,18 @@
+# The patch and ring card right to left (ENG-267): the strip runs from the
+# right, the beads count counter-clockwise from the top, and the badges sit on
+# the mirrored side. `-AppleLanguages` flips the layout; `?lang=ar` alone does not.
+launch -AppleLanguages "(ar)" -AppleLocale ar_SA
+wait id developerMenuAvatarButton 15
+openurl "pillie://debug/countdown-card?card=patch-on&lang=ar"
+wait id countdown-card-patch-on 10
+shot patch-on-rtl
+openurl "pillie://debug/countdown-card?card=ring-late&lang=ar"
+wait id countdown-card-ring-late 10
+expect id homeCountdownLateInfo
+shot ring-late-rtl
+openurl "pillie://debug/countdown-card?card=ring-in&lang=ar"
+wait id countdown-card-ring-in 10
+shot ring-in-rtl
+openurl "pillie://debug/countdown-card?card=patch-changed&lang=ar"
+wait id countdown-card-patch-changed 10
+shot patch-changed-rtl

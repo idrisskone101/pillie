@@ -11,8 +11,10 @@ import SwiftUI
 /// Where the shake screen opens from and lands back on, in global points.
 struct ShakeOrigin: Equatable {
     var card: CGRect
-    /// Today's blister, the one thing that travels. Nil for a card with no pill (patch, ring).
+    /// Today's blister or the dish, the one thing that travels. Nil when the card shows neither.
     var pill: CGRect?
+    /// The dish's photo. Nil draws today's pack blister.
+    var photo: String?
     /// The card's colour: coral, or amber on a late day.
     var fill: Color
 }

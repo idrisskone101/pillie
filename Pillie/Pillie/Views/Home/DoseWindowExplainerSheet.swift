@@ -71,37 +71,6 @@ struct DoseWindowExplainerSheet: View {
     }
 }
 
-/// The small ⓘ after Home's late line that opens `DoseWindowExplainerSheet`.
-struct LateInfoButton: View {
-    let action: () -> Void
-
-    @Environment(\.locale) private var locale
-
-    var body: some View {
-        Button(action: action) {
-            Image(systemName: "info")
-                .font(.system(size: 11, weight: .semibold))
-        }
-        .buttonStyle(LateInfoButtonStyle())
-        .accessibilityLabel(PillieLocalization.string("home.window.info", locale: locale))
-    }
-}
-
-/// A 20 pt circle that answers to a 44 pt touch without taking more room in the line.
-private struct LateInfoButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .foregroundStyle(configuration.isPressed ? Color.white : PillieTheme.amberText)
-            .frame(width: 20, height: 20)
-            .background(Circle().fill(configuration.isPressed ? PillieTheme.amber : Self.fill))
-            .padding(12)
-            .contentShape(Rectangle())
-            .padding(-12)
-    }
-
-    private static let fill = Color(hex: "FBEBDD")
-}
-
 /// One amber bar from the reminder that opened the window to the next one. Midnight is a notch in the bar,
 /// joined by a leader to its label above, so nothing below the bar reads as its marker.
 private struct DoseWindowRibbon: View {

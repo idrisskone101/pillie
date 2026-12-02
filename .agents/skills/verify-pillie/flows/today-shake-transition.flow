@@ -1,4 +1,4 @@
-# ENG-266: the Home card grows into the shake screen and back.
+# ENG-266: the Home card grows into the shake screen and back, for pill, patch and ring.
 # The card is amber here (yesterday was missed), so the surface also goes amber to coral.
 # Open and Cancel land on the same due card. A check-in lands on the taken card,
 # which turns sage from the pill. The reminder strip must not arrive while the
@@ -42,6 +42,51 @@ wait id homeUndoButton 10
 expect text "Taken today at"
 sleep 1
 shot home-after-check-in
+
+# Patch, day 1: the dish is what travels. Cancel, then the dish itself opens the screen
+# again (it does what the button does) and the check-in lands on the taken card.
+openurl pillie://debug/fixed-now?at=2026-09-28T16:00:00Z
+openurl "pillie://debug/routine-day?method=patch&day=1&lang=en"
+tap --id homeBlockingStatusCardDismiss
+gone id homeBlockingStatusCard 10
+wait id homeTakeButton 10
+shot patch-due
+tap --id homeTakeButton
+wait id shakeConfirmStage 10
+sleep 1
+shot patch-shake-open
+tap --id shakeCancel
+gone id shakeConfirmStage 10
+wait id homeTakeButton 10
+sleep 1
+shot patch-after-cancel
+tap --id homeCountdownDial
+wait id shakeConfirmStage 10
+tap --id shakeTapToConfirmFallback
+wait id shakeLoggedNote 10
+gone id shakeConfirmStage 10
+wait text "On today" 15
+sleep 1
+shot patch-after-check-in
+
+# Ring, day 1.
+openurl "pillie://debug/routine-day?method=ring&day=1&lang=en"
+wait id homeTakeButton 10
+tap --id homeTakeButton
+wait id shakeConfirmStage 10
+sleep 1
+shot ring-shake-open
+tap --id shakeCancel
+gone id shakeConfirmStage 10
+wait id homeTakeButton 10
+tap --id homeTakeButton
+wait id shakeConfirmStage 10
+tap --id shakeTapToConfirmFallback
+wait id shakeLoggedNote 10
+gone id shakeConfirmStage 10
+wait text "In today" 15
+sleep 1
+shot ring-after-check-in
 
 # The probe relaunches the app, which drops the pinned clock. A pack restarted from
 # the pack type sheet has pill 1 due today, so it opens, cancels, opens, checks in

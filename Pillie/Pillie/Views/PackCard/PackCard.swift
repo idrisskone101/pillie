@@ -174,30 +174,8 @@ struct PackCard<Header: View, Footer: View>: View {
 
     // MARK: Surface
 
-    /// The card's colour, and during a check-in's wash the new colour spreading from today's pill.
     private func background(layout: PackCardLayout) -> some View {
-        let shape = RoundedRectangle(cornerRadius: PillieTheme.cardRadius, style: .continuous)
-        let wash = surface.wash
-        return shape
-            .fill(wash?.from ?? surface.fill)
-            .shadow(
-                color: wash.map { $0.spread >= 1 ? surface.shadow : $0.shadow } ?? surface.shadow,
-                radius: surface.shadowRadius,
-                y: surface.shadowY
-            )
-            .overlay {
-                if let wash {
-                    GeometryReader { proxy in
-                        PackCardWashShape(
-                            center: washCenter(layout: layout, in: proxy.size),
-                            spread: wash.spread,
-                            startRadius: 23 * tileScale
-                        )
-                        .fill(surface.fill)
-                    }
-                    .clipShape(shape)
-                }
-            }
+        PackCardBackground(surface: surface, center: washCenter(layout: layout), startRadius: 23 * tileScale)
     }
 
     /// Today's place among the tiles on the page in view.
@@ -207,10 +185,11 @@ struct PackCard<Header: View, Footer: View>: View {
         return page.contains(todayIndex) ? todayIndex - page.lowerBound : nil
     }
 
-    /// Today's pill in the card's own space, or the card's middle when the pill is on another page.
-    private func washCenter(layout: PackCardLayout, in size: CGSize) -> CGPoint {
+    /// Today's pill in the card's own space, or the pack's middle when the pill is on another page.
+    private func washCenter(layout: PackCardLayout) -> CGPoint {
+        let size = CGSize(width: gridWidth + 32, height: rideTop + pageHeight)
         guard let slot = todaySlot(layout: layout) else {
-            return CGPoint(x: size.width / 2, y: size.height / 2)
+            return CGPoint(x: size.width / 2, y: rideTop + pageHeight / 2)
         }
         let column = CGFloat(slot % PackCardLayout.daysPerWeek)
         let row = CGFloat(slot / PackCardLayout.daysPerWeek)
@@ -429,23 +408,6 @@ struct PackCard<Header: View, Footer: View>: View {
         case .missed: "pack_card.tile.state.missed"
         }
         return PillieLocalization.string(key, locale: locale)
-    }
-}
-
-/// Writes its global frame into the spot on layout. Nil reports nothing.
-private struct ReportsSpot: ViewModifier {
-    let spot: ScreenSpot?
-
-    func body(content: Content) -> some View {
-        if let spot {
-            content.onGeometryChange(for: CGRect.self) {
-                $0.frame(in: .global)
-            } action: { frame in
-                spot.frame = frame
-            }
-        } else {
-            content
-        }
     }
 }
 
@@ -688,7 +650,8 @@ extension PackCard where Footer == EmptyView {
 /// end is below it. Scroll geometry drives the lift through `visualEffect`, so a
 /// scroll re-renders nothing. The pack slides under it through a 16 pt fade into
 /// the card colour, which fills down to the card's end; the card's clip cuts the rest.
-private struct PackCardFooterRide<Content: View>: View {
+/// The Take button riding above the tab capsule (ENG-253), on the pill card and the patch and ring card.
+struct PackCardFooterRide<Content: View>: View {
     let fill: Color
     let ceiling: CGFloat?
     let rideLimit: CGFloat
