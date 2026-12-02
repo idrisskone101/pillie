@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// The slot above Home's card. It holds one strip, drawn as today's card until ENG-264 restyles them.
+/// The slot above Home's card. It holds one strip (`HomeStrip.first`), each one a `HomeStripRow`.
 struct HomeSlot: View {
     let strip: HomeStrip
     let onAction: (HomeStrip.Action) -> Void
@@ -13,7 +13,7 @@ struct HomeSlot: View {
     var body: some View {
         switch strip {
         case .remindersOff:
-            StatusCard()
+            RemindersOffStrip()
         case .plusSetup(let progress):
             PlusSetupStrip(progress: progress) {
                 ProductAnalyticsTelemetry.live.plusSetupStripTapped(completedCount: progress.completedCount)

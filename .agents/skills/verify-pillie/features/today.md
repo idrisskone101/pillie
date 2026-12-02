@@ -15,9 +15,14 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   Debug) and "Today" with `#homeStreakChip` ("Your streak, N"). A streak of
   zero has no chip (ENG-256); it appears with the first check-in.
 - `today-slot` shows the first strip that applies, in `HomeStrip.first`
-  order: "Reminders are off" (today's status card, only while notifications
-  were refused before the first reminder), Plus setup, Protection off,
-  blocking setup, refill, review prompt. Never two at once.
+  order (ENG-264): "Reminders are off" (`#homeRemindersOffStrip`, only while
+  notifications were refused before the first reminder), Plus setup, "App
+  blocking isn't set up", "App blocking is off" (Plus ended), the supply strip
+  (patch and ring), the review prompt. Never two at once. Every strip is one
+  `HomeStripRow` (board "A2 · States and modules"): a round mark, a title, one
+  line, one action. A strip fades where it stands while the card moves into or
+  out of its place; nothing animates while the app is in the background. The
+  first reminder is not a strip: it lives in the card's tag (ENG-256).
 - `today-card-tone` paints the pack card coral when a pill is due, amber when
   late, sage once taken, lavender on a break with nothing to take
   (`HomeCardTone`). The countdown card stays white until ENG-267.
@@ -63,16 +68,19 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   (patch and ring: the floating CTA), then Shake to Confirm (or its
   tap-to-confirm fallback), which marks today taken. Undo on the taken
   card (patch and ring: the floating button) undoes it.
-- `today-blocking-card` shows `homeBlockingStatusCard` while app blocking
-  isn't set up yet. Its X hides it until a check-in next goes late or is
+- `today-blocking-card` shows `homeBlockingStatusCard` ("App blocking isn't
+  set up", underlined "Set it up"; free accounts read "Add app blocking")
+  while app blocking isn't set up yet. The whole strip
+  (`#homeBlockingStatusCardCTA`) opens setup. Its X hides it until a check-in next goes late or is
   missed, when the setup card comes back once; a second X is final
   (`BlockingCardDismissal`). The locked card a free account sees stays away
   after one X. During the trial the card still waits for a finished Plus
   setup sheet and trial day 3.
-- `today-protection-off` shows `homeProtectionOffCard` once Plus Access ends
-  for a user who had saved blocker config — persistent, no dismissal.
-- `today-refill-banner` shows the refill strip once a patch or ring cycle is
-  fully elapsed. A finished pill pack has no strip: its card starts the next
+- `today-protection-off` shows `homeProtectionOffCard` ("App blocking is off",
+  "Your setup is saved", `#homeProtectionOffCardCTA` "Turn Plus on") once Plus
+  Access ends for a user who had saved blocker config. Persistent, no dismissal.
+- `today-refill-banner` shows the supply strip (`#homeRefillStrip`, "Start
+  new" `#homeRefillStripStart`) once a patch or ring cycle is fully elapsed. A finished pill pack has no strip: its card starts the next
   pack (ENG-256).
 - `today-review-prompt` shows `homeReviewPromptCard` once an unbroken Streak
   clears the method-aware threshold and no higher-priority card is showing;
@@ -132,6 +140,16 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   Streak. The flow dismisses the blocking card first (it always renders on
   a fresh, unconfigured pack and outranks the review ask) before proving
   `homeReviewPromptCard`, then dismisses it.
+- `flows/today-slot-strips.flow` — every strip in the slot on real Home, one
+  at a time (ENG-264): "App blocking isn't set up" (`/plus-home`, also in
+  German and Japanese), Plus setup over blocking
+  (`/trial-activation-hub`), the review prompt after the blocking X, "App
+  blocking is off" (`/trial-end-paywall?terms=soft&cohort=blocker&picks=4,2`,
+  then the wall's close button) and the patch supply strip
+  (`/routine-day?method=patch&day=28`, then one day later). German and
+  Japanese shots for each strip with words that can wrap, and the supply strip
+  again after an Arabic launch for right to left. "Reminders are off"
+  is in `today-first-reminder-denied.flow`.
 - `flows/today-first-reminder.flow` — real onboarding on pill 1 with "Not yet"
   at a pinned 12:30 PM and an 8 PM reminder. The card's tag reads "First
   reminder 8:00 PM" with the bell, there is no `#firstReminderTookIt` chip,
@@ -147,8 +165,9 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
 - `flows/today-first-reminder-denied.flow` — the same onboarding as
   `today-first-reminder.flow`, but the notification prompt is denied
   (ENG-169). The card shows the normal "Take pill 1" and a "Due 8:00 PM"
-  tag, and the slot holds the "Reminders are off" strip (today's status card)
-  with a `#remindersOffTurnOn` chip.
+  tag, and the slot holds the "Reminders are off" strip ("No nudge at
+  8:00 PM") with a dark `#remindersOffTurnOn` button, then the same strip in
+  German and Japanese.
   The flow does not tap the chip: the simulator's Settings reopens wherever
   it was last left.
 - `flows/today-pack-card.flow` — the pack card's last hormone pill, sugar

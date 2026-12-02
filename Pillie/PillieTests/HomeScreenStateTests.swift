@@ -12,45 +12,61 @@ import Testing
 @testable import Pillie
 
 struct HomeStripTests {
-    private let protectionOff = ProtectionOffCardContent(title: "Off", detail: "Ended", ctaTitle: "Turn on")
-    private let setup = PlusSetupProgress(completed: [])
+    private static let setup = PlusSetupProgress(completed: [])
+    private static let blocking = BlockingStatusCardContent(title: "Not set up", ctaTitle: "Set it up", isLocked: false)
+    private static let protectionOff = ProtectionOffCardContent(title: "Off", detail: "Saved", ctaTitle: "Turn Plus on")
+    private static let review = ReviewPromptCardContent(headline: "Enjoying?", body: "So far?", positiveTitle: "Yes", negativeTitle: "No")
+
+    /// The ticket's order, top wins (ENG-264).
+    private static let order: [HomeStrip] = [
+        .remindersOff,
+        .plusSetup(setup),
+        .blockingSetup(blocking),
+        .protectionOff(protectionOff),
+        .refill,
+        .reviewPrompt(review),
+    ]
+
+    private static func first(applying strips: [HomeStrip]) -> HomeStrip? {
+        HomeStrip.first(
+            remindersOff: strips.contains(.remindersOff),
+            plusSetup: strips.contains(.plusSetup(setup)) ? setup : nil,
+            blockingSetup: strips.contains(.blockingSetup(blocking)) ? blocking : nil,
+            protectionOff: strips.contains(.protectionOff(protectionOff)) ? protectionOff : nil,
+            refill: strips.contains(.refill),
+            reviewPrompt: strips.contains(.reviewPrompt(review)) ? review : nil
+        )
+    }
 
     @Test func `nothing applies, the slot is empty`() {
-        #expect(HomeStrip.first(
-            remindersOff: false, plusSetup: nil, protectionOff: nil,
-            blockingSetup: nil, refill: false, reviewPrompt: nil
-        ) == nil)
+        #expect(Self.first(applying: []) == nil)
     }
 
-    @Test func `reminders off wins over every other strip`() {
-        #expect(HomeStrip.first(
-            remindersOff: true, plusSetup: setup, protectionOff: protectionOff,
-            blockingSetup: nil, refill: true, reviewPrompt: nil
-        ) == .remindersOff)
+    @Test(arguments: order)
+    func `a strip alone takes the slot`(strip: HomeStrip) {
+        #expect(Self.first(applying: [strip]) == strip)
     }
 
-    @Test func `plus setup comes before the protection off card`() {
-        #expect(HomeStrip.first(
-            remindersOff: false, plusSetup: setup, protectionOff: protectionOff,
-            blockingSetup: nil, refill: true, reviewPrompt: nil
-        ) == .plusSetup(setup))
+    @Test func `of every pair, the higher strip wins`() {
+        for (high, higher) in Self.order.enumerated() {
+            for lower in Self.order.dropFirst(high + 1) {
+                #expect(Self.first(applying: [lower, higher]) == higher, "\(higher) over \(lower)")
+            }
+        }
     }
 
-    @Test func `refill shows once nothing above it applies`() {
-        #expect(HomeStrip.first(
-            remindersOff: false, plusSetup: nil, protectionOff: nil,
-            blockingSetup: nil, refill: true, reviewPrompt: nil
-        ) == .refill)
+    @Test func `with every strip applying, reminders off wins`() {
+        #expect(Self.first(applying: Self.order) == .remindersOff)
     }
 
     @Test func `the review prompt is not read while a higher strip shows`() {
         var asked = false
         let strip = HomeStrip.first(
-            remindersOff: false, plusSetup: nil, protectionOff: protectionOff,
-            blockingSetup: nil, refill: false,
+            remindersOff: false, plusSetup: nil, blockingSetup: nil,
+            protectionOff: Self.protectionOff, refill: false,
             reviewPrompt: { asked = true; return nil }()
         )
-        #expect(strip == .protectionOff(protectionOff))
+        #expect(strip == .protectionOff(Self.protectionOff))
         #expect(asked == false)
     }
 }

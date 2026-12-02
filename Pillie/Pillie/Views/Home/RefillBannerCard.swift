@@ -2,6 +2,10 @@
 //  RefillBannerCard.swift
 //  Pillie
 //
+//  The supply strip in Home's slot once a patch or ring cycle has run out
+//  (ENG-264). A finished pill pack has no strip: its card starts the next pack
+//  (ENG-256).
+//
 
 import SwiftUI
 
@@ -11,56 +15,21 @@ struct RefillBannerCard: View {
     let onRefill: () -> Void
 
     var body: some View {
-        VStack(spacing: 16) {
-            // Icon
-            Circle()
-                .fill(PillieTheme.coral)
-                .frame(width: 48, height: 48)
-                .overlay(
-                    Image(systemName: "arrow.triangle.2.circlepath")
-                        .font(.system(size: 22, weight: .semibold))
-                        .foregroundStyle(.white)
-                )
-
-            // Title
-            Text(SettingsPresentation.supplyReminderTitle(
-                method: store.pack.method,
-                locale: locale
-            ))
-                .font(.pillie(20, weight: .bold))
-                .foregroundStyle(PillieTheme.textPrimary)
-
-            // Subtitle
-            Text(CycleNounPresentation.startNewConfirmation(
-                for: store.pack.method,
-                locale: locale
-            ).body)
-                .font(.pillieBody())
-                .foregroundStyle(PillieTheme.textMuted)
-                .multilineTextAlignment(.center)
-
-            // CTA
-            Button(action: onRefill) {
-                HStack(spacing: 8) {
-                    Image(systemName: "arrow.triangle.2.circlepath")
-                        .font(.system(size: 16, weight: .semibold))
-                    Text(PillieLocalization.string(
-                        "today.pack.start_new.confirm",
-                        locale: locale
-                    ))
-                }
-            }
-            .buttonStyle(.pillieDark)
+        HomeStripRow(title: SettingsPresentation.supplyReminderTitle(method: store.pack.method, locale: locale), actionDropsWhenTight: true) {
+            HomeStripMark(glyph: .refresh, tone: .ink, background: PillieTheme.coral)
+        } line: {
+            HomeStripLine(text: PillieLocalization.string("today.refill.detail.cycle", locale: locale))
+        } action: {
+            HomeStripButton(
+                title: PillieLocalization.string("today.pack.start_new.confirm", locale: locale),
+                style: .quiet,
+                action: onRefill
+            )
+            .accessibilityIdentifier("homeRefillStripStart")
         }
-        .padding(20)
-        .frame(maxWidth: .infinity)
-        .background(PillieTheme.coralLight)
-        .clipShape(RoundedRectangle(cornerRadius: PillieTheme.cardRadius))
-        .overlay(
-            RoundedRectangle(cornerRadius: PillieTheme.cardRadius)
-                .stroke(PillieTheme.coral.opacity(0.3), lineWidth: 1)
-        )
-        .shadow(color: PillieTheme.cardShadow, radius: PillieTheme.cardShadowRadius, y: PillieTheme.cardShadowY)
+        .homeStripSurface()
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("homeRefillStrip")
     }
 }
 
