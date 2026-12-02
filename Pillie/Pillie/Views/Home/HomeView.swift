@@ -809,7 +809,8 @@ struct HomeView: View {
             withAnimation(ShakeMotion.wash) { shake = .washing }
         default:
             // The wash has covered the card, so the plain sage surface takes over unseen.
-            withoutAnimation { shake = stage }
+            // A strip that waited now fades in on the slot's own animation.
+            shake = stage
         }
     }
 
