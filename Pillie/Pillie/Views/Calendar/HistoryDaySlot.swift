@@ -253,6 +253,58 @@ struct HistoryMonthGrabber: View {
     }
 }
 
+/// Returns History to today: today's month while the month is open, this week
+/// while it is folded (feedback F4). The host shows it only away from today.
+struct HistoryTodayButton: View {
+    let action: () -> Void
+
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        Button(action: action) {
+            Text(PillieLocalization.string("home.countdown.today", locale: locale))
+                .font(.pillie(14, weight: .bold))
+                .foregroundStyle(PillieTheme.textPrimary)
+                .lineLimit(1)
+                .padding(.horizontal, 12)
+                .frame(height: 28)
+                .background(PillieTheme.bg, in: Capsule())
+                .overlay(Capsule().strokeBorder(PillieTheme.hairline, lineWidth: 1))
+                // A 44 pt touch target that adds nothing to the header's height.
+                .padding(.vertical, 8)
+                .contentShape(Rectangle())
+                .padding(.vertical, -12)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("historyToday")
+    }
+}
+
+/// Names the dot under a patch change day or a new ring day (parity Y5).
+struct HistoryMarkerLegend: View {
+    let marker: HistoryDayCell.Marker
+
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Circle()
+                .fill(marker == .patchChange ? PillieTheme.patchChangeRose : PillieTheme.ringReinsertCoral)
+                .frame(width: 6, height: 6)
+            Text(PillieLocalization.string(
+                marker == .patchChange ? "history.legend.patch_change" : "history.legend.ring_reinsert",
+                locale: locale
+            ))
+            .font(.pillie(13, weight: .medium))
+            .foregroundStyle(PillieTheme.textMuted)
+            .lineLimit(1)
+        }
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("historyMarkerLegend")
+    }
+}
+
 /// Done, missed and the next break. Each hides at zero (ENG-256).
 struct HistoryStatChips: View, Equatable {
     let done: Int

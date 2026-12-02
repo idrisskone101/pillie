@@ -121,10 +121,3 @@ struct HistoryDayListRow: Equatable, Identifiable {
 
     var id: Date { date }
 }
-
-/// A run of day list rows, newest first, and where the next run starts.
-struct HistoryDayListPage: Equatable {
-    var rows: [HistoryDayListRow]
-    /// The newest day not read yet. Nil once the list has reached the first pack.
-    var next: Date?
-}
