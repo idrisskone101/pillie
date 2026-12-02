@@ -25,6 +25,34 @@ final class TabCapsuleLayoutTests: XCTestCase {
         XCTAssertEqual(layout.tabFrame(at: 2).minX, 7)
     }
 
+    func testAFingerSelectsTheNearestTab() {
+        let layout = TabCapsuleLayout(tabCount: 3, isRightToLeft: false)
+
+        XCTAssertEqual(layout.nearestTab(toX: -40), 0)
+        XCTAssertEqual(layout.nearestTab(toX: 69), 0)
+        XCTAssertEqual(layout.nearestTab(toX: 71), 1)
+        XCTAssertEqual(layout.nearestTab(toX: 137), 2)
+        XCTAssertEqual(layout.nearestTab(toX: 400), 2)
+    }
+
+    func testRightToLeftSelectsTheMirroredTab() {
+        let layout = TabCapsuleLayout(tabCount: 3, isRightToLeft: true)
+
+        XCTAssertEqual(layout.nearestTab(toX: 20), 2)
+        XCTAssertEqual(layout.nearestTab(toX: 103), 1)
+        XCTAssertEqual(layout.nearestTab(toX: 190), 0)
+    }
+
+    func testAHeldPillStaysBetweenTheEndSlots() {
+        for rightToLeft in [false, true] {
+            let layout = TabCapsuleLayout(tabCount: 3, isRightToLeft: rightToLeft)
+
+            XCTAssertEqual(layout.pillCenter(under: -40), 37)
+            XCTAssertEqual(layout.pillCenter(under: 90), 90)
+            XCTAssertEqual(layout.pillCenter(under: 400), 169)
+        }
+    }
+
     func testCapsuleWidensEightForOneTabAndTwelveForTwo() {
         XCTAssertEqual(TabCapsuleLayout.breath(steps: 0), 0)
         XCTAssertEqual(TabCapsuleLayout.breath(steps: 1), 8)

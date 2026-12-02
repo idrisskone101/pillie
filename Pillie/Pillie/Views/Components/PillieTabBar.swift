@@ -8,10 +8,12 @@ import SwiftData
 import UIKit
 
 /// The three tabs in a floating capsule. `TabCapsuleView` paints the glass,
-/// the coral pill and the icons. The buttons here are the touch targets and
-/// what VoiceOver and the flows find.
+/// the coral pill and the icons. `TabCapsuleTouchPad` takes the finger: a tap,
+/// or a drag along the bar like the system tab bar. The buttons here are what
+/// VoiceOver and the flows find.
 struct PillieTabBar: View {
-    @Binding var selectedTab: PillieTab
+    let selectedTab: PillieTab
+    let onSelect: (PillieTab, TabSelectionGesture) -> Void
     /// Tabs that show an unread pip on their icon. Owned by the caller so the
     /// bar stays ignorant of which feature is being announced.
     var badgedTabs: Set<PillieTab> = []
@@ -23,8 +25,7 @@ struct PillieTabBar: View {
         HStack(spacing: TabCapsuleLayout.tabGap) {
             ForEach(PillieTab.allCases, id: \.rawValue) { tab in
                 Button {
-                    guard selectedTab != tab else { return }
-                    selectedTab = tab
+                    onSelect(tab, .tap)
                 } label: {
                     Color.clear
                         .frame(
@@ -49,12 +50,10 @@ struct PillieTabBar: View {
             }
         }
         .padding(TabCapsuleLayout.padding + TabCapsuleLayout.rim)
-        // A tap between two tabs stops at the capsule. Outside it, touches
+        // The pad covers the capsule and nothing else. Outside it, touches
         // reach the page underneath.
-        .background {
-            Color.clear
-                .contentShape(Capsule())
-                .onTapGesture {}
+        .overlay {
+            TabCapsuleTouch(capsule: capsule, onSelect: onSelect)
                 .accessibilityHidden(true)
         }
         .padding(.top, TabCapsuleLayout.topInset)
@@ -118,6 +117,13 @@ enum PillieTab: Int, CaseIterable {
         case .settings: "tabBarSettings"
         }
     }
+}
+
+/// How a tab was chosen on the bar.
+enum TabSelectionGesture {
+    case tap
+    /// A finger carried the pill there. Each tab it crossed already ticked.
+    case drag
 }
 
 /// The pane container starts the capsule's movement through this in the same
@@ -197,7 +203,8 @@ struct MainTabView: View {
             .ignoresSafeArea()
 
             PillieTabBar(
-                selectedTab: tabBinding,
+                selectedTab: selectedTab,
+                onSelect: { tab, gesture in switchTab(to: tab, ticks: gesture == .tap) },
                 badgedTabs: historyDiscoveryDismissed ? [] : [.history],
                 calmMotion: crossfadesTabs,
                 capsule: tabCapsule
@@ -287,16 +294,7 @@ struct MainTabView: View {
         performanceTier == .constrained ? 0.16 : 0.25
     }
 
-    private var tabBinding: Binding<PillieTab> {
-        Binding(
-            get: { selectedTab },
-            set: { newTab in
-                switchTab(to: newTab)
-            }
-        )
-    }
-
-    private func switchTab(to target: PillieTab) {
+    private func switchTab(to target: PillieTab, ticks: Bool = true) {
         guard target != selectedTab else { return }
         #if DEBUG || PILLIE_FRAME_PROBE
         TabSwitchFrameProbe.shared.beginTransition(
@@ -306,7 +304,7 @@ struct MainTabView: View {
         #endif
         // No withAnimation: the container animates the switch in Core Animation.
         selectedTab = target
-        InteractionFeedback.live.perform(.tabChange)
+        if ticks { InteractionFeedback.live.perform(.tabChange) }
         ProductAnalyticsTelemetry.live.mainTabSelected(target.analyticsTab)
     }
 
