@@ -207,7 +207,8 @@ struct HistoryMonthSlideHost: View {
             control: pagerControl,
             onCommit: commitMonth,
             onSettle: warmAroundDisplayedMonth,
-            constrainedMotion: performanceTier == .constrained
+            constrainedMotion: performanceTier == .constrained,
+            reduceMotion: foldsWithoutMotion
         )
         // Every page is laid out at the tallest month, so a page never relayouts;
         // the fold's clip shows only the displayed month's weeks.
