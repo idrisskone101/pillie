@@ -1,0 +1,58 @@
+# ENG-266: the Home card grows into the shake screen and back.
+# The card is amber here (yesterday was missed), so the surface also goes amber to coral.
+# Open and Cancel land on the same due card. A check-in lands on the taken card,
+# which turns sage from the pill. The reminder strip must not arrive while the
+# card is still on its way back. Then the app's own frame probe runs the three
+# movements three times each (TabSwitchFrameProbe.runShakeLoop): any dropped
+# frame in shake-open, shake-cancel or shake-done is a regression.
+# The simulator cannot shake, so the tap fallback checks in.
+fresh
+launch
+wait text "Get started" 15
+openurl "pillie://debug/plus-home?lang=en"
+openurl pillie://debug/trial-grant?lang=en
+openurl pillie://debug/fixed-now?at=2026-09-15T15:00:00Z
+tap --id developerMenuAvatarButton
+wait text "PACK & CALENDAR" 10
+tap --label "Missed the last 2 days"
+wait id homeTakeButton 10
+shot home-due
+
+# Open, then Cancel: the same card comes back, still due.
+tap --id homeTakeButton
+wait id shakeConfirmStage 10
+expect id shakeCancel
+sleep 1
+shot shake-open
+tap --id shakeCancel
+gone id shakeConfirmStage 10
+wait id homeTakeButton 10
+expect text "Pill 11 of 28"
+sleep 1
+shot home-after-cancel
+
+# Open, check in: the card lands taken and sage.
+tap --id homeTakeButton
+wait id shakeConfirmStage 10
+tap --id shakeTapToConfirmFallback
+wait id shakeLoggedNote 10
+shot shake-done
+gone id shakeConfirmStage 10
+wait id homeUndoButton 10
+expect text "Taken at"
+sleep 1
+shot home-after-check-in
+
+# The probe relaunches the app, which drops the pinned clock. A pack restarted from
+# the pack type sheet has pill 1 due today, so it opens, cancels, opens, checks in
+# and undoes on a real due card.
+openurl pillie://debug/fixed-now?at=off
+tap --id homePackOptions
+wait id homePackChangeType 5
+tap --id homePackChangeType
+wait id packSheet.24_4 10
+tap --id packSheet.24_4
+wait text "Clear your history?" 10
+tap --label "Clear and save"
+wait id homeTakeButton 10
+frames shake

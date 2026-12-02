@@ -245,6 +245,13 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   remove, ring insert and remove, sugar pill), one shot per shake, then the streak
   reveal and its logged note. A tap on `#shakeConfirmStage` counts as one
   shake.
+- `flows/today-shake-transition.flow` — the Home card grows into the shake
+  screen and back (ENG-266): open, Cancel (`#shakeCancel`) back to the same due
+  card, then a check-in that lands on the taken card. `frames shake` then runs
+  the app's own probe over open, cancel and check-in three times each
+  (`shake-open`, `shake-cancel`, `shake-done` in `frames.json`). The cover
+  arrives with no slide: the screen content fades in from 160 ms, so wait on
+  `#shakeConfirmStage` before a shot.
 - `flows/today-shake-straddle.flow` — the shake cover opens on pill 21 a
   minute before the 8:00 AM reminder, and `/fixed-now` moves the clock past
   it under the cover. Confirming still logs pill 21 (its tile reads Taken),
