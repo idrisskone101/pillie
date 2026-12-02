@@ -25,7 +25,7 @@ struct DoseWindowExplainerSheet: View {
             VStack(alignment: .leading, spacing: 10) {
                 Text(explainer.title(locale: locale))
                     .font(.pillieExtraBold(30))
-                    .tracking(-0.6)
+                    .pillieTracking(-0.6)
                     .foregroundStyle(PillieTheme.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)

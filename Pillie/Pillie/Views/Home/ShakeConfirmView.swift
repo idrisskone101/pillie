@@ -379,7 +379,7 @@ struct ShakeConfirmView: View {
 
             Text(shownProgress.headline(streak: streak).text(locale: locale))
                 .font(.pillie(34, weight: .extraBold))
-                .tracking(-0.68)
+                .pillieTracking(-0.68)
                 .foregroundStyle(foreground)
                 .lineLimit(2)
                 .minimumScaleFactor(0.7)
@@ -571,7 +571,7 @@ struct ShakeConfirmView: View {
             Text(PillieLocalization.string("today.streak.title", locale: locale))
                 .font(.pillie(14, weight: .bold))
                 .textCase(.uppercase)
-                .tracking(1.68)
+                .pillieTracking(1.68)
                 .foregroundStyle(PillieTheme.textPrimary)
         }
         .padding(.top, 28)

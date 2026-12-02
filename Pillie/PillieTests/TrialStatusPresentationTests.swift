@@ -269,7 +269,7 @@ final class TrialStatusPresentationTests: XCTestCase {
             "A last reminder before your trial ends.",
             "App blocking turns off. Daily reminders stay free, and your setup stays saved.",
         ])
-        XCTAssertEqual(rows.map(\.symbol), ["bell.fill", "bell.fill", "lock.fill"])
+        XCTAssertEqual(rows.map(\.icon), [.bell, .bell, .lock])
     }
 
     func testHardPaywallTimelineEndsWithPlusPausing() {

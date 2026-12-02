@@ -14,10 +14,7 @@ import SwiftUI
 /// Copy for the update announcement sheet. Entirely fixed — nothing is
 /// personalized.
 struct UpdateTrialAnnouncementContent {
-    struct Perk {
-        let title: String
-        let symbolName: String
-    }
+    typealias Perk = TrialGrantedMomentContent.Perk
 
     let badge: String
     let title: String
@@ -47,10 +44,10 @@ struct UpdateTrialAnnouncementContent {
         titleAccent: "free for you.",
         subtitle: "This update starts your full 14 active-day Plus trial. Everything unlocks now.",
         perks: [
-            Perk(title: "App blocking", symbolName: "nosign"),
-            Perk(title: "Shake to confirm", symbolName: "iphone.radiowaves.left.and.right"),
-            Perk(title: "Smart Reminders", symbolName: "bell.fill"),
-            Perk(title: "Custom messages", symbolName: "text.bubble.fill"),
+            Perk(title: "App blocking", icon: .lock),
+            Perk(title: "Shake to confirm", icon: .phoneShake),
+            Perk(title: "Smart Reminders", icon: .bell),
+            Perk(title: "Custom messages", icon: .chat),
         ],
         disclosure: TrialGrantedMomentContent.default.disclosure,
         primaryCTA: "Set up app blocking",
@@ -64,9 +61,7 @@ struct UpdateTrialAnnouncementContent {
             title: trial.title,
             titleAccent: trial.titleAccent,
             subtitle: trial.subtitle,
-            perks: trial.today.perks.map {
-                Perk(title: $0.title, symbolName: $0.symbolName)
-            },
+            perks: trial.today.perks,
             disclosure: trial.disclosure,
             primaryCTA: PillieLocalization.string("global.action.continue", locale: locale),
             dismissCTA: PillieLocalization.string("global.action.not_now", locale: locale)
@@ -165,8 +160,7 @@ struct UpdateTrialPerkGrid: View {
         LazyVGrid(columns: columns, spacing: 12) {
             ForEach(perks, id: \.title) { perk in
                 HStack(spacing: 10) {
-                    Image(systemName: perk.symbolName)
-                        .font(.system(size: 15, weight: .semibold))
+                    PillieIcon(perk.icon, size: 16)
                         .foregroundStyle(PillieTheme.coral)
                     Text(perk.title)
                         .font(.pillie(13, weight: .semibold))
