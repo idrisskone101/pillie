@@ -104,6 +104,11 @@ struct CustomReminderNotificationBanner: View {
     let onEdit: ((CustomReminderKind) -> Void)?
 
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// A real banner shows more lines at the accessibility sizes; so does this one.
+    private var titleLines: Int { dynamicTypeSize.isAccessibilitySize ? 3 : 2 }
+    private var bodyLines: Int { dynamicTypeSize.isAccessibilitySize ? 6 : 3 }
 
     var body: some View {
         HStack(alignment: .center, spacing: 10) {
@@ -161,7 +166,7 @@ struct CustomReminderNotificationBanner: View {
                 Text(content.title)
                     .font(.pillie(15, weight: .semibold))
                     .foregroundStyle(PillieTheme.textPrimary)
-                    .lineLimit(2)
+                    .lineLimit(titleLines)
                 Spacer(minLength: 0)
                 Text(timestamp)
                     .font(.pillie(12, weight: .medium))
@@ -172,7 +177,7 @@ struct CustomReminderNotificationBanner: View {
             Text(content.body)
                 .font(.pillie(15))
                 .foregroundStyle(CustomReminderLockScreenColor.body)
-                .lineLimit(3)
+                .lineLimit(bodyLines)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
