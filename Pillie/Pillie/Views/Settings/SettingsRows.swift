@@ -13,7 +13,7 @@ struct SettingsSectionHeader: View {
     var body: some View {
         Text(title)
             .font(.pillie(12, weight: .bold))
-            .tracking(1.92)
+            .pillieTracking(1.92)
             .textCase(.uppercase)
             .foregroundStyle(PillieTheme.textMuted)
             .padding(.leading, 4)

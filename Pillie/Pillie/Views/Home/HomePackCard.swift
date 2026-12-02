@@ -192,7 +192,7 @@ struct HomePackHeader: View {
                 HStack(spacing: 10) {
                     Text(title)
                         .font(.pillie(22, weight: .bold))
-                        .tracking(-0.22)
+                        .pillieTracking(-0.22)
                         .foregroundStyle(PillieTheme.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
                         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
