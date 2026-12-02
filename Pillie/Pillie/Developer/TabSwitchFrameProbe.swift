@@ -64,6 +64,7 @@ final class TabSwitchFrameProbe: NSObject {
     private var frames = 0
     private var dropped = 0
     private var worstGapMs = 0.0
+    private var windowStart: CFTimeInterval = 0
     private var label = ""
     private var results: [Result] = []
     private var layoutSamples: [String: [Double]] = [:]
@@ -87,7 +88,8 @@ final class TabSwitchFrameProbe: NSObject {
         dropped = 0
         worstGapMs = 0
         lastTimestamp = 0
-        windowEnd = CACurrentMediaTime() + duration + Self.settleTail
+        windowStart = CACurrentMediaTime()
+        windowEnd = windowStart + duration + Self.settleTail
     }
 
     /// Measures a live interaction, then the settled screen after it, when `PillieFrameMonitor` is set.
@@ -117,6 +119,9 @@ final class TabSwitchFrameProbe: NSObject {
             frames += 1
             if gap > expected * 1.5 {
                 dropped += max(Int((gap / expected).rounded()) - 1, 1)
+                // Where in the window the frame was lost, for telling a movement's hitch from its teardown.
+                let into = (link.timestamp - windowStart) * 1000
+                emit("PILLIE_GAP \(label) at=\(String(format: "%.0f", into))ms gap=\(String(format: "%.1f", gap * 1000))ms")
             }
             worstGapMs = max(worstGapMs, gap * 1000)
         }

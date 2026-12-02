@@ -237,14 +237,13 @@ struct ShakeConfirmView: View {
         if let from, !isCalm {
             ShakeSurfaceShape.resting(on: from, grown: motion.grown, screen: screen, cutsOutCard: !motion.settled)
                 .fill(surfaceColor, style: FillStyle(eoFill: true))
-            if !motion.settled {
-                // Half a point wider than the cut-out, so the two edges never leave a seam.
-                RoundedRectangle(cornerRadius: ShakeMotion.cardRadius, style: .continuous)
-                    .fill(surfaceColor)
-                    .frame(width: from.card.width + 1, height: from.card.height + 1)
-                    .position(x: from.card.midX, y: from.card.midY)
-                    .opacity(motion.veiled ? 1 : 0)
-            }
+            // Half a point wider than the cut-out, so the two edges never leave a seam.
+            // It stays in the tree on the settled screen, where it is the surface's own colour.
+            RoundedRectangle(cornerRadius: ShakeMotion.cardRadius, style: .continuous)
+                .fill(surfaceColor)
+                .frame(width: from.card.width + 1, height: from.card.height + 1)
+                .position(x: from.card.midX, y: from.card.midY)
+                .opacity(motion.veiled ? 1 : 0)
         } else {
             surfaceColor
         }
