@@ -76,6 +76,7 @@ struct SettingsView: View {
             // Clears the floating tab capsule (95 pt) with the board's 28 pt margin.
             .padding(.bottom, 123)
         }
+        .modifier(TabRootStatusBarFade())
         .background(PillieTheme.bg.ignoresSafeArea())
         .onAppear {
             guard !hasAnimatedIn else { return }

@@ -40,5 +40,12 @@ wait id settingsLanguageRow 10
 tap --label Today
 wait id developerMenuAvatarButton 10
 sleep 1
-log stop
 shot tapped-back
+
+# A drag that starts on a tab that is not selected: the pill comes to the finger.
+swipe --start-x 267 --start-y 816 --end-x 205 --end-y 816 --duration 0.8
+gone id developerMenuAvatarButton 10
+expect-not id settingsLanguageRow
+sleep 1
+log stop
+shot dragged-from-another-tab-to-history
