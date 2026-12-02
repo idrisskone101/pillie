@@ -8,24 +8,27 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
 
 ## Sub-features
 
-- `today-open` shows the home tab after launch. Pill users take the dose from
-  the card's own button (ENG-263); patch and ring users keep the floating CTA.
-  There is no status card: the time lives on the card.
+- `today-open` shows the home tab after launch. Every method logs from the
+  card's own button (pill ENG-263, patch and ring ENG-267). There is no
+  floating button and no status card: the time lives on the card.
 - `today-header` shows the date, the avatar (`#developerMenuAvatarButton` in
   Debug) and "Today" with `#homeStreakChip` ("Your streak, N"). A streak of
   zero has no chip (ENG-256); it appears with the first check-in.
 - `today-slot` shows the first strip that applies, in `HomeStrip.first`
   order (ENG-264): "Reminders are off" (`#homeRemindersOffStrip`, only while
   notifications were refused before the first reminder), Plus setup, "App
-  blocking isn't set up", "App blocking is off" (Plus ended), the supply strip
-  (patch and ring), the review prompt. Never two at once. Every strip is one
+  blocking isn't set up", "App blocking is off" (Plus ended), the review
+  prompt. Never two at once. There is no supply strip: every card starts its
+  new pack or cycle from its own button (ENG-256, ENG-267). Every strip is one
   `HomeStripRow` (board "A2 · States and modules"): a round mark, a title, one
   line, one action. A strip fades where it stands while the card moves into or
   out of its place; nothing animates while the app is in the background. The
   first reminder is not a strip: it lives in the card's tag (ENG-256).
 - `today-card-tone` paints the pack card coral when a pill is due, amber when
   late, sage once taken, lavender on a break with nothing to take
-  (`HomeCardTone`). The countdown card stays white until ENG-267.
+  (`HomeCardTone`). The patch and ring card follows the same colours from its
+  own state (`HomeCountdownProgress.tone`): sage on days with nothing to do,
+  lavender for the week off.
 - `today-blocking-line` (`#homeBlockingLine`) sits under the card while app
   blocking is on and opens the blocked-apps editor. It counts the picks as
   Settings does ("4 apps and 2 categories", `PausedAppsWording`) over "stay
@@ -58,16 +61,29 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   opens with every A2 card (due, 375 wide, late, missed, taken, sugar, break,
   taken on the last pill before a week off, new pack day, first reminder, due
   today, 21 then a week off, 24 + 4, long pack).
-- `today-countdown-card` shows the V4 countdown card for patch and ring
-  users (`HomeCountdownCard`, ENG-149): gauge with the patch, sachet or ring
-  art, a day countdown or "Today" / "Late" / "Overdue", and the milestone
-  track (Patch 1, Patch 2, Patch 3, Off, New pack; or In, Out, Back in).
-  States come from `HomeCountdownProgress`. The "…" menu
-  (`#homeCountdownOptions`) starts a new cycle. It has no log button.
-- `today-mark-taken` is the real user path: tap the card's Take button
-  (patch and ring: the floating CTA), then Shake to Confirm (or its
-  tap-to-confirm fallback), which marks today taken. Undo on the taken
-  card (patch and ring: the floating button) undoes it.
+- `today-countdown-card` shows the A2 patch and ring card
+  (`HomeCountdownCard` -> `CountdownCard`, ENG-267, board "A2 · Patch and
+  ring · Home card (ENG-249)"). The real patch or ring sits on a white dish
+  (the pouch while a new one waits: before it goes on, and through the week
+  off). On days with nothing to do one bead per day circles the dish (7 for
+  a patch or the week off, 21 for a ring), the countdown reads beside it
+  ("4 days / until you change it", `#homeCountdownDays`) and the white tag
+  (`#homeCountdownTag`) says when the next task is ("Nov 21 · 8:00 AM"). On a
+  task day the dish sits in today's dark ring with the tap badge, "Today"
+  (`#homeCountdownHeadline`), the "Due 8:00 AM" tag, and the dark
+  `#homeTakeButton` ("Apply patch 1", "Change to patch 3", "Remove patch 3",
+  "Insert a new ring", "Remove ring"); tapping the dish (`#homeCountdownDial`)
+  does the same. Late is amber with "Until tomorrow 8:00 AM" and the ink i
+  (`#homeCountdownLateInfo`); overdue is amber with a dashed ring and "Was
+  due yesterday"; logged is sage with a green ring and check, and "On today"
+  with Undo (`#homeUndoButton`). The strip along the bottom shows Patch 1, 2,
+  3, Off, New pack (or In, Out, Back in), each step
+  `#countdownMilestone.<cycle day>`. On new pack day one tap starts the new
+  cycle and logs patch 1 or the new ring. The "…" glass menu
+  (`#homeCountdownOptions`) has Start new.
+- `today-mark-taken` is the real user path: tap the card's button, then
+  Shake to Confirm (or its tap-to-confirm fallback), which marks today
+  taken. Undo on the taken card undoes it.
 - `today-blocking-card` shows `homeBlockingStatusCard` ("App blocking isn't
   set up", underlined "Set it up"; free accounts read "Add app blocking")
   while app blocking isn't set up yet. The whole strip
@@ -79,9 +95,8 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
 - `today-protection-off` shows `homeProtectionOffCard` ("App blocking is off",
   "Your setup is saved", `#homeProtectionOffCardCTA` "Turn Plus on") once Plus
   Access ends for a user who had saved blocker config. Persistent, no dismissal.
-- `today-refill-banner` shows the supply strip (`#homeRefillStrip`, "Start
-  new" `#homeRefillStripStart`) once a patch or ring cycle is fully elapsed. A finished pill pack has no strip: its card starts the next
-  pack (ENG-256).
+- `today-refill-banner` no longer shows on Home: a finished pack or cycle
+  restarts from its card's button (ENG-256, ENG-267).
 - `today-review-prompt` shows `homeReviewPromptCard` once an unbroken Streak
   clears the method-aware threshold and no higher-priority card is showing;
   it can be soft-dismissed.
@@ -102,12 +117,11 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
 ## How to get to it (user POV)
 
 - Launch the app. Today is the default tab.
-- Tap "Take pill N" under the pack (patch and ring: the floating button) to
-  log today's dose. Plus users confirm
+- Tap the card's button ("Take pill N", "Change to patch 3", "Remove ring")
+  to log today's dose. Plus users confirm
   with a physical shake, or its "Tap to check in instead" fallback for
   accessibility.
-- Tap Undo on the taken card (patch and ring: "Checked in. Tap to undo.") to
-  undo a mistaken tap.
+- Tap Undo on the taken card to undo a mistaken tap.
 - Tap the small trial chip near the top (only visible during an active
   Reverse Trial) to open its status sheet; its own "Keep Plus" button is a
   real, quiet buy-early entry point.
@@ -145,21 +159,20 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   German and Japanese), Plus setup over blocking
   (`/trial-activation-hub`), the review prompt after the blocking X, "App
   blocking is off" (`/trial-end-paywall?terms=soft&cohort=blocker&picks=4,2`,
-  then the wall's close button) and the patch supply strip
-  (`/routine-day?method=patch&day=28`, then one day later). German and
-  Japanese shots for each strip with words that can wrap, and the supply strip
-  again after an Arabic launch for right to left. "Reminders are off"
+  then the wall's close button). A patch cycle that has run out
+  (`/routine-day?method=patch&day=28`, then one day later) shows no strip:
+  the card's "Apply patch 1" starts it (ENG-267). German and Japanese shots
+  for each strip with words that can wrap, and new pack day's card after an
+  Arabic launch for right to left (still no strip). "Reminders are off"
   is in `today-first-reminder-denied.flow`.
 - `flows/today-first-reminder.flow` — real onboarding on pill 1 with "Not yet"
   at a pinned 12:30 PM and an 8 PM reminder. The card's tag reads "First
-  reminder 8:00 PM" with the bell, there is no `#firstReminderTookIt` chip,
-  and `#homeTakeButton` goes through shake confirm to the logged state
+  reminder 8:00 PM" with the bell, and `#homeTakeButton` goes through shake confirm to the logged state
   ("Taken today" on the card).
 - `flows/today-first-reminder-due.flow` — the same onboarding at a pinned
   9 PM with an 8 AM reminder (ENG-163). Pill 1 is already past its reminder,
   so the planner's catch-up reminder fires within a minute. Today shows the
-  normal Take state, with no "Your first reminder" line and no
-  `#firstReminderTookIt` chip, and the tag reads "Due today": the first day
+  normal Take state, with no "Your first reminder" line, and the tag reads "Due today": the first day
   is never late. The flow ends by dumping pending notifications
   to `app.log`.
 - `flows/today-first-reminder-denied.flow` — the same onboarding as
@@ -196,35 +209,44 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   `#doseWindowExplainer` ("Each pill gets 24 hours.", 8:00 AM today to
   8:00 AM tomorrow, "Still pill 21" under midnight). Past midnight it reads
   "8:00 AM yesterday" with the hours left. A late patch change shows the same ⓘ
-  `#homeCountdownLateInfo` after the chip. "Got it" closes the sheet.
+  `#homeCountdownLateInfo` after the late tag. "Got it" closes the sheet.
 - `flows/today-change-pack.flow` — the "…" menu's Change pack type opens
   the pack sheet, then the Settings "Clear your history?" confirmation.
   Cancel keeps the pack; Reset & Save starts the new pack at pill 1 today.
   Started before the day's reminder, pill 1 belongs to that reminder and is
   not late.
 - `flows/today-patch-countdown.flow` — `/routine-day?method=patch&day=N`
-  plus `/fixed-now` walks the patch card: wearing (day 10), late change
-  (day 15), logged through the real CTA ("On today"), missed the next day
-  (Home's button still reads "Change patch"), late off day, patch-free week,
-  day 29 new cycle due, and "Start new" from the card menu (patch 1 due under
-  the start-day grace).
-- `flows/today-ring-countdown.flow` — the same for the ring: wearing, late
-  out, logged out, ring-free week, the day-29 reinsert (late, then logged,
-  which starts the next cycle), day 30 new cycle due, and a missed insertion.
+  plus `/fixed-now` walks the patch card on real Home: patch on (day 11),
+  change day before the reminder, late change, changed through the real
+  button ("On today"), Undo, overdue the next day (the button still reads
+  "Change to patch 3"), take-off day, patch-free week, and new pack day,
+  where one tap applies patch 1.
+- `flows/today-ring-countdown.flow` — the same for the ring: ring in, out
+  day, late out, logged out, ring-free week, new ring day (the day-29
+  reinsert, then logged, which starts the next cycle), day 30 new cycle due
+  started and logged in one tap, and an overdue insertion.
+- `flows/today-patch-ring-card-states.flow` — one shot per board state from
+  `pillie://debug/countdown-card?card=<id>`, 350 wide like the board: patch
+  on, change day, late, changed, take-off day, patch-free week, new pack day,
+  overdue; ring in, out day, late, logged, ring-free week, new ring day.
+- `flows/today-patch-ring-card-rtl.flow` — four of those cards in Arabic,
+  launched with `-AppleLanguages "(ar)"`: the strip and the beads run from
+  the right.
 - `flows/today-ring-start-day.flow` onboards a ring routine answered "Not yet"
   with an evening reminder and, before that reminder, logs the day-1 insert
-  from Home's "Took it" chip (`#firstReminderTookIt`). The streak starts at 1.
+  from the card's button under the "First reminder" tag. The streak starts
+  at 1.
 - `flows/today-ring-new-cycle-streak.flow` — logs a ring insert and removal,
   then the on-time day-29 change: Home's streak chip reads 2, the shake hero
   (`#shakeStreakHero`) promises 3, and Home reads 3 once the new cycle starts.
 - `flows/today-catch-up.flow` — a missed patch change stays loggable from
-  Home until the next task day: day 16 reads Overdue with "Change patch" on
-  the button, the Shake fallback logs it late ("On today"), undo restores
-  Overdue, day 17 shows "Was due Sep 28" and logs again, and the History
+  Home until the next task day: day 16 reads Overdue with "Change to patch 3"
+  on the card's button, the Shake fallback logs it late ("On today"), Undo
+  restores Overdue, day 17 shows "Was due Sep 28" and logs again, and the History
   sheet for the missed day says "Checked in 2 days late" (`#historyDayCatchUp`)
   while the day stays "Missed".
-- `pillie://debug/countdown-card` opens a gallery of the 16 Paper lifecycle
-  cards built from fixed `HomeCountdownProgress` values.
+- `pillie://debug/countdown-card` opens a gallery of the 14 board states
+  built from fixed `HomeCountdownProgress` values; `?card=<id>` shows one.
 - `flows/today-long-pack.flow` — onboarding picks a Custom 88 + 3 pack, then
   Home opens its card on the page with today ("Weeks 5 to 8 of 13"). The last
   page shows the pack's last four weeks ("Weeks 10 to 13 of 13", ENG-253).

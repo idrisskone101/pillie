@@ -4551,16 +4551,6 @@
       "en": "Turn Plus on",
       "de": "Plus einschalten",
       "it": "Attiva Plus"
-    },
-    {
-      "issue": "ENG-264",
-      "table": "Localizable",
-      "key": "today.refill.detail.cycle",
-      "create": true,
-      "comment": "Home supply strip line when a patch or ring cycle has run out [standard]",
-      "en": "This cycle has ended",
-      "de": "Dieser Zyklus ist vorbei",
-      "it": "Questo ciclo è finito"
     }
   ]
 }
