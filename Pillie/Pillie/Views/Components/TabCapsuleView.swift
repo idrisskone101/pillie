@@ -132,9 +132,9 @@ final class TabCapsuleView: UIView {
         let rest = pillGeometry
         hold = Hold(origin: origin, x: style.layout.pillCenter(under: x))
         selectedIndex = style.layout.nearestTab(toX: x)
-        placePill()
+        placePill(carriesLens: false)
         settlePill(from: rest, on: .commitSpring)
-        showLens(true)
+        liftLens(from: rest)
         return selectedIndex == origin ? nil : selectedIndex
     }
 
@@ -284,6 +284,36 @@ final class TabCapsuleView: UIView {
         lensView = lens
     }
 
+    /// The lens appears on the pill where it rests and rides its spring to the finger,
+    /// so it is never ahead of the pill on a touch that starts on another tab.
+    private func liftLens(from rest: (center: CGPoint, scale: CGFloat)) {
+        guard lensView != nil else { return }
+        UIView.performWithoutAnimation { setLens(rest) }
+        let spring = PillieMotion.profile(for: .commitSpring)
+        let held = pillGeometry
+        UIView.animate(
+            springDuration: spring.response ?? spring.duration,
+            bounce: 1 - (spring.dampingFraction ?? 1),
+            initialSpringVelocity: 0,
+            delay: 0,
+            options: [.beginFromCurrentState, .allowUserInteraction]
+        ) {
+            self.setLens(held)
+        }
+        showLens(true)
+    }
+
+    /// The glass samples what is behind its own frame, so it is sized, never scaled.
+    private func setLens(_ geometry: (center: CGPoint, scale: CGFloat)) {
+        lensView?.bounds = CGRect(
+            x: 0,
+            y: 0,
+            width: TabCapsuleLayout.tabSize.width * geometry.scale,
+            height: TabCapsuleLayout.tabSize.height * geometry.scale
+        )
+        lensView?.center = geometry.center
+    }
+
     private func showLens(_ shown: Bool) {
         guard let lensView else { return }
         if shown { lensView.isHidden = false }
@@ -325,7 +355,8 @@ final class TabCapsuleView: UIView {
     /// The pill and the ink mask that follows it.
     private var pillLayers: [CALayer] { [pillView.layer, inkMask] }
 
-    private func placePill() {
+    /// `carriesLens` is false only while the lens rides its own spring to the finger.
+    private func placePill(carriesLens: Bool = true) {
         let geometry = pillGeometry
         let painted = TabCapsuleLayout.tabSize.width + TabCapsuleArt.pillOutset * 2
         CATransaction.begin()
@@ -342,17 +373,8 @@ final class TabCapsuleView: UIView {
         }
         CATransaction.commit()
         // The lens follows a held pill only. On release it fades out where the finger left it.
-        guard let lensView, hold?.x != nil else { return }
-        // The glass samples what is behind its own frame, so it is sized, never scaled.
-        UIView.performWithoutAnimation {
-            lensView.bounds = CGRect(
-                x: 0,
-                y: 0,
-                width: TabCapsuleLayout.tabSize.width * geometry.scale,
-                height: TabCapsuleLayout.tabSize.height * geometry.scale
-            )
-            lensView.center = geometry.center
-        }
+        guard carriesLens, hold?.x != nil else { return }
+        UIView.performWithoutAnimation { setLens(geometry) }
     }
 
     // MARK: - Motion
