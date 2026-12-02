@@ -1,0 +1,148 @@
+# History week view (feedback F4): folded, the list holds the shown week's past
+# days and no earlier ones; a swipe on the week strip moves one week, across a
+# month edge too; the other weeks are out of the accessibility tree; the dot's
+# legend is back for patch and ring. Board seed: November 2026, pills 4 and 10
+# missed, today Tuesday the 17th, break 22 to 28.
+launch
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl pillie://debug/history-state?state=board&lang=en
+openurl pillie://debug/history-fold?rm=0
+wait id developerMenuAvatarButton 15
+tap --label History
+wait id historyMonthTitle 10
+wait label "Show this week" 10
+expect-not id historyToday
+expect-not id historyMarkerLegend
+log start
+tap --id historyFoldGrabber
+wait label "Show the month" 10
+wait id historyListDay.2026-11.16 10
+# This week is the 15th to the 21st: yesterday and Sunday are listed, last week is not.
+expect id historyListDay.2026-11.15
+expect-not id historyListDay.2026-11.14
+expect-not id historyListDay.2026-11.10
+# The folded weeks are out of VoiceOver's reach.
+expect id historyDay.2026-11.17
+expect-not id historyEditableDay.2026-11.1
+expect-not id historyEditableDay.2026-11.10
+expect-not id historyDay.2026-11.29
+shot folded-this-week
+# One swipe, one week: the break week, all ahead, so there is nothing to list.
+swipe --start-x 330 --start-y 356 --end-x 80 --end-y 356 --duration 0.4
+wait id historyDay.2026-11.22 10
+expect id historyDay.2026-11.28
+expect-not id historyDay.2026-11.17
+expect-not id historyDay.2026-11.29
+expect-not id historyListDay.2026-11.16
+expect text "November 2026"
+expect id historyToday
+sleep 0.5
+shot next-week
+# The next week crosses into December. It is one week, and the title keeps November.
+swipe --start-x 330 --start-y 356 --end-x 80 --end-y 356 --duration 0.4
+wait id historyDay.2026-12.5 10
+expect id historyDay.2026-11.29
+expect id historyDay.2026-11.30
+expect id historyDay.2026-12.1
+expect-not id historyDay.2026-11.28
+expect text "November 2026"
+sleep 0.5
+shot week-across-month-edge
+# A day on the far side of the edge takes the title with it.
+tap --id historyDay.2026-12.1
+wait text "December 2026" 10
+expect id historyDay.2026-11.30
+tap --id historyDay.2026-11.30
+wait text "November 2026" 10
+tap --id historyDay.2026-11.30
+swipe --start-x 330 --start-y 356 --end-x 80 --end-y 356 --duration 0.4
+wait text "December 2026" 10
+wait id historyDay.2026-12.6 10
+expect id historyDay.2026-12.12
+expect-not id historyDay.2026-12.5
+sleep 0.5
+shot week-in-december
+# Back the same way: December keeps the edge week, then November returns.
+swipe --start-x 80 --start-y 356 --end-x 330 --end-y 356 --duration 0.4
+wait id historyDay.2026-11.29 10
+expect id historyDay.2026-12.5
+expect text "December 2026"
+swipe --start-x 80 --start-y 356 --end-x 330 --end-y 356 --duration 0.4
+wait id historyDay.2026-11.22 10
+wait text "November 2026" 10
+swipe --start-x 80 --start-y 356 --end-x 330 --end-y 356 --duration 0.4
+wait id historyDay.2026-11.17 10
+wait id historyListDay.2026-11.16 10
+gone id historyToday 10
+swipe --start-x 80 --start-y 356 --end-x 330 --end-y 356 --duration 0.4
+# Last week: the 8th to the 14th, all seven days, the missed 10th among them.
+wait id historyListDay.2026-11.14 10
+expect id historyListDay.2026-11.8
+expect id historyListDay.2026-11.10
+expect-not id historyListDay.2026-11.15
+expect-not id historyListDay.2026-11.7
+expect id historyEditableDay.2026-11.10
+expect-not id historyDay.2026-11.17
+expect id historyToday
+sleep 0.5
+shot previous-week
+# A row selects its day and the strip stays on that week.
+tap --id historyListDay.2026-11.10
+wait text "Pill 10 is still in the pack" 10
+expect id historyListDay.2026-11.14
+shot previous-week-day-selected
+# The same day again goes back to today's card; the strip stays where she paged to.
+tap --id historyEditableDay.2026-11.10
+wait text "Pill 17 is due at" 10
+expect id historyListDay.2026-11.14
+# Unfolding opens the month on the week she left.
+tap --id historyFoldGrabber
+wait label "Show this week" 10
+wait id historyEditableDay.2026-11.1 10
+tap --id historyFoldGrabber
+wait label "Show the month" 10
+wait id historyListDay.2026-11.14 10
+expect-not id historyListDay.2026-11.16
+# Two more weeks back crosses into October, before the pack began.
+swipe --start-x 80 --start-y 356 --end-x 330 --end-y 356 --duration 0.4
+wait id historyListDay.2026-11.7 10
+expect id historyListDay.2026-11.1
+swipe --start-x 80 --start-y 356 --end-x 330 --end-y 356 --duration 0.4
+wait text "October 2026" 10
+expect-not id historyListDay.2026-11.1
+sleep 0.5
+shot week-in-october
+# Reduce Motion: a short swipe is enough and the week fades in place.
+openurl pillie://debug/history-fold?rm=1
+swipe --start-x 230 --start-y 356 --end-x 170 --end-y 356 --duration 0.3
+wait text "November 2026" 10
+wait id historyListDay.2026-11.7 10
+sleep 0.5
+shot reduce-motion-next-week
+tap --id historyToday
+wait id historyDay.2026-11.17 10
+wait id historyListDay.2026-11.16 10
+gone id historyToday 10
+shot reduce-motion-today
+openurl pillie://debug/history-fold?rm=0
+log stop
+tap --id historyFoldGrabber
+wait label "Show this week" 10
+# A patch month marks its change days with a dot, and the legend names it.
+openurl pillie://debug/routine-day?method=patch&day=10&lang=en
+wait id historyMarkerLegend 10
+expect label "Change day"
+sleep 0.5
+shot patch-legend
+tap --id historyFoldGrabber
+wait label "Show the month" 10
+expect id historyMarkerLegend
+shot patch-legend-folded
+tap --id historyFoldGrabber
+wait label "Show this week" 10
+openurl pillie://debug/routine-day?method=ring&day=10&lang=en
+wait label "New ring day" 10
+expect id historyMarkerLegend
+sleep 0.5
+shot ring-legend
+openurl pillie://debug/plus-home?lang=en

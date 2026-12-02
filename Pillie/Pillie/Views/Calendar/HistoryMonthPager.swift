@@ -6,8 +6,22 @@
 import SwiftUI
 import UIKit
 
-/// Drives the History month strip through UIKit transforms so a swipe is
-/// interpolated by the render server instead of SwiftUI's `dragOffset`.
+/// What one page of the strip holds: a month open, a week folded (feedback F4).
+/// A page is named by the first day of its month or week.
+enum HistoryPagerUnit {
+    case month
+    case week
+
+    func date(byAdding value: Int, to date: Date, calendar: Calendar = .current) -> Date {
+        switch self {
+        case .month: MonthCursor.month(byAdding: value, to: date, calendar: calendar)
+        case .week: HistoryWeekCursor.week(byAdding: value, to: date, calendar: calendar)
+        }
+    }
+}
+
+/// Drives a History strip, months or weeks, through UIKit transforms so a swipe
+/// is interpolated by the render server instead of SwiftUI's `dragOffset`.
 @MainActor
 final class HistoryMonthPagerControl {
     weak var controller: HistoryMonthPagerViewController?
@@ -27,10 +41,19 @@ final class HistoryMonthPagerControl {
     func navigate(by delta: Int) {
         controller?.navigate(by: delta)
     }
+
+    /// Slides one page toward `date` and lands on it, however far away it is.
+    /// False when the strip is busy or already there.
+    @discardableResult
+    func jump(to date: Date) -> Bool {
+        controller?.jump(to: date) ?? false
+    }
 }
 
 /// Three-page window after a settle. The host sliding off-screen is rebound
-/// to the month two steps ahead so the next swipe already has that grid.
+/// to the page past the new centre so the next swipe already has that grid.
+/// The window is rebuilt around the page that slid in, which after a jump is
+/// not the old centre's neighbour.
 struct HistoryMonthRecyclePlan: Equatable {
     var months: [Date]
     var boundMonths: [Date?]
@@ -48,43 +71,39 @@ struct HistoryMonthRecyclePlan: Equatable {
         delta > 0 ? 0 : 2
     }
 
-    static func incomingMonth(
-        delta: Int,
-        center: Date,
-        calendar: Calendar = .current
-    ) -> Date {
-        MonthCursor.month(byAdding: delta > 0 ? 2 : -2, to: center, calendar: calendar)
-    }
-
     static func apply(
         delta: Int,
         months: [Date],
         boundMonths: [Date?],
+        unit: HistoryPagerUnit = .month,
         calendar: Calendar = .current
     ) -> HistoryMonthRecyclePlan {
         let bounds = boundMonths.count == 3
             ? boundMonths
             : [Date?](repeating: nil, count: 3)
+        let center = months[delta > 0 ? 2 : 0]
+        let before = unit.date(byAdding: -1, to: center, calendar: calendar)
+        let after = unit.date(byAdding: 1, to: center, calendar: calendar)
         if delta > 0 {
-            let incoming = incomingMonth(delta: delta, center: months[1], calendar: calendar)
             return HistoryMonthRecyclePlan(
-                months: [months[1], months[2], incoming],
+                months: [before, center, after],
                 boundMonths: [bounds[1], bounds[2], bounds[0]],
                 incomingIndex: 2,
-                incomingMonth: incoming
+                incomingMonth: after
             )
         }
-        let incoming = incomingMonth(delta: delta, center: months[1], calendar: calendar)
         return HistoryMonthRecyclePlan(
-            months: [incoming, months[0], months[1]],
+            months: [before, center, after],
             boundMonths: [bounds[2], bounds[0], bounds[1]],
             incomingIndex: 0,
-            incomingMonth: incoming
+            incomingMonth: before
         )
     }
 }
 
 struct HistoryMonthPager: UIViewControllerRepresentable {
+    var unit: HistoryPagerUnit = .month
+    /// The first day of the month or week on the centre page.
     var displayedMonth: Date
     /// Bumped by the host whenever its month models were rebuilt.
     var generation: Int
@@ -94,6 +113,8 @@ struct HistoryMonthPager: UIViewControllerRepresentable {
     var onSettle: () -> Void
     var constrainedMotion: Bool
     var reduceMotion: Bool
+    /// Set by `HistoryFoldStrip` for the strip that is not showing.
+    var isHiddenFromAccessibility = false
 
     func makeUIViewController(context: Context) -> HistoryMonthPagerViewController {
         let controller = HistoryMonthPagerViewController()
@@ -118,6 +139,8 @@ struct HistoryMonthPager: UIViewControllerRepresentable {
     }
 
     private func bind(_ controller: HistoryMonthPagerViewController, context: Context) {
+        controller.unit = unit
+        controller.view.accessibilityElementsHidden = isHiddenFromAccessibility
         controller.onCommit = onCommit
         controller.onSettle = onSettle
         controller.constrainedMotion = constrainedMotion
@@ -129,6 +152,7 @@ struct HistoryMonthPager: UIViewControllerRepresentable {
 final class HistoryMonthPagerViewController: UIViewController {
     var onCommit: ((Date) -> Void)?
     var onSettle: (() -> Void)?
+    var unit = HistoryPagerUnit.month
     var constrainedMotion = false
     /// Months cross-fade in place instead of sliding, and the finger moves nothing.
     var reduceMotion = false
@@ -150,7 +174,6 @@ final class HistoryMonthPagerViewController: UIViewController {
     private var makePage: (Date) -> AnyView = { _ in AnyView(EmptyView()) }
     private var animator: UIViewPropertyAnimator?
     private var isDragging = false
-    private var pendingIncoming: (index: Int, month: Date)?
     private var boundMonths: [Date?] = []
 
     override func viewDidLoad() {
@@ -189,9 +212,9 @@ final class HistoryMonthPagerViewController: UIViewController {
     ) {
         self.makePage = makePage
         let pages = [
-            MonthCursor.month(byAdding: -1, to: current),
+            unit.date(byAdding: -1, to: current),
             current,
-            MonthCursor.month(byAdding: 1, to: current),
+            unit.date(byAdding: 1, to: current),
         ]
         let monthsChanged = months != pages
         let dataChanged = self.generation != generation
@@ -255,6 +278,18 @@ final class HistoryMonthPagerViewController: UIViewController {
         move(by: delta > 0 ? 1 : -1)
     }
 
+    func jump(to target: Date) -> Bool {
+        guard animator == nil, !isDragging, months.count == 3, hosts.count == 3, target != months[1] else {
+            return false
+        }
+        let step = target > months[1] ? 1 : -1
+        let index = step > 0 ? 2 : 0
+        months[index] = target
+        bindHost(at: index, to: target)
+        move(by: step)
+        return true
+    }
+
     private func move(by step: Int) {
         if reduceMotion {
             fadeThrough(by: step)
@@ -278,8 +313,8 @@ final class HistoryMonthPagerViewController: UIViewController {
             }.startAnimation()
         }
         animator = fadeOut
-        if months.indices.contains(1) {
-            onCommit?(MonthCursor.month(byAdding: step, to: months[1]))
+        if months.count == 3 {
+            onCommit?(months[step > 0 ? 2 : 0])
         }
         fadeOut.startAnimation()
     }
@@ -302,10 +337,10 @@ final class HistoryMonthPagerViewController: UIViewController {
             self?.finishTransition(delta: commitDelta)
         }
         self.animator = animator
-        // The month two steps away is bound after the slide settles
-        // (`fillPendingIncoming`), so the first frame of the slide only moves layers.
-        if commitDelta != 0, months.indices.contains(1) {
-            onCommit?(MonthCursor.month(byAdding: commitDelta, to: months[1]))
+        // The page past the new centre is bound after the slide settles, so the
+        // first frame of the slide only moves layers.
+        if commitDelta != 0, months.count == 3 {
+            onCommit?(months[commitDelta > 0 ? 2 : 0])
         }
         animator.startAnimation()
     }
@@ -327,7 +362,8 @@ final class HistoryMonthPagerViewController: UIViewController {
         let plan = HistoryMonthRecyclePlan.apply(
             delta: delta,
             months: months,
-            boundMonths: boundMonths
+            boundMonths: boundMonths,
+            unit: unit
         )
         if delta > 0 {
             hosts = [hosts[1], hosts[2], hosts[0]]
@@ -336,31 +372,19 @@ final class HistoryMonthPagerViewController: UIViewController {
         }
         months = plan.months
         boundMonths = plan.boundMonths
-        pendingIncoming = (plan.incomingIndex, plan.incomingMonth)
         resetStrip()
         layoutStrip(preservingOffset: false)
 
         let expected = months[1]
-        let needsCenter = plan.centerNeedsBind
         DispatchQueue.main.async { [weak self] in
             guard let self, self.months.indices.contains(1), self.months[1] == expected else {
                 return
             }
-            if needsCenter {
-                self.bindHost(at: 1, to: expected)
-            }
-            self.fillPendingIncoming(expectedCurrent: expected)
+            // A page already bound is skipped: one swipe binds the page past the
+            // new centre, and a jump its other neighbour too.
+            self.refreshHosts()
             self.onSettle?()
         }
-    }
-
-    private func fillPendingIncoming(expectedCurrent: Date) {
-        guard months.indices.contains(1), months[1] == expectedCurrent,
-              let pending = pendingIncoming, hosts.indices.contains(pending.index) else {
-            return
-        }
-        pendingIncoming = nil
-        bindHost(at: pending.index, to: pending.month)
     }
 
     private func refreshHosts() {

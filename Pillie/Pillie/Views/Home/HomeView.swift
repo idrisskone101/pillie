@@ -27,7 +27,10 @@ struct HomeView: View {
     /// The slot as it was when the shake screen opened. It waits until the way back has settled.
     @State private var stripAtShake: HomeStrip?
     @State private var cardSpot = ScreenSpot()
+    /// Today's pill on the pack card and the dish on the patch and ring card. One box per
+    /// card: a card on its way out still lays out, and must not write over the card that replaced it.
     @State private var pillSpot = ScreenSpot()
+    @State private var dishSpot = ScreenSpot()
     @State private var shakeStreakChange = StreakChange.none
     @State private var showBlockingSetup = false
     @State private var blockingEditorSurface: AnalyticsBlockerSetupSurface = .homeBlockingCard
@@ -362,8 +365,12 @@ struct HomeView: View {
                 isLate: isLate || (store.todayDueAction == nil && store.openCatchUp != nil),
                 isBreak: dueAction?.type.isBreakType == true
             ),
-            // `blockingEnabled` outlives Plus, so the line also needs access.
-            showsBlockingLine: blockingManager.isEffectivelyOn && SubscriptionManager.shared.hasPlusAccess,
+            blockingLine: HomeBlockingLineState.resolve(
+                hasPlusAccess: SubscriptionManager.shared.hasPlusAccess,
+                hasAppsSelected: blockingManager.hasAppsSelected,
+                isAuthorized: blockingManager.authorizationStatus == .approved,
+                isEnabled: blockingManager.blockingEnabled
+            ),
             take: take,
             dueTag: HomeDueTag.resolve(
                 awaitsFirstReminder: { if case .dueActionAwaitingFirstReminder = actionState { true } else { false } }(),
@@ -396,7 +403,7 @@ struct HomeView: View {
                 VStack(alignment: .leading, spacing: 0) {
                     HomeHeader(date: dateString, streak: state.streak, onAvatarTap: developerMenuAction)
                         .animation(unifiedStateTransition, value: state.streak)
-                        .padding(.top, 10)
+                        .padding(.top, PillieTheme.tabRootTopPadding)
                         .modifier(FadeInUp(appeared: appeared, delay: 0))
 
                     if let trial = trialPresentation {
@@ -425,7 +432,7 @@ struct HomeView: View {
                         homeCard(state)
                             .environment(\.packCardSurface, cardSurface(state))
                             .environment(\.packCardFooterCeiling, takeButtonCeiling(state))
-                            .environment(\.packCardTodaySpot, pillSpot)
+                            .environment(\.packCardTodaySpot, travellerSpot(on: state.card))
                             .onGeometryChange(for: CGRect.self) {
                                 $0.frame(in: .global)
                             } action: { frame in
@@ -435,8 +442,8 @@ struct HomeView: View {
                             .onChange(of: state.tone) { _, tone in shownTone = tone }
                             .modifier(FadeInUp(appeared: appeared, delay: 0.15))
 
-                        if state.showsBlockingLine {
-                            HomeBlockingLine(selection: blockingManager.selectionState) {
+                        if let line = state.blockingLine {
+                            HomeBlockingLine(state: line, selection: blockingManager.selectionState) {
                                 blockingEditorSurface = .homeBlockingLine
                                 showBlockingSetup = true
                             }
@@ -567,7 +574,7 @@ struct HomeView: View {
                 ShakeConfirmView(
                     action: shown.action,
                     streak: shakeStreakChange,
-                    origin: { shakeOrigin(tone: state.tone) },
+                    origin: { shakeOrigin(tone: state.tone, card: state.card) },
                     onConfirm: { landCheckIn(shown) },
                     onLeave: shakeLeft,
                     onDismiss: { withoutAnimation { showShakeConfirm = false } }
@@ -771,12 +778,17 @@ struct HomeView: View {
     // MARK: - Shake screen (ENG-266)
 
     /// Where the shake screen grows from and lands: the card and today's pill as they are on screen now.
-    private func shakeOrigin(tone: HomeCardTone) -> ShakeOrigin? {
+    private func travellerSpot(on card: HomeCard) -> ScreenSpot {
+        card == .pack ? pillSpot : dishSpot
+    }
+
+    private func shakeOrigin(tone: HomeCardTone, card shown: HomeCard) -> ShakeOrigin? {
+        let spot = travellerSpot(on: shown)
         guard let card = cardSpot.frame, card.width > 0, card.height > 0 else { return nil }
         return ShakeOrigin(
             card: card,
-            pill: pillSpot.frame,
-            photo: pillSpot.photo,
+            pill: spot.frame,
+            photo: spot.photo,
             fill: tone == .late ? PillieTheme.lateAmber : PillieTheme.coral
         )
     }

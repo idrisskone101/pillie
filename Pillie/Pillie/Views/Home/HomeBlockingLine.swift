@@ -5,9 +5,11 @@
 
 import SwiftUI
 
-/// The line under Home's card while app blocking is on: what is paused, counted as
-/// in Settings (ENG-254), over "stay paused until you check in". It opens the blocked-apps editor.
+/// The line under Home's card. Blocking on: what is paused, counted as in Settings
+/// (ENG-254), over "stay paused until you check in". Switched off with apps picked:
+/// "App blocking" over "Off". It opens the blocked-apps editor, where the switch is.
 struct HomeBlockingLine: View {
+    let state: HomeBlockingLineState
     let selection: BlockerSelectionState
     let onTap: () -> Void
 
@@ -16,9 +18,16 @@ struct HomeBlockingLine: View {
     var body: some View {
         Button(action: onTap) {
             HStack(spacing: 12) {
-                PillieIcon(.lock, tone: .coral, size: 22)
+                PillieIcon(state == .off ? .shieldOff : .lock, tone: .coral, size: 22)
                 VStack(alignment: .leading, spacing: 0) {
-                    if selection.hasSelection {
+                    if state == .off {
+                        Text(PillieLocalization.string("today.protection.status_title", locale: locale))
+                            .font(.pillie(15, weight: .semibold))
+                            .foregroundStyle(PillieTheme.textPrimary)
+                        Text(PillieLocalization.string("global.status.off", locale: locale))
+                            .font(.pillie(15))
+                            .foregroundStyle(PillieTheme.textMuted)
+                    } else if selection.hasSelection {
                         Text(PausedAppsWording.count(selection, locale: locale))
                             .font(.pillie(15, weight: .semibold))
                             .foregroundStyle(PillieTheme.textPrimary)
