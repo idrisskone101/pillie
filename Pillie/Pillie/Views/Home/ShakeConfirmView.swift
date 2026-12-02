@@ -431,6 +431,16 @@ struct ShakeConfirmView: View {
                 .modifier(StageEntrance(shown: motion.contentShown, risen: motion.contentRisen))
                 .accessibilityHidden(true)
 
+            // The plate's place at rest. It sits beside the plate, outside its travel, so the
+            // measure never follows the movement it drives.
+            Color.clear
+                .frame(width: Self.plateDiameter, height: Self.plateDiameter)
+                .onGeometryChange(for: CGRect.self) {
+                    $0.frame(in: .global)
+                } action: { rest in
+                    plateRest = rest
+                }
+
             if travelFrom != nil {
                 // The pill as Home draws it, under the plate until the plate has faded away.
                 PackTodayBlister(
@@ -503,15 +513,6 @@ struct ShakeConfirmView: View {
                         if progress.isDone { reveal() }
                     }
             }
-        }
-        .background {
-            Color.clear
-                .frame(width: Self.plateDiameter, height: Self.plateDiameter)
-                .onGeometryChange(for: CGRect.self) {
-                    $0.frame(in: .global)
-                } action: { rest in
-                    plateRest = rest
-                }
         }
         if travelFrom != nil {
             stage
