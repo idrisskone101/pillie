@@ -23,7 +23,6 @@ struct HomeStripTests {
         .plusSetup(setup),
         .blockingSetup(blocking),
         .protectionOff(protectionOff),
-        .refill,
         .reviewPrompt(review),
     ]
 
@@ -33,7 +32,6 @@ struct HomeStripTests {
             plusSetup: strips.contains(.plusSetup(setup)) ? setup : nil,
             blockingSetup: strips.contains(.blockingSetup(blocking)) ? blocking : nil,
             protectionOff: strips.contains(.protectionOff(protectionOff)) ? protectionOff : nil,
-            refill: strips.contains(.refill),
             reviewPrompt: strips.contains(.reviewPrompt(review)) ? review : nil
         )
     }
@@ -63,7 +61,7 @@ struct HomeStripTests {
         var asked = false
         let strip = HomeStrip.first(
             remindersOff: false, plusSetup: nil, blockingSetup: nil,
-            protectionOff: Self.protectionOff, refill: false,
+            protectionOff: Self.protectionOff,
             reviewPrompt: { asked = true; return nil }()
         )
         #expect(strip == .protectionOff(Self.protectionOff))

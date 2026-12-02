@@ -5,608 +5,629 @@
 
 import SwiftUI
 
-/// The V4 patch and ring card: gauge, countdown and milestone track for one `HomeCountdownProgress`.
-/// It only shows state; Home's own button logs.
+/// The A2 patch and ring card (ENG-249 board, built in ENG-267): the real patch or ring on a
+/// white dish, the countdown beside it, the cycle strip, and on a task day the dark button.
+/// The dish does what the button does.
 struct CountdownCard<Menu: View>: View {
     let progress: HomeCountdownProgress
     let reminderTime: String
+    var dueTag: HomeDueTag = .due
+    /// Home's action for today. The button and the dish start it; `.undo` sits beside "On today".
+    var take: HomeTakeAction?
+    var onTake: (HomeTakeAction) -> Void = { _ in }
+    /// Opens the dose window explainer while today's task is late; nil hides the i.
+    var onExplainLate: (() -> Void)?
     @ViewBuilder let menu: Menu
-    /// Opens the dose window explainer while today's task is late; nil hides the button.
-    var onExplainLate: (() -> Void)? = nil
+
+    @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.packCardFooterCeiling) private var footerCeiling
+    @State private var shownTone: HomeCardTone?
+    /// How far the button may ride: from its place up to the top of the dial.
+    @State private var footerRideLimit: CGFloat = 0
+    @State private var heroTop: CGFloat = 0
+
+    private static var coordinateSpace: String { "countdownCard" }
+
+    var body: some View {
+        let tone = progress.tone
+        let actionLabel = progress.actionLabel(locale: locale)
+        let action: HomeTakeAction? = if let take, take != .undo, actionLabel != nil { take } else { nil }
+        VStack(alignment: .leading, spacing: 12) {
+            CountdownHeader(
+                title: progress.title(locale: locale),
+                tag: progress.tag(reminderTime: reminderTime, locale: locale),
+                dueTag: dueTag,
+                reminderTime: reminderTime,
+                onUndo: take == .undo ? { onTake(.undo) } : nil,
+                onExplainLate: onExplainLate,
+                menu: menu
+            )
+
+            HStack(spacing: 16) {
+                CountdownDial(
+                    dial: progress.dial,
+                    photo: progress.photo,
+                    tone: tone,
+                    label: actionLabel,
+                    onTap: action.map { action in { onTake(action) } }
+                )
+                CountdownHero(
+                    headline: progress.headline(locale: locale),
+                    isOverdue: progress.dial == .overdue,
+                    daysLeft: progress.daysLeft,
+                    dayCount: progress.dayCount(locale: locale),
+                    line: progress.countdownLine(locale: locale)
+                )
+            }
+            .padding(2)
+            .onGeometryChange(for: CGFloat.self) {
+                $0.frame(in: .named(Self.coordinateSpace)).minY
+            } action: { heroTop = $0 }
+
+            CycleStrip(
+                steps: progress.milestones.map { milestone in
+                    CycleStrip.Step(milestone: milestone, label: progress.label(milestone.label, locale: locale))
+                },
+                tone: tone
+            )
+
+            if let action, let actionLabel {
+                // Holds the button's place; the visible button is the overlay that rides.
+                HomeTakeFooter(action: action, label: actionLabel, onTake: onTake)
+                    .hidden()
+                    .onGeometryChange(for: CGFloat.self) {
+                        $0.frame(in: .named(Self.coordinateSpace)).minY
+                    } action: { footerRideLimit = max(0, $0 - heroTop) }
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 16)
+        .padding(.bottom, action == nil ? 16 : 18)
+        .coordinateSpace(.named(Self.coordinateSpace))
+        .overlay {
+            // When the card runs past the tab capsule the button rides 10 above it, like the pill card's (ENG-253).
+            if let action, let actionLabel {
+                ZStack(alignment: .bottom) {
+                    Color.clear
+                    PackCardFooterRide(fill: tone.surface.fill, ceiling: footerCeiling, rideLimit: footerRideLimit) {
+                        HomeTakeFooter(action: action, label: actionLabel, onTake: onTake)
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 18)
+                }
+                .clipShape(RoundedRectangle(cornerRadius: PillieTheme.cardRadius, style: .continuous))
+            }
+        }
+        .background {
+            let surface = tone.surface
+            RoundedRectangle(cornerRadius: PillieTheme.cardRadius, style: .continuous)
+                .fill(surface.fill)
+                .shadow(color: surface.shadow, radius: surface.shadowRadius, y: surface.shadowY)
+        }
+        .animation(change(to: tone), value: progress)
+        .onChange(of: tone, initial: true) { _, tone in shownTone = tone }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("homeCountdownCard")
+    }
+
+    /// Coral drifting to amber happens on its own; every other change is the standard one (ENG-251).
+    /// A change while the app is away is simply there when it opens.
+    private func change(to tone: HomeCardTone) -> Animation? {
+        guard scenePhase == .active else { return nil }
+        return PillieMotion.animation(
+            for: HomeCardTone.change(from: shownTone ?? tone, to: tone),
+            accessibilityReduceMotion: reduceMotion
+        )
+    }
+}
+
+/// Colours the board draws on the card's own surface.
+private extension HomeCardTone {
+    /// Filled beads and the faint track under them.
+    var bead: Color {
+        switch self {
+        case .rest: PillieTheme.breakLavenderText
+        case .due, .late, .done: PillieTheme.IconTone.sage.line
+        }
+    }
+
+    /// Strip labels that are not today's: a warmer grey on the coral and amber cards.
+    var stripLabel: Color {
+        switch self {
+        case .due, .late: Color(hex: "6B6460")
+        case .done, .rest: PillieTheme.textMuted
+        }
+    }
+}
+
+private struct CountdownHeader<Menu: View>: View {
+    let title: String
+    let tag: HomeCountdownProgress.Tag
+    let dueTag: HomeDueTag
+    let reminderTime: String
+    let onUndo: (() -> Void)?
+    let onExplainLate: (() -> Void)?
+    let menu: Menu
 
     @Environment(\.locale) private var locale
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            HStack(spacing: 12) {
-                CountdownHeader(
-                    title: progress.title(locale: locale),
-                    subtitle: progress.subtitle(locale: locale),
-                    isLogged: progress.isLogged
-                )
-                menu
+        HStack(alignment: .top, spacing: 12) {
+            VStack(alignment: .leading, spacing: 7) {
+                Text(title)
+                    .font(.pillie(22, weight: .bold))
+                    .pillieTracking(-0.22)
+                    .foregroundStyle(PillieTheme.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("homeCountdownTitle")
+                line
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .contain)
 
-            HStack(spacing: 20) {
-                CountdownGauge(
-                    gauge: progress.gauge,
-                    methodColor: progress.method.color,
-                    object: progress.object,
-                    isObjectFaded: progress.isObjectFaded
-                )
-                CountdownHero(
-                    headline: progress.headline(locale: locale),
-                    isAlert: progress.isAlert,
-                    daysLeft: progress.daysLeft,
-                    dayCount: progress.dayCount(locale: locale),
-                    detail: progress.detail(locale: locale),
-                    chip: progress.chip(reminderTime: reminderTime, locale: locale),
-                    chipTone: progress.chipTone,
-                    onExplainLate: onExplainLate
-                )
+            menu
+        }
+        .padding(.horizontal, 2)
+        .padding(.top, 2)
+    }
+
+    @ViewBuilder
+    private var line: some View {
+        switch tag {
+        case .next(let text):
+            CountdownTag(glyph: .calendar, text: text, isAmber: false)
+        case .due:
+            CountdownTag(glyph: dueTag == .firstReminder ? .bell : .clock, text: dueText, isAmber: false)
+                .onAppear {
+                    if dueTag == .firstReminder { ProductAnalyticsTelemetry.live.firstReminderStateShown() }
+                }
+        case .late(let text):
+            HStack(spacing: 8) {
+                CountdownTag(glyph: .clock, text: text, isAmber: true)
+                if let onExplainLate {
+                    CountdownInfoButton(action: onExplainLate)
+                }
             }
-
-            MilestoneTrack(
-                milestones: progress.milestones.map { milestone in
-                    MilestoneTrack.Node(milestone: milestone, label: progress.label(milestone.label, locale: locale))
-                },
-                lineSegments: progress.lineSegments,
-                todayTick: progress.todayTick.map { MilestoneTrack.Tick(position: $0.position, tint: $0.tint) },
-                methodColor: progress.method.color
-            )
-        }
-        .padding(20)
-        .background(
-            RoundedRectangle(cornerRadius: PillieTheme.cardRadius, style: .continuous)
-                .fill(PillieTheme.cardWhite)
-                .shadow(color: PillieTheme.cardShadow, radius: PillieTheme.cardShadowRadius, y: PillieTheme.cardShadowY)
-        )
-        .animation(.smooth(duration: 0.45), value: progress)
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("homeCountdownCard")
-    }
-}
-
-enum CountdownColor {
-    static let patch = PillieTheme.patchChangeRose
-    static let ring = PillieTheme.ringReinsertCoral
-    static let sage = PillieTheme.verifiedGreen
-    static let amber = PillieTheme.amber
-    static let amberText = PillieTheme.amberText
-    static let loggedText = Color(hex: "5E8A5C")
-    static let detailText = Color(hex: "57534E")
-    static let pastLabel = Color(hex: "A8A29E")
-    static let gaugeTrack = Color(hex: "F4F0EB")
-    static let trackLine = Color(hex: "EAE4DD")
-    static let tray = Color(hex: "FAF8F5")
-    static let menuBorder = Color(hex: "EFEAE4")
-}
-
-extension RoutineDialMethod {
-    var color: Color {
-        switch self {
-        case .patch: CountdownColor.patch
-        case .ring: CountdownColor.ring
-        }
-    }
-}
-
-extension HomeCountdownProgress {
-    enum ChipTone: Hashable {
-        case neutral
-        case duePatch
-        case dueRing
-        case amber
-    }
-
-    var isLogged: Bool {
-        if case .logged = state { return true }
-        return false
-    }
-
-    var isAlert: Bool {
-        switch state {
-        case .late, .missed: true
-        default: false
-        }
-    }
-
-    var chipTone: ChipTone {
-        switch state {
-        case .due, .newCycleDue: method == .patch ? .duePatch : .dueRing
-        case .late, .missed: .amber
-        case .logged, .wearing, .offWeek: .neutral
-        }
-    }
-
-    func color(for tint: Tint) -> Color {
-        switch tint {
-        case .method: method.color
-        case .sage: CountdownColor.sage
-        case .amber: CountdownColor.amber
-        }
-    }
-}
-
-/// The card's "…" button, drawn to Paper's 32 pt ring with three dots.
-struct CountdownMenuLabel: View {
-    var body: some View {
-        HStack(spacing: 2.8) {
-            ForEach(0..<3, id: \.self) { _ in
-                Circle()
-                    .fill(CountdownColor.pastLabel)
-                    .frame(width: 2.45, height: 2.45)
+        case .overdue(let text):
+            CountdownTag(glyph: .calendar, text: text, isAmber: true)
+        case .logged(let text):
+            HStack(spacing: 14) {
+                Text(text)
+                    .font(.pillie(16, weight: .semibold))
+                    .foregroundStyle(PillieTheme.IconTone.sage.line)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("homeCountdownLogged")
+                if let onUndo {
+                    Button(action: onUndo) {
+                        Text(PillieLocalization.string("home.pack.undo", locale: locale))
+                            .font(.pillie(16, weight: .semibold))
+                            .underline()
+                            .foregroundStyle(PillieTheme.textPrimary)
+                            .padding(.vertical, 12)
+                            .padding(.horizontal, 8)
+                            .contentShape(Rectangle())
+                            .padding(.vertical, -12)
+                            .padding(.horizontal, -8)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("homeUndoButton")
+                }
             }
+            .frame(minHeight: 32)
         }
-        .frame(width: 32, height: 32)
-        .overlay(Circle().strokeBorder(CountdownColor.menuBorder, lineWidth: 1))
-        .contentShape(Circle())
+    }
+
+    /// The time keeps its words together, so a long tag wraps after "Due".
+    private var dueText: String {
+        let time = reminderTime.replacingOccurrences(of: " ", with: "\u{00A0}")
+        return switch dueTag {
+        case .due: PillieLocalization.formatted("home.countdown.chip.due", locale: locale, arguments: time)
+        case .dueToday: PillieLocalization.string("home.pack.tag.due_today", locale: locale)
+        case .firstReminder: "\(PillieLocalization.string("today.first_reminder.card", locale: locale)) \(time)"
+        }
     }
 }
 
-private struct CountdownHeader: View {
-    let title: String
-    let subtitle: String
-    let isLogged: Bool
+/// The tag under the title: white with an ink icon, or pale amber with the amber icon once late.
+private struct CountdownTag: View {
+    let glyph: PillieIcon.Glyph
+    let text: String
+    let isAmber: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(title)
-                .font(.pillie(17, weight: .bold))
-                .foregroundStyle(PillieTheme.textPrimary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-                .frame(minHeight: 22)
-            Text(subtitle)
-                .font(.pillie(13, weight: .medium))
-                .foregroundStyle(isLogged ? CountdownColor.loggedText : PillieTheme.textMuted)
-                .lineLimit(1)
-                .minimumScaleFactor(0.85)
-                .frame(minHeight: 16)
+        HStack(spacing: 6) {
+            PillieIcon(glyph, tone: isAmber ? .amber : .ink, size: 16)
+            Text(text)
+                .font(.pillie(16, weight: .bold))
+                .foregroundStyle(isAmber ? PillieTheme.lateAmberText : PillieTheme.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
         }
-        .contentTransition(.opacity)
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.vertical, 6)
+        .padding(.leading, 9)
+        .padding(.trailing, 13)
+        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(isAmber ? Self.amberFill : .white))
+        .padding(.leading, -2)
         .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("homeCountdownTag")
+    }
+
+    private static let amberFill = Color(hex: "FFF3E6")
+}
+
+/// The ink i after the late tag. It opens today's 24 hour sheet. 22 pt drawn, 44 pt to touch.
+private struct CountdownInfoButton: View {
+    let action: () -> Void
+
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        Button(action: action) {
+            PillieIcon(.info, tone: .ink, size: 22)
+                .dynamicTypeSize(.large)
+                .padding(11)
+                .contentShape(Rectangle())
+                .padding(-11)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(PillieLocalization.string("home.window.info", locale: locale))
+        .accessibilityIdentifier("homeCountdownLateInfo")
     }
 }
 
-private struct CountdownGauge: View {
-    let gauge: HomeCountdownProgress.Gauge
-    let methodColor: Color
-    let object: HomeCountdownProgress.Object
-    let isObjectFaded: Bool
+// MARK: - Dial
 
-    /// Paper draws the gauge in a 150 pt box and shows it at 128 pt.
-    private static let size: CGFloat = 128
-    private static let scale = size / 150
+/// The 160 pt dial. Quiet days: a 118 pt dish inside a faint track with one bead per day.
+/// Task days: a 136 pt dish inside today's ring, with the tap badge or, once logged, the check.
+private struct CountdownDial: View {
+    let dial: HomeCountdownProgress.Dial
+    let photo: HomeCountdownProgress.Photo
+    let tone: HomeCardTone
+    /// What tapping the dish does, read by VoiceOver.
+    let label: String?
+    let onTap: (() -> Void)?
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private static let size: CGFloat = 160
 
     var body: some View {
-        ZStack {
-            arc
-            Image(object.assetName)
-                .resizable()
-                .scaledToFit()
-                .frame(width: 76, height: 76)
-                .opacity(isObjectFaded ? 0.45 : 1)
+        if let onTap {
+            Button(action: onTap) { face }
+                .buttonStyle(DishButtonStyle())
+                .accessibilityLabel(Text(label ?? ""))
+                .accessibilityIdentifier("homeCountdownDial")
+        } else {
+            face
                 .accessibilityHidden(true)
         }
-        .frame(width: Self.size, height: Self.size)
-        .overlay(alignment: .topLeading) {
-            if gauge == .logged {
-                LoggedBadge()
-                    .offset(x: 94, y: 6)
-                    .transition(.scale(scale: 0.4).combined(with: .opacity))
+    }
+
+    private var face: some View {
+        ZStack(alignment: .topLeading) {
+            switch dial {
+            case let .beads(count, passed):
+                Circle()
+                    .strokeBorder(tone.bead.opacity(0.2), lineWidth: 1.5)
+                    .frame(width: 146, height: 146)
+                    .padding(7)
+                dish(118).padding(21)
+                Beads(count: count, range: 0..<passed)
+                    .fill(tone.bead)
+                Beads(count: count, range: (passed + 1)..<count)
+                    .fill(.white)
+                Beads(count: count, range: passed..<(passed + 1), today: true)
+                    .fill(.white)
+                // Paper's 3 pt border sits inside the bead, so the stroke runs on a circle 3 pt smaller.
+                Beads(count: count, range: passed..<(passed + 1), today: true, inset: 1.5)
+                    .stroke(PillieTheme.textPrimary, lineWidth: 3)
+            case .due, .late, .overdue, .logged:
+                ring.frame(width: 152, height: 152).padding(4)
+                dish(136).padding(12)
+                badge
             }
+        }
+        .frame(width: Self.size, height: Self.size, alignment: .topLeading)
+        .contentShape(Circle())
+    }
+
+    private func dish(_ size: CGFloat) -> some View {
+        Image(photo.assetName)
+            .resizable()
+            .scaledToFill()
+            .frame(width: size, height: size)
+            .clipShape(Circle())
+            .accessibilityHidden(true)
+    }
+
+    @ViewBuilder
+    private var ring: some View {
+        switch dial {
+        case .overdue:
+            Circle().strokeBorder(
+                PillieTheme.lateAmberText,
+                style: StrokeStyle(lineWidth: 3, dash: [6, 3.3])
+            )
+        case .late:
+            Circle().strokeBorder(PillieTheme.lateAmberText, lineWidth: 3.5)
+        case .logged:
+            Circle().strokeBorder(PillieTheme.IconTone.sage.line, lineWidth: 3.5)
+        case .due, .beads:
+            Circle().strokeBorder(PillieTheme.textPrimary, lineWidth: 3.5)
         }
     }
 
     @ViewBuilder
-    private var arc: some View {
-        let radius = 66 * Self.scale
-        let width = 9 * Self.scale
-        let diameter = radius * 2
-        switch gauge {
-        case .due, .late:
-            let isLate = gauge == .late
-            let color = isLate ? CountdownColor.amber : methodColor
-            ZStack {
-                Circle()
-                    .stroke(color, lineWidth: width)
-                    .frame(width: diameter, height: diameter)
-                Circle()
-                    .stroke(
-                        color.opacity(isLate ? 0.45 : 0.22),
-                        style: StrokeStyle(
-                            lineWidth: 2 * Self.scale,
-                            dash: isLate ? [3 * Self.scale, 5 * Self.scale] : []
-                        )
-                    )
-                    .frame(width: 73.5 * 2 * Self.scale, height: 73.5 * 2 * Self.scale)
-            }
-        case .missed:
-            Circle()
-                .stroke(
-                    CountdownColor.amber.opacity(0.7),
-                    style: StrokeStyle(lineWidth: 3 * Self.scale, lineCap: .round, dash: [7 * Self.scale, 7 * Self.scale])
-                )
-                .frame(width: diameter, height: diameter)
-        case .logged, .progress:
-            let fraction: Double = if case .progress(let value, _) = gauge { value } else { 0 }
-            let color: Color = if case .progress(_, .sage) = gauge { CountdownColor.sage } else { methodColor }
-            ZStack {
-                Circle()
-                    .stroke(CountdownColor.gaugeTrack, lineWidth: width)
-                Circle()
-                    .trim(from: 0, to: fraction)
-                    .stroke(color, style: StrokeStyle(lineWidth: width, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
-                    .opacity(fraction > 0 ? 1 : 0)
-            }
-            .frame(width: diameter, height: diameter)
+    private var badge: some View {
+        if dial == .logged {
+            // The check sits in a 42 pt circle of the card's colour, cut out of the ring.
+            PillieIcon(.checkCircle, tone: .sage, size: 34)
+                .dynamicTypeSize(.large)
+                .frame(width: 42, height: 42)
+                .background(Circle().fill(tone.surface.fill))
+                .padding(.leading, 112)
+                .padding(.top, -2)
+                .transition(checkTransition)
+        } else {
+            PillieIcon(.tapHand, tone: .white, size: 19)
+                .dynamicTypeSize(.large)
+                .frame(width: 32, height: 32)
+                .background(Circle().fill(PillieTheme.textPrimary))
+                .padding(3)
+                .background(Circle().fill(tone.surface.fill))
+                .padding(.leading, 116)
+                .padding(.top, 116)
         }
     }
 }
 
-private struct LoggedBadge: View {
-    var body: some View {
-        Circle()
-            .fill(CountdownColor.sage)
-            .overlay(Circle().strokeBorder(.white, lineWidth: 2.5))
-            .overlay {
-                CheckShape(start: CGPoint(x: 2.5, y: 6.2), mid: CGPoint(x: 4.8, y: 8.5), end: CGPoint(x: 9.5, y: 3.7), box: 12)
-                    .stroke(.white, style: StrokeStyle(lineWidth: 1.8, lineCap: .round, lineJoin: .round))
-                    .frame(width: 12, height: 12)
-            }
-            .frame(width: 26, height: 26)
-            .shadow(color: PillieTheme.textPrimary.opacity(0.12), radius: 3, y: 2)
-            .accessibilityHidden(true)
+private extension CountdownDial {
+    /// The check pops in on the reward spring, from the ring it lands on. Reduce Motion fades it.
+    var checkTransition: AnyTransition {
+        guard !reduceMotion else { return .opacity }
+        return .scale(scale: 0.4).combined(with: .opacity)
+            .animation(PillieMotion.animation(for: .rewardSpring))
     }
 }
 
-/// A check mark drawn in a `box`-point square, like Paper's `M a l b l c` paths.
-private struct CheckShape: Shape {
-    let start: CGPoint
-    let mid: CGPoint
-    let end: CGPoint
-    let box: CGFloat
+/// The dish presses in a touch, like the Take button.
+private struct DishButtonStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    /// A check mark reads the same in right-to-left layouts; Shape mirrors by default.
-    var layoutDirectionBehavior: LayoutDirectionBehavior { .fixed }
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.97 : 1)
+            .animation(PillieMotion.animation(for: .quick, accessibilityReduceMotion: reduceMotion), value: configuration.isPressed)
+    }
+}
+
+/// Beads on a 73 pt circle around the dial's center, the first at the top and going clockwise
+/// (counter-clockwise in right-to-left layouts, where shapes mirror). Seven beads are 12 pt and
+/// today's 17; twenty-one are 8 pt and today's 14.
+private struct Beads: Shape {
+    let count: Int
+    let range: Range<Int>
+    var today = false
+    var inset: CGFloat = 0
 
     func path(in rect: CGRect) -> Path {
-        let scale = min(rect.width, rect.height) / box
-        func point(_ p: CGPoint) -> CGPoint {
-            CGPoint(x: rect.minX + p.x * scale, y: rect.minY + p.y * scale)
-        }
+        let small = count > 7
+        let diameter: CGFloat = (today ? (small ? 14 : 17) : (small ? 8 : 12)) - inset * 2
+        let center = CGPoint(x: rect.midX, y: rect.midY)
         var path = Path()
-        path.move(to: point(start))
-        path.addLine(to: point(mid))
-        path.addLine(to: point(end))
+        for index in range where index >= 0 && index < count {
+            let angle = (-90 + Double(index) * 360 / Double(count)) * .pi / 180
+            let point = CGPoint(x: center.x + 73 * cos(angle), y: center.y + 73 * sin(angle))
+            path.addEllipse(in: CGRect(
+                x: point.x - diameter / 2, y: point.y - diameter / 2, width: diameter, height: diameter
+            ))
+        }
         return path
     }
 }
+
+private extension HomeCountdownProgress.Photo {
+    var assetName: String {
+        switch self {
+        case .patch: "DishPatch"
+        case .patchPouch: "DishPatchPouch"
+        case .ring: "DishRing"
+        case .ringPouch: "DishRingPouch"
+        }
+    }
+}
+
+// MARK: - Countdown
 
 private struct CountdownHero: View {
     let headline: String?
-    let isAlert: Bool
+    let isOverdue: Bool
     let daysLeft: Int
     let dayCount: String
-    let detail: String
-    let chip: String?
-    let chipTone: HomeCountdownProgress.ChipTone
-    let onExplainLate: (() -> Void)?
+    let line: String
+
+    @Environment(\.locale) private var locale
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Group {
-                if let headline {
-                    Text(headline)
-                        .font(.pillie(40, weight: .extraBold))
-                        .tracking(-1.4)
-                        .foregroundStyle(isAlert ? CountdownColor.amberText : PillieTheme.textPrimary)
-                        .accessibilityIdentifier("homeCountdownHeadline")
-                } else {
-                    Text(dayCountText)
-                        .foregroundStyle(PillieTheme.textPrimary)
-                        .contentTransition(.numericText(value: Double(daysLeft)))
-                        .accessibilityIdentifier("homeCountdownDays")
+        VStack(alignment: .leading, spacing: 4) {
+            if let headline {
+                // "Overdue" is longer than "Today" and "Late", so the board sets it at 34.
+                Text(headline)
+                    .font(.pillie(isOverdue ? 34 : 40, weight: .extraBold))
+                    .pillieTracking(isOverdue ? -0.68 : -0.8)
+                    .foregroundStyle(PillieTheme.textPrimary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+                    .frame(height: isOverdue ? 40 : 44)
+                    .accessibilityIdentifier("homeCountdownHeadline")
+            } else {
+                count
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(Text(verbatim: dayCount))
+                    .accessibilityIdentifier("homeCountdownDays")
+                // Paper sets "until you take it off" on one line in a 138 pt column; iOS draws Allo a
+                // hair wider, so a line that misses by a point or two tightens before it wraps.
+                ViewThatFits(in: .horizontal) {
+                    lineText.lineLimit(1)
+                    lineText.pillieTracking(-0.2).lineLimit(1)
+                    lineText.fixedSize(horizontal: false, vertical: true)
                 }
-            }
-            .lineLimit(1)
-            .minimumScaleFactor(0.6)
-            .frame(height: 46, alignment: .leading)
-
-            Text(detail)
-                .font(.pillie(15, weight: .medium))
-                .foregroundStyle(CountdownColor.detailText)
-                .lineLimit(2)
-                .minimumScaleFactor(0.85)
-                .fixedSize(horizontal: false, vertical: true)
-
-            if let chip {
-                HStack(spacing: 6) {
-                    CountdownChip(text: chip, tone: chipTone)
-                    if let onExplainLate {
-                        LateInfoButton(action: onExplainLate)
-                            .accessibilityIdentifier("homeCountdownLateInfo")
-                    }
-                }
+                .accessibilityIdentifier("homeCountdownLine")
             }
         }
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    /// "5 days" with the number at display size and the unit smaller, wherever the locale puts the number.
-    private var dayCountText: AttributedString {
-        var text = AttributedString(dayCount)
-        text.font = .pillie(22, weight: .bold)
-        text.tracking = -0.44
-        if let range = text.range(of: String(daysLeft)) {
-            text[range].font = .pillie(46, weight: .extraBold)
-            text[range].tracking = -1.84
-            // Tracking also pulls in the gap after the last digit; Paper keeps a 6 pt gap there.
-            text[text.characters.index(before: range.upperBound)..<range.upperBound].tracking = 0
+    /// "4 days" with the number at 60 and the unit at 22, 7 apart, wherever the locale puts the number.
+    @ViewBuilder
+    private var count: some View {
+        if let parts = numberParts {
+            HStack(alignment: .firstTextBaseline, spacing: 7) {
+                if !parts.before.isEmpty { unit(parts.before) }
+                Text(verbatim: parts.number)
+                    .font(.pillie(60, weight: .extraBold))
+                    .pillieTracking(-1.8)
+                    .foregroundStyle(PillieTheme.textPrimary)
+                    .contentTransition(.numericText(value: Double(daysLeft)))
+                    .frame(height: 58)
+                if !parts.after.isEmpty { unit(parts.after) }
+            }
+            .lineLimit(1)
+            .minimumScaleFactor(0.5)
+        } else {
+            unit(dayCount)
         }
-        return text
+    }
+
+    private var lineText: some View {
+        Text(line)
+            .font(.pillie(16, weight: .medium))
+            .foregroundStyle(PillieTheme.textPrimary)
+    }
+
+    private func unit(_ text: String) -> some View {
+        Text(verbatim: text)
+            .font(.pillie(22, weight: .bold))
+            .foregroundStyle(PillieTheme.textPrimary)
+    }
+
+    private var numberParts: (before: String, number: String, after: String)? {
+        let candidates = [String(daysLeft), daysLeft.formatted(.number.locale(locale))]
+        for number in candidates {
+            if let range = dayCount.range(of: number) {
+                return (
+                    String(dayCount[..<range.lowerBound]).trimmingCharacters(in: .whitespaces),
+                    number,
+                    String(dayCount[range.upperBound...]).trimmingCharacters(in: .whitespaces)
+                )
+            }
+        }
+        return nil
     }
 }
 
-private struct CountdownChip: View {
-    let text: String
-    let tone: HomeCountdownProgress.ChipTone
+// MARK: - Cycle strip
 
-    var body: some View {
-        let isAmber = tone == .amber
-        HStack(spacing: isAmber ? 5 : 6) {
-            ClockGlyph()
-                .stroke(foreground, style: StrokeStyle(lineWidth: 1.5 * 13 / 14, lineCap: .round, lineJoin: .round))
-                .frame(width: 13, height: 13)
-            Text(text)
-                .font(.pillie(13, weight: .medium))
-                .foregroundStyle(foreground)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-        }
-        .padding(.vertical, 5)
-        .padding(.leading, isAmber ? 7 : 8)
-        .padding(.trailing, isAmber ? 9 : 10)
-        .background(Capsule().fill(background))
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("homeCountdownChip")
-    }
-
-    private var foreground: Color {
-        switch tone {
-        case .neutral: CountdownColor.detailText
-        case .duePatch: Color(hex: "B94A62")
-        case .dueRing: Color(hex: "A5563E")
-        case .amber: Color(hex: "9A5B2E")
-        }
-    }
-
-    private var background: Color {
-        switch tone {
-        case .neutral: Color(hex: "F7F4F0")
-        case .duePatch: Color(hex: "FFF0ED")
-        case .dueRing: CountdownColor.ring.opacity(0x24 / 255)
-        case .amber: CountdownColor.amber.opacity(0x2E / 255)
-        }
-    }
-}
-
-/// Paper's 14 pt clock: a 5.4 pt circle and a hand from 12 o'clock bending to the right.
-private struct ClockGlyph: Shape {
-    /// Clock hands turn the same way in every layout direction.
-    var layoutDirectionBehavior: LayoutDirectionBehavior { .fixed }
-
-    func path(in rect: CGRect) -> Path {
-        let scale = min(rect.width, rect.height) / 14
-        func point(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
-            CGPoint(x: rect.minX + x * scale, y: rect.minY + y * scale)
-        }
-        var path = Path()
-        path.addEllipse(in: CGRect(origin: point(7 - 5.4, 7 - 5.4), size: CGSize(width: 10.8 * scale, height: 10.8 * scale)))
-        path.move(to: point(7, 4.2))
-        path.addLine(to: point(7, 7))
-        path.addLine(to: point(8.9, 8.3))
-        return path
-    }
-}
-
-private struct MilestoneTrack: View {
-    struct Node: Identifiable {
+/// The cycle along the bottom of the card: Patch 1, 2, 3, Off, New pack, or In, Out, Back in.
+/// Steps sit 56 pt wide; the space between two steps follows the weeks between them.
+private struct CycleStrip: View {
+    struct Step: Identifiable {
         let milestone: HomeCountdownProgress.Milestone
         let label: String
         var id: Int { milestone.id }
     }
 
-    struct Tick {
-        let position: Double
-        let tint: HomeCountdownProgress.Tint
-    }
-
-    let milestones: [Node]
-    let lineSegments: [HomeCountdownProgress.LineSegment]
-    let todayTick: Tick?
-    let methodColor: Color
-
-    /// Paper's track runs from x 12 to 12 pt short of the tray's inner edge.
-    /// SwiftUI mirrors these coordinates in right-to-left layouts, so they stay left-to-right here.
-    static let inset: CGFloat = 12
+    let steps: [Step]
+    let tone: HomeCardTone
 
     var body: some View {
-        VStack(spacing: 8) {
-            GeometryReader { proxy in
-                let span = proxy.size.width - Self.inset * 2
-                let x = { (position: Double) in Self.inset + span * position }
-                ZStack(alignment: .topLeading) {
-                    Path { path in
-                        path.move(to: CGPoint(x: x(0), y: 10))
-                        path.addLine(to: CGPoint(x: x(1), y: 10))
-                    }
-                    .stroke(CountdownColor.trackLine, style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
-
-                    ForEach(Array(lineSegments.enumerated()), id: \.offset) { _, segment in
-                        Path { path in
-                            path.move(to: CGPoint(x: x(segment.from), y: 10))
-                            path.addLine(to: CGPoint(x: x(segment.to), y: 10))
-                        }
-                        .stroke(color(segment.tint), style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
-                    }
-
-                    if let todayTick {
-                        Capsule()
-                            .fill(color(todayTick.tint))
-                            .frame(width: 3, height: 16)
-                            .position(x: x(todayTick.position), y: 10)
-                    }
-
-                    ForEach(milestones) { node in
-                        MilestoneNode(mark: node.milestone.mark, methodColor: methodColor)
-                            .position(x: x(node.milestone.position), y: 10)
-                            .accessibilityHidden(true)
+        HStack(alignment: .top, spacing: 0) {
+            ForEach(Array(steps.enumerated()), id: \.element.id) { index, step in
+                if index > 0 {
+                    // One flexible gap per week, so the ring's three weeks in take three times the week out.
+                    let weeks = max(1, (step.milestone.cycleDay - steps[index - 1].milestone.cycleDay) / 7)
+                    ForEach(0..<weeks, id: \.self) { _ in
+                        Color.clear.frame(maxWidth: .infinity, maxHeight: 0)
                     }
                 }
-            }
-            .frame(height: 20)
-
-            MilestoneLabelsLayout(positions: milestones.map(\.milestone.position)) {
-                ForEach(milestones) { node in
-                    MilestoneLabel(text: node.label, isFocus: node.milestone.isFocus)
-                        .foregroundStyle(labelColor(node.milestone))
-                        .accessibilityIdentifier("countdownMilestone.\(node.milestone.cycleDay)")
-                        .accessibilityValue(Text(verbatim: "\(node.milestone.mark)"))
-                }
+                CycleStep(step: step, labelColor: tone.stripLabel)
             }
         }
-        .padding(.top, 14)
-        .padding(.bottom, 12)
-        .padding(.horizontal, 16)
-        .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(CountdownColor.tray))
-    }
-
-    private func color(_ tint: HomeCountdownProgress.Tint) -> Color {
-        switch tint {
-        case .method: methodColor
-        case .sage: CountdownColor.sage
-        case .amber: CountdownColor.amber
+        .padding(.top, 10)
+        .padding(.bottom, 9)
+        .padding(.horizontal, 10)
+        .background(alignment: .top) {
+            Capsule()
+                .fill(PillieTheme.textPrimary.opacity(0x24 / 255))
+                .frame(height: 2)
+                .padding(.horizontal, 38)
+                .padding(.top, 18)
         }
-    }
-
-    private func labelColor(_ milestone: HomeCountdownProgress.Milestone) -> Color {
-        if milestone.isFocus {
-            switch milestone.mark {
-            case .late, .missed: return CountdownColor.amberText
-            default: return PillieTheme.textPrimary
-            }
-        }
-        return milestone.isPast ? CountdownColor.pastLabel : PillieTheme.textMuted
+        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(.white.opacity(0x8C / 255)))
     }
 }
 
-private struct MilestoneNode: View {
-    let mark: HomeCountdownProgress.Mark
-    let methodColor: Color
+private struct CycleStep: View {
+    let step: CycleStrip.Step
+    let labelColor: Color
 
     var body: some View {
-        switch mark {
-        case .done:
-            Circle()
-                .fill(CountdownColor.sage)
-                .overlay {
-                    CheckShape(start: CGPoint(x: 4.6, y: 8.2), mid: CGPoint(x: 6.8, y: 10.4), end: CGPoint(x: 11.1, y: 6), box: 16)
-                        .stroke(.white, style: StrokeStyle(lineWidth: 1.8, lineCap: .round, lineJoin: .round))
-                }
-                .frame(width: 16, height: 16)
-        case .current, .late:
-            let color = mark == .late ? CountdownColor.amber : methodColor
-            Circle()
-                .fill(.white)
-                .overlay(Circle().stroke(color, lineWidth: 2.5))
-                .overlay(Circle().fill(color).frame(width: 7, height: 7))
-                .frame(width: 17, height: 17)
-        case .missed:
-            Circle()
-                .fill(.white)
-                .overlay(Circle().stroke(CountdownColor.amber, style: StrokeStyle(lineWidth: 2, dash: [3, 2.4])))
-                .frame(width: 17, height: 17)
-        case .upcoming, .offDashed:
-            Circle()
-                .fill(.white)
-                .overlay(
-                    Circle().stroke(
-                        PillieTheme.hairlineStrong,
-                        style: StrokeStyle(lineWidth: 1.5, dash: mark == .offDashed ? [2.2, 2.2] : [])
-                    )
-                )
-                .frame(width: 14, height: 14)
+        VStack(spacing: 4) {
+            CycleMark(mark: step.milestone.mark)
+            Text(verbatim: step.label)
+                .font(.pillie(11, weight: step.milestone.isFocus ? .bold : .semibold))
+                .foregroundStyle(step.milestone.isFocus ? PillieTheme.textPrimary : labelColor)
+                .multilineTextAlignment(.center)
+                .lineLimit(2)
+                .minimumScaleFactor(0.8)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(minHeight: 14)
         }
-    }
-}
-
-private extension HomeCountdownProgress.Object {
-    var assetName: String {
-        switch self {
-        case .patch: ContraceptiveMethod.patch.iconImageName
-        case .sachet: "MethodIconSachet"
-        case .ring: ContraceptiveMethod.ring.iconImageName
-        }
-    }
-}
-
-/// Places each milestone label under its node without leaving the tray or touching a neighbour.
-private struct MilestoneLabelsLayout: Layout {
-    let positions: [Double]
-
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let width = proposal.width ?? 290
-        let frames = frames(width: width, subviews: subviews)
-        let height = zip(subviews, frames).map { subview, frame in
-            subview.sizeThatFits(ProposedViewSize(width: frame.width, height: nil)).height
-        }.max() ?? 16
-        return CGSize(width: width, height: max(16, height))
-    }
-
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        for (subview, frame) in zip(subviews, frames(width: bounds.width, subviews: subviews)) {
-            subview.place(
-                at: CGPoint(x: bounds.minX + frame.x, y: bounds.minY),
-                proposal: ProposedViewSize(width: frame.width, height: nil)
-            )
-        }
-    }
-
-    private func frames(width: CGFloat, subviews: Subviews) -> [MilestoneLabelPlacement.Frame] {
-        let span = width - MilestoneTrack.inset * 2
-        return MilestoneLabelPlacement.frames(
-            centers: positions.map { MilestoneTrack.inset + span * $0 },
-            widths: subviews.map { ceil($0.sizeThatFits(.unspecified).width) },
-            trayWidth: width
-        )
-    }
-}
-
-/// One line when it fits, then two lines split at the last space, then two lines shrunk.
-/// A word is never broken across lines.
-private struct MilestoneLabel: View {
-    let text: String
-    let isFocus: Bool
-
-    var body: some View {
-        let stacked = text.lastIndex(of: " ").map { text.replacingCharacters(in: $0...$0, with: "\n") } ?? text
-        ViewThatFits(in: .horizontal) {
-            label(text).lineLimit(1)
-            label(stacked).lineLimit(2)
-            label(stacked).lineLimit(2).minimumScaleFactor(0.6)
-        }
+        .frame(width: 56)
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(verbatim: text))
+        .accessibilityLabel(Text(verbatim: step.label))
+        .accessibilityValue(Text(verbatim: "\(step.milestone.mark)"))
+        .accessibilityIdentifier("countdownMilestone.\(step.milestone.cycleDay)")
+    }
+}
+
+/// An 18 pt step mark. Done and the week off are icons from the set; the rings are the
+/// board's 24 grid circles (r 8.5) scaled to 18.
+private struct CycleMark: View {
+    let mark: HomeCountdownProgress.Mark
+
+    private static let scale: CGFloat = 18 / 24
+
+    var body: some View {
+        Group {
+            switch mark {
+            case .done:
+                PillieIcon(.checkCircle, tone: .sage, size: 18)
+            case .rest:
+                PillieIcon(.pauseCircle, tone: .lavender, size: 18)
+            case .current:
+                ring(PillieTheme.textPrimary, width: 3.2)
+            case .late:
+                ring(PillieTheme.lateAmberText, width: 3.2)
+            case .overdue:
+                ring(PillieTheme.lateAmberText, width: 2.6, dash: [3.4, 3.3])
+            case .upcoming:
+                ring(PillieTheme.textPrimary.opacity(0.28), width: 2)
+            }
+        }
+        .dynamicTypeSize(.large)
+        .frame(width: 18, height: 18)
     }
 
-    private func label(_ string: String) -> some View {
-        Text(verbatim: string)
-            .font(.pillie(12, weight: isFocus ? .bold : .medium))
-            .multilineTextAlignment(.center)
-            .fixedSize(horizontal: false, vertical: true)
+    private func ring(_ color: Color, width: CGFloat, dash: [CGFloat] = []) -> some View {
+        Circle()
+            .fill(.white)
+            .overlay(Circle().stroke(color, style: StrokeStyle(lineWidth: width * Self.scale, dash: dash.map { $0 * Self.scale })))
+            .frame(width: 17 * Self.scale, height: 17 * Self.scale)
     }
 }

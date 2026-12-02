@@ -36,7 +36,7 @@ shot explainer-after-midnight
 tap --id doseWindowExplainer.done
 gone id doseWindowExplainer 10
 
-# Patch users get the same ⓘ after the late chip.
+# Patch users get the same ⓘ after the late tag.
 openurl pillie://debug/fixed-now?at=2026-09-28T16:00:00Z
 openurl "pillie://debug/routine-day?method=patch&day=15&lang=en"
 wait text "Change to patch 3" 10

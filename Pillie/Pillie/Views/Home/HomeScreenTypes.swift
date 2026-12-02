@@ -87,8 +87,6 @@ enum HomeStrip: Equatable {
     case blockingSetup(BlockingStatusCardContent)
     /// Plus ended with apps still picked.
     case protectionOff(ProtectionOffCardContent)
-    /// A patch or ring cycle ran out. A pill pack restarts from its card (ENG-256).
-    case refill
     case reviewPrompt(ReviewPromptCardContent)
 
     /// The first strip that applies. The argument order is the priority order.
@@ -98,14 +96,12 @@ enum HomeStrip: Equatable {
         plusSetup: PlusSetupProgress?,
         blockingSetup: BlockingStatusCardContent?,
         protectionOff: ProtectionOffCardContent?,
-        refill: Bool,
         reviewPrompt: @autoclosure () -> ReviewPromptCardContent?
     ) -> HomeStrip? {
         if remindersOff { return .remindersOff }
         if let plusSetup { return .plusSetup(plusSetup) }
         if let blockingSetup { return .blockingSetup(blockingSetup) }
         if let protectionOff { return .protectionOff(protectionOff) }
-        if refill { return .refill }
         return reviewPrompt().map { .reviewPrompt($0) }
     }
 
@@ -115,7 +111,6 @@ enum HomeStrip: Equatable {
         case protectionOffPrimary
         case blockingSetupPrimary
         case blockingSetupDismiss
-        case refill
         case reviewPositive
         case reviewNegative
         case reviewDismiss

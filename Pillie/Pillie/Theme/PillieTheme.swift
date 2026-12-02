@@ -110,7 +110,6 @@ enum PillieTheme {
     static let quietButtonHeight: CGFloat = 40
 
     // Layout constants
-    static let scrollBottomPaddingWithCTA: CGFloat = 180
     static let scrollBottomPaddingDefault: CGFloat = 100
     static let scrollTopPadding: CGFloat = 12
     static let screenHorizontalPadding: CGFloat = 20

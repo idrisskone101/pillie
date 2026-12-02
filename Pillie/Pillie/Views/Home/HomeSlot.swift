@@ -37,11 +37,6 @@ struct HomeSlot: View {
                 }
             )
             .onAppear { ProductAnalyticsTelemetry.live.homeBlockingCardViewed() }
-        case .refill:
-            RefillBannerCard {
-                ProductAnalyticsTelemetry.live.newPackOrCyclePrompted()
-                onAction(.refill)
-            }
         case .reviewPrompt(let content):
             ReviewPromptCard(
                 content: content,
