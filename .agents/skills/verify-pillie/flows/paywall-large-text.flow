@@ -6,10 +6,16 @@
 # a restore control. design=none first, so an earlier flow's pinned arm
 # cannot leak in; the classic boards pin `classic` and the last step forgets it.
 
+# Own state first: an earlier flow (paywall-boards ends on the hard wall) can
+# leave an expired trial whose wall auto-presents on launch and swallows the
+# board's post; a failed run can leave an arm pinned.
+launch
+openurl pillie://debug/honest-paywall?design=none
+openurl pillie://debug/trial-clear?lang=en
+
 launch -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
-openurl pillie://debug/honest-paywall?design=none
 openurl pillie://debug/honest-paywall?board=duringTrial&lang=en
 wait id paywallPurchaseButton 10
 sleep 1

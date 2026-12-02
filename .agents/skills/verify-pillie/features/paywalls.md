@@ -185,7 +185,10 @@ CTA, a reassurance line, and Restore · Terms · Privacy. The board is a
   `trialEndedReturningHard`, each checked for its 2c8062a title and the
   Terms and Privacy links, then `design=none` so later flows see S3. A run
   that fails early leaves `classic` pinned, so every S3 paywall flow opens
-  `/honest-paywall?design=none` first.
+  `/honest-paywall?design=none` first. The classic boards and
+  `paywall-large-text.flow` also open `/trial-clear` before their first
+  board: `paywall-boards.flow` ends on the hard wall, whose expired trial
+  would auto-present on launch and swallow the board's post.
 - `flows/paywall-large-text.flow` — both designs at AccessibilityL (the
   `-UIPreferredContentSizeCategoryName` launch argument), English and German:
   the S3 purchase label wraps inside the capsule, scrolled copy fades out under
