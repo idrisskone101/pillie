@@ -134,6 +134,10 @@ moves one week. A Today button in the card's header comes back to today.
   folded weeks are out of the accessibility tree, pages with Reduce Motion,
   captures the haptic log lines (`app.log`), and shoots the patch and ring
   legend.
+- `flows/history-fold-other-month.flow` folds on a month other than today's
+  and checks the strip and list hold only that month's days: with today on
+  December 2, November folds onto the 22nd to the 28th (not its last row, which
+  is this week) and January onto its first full week.
 - `flows/history-today.flow` goes three months back and three ahead, open and
   folded, and returns with `historyToday`; the button is gone at today.
 - `flows/history-week-rtl.flow` pages weeks in Arabic: a swipe to the right
