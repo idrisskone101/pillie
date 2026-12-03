@@ -142,10 +142,13 @@ private struct HistoryDayMarkView: View {
         ZStack {
             switch mark {
             case .pillTile(let asset):
+                // The photo's white square is cut away to the blister, as on the pack card.
                 Image(asset)
                     .resizable()
-                    .scaledToFit()
+                    .interpolation(.high)
+                    .frame(width: 56 / 0.545, height: 56 / 0.545)
                     .frame(width: 56, height: 56)
+                    .clipShape(Circle())
             case .icon(let glyph, let tone):
                 PillieIcon(glyph, tone: tone, size: 28)
             }
