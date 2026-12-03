@@ -193,8 +193,16 @@ extension HistoryMonthModel {
             doneCount: days.count(where: \.countsAsDone),
             missedCount: days.count(where: \.countsAsMissed),
             restingWeek: weeks.first { row in row.cells.contains(where: \.isToday) }?.index
-                ?? (isAhead ? 0 : max(weekCount - 1, 0))
+                ?? restingWeek(withoutToday: weeks, isAhead: isAhead)
         )
+    }
+
+    /// An edge row is shared with the next or previous month and can be this week,
+    /// so a month without today folds onto a week made only of its own days.
+    private static func restingWeek(withoutToday weeks: [HistoryWeekRow], isAhead: Bool) -> Int {
+        let full = weeks.filter { $0.cells.count == CalendarMonthLayout.daysInWeek }
+        let row = isAhead ? (full.first ?? weeks.first) : (full.last ?? weeks.last)
+        return row?.index ?? 0
     }
 
     private static func runs(

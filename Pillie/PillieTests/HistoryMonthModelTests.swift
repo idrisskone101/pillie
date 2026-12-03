@@ -88,8 +88,25 @@ struct HistoryMonthModelTests {
         let past = HistoryMonthModel.layout(id: "2026-11", days: days, firstColumn: 0, toneBefore: nil, toneAfter: nil)
         let ahead = HistoryMonthModel.layout(id: "2026-11", days: days, firstColumn: 0, toneBefore: nil, toneAfter: nil, isAhead: true)
 
-        #expect(past.restingWeek == 4)
+        #expect(past.restingWeek == 3)
         #expect(ahead.restingWeek == 0)
+    }
+
+    @Test func aMonthWithoutTodayNeverRestsOnARowItSharesWithAnotherMonth() {
+        let days = (1...31).map { day in
+            HistoryMonthModel.DayInput(
+                tone: .plain, isToday: false, marker: nil, isEditable: false,
+                accessibilityLabel: "\(day)", countsAsDone: false, countsAsMissed: false
+            )
+        }
+        // December 2026 starts on a Tuesday: its first row is November 29 to December 5.
+        let ahead = HistoryMonthModel.layout(id: "2026-12", days: days, firstColumn: 2, toneBefore: nil, toneAfter: nil, isAhead: true)
+        let past = HistoryMonthModel.layout(id: "2026-12", days: days, firstColumn: 2, toneBefore: nil, toneAfter: nil)
+
+        #expect(ahead.restingWeek == 1)
+        #expect(ahead.weeks[1].cells.map(\.day) == Array(6...12))
+        #expect(past.restingWeek == 3)
+        #expect(past.weeks[3].cells.map(\.day) == Array(20...26))
     }
 
     @Test func todayIsNeverPartOfARun() {
