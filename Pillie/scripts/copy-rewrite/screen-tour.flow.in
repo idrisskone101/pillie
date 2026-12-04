@@ -4,24 +4,25 @@ launch -AppleLanguages "({{lang}})" -AppleLocale {{lang}}
 wait id protectionPlanPrimaryCTA 15
 shot onboarding-01-welcome
 tap --id protectionPlanPrimaryCTA
-openurl "pillie://debug/onboarding-personalization-intent?lang={{lang}}"
-sleep 1
+wait id missFrequency.rarely 15
+shot onboarding-02-miss-frequency
+tap --id missFrequency.rarely
+wait id painPoints.tiktok 15
 shot onboarding-03-pain-points
-openurl "pillie://debug/onboarding-personalization-timing?lang={{lang}}"
-sleep 1
-shot onboarding-04-miss-frequency
+tap --id painPoints.tiktok
+tap --id protectionPlanPrimaryCTA
+wait id missFeeling.notMuch 15
+shot onboarding-04-miss-feeling
+tap --id missFeeling.notMuch
+wait id goal.dontCare 15
+shot onboarding-05-goal
 fresh
 defaults pillie.appLanguage -string {{lang}}
-defaults onboardingStep -int 8
+defaults onboardingStep -int 9
 launch -AppleLanguages "({{lang}})"  # no -AppleLocale here: it turns the notification alert below away from English
-wait id acquisitionSource.tiktok 15
-shot onboarding-05-acquisition-source
-tap --id acquisitionSource.tiktok
-tap --id protectionPlanPrimaryCTA
-gone id acquisitionSource.tiktok
-wait id pills.fill
+wait id method.pill 15
 shot onboarding-06-method
-tap --id protectionPlanPrimaryCTA
+tap --id method.pill
 wait id packTile.12
 shot onboarding-07-today-pill
 tap --id todayPillChangeButton
@@ -40,6 +41,9 @@ wait id sun.max.fill
 shot onboarding-08-reminder-time
 tap --id protectionPlanPrimaryCTA
 tap --label Allow
+wait id riskWindow.rightAfterAlarm 15
+shot onboarding-08-risk-window
+tap --id riskWindow.rightAfterAlarm
 wait id protectionPlanBackButton 15
 wait id sparkles 15
 shot onboarding-09-reminder-plan
@@ -73,6 +77,9 @@ wait id blockingRehearsalChangePicks 15
 sleep 1
 shot onboarding-11-rehearsal-picks
 tap --id blockingRehearsalPrimary
+wait id acquisitionSource.tiktok 15
+shot onboarding-11-acquisition-source
+tap --id acquisitionSource.tiktok
 wait id protectionPlanReadyStartButton 15
 shot onboarding-12-ready
 tap --id protectionPlanReadyStartButton

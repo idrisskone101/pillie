@@ -1,5 +1,5 @@
-# Frame timing for the onboarding questions, the method step, and the patch and
-# ring dials. PillieFrameMonitor makes TabSwitchFrameProbe log a labeled window for
+# Frame timing for the onboarding questions up to the method step, and the patch
+# and ring dials. PillieFrameMonitor makes TabSwitchFrameProbe log a labeled window for
 # every step transition ("go:<step>-<method>"), the settled screen after it
 # ("idle:<step>-<method>"), each row or chip tap, and each dial scrub.
 # Pillie/scripts/onboarding-frames.py app.log turns app.log into a per-label table.
@@ -7,37 +7,33 @@
 # patch @79,360 244x244 on iPhone 17 Pro).
 
 fresh
-defaults onboardingStep -int 5
+defaults onboardingStep -int 7
 defaults PillieFrameMonitor -bool true
 log start
 launch
-wait text "What’s in the way?" 15
+wait text "How often do you miss your pill?" 15
 sleep 2
-tap --label TikTok
+tap --id missFrequency.rarely
+
+wait text "What’s in the way?"
+sleep 2
+tap --id painPoints.tiktok
 sleep 1
-tap --label "A simpler routine"
+tap --id painPoints.busy
 sleep 1
 tap --id protectionPlanPrimaryCTA
 
-wait text "How often do you miss your pill?"
+wait text "What’s it like when you remember late?"
 sleep 2
-tap --label Rarely
-sleep 1
-tap --label "Right after the reminder"
-sleep 1
-tap --id protectionPlanPrimaryCTA
+tap --id missFeeling.notMuch
 
-wait text "Where did you find Pillie?"
+wait text "What would help most?"
 sleep 2
-tap --id acquisitionSource.tiktok
-sleep 1
-tap --id protectionPlanPrimaryCTA
+tap --id goal.dontCare
 
 wait text "Pick your method."
 sleep 2
-tap --label "Ring, Ring · three weeks in, one week out"
-sleep 1
-tap --id protectionPlanPrimaryCTA
+tap --id method.ring
 wait id routineDial
 sleep 2
 swipe --start-x 307 --start-y 434 --end-x 201 --end-y 540 --duration 1
@@ -49,9 +45,7 @@ sleep 1
 tap --label Back --element-type Button
 wait text "Pick your method."
 sleep 2
-tap --label "Patch, Patch · weekly changes"
-sleep 1
-tap --id protectionPlanPrimaryCTA
+tap --id method.patch
 wait id routineDial
 sleep 2
 swipe --start-x 297 --start-y 482 --end-x 201 --end-y 578 --duration 1
@@ -63,9 +57,7 @@ sleep 1
 tap --label Back --element-type Button
 wait text "Pick your method."
 sleep 2
-tap --label "Ring, Ring · three weeks in, one week out"
-sleep 1
-tap --id protectionPlanPrimaryCTA
+tap --id method.ring
 wait id routineDial
 sleep 2
 shot ring-dial

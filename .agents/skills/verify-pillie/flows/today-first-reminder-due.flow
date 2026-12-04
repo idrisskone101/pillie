@@ -6,19 +6,17 @@ sleep 2
 openurl pillie://debug/fixed-now?at=2026-09-15T21:00:00Z
 wait id protectionPlanPrimaryCTA
 tap --id protectionPlanPrimaryCTA
-wait text "What’s in the way?"
-tap --label TikTok
-tap --label "A simpler routine"
-tap --id protectionPlanPrimaryCTA
 wait text "How often do you miss your pill?"
-tap --label Rarely
-tap --label "Right after the reminder"
+tap --id missFrequency.rarely
+wait text "What’s in the way?"
+tap --id painPoints.tiktok
 tap --id protectionPlanPrimaryCTA
-wait text "Where did you find Pillie?"
-tap --id acquisitionSource.tiktok
-tap --id protectionPlanPrimaryCTA
+wait text "What’s it like when you remember late?"
+tap --id missFeeling.notMuch
+wait text "What would help most?"
+tap --id goal.dontCare
 wait text "Pick your method."
-tap --id protectionPlanPrimaryCTA
+tap --id method.pill
 wait text "Tap the pill you’re on today."
 tap --id packTile.1
 wait id todayPillQuestion
@@ -31,12 +29,16 @@ shot reminder-time
 log start
 tap --id protectionPlanPrimaryCTA
 tap --label Allow
+wait text "How soon do you usually take it after the reminder?" 15
+tap --id riskWindow.rightAfterAlarm
 wait id protectionPlanPrimaryCTA 15
 tap --id protectionPlanPrimaryCTA
 wait id blockingRehearsalBanner 15
 openurl "pillie://debug/plus-app-blocking-setup?selected=3&lang=en"
 wait id blockingRehearsalChangePicks 15
 tap --id blockingRehearsalPrimary
+wait text "Where did you find Pillie?"
+tap --id acquisitionSource.tiktok
 wait id protectionPlanReadyStartButton
 tap --id protectionPlanReadyStartButton
 sleep 2
