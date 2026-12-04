@@ -2,12 +2,8 @@
 //  PersonalizationOnboardingLayout.swift
 //  Pillie
 //
-//  Shared chrome for the legacy personalization onboarding screens that are still
-//  in the flow (method, schedule, reminder time, paywall, etc.): the back +
-//  progress header and the step-progress helper. The selectable row and footer that
-//  used to live here were removed once the calibration question screens migrated to
-//  the Protection Plan plan-builder components (ProtectionPlanScaffold /
-//  ProtectionPlanSelectableRow / ProtectionPlanSelectableChip).
+//  The back + progress header for the older onboarding screens that do not
+//  use `ProtectionPlanScaffold`.
 //
 
 import SwiftUI

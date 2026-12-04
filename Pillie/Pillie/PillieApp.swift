@@ -611,16 +611,15 @@ struct PillieApp: App {
             // resolves it: approved, or refused per `/screen-time-refused`.
             AppBlockingManager.shared.debugSimulatorNeverAsked = true
             AppBlockingManager.shared.updateAuthorizationStatus()
-        case "/onboarding-personalization-intent":
-            UserDefaults.standard.set(
-                OnboardingFlow.Step.painPoints.rawValue,
-                forKey: OnboardingFlow.stepStorageKey
-            )
-        case "/onboarding-personalization-timing":
-            UserDefaults.standard.set(
-                OnboardingFlow.Step.missFrequency.rawValue,
-                forKey: OnboardingFlow.stepStorageKey
-            )
+        case "/onboarding-question":
+            // QA control: land on one onboarding step by its case name, e.g.
+            // `?step=missFeeling`. Steps past setup need a today pick, or
+            // `visibleStep` sends them back to method.
+            let name = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?.first(where: { $0.name == "step" })?.value
+            if let step = OnboardingFlow.Step.allCases.first(where: { "\($0)" == name }) {
+                UserDefaults.standard.set(step.rawValue, forKey: OnboardingFlow.stepStorageKey)
+            }
         case "/trial-granted-moment":
             // Legacy QA shortcut (#164): the retired step migrates to app-blocking
             // setup (#204), which writes the grant and fires `trial_granted` once.

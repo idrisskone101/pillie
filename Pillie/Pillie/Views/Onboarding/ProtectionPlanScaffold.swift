@@ -110,6 +110,10 @@ struct ProtectionPlanScaffold<Content: View>: View {
     /// bottom-anchored — used where the screen wants "Continue" to lead.
     var primaryAboveSecondary: Bool = false
 
+    /// Off hands the content the whole height between the header and the CTAs,
+    /// for a screen that lays out and scrolls its own content.
+    var scrollsContent: Bool = true
+
     @ViewBuilder var content: () -> Content
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -137,16 +141,21 @@ struct ProtectionPlanScaffold<Content: View>: View {
                     .padding(.bottom, 12)
                 }
 
-                ScrollView(showsIndicators: false) {
+                if scrollsContent {
+                    ScrollView(showsIndicators: false) {
+                        content()
+                            .padding(.horizontal, PillieTheme.screenHorizontalPadding)
+                            .padding(.top, progress == nil ? 8 : 4)
+                            .padding(.bottom, 24)
+                    }
+                    // Only scroll/bounce when content actually overflows. When it fits
+                    // (the Early Value Proof case), there's no vertical gesture to
+                    // conflict with the horizontal drag on the demo.
+                    .scrollBounceBehavior(.basedOnSize)
+                } else {
                     content()
-                        .padding(.horizontal, PillieTheme.screenHorizontalPadding)
-                        .padding(.top, progress == nil ? 8 : 4)
-                        .padding(.bottom, 24)
+                        .frame(maxHeight: .infinity)
                 }
-                // Only scroll/bounce when content actually overflows. When it fits
-                // (the Early Value Proof case), there's no vertical gesture to
-                // conflict with the horizontal drag on the demo.
-                .scrollBounceBehavior(.basedOnSize)
 
                 ctaStack
                     .padding(.horizontal, PillieTheme.screenHorizontalPadding)

@@ -111,6 +111,12 @@ class PillStore {
     var contraceptiveMethod: ContraceptiveMethod {
         didSet { UserDefaults.standard.set(contraceptiveMethod.rawValue, forKey: Self.contraceptiveMethodKey) }
     }
+
+    /// Whether a method was ever chosen. Until then `contraceptiveMethod` holds
+    /// the default, which onboarding must not show as her pick.
+    var hasChosenContraceptiveMethod: Bool {
+        UserDefaults.standard.string(forKey: Self.contraceptiveMethodKey) != nil
+    }
     /// Raw custom Due Action Reminder title (Pillie+ perk). A Personalization Setting,
     /// not Tracking Data: it survives a contraception method change and a Tracking Data
     /// Reset, and is retained — but ignored — when Plus lapses (build-time gate lives in
