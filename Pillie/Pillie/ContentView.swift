@@ -481,6 +481,7 @@ struct ContentView: View {
       evaluateExistingUserTrialGrant()
     }
     .onAppear {
+      resumeMovedOnboardingStep()
       normalizeVisibleOnboardingStep()
       trackOnboardingStepViewed(onboardingStep)
     }
@@ -588,6 +589,13 @@ struct ContentView: View {
 
   private func trackOnboardingStepViewed(_ step: Int) {
     onboardingTelemetry.stepViewed(step)
+  }
+
+  private func resumeMovedOnboardingStep() {
+    guard let resumed = OnboardingFlow.resumeStep(for: onboardingStep, needsTodayPick: needsTodayPick),
+          resumed.rawValue != onboardingStep else { return }
+    onboardingStep = resumed.rawValue
+    UserDefaults.standard.set(resumed.rawValue, forKey: OnboardingFlow.stepStorageKey)
   }
 
   private func normalizeVisibleOnboardingStep() {

@@ -248,10 +248,17 @@ enum OnboardingFlow {
         displayOrder[displayOrder.firstIndex(of: .analyticsConsent)! + 1]
     }
 
-    /// Steps an older build showed before the method question. A raw value
-    /// persisted there by that build resumes on `.method` when no today pick
-    /// exists yet, so she never lands past setup she has not done.
+    /// Steps an older build showed before the method question.
     private static let stepsMovedPastSetup: Set<Step> = [.riskWindow, .acquisitionSource]
+
+    /// Where a persisted step resumes at launch. A raw value an older build
+    /// saved before the method question resumes on `.method` when no today pick
+    /// exists yet, so she never lands past setup she has not done. Only launch
+    /// applies this: within a session she reaches those steps after setup.
+    static func resumeStep(for rawValue: Int, needsTodayPick: Bool) -> Step? {
+        guard let step = step(for: rawValue) else { return nil }
+        return stepsMovedPastSetup.contains(step) && needsTodayPick ? .method : step
+    }
 
     static func step(for rawValue: Int) -> Step? {
         Step(rawValue: rawValue)
@@ -298,10 +305,6 @@ enum OnboardingFlow {
 
         if step == .reminderTime && needsTodayPick {
             return .schedule
-        }
-
-        if stepsMovedPastSetup.contains(step) && needsTodayPick {
-            return .method
         }
 
         // The review request and the two legacy demo steps were retired. Anyone

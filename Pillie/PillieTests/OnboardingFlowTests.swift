@@ -109,39 +109,29 @@ final class OnboardingFlowTests: XCTestCase {
     func testStepsAnOlderBuildAskedBeforeMethodResumeOnMethodWithoutATodayPick() {
         for step in [OnboardingFlow.Step.riskWindow, .acquisitionSource] {
             XCTAssertEqual(
+                OnboardingFlow.resumeStep(for: step.rawValue, needsTodayPick: true),
+                .method,
+                "\(step) persisted before method must not skip setup."
+            )
+            XCTAssertEqual(OnboardingFlow.resumeStep(for: step.rawValue, needsTodayPick: false), step)
+            XCTAssertEqual(
                 OnboardingFlow.visibleStep(
                     for: step.rawValue,
                     isPlus: false,
                     selectedFreePlan: false,
                     needsTodayPick: true
                 ),
-                .method,
-                "\(step) persisted before method must not skip setup."
-            )
-            XCTAssertEqual(
-                OnboardingFlow.visibleStep(
-                    for: step.rawValue,
-                    isPlus: false,
-                    selectedFreePlan: false,
-                    needsTodayPick: false
-                ),
-                step
+                step,
+                "Within a session \(step) follows setup, so it renders in place."
             )
         }
     }
 
     func testQuestionsBeforeMethodResumeInPlaceWithoutATodayPick() {
-        for step in [OnboardingFlow.Step.missFrequency, .painPoints, .missFeeling, .goal, .method] {
-            XCTAssertEqual(
-                OnboardingFlow.visibleStep(
-                    for: step.rawValue,
-                    isPlus: false,
-                    selectedFreePlan: false,
-                    needsTodayPick: true
-                ),
-                step
-            )
+        for step in [OnboardingFlow.Step.missFrequency, .painPoints, .missFeeling, .goal, .method, .appBlocking] {
+            XCTAssertEqual(OnboardingFlow.resumeStep(for: step.rawValue, needsTodayPick: true), step)
         }
+        XCTAssertNil(OnboardingFlow.resumeStep(for: 999, needsTodayPick: true))
     }
 
     func testRawStepOrderPreservesPersistedOnboardingState() {
