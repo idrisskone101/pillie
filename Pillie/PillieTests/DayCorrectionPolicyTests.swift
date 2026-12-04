@@ -10,12 +10,12 @@ import XCTest
 final class DayCorrectionPolicyTests: XCTestCase {
     private let anchor = InMemoryStoreFactory.fixedDate("2026-06-01")
 
-    func testPastDueDayWithNoRecordOffersAllOutcomesWithUnloggedCurrent() {
+    func testPastHormonePillOffersTakenOrUnloggedNeverABreak() {
         let snapshot = makeSnapshot(method: .pill, type: .pillActive, status: .missed)
 
         let options = DayCorrectionPolicy.options(for: snapshot, relation: .past)
 
-        XCTAssertEqual(options?.selectableOutcomes, [.taken, .unlogged, .breakDay])
+        XCTAssertEqual(options?.selectableOutcomes, [.taken, .unlogged])
         XCTAssertEqual(options?.currentOutcome, .unlogged)
     }
 

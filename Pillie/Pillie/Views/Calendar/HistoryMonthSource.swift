@@ -91,7 +91,8 @@ struct HistoryMonthSource {
                 status: presentation.historyStatus,
                 locale: locale
             ),
-            countsAsDone: (decided && snapshot?.status == .taken) || worn,
+            // Pale days before Pillie were backfilled, not checked in: the chip skips them like the streak does.
+            countsAsDone: tone != .doneBefore && ((decided && snapshot?.status == .taken) || worn),
             countsAsMissed: decided && snapshot?.status == .missed
         )
     }

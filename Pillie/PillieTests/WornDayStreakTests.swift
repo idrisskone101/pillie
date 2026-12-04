@@ -180,5 +180,6 @@ final class WornDayStreakTests: XCTestCase {
         XCTAssertEqual(store.currentStreak, 1, "today is worn; the days before Pillie are pale green and uncounted")
         XCTAssertEqual(tone(store, "2026-05-11"), .doneBefore)
         XCTAssertEqual(tone(store, "2026-05-12"), .done)
+        XCTAssertEqual(doneChip(store), 1, "the chip skips the pale days too")
     }
 }
