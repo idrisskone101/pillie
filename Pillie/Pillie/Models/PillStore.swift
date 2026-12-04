@@ -172,6 +172,43 @@ class PillStore {
             }
         }
     }
+
+    /// The run a same-method reset carried past `streakResetDate`: a new pack type or
+    /// pill number rewrites the records, not her streak.
+    struct StreakCarry: Codable, Equatable {
+        var days: Int
+        var tasks: Int
+    }
+
+    private(set) var streakCarry: StreakCarry? {
+        didSet {
+            if let streakCarry, let data = try? JSONEncoder().encode(streakCarry) {
+                UserDefaults.standard.set(data, forKey: Self.streakCarryKey)
+            } else {
+                UserDefaults.standard.removeObject(forKey: Self.streakCarryKey)
+            }
+        }
+    }
+
+    /// Starts the streak walk over on `anchor`. A same-method change keeps the run
+    /// that ended the day before; it must be read before the old records go.
+    private func restartStreak(on anchor: Date, carrying carry: StreakCarry?) {
+        streakResetDate = anchor
+        streakCarry = carry
+    }
+
+    /// The run up to the day before `anchor`, read from the records as they stand.
+    private func streakCarry(before anchor: Date) -> StreakCarry? {
+        guard let lastDay = Calendar.current.date(byAdding: .day, value: -1, to: startOfDaySafe(anchor)) else { return nil }
+        let carry = StreakCarry(days: streak(from: lastDay, countingFirstAsTaken: false), tasks: taskStreak(from: lastDay))
+        return carry.days > 0 || carry.tasks > 0 ? carry : nil
+    }
+
+    /// Clears a carried run along with the cutoff, for QA states that set their own.
+    func setStreakResetDateForTesting(_ date: Date?) {
+        streakResetDate = date
+        streakCarry = nil
+    }
     var painPoints: Set<PainPoint> {
         didSet {
             let rawValues = painPoints.map { $0.rawValue }
@@ -252,6 +289,7 @@ class PillStore {
     private static let reviewPromptSoftDismissalCountKey = "pillie_review_prompt_soft_dismissal_count"
     private static let appActivatedDateKey = "pillie_app_activated_date"
     private static let streakResetDateKey = "pillie_streak_reset_date"
+    private static let streakCarryKey = "pillie_streak_carry"
     private static let storedDaysTimeZoneKey = "pillie_stored_days_time_zone"
     private static let reminderTimeChangeKey = "pillie_reminder_time_change"
     private static let painPointsKey = "pillie_pain_points"
@@ -398,11 +436,11 @@ class PillStore {
     }
 
     var currentStreak: Int {
-        streak(countingTodayAsTaken: false)
+        streak(from: today, countingFirstAsTaken: false)
     }
 
     var streakAfterCompletingToday: Int {
-        streak(countingTodayAsTaken: true)
+        streak(from: today, countingFirstAsTaken: true)
     }
 
     /// The streak once Home's button has logged `log`. A late log leaves the missed
@@ -414,18 +452,19 @@ class PillStore {
         return 1
     }
 
-    private func streak(countingTodayAsTaken: Bool) -> Int {
+    /// The run ending on `currentDay`. A run that reaches `streakResetDate` unbroken
+    /// goes on with the run a same-method reset carried over.
+    private func streak(from currentDay: Date, countingFirstAsTaken countingTodayAsTaken: Bool) -> Int {
         guard let routine = activePack?.method else { return 0 }
 
-        let currentDay = today
         let cal = Calendar.current
         let resetCutoff = streakResetDate.map { cal.startOfDay(for: $0) }
+        let carried = streakCarry?.days ?? 0
         var streak = 0
 
         for snapshot in streakSnapshotsBackwards(from: currentDay, routine: routine) {
-            // Stop counting if this due date is before the streak reset cutoff
             if let cutoff = resetCutoff, snapshot.date < cutoff {
-                break
+                return streak + carried
             }
 
             // A patch or ring day with nothing to do counts while it is worn, today
@@ -451,11 +490,11 @@ class PillStore {
             if snapshot.status == .taken {
                 streak += 1
             } else {
-                break
+                return streak
             }
         }
 
-        return streak
+        return streak + carried
     }
 
     /// The dose record inside a date window (issue #169, the Trial-End
@@ -1162,6 +1201,7 @@ class PillStore {
         let useTodayAsStartDate = preserveHistory && methodChanged
         reminderTimeChange = nil
         let anchor = anchorDay.map { startOfDaySafe($0) } ?? liveDoseDay
+        let carry = methodChanged ? nil : streakCarry(before: anchor)
         let startDate: Date = {
             if useTodayAsStartDate {
                 return anchor
@@ -1194,7 +1234,7 @@ class PillStore {
             // don't surface as missed, and keep the streak honest.
             if !useTodayAsStartDate && safeCycleDay > 1 {
                 backfillPriorDays(from: startDate, count: safeCycleDay - 1, pack: nextPack, calendar: Calendar.current)
-                streakResetDate = anchor
+                restartStreak(on: anchor, carrying: carry)
             }
         } else if let activePack {
             activePack.method = method
@@ -1216,7 +1256,7 @@ class PillStore {
                 modelContext.delete(day)
             }
             backfillPriorDays(from: startDate, count: safeCycleDay - 1, pack: activePack, calendar: Calendar.current)
-            streakResetDate = anchor
+            restartStreak(on: anchor, carrying: carry)
             appActivatedDate = liveDoseDay
         } else {
             let nextPackNumber = (packs.map(\.packNumber).max() ?? 0) + 1
@@ -1234,7 +1274,7 @@ class PillStore {
             modelContext.insert(nextPack)
 
             backfillPriorDays(from: startDate, count: safeCycleDay - 1, pack: nextPack, calendar: Calendar.current)
-            streakResetDate = anchor
+            restartStreak(on: anchor, carrying: carry)
             appActivatedDate = liveDoseDay
         }
 
@@ -1269,6 +1309,8 @@ class PillStore {
         )
         let safeCycleDay = max(1, min(cycleDay, normalizedCycleLength))
         let methodChanged = method != (activePack?.method ?? contraceptiveMethod)
+        // A new pack type or pill number keeps her streak; a new method starts one.
+        let carry = methodChanged ? nil : streakCarry(before: anchorDay)
         reminderTimeChange = nil
 
         // 1. Delete all existing records
@@ -1296,12 +1338,10 @@ class PillStore {
         // 4. Backfill current cycle days before today (days 1 through safeCycleDay-1)
         //    Prior action days → .taken; break days → .breakDay. Nothing is .missed.
         //    They sit before `firstLiveDay`, so History draws them in the pale
-        //    before-Pillie green, not as check-ins. A new method's streak starts
-        //    on the anchor all the same.
+        //    before-Pillie green, not as check-ins. The streak walk stops at the
+        //    anchor and goes on with the run carried from before the change.
         backfillPriorDays(from: startDate, count: safeCycleDay - 1, pack: freshPack, calendar: calendar)
-        if methodChanged || safeCycleDay > 1 {
-            streakResetDate = anchor
-        }
+        restartStreak(on: anchor, carrying: carry)
 
         // 5. Dates before the backfill read as .noData (not .missed). Explicit
         //    PillDay records created above take precedence in the snapshot engine.
@@ -1373,6 +1413,7 @@ class PillStore {
         // Remember whether today was already logged so a cycle-day adjustment
         // doesn't silently undo the day's check-in.
         let hadTakenToday = isTodayTaken
+        let carry = streakCarry(before: liveDay)
 
         // 1. Adjust the pack so today = safeCycleDay.
         //    All methods (pill, patch, ring) recompute startDate so the
@@ -1399,8 +1440,8 @@ class PillStore {
         //    break days are .breakDay, and no day is marked .missed.
         backfillPriorDays(from: newStartDate, count: safeCycleDay - 1, pack: adjustedPack, calendar: calendar)
 
-        // 4. Reset streak so backfilled completed action records don't inflate it.
-        streakResetDate = liveDay
+        // 4. Count from today so the backfilled records don't inflate the streak; the run before it carries over.
+        restartStreak(on: liveDay, carrying: carry)
 
         // 5. Persist and rebuild
         persist()
@@ -1590,6 +1631,7 @@ class PillStore {
             self.streakResetDate = nil
             defaults.removeObject(forKey: Self.streakResetDateKey)
         }
+        self.streakCarry = (defaults.data(forKey: Self.streakCarryKey)).flatMap { try? JSONDecoder().decode(StreakCarry.self, from: $0) }
 
         if let rawPainPoints = defaults.stringArray(forKey: Self.painPointsKey) {
             self.painPoints = Set(rawPainPoints.compactMap { PainPoint(rawValue: $0) })
@@ -2232,17 +2274,22 @@ class PillStore {
     /// The run of completed tasks, as `currentStreak` counted before wearing days
     /// joined it. The Home Review Prompt's thresholds are written in tasks.
     var completedTaskStreak: Int {
+        taskStreak(from: today)
+    }
+
+    private func taskStreak(from day: Date) -> Int {
         guard let routine = activePack?.method else { return 0 }
         let resetCutoff = streakResetDate.map { Calendar.current.startOfDay(for: $0) }
+        let carried = streakCarry?.tasks ?? 0
         var streak = 0
-        for snapshot in dueSnapshotsBackwards(from: today, routine: routine) {
-            if let resetCutoff, snapshot.date < resetCutoff { break }
-            if streak == 0, snapshot.date == today, snapshot.status == .upcoming { continue }
+        for snapshot in dueSnapshotsBackwards(from: day, routine: routine) {
+            if let resetCutoff, snapshot.date < resetCutoff { return streak + carried }
+            if streak == 0, snapshot.date == startOfDaySafe(day), snapshot.status == .upcoming { continue }
             guard snapshot.countsTowardAdherence else { continue }
-            guard snapshot.status == .taken else { break }
+            guard snapshot.status == .taken else { return streak }
             streak += 1
         }
-        return streak
+        return streak + carried
     }
 
     /// Adherence-enforcing days from `date` backwards, each read from the pack that owns

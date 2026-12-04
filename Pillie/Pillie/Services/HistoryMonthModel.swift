@@ -67,6 +67,10 @@ enum HistoryDayTone: Equatable {
             if relation == .future {
                 return snapshot.isBreak ? .breakAhead : .plain
             }
+            // A logged sugar pill stays in the break week's lavender: green is for doses that count.
+            if snapshot.isBreak, snapshot.status == .taken {
+                return relation == .past ? .breakPast : .breakAhead
+            }
             switch snapshot.status {
             case .taken:
                 return .done

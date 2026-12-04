@@ -321,12 +321,12 @@ enum DebugQA {
             }
             return DebugPackHistoryPlan(startDaysAgo: days, pastStatuses: statuses, firstLiveDaysAgo: firstLiveDaysAgo)
         }
-        store.streakResetDate = nil
+        store.setStreakResetDateForTesting(nil)
         switch state {
         case "midpack":
             store.replacePacks(with: [pack(days: 8, firstLiveDaysAgo: 0)])
             // As onboarding on pill 9 does: the backfilled pills don't count toward the streak.
-            store.streakResetDate = Calendar.current.startOfDay(for: PillieClock.now)
+            store.setStreakResetDateForTesting(Calendar.current.startOfDay(for: PillieClock.now))
         case "afterbreak":
             store.replacePacks(with: [pack(days: 28, missed: [3, 9]), pack(days: 0)])
         case "dayone":
