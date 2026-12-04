@@ -139,6 +139,32 @@ struct OnboardingQuestionTests {
         ])
     }
 
+    @Test func missFeelingReassuresWithMildAnswersFirst() {
+        let question = OnboardingQuestion.missFeeling(locale: english)
+        #expect(question.title == "What’s it like when you remember late?")
+        #expect(question.subtitle == "It happens. There’s no wrong answer.")
+        #expect(question.answering == .tapAndGo)
+        #expect(question.choices.map(\.id) == MissFeeling.allCases)
+        #expect(question.choices.map(\.title) == [
+            "I don’t think about it much", "Mostly annoying", "A bit stressful",
+            "I double-check", "It stays on my mind", "I worry for a while",
+        ])
+        for line in question.visibleCopy {
+            let lowered = line.lowercased()
+            #expect(!["risk", "pregnan", "protect", "fail", "pack"].contains { lowered.contains($0) }, "\(line)")
+        }
+    }
+
+    @Test(arguments: AppLanguage.allCases.filter { $0 != .system })
+    func missFeelingIsTranslatedInEveryAppLanguage(_ language: AppLanguage) {
+        let copy = OnboardingQuestion.missFeeling(locale: language.resolvedLocale).visibleCopy
+        #expect(copy.count == 8)
+        #expect(copy.allSatisfy { !$0.hasPrefix("onboarding.") }, "\(language.rawValue): \(copy)")
+        if language != .english {
+            #expect(copy != OnboardingQuestion.missFeeling(locale: Locale(identifier: "en")).visibleCopy)
+        }
+    }
+
     @Test func noQuestionMakesMedicalOrStatClaims() {
         let banned = ["doctor", "prescri", "diagnos", "guarantee", "clinically", "% of users", "fda", "%"]
         let copy = OnboardingQuestion.missFrequency(locale: english).visibleCopy
