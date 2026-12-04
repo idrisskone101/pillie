@@ -745,7 +745,7 @@ struct HomeView: View {
             shake = .covered
             shakeStreakChange = StreakChange(
                 before: store.currentStreak,
-                after: store.streakAfterCompletingToday
+                after: store.streakAfterCompleting(shakeLog)
             )
             // The card grows into the screen itself, so the cover arrives with no slide of its own.
             withoutAnimation { showShakeConfirm = true }

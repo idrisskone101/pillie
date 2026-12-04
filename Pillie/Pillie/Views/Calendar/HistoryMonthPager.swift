@@ -101,6 +101,56 @@ struct HistoryMonthRecyclePlan: Equatable {
     }
 }
 
+/// A month change in progress (Dec 3, 2026, direction A "Ink"). The page slides
+/// as before; the month being left pulls its runs back into their first day by
+/// the middle of the swipe, and the month arriving draws them on, left to right,
+/// over the second part. Runs read it, so a frame of a swipe redraws only runs.
+@MainActor
+@Observable
+final class HistoryMonthTurn {
+    private(set) var leaving: String?
+    private(set) var arriving: String?
+    /// How far the page has travelled toward the arriving month, 0 to 1.
+    private(set) var progress: CGFloat = 0
+
+    /// How much of a month's runs are drawn. Months not taking part are whole.
+    func drawn(forMonth id: String) -> CGFloat {
+        if id == arriving { return Self.arrivingDrawn(at: progress) }
+        if id == leaving { return Self.leavingDrawn(at: progress) }
+        return 1
+    }
+
+    static func arrivingDrawn(at progress: CGFloat) -> CGFloat {
+        ramp(progress, from: 0.3, to: 1)
+    }
+
+    static func leavingDrawn(at progress: CGFloat) -> CGFloat {
+        1 - ramp(progress, from: 0, to: 0.5)
+    }
+
+    func update(leaving: String, arriving: String, progress: CGFloat) {
+        if self.leaving != leaving { self.leaving = leaving }
+        if self.arriving != arriving { self.arriving = arriving }
+        let progress = min(max(progress, 0), 1)
+        if self.progress != progress { self.progress = progress }
+    }
+
+    func update(progress: CGFloat) {
+        let progress = min(max(progress, 0), 1)
+        if self.progress != progress { self.progress = progress }
+    }
+
+    func end() {
+        if leaving != nil { leaving = nil }
+        if arriving != nil { arriving = nil }
+        if progress != 0 { progress = 0 }
+    }
+
+    private static func ramp(_ progress: CGFloat, from start: CGFloat, to end: CGFloat) -> CGFloat {
+        min(max((progress - start) / (end - start), 0), 1)
+    }
+}
+
 struct HistoryMonthPager: UIViewControllerRepresentable {
     var unit: HistoryPagerUnit = .month
     /// The first day of the month or week on the centre page.
@@ -109,6 +159,8 @@ struct HistoryMonthPager: UIViewControllerRepresentable {
     var generation: Int
     var makePage: (Date) -> AnyView
     var control: HistoryMonthPagerControl
+    /// Months only: the runs draw on and pull back as the page slides.
+    var turn: HistoryMonthTurn?
     var onCommit: (Date) -> Void
     var onSettle: () -> Void
     var constrainedMotion: Bool
@@ -140,6 +192,7 @@ struct HistoryMonthPager: UIViewControllerRepresentable {
 
     private func bind(_ controller: HistoryMonthPagerViewController, context: Context) {
         controller.unit = unit
+        controller.turn = turn
         controller.view.accessibilityElementsHidden = isHiddenFromAccessibility
         controller.onCommit = onCommit
         controller.onSettle = onSettle
@@ -175,6 +228,14 @@ final class HistoryMonthPagerViewController: UIViewController {
     private var animator: UIViewPropertyAnimator?
     private var isDragging = false
     private var boundMonths: [Date?] = []
+    var turn: HistoryMonthTurn?
+    /// Reads the sliding strip each frame of a settle so the runs keep drawing with it.
+    private var turnLink: CADisplayLink?
+
+    /// Reduce Motion and constrained devices keep the plain slide, with whole runs.
+    private var drawsRuns: Bool {
+        turn != nil && !reduceMotion && !constrainedMotion
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -244,6 +305,14 @@ final class HistoryMonthPagerViewController: UIViewController {
         isDragging = true
         guard !reduceMotion else { return }
         strip.transform = CGAffineTransform(translationX: translation, y: 0)
+        if drawsRuns, translation != 0, months.count == 3 {
+            let towardsNext = (translation < 0) == !isRightToLeft
+            turn?.update(
+                leaving: MonthCursor.identity(for: months[1]),
+                arriving: MonthCursor.identity(for: months[towardsNext ? 2 : 0]),
+                progress: abs(translation) / max(view.bounds.width, 1)
+            )
+        }
     }
 
     func endDrag(translation: CGFloat, velocity: CGFloat) {
@@ -342,7 +411,39 @@ final class HistoryMonthPagerViewController: UIViewController {
         if commitDelta != 0, months.count == 3 {
             onCommit?(months[commitDelta > 0 ? 2 : 0])
         }
+        followSettle(commitDelta: commitDelta)
         animator.startAnimation()
+    }
+
+    // MARK: - Drawing the runs
+
+    /// A chevron or the Today button names its months here; a swipe already has.
+    /// The display link then follows the strip as the spring carries it.
+    private func followSettle(commitDelta: Int) {
+        guard drawsRuns, let turn, months.count == 3 else { return }
+        if turn.arriving == nil {
+            guard commitDelta != 0 else { return }
+            turn.update(
+                leaving: MonthCursor.identity(for: months[1]),
+                arriving: MonthCursor.identity(for: months[commitDelta > 0 ? 2 : 0]),
+                progress: 0
+            )
+        }
+        turnLink?.invalidate()
+        let link = CADisplayLink(target: self, selector: #selector(followStrip))
+        link.add(to: .main, forMode: .common)
+        turnLink = link
+    }
+
+    @objc private func followStrip() {
+        let tx = strip.layer.presentation()?.affineTransform().tx ?? strip.transform.tx
+        turn?.update(progress: abs(tx) / max(view.bounds.width, 1))
+    }
+
+    private func endTurn() {
+        turnLink?.invalidate()
+        turnLink = nil
+        turn?.end()
     }
 
     private func ensureNeighborsBound() {
@@ -353,6 +454,7 @@ final class HistoryMonthPagerViewController: UIViewController {
 
     private func finishTransition(delta: Int) {
         isDragging = false
+        endTurn()
         guard delta != 0, months.count == 3, hosts.count == 3 else {
             resetStrip()
             refreshHosts()

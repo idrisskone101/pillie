@@ -762,7 +762,7 @@ enum AnalyticsEvent: String, CaseIterable {
   /// Recorded once per install.
   case firstReminderStateShown = "first_reminder_state_shown"
   /// The streak moved. Carries `from`, `to` and `reason`
-  /// (logged | missed | pack_change | undone).
+  /// (logged | worn | missed | pack_change | undone).
   case streakChanged = "streak_changed"
   case newPackOrCyclePrompted = "new_pack_or_cycle_prompted"
   case newPackOrCycleStarted = "new_pack_or_cycle_started"

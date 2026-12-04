@@ -16,7 +16,8 @@ enum HistoryDaySlotContent: Equatable {
     struct Day: Equatable {
         enum Mark: Equatable {
             case pillTile(String)
-            case icon(PillieIcon.Glyph, PillieIcon.Tone)
+            /// A patch or ring photo from Home's dish.
+            case dish(String)
         }
 
         enum Ring: Equatable {
@@ -133,7 +134,7 @@ struct HistoryDaySlot: View, Equatable {
     }
 }
 
-/// The blister or method icon in its ring, 64 pt.
+/// The blister, or the patch or ring dish, in its ring, 64 pt.
 private struct HistoryDayMarkView: View {
     let mark: HistoryDaySlotContent.Day.Mark
     let ring: HistoryDaySlotContent.Day.Ring
@@ -149,8 +150,12 @@ private struct HistoryDayMarkView: View {
                     .frame(width: 56 / 0.545, height: 56 / 0.545)
                     .frame(width: 56, height: 56)
                     .clipShape(Circle())
-            case .icon(let glyph, let tone):
-                PillieIcon(glyph, tone: tone, size: 28)
+            case .dish(let asset):
+                Image(asset)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 56, height: 56)
+                    .clipShape(Circle())
             }
             ringView
         }
@@ -283,41 +288,33 @@ struct HistoryTodayButton: View {
     }
 }
 
-/// Names the dot under a patch change day or a new ring day (parity Y5).
-struct HistoryMarkerLegend: View {
+/// The next patch change or ring day, counted from today.
+struct HistoryChangeCountdown: Equatable {
+    let days: Int
     let marker: HistoryDayCell.Marker
+    /// The ring comes out that day; any other ring day puts one in.
+    var isRingRemoval = false
 
-    @Environment(\.locale) private var locale
-
-    var body: some View {
-        HStack(spacing: 6) {
-            Circle()
-                .fill(marker == .patchChange ? PillieTheme.patchChangeRose : PillieTheme.ringReinsertCoral)
-                .frame(width: 6, height: 6)
-            Text(PillieLocalization.string(
-                marker == .patchChange ? "history.legend.patch_change" : "history.legend.ring_reinsert",
-                locale: locale
-            ))
-            .font(.pillie(13, weight: .medium))
-            .foregroundStyle(PillieTheme.textMuted)
-            .lineLimit(1)
+    /// What VoiceOver calls the day the chip counts to.
+    var labelKey: String {
+        switch marker {
+        case .patchChange: "history.legend.patch_change"
+        case .ringChange: isRingRemoval ? "home.countdown.task.ring_out" : "history.legend.ring_reinsert"
         }
-        .frame(maxWidth: .infinity)
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("historyMarkerLegend")
     }
 }
 
-/// Done, missed and the next break. Each hides at zero (ENG-256).
+/// Done, missed, the next break and the next change day. Each hides when empty (ENG-256).
 struct HistoryStatChips: View, Equatable {
     let done: Int
     let missed: Int
     let breakIn: Int?
+    var changeIn: HistoryChangeCountdown?
 
     @Environment(\.locale) private var locale
 
     static func == (lhs: HistoryStatChips, rhs: HistoryStatChips) -> Bool {
-        lhs.done == rhs.done && lhs.missed == rhs.missed && lhs.breakIn == rhs.breakIn
+        lhs.done == rhs.done && lhs.missed == rhs.missed && lhs.breakIn == rhs.breakIn && lhs.changeIn == rhs.changeIn
     }
 
     var body: some View {
@@ -340,6 +337,20 @@ struct HistoryStatChips: View, Equatable {
                     .accessibilityLabel(PillieLocalization.string("history.legend.break", locale: locale))
                     .accessibilityValue(text)
                     .accessibilityIdentifier("historyChip.break")
+            }
+            if let changeIn {
+                let text = PillieLocalization.formatted("history.chip.break_in", locale: locale, arguments: Int64(changeIn.days))
+                let isRing = changeIn.marker == .ringChange
+                chip(
+                    .cycleCircle,
+                    tone: isRing ? .ringCoral : .rose,
+                    text: text,
+                    background: isRing ? PillieTheme.changeCoralTint : PillieTheme.changeRoseTint,
+                    textColor: (isRing ? PillieTheme.IconTone.ringCoral : PillieTheme.IconTone.rose).line
+                )
+                    .accessibilityLabel(PillieLocalization.string(changeIn.labelKey, locale: locale))
+                    .accessibilityValue(text)
+                    .accessibilityIdentifier("historyChip.change")
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

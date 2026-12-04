@@ -16,6 +16,12 @@ struct StreakChangeReportTests {
         #expect(StreakChangeReport.change(from: 4, to: 0, reason: nil) == .init(from: 4, to: 0, reason: .missed))
     }
 
+    @Test func aRiseOnAWornPatchOrRingDayIsNotALog() {
+        #expect(StreakChangeReport.change(from: 4, to: 5, reason: nil, isWornDay: true)?.reason == .worn)
+        #expect(StreakChangeReport.change(from: 4, to: 5, reason: .logged, isWornDay: true)?.reason == .logged)
+        #expect(StreakChangeReport.change(from: 4, to: 0, reason: nil, isWornDay: true)?.reason == .missed)
+    }
+
     @Test func explicitReasonWins() {
         #expect(StreakChangeReport.change(from: 5, to: 4, reason: .undone) == .init(from: 5, to: 4, reason: .undone))
         #expect(StreakChangeReport.change(from: 5, to: 0, reason: .packChange) == .init(from: 5, to: 0, reason: .packChange))

@@ -33,7 +33,7 @@ extension PillStore {
     ) -> ReviewPromptEligibility.Decision {
         let decision = reviewPromptDecision(higherPriorityCardShowing: higherPriorityCardShowing)
         guard decision == .show,
-              currentStreak == 1,
+              completedTaskStreak == 1,
               let checkInDay = OnboardingCheckIn.day(in: defaults),
               statusForDate(checkInDay) == .taken,
               doseRecord(from: checkInDay, to: today).taken == 1

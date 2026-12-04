@@ -124,7 +124,7 @@ struct HistoryMonthModelTests {
         for day in 17...23 { tones[day] = .done }
         let row = november(tones: tones, today: 24).weeks[2]
 
-        #expect(spans(row) == ["doneBefore 0-1 open< gap>", "done 2-6 open>"])
+        #expect(spans(row) == ["doneBefore 0-1 open< gap>", "done 2-6 open> gap<"])
     }
 
     @Test func runCutSquareWhereItCarriesIntoTheNextMonth() {

@@ -20,6 +20,7 @@ extension PillieIcon {
         case chevronRight = "chevron-right"
         case clock
         case compass
+        case cycleCircle = "cycle-circle"
         case flag
         case flame
         case globe
@@ -69,7 +70,7 @@ extension PillieIcon {
         /// Has a silhouette layer, so the four fill tones paint a body under the line.
         var hasFill: Bool {
             switch self {
-            case .alarm, .bellOff, .bell, .bulb, .calendar, .camera, .chat, .checkCircle, .clock, .compass, .flag, .flame, .globe, .grid, .handset, .headphones, .heart, .house, .info, .lockOpen, .lock, .mail, .map, .moon, .music, .note, .patch, .pauseCircle, .pause, .pencil, .phoneShake, .photo, .pill, .play, .ring, .sealCheck, .shieldAlert, .shieldCheck, .shieldOff, .shield, .sliders, .sparkle, .star, .sun, .xCircle: true
+            case .alarm, .bellOff, .bell, .bulb, .calendar, .camera, .chat, .checkCircle, .clock, .compass, .cycleCircle, .flag, .flame, .globe, .grid, .handset, .headphones, .heart, .house, .info, .lockOpen, .lock, .mail, .map, .moon, .music, .note, .patch, .pauseCircle, .pause, .pencil, .phoneShake, .photo, .pill, .play, .ring, .sealCheck, .shieldAlert, .shieldCheck, .shieldOff, .shield, .sliders, .sparkle, .star, .sun, .xCircle: true
             default: false
             }
         }

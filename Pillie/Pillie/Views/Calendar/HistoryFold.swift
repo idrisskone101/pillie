@@ -303,6 +303,25 @@ struct HistoryFoldStrip: View {
     }
 }
 
+/// The other month's days in a week that crosses a month edge, drawn over the
+/// folding month. They ride with its staying row and fade in as the fold closes,
+/// out as it opens. Once the fold is at rest the strip draws them instead.
+struct HistoryFoldArrival: ViewModifier {
+    let fold: HistoryFold
+    let stayIndex: Int
+    let isActive: Bool
+
+    func body(content: Content) -> some View {
+        if isActive {
+            content
+                .opacity(fold.showsWeek ? 0 : HistoryFoldGeometry.arrivingDaysOpacity(at: fold.progress))
+                .offset(y: HistoryFoldGeometry.rowPitch * CGFloat(stayIndex) * (1 - fold.progress))
+        } else {
+            content
+        }
+    }
+}
+
 /// The grabber, the day card and the day list ride up with the finger, one point per point.
 struct HistoryFoldLowerLift: ViewModifier {
     let fold: HistoryFold
