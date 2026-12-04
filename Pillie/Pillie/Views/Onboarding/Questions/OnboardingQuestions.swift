@@ -84,7 +84,7 @@ extension OnboardingQuestion where ID == ContraceptiveMethod {
                 OnboardingChoice(
                     id: $0,
                     title: $0.localizedTitle(locale: locale),
-                    subtitle: $0.localizedRoutineDescriptor(locale: locale),
+                    subtitle: $0.localizedCardDetail(locale: locale),
                     icon: .init(imageName: $0.iconImageName, size: $0.iconImageSize)
                 )
             }

@@ -82,4 +82,16 @@ enum ContraceptiveMethod: String, CaseIterable, Codable {
             return PillieLocalization.string("onboarding.method.ring.subtitle", locale: locale)
         }
     }
+
+    /// The descriptor without the method name, for a card that already shows it.
+    func localizedCardDetail(locale: Locale = PillieLocalization.appLocale) -> String {
+        switch self {
+        case .pill:
+            return PillieLocalization.string("onboarding.method.pill.detail", locale: locale)
+        case .patch:
+            return PillieLocalization.string("onboarding.method.patch.detail", locale: locale)
+        case .ring:
+            return PillieLocalization.string("onboarding.method.ring.detail", locale: locale)
+        }
+    }
 }

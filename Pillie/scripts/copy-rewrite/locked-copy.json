@@ -1498,6 +1498,14 @@
     {
       "issue": "ENG-73",
       "table": "Localizable",
+      "key": "onboarding.method.pill.detail",
+      "en": "One a day",
+      "de": "Eine am Tag",
+      "it": "Una al giorno"
+    },
+    {
+      "issue": "ENG-73",
+      "table": "Localizable",
       "key": "onboarding.method.patch.subtitle",
       "en": "Patch · weekly changes",
       "de": "Pflaster · wöchentlich wechseln",
@@ -1506,10 +1514,26 @@
     {
       "issue": "ENG-73",
       "table": "Localizable",
+      "key": "onboarding.method.patch.detail",
+      "en": "Weekly changes",
+      "de": "Wöchentlich wechseln",
+      "it": "Cambio settimanale"
+    },
+    {
+      "issue": "ENG-73",
+      "table": "Localizable",
       "key": "onboarding.method.ring.subtitle",
       "en": "Ring · three weeks in, one week out",
       "de": "Ring · drei Wochen drin, eine Woche raus",
       "it": "Anello · tre settimane dentro, una fuori"
+    },
+    {
+      "issue": "ENG-73",
+      "table": "Localizable",
+      "key": "onboarding.method.ring.detail",
+      "en": "Three weeks in, one week out",
+      "de": "Drei Wochen drin, eine Woche raus",
+      "it": "Tre settimane dentro, una fuori"
     },
     {
       "issue": "ENG-73",

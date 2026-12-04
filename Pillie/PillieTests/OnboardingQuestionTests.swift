@@ -110,9 +110,9 @@ struct OnboardingQuestionTests {
         #expect(question.title == "Pick your method.")
         #expect(question.choices.map(\.id) == [.pill, .patch, .ring])
         #expect(question.choices.map(\.icon?.imageName) == ["MethodIconPill", "MethodIconPatch", "MethodIconRing"])
-        #expect(question.choices.map(\.subtitle) == ContraceptiveMethod.allCases.map {
-            $0.localizedRoutineDescriptor(locale: english)
-        })
+        #expect(question.choices.map(\.subtitle) == [
+            "One a day", "Weekly changes", "Three weeks in, one week out",
+        ])
     }
 
     @Test func riskWindowIsItsOwnTapAndGoQuestion() {
