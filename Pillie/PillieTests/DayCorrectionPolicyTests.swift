@@ -47,12 +47,21 @@ final class DayCorrectionPolicyTests: XCTestCase {
         XCTAssertNil(DayCorrectionPolicy.options(for: taken, relation: .past))
     }
 
-    func testRingInsertDayIsEditable() {
+    func testRingInsertDayIsEditableWithNoBreak() {
         let snapshot = makeSnapshot(method: .ring, type: .ringInsert, status: .missed)
 
         XCTAssertEqual(
             DayCorrectionPolicy.options(for: snapshot, relation: .past)?.selectableOutcomes,
-            [.taken, .unlogged, .breakDay]
+            [.taken, .unlogged]
+        )
+    }
+
+    func testPatchChangeDayOffersNoBreak() {
+        let snapshot = makeSnapshot(method: .patch, type: .patchChange, status: .taken)
+
+        XCTAssertEqual(
+            DayCorrectionPolicy.options(for: snapshot, relation: .past)?.selectableOutcomes,
+            [.taken, .unlogged]
         )
     }
 

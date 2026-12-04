@@ -89,8 +89,9 @@ enum DayCorrectionPolicy {
             return nil
         case (false, _):
             guard snapshot.isDue else { return nil }
+            // A patch or ring is on or it is not: its tasks are done or missed, never a break.
             return DayCorrectionOptions(
-                selectableOutcomes: [.taken, .unlogged, .breakDay],
+                selectableOutcomes: snapshot.pack.method == .pill ? [.taken, .unlogged, .breakDay] : [.taken, .unlogged],
                 currentOutcome: currentOutcome(for: snapshot.status)
             )
         }

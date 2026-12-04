@@ -12,6 +12,8 @@ import Foundation
 enum StreakChangeReport {
     enum Reason: String {
         case logged
+        /// A patch or ring day with nothing to do: the streak rose with no check-in.
+        case worn
         case missed
         case packChange = "pack_change"
         case undone
@@ -26,13 +28,14 @@ enum StreakChangeReport {
     static let storageKey = "pillie_analytics_reported_streak"
 
     /// Without a `reason`, a rise reads as a log and a drop as a miss: a
-    /// missed day only shows once Pillie runs.
-    static func change(from previous: Int?, to current: Int, reason: Reason?) -> Change? {
+    /// missed day only shows once Pillie runs. A rise on a worn patch or ring
+    /// day is the day itself, with no check-in behind it.
+    static func change(from previous: Int?, to current: Int, reason: Reason?, isWornDay: Bool = false) -> Change? {
         guard let previous, previous != current else { return nil }
         return Change(
             from: previous,
             to: current,
-            reason: reason ?? (current > previous ? .logged : .missed)
+            reason: reason ?? (current > previous ? (isWornDay ? .worn : .logged) : .missed)
         )
     }
 
@@ -46,7 +49,8 @@ enum StreakChangeReport {
         let previous = defaults.object(forKey: storageKey) as? Int
         guard previous != current else { return }
         defaults.set(current, forKey: storageKey)
-        if let change = change(from: previous, to: current, reason: reason) {
+        let isWornDay = store.scheduleSnapshot(for: store.today)?.isWornDay == true
+        if let change = change(from: previous, to: current, reason: reason, isWornDay: isWornDay) {
             telemetry.streakChanged(change)
         }
     }

@@ -22,7 +22,22 @@ enum HistoryDayTone: Equatable {
     }
 
     static func resolve(snapshot: PillScheduleSnapshot?, relation: CalendarDayRelation) -> HistoryDayTone {
-        guard let snapshot, snapshot.hasScheduleContext else { return .faint }
+        guard let snapshot else { return .faint }
+        let tone = methodTone(snapshot: snapshot, relation: relation)
+        // A done day before Pillie tracked the pack was backfilled, not checked in.
+        let firstLiveDay = snapshot.pack.firstLiveDay.map { Calendar.current.startOfDay(for: $0) }
+        if tone == .done, let firstLiveDay, snapshot.date < firstLiveDay { return .doneBefore }
+        return tone
+    }
+
+    private static func methodTone(snapshot: PillScheduleSnapshot, relation: CalendarDayRelation) -> HistoryDayTone {
+        guard snapshot.hasScheduleContext else { return .faint }
+        if snapshot.isPassiveActive, relation != .future {
+            // Past the cycle's last day with no new one started, nothing is tracked.
+            if snapshot.pack.elapsedCycleDays(on: snapshot.date) >= snapshot.pack.cycleLength { return .faint }
+            // After a missed or skipped put-on, nothing says it is on.
+            if snapshot.isLapsedWear { return .plain }
+        }
         let presentation = CalendarDayPresentation.resolve(
             snapshot: snapshot,
             fallbackMethod: snapshot.pack.method,
@@ -54,8 +69,6 @@ enum HistoryDayTone: Equatable {
             }
             switch snapshot.status {
             case .taken:
-                let firstLiveDay = snapshot.pack.firstLiveDay.map { Calendar.current.startOfDay(for: $0) }
-                if let firstLiveDay, snapshot.date < firstLiveDay { return .doneBefore }
                 return .done
             case .missed:
                 return .missed
@@ -247,7 +260,7 @@ extension HistoryMonthModel {
                 endColumn: last.column,
                 opensBefore: fusedTone(ofDay: first.day - 1) == first.tone,
                 opensAfter: fusedTone(ofDay: last.day + 1) == first.tone,
-                insetBefore: before?.drawsCircle == true,
+                insetBefore: before.map { $0.drawsCircle || $0.fusesIntoRun } ?? false,
                 insetAfter: after.map { $0.drawsCircle || $0.fusesIntoRun } ?? false
             ))
         }

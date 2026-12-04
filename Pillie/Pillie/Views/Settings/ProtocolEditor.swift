@@ -22,7 +22,7 @@ struct ProtocolEditor: View {
     private static let topAnchor = "protocolEditorTop"
     private static let bottomAnchor = "protocolEditorBottom"
     private static let chipFill = Color(hex: "F5F5F4")
-    private static let footerFade: CGFloat = 36
+    private static let footerFade: CGFloat = 20
 
     private var current: ScheduleDraft.Current {
         ScheduleDraft.Current(
@@ -44,7 +44,7 @@ struct ProtocolEditor: View {
             if let draft {
                 methodCard(draft.method)
                     .padding(.horizontal, 20)
-                    .padding(.top, 14)
+                    .padding(.top, 10)
 
                 ScrollViewReader { scroll in
                     ScrollView {
@@ -54,6 +54,8 @@ struct ProtocolEditor: View {
                             reveal(in: scroll)
                         }
                     }
+                    // Fits on a standard phone; only large text or a small screen scrolls.
+                    .scrollBounceBehavior(.basedOnSize)
                     // Content scrolls on under the footer's fade instead of
                     // stopping at a hard edge above it.
                     .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -76,7 +78,7 @@ struct ProtocolEditor: View {
     }
 
     private var header: some View {
-        VStack(spacing: 14) {
+        VStack(spacing: 8) {
             Capsule()
                 .fill(PillieTheme.sage)
                 .frame(width: 36, height: 5)
@@ -107,7 +109,7 @@ struct ProtocolEditor: View {
             .frame(height: 44)
             .padding(.horizontal, 20)
         }
-        .padding(.top, 12)
+        .padding(.top, 8)
     }
 
     private func methodCard(_ method: ContraceptiveMethod) -> some View {
@@ -116,7 +118,7 @@ struct ProtocolEditor: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: method.iconImageSize, height: method.iconImageSize)
-                .frame(width: 44, height: 44)
+                .frame(width: 40, height: 40)
                 .background(method.settingsTileFill, in: RoundedRectangle(cornerRadius: 12))
 
             VStack(alignment: .leading, spacing: 2) {
@@ -131,8 +133,8 @@ struct ProtocolEditor: View {
 
             switchButton(current: method)
         }
-        .padding(.vertical, 12)
-        .padding(.leading, 12)
+        .padding(.vertical, 8)
+        .padding(.leading, 10)
         .padding(.trailing, 14)
         .background(PillieTheme.cardWhite, in: RoundedRectangle(cornerRadius: 22))
         .overlay {
@@ -172,7 +174,7 @@ struct ProtocolEditor: View {
     }
 
     private func footer(_ draft: ScheduleDraft) -> some View {
-        VStack(spacing: 10) {
+        VStack(spacing: 8) {
             Text(draft.saveNote(from: store.pack.method, locale: locale))
                 .font(.pillie(13, weight: .medium))
                 .foregroundStyle(PillieTheme.textMuted)
@@ -190,7 +192,7 @@ struct ProtocolEditor: View {
         }
         .padding(.horizontal, 28)
         .padding(.top, Self.footerFade)
-        .padding(.bottom, 40)
+        .padding(.bottom, 34)
         .background {
             // Fades only over the top padding; under the note it is solid, so
             // the content scrolling behind never shows through the text.
@@ -207,7 +209,7 @@ struct ProtocolEditor: View {
     }
 
     private func content(_ draft: ScheduleDraft, onReveal: @escaping () -> Void) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: 12) {
             Text(title(for: draft))
                 .font(.pillie(20, weight: .bold))
                 .foregroundStyle(PillieTheme.textPrimary)
@@ -226,7 +228,9 @@ struct ProtocolEditor: View {
                 .frame(height: 1)
                 .id(Self.bottomAnchor)
         }
-        .padding(20)
+        .padding(.horizontal, 20)
+        .padding(.top, 14)
+        .padding(.bottom, 8)
         .id(Self.topAnchor)
     }
 

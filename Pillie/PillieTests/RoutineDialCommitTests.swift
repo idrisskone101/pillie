@@ -251,12 +251,12 @@ final class RoutineDialCommitTests: XCTestCase {
 
         harness.commit(pick(.patch, 8, .taken))
 
-        XCTAssertEqual(harness.store.currentStreak, 1)
+        XCTAssertEqual(harness.store.completedTaskStreak, 1)
         XCTAssertEqual(reviewPrompt(harness), .suppressed(.ineligibleStreak))
 
         logOnHome(harness, on: "2026-10-04")
 
-        XCTAssertEqual(harness.store.currentStreak, 2)
+        XCTAssertEqual(harness.store.completedTaskStreak, 2)
         XCTAssertEqual(reviewPrompt(harness), .show)
     }
 
@@ -267,7 +267,7 @@ final class RoutineDialCommitTests: XCTestCase {
         harness.commit(pick(.patch, 8, .notYet))
         logOnHome(harness, on: "2026-09-27")
 
-        XCTAssertEqual(harness.store.currentStreak, 1)
+        XCTAssertEqual(harness.store.completedTaskStreak, 1)
         XCTAssertEqual(reviewPrompt(harness), .show)
     }
 
@@ -280,7 +280,7 @@ final class RoutineDialCommitTests: XCTestCase {
         logOnHome(harness, on: "2026-10-11")
 
         XCTAssertEqual(harness.store.statusForDate(InMemoryStoreFactory.localDate("2026-10-04", hour: 0)), .missed)
-        XCTAssertEqual(harness.store.currentStreak, 1)
+        XCTAssertEqual(harness.store.completedTaskStreak, 1)
         XCTAssertEqual(reviewPrompt(harness), .show)
     }
 
@@ -295,7 +295,7 @@ final class RoutineDialCommitTests: XCTestCase {
 
         logOnHome(harness, on: "2026-10-18")
 
-        XCTAssertEqual(harness.store.currentStreak, 2)
+        XCTAssertEqual(harness.store.completedTaskStreak, 2)
         XCTAssertEqual(reviewPrompt(harness), .show)
     }
 }

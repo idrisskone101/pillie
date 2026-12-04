@@ -21,6 +21,10 @@ struct PillieIcon: View {
         case amber
         /// Break.
         case lavender
+        /// Patch change days.
+        case rose
+        /// Ring days.
+        case ringCoral
         case ink
         case white
         case muted
@@ -37,6 +41,8 @@ struct PillieIcon: View {
             case .sage, .sageLine: PillieTheme.IconTone.sage.line
             case .amber, .amberLine: PillieTheme.IconTone.amber.line
             case .lavender: PillieTheme.IconTone.lavender.line
+            case .rose: PillieTheme.IconTone.rose.line
+            case .ringCoral: PillieTheme.IconTone.ringCoral.line
             case .white: .white
             case .muted: Color(hex: "A8A29E")
             case .coralLine: PillieTheme.IconTone.coral.fill
@@ -44,13 +50,15 @@ struct PillieIcon: View {
             }
         }
 
-        /// The body under the line. Only the four state tones have one.
+        /// The body under the line. Only the state tones have one.
         var fill: Color? {
             switch self {
             case .coral: PillieTheme.IconTone.coral.fill
             case .sage: PillieTheme.IconTone.sage.fill
             case .amber: PillieTheme.IconTone.amber.fill
             case .lavender: PillieTheme.IconTone.lavender.fill
+            case .rose: PillieTheme.IconTone.rose.fill
+            case .ringCoral: PillieTheme.IconTone.ringCoral.fill
             case .ink, .white, .muted, .coralLine, .sageLine, .amberLine, .foreground: nil
             }
         }

@@ -45,6 +45,9 @@ enum PillieTheme {
     static let verifiedGreen = Color(hex: "7DA37B")
     static let lavender = Color(hex: "EFEDF4")
     static let patchChangeRose = Color(hex: "E07A8F")
+    /// The change-day chip's body in History.
+    static let changeRoseTint = Color(hex: "F8E3E8")
+    static let changeCoralTint = Color(hex: "F9E6DF")
     static let ringReinsertCoral = Color(hex: "D4826A")
     static let cardWhite = Color.white
     /// Neutral 1px borders and grab handles on white surfaces.
@@ -82,6 +85,10 @@ enum PillieTheme {
         static let sage = IconTone(line: Color(hex: "4F7A4D"), fill: PillieTheme.doneGreen)
         static let amber = IconTone(line: PillieTheme.lateAmberText, fill: Color(hex: "F6CFAE"))
         static let lavender = IconTone(line: PillieTheme.breakLavenderText, fill: Color(hex: "DDD8EE"))
+        /// Patch change days, from the rose change-day dot.
+        static let rose = IconTone(line: Color(hex: "A94A60"), fill: Color(hex: "F2C4CE"))
+        /// Ring days, from the coral ring-day dot.
+        static let ringCoral = IconTone(line: Color(hex: "A6563F"), fill: Color(hex: "F3CDC1"))
     }
 
     // Dark background (for CTA + pill pack)

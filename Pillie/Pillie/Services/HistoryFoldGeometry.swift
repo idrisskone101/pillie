@@ -42,6 +42,12 @@ struct HistoryFoldGeometry: Equatable {
         ramp(progress, from: 0.15, to: 0.65)
     }
 
+    /// The neighbouring month's days in a week that crosses a month edge, riding
+    /// in with the staying row. They are whole as the fold lands.
+    static func arrivingDaysOpacity(at progress: CGFloat) -> Double {
+        ramp(progress, from: 0.3, to: 1)
+    }
+
     static func clamped(_ progress: CGFloat) -> CGFloat {
         min(max(progress, 0), 1)
     }

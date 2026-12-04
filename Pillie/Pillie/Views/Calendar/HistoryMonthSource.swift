@@ -79,6 +79,8 @@ struct HistoryMonthSource {
             relation: relation
         )
         let decided = relation != .future && snapshot?.countsTowardAdherence == true
+        // A worn patch or ring day is done in the calendar, so the chip counts it too.
+        let worn = relation != .future && snapshot?.isWornDay == true
         return HistoryMonthModel.DayInput(
             tone: tone,
             isToday: relation == .today,
@@ -89,7 +91,7 @@ struct HistoryMonthSource {
                 status: presentation.historyStatus,
                 locale: locale
             ),
-            countsAsDone: decided && snapshot?.status == .taken,
+            countsAsDone: (decided && snapshot?.status == .taken) || worn,
             countsAsMissed: decided && snapshot?.status == .missed
         )
     }
@@ -124,6 +126,25 @@ struct HistoryMonthSource {
             let isBreak = isBreak(snapshot)
             if isBreak && !previousIsBreak { return offset }
             previousIsBreak = isBreak
+        }
+        return nil
+    }
+
+    /// Days from today to the next patch change or ring day, and which one it is.
+    /// Nil for the pill, or when none comes within the search window.
+    func nextChange() -> HistoryChangeCountdown? {
+        let calendar = calendar
+        let today = calendar.startOfDay(for: store.today)
+        for offset in 1...120 {
+            guard let date = calendar.date(byAdding: .day, value: offset, to: today) else { return nil }
+            let snapshot = store.scheduleSnapshot(for: date)
+            if let marker = marker(for: snapshot) {
+                return HistoryChangeCountdown(
+                    days: offset,
+                    marker: marker,
+                    isRingRemoval: (snapshot?.actionType ?? snapshot?.dueAction?.type) == .ringRemove
+                )
+            }
         }
         return nil
     }
@@ -260,7 +281,7 @@ struct HistoryMonthSource {
         case .breakPast, .breakAhead:
             outcome = isSugarPill ? .sugarPill : .breakDay(scheduled: snapshot.isBreak)
         case .plain:
-            outcome = isSugarPill ? .sugarPill : (snapshot.isDue ? .due : .rest)
+            outcome = isSugarPill ? .sugarPill : (snapshot.isDue ? .due : (snapshot.isLapsedWear ? .lapsed : .rest))
         }
         return HistoryDayFacts(
             method: method,
@@ -275,8 +296,8 @@ struct HistoryMonthSource {
     // MARK: - Day list
 
     /// The past days of one week with something to report, newest first (feedback
-    /// F4). Today is in the day card, so the list starts at yesterday; patch and
-    /// ring days with no task are skipped, as are days before the first pack.
+    /// F4). Today is in the day card, so the list starts at yesterday; a patch or
+    /// ring day listed is a task or a worn day; days before the first pack are skipped.
     func dayList(weekStarting weekStart: Date) -> [HistoryDayListRow] {
         let calendar = calendar
         let today = calendar.startOfDay(for: store.today)
@@ -331,7 +352,9 @@ struct HistoryMonthSource {
             detail: streak > 0
                 ? .streak(PillieLocalization.formatted("history.day.streak", locale: locale, arguments: Int64(streak)))
                 : nil,
-            mark: store.pack.method == .pill ? .pillTile("PackTileActive") : .icon(store.pack.method == .patch ? .patch : .ring, .coral),
+            mark: store.pack.method == .pill
+                ? .pillTile("PackTileActive")
+                : Self.dish(store.pack.method, offWeek: store.scheduleSnapshot(for: store.today)?.isBreak ?? false),
             ring: .today,
             correction: nil
         )
@@ -339,15 +362,26 @@ struct HistoryMonthSource {
 
     private func mark(for facts: HistoryDayFacts, snapshot: PillScheduleSnapshot) -> HistoryDaySlotContent.Day.Mark {
         switch facts.method {
-        case .patch: return .icon(.patch, .coral)
-        case .ring: return .icon(.ring, .coral)
+        case .patch, .ring:
+            // Home's dish photos: worn on a day it is on, back in its pouch on the week off.
+            switch facts.outcome {
+            case .breakDay, .sugarPill: return Self.dish(facts.method, offWeek: true)
+            case .taken, .takenBefore, .missed, .due, .rest, .lapsed: return Self.dish(facts.method, offWeek: snapshot.isBreak)
+            }
         case .pill:
             switch facts.outcome {
             case .taken, .takenBefore: return .pillTile("PackTilePopped")
             case .sugarPill: return .pillTile("PackTilePlacebo")
             case .breakDay(let scheduled): return .pillTile(scheduled ? "PackTilePlacebo" : "PackTileActive")
-            case .missed, .due, .rest: return .pillTile(snapshot.isBreak ? "PackTilePlacebo" : "PackTileActive")
+            case .missed, .due, .rest, .lapsed: return .pillTile(snapshot.isBreak ? "PackTilePlacebo" : "PackTileActive")
             }
+        }
+    }
+
+    private static func dish(_ method: ContraceptiveMethod, offWeek: Bool) -> HistoryDaySlotContent.Day.Mark {
+        switch method {
+        case .ring: .dish(offWeek ? "DishRingPouch" : "DishRing")
+        case .patch, .pill: .dish(offWeek ? "DishPatchPouch" : "DishPatch")
         }
     }
 
@@ -356,7 +390,7 @@ struct HistoryMonthSource {
         case .taken, .takenBefore: return .done
         case .missed: return facts.isToday ? .today : .missed
         case .sugarPill, .breakDay: return facts.isToday ? .today : .breakDay
-        case .due, .rest: return facts.isToday ? .today : .plain
+        case .due, .rest, .lapsed: return facts.isToday ? .today : .plain
         }
     }
 }

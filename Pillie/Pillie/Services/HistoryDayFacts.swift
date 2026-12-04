@@ -17,6 +17,8 @@ struct HistoryDayFacts: Equatable {
         case due
         /// A patch or ring day with nothing to do.
         case rest
+        /// A wearing day after a missed or skipped put-on: nothing says it is on.
+        case lapsed
     }
 
     let method: ContraceptiveMethod
@@ -44,7 +46,7 @@ struct HistoryDayFacts: Equatable {
             return string("history.legend.break")
         case (.pill, .due):
             return PillieLocalization.formatted("history.day.pill_due", locale: locale, arguments: number, reminderTime)
-        case (.pill, .rest):
+        case (.pill, .rest), (_, .lapsed):
             return nil
         case (_, .taken), (_, .takenBefore):
             return string("history.legend.completed")
@@ -86,7 +88,7 @@ struct HistoryDayFacts: Equatable {
             return .init(text: string("history.legend.unlogged"), tone: .missed)
         case (_, .sugarPill), (_, .breakDay):
             return .init(text: string("history.legend.break"), tone: .breakDay)
-        case (_, .due), (_, .rest):
+        case (_, .due), (_, .rest), (_, .lapsed):
             return nil
         }
     }

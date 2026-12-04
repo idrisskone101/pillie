@@ -60,7 +60,7 @@ final class PillStoreEdgeCaseTests: XCTestCase {
         XCTAssertNotEqual(store.statusForDate(yesterday), .taken, "pill history is gone")
     }
 
-    func testSwitchingMethodMidCycleFillsNoEarlierDays() throws {
+    func testSwitchingMethodMidCycleFillsEarlierDaysBeforePillieOutsideTheStreak() throws {
         let today = InMemoryStoreFactory.fixedDate("2026-05-26")
         let fixture = try InMemoryStoreFactory.makeStore(
             now: today,
@@ -83,11 +83,17 @@ final class PillStoreEdgeCaseTests: XCTestCase {
         XCTAssertEqual(store.currentDayIndex + 1, 8)
         XCTAssertEqual(store.currentStreak, 1, "a new method starts a new streak")
         for day in 19...25 {
-            XCTAssertNotEqual(
-                store.statusForDate(InMemoryStoreFactory.fixedDate("2026-05-\(day)")), .taken,
-                "May \(day) was a pill day, not a patch day"
+            let date = InMemoryStoreFactory.fixedDate("2026-05-\(day)")
+            XCTAssertEqual(
+                HistoryDayTone.resolve(snapshot: store.scheduleSnapshot(for: date), relation: .past),
+                .doneBefore,
+                "May \(day) is an earlier day of this patch, drawn as before Pillie, not a check-in"
             )
         }
+        XCTAssertNotEqual(
+            store.statusForDate(InMemoryStoreFactory.fixedDate("2026-05-18")), .taken,
+            "the day before patch 1 went on was a pill day"
+        )
     }
 
     func testStreakAfterCompletingTodayCountsTodayBeforeItIsLogged() throws {

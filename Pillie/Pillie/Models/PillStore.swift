@@ -405,6 +405,15 @@ class PillStore {
         streak(countingTodayAsTaken: true)
     }
 
+    /// The streak once Home's button has logged `log`. A late log leaves the missed
+    /// task missed, so the streak starts over on today's wearing day.
+    func streakAfterCompleting(_ log: TodayLog?) -> Int {
+        guard case .catchUp = log else { return streakAfterCompletingToday }
+        guard let snapshot = scheduleSnapshot(for: today), snapshot.isPassiveActive,
+              snapshot.pack.elapsedCycleDays(on: today) < snapshot.pack.cycleLength else { return currentStreak }
+        return 1
+    }
+
     private func streak(countingTodayAsTaken: Bool) -> Int {
         guard let routine = activePack?.method else { return 0 }
 
@@ -413,10 +422,18 @@ class PillStore {
         let resetCutoff = streakResetDate.map { cal.startOfDay(for: $0) }
         var streak = 0
 
-        for snapshot in dueSnapshotsBackwards(from: currentDay, routine: routine) {
+        for snapshot in streakSnapshotsBackwards(from: currentDay, routine: routine) {
             // Stop counting if this due date is before the streak reset cutoff
             if let cutoff = resetCutoff, snapshot.date < cutoff {
                 break
+            }
+
+            // A patch or ring day with nothing to do counts while it is worn, today
+            // included. A day after a missed or skipped put-on is skipped: the miss
+            // itself ends the streak.
+            if snapshot.isPassiveActive {
+                if snapshot.isWornDay { streak += 1 }
+                continue
             }
 
             if streak == 0,
@@ -743,7 +760,7 @@ class PillStore {
         ReviewPromptEligibility.evaluate(
             for: ReviewPromptEligibility.State(
                 method: pack.method,
-                currentStreak: currentStreak,
+                currentStreak: completedTaskStreak,
                 permanentlySuppressed: reviewPromptPermanentlySuppressed,
                 lastSoftDismissal: reviewPromptLastSoftDismissal,
                 softDismissalCount: reviewPromptSoftDismissalCount,
@@ -1278,22 +1295,17 @@ class PillStore {
 
         // 4. Backfill current cycle days before today (days 1 through safeCycleDay-1)
         //    Prior action days → .taken; break days → .breakDay. Nothing is .missed.
-        //    A new method has no earlier days in Pillie: its calendar and streak
-        //    start on the anchor, and the days before it read as .noData.
-        if methodChanged {
+        //    They sit before `firstLiveDay`, so History draws them in the pale
+        //    before-Pillie green, not as check-ins. A new method's streak starts
+        //    on the anchor all the same.
+        backfillPriorDays(from: startDate, count: safeCycleDay - 1, pack: freshPack, calendar: calendar)
+        if methodChanged || safeCycleDay > 1 {
             streakResetDate = anchor
-            appActivatedDate = anchor
-        } else {
-            backfillPriorDays(from: startDate, count: safeCycleDay - 1, pack: freshPack, calendar: calendar)
-            if safeCycleDay > 1 {
-                streakResetDate = anchor
-            }
-
-            // 5. Set appActivatedDate to today so dates before our backfill
-            //    range show as .noData (not .missed). Explicit PillDay records
-            //    we created above always take precedence in the snapshot engine.
-            appActivatedDate = liveDoseDay
         }
+
+        // 5. Dates before the backfill read as .noData (not .missed). Explicit
+        //    PillDay records created above take precedence in the snapshot engine.
+        appActivatedDate = methodChanged ? anchor : liveDoseDay
 
         // 6. Persist and rebuild
         contraceptiveMethod = method
@@ -1792,7 +1804,18 @@ class PillStore {
             for (offset, status) in plan.pastStatuses.enumerated() {
                 guard let date = calendar.date(byAdding: .day, value: offset, to: startDate) else { continue }
                 let action: PillDay.ActionType = status == .breakDay ? .pillBreak : .pillActive
-                modelContext.insert(PillDay(date: date, status: status, actionType: action, pack: pack))
+                let day = PillDay(date: date, status: status, actionType: action, pack: pack)
+                // Logged in Pillie on the day, so History shows when: near the reminder, never the same minute twice running.
+                if status == .taken, pack.firstLiveDay.map({ date >= calendar.startOfDay(for: $0) }) ?? true {
+                    let drift = Self.debugCheckInDrift[offset % Self.debugCheckInDrift.count]
+                    day.takenAt = calendar.date(
+                        bySettingHour: reminderHour,
+                        minute: reminderMinute,
+                        second: 0,
+                        of: date
+                    ).flatMap { calendar.date(byAdding: .minute, value: drift, to: $0) }
+                }
+                modelContext.insert(day)
             }
         }
 
@@ -1802,6 +1825,9 @@ class PillStore {
         rebuildReadIndexes()
         protocolChangeVersion &+= 1
     }
+
+    /// Minutes either side of the reminder that seeded check-ins land on.
+    private static let debugCheckInDrift = [-7, 3, 12, -2, 5, 26, 1, -11, 8, 0, 14, -4, 2, 41]
     #endif
 
     // MARK: - Preview
@@ -2033,6 +2059,10 @@ class PillStore {
 
     private func invalidateSnapshotCache(forPackID packID: UUID, epochDay: Int) {
         guard var packCache = snapshotCacheByPackID[packID] else { return }
+        // A patch or ring task decides whether the wearing days after it are worn.
+        if packs.first(where: { $0.id == packID })?.method != .pill {
+            packCache.removeAll(keepingCapacity: true)
+        }
         packCache.removeValue(forKey: epochDay)
         snapshotCacheByPackID[packID] = packCache
     }
@@ -2112,7 +2142,7 @@ class PillStore {
             resolvedStatus = nil
         }
 
-        let snapshot = PillScheduleSnapshot(
+        var snapshot = PillScheduleSnapshot(
             date: day,
             pack: pack,
             cycleDayIndex: pack.cycleDayIndex(on: day, calendar: Calendar.current),
@@ -2120,9 +2150,35 @@ class PillStore {
             status: resolvedStatus,
             actionType: actionType
         )
+        if due?.type.isPassiveActive == true {
+            snapshot.isLapsedWear = isLapsedWear(on: day, cycleDay: snapshot.cycleDayIndex + 1, pack: pack)
+        }
 
         cache(snapshot: snapshot, forPackID: pack.id, epochDay: dayEpoch)
         return snapshot
+    }
+
+    /// Whether a wearing day follows a put-on that never happened as far as Pillie
+    /// knows: the task that put this patch or ring on was missed and not yet logged
+    /// late by this day, or she marked it as a break.
+    private func isLapsedWear(on day: Date, cycleDay: Int, pack: PillPack) -> Bool {
+        guard let method = RoutineDialMethod(pack.method),
+              let putOnDay = (1...cycleDay).last(where: { RoutineDialDay.day($0, method: method).task == .putOn }),
+              let taskDate = Calendar.current.date(byAdding: .day, value: putOnDay - cycleDay, to: day),
+              // A pack that began mid-cycle has no record of the put-on before it: assume it is on.
+              pack.elapsedCycleDays(on: taskDate) >= 0,
+              let task = scheduleSnapshot(for: taskDate, in: pack) else { return false }
+        switch task.status {
+        case .breakDay:
+            return true
+        case .missed:
+            guard let caughtUpAt = dayRecord(forPackID: pack.id, epochDay: epochDay(for: taskDate))?.caughtUpAt else {
+                return true
+            }
+            return day < reminderClock.liveDay(at: caughtUpAt)
+        case .taken, .upcoming, .noData, nil:
+            return false
+        }
     }
 
     /// The status a stored record pins, or nil when the schedule decides.
@@ -2158,6 +2214,35 @@ class PillStore {
         if isDoseWindowOpen(for: day) { return .upcoming }
         if hasNoTrackingContext { return .noData }
         return type.isBreakType ? .breakDay : .missed
+    }
+
+    /// The days a streak is read from, newest first: `dueSnapshotsBackwards` plus the
+    /// patch and ring days with nothing to do, so a week of wearing a patch counts as
+    /// seven days, not as one change.
+    private func streakSnapshotsBackwards(from date: Date, routine: ContraceptiveMethod) -> some Sequence<PillScheduleSnapshot> {
+        let calendar = Calendar.current
+        return sequence(first: calendar.startOfDay(for: date)) { calendar.date(byAdding: .day, value: -1, to: $0) }
+            .lazy
+            .map { self.scheduleSnapshot(for: $0) }
+            .prefix { $0?.pack.method == routine }
+            .compactMap { $0 }
+            .filter { $0.dueAction?.type.enforcesAdherence == true || $0.isPassiveActive }
+    }
+
+    /// The run of completed tasks, as `currentStreak` counted before wearing days
+    /// joined it. The Home Review Prompt's thresholds are written in tasks.
+    var completedTaskStreak: Int {
+        guard let routine = activePack?.method else { return 0 }
+        let resetCutoff = streakResetDate.map { Calendar.current.startOfDay(for: $0) }
+        var streak = 0
+        for snapshot in dueSnapshotsBackwards(from: today, routine: routine) {
+            if let resetCutoff, snapshot.date < resetCutoff { break }
+            if streak == 0, snapshot.date == today, snapshot.status == .upcoming { continue }
+            guard snapshot.countsTowardAdherence else { continue }
+            guard snapshot.status == .taken else { break }
+            streak += 1
+        }
+        return streak
     }
 
     /// Adherence-enforcing days from `date` backwards, each read from the pack that owns
