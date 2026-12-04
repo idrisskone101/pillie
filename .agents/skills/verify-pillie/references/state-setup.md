@@ -14,8 +14,7 @@ In a flow: `openurl pillie://debug/<path>?lang=en`. The runner accepts the iOS "
 | `/screen-time-refused?reason=conflict\|cancelled\|none` | Screen Time authorization fails for this launch the way a real iPhone refuses it: `conflict` (default) is another app holding access, `cancelled` is any other refusal, `none` lets the next request succeed |
 | `/blocking-picks?picks=4,2` | Nothing but `picks`: 4 stand-in apps and 2 categories (`picks=4`, apps only; `picks=0`, none) under whatever screen is open. `picks=` works on any debug link. Add `icon=20` and the App blocking card draws a stand-in app icon 20 pt wide inside iOS's 32 pt token label, to check that the tile is filled (the simulator draws no real icons). |
 | `/screen-time-unasked` | Screen Time reads as never asked until the next request, so the blocked-apps editor opens on its lead-in. The request then approves, or refuses per `/screen-time-refused` |
-| `/onboarding-personalization-intent` | Onboarding pain-points step |
-| `/onboarding-personalization-timing` | Onboarding miss-frequency step |
+| `/onboarding-question?step=missFrequency\|painPoints\|missFeeling\|goal\|method\|riskWindow\|acquisitionSource` | Onboarding on that step (any `OnboardingFlow.Step` case name), in the running app. A relaunch on `riskWindow` or `acquisitionSource` with no today pick resumes on `method`. |
 | `/trial-grant` | A fresh reverse trial starting now |
 | `/trial-age?days=N` | The current trial aged back N days |
 | `/trial-eve-of-break` / `/trial-break-week` | Trial on the eve of, or during, the break week. Under the calendar-day rule the days keep counting through the break; add `trialDays=active` to see an older install's frozen badge. |

@@ -1,12 +1,16 @@
 # Fresh install, then every reachable onboarding step to Home with each step's real
-# CTA. Longer than ~25 steps by necessity: a dozen-plus onboarding states, each
-# proved with a wait + shot, plus the taps a choice screen needs before its CTA
-# enables.
+# control, in OnboardingFlow.displayOrder. Longer than ~25 steps by necessity: a
+# dozen-plus onboarding states, each proved with a wait + shot.
 #
-# Welcome (ProtectionPlanWelcomeView) hands off straight to painPoints.
+# Welcome (ProtectionPlanWelcomeView) hands off to the first question,
+# missFrequency. The seven question screens are OnboardingQuestionView. A
+# tap-and-go question has no Continue: one tap on a card (id
+# `<question>.<rawValue>`) picks it and moves on after a short hold, so the flow
+# waits on the next screen's title. painPoints picks several and keeps
+# protectionPlanPrimaryCTA.
 #
 # `trialGranted` is also skipped on purpose: OnboardingFlow.visibleStep migrates it
-# to `.appBlocking` unconditionally (OnboardingFlow.swift:316-326), so ContentView's
+# to `.appBlocking` unconditionally, so ContentView's
 # `.trialGranted` switch case can never run — not on the real reminderPlan -> next
 # transition, and not even through its own debug deep link (see
 # features/onboarding.md Gotchas). reminderPlan's real CTA already lands on
@@ -28,41 +32,36 @@ wait id protectionPlanPrimaryCTA
 shot welcome
 tap --id protectionPlanPrimaryCTA
 
-# painPoints — ProtectionPlanDistractionChoicesView. Needs one distraction choice
-# AND one desired outcome before primaryCTA enables (canContinue,
-# ProtectionPlanOnboarding.swift:30-31). Title: onboarding.personalise.pain.title.
-# Chip labels: onboarding.personalise.choice.tiktok ("TikTok"),
-# onboarding.personalise.outcome.simple ("A simpler routine").
+# missFrequency, tap and go. Cards: missFrequency.<MissFrequency rawValue>.
+wait text "How often do you miss your pill?"
+expect-not id protectionPlanPrimaryCTA
+shot miss-frequency
+tap --id missFrequency.sometimes
+
+# painPoints, pick several: checkbox cards, the helper line, and Continue once
+# anything is picked.
 wait text "What’s in the way?"
 shot pain-points
-tap --label TikTok
-tap --label "A simpler routine"
+tap --id painPoints.instagram
+tap --id painPoints.snooze
+shot pain-points-picked
 tap --id protectionPlanPrimaryCTA
 
-# missFrequency — ProtectionPlanFailureFrequencyView. Needs one frequency AND one
-# risk window before primaryCTA enables (canContinue, ProtectionPlanOnboarding.swift
-# :60-61). Title: onboarding.frequency.title. Labels: onboarding.frequency.rarely
-# .title ("Rarely"), onboarding.risk_window.right_after ("Right after the reminder").
-wait text "How often do you miss your pill?"
-shot miss-frequency
-tap --label Rarely
-tap --label "Right after the reminder"
-tap --id protectionPlanPrimaryCTA
+# missFeeling, the new question. Mild answers first.
+wait text "What’s it like when you remember late?"
+shot miss-feeling
+tap --id missFeeling.notMuch
 
-# acquisitionSource — ProtectionPlanAcquisitionSourceView. Row id pattern
-# acquisitionSource.<rawValue> (ProtectionPlanAcquisitionSourceView.swift:68).
-# Title: onboarding.acquisition.title.
-wait text "Where did you find Pillie?"
-shot acquisition-source
-tap --id acquisitionSource.tiktok
-tap --id protectionPlanPrimaryCTA
+# goal, "What would help most?" on its own screen again.
+wait text "What would help most?"
+shot goal
+tap --id goal.dontCare
 
-# method — ProtectionPlanRoutineMethodView. Defaults to .pill, isPrimaryEnabled
-# is always true (ProtectionPlanRoutineMethodView.swift:39), so no row tap needed.
-# Title: onboarding.method.title.
+# method: no card is preselected on a first visit.
 wait text "Pick your method."
+expect-not id protectionPlanPrimaryCTA
 shot method
-tap --id protectionPlanPrimaryCTA
+tap --id method.pill
 
 # schedule, pill path — TodayPillView (ENG-138). Sealed pack, CTA disabled until a
 # pill is tapped and answered. packTile.<n> ids come from PackCard's onSelectDay;
@@ -90,12 +89,17 @@ shot reminder-time
 tap --id protectionPlanPrimaryCTA
 tap --label Allow  # UNVERIFIED: iOS system notification-permission alert, not Pillie copy
 
+# riskWindow, tap and go, now right after the reminder time.
+wait text "How soon do you usually take it after the reminder?" 15
+shot risk-window
+tap --id riskWindow.rightAfterAlarm
+
 # reminderPlan — ProtectionPlanDiagnosisView. The CTA is held back until the
 # analyze-then-reveal beat finishes (ProtectionPlanDiagnosisView.swift:100-119),
 # so wait on the id with a longer timeout, not the title (present during the
 # analyzing beat too). Its real CTA lands directly on appBlocking
-# (OnboardingFlow.nextStep(after: .reminderPlan), OnboardingFlow.swift:221-250) —
-# trialGranted is not in between; see the header comment.
+# (OnboardingFlow.nextStep(after: .reminderPlan)); trialGranted is not in
+# between; see the header comment.
 wait id protectionPlanPrimaryCTA 15
 shot reminder-plan
 tap --id protectionPlanPrimaryCTA
@@ -140,6 +144,13 @@ openurl "pillie://debug/plus-app-blocking-setup?selected=3&lang=en"
 wait id blockingRehearsalChangePicks 15
 shot rehearsal-picks
 tap --id blockingRehearsalPrimary
+
+# acquisitionSource, the last question, after app blocking. Tap and go, with
+# "Not now" (protectionPlanSecondaryCTA) as the skip.
+wait text "Where did you find Pillie?"
+expect id protectionPlanSecondaryCTA
+shot acquisition-source
+tap --id acquisitionSource.tiktok
 
 # protectionPlanReady — ProtectionPlanReadyView. protectionPlanReadyStartButton
 # (ProtectionPlanReadyView.swift:217), label "Go to Today" (onboarding.ready.cta).

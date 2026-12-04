@@ -138,7 +138,7 @@ enum OnboardingFlow {
         // Retired: the in-onboarding review request was removed. The case (and its
         // raw value) is retained so persisted `onboardingStep` values are never
         // reinterpreted; it is dropped from `displayOrder` and `visibleStep` maps it
-        // forward to `.painPoints`, so it is never rendered.
+        // forward to the first question, so it is never rendered.
         case reviewPrompt = 4
         case painPoints = 5
         case goal = 6
@@ -160,7 +160,7 @@ enum OnboardingFlow {
         // the diagnosis now derives the plan from the Distraction Choices answer. The
         // case (and raw value) is retained so persisted `onboardingStep` values are
         // never reinterpreted; it is dropped from `displayOrder` and `visibleStep`
-        // migrates it forward to `.acquisitionSource`, so it is never rendered.
+        // migrates it forward to `.method`, so it is never rendered.
         case draftBlockedApps = 18
         // Mechanism Proof added by issue #78. Appended for the same reason; it sits
         // between the diagnosis reveal (`reminderPlan` slot) and the paywall.
@@ -177,6 +177,7 @@ enum OnboardingFlow {
         // which ended with control kept. The raw value stays so a persisted 22 is
         // never reinterpreted; `visibleStep` resumes it at app-blocking setup.
         case onboardingPaywall = 22
+        case missFeeling = 23
 
         var analyticsStep: AnalyticsStep? {
             switch self {
@@ -203,6 +204,7 @@ enum OnboardingFlow {
             case .protectionPlanReady: return .protectionPlanReady
             case .trialGranted: return .trialGranted
             case .onboardingPaywall: return nil
+            case .missFeeling: return .missFeeling
             }
         }
     }
@@ -221,38 +223,42 @@ enum OnboardingFlow {
     }
 
     static let firstStep: Step = .welcome
-    static let finalOnboardingStep: Step = .appBlocking
     static let completedStep: Step = .complete
     static let displayOrder: [Step] = [
         .welcome,
         .productDemo,
         .plusBlockingDemo,
         .analyticsConsent,
-        // .reviewPrompt retired: the intro now hands off straight into the questions.
-        // Personalization is consolidated into two screens (#207). The original
-        // raw values stay frozen for safe resume migration, while the canonical
-        // display order keeps only the combined intent and timing steps.
-        .painPoints,
         .missFrequency,
-        // .draftBlockedApps retired: the diagnosis derives the plan from the
-        // Distraction Choices answer, so the draft-blocklist question was removed.
-        .acquisitionSource,
+        .painPoints,
+        .missFeeling,
+        .goal,
         .method,
         .schedule,
         .reminderTime,
+        .riskWindow,
         .reminderPlan,
-        // .mechanismProof intentionally omitted: the diagnosis reveal now leads
-        // straight into app-blocking setup. The step + view are retained but unreachable.
-        // .paywall and .freePlanConfirmation retired (issue #164 / ADR 0007): the
-        // Reverse Trial replaces the onboarding purchase offer, and issue #204 retires
-        // the Trial Granted Moment as a mandatory gate. Everyone proceeds directly
-        // into the Screen Time branch.
         .appBlocking,
-        // Pill Protection Plan Ready (#83): the terminal activation screen between a
-        // valid blocker config save and opening the app.
+        .acquisitionSource,
         .protectionPlanReady,
         .complete,
     ]
+
+    static var firstQuestion: Step {
+        displayOrder[displayOrder.firstIndex(of: .analyticsConsent)! + 1]
+    }
+
+    /// Steps an older build showed before the method question.
+    private static let stepsMovedPastSetup: Set<Step> = [.riskWindow, .acquisitionSource]
+
+    /// Where a persisted step resumes at launch. A raw value an older build
+    /// saved before the method question resumes on `.method` when no today pick
+    /// exists yet, so she never lands past setup she has not done. Only launch
+    /// applies this: within a session she reaches those steps after setup.
+    static func resumeStep(for rawValue: Int, needsTodayPick: Bool) -> Step? {
+        guard let step = step(for: rawValue) else { return nil }
+        return stepsMovedPastSetup.contains(step) && needsTodayPick ? .method : step
+    }
 
     static func step(for rawValue: Int) -> Step? {
         Step(rawValue: rawValue)
@@ -301,34 +307,15 @@ enum OnboardingFlow {
             return .schedule
         }
 
-        // The review request was retired. Anyone persisted on the old step (or handed
-        // off to it) is migrated forward to the first question so they never land on
-        // the removed screen.
-        if step == .reviewPrompt {
-            return .painPoints
+        // The review request and the two legacy demo steps were retired. Anyone
+        // persisted on them resumes on the first question.
+        if step == .reviewPrompt || step == .productDemo || step == .plusBlockingDemo {
+            return firstQuestion
         }
 
-        // Only a build older than the intro shell can have persisted the two
-        // legacy demo steps. Their screens are gone, so they resume on the first
-        // question too.
-        if step == .productDemo || step == .plusBlockingDemo {
-            return .painPoints
-        }
-
-        // The former standalone outcome and risk-window questions are now sections
-        // of the two consolidated personalization screens. Resume forward so a
-        // partially completed onboarding never repeats an earlier question.
-        if step == .goal {
-            return .missFrequency
-        }
-        if step == .riskWindow {
-            return .acquisitionSource
-        }
-
-        // The "which apps to block" draft question was removed; anyone persisted on
-        // it (or handed off to it) is migrated forward to the next question.
+        // The "which apps to block" draft question sat before the method question.
         if step == .draftBlockedApps {
-            return .acquisitionSource
+            return .method
         }
 
         // The retained Mechanism Proof implementation predates runtime localization
@@ -397,25 +384,5 @@ enum OnboardingFlow {
         }
 
         return nextIndex > previousIndex ? .forward : .backward
-    }
-}
-
-/// Missing-answer defaults for users resumed on one of the two retired standalone
-/// personalization steps (#207). Existing committed answers always win.
-enum ProtectionPlanPersonalizationMigration {
-    struct Answers: Equatable {
-        let desiredOutcome: DelayConsequence?
-        let riskWindow: RiskWindow?
-    }
-
-    static func answersForResume(
-        at step: OnboardingFlow.Step,
-        desiredOutcome: DelayConsequence?,
-        riskWindow: RiskWindow?
-    ) -> Answers {
-        Answers(
-            desiredOutcome: step == .goal ? desiredOutcome ?? .dontCare : desiredOutcome,
-            riskWindow: step == .riskWindow ? riskWindow ?? .randomly : riskWindow
-        )
     }
 }

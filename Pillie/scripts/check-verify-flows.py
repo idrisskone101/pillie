@@ -49,6 +49,9 @@ def swift_ids():
             head = arg.split("\\(", 1)[0]
             (prefixes if "\\(" in arg else lits).add(head)
         lits.update(re.findall(r'systemName:\s*"([^"]+)"', text))
+        # Onboarding question cards are `<key>.<rawValue>` (OnboardingQuestion.cardIdentifier).
+        if "OnboardingQuestion" in path.name:
+            prefixes.update(f"{key}." for key in re.findall(r'\bkey:\s*"([A-Za-z]+)"', text))
     return lits, {p for p in prefixes if p}
 
 

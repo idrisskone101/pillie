@@ -24,22 +24,21 @@ wait id protectionPlanPrimaryCTA
 shot welcome
 tap --id protectionPlanPrimaryCTA
 
-wait text "What’s in the way?"
-tap --label TikTok
-tap --label "A simpler routine"
-tap --id protectionPlanPrimaryCTA
-
 wait text "How often do you miss your pill?"
-tap --label Rarely
-tap --label "Right after the reminder"
+tap --id missFrequency.rarely
+
+wait text "What’s in the way?"
+tap --id painPoints.tiktok
 tap --id protectionPlanPrimaryCTA
 
-wait text "Where did you find Pillie?"
-tap --id acquisitionSource.tiktok
-tap --id protectionPlanPrimaryCTA
+wait text "What’s it like when you remember late?"
+tap --id missFeeling.notMuch
+
+wait text "What would help most?"
+tap --id goal.dontCare
 
 wait text "Pick your method."
-tap --id protectionPlanPrimaryCTA
+tap --id method.pill
 
 wait text "Tap the pill you’re on today."
 tap --id packTile.12
@@ -54,6 +53,8 @@ wait text "Pill 12 · taken"
 tap --id protectionPlanPrimaryCTA
 tap --label Allow  # iOS notification permission alert
 
+wait text "How soon do you usually take it after the reminder?" 15
+tap --id riskWindow.rightAfterAlarm
 wait id protectionPlanPrimaryCTA 15
 tap --id protectionPlanPrimaryCTA
 

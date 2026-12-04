@@ -39,7 +39,7 @@ final class ItalianLocalizationContractTests: XCTestCase {
             "La sveglia per la tua pillola."
         )
         XCTAssertEqual(
-            ProtectionPlanRoutineMethodContent.localized(locale: italian).title,
+            OnboardingQuestion.method(locale: italian).title,
             "Scegli il metodo."
         )
         XCTAssertEqual(

@@ -32,10 +32,10 @@ enum DelayConsequence: String, CaseIterable, Hashable, Identifiable {
         }
     }
 
-    /// Positive desired-outcome wording used by the consolidated intent screen.
-    /// The persisted cases stay unchanged, preserving the diagnosis semantics for
-    /// existing answers while asking new users one clearer combined question.
-    var desiredOutcomeTitle: String {
+    /// Positive desired-outcome wording for "What would help most?". The
+    /// persisted cases stay unchanged, preserving the diagnosis semantics for
+    /// existing answers.
+    func localizedDesiredOutcomeTitle(locale: Locale = PillieLocalization.appLocale) -> String {
         let key: String
         switch self {
         case .stressful: key = "onboarding.personalise.outcome.stress"
@@ -45,7 +45,7 @@ enum DelayConsequence: String, CaseIterable, Hashable, Identifiable {
         case .doubleCheck: key = "onboarding.personalise.outcome.confidence"
         case .dontCare: key = "onboarding.personalise.outcome.simple"
         }
-        return PillieLocalization.string(key)
+        return PillieLocalization.string(key, locale: locale)
     }
 
     var symbolName: String {

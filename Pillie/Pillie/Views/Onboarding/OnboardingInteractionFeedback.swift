@@ -41,6 +41,17 @@ struct OnboardingInteractionFeedback {
         )
     }
 
+    /// A tap-and-go answer moving the flow on. The tap already gave its
+    /// selection feedback, so the move itself stays silent.
+    @discardableResult
+    func advanceAfterChoice(accessibilityReduceMotion: Bool) -> Response {
+        response(
+            feedbackIntent: nil,
+            motion: .commitSpring,
+            accessibilityReduceMotion: accessibilityReduceMotion
+        )
+    }
+
     /// A rapid, low-stakes repeated tap with no narrative weight of its own,
     /// such as a custom keypad key.
     @discardableResult
@@ -57,15 +68,6 @@ struct OnboardingInteractionFeedback {
         response(
             feedbackIntent: .lowRiskTap,
             motion: .standard,
-            accessibilityReduceMotion: accessibilityReduceMotion
-        )
-    }
-
-    @discardableResult
-    func openSoftPaywallOrUpgrade(accessibilityReduceMotion: Bool) -> Response {
-        response(
-            feedbackIntent: .meaningfulCommit,
-            motion: .commitSpring,
             accessibilityReduceMotion: accessibilityReduceMotion
         )
     }

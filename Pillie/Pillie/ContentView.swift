@@ -103,18 +103,52 @@ struct ContentView: View {
 	          // this arm only exists to keep the switch exhaustive and is never shown.
 	          Color.clear
 
-	        case .painPoints:
-	          ProtectionPlanDistractionChoicesView(
-	            model: protectionPlanModel,
-	            progress: ProtectionPlanProgressIndex.progress(for: .painPoints),
-	            onBack: {
-                backFromQuestionsToWelcome()
-	            },
-	            onContinue: {
-	              // Distraction Choices are committed inside ProtectionPlanDistractionChoicesView.
-                continueSetupStep(to: .missFrequency)
+	        case .missFrequency:
+	          OnboardingQuestionView(
+	            question: .missFrequency(),
+	            progress: ProtectionPlanProgressIndex.progress(for: .missFrequency),
+	            picked: store.missFrequency.map { [$0] } ?? [],
+	            onBack: { goBack(from: .missFrequency) },
+	            onAnswer: { picked in
+	              store.missFrequency = picked.first
+	              advanceAfterChoice(from: .missFrequency)
 	            }
-          )
+	          )
+          .transition(
+            .asymmetric(
+              insertion: .move(edge: .trailing),
+              removal: .move(edge: .trailing)
+            ))
+
+	        case .painPoints:
+	          OnboardingQuestionView(
+	            question: .painPoints(),
+	            progress: ProtectionPlanProgressIndex.progress(for: .painPoints),
+	            picked: protectionPlanModel.distractionChoices,
+	            onBack: { goBack(from: .painPoints) },
+	            onAnswer: { picked in
+	              protectionPlanModel.recordDistractionChoices(picked)
+	              ProductAnalyticsTelemetry.live.onboardingDistractionChoicesCompleted()
+	              continueSetupStep(from: .painPoints)
+	            }
+	          )
+          .transition(
+            .asymmetric(
+              insertion: .move(edge: .trailing),
+              removal: .move(edge: .trailing)
+            ))
+
+	        case .missFeeling:
+	          OnboardingQuestionView(
+	            question: .missFeeling(),
+	            progress: ProtectionPlanProgressIndex.progress(for: .missFeeling),
+	            picked: protectionPlanModel.missFeeling.map { [$0] } ?? [],
+	            onBack: { goBack(from: .missFeeling) },
+	            onAnswer: { picked in
+	              protectionPlanModel.recordMissFeeling(picked.first)
+	              advanceAfterChoice(from: .missFeeling)
+	            }
+	          )
           .transition(
             .asymmetric(
               insertion: .move(edge: .trailing),
@@ -122,58 +156,17 @@ struct ContentView: View {
             ))
 
 	        case .goal:
-	          // Retired standalone outcome step: `visibleStep` migrates it forward.
-	          Color.clear
-
-	        case .missFrequency:
-	          ProtectionPlanFailureFrequencyView(
-	            model: protectionPlanModel,
-	            progress: ProtectionPlanProgressIndex.progress(for: .missFrequency),
-	            initialSelection: store.missFrequency,
-	            onBack: {
-                lowRiskTransition(to: .painPoints)
-	            },
-	            onContinue: { freq in
-	              store.missFrequency = freq
-                continueSetupStep(to: .acquisitionSource)
+	          OnboardingQuestionView(
+	            question: .goal(),
+	            progress: ProtectionPlanProgressIndex.progress(for: .goal),
+	            picked: protectionPlanModel.delayConsequence.map { [$0] } ?? [],
+	            onBack: { goBack(from: .goal) },
+	            onAnswer: { picked in
+	              protectionPlanModel.recordDelayConsequence(picked.first)
+	              ProductAnalyticsTelemetry.live.onboardingDelayConsequenceCompleted()
+	              advanceAfterChoice(from: .goal)
 	            }
-          )
-          .transition(
-            .asymmetric(
-              insertion: .move(edge: .trailing),
-              removal: .move(edge: .trailing)
-            ))
-
-	        case .riskWindow:
-	          // Retired standalone risk-window step: `visibleStep` migrates it forward.
-	          Color.clear
-
-        case .draftBlockedApps:
-          // Retired step: `visibleStep` migrates it forward to `.acquisitionSource`,
-          // so this arm only exists to keep the switch exhaustive and is never shown.
-          Color.clear
-
-        case .acquisitionSource:
-	          ProtectionPlanAcquisitionSourceView(
-	            progress: ProtectionPlanProgressIndex.progress(for: .acquisitionSource),
-	            initialSelection: store.acquisitionSource,
-	            onBack: {
-                lowRiskTransition(to: .missFrequency)
-	            },
-            onContinue: { source in
-              store.acquisitionSource = source
-	              ProductAnalyticsTelemetry.live.onboardingAcquisitionSourceCompleted(source)
-              // If RevenueCat already configured this session (e.g. offerings were
-              // prefetched), forward the source now so the subscriber attribute
-              // exists before any same-session purchase (#197); otherwise the
-              // configure-time attribution pass picks it up from PillStore.
-              SubscriptionManager.shared.recordAcquisitionSource(source)
-                continueSetupStep(to: .method)
-	            },
-	            onSkip: {
-                lowRiskTransition(to: .method)
-	            }
-          )
+	          )
           .transition(
             .asymmetric(
               insertion: .move(edge: .trailing),
@@ -181,17 +174,18 @@ struct ContentView: View {
             ))
 
 	        case .method:
-	          ProtectionPlanRoutineMethodView(
+	          OnboardingQuestionView(
+	            question: .method(),
 	            progress: ProtectionPlanProgressIndex.progress(for: .method),
-	            initialMethod: store.contraceptiveMethod,
-	            onBack: {
-                lowRiskTransition(to: .acquisitionSource)
-	            },
-	            onContinue: { method in
-	              store.contraceptiveMethod = method
-                continueSetupStep(to: .schedule)
+	            picked: store.hasChosenContraceptiveMethod ? [store.contraceptiveMethod] : [],
+	            onBack: { goBack(from: .method) },
+	            onAnswer: { picked in
+	              if let method = picked.first {
+	                store.contraceptiveMethod = method
+	              }
+	              advanceAfterChoice(from: .method)
 	            }
-          )
+	          )
           .transition(
             .asymmetric(
               insertion: .move(edge: .trailing),
@@ -202,14 +196,12 @@ struct ContentView: View {
 	          TodayPillView(
 	            store: store,
 	            progress: ProtectionPlanProgressIndex.progress(for: .schedule),
-	            onBack: {
-                lowRiskTransition(to: .method)
-	            },
+	            onBack: { goBack(from: .schedule) },
             onContinue: { pick in
               pick.save()
-              continueSetupStep(to: .reminderTime)
+              continueSetupStep(from: .schedule)
 	            }
-          )
+	          )
           .transition(
             .asymmetric(
               insertion: .move(edge: .trailing),
@@ -221,14 +213,12 @@ struct ContentView: View {
 	            method: RoutineDialMethod(store.contraceptiveMethod) ?? .patch,
 	            store: store,
 	            progress: ProtectionPlanProgressIndex.progress(for: .schedule),
-	            onBack: {
-                lowRiskTransition(to: .method)
-	            },
+	            onBack: { goBack(from: .schedule) },
             onContinue: { pick in
               pick.save()
-              continueSetupStep(to: .reminderTime)
+              continueSetupStep(from: .schedule)
 	            }
-          )
+	          )
           .transition(
             .asymmetric(
               insertion: .move(edge: .trailing),
@@ -239,16 +229,31 @@ struct ContentView: View {
 	          ProtectionPlanReminderTimeView(
 	            progress: ProtectionPlanProgressIndex.progress(for: .reminderTime),
 	            todayPick: OnboardingTodayPick.load(method: store.contraceptiveMethod),
-	            onBack: {
-                lowRiskTransition(to: .schedule)
-	            },
+	            onBack: { goBack(from: .reminderTime) },
 	            onContinue: {
                 // Arriving at the plan from the flow rebuilds it, so play the reveal
-                // animation. (Returning from the paywall keeps the flag set and skips it.)
+                // animation. (Returning from app blocking keeps the flag set and skips it.)
                 protectionPlanModel.hasRevealedDiagnosisPlan = false
-                continueSetupStep(to: .reminderPlan)
+                continueSetupStep(from: .reminderTime)
 	            }
-          )
+	          )
+          .transition(
+            .asymmetric(
+              insertion: .move(edge: .trailing),
+              removal: .move(edge: .trailing)
+            ))
+
+	        case .riskWindow:
+	          OnboardingQuestionView(
+	            question: .riskWindow(),
+	            progress: ProtectionPlanProgressIndex.progress(for: .riskWindow),
+	            picked: protectionPlanModel.riskWindow.map { [$0] } ?? [],
+	            onBack: { goBack(from: .riskWindow) },
+	            onAnswer: { picked in
+	              protectionPlanModel.recordRiskWindow(picked.first)
+	              advanceAfterChoice(from: .riskWindow)
+	            }
+	          )
           .transition(
             .asymmetric(
               insertion: .move(edge: .trailing),
@@ -258,18 +263,44 @@ struct ContentView: View {
 	        case .reminderPlan:
 	          ProtectionPlanDiagnosisView(
 	            model: protectionPlanModel,
-	            onBack: {
-                lowRiskTransition(to: .reminderTime)
-	            },
+	            onBack: { goBack(from: .reminderPlan) },
 	            onContinue: {
                 // Mark the reveal as played so returning here from app-blocking setup
                 // shows the finished plan instead of replaying the loading animation.
                 protectionPlanModel.hasRevealedDiagnosisPlan = true
-                if let nextStep = OnboardingFlow.nextStep(after: .reminderPlan) {
-                  continueSetupStep(to: nextStep)
-                }
+                continueSetupStep(from: .reminderPlan)
 	            }
-          )
+	          )
+          .transition(
+            .asymmetric(
+              insertion: .move(edge: .trailing),
+              removal: .move(edge: .trailing)
+            ))
+
+        case .draftBlockedApps:
+          // Retired step: `visibleStep` resumes it on `.method`, so this arm only
+          // keeps the switch exhaustive and is never shown.
+          Color.clear
+
+        case .acquisitionSource:
+	          OnboardingQuestionView(
+	            question: .acquisitionSource(),
+	            progress: ProtectionPlanProgressIndex.progress(for: .acquisitionSource),
+	            picked: store.acquisitionSource.map { [$0] } ?? [],
+	            onBack: { goBack(from: .acquisitionSource) },
+	            onSkip: { lowRiskAdvance(from: .acquisitionSource) },
+	            onAnswer: { picked in
+	              guard let source = picked.first else { return }
+	              store.acquisitionSource = source
+	              ProductAnalyticsTelemetry.live.onboardingAcquisitionSourceCompleted(source)
+	              // If RevenueCat already configured this session (e.g. offerings were
+	              // prefetched), forward the source now so the subscriber attribute
+	              // exists before any same-session purchase (#197); otherwise the
+	              // configure-time attribution pass picks it up from PillStore.
+	              SubscriptionManager.shared.recordAcquisitionSource(source)
+	              advanceAfterChoice(from: .acquisitionSource)
+	            }
+	          )
           .transition(
             .asymmetric(
               insertion: .move(edge: .trailing),
@@ -331,11 +362,7 @@ struct ContentView: View {
 	            onContinue: {
                 // Hands off into the app. Core onboarding was already counted at the
                 // reminder plan; this terminal boundary classifies genuine protection.
-                routeOnboardingCompletion(
-                  response: onboardingFeedback.continueSetupStep(
-                    accessibilityReduceMotion: accessibilityReduceMotion
-                  )
-                )
+                continueSetupStep(from: .protectionPlanReady)
 	            }
           )
           .transition(
@@ -454,6 +481,7 @@ struct ContentView: View {
       evaluateExistingUserTrialGrant()
     }
     .onAppear {
+      resumeMovedOnboardingStep()
       normalizeVisibleOnboardingStep()
       trackOnboardingStepViewed(onboardingStep)
     }
@@ -510,9 +538,9 @@ struct ContentView: View {
   }
 
   private func handoffFromProtectionPlanIntro() {
-    guard onboardingStep < OnboardingFlow.Step.painPoints.rawValue else { return }
+    guard onboardingStep < OnboardingFlow.Step.productDemo.rawValue else { return }
     withAnimation(.easeInOut(duration: 0.3)) {
-      setOnboardingStep(.painPoints)
+      setOnboardingStep(OnboardingFlow.firstQuestion)
     }
   }
 
@@ -563,21 +591,14 @@ struct ContentView: View {
     onboardingTelemetry.stepViewed(step)
   }
 
-  private func normalizeVisibleOnboardingStep() {
-    if let persistedStep = OnboardingFlow.step(for: onboardingStep) {
-      let migratedAnswers = ProtectionPlanPersonalizationMigration.answersForResume(
-        at: persistedStep,
-        desiredOutcome: protectionPlanModel.delayConsequence,
-        riskWindow: protectionPlanModel.riskWindow
-      )
-      if migratedAnswers.desiredOutcome != protectionPlanModel.delayConsequence {
-        protectionPlanModel.recordDelayConsequence(migratedAnswers.desiredOutcome)
-      }
-      if migratedAnswers.riskWindow != protectionPlanModel.riskWindow {
-        protectionPlanModel.recordRiskWindow(migratedAnswers.riskWindow)
-      }
-    }
+  private func resumeMovedOnboardingStep() {
+    guard let resumed = OnboardingFlow.resumeStep(for: onboardingStep, needsTodayPick: needsTodayPick),
+          resumed.rawValue != onboardingStep else { return }
+    onboardingStep = resumed.rawValue
+    UserDefaults.standard.set(resumed.rawValue, forKey: OnboardingFlow.stepStorageKey)
+  }
 
+  private func normalizeVisibleOnboardingStep() {
     guard let visibleStep = OnboardingFlow.visibleStep(
       for: onboardingStep,
       isPlus: subscriptionManager.hasPlusAccess,
@@ -644,26 +665,19 @@ struct ContentView: View {
   }
 
   private func backFromAppBlocking() {
-    if let previousStep = OnboardingFlow.previousStep(before: .appBlocking) {
-      lowRiskTransition(to: previousStep)
-    }
+    goBack(from: .appBlocking)
   }
 
   private func continueFromAppBlocking() {
     guard !onboardingCommerceResolution.isResolving else { return }
-    if ProtectionPlanCompletion.landsOnProtectionPlanReady(for: currentCompletionState) {
+    if blockerActivated {
       onboardingTelemetry.blockerSetupCompleted()
-      continueSetupStep(to: .protectionPlanReady)
     } else {
       onboardingTelemetry.blockerSetupSkipped(
         authorizationState: blockerAuthorizationAnalyticsState
       )
-      routeOnboardingCompletion(
-        response: onboardingFeedback.openSoftPaywallOrUpgrade(
-          accessibilityReduceMotion: accessibilityReduceMotion
-        )
-      )
     }
+    continueSetupStep(from: .appBlocking)
   }
 
   private func leaveAppBlockingWithRemindersOnly() {
@@ -671,11 +685,11 @@ struct ContentView: View {
     onboardingTelemetry.blockerSetupSkipped(
       authorizationState: blockerAuthorizationAnalyticsState
     )
-    routeOnboardingCompletion(
-      response: onboardingFeedback.continueFreePath(
-        accessibilityReduceMotion: accessibilityReduceMotion
-      )
-    )
+    lowRiskAdvance(from: .appBlocking)
+  }
+
+  private var blockerActivated: Bool {
+    ProtectionPlanCompletion.landsOnProtectionPlanReady(for: currentCompletionState)
   }
 
   private func grantOnboardingTrialIfNeeded(for route: OnboardingTrialActivationRoute) {
@@ -815,6 +829,53 @@ struct ContentView: View {
     }
   }
 
+  private func goBack(from step: OnboardingFlow.Step) {
+    guard step != OnboardingFlow.firstQuestion else {
+      backFromQuestionsToWelcome()
+      return
+    }
+    if let previous = OnboardingFlow.previousStep(before: step) {
+      lowRiskTransition(to: previous)
+    }
+  }
+
+  private func continueSetupStep(from step: OnboardingFlow.Step) {
+    advance(
+      from: step,
+      response: onboardingFeedback.continueSetupStep(accessibilityReduceMotion: accessibilityReduceMotion)
+    )
+  }
+
+  private func advanceAfterChoice(from step: OnboardingFlow.Step) {
+    advance(
+      from: step,
+      response: onboardingFeedback.advanceAfterChoice(accessibilityReduceMotion: accessibilityReduceMotion)
+    )
+  }
+
+  private func lowRiskAdvance(from step: OnboardingFlow.Step) {
+    advance(
+      from: step,
+      response: onboardingFeedback.continueFreePath(accessibilityReduceMotion: accessibilityReduceMotion)
+    )
+  }
+
+  /// Moves to the step after `step` in `OnboardingFlow.displayOrder`. The ready
+  /// screen only follows a saved blocker; without one, and at the end of the
+  /// flow, onboarding hands off through the completion route.
+  private func advance(
+    from step: OnboardingFlow.Step,
+    response: OnboardingInteractionFeedback.Response
+  ) {
+    guard !onboardingCommerceResolution.isResolving,
+          let next = OnboardingFlow.nextStep(after: step) else { return }
+    if next == OnboardingFlow.completedStep || (next == .protectionPlanReady && !blockerActivated) {
+      routeOnboardingCompletion(response: response)
+    } else {
+      transition(to: next, response: response)
+    }
+  }
+
   private func continueSetupStep(to step: OnboardingFlow.Step) {
     transition(
       to: step,
@@ -834,19 +895,6 @@ struct ContentView: View {
     response: OnboardingInteractionFeedback.Response
   ) {
     withAnimation(response.motionProfile.animation) {
-      setOnboardingStep(step)
-    }
-  }
-
-  private func transitionWithoutFeedback(
-    to step: OnboardingFlow.Step,
-    motion: PillieMotion.Semantic
-  ) {
-    let profile = PillieMotion.profile(
-      for: motion,
-      accessibilityReduceMotion: accessibilityReduceMotion
-    )
-    withAnimation(profile.animation) {
       setOnboardingStep(step)
     }
   }

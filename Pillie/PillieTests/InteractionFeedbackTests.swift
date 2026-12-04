@@ -228,15 +228,16 @@ final class InteractionFeedbackTests: XCTestCase {
             performanceTier: .constrained
         )
 
-        let softPaywall = onboardingFeedback.openSoftPaywallOrUpgrade(accessibilityReduceMotion: false)
+        let afterChoice = onboardingFeedback.advanceAfterChoice(accessibilityReduceMotion: false)
         let freePath = onboardingFeedback.continueFreePath(accessibilityReduceMotion: false)
         let ambient = onboardingFeedback.ambientLoop(accessibilityReduceMotion: false)
 
-        XCTAssertEqual(feedbackRecorder.performedIntents, [.meaningfulCommit, .lowRiskTap])
-        XCTAssertEqual(softPaywall.motion, .commitSpring)
+        XCTAssertEqual(feedbackRecorder.performedIntents, [.lowRiskTap])
+        XCTAssertEqual(afterChoice.motion, .commitSpring)
+        XCTAssertTrue(afterChoice.skipsHaptics)
         XCTAssertEqual(freePath.motion, .standard)
         XCTAssertEqual(ambient.motion, .entrance)
-        XCTAssertTrue(softPaywall.motionProfile.usesCalmerSpatialMotion)
+        XCTAssertTrue(afterChoice.motionProfile.usesCalmerSpatialMotion)
         XCTAssertTrue(freePath.motionProfile.usesCalmerSpatialMotion)
         XCTAssertTrue(ambient.motionProfile.usesCalmerSpatialMotion)
         XCTAssertTrue(ambient.skipsHaptics)

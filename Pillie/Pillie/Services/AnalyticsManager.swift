@@ -874,6 +874,7 @@ enum AnalyticsStep: String {
   case delayConsequence = "delay_consequence"
   case goal
   case missFrequency = "miss_frequency"
+  case missFeeling = "miss_feeling"
   case riskWindow = "risk_window"
   case draftBlockedApps = "draft_blocked_apps"
   case acquisitionSource = "acquisition_source"
