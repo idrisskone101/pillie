@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Shared Xcode selection for Pillie workflows.
 #
-# Pillie is currently validated on Xcode 27 beta. Prefer it whenever it is
-# installed so terminal, MCP, Codex actions, and Xcode-open workflows do not
-# silently drift back to the globally selected Xcode 26.x toolchain.
+# Pillie is validated on Xcode 27. The first installed app below that reports
+# 27 wins, so terminal, MCP, Codex actions, and Xcode-open workflows do not
+# silently drift to an older toolchain that happens to be selected.
 
 # Laptop Device Hub pin. Used when that UDID exists; otherwise scripts pick a
 # local iPhone 17 Pro so Cloud Agents / Namespace Macs do not fail.
@@ -33,7 +33,7 @@ pillie_default_developer_dir() {
       fi
     fi
   done
-  printf "%s" "/Applications/Xcode-beta.app/Contents/Developer"
+  printf "%s" "/Applications/Xcode.app/Contents/Developer"
 }
 
 pillie_developer_dir_version() {
