@@ -40,21 +40,19 @@ final class OnboardingFunnelInstrumentationTests: XCTestCase {
 
     let viewed = recorder.events.first { $0.event == .onboardingStepViewed }
     XCTAssertEqual(viewed?.step, .painPoints)
-    // painPoints is the 5th screen in displayOrder → 0-based index 4.
-    XCTAssertEqual(viewed?.stepIndex, 4)
+    XCTAssertEqual(viewed?.stepIndex, 5)
   }
 
   func testStepCompletedCarriesDisplayOrderIndexOfCompletedStep() {
     let recorder = FunnelRecorder()
     let telemetry = OnboardingTelemetry(analytics: recorder, isPlus: { false })
 
-    // Advancing combined intent → combined timing completes the first screen.
     telemetry.stepCompleted(
-      from: OnboardingFlow.Step.painPoints.rawValue,
-      to: OnboardingFlow.Step.missFrequency.rawValue)
+      from: OnboardingFlow.Step.missFrequency.rawValue,
+      to: OnboardingFlow.Step.painPoints.rawValue)
 
     let completed = recorder.events.first { $0.event == .onboardingStepCompleted }
-    XCTAssertEqual(completed?.step, .painPoints)
+    XCTAssertEqual(completed?.step, .missFrequency)
     XCTAssertEqual(completed?.stepIndex, 4)
   }
 

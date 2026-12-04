@@ -121,8 +121,7 @@ struct ContentView: View {
               removal: .move(edge: .trailing)
             ))
 
-	        case .goal:
-	          // Retired standalone outcome step: `visibleStep` migrates it forward.
+	        case .goal, .missFeeling:
 	          Color.clear
 
 	        case .missFrequency:
@@ -510,9 +509,9 @@ struct ContentView: View {
   }
 
   private func handoffFromProtectionPlanIntro() {
-    guard onboardingStep < OnboardingFlow.Step.painPoints.rawValue else { return }
+    guard onboardingStep < OnboardingFlow.Step.productDemo.rawValue else { return }
     withAnimation(.easeInOut(duration: 0.3)) {
-      setOnboardingStep(.painPoints)
+      setOnboardingStep(OnboardingFlow.firstQuestion)
     }
   }
 
@@ -564,20 +563,6 @@ struct ContentView: View {
   }
 
   private func normalizeVisibleOnboardingStep() {
-    if let persistedStep = OnboardingFlow.step(for: onboardingStep) {
-      let migratedAnswers = ProtectionPlanPersonalizationMigration.answersForResume(
-        at: persistedStep,
-        desiredOutcome: protectionPlanModel.delayConsequence,
-        riskWindow: protectionPlanModel.riskWindow
-      )
-      if migratedAnswers.desiredOutcome != protectionPlanModel.delayConsequence {
-        protectionPlanModel.recordDelayConsequence(migratedAnswers.desiredOutcome)
-      }
-      if migratedAnswers.riskWindow != protectionPlanModel.riskWindow {
-        protectionPlanModel.recordRiskWindow(migratedAnswers.riskWindow)
-      }
-    }
-
     guard let visibleStep = OnboardingFlow.visibleStep(
       for: onboardingStep,
       isPlus: subscriptionManager.hasPlusAccess,

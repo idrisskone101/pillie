@@ -122,6 +122,8 @@ struct ProtectionPlanOnboardingState: Equatable {
     /// Committed Risk Window (single-select), or `nil` until answered. Copy /
     /// personalization only in v1 — never used to change the blocking schedule.
     private(set) var riskWindow: RiskWindow?
+    /// Committed answer to how remembering late feels, or `nil` until answered.
+    private(set) var missFeeling: MissFeeling?
     /// Committed Draft Blocked App Choices (multi-select, grouped, includes Other).
     /// A draft intent only — kept separate from the real Screen Time selection.
     private(set) var draftBlockedApps: Set<DraftBlockedAppChoice>
@@ -131,12 +133,14 @@ struct ProtectionPlanOnboardingState: Equatable {
         distractionChoices: Set<DistractionChoice> = [],
         delayConsequence: DelayConsequence? = nil,
         riskWindow: RiskWindow? = nil,
+        missFeeling: MissFeeling? = nil,
         draftBlockedApps: Set<DraftBlockedAppChoice> = []
     ) {
         self.currentStep = currentStep
         self.distractionChoices = distractionChoices
         self.delayConsequence = delayConsequence
         self.riskWindow = riskWindow
+        self.missFeeling = missFeeling
         self.draftBlockedApps = draftBlockedApps
     }
 
@@ -169,6 +173,10 @@ struct ProtectionPlanOnboardingState: Equatable {
         riskWindow = window
     }
 
+    mutating func recordMissFeeling(_ feeling: MissFeeling?) {
+        missFeeling = feeling
+    }
+
     /// Commits the multi-select Draft Blocked App Choices answer, replacing any
     /// prior selection.
     mutating func recordDraftBlockedApps(_ choices: Set<DraftBlockedAppChoice>) {
@@ -196,6 +204,7 @@ enum ProtectionPlanOnboardingStore {
         static let distractionChoices = "protectionPlanOnboardingDistractionChoices"
         static let delayConsequence = "protectionPlanOnboardingDelayConsequence"
         static let riskWindow = "protectionPlanOnboardingRiskWindow"
+        static let missFeeling = "protectionPlanOnboardingMissFeeling"
         static let draftBlockedApps = "protectionPlanOnboardingDraftBlockedApps"
     }
 
@@ -216,6 +225,8 @@ enum ProtectionPlanOnboardingStore {
             .flatMap(DelayConsequence.init(rawValue:))
         let riskWindow = defaults.string(forKey: Keys.riskWindow)
             .flatMap(RiskWindow.init(rawValue:))
+        let missFeeling = defaults.string(forKey: Keys.missFeeling)
+            .flatMap(MissFeeling.init(rawValue:))
         let draftBlockedApps = Set(
             (defaults.stringArray(forKey: Keys.draftBlockedApps) ?? [])
                 .compactMap(DraftBlockedAppChoice.init(rawValue:))
@@ -225,6 +236,7 @@ enum ProtectionPlanOnboardingStore {
             distractionChoices: distractionChoices,
             delayConsequence: delayConsequence,
             riskWindow: riskWindow,
+            missFeeling: missFeeling,
             draftBlockedApps: draftBlockedApps
         )
     }
@@ -241,6 +253,11 @@ enum ProtectionPlanOnboardingStore {
             defaults.set(riskWindow.rawValue, forKey: Keys.riskWindow)
         } else {
             defaults.removeObject(forKey: Keys.riskWindow)
+        }
+        if let missFeeling = state.missFeeling {
+            defaults.set(missFeeling.rawValue, forKey: Keys.missFeeling)
+        } else {
+            defaults.removeObject(forKey: Keys.missFeeling)
         }
         defaults.set(state.draftBlockedApps.map(\.rawValue), forKey: Keys.draftBlockedApps)
     }
@@ -270,6 +287,7 @@ final class ProtectionPlanOnboardingModel {
     var distractionChoices: Set<DistractionChoice> { state.distractionChoices }
     var delayConsequence: DelayConsequence? { state.delayConsequence }
     var riskWindow: RiskWindow? { state.riskWindow }
+    var missFeeling: MissFeeling? { state.missFeeling }
     var draftBlockedApps: Set<DraftBlockedAppChoice> { state.draftBlockedApps }
     var canGoBack: Bool { state.canGoBack }
     var hasFinishedIntro: Bool { state.hasFinishedIntro }
@@ -286,6 +304,11 @@ final class ProtectionPlanOnboardingModel {
 
     func recordRiskWindow(_ window: RiskWindow?) {
         state.recordRiskWindow(window)
+        persist()
+    }
+
+    func recordMissFeeling(_ feeling: MissFeeling?) {
+        state.recordMissFeeling(feeling)
         persist()
     }
 
