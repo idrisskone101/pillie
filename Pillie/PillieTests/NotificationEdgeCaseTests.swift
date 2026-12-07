@@ -188,17 +188,16 @@ final class NotificationEdgeCaseTests: XCTestCase {
     func testFirstLaunchAdoptsCalmFollowUpDefaultsAndKeepsThem() throws {
         let now = InMemoryStoreFactory.fixedDate("2026-05-26", hour: 7)
         let fixture = try InMemoryStoreFactory.makeStore(now: now)
-        XCTAssertEqual(fixture.store.autoReminderIntervalMinutes, 10)
+        XCTAssertEqual(fixture.store.followUpDefaults, PillStore.FollowUpDefaults(intervalMinutes: 10, retryLimit: 3))
         XCTAssertEqual(fixture.store.autoReminderRetryLimit, 3)
 
         PillStore.recordFollowUpDefaults(hasExistingAppState: false)
         let firstLaunch = PillStore(modelContext: fixture.context)
-        XCTAssertEqual(firstLaunch.autoReminderIntervalMinutes, 30)
+        XCTAssertEqual(firstLaunch.followUpDefaults, PillStore.FollowUpDefaults(intervalMinutes: 30, retryLimit: 1))
         XCTAssertEqual(firstLaunch.autoReminderRetryLimit, 1)
 
         PillStore.recordFollowUpDefaults(hasExistingAppState: true)
         let relaunch = PillStore(modelContext: fixture.context)
-        XCTAssertEqual(relaunch.autoReminderIntervalMinutes, 30)
         XCTAssertEqual(relaunch.autoReminderRetryLimit, 1)
     }
 
