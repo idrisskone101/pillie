@@ -4,10 +4,11 @@
 #   Pillie/scripts/ensure-qa-tools.sh
 #   Pillie/scripts/ensure-qa-tools.sh --check
 #
-# Stop/Start on a Namespace Devbox keeps the persistent volume, including
-# Homebrew under /opt/homebrew. Delete and ephemeral Devboxes wipe it.
-# macOS Devboxes cannot use a custom image, so this script installs the
-# two QA tools the first time they are missing. Safe to run on every boot.
+# A Namespace Devbox keeps only /Volumes/devbox across a stop. Homebrew
+# under /opt/homebrew comes back from the image, and macOS Devboxes cannot
+# use a custom image, so this script reinstalls the two QA tools whenever
+# they are missing (about 25 s from the image's bottle cache). Safe to run
+# on every boot.
 
 set -euo pipefail
 

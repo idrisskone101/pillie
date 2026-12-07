@@ -13,4 +13,4 @@ On a Linux Cloud Agent the command is `make ns-mac-qa`. That push-checks, starts
 
 On a Mac the command is `make qa`.
 
-Do not treat a compile log as visual QA. Do not start Idriss's MacBook. Do not `make ns-mac-stop` unless the user asked.
+Do not treat a compile log as visual QA. Do not start Idriss's MacBook. Run `make ns-mac-done` after your last Mac command; it stops the Mac unless another session is using it. `make ns-mac-stop` stops it unconditionally and stays user-gated.

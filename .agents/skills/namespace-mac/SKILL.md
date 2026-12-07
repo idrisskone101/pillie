@@ -9,7 +9,9 @@ Linux cloud agents cannot run Xcode. Pillie keeps **one** Namespace Devbox named
 
 This Linux VM is the agent. The Mac is a remote builder. Do not treat Idriss's MacBook or a Cursor self-hosted worker as the Devbox.
 
-Compute is **$0.06/min** while the Mac is up. Stopped compute is free. **Do not stop the Mac unless the user asked.** `make ns-mac-stop` is user-gated. The Makefile defaults `KEEP=1`. `ensure` applies idle `900s` via `DevBoxService.Update` (do not send `15m`). Idle is a backstop if the box sits unused, not permission to Stop.
+Compute is **$0.06/min** while the Mac is up. Stopped compute is free, and a restart takes about 20 s. The Makefile defaults `KEEP=1`, so the Mac stays warm between your commands. **Run `make ns-mac-done` after your last one.** It stops the Mac unless another session ran a command in the last 10 minutes or a job is still running. `make ns-mac-stop` stops it unconditionally and is user-gated. `ensure` applies idle `900s` via `DevBoxService.Update` (do not send `15m`). Idle is the backstop for a session that never said done, and each time it fires it costs 15 minutes of compute.
+
+**What survives a stop.** Only the Devbox volume, `/Volumes/devbox` (the checkout lives there). The home folder, `/tmp`, Homebrew, and the simulators come back from the image. Remote commands set `PILLIE_DERIVED_DATA=/Volumes/devbox/cache/PillieDerivedData-pillie`, so the build cache and Swift packages survive. `axe` and ImageMagick are reinstalled on each cold start (about 25 s).
 
 Potato / `/poteto-mode` proof loads `verify-pillie`. On Linux that skill is this loop.
 
@@ -28,12 +30,15 @@ Do not start the Mac for Swift-only edits, copy, planning, or Linux work.
 2. **Push.** Commit and `git push -u origin HEAD`. `qa` refuses a dirty or unpushed HEAD.
    Done when: `git push` succeeded.
 3. **Build.** `make ns-mac-qa`.
-   Done when: `pillie_simulator_1x.png` and `pillie_qa.json` exist in the artifact dir it prints (`$PILLIE_NS_ARTIFACT_DIR`, else `/opt/cursor/artifacts` on Cursor, else `.qa-artifacts/`). The Mac stays up.
+   Done when: `pillie_simulator_1x.png` and `pillie_qa.json` exist in the artifact dir it prints (`$PILLIE_NS_ARTIFACT_DIR`, else `/opt/cursor/artifacts` on Cursor, else `.qa-artifacts/`). The Mac stays up for step 4.
 4. **Drive.** `make ns-mac-flow FLOW=<name>` runs a `verify-pillie` flow in one remote job and pulls its folder back. Custom compile or test: `make ns-mac-verify CMD='make test TESTS=ClassName'`. One command: `make ns-mac-exec CMD='…'` (about 7 s per call).
 
 `make ns-mac-screenshot` and `make ns-mac-verify` with no `CMD` are the same as `make ns-mac-qa`.
 
-**Stop only on request.** Run `make ns-mac-stop` when the user says to stop, shut down, or tear down the Mac.
+5. **Done.** `make ns-mac-done` once you have the proof you need.
+   Done when: it prints `ok: stopped pillie-ios`, or says who is still using the Mac.
+
+Run `make ns-mac-stop` only when the user says to stop, shut down, or tear down the Mac.
 
 Details and failure table: [verify-loop.md](references/verify-loop.md). Connect fallback: [connect.md](references/connect.md).
 
@@ -54,8 +59,8 @@ python3 Pillie/scripts/namespace-mac-api.py exec -- /bin/bash -lc 'sw_vers; xcod
 - Do not use the `devbox` CLI, `nsc ssh`, `nsc proxy`, `nsc extend`, Expire, or `devbox configure-ssh`.
 - Do not print `NSC_TOKEN`, token files, or SSH private keys.
 - `make build` on Linux is the wrong tool. Use `make ns-mac-qa`.
-- Do not `make ns-mac-stop` unless the user asked. `KEEP=0` auto-stops a one-shot this session started.
-- Size stays `M`. `PILLIE_BUILD_JOBS=6` is fine. DerivedData stays `/tmp/PillieDerivedData-pillie`.
+- Finish with `make ns-mac-done`. Do not `make ns-mac-stop` unless the user asked. `KEEP=0` auto-stops a one-shot this session started.
+- Size stays `M`. `PILLIE_BUILD_JOBS=6` is fine. DerivedData stays `/Volumes/devbox/cache/PillieDerivedData-pillie`.
 
 ## Auth
 
@@ -71,7 +76,7 @@ This token can `Activate` / `GetSSHConfig` / native SSH. It cannot `nsc ssh` or 
 - `make ns-mac-screenshot` — same as qa
 - `make ns-mac-check-sync` — dirty / unpushed HEAD fails here, before Activate
 - `make ns-mac-ensure-tools` — install axe and ImageMagick on the Mac if they are missing
-- `make ns-mac-status` / `make ns-mac-start` / `make ns-mac-stop`
+- `make ns-mac-status` / `make ns-mac-start` / `make ns-mac-done` / `make ns-mac-stop`
 - `make ns-mac-sync` / `make ns-mac-diagnose` / `make ns-mac-exec CMD='…'`
 - `SKIP_BUILD=1 make ns-mac-qa` — relaunch + recapture
 - `KEEP=0 make ns-mac-qa` — stop after this command if this session started it

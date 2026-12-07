@@ -8,6 +8,7 @@
 #   Pillie/scripts/namespace-mac.sh ensure
 #   Pillie/scripts/namespace-mac.sh start
 #   Pillie/scripts/namespace-mac.sh stop
+#   Pillie/scripts/namespace-mac.sh done
 #   Pillie/scripts/namespace-mac.sh exec -- <command...>
 #   Pillie/scripts/namespace-mac.sh check-sync [ref]
 #   Pillie/scripts/namespace-mac.sh sync [ref]
@@ -23,8 +24,10 @@
 # exec). NS_MAC_TRANSPORT=ssh|https forces one. Never `devbox exec`,
 # `nsc ssh`, or `nsc proxy`. Prefer `qa` for iOS
 # proof. `verify` with no command is `qa`. For a custom remote job,
-# `verify -- make test TESTS=Class`. Do not Stop unless the user asked.
-# KEEP=1 / NS_MAC_KEEP=1 is the default. Never Expire.
+# `verify -- make test TESTS=Class`. KEEP=1 / NS_MAC_KEEP=1 is the default,
+# so the Mac stays warm between commands. Run `done` after the last one: it
+# stops the Mac unless another session or job is using it. `stop` is
+# unconditional and user-gated. Never Expire.
 
 set -euo pipefail
 
@@ -44,11 +47,25 @@ if [[ -z "${PILLIE_NS_ARTIFACT_DIR:-}" && -d /opt/cursor ]]; then
 fi
 ARTIFACT_DIR="${PILLIE_NS_ARTIFACT_DIR:-$REPO_ROOT/.qa-artifacts}"
 TOKEN_PATH="${NSC_TOKEN_FILE:-$HOME/.config/ns/token.json}"
+# Only the Devbox volume survives a stop. Home, /tmp and Homebrew come back
+# from the image, so build output lives on the volume.
+REMOTE_VOLUME="${PILLIE_NS_REMOTE_VOLUME:-/Volumes/devbox}"
+LEASE_DIR=/tmp/pillie-ns-leases
+# Cloud containers share a hostname, so each checkout mints its own id.
+client_id() {
+  local file="$SSH_DIR/client-id"
+  if [[ ! -s "$file" ]]; then
+    mkdir -p "$SSH_DIR"
+    printf '%s-%s\n' "$(hostname)" "$(od -An -N4 -tx1 /dev/urandom | tr -d ' \n')" >"$file"
+  fi
+  cat "$file"
+}
+CLIENT="$(printf '%s' "${PILLIE_NS_CLIENT:-$(client_id)}" | tr -c '[:alnum:]_.-' '-')"
 
 export PATH="$HOME/.local/bin:/usr/local/bin:$PATH"
 
 usage() {
-  sed -n '2,26p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,30p' "$0" | sed 's/^# \{0,1\}//'
 }
 
 need_cmd() {
@@ -267,7 +284,7 @@ status() {
   print_running_instances
   echo
   if is_running; then
-    echo "compute: running. Leave it up until the user asks to stop."
+    echo "compute: running. Run make ns-mac-done when your last command is finished."
   else
     echo "compute: stopped"
   fi
@@ -279,17 +296,17 @@ start() {
   auth_check
   if [[ "$(transport)" == https ]]; then
     if https_ready; then
-      echo "ok: $DEVBOX_NAME already reachable over HTTPS. Leave it running until the user asks to stop."
+      echo "ok: $DEVBOX_NAME already reachable over HTTPS. Run make ns-mac-done when you are finished."
       return 0
     fi
     ensure
     api activate
     wait_for_https
-    echo "ok: $DEVBOX_NAME is up over HTTPS exec. Leave it running until the user asks to stop."
+    echo "ok: $DEVBOX_NAME is up over HTTPS exec. Run make ns-mac-done when you are finished."
     return 0
   fi
   if ssh_ready; then
-    echo "ok: $DEVBOX_NAME already reachable over SSH. Leave it running until the user asks to stop."
+    echo "ok: $DEVBOX_NAME already reachable over SSH. Run make ns-mac-done when you are finished."
     return 0
   fi
   ensure
@@ -297,7 +314,7 @@ start() {
   close_ssh_master
   api write-ssh >/dev/null
   wait_for_ssh
-  echo "ok: $DEVBOX_NAME is up over native SSH. Leave it running until the user asks to stop."
+  echo "ok: $DEVBOX_NAME is up over native SSH. Run make ns-mac-done when you are finished."
 }
 
 stop() {
@@ -306,10 +323,16 @@ stop() {
   api stop
 }
 
+finish() {
+  auth_check
+  close_ssh_master
+  api done --client "$CLIENT"
+}
+
 maybe_stop() {
   local was="${1:-0}"
   if keep_requested; then
-    echo "ok: leaving $DEVBOX_NAME running (KEEP=${NS_MAC_KEEP:-${KEEP:-1}})"
+    echo "ok: leaving $DEVBOX_NAME running (KEEP=${NS_MAC_KEEP:-${KEEP:-1}}). Run make ns-mac-done after your last command."
     return 0
   fi
   if [[ "$was" == "1" ]]; then
@@ -339,6 +362,10 @@ exec_remote() {
   local body
   body="set -euo pipefail
 export PATH=\"/opt/homebrew/bin:/usr/local/bin:\$PATH\"
+mkdir -p $LEASE_DIR && touch $LEASE_DIR/$CLIENT
+if [ -d '$REMOTE_VOLUME' ]; then
+  export PILLIE_DERIVED_DATA=\"\${PILLIE_DERIVED_DATA:-$REMOTE_VOLUME/cache/PillieDerivedData-pillie}\"
+fi
 cd '$REMOTE_DIR'
 ${script}"
   if [[ "$(transport)" == https ]]; then
@@ -575,7 +602,7 @@ verify_remote() {
     exec_remote "$@" || rc=$?
   fi
   if keep_requested; then
-    echo "ok: leaving $DEVBOX_NAME running (KEEP=${NS_MAC_KEEP:-${KEEP:-1}})"
+    echo "ok: leaving $DEVBOX_NAME running (KEEP=${NS_MAC_KEEP:-${KEEP:-1}}). Run make ns-mac-done after your last command."
   else
     echo "ok: stopping $DEVBOX_NAME after verify (KEEP=0)"
     stop || true
@@ -599,6 +626,7 @@ case "$cmd" in
   ensure) ensure ;;
   start) start ;;
   stop) stop ;;
+  "done") finish ;;
   exec)
     if [[ "${1:-}" == "--" ]]; then
       shift
