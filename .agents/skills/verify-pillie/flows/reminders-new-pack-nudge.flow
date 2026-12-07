@@ -4,7 +4,7 @@
 # real day). Pill 28 of 21 + 7 is Tue 5 Jan; Wed 6 Jan 09:00 UTC is the first
 # day past the pack, after its 08:00 reminder. app.log holds one dump: expect
 # pillie_reminder_due_*_newPack_* on 6, 7 and 8 Jan titled "Time to start
-# your new pack", and no other request.
+# your new pack", and no other pillie_reminder_ request.
 fresh
 launch
 log start

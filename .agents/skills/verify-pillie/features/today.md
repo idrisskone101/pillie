@@ -341,7 +341,7 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   `newPack` reminder a day for `ReminderSchedulePlanner.newPackNudgeDays` (3)
   days, with no follow-ups, no snooze and no Complete action, then nothing.
   The pill's says "Time to start your new pack"; the patch keeps its own
-  words. No supply reminder is planned for a pack that has not started. The
-  ring is untouched: logging the reinsert starts its next cycle.
+  words. The supply reminder for the next cycle stays planned.
+  The ring is untouched: logging the reinsert starts its next cycle.
 - `flows/reminders-new-pack-nudge.flow` - pins 2027, moves one day past pill
   28 and dumps the pending requests to `app.log`.
