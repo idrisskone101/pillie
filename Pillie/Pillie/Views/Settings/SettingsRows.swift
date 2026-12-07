@@ -207,7 +207,8 @@ struct SettingsStepperRow: View {
                     .multilineTextAlignment(.center)
                     .lineLimit(valueWraps ? 2 : 1)
                     .minimumScaleFactor(0.7)
-                    .frame(minWidth: 66, maxWidth: valueWraps ? 132 : nil)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(minWidth: 66, idealWidth: valueWraps ? 132 : nil)
                     .accessibilityHidden(true)
                 stepButton(.plus, target: higher, up: true)
             }
