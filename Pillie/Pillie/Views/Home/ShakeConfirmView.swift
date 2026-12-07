@@ -68,7 +68,7 @@ struct ShakeConfirmView: View {
     /// One per shake that lands: the circle wobbles and the plate wiggles.
     @State private var wobbles = 0
     @State private var motion = Motion()
-    private let shakeFeedback = ShakeConfirmationInteractionFeedback()
+    @State private var haptics = ShakeHaptics()
     private let performanceTier = PerformanceTier.current
 
     /// Where each part of the transition stands. Every flag animates on its own curve (`ShakeMotion`).
@@ -197,6 +197,7 @@ struct ShakeConfirmView: View {
         }
         .onDisappear {
             shakeManager.stopDetecting()
+            haptics.stop()
         }
         .onChange(of: shakeManager.shakeCount) { oldValue, newValue in
             guard newValue > oldValue else { return }
@@ -204,10 +205,15 @@ struct ShakeConfirmView: View {
                 shakeManager.stopDetecting()
             }
             if !isCalm { wobbles += 1 }
-            shakeFeedback.shakeLanded(on: progress, accessibilityReduceMotion: accessibilityReduceMotion)
         }
         .task(id: motion.hasOpened) {
             guard motion.hasOpened else { return }
+            // After the opening frame, and before the first shake can land.
+            let total = shakeManager.requiredShakes
+            haptics.prepare(shakes: total)
+            shakeManager.onShake = { [haptics] count in
+                haptics.shakeLanded(ShakeProgress(shakes: count, total: total))
+            }
             try? await Task.sleep(for: isCalm ? ShakeMotion.calmDetectionAfterOpen : ShakeMotion.detectionAfterOpen)
             // Starting resets the count, so a tap that beat the plate keeps its shakes.
             guard !Task.isCancelled, motion.leave == nil, shakeManager.shakeCount == 0 else { return }
@@ -333,7 +339,9 @@ struct ShakeConfirmView: View {
     }
 
     private func reveal() {
+        guard !isRevealed else { return }
         isRevealed = true
+        haptics.revealed()
     }
 
     private func confirm() {

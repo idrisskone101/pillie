@@ -16,6 +16,18 @@ struct ShakeProgressTests {
         )
     }
 
+    @Test func eachShakeLandsHarderAndTheLastIsThePop() {
+        let jolts = (1...5).map { ShakeHapticPattern(ShakeProgress(shakes: $0, total: 5)).taps[0] }
+        #expect(jolts.map { ($0.intensity * 100).rounded() } == [66, 72, 78, 84, 100])
+        #expect(jolts.map(\.sharpness) == [0.4, 0.4, 0.4, 0.4, 0.7])
+    }
+
+    @Test func aShakeSettlesBeforeTheNextOneCanLand() {
+        let taps = ShakeHapticPattern(ShakeProgress(shakes: 5, total: 5)).taps
+        #expect(taps.map(\.time) == [0, 0.045, 0.095, 0.15])
+        #expect(taps.map(\.intensity) == [1, 0.55, 0.38, 0.22])
+    }
+
     @Test func keptStreakHeadlinesAcrossFiveShakes() {
         let headlines = (0...5).map { ShakeProgress(shakes: $0, total: 5).headline(streak: streak(before: 11, after: 12)) }
         #expect(headlines == [
