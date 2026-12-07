@@ -71,42 +71,6 @@ struct ShakeProgressTests {
     }
 }
 
-struct ShakeLoggedNoteTests {
-    private func action(_ type: PillDay.ActionType, method: ContraceptiveMethod, cycleDay: Int) -> DoseScheduleAction {
-        DoseScheduleAction(date: .now, type: type, method: method, cycleDay: cycleDay, cycleLength: 28)
-    }
-
-    private let regimen = PackRegimen(activeDays: 21, breakDays: 7)
-
-    @Test func pillNoteNamesThePillInThePack() {
-        let note = ShakeLoggedNote(action: action(.pillActive, method: .pill, cycleDay: 12), regimen: regimen)
-        #expect(note.key == "shake.logged.take_pill")
-        #expect(note.pillNumber == 12)
-    }
-
-    @Test func sugarPillNoteIsNumberedWithinTheBreak() {
-        let note = ShakeLoggedNote(action: action(.pillSugar, method: .pill, cycleDay: 24), regimen: regimen)
-        #expect(note.key == "shake.logged.sugar_pill")
-        #expect(note.pillNumber == 3)
-    }
-
-    @Test(arguments: [
-        (PillDay.ActionType.patchChange, ContraceptiveMethod.patch, 1, "shake.logged.apply_patch"),
-        (.patchChange, .patch, 8, "shake.logged.change_patch"),
-        (.patchRemove, .patch, 22, "shake.logged.remove_patch"),
-        (.ringInsert, .ring, 1, "shake.logged.insert_ring"),
-        (.ringReinsert, .ring, 29, "shake.logged.change_ring"),
-        (.ringRemove, .ring, 22, "shake.logged.remove_ring"),
-    ])
-    func patchAndRingNotesMirrorTheHomeButton(
-        type: PillDay.ActionType, method: ContraceptiveMethod, cycleDay: Int, key: String
-    ) {
-        let note = ShakeLoggedNote(action: action(type, method: method, cycleDay: cycleDay), regimen: regimen)
-        #expect(note.key == key)
-        #expect(note.pillNumber == nil)
-    }
-}
-
 struct ShakeClipForActionTests {
     private func action(_ type: PillDay.ActionType, method: ContraceptiveMethod, cycleDay: Int = 5) -> DoseScheduleAction {
         DoseScheduleAction(date: .now, type: type, method: method, cycleDay: cycleDay, cycleLength: 28)
@@ -222,32 +186,5 @@ struct ShakeClipTests {
         #expect((1...4).map { clip.poses[clip.stop(afterShakes: $0)].shell } == [
             "ShakePatchPeeling", "ShakePatchHalfPeeled", "ShakePatchFolding", "ShakePatchFolded",
         ])
-    }
-}
-
-struct StreakOdometerDigitsTests {
-    @Test func onlyTheChangingWheelRolls() {
-        let digits = StreakOdometerDigits(from: 11, to: 12)
-        #expect(digits.wheels.map(\.rolls) == [false, true])
-        #expect(digits.wheels.map(\.to) == ["1", "2"])
-    }
-
-    @Test func carryRollsEveryChangedWheel() {
-        let digits = StreakOdometerDigits(from: 19, to: 20)
-        #expect(digits.wheels.map(\.from) == ["1", "9"])
-        #expect(digits.wheels.map(\.to) == ["2", "0"])
-        #expect(digits.wheels.map(\.rolls) == [true, true])
-    }
-
-    @Test func newLeadingDigitRollsInFromBlank() {
-        let digits = StreakOdometerDigits(from: 99, to: 100)
-        #expect(digits.wheels.map(\.from) == [nil, "9", "9"])
-        #expect(digits.wheels.map(\.to) == ["1", "0", "0"])
-    }
-
-    @Test func unchangedStreakHoldsStill() {
-        let digits = StreakOdometerDigits(from: 7, to: 7)
-        #expect(digits.wheels.count == 1)
-        #expect(digits.wheels.map(\.rolls) == [false])
     }
 }

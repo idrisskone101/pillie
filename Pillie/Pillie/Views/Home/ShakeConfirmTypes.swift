@@ -11,7 +11,6 @@ struct ShakeProgress: Equatable {
 
     var isDone: Bool { shakes >= total }
     var isPastHalfway: Bool { shakes * 2 > total }
-    var fraction: Double { Double(shakes) / Double(total) }
 
     /// The last shake's clip slice still plays before the reveal, so until then
     /// a finished count reads as the step before it.
@@ -49,25 +48,6 @@ struct ShakeHeadline: Equatable {
     func text(locale: Locale) -> String {
         guard let number else { return PillieLocalization.string(key, locale: locale) }
         return PillieLocalization.formatted(key, locale: locale, arguments: Int64(number))
-    }
-}
-
-struct ShakeLoggedNote: Equatable {
-    let key: String
-    let pillNumber: Int?
-
-    init(action: DoseScheduleAction, regimen: PackRegimen) {
-        key = DueActionCopy.loggedKey(for: action)
-        pillNumber = if action.type == .pillSugar {
-            regimen.day(atIndex: action.cycleDay - 1).number - regimen.activeDays
-        } else {
-            action.method == .pill ? action.cycleDay : nil
-        }
-    }
-
-    func text(loggedAt time: String, locale: Locale) -> String {
-        guard let pillNumber else { return PillieLocalization.formatted(key, locale: locale, arguments: time) }
-        return PillieLocalization.formatted(key, locale: locale, arguments: Int64(pillNumber), time)
     }
 }
 
@@ -168,26 +148,5 @@ struct ShakeWeek: Equatable {
             return Day(date: day.date, mark: day.mark, inStreak: day.inRun && reachesPastTheWeek)
         }
         self.streak = streak
-    }
-}
-
-struct StreakOdometerDigits: Equatable {
-    struct Wheel: Equatable {
-        let from: Character?
-        let to: Character
-
-        var rolls: Bool { from != to }
-    }
-
-    let wheels: [Wheel]
-
-    init(from: Int, to: Int) {
-        let old = Array(String(max(0, from)))
-        let new = Array(String(max(0, to)))
-        let padding = max(0, new.count - old.count)
-        let alignedOld = Array(
-            ([Character?](repeating: nil, count: padding) + old.map { Optional($0) }).suffix(new.count)
-        )
-        wheels = zip(alignedOld, new).map { Wheel(from: $0, to: $1) }
     }
 }
