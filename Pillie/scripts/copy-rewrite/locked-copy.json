@@ -4379,6 +4379,46 @@
       "it": "Con la prossima confezione, sarà %@."
     },
     {
+      "issue": "follow-up-settings",
+      "table": "Localizable",
+      "key": "settings.supply_reminder.once",
+      "create": true,
+      "comment": "Supply reminder screen: says the restock reminder is a single notification per pack, with no follow-ups",
+      "en": "It comes once per pack and doesn’t repeat.",
+      "de": "Sie kommt einmal pro Packung und wiederholt sich nicht.",
+      "it": "Arriva una volta per confezione e non si ripete."
+    },
+    {
+      "issue": "follow-up-settings",
+      "table": "Localizable",
+      "key": "settings.new_pack_reminder.toggle",
+      "create": true,
+      "comment": "Supply reminder sheet: switch for the reminder to start a new pack once the last one is over",
+      "en": "Remind me to start a new pack",
+      "de": "An neue Packung erinnern",
+      "it": "Ricordami di iniziare una nuova confezione"
+    },
+    {
+      "issue": "follow-up-settings",
+      "table": "Notifications",
+      "key": "notification.reminder.pill.new_pack.title",
+      "create": true,
+      "comment": "Notification title on the day a new pill pack is due and has not been started",
+      "en": "Time to start your new pack",
+      "de": "Zeit für deine neue Packung",
+      "it": "È ora di iniziare la nuova confezione"
+    },
+    {
+      "issue": "follow-up-settings",
+      "table": "Notifications",
+      "key": "notification.reminder.pill.new_pack.body",
+      "create": true,
+      "comment": "Notification body under the new-pack title; tapping opens Home, where the pack is started",
+      "en": "Open Pillie to start it.",
+      "de": "Öffne Pillie, um sie zu starten.",
+      "it": "Apri Pillie per iniziarla."
+    },
+    {
       "issue": "ENG-272",
       "table": "Localizable",
       "key": "settings.language.helper",
@@ -4435,6 +4475,66 @@
       "en": "Turn Plus on",
       "de": "Plus einschalten",
       "it": "Attiva Plus"
+    },
+    {
+      "issue": "follow-up-settings",
+      "table": "Localizable",
+      "key": "settings.new_pack_reminder.how_often",
+      "create": true,
+      "comment": "Supply reminder sheet: stepper label for the new-pack reminder; its value is a phrase such as \"Daily for 3 days\"",
+      "en": "How often",
+      "de": "Wie oft",
+      "it": "Quanto spesso"
+    },
+    {
+      "issue": "follow-up-settings",
+      "table": "Localizable",
+      "key": "settings.new_pack_reminder.cadence.once",
+      "create": true,
+      "comment": "Supply reminder sheet: new-pack reminder comes one time, on the day the pack is due",
+      "en": "Once",
+      "de": "Einmal",
+      "it": "Una volta"
+    },
+    {
+      "issue": "follow-up-settings",
+      "table": "Localizable",
+      "key": "settings.new_pack_reminder.cadence.daily_3_days",
+      "create": true,
+      "comment": "Supply reminder sheet: new-pack reminder comes every day for 3 days",
+      "en": "Daily for 3 days",
+      "de": "Täglich, 3 Tage lang",
+      "it": "Ogni giorno per 3 giorni"
+    },
+    {
+      "issue": "follow-up-settings",
+      "table": "Localizable",
+      "key": "settings.new_pack_reminder.cadence.daily_week",
+      "create": true,
+      "comment": "Supply reminder sheet: new-pack reminder comes every day for 7 days",
+      "en": "Daily for a week",
+      "de": "Täglich, eine Woche lang",
+      "it": "Ogni giorno per una settimana"
+    },
+    {
+      "issue": "follow-up-settings",
+      "table": "Localizable",
+      "key": "settings.new_pack_reminder.cadence.every_other_day_week",
+      "create": true,
+      "comment": "Supply reminder sheet: new-pack reminder comes every second day for 7 days",
+      "en": "Every other day for a week",
+      "de": "Jeden zweiten Tag, eine Woche lang",
+      "it": "Un giorno sì e uno no per una settimana"
+    },
+    {
+      "issue": "follow-up-settings",
+      "table": "Localizable",
+      "key": "settings.new_pack_reminder.until_started",
+      "create": true,
+      "comment": "Supply reminder sheet: line under the new-pack reminder card; the reminders end once the person starts the pack",
+      "en": "It stops when you start the pack.",
+      "de": "Sie endet, sobald du die Packung beginnst.",
+      "it": "Si ferma quando inizi la confezione."
     }
   ]
 }

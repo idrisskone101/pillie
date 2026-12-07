@@ -297,6 +297,7 @@ struct PillieApp: App {
         #endif
 
         if !Self.isRunningTests {
+            PillStore.recordFollowUpDefaults(hasExistingAppState: Self.hasExistingAppState(in: .standard))
             Self.recordInstallCohortIfNeeded()
             HistoryDiscoveryAnnouncement.seedForFreshInstallIfNeeded(
                 hasExistingAppState: Self.hasExistingAppState(in: .standard)

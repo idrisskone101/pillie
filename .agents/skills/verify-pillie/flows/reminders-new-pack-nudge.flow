@@ -1,0 +1,49 @@
+# A finished pack that has no new pack yet gets a new-pack nudge for three
+# days and then nothing: no dose reminder, no follow-ups, no Complete action.
+# Pinned to 2027 so iOS keeps the requests (it drops any dated before the
+# real day). Pill 28 of 21 + 7 is Tue 5 Jan; Wed 6 Jan 09:00 UTC is the first
+# day past the pack, after its 08:00 reminder. app.log holds three dumps. The
+# first, at the defaults: expect
+# pillie_reminder_due_*_newPack_* on 6, 7 and 8 Jan titled "Time to start
+# your new pack", and no other pillie_reminder_ request. Then the Supply
+# reminder sheet cuts it to one day, then switches it off.
+fresh
+launch
+log start
+openurl "pillie://debug/fixed-now?at=2027-01-05T09:00:00Z"
+openurl "pillie://debug/pill-pack?active=21&break=7&day=28&lang=en"
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+openurl pillie://debug/request-notification-permission
+tap --label Allow                               # iOS notification permission alert
+sleep 3
+openurl "pillie://debug/fixed-now?at=2027-01-06T09:00:00Z"
+sleep 2
+shot home-new-pack-due
+tap --label Settings
+wait id settingsFollowUpToggle
+tap --id settingsFollowUpToggle                 # any saved setting reschedules
+sleep 1
+tap --id settingsFollowUpToggle
+sleep 3
+note pending with the pack finished (expect newPack on 6, 7 and 8 Jan only)
+openurl "pillie://debug/dump-pending-notifications"
+sleep 2
+gesture scroll-down
+tap --id settingsSupplyReminderRow
+wait id newPackReminderToggle
+shot new-pack-settings
+tap --label "How often, Once" --element-type Button
+wait label "How often, Daily for 3 days"
+sleep 3
+note pending at Once (expect newPack on 6 Jan only)
+openurl "pillie://debug/dump-pending-notifications"
+sleep 2
+tap --id newPackReminderToggle
+gone text "How often"
+shot new-pack-off
+sleep 3
+note pending with the reminder off (expect no pillie_reminder_ request)
+openurl "pillie://debug/dump-pending-notifications"
+sleep 2
+log stop

@@ -5,9 +5,10 @@
 
 import SwiftUI
 
-/// Settings > Supply reminder, a sheet (Paper, A2 · Settings sub-screens): a switch,
-/// one stepper, and a line that turns the setting into the real date the
-/// reminder arrives. Each change saves and reschedules at once.
+/// Settings > Supply reminder, a sheet (Paper, A2 · Settings sub-screens). Two
+/// cards, each a switch, one stepper and one line under it: the restock
+/// reminder with the real date it arrives, then the reminder to start a new
+/// pack. Each change saves and reschedules at once.
 struct SupplyReminderScreen: View {
     let store: PillStore
 
@@ -50,15 +51,80 @@ struct SupplyReminderScreen: View {
                 }
             }
             if enabled, let dateLine {
-                Text(dateLine)
-                    .font(.pillie(14))
-                    .foregroundStyle(PillieTheme.textMuted)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.horizontal, 4)
-                    .contentTransition(.opacity)
-                    .transition(.opacity)
+                caption(dateLine + " " + string("settings.supply_reminder.once"))
                     .accessibilityIdentifier("supplyReminderDate")
+                    .contentTransition(.opacity)
             }
+            newPackCard
+                .padding(.top, 12)
+            if store.newPackNudge.isEnabled {
+                caption(string("settings.new_pack_reminder.until_started"))
+                    .accessibilityIdentifier("newPackReminderUntilStarted")
+            }
+        }
+    }
+
+    private func caption(_ text: String) -> some View {
+        Text(text)
+            .font(.pillie(14))
+            .foregroundStyle(PillieTheme.textMuted)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, 4)
+            .transition(.opacity)
+    }
+
+    private var newPackCard: some View {
+        SettingsCard(cornerRadius: 24) {
+            SettingsToggleRow(
+                glyph: nil,
+                title: string("settings.new_pack_reminder.toggle"),
+                isOn: Binding(
+                    get: { store.newPackNudge.isEnabled },
+                    set: { isOn in saveNewPackNudge { $0.isEnabled = isOn } }
+                )
+            )
+            .accessibilityIdentifier("newPackReminderToggle")
+            if store.newPackNudge.isEnabled {
+                SettingsRowDivider()
+                cadenceStepper
+                    .transition(.opacity)
+            }
+        }
+    }
+
+    private var cadenceStepper: some View {
+        let options = ReminderSchedulePlanner.NewPackNudge.Cadence.allCases
+        let index = options.firstIndex(of: store.newPackNudge.cadence) ?? 0
+        let neighbor = { (up: Bool) in options.indices.contains(index + (up ? 1 : -1)) ? options[index + (up ? 1 : -1)] : nil }
+        return SettingsStepperRow(
+            glyph: nil,
+            title: string("settings.new_pack_reminder.how_often"),
+            value: cadenceText(options[index]),
+            lower: neighbor(false).map(cadenceText),
+            higher: neighbor(true).map(cadenceText),
+            identifier: "newPackReminderCadence",
+            valueWraps: true
+        ) { up in
+            guard let next = neighbor(up) else { return }
+            settingsFeedback.chooseOption(accessibilityReduceMotion: accessibilityReduceMotion)
+            saveNewPackNudge { $0.cadence = next }
+        }
+    }
+
+    private func cadenceText(_ cadence: ReminderSchedulePlanner.NewPackNudge.Cadence) -> String {
+        switch cadence {
+        case .once: string("settings.new_pack_reminder.cadence.once")
+        case .dailyForThreeDays: string("settings.new_pack_reminder.cadence.daily_3_days")
+        case .dailyForAWeek: string("settings.new_pack_reminder.cadence.daily_week")
+        case .everyOtherDayForAWeek: string("settings.new_pack_reminder.cadence.every_other_day_week")
+        }
+    }
+
+    private func saveNewPackNudge(_ change: (inout ReminderSchedulePlanner.NewPackNudge) -> Void) {
+        var nudge = store.newPackNudge
+        change(&nudge)
+        withAnimation(PillieMotion.animation(for: .standard, accessibilityReduceMotion: accessibilityReduceMotion)) {
+            ScheduleCriticalSettingChange.saveSettingsNewPackNudge(store: store, nudge: nudge)
         }
     }
 

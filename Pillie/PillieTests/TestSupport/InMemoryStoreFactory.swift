@@ -134,6 +134,8 @@ enum InMemoryStoreFactory {
             "pillie_reminder_minute",
             "pillie_auto_reminder_interval_minutes",
             "pillie_auto_reminder_retry_limit",
+            "pillie_calm_follow_up_defaults",
+            "pillie_new_pack_nudge",
             "pillie_refill_reminder_threshold_days",
             "pillie_patch_restock_threshold_patches",
             "pillie_contraceptive_method",

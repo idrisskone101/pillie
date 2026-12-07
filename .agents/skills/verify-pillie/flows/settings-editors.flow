@@ -25,16 +25,17 @@ shot wheel-moved
 swipe --start-x 65 --start-y 360 --end-x 195 --end-y 360 --duration 2 --delta 2
 wait text "8:00"
 
-# Steppers edit in place: 10 -> 15 minutes, 3 -> 5 times, then back.
+# Steppers edit in place. A first launch starts at one follow-up after 30
+# minutes: 30 -> 15 minutes, 1 -> 2 times, then back.
 tap --label "Follow up every, 15 min" --element-type Button
-wait label "Follow up every, 30 min"
-tap --label "Repeat up to, 5 times" --element-type Button
+wait label "Follow up every, 10 min"
+tap --label "Repeat up to, 2 times" --element-type Button
 wait label "Repeat up to, 3 times"
-shot steppers-raised
-tap --label "Follow up every, 10 min" --element-type Button
+shot steppers-changed
+tap --label "Follow up every, 30 min" --element-type Button
 wait label "Follow up every, 15 min"
-tap --label "Repeat up to, 3 times" --element-type Button
-wait label "Repeat up to, 5 times"
+tap --label "Repeat up to, 1 time" --element-type Button
+wait label "Repeat up to, 2 times"
 
 tap --label "Reminder messages, Default"
 wait id reminder-tone-gentle                  # CustomReminderMessagesEditor.swift
@@ -42,13 +43,13 @@ shot editor-reminder-messages
 swipe --start-x 200 --start-y 200 --end-x 200 --end-y 860 --duration 0.4
 gone id reminder-tone-gentle
 
+gesture scroll-down                            # Method sits under the tab bar
 tap --label "Method, Pill, 21 + 7"
 wait id todayPillChangeButton
 shot editor-method
 tap --id protocolEditorClose
 gone id todayPillChangeButton
 
-gesture scroll-down
 tap --id settingsBreakNoticeToggle
 shot break-notice-off
 tap --id settingsBreakNoticeToggle
@@ -79,7 +80,7 @@ wait text "Tuesday, December 22"
 tap --label "Before the pack ends, 5 days" --element-type Button
 wait text "Thursday, December 24"
 tap --label "Before the pack ends, 3 days" --element-type Button
-wait text "With this pack, that is Saturday, December 26."
+wait text "With this pack, that is Saturday, December 26. It comes once per pack and doesn’t repeat."
 shot supply-reminder-two-taps
 tap --id supplyReminderToggle
 gone id supplyReminderDate
@@ -95,7 +96,7 @@ wait id supplyReminderToggle
 tap --label "Before the pack ends, 5 days" --element-type Button
 wait text "December 24"
 # Dragging the sheet down closes it too.
-swipe --start-x 200 --start-y 640 --end-x 200 --end-y 870 --duration 0.4
+swipe --start-x 120 --start-y 385 --end-x 120 --end-y 870 --duration 0.4   # from the title
 gone id supplyReminderToggle
 wait label "Supply reminder, 5 days before"
 

@@ -45,6 +45,49 @@ struct ReminderSchedulePlanner {
         case base
         case retry
         case snooze
+        /// The pack is over and the next one has not been started: one nudge a
+        /// day, with no follow-ups and no snooze.
+        case newPack
+    }
+
+    /// The reminder to start a new pack once the last one is over
+    /// (Settings, Supply reminder).
+    struct NewPackNudge: Codable, Equatable {
+        /// How often and for how long, as the one choice Settings offers.
+        enum Cadence: String, Codable, CaseIterable {
+            case once
+            case dailyForThreeDays
+            case dailyForAWeek
+            case everyOtherDayForAWeek
+
+            /// Days from one nudge to the next.
+            var everyDays: Int { self == .everyOtherDayForAWeek ? 2 : 1 }
+
+            /// Days past the pack's end after which Pillie goes quiet.
+            var forDays: Int {
+                switch self {
+                case .once: 1
+                case .dailyForThreeDays: 3
+                case .dailyForAWeek, .everyOtherDayForAWeek: 7
+                }
+            }
+        }
+
+        var isEnabled = true
+        var cadence = Cadence.dailyForThreeDays
+
+        /// Whether a nudge lands this many days after the pack ran out.
+        func fires(daysPastPackEnd: Int) -> Bool {
+            isEnabled && daysPastPackEnd < cadence.forDays && daysPastPackEnd % cadence.everyDays == 0
+        }
+    }
+
+    /// Days since the pack ran out, or nil while it is still running. The ring
+    /// starts its next cycle by itself when the reinsert is logged.
+    static func daysPastPackEnd(_ day: Date, pack: PillPack, calendar: Calendar) -> Int? {
+        guard pack.method != .ring else { return nil }
+        let past = pack.elapsedCycleDays(on: day, calendar: calendar) - max(1, pack.cycleLength)
+        return past >= 0 ? past : nil
     }
 
     struct SnoozeOverride {
@@ -81,6 +124,7 @@ struct ReminderSchedulePlanner {
         let cycleTransitionEnabled: Bool
         /// Whether the supply reminder is planned (Settings, Supply reminder).
         var supplyReminderEnabled: Bool = true
+        var newPackNudge = NewPackNudge()
         /// The Reverse Trial grant moment, if any (ADR 0007). Drives the day-10/13
         /// expiry warnings and the day-15 expiry-day notice (#168); `nil` when no
         /// trial was ever granted.
@@ -248,8 +292,15 @@ struct ReminderSchedulePlanner {
             // Break and passive days are never reminder-bearing, even if a
             // stale or malformed candidate bypasses DoseScheduleEngine's scan.
             guard action.type.requiresUserAction else { return false }
+            if let past = Self.daysPastPackEnd(action.date, pack: input.pack, calendar: input.calendar),
+               !input.newPackNudge.fires(daysPastPackEnd: past) {
+                return false
+            }
             let key = epochDay(for: action.date, calendar: input.calendar)
             return input.statusByEpochDay[key] != .taken
+        }
+        let isNewPackDay = { (action: DoseScheduleAction) in
+            Self.daysPastPackEnd(action.date, pack: input.pack, calendar: input.calendar) != nil
         }
         let baseDueActions = Array(dueActions.prefix(min(Self.baseReminderCount, dueReminderBudget)))
         let nearestDueDayEpoch = dueActions.first.map { epochDay(for: $0.date, calendar: input.calendar) }
@@ -281,7 +332,8 @@ struct ReminderSchedulePlanner {
 
             if let firstReminderDate,
                input.clock.isOpen(day: dueDay, now: firstReminderDate) {
-                let firstKind: DueReminderKind = (effectiveSnoozeOverride?.dueDayEpoch == dueEpoch) ? .snooze : .base
+                let firstKind: DueReminderKind = isNewPackDay(due) ? .newPack
+                    : (effectiveSnoozeOverride?.dueDayEpoch == dueEpoch) ? .snooze : .base
                 let namesStreak = firstKind == .base
                     && due.method == .pill
                     && due.type.enforcesAdherence
@@ -307,7 +359,7 @@ struct ReminderSchedulePlanner {
         // front, since nothing rebuilds when the window rolls over at the next
         // reminder. During a Reverse Trial they stop where its Plus Access ends.
         let trialEnd = trialAccessEnd(input)
-        for due in baseDueActions.prefix(Self.followUpDayCount) {
+        for due in baseDueActions.prefix(Self.followUpDayCount) where !isNewPackDay(due) {
             let remainingBudget = dueReminderBudget - plannedIntents.count
             guard remainingBudget > 0 else { break }
             let retries = planRetryReminders(
@@ -328,7 +380,7 @@ struct ReminderSchedulePlanner {
         let snoozeEnd = input.smartRemindersEnabled ? (trialEnd ?? .distantFuture) : .distantPast
         var intents = Array(plannedIntents.prefix(dueReminderBudget)).map { intent in
             var intent = intent
-            intent.offersSnooze = intent.fireDate < snoozeEnd
+            intent.offersSnooze = intent.kind != .newPack && intent.fireDate < snoozeEnd
             return Intent.due(intent)
         }
         if let supplyIntent {
