@@ -67,7 +67,7 @@ struct ShakeStreak: Equatable {
 struct ShakeWeek: Equatable {
     enum Mark: Equatable {
         case taken
-        /// Checked in after its reminder, as the pack card's late tile.
+        /// Checked in after its own day had ended.
         case takenLate
         case today
         /// A break or a skipped day: neither adds to the streak nor ends it.

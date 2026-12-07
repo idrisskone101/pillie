@@ -504,19 +504,11 @@ class PillStore {
             }
     }
 
-    /// Checked in while the dose stood late: past its reminder, as Home's amber card and the pack's late tile read it.
+    /// Checked in after the day it was due had ended. A check-in after the reminder on
+    /// its own day is the ordinary case, so it stays a plain check.
     private func wasLoggedLate(_ day: Date) -> Bool {
-        guard let snapshot = scheduleSnapshot(for: day), let takenAt = takenAt(on: day),
-              case .late? = DoseStanding.resolve(
-                  action: snapshot.dueAction?.type,
-                  status: .upcoming,
-                  day: snapshot.date,
-                  packStartedAt: snapshot.pack.startedAt,
-                  now: takenAt,
-                  reminder: reminderClock.reminder(on: snapshot.date),
-                  deadline: reminderClock.deadline(for: snapshot.date)
-              ) else { return false }
-        return true
+        guard let takenAt = takenAt(on: day) else { return false }
+        return !Calendar.current.isDate(takenAt, inSameDayAs: day)
     }
 
     /// The dose record inside a date window (issue #169, the Trial-End
