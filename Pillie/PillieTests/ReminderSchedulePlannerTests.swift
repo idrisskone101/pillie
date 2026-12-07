@@ -96,6 +96,7 @@ final class ReminderSchedulePlannerTests: XCTestCase {
             epochDay(for: InMemoryStoreFactory.localDate("2026-05-27", hour: 12))
         )
         XCTAssertEqual(intents.filter(\.offersSnooze).count, 0)
+        XCTAssertEqual(supplyIntents(for: fixture.store, now: now), [])
     }
 
     func testCapsSameDayRetriesByRetryLimit() throws {

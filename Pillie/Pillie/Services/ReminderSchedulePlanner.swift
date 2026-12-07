@@ -493,6 +493,10 @@ struct ReminderSchedulePlanner {
         // reminder moment passes, a rebuild must not turn it into a catch-up
         // that re-fires after every foreground, check-in, or background refresh.
         guard moment.fireDate > input.now else { return nil }
+        // A pack that has not been started has no supply to run low.
+        guard Self.daysPastPackEnd(moment.triggerDay, pack: input.pack, calendar: input.calendar) == nil else {
+            return nil
+        }
 
         let dueDayEpoch = Int(input.calendar.startOfDay(for: moment.triggerDay).timeIntervalSince1970)
         return SupplyReminderIntent(

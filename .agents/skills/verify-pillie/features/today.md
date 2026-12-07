@@ -333,3 +333,15 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   open `HonestPaywallHost`/StoreKit, which the simulator cannot complete.
 - A fresh install's default pack lands on its break day ("Day 28 of 28", "Nothing to do today."). `today-home.flow` pins the clock and applies the `missedRecentDays` scenario to get a due pill. Verified live.
 - Developer-menu row ids leak onto the row's child texts and icon. The runner taps the first on-screen match, so `tap --id developerScenario.<name>` works in a flow; raw `axe tap --id` would see 3 matches.
+
+## New pack due, not started
+
+- Once a pill or patch pack is over and the next one is not started
+  (`PillStore.isRefillDue`), the planner stops dose reminders. It plans one
+  `newPack` reminder a day for `ReminderSchedulePlanner.newPackNudgeDays` (3)
+  days, with no follow-ups, no snooze and no Complete action, then nothing.
+  The pill's says "Time to start your new pack"; the patch keeps its own
+  words. No supply reminder is planned for a pack that has not started. The
+  ring is untouched: logging the reinsert starts its next cycle.
+- `flows/reminders-new-pack-nudge.flow` - pins 2027, moves one day past pill
+  28 and dumps the pending requests to `app.log`.
