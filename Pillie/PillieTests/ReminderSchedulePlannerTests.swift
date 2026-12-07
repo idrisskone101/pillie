@@ -81,6 +81,37 @@ final class ReminderSchedulePlannerTests: XCTestCase {
         XCTAssertEqual(todayIntents.filter { $0.kind == .retry }.count, 0)
     }
 
+    func testFinishedPackGetsThreeNewPackNudgesAndNoFollowUps() throws {
+        let now = InMemoryStoreFactory.localDate("2026-05-26", hour: 7)
+        let packStart = InMemoryStoreFactory.localDate("2026-04-28", hour: 7)
+        let fixture = try InMemoryStoreFactory.makeStore(now: now, startDate: packStart)
+        XCTAssertTrue(fixture.store.isRefillDue)
+
+        let intents = dueIntents(for: fixture.store, now: now, autoReminderRetryLimit: 3)
+
+        XCTAssertEqual(intents.map(\.kind), [.newPack, .newPack, .newPack])
+        XCTAssertEqual(intents.map(\.dueDayEpoch), [
+            epochDay(for: now),
+            epochDay(for: InMemoryStoreFactory.localDate("2026-05-27", hour: 12)),
+            epochDay(for: InMemoryStoreFactory.localDate("2026-05-28", hour: 12)),
+        ])
+        XCTAssertEqual(intents.filter(\.offersSnooze).count, 0)
+    }
+
+    func testCheckInOnNewPackDayStartsThePack() throws {
+        let now = InMemoryStoreFactory.localDate("2026-05-26", hour: 9)
+        let packStart = InMemoryStoreFactory.localDate("2026-04-28", hour: 7)
+        let fixture = try InMemoryStoreFactory.makeStore(now: now, startDate: packStart)
+
+        fixture.store.markActionAsTaken(on: fixture.store.today)
+
+        XCTAssertFalse(fixture.store.isRefillDue)
+        XCTAssertEqual(fixture.store.pack.packNumber, 2)
+        XCTAssertEqual(fixture.store.currentDayIndex, 0)
+        XCTAssertTrue(fixture.store.isTodayTaken)
+        XCTAssertEqual(dueIntents(for: fixture.store, now: now, autoReminderRetryLimit: 3).first?.kind, .base)
+    }
+
     func testCapsSameDayRetriesByRetryLimit() throws {
         let now = InMemoryStoreFactory.localDate("2026-05-26", hour: 7)
         let fixture = try InMemoryStoreFactory.makeStore(now: now, startDate: now)

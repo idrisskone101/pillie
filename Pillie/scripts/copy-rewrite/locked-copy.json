@@ -4389,6 +4389,26 @@
       "it": "Arriva una volta per confezione e non si ripete."
     },
     {
+      "issue": "follow-up-settings",
+      "table": "Notifications",
+      "key": "notification.reminder.pill.new_pack.title",
+      "create": true,
+      "comment": "Notification title on the day a new pill pack is due and has not been started",
+      "en": "Time to start your new pack",
+      "de": "Zeit für deine neue Packung",
+      "it": "È ora di iniziare la nuova confezione"
+    },
+    {
+      "issue": "follow-up-settings",
+      "table": "Notifications",
+      "key": "notification.reminder.pill.new_pack.body",
+      "create": true,
+      "comment": "Notification body under the new-pack title; the check-in starts the pack",
+      "en": "Take the first pill, then tap here to check in.",
+      "de": "Nimm die erste Pille, dann tippe hier zum Abhaken.",
+      "it": "Prendi la prima pillola, poi tocca qui per confermare."
+    },
+    {
       "issue": "ENG-272",
       "table": "Localizable",
       "key": "settings.language.helper",

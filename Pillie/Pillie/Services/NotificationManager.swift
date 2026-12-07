@@ -535,7 +535,10 @@ final class NotificationManager {
         isPlus: Bool
     ) -> UNNotificationRequest {
         let content = UNMutableNotificationContent()
-        if due.kind == .retry {
+        if due.kind == .newPack, due.action.method == .pill {
+            content.title = PillieLocalization.string("notification.reminder.pill.new_pack.title")
+            content.body = PillieLocalization.string("notification.reminder.pill.new_pack.body")
+        } else if due.kind == .retry {
             // The Auto-Reminder Retry carries the user's custom follow-up copy when Plus;
             // each field falls back independently to the default retry copy when blank, so
             // an empty notification can never fire (same gate as the base reminder).
@@ -813,9 +816,11 @@ final class NotificationManager {
             for id in diff.missingRequestIDs + rewordedIDs {
                 guard let request = newRequestByID[id] else { continue }
                 self.center.add(request) { error in
+                    let firstReminderKinds: [ReminderSchedulePlanner.DueReminderKind] = [.base, .newPack]
                     if error == nil,
-                       request.content.userInfo[PayloadKey.requestKind] as? String
-                        == ReminderSchedulePlanner.DueReminderKind.base.rawValue,
+                       firstReminderKinds.map(\.rawValue).contains(
+                        request.content.userInfo[PayloadKey.requestKind] as? String ?? ""
+                       ),
                        let dueEpoch = request.content.userInfo[PayloadKey.dueDayEpoch] as? Int,
                        let fireDate = Self.fireDate(from: request) {
                         Self.onMain {
