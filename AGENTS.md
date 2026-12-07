@@ -8,7 +8,7 @@ Reach for these without asking first:
 
 - `pillie-ios` — worktree, `make` build/run/test, simulator visual QA. **Load this for any Pillie iOS app work.**
 - `verify-pillie` — potato / `/poteto-mode` iOS proof: build with `make ns-mac-qa` (Linux) or `make qa` (Mac), then drive a feature flow with `make ns-mac-flow FLOW=…` / `make flow FLOW=…`. **Load this before you call a UI change done.** Compile-only is not done.
-- `namespace-mac` — on-demand Namespace macOS Devbox. **Load this on a Linux Cloud Agent before any Xcode or simulator step.** Prefer `make ns-mac-qa`. Do not start Idriss's MacBook. Do not use the `devbox` CLI, `nsc ssh`, `nsc proxy`, or Expire. Do not start the Mac for edits or planning. Do not stop the Mac unless the user asked.
+- `namespace-mac` — on-demand Namespace macOS Devbox. **Load this on a Linux Cloud Agent before any Xcode or simulator step.** Prefer `make ns-mac-qa`. Do not start Idriss's MacBook. Do not use the `devbox` CLI, `nsc ssh`, `nsc proxy`, or Expire. Do not start the Mac for edits or planning. Run `make ns-mac-done` after your last Mac command; it stops the Mac unless another session is using it. `make ns-mac-stop` stops it unconditionally and stays user-gated.
 - `open-xcode` — `/open-xcode`; open this worktree in Xcode 27.
 - `superdesign` — before UI that needs design thinking, a design system, or flow/page iteration.
 - `humanizer` — rewrite user-facing copy so it sounds written, not generated. **Load this before writing or editing paywall, onboarding, or product prose.**

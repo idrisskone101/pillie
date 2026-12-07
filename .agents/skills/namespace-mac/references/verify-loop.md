@@ -44,7 +44,7 @@ On a Mac, `make qa` is the same capture path without Namespace.
 | Unpushed HEAD, then a failed remote fetch | `check-sync` fails locally first. |
 | Launch-screen PNG after a fixed `sleep 8` | `sim-qa` waits for axe labels or a settled tree. |
 | `make screenshot` without `magick` | `ensure-qa-tools` installs ImageMagick; `sips` is the fallback. |
-| `axe` / `magick` missing after Stop/Start | They live on the persistent volume. `ensure-qa-tools` reinstalls if the volume was wiped. |
+| `axe` / `magick` missing after Stop/Start | Homebrew comes back from the image on every start. `ensure-qa-tools` reinstalls them (about 25 s). |
 | Second Activate on an already-up Mac | `start` returns when SSH already works. |
 | SSH `Permission denied` after a new instance | Exec refreshes `GetSSHConfig` and retries once. |
 | `$(…)` inside `CMD=` eaten by make | `CMD` reaches the Mac through the environment, unexpanded. |
@@ -63,8 +63,8 @@ A [blueprint init script](https://namespace.so/docs/devbox/blueprint) runs once 
 
 So the repo owns the tools:
 
-1. Install once on `/opt/homebrew`. Stop/Start keeps them.
-2. `Pillie/scripts/ensure-qa-tools.sh` runs on every `make qa` / `make ns-mac-qa`. If this is a new box or the volume was deleted, it `brew install`s `cameroncooke/axe` and `imagemagick`.
+1. `/opt/homebrew` is not on the persistent volume (measured Dec 7 2026: only `/Volumes/devbox` survives a stop), so the tools are gone after every stop.
+2. `Pillie/scripts/ensure-qa-tools.sh` runs on every `make qa` / `make ns-mac-qa`. When they are missing it `brew install`s `cameroncooke/axe` and `imagemagick` from the image's bottle cache, about 25 s.
 3. Optional dashboard init if you recreate `pillie-ios` from a blueprint:
 
 ```bash

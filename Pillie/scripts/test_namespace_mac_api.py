@@ -264,7 +264,7 @@ class ScriptContractTest(unittest.TestCase):
         self.assertIn("name: verify-pillie", text)
         self.assertIn("make ns-mac-qa", text)
         self.assertIn("/poteto-mode", text)
-        for name in ("today.md", "history.md", "settings.md", "soft-paywall.md"):
+        for name in ("today.md", "history.md", "settings.md", "paywalls.md"):
             self.assertTrue((VERIFY_SKILL.parent / "features" / name).is_file())
 
     def test_poteto_rule_loads_verify_pillie(self) -> None:
@@ -332,6 +332,69 @@ class StreamWaiterTest(unittest.TestCase):
         self.assertEqual(self.wait_rc(), 0)
         self.assertFalse(stale.exists())
         self.assertTrue(foreign.exists())
+
+
+class BusyProbeTest(unittest.TestCase):
+    """Runs the `done` probe locally against temp lease and tasks dirs."""
+
+    def setUp(self) -> None:
+        self.api = load_api()
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.leases = Path(self.tmp.name) / "leases"
+        self.tasks = Path(self.tmp.name) / "tasks"
+        self.leases.mkdir()
+        self.tasks.mkdir()
+
+    def probe(self, client: str = "me") -> list[str]:
+        env = dict(
+            os.environ,
+            NSX_LEASES=str(self.leases),
+            NSX_CLIENT=client,
+            NSX_FRESH="600",
+            NAMESPACE_DEVBOX_TASKS_DIR=str(self.tasks),
+        )
+        out = subprocess.run(
+            ["python3", "-c", self.api.BUSY_PROBE], env=env, check=True, capture_output=True, text=True
+        )
+        return out.stdout.splitlines()
+
+    def test_own_lease_alone_is_not_busy(self) -> None:
+        (self.leases / "me").touch()
+        self.assertEqual(self.probe(), [])
+        self.assertFalse((self.leases / "me").exists())
+
+    def test_fresh_lease_from_another_session_is_busy(self) -> None:
+        (self.leases / "me").touch()
+        (self.leases / "other").touch()
+        self.assertEqual(self.probe(), ["session other"])
+
+    def test_old_lease_from_another_session_is_not_busy(self) -> None:
+        other = self.leases / "other"
+        other.touch()
+        old = time.time() - 601
+        os.utime(other, (old, old))
+        self.assertEqual(self.probe(), [])
+
+    def test_running_job_is_busy_and_dead_job_is_not(self) -> None:
+        dead = subprocess.Popen(["true"])
+        dead.wait()
+        (self.tasks / "nsx-dead").write_text(f"{dead.pid}\n\n")
+        (self.tasks / "nsx-live").write_text(f"{os.getpid()}\n\n")
+        self.assertEqual(self.probe(), ["job nsx-live"])
+
+    def test_missing_dirs_are_not_busy(self) -> None:
+        self.leases.rmdir()
+        self.tasks.rmdir()
+        self.assertEqual(self.probe(), [])
+
+    def test_script_and_api_share_the_lease_dir(self) -> None:
+        self.assertIn(f"LEASE_DIR={self.api.LEASE_DIR}\n", SCRIPT.read_text(encoding="utf-8"))
+
+    def test_remote_commands_build_on_the_volume(self) -> None:
+        text = SCRIPT.read_text(encoding="utf-8")
+        self.assertIn("$REMOTE_VOLUME/cache/PillieDerivedData-pillie", text)
+        self.assertIn("ns-mac-done", MAKEFILE.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
