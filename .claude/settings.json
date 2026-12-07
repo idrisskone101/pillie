@@ -39,13 +39,13 @@
     ]
   },
   "enabledPlugins": {
-    "pstack-cc@pstack-cc": true
+    "pstack@cursor-plugins": true
   },
   "extraKnownMarketplaces": {
-    "pstack-cc": {
+    "cursor-plugins": {
       "source": {
         "source": "github",
-        "repo": "idrisskone101/pstack-cc"
+        "repo": "cursor/plugins"
       }
     }
   },
