@@ -165,6 +165,42 @@ struct OnboardingQuestionTests {
         }
     }
 
+    // MARK: - Card size
+
+    @Test func cardSizePicksTheRightCaseForEachQuestion() {
+        #expect(OnboardingCardSize(question: OnboardingQuestion.method(locale: english)) == .illustrated)
+        #expect(OnboardingCardSize(question: OnboardingQuestion.missFrequency(locale: english)) == .detailed)
+        #expect(OnboardingCardSize(question: OnboardingQuestion.goal(locale: english)) == .plain)
+        #expect(OnboardingCardSize(question: OnboardingQuestion.painPoints(locale: english)) == .compact)
+    }
+
+    @Test func compactStaysFixedAtFiftySix() {
+        #expect(OnboardingCardSize.compact.maxHeight(in: 500) == 56)
+        #expect(OnboardingCardSize.compact.maxHeight(in: 900) == 56)
+    }
+
+    @Test func plainScalesThenClampsBetweenFiftyEightAndSeventyTwo() {
+        #expect(OnboardingCardSize.plain.maxHeight(in: 500) == 58)
+        #expect(OnboardingCardSize.plain.maxHeight(in: 700) == 66.5)
+        #expect(OnboardingCardSize.plain.maxHeight(in: 900) == 72)
+    }
+
+    @Test func detailedScalesThenClampsBetweenSeventyTwoAndEightyEight() {
+        #expect(OnboardingCardSize.detailed.maxHeight(in: 500) == 72)
+        #expect(OnboardingCardSize.detailed.maxHeight(in: 700) == 80.5)
+        #expect(OnboardingCardSize.detailed.maxHeight(in: 900) == 88)
+    }
+
+    @Test func illustratedScalesThenClampsBetweenNinetyTwoAndOneTwenty() {
+        #expect(OnboardingCardSize.illustrated.maxHeight(in: 500) == 92)
+        #expect(OnboardingCardSize.illustrated.maxHeight(in: 700) == 108.5)
+        #expect(OnboardingCardSize.illustrated.maxHeight(in: 900) == 120)
+    }
+
+    @Test func iconTileSideIsTwentyFourLessThanTheIllustratedCap() {
+        #expect(OnboardingCardSize.illustrated.iconTileSide(in: 700) == 84.5)
+    }
+
     @Test func noQuestionMakesMedicalOrStatClaims() {
         let banned = ["doctor", "prescri", "diagnos", "guarantee", "clinically", "% of users", "fda", "%"]
         let copy = OnboardingQuestion.missFrequency(locale: english).visibleCopy
