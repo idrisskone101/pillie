@@ -339,3 +339,13 @@ extension View {
         ))
     }
 }
+
+extension View {
+    /// Paper's CSS line height on top of the app font's natural line: half
+    /// the difference above and below, the rest between lines. SwiftUI drops
+    /// negative line spacing, so a tighter multi-line block needs split lines.
+    func paperLineHeight(_ lineHeight: CGFloat, fontSize: CGFloat) -> some View {
+        let extra = lineHeight - fontSize * Font.pillieNaturalLineHeight
+        return lineSpacing(max(extra, 0)).padding(.vertical, extra / 2)
+    }
+}

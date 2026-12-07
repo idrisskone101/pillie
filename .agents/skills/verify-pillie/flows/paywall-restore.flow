@@ -4,18 +4,6 @@
 # mirror (AnalyticsManager capture) for restore_started / restore_failed /
 # restore_completed / restore_succeeded with surface, reason, error_category.
 
-# Use up the one-time extend offer first (its restore path would otherwise
-# raise the offer instead of "No subscription found"): show it, tap Not now.
-# design=none forgets a paywall arm an earlier flow left pinned.
-launch
-wait text Today 15
-openurl pillie://debug/honest-paywall?design=none
-openurl pillie://debug/trial-end-extend?trigger=cancel&notifications=on&clear=1&lang=en
-wait id extendOfferNotNowButton 20
-tap --id extendOfferNotNowButton
-gone id extendOfferTitle 10
-openurl pillie://debug/trial-clear?lang=en
-
 launch
 wait text Today 15
 openurl pillie://debug/honest-paywall?board=trialEndedReturningHard&lang=en

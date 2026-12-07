@@ -21,7 +21,7 @@ struct ClassicPaywallView: View {
     let onRestore: () -> Void
     let onDismiss: () -> Void
     let onContinueFree: (() -> Void)?
-    /// The extend offer or the purchase success sheet has taken the plans' place.
+    /// The purchase success sheet has taken the plans' place.
     var isAway = false
 
     var body: some View {
@@ -63,7 +63,7 @@ struct ClassicPaywallView: View {
         .allowsHitTesting(!isAway)
         .accessibilityHidden(isAway)
         .animation(
-            TrialEndExtendSwap.animation(arriving: !isAway, reduceMotion: accessibilityReduceMotion),
+            PaywallCoverMotion.animation(arriving: !isAway, reduceMotion: accessibilityReduceMotion),
             value: isAway
         )
     }

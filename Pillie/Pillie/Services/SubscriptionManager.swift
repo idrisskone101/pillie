@@ -198,8 +198,10 @@ final class SubscriptionManager: NSObject {
     static let monthlyProductID = "com.idrisskone.pillie.plus.monthly"
     static let annualProductID = "com.idrisskone.pillie.plus.annual"
     static let lifetimeProductID = "com.idrisskone.pillie.plus.lifetime"
-    /// Annual with a free intro offer, shown once on the Trial-End Paywall
-    /// (ENG-172). Never offered unless an offering serves it.
+    /// Retired extend annual (ENG-172). The app no longer sells it. RevenueCat
+    /// still attaches it to `pillie_plus`. Entitlement and restore read that
+    /// entitlement, and the day-5 reminder stays only while this product is
+    /// the active free week.
     static let extendAnnualProductID = "com.idrisskone.pillie.plus.annual.extend"
     private var isConfigured = false
 
@@ -554,21 +556,13 @@ final class SubscriptionManager: NSObject {
         }
     }
 
-    /// Shared restore result funnel for subscriptions and the lifetime
-    /// non-consumable: RevenueCat maps every product to `pillie_plus`, and the
-    /// client restores that entitlement without branching on product duration.
+    /// Shared restore result funnel. RevenueCat maps every Plus product to
+    /// `pillie_plus`, including the retired extend annual
+    /// (`extendAnnualProductID`). The client restores that entitlement and
+    /// does not branch on product id or duration.
     func applyRestoreResult(isPlusEntitlementActive: Bool) -> RestoreOutcome {
         setEntitlement(isPlusEntitlementActive)
         return isPlusEntitlementActive ? .restored : .noActivePurchase
-    }
-
-    // MARK: - Intro Eligibility
-
-    /// `.unknown` before `configure()`: reading `Purchases.shared` first traps.
-    func extendOfferEligibility(for product: StoreProduct) async -> TrialEndExtendEligibility {
-        guard isConfigured else { return .unknown }
-        let status = await Purchases.shared.checkTrialOrIntroDiscountEligibility(product: product)
-        return TrialEndExtendEligibility(status)
     }
 
     // MARK: - Fetch Offerings
@@ -751,11 +745,15 @@ extension SubscriptionManager: PurchasesDelegate {
         let active = entitlement?.isActive == true
         let productID = entitlement?.productIdentifier
         let willRenew = entitlement?.willRenew == true
+        let isTrial = entitlement?.periodType == .trial
         Task { @MainActor in
             self.setEntitlement(active)
-            if !TrialEndExtendReminder.isStillDue(isActive: active, productID: productID, willRenew: willRenew) {
-                NotificationManager.shared.removeTrialEndExtendReminder()
-            }
+            NotificationManager.shared.reconcileTrialEndExtendReminder(
+                isActive: active,
+                productID: productID,
+                willRenew: willRenew,
+                isTrial: isTrial
+            )
         }
     }
 }
