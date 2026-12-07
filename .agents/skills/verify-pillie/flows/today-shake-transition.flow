@@ -33,7 +33,7 @@ shot home-after-cancel
 tap --id homeTakeButton
 wait id shakeConfirmStage 10
 tap --id shakeTapToConfirmFallback
-wait id shakeLoggedNote 10
+wait id shakeWeekRow 10
 shot shake-done
 gone id shakeConfirmStage 10
 wait id homeUndoButton 10
@@ -61,26 +61,26 @@ shot patch-after-cancel
 tap --id homeCountdownDial
 wait id shakeConfirmStage 10
 tap --id shakeTapToConfirmFallback
-wait id shakeLoggedNote 10
+wait id shakeWeekRow 10
 gone id shakeConfirmStage 10
 wait text "On today" 15
 sleep 1
 shot patch-after-check-in
 
-# Ring, day 1.
+# Ring, day 1: the corner close button does what Cancel does.
 openurl "pillie://debug/routine-day?method=ring&day=1&lang=en"
 wait id homeTakeButton 10
 tap --id homeTakeButton
 wait id shakeConfirmStage 10
 sleep 1
 shot ring-shake-open
-tap --id shakeCancel
+tap --id shakeClose
 gone id shakeConfirmStage 10
 wait id homeTakeButton 10
 tap --id homeTakeButton
 wait id shakeConfirmStage 10
 tap --id shakeTapToConfirmFallback
-wait id shakeLoggedNote 10
+wait id shakeWeekRow 10
 gone id shakeConfirmStage 10
 wait text "In today" 15
 sleep 1

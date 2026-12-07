@@ -51,17 +51,27 @@ struct ShakeTransitionTests {
         #expect(abs(half - (23 + full) / 2) < 0.001)
     }
 
-    @Test func theSurfaceRestsOnTheCardAndGrowsPastTheScreen() {
-        let origin = ShakeOrigin(card: CGRect(x: 20, y: 244, width: 350, height: 416), pill: nil, fill: .clear)
-        let screen = CGRect(x: 0, y: 0, width: 390, height: 844)
-        let closed = ShakeSurfaceShape.resting(on: origin, grown: false, screen: screen, cutsOutCard: true)
-        #expect(closed.frame == origin.card)
+    @Test func theSurfaceRestsOnTheCardAndSqueezesIntoTheCircle() {
+        let card = CGRect(x: 20, y: 244, width: 350, height: 416)
+        let circle = CGRect(x: 28, y: 232, width: 334, height: 334)
+        let closed = ShakeSurfaceShape.resting(on: card, grown: false, circle: circle)
+        #expect(closed.frame == card)
         #expect(closed.radius == 28)
-        #expect(closed.cutout == origin.card)
-        let open = ShakeSurfaceShape.resting(on: origin, grown: true, screen: screen, cutsOutCard: false)
-        #expect(open.frame == CGRect(x: -16, y: -16, width: 422, height: 876))
-        #expect(open.radius == 48)
-        #expect(open.cutout == nil)
+        let open = ShakeSurfaceShape.resting(on: card, grown: true, circle: circle)
+        #expect(open.frame == circle)
+        #expect(open.radius == 167)
+        let calm = ShakeSurfaceShape.resting(on: nil, grown: false, circle: circle)
+        #expect(calm.frame == circle)
+    }
+
+    @Test func thePageCoversTheScreenAndLeavesTheSurfaceOpen() {
+        let screen = CGRect(x: 0, y: 0, width: 390, height: 844)
+        let circle = CGRect(x: 28, y: 232, width: 334, height: 334)
+        let page = ShakeSurfaceShape.resting(on: nil, grown: true, circle: circle, isPage: true).path(in: screen)
+        #expect(page.contains(CGPoint(x: 10, y: 10), eoFill: true))
+        #expect(page.contains(CGPoint(x: -10, y: 850), eoFill: true))
+        #expect(!page.contains(CGPoint(x: 195, y: 399), eoFill: true))
+        #expect(page.contains(CGPoint(x: 30, y: 234), eoFill: true), "outside the circle's round edge")
     }
 
     @Test func aLandingPillIsPoppedWithItsRingStillToCome() {

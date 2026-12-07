@@ -5,11 +5,6 @@ enum DueActionCopy {
         verb(for: action).map { "today.action.\($0)" } ?? "today.empty.title"
     }
 
-    static func loggedKey(for action: DoseScheduleAction) -> String {
-        if action.type == .pillSugar { return "shake.logged.sugar_pill" }
-        return verb(for: action).map { "shake.logged.\($0)" } ?? "global.status.completed"
-    }
-
     private static func verb(for action: DoseScheduleAction) -> String? {
         switch action.type {
         case .pillActive, .pillSugar:

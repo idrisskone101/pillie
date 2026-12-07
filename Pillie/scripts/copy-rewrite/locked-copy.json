@@ -2062,34 +2062,34 @@
       "it": "Ci sei quasi"
     },
     {
-      "issue": "ENG-150",
+      "issue": "A3",
       "table": "Localizable",
-      "key": "shake.streak.headline.kept",
+      "key": "shake.streak.day_one",
       "create": true,
-      "comment": "Shake confirm headline once the dose is logged and the streak grows [standard]",
-      "en": "Your streak grows",
-      "de": "Deine Serie wächst",
-      "it": "La tua serie cresce"
+      "comment": "Shake confirm ending heading when today starts a new streak: the first day of a run [standard]",
+      "en": "Day 1",
+      "de": "Tag 1",
+      "it": "Giorno 1"
     },
     {
-      "issue": "ENG-150",
+      "issue": "A3",
       "table": "Localizable",
-      "key": "shake.streak.headline.counting",
+      "key": "shake.streak.days_in_a_row",
       "create": true,
-      "comment": "Shake confirm headline after the first shake; the number is the current streak",
-      "en": "%lld and counting",
-      "de": "%lld und es geht weiter",
-      "it": "%lld e si continua"
-    },
-    {
-      "issue": "ENG-150",
-      "table": "Localizable",
-      "key": "shake.streak.headline.almost_count",
-      "create": true,
-      "comment": "Shake confirm headline after the second shake; the number is the streak it is about to reach",
-      "en": "Almost %lld",
-      "de": "Fast %lld",
-      "it": "Quasi %lld"
+      "comment": "Shake confirm ending heading: the streak once today is logged, 2 or more. %lld = number of days [standard]",
+      "en": {
+        "one": "%lld day in a row",
+        "other": "%lld days in a row"
+      },
+      "de": {
+        "one": "%lld Tag in Folge",
+        "other": "%lld Tage in Folge"
+      },
+      "it": {
+        "one": "%lld giorno di fila",
+        "many": "%lld giorni di fila",
+        "other": "%lld giorni di fila"
+      }
     },
     {
       "issue": "ENG-150",

@@ -138708,809 +138708,1164 @@
         }
       }
     },
-    "shake.streak.headline.kept": {
-      "comment": "Shake confirm headline once the dose is logged and the streak grows [standard]",
+    "shake.streak.day_one": {
+      "comment": "Shake confirm ending heading when today starts a new streak: the first day of a run [standard]",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day 1"
+          }
+        },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "سلسلتك تكبر"
+            "value": "اليوم الأول"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "আপনার স্ট্রিক বাড়ছে"
+            "value": "প্রথম দিন"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "La teva ratxa creix"
+            "value": "Dia 1"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tvoje série roste"
+            "value": "Den 1"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Din stime vokser"
+            "value": "Dag 1"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deine Serie wächst"
+            "value": "Tag 1"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Το σερί σου μεγαλώνει"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your streak grows"
+            "value": "Ημέρα 1"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tu racha crece"
+            "value": "Día 1"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Putkesi kasvaa"
+            "value": "Päivä 1"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ta série grandit"
+            "value": "Jour 1"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "તમારી સ્ટ્રીક વધી રહી છે"
+            "value": "દિવસ 1"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आपका सिलसिला बढ़ रहा है"
+            "value": "दिन 1"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tvoj niz raste"
+            "value": "Dan 1"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nő a sorozatod"
+            "value": "1. nap"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rentetanmu bertambah"
+            "value": "Hari ke-1"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La tua serie cresce"
+            "value": "Giorno 1"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "連続記録が伸びました"
+            "value": "1日目"
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ನಿಮ್ಮ ಸರಣಿ ಬೆಳೆಯುತ್ತಿದೆ"
+            "value": "ದಿನ 1"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "연속 기록이 늘었어요"
+            "value": "1일째"
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "നിങ്ങളുടെ സ്ട്രീക്ക് വളരുന്നു"
+            "value": "ദിവസം 1"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "तुमची सलग मालिका वाढते आहे"
+            "value": "दिवस 1"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rentetan kamu bertambah"
+            "value": "Hari 1"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rekken din vokser"
+            "value": "Dag 1"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Je reeks groeit"
+            "value": "Dag 1"
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "ଆପଣଙ୍କ ଧାରା ବଢ଼ୁଛି"
+            "value": "ଦିନ 1"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਤੁਹਾਡੀ ਸਟ੍ਰੀਕ ਵਧ ਰਹੀ ਹੈ"
+            "value": "ਦਿਨ 1"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Twoja seria rośnie"
+            "value": "Dzień 1"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sua sequência cresce"
+            "value": "Dia 1"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "A tua sequência cresce"
+            "value": "Dia 1"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seria ta crește"
+            "value": "Ziua 1"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Твоя серия растёт"
+            "value": "День 1"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tvoja séria rastie"
+            "value": "Deň 1"
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tvoj niz raste"
+            "value": "Dan 1"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Din svit växer"
+            "value": "Dag 1"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "உங்கள் தொடர்ச்சி வளர்கிறது"
+            "value": "நாள் 1"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "మీ స్ట్రీక్ పెరుగుతోంది"
+            "value": "రోజు 1"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "สตรีคของคุณเพิ่มขึ้นแล้ว"
+            "value": "วันที่ 1"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Serin büyüyor"
+            "value": "1. gün"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Твоя серія росте"
+            "value": "День 1"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "آپ کا سلسلہ بڑھ رہا ہے"
+            "value": "پہلا دن"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chuỗi của bạn dài thêm"
+            "value": "Ngày 1"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "连续打卡又多一天"
+            "value": "第 1 天"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "連續打卡又多一天"
+            "value": "第 1 天"
           }
         }
       }
     },
-    "shake.streak.headline.counting": {
-      "comment": "Shake confirm headline after the first shake; the number is the current streak",
+    "shake.streak.days_in_a_row": {
+      "comment": "Shake confirm ending heading: the streak once today is logged, 2 or more. %lld = number of days [standard]",
       "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld day in a row"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld days in a row"
+                }
+              }
+            }
+          }
+        },
         "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld والعدّ مستمر"
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يوم متتالٍ"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يوم متتالٍ"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يومان متتاليان"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld أيام متتالية"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يومًا متتالية"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يوم متتالٍ"
+                }
+              }
+            }
           }
         },
         "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld, আর বেড়েই চলেছে"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "টানা %lld দিন"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "টানা %lld দিন"
+                }
+              }
+            }
           }
         },
         "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld i sumant"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dia seguit"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dies seguits"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dies seguits"
+                }
+              }
+            }
           }
         },
         "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld a přibývá"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld den v řadě"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dny v řadě"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dne v řadě"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dní v řadě"
+                }
+              }
+            }
           }
         },
         "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld og tæller stadig"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dag i træk"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dage i træk"
+                }
+              }
+            }
           }
         },
         "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld und es geht weiter"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Tag in Folge"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Tage in Folge"
+                }
+              }
+            }
           }
         },
         "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld και συνεχίζεις"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld and counting"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld y sumando"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld ja jatkuu"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld et ça continue"
-          }
-        },
-        "gu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld, અને સ્ટ્રીક ચાલુ છે"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld, और सिलसिला जारी है"
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld i sve više"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld, és csak nő"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld dan terus bertambah"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld e si continua"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld、記録更新中"
-          }
-        },
-        "kn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld, ಮುಂದುವರಿಯುತ್ತಿದೆ"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld, 계속 이어가는 중"
-          }
-        },
-        "ml": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld, തുടരുന്നു"
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld, आणि सलग मालिका सुरूच आहे"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld dan terus bertambah"
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld og teller fortsatt"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld en de teller loopt door"
-          }
-        },
-        "or": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld, ଜାରି ରହିଛି"
-          }
-        },
-        "pa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld, ਤੇ ਸਟ੍ਰੀਕ ਜਾਰੀ ਹੈ"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld i wciąż rośnie"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld e contando"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld e a contar"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld și continuă"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld, и счёт идёт"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld a pribúda"
-          }
-        },
-        "sl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld in vedno več"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld och fortsätter"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld, தொடர்கிறது"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld, కొనసాగుతోంది"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld และยังไปต่อ"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld ve devam ediyor"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld, і лік триває"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld اور جاری ہے"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld và vẫn tiếp tục"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld，还在继续"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld，還在繼續"
-          }
-        }
-      }
-    },
-    "shake.streak.headline.almost_count": {
-      "comment": "Shake confirm headline after the second shake; the number is the streak it is about to reach",
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اقتربتِ من %lld"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld হতে আর একটু"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gairebé %lld"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Skoro %lld"
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Næsten %lld"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fast %lld"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Σχεδόν %lld"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Almost %lld"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ημέρα στη σειρά"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ημέρες στη σειρά"
+                }
+              }
+            }
           }
         },
         "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Casi %lld"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld día seguido"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld días seguidos"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld días seguidos"
+                }
+              }
+            }
           }
         },
         "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Melkein %lld"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld päivä putkeen"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld päivää putkeen"
+                }
+              }
+            }
           }
         },
         "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Presque %lld"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld jour de suite"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld jours de suite"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld jours de suite"
+                }
+              }
+            }
           }
         },
         "gu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld થવામાં થોડું જ બાકી"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "સતત %lld દિવસ"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "સતત %lld દિવસ"
+                }
+              }
+            }
           }
         },
         "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld तक बस थोड़ा और"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "लगातार %lld दिन"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "लगातार %lld दिन"
+                }
+              }
+            }
           }
         },
         "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Skoro %lld"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dan zaredom"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dana zaredom"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dana zaredom"
+                }
+              }
+            }
           }
         },
         "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Majdnem %lld"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld nap egymás után"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld nap egymás után"
+                }
+              }
+            }
           }
         },
         "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hampir %lld"
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld hari berturut-turut"
+                }
+              }
+            }
           }
         },
         "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quasi %lld"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld giorno di fila"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld giorni di fila"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld giorni di fila"
+                }
+              }
+            }
           }
         },
         "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "あと少しで%lld"
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld日連続"
+                }
+              }
+            }
           }
         },
         "kn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld ತಲುಪಲು ಇನ್ನು ಸ್ವಲ್ಪವೇ"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ಸತತ %lld ದಿನ"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ಸತತ %lld ದಿನಗಳು"
+                }
+              }
+            }
           }
         },
         "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "곧 %lld"
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld일 연속"
+                }
+              }
+            }
           }
         },
         "ml": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld-ലെത്താൻ ഇനി കുറച്ചുകൂടി"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "തുടർച്ചയായി %lld ദിവസം"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "തുടർച്ചയായി %lld ദിവസം"
+                }
+              }
+            }
           }
         },
         "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld होण्यासाठी थोडेच बाकी"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "सलग %lld दिवस"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "सलग %lld दिवस"
+                }
+              }
+            }
           }
         },
         "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hampir %lld"
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld hari berturut-turut"
+                }
+              }
+            }
           }
         },
         "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nesten %lld"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dag på rad"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dager på rad"
+                }
+              }
+            }
           }
         },
         "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bijna %lld"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dag op rij"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dagen op rij"
+                }
+              }
+            }
           }
         },
         "or": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld ପାଇଁ ଆଉ ଟିକିଏ ବାକି"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ଲଗାତାର %lld ଦିନ"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ଲଗାତାର %lld ଦିନ"
+                }
+              }
+            }
           }
         },
         "pa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld ਤੱਕ ਬੱਸ ਥੋੜ੍ਹਾ ਹੋਰ"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ਲਗਾਤਾਰ %lld ਦਿਨ"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ਲਗਾਤਾਰ %lld ਦਿਨ"
+                }
+              }
+            }
           }
         },
         "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prawie %lld"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dzień z rzędu"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dni z rzędu"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dni z rzędu"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dnia z rzędu"
+                }
+              }
+            }
           }
         },
         "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quase %lld"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dia seguido"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dias seguidos"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dias seguidos"
+                }
+              }
+            }
           }
         },
         "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quase %lld"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dia seguido"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dias seguidos"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dias seguidos"
+                }
+              }
+            }
           }
         },
         "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aproape %lld"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld zi la rând"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld zile la rând"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld de zile la rând"
+                }
+              }
+            }
           }
         },
         "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Почти %lld"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld день подряд"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld дня подряд"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld дней подряд"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld дня подряд"
+                }
+              }
+            }
           }
         },
         "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Skoro %lld"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld deň v rade"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dni v rade"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dňa v rade"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dní v rade"
+                }
+              }
+            }
           }
         },
         "sl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Skoraj %lld"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dan zapored"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dni zapored"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dni zapored"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dni zapored"
+                }
+              }
+            }
           }
         },
         "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nästan %lld"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dag i rad"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dagar i rad"
+                }
+              }
+            }
           }
         },
         "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld-ஐ எட்ட இன்னும் கொஞ்சம்தான்"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "தொடர்ந்து %lld நாள்"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "தொடர்ந்து %lld நாட்கள்"
+                }
+              }
+            }
           }
         },
         "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld చేరడానికి ఇంకొంచెం"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "వరుసగా %lld రోజు"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "వరుసగా %lld రోజులు"
+                }
+              }
+            }
           }
         },
         "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "อีกนิดจะถึง %lld"
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ต่อเนื่อง %lld วัน"
+                }
+              }
+            }
           }
         },
         "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Neredeyse %lld"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld gün üst üste"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld gün üst üste"
+                }
+              }
+            }
           }
         },
         "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Майже %lld"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld день поспіль"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld дні поспіль"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld днів поспіль"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld дня поспіль"
+                }
+              }
+            }
           }
         },
         "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تقریباً %lld"
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "لگاتار %lld دن"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "لگاتار %lld دن"
+                }
+              }
+            }
           }
         },
         "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sắp đạt %lld"
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ngày liên tiếp"
+                }
+              }
+            }
           }
         },
         "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "快到 %lld 了"
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "连续 %lld 天"
+                }
+              }
+            }
           }
         },
         "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "快到 %lld 了"
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "連續 %lld 天"
+                }
+              }
+            }
           }
         }
       }

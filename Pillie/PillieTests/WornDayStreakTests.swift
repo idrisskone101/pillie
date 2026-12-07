@@ -77,7 +77,7 @@ final class WornDayStreakTests: XCTestCase {
         XCTAssertEqual(tone(store, "2026-05-09"), .plain, "nothing says a patch is on")
         XCTAssertEqual(tone(store, "2026-05-11"), .plain)
         XCTAssertEqual(doneChip(store), 7)
-        XCTAssertEqual(store.streakAfterCompleting(store.todayLog), 1)
+        XCTAssertEqual(store.shakeWeek(after: store.todayLog).streak, 1)
 
         store.logCatchUp()
 

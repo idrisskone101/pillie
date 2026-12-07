@@ -31,7 +31,8 @@ struct HomeView: View {
     /// card: a card on its way out still lays out, and must not write over the card that replaced it.
     @State private var pillSpot = ScreenSpot()
     @State private var dishSpot = ScreenSpot()
-    @State private var shakeStreakChange = StreakChange.none
+    /// The streak and the week the shake screen ends on, read before the log.
+    @State private var shakeStreak: ShakeStreak?
     @State private var showBlockingSetup = false
     @State private var blockingEditorSurface: AnalyticsBlockerSetupSurface = .homeBlockingCard
     @State private var showBlockingPaywall = false
@@ -570,10 +571,10 @@ struct HomeView: View {
             if shake == .covered || shake == .landed { shake = .idle }
             shakeLog = nil
         }) {
-            if let shown = shakeLog ?? store.todayLog {
+            if let shown = shakeLog ?? store.todayLog, let shakeStreak {
                 ShakeConfirmView(
                     action: shown.action,
-                    streak: shakeStreakChange,
+                    streak: shakeStreak,
                     origin: { shakeOrigin(tone: state.tone, card: state.card) },
                     onConfirm: { landCheckIn(shown) },
                     onLeave: shakeLeft,
@@ -743,10 +744,7 @@ struct HomeView: View {
             shakeLog = store.todayLog
             stripAtShake = screenState.strip
             shake = .covered
-            shakeStreakChange = StreakChange(
-                before: store.currentStreak,
-                after: store.streakAfterCompleting(shakeLog)
-            )
+            shakeStreak = ShakeStreak(before: store.currentStreak, week: store.shakeWeek(after: shakeLog))
             // The card grows into the screen itself, so the cover arrives with no slide of its own.
             withoutAnimation { showShakeConfirm = true }
             tabCapsule?.setCovered(true)

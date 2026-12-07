@@ -35,7 +35,7 @@ shot start-day-due
 tap --id homeTakeButton
 wait id shakeTapToConfirmFallback 10
 tap --id shakeTapToConfirmFallback
-wait text "Ring inserted at" 10
+wait id shakeWeekRow 10
 wait text "In today" 15
 shot start-day-logged
 openurl pillie://debug/fixed-now?at=off

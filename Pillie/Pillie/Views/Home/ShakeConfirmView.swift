@@ -46,7 +46,7 @@ struct ShakeConfirmationInteractionFeedback {
 
 struct ShakeConfirmView: View {
     let action: DoseScheduleAction
-    let streak: StreakChange
+    let streak: ShakeStreak
     /// Where Home's card is now: read when the screen opens, and again when it leaves.
     let origin: () -> ShakeOrigin?
     /// Logs the check-in. Home puts its card in the taken layout before the way back starts.
@@ -61,45 +61,48 @@ struct ShakeConfirmView: View {
     @Environment(\.locale) private var locale
     @State private var shakeManager: ShakeDetectionManager
     @State private var hasConfirmed = false
-    @State private var revealedAt: Date?
+    @State private var isRevealed = false
     @State private var from: ShakeOrigin?
-    /// The plate's place on the settled screen, in global points.
-    @State private var plateRest: CGRect?
+    /// The circle's place on the settled screen, in global points. The plate rests at its centre.
+    @State private var circleRest: CGRect?
+    /// One per shake that lands: the circle wobbles and the plate wiggles.
+    @State private var wobbles = 0
     @State private var motion = Motion()
-    private let shakeFeedback = ShakeConfirmationInteractionFeedback()
+    @State private var haptics = ShakeHaptics()
     private let performanceTier = PerformanceTier.current
 
     /// Where each part of the transition stands. Every flag animates on its own curve (`ShakeMotion`).
     private struct Motion: Equatable {
         var hasOpened = false
-        /// The surface fills the screen and the plate is in its place.
+        /// The coral is the circle and the plate is in its place.
         var grown = false
-        /// The patch over the card's own place: its content fades under it.
+        /// The coral covers the card's own content.
         var veiled = false
+        /// The cream page covers Home around the coral.
+        var paged = false
         /// The foil blister on its white plate shows, not the small pill.
         var plated = false
         var contentShown = false
         var contentRisen = false
-        /// Grown and at rest: nothing is clipped to the surface any more.
-        var settled = false
         var leave: ShakeLeave?
         /// Reduce Motion's whole-screen fade.
         var faded = false
     }
 
-    private static let stageSize = CGSize(width: 390, height: 372)
+    /// Board "A3 · The circle", on the 390 x 844 phone: the circle is 334 across.
+    private static let stageSize = CGSize(width: 390, height: 334)
+    private static let circleDiameter: CGFloat = 334
     private static let halftoneSize = CGSize(width: 374, height: 372)
     private static let plateDiameter: CGFloat = 236
     /// The clips were drawn for the old 270 plinth. This puts the blister 203 across on the 236 plate, as on the board.
     private static let clipScale: CGFloat = 0.857
-    private static let autoConfirmDelay: Duration = .seconds(1.6)
     private static let shakesWithoutAClip = 3
     /// Time for Home to lay its card out in the taken layout under the cover.
     private static let landingLayoutWait: Duration = .milliseconds(50)
 
     init(
         action: DoseScheduleAction,
-        streak: StreakChange,
+        streak: ShakeStreak,
         origin: @escaping () -> ShakeOrigin?,
         onConfirm: @escaping () -> Void,
         onLeave: @escaping (ShakeLeave) -> Void,
@@ -121,14 +124,9 @@ struct ShakeConfirmView: View {
         ShakeProgress(shakes: shakeManager.shakeCount, total: shakeManager.requiredShakes)
     }
 
-    private var isRevealed: Bool { revealedAt != nil }
-
     private var shownProgress: ShakeProgress { progress.shown(revealed: isRevealed) }
 
     private var clip: ShakeClip? { ShakeClip(action: action) }
-    private var digits: StreakOdometerDigits {
-        StreakOdometerDigits(from: streak.before, to: streak.after)
-    }
 
     private var stageAnimation: Animation {
         PillieMotion.animation(for: .rewardSpring, accessibilityReduceMotion: accessibilityReduceMotion)
@@ -142,6 +140,14 @@ struct ShakeConfirmView: View {
     /// Today's pill travels only when Home showed one.
     private var travelFrom: CGRect? { isCalm ? nil : from?.pill }
 
+    /// The plate's place at rest: the circle's centre, at the stage's scale.
+    private var plateRest: CGRect? {
+        circleRest.map { circle in
+            let side = circle.width * Self.plateDiameter / Self.circleDiameter
+            return CGRect(x: circle.midX - side / 2, y: circle.midY - side / 2, width: side, height: side)
+        }
+    }
+
     private var eyebrow: String {
         guard action.method == .pill else {
             let dayOfTotal = SettingsPresentation.cycleDay(day: action.cycleDay, total: action.cycleLength, locale: locale)
@@ -153,16 +159,13 @@ struct ShakeConfirmView: View {
         return "\(weekday) · \(pill)"
     }
 
-    private var foreground: Color { isRevealed ? .white : PillieTheme.textPrimary }
-
     /// Coral on the screen. On the way it is the card's colour (amber on a late day), and
-    /// after a check-in the surface is coral again before it lands.
+    /// after a check-in the circle is coral again as it lands.
     private var surfaceColor: Color {
         switch motion.leave {
         case .cancelled: from?.fill ?? PillieTheme.coral
         case .checkedIn: PillieTheme.coral
-        case nil:
-            if isRevealed { PillieTheme.patchChangeRose } else if motion.grown { PillieTheme.coral } else { from?.fill ?? PillieTheme.coral }
+        case nil: motion.grown ? PillieTheme.coral : from?.fill ?? PillieTheme.coral
         }
     }
 
@@ -181,7 +184,6 @@ struct ShakeConfirmView: View {
                 screenContent
                     .padding(insets)
                     .frame(width: screen.width, height: screen.height)
-                    .clipShape(clip(screen: screen))
             }
             .frame(width: screen.width, height: screen.height)
             .ignoresSafeArea()
@@ -190,21 +192,28 @@ struct ShakeConfirmView: View {
         .presentationBackground(.clear)
         .animation(stageAnimation, value: progress)
         .animation(stageAnimation, value: isRevealed)
-        .onChange(of: plateRest != nil, initial: true) { _, measured in
+        .onChange(of: circleRest != nil, initial: true) { _, measured in
             if measured { open() }
         }
         .onDisappear {
             shakeManager.stopDetecting()
+            haptics.stop()
         }
         .onChange(of: shakeManager.shakeCount) { oldValue, newValue in
             guard newValue > oldValue else { return }
             if shakeManager.isComplete {
                 shakeManager.stopDetecting()
             }
-            shakeFeedback.shakeLanded(on: progress, accessibilityReduceMotion: accessibilityReduceMotion)
+            if !isCalm { wobbles += 1 }
         }
         .task(id: motion.hasOpened) {
             guard motion.hasOpened else { return }
+            // After the opening frame, and before the first shake can land.
+            let total = shakeManager.requiredShakes
+            haptics.prepare(shakes: total)
+            shakeManager.onShake = { [haptics] count in
+                haptics.shakeLanded(ShakeProgress(shakes: count, total: total))
+            }
             try? await Task.sleep(for: isCalm ? ShakeMotion.calmDetectionAfterOpen : ShakeMotion.detectionAfterOpen)
             // Starting resets the count, so a tap that beat the plate keeps its shakes.
             guard !Task.isCancelled, motion.leave == nil, shakeManager.shakeCount == 0 else { return }
@@ -213,7 +222,7 @@ struct ShakeConfirmView: View {
         .task(id: isRevealed) {
             guard isRevealed else { return }
             do {
-                try await Task.sleep(for: Self.autoConfirmDelay)
+                try await Task.sleep(for: ShakeMotion.endingHold)
             } catch {
                 return
             }
@@ -232,29 +241,41 @@ struct ShakeConfirmView: View {
 
     // MARK: - Surface
 
+    /// The cream page with the coral circle open in it, and the halftone inside the coral.
+    /// Page and coral wobble together, so the page never opens a gap onto Home.
     @ViewBuilder
     private func surface(screen: CGRect) -> some View {
-        if let from, !isCalm {
-            ShakeSurfaceShape.resting(on: from, grown: motion.grown, screen: screen, cutsOutCard: !motion.settled)
-                .fill(surfaceColor, style: FillStyle(eoFill: true))
-            // Half a point wider than the cut-out, so the two edges never leave a seam.
-            // It stays in the tree on the settled screen, where it is the surface's own colour.
-            RoundedRectangle(cornerRadius: ShakeMotion.cardRadius, style: .continuous)
-                .fill(surfaceColor)
-                .frame(width: from.card.width + 1, height: from.card.height + 1)
-                .position(x: from.card.midX, y: from.card.midY)
+        if let circle = circleRest {
+            let card = isCalm ? nil : from?.card
+            ZStack(alignment: .topLeading) {
+                ShakeSurfaceShape.resting(on: card, grown: motion.grown, circle: circle, isPage: true)
+                    .fill(PillieTheme.bg, style: FillStyle(eoFill: true))
+                    .opacity(motion.paged ? 1 : 0)
+
+                ZStack(alignment: .topLeading) {
+                    Rectangle().fill(surfaceColor)
+                    halftone(in: circle)
+                }
+                .clipShape(ShakeSurfaceShape.resting(on: card, grown: motion.grown, circle: circle))
                 .opacity(motion.veiled ? 1 : 0)
-        } else {
-            surfaceColor
+            }
+            .frame(width: screen.width, height: screen.height)
+            .modifier(ShakeJelly(
+                trigger: wobbles,
+                anchor: UnitPoint(x: circle.midX / screen.width, y: circle.midY / screen.height)
+            ))
         }
     }
 
-    /// The screen's content shows only inside the surface until the surface is the screen.
-    private func clip(screen: CGRect) -> ShakeSurfaceShape {
-        guard let from, !isCalm, !motion.settled else {
-            return ShakeSurfaceShape(frame: screen, radius: 0)
-        }
-        return .resting(on: from, grown: motion.grown, screen: screen, cutsOutCard: false)
+    private func halftone(in circle: CGRect) -> some View {
+        let scale = circle.width / Self.circleDiameter
+        return Image("ShakeHalftone\(shownProgress.halftoneIndex)")
+            .resizable()
+            .frame(width: Self.halftoneSize.width * scale, height: Self.halftoneSize.height * scale)
+            .transaction { $0.animation = nil }
+            .modifier(StageEntrance(shown: motion.contentShown, risen: motion.contentRisen))
+            .position(x: circle.midX, y: circle.midY)
+            .accessibilityHidden(true)
     }
 
     // MARK: - Opening and leaving
@@ -264,22 +285,20 @@ struct ShakeConfirmView: View {
         motion.hasOpened = true
         if isCalm {
             motion.grown = true
+            motion.veiled = true
+            motion.paged = true
             motion.plated = true
             motion.contentShown = true
             motion.contentRisen = true
-            motion.settled = true
             withAnimation(ShakeMotion.calmFade) { motion.faded = true }
             return
         }
         #if DEBUG || PILLIE_FRAME_PROBE
         TabSwitchFrameProbe.shared.beginTransition(label: "shake-open", duration: 0.7)
         #endif
-        withAnimation(PillieMotion.animation(for: .surfaceOpen)) {
-            motion.grown = true
-        } completion: {
-            if motion.leave == nil { motion.settled = true }
-        }
+        withAnimation(PillieMotion.animation(for: .surfaceOpen)) { motion.grown = true }
         withAnimation(ShakeMotion.veilIn) { motion.veiled = true }
+        withAnimation(ShakeMotion.pageIn) { motion.paged = true }
         motion.plated = true
         motion.contentShown = true
         motion.contentRisen = true
@@ -305,7 +324,6 @@ struct ShakeConfirmView: View {
             duration: leave == .checkedIn ? 0.9 : 0.6
         )
         #endif
-        motion.settled = false
         motion.contentShown = false
         motion.plated = false
         withAnimation(PillieMotion.animation(for: .surfaceClose)) {
@@ -314,14 +332,16 @@ struct ShakeConfirmView: View {
         }
         withAnimation(ShakeMotion.veilOut) {
             motion.veiled = false
+            motion.paged = false
         } completion: {
             onDismiss()
         }
     }
 
     private func reveal() {
-        guard revealedAt == nil else { return }
-        revealedAt = PillieClock.now
+        guard !isRevealed else { return }
+        isRevealed = true
+        haptics.revealed()
     }
 
     private func confirm() {
@@ -336,31 +356,32 @@ struct ShakeConfirmView: View {
 
     // MARK: - Screen
 
-    /// Board "A2 · Touch, refined", Shake: heading, the 372 stage, the streak tile, the two buttons.
+    /// Board "A3 · The circle": the corner buttons, the heading, the circle, the dots that
+    /// become the week, the two buttons.
     private var screenContent: some View {
         VStack(spacing: 0) {
+            topBar
+                .padding(.top, 4)
+                .padding(.horizontal, 20)
+                .modifier(entrance(0))
+
             header
-                .padding(.top, 26)
+                .padding(.top, 14)
                 .padding(.horizontal, PillieTheme.screenHorizontalPadding)
                 .modifier(entrance(0))
+
+            Spacer(minLength: 16)
 
             stageArea
                 .layoutPriority(1)
 
-            Group {
-                if let revealedAt {
-                    loggedNote(at: revealedAt)
-                } else {
-                    streakTile
-                }
-            }
-            .transition(.opacity)
-            .padding(.horizontal, PillieTheme.screenHorizontalPadding)
-            .modifier(entrance(1))
+            progressSlot
+                .padding(.top, 14)
+                .modifier(entrance(1))
 
             actions
-                .padding(.top, 44)
-                .padding(.horizontal, PillieTheme.screenHorizontalPadding)
+                .padding(.top, 30)
+                .padding(.horizontal, 20)
 
             Spacer(minLength: 12)
         }
@@ -370,20 +391,46 @@ struct ShakeConfirmView: View {
         ShakeEntrance(shown: motion.contentShown, risen: motion.contentRisen, delay: ShakeMotion.contentDelays[order])
     }
 
+    private var topBar: some View {
+        HStack {
+            Button {
+                leave(.cancelled)
+            } label: {
+                PillieIcon(.x, tone: .ink, size: 16)
+                    .frame(width: 40, height: 40)
+                    .background(Circle().fill(PillieTheme.cardWhite))
+                    .overlay(Circle().strokeBorder(PillieTheme.listLine, lineWidth: 1))
+                    .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(PillieLocalization.string("global.action.cancel", locale: locale))
+            .accessibilityIdentifier("shakeClose")
+            .opacity(progress.isDone ? 0 : 1)
+            .disabled(progress.isDone)
+
+            Spacer(minLength: 12)
+
+            if !streak.isEmpty {
+                ShakeStreakChip(count: isRevealed ? streak.after : streak.before, isLit: isRevealed, bumps: !isCalm)
+            }
+        }
+        .frame(height: 40)
+    }
+
     private var header: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: 4) {
             Text(eyebrow)
                 .font(.pillie(15, weight: .medium))
-                .foregroundStyle(foreground.opacity(isRevealed ? 1 : 0.7))
+                .foregroundStyle(PillieTheme.textMuted)
                 .paperLineHeight(20, fontSize: 15)
 
             Text(shownProgress.headline(streak: streak).text(locale: locale))
-                .font(.pillie(34, weight: .extraBold))
-                .pillieTracking(-0.68)
-                .foregroundStyle(foreground)
+                .font(.pillie(31, weight: .bold))
+                .pillieTracking(-0.62)
+                .foregroundStyle(PillieTheme.textPrimary)
                 .lineLimit(2)
                 .minimumScaleFactor(0.7)
-                .paperLineHeight(38, fontSize: 34)
+                .paperLineHeight(38, fontSize: 31)
                 .contentTransition(.opacity)
         }
         .multilineTextAlignment(.center)
@@ -422,22 +469,14 @@ struct ShakeConfirmView: View {
 
     private var stageContent: some View {
         ZStack {
-            Image("ShakeHalftone\(shownProgress.halftoneIndex)")
-                .resizable()
-                .frame(width: Self.halftoneSize.width, height: Self.halftoneSize.height)
-                .opacity(isRevealed ? 0.5 : 1)
-                .transaction { $0.animation = nil }
-                .modifier(StageEntrance(shown: motion.contentShown, risen: motion.contentRisen))
-                .accessibilityHidden(true)
-
-            // The plate's place at rest. It sits beside the plate, outside its travel, so the
+            // The circle's place at rest. It sits beside the plate, outside its travel, so the
             // measure never follows the movement it drives.
             Color.clear
-                .frame(width: Self.plateDiameter, height: Self.plateDiameter)
+                .frame(width: Self.circleDiameter, height: Self.circleDiameter)
                 .onGeometryChange(for: CGRect.self) {
                     $0.frame(in: .global)
                 } action: { rest in
-                    plateRest = rest
+                    circleRest = rest
                 }
 
             if travelFrom != nil {
@@ -452,18 +491,10 @@ struct ShakeConfirmView: View {
                 .accessibilityHidden(true)
             }
 
-            if isRevealed {
-                heroCounter
-                    .opacity(motion.contentShown ? 1 : 0)
-                    .animation(ShakeMotion.contentOut, value: motion.contentShown)
-                    .transition(.scale(scale: 0.6).combined(with: .opacity))
-            } else {
-                plinth
-                    .transition(.scale(scale: 0.5).combined(with: .opacity))
-            }
+            plinth
 
             if travelFrom != nil, isRevealed {
-                // The popped blister that lands back on today's slot.
+                // The popped blister that lands back on today's slot, without the pill that came out.
                 plate {
                     Image(clip?.poses.last?.shell ?? "ShakeLayerBlisterEmpty")
                         .resizable()
@@ -527,8 +558,11 @@ struct ShakeConfirmView: View {
                     }
             }
         }
+        .modifier(ShakeWiggle(trigger: wobbles))
         if travelFrom != nil {
             stage
+                .opacity(isRevealed && motion.leave == .checkedIn ? 0 : 1)
+                .animation(.linear(duration: 0.08), value: motion.leave)
                 .opacity(motion.plated ? 1 : 0)
                 .animation(motion.plated ? ShakeMotion.plateIn : ShakeMotion.plateOut, value: motion.plated)
                 .modifier(travel)
@@ -537,76 +571,35 @@ struct ShakeConfirmView: View {
         }
     }
 
-    /// The white streak tile (it was tried as glass and dropped).
-    private var streakTile: some View {
-        HStack(spacing: 16) {
-            PillieIcon(.flame, tone: .coral, size: 22)
-                .frame(width: 18, height: 22)
-                .accessibilityHidden(true)
-
-            StreakOdometer(digits: digits, progress: progress.fraction, size: .compact)
-
-            Text(PillieLocalization.string("today.streak.title", locale: locale))
-                .font(.pillie(16, weight: .bold))
-                .foregroundStyle(PillieTheme.textPrimary)
-                .paperLineHeight(20, fontSize: 16)
-                .lineLimit(2)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(.vertical, 12)
-        .padding(.horizontal, 22)
-        .background(Color.white, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .shadow(color: PillieTheme.cardShadow, radius: PillieTheme.cardShadowRadius, y: PillieTheme.cardShadowY)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(PillieLocalization.string("today.streak.title", locale: locale))
-        .accessibilityValue("\(progress.isDone ? streak.after : streak.before)")
-    }
-
-    private var heroCounter: some View {
-        VStack(spacing: 14) {
-            flame(side: 48)
-
-            StreakOdometer(digits: digits, progress: 1, size: .hero)
-
-            Text(PillieLocalization.string("today.streak.title", locale: locale))
-                .font(.pillie(14, weight: .bold))
-                .textCase(.uppercase)
-                .pillieTracking(1.68)
-                .foregroundStyle(PillieTheme.textPrimary)
-        }
-        .padding(.top, 28)
-        .padding(.bottom, 26)
-        .frame(width: 320)
-        .background(Color.white, in: RoundedRectangle(cornerRadius: 40))
-        .shadow(color: Color(hex: "78283C").opacity(0.28), radius: 20, y: 20)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(PillieLocalization.string("today.streak.title", locale: locale))
-        .accessibilityValue("\(streak.after)")
-        .accessibilityIdentifier("shakeStreakHero")
-    }
-
-    private func loggedNote(at date: Date) -> some View {
-        Text(ShakeLoggedNote(action: action, regimen: store.pack.regimen).text(
-            loggedAt: date.formatted(.dateTime.hour().minute().locale(locale)),
-            locale: locale
-        ))
-        .font(.pillie(15, weight: .semibold))
-        .foregroundStyle(.white)
-        .padding(.horizontal, 18)
-        .frame(height: 40)
-        .background(Color.white.opacity(0.22), in: Capsule())
-        .accessibilityIdentifier("shakeLoggedNote")
-    }
-
-    private func flame(side: CGFloat) -> some View {
-        Image("StreakFlame")
-            .resizable()
-            .frame(width: side, height: side)
+    /// The shake dots, and in their place after the last shake, the week.
+    private var progressSlot: some View {
+        ZStack(alignment: .top) {
+            HStack(spacing: 7) {
+                ForEach(0..<progress.total, id: \.self) { index in
+                    Circle()
+                        .fill(index < progress.shakes ? PillieTheme.textPrimary : PillieTheme.textPrimary.opacity(0.15))
+                        .frame(width: 12, height: 12)
+                }
+            }
+            .padding(.top, (ShakeWeekRow.markSide - 12) / 2)
+            .opacity(isRevealed ? 0 : 1)
+            .animation(.linear(duration: 0.2), value: isRevealed)
             .accessibilityHidden(true)
+
+            if isRevealed {
+                ShakeWeekRow(
+                    week: streak.week,
+                    label: streak.week.heading.text(locale: locale),
+                    popsIn: !isCalm
+                )
+                .transition(.identity)
+            }
+        }
+        .frame(height: ShakeWeekRow.height, alignment: .top)
     }
 
     private var actions: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 10) {
             Button {
                 if isRevealed {
                     confirm()
@@ -614,13 +607,11 @@ struct ShakeConfirmView: View {
                     shakeManager.fillToComplete()
                 }
             } label: {
-                HStack(spacing: 10) {
-                    PillieIcon(isRevealed ? .checkCircle : .tapHand, tone: .white, size: 22)
-                    Text(PillieLocalization.string(
-                        isRevealed ? "global.action.done" : "today.action.tap_instead",
-                        locale: locale
-                    ))
-                }
+                Text(PillieLocalization.string(
+                    isRevealed ? "global.action.done" : "today.action.tap_instead",
+                    locale: locale
+                ))
+                .contentTransition(.opacity)
             }
             .buttonStyle(ShakeTapButtonStyle())
             .accessibilityIdentifier("shakeTapToConfirmFallback")
@@ -642,6 +633,228 @@ struct ShakeConfirmView: View {
             .opacity(progress.isDone ? 0 : 1)
             .disabled(progress.isDone)
             .modifier(entrance(3))
+        }
+    }
+}
+
+/// The last seven days, today on the right (board "A3 · Week fills in · the states").
+/// Marks pop in from the left on the Reward spring, today last. Calm motion fades them in.
+private struct ShakeWeekRow: View {
+    static let markSide: CGFloat = 38
+    static let gap: CGFloat = 9
+    static let labelGap: CGFloat = 6
+    static let labelHeight: CGFloat = 14
+    static let height = markSide + labelGap + labelHeight
+    /// The band reaches this far past the marks it holds.
+    private static let bandInset: CGFloat = 4
+
+    let week: ShakeWeek
+    /// What VoiceOver reads for the whole row: the heading.
+    let label: String
+    let popsIn: Bool
+
+    @Environment(\.locale) private var locale
+    @State private var isShown = false
+
+    var body: some View {
+        VStack(spacing: Self.labelGap) {
+            HStack(spacing: Self.gap) {
+                ForEach(Array(week.days.enumerated()), id: \.offset) { index, day in
+                    mark(day)
+                        .frame(width: Self.markSide, height: Self.markSide)
+                        .scaleEffect(isShown || !popsIn ? 1 : 0)
+                        .opacity(isShown || popsIn ? 1 : 0)
+                        .animation(appear(at: index), value: isShown)
+                }
+            }
+            .background(alignment: .leading) { band }
+            HStack(spacing: Self.gap) {
+                ForEach(Array(week.days.enumerated()), id: \.offset) { index, day in
+                    weekday(day, isToday: index == week.days.count - 1)
+                        .opacity(isShown ? 1 : 0)
+                        .animation(appear(at: index), value: isShown)
+                }
+            }
+        }
+        .onAppear { isShown = true }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label)
+        .accessibilityIdentifier("shakeWeekRow")
+    }
+
+    private func appear(at index: Int) -> Animation {
+        guard popsIn else { return ShakeMotion.calmFade }
+        return PillieMotion.animation(for: .rewardSpring).delay(ShakeMotion.weekMarkDelay(at: index, of: week.days.count))
+    }
+
+    @ViewBuilder
+    private var band: some View {
+        if let first = week.days.firstIndex(where: \.inStreak) {
+            let count = CGFloat(week.days.count - first)
+            Capsule()
+                .fill(PillieTheme.sage)
+                .frame(
+                    width: count * Self.markSide + (count - 1) * Self.gap + Self.bandInset * 2,
+                    height: Self.markSide + Self.bandInset * 2
+                )
+                .offset(x: CGFloat(first) * (Self.markSide + Self.gap) - Self.bandInset)
+                .opacity(isShown ? 1 : 0)
+                .animation(
+                    popsIn
+                        ? PillieMotion.animation(for: .quick).delay(ShakeMotion.weekMarkDelay(at: first, of: week.days.count))
+                        : ShakeMotion.calmFade,
+                    value: isShown
+                )
+        }
+    }
+
+    @ViewBuilder
+    private func mark(_ day: ShakeWeek.Day) -> some View {
+        let checkGreen = PillieTheme.IconTone.sage.line
+        switch day.mark {
+        case .today:
+            disc(PillieTheme.dark, check: .white)
+        case .taken:
+            day.inStreak ? disc(PillieTheme.cardWhite, check: checkGreen) : disc(PillieTheme.sage, check: checkGreen.opacity(0.45))
+        case .takenLate:
+            day.inStreak ? disc(PillieTheme.cardWhite, check: PillieTheme.amber) : disc(PillieTheme.sage, check: PillieTheme.amber.opacity(0.45))
+        case .rest:
+            Capsule()
+                .fill(day.inStreak ? PillieTheme.verifiedGreen : PillieTheme.hairlineStrong)
+                .frame(width: 14, height: 3.5)
+        case .missed:
+            Circle()
+                .strokeBorder(PillieTheme.hairlineStrong, style: StrokeStyle(lineWidth: 1.5, dash: [3.5, 3]))
+        case .noRecord:
+            Circle()
+                .fill(PillieTheme.hairlineStrong)
+                .frame(width: 6, height: 6)
+        }
+    }
+
+    private func disc(_ fill: Color, check: Color) -> some View {
+        Circle()
+            .fill(fill)
+            .overlay {
+                PillieIcon(.check, tone: .foreground, size: 18)
+                    .foregroundStyle(check)
+            }
+    }
+
+    private func weekday(_ day: ShakeWeek.Day, isToday: Bool) -> some View {
+        Text(day.date.formatted(.dateTime.weekday(.narrow).locale(locale)))
+            .font(.pillie(11, weight: isToday ? .extraBold : .bold))
+            .foregroundStyle(isToday ? PillieTheme.textPrimary : PillieTheme.textFaint)
+            .frame(width: Self.markSide, height: Self.labelHeight)
+    }
+}
+
+/// The streak in the corner. It turns ink with the new number at the reveal, and bumps.
+private struct ShakeStreakChip: View {
+    let count: Int
+    let isLit: Bool
+    let bumps: Bool
+
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        HStack(spacing: 7) {
+            PillieIcon(.flame, tone: isLit ? .coralLine : .coral, size: 18)
+            Text(count, format: .number.locale(locale))
+                .font(.pillie(17, weight: .extraBold))
+                .foregroundStyle(isLit ? Color.white : PillieTheme.textPrimary)
+                .contentTransition(.numericText(value: Double(count)))
+        }
+        .padding(.leading, 12)
+        .padding(.trailing, 15)
+        .frame(height: 40)
+        .background(Capsule().fill(isLit ? PillieTheme.dark : PillieTheme.cardWhite))
+        .overlay(Capsule().strokeBorder(isLit ? Color.clear : PillieTheme.listLine, lineWidth: 1))
+        .keyframeAnimator(initialValue: CGFloat(1), trigger: isLit) { content, scale in
+            content.scaleEffect(scale)
+        } keyframes: { _ in
+            let profile = PillieMotion.profile(for: .rewardSpring)
+            let reward = Spring(response: profile.response ?? 0.35, dampingRatio: profile.dampingFraction ?? 0.6)
+            KeyframeTrack {
+                SpringKeyframe(bumps && isLit ? 1.28 : 1, duration: 0.18, spring: reward)
+                SpringKeyframe(1, duration: 0.27, spring: reward)
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: "\(PillieLocalization.string("today.streak.title", locale: locale)), \(count.formatted(.number.locale(locale)))"))
+    }
+}
+
+/// The circle squashing like jelly on a shake: 400 ms, each step easing out.
+private struct ShakeJelly: ViewModifier {
+    let trigger: Int
+    let anchor: UnitPoint
+
+    private struct Squash {
+        var x: CGFloat = 1
+        var y: CGFloat = 1
+        var angle: Double = 0
+    }
+
+    func body(content: Content) -> some View {
+        content.keyframeAnimator(initialValue: Squash(), trigger: trigger) { view, squash in
+            view
+                .scaleEffect(x: squash.x, y: squash.y, anchor: anchor)
+                .rotationEffect(.degrees(squash.angle), anchor: anchor)
+        } keyframes: { _ in
+            KeyframeTrack(\.x) {
+                LinearKeyframe(1.05, duration: 0.1, timingCurve: .easeOut)
+                LinearKeyframe(0.96, duration: 0.12, timingCurve: .easeOut)
+                LinearKeyframe(1, duration: 0.18, timingCurve: .easeOut)
+            }
+            KeyframeTrack(\.y) {
+                LinearKeyframe(0.95, duration: 0.1, timingCurve: .easeOut)
+                LinearKeyframe(1.04, duration: 0.12, timingCurve: .easeOut)
+                LinearKeyframe(1, duration: 0.18, timingCurve: .easeOut)
+            }
+            KeyframeTrack(\.angle) {
+                LinearKeyframe(-2, duration: 0.1, timingCurve: .easeOut)
+                LinearKeyframe(2, duration: 0.12, timingCurve: .easeOut)
+                LinearKeyframe(0, duration: 0.18, timingCurve: .easeOut)
+            }
+        }
+    }
+}
+
+/// The plate wiggling on a shake: 340 ms, each step easing out.
+private struct ShakeWiggle: ViewModifier {
+    let trigger: Int
+
+    private struct Wiggle {
+        var x: CGFloat = 0
+        var y: CGFloat = 0
+        var angle: Double = 0
+    }
+
+    func body(content: Content) -> some View {
+        content.keyframeAnimator(initialValue: Wiggle(), trigger: trigger) { view, wiggle in
+            view
+                .rotationEffect(.degrees(wiggle.angle))
+                .offset(x: wiggle.x, y: wiggle.y)
+        } keyframes: { _ in
+            KeyframeTrack(\.x) {
+                LinearKeyframe(-9, duration: 0.068, timingCurve: .easeOut)
+                LinearKeyframe(8, duration: 0.085, timingCurve: .easeOut)
+                LinearKeyframe(-4, duration: 0.085, timingCurve: .easeOut)
+                LinearKeyframe(0, duration: 0.102, timingCurve: .easeOut)
+            }
+            KeyframeTrack(\.y) {
+                LinearKeyframe(2, duration: 0.068, timingCurve: .easeOut)
+                LinearKeyframe(-2, duration: 0.085, timingCurve: .easeOut)
+                LinearKeyframe(1, duration: 0.085, timingCurve: .easeOut)
+                LinearKeyframe(0, duration: 0.102, timingCurve: .easeOut)
+            }
+            KeyframeTrack(\.angle) {
+                LinearKeyframe(-7, duration: 0.068, timingCurve: .easeOut)
+                LinearKeyframe(6, duration: 0.085, timingCurve: .easeOut)
+                LinearKeyframe(-3, duration: 0.085, timingCurve: .easeOut)
+                LinearKeyframe(0, duration: 0.102, timingCurve: .easeOut)
+            }
         }
     }
 }

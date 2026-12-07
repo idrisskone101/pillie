@@ -2,8 +2,8 @@
 //  ShakeTransition.swift
 //  Pillie
 //
-//  ENG-266: the Home card grows into the shake screen and back
-//  (MOTION.md "A card grows into a screen", board "A2 · Motion specs", section 1).
+//  ENG-266, A3 · The circle: the Home card squeezes into the shake screen's circle and
+//  stretches back (MOTION.md "A card grows into a screen").
 //
 
 import SwiftUI
@@ -58,13 +58,15 @@ enum ShakeStage: Equatable {
 
 /// The spec table's numbers. Springs come from `PillieMotion`.
 enum ShakeMotion {
-    /// The card's other content fades out in place.
+    /// The card's other content fades out in place under the coral.
     static let veilIn = Animation.easeOut(duration: 0.12)
-    /// On the way back it fades in from 180 to 380 ms.
+    /// The cream page fades in over Home around the card.
+    static let pageIn = Animation.linear(duration: 0.2)
+    /// On the way back the page and the coral fade out from 180 to 380 ms.
     static let veilOut = Animation.linear(duration: 0.2).delay(0.18)
     static let contentOut = Animation.linear(duration: 0.12)
     static let contentRise: CGFloat = 10
-    /// Title, streak tile, tap button, Cancel.
+    /// The heading and the corner buttons, the shake dots, the tap button, Cancel.
     static let contentDelays: [Double] = [0.16, 0.22, 0.26, 0.30]
     static func contentIn(delay: Double) -> Animation {
         .timingCurve(0.2, 0.8, 0.2, 1, duration: 0.32).delay(delay)
@@ -82,6 +84,13 @@ enum ShakeMotion {
     static let calmFade = PillieMotion.animation(for: .entrance, accessibilityReduceMotion: true)
     static let calmDetectionAfterOpen = Duration.milliseconds(220)
 
+    /// Board "A3 · Week fills in": a mark pops in every 55 ms from the left, today last at 620 ms.
+    static func weekMarkDelay(at index: Int, of count: Int) -> Double {
+        index == count - 1 ? 0.62 : Double(index) * 0.055
+    }
+    /// The ending holds before the way back.
+    static let endingHold = Duration.milliseconds(2300)
+
     static let ringAfterLeave = Duration.milliseconds(240)
     static let washAfterRing = Duration.milliseconds(20)
     static let washLength = Duration.milliseconds(450)
@@ -98,18 +107,18 @@ enum ShakeMotion {
     static let capsuleInDelay: TimeInterval = 0.2
 
     static let cardRadius = PillieTheme.cardRadius
-    /// The board's phone corner.
-    static let screenRadius: CGFloat = 48
-    /// The full surface reaches past the screen so its round corners clear a square display.
-    static let screenOverrun: CGFloat = 16
+    /// The page reaches past the screen, so nothing of Home shows at the edges while it
+    /// wobbles with the circle (2 degrees and 5% around the circle's centre).
+    static let pageOverrun: CGFloat = 80
 }
 
-/// The coral surface between the card's frame and the full screen. `cutout` leaves the
-/// card's own place open, so the card's content can fade under a patch of its own.
+/// The coral surface between the card's frame and the circle on the shake screen
+/// (A3 · The circle). As a page it is the cream around the surface: the whole screen
+/// with the surface left open, filled even-odd, so Home's card shows only under the coral.
 struct ShakeSurfaceShape: Shape {
     var frame: CGRect
     var radius: CGFloat
-    var cutout: CGRect?
+    var isPage = false
 
     var animatableData: AnimatablePair<CGRect.AnimatableData, CGFloat> {
         get { AnimatablePair(frame.animatableData, radius) }
@@ -120,19 +129,22 @@ struct ShakeSurfaceShape: Shape {
     }
 
     func path(in rect: CGRect) -> Path {
-        var path = Path(roundedRect: frame, cornerRadius: radius, style: .continuous)
-        if let cutout {
-            path.addPath(Path(roundedRect: cutout, cornerRadius: ShakeMotion.cardRadius, style: .continuous))
-        }
+        var path = isPage
+            ? Path(rect.insetBy(dx: -ShakeMotion.pageOverrun, dy: -ShakeMotion.pageOverrun))
+            : Path()
+        // Continuous at the card's own radius, so it matches Home's card where the two meet;
+        // circular past it, so the circle is round.
+        let style: RoundedCornerStyle = radius > ShakeMotion.cardRadius + 0.5 ? .circular : .continuous
+        path.addPath(Path(roundedRect: frame, cornerRadius: radius, style: style))
         return path
     }
 
-    static func resting(on origin: ShakeOrigin, grown: Bool, screen: CGRect, cutsOutCard: Bool) -> ShakeSurfaceShape {
-        ShakeSurfaceShape(
-            frame: grown ? screen.insetBy(dx: -ShakeMotion.screenOverrun, dy: -ShakeMotion.screenOverrun) : origin.card,
-            radius: grown ? ShakeMotion.screenRadius : ShakeMotion.cardRadius,
-            cutout: cutsOutCard ? origin.card : nil
-        )
+    /// On the card, or grown into `circle`. Without a card it is the circle.
+    static func resting(on card: CGRect?, grown: Bool, circle: CGRect, isPage: Bool = false) -> ShakeSurfaceShape {
+        guard let card, !grown else {
+            return ShakeSurfaceShape(frame: circle, radius: circle.width / 2, isPage: isPage)
+        }
+        return ShakeSurfaceShape(frame: card, radius: ShakeMotion.cardRadius, isPage: isPage)
     }
 }
 
