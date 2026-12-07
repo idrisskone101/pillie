@@ -90,8 +90,8 @@ Run this when anything looks off.
 
 | Action | Time |
 | --- | --- |
-| `make ns-mac-qa` from a stopped Mac, nothing cached (first run after the volume is wiped) | @COLD@ s |
-| `make ns-mac-qa` from a stopped Mac, build cache kept on the volume | @KEPT@ s |
+| `make ns-mac-qa` from a stopped Mac, nothing cached (first run after the volume is wiped) | 226 s |
+| `make ns-mac-qa` from a stopped Mac, build cache kept on the volume | 115 s |
 | `make ns-mac-qa` on a warm Mac, incremental build | 29 s |
 | One `make ns-mac-exec` | about 7 s |
 | `make ns-mac-flow FLOW=smoke`, 17 steps and 2 shots | 33 s on the Mac |
