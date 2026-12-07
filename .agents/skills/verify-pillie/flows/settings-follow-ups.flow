@@ -50,3 +50,7 @@ gesture scroll-down
 tap --id settingsSupplyReminderRow
 wait id supplyReminderDate
 shot supply-once
+tap --label "How often, Daily for a week" --element-type Button
+tap --label "How often, Every other day for a week" --element-type Button
+gone label "How often, Every other day for a week"
+shot new-pack-longest-choice
