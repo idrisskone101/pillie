@@ -894,10 +894,6 @@ class PillStore {
 
     func markActionAsTaken(on date: Date) {
         let day = startOfDaySafe(date)
-        // A check-in from the new-pack reminder is her starting the pack.
-        if day == today, isRefillDue, pack.method != .ring {
-            startNewPack()
-        }
         guard let snapshot = scheduleSnapshot(for: day),
               let due = snapshot.dueAction else { return }
         let targetPack = snapshot.pack

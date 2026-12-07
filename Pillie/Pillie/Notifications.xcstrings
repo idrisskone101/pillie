@@ -7804,271 +7804,271 @@
       }
     },
     "notification.reminder.pill.new_pack.body": {
-      "comment": "Notification body under the new-pack title; the check-in starts the pack",
+      "comment": "Notification body under the new-pack title; tapping opens Home, where the pack is started",
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "خذي الحبة الأولى، ثم انقري هنا للتسجيل."
+            "value": "افتحي Pillie لبدئها."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "প্রথম পিলটি খান, তারপর টিক দিতে এখানে ট্যাপ করুন।"
+            "value": "শুরু করতে Pillie খুলুন।"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pren la primera píndola i després toca aquí per confirmar."
+            "value": "Obre Pillie per començar-lo."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vezmi si první pilulku a pak klepnutím sem odškrtni dnešek."
+            "value": "Otevři Pillie a začni ho."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tag den første pille, og tryk så her for at krydse af."
+            "value": "Åbn Pillie for at starte den."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nimm die erste Pille, dann tippe hier zum Abhaken."
+            "value": "Öffne Pillie, um sie zu starten."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Πάρε το πρώτο χάπι και μετά πάτα εδώ για να το σημειώσεις."
+            "value": "Άνοιξε το Pillie για να την ξεκινήσεις."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Take the first pill, then tap here to check in."
+            "value": "Open Pillie to start it."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toma la primera píldora y luego toca aquí para marcarla."
+            "value": "Abre Pillie para empezarlo."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ota ensimmäinen pilleri ja kuittaa napauttamalla tästä."
+            "value": "Aloita se avaamalla Pillie."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prends la première pilule, puis touche ici pour valider."
+            "value": "Ouvre Pillie pour la commencer."
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "પહેલી ગોળી લો, પછી નોંધ કરવા અહીં ટૅપ કરો."
+            "value": "તે શરૂ કરવા Pillie ખોલો."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "पहली गोली लें, फिर दर्ज करने के लिए यहाँ टैप करें।"
+            "value": "इसे शुरू करने के लिए Pillie खोलें।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uzmi prvu pilulu, pa dodirni ovdje i javi se."
+            "value": "Otvori Pillie i započni ga."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vedd be az első tablettát, aztán koppints ide, és pipáld ki."
+            "value": "Nyisd meg a Pillie-t, és kezdd el."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Minum pil pertama, lalu ketuk di sini untuk check-in."
+            "value": "Buka Pillie untuk memulainya."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prendi la prima pillola, poi tocca qui per confermare."
+            "value": "Apri Pillie per iniziarla."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "最初の1錠を飲んだら、ここをタップして記録してください。"
+            "value": "Pillieを開いて始めましょう。"
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ಮೊದಲ ಮಾತ್ರೆ ತೆಗೆದುಕೊಳ್ಳಿ, ನಂತರ ದಾಖಲಿಸಲು ಇಲ್ಲಿ ಟ್ಯಾಪ್ ಮಾಡಿ."
+            "value": "ಅದನ್ನು ಆರಂಭಿಸಲು Pillie ತೆರೆಯಿರಿ."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "첫 알을 복용하고 여기를 탭해서 체크하세요."
+            "value": "Pillie를 열어 시작하세요."
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "ആദ്യ ഗുളിക കഴിക്കൂ, എന്നിട്ട് രേഖപ്പെടുത്താൻ ഇവിടെ ടാപ്പ് ചെയ്യൂ."
+            "value": "അത് തുടങ്ങാൻ Pillie തുറക്കൂ."
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "पहिली गोळी घ्या, मग नोंद करण्यासाठी इथे टॅप करा."
+            "value": "तो सुरू करण्यासाठी Pillie उघडा."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ambil pil pertama, kemudian ketik di sini untuk sahkan."
+            "value": "Buka Pillie untuk memulakannya."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ta den første pillen, og trykk her for å krysse av."
+            "value": "Åpne Pillie for å starte den."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Neem de eerste pil en tik dan hier om af te vinken."
+            "value": "Open Pillie om ermee te beginnen."
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "ପ୍ରଥମ ପିଲ୍ ଖାଆନ୍ତୁ, ତାପରେ ଦର୍ଜ କରିବାକୁ ଏଠାରେ ଟ୍ୟାପ୍ କରନ୍ତୁ।"
+            "value": "ଏହାକୁ ଆରମ୍ଭ କରିବାକୁ Pillie ଖୋଲନ୍ତୁ।"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਪਹਿਲੀ ਗੋਲੀ ਲਓ, ਫਿਰ ਦਰਜ ਕਰਨ ਲਈ ਇੱਥੇ ਟੈਪ ਕਰੋ।"
+            "value": "ਇਸਨੂੰ ਸ਼ੁਰੂ ਕਰਨ ਲਈ Pillie ਖੋਲ੍ਹੋ।"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Weź pierwszą tabletkę, a potem stuknij tutaj, aby odhaczyć."
+            "value": "Otwórz Pillie, aby je zacząć."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tome a primeira pílula e depois toque aqui para registrar."
+            "value": "Abra o Pillie para começar."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toma a primeira pílula e depois toca aqui para registar."
+            "value": "Abre o Pillie para a começar."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ia prima pilulă, apoi atinge aici ca să bifezi."
+            "value": "Deschide Pillie ca să-l începi."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Прими первую таблетку, потом коснись здесь, чтобы отметиться."
+            "value": "Открой Pillie, чтобы начать её."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vezmi si prvú tabletku a potom ťuknutím sem odškrtni dnešok."
+            "value": "Otvor Pillie a začni ho."
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vzemi prvo tabletko, nato tapni tukaj in odkljukaj."
+            "value": "Odpri Pillie in ga začni."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ta det första p-pillret och tryck sedan här för att bocka av."
+            "value": "Öppna Pillie för att börja på den."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "முதல் மாத்திரையை எடுத்துக்கொள்ளுங்கள், பிறகு பதிவு செய்ய இங்கே தட்டுங்கள்."
+            "value": "அதைத் தொடங்க Pillie-ஐத் திறக்கவும்."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "మొదటి మాత్ర తీసుకోండి, ఆ తర్వాత నమోదు చేయడానికి ఇక్కడ నొక్కండి."
+            "value": "దాన్ని మొదలుపెట్టడానికి Pillie తెరవండి."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "กินยาเม็ดแรก แล้วแตะที่นี่เพื่อเช็กอิน"
+            "value": "เปิด Pillie เพื่อเริ่มแผงใหม่"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İlk hapını al, sonra işaretlemek için buraya dokun."
+            "value": "Başlamak için Pillie'yi aç."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Прийми першу таблетку, потім торкнись тут, щоб відмітитися."
+            "value": "Відкрий Pillie, щоб почати її."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "پہلی گولی لیں، پھر درج کرنے کے لیے یہاں ٹیپ کریں۔"
+            "value": "اسے شروع کرنے کے لیے Pillie کھولیں۔"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uống viên đầu tiên, rồi chạm vào đây để điểm danh."
+            "value": "Mở Pillie để bắt đầu."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "服下第一片后，点按这里打卡。"
+            "value": "打开 Pillie 开始新的一盒。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "服下第一顆後，點一下這裡打卡。"
+            "value": "打開 Pillie 開始新的一盒。"
           }
         }
       }

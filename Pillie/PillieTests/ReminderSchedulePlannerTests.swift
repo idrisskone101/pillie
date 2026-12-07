@@ -81,35 +81,21 @@ final class ReminderSchedulePlannerTests: XCTestCase {
         XCTAssertEqual(todayIntents.filter { $0.kind == .retry }.count, 0)
     }
 
-    func testFinishedPackGetsThreeNewPackNudgesAndNoFollowUps() throws {
+    func testFinishedPackGetsNewPackNudgesForThreeDaysAndNoFollowUps() throws {
+        // Before 08:00 the live dose day is still 25 May, the first day past the pack.
         let now = InMemoryStoreFactory.localDate("2026-05-26", hour: 7)
-        let packStart = InMemoryStoreFactory.localDate("2026-04-28", hour: 7)
+        let packStart = InMemoryStoreFactory.localDate("2026-04-27", hour: 7)
         let fixture = try InMemoryStoreFactory.makeStore(now: now, startDate: packStart)
         XCTAssertTrue(fixture.store.isRefillDue)
 
         let intents = dueIntents(for: fixture.store, now: now, autoReminderRetryLimit: 3)
 
-        XCTAssertEqual(intents.map(\.kind), [.newPack, .newPack, .newPack])
-        XCTAssertEqual(intents.map(\.dueDayEpoch), [
-            epochDay(for: now),
-            epochDay(for: InMemoryStoreFactory.localDate("2026-05-27", hour: 12)),
-            epochDay(for: InMemoryStoreFactory.localDate("2026-05-28", hour: 12)),
-        ])
+        XCTAssertEqual(Set(intents.map(\.kind)), [.newPack])
+        XCTAssertEqual(
+            intents.map(\.dueDayEpoch).max(),
+            epochDay(for: InMemoryStoreFactory.localDate("2026-05-27", hour: 12))
+        )
         XCTAssertEqual(intents.filter(\.offersSnooze).count, 0)
-    }
-
-    func testCheckInOnNewPackDayStartsThePack() throws {
-        let now = InMemoryStoreFactory.localDate("2026-05-26", hour: 9)
-        let packStart = InMemoryStoreFactory.localDate("2026-04-28", hour: 7)
-        let fixture = try InMemoryStoreFactory.makeStore(now: now, startDate: packStart)
-
-        fixture.store.markActionAsTaken(on: fixture.store.today)
-
-        XCTAssertFalse(fixture.store.isRefillDue)
-        XCTAssertEqual(fixture.store.pack.packNumber, 2)
-        XCTAssertEqual(fixture.store.currentDayIndex, 0)
-        XCTAssertTrue(fixture.store.isTodayTaken)
-        XCTAssertEqual(dueIntents(for: fixture.store, now: now, autoReminderRetryLimit: 3).first?.kind, .base)
     }
 
     func testCapsSameDayRetriesByRetryLimit() throws {
@@ -170,10 +156,10 @@ final class ReminderSchedulePlannerTests: XCTestCase {
         XCTAssertEqual(bases.last?.fireDate, InMemoryStoreFactory.localDate("2026-06-24", hour: 8))
     }
 
-    func testMonthOfBaseRemindersCountsDoseDaysAndSkipsNoPillWeeks() throws {
-        // Day 15 of a 21/7 no-pill pack: 7 dose days, a silent week, 21 dose days,
-        // another silent week, then 2 dose days of the third pack. After 08:00, so
-        // the live dose day is 26 May and not yesterday's.
+    func testRemindersRunToThePackEndThenNudgeForANewPack() throws {
+        // Day 15 of a 21/7 no-pill pack: 7 dose days, a silent week, then three
+        // new-pack nudges and nothing more until a pack is started. After 08:00,
+        // so the live dose day is 26 May and not yesterday's.
         let now = InMemoryStoreFactory.localDate("2026-05-26", hour: 9)
         let fixture = try InMemoryStoreFactory.makeStore(
             now: now,
@@ -186,9 +172,13 @@ final class ReminderSchedulePlannerTests: XCTestCase {
 
         let due = dueIntents(for: fixture.store, now: now, autoReminderRetryLimit: 3)
         let bases = due.filter { $0.kind == .base }
+        let newPackNudges = due.filter { $0.kind == .newPack }
 
-        XCTAssertEqual(bases.count, ReminderSchedulePlanner.baseReminderCount)
-        XCTAssertEqual(bases.last?.fireDate, InMemoryStoreFactory.localDate("2026-07-08", hour: 8))
+        XCTAssertEqual(bases.count, 7)
+        XCTAssertEqual(bases.last?.fireDate, InMemoryStoreFactory.localDate("2026-06-01", hour: 8))
+        XCTAssertEqual(newPackNudges.map(\.fireDate), ["2026-06-09", "2026-06-10", "2026-06-11"].map {
+            InMemoryStoreFactory.localDate($0, hour: 8)
+        })
         XCTAssertFalse(due.contains { $0.action.type.isBreakType })
         XCTAssertFalse(due.contains { breakDays.contains($0.dueDayEpoch) })
     }

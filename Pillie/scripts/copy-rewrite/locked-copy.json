@@ -4403,10 +4403,10 @@
       "table": "Notifications",
       "key": "notification.reminder.pill.new_pack.body",
       "create": true,
-      "comment": "Notification body under the new-pack title; the check-in starts the pack",
-      "en": "Take the first pill, then tap here to check in.",
-      "de": "Nimm die erste Pille, dann tippe hier zum Abhaken.",
-      "it": "Prendi la prima pillola, poi tocca qui per confermare."
+      "comment": "Notification body under the new-pack title; tapping opens Home, where the pack is started",
+      "en": "Open Pillie to start it.",
+      "de": "Öffne Pillie, um sie zu starten.",
+      "it": "Apri Pillie per iniziarla."
     },
     {
       "issue": "ENG-272",

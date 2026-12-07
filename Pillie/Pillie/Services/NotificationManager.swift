@@ -575,7 +575,10 @@ final class NotificationManager {
             )
         }
         content.sound = .default
-        content.categoryIdentifier = due.offersSnooze ? plusCategoryID : categoryID
+        // The new-pack nudge carries no Complete action: the pack is started on Home.
+        if due.kind != .newPack {
+            content.categoryIdentifier = due.offersSnooze ? plusCategoryID : categoryID
+        }
         content.userInfo = [
             PayloadKey.dueDayEpoch: due.dueDayEpoch,
             PayloadKey.dueDayTimeZone: calendar.timeZone.identifier,
