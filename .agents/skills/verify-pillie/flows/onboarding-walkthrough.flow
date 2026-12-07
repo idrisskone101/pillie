@@ -33,7 +33,7 @@ shot welcome
 tap --id protectionPlanPrimaryCTA
 
 # missFrequency, tap and go. Cards: missFrequency.<MissFrequency rawValue>.
-wait text "How often do you miss your pill?"
+wait text "How often do you forget?"
 expect-not id protectionPlanPrimaryCTA
 shot miss-frequency
 tap --id missFrequency.sometimes
@@ -48,7 +48,7 @@ shot pain-points-picked
 tap --id protectionPlanPrimaryCTA
 
 # missFeeling, the new question. Mild answers first.
-wait text "What’s it like when you remember late?"
+wait text "How does forgetting feel?"
 shot miss-feeling
 tap --id missFeeling.notMuch
 
@@ -90,7 +90,7 @@ tap --id protectionPlanPrimaryCTA
 tap --label Allow  # UNVERIFIED: iOS system notification-permission alert, not Pillie copy
 
 # riskWindow, tap and go, now right after the reminder time.
-wait text "How soon do you usually take it after the reminder?" 15
+wait text "When do you usually take it?" 15
 shot risk-window
 tap --id riskWindow.rightAfterAlarm
 

@@ -11,7 +11,7 @@ defaults onboardingStep -int 7
 defaults PillieFrameMonitor -bool true
 log start
 launch
-wait text "How often do you miss your pill?" 15
+wait text "How often do you forget?" 15
 sleep 2
 tap --id missFrequency.rarely
 
@@ -23,7 +23,7 @@ tap --id painPoints.busy
 sleep 1
 tap --id protectionPlanPrimaryCTA
 
-wait text "What’s it like when you remember late?"
+wait text "How does forgetting feel?"
 sleep 2
 tap --id missFeeling.notMuch
 
