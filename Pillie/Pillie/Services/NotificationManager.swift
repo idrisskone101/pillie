@@ -392,6 +392,7 @@ final class NotificationManager {
                 smartRemindersEnabled: hasPlusAccess(),
                 cycleTransitionEnabled: store.cycleTransitionNoticeEnabled,
                 supplyReminderEnabled: store.supplyReminderEnabled,
+                newPackNudge: store.newPackNudge,
                 trialGrantDate: SubscriptionManager.shared.trialGrantDate,
                 hasEntitlement: SubscriptionManager.shared.hasEntitlement,
                 trialCohort: hasBlockerSetup() ? .blockerConfigured : .reminderOnly,

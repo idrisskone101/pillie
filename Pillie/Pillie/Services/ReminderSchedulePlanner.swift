@@ -50,8 +50,32 @@ struct ReminderSchedulePlanner {
         case newPack
     }
 
-    /// How many days running a finished pack is nudged before Pillie goes quiet.
-    static let newPackNudgeDays = 3
+    /// The reminder to start a new pack once the last one is over
+    /// (Settings, Supply reminder).
+    struct NewPackNudge: Codable, Equatable {
+        static let everyDaysOptions = [1, 2, 3]
+        static let forDaysOptions = [1, 3, 5, 7]
+
+        var isEnabled = true
+        /// Days from one nudge to the next.
+        var everyDays = 1
+        /// Days past the pack's end after which Pillie goes quiet.
+        var forDays = 3
+
+        /// Whether a nudge lands this many days after the pack ran out.
+        func fires(daysPastPackEnd: Int) -> Bool {
+            isEnabled && daysPastPackEnd < forDays && daysPastPackEnd % max(1, everyDays) == 0
+        }
+
+        /// Stored values outside the offered ones fall back to the defaults.
+        var normalized: NewPackNudge {
+            NewPackNudge(
+                isEnabled: isEnabled,
+                everyDays: Self.everyDaysOptions.contains(everyDays) ? everyDays : 1,
+                forDays: Self.forDaysOptions.contains(forDays) ? forDays : 3
+            )
+        }
+    }
 
     /// Days since the pack ran out, or nil while it is still running. The ring
     /// starts its next cycle by itself when the reinsert is logged.
@@ -95,6 +119,7 @@ struct ReminderSchedulePlanner {
         let cycleTransitionEnabled: Bool
         /// Whether the supply reminder is planned (Settings, Supply reminder).
         var supplyReminderEnabled: Bool = true
+        var newPackNudge = NewPackNudge()
         /// The Reverse Trial grant moment, if any (ADR 0007). Drives the day-10/13
         /// expiry warnings and the day-15 expiry-day notice (#168); `nil` when no
         /// trial was ever granted.
@@ -263,7 +288,7 @@ struct ReminderSchedulePlanner {
             // stale or malformed candidate bypasses DoseScheduleEngine's scan.
             guard action.type.requiresUserAction else { return false }
             if let past = Self.daysPastPackEnd(action.date, pack: input.pack, calendar: input.calendar),
-               past >= Self.newPackNudgeDays {
+               !input.newPackNudge.fires(daysPastPackEnd: past) {
                 return false
             }
             let key = epochDay(for: action.date, calendar: input.calendar)

@@ -106,6 +106,15 @@ enum ScheduleCriticalSettingChange {
         ProductAnalyticsTelemetry.live.supplyReminderSaved()
     }
 
+    static func saveSettingsNewPackNudge(
+        store: PillStore,
+        nudge: ReminderSchedulePlanner.NewPackNudge
+    ) {
+        store.newPackNudge = nudge
+        NotificationManager.shared.requestReschedule(from: store, reason: "settings-new-pack-nudge")
+        ProductAnalyticsTelemetry.live.supplyReminderSaved()
+    }
+
     static func saveSettingsSupplyReminderEnabled(
         store: PillStore,
         enabled: Bool

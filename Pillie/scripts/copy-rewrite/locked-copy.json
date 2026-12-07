@@ -4390,6 +4390,36 @@
     },
     {
       "issue": "follow-up-settings",
+      "table": "Localizable",
+      "key": "settings.new_pack_reminder.toggle",
+      "create": true,
+      "comment": "Supply reminder sheet: switch for the reminder to start a new pack once the last one is over",
+      "en": "Remind me to start a new pack",
+      "de": "An neue Packung erinnern",
+      "it": "Ricordami di iniziare una nuova confezione"
+    },
+    {
+      "issue": "follow-up-settings",
+      "table": "Localizable",
+      "key": "settings.new_pack_reminder.every",
+      "create": true,
+      "comment": "Supply reminder sheet: stepper label for how often the new-pack reminder comes; its value reads \"1 day\" or \"2 days\"",
+      "en": "Remind me every",
+      "de": "Erinnern alle",
+      "it": "Ricordamelo ogni"
+    },
+    {
+      "issue": "follow-up-settings",
+      "table": "Localizable",
+      "key": "settings.new_pack_reminder.for",
+      "create": true,
+      "comment": "Supply reminder sheet: stepper label for how many days the new-pack reminder keeps coming; its value reads \"3 days\"",
+      "en": "Keep reminding for",
+      "de": "Erinnern für",
+      "it": "Continua per"
+    },
+    {
+      "issue": "follow-up-settings",
       "table": "Notifications",
       "key": "notification.reminder.pill.new_pack.title",
       "create": true,

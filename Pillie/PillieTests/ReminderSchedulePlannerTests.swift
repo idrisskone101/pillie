@@ -98,6 +98,17 @@ final class ReminderSchedulePlannerTests: XCTestCase {
         XCTAssertEqual(intents.filter(\.offersSnooze).count, 0)
     }
 
+    func testNewPackNudgeFollowsItsOnOffEveryAndForSettings() {
+        typealias Nudge = ReminderSchedulePlanner.NewPackNudge
+        let firesOn = { (nudge: Nudge) in (0..<10).filter { nudge.fires(daysPastPackEnd: $0) } }
+
+        XCTAssertEqual(firesOn(Nudge()), [0, 1, 2])
+        XCTAssertEqual(firesOn(Nudge(isEnabled: false)), [])
+        XCTAssertEqual(firesOn(Nudge(everyDays: 2, forDays: 7)), [0, 2, 4, 6])
+        XCTAssertEqual(firesOn(Nudge(everyDays: 3, forDays: 1)), [0])
+        XCTAssertEqual(Nudge(everyDays: 4, forDays: 30).normalized, Nudge())
+    }
+
     func testCapsSameDayRetriesByRetryLimit() throws {
         let now = InMemoryStoreFactory.localDate("2026-05-26", hour: 7)
         let fixture = try InMemoryStoreFactory.makeStore(now: now, startDate: now)

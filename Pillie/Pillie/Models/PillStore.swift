@@ -105,6 +105,11 @@ class PillStore {
     var cycleTransitionNoticeEnabled: Bool {
         didSet { UserDefaults.standard.set(cycleTransitionNoticeEnabled, forKey: Self.cycleTransitionNoticeEnabledKey) }
     }
+    var newPackNudge: ReminderSchedulePlanner.NewPackNudge {
+        didSet {
+            UserDefaults.standard.set(try? JSONEncoder().encode(newPackNudge), forKey: Self.newPackNudgeKey)
+        }
+    }
     /// Whether the supply reminder is planned (Settings, Supply reminder). Defaults ON.
     var supplyReminderEnabled: Bool {
         didSet { UserDefaults.standard.set(supplyReminderEnabled, forKey: Self.supplyReminderEnabledKey) }
@@ -288,6 +293,7 @@ class PillStore {
     private static let contraceptiveMethodKey = "pillie_contraceptive_method"
     private static let cycleTransitionNoticeEnabledKey = "pillie_cycle_transition_notice_enabled"
     private static let supplyReminderEnabledKey = "pillie_supply_reminder_enabled"
+    private static let newPackNudgeKey = "pillie_new_pack_nudge"
     private static let customDueReminderTitleKey = "pillie_custom_due_reminder_title"
     private static let customDueReminderBodyKey = "pillie_custom_due_reminder_body"
     private static let customRetryReminderTitleKey = "pillie_custom_retry_reminder_title"
@@ -1617,6 +1623,9 @@ class PillStore {
         // Default ON: the Cycle Transition Notice is a free clarity aid (#123).
         self.cycleTransitionNoticeEnabled = defaults.object(forKey: Self.cycleTransitionNoticeEnabledKey) as? Bool ?? true
         self.supplyReminderEnabled = defaults.object(forKey: Self.supplyReminderEnabledKey) as? Bool ?? true
+        self.newPackNudge = defaults.data(forKey: Self.newPackNudgeKey)
+            .flatMap { try? JSONDecoder().decode(ReminderSchedulePlanner.NewPackNudge.self, from: $0) }?
+            .normalized ?? ReminderSchedulePlanner.NewPackNudge()
 
         self.customDueReminderTitle = defaults.string(forKey: Self.customDueReminderTitleKey) ?? ""
         self.customDueReminderBody = defaults.string(forKey: Self.customDueReminderBodyKey) ?? ""
