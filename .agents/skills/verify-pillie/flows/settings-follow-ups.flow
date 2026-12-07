@@ -3,7 +3,7 @@
 # back on returns the count it had. Pinned to Tue 5 Jan 2027 07:00 UTC, pill 17
 # of 21 + 7, reminder 08:00. iOS keeps no request dated before the real day, so
 # the pin has to stay in the future. app.log holds three dumps; count the
-# pillie_reminder_ requests on 2027-01-05 in each (2, then 1, then 3).
+# pillie_reminder_ requests on 2027-01-05 in each (1, then 2, then 3).
 # The Supply reminder sheet says it comes once.
 fresh
 launch
@@ -20,9 +20,6 @@ wait id settingsFollowUpToggle
 wait label "Follow up every, 15 min"            # at 30, the top of the range
 wait label "Repeat up to, 2 times"              # at 1
 shot follow-ups-default
-note pending at the default (expect the 08:00 reminder and one follow-up at 08:30)
-openurl "pillie://debug/dump-pending-notifications"
-sleep 2
 tap --id settingsFollowUpToggle
 gone text "Repeat up to"
 gone text "Follow up every"
@@ -32,7 +29,11 @@ note pending after switch off (expect the 08:00 reminder only)
 openurl "pillie://debug/dump-pending-notifications"
 sleep 2
 tap --id settingsFollowUpToggle
-wait label "Repeat up to, 2 times"
+wait label "Repeat up to, 2 times"              # back at 1
+sleep 3
+note pending at the default (expect 08:00 and one follow-up at 08:30)
+openurl "pillie://debug/dump-pending-notifications"
+sleep 2
 tap --label "Repeat up to, 2 times" --element-type Button
 wait label "Repeat up to, 3 times"
 tap --id settingsFollowUpToggle
