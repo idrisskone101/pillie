@@ -37,7 +37,7 @@ wait text "Shake to keep it going" 10
 shot pill-open
 record start
 tap --id shakeConfirmStage
-wait text "1 and counting" 5
+wait text "Keep going" 5
 sleep 1
 shot pill-shake-1
 tap --id shakeConfirmStage
@@ -47,7 +47,7 @@ tap --id shakeConfirmStage
 sleep 1
 shot pill-shake-3
 tap --id shakeConfirmStage
-wait text "Almost 2" 5
+wait text "Almost there" 5
 sleep 1
 shot pill-shake-4
 tap --id shakeConfirmStage
@@ -96,7 +96,7 @@ tap --id homeTakeButton
 wait text "Shake to keep it going" 10
 shot patch-change-open
 tap --id shakeConfirmStage
-wait text "7 and counting" 5
+wait text "Keep going" 5
 sleep 1
 shot patch-change-shake-1
 tap --id shakeConfirmStage
@@ -106,7 +106,7 @@ tap --id shakeConfirmStage
 sleep 1
 shot patch-change-shake-3
 tap --id shakeConfirmStage
-wait text "Almost 8" 5
+wait text "Almost there" 5
 sleep 1
 shot patch-change-shake-4
 tap --id shakeConfirmStage
@@ -173,14 +173,14 @@ tap --id homeTakeButton
 wait text "Shake to keep it going" 10
 shot ring-remove-open
 tap --id shakeConfirmStage
-wait text "21 and counting" 5
+wait text "Keep going" 5
 sleep 1
 shot ring-remove-shake-1
 tap --id shakeConfirmStage
 sleep 1
 shot ring-remove-shake-2
 tap --id shakeConfirmStage
-wait text "Almost 22" 5
+wait text "Almost there" 5
 sleep 1
 shot ring-remove-shake-3
 tap --id shakeConfirmStage

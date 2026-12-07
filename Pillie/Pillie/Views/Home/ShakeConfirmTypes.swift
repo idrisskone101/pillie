@@ -26,18 +26,10 @@ struct ShakeProgress: Equatable {
 
     func headline(streak: ShakeStreak) -> ShakeHeadline {
         if isDone { return streak.week.heading }
-        let kept = streak.isKept
         if shakes == 0 {
-            return ShakeHeadline(key: kept ? "shake.streak.headline.start" : "today.action.shake")
+            return ShakeHeadline(key: streak.isKept ? "shake.streak.headline.start" : "today.action.shake")
         }
-        if shakes == total - 1 {
-            return kept
-                ? ShakeHeadline(key: "shake.streak.headline.almost_count", number: streak.after)
-                : ShakeHeadline(key: "shake.streak.headline.almost")
-        }
-        return kept
-            ? ShakeHeadline(key: "shake.streak.headline.counting", number: streak.before)
-            : ShakeHeadline(key: "shake.streak.headline.keep_going")
+        return ShakeHeadline(key: shakes == total - 1 ? "shake.streak.headline.almost" : "shake.streak.headline.keep_going")
     }
 }
 

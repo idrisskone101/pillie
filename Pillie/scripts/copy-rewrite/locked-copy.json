@@ -2062,16 +2062,6 @@
       "it": "Ci sei quasi"
     },
     {
-      "issue": "ENG-150",
-      "table": "Localizable",
-      "key": "shake.streak.headline.kept",
-      "create": true,
-      "comment": "Shake confirm headline once the dose is logged and the streak grows [standard]",
-      "en": "Your streak grows",
-      "de": "Deine Serie wächst",
-      "it": "La tua serie cresce"
-    },
-    {
       "issue": "A3",
       "table": "Localizable",
       "key": "shake.streak.day_one",
@@ -2100,26 +2090,6 @@
         "many": "%lld giorni di fila",
         "other": "%lld giorni di fila"
       }
-    },
-    {
-      "issue": "ENG-150",
-      "table": "Localizable",
-      "key": "shake.streak.headline.counting",
-      "create": true,
-      "comment": "Shake confirm headline after the first shake; the number is the current streak",
-      "en": "%lld and counting",
-      "de": "%lld und es geht weiter",
-      "it": "%lld e si continua"
-    },
-    {
-      "issue": "ENG-150",
-      "table": "Localizable",
-      "key": "shake.streak.headline.almost_count",
-      "create": true,
-      "comment": "Shake confirm headline after the second shake; the number is the streak it is about to reach",
-      "en": "Almost %lld",
-      "de": "Fast %lld",
-      "it": "Quasi %lld"
     },
     {
       "issue": "ENG-150",

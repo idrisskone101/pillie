@@ -20,10 +20,10 @@ struct ShakeProgressTests {
         let headlines = (0...5).map { ShakeProgress(shakes: $0, total: 5).headline(streak: streak(before: 11, after: 12)) }
         #expect(headlines == [
             ShakeHeadline(key: "shake.streak.headline.start"),
-            ShakeHeadline(key: "shake.streak.headline.counting", number: 11),
-            ShakeHeadline(key: "shake.streak.headline.counting", number: 11),
-            ShakeHeadline(key: "shake.streak.headline.counting", number: 11),
-            ShakeHeadline(key: "shake.streak.headline.almost_count", number: 12),
+            ShakeHeadline(key: "shake.streak.headline.keep_going"),
+            ShakeHeadline(key: "shake.streak.headline.keep_going"),
+            ShakeHeadline(key: "shake.streak.headline.keep_going"),
+            ShakeHeadline(key: "shake.streak.headline.almost"),
             ShakeHeadline(key: "shake.streak.days_in_a_row", number: 12),
         ])
     }
@@ -39,7 +39,7 @@ struct ShakeProgressTests {
         ])
     }
 
-    @Test func aStreakTheCheckInDoesNotMoveSkipsTheCountWhileShaking() {
+    @Test func aStreakTheCheckInDoesNotMoveStillEndsOnItsCount() {
         let unmoved = streak(before: 5, after: 5)
         #expect((0...3).map { ShakeProgress(shakes: $0, total: 4).headline(streak: unmoved) } == [
             ShakeHeadline(key: "today.action.shake"),
@@ -54,7 +54,7 @@ struct ShakeProgressTests {
         let kept = streak(before: 11, after: 12)
         let done = ShakeProgress(shakes: 5, total: 5)
         #expect(done.shown(revealed: false).headline(streak: kept)
-            == ShakeHeadline(key: "shake.streak.headline.almost_count", number: 12))
+            == ShakeHeadline(key: "shake.streak.headline.almost"))
         #expect(done.shown(revealed: false).halftoneIndex == 2)
         #expect(done.shown(revealed: true).headline(streak: kept) == ShakeHeadline(key: "shake.streak.days_in_a_row", number: 12))
         #expect(done.shown(revealed: true).halftoneIndex == 3)
