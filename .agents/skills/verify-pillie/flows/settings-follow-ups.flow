@@ -1,13 +1,14 @@
 # Follow-up reminders: a first launch plans one follow-up 30 minutes after the
 # reminder, the switch turns them off and hides both steppers, and switching
-# back on returns the count it had. Pinned to Tue 1 Dec 07:00 local, pill 17
-# of 21 + 7, reminder 08:00. app.log holds three dumps; count the
-# pillie_reminder_ requests on 2026-12-01 in each (2, then 1, then 3).
+# back on returns the count it had. Pinned to Tue 5 Jan 2027 07:00 UTC, pill 17
+# of 21 + 7, reminder 08:00. iOS keeps no request dated before the real day, so
+# the pin has to stay in the future. app.log holds three dumps; count the
+# pillie_reminder_ requests on 2027-01-05 in each (2, then 1, then 3).
 # The Supply reminder sheet says it comes once.
 fresh
 launch
 log start
-openurl "pillie://debug/fixed-now?at=2026-12-01T12:00:00Z"
+openurl "pillie://debug/fixed-now?at=2027-01-05T07:00:00Z"
 openurl "pillie://debug/pill-pack?active=21&break=7&day=17&lang=en"
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15

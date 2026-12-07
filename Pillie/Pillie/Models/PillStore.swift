@@ -323,6 +323,13 @@ class PillStore {
         /// Installs from before the calm defaults keep the cadence they had.
         static let legacy = FollowUpDefaults(intervalMinutes: 10, retryLimit: 3)
     }
+
+    /// Decides once, on the first launch of a build that has calm defaults,
+    /// which ones this install uses. Call it before the store is created.
+    static func recordFollowUpDefaults(hasExistingAppState: Bool, defaults: UserDefaults = .standard) {
+        guard defaults.object(forKey: calmFollowUpDefaultsKey) == nil else { return }
+        defaults.set(!hasExistingAppState, forKey: calmFollowUpDefaultsKey)
+    }
     static let refillReminderThresholdOptions: [Int] = [3, 5, 7]
     static let patchRestockReminderThresholdOptions: [Int] = [1, 2]
     // MARK: - Computed
@@ -1555,8 +1562,6 @@ class PillStore {
         let loadedPacks = Self.fetchPacks(context: modelContext)
         var resolvedPacks: [PillPack] = loadedPacks
         if resolvedPacks.isEmpty {
-            // No pack yet means a first launch, the only time the calm defaults are adopted.
-            defaults.set(true, forKey: Self.calmFollowUpDefaultsKey)
             let defaultPack = PillPack(
                 method: .pill,
                 pillRegimen: .twentyOneSeven,

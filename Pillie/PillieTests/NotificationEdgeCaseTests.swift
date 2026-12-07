@@ -3,7 +3,6 @@
 //  PillieTests
 //
 
-import SwiftData
 import XCTest
 @testable import Pillie
 
@@ -188,19 +187,17 @@ final class NotificationEdgeCaseTests: XCTestCase {
 
     func testFirstLaunchAdoptsCalmFollowUpDefaultsAndKeepsThem() throws {
         let now = InMemoryStoreFactory.fixedDate("2026-05-26", hour: 7)
-        let existing = try InMemoryStoreFactory.makeStore(now: now)
-        XCTAssertEqual(existing.store.autoReminderIntervalMinutes, 10)
-        XCTAssertEqual(existing.store.autoReminderRetryLimit, 3)
+        let fixture = try InMemoryStoreFactory.makeStore(now: now)
+        XCTAssertEqual(fixture.store.autoReminderIntervalMinutes, 10)
+        XCTAssertEqual(fixture.store.autoReminderRetryLimit, 3)
 
-        let container = try ModelContainer(
-            for: Schema([PillPack.self, PillDay.self]),
-            configurations: [ModelConfiguration(isStoredInMemoryOnly: true)]
-        )
-        let firstLaunch = PillStore(modelContext: container.mainContext)
+        PillStore.recordFollowUpDefaults(hasExistingAppState: false)
+        let firstLaunch = PillStore(modelContext: fixture.context)
         XCTAssertEqual(firstLaunch.autoReminderIntervalMinutes, 30)
         XCTAssertEqual(firstLaunch.autoReminderRetryLimit, 1)
 
-        let relaunch = PillStore(modelContext: container.mainContext)
+        PillStore.recordFollowUpDefaults(hasExistingAppState: true)
+        let relaunch = PillStore(modelContext: fixture.context)
         XCTAssertEqual(relaunch.autoReminderIntervalMinutes, 30)
         XCTAssertEqual(relaunch.autoReminderRetryLimit, 1)
     }
