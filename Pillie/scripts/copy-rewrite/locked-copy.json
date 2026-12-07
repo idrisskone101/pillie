@@ -4379,6 +4379,16 @@
       "it": "Con la prossima confezione, sarà %@."
     },
     {
+      "issue": "follow-up-settings",
+      "table": "Localizable",
+      "key": "settings.supply_reminder.once",
+      "create": true,
+      "comment": "Supply reminder screen: says the restock reminder is a single notification per pack, with no follow-ups",
+      "en": "It comes once per pack and doesn’t repeat.",
+      "de": "Sie kommt einmal pro Packung und wiederholt sich nicht.",
+      "it": "Arriva una volta per confezione e non si ripete."
+    },
+    {
       "issue": "ENG-272",
       "table": "Localizable",
       "key": "settings.language.helper",

@@ -75,6 +75,7 @@ class PillStore {
     }
     /// Whether the user has chosen their follow-up nudges themselves. The
     /// retry limit has a default, so its value alone can't say that.
+    let followUpDefaults: FollowUpDefaults
     var autoRemindersConfigured: Bool {
         didSet { UserDefaults.standard.set(autoRemindersConfigured, forKey: Self.autoRemindersConfiguredKey) }
     }
@@ -281,6 +282,7 @@ class PillStore {
     private static let autoReminderIntervalKey = "pillie_auto_reminder_interval_minutes"
     private static let autoReminderRetryLimitKey = "pillie_auto_reminder_retry_limit"
     private static let autoRemindersConfiguredKey = "pillie_auto_reminders_configured"
+    private static let calmFollowUpDefaultsKey = "pillie_calm_follow_up_defaults"
     private static let refillReminderThresholdDaysKey = "pillie_refill_reminder_threshold_days"
     private static let patchRestockReminderThresholdPatchesKey = "pillie_patch_restock_threshold_patches"
     private static let contraceptiveMethodKey = "pillie_contraceptive_method"
@@ -310,6 +312,17 @@ class PillStore {
 
     static let autoReminderIntervalOptions: [Int] = [5, 10, 15, 30]
     static let autoReminderRetryLimitOptions: [Int] = [0, 1, 2, 3, 5]
+
+    /// What follow-ups do until the user picks their own.
+    struct FollowUpDefaults: Equatable {
+        let intervalMinutes: Int
+        let retryLimit: Int
+
+        /// One follow-up, half an hour after the reminder.
+        static let calm = FollowUpDefaults(intervalMinutes: 30, retryLimit: 1)
+        /// Installs from before the calm defaults keep the cadence they had.
+        static let legacy = FollowUpDefaults(intervalMinutes: 10, retryLimit: 3)
+    }
     static let refillReminderThresholdOptions: [Int] = [3, 5, 7]
     static let patchRestockReminderThresholdOptions: [Int] = [1, 2]
     // MARK: - Computed
@@ -1542,6 +1555,8 @@ class PillStore {
         let loadedPacks = Self.fetchPacks(context: modelContext)
         var resolvedPacks: [PillPack] = loadedPacks
         if resolvedPacks.isEmpty {
+            // No pack yet means a first launch, the only time the calm defaults are adopted.
+            defaults.set(true, forKey: Self.calmFollowUpDefaultsKey)
             let defaultPack = PillPack(
                 method: .pill,
                 pillRegimen: .twentyOneSeven,
@@ -1575,11 +1590,13 @@ class PillStore {
         self.reminderTimeChange = defaults.data(forKey: Self.reminderTimeChangeKey)
             .flatMap { try? JSONDecoder().decode(ReminderTimeChange.self, from: $0) }
             .map { $0.moved(writtenIn: storedDaysTimeZone) }
+        let followUpDefaults: FollowUpDefaults = defaults.bool(forKey: Self.calmFollowUpDefaultsKey) ? .calm : .legacy
+        self.followUpDefaults = followUpDefaults
         self.autoReminderIntervalMinutes = Self.normalizedAutoReminderInterval(
-            defaults.object(forKey: Self.autoReminderIntervalKey) as? Int ?? 10
+            defaults.object(forKey: Self.autoReminderIntervalKey) as? Int ?? followUpDefaults.intervalMinutes
         )
         self.autoReminderRetryLimit = Self.normalizedAutoReminderRetryLimit(
-            defaults.object(forKey: Self.autoReminderRetryLimitKey) as? Int ?? 3
+            defaults.object(forKey: Self.autoReminderRetryLimitKey) as? Int ?? followUpDefaults.retryLimit
         )
         // Only a save writes the retry limit, so a stored one means the user
         // picked it before this flag existed.
@@ -2348,11 +2365,11 @@ class PillStore {
     }
 
     private static func normalizedAutoReminderInterval(_ value: Int) -> Int {
-        autoReminderIntervalOptions.contains(value) ? value : 10
+        autoReminderIntervalOptions.contains(value) ? value : FollowUpDefaults.calm.intervalMinutes
     }
 
     private static func normalizedAutoReminderRetryLimit(_ value: Int) -> Int {
-        autoReminderRetryLimitOptions.contains(value) ? value : 3
+        autoReminderRetryLimitOptions.contains(value) ? value : FollowUpDefaults.calm.retryLimit
     }
 
     private static func normalizedRefillReminderThreshold(_ value: Int) -> Int {

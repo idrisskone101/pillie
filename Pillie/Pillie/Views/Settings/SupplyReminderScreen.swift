@@ -59,6 +59,15 @@ struct SupplyReminderScreen: View {
                     .transition(.opacity)
                     .accessibilityIdentifier("supplyReminderDate")
             }
+            if enabled {
+                Text(string("settings.supply_reminder.once"))
+                    .font(.pillie(14))
+                    .foregroundStyle(PillieTheme.textMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 4)
+                    .transition(.opacity)
+                    .accessibilityIdentifier("supplyReminderOnce")
+            }
         }
     }
 

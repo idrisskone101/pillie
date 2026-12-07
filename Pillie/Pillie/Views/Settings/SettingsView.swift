@@ -22,6 +22,8 @@ struct SettingsView: View {
     @State private var showPaywall = false
     @State private var showManageSubscription = false
     @State private var showOpenLineMailFallback = false
+    /// The repeat count a switched-off follow-up comes back with.
+    @State private var repeatsBeforeOff: Int?
 
     private let settingsFeedback = SettingsInteractionFeedback()
 
@@ -116,9 +118,15 @@ struct SettingsView: View {
                 }
                 SettingsRowDivider()
                 if hasPlus {
-                    intervalStepper
-                    SettingsRowDivider()
-                    retryStepper
+                    followUpToggle
+                    if store.autoReminderRetryLimit > 0 {
+                        SettingsRowDivider()
+                        intervalStepper
+                            .transition(.opacity)
+                        SettingsRowDivider()
+                        retryStepper
+                            .transition(.opacity)
+                    }
                 } else {
                     SettingsNavigationRow(glyph: .bell, title: string("settings.followup.every"), value: .plus, trailing: 16) {
                         open(.upsell(.followUps))
@@ -132,11 +140,32 @@ struct SettingsView: View {
         }
     }
 
+    private var followUpToggle: some View {
+        SettingsToggleRow(
+            glyph: .bell,
+            title: string("settings.followup.title"),
+            detail: string("settings.followup.body"),
+            isOn: Binding(
+                get: { store.autoReminderRetryLimit > 0 },
+                set: { isOn in
+                    let current = store.autoReminderRetryLimit
+                    guard isOn != (current > 0) else { return }
+                    if !isOn { repeatsBeforeOff = current }
+                    let next = isOn ? (repeatsBeforeOff ?? store.followUpDefaults.retryLimit) : 0
+                    withAnimation(PillieMotion.animation(for: .standard, accessibilityReduceMotion: accessibilityReduceMotion)) {
+                        ScheduleCriticalSettingChange.saveSettingsAutoReminderRetryLimit(store: store, retryLimit: next)
+                    }
+                }
+            )
+        )
+        .accessibilityIdentifier("settingsFollowUpToggle")
+    }
+
     private var intervalStepper: some View {
         let options = PillStore.autoReminderIntervalOptions
         let current = store.autoReminderIntervalMinutes
         return SettingsStepperRow(
-            glyph: .bell,
+            glyph: .clock,
             title: string("settings.followup.every"),
             value: intervalText(current),
             lower: SettingsStepper.neighbor(of: current, in: options, up: false).map(intervalText),
@@ -150,7 +179,8 @@ struct SettingsView: View {
     }
 
     private var retryStepper: some View {
-        let options = PillStore.autoReminderRetryLimitOptions
+        // The switch above is the one way to turn follow-ups off.
+        let options = PillStore.autoReminderRetryLimitOptions.filter { $0 > 0 }
         let current = store.autoReminderRetryLimit
         return SettingsStepperRow(
             glyph: .alarm,
@@ -397,9 +427,7 @@ struct SettingsView: View {
     }
 
     private func retryText(_ count: Int) -> String {
-        count == 0
-            ? string("global.status.off")
-            : PillieLocalization.formatted("plus_setup.reminders.repeats_chip", locale: locale, arguments: Int64(count))
+        PillieLocalization.formatted("plus_setup.reminders.repeats_chip", locale: locale, arguments: Int64(count))
     }
 
     private var reminderMessagesSummary: String {

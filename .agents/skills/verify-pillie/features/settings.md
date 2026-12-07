@@ -73,12 +73,16 @@ navigation bar is hidden; the left-edge swipe still goes back.
   `ReminderSchedulePlanner.supplyReminderMoment`, the same function that plans
   the notification. Every change saves and reschedules at once; off hides the
   stepper and the line and plans no supply notification.
-- `settings-smart-reminders` - "Follow up every" and "Repeat up to" edit in
-  place with minus and plus (`SettingsStepperRow`): ids
+- `settings-smart-reminders` - a "Follow-up reminders" switch
+  (`#settingsFollowUpToggle`) over "Follow up every" and "Repeat up to", which
+  edit in place with minus and plus (`SettingsStepperRow`): ids
   `#settingsFollowUpInterval` and `#settingsFollowUpRepeats` (the adjustable
   label), with `.increase` / `.decrease` on the buttons. Each tap saves and
-  reschedules. A free account sees "Plus" with a lock, and either row opens
-  the follow-ups `PlusUpsellSheet`.
+  reschedules. Off stores zero repeats and hides both steppers; "Repeat up
+  to" starts at 1. A first launch starts at one follow-up after 30 minutes
+  (`PillStore.FollowUpDefaults.calm`); an install from before that keeps 3
+  every 10 minutes until it is changed. A free account sees "Plus" with a
+  lock, and either row opens the follow-ups `PlusUpsellSheet`.
 - `settings-cycle-day` - "Cycle day" row ("Day 17") opens, for the pill,
   `CycleDaySheet` (ENG-270): "Pill 17 of 28" (`#cycleDayTitle`) over one week
   of the pack as the Home blisters (`#cycleDayTile.N`, N = day in the pack),
@@ -156,6 +160,11 @@ navigation bar is hidden; the left-edge swipe still goes back.
 - `flows/settings-large-text.flow` - Settings at AccessibilityL, top, middle
   and bottom. The two stepper rows stack with the icon in the rows' icon
   column and the stepper under the title.
+- `flows/settings-follow-ups.flow` - a first launch shows the switch on, 30
+  min and 1 time; the pending dump in `app.log` holds one follow-up. Off hides
+  the steppers and leaves the 08:00 reminder alone; back on returns the count
+  it had. Ends on the Supply reminder sheet's "once per pack" line
+  (`#supplyReminderOnce`).
 - `flows/settings-supply-reminder.flow` (ENG-271) — pins the clock on pill
   17 of 21 + 7, grants notifications, and dumps the pending requests to
   `app.log` three times: the `pillie_refill_reminder_` request fires on the

@@ -183789,6 +183789,276 @@
         }
       }
     },
+    "settings.supply_reminder.once": {
+      "comment": "Supply reminder screen: says the restock reminder is a single notification per pack, with no follow-ups",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يصلك مرة واحدة لكل عبوة ولا يتكرر."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "এটি প্রতি প্যাকে একবারই আসে, বারবার আসে না।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arriba un cop per paquet i no es repeteix."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přijde jednou za balení a neopakuje se."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den kommer én gang pr. pakke og gentages ikke."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie kommt einmal pro Packung und wiederholt sich nicht."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Έρχεται μία φορά ανά συσκευασία και δεν επαναλαμβάνεται."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It comes once per pack and doesn’t repeat."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llega una vez por paquete y no se repite."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se tulee kerran pakkausta kohden eikä toistu."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il arrive une fois par plaquette et ne se répète pas."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તે દરેક પૅક દીઠ એક જ વાર આવે છે અને ફરી આવતું નથી."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह हर पैक में एक बार आता है और दोहराया नहीं जाता।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stiže jednom po pakiranju i ne ponavlja se."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Csomagonként egyszer érkezik, és nem ismétlődik."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datang sekali per kemasan dan tidak berulang."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arriva una volta per confezione e non si ripete."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1パックにつき1回だけ届き、繰り返されません。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಇದು ಪ್ರತಿ ಪ್ಯಾಕ್‌ಗೆ ಒಮ್ಮೆ ಮಾತ್ರ ಬರುತ್ತದೆ, ಮತ್ತೆ ಬರುವುದಿಲ್ಲ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "팩마다 한 번만 오고 반복되지 않아요."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ഇത് ഓരോ പാക്കിനും ഒരു തവണ മാത്രം വരും, ആവർത്തിക്കില്ല."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हे प्रत्येक पॅकमागे एकदाच येते आणि पुन्हा येत नाही."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ia datang sekali bagi setiap pek dan tidak berulang."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den kommer én gang per pakke og gjentas ikke."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die komt één keer per verpakking en wordt niet herhaald."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଏହା ପ୍ରତି ପ୍ୟାକ୍‌ରେ ଥରେ ମାତ୍ର ଆସେ ଏବଂ ପୁଣି ଆସେ ନାହିଁ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਇਹ ਹਰ ਪੈਕ ਲਈ ਇੱਕ ਵਾਰ ਆਉਂਦਾ ਹੈ ਅਤੇ ਦੁਹਰਾਇਆ ਨਹੀਂ ਜਾਂਦਾ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przychodzi raz na opakowanie i się nie powtarza."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ele chega uma vez por cartela e não se repete."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chega uma vez por embalagem e não se repete."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vine o dată pe pachet și nu se repetă."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Оно приходит один раз за упаковку и не повторяется."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Príde raz za balenie a neopakuje sa."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pride enkrat na pakiranje in se ne ponavlja."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den kommer en gång per förpackning och upprepas inte."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "இது ஒவ்வொரு பேக்கிற்கும் ஒரு முறை மட்டுமே வரும், மீண்டும் வராது."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఇది ప్రతి ప్యాక్‌కు ఒక్కసారే వస్తుంది, మళ్లీ రాదు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แจ้งเตือนนี้มาครั้งเดียวต่อแผงและไม่เตือนซ้ำ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her pakette bir kez gelir ve tekrarlanmaz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Воно надходить один раз на упаковку й не повторюється."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "یہ ہر پیک میں ایک بار آتی ہے اور دہرائی نہیں جاتی۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lời nhắc đến một lần mỗi vỉ và không lặp lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每盒只提醒一次，不会重复。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每盒只提醒一次，不會重複。"
+          }
+        }
+      }
+    },
     "settings.supply_reminder.date.next_pack": {
       "comment": "Supply reminder screen: the date the reminder arrives, in the next pack. %@ is a date like \"Wednesday, November 25\"",
       "extractionState": "manual",
