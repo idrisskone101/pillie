@@ -23,7 +23,7 @@ openurl pillie://debug/fixed-now?at=2026-09-29T12:00:30Z
 wait id shakeTapToConfirmFallback 10
 shot cover-after-reminder
 tap --id shakeTapToConfirmFallback
-wait text "Pill 21 checked in at" 10
+wait id shakeWeekRow 10
 shot cover-logged
 
 wait text "Sugar pill 1 of 7" 15

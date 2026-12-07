@@ -239,8 +239,9 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   from the card's button under the "First reminder" tag. The streak starts
   at 1.
 - `flows/today-ring-new-cycle-streak.flow` — logs a ring insert and removal,
-  then the on-time day-29 change: Home's streak chip reads 2, the shake hero
-  (`#shakeStreakHero`) promises 3, and Home reads 3 once the new cycle starts.
+  then the on-time day-29 change: Home's streak chip reads 2, the shake
+  screen's week (`#shakeWeekRow`) ends on "3 days in a row", and Home reads 3
+  once the new cycle starts.
 - `flows/today-catch-up.flow` — a missed patch change stays loggable from
   Home until the next task day: day 16 reads Overdue with "Change to patch 3"
   on the card's button, the Shake fallback logs it late ("On today"), Undo
@@ -266,11 +267,12 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   both flip to taken.
 - `flows/shake-confirm-stages.flow` steps the shake confirm's stop-motion clip
   for every method (pill with and without a streak, patch apply, change and
-  remove, ring insert and remove, sugar pill), one shot per shake, then the streak
-  reveal and its logged note. A tap on `#shakeConfirmStage` counts as one
-  shake.
-- `flows/today-shake-transition.flow` — the Home card grows into the shake
-  screen and back (ENG-266): open, Cancel (`#shakeCancel`) back to the same due
+  remove, ring insert and remove, sugar pill), one shot per shake, then the ending, where the shake dots become the
+  last seven days (`#shakeWeekRow`) under "Day 1" or "N days in a row". A tap
+  on `#shakeConfirmStage` counts as one shake.
+- `flows/today-shake-transition.flow` — the Home card squeezes into the shake
+  screen's circle and back (ENG-266, A3 · The circle): open, Cancel
+  (`#shakeCancel`, or the corner `#shakeClose`) back to the same due
   card, then a check-in that lands on the taken card, for a pill, a patch
   (also opened from `#homeCountdownDial`) and a ring. The cover
   arrives with no slide: the screen content fades in from 160 ms, so wait on
