@@ -16,13 +16,13 @@ tap --label Settings
 wait id settingsSupplyReminderRow
 gesture scroll-down
 tap --id settingsSupplyReminderRow
-wait text "With this pack, that is Tuesday, December 8."
+wait text "With this pack, that is Tuesday, December 8. It comes once per pack and doesn’t repeat."
 shot supply-5-days
 note pending after open (5 days, expect refill fire 2026-12-08 13:00 UTC)
 openurl "pillie://debug/dump-pending-notifications"
 sleep 2
 tap --label "Before the pack ends, 7 days" --element-type Button
-wait text "With this pack, that is Sunday, December 6."
+wait text "With this pack, that is Sunday, December 6. It comes once per pack and doesn’t repeat."
 shot supply-7-days
 sleep 3
 note pending after 7 days (expect refill fire 2026-12-06 13:00 UTC)

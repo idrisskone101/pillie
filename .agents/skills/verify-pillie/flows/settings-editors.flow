@@ -80,7 +80,7 @@ wait text "Tuesday, December 22"
 tap --label "Before the pack ends, 5 days" --element-type Button
 wait text "Thursday, December 24"
 tap --label "Before the pack ends, 3 days" --element-type Button
-wait text "With this pack, that is Saturday, December 26."
+wait text "With this pack, that is Saturday, December 26. It comes once per pack and doesn’t repeat."
 shot supply-reminder-two-taps
 tap --id supplyReminderToggle
 gone id supplyReminderDate

@@ -161,6 +161,8 @@ struct SettingsStepperRow: View {
     let lower: String?
     let higher: String?
     let identifier: String
+    /// A value that is a phrase, not a number, takes two lines in a fixed column.
+    var valueWraps = false
     let onStep: (_ up: Bool) -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -202,9 +204,10 @@ struct SettingsStepperRow: View {
                     .font(.pillie(16, weight: .semibold))
                     .monospacedDigit()
                     .foregroundStyle(PillieTheme.textPrimary)
-                    .lineLimit(1)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(valueWraps ? 2 : 1)
                     .minimumScaleFactor(0.7)
-                    .frame(minWidth: 66)
+                    .frame(minWidth: 66, maxWidth: valueWraps ? 132 : nil)
                     .accessibilityHidden(true)
                 stepButton(.plus, target: higher, up: true)
             }

@@ -69,7 +69,8 @@ navigation bar is hidden; the left-edge swipe still goes back.
   patches, buttons labeled "Before the pack ends, 7 days") and a line
   (`#supplyReminderDate`) with the real date the reminder arrives: "With this
   pack, that is Wednesday, November 25." or "With your next pack, ..." once
-  this pack's moment passed. The date comes from
+  this pack's moment passed. The same line ends "It comes once per pack and
+  doesn't repeat." The date comes from
   `ReminderSchedulePlanner.supplyReminderMoment`, the same function that plans
   the notification. Every change saves and reschedules at once; off hides the
   stepper and the line and plans no supply notification.
@@ -163,8 +164,8 @@ navigation bar is hidden; the left-edge swipe still goes back.
 - `flows/settings-follow-ups.flow` - a first launch shows the switch on, 30
   min and 1 time; the pending dump in `app.log` holds one follow-up. Off hides
   the steppers and leaves the 08:00 reminder alone; back on returns the count
-  it had. Ends on the Supply reminder sheet's "once per pack" line
-  (`#supplyReminderOnce`).
+  it had. Ends on the Supply reminder sheet, whose date line
+  (`#supplyReminderDate`) says the reminder comes once per pack.
 - `flows/settings-supply-reminder.flow` (ENG-271) — pins the clock on pill
   17 of 21 + 7, grants notifications, and dumps the pending requests to
   `app.log` three times: the `pillie_refill_reminder_` request fires on the

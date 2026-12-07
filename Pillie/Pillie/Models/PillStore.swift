@@ -1624,8 +1624,8 @@ class PillStore {
         self.cycleTransitionNoticeEnabled = defaults.object(forKey: Self.cycleTransitionNoticeEnabledKey) as? Bool ?? true
         self.supplyReminderEnabled = defaults.object(forKey: Self.supplyReminderEnabledKey) as? Bool ?? true
         self.newPackNudge = defaults.data(forKey: Self.newPackNudgeKey)
-            .flatMap { try? JSONDecoder().decode(ReminderSchedulePlanner.NewPackNudge.self, from: $0) }?
-            .normalized ?? ReminderSchedulePlanner.NewPackNudge()
+            .flatMap { try? JSONDecoder().decode(ReminderSchedulePlanner.NewPackNudge.self, from: $0) }
+            ?? ReminderSchedulePlanner.NewPackNudge()
 
         self.customDueReminderTitle = defaults.string(forKey: Self.customDueReminderTitleKey) ?? ""
         self.customDueReminderBody = defaults.string(forKey: Self.customDueReminderBodyKey) ?? ""

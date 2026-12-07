@@ -53,27 +53,32 @@ struct ReminderSchedulePlanner {
     /// The reminder to start a new pack once the last one is over
     /// (Settings, Supply reminder).
     struct NewPackNudge: Codable, Equatable {
-        static let everyDaysOptions = [1, 2, 3]
-        static let forDaysOptions = [1, 3, 5, 7]
+        /// How often and for how long, as the one choice Settings offers.
+        enum Cadence: String, Codable, CaseIterable {
+            case once
+            case dailyForThreeDays
+            case dailyForAWeek
+            case everyOtherDayForAWeek
+
+            /// Days from one nudge to the next.
+            var everyDays: Int { self == .everyOtherDayForAWeek ? 2 : 1 }
+
+            /// Days past the pack's end after which Pillie goes quiet.
+            var forDays: Int {
+                switch self {
+                case .once: 1
+                case .dailyForThreeDays: 3
+                case .dailyForAWeek, .everyOtherDayForAWeek: 7
+                }
+            }
+        }
 
         var isEnabled = true
-        /// Days from one nudge to the next.
-        var everyDays = 1
-        /// Days past the pack's end after which Pillie goes quiet.
-        var forDays = 3
+        var cadence = Cadence.dailyForThreeDays
 
         /// Whether a nudge lands this many days after the pack ran out.
         func fires(daysPastPackEnd: Int) -> Bool {
-            isEnabled && daysPastPackEnd < forDays && daysPastPackEnd % max(1, everyDays) == 0
-        }
-
-        /// Stored values outside the offered ones fall back to the defaults.
-        var normalized: NewPackNudge {
-            NewPackNudge(
-                isEnabled: isEnabled,
-                everyDays: Self.everyDaysOptions.contains(everyDays) ? everyDays : 1,
-                forDays: Self.forDaysOptions.contains(forDays) ? forDays : 3
-            )
+            isEnabled && daysPastPackEnd < cadence.forDays && daysPastPackEnd % cadence.everyDays == 0
         }
     }
 

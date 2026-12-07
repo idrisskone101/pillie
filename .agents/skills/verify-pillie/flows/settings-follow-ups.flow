@@ -48,5 +48,5 @@ sleep 2
 log stop
 gesture scroll-down
 tap --id settingsSupplyReminderRow
-wait id supplyReminderOnce
+wait id supplyReminderDate
 shot supply-once

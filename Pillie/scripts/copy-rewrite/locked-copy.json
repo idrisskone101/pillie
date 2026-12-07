@@ -4400,26 +4400,6 @@
     },
     {
       "issue": "follow-up-settings",
-      "table": "Localizable",
-      "key": "settings.new_pack_reminder.every",
-      "create": true,
-      "comment": "Supply reminder sheet: stepper label for how often the new-pack reminder comes; its value reads \"1 day\" or \"2 days\"",
-      "en": "Remind me every",
-      "de": "Erinnern alle",
-      "it": "Ricordamelo ogni"
-    },
-    {
-      "issue": "follow-up-settings",
-      "table": "Localizable",
-      "key": "settings.new_pack_reminder.for",
-      "create": true,
-      "comment": "Supply reminder sheet: stepper label for how many days the new-pack reminder keeps coming; its value reads \"3 days\"",
-      "en": "Keep reminding for",
-      "de": "Erinnern für",
-      "it": "Continua per"
-    },
-    {
-      "issue": "follow-up-settings",
       "table": "Notifications",
       "key": "notification.reminder.pill.new_pack.title",
       "create": true,
@@ -4495,6 +4475,66 @@
       "en": "Turn Plus on",
       "de": "Plus einschalten",
       "it": "Attiva Plus"
+    },
+    {
+      "issue": "follow-up-settings",
+      "table": "Localizable",
+      "key": "settings.new_pack_reminder.how_often",
+      "create": true,
+      "comment": "Supply reminder sheet: stepper label for the new-pack reminder; its value is a phrase such as \"Daily for 3 days\"",
+      "en": "How often",
+      "de": "Wie oft",
+      "it": "Quanto spesso"
+    },
+    {
+      "issue": "follow-up-settings",
+      "table": "Localizable",
+      "key": "settings.new_pack_reminder.cadence.once",
+      "create": true,
+      "comment": "Supply reminder sheet: new-pack reminder comes one time, on the day the pack is due",
+      "en": "Once",
+      "de": "Einmal",
+      "it": "Una volta"
+    },
+    {
+      "issue": "follow-up-settings",
+      "table": "Localizable",
+      "key": "settings.new_pack_reminder.cadence.daily_3_days",
+      "create": true,
+      "comment": "Supply reminder sheet: new-pack reminder comes every day for 3 days",
+      "en": "Daily for 3 days",
+      "de": "Täglich, 3 Tage lang",
+      "it": "Ogni giorno per 3 giorni"
+    },
+    {
+      "issue": "follow-up-settings",
+      "table": "Localizable",
+      "key": "settings.new_pack_reminder.cadence.daily_week",
+      "create": true,
+      "comment": "Supply reminder sheet: new-pack reminder comes every day for 7 days",
+      "en": "Daily for a week",
+      "de": "Täglich, eine Woche lang",
+      "it": "Ogni giorno per una settimana"
+    },
+    {
+      "issue": "follow-up-settings",
+      "table": "Localizable",
+      "key": "settings.new_pack_reminder.cadence.every_other_day_week",
+      "create": true,
+      "comment": "Supply reminder sheet: new-pack reminder comes every second day for 7 days",
+      "en": "Every other day for a week",
+      "de": "Jeden zweiten Tag, eine Woche lang",
+      "it": "Un giorno sì e uno no per una settimana"
+    },
+    {
+      "issue": "follow-up-settings",
+      "table": "Localizable",
+      "key": "settings.new_pack_reminder.until_started",
+      "create": true,
+      "comment": "Supply reminder sheet: line under the new-pack reminder card; the reminders end once the person starts the pack",
+      "en": "It stops when you start the pack.",
+      "de": "Sie endet, sobald du die Packung beginnst.",
+      "it": "Si ferma quando inizi la confezione."
     }
   ]
 }
