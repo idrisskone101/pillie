@@ -90,7 +90,8 @@ Run this when anything looks off.
 
 | Action | Time |
 | --- | --- |
-| `make ns-mac-qa` from a stopped Mac, full build | 195 s |
+| `make ns-mac-qa` from a stopped Mac, nothing cached (first run after the volume is wiped) | 226 s |
+| `make ns-mac-qa` from a stopped Mac, build cache kept on the volume | 115 s |
 | `make ns-mac-qa` on a warm Mac, incremental build | 29 s |
 | One `make ns-mac-exec` | about 7 s |
 | `make ns-mac-flow FLOW=smoke`, 17 steps and 2 shots | 33 s on the Mac |
@@ -100,7 +101,7 @@ Run this when anything looks off.
 
 ## Cleanup
 
-Leave the simulator and the Mac up. `make ns-mac-stop` only when the user asks. Never kill by process name. Flow folders are evidence; leave them.
+Leave the simulator up. When your last Mac command is finished, run `make ns-mac-done`: it stops the Mac unless another session ran a command in the last 10 minutes or a job is still running. Compute bills by the minute while the Mac is up, and a restart takes about 20 s. `make ns-mac-stop` only when the user asks. Never kill by process name. Flow folders are evidence; leave them.
 
 ## Keeping the map honest
 
