@@ -449,58 +449,74 @@ class PillStore {
         streak(from: today, countingFirstAsTaken: true)
     }
 
-    /// The streak once Home's button has logged `log`. A late log leaves the missed
-    /// task missed, so the streak starts over on today's wearing day.
-    func streakAfterCompleting(_ log: TodayLog?) -> Int {
-        guard case .catchUp = log else { return streakAfterCompletingToday }
-        guard let snapshot = scheduleSnapshot(for: today), snapshot.isPassiveActive,
-              snapshot.pack.elapsedCycleDays(on: today) < snapshot.pack.cycleLength else { return currentStreak }
-        return 1
+    /// The streak once Home's button has logged `log`, with the last seven days it is
+    /// read from (the shake screen's ending). A late log leaves the missed task missed,
+    /// so the streak starts over on today's wearing day.
+    func shakeWeek(after log: TodayLog?) -> ShakeWeek {
+        let today = self.today
+        let isCatchUp = if case .catchUp = log { true } else { false }
+        let restartsToday = isCatchUp && scheduleSnapshot(for: today).map {
+            $0.isPassiveActive && $0.pack.elapsedCycleDays(on: today) < $0.pack.cycleLength
+        } == true
+        let walk = streakWalk(from: today, countingFirstAsTaken: !isCatchUp)
+        let carried = activePack == nil ? 0 : streakCarry?.days ?? 0
+        return ShakeWeek(
+            walk: walk,
+            today: today,
+            streak: restartsToday ? 1 : StreakWalk.streak(of: walk, carried: carried),
+            carried: carried,
+            restartsToday: restartsToday,
+            isLate: wasLoggedLate
+        )
     }
 
     /// The run ending on `currentDay`. A run that reaches `streakResetDate` unbroken
     /// goes on with the run a same-method reset carried over.
-    private func streak(from currentDay: Date, countingFirstAsTaken countingTodayAsTaken: Bool) -> Int {
-        guard let routine = activePack?.method else { return 0 }
+    private func streak(from currentDay: Date, countingFirstAsTaken: Bool) -> Int {
+        guard activePack != nil else { return 0 }
+        return StreakWalk.streak(
+            of: streakWalk(from: currentDay, countingFirstAsTaken: countingFirstAsTaken),
+            carried: streakCarry?.days ?? 0
+        )
+    }
 
-        let cal = Calendar.current
-        let resetCutoff = streakResetDate.map { cal.startOfDay(for: $0) }
-        let carried = streakCarry?.days ?? 0
-        var streak = 0
-
-        for snapshot in streakSnapshotsBackwards(from: currentDay, routine: routine) {
-            if let cutoff = resetCutoff, snapshot.date < cutoff {
-                return streak + carried
+    /// Every calendar day from `currentDay` back to where the routine began, each with its verdict.
+    private func streakWalk(from currentDay: Date, countingFirstAsTaken: Bool) -> some Sequence<StreakWalkDay> {
+        let calendar = Calendar.current
+        let routine = activePack?.method
+        let start = calendar.startOfDay(for: currentDay)
+        let resetCutoff = streakResetDate.map { calendar.startOfDay(for: $0) }
+        return sequence(first: start) { calendar.date(byAdding: .day, value: -1, to: $0) }
+            .lazy
+            .map { self.scheduleSnapshot(for: $0) }
+            .prefix { routine != nil && $0?.pack.method == routine }
+            .compactMap { $0 }
+            .map { snapshot in
+                StreakWalkDay(
+                    date: snapshot.date,
+                    verdict: StreakVerdict(
+                        snapshot,
+                        isFirstDay: snapshot.date == start,
+                        countingFirstAsTaken: countingFirstAsTaken
+                    ),
+                    isBeforeReset: resetCutoff.map { snapshot.date < $0 } ?? false
+                )
             }
+    }
 
-            // A patch or ring day with nothing to do counts while it is worn, today
-            // included. A day after a missed or skipped put-on is skipped: the miss
-            // itself ends the streak.
-            if snapshot.isPassiveActive {
-                if snapshot.isWornDay { streak += 1 }
-                continue
-            }
-
-            if streak == 0,
-               cal.isDate(snapshot.date, inSameDayAs: currentDay),
-               snapshot.status == .upcoming {
-                if countingTodayAsTaken, snapshot.countsTowardAdherence {
-                    streak += 1
-                }
-                continue
-            }
-
-            // A user-declared skip neither extends nor ends the streak.
-            guard snapshot.countsTowardAdherence else { continue }
-
-            if snapshot.status == .taken {
-                streak += 1
-            } else {
-                return streak
-            }
-        }
-
-        return streak + carried
+    /// Checked in while the dose stood late: past its reminder, as Home's amber card and the pack's late tile read it.
+    private func wasLoggedLate(_ day: Date) -> Bool {
+        guard let snapshot = scheduleSnapshot(for: day), let takenAt = takenAt(on: day),
+              case .late? = DoseStanding.resolve(
+                  action: snapshot.dueAction?.type,
+                  status: .upcoming,
+                  day: snapshot.date,
+                  packStartedAt: snapshot.pack.startedAt,
+                  now: takenAt,
+                  reminder: reminderClock.reminder(on: snapshot.date),
+                  deadline: reminderClock.deadline(for: snapshot.date)
+              ) else { return false }
+        return true
     }
 
     /// The dose record inside a date window (issue #169, the Trial-End
@@ -2262,19 +2278,6 @@ class PillStore {
         if isDoseWindowOpen(for: day) { return .upcoming }
         if hasNoTrackingContext { return .noData }
         return type.isBreakType ? .breakDay : .missed
-    }
-
-    /// The days a streak is read from, newest first: `dueSnapshotsBackwards` plus the
-    /// patch and ring days with nothing to do, so a week of wearing a patch counts as
-    /// seven days, not as one change.
-    private func streakSnapshotsBackwards(from date: Date, routine: ContraceptiveMethod) -> some Sequence<PillScheduleSnapshot> {
-        let calendar = Calendar.current
-        return sequence(first: calendar.startOfDay(for: date)) { calendar.date(byAdding: .day, value: -1, to: $0) }
-            .lazy
-            .map { self.scheduleSnapshot(for: $0) }
-            .prefix { $0?.pack.method == routine }
-            .compactMap { $0 }
-            .filter { $0.dueAction?.type.enforcesAdherence == true || $0.isPassiveActive }
     }
 
     /// The run of completed tasks, as `currentStreak` counted before wearing days

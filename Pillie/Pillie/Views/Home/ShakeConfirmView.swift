@@ -46,7 +46,7 @@ struct ShakeConfirmationInteractionFeedback {
 
 struct ShakeConfirmView: View {
     let action: DoseScheduleAction
-    let streak: StreakChange
+    let streak: ShakeStreak
     /// Where Home's card is now: read when the screen opens, and again when it leaves.
     let origin: () -> ShakeOrigin?
     /// Logs the check-in. Home puts its card in the taken layout before the way back starts.
@@ -99,7 +99,7 @@ struct ShakeConfirmView: View {
 
     init(
         action: DoseScheduleAction,
-        streak: StreakChange,
+        streak: ShakeStreak,
         origin: @escaping () -> ShakeOrigin?,
         onConfirm: @escaping () -> Void,
         onLeave: @escaping (ShakeLeave) -> Void,

@@ -4,46 +4,60 @@ import UIKit
 @testable import Pillie
 
 struct ShakeProgressTests {
-    private let kept = StreakChange(before: 11, after: 12)
+    /// A streak of `before` that today's check-in takes to `after`, with nothing missed in the week.
+    private func streak(before: Int, after: Int) -> ShakeStreak {
+        let today = Date(timeIntervalSince1970: 0)
+        let walk = (0..<after).map { offset in
+            StreakWalkDay(date: today.addingTimeInterval(Double(-offset) * 86_400), verdict: .counts, isBeforeReset: false)
+        }
+        return ShakeStreak(
+            before: before,
+            week: ShakeWeek(walk: walk, today: today, streak: after, carried: 0, restartsToday: false, isLate: { _ in false })
+        )
+    }
 
     @Test func keptStreakHeadlinesAcrossFiveShakes() {
-        let headlines = (0...5).map { ShakeProgress(shakes: $0, total: 5).headline(streak: kept) }
+        let headlines = (0...5).map { ShakeProgress(shakes: $0, total: 5).headline(streak: streak(before: 11, after: 12)) }
         #expect(headlines == [
             ShakeHeadline(key: "shake.streak.headline.start"),
             ShakeHeadline(key: "shake.streak.headline.counting", number: 11),
             ShakeHeadline(key: "shake.streak.headline.counting", number: 11),
             ShakeHeadline(key: "shake.streak.headline.counting", number: 11),
             ShakeHeadline(key: "shake.streak.headline.almost_count", number: 12),
-            ShakeHeadline(key: "shake.streak.headline.kept"),
+            ShakeHeadline(key: "shake.streak.days_in_a_row", number: 12),
         ])
     }
 
-    @Test(arguments: [StreakChange(before: 0, after: 1), StreakChange(before: 5, after: 5)])
-    func headlinesSkipTheStreakWhenNoneIsKeptAcrossFourShakes(streak: StreakChange) {
-        let headlines = (0...4).map { ShakeProgress(shakes: $0, total: 4).headline(streak: streak) }
+    @Test func aFirstDayEndsOnDayOne() {
+        let headlines = (0...4).map { ShakeProgress(shakes: $0, total: 4).headline(streak: streak(before: 0, after: 1)) }
         #expect(headlines == [
             ShakeHeadline(key: "today.action.shake"),
             ShakeHeadline(key: "shake.streak.headline.keep_going"),
             ShakeHeadline(key: "shake.streak.headline.keep_going"),
             ShakeHeadline(key: "shake.streak.headline.almost"),
-            ShakeHeadline(key: "global.action.done"),
+            ShakeHeadline(key: "shake.streak.day_one"),
         ])
     }
 
+    @Test func aStreakTheCheckInDoesNotMoveSkipsTheCountWhileShaking() {
+        let unmoved = streak(before: 5, after: 5)
+        #expect((0...3).map { ShakeProgress(shakes: $0, total: 4).headline(streak: unmoved) } == [
+            ShakeHeadline(key: "today.action.shake"),
+            ShakeHeadline(key: "shake.streak.headline.keep_going"),
+            ShakeHeadline(key: "shake.streak.headline.keep_going"),
+            ShakeHeadline(key: "shake.streak.headline.almost"),
+        ])
+        #expect(ShakeProgress(shakes: 4, total: 4).headline(streak: unmoved) == ShakeHeadline(key: "shake.streak.days_in_a_row", number: 5))
+    }
+
     @Test func theLastShakeReadsAlmostUntilTheRevealLands() {
+        let kept = streak(before: 11, after: 12)
         let done = ShakeProgress(shakes: 5, total: 5)
         #expect(done.shown(revealed: false).headline(streak: kept)
             == ShakeHeadline(key: "shake.streak.headline.almost_count", number: 12))
         #expect(done.shown(revealed: false).halftoneIndex == 2)
-        #expect(done.shown(revealed: true).headline(streak: kept) == ShakeHeadline(key: "shake.streak.headline.kept"))
+        #expect(done.shown(revealed: true).headline(streak: kept) == ShakeHeadline(key: "shake.streak.days_in_a_row", number: 12))
         #expect(done.shown(revealed: true).halftoneIndex == 3)
-    }
-
-    @Test func counterRollsOneStepPerShake() {
-        #expect(ShakeProgress(shakes: 0, total: 5).fraction == 0)
-        #expect(ShakeProgress(shakes: 1, total: 5).fraction == 0.2)
-        #expect(ShakeProgress(shakes: 3, total: 4).fraction == 0.75)
-        #expect(ShakeProgress(shakes: 4, total: 4).fraction == 1)
     }
 
     @Test func extraShakesStayDone() {

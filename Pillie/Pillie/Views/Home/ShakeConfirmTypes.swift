@@ -25,11 +25,9 @@ struct ShakeProgress: Equatable {
         return isPastHalfway ? 2 : 1
     }
 
-    func headline(streak: StreakChange) -> ShakeHeadline {
+    func headline(streak: ShakeStreak) -> ShakeHeadline {
+        if isDone { return streak.week.heading }
         let kept = streak.isKept
-        if isDone {
-            return ShakeHeadline(key: kept ? "shake.streak.headline.kept" : "global.action.done")
-        }
         if shakes == 0 {
             return ShakeHeadline(key: kept ? "shake.streak.headline.start" : "today.action.shake")
         }
@@ -73,13 +71,104 @@ struct ShakeLoggedNote: Equatable {
     }
 }
 
-struct StreakChange: Equatable {
+/// The streak the shake screen shows: the run before this check-in, and the week after it.
+struct ShakeStreak: Equatable {
     let before: Int
-    let after: Int
+    let week: ShakeWeek
 
-    static let none = StreakChange(before: 0, after: 0)
-
+    var after: Int { week.streak }
     var isKept: Bool { before > 0 && after > before }
+    /// Nothing to show in the chip: no streak before, none after.
+    var isEmpty: Bool { before == 0 && after == 0 }
+}
+
+/// The shake screen's ending (A3 · Week fills in): the last seven days with today on the
+/// right, read from the same walk as the streak, so the band holds what the number counts.
+struct ShakeWeek: Equatable {
+    enum Mark: Equatable {
+        case taken
+        /// Checked in after its reminder, as the pack card's late tile.
+        case takenLate
+        case today
+        /// A break or a skipped day: neither adds to the streak nor ends it.
+        case rest
+        case missed
+        /// Before Pillie has a record of the day.
+        case noRecord
+    }
+
+    struct Day: Equatable {
+        let date: Date
+        let mark: Mark
+        /// Inside the band that wraps the run ending today.
+        let inStreak: Bool
+    }
+
+    static let length = 7
+
+    /// Oldest first; the last is today.
+    let days: [Day]
+    /// The run ending today once today is logged.
+    let streak: Int
+
+    var heading: ShakeHeadline {
+        switch streak {
+        case 0: ShakeHeadline(key: "global.action.done")
+        case 1: ShakeHeadline(key: "shake.streak.day_one")
+        default: ShakeHeadline(key: "shake.streak.days_in_a_row", number: streak)
+        }
+    }
+
+    /// `walk` is newest first from today and stops where the routine began. Days before
+    /// a reset carry on the run only when the reset carried one (`carried`).
+    /// `restartsToday`: a late log, where the run starts over on today alone.
+    init(
+        walk: some Sequence<StreakWalkDay>,
+        today: Date,
+        streak: Int,
+        carried: Int,
+        restartsToday: Bool,
+        isLate: (Date) -> Bool,
+        calendar: Calendar = .current
+    ) {
+        var walked = Array(walk.prefix(Self.length)).makeIterator()
+        var isRunOpen = true
+        var newestFirst: [(date: Date, mark: Mark, inRun: Bool, counts: Bool)] = []
+        for offset in 0..<Self.length {
+            let date = calendar.date(byAdding: .day, value: -offset, to: calendar.startOfDay(for: today)) ?? today
+            let mark: Mark
+            var counts = false
+            if let step = walked.next(), !(step.isBeforeReset && carried == 0) {
+                switch step.verdict {
+                case .counts:
+                    mark = isLate(step.date) ? .takenLate : .taken
+                    counts = true
+                case .neutral:
+                    mark = .rest
+                case .missed:
+                    mark = .missed
+                    isRunOpen = false
+                case .unrecorded:
+                    mark = .noRecord
+                    isRunOpen = false
+                }
+            } else {
+                mark = .noRecord
+                isRunOpen = false
+            }
+            newestFirst.append((date, offset == 0 ? .today : mark, isRunOpen, counts && isRunOpen))
+            if offset == 0, restartsToday { isRunOpen = false }
+        }
+
+        // The band runs from the run's oldest counted day to today. Leading breaks join
+        // it only when the run goes on past the week.
+        var reachesPastTheWeek = streak > newestFirst.filter(\.counts).count
+        days = newestFirst.reversed().map { day in
+            reachesPastTheWeek = reachesPastTheWeek || day.counts
+            return Day(date: day.date, mark: day.mark, inStreak: day.inRun && reachesPastTheWeek)
+        }
+        self.streak = streak
+    }
 }
 
 struct StreakOdometerDigits: Equatable {
