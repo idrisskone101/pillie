@@ -96,7 +96,7 @@ wait id supplyReminderToggle
 tap --label "Before the pack ends, 5 days" --element-type Button
 wait text "December 24"
 # Dragging the sheet down closes it too.
-swipe --start-x 200 --start-y 640 --end-x 200 --end-y 870 --duration 0.4
+swipe --start-x 120 --start-y 385 --end-x 120 --end-y 870 --duration 0.4   # from the title
 gone id supplyReminderToggle
 wait label "Supply reminder, 5 days before"
 
