@@ -40,6 +40,10 @@ ACTIVATE_TIMEOUT = int(os.environ.get("PILLIE_NS_ACTIVATE_TIMEOUT", "900"))
 SPEC_IDLE = os.environ.get("PILLIE_NS_DEVBOX_IDLE", "900s")
 SSH_DIR = Path(os.environ.get("PILLIE_NS_SSH_DIR", os.path.expanduser("~/.namespace/ssh")))
 SSH_HOST = os.environ.get("PILLIE_NS_SSH_HOST", "pillie-ios")
+# Every remote command touches LEASE_DIR/<client> on the Mac. /tmp is wiped
+# on boot, so leases never outlive the instance they describe.
+LEASE_DIR = "/tmp/pillie-ns-leases"
+LEASE_FRESH_SECONDS = int(os.environ.get("PILLIE_NS_LEASE_FRESH", "600"))
 
 
 def normalize_idle(value: str) -> str:
@@ -323,6 +327,53 @@ def cmd_stop(_args: argparse.Namespace) -> int:
     instance_id = payload.get("instanceId") or ""
     print(f"ok: stopped {DEVBOX_NAME}" + (f" instance={instance_id}" if instance_id else ""))
     return 0
+
+
+# Drops this client's lease, then names whoever else still needs the Mac:
+# a running nsx job, or a session that ran a command recently.
+BUSY_PROBE = r"""
+import os, time
+leases = os.environ["NSX_LEASES"]
+tasks = os.environ.get("NAMESPACE_DEVBOX_TASKS_DIR") or "/var/run/devbox/tasks"
+try:
+    os.remove(os.path.join(leases, os.environ["NSX_CLIENT"]))
+except OSError:
+    pass
+for name in sorted(os.listdir(tasks)) if os.path.isdir(tasks) else []:
+    if not name.startswith("nsx-"):
+        continue
+    try:
+        os.kill(int(open(os.path.join(tasks, name)).read().split("\n")[0]), 0)
+    except (OSError, ValueError):
+        continue
+    print("job " + name)
+cutoff = time.time() - float(os.environ["NSX_FRESH"])
+for name in sorted(os.listdir(leases)) if os.path.isdir(leases) else []:
+    if os.path.getmtime(os.path.join(leases, name)) > cutoff:
+        print("session " + name)
+"""
+
+
+def cmd_done(args: argparse.Namespace) -> int:
+    """Stop the Mac unless another session or job still needs it."""
+    instance_id = fetch().get("instanceId") or ""
+    if not instance_id:
+        print(f"ok: {DEVBOX_NAME} is already stopped")
+        return 0
+    out, err, rc = run_sync(
+        instance_id, ["/usr/bin/python3", "-c", BUSY_PROBE], 60,
+        env={"NSX_LEASES": LEASE_DIR, "NSX_CLIENT": args.client, "NSX_FRESH": str(LEASE_FRESH_SECONDS)},
+    )
+    if rc != 0:
+        sys.stderr.buffer.write(err)
+        print(f"warn: could not check who is using {DEVBOX_NAME}; leaving it up for the idle timeout")
+        return 0
+    busy = out.decode("utf-8", "replace").split()
+    if busy:
+        users = ", ".join(" ".join(busy[i:i + 2]) for i in range(0, len(busy), 2))
+        print(f"ok: leaving {DEVBOX_NAME} up, still in use by {users}")
+        return 0
+    return cmd_stop(args)
 
 
 def decode_key(value) -> bytes:
@@ -638,6 +689,9 @@ def main() -> int:
     sub.add_parser("status").set_defaults(func=cmd_status)
     sub.add_parser("activate").set_defaults(func=cmd_activate)
     sub.add_parser("stop").set_defaults(func=cmd_stop)
+    done = sub.add_parser("done", help="stop the Mac unless someone else is using it")
+    done.add_argument("--client", required=True)
+    done.set_defaults(func=cmd_done)
     sub.add_parser("write-ssh").set_defaults(func=cmd_write_ssh)
     sub.add_parser("instance").set_defaults(func=cmd_instance)
     exec_parser = sub.add_parser("exec", help="run a command on the Mac over HTTPS, no SSH")

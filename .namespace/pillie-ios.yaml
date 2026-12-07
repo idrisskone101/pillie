@@ -6,7 +6,8 @@
 # `devbox` CLI. Cost: size M is the smallest macOS shape. Idle 15m is the
 # platform minimum. `ensure` applies 900s via Update (not Expire). Always
 # Stop. Volume 100 GiB stays in one 100 GB storage block; the default
-# 150 GiB is two. DerivedData stays in /tmp on the Mac.
+# 150 GiB is two. Only the volume survives a stop, so DerivedData lives in
+# /Volumes/devbox/cache. Sessions end with `make ns-mac-done`.
 name: pillie-ios
 os: macos
 macos_version: "27.x"

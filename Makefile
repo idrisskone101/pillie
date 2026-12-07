@@ -34,7 +34,7 @@ flow_files = $(if $(filter all,$(FLOW)),$(sort $(wildcard $(FLOWS_DIR)/*.flow)),
 
 .PHONY: help diagnose build run build-and-run test screenshot console \
 	worktree agent-verify udid qa measure-frames flow ns-mac-flow \
-	ns-mac-status ns-mac-start ns-mac-stop ns-mac-sync ns-mac-diagnose \
+	ns-mac-status ns-mac-start ns-mac-stop ns-mac-done ns-mac-sync ns-mac-diagnose \
 	ns-mac-exec ns-mac-verify ns-mac-screenshot ns-mac-qa ns-mac-check-sync \
 	ns-mac-ensure-tools ensure-qa-tools swift-taste swift-taste-selftest verify-flows sim-qa-selftest
 
@@ -60,7 +60,8 @@ help:
 		"  make ns-mac-screenshot         Same as ns-mac-qa" \
 		"  make ns-mac-check-sync        Fail if HEAD is dirty or unpushed" \
 		"  make ns-mac-start             Start the on-demand Namespace Mac" \
-		"  make ns-mac-stop              Stop the Namespace Mac (user-gated)" \
+		"  make ns-mac-done              Finished: stop the Mac unless another session is on it" \
+		"  make ns-mac-stop              Stop the Namespace Mac now (user-gated)" \
 		"  make ns-mac-sync              Checkout this SHA on the Mac" \
 		"  make ns-mac-diagnose          Remote uname / Xcode / repo check" \
 		"  make ns-mac-exec CMD='make x' Run a command on the Namespace Mac" \
@@ -130,6 +131,9 @@ ns-mac-start:
 
 ns-mac-stop:
 	@$(SCRIPTS)/namespace-mac.sh stop
+
+ns-mac-done:
+	@$(SCRIPTS)/namespace-mac.sh done
 
 ns-mac-sync:
 	@KEEP="$(KEEP)" $(SCRIPTS)/namespace-mac.sh sync "$(REF)"

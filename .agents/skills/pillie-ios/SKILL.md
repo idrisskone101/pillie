@@ -11,7 +11,7 @@ The agent API is the repo-root Makefile. It wraps `Pillie/scripts`, `/tmp` Deriv
 
 ## Linux Cloud Agents
 
-If `uname` is Linux, do not run `xcodebuild` or `simctl` on this VM. Load `verify-pillie` and `namespace-mac`. Build with `make ns-mac-qa`, then drive with `make ns-mac-flow FLOW=…`. Potato / `/poteto-mode` uses the same skill. Do not `make ns-mac-stop` unless the user asked. The Cloud Agent stays on Linux; `pillie-ios` is the only Namespace Mac. Do not use Idriss's MacBook, the `devbox` CLI, `nsc ssh`, or Expire.
+If `uname` is Linux, do not run `xcodebuild` or `simctl` on this VM. Load `verify-pillie` and `namespace-mac`. Build with `make ns-mac-qa`, then drive with `make ns-mac-flow FLOW=…`. Potato / `/poteto-mode` uses the same skill. Run `make ns-mac-done` after your last Mac command; it stops the Mac unless another session is using it. `make ns-mac-stop` stops it unconditionally and stays user-gated. The Cloud Agent stays on Linux; `pillie-ios` is the only Namespace Mac. Do not use Idriss's MacBook, the `devbox` CLI, `nsc ssh`, or Expire.
 
 ## Loop
 
@@ -49,4 +49,4 @@ A copy change is not done until every `AppLanguage` catalog has the new wording.
 
 ## Invariants
 
-Keep DerivedData in `/tmp` (iCloud xattrs break codesign). One booted simulator (the wrappers shut extras down). Headless launch with `--terminate-running-process` (the scripts already do this). Destination in Xcode.app is iPhone 17 Pro, not My Mac. Prefer existing Swift/SwiftUI patterns; scope the diff to the task.
+Keep DerivedData in `/tmp` (iCloud xattrs break codesign); on the Namespace Mac the wrappers put it on the Devbox volume instead, because `/tmp` is wiped on every stop. One booted simulator (the wrappers shut extras down). Headless launch with `--terminate-running-process` (the scripts already do this). Destination in Xcode.app is iPhone 17 Pro, not My Mac. Prefer existing Swift/SwiftUI patterns; scope the diff to the task.
