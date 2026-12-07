@@ -10,25 +10,25 @@ tap --id painPoints.busy
 sleep 1
 note render-start
 tap --id protectionPlanPrimaryCTA
-wait text "What’s it like when you remember late?"
+wait text "How does forgetting feel?"
 tap --label Back --element-type Button
 wait text "What’s in the way?"
 tap --id protectionPlanPrimaryCTA
-wait text "What’s it like when you remember late?"
+wait text "How does forgetting feel?"
 tap --label Back --element-type Button
 wait text "What’s in the way?"
 tap --id protectionPlanPrimaryCTA
-wait text "What’s it like when you remember late?"
+wait text "How does forgetting feel?"
 tap --label Back --element-type Button
 wait text "What’s in the way?"
 tap --id protectionPlanPrimaryCTA
-wait text "What’s it like when you remember late?"
+wait text "How does forgetting feel?"
 tap --label Back --element-type Button
 wait text "What’s in the way?"
 tap --id protectionPlanPrimaryCTA
-wait text "What’s it like when you remember late?"
+wait text "How does forgetting feel?"
 tap --label Back --element-type Button
 wait text "What’s in the way?"
 tap --id protectionPlanPrimaryCTA
-wait text "What’s it like when you remember late?"
+wait text "How does forgetting feel?"
 sleep 6

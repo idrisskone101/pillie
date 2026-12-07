@@ -77,7 +77,7 @@ struct OnboardingQuestionTests {
 
     @Test func missFrequencyKeepsItsFourLabelsOverTheStoredBuckets() {
         let question = OnboardingQuestion.missFrequency(locale: english)
-        #expect(question.title == "How often do you miss your pill?")
+        #expect(question.title == "How often do you forget?")
         #expect(question.subtitle == "This helps Pillie decide how firm your reminders should be.")
         #expect(question.answering == .tapAndGo)
         #expect(question.choices.map(\.id) == [.rarely, .sometimes, .often, .almostDaily])
@@ -117,7 +117,7 @@ struct OnboardingQuestionTests {
 
     @Test func riskWindowIsItsOwnTapAndGoQuestion() {
         let question = OnboardingQuestion.riskWindow(locale: english)
-        #expect(question.title == "How soon do you usually take it after the reminder?")
+        #expect(question.title == "When do you usually take it?")
         #expect(question.subtitle == "Just a rough sense. You can change this later.")
         #expect(question.choices.map(\.title) == [
             "Right after the reminder", "A few minutes later", "Later in the day", "It varies",
@@ -141,7 +141,7 @@ struct OnboardingQuestionTests {
 
     @Test func missFeelingReassuresWithMildAnswersFirst() {
         let question = OnboardingQuestion.missFeeling(locale: english)
-        #expect(question.title == "What’s it like when you remember late?")
+        #expect(question.title == "How does forgetting feel?")
         #expect(question.subtitle == "It happens. There’s no wrong answer.")
         #expect(question.answering == .tapAndGo)
         #expect(question.choices.map(\.id) == MissFeeling.allCases)
@@ -163,6 +163,42 @@ struct OnboardingQuestionTests {
         if language != .english {
             #expect(copy != OnboardingQuestion.missFeeling(locale: Locale(identifier: "en")).visibleCopy)
         }
+    }
+
+    // MARK: - Card size
+
+    @Test func cardSizePicksTheRightCaseForEachQuestion() {
+        #expect(OnboardingCardSize(question: OnboardingQuestion.method(locale: english)) == .illustrated)
+        #expect(OnboardingCardSize(question: OnboardingQuestion.missFrequency(locale: english)) == .detailed)
+        #expect(OnboardingCardSize(question: OnboardingQuestion.goal(locale: english)) == .plain)
+        #expect(OnboardingCardSize(question: OnboardingQuestion.painPoints(locale: english)) == .compact)
+    }
+
+    @Test func compactStaysFixedAtFiftySix() {
+        #expect(OnboardingCardSize.compact.maxHeight(in: 500) == 56)
+        #expect(OnboardingCardSize.compact.maxHeight(in: 900) == 56)
+    }
+
+    @Test func plainScalesThenClampsBetweenFiftyEightAndSeventyTwo() {
+        #expect(OnboardingCardSize.plain.maxHeight(in: 500) == 58)
+        #expect(OnboardingCardSize.plain.maxHeight(in: 700) == 66.5)
+        #expect(OnboardingCardSize.plain.maxHeight(in: 900) == 72)
+    }
+
+    @Test func detailedScalesThenClampsBetweenSeventyTwoAndEightyEight() {
+        #expect(OnboardingCardSize.detailed.maxHeight(in: 500) == 72)
+        #expect(OnboardingCardSize.detailed.maxHeight(in: 700) == 80.5)
+        #expect(OnboardingCardSize.detailed.maxHeight(in: 900) == 88)
+    }
+
+    @Test func illustratedScalesThenClampsBetweenNinetyTwoAndOneTwenty() {
+        #expect(OnboardingCardSize.illustrated.maxHeight(in: 500) == 92)
+        #expect(OnboardingCardSize.illustrated.maxHeight(in: 700) == 108.5)
+        #expect(OnboardingCardSize.illustrated.maxHeight(in: 900) == 120)
+    }
+
+    @Test func iconTileSideIsTwentyFourLessThanTheIllustratedCap() {
+        #expect(OnboardingCardSize.illustrated.iconTileSide(in: 700) == 84.5)
     }
 
     @Test func noQuestionMakesMedicalOrStatClaims() {

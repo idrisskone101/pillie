@@ -8,12 +8,12 @@ sleep 2
 openurl pillie://debug/fixed-now?at=2026-09-15T12:30:00Z
 wait id protectionPlanPrimaryCTA
 tap --id protectionPlanPrimaryCTA
-wait text "How often do you miss your pill?"
+wait text "How often do you forget?"
 tap --id missFrequency.rarely
 wait text "What’s in the way?"
 tap --id painPoints.tiktok
 tap --id protectionPlanPrimaryCTA
-wait text "What’s it like when you remember late?"
+wait text "How does forgetting feel?"
 tap --id missFeeling.notMuch
 wait text "What would help most?"
 tap --id goal.dontCare
@@ -30,7 +30,7 @@ tap --label Evening
 shot reminder-time
 tap --id protectionPlanPrimaryCTA
 tap --label Allow
-wait text "How soon do you usually take it after the reminder?" 15
+wait text "When do you usually take it?" 15
 tap --id riskWindow.rightAfterAlarm
 wait id protectionPlanPrimaryCTA 15
 tap --id protectionPlanPrimaryCTA

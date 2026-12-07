@@ -16,7 +16,7 @@ wait text "Pick a time."
 tap --label Evening
 tap --id protectionPlanPrimaryCTA
 tap --label Allow
-wait text "How soon do you usually take it after the reminder?" 15
+wait text "When do you usually take it?" 15
 tap --id riskWindow.rightAfterAlarm
 wait id protectionPlanPrimaryCTA 15
 tap --id protectionPlanPrimaryCTA

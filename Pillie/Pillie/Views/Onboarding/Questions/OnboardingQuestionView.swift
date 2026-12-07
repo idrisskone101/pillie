@@ -66,17 +66,18 @@ struct OnboardingQuestionView<ID: Hashable & RawRepresentable>: View where ID.Ra
             scrollsContent: false
         ) {
             GeometryReader { geometry in
+                let availableHeight = geometry.size.height - Self.topInset - Self.bottomInset
                 ScrollView(showsIndicators: false) {
                     OnboardingQuestionColumn(
-                        availableHeight: geometry.size.height - Self.topInset - Self.bottomInset,
-                        cardMaxHeight: cardMaxHeight,
+                        availableHeight: availableHeight,
+                        cardMaxHeight: cardSize.maxHeight(in: availableHeight),
                         cardSpacing: picksSeveral ? 6 : 10
                     ) {
                         ProtectionPlanQuestionHeader(title: question.title, subtitle: question.subtitle)
                             .reveal(appeared, offset: revealOffset, animation: reveal(delay: PillieTheme.stagger1))
 
                         ForEach(question.choices) { choice in
-                            card(for: choice)
+                            card(for: choice, iconTileSide: cardSize.iconTileSide(in: availableHeight))
                                 .reveal(appeared, offset: revealOffset, animation: reveal(delay: PillieTheme.stagger2))
                                 .layoutValue(key: OnboardingQuestionCardRole.self, value: true)
                         }
@@ -112,13 +113,9 @@ struct OnboardingQuestionView<ID: Hashable & RawRepresentable>: View where ID.Ra
 
     private var picksSeveral: Bool { selection.picksSeveral }
 
-    private var cardMaxHeight: CGFloat {
-        if picksSeveral { return 56 }
-        if question.choices.contains(where: { $0.icon != nil }) { return 200 }
-        return 124
-    }
+    private var cardSize: OnboardingCardSize { OnboardingCardSize(question: question) }
 
-    private func card(for choice: OnboardingChoice<ID>) -> some View {
+    private func card(for choice: OnboardingChoice<ID>, iconTileSide: CGFloat) -> some View {
         let isPicked = selection.picked.contains(choice.id)
         return Button {
             tap(choice.id)
@@ -126,7 +123,8 @@ struct OnboardingQuestionView<ID: Hashable & RawRepresentable>: View where ID.Ra
             OnboardingChoiceCard(
                 choice: choice,
                 isPicked: isPicked,
-                isCompact: picksSeveral
+                isCompact: picksSeveral,
+                iconTileSide: iconTileSide
             )
         }
         .buttonStyle(.plain)
@@ -184,20 +182,22 @@ private struct OnboardingChoiceCard<ID: Hashable>: View {
     let choice: OnboardingChoice<ID>
     let isPicked: Bool
     let isCompact: Bool
+    let iconTileSide: CGFloat
 
     private var radius: CGFloat { isCompact ? 20 : 28 }
 
     var body: some View {
         HStack(spacing: 16) {
             if let icon = choice.icon {
+                let tileScale = iconTileSide / 104
                 Image(decorative: icon.imageName)
                     .resizable()
                     .scaledToFit()
-                    .frame(width: icon.size * 1.75, height: icon.size * 1.75)
-                    .frame(width: 104, height: 104)
+                    .frame(width: icon.size * 1.75 * tileScale, height: icon.size * 1.75 * tileScale)
+                    .frame(width: iconTileSide, height: iconTileSide)
                     .background(
                         isPicked ? PillieTheme.cardWhite : Color(hex: "F5F5F4"),
-                        in: RoundedRectangle(cornerRadius: 24, style: .continuous)
+                        in: RoundedRectangle(cornerRadius: 24 * tileScale, style: .continuous)
                     )
             }
 
@@ -223,7 +223,7 @@ private struct OnboardingChoiceCard<ID: Hashable>: View {
         }
         .padding(.leading, choice.icon == nil ? (isCompact ? 18 : 22) : 12)
         .padding(.trailing, isCompact ? 16 : 20)
-        .padding(.vertical, isCompact ? 11 : 14)
+        .padding(.vertical, choice.icon != nil ? 12 : (isCompact ? 11 : 14))
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .background(
             isPicked ? PillieTheme.coral : PillieTheme.cardWhite,
