@@ -515,7 +515,7 @@ struct ReminderSchedulePlanner {
     /// same moment the reminders stop.
     private func planWinbacks(_ input: Input) -> [WinbackIntent] {
         guard let context = input.winback, let expiry = hardPaywallAccessEnd(input) else { return [] }
-        let intents = WinbackPlanner.plan(
+        return WinbackPlanner.plan(
             WinbackPlanInput(
                 now: input.now,
                 expiry: expiry,
@@ -523,12 +523,10 @@ struct ReminderSchedulePlanner {
                 reminderMinute: input.reminderMinute,
                 cohort: input.trialCohort,
                 context: context,
-                calendar: input.calendar
+                calendar: input.calendar,
+                ending: legacySunsetAccessEnd(input) == nil ? .trialEnded : .freeRemindersEnded
             )
         )
-        // The sunset's own day-8 notice says it on that day.
-        guard legacySunsetAccessEnd(input) != nil else { return intents }
-        return intents.filter { $0.slot != .expiryDay }
     }
 
     private func planRetryReminders(

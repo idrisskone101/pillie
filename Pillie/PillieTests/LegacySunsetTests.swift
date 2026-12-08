@@ -525,3 +525,46 @@ struct LegacySunsetReminderPlannerTests {
         #expect(slots == [.dayAfter, .lastNote])
     }
 }
+
+struct LegacySunsetWinbackTests {
+    private func plan(
+        ending: WinbackEnding,
+        cohort: TrialEndPaywallCohort,
+        daysLogged: Int = 5,
+        arm: WinbackSlot2Arm = .control
+    ) -> [WinbackIntent] {
+        WinbackPlanner.plan(
+            WinbackPlanInput(
+                now: date(2026, 11, 24, 12),
+                expiry: sunset.accessEnd(calendar: paris),
+                reminderHour: 21,
+                reminderMinute: 0,
+                cohort: cohort,
+                context: WinbackContext(daysLogged: daysLogged, lastAppOpen: nil, slot2Arm: arm),
+                calendar: paris,
+                ending: ending
+            )
+        )
+    }
+
+    @Test func `Free reminders ending skips slot 1 and every app-lock line`() {
+        let intents = plan(ending: .freeRemindersEnded, cohort: .blockerConfigured)
+        #expect(intents.map(\.slot) == [.dayAfter, .lastNote])
+        #expect(intents.map(\.variant) == [.freeRemindersEnded, .days])
+    }
+
+    @Test func `Slot 2 says the free reminders ended, slot 4 thanks a newcomer plainly`() {
+        let intents = plan(ending: .freeRemindersEnded, cohort: .reminderOnly, daysLogged: 1)
+        #expect(intents.map(\.variant) == [.freeRemindersEnded, .new])
+        #expect(WinbackCopy.body(for: intents[0], locale: english) == "Your free reminders have ended. Tap to bring them back.")
+        #expect(WinbackCopy.titleKey(slot: .dayAfter, variant: .freeRemindersEnded, reminderHour: 21) == "notification.winback.slot2.title")
+    }
+
+    @Test func `The challenger arm keeps its own line`() {
+        #expect(plan(ending: .freeRemindersEnded, cohort: .reminderOnly, arm: .challenger).map(\.variant) == [.notAReminder, .days])
+    }
+
+    @Test func `A trial ending keeps all three slots and the blocker lines`() {
+        #expect(plan(ending: .trialEnded, cohort: .blockerConfigured).map(\.variant) == [.blocker, .blocker, .blocker])
+    }
+}

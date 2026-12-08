@@ -19491,6 +19491,17 @@
           }
         }
       }
+    },
+    "notification.winback.slot2.free_reminders_ended.body": {
+      "comment": "ENG-173 win-back push the day after a grandfathered install's free reminders ended [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your free reminders have ended. Tap to bring them back."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
