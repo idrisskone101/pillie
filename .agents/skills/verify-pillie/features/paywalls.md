@@ -201,6 +201,9 @@ CTA, a reassurance line, and Restore · Terms · Privacy. The board is a
   `lifetime=1`; the wall after a relaunch on day 8, with and without a trial
   grant. Every `/legacy-sunset` link puts the notice back up, so each step
   closes it first. The fixture price is $34.99.
+- `flows/legacy-sunset-locales.flow` (ADR 0008) — the notice and the plans
+  screen in German and Japanese through `lang=de` and `lang=ja`. It checks
+  the words only, since the storefront sets the price.
 - Not driven by a flow, and why:
   - `paywall-plus-upsell` is reachable only from `features/settings.md`'s
     locked rows on a free account, not from a debug deep link, and its
