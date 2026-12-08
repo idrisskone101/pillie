@@ -221850,534 +221850,534 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "They record a sound in Pillie and send it back to you."
+            "value": "They get Pillie, record a sound and send it back to you."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registra un suono in Pillie e te lo rimanda."
+            "value": "Scarica Pillie, registra un suono e te lo rimanda."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sie nehmen in Pillie einen Ton auf und schicken ihn dir zurück."
+            "value": "Sie holen sich Pillie, nehmen einen Ton auf und schicken ihn dir zurück."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ton ami enregistre un son dans Pillie et te le renvoie."
+            "value": "Ton ami installe Pillie, enregistre un son et te le renvoie."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Graban un sonido en Pillie y te lo devuelven."
+            "value": "Descargan Pillie, graban un sonido y te lo devuelven."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A pessoa grava um som no Pillie e manda de volta para você."
+            "value": "A pessoa baixa o Pillie, grava um som e manda de volta para você."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die neemt een geluid op in Pillie en stuurt het naar je terug."
+            "value": "Die downloadt Pillie, neemt een geluid op en stuurt het naar je terug."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "De spelar in ett ljud i Pillie och skickar tillbaka det till dig."
+            "value": "De skaffar Pillie, spelar in ett ljud och skickar tillbaka det till dig."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Din ven optager en lyd i Pillie og sender den tilbage til dig."
+            "value": "Din ven henter Pillie, optager en lyd og sender den tilbage til dig."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "De tar opp en lyd i Pillie og sender den tilbake til deg."
+            "value": "De laster ned Pillie, tar opp en lyd og sender den tilbake til deg."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaveri äänittää äänen Pilliessä ja lähettää sen takaisin sinulle."
+            "value": "Kaveri lataa Pillien, äänittää äänen ja lähettää sen takaisin sinulle."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gravam um som no Pillie e enviam-to de volta."
+            "value": "Instalam o Pillie, gravam um som e enviam-to de volta."
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Graven un so a Pillie i te’l tornen."
+            "value": "Es baixen Pillie, graven un so i te’l tornen."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nagrywają dźwięk w Pillie i odsyłają go tobie."
+            "value": "Pobierają Pillie, nagrywają dźwięk i odsyłają go tobie."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nahrají zvuk v Pillie a pošlou ti ho zpátky."
+            "value": "Stáhnou si Pillie, nahrají zvuk a pošlou ti ho zpátky."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Друг записывает звук в Pillie и присылает его тебе."
+            "value": "Друг скачивает Pillie, записывает звук и присылает его тебе."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Друг записує звук у Pillie і надсилає його тобі."
+            "value": "Друг завантажує Pillie, записує звук і надсилає його тобі."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "友だちがPillieで録音して、送り返してくれます。"
+            "value": "友だちがPillieを入れて録音し、送り返してくれます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "친구가 Pillie에서 소리를 녹음해서 보내 줘요."
+            "value": "친구가 Pillie를 받고 소리를 녹음해서 보내 줘요."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mereka rakam bunyi dalam Pillie dan hantar balik kepada kamu."
+            "value": "Mereka muat turun Pillie, rakam bunyi dan hantar balik kepada kamu."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Înregistrează un sunet în Pillie și ți-l trimite înapoi."
+            "value": "Instalează Pillie, înregistrează un sunet și ți-l trimite înapoi."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nahrajú zvuk v Pillie a pošlú ti ho späť."
+            "value": "Stiahnu si Pillie, nahrajú zvuk a pošlú ti ho späť."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เพื่อนอัดเสียงใน Pillie แล้วส่งกลับมาให้คุณ"
+            "value": "เพื่อนโหลด Pillie อัดเสียง แล้วส่งกลับมาให้คุณ"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "朋友在 Pillie 里录好声音，再发回给你。"
+            "value": "朋友下载 Pillie，录好声音，再发回给你。"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "वे Pillie में आवाज़ रिकॉर्ड करके आपको वापस भेजते हैं।"
+            "value": "वे Pillie डाउनलोड करके आवाज़ रिकॉर्ड करते हैं और आपको वापस भेजते हैं।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Snime zvuk u Pillieju i pošalju ti ga natrag."
+            "value": "Preuzmu Pillie, snime zvuk i pošalju ti ga natrag."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Felvesz egy hangot a Pillie-ben, és visszaküldi neked."
+            "value": "Letölti a Pillie-t, felvesz egy hangot, és visszaküldi neked."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pillie’de bir ses kaydeder ve sana geri gönderir."
+            "value": "Pillie’yi indirir, bir ses kaydeder ve sana geri gönderir."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "அவர்கள் Pillie-இல் ஒலியைப் பதிவுசெய்து உங்களுக்குத் திருப்பி அனுப்புவார்கள்."
+            "value": "அவர்கள் Pillie-ஐப் பதிவிறக்கி, ஒலியைப் பதிவுசெய்து உங்களுக்குத் திருப்பி அனுப்புவார்கள்."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mereka merekam suara di Pillie lalu mengirimkannya kembali."
+            "value": "Mereka unduh Pillie, merekam suara, lalu mengirimkannya kembali."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تسجّل صوتًا في Pillie وترسله إليكِ."
+            "value": "تنزّل Pillie وتسجّل صوتًا وترسله إليكِ."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Họ ghi âm trong Pillie rồi gửi lại cho bạn."
+            "value": "Họ tải Pillie, ghi âm rồi gửi lại cho bạn."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "তারা Pillie-তে একটা শব্দ রেকর্ড করে আপনাকে ফেরত পাঠায়।"
+            "value": "তারা Pillie নামিয়ে একটা শব্দ রেকর্ড করে আপনাকে ফেরত পাঠায়।"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "وہ Pillie میں آواز ریکارڈ کر کے آپ کو واپس بھیجتے ہیں۔"
+            "value": "وہ Pillie ڈاؤن لوڈ کر کے آواز ریکارڈ کرتے ہیں اور آپ کو واپس بھیجتے ہیں۔"
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "V Pillie posnamejo zvok in ti ga pošljejo nazaj."
+            "value": "Naložijo si Pillie, posnamejo zvok in ti ga pošljejo nazaj."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ηχογραφεί έναν ήχο στο Pillie και σου τον στέλνει πίσω."
+            "value": "Κατεβάζει το Pillie, ηχογραφεί έναν ήχο και σου τον στέλνει πίσω."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "వాళ్లు Pillie లో శబ్దం రికార్డ్ చేసి మీకు తిరిగి పంపుతారు."
+            "value": "వాళ్లు Pillie డౌన్‌లోడ్ చేసి, శబ్దం రికార్డ్ చేసి మీకు తిరిగి పంపుతారు."
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "朋友在 Pillie 裡錄好聲音，再傳回給你。"
+            "value": "朋友下載 Pillie，錄好聲音，再傳回給你。"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "તેઓ Pillie માં અવાજ રેકોર્ડ કરીને તમને પાછો મોકલે છે."
+            "value": "તેઓ Pillie ડાઉનલોડ કરીને અવાજ રેકોર્ડ કરે છે અને તમને પાછો મોકલે છે."
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ಅವರು Pillie ನಲ್ಲಿ ಧ್ವನಿ ರೆಕಾರ್ಡ್ ಮಾಡಿ ನಿಮಗೆ ವಾಪಸ್ ಕಳುಹಿಸುತ್ತಾರೆ."
+            "value": "ಅವರು Pillie ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ, ಧ್ವನಿ ರೆಕಾರ್ಡ್ ಮಾಡಿ ನಿಮಗೆ ವಾಪಸ್ ಕಳುಹಿಸುತ್ತಾರೆ."
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "അവർ Pillie-ൽ ഒരു ശബ്ദം റെക്കോർഡ് ചെയ്ത് നിങ്ങൾക്ക് തിരികെ അയയ്ക്കും."
+            "value": "അവർ Pillie ഡൗൺലോഡ് ചെയ്ത് ഒരു ശബ്ദം റെക്കോർഡ് ചെയ്ത് നിങ്ങൾക്ക് തിരികെ അയയ്ക്കും."
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ते Pillie मध्ये आवाज रेकॉर्ड करून तुम्हाला परत पाठवतात."
+            "value": "ते Pillie डाउनलोड करून आवाज रेकॉर्ड करतात आणि तुम्हाला परत पाठवतात."
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "ସେମାନେ Pillie ରେ ଶବ୍ଦ ରେକର୍ଡ କରି ଆପଣଙ୍କୁ ଫେରାଇ ପଠାନ୍ତି।"
+            "value": "ସେମାନେ Pillie ଡାଉନଲୋଡ୍ କରି ଶବ୍ଦ ରେକର୍ଡ କରନ୍ତି ଓ ଆପଣଙ୍କୁ ଫେରାଇ ପଠାନ୍ତି।"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਉਹ Pillie ਵਿੱਚ ਆਵਾਜ਼ ਰਿਕਾਰਡ ਕਰਕੇ ਤੁਹਾਨੂੰ ਵਾਪਸ ਭੇਜਦੇ ਹਨ।"
+            "value": "ਉਹ Pillie ਡਾਊਨਲੋਡ ਕਰਕੇ ਆਵਾਜ਼ ਰਿਕਾਰਡ ਕਰਦੇ ਹਨ ਅਤੇ ਤੁਹਾਨੂੰ ਵਾਪਸ ਭੇਜਦੇ ਹਨ।"
           }
         }
       }
     },
     "reminder_sound.friend.message": {
-      "comment": "Message sent to a friend with Pillie's App Store link after it. Must not say what the reminder is for. The quoted part must match onboarding.welcome.friend_recorder [standard]",
+      "comment": "Message sent to a friend with the invite page link after it. Must not say what the reminder is for [standard]",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Will you record my reminder sound? Get Pillie, tap \"Recording a sound for a friend?\" and say anything, up to 30 seconds."
+            "value": "Will you record my reminder sound? Say anything, up to 30 seconds."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mi registri il suono del mio promemoria? Scarica Pillie, tocca «Registri un suono per un amico?» e di’ quello che vuoi, fino a 30 secondi."
+            "value": "Mi registri il suono del mio promemoria? Di’ quello che vuoi, fino a 30 secondi."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nimmst du meinen Erinnerungston auf? Hol dir Pillie, tipp auf „Du nimmst einen Ton für Freunde auf?“ und sag irgendwas, bis zu 30 Sekunden."
+            "value": "Nimmst du meinen Erinnerungston auf? Sag irgendwas, bis zu 30 Sekunden."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tu veux bien enregistrer le son de mon rappel ? Installe Pillie, touche « Tu enregistres un son pour un ami ? » et dis ce que tu veux, jusqu’à 30 secondes."
+            "value": "Tu veux bien enregistrer le son de mon rappel ? Dis ce que tu veux, jusqu’à 30 secondes."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿Me grabas el sonido de mi recordatorio? Descarga Pillie, toca «¿Grabas un sonido para alguien?» y di lo que quieras, hasta 30 segundos."
+            "value": "¿Me grabas el sonido de mi recordatorio? Di lo que quieras, hasta 30 segundos."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Grava o som do meu lembrete? Baixe o Pillie, toque em “Gravando um som para alguém?” e diga qualquer coisa, até 30 segundos."
+            "value": "Grava o som do meu lembrete? Diga qualquer coisa, até 30 segundos."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Neem jij mijn herinneringsgeluid op? Download Pillie, tik op ‘Neem je een geluid op voor een vriend?’ en zeg wat je wilt, tot 30 seconden."
+            "value": "Neem jij mijn herinneringsgeluid op? Zeg wat je wilt, tot 30 seconden."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vill du spela in mitt påminnelseljud? Skaffa Pillie, tryck på ”Spelar du in ett ljud åt en vän?” och säg vad som helst, upp till 30 sekunder."
+            "value": "Vill du spela in mitt påminnelseljud? Säg vad som helst, upp till 30 sekunder."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vil du optage min påmindelseslyd? Hent Pillie, tryk på »Optager du en lyd til en ven?«, og sig hvad som helst i op til 30 sekunder."
+            "value": "Vil du optage min påmindelseslyd? Sig hvad som helst i op til 30 sekunder."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vil du spille inn påminnelseslyden min? Last ned Pillie, trykk på «Spiller du inn en lyd til en venn?» og si hva som helst, opptil 30 sekunder."
+            "value": "Vil du spille inn påminnelseslyden min? Si hva som helst, opptil 30 sekunder."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Äänitätkö muistutusääneni? Lataa Pillie, napauta ”Äänitätkö ääntä kaverille?” ja sano mitä vain, enintään 30 sekuntia."
+            "value": "Äänitätkö muistutusääneni? Sano mitä vain, enintään 30 sekuntia."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gravas o som do meu lembrete? Instala o Pillie, toca em «Estás a gravar um som para alguém?» e diz o que quiseres, até 30 segundos."
+            "value": "Gravas o som do meu lembrete? Diz o que quiseres, até 30 segundos."
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Em graves el so del meu recordatori? Baixa’t Pillie, toca «Graves un so per a algú?» i digues el que vulguis, fins a 30 segons."
+            "value": "Em graves el so del meu recordatori? Digues el que vulguis, fins a 30 segons."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nagrasz mój dźwięk przypomnienia? Pobierz Pillie, stuknij „Nagrywasz dźwięk dla kogoś?” i powiedz cokolwiek, do 30 sekund."
+            "value": "Nagrasz mój dźwięk przypomnienia? Powiedz cokolwiek, do 30 sekund."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nahraješ mi zvuk připomínky? Stáhni si Pillie, klepni na „Nahráváš zvuk pro kamaráda?“ a řekni cokoli, až 30 sekund."
+            "value": "Nahraješ mi zvuk připomínky? Řekni cokoli, až 30 sekund."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Запишешь звук для моего напоминания? Скачай Pillie, нажми «Записываешь звук для друга?» и скажи что угодно, до 30 секунд."
+            "value": "Запишешь звук для моего напоминания? Скажи что угодно, до 30 секунд."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Запишеш звук для мого нагадування? Завантаж Pillie, торкнися «Записуєш звук для друга?» і скажи що завгодно, до 30 секунд."
+            "value": "Запишеш звук для мого нагадування? Скажи що завгодно, до 30 секунд."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "リマインダーの音を録音してくれない？ Pillieを入れて「友だちのために録音しますか？」をタップして、なんでもいいから話してね。30秒まで。"
+            "value": "リマインダーの音を録音してくれない？ なんでもいいから話してね。30秒まで。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "내 알림 소리 녹음해 줄래? Pillie를 받고 “친구를 위해 녹음하나요?”를 탭한 다음 아무 말이나 해 줘. 최대 30초야."
+            "value": "내 알림 소리 녹음해 줄래? 아무 말이나 해 줘. 최대 30초야."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Boleh rakamkan bunyi peringatan saya? Muat turun Pillie, ketik “Merakam bunyi untuk kawan?” dan cakap apa saja, sehingga 30 saat."
+            "value": "Boleh rakamkan bunyi peringatan saya? Cakap apa saja, sehingga 30 saat."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Îmi înregistrezi sunetul mementoului? Instalează Pillie, atinge „Înregistrezi un sunet pentru un prieten?” și spune orice, până la 30 de secunde."
+            "value": "Îmi înregistrezi sunetul mementoului? Spune orice, până la 30 de secunde."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nahráš mi zvuk pripomienky? Stiahni si Pillie, klepni na „Nahrávaš zvuk pre kamaráta?“ a povedz čokoľvek, až 30 sekúnd."
+            "value": "Nahráš mi zvuk pripomienky? Povedz čokoľvek, až 30 sekúnd."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ช่วยอัดเสียงเตือนให้หน่อยได้ไหม โหลด Pillie แตะ “อัดเสียงให้เพื่อนอยู่ใช่ไหม” แล้วพูดอะไรก็ได้ ไม่เกิน 30 วินาที"
+            "value": "ช่วยอัดเสียงเตือนให้หน่อยได้ไหม พูดอะไรก็ได้ ไม่เกิน 30 วินาที"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "能帮我录一下提醒铃声吗？下载 Pillie，点“在帮朋友录声音？”，随便说点什么，最长 30 秒。"
+            "value": "能帮我录一下提醒铃声吗？随便说点什么，最长 30 秒。"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "क्या तुम मेरे रिमाइंडर की आवाज़ रिकॉर्ड करोगे? Pillie डाउनलोड करो, “किसी दोस्त के लिए आवाज़ रिकॉर्ड कर रहे हैं?” पर टैप करो और कुछ भी कहो, 30 सेकंड तक।"
+            "value": "क्या तुम मेरे रिमाइंडर की आवाज़ रिकॉर्ड करोगे? कुछ भी कहो, 30 सेकंड तक।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hoćeš mi snimiti zvuk podsjetnika? Preuzmi Pillie, dodirni „Snimaš zvuk za prijatelja?“ i reci bilo što, do 30 sekundi."
+            "value": "Hoćeš mi snimiti zvuk podsjetnika? Reci bilo što, do 30 sekundi."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Felveszed az emlékeztetőm hangját? Töltsd le a Pillie-t, koppints a „Hangot veszel fel egy barátodnak?” linkre, és mondj bármit, legfeljebb 30 másodpercig."
+            "value": "Felveszed az emlékeztetőm hangját? Mondj bármit, legfeljebb 30 másodpercig."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hatırlatma sesimi kaydeder misin? Pillie’yi indir, “Bir arkadaşın için ses mi kaydediyorsun?” seçeneğine dokun ve ne istersen söyle, en fazla 30 saniye."
+            "value": "Hatırlatma sesimi kaydeder misin? Ne istersen söyle, en fazla 30 saniye."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "என் நினைவூட்டல் ஒலியைப் பதிவுசெய்து தருவாயா? Pillie-ஐப் பதிவிறக்கி, “நண்பருக்காக ஒலியைப் பதிவுசெய்கிறீர்களா?” என்பதைத் தட்டி, எதையாவது சொல், அதிகபட்சம் 30 வினாடிகள்."
+            "value": "என் நினைவூட்டல் ஒலியைப் பதிவுசெய்து தருவாயா? எதையாவது சொல், அதிகபட்சம் 30 வினாடிகள்."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mau rekam suara pengingatku? Unduh Pillie, ketuk “Merekam suara untuk teman?”, lalu ucapkan apa saja, maksimal 30 detik."
+            "value": "Mau rekam suara pengingatku? Ucapkan apa saja, maksimal 30 detik."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "هل تسجّلين صوت تذكيري؟ نزّلي Pillie، واضغطي «تسجّلين صوتًا لصديقة؟» وقولي أي شيء، حتى 30 ثانية."
+            "value": "هل تسجّلين صوت تذكيري؟ قولي أي شيء، حتى 30 ثانية."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ghi âm giúp mình âm báo nhắc nhở nhé? Tải Pillie, chạm “Đang ghi âm cho một người bạn?” và nói gì cũng được, tối đa 30 giây."
+            "value": "Ghi âm giúp mình âm báo nhắc nhở nhé? Nói gì cũng được, tối đa 30 giây."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "আমার রিমাইন্ডারের শব্দটা রেকর্ড করে দেবে? Pillie নামাও, “বন্ধুর জন্য শব্দ রেকর্ড করছেন?”-এ ট্যাপ করো আর যা খুশি বলো, 30 সেকেন্ড পর্যন্ত।"
+            "value": "আমার রিমাইন্ডারের শব্দটা রেকর্ড করে দেবে? যা খুশি বলো, 30 সেকেন্ড পর্যন্ত।"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "کیا آپ میری یاد دہانی کی آواز ریکارڈ کریں گے؟ Pillie ڈاؤن لوڈ کریں، “کسی دوست کے لیے آواز ریکارڈ کر رہے ہیں؟” پر ٹیپ کریں اور کچھ بھی کہیں، زیادہ سے زیادہ 30 سیکنڈ۔"
+            "value": "کیا آپ میری یاد دہانی کی آواز ریکارڈ کریں گے؟ کچھ بھی کہیں، زیادہ سے زیادہ 30 سیکنڈ۔"
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mi posnameš zvok za opomnik? Naloži si Pillie, tapni „Snemaš zvok za prijatelja?“ in povej karkoli, do 30 sekund."
+            "value": "Mi posnameš zvok za opomnik? Povej karkoli, do 30 sekund."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Μου ηχογραφείς τον ήχο της υπενθύμισής μου; Κατέβασε το Pillie, πάτα «Ηχογραφείς ήχο για φίλο;» και πες ό,τι θες, έως 30 δευτερόλεπτα."
+            "value": "Μου ηχογραφείς τον ήχο της υπενθύμισής μου; Πες ό,τι θες, έως 30 δευτερόλεπτα."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "నా రిమైండర్ శబ్దం రికార్డ్ చేసి ఇస్తావా? Pillie డౌన్‌లోడ్ చేసి, “స్నేహితుల కోసం శబ్దం రికార్డ్ చేస్తున్నారా?” ట్యాప్ చేసి, ఏదైనా చెప్పు, గరిష్ఠంగా 30 సెకన్లు."
+            "value": "నా రిమైండర్ శబ్దం రికార్డ్ చేసి ఇస్తావా? ఏదైనా చెప్పు, గరిష్ఠంగా 30 సెకన్లు."
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "可以幫我錄提醒鈴聲嗎？下載 Pillie，點「在幫朋友錄聲音嗎？」，隨便說點什麼，最長 30 秒。"
+            "value": "可以幫我錄提醒鈴聲嗎？隨便說點什麼，最長 30 秒。"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "મારા રિમાઇન્ડરનો અવાજ રેકોર્ડ કરી આપીશ? Pillie ડાઉનલોડ કર, “મિત્ર માટે અવાજ રેકોર્ડ કરો છો?” પર ટૅપ કર અને કંઈ પણ બોલ, વધુમાં વધુ 30 સેકન્ડ."
+            "value": "મારા રિમાઇન્ડરનો અવાજ રેકોર્ડ કરી આપીશ? કંઈ પણ બોલ, વધુમાં વધુ 30 સેકન્ડ."
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ನನ್ನ ಜ್ಞಾಪನೆಯ ಧ್ವನಿಯನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಿಕೊಡುತ್ತೀಯಾ? Pillie ಡೌನ್‌ಲೋಡ್ ಮಾಡು, “ಸ್ನೇಹಿತರಿಗಾಗಿ ಧ್ವನಿ ರೆಕಾರ್ಡ್ ಮಾಡುತ್ತಿದ್ದೀರಾ?” ಟ್ಯಾಪ್ ಮಾಡು, ಏನಾದರೂ ಹೇಳು, ಗರಿಷ್ಠ 30 ಸೆಕೆಂಡು."
+            "value": "ನನ್ನ ಜ್ಞಾಪನೆಯ ಧ್ವನಿಯನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಿಕೊಡುತ್ತೀಯಾ? ಏನಾದರೂ ಹೇಳು, ಗರಿಷ್ಠ 30 ಸೆಕೆಂಡು."
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "എന്റെ റിമൈൻഡർ ശബ്ദം റെക്കോർഡ് ചെയ്തു തരാമോ? Pillie ഡൗൺലോഡ് ചെയ്ത്, “കൂട്ടുകാർക്കായി ശബ്ദം റെക്കോർഡ് ചെയ്യുകയാണോ?” ടാപ്പ് ചെയ്ത് എന്തെങ്കിലും പറയൂ, പരമാവധി 30 സെക്കൻഡ്."
+            "value": "എന്റെ റിമൈൻഡർ ശബ്ദം റെക്കോർഡ് ചെയ്തു തരാമോ? എന്തെങ്കിലും പറയൂ, പരമാവധി 30 സെക്കൻഡ്."
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "माझ्या रिमाइंडरचा आवाज रेकॉर्ड करशील का? Pillie डाउनलोड कर, “मित्रासाठी आवाज रेकॉर्ड करताय?” वर टॅप कर आणि काहीही बोल, जास्तीत जास्त 30 सेकंद."
+            "value": "माझ्या रिमाइंडरचा आवाज रेकॉर्ड करशील का? काहीही बोल, जास्तीत जास्त 30 सेकंद."
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "ମୋ ରିମାଇଣ୍ଡର୍‌ର ଶବ୍ଦ ରେକର୍ଡ କରିଦେବ କି? Pillie ଡାଉନଲୋଡ୍ କର, “ସାଙ୍ଗଙ୍କ ପାଇଁ ଶବ୍ଦ ରେକର୍ଡ କରୁଛନ୍ତି କି?” ଟାପ୍ କର ଆଉ ଯାହା ଇଚ୍ଛା କୁହ, ସର୍ବାଧିକ 30 ସେକେଣ୍ଡ।"
+            "value": "ମୋ ରିମାଇଣ୍ଡର୍‌ର ଶବ୍ଦ ରେକର୍ଡ କରିଦେବ କି? ଯାହା ଇଚ୍ଛା କୁହ, ସର୍ବାଧିକ 30 ସେକେଣ୍ଡ।"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਕੀ ਤੁਸੀਂ ਮੇਰੇ ਰਿਮਾਈਂਡਰ ਦੀ ਆਵਾਜ਼ ਰਿਕਾਰਡ ਕਰ ਦਿਓਗੇ? Pillie ਡਾਊਨਲੋਡ ਕਰੋ, “ਦੋਸਤ ਲਈ ਆਵਾਜ਼ ਰਿਕਾਰਡ ਕਰ ਰਹੇ ਹੋ?” ’ਤੇ ਟੈਪ ਕਰੋ ਅਤੇ ਕੁਝ ਵੀ ਕਹੋ, ਵੱਧ ਤੋਂ ਵੱਧ 30 ਸਕਿੰਟ।"
+            "value": "ਕੀ ਤੁਸੀਂ ਮੇਰੇ ਰਿਮਾਈਂਡਰ ਦੀ ਆਵਾਜ਼ ਰਿਕਾਰਡ ਕਰ ਦਿਓਗੇ? ਕੁਝ ਵੀ ਕਹੋ, ਵੱਧ ਤੋਂ ਵੱਧ 30 ਸਕਿੰਟ।"
           }
         }
       }
@@ -222388,265 +222388,265 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The link opens Pillie's App Store page, which says Pillie is a birth control reminder."
+            "value": "The link leads to Pillie on the App Store, which says Pillie is a birth control reminder."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il link apre la pagina di Pillie sull’App Store, dove si legge che Pillie è un promemoria per il contraccettivo."
+            "value": "Il link porta a Pillie sull’App Store, dove si legge che Pillie è un promemoria per il contraccettivo."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der Link öffnet Pillies Seite im App Store. Dort steht, dass Pillie an die Verhütung erinnert."
+            "value": "Der Link führt zu Pillie im App Store. Dort steht, dass Pillie an die Verhütung erinnert."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le lien ouvre la page de Pillie sur l’App Store, qui dit que Pillie est un rappel de contraception."
+            "value": "Le lien mène à Pillie sur l’App Store, qui dit que Pillie est un rappel de contraception."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El enlace abre la página de Pillie en la App Store, que dice que Pillie es un recordatorio del anticonceptivo."
+            "value": "El enlace lleva a Pillie en la App Store, que dice que Pillie es un recordatorio del anticonceptivo."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O link abre a página do Pillie na App Store, que diz que o Pillie é um lembrete de anticoncepcional."
+            "value": "O link leva ao Pillie na App Store, que diz que o Pillie é um lembrete de anticoncepcional."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "De link opent Pillies pagina in de App Store, waar staat dat Pillie een herinnering voor anticonceptie is."
+            "value": "De link leidt naar Pillie in de App Store, waar staat dat Pillie een herinnering voor anticonceptie is."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Länken öppnar Pillies sida i App Store, där det står att Pillie är en påminnelse om preventivmedel."
+            "value": "Länken leder till Pillie i App Store, där det står att Pillie är en påminnelse om preventivmedel."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Linket åbner Pillies side i App Store, hvor der står, at Pillie er en påmindelse om prævention."
+            "value": "Linket fører til Pillie i App Store, hvor der står, at Pillie er en påmindelse om prævention."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lenken åpner Pillies side i App Store, der det står at Pillie er en påminnelse om prevensjon."
+            "value": "Lenken går til Pillie i App Store, der det står at Pillie er en påminnelse om prevensjon."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Linkki avaa Pillien App Store ‑sivun, jossa kerrotaan, että Pillie muistuttaa ehkäisystä."
+            "value": "Linkki vie Pillien App Store‑sivulle, jossa kerrotaan, että Pillie muistuttaa ehkäisystä."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "O link abre a página do Pillie na App Store, que diz que o Pillie é um lembrete do contracetivo."
+            "value": "O link leva ao Pillie na App Store, que diz que o Pillie é um lembrete do contracetivo."
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "L’enllaç obre la pàgina de Pillie a l’App Store, que diu que Pillie és un recordatori de l’anticonceptiu."
+            "value": "L’enllaç porta a Pillie a l’App Store, que diu que Pillie és un recordatori de l’anticonceptiu."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Link otwiera stronę Pillie w App Store, na której jest napisane, że Pillie przypomina o antykoncepcji."
+            "value": "Link prowadzi do Pillie w App Store, gdzie jest napisane, że Pillie przypomina o antykoncepcji."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odkaz otevře stránku Pillie v App Storu, kde stojí, že Pillie připomíná antikoncepci."
+            "value": "Odkaz vede na Pillie v App Storu, kde stojí, že Pillie připomíná antikoncepci."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ссылка открывает страницу Pillie в App Store, где написано, что Pillie напоминает о контрацепции."
+            "value": "Ссылка ведёт на Pillie в App Store, где написано, что Pillie напоминает о контрацепции."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Посилання відкриває сторінку Pillie в App Store, де написано, що Pillie нагадує про контрацепцію."
+            "value": "Посилання веде на Pillie в App Store, де написано, що Pillie нагадує про контрацепцію."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "リンクを開くとPillieのApp Storeページが表示され、Pillieが避妊のリマインダーアプリだとわかります。"
+            "value": "リンクの先はApp StoreのPillieで、Pillieが避妊のリマインダーアプリだとわかります。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "링크를 열면 Pillie의 App Store 페이지가 나오고, Pillie가 피임 알림 앱이라고 적혀 있어요."
+            "value": "링크를 따라가면 App Store의 Pillie가 나오고, Pillie가 피임 알림 앱이라고 적혀 있어요."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pautan ini membuka halaman Pillie di App Store, yang menyatakan Pillie ialah peringatan perancang keluarga."
+            "value": "Pautan ini membawa ke Pillie di App Store, yang menyatakan Pillie ialah peringatan perancang keluarga."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Linkul deschide pagina Pillie din App Store, unde scrie că Pillie e un memento pentru contraceptiv."
+            "value": "Linkul duce la Pillie în App Store, unde scrie că Pillie e un memento pentru contraceptiv."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odkaz otvorí stránku Pillie v App Store, kde je napísané, že Pillie pripomína antikoncepciu."
+            "value": "Odkaz vedie na Pillie v App Store, kde je napísané, že Pillie pripomína antikoncepciu."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ลิงก์จะเปิดหน้า Pillie ใน App Store ซึ่งบอกว่า Pillie เป็นแอปเตือนคุมกำเนิด"
+            "value": "ลิงก์จะพาไปที่ Pillie ใน App Store ซึ่งบอกว่า Pillie เป็นแอปเตือนคุมกำเนิด"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "链接会打开 Pillie 的 App Store 页面，上面写着 Pillie 是一款避孕提醒应用。"
+            "value": "链接会打开 App Store 上的 Pillie，上面写着 Pillie 是一款避孕提醒应用。"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "लिंक Pillie का App Store पेज खोलता है, जिस पर लिखा है कि Pillie गर्भनिरोधक का रिमाइंडर है।"
+            "value": "लिंक App Store पर Pillie तक ले जाता है, जहाँ लिखा है कि Pillie गर्भनिरोधक का रिमाइंडर है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Poveznica otvara stranicu Pillieja u App Storeu, na kojoj piše da je Pillie podsjetnik za kontracepciju."
+            "value": "Poveznica vodi na Pillie u App Storeu, gdje piše da je Pillie podsjetnik za kontracepciju."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A link a Pillie App Store-oldalát nyitja meg, ahol az áll, hogy a Pillie fogamzásgátló-emlékeztető."
+            "value": "A link a Pillie App Store-oldalára visz, ahol az áll, hogy a Pillie fogamzásgátló-emlékeztető."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bağlantı, Pillie’nin App Store sayfasını açar. Orada Pillie’nin bir doğum kontrol hatırlatıcısı olduğu yazar."
+            "value": "Bağlantı, App Store’daki Pillie’ye gider. Orada Pillie’nin bir doğum kontrol hatırlatıcısı olduğu yazar."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "இந்த இணைப்பு App Store-இல் Pillie பக்கத்தைத் திறக்கும். அதில் Pillie ஒரு கருத்தடை நினைவூட்டல் என்று எழுதியிருக்கும்."
+            "value": "இந்த இணைப்பு App Store-இல் உள்ள Pillie-க்குச் செல்லும். அதில் Pillie ஒரு கருத்தடை நினைவூட்டல் என்று எழுதியிருக்கும்."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tautannya membuka halaman Pillie di App Store, yang menyebut Pillie adalah pengingat KB."
+            "value": "Tautannya mengarah ke Pillie di App Store, yang menyebut Pillie adalah pengingat KB."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يفتح الرابط صفحة Pillie في App Store، وفيها أن Pillie تطبيق للتذكير بوسيلة منع الحمل."
+            "value": "يأخذ الرابط إلى Pillie في App Store، وفيه أن Pillie تطبيق للتذكير بوسيلة منع الحمل."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Liên kết mở trang Pillie trên App Store, nơi ghi rằng Pillie là ứng dụng nhắc tránh thai."
+            "value": "Liên kết dẫn đến Pillie trên App Store, nơi ghi rằng Pillie là ứng dụng nhắc tránh thai."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "লিংকটি App Store-এ Pillie-এর পেজ খোলে, যেখানে লেখা আছে Pillie একটি জন্মনিয়ন্ত্রণের রিমাইন্ডার।"
+            "value": "লিংকটি App Store-এ Pillie-তে নিয়ে যায়, যেখানে লেখা আছে Pillie একটি জন্মনিয়ন্ত্রণের রিমাইন্ডার।"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "لنک Pillie کا App Store صفحہ کھولتا ہے، جس پر لکھا ہے کہ Pillie مانعِ حمل کی یاد دہانی ہے۔"
+            "value": "لنک App Store پر Pillie تک لے جاتا ہے، جس پر لکھا ہے کہ Pillie مانعِ حمل کی یاد دہانی ہے۔"
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Povezava odpre stran Pillie v App Storu, kjer piše, da je Pillie opomnik za kontracepcijo."
+            "value": "Povezava vodi do Pillie v App Storu, kjer piše, da je Pillie opomnik za kontracepcijo."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ο σύνδεσμος ανοίγει τη σελίδα του Pillie στο App Store, όπου γράφει ότι το Pillie είναι υπενθύμιση αντισύλληψης."
+            "value": "Ο σύνδεσμος οδηγεί στο Pillie στο App Store, όπου γράφει ότι το Pillie είναι υπενθύμιση αντισύλληψης."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ఈ లింక్ App Store లో Pillie పేజీని తెరుస్తుంది. అక్కడ Pillie ఒక గర్భనిరోధక రిమైండర్ అని రాసి ఉంటుంది."
+            "value": "ఈ లింక్ App Store లోని Pillie కి తీసుకెళ్తుంది. అక్కడ Pillie ఒక గర్భనిరోధక రిమైండర్ అని రాసి ఉంటుంది."
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "連結會打開 Pillie 的 App Store 頁面，上面寫著 Pillie 是避孕提醒 App。"
+            "value": "連結會打開 App Store 上的 Pillie，上面寫著 Pillie 是避孕提醒 App。"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "લિંક App Store પર Pillie નું પેજ ખોલે છે, જેમાં લખ્યું છે કે Pillie ગર્ભનિરોધકનું રિમાઇન્ડર છે."
+            "value": "લિંક App Store પર Pillie સુધી લઈ જાય છે, જેમાં લખ્યું છે કે Pillie ગર્ભનિરોધકનું રિમાઇન્ડર છે."
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ಈ ಲಿಂಕ್ App Store ನಲ್ಲಿ Pillie ಯ ಪುಟವನ್ನು ತೆರೆಯುತ್ತದೆ. ಅಲ್ಲಿ Pillie ಗರ್ಭನಿರೋಧಕದ ಜ್ಞಾಪನೆ ಎಂದು ಬರೆದಿದೆ."
+            "value": "ಈ ಲಿಂಕ್ App Store ನಲ್ಲಿರುವ Pillie ಗೆ ಕರೆದೊಯ್ಯುತ್ತದೆ. ಅಲ್ಲಿ Pillie ಗರ್ಭನಿರೋಧಕದ ಜ್ಞಾಪನೆ ಎಂದು ಬರೆದಿದೆ."
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "ലിങ്ക് App Store-ലെ Pillie പേജ് തുറക്കും. Pillie ഒരു ഗർഭനിരോധന റിമൈൻഡർ ആണെന്ന് അതിൽ പറയുന്നുണ്ട്."
+            "value": "ലിങ്ക് App Store-ലെ Pillie-ലേക്ക് കൊണ്ടുപോകും. Pillie ഒരു ഗർഭനിരോധന റിമൈൻഡർ ആണെന്ന് അതിൽ പറയുന്നുണ്ട്."
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ही लिंक App Store वरचे Pillie चे पेज उघडते. तिथे लिहिले आहे की Pillie गर्भनिरोधकाचे रिमाइंडर आहे."
+            "value": "ही लिंक App Store वरच्या Pillie कडे नेते. तिथे लिहिले आहे की Pillie गर्भनिरोधकाचे रिमाइंडर आहे."
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "ଲିଙ୍କଟି App Store ରେ Pillie ର ପୃଷ୍ଠା ଖୋଲେ, ଯେଉଁଠି ଲେଖାଅଛି ଯେ Pillie ଏକ ଗର୍ଭନିରୋଧକ ରିମାଇଣ୍ଡର୍।"
+            "value": "ଲିଙ୍କଟି App Store ରେ Pillie କୁ ନେଇଯାଏ, ଯେଉଁଠି ଲେଖାଅଛି ଯେ Pillie ଏକ ଗର୍ଭନିରୋଧକ ରିମାଇଣ୍ଡର୍।"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਲਿੰਕ App Store ’ਤੇ Pillie ਦਾ ਪੰਨਾ ਖੋਲ੍ਹਦਾ ਹੈ, ਜਿਸ ’ਤੇ ਲਿਖਿਆ ਹੈ ਕਿ Pillie ਗਰਭ ਨਿਰੋਧਕ ਦਾ ਰਿਮਾਈਂਡਰ ਹੈ।"
+            "value": "ਲਿੰਕ App Store ’ਤੇ Pillie ਤੱਕ ਲੈ ਜਾਂਦਾ ਹੈ, ਜਿਸ ’ਤੇ ਲਿਖਿਆ ਹੈ ਕਿ Pillie ਗਰਭ ਨਿਰੋਧਕ ਦਾ ਰਿਮਾਈਂਡਰ ਹੈ।"
           }
         }
       }
@@ -222921,270 +222921,270 @@
       }
     },
     "reminder_sound.friend.step.record": {
-      "comment": "Ask a friend, step 2 of 3. The quoted part must match onboarding.welcome.friend_recorder [standard]",
+      "comment": "Ask a friend, step 2 of 3: the friend installs Pillie, then taps the invite link again [standard]",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "They get Pillie and tap \"Recording a sound for a friend?\" on its first screen."
+            "value": "They get Pillie, then tap the link again to record."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scarica Pillie e tocca «Registri un suono per un amico?» nella prima schermata."
+            "value": "Scarica Pillie, poi tocca di nuovo il link per registrare."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sie holen sich Pillie und tippen auf dem ersten Bildschirm auf „Du nimmst einen Ton für Freunde auf?“."
+            "value": "Sie holen sich Pillie und tippen dann noch mal auf den Link, um aufzunehmen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il installe Pillie et touche « Tu enregistres un son pour un ami ? » sur le premier écran."
+            "value": "Il installe Pillie, puis touche à nouveau le lien pour enregistrer."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Descargan Pillie y tocan «¿Grabas un sonido para alguien?» en la primera pantalla."
+            "value": "Descargan Pillie y vuelven a tocar el enlace para grabar."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A pessoa baixa o Pillie e toca em “Gravando um som para alguém?” na primeira tela."
+            "value": "A pessoa baixa o Pillie e toca no link de novo para gravar."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die downloadt Pillie en tikt op het eerste scherm op ‘Neem je een geluid op voor een vriend?’."
+            "value": "Die downloadt Pillie en tikt daarna nog een keer op de link om op te nemen."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "De skaffar Pillie och trycker på ”Spelar du in ett ljud åt en vän?” på första skärmen."
+            "value": "De skaffar Pillie och trycker sedan på länken igen för att spela in."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "De henter Pillie og trykker på »Optager du en lyd til en ven?« på første skærm."
+            "value": "De henter Pillie og trykker så på linket igen for at optage."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "De laster ned Pillie og trykker på «Spiller du inn en lyd til en venn?» på første skjerm."
+            "value": "De laster ned Pillie og trykker på lenken igjen for å spille inn."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaveri lataa Pillien ja napauttaa ensimmäisellä näytöllä ”Äänitätkö ääntä kaverille?”."
+            "value": "Kaveri lataa Pillien ja napauttaa sitten linkkiä uudelleen äänittääkseen."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Instalam o Pillie e tocam em «Estás a gravar um som para alguém?» no primeiro ecrã."
+            "value": "Instalam o Pillie e tocam outra vez no link para gravar."
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Es baixen Pillie i toquen «Graves un so per a algú?» a la primera pantalla."
+            "value": "Es baixen Pillie i tornen a tocar l’enllaç per gravar."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pobierają Pillie i stukają „Nagrywasz dźwięk dla kogoś?” na pierwszym ekranie."
+            "value": "Pobierają Pillie, a potem jeszcze raz stukają link, żeby nagrać."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stáhnou si Pillie a na první obrazovce klepnou na „Nahráváš zvuk pro kamaráda?“."
+            "value": "Stáhnou si Pillie a pak znovu klepnou na odkaz, aby nahráli."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Друг скачивает Pillie и на первом экране нажимает «Записываешь звук для друга?»."
+            "value": "Друг скачивает Pillie и снова нажимает на ссылку, чтобы записать."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Друг завантажує Pillie і на першому екрані торкається «Записуєш звук для друга?»."
+            "value": "Друг завантажує Pillie і знову торкається посилання, щоб записати."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "友だちがPillieを入れて、最初の画面で「友だちのために録音しますか？」をタップします。"
+            "value": "友だちがPillieを入れてから、もう一度リンクをタップして録音します。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "친구가 Pillie를 받고 첫 화면에서 “친구를 위해 녹음하나요?”를 탭해요."
+            "value": "친구가 Pillie를 받은 다음 링크를 다시 탭해서 녹음해요."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mereka muat turun Pillie dan ketik “Merakam bunyi untuk kawan?” pada skrin pertama."
+            "value": "Mereka muat turun Pillie, kemudian ketik pautan sekali lagi untuk merakam."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Instalează Pillie și ating „Înregistrezi un sunet pentru un prieten?” pe primul ecran."
+            "value": "Instalează Pillie, apoi atinge din nou linkul ca să înregistreze."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stiahnu si Pillie a na prvej obrazovke klepnú na „Nahrávaš zvuk pre kamaráta?“."
+            "value": "Stiahnu si Pillie a potom znova klepnú na odkaz, aby nahrali."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เพื่อนโหลด Pillie แล้วแตะ “อัดเสียงให้เพื่อนอยู่ใช่ไหม” ที่หน้าจอแรก"
+            "value": "เพื่อนโหลด Pillie แล้วแตะลิงก์อีกครั้งเพื่ออัดเสียง"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "朋友下载 Pillie，在第一个页面点“在帮朋友录声音？”。"
+            "value": "朋友下载 Pillie 后，再点一次链接就能录音。"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "वे Pillie डाउनलोड करके पहली स्क्रीन पर “किसी दोस्त के लिए आवाज़ रिकॉर्ड कर रहे हैं?” पर टैप करते हैं।"
+            "value": "वे Pillie डाउनलोड करते हैं, फिर रिकॉर्ड करने के लिए लिंक पर दोबारा टैप करते हैं।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Preuzmu Pillie i na prvom zaslonu dodirnu „Snimaš zvuk za prijatelja?“."
+            "value": "Preuzmu Pillie, a zatim ponovno dodirnu poveznicu da bi snimili."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Letölti a Pillie-t, és az első képernyőn a „Hangot veszel fel egy barátodnak?” linkre koppint."
+            "value": "Letölti a Pillie-t, majd a felvételhez újra a linkre koppint."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pillie’yi indirir ve ilk ekranda “Bir arkadaşın için ses mi kaydediyorsun?” seçeneğine dokunur."
+            "value": "Pillie’yi indirir, sonra kaydetmek için bağlantıya yeniden dokunur."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "அவர்கள் Pillie-ஐப் பதிவிறக்கி, முதல் திரையில் “நண்பருக்காக ஒலியைப் பதிவுசெய்கிறீர்களா?” என்பதைத் தட்டுவார்கள்."
+            "value": "அவர்கள் Pillie-ஐப் பதிவிறக்கி, பதிவுசெய்ய இணைப்பை மீண்டும் தட்டுவார்கள்."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mereka unduh Pillie dan ketuk “Merekam suara untuk teman?” di layar pertama."
+            "value": "Mereka unduh Pillie, lalu ketuk tautannya lagi untuk merekam."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تنزّل Pillie وتضغط «تسجّلين صوتًا لصديقة؟» في الشاشة الأولى."
+            "value": "تنزّل Pillie، ثم تضغط على الرابط مرة أخرى لتسجّل."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Họ tải Pillie và chạm “Đang ghi âm cho một người bạn?” ở màn hình đầu tiên."
+            "value": "Họ tải Pillie, rồi chạm lại vào liên kết để ghi âm."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "তারা Pillie নামিয়ে প্রথম স্ক্রিনে “বন্ধুর জন্য শব্দ রেকর্ড করছেন?”-এ ট্যাপ করে।"
+            "value": "তারা Pillie নামায়, তারপর রেকর্ড করতে আবার লিংকে ট্যাপ করে।"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "وہ Pillie ڈاؤن لوڈ کر کے پہلی اسکرین پر “کسی دوست کے لیے آواز ریکارڈ کر رہے ہیں؟” پر ٹیپ کرتے ہیں۔"
+            "value": "وہ Pillie ڈاؤن لوڈ کرتے ہیں، پھر ریکارڈ کرنے کے لیے لنک پر دوبارہ ٹیپ کرتے ہیں۔"
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Naložijo si Pillie in na prvem zaslonu tapnejo „Snemaš zvok za prijatelja?“."
+            "value": "Naložijo si Pillie in nato znova tapnejo povezavo, da posnamejo."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Κατεβάζουν το Pillie και πατούν «Ηχογραφείς ήχο για φίλο;» στην πρώτη οθόνη."
+            "value": "Κατεβάζουν το Pillie και πατούν ξανά τον σύνδεσμο για να ηχογραφήσουν."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "వాళ్లు Pillie డౌన్‌లోడ్ చేసి, మొదటి స్క్రీన్‌లో “స్నేహితుల కోసం శబ్దం రికార్డ్ చేస్తున్నారా?” ట్యాప్ చేస్తారు."
+            "value": "వాళ్లు Pillie డౌన్‌లోడ్ చేసి, రికార్డ్ చేయడానికి లింక్‌ను మళ్లీ ట్యాప్ చేస్తారు."
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "朋友下載 Pillie，在第一個畫面點「在幫朋友錄聲音嗎？」。"
+            "value": "朋友下載 Pillie 後，再點一次連結就能錄音。"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "તેઓ Pillie ડાઉનલોડ કરીને પહેલી સ્ક્રીન પર “મિત્ર માટે અવાજ રેકોર્ડ કરો છો?” પર ટૅપ કરે છે."
+            "value": "તેઓ Pillie ડાઉનલોડ કરે છે, પછી રેકોર્ડ કરવા માટે લિંક પર ફરીથી ટૅપ કરે છે."
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ಅವರು Pillie ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಮೊದಲ ಪರದೆಯಲ್ಲಿ “ಸ್ನೇಹಿತರಿಗಾಗಿ ಧ್ವನಿ ರೆಕಾರ್ಡ್ ಮಾಡುತ್ತಿದ್ದೀರಾ?” ಟ್ಯಾಪ್ ಮಾಡುತ್ತಾರೆ."
+            "value": "ಅವರು Pillie ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ, ರೆಕಾರ್ಡ್ ಮಾಡಲು ಲಿಂಕ್ ಅನ್ನು ಮತ್ತೆ ಟ್ಯಾಪ್ ಮಾಡುತ್ತಾರೆ."
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "അവർ Pillie ഡൗൺലോഡ് ചെയ്ത് ആദ്യ സ്ക്രീനിൽ “കൂട്ടുകാർക്കായി ശബ്ദം റെക്കോർഡ് ചെയ്യുകയാണോ?” ടാപ്പ് ചെയ്യുന്നു."
+            "value": "അവർ Pillie ഡൗൺലോഡ് ചെയ്ത ശേഷം, റെക്കോർഡ് ചെയ്യാൻ ലിങ്ക് വീണ്ടും ടാപ്പ് ചെയ്യുന്നു."
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ते Pillie डाउनलोड करून पहिल्या स्क्रीनवर “मित्रासाठी आवाज रेकॉर्ड करताय?” वर टॅप करतात."
+            "value": "ते Pillie डाउनलोड करतात, मग रेकॉर्ड करण्यासाठी लिंकवर पुन्हा टॅप करतात."
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "ସେମାନେ Pillie ଡାଉନଲୋଡ୍ କରି ପ୍ରଥମ ସ୍କ୍ରିନ୍‌ରେ “ସାଙ୍ଗଙ୍କ ପାଇଁ ଶବ୍ଦ ରେକର୍ଡ କରୁଛନ୍ତି କି?” ଟାପ୍ କରନ୍ତି।"
+            "value": "ସେମାନେ Pillie ଡାଉନଲୋଡ୍ କରନ୍ତି, ତା’ପରେ ରେକର୍ଡ କରିବାକୁ ଲିଙ୍କରେ ପୁଣି ଟାପ୍ କରନ୍ତି।"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਉਹ Pillie ਡਾਊਨਲੋਡ ਕਰਕੇ ਪਹਿਲੀ ਸਕ੍ਰੀਨ ’ਤੇ “ਦੋਸਤ ਲਈ ਆਵਾਜ਼ ਰਿਕਾਰਡ ਕਰ ਰਹੇ ਹੋ?” ’ਤੇ ਟੈਪ ਕਰਦੇ ਹਨ।"
+            "value": "ਉਹ Pillie ਡਾਊਨਲੋਡ ਕਰਦੇ ਹਨ, ਫਿਰ ਰਿਕਾਰਡ ਕਰਨ ਲਈ ਲਿੰਕ ’ਤੇ ਦੁਬਾਰਾ ਟੈਪ ਕਰਦੇ ਹਨ।"
           }
         }
       }
@@ -226413,6 +226413,1889 @@
           "stringUnit": {
             "state": "translated",
             "value": "ਬੰਦ ਕਰੋ"
+          }
+        }
+      }
+    },
+    "reminder_sound.recorder.web.title": {
+      "comment": "Invite page docs/record.html, built by Pillie/scripts/record-page/build.py: headline. Must not say what the reminder is for [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record a reminder sound for your friend"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registra un suono di promemoria per un amico"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nimm einen Erinnerungston für Freunde auf"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistre un son de rappel pour ton ami"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Graba un sonido de recordatorio para tu amigo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grave um som de lembrete para quem pediu"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neem een herinneringsgeluid op voor je vriend"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spela in ett påminnelseljud åt din vän"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optag en påmindelseslyd til din ven"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spill inn en påminnelseslyd til vennen din"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Äänitä muistutusääni kaverillesi"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grava um som de lembrete para quem te pediu"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grava un so de recordatori per a qui t’ho ha demanat"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nagraj dźwięk przypomnienia dla znajomej osoby"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nahraj zvuk připomínky pro kamaráda"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запиши звук напоминания для друга"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запиши звук нагадування для друга"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "友だちのためにリマインダーの音を録音"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "친구를 위해 알림 소리 녹음하기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rakam bunyi peringatan untuk kawan kamu"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Înregistrează un sunet de memento pentru prietenul tău"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nahraj zvuk pripomienky pre kamaráta"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อัดเสียงเตือนให้เพื่อนของคุณ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "给朋友录一段提醒铃声"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपने दोस्त के लिए रिमाइंडर की आवाज़ रिकॉर्ड करें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snimi zvuk podsjetnika za prijatelja"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vegyél fel egy emlékeztetőhangot a barátodnak"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arkadaşın için bir hatırlatma sesi kaydet"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உங்கள் நண்பருக்காக நினைவூட்டல் ஒலியைப் பதிவுசெய்யுங்கள்"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekam suara pengingat untuk temanmu"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجّلي صوت تذكير لصديقتكِ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ghi âm nhắc nhở cho bạn của bạn"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "বন্ধুর জন্য রিমাইন্ডারের শব্দ রেকর্ড করুন"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اپنے دوست کے لیے یاد دہانی کی آواز ریکارڈ کریں"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posnemi zvok opomnika za prijatelja"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ηχογράφησε έναν ήχο υπενθύμισης για τον φίλο σου"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ స్నేహితుల కోసం రిమైండర్ శబ్దం రికార్డ్ చేయండి"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "幫朋友錄一段提醒鈴聲"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારા મિત્ર માટે રિમાઇન્ડરનો અવાજ રેકોર્ડ કરો"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನಿಮ್ಮ ಸ್ನೇಹಿತರಿಗಾಗಿ ಜ್ಞಾಪನೆಯ ಧ್ವನಿ ರೆಕಾರ್ಡ್ ಮಾಡಿ"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നിങ്ങളുടെ കൂട്ടുകാർക്കായി ഒരു റിമൈൻഡർ ശബ്ദം റെക്കോർഡ് ചെയ്യൂ"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुमच्या मित्रासाठी रिमाइंडरचा आवाज रेकॉर्ड करा"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆପଣଙ୍କ ସାଙ୍ଗଙ୍କ ପାଇଁ ରିମାଇଣ୍ଡର୍ ଶବ୍ଦ ରେକର୍ଡ କରନ୍ତୁ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਆਪਣੇ ਦੋਸਤ ਲਈ ਰਿਮਾਈਂਡਰ ਦੀ ਆਵਾਜ਼ ਰਿਕਾਰਡ ਕਰੋ"
+          }
+        }
+      }
+    },
+    "reminder_sound.recorder.web.subtitle": {
+      "comment": "Invite page docs/record.html, built by Pillie/scripts/record-page/build.py: line under the headline [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up to 30 seconds. They'll hear it when it's time."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fino a 30 secondi. Suonerà al momento giusto."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bis zu 30 Sekunden. Er spielt, wenn es so weit ist."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jusqu’à 30 secondes. Il sonnera au bon moment."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hasta 30 segundos. Sonará cuando toque."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Até 30 segundos. Vai tocar na hora certa."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tot 30 seconden. Het speelt op het juiste moment."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upp till 30 sekunder. Det spelas när det är dags."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Op til 30 sekunder. Den spiller, når det er tid."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opptil 30 sekunder. Den spilles når det er tid."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enintään 30 sekuntia. Se soi, kun on aika."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Até 30 segundos. Vai tocar na hora certa."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fins a 30 segons. Sonarà quan toqui."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do 30 sekund. Zabrzmi, kiedy przyjdzie pora."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Až 30 sekund. Zazní, až bude čas."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "До 30 секунд. Он прозвучит, когда придёт время."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "До 30 секунд. Він пролунає, коли настане час."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30秒まで。時間になったら鳴ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최대 30초. 때가 되면 울려요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sehingga 30 saat. Ia akan berbunyi bila tiba masanya."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Până la 30 de secunde. Va suna când e momentul."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Až 30 sekúnd. Zaznie, keď príde čas."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่เกิน 30 วินาที เพื่อนจะได้ยินเมื่อถึงเวลา"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最长 30 秒。到时间就会响。"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 सेकंड तक। समय आने पर यह बजेगी।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do 30 sekundi. Zasvirat će kad dođe vrijeme."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legfeljebb 30 másodperc. Akkor szól, amikor itt az idő."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En fazla 30 saniye. Zamanı gelince çalacak."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "அதிகபட்சம் 30 வினாடிகள். நேரம் வந்ததும் இது ஒலிக்கும்."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maksimal 30 detik. Nanti bunyi pada waktunya."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حتى 30 ثانية. سيُسمع حين يحين الوقت."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tối đa 30 giây. Âm sẽ vang lên đúng lúc."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 সেকেন্ড পর্যন্ত। সময় হলে এটা বাজবে।"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "زیادہ سے زیادہ 30 سیکنڈ۔ وقت آنے پر یہ بجے گی۔"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do 30 sekund. Zaigral bo, ko bo čas."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Έως 30 δευτερόλεπτα. Θα παίξει την ώρα που πρέπει."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "గరిష్ఠంగా 30 సెకన్లు. సమయం వచ్చినప్పుడు ఇది మోగుతుంది."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最長 30 秒。時間到了就會響。"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "વધુમાં વધુ 30 સેકન્ડ. સમય થશે ત્યારે તે વાગશે."
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಗರಿಷ್ಠ 30 ಸೆಕೆಂಡುಗಳು. ಸಮಯ ಬಂದಾಗ ಇದು ಮೊಳಗುತ್ತದೆ."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "പരമാവധി 30 സെക്കൻഡ്. സമയമാകുമ്പോൾ ഇത് മുഴങ്ങും."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जास्तीत जास्त 30 सेकंद. वेळ झाली की हा वाजेल."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ସର୍ବାଧିକ 30 ସେକେଣ୍ଡ। ସମୟ ହେଲେ ଏହା ବାଜିବ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਵੱਧ ਤੋਂ ਵੱਧ 30 ਸਕਿੰਟ। ਸਮਾਂ ਆਉਣ ’ਤੇ ਇਹ ਵੱਜੇਗੀ।"
+          }
+        }
+      }
+    },
+    "reminder_sound.recorder.web.get": {
+      "comment": "Invite page docs/record.html, built by Pillie/scripts/record-page/build.py: step 1 button, opens the App Store [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get Pillie"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scarica Pillie"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie laden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installer Pillie"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargar Pillie"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baixar o Pillie"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download Pillie"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skaffa Pillie"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hent Pillie"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last ned Pillie"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lataa Pillie"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalar o Pillie"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baixa’t Pillie"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pobierz Pillie"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stáhnout Pillie"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скачать Pillie"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завантажити Pillie"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillieを入手"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie 받기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dapatkan Pillie"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instalează Pillie"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stiahnuť Pillie"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "โหลด Pillie"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下载 Pillie"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie डाउनलोड करें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preuzmi Pillie"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie letöltése"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie’yi indir"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie-ஐப் பெறுங்கள்"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unduh Pillie"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نزّلي Pillie"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tải Pillie"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie নামান"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie ڈاؤن لوڈ کریں"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naloži Pillie"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Κατέβασε το Pillie"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie పొందండి"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下載 Pillie"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie ડાઉનલોડ કરો"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie ಪಡೆಯಿರಿ"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie നേടൂ"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie डाउनलोड करा"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie ଡାଉନଲୋଡ୍ କରନ୍ତୁ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie ਡਾਊਨਲੋਡ ਕਰੋ"
+          }
+        }
+      }
+    },
+    "reminder_sound.recorder.web.open": {
+      "comment": "Invite page docs/record.html, built by Pillie/scripts/record-page/build.py: step 2 button, opens the recorder in Pillie [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the recorder"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri il registratore"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rekorder öffnen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir l’enregistreur"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir la grabadora"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir o gravador"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open de recorder"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öppna inspelaren"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åbn optageren"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åpne opptakeren"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avaa äänitys"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir o gravador"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obre la gravadora"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz nagrywanie"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otevřít nahrávání"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть запись"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкрити запис"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "録音を開く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "녹음 열기"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka perakam"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deschide reportofonul"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otvoriť nahrávanie"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิดที่อัดเสียง"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开录音"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रिकॉर्डर खोलें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otvori snimanje"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Felvevő megnyitása"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydediciyi aç"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ரெக்கார்டரைத் திறக்கவும்"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka perekam"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتحي المسجّل"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở trình ghi âm"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "রেকর্ডার খুলুন"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ریکارڈر کھولیں"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odpri snemalnik"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Άνοιξε την ηχογράφηση"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "రికార్డర్ తెరవండి"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開啟錄音"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "રેકોર્ડર ખોલો"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ರೆಕಾರ್ಡರ್ ತೆರೆಯಿರಿ"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "റെക്കോർഡർ തുറക്കൂ"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रेकॉर्डर उघडा"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ରେକର୍ଡର୍ ଖୋଲନ୍ତୁ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਰਿਕਾਰਡਰ ਖੋਲ੍ਹੋ"
+          }
+        }
+      }
+    },
+    "reminder_sound.recorder.web.open_hint": {
+      "comment": "Invite page docs/record.html, built by Pillie/scripts/record-page/build.py: line under the step 2 button [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already have Pillie? Tap this."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai già Pillie? Tocca qui."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast Pillie schon? Dann tipp hier."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu as déjà Pillie ? Touche ici."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Ya tienes Pillie? Toca aquí."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Já tem o Pillie? Toque aqui."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heb je Pillie al? Tik hier."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Har du redan Pillie? Tryck här."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Har du allerede Pillie? Tryk her."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Har du Pillie allerede? Trykk her."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onko sinulla jo Pillie? Napauta tästä."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Já tens o Pillie? Toca aqui."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ja tens Pillie? Toca aquí."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masz już Pillie? Stuknij tutaj."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Už máš Pillie? Klepni sem."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie уже есть? Нажми сюда."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie вже є? Торкнися тут."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "もうPillieを持っている？ ここをタップ。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이미 Pillie가 있나요? 여기를 탭하세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sudah ada Pillie? Ketik ini."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai deja Pillie? Atinge aici."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Už máš Pillie? Klepni sem."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "มี Pillie แล้วใช่ไหม แตะตรงนี้"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已经有 Pillie？点这里。"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पहले से Pillie है? यहाँ टैप करें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Već imaš Pillie? Dodirni ovdje."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Már megvan a Pillie? Koppints ide."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie zaten var mı? Buraya dokun."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ஏற்கெனவே Pillie உள்ளதா? இதைத் தட்டவும்."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sudah punya Pillie? Ketuk ini."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لديكِ Pillie بالفعل؟ اضغطي هنا."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã có Pillie? Chạm vào đây."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আগে থেকেই Pillie আছে? এখানে ট্যাপ করুন।"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie پہلے سے ہے؟ یہاں ٹیپ کریں۔"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Že imaš Pillie? Tapni tukaj."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Έχεις ήδη το Pillie; Πάτα εδώ."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఇప్పటికే Pillie ఉందా? ఇక్కడ ట్యాప్ చేయండి."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已經有 Pillie？點這裡。"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie પહેલેથી છે? અહીં ટૅપ કરો."
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಈಗಾಗಲೇ Pillie ಇದೆಯೇ? ಇಲ್ಲಿ ಟ್ಯಾಪ್ ಮಾಡಿ."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie ഇതിനകം ഉണ്ടോ? ഇവിടെ ടാപ്പ് ചെയ്യൂ."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie आधीच आहे? इथे टॅप करा."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ପୂର୍ବରୁ Pillie ଅଛି? ଏଠାରେ ଟାପ୍ କରନ୍ତୁ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie ਪਹਿਲਾਂ ਤੋਂ ਹੈ? ਇੱਥੇ ਟੈਪ ਕਰੋ।"
+          }
+        }
+      }
+    },
+    "reminder_sound.recorder.web.nothing_happened": {
+      "comment": "Invite page docs/record.html, built by Pillie/scripts/record-page/build.py: shown when the step 2 button opened nothing because Pillie is not installed [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing happened? Get Pillie first, then come back to this link."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è successo niente? Prima scarica Pillie, poi torna su questo link."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts passiert? Hol dir erst Pillie und komm dann zu diesem Link zurück."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien ne se passe ? Installe d’abord Pillie, puis reviens sur ce lien."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿No pasó nada? Descarga Pillie primero y vuelve a este enlace."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada aconteceu? Baixe o Pillie primeiro e depois volte a este link."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebeurt er niets? Download eerst Pillie en kom dan terug naar deze link."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hände inget? Skaffa Pillie först och kom sedan tillbaka till den här länken."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skete der ikke noget? Hent Pillie først, og kom så tilbage til dette link."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skjedde ingenting? Last ned Pillie først, og kom så tilbake til denne lenken."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eikö mitään tapahtunut? Lataa ensin Pillie ja palaa sitten tähän linkkiin."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não aconteceu nada? Instala primeiro o Pillie e depois volta a este link."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No ha passat res? Baixa’t Pillie primer i torna a aquest enllaç."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nic się nie stało? Najpierw pobierz Pillie, a potem wróć do tego linku."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nic se nestalo? Nejdřív si stáhni Pillie a pak se vrať k tomuto odkazu."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ничего не произошло? Сначала скачай Pillie, потом вернись к этой ссылке."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нічого не сталося? Спершу завантаж Pillie, а потім повернися до цього посилання."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "何も起きない？ 先にPillieを入れて、もう一度このリンクを開いてね。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아무 일도 없나요? 먼저 Pillie를 받은 다음 이 링크로 돌아오세요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiada apa-apa berlaku? Dapatkan Pillie dahulu, kemudian kembali ke pautan ini."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu s-a întâmplat nimic? Instalează mai întâi Pillie, apoi revino la acest link."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nič sa nestalo? Najprv si stiahni Pillie a potom sa vráť k tomuto odkazu."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่มีอะไรเกิดขึ้นใช่ไหม โหลด Pillie ก่อน แล้วกลับมาที่ลิงก์นี้"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没反应？先下载 Pillie，再回到这个链接。"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कुछ नहीं हुआ? पहले Pillie डाउनलोड करें, फिर इसी लिंक पर लौटें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ništa se nije dogodilo? Najprije preuzmi Pillie, a zatim se vrati na ovu poveznicu."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nem történt semmi? Előbb töltsd le a Pillie-t, aztán gyere vissza ehhez a linkhez."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiçbir şey olmadı mı? Önce Pillie’yi indir, sonra bu bağlantıya geri dön."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "எதுவும் நடக்கவில்லையா? முதலில் Pillie-ஐப் பெற்று, பிறகு இந்த இணைப்புக்குத் திரும்பவும்."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak terjadi apa-apa? Unduh Pillie dulu, lalu kembali ke tautan ini."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يحدث شيء؟ نزّلي Pillie أولًا، ثم عودي إلى هذا الرابط."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có gì xảy ra? Hãy tải Pillie trước, rồi quay lại liên kết này."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "কিছু হলো না? আগে Pillie নামান, তারপর এই লিংকে ফিরে আসুন।"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "کچھ نہیں ہوا؟ پہلے Pillie ڈاؤن لوڈ کریں، پھر اسی لنک پر واپس آئیں۔"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se ni nič zgodilo? Najprej si naloži Pillie, nato se vrni na to povezavo."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δεν έγινε τίποτα; Κατέβασε πρώτα το Pillie και μετά γύρνα σε αυτόν τον σύνδεσμο."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఏమీ జరగలేదా? ముందు Pillie పొందండి, తర్వాత ఈ లింక్‌కి తిరిగి రండి."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒反應？先下載 Pillie，再回到這個連結。"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કંઈ ન થયું? પહેલાં Pillie ડાઉનલોડ કરો, પછી આ લિંક પર પાછા આવો."
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಏನೂ ಆಗಲಿಲ್ಲವೇ? ಮೊದಲು Pillie ಪಡೆಯಿರಿ, ನಂತರ ಈ ಲಿಂಕ್‌ಗೆ ಹಿಂತಿರುಗಿ."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ഒന്നും സംഭവിച്ചില്ലേ? ആദ്യം Pillie നേടൂ, പിന്നെ ഈ ലിങ്കിലേക്ക് തിരികെ വരൂ."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "काहीच झाले नाही? आधी Pillie डाउनलोड करा, मग या लिंकवर परत या."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "କିଛି ହେଲା ନାହିଁ? ପ୍ରଥମେ Pillie ଡାଉନଲୋଡ୍ କରନ୍ତୁ, ତା’ପରେ ଏହି ଲିଙ୍କକୁ ଫେରି ଆସନ୍ତୁ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਕੁਝ ਨਹੀਂ ਹੋਇਆ? ਪਹਿਲਾਂ Pillie ਡਾਊਨਲੋਡ ਕਰੋ, ਫਿਰ ਇਸ ਲਿੰਕ ’ਤੇ ਵਾਪਸ ਆਓ।"
+          }
+        }
+      }
+    },
+    "reminder_sound.recorder.web.android": {
+      "comment": "Invite page docs/record.html, built by Pillie/scripts/record-page/build.py: note shown only to visitors not on an iPhone or iPad. 'Your friend' is the person who asked for the sound [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On Android? Send your friend a voice memo instead. It works the same way."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hai Android? Manda all’amico un memo vocale. Funziona allo stesso modo."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast Android? Schick stattdessen eine Sprachnachricht. Das klappt genauso."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur Android ? Envoie plutôt un mémo vocal à ton ami. Ça marche pareil."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Tienes Android? Mándale una nota de voz a tu amigo. Funciona igual."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa Android? Mande um áudio para quem pediu. Funciona do mesmo jeito."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android? Stuur je vriend dan een spraakmemo. Dat werkt net zo."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Har du Android? Skicka ett röstmemo till din vän i stället. Det fungerar likadant."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Har du Android? Send i stedet din ven et lydmemo. Det virker på samme måde."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Har du Android? Send vennen din et lydopptak i stedet. Det fungerer på samme måte."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onko sinulla Android? Lähetä kaverillesi ääniviesti. Se toimii samalla tavalla."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tens Android? Envia antes uma mensagem de voz a quem te pediu. Funciona da mesma forma."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tens Android? Envia una nota de veu a qui t’ho ha demanat. Funciona igual."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masz Androida? Wyślij zamiast tego notatkę głosową. Działa tak samo."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máš Android? Pošli místo toho hlasovou zprávu. Funguje to stejně."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У тебя Android? Отправь другу голосовое сообщение. Это работает так же."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У тебе Android? Надішли другу голосове повідомлення. Це працює так само."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Androidなら、代わりに友だちにボイスメモを送ってね。同じように届きます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android를 쓰나요? 대신 친구에게 음성 메모를 보내 주세요. 똑같이 쓸 수 있어요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guna Android? Hantar memo suara kepada kawan kamu sahaja. Caranya sama."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai Android? Trimite-i prietenului tău un mesaj vocal. Funcționează la fel."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Máš Android? Pošli namiesto toho hlasovú správu. Funguje to rovnako."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใช้ Android ใช่ไหม ส่งข้อความเสียงให้เพื่อนแทนได้ ใช้ได้เหมือนกัน"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用 Android？改发一段语音给朋友就行，效果一样。"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android है? इसकी जगह अपने दोस्त को वॉइस मेमो भेजें। यह भी वैसे ही काम करता है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imaš Android? Pošalji umjesto toga glasovnu poruku. Radi jednako."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Androidod van? Küldj inkább hangüzenetet a barátodnak. Ugyanúgy működik."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android mi kullanıyorsun? Arkadaşına sesli not gönder. Aynı şekilde işe yarar."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android பயன்படுத்துகிறீர்களா? அதற்குப் பதிலாக உங்கள் நண்பருக்குக் குரல் குறிப்பை அனுப்புங்கள். இதுவும் அதே போல வேலை செய்யும்."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pakai Android? Kirim pesan suara ke temanmu saja. Hasilnya sama."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تستخدمين Android؟ أرسلي لصديقتكِ رسالة صوتية بدلًا من ذلك، فهي تؤدي الغرض نفسه."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dùng Android? Hãy gửi tin nhắn thoại cho bạn mình thay thế. Cũng hiệu quả như vậy."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android ব্যবহার করেন? বদলে বন্ধুকে একটা ভয়েস মেমো পাঠান। একইভাবে কাজ করে।"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android استعمال کرتے ہیں؟ اس کی جگہ اپنے دوست کو وائس میمو بھیجیں۔ یہ بھی ویسے ہی کام کرتا ہے۔"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imaš Android? Namesto tega pošlji glasovno sporočilo. Deluje enako."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Έχεις Android; Στείλε στον φίλο σου ένα φωνητικό μήνυμα. Λειτουργεί το ίδιο."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android వాడుతున్నారా? బదులుగా మీ స్నేహితులకు వాయిస్ మెమో పంపండి. ఇది కూడా అలాగే పనిచేస్తుంది."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用 Android？改傳一段語音給朋友就好，效果一樣。"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android વાપરો છો? તેના બદલે તમારા મિત્રને વૉઇસ મેમો મોકલો. તે પણ એ જ રીતે કામ કરે છે."
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android ಬಳಸುತ್ತೀರಾ? ಬದಲಿಗೆ ನಿಮ್ಮ ಸ್ನೇಹಿತರಿಗೆ ವಾಯ್ಸ್ ಮೆಮೊ ಕಳುಹಿಸಿ. ಇದೂ ಹಾಗೆಯೇ ಕೆಲಸ ಮಾಡುತ್ತದೆ."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android ആണോ? പകരം കൂട്ടുകാർക്ക് ഒരു വോയ്സ് മെമ്മോ അയയ്ക്കൂ. അതും ഇതുപോലെ തന്നെ പ്രവർത്തിക്കും."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android वापरता? त्याऐवजी तुमच्या मित्राला व्हॉइस मेमो पाठवा. तेही तसेच काम करते."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android ବ୍ୟବହାର କରନ୍ତି? ଏହା ବଦଳରେ ଆପଣଙ୍କ ସାଙ୍ଗଙ୍କୁ ଭଏସ୍ ମେମୋ ପଠାନ୍ତୁ। ଏହା ମଧ୍ୟ ସେହିପରି କାମ କରେ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android ਵਰਤਦੇ ਹੋ? ਇਸਦੀ ਥਾਂ ਆਪਣੇ ਦੋਸਤ ਨੂੰ ਵੌਇਸ ਮੈਮੋ ਭੇਜੋ। ਇਹ ਵੀ ਉਸੇ ਤਰ੍ਹਾਂ ਕੰਮ ਕਰਦਾ ਹੈ।"
           }
         }
       }

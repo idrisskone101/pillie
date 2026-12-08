@@ -5596,19 +5596,19 @@
       "key": "reminder_sound.friend.subtitle",
       "create": true,
       "comment": "Line under the big title on Ask a friend [standard]",
-      "en": "They record a sound in Pillie and send it back to you.",
-      "de": "Sie nehmen in Pillie einen Ton auf und schicken ihn dir zurück.",
-      "it": "Registra un suono in Pillie e te lo rimanda."
+      "en": "They get Pillie, record a sound and send it back to you.",
+      "de": "Sie holen sich Pillie, nehmen einen Ton auf und schicken ihn dir zurück.",
+      "it": "Scarica Pillie, registra un suono e te lo rimanda."
     },
     {
       "issue": "reminder-sound",
       "table": "Localizable",
       "key": "reminder_sound.friend.message",
       "create": true,
-      "comment": "Message sent to a friend with Pillie's App Store link after it. Must not say what the reminder is for. The quoted part must match onboarding.welcome.friend_recorder [standard]",
-      "en": "Will you record my reminder sound? Get Pillie, tap \"Recording a sound for a friend?\" and say anything, up to 30 seconds.",
-      "de": "Nimmst du meinen Erinnerungston auf? Hol dir Pillie, tipp auf „Du nimmst einen Ton für Freunde auf?“ und sag irgendwas, bis zu 30 Sekunden.",
-      "it": "Mi registri il suono del mio promemoria? Scarica Pillie, tocca «Registri un suono per un amico?» e di’ quello che vuoi, fino a 30 secondi."
+      "comment": "Message sent to a friend with the invite page link after it. Must not say what the reminder is for [standard]",
+      "en": "Will you record my reminder sound? Say anything, up to 30 seconds.",
+      "de": "Nimmst du meinen Erinnerungston auf? Sag irgendwas, bis zu 30 Sekunden.",
+      "it": "Mi registri il suono del mio promemoria? Di’ quello che vuoi, fino a 30 secondi."
     },
     {
       "issue": "reminder-sound",
@@ -5616,9 +5616,9 @@
       "key": "reminder_sound.friend.store_note",
       "create": true,
       "comment": "Under the message preview on Ask a friend: what the friend sees when they open the link [standard]",
-      "en": "The link opens Pillie's App Store page, which says Pillie is a birth control reminder.",
-      "de": "Der Link öffnet Pillies Seite im App Store. Dort steht, dass Pillie an die Verhütung erinnert.",
-      "it": "Il link apre la pagina di Pillie sull’App Store, dove si legge che Pillie è un promemoria per il contraccettivo."
+      "en": "The link leads to Pillie on the App Store, which says Pillie is a birth control reminder.",
+      "de": "Der Link führt zu Pillie im App Store. Dort steht, dass Pillie an die Verhütung erinnert.",
+      "it": "Il link porta a Pillie sull’App Store, dove si legge che Pillie è un promemoria per il contraccettivo."
     },
     {
       "issue": "reminder-sound",
@@ -5635,10 +5635,10 @@
       "table": "Localizable",
       "key": "reminder_sound.friend.step.record",
       "create": true,
-      "comment": "Ask a friend, step 2 of 3. The quoted part must match onboarding.welcome.friend_recorder [standard]",
-      "en": "They get Pillie and tap \"Recording a sound for a friend?\" on its first screen.",
-      "de": "Sie holen sich Pillie und tippen auf dem ersten Bildschirm auf „Du nimmst einen Ton für Freunde auf?“.",
-      "it": "Scarica Pillie e tocca «Registri un suono per un amico?» nella prima schermata."
+      "comment": "Ask a friend, step 2 of 3: the friend installs Pillie, then taps the invite link again [standard]",
+      "en": "They get Pillie, then tap the link again to record.",
+      "de": "Sie holen sich Pillie und tippen dann noch mal auf den Link, um aufzunehmen.",
+      "it": "Scarica Pillie, poi tocca di nuovo il link per registrare."
     },
     {
       "issue": "reminder-sound",
@@ -5769,6 +5769,76 @@
       "en": "Recording a sound for a friend?",
       "de": "Du nimmst einen Ton für Freunde auf?",
       "it": "Registri un suono per un amico?"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.recorder.web.title",
+      "create": true,
+      "comment": "Invite page docs/record.html, built by Pillie/scripts/record-page/build.py: headline. Must not say what the reminder is for [standard]",
+      "en": "Record a reminder sound for your friend",
+      "de": "Nimm einen Erinnerungston für Freunde auf",
+      "it": "Registra un suono di promemoria per un amico"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.recorder.web.get",
+      "create": true,
+      "comment": "Invite page docs/record.html, built by Pillie/scripts/record-page/build.py: step 1 button, opens the App Store [standard]",
+      "en": "Get Pillie",
+      "de": "Pillie laden",
+      "it": "Scarica Pillie"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.recorder.web.open",
+      "create": true,
+      "comment": "Invite page docs/record.html, built by Pillie/scripts/record-page/build.py: step 2 button, opens the recorder in Pillie [standard]",
+      "en": "Open the recorder",
+      "de": "Rekorder öffnen",
+      "it": "Apri il registratore"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.recorder.web.open_hint",
+      "create": true,
+      "comment": "Invite page docs/record.html, built by Pillie/scripts/record-page/build.py: line under the step 2 button [standard]",
+      "en": "Already have Pillie? Tap this.",
+      "de": "Du hast Pillie schon? Dann tipp hier.",
+      "it": "Hai già Pillie? Tocca qui."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.recorder.web.nothing_happened",
+      "create": true,
+      "comment": "Invite page docs/record.html, built by Pillie/scripts/record-page/build.py: shown when the step 2 button opened nothing because Pillie is not installed [standard]",
+      "en": "Nothing happened? Get Pillie first, then come back to this link.",
+      "de": "Nichts passiert? Hol dir erst Pillie und komm dann zu diesem Link zurück.",
+      "it": "Non è successo niente? Prima scarica Pillie, poi torna su questo link."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.recorder.web.android",
+      "create": true,
+      "comment": "Invite page docs/record.html, built by Pillie/scripts/record-page/build.py: note shown only to visitors not on an iPhone or iPad. 'Your friend' is the person who asked for the sound [standard]",
+      "en": "On Android? Send your friend a voice memo instead. It works the same way.",
+      "de": "Du hast Android? Schick stattdessen eine Sprachnachricht. Das klappt genauso.",
+      "it": "Hai Android? Manda all’amico un memo vocale. Funziona allo stesso modo."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.recorder.web.subtitle",
+      "create": true,
+      "comment": "Invite page docs/record.html, built by Pillie/scripts/record-page/build.py: line under the headline [standard]",
+      "en": "Up to 30 seconds. They'll hear it when it's time.",
+      "de": "Bis zu 30 Sekunden. Er spielt, wenn es so weit ist.",
+      "it": "Fino a 30 secondi. Suonerà al momento giusto."
     }
   ]
 }

@@ -112,13 +112,16 @@ navigation bar is hidden; the left-edge swipe still goes back.
 - `settings-reminder-sound-ask-friend` - The fourth tile on the Add screen,
   "Ask a friend" (`#reminderSoundSource_friend`, "They record it for you"),
   grows into a white screen: "Let them nag you", the message as the friend
-  will see it with the App Store link (`#reminderSoundFriendPreview`), a line
-  saying the App Store page shows Pillie is a birth control reminder, three
-  numbered steps, a line for Android friends, and "Send the link"
-  (`#reminderSoundFriendSend`), a ShareLink with the message and
-  `PillieAppStore.url`. Nothing goes through a server: the friend records in
-  recorder mode and sends the `.m4a` back, and the person opens it in Pillie
-  (`settings-reminder-sound-shared`).
+  will see it with the invite link `idrisskone101.github.io/pillie/record`
+  (`#reminderSoundFriendPreview`), a line saying the App Store page shows
+  Pillie is a birth control reminder, three numbered steps, a line for
+  Android friends, and "Send the link" (`#reminderSoundFriendSend`), a
+  ShareLink with the message and `PillieAppStore.recordInviteURL`. That page
+  (`docs/record.html`, built from the catalog by `make record-page`) has "Get
+  Pillie" (App Store) and "Open the recorder" (`pillie://record`), plus a
+  Smart App Banner whose app-argument is `pillie://record`. Nothing goes
+  through a server: the friend records in recorder mode and sends the `.m4a`
+  back, and the person opens it in Pillie (`settings-reminder-sound-shared`).
 - `friend-recorder` - Recorder mode, the friend's side: a full-screen cover
   over everything, sheets included (`FriendRecorderPresenter` presents it
   from the top-most controller), from `pillie://record` or the welcome
@@ -255,8 +258,8 @@ navigation bar is hidden; the left-edge swipe still goes back.
   recorder mode sends, named "Take your pill bestie".
 - `flows/settings-reminder-sound-ask-friend.flow` - Back from a
   `/sound-draft` trim screen to the Add screen, then the Ask a friend tile
-  opens "Let them nag you" with the preview, the App Store line and
-  `#reminderSoundFriendSend`.
+  opens "Let them nag you" with the preview and its invite link, the App
+  Store line and `#reminderSoundFriendSend`.
 - `flows/friend-recorder.flow` - `/friend-recorder?preset=honk` opens recorder
   mode on "Pick the best part"; "Send it back" opens the share sheet, which
   the flow sees through `#friendRecorderSharing` (labelled with the file

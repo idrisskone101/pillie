@@ -6,9 +6,10 @@
 import SwiftUI
 
 /// Ask a friend (Paper, "Reminder sound", board 6): the white screen the tile
-/// grows into. It sends a message and Pillie's App Store link through the
-/// share sheet. The friend records in Pillie and sends the file back, which
-/// the person opens in Pillie. Nothing goes through a server.
+/// grows into. It sends a message and the invite page's link through the
+/// share sheet. The page gets the friend Pillie, then opens recorder mode.
+/// The friend sends the file back, which the person opens in Pillie. Nothing
+/// goes through a server.
 struct ReminderSoundFriendScreen: View {
     let shown: Bool
     let onBack: () -> Void
@@ -105,7 +106,7 @@ struct ReminderSoundFriendScreen: View {
 
     private var previewText: AttributedString {
         var text = AttributedString(message + " ")
-        let url = PillieAppStore.url
+        let url = PillieAppStore.recordInviteURL
         var link = AttributedString((url.host ?? "") + url.path)
         link.font = .pillie(16, weight: .bold)
         link.underlineStyle = .single
@@ -136,7 +137,7 @@ struct ReminderSoundFriendScreen: View {
     }
 
     private var send: some View {
-        ShareLink(item: PillieAppStore.url, message: Text(message)) {
+        ShareLink(item: PillieAppStore.recordInviteURL, message: Text(message)) {
             HStack(spacing: 10) {
                 Image(systemName: "square.and.arrow.up")
                     .font(.system(size: 18, weight: .semibold))

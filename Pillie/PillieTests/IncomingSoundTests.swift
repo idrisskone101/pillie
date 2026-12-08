@@ -90,6 +90,10 @@ struct PillieAppStoreTests {
     @Test func theLinkIsPilliesAppStorePage() {
         #expect(PillieAppStore.url.absoluteString == "https://apps.apple.com/app/id6759352439")
     }
+
+    @Test func theInviteLinkIsTheRecordPage() {
+        #expect(PillieAppStore.recordInviteURL.absoluteString == "https://idrisskone101.github.io/pillie/record")
+    }
 }
 
 struct SoundFileSweepTests {
