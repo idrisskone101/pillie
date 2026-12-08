@@ -19363,10 +19363,268 @@
     "notification.legacy_sunset.three_days.title": {
       "comment": "Push 3 days before the last free day [legacy sunset, ADR 0008]",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنتهي تذكيراتك المجانية بعد 3 أيام"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার ফ্রি রিমাইন্ডার ৩ দিনে শেষ হবে"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Els teus recordatoris gratis s’acaben d’aquí a 3 dies"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoje připomínky zdarma skončí za 3 dny"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dine gratis påmindelser slutter om 3 dage"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine kostenlosen Erinnerungen enden in 3 Tagen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Οι δωρεάν υπενθυμίσεις σου λήγουν σε 3 μέρες"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Your free reminders end in 3 days"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus recordatorios gratis terminan en 3 días"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ilmaiset muistutuksesi päättyvät 3 päivän päästä"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes rappels gratuits s’arrêtent dans 3 jours"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારાં મફત રિમાઇન્ડર 3 દિવસમાં પૂરાં થશે"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके मुफ़्त रिमाइंडर 3 दिन में ख़त्म होंगे"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoji besplatni podsjetnici završavaju za 3 dana"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az ingyenes emlékeztetőid 3 nap múlva véget érnek"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengingat gratismu berakhir 3 hari lagi"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi promemoria gratis finiscono tra 3 giorni"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料リマインダーはあと3日で終了します"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನಿಮ್ಮ ಉಚಿತ ಜ್ಞಾಪನೆಗಳು 3 ದಿನಗಳಲ್ಲಿ ಮುಗಿಯುತ್ತವೆ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무료 알림이 3일 후에 끝나요"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നിങ്ങളുടെ സൗജന്യ റിമൈൻഡറുകൾ 3 ദിവസത്തിനുള്ളിൽ അവസാനിക്കും"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुमचे मोफत रिमाइंडर 3 दिवसांत संपतील"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peringatan percuma kamu tamat dalam 3 hari"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De gratis påminnelsene dine tar slutt om 3 dager"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je gratis herinneringen stoppen over 3 dagen"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆପଣଙ୍କ ମାଗଣା ରିମାଇଣ୍ଡର୍ 3 ଦିନରେ ଶେଷ ହେବ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤੁਹਾਡੇ ਮੁਫ਼ਤ ਰਿਮਾਈਂਡਰ 3 ਦਿਨਾਂ ਵਿੱਚ ਖ਼ਤਮ ਹੋਣਗੇ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twoje darmowe przypomnienia kończą się za 3 dni"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus lembretes grátis acabam em 3 dias"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os teus lembretes grátis terminam daqui a 3 dias"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mementourile tale gratuite se încheie în 3 zile"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бесплатные напоминания закончатся через 3 дня"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoje pripomienky zadarmo skončia o 3 dni"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoji brezplačni opomniki se končajo čez 3 dni"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dina gratis påminnelser upphör om 3 dagar"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உங்கள் இலவச நினைவூட்டல்கள் 3 நாட்களில் முடியும்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ ఉచిత రిమైండర్లు 3 రోజుల్లో ముగుస్తాయి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การแจ้งเตือนฟรีของคุณจะหมดในอีก 3 วัน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretsiz hatırlatmaların 3 gün sonra bitiyor"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Безкоштовні нагадування закінчаться через 3 дні"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کی مفت یاد دہانیاں 3 دن میں ختم ہوں گی"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lời nhắc miễn phí của bạn kết thúc sau 3 ngày"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的免费提醒将在 3 天后结束"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的免費提醒將在 3 天後結束"
           }
         }
       }
@@ -19374,10 +19632,268 @@
     "notification.legacy_sunset.three_days.body": {
       "comment": "Push 3 days before the last free day, early lifetime price on sale. %@ is the weekday of the last free day [legacy sunset, ADR 0008]",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شكرًا لأنكِ مع Pillie منذ البداية. اختاري خطة Pillie Plus قبل نهاية %@ لتحتفظي بتذكيراتك، بسعرك المبكر."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "শুরু থেকে Pillie-এর সঙ্গে থাকার জন্য ধন্যবাদ। আপনার শুরুর দামে রিমাইন্ডার রাখতে %@-এর মধ্যে একটি Pillie Plus প্ল্যান বেছে নিন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gràcies per ser amb Pillie des del principi. Tria un pla de Pillie Plus abans de %@ per conservar els teus recordatoris, amb el teu preu pionera."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Děkujeme, že jsi s Pillie od začátku. Vyber si plán Pillie Plus a nech si připomínky za svou ranou cenu. Poslední den zdarma: %@."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tak, fordi du har været med Pillie fra starten. Vælg en Pillie Plus-plan senest %@ for at beholde dine påmindelser, til din tidlige pris."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danke, dass du von Anfang an bei Pillie bist. Wähl bis %@ einen Pillie-Plus-Tarif, um deine Erinnerungen zu behalten, zu deinem Frühpreis."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Σ’ ευχαριστούμε που είσαι με το Pillie από την αρχή. Διάλεξε ένα πρόγραμμα Pillie Plus έως %@ για να κρατήσεις τις υπενθυμίσεις σου, στην πρώιμη τιμή σου."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Thank you for being with Pillie from the start. Pick a Pillie Plus plan by %@ to keep your reminders, at your early price."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gracias por estar con Pillie desde el principio. Elige un plan de Pillie Plus antes del %@ para conservar tus recordatorios, con tu precio pionera."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiitos, että olet ollut Pillien kanssa alusta asti. Valitse Pillie Plus -paketti, niin muistutuksesi jatkuvat varhaisella hinnallasi. Viimeinen päivä: %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merci d’être avec Pillie depuis le début. Choisis une formule Pillie Plus d’ici %@ pour garder tes rappels, à ton prix pionnière."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "શરૂઆતથી Pillie સાથે રહેવા બદલ આભાર. તમારી શરૂઆતની કિંમતે રિમાઇન્ડર ચાલુ રાખવા %@ સુધીમાં Pillie Plus નો કોઈ પ્લાન પસંદ કરો."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शुरुआत से Pillie के साथ रहने के लिए शुक्रिया। अपनी शुरुआती क़ीमत पर रिमाइंडर बनाए रखने के लिए %@ तक Pillie Plus का कोई प्लान चुनें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvala ti što si s Pillie od početka. Odaberi plan Pillie Plus i zadrži podsjetnike po svojoj ranoj cijeni. Posljednji besplatni dan: %@."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Köszönjük, hogy kezdettől a Pillie-vel vagy. Válassz Pillie Plus csomagot, hogy a korai áradon megmaradjanak az emlékeztetőid. Határidő: %@."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terima kasih sudah bersama Pillie sejak awal. Pilih paket Pillie Plus paling lambat %@ untuk mempertahankan pengingatmu, dengan harga awalmu."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grazie di essere con Pillie dall’inizio. Scegli un piano Pillie Plus entro %@ per tenere i tuoi promemoria, al tuo prezzo da pioniera."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "はじめからPillieを使ってくれてありがとう。%@までにPillie Plusのプランを選ぶと、早期価格のままリマインダーを続けられます。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಆರಂಭದಿಂದಲೂ Pillie ಜೊತೆಗಿದ್ದುದಕ್ಕೆ ಧನ್ಯವಾದಗಳು. ನಿಮ್ಮ ಆರಂಭಿಕ ಬೆಲೆಯಲ್ಲೇ ಜ್ಞಾಪನೆಗಳನ್ನು ಉಳಿಸಲು %@ ಒಳಗೆ ಒಂದು Pillie Plus ಪ್ಲಾನ್ ಆರಿಸಿ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "처음부터 Pillie와 함께해 주셔서 고마워요. %@까지 Pillie Plus 플랜을 고르면 초기 가격으로 알림을 계속 받을 수 있어요."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "തുടക്കം മുതൽ Pillie-നൊപ്പം ഉണ്ടായതിന് നന്ദി. നിങ്ങളുടെ ആദ്യകാല വിലയിൽ റിമൈൻഡറുകൾ നിലനിർത്താൻ %@-നുള്ളിൽ ഒരു Pillie Plus പ്ലാൻ തിരഞ്ഞെടുക്കൂ."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सुरुवातीपासून Pillie सोबत असल्याबद्दल धन्यवाद. तुमच्या सुरुवातीच्या किमतीत रिमाइंडर कायम ठेवण्यासाठी %@ पर्यंत Pillie Plus चा एखादा प्लॅन निवडा."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terima kasih kerana bersama Pillie sejak awal. Pilih pelan Pillie Plus sebelum %@ untuk mengekalkan peringatan kamu, pada harga awal kamu."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takk for at du har vært med Pillie fra starten. Velg en Pillie Plus-plan innen %@ for å beholde påminnelsene, til tidligprisen din."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bedankt dat je er vanaf het begin bij bent. Kies vóór %@ een Pillie Plus-plan om je herinneringen te houden, voor je vroege prijs."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆରମ୍ଭରୁ Pillie ସହ ରହିଥିବାରୁ ଧନ୍ୟବାଦ। ଆପଣଙ୍କ ପ୍ରାରମ୍ଭିକ ମୂଲ୍ୟରେ ରିମାଇଣ୍ଡର୍ ରଖିବାକୁ %@ ସୁଦ୍ଧା Pillie Plus ର ଏକ ପ୍ଲାନ୍ ବାଛନ୍ତୁ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਸ਼ੁਰੂ ਤੋਂ Pillie ਨਾਲ ਰਹਿਣ ਲਈ ਸ਼ੁਕਰੀਆ। ਆਪਣੀ ਸ਼ੁਰੂਆਤੀ ਕੀਮਤ ’ਤੇ ਰਿਮਾਈਂਡਰ ਜਾਰੀ ਰੱਖਣ ਲਈ %@ ਤੱਕ Pillie Plus ਦਾ ਕੋਈ ਪਲਾਨ ਚੁਣੋ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dziękujemy, że jesteś z Pillie od początku. Wybierz plan Pillie Plus, żeby zachować przypomnienia w swojej wczesnej cenie. Ostatni darmowy dzień: %@."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obrigada por estar com o Pillie desde o começo. Escolha um plano do Pillie Plus até %@ para manter seus lembretes, com o seu preço pioneira."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obrigada por estares com o Pillie desde o início. Escolhe um plano do Pillie Plus até %@ para manteres os teus lembretes, com o teu preço pioneira."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Îți mulțumim că ești cu Pillie de la început. Alege un plan Pillie Plus până %@ ca să-ți păstrezi mementourile, la prețul tău de început."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спасибо, что ты с Pillie с самого начала. Выбери план Pillie Plus, чтобы сохранить напоминания по твоей ранней цене. Последний бесплатный день: %@."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ďakujeme, že si s Pillie od začiatku. Vyber si plán Pillie Plus a nechaj si pripomienky za svoju ranú cenu. Posledný deň zadarmo: %@."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvala, ker si s Pillie od začetka. Izberi paket Pillie Plus in obdrži opomnike po svoji zgodnji ceni. Zadnji brezplačni dan: %@."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tack för att du har varit med Pillie från början. Välj en Pillie Plus-plan senast %@ för att behålla dina påminnelser, till ditt tidiga pris."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "தொடக்கத்திலிருந்து Pillie உடன் இருப்பதற்கு நன்றி. உங்கள் முன்கூட்டிய விலையில் நினைவூட்டல்களைத் தொடர, %@ க்குள் ஒரு Pillie Plus திட்டத்தைத் தேர்ந்தெடுங்கள்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మొదటి నుంచి Pillie తో ఉన్నందుకు ధన్యవాదాలు. మీ తొలి ధరకే రిమైండర్లు కొనసాగించడానికి %@ లోపు ఒక Pillie Plus ప్లాన్ ఎంచుకోండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ขอบคุณที่อยู่กับ Pillie มาตั้งแต่แรก เลือกแพ็กเกจ Pillie Plus ภายใน%@ เพื่อเก็บการแจ้งเตือนไว้ในราคาผู้ใช้แรกของคุณ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En başından beri Pillie ile olduğun için teşekkürler. Hatırlatmalarını erken fiyatınla korumak için %@ gününe kadar bir Pillie Plus planı seç."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дякуємо, що ти з Pillie від самого початку. Обери план Pillie Plus, щоб зберегти нагадування за твоєю ранньою ціною. Останній безкоштовний день: %@."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شروع سے Pillie کے ساتھ رہنے کا شکریہ۔ اپنی ابتدائی قیمت پر یاد دہانیاں برقرار رکھنے کے لیے %@ تک Pillie Plus کا کوئی پلان چنیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cảm ơn bạn đã đồng hành cùng Pillie từ đầu. Chọn một gói Pillie Plus trước %@ để giữ lời nhắc với mức giá sớm của bạn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "谢谢你从一开始就陪着 Pillie。在%@前选择一个 Pillie Plus 方案，就能以你的早期价格留住提醒。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "謝謝你從一開始就陪著 Pillie。在%@前選擇一個 Pillie Plus 方案，就能以你的早期價格留住提醒。"
           }
         }
       }
@@ -19385,10 +19901,268 @@
     "notification.legacy_sunset.three_days.no_early_price.body": {
       "comment": "Push 3 days before the last free day, no early price. %@ is the weekday of the last free day [legacy sunset, ADR 0008]",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شكرًا لأنكِ مع Pillie منذ البداية. اختاري خطة Pillie Plus قبل نهاية %@ لتحتفظي بتذكيراتك."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "শুরু থেকে Pillie-এর সঙ্গে থাকার জন্য ধন্যবাদ। রিমাইন্ডার রাখতে %@-এর মধ্যে একটি Pillie Plus প্ল্যান বেছে নিন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gràcies per ser amb Pillie des del principi. Tria un pla de Pillie Plus abans de %@ per conservar els teus recordatoris."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Děkujeme, že jsi s Pillie od začátku. Vyber si plán Pillie Plus a nech si připomínky. Poslední den zdarma: %@."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tak, fordi du har været med Pillie fra starten. Vælg en Pillie Plus-plan senest %@ for at beholde dine påmindelser."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danke, dass du von Anfang an bei Pillie bist. Wähl bis %@ einen Pillie-Plus-Tarif, um deine Erinnerungen zu behalten."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Σ’ ευχαριστούμε που είσαι με το Pillie από την αρχή. Διάλεξε ένα πρόγραμμα Pillie Plus έως %@ για να κρατήσεις τις υπενθυμίσεις σου."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Thank you for being with Pillie from the start. Pick a Pillie Plus plan by %@ to keep your reminders."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gracias por estar con Pillie desde el principio. Elige un plan de Pillie Plus antes del %@ para conservar tus recordatorios."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiitos, että olet ollut Pillien kanssa alusta asti. Valitse Pillie Plus -paketti, niin muistutuksesi jatkuvat. Viimeinen päivä: %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merci d’être avec Pillie depuis le début. Choisis une formule Pillie Plus d’ici %@ pour garder tes rappels."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "શરૂઆતથી Pillie સાથે રહેવા બદલ આભાર. રિમાઇન્ડર ચાલુ રાખવા %@ સુધીમાં Pillie Plus નો કોઈ પ્લાન પસંદ કરો."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शुरुआत से Pillie के साथ रहने के लिए शुक्रिया। रिमाइंडर बनाए रखने के लिए %@ तक Pillie Plus का कोई प्लान चुनें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvala ti što si s Pillie od početka. Odaberi plan Pillie Plus i zadrži podsjetnike. Posljednji besplatni dan: %@."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Köszönjük, hogy kezdettől a Pillie-vel vagy. Válassz Pillie Plus csomagot, hogy megmaradjanak az emlékeztetőid. Határidő: %@."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terima kasih sudah bersama Pillie sejak awal. Pilih paket Pillie Plus paling lambat %@ untuk mempertahankan pengingatmu."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grazie di essere con Pillie dall’inizio. Scegli un piano Pillie Plus entro %@ per tenere i tuoi promemoria."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "はじめからPillieを使ってくれてありがとう。%@までにPillie Plusのプランを選ぶと、リマインダーを続けられます。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಆರಂಭದಿಂದಲೂ Pillie ಜೊತೆಗಿದ್ದುದಕ್ಕೆ ಧನ್ಯವಾದಗಳು. ಜ್ಞಾಪನೆಗಳನ್ನು ಉಳಿಸಲು %@ ಒಳಗೆ ಒಂದು Pillie Plus ಪ್ಲಾನ್ ಆರಿಸಿ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "처음부터 Pillie와 함께해 주셔서 고마워요. %@까지 Pillie Plus 플랜을 고르면 알림을 계속 받을 수 있어요."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "തുടക്കം മുതൽ Pillie-നൊപ്പം ഉണ്ടായതിന് നന്ദി. റിമൈൻഡറുകൾ നിലനിർത്താൻ %@-നുള്ളിൽ ഒരു Pillie Plus പ്ലാൻ തിരഞ്ഞെടുക്കൂ."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सुरुवातीपासून Pillie सोबत असल्याबद्दल धन्यवाद. रिमाइंडर कायम ठेवण्यासाठी %@ पर्यंत Pillie Plus चा एखादा प्लॅन निवडा."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terima kasih kerana bersama Pillie sejak awal. Pilih pelan Pillie Plus sebelum %@ untuk mengekalkan peringatan kamu."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takk for at du har vært med Pillie fra starten. Velg en Pillie Plus-plan innen %@ for å beholde påminnelsene."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bedankt dat je er vanaf het begin bij bent. Kies vóór %@ een Pillie Plus-plan om je herinneringen te houden."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆରମ୍ଭରୁ Pillie ସହ ରହିଥିବାରୁ ଧନ୍ୟବାଦ। ରିମାଇଣ୍ଡର୍ ରଖିବାକୁ %@ ସୁଦ୍ଧା Pillie Plus ର ଏକ ପ୍ଲାନ୍ ବାଛନ୍ତୁ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਸ਼ੁਰੂ ਤੋਂ Pillie ਨਾਲ ਰਹਿਣ ਲਈ ਸ਼ੁਕਰੀਆ। ਰਿਮਾਈਂਡਰ ਜਾਰੀ ਰੱਖਣ ਲਈ %@ ਤੱਕ Pillie Plus ਦਾ ਕੋਈ ਪਲਾਨ ਚੁਣੋ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dziękujemy, że jesteś z Pillie od początku. Wybierz plan Pillie Plus, żeby zachować przypomnienia. Ostatni darmowy dzień: %@."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obrigada por estar com o Pillie desde o começo. Escolha um plano do Pillie Plus até %@ para manter seus lembretes."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obrigada por estares com o Pillie desde o início. Escolhe um plano do Pillie Plus até %@ para manteres os teus lembretes."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Îți mulțumim că ești cu Pillie de la început. Alege un plan Pillie Plus până %@ ca să-ți păstrezi mementourile."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спасибо, что ты с Pillie с самого начала. Выбери план Pillie Plus, чтобы сохранить напоминания. Последний бесплатный день: %@."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ďakujeme, že si s Pillie od začiatku. Vyber si plán Pillie Plus a nechaj si pripomienky. Posledný deň zadarmo: %@."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hvala, ker si s Pillie od začetka. Izberi paket Pillie Plus in obdrži opomnike. Zadnji brezplačni dan: %@."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tack för att du har varit med Pillie från början. Välj en Pillie Plus-plan senast %@ för att behålla dina påminnelser."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "தொடக்கத்திலிருந்து Pillie உடன் இருப்பதற்கு நன்றி. நினைவூட்டல்களைத் தொடர, %@ க்குள் ஒரு Pillie Plus திட்டத்தைத் தேர்ந்தெடுங்கள்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మొదటి నుంచి Pillie తో ఉన్నందుకు ధన్యవాదాలు. రిమైండర్లు కొనసాగించడానికి %@ లోపు ఒక Pillie Plus ప్లాన్ ఎంచుకోండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ขอบคุณที่อยู่กับ Pillie มาตั้งแต่แรก เลือกแพ็กเกจ Pillie Plus ภายใน%@ เพื่อเก็บการแจ้งเตือนไว้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En başından beri Pillie ile olduğun için teşekkürler. Hatırlatmalarını korumak için %@ gününe kadar bir Pillie Plus planı seç."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дякуємо, що ти з Pillie від самого початку. Обери план Pillie Plus, щоб зберегти нагадування. Останній безкоштовний день: %@."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شروع سے Pillie کے ساتھ رہنے کا شکریہ۔ یاد دہانیاں برقرار رکھنے کے لیے %@ تک Pillie Plus کا کوئی پلان چنیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cảm ơn bạn đã đồng hành cùng Pillie từ đầu. Chọn một gói Pillie Plus trước %@ để giữ lời nhắc."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "谢谢你从一开始就陪着 Pillie。在%@前选择一个 Pillie Plus 方案，就能留住提醒。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "謝謝你從一開始就陪著 Pillie。在%@前選擇一個 Pillie Plus 方案，就能留住提醒。"
           }
         }
       }
@@ -19396,10 +20170,268 @@
     "notification.legacy_sunset.last_day.title": {
       "comment": "Push on the last free day, 10:00 [legacy sunset, ADR 0008]",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر يوم للتذكيرات المجانية"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ফ্রি রিমাইন্ডারের শেষ দিন"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Últim dia de recordatoris gratis"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poslední den připomínek zdarma"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sidste dag med gratis påmindelser"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzter Tag mit kostenlosen Erinnerungen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Τελευταία μέρα δωρεάν υπενθυμίσεων"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Last day of free reminders"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Último día de recordatorios gratis"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ilmaisten muistutusten viimeinen päivä"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernier jour de rappels gratuits"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "મફત રિમાઇન્ડરનો છેલ્લો દિવસ"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मुफ़्त रिमाइंडर का आख़िरी दिन"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posljednji dan besplatnih podsjetnika"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az ingyenes emlékeztetők utolsó napja"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hari terakhir pengingat gratis"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimo giorno di promemoria gratis"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料リマインダーの最終日"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಉಚಿತ ಜ್ಞಾಪನೆಗಳ ಕೊನೆಯ ದಿನ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무료 알림 마지막 날"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "സൗജന്യ റിമൈൻഡറുകളുടെ അവസാന ദിവസം"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मोफत रिमाइंडरचा शेवटचा दिवस"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hari terakhir peringatan percuma"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siste dag med gratis påminnelser"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laatste dag met gratis herinneringen"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ମାଗଣା ରିମାଇଣ୍ଡର୍‌ର ଶେଷ ଦିନ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਮੁਫ਼ਤ ਰਿਮਾਈਂਡਰਾਂ ਦਾ ਆਖ਼ਰੀ ਦਿਨ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ostatni dzień darmowych przypomnień"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Último dia de lembretes grátis"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Último dia de lembretes grátis"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultima zi cu mementouri gratuite"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Последний день бесплатных напоминаний"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posledný deň pripomienok zadarmo"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadnji dan brezplačnih opomnikov"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sista dagen med gratis påminnelser"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "இலவச நினைவூட்டல்களின் கடைசி நாள்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఉచిత రిమైండర్ల చివరి రోజు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "วันสุดท้ายของการแจ้งเตือนฟรี"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretsiz hatırlatmaların son günü"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Останній день безкоштовних нагадувань"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مفت یاد دہانیوں کا آخری دن"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngày cuối của lời nhắc miễn phí"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免费提醒的最后一天"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "免費提醒的最後一天"
           }
         }
       }
@@ -19407,10 +20439,268 @@
     "notification.legacy_sunset.last_day.body": {
       "comment": "Push on the last free day, 10:00 [legacy sunset, ADR 0008]",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تنتهي الليلة. شكرًا لاستخدامك Pillie كل هذا الوقت. اختاري خطة Pillie Plus لتستمر في الوصول."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আজ রাতে এগুলো শেষ হবে। এত দিন Pillie ব্যবহার করার জন্য ধন্যবাদ। এগুলো আসতে থাকুক, তাই একটি Pillie Plus প্ল্যান বেছে নিন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S’acaben aquesta nit. Gràcies per fer servir Pillie durant tant de temps. Tria un pla de Pillie Plus perquè continuïn arribant."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dnes večer končí. Děkujeme, že Pillie používáš tak dlouho. Vyber si plán Pillie Plus, ať chodí dál."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De slutter i aften. Tak, fordi du har brugt Pillie så længe. Vælg en Pillie Plus-plan, så fortsætter de."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie enden heute Abend. Danke, dass du Pillie so lange nutzt. Wähl einen Pillie-Plus-Tarif, damit sie weiter kommen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Λήγουν απόψε. Σ’ ευχαριστούμε που χρησιμοποιείς το Pillie τόσο καιρό. Διάλεξε ένα πρόγραμμα Pillie Plus για να συνεχίσουν να έρχονται."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "They end tonight. Thank you for using Pillie for this long. Pick a Pillie Plus plan to keep them coming."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminan esta noche. Gracias por usar Pillie durante tanto tiempo. Elige un plan de Pillie Plus para que sigan llegando."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne päättyvät tänä iltana. Kiitos, että olet käyttänyt Pillietä näin pitkään. Valitse Pillie Plus -paketti, niin ne jatkuvat."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ils s’arrêtent ce soir. Merci d’utiliser Pillie depuis si longtemps. Choisis une formule Pillie Plus pour qu’ils continuent."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તે આજે રાત્રે પૂરાં થશે. આટલા લાંબા સમય સુધી Pillie વાપરવા બદલ આભાર. તે આવતાં રહે તે માટે Pillie Plus નો કોઈ પ્લાન પસંદ કરો."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ये आज रात ख़त्म होंगे। इतने लंबे समय तक Pillie इस्तेमाल करने के लिए शुक्रिया। Pillie Plus का कोई प्लान चुनें ताकि ये आते रहें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Završavaju večeras. Hvala ti što tako dugo koristiš Pillie. Odaberi plan Pillie Plus da nastave stizati."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ma este véget érnek. Köszönjük, hogy ilyen sokáig használtad a Pillie-t. Válassz Pillie Plus csomagot, hogy tovább jöjjenek."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengingat berakhir malam ini. Terima kasih sudah memakai Pillie selama ini. Pilih paket Pillie Plus agar pengingat terus datang."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finiscono stasera. Grazie per aver usato Pillie così a lungo. Scegli un piano Pillie Plus per continuare a riceverli."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今夜で終了します。長いあいだPillieを使ってくれてありがとう。Pillie Plusのプランを選ぶと、このまま届き続けます。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಅವು ಇಂದು ರಾತ್ರಿ ಮುಗಿಯುತ್ತವೆ. ಇಷ್ಟು ದಿನ Pillie ಬಳಸಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು. ಅವು ಬರುತ್ತಲೇ ಇರಲು ಒಂದು Pillie Plus ಪ್ಲಾನ್ ಆರಿಸಿ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘 밤에 끝나요. 오랫동안 Pillie를 써 주셔서 고마워요. Pillie Plus 플랜을 고르면 알림이 계속 와요."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "അവ ഇന്ന് രാത്രി അവസാനിക്കും. ഇത്ര കാലം Pillie ഉപയോഗിച്ചതിന് നന്ദി. അവ തുടർന്നും വരാൻ ഒരു Pillie Plus പ്ലാൻ തിരഞ്ഞെടുക്കൂ."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ते आज रात्री संपतील. इतके दिवस Pillie वापरल्याबद्दल धन्यवाद. ते येत राहावेत म्हणून Pillie Plus चा एखादा प्लॅन निवडा."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peringatan tamat malam ini. Terima kasih kerana menggunakan Pillie selama ini. Pilih pelan Pillie Plus supaya peringatan terus sampai."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De tar slutt i kveld. Takk for at du har brukt Pillie så lenge. Velg en Pillie Plus-plan, så fortsetter de."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ze stoppen vanavond. Bedankt dat je Pillie al zo lang gebruikt. Kies een Pillie Plus-plan zodat ze blijven komen."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଏଗୁଡ଼ିକ ଆଜି ରାତିରେ ଶେଷ ହେବ। ଏତେ ଦିନ Pillie ବ୍ୟବହାର କରିଥିବାରୁ ଧନ୍ୟବାଦ। ଏଗୁଡ଼ିକ ଆସୁଥିବା ପାଇଁ Pillie Plus ର ଏକ ପ୍ଲାନ୍ ବାଛନ୍ତୁ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਇਹ ਅੱਜ ਰਾਤ ਖ਼ਤਮ ਹੋਣਗੇ। ਇੰਨੇ ਲੰਬੇ ਸਮੇਂ ਤੱਕ Pillie ਵਰਤਣ ਲਈ ਸ਼ੁਕਰੀਆ। ਇਹ ਆਉਂਦੇ ਰਹਿਣ, ਇਸ ਲਈ Pillie Plus ਦਾ ਕੋਈ ਪਲਾਨ ਚੁਣੋ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kończą się dziś wieczorem. Dziękujemy, że korzystasz z Pillie tak długo. Wybierz plan Pillie Plus, żeby przychodziły dalej."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eles acabam hoje à noite. Obrigada por usar o Pillie por tanto tempo. Escolha um plano do Pillie Plus para eles continuarem chegando."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminam esta noite. Obrigada por usares o Pillie durante tanto tempo. Escolhe um plano do Pillie Plus para continuarem a chegar."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se încheie diseară. Îți mulțumim că folosești Pillie de atâta timp. Alege un plan Pillie Plus ca să continue."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Они закончатся сегодня вечером. Спасибо, что так долго пользуешься Pillie. Выбери план Pillie Plus, чтобы они продолжали приходить."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dnes večer končia. Ďakujeme, že Pillie používaš tak dlho. Vyber si plán Pillie Plus, nech chodia ďalej."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Končajo se nocoj. Hvala, ker Pillie uporabljaš tako dolgo. Izberi paket Pillie Plus, da bodo še naprej prihajali."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De upphör i kväll. Tack för att du har använt Pillie så länge. Välj en Pillie Plus-plan så fortsätter de komma."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "அவை இன்றிரவு முடியும். இவ்வளவு காலம் Pillie-ஐப் பயன்படுத்தியதற்கு நன்றி. அவை தொடர்ந்து வர ஒரு Pillie Plus திட்டத்தைத் தேர்ந்தெடுங்கள்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "అవి ఈ రాత్రి ముగుస్తాయి. ఇంత కాలం Pillie వాడినందుకు ధన్యవాదాలు. అవి వస్తూనే ఉండాలంటే ఒక Pillie Plus ప్లాన్ ఎంచుకోండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การแจ้งเตือนจะหมดคืนนี้ ขอบคุณที่ใช้ Pillie มานานขนาดนี้ เลือกแพ็กเกจ Pillie Plus เพื่อให้การแจ้งเตือนมาต่อเนื่อง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu akşam bitiyorlar. Pillie’yi bunca zamandır kullandığın için teşekkürler. Gelmeye devam etmeleri için bir Pillie Plus planı seç."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вони закінчаться сьогодні ввечері. Дякуємо, що так довго користуєшся Pillie. Обери план Pillie Plus, щоб вони й далі надходили."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "یہ آج رات ختم ہوں گی۔ اتنے عرصے تک Pillie استعمال کرنے کا شکریہ۔ Pillie Plus کا کوئی پلان چنیں تاکہ یہ آتی رہیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lời nhắc kết thúc tối nay. Cảm ơn bạn đã dùng Pillie lâu như vậy. Chọn một gói Pillie Plus để lời nhắc tiếp tục đến."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提醒今晚结束。谢谢你用了 Pillie 这么久。选择一个 Pillie Plus 方案，提醒就会继续。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提醒今晚結束。謝謝你用了 Pillie 這麼久。選擇一個 Pillie Plus 方案，提醒就會繼續。"
           }
         }
       }
@@ -19418,10 +20708,268 @@
     "notification.legacy_sunset.ended.title": {
       "comment": "Push the day after the last free day, at the reminder time [legacy sunset, ADR 0008]",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تذكيراتك متوقفة"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার রিমাইন্ডার বন্ধ আছে"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Els teus recordatoris estan desactivats"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoje připomínky jsou vypnuté"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dine påmindelser er slået fra"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Erinnerungen sind aus"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Οι υπενθυμίσεις σου είναι ανενεργές"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Your reminders are off"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus recordatorios están desactivados"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muistutuksesi ovat pois päältä"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes rappels sont désactivés"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારાં રિમાઇન્ડર બંધ છે"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके रिमाइंडर बंद हैं"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoji podsjetnici su isključeni"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az emlékeztetőid ki vannak kapcsolva"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengingatmu nonaktif"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi promemoria sono disattivati"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リマインダーはオフです"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನಿಮ್ಮ ಜ್ಞಾಪನೆಗಳು ಆಫ್ ಆಗಿವೆ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알림이 꺼졌어요"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നിങ്ങളുടെ റിമൈൻഡറുകൾ ഓഫാണ്"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुमचे रिमाइंडर बंद आहेत"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peringatan kamu dimatikan"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Påminnelsene dine er slått av"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je herinneringen staan uit"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆପଣଙ୍କ ରିମାଇଣ୍ଡର୍ ବନ୍ଦ ଅଛି"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤੁਹਾਡੇ ਰਿਮਾਈਂਡਰ ਬੰਦ ਹਨ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twoje przypomnienia są wyłączone"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus lembretes estão desligados"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os teus lembretes estão desligados"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mementourile tale sunt oprite"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Напоминания выключены"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoje pripomienky sú vypnuté"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoji opomniki so izklopljeni"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dina påminnelser är avstängda"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உங்கள் நினைவூட்டல்கள் அணைக்கப்பட்டுள்ளன"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ రిమైండర్లు ఆఫ్‌లో ఉన్నాయి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การแจ้งเตือนของคุณปิดอยู่"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatırlatmaların kapalı"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нагадування вимкнено"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کی یاد دہانیاں بند ہیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lời nhắc của bạn đang tắt"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的提醒已关闭"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的提醒已關閉"
           }
         }
       }
@@ -19429,10 +20977,268 @@
     "notification.legacy_sunset.ended.pill.body": {
       "comment": "Push the day after the last free day, pill users, early price on sale [legacy sunset, ADR 0008]",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتهت تذكيراتك المجانية أمس. اختاري خطة Pillie Plus وستعود قبل حبتك التالية. سعرك المبكر ما زال متاحًا."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার ফ্রি রিমাইন্ডার গতকাল শেষ হয়েছে। একটি Pillie Plus প্ল্যান বেছে নিন, আপনার পরের পিলের জন্য এগুলো ফিরে আসবে। আপনার শুরুর দাম এখনও আছে।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Els teus recordatoris gratis es van acabar ahir. Tria un pla de Pillie Plus i tornaran per a la teva propera píndola. El teu preu pionera encara és aquí."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoje připomínky zdarma včera skončily. Vyber si plán Pillie Plus a budou zpátky před další pilulkou. Tvoje raná cena pořád platí."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dine gratis påmindelser sluttede i går. Vælg en Pillie Plus-plan, så er de tilbage til din næste p-pille. Din tidlige pris gælder stadig."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine kostenlosen Erinnerungen sind gestern abgelaufen. Wähl einen Pillie-Plus-Tarif, dann sind sie für deine nächste Pille wieder da. Dein Frühpreis gilt noch."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Οι δωρεάν υπενθυμίσεις σου έληξαν χθες. Διάλεξε ένα πρόγραμμα Pillie Plus και επιστρέφουν για το επόμενο χάπι σου. Η πρώιμη τιμή σου ισχύει ακόμη."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Your free reminders ended yesterday. Pick a Pillie Plus plan and they’re back for your next pill. Your early price is still here."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus recordatorios gratis terminaron ayer. Elige un plan de Pillie Plus y volverán para tu próxima píldora. Tu precio pionera sigue aquí."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ilmaiset muistutuksesi päättyivät eilen. Valitse Pillie Plus -paketti, niin ne palaavat ennen seuraavaa pilleriäsi. Varhainen hintasi on yhä voimassa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes rappels gratuits se sont arrêtés hier. Choisis une formule Pillie Plus et ils reviennent pour ta prochaine pilule. Ton prix pionnière est toujours là."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારાં મફત રિમાઇન્ડર ગઈકાલે પૂરાં થયાં. Pillie Plus નો કોઈ પ્લાન પસંદ કરો અને તમારી આગલી ગોળી માટે તે પાછાં આવશે. તમારી શરૂઆતની કિંમત હજી છે."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके मुफ़्त रिमाइंडर कल ख़त्म हो गए। Pillie Plus का कोई प्लान चुनें और ये आपकी अगली गोली के लिए वापस आ जाएँगे। आपकी शुरुआती क़ीमत अब भी मौजूद है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoji besplatni podsjetnici završili su jučer. Odaberi plan Pillie Plus i vratit će se prije sljedeće pilule. Tvoja rana cijena i dalje vrijedi."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az ingyenes emlékeztetőid tegnap véget értek. Válassz Pillie Plus csomagot, és a következő tablettádnál már újra itt lesznek. A korai árad még érvényes."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengingat gratismu berakhir kemarin. Pilih paket Pillie Plus dan pengingat kembali untuk pil berikutnya. Harga awalmu masih berlaku."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi promemoria gratis sono finiti ieri. Scegli un piano Pillie Plus e tornano per la tua prossima pillola. Il tuo prezzo da pioniera è ancora qui."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料リマインダーは昨日で終了しました。Pillie Plusのプランを選べば、次のピルからまた届きます。早期価格はまだ有効です。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನಿಮ್ಮ ಉಚಿತ ಜ್ಞಾಪನೆಗಳು ನಿನ್ನೆ ಮುಗಿದವು. ಒಂದು Pillie Plus ಪ್ಲಾನ್ ಆರಿಸಿ, ನಿಮ್ಮ ಮುಂದಿನ ಮಾತ್ರೆಗೆ ಅವು ಮರಳಿ ಬರುತ್ತವೆ. ನಿಮ್ಮ ಆರಂಭಿಕ ಬೆಲೆ ಇನ್ನೂ ಇದೆ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무료 알림이 어제 끝났어요. Pillie Plus 플랜을 고르면 다음 피임약부터 다시 알려 드려요. 초기 가격은 아직 그대로예요."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നിങ്ങളുടെ സൗജന്യ റിമൈൻഡറുകൾ ഇന്നലെ അവസാനിച്ചു. ഒരു Pillie Plus പ്ലാൻ തിരഞ്ഞെടുക്കൂ, നിങ്ങളുടെ അടുത്ത ഗുളികയ്ക്ക് അവ തിരിച്ചുവരും. നിങ്ങളുടെ ആദ്യകാല വില ഇപ്പോഴും ലഭ്യമാണ്."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुमचे मोफत रिमाइंडर काल संपले. Pillie Plus चा एखादा प्लॅन निवडा आणि तुमच्या पुढच्या गोळीसाठी ते परत येतील. तुमची सुरुवातीची किंमत अजूनही आहे."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peringatan percuma kamu tamat semalam. Pilih pelan Pillie Plus dan peringatan kembali untuk pil kamu yang seterusnya. Harga awal kamu masih ada."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De gratis påminnelsene dine tok slutt i går. Velg en Pillie Plus-plan, så er de tilbake til neste pille. Tidligprisen din gjelder fortsatt."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je gratis herinneringen zijn gisteren gestopt. Kies een Pillie Plus-plan en ze zijn er weer voor je volgende pil. Je vroege prijs is er nog."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆପଣଙ୍କ ମାଗଣା ରିମାଇଣ୍ଡର୍ ଗତକାଲି ଶେଷ ହୋଇଗଲା। Pillie Plus ର ଏକ ପ୍ଲାନ୍ ବାଛନ୍ତୁ, ଆପଣଙ୍କ ପରବର୍ତ୍ତୀ ପିଲ୍ ପାଇଁ ଏଗୁଡ଼ିକ ଫେରି ଆସିବ। ଆପଣଙ୍କ ପ୍ରାରମ୍ଭିକ ମୂଲ୍ୟ ଏବେ ବି ଅଛି।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤੁਹਾਡੇ ਮੁਫ਼ਤ ਰਿਮਾਈਂਡਰ ਕੱਲ੍ਹ ਖ਼ਤਮ ਹੋ ਗਏ। Pillie Plus ਦਾ ਕੋਈ ਪਲਾਨ ਚੁਣੋ ਅਤੇ ਇਹ ਤੁਹਾਡੀ ਅਗਲੀ ਗੋਲੀ ਲਈ ਵਾਪਸ ਆ ਜਾਣਗੇ। ਤੁਹਾਡੀ ਸ਼ੁਰੂਆਤੀ ਕੀਮਤ ਅਜੇ ਵੀ ਮੌਜੂਦ ਹੈ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twoje darmowe przypomnienia skończyły się wczoraj. Wybierz plan Pillie Plus, a wrócą przed następną tabletką. Twoja wczesna cena wciąż obowiązuje."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus lembretes grátis acabaram ontem. Escolha um plano do Pillie Plus e eles voltam para a sua próxima pílula. Seu preço pioneira continua aqui."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os teus lembretes grátis terminaram ontem. Escolhe um plano do Pillie Plus e voltam para a tua próxima pílula. O teu preço pioneira continua cá."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mementourile tale gratuite s-au încheiat ieri. Alege un plan Pillie Plus și revin pentru următoarea pilulă. Prețul tău de început e încă aici."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бесплатные напоминания закончились вчера. Выбери план Pillie Plus, и они вернутся к следующей таблетке. Твоя ранняя цена всё ещё в силе."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoje pripomienky zadarmo včera skončili. Vyber si plán Pillie Plus a budú späť pred ďalšou tabletkou. Tvoja raná cena stále platí."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoji brezplačni opomniki so se končali včeraj. Izberi paket Pillie Plus in vrnejo se pred naslednjo tabletko. Tvoja zgodnja cena še vedno velja."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dina gratis påminnelser upphörde i går. Välj en Pillie Plus-plan så är de tillbaka till ditt nästa p-piller. Ditt tidiga pris finns kvar."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உங்கள் இலவச நினைவூட்டல்கள் நேற்று முடிந்தன. ஒரு Pillie Plus திட்டத்தைத் தேர்ந்தெடுங்கள், உங்கள் அடுத்த மாத்திரைக்கு அவை திரும்ப வரும். உங்கள் முன்கூட்டிய விலை இன்னும் உள்ளது."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ ఉచిత రిమైండర్లు నిన్న ముగిశాయి. ఒక Pillie Plus ప్లాన్ ఎంచుకోండి, మీ తదుపరి మాత్రకు అవి తిరిగి వస్తాయి. మీ తొలి ధర ఇంకా అందుబాటులో ఉంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การแจ้งเตือนฟรีของคุณหมดเมื่อวานนี้ เลือกแพ็กเกจ Pillie Plus แล้วการแจ้งเตือนจะกลับมาทันยาเม็ดถัดไป ราคาผู้ใช้แรกของคุณยังใช้ได้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretsiz hatırlatmaların dün bitti. Bir Pillie Plus planı seç, bir sonraki hapın için geri gelsinler. Erken fiyatın hâlâ geçerli."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Безкоштовні нагадування закінчилися вчора. Обери план Pillie Plus, і вони повернуться до наступної таблетки. Твоя рання ціна все ще діє."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کی مفت یاد دہانیاں کل ختم ہو گئیں۔ Pillie Plus کا کوئی پلان چنیں اور یہ آپ کی اگلی گولی کے لیے واپس آ جائیں گی۔ آپ کی ابتدائی قیمت اب بھی موجود ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lời nhắc miễn phí của bạn đã kết thúc hôm qua. Chọn một gói Pillie Plus và lời nhắc sẽ trở lại cho viên thuốc tiếp theo. Giá sớm của bạn vẫn còn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的免费提醒昨天已结束。选择一个 Pillie Plus 方案，下次服药前提醒就会回来。你的早期价格仍然有效。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的免費提醒昨天已結束。選擇一個 Pillie Plus 方案，下次服藥前提醒就會回來。你的早期價格仍然有效。"
           }
         }
       }
@@ -19440,10 +21246,268 @@
     "notification.legacy_sunset.ended.pill.no_early_price.body": {
       "comment": "Push the day after the last free day, pill users, no early price [legacy sunset, ADR 0008]",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتهت تذكيراتك المجانية أمس. اختاري خطة Pillie Plus وستعود قبل حبتك التالية."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার ফ্রি রিমাইন্ডার গতকাল শেষ হয়েছে। একটি Pillie Plus প্ল্যান বেছে নিন, আপনার পরের পিলের জন্য এগুলো ফিরে আসবে।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Els teus recordatoris gratis es van acabar ahir. Tria un pla de Pillie Plus i tornaran per a la teva propera píndola."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoje připomínky zdarma včera skončily. Vyber si plán Pillie Plus a budou zpátky před další pilulkou."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dine gratis påmindelser sluttede i går. Vælg en Pillie Plus-plan, så er de tilbage til din næste p-pille."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine kostenlosen Erinnerungen sind gestern abgelaufen. Wähl einen Pillie-Plus-Tarif, dann sind sie für deine nächste Pille wieder da."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Οι δωρεάν υπενθυμίσεις σου έληξαν χθες. Διάλεξε ένα πρόγραμμα Pillie Plus και επιστρέφουν για το επόμενο χάπι σου."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Your free reminders ended yesterday. Pick a Pillie Plus plan and they’re back for your next pill."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus recordatorios gratis terminaron ayer. Elige un plan de Pillie Plus y volverán para tu próxima píldora."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ilmaiset muistutuksesi päättyivät eilen. Valitse Pillie Plus -paketti, niin ne palaavat ennen seuraavaa pilleriäsi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes rappels gratuits se sont arrêtés hier. Choisis une formule Pillie Plus et ils reviennent pour ta prochaine pilule."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારાં મફત રિમાઇન્ડર ગઈકાલે પૂરાં થયાં. Pillie Plus નો કોઈ પ્લાન પસંદ કરો અને તમારી આગલી ગોળી માટે તે પાછાં આવશે."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके मुफ़्त रिमाइंडर कल ख़त्म हो गए। Pillie Plus का कोई प्लान चुनें और ये आपकी अगली गोली के लिए वापस आ जाएँगे।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoji besplatni podsjetnici završili su jučer. Odaberi plan Pillie Plus i vratit će se prije sljedeće pilule."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az ingyenes emlékeztetőid tegnap véget értek. Válassz Pillie Plus csomagot, és a következő tablettádnál már újra itt lesznek."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengingat gratismu berakhir kemarin. Pilih paket Pillie Plus dan pengingat kembali untuk pil berikutnya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi promemoria gratis sono finiti ieri. Scegli un piano Pillie Plus e tornano per la tua prossima pillola."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料リマインダーは昨日で終了しました。Pillie Plusのプランを選べば、次のピルからまた届きます。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನಿಮ್ಮ ಉಚಿತ ಜ್ಞಾಪನೆಗಳು ನಿನ್ನೆ ಮುಗಿದವು. ಒಂದು Pillie Plus ಪ್ಲಾನ್ ಆರಿಸಿ, ನಿಮ್ಮ ಮುಂದಿನ ಮಾತ್ರೆಗೆ ಅವು ಮರಳಿ ಬರುತ್ತವೆ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무료 알림이 어제 끝났어요. Pillie Plus 플랜을 고르면 다음 피임약부터 다시 알려 드려요."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നിങ്ങളുടെ സൗജന്യ റിമൈൻഡറുകൾ ഇന്നലെ അവസാനിച്ചു. ഒരു Pillie Plus പ്ലാൻ തിരഞ്ഞെടുക്കൂ, നിങ്ങളുടെ അടുത്ത ഗുളികയ്ക്ക് അവ തിരിച്ചുവരും."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुमचे मोफत रिमाइंडर काल संपले. Pillie Plus चा एखादा प्लॅन निवडा आणि तुमच्या पुढच्या गोळीसाठी ते परत येतील."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peringatan percuma kamu tamat semalam. Pilih pelan Pillie Plus dan peringatan kembali untuk pil kamu yang seterusnya."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De gratis påminnelsene dine tok slutt i går. Velg en Pillie Plus-plan, så er de tilbake til neste pille."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je gratis herinneringen zijn gisteren gestopt. Kies een Pillie Plus-plan en ze zijn er weer voor je volgende pil."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆପଣଙ୍କ ମାଗଣା ରିମାଇଣ୍ଡର୍ ଗତକାଲି ଶେଷ ହୋଇଗଲା। Pillie Plus ର ଏକ ପ୍ଲାନ୍ ବାଛନ୍ତୁ, ଆପଣଙ୍କ ପରବର୍ତ୍ତୀ ପିଲ୍ ପାଇଁ ଏଗୁଡ଼ିକ ଫେରି ଆସିବ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤੁਹਾਡੇ ਮੁਫ਼ਤ ਰਿਮਾਈਂਡਰ ਕੱਲ੍ਹ ਖ਼ਤਮ ਹੋ ਗਏ। Pillie Plus ਦਾ ਕੋਈ ਪਲਾਨ ਚੁਣੋ ਅਤੇ ਇਹ ਤੁਹਾਡੀ ਅਗਲੀ ਗੋਲੀ ਲਈ ਵਾਪਸ ਆ ਜਾਣਗੇ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twoje darmowe przypomnienia skończyły się wczoraj. Wybierz plan Pillie Plus, a wrócą przed następną tabletką."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus lembretes grátis acabaram ontem. Escolha um plano do Pillie Plus e eles voltam para a sua próxima pílula."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os teus lembretes grátis terminaram ontem. Escolhe um plano do Pillie Plus e voltam para a tua próxima pílula."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mementourile tale gratuite s-au încheiat ieri. Alege un plan Pillie Plus și revin pentru următoarea pilulă."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бесплатные напоминания закончились вчера. Выбери план Pillie Plus, и они вернутся к следующей таблетке."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoje pripomienky zadarmo včera skončili. Vyber si plán Pillie Plus a budú späť pred ďalšou tabletkou."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoji brezplačni opomniki so se končali včeraj. Izberi paket Pillie Plus in vrnejo se pred naslednjo tabletko."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dina gratis påminnelser upphörde i går. Välj en Pillie Plus-plan så är de tillbaka till ditt nästa p-piller."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உங்கள் இலவச நினைவூட்டல்கள் நேற்று முடிந்தன. ஒரு Pillie Plus திட்டத்தைத் தேர்ந்தெடுங்கள், உங்கள் அடுத்த மாத்திரைக்கு அவை திரும்ப வரும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ ఉచిత రిమైండర్లు నిన్న ముగిశాయి. ఒక Pillie Plus ప్లాన్ ఎంచుకోండి, మీ తదుపరి మాత్రకు అవి తిరిగి వస్తాయి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การแจ้งเตือนฟรีของคุณหมดเมื่อวานนี้ เลือกแพ็กเกจ Pillie Plus แล้วการแจ้งเตือนจะกลับมาทันยาเม็ดถัดไป"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretsiz hatırlatmaların dün bitti. Bir Pillie Plus planı seç, bir sonraki hapın için geri gelsinler."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Безкоштовні нагадування закінчилися вчора. Обери план Pillie Plus, і вони повернуться до наступної таблетки."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کی مفت یاد دہانیاں کل ختم ہو گئیں۔ Pillie Plus کا کوئی پلان چنیں اور یہ آپ کی اگلی گولی کے لیے واپس آ جائیں گی۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lời nhắc miễn phí của bạn đã kết thúc hôm qua. Chọn một gói Pillie Plus và lời nhắc sẽ trở lại cho viên thuốc tiếp theo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的免费提醒昨天已结束。选择一个 Pillie Plus 方案，下次服药前提醒就会回来。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的免費提醒昨天已結束。選擇一個 Pillie Plus 方案，下次服藥前提醒就會回來。"
           }
         }
       }
@@ -19451,10 +21515,268 @@
     "notification.legacy_sunset.ended.patch.body": {
       "comment": "Push the day after the last free day, patch users, early price on sale [legacy sunset, ADR 0008]",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتهت تذكيراتك المجانية أمس. اختاري خطة Pillie Plus وستعود قبل لصقتك التالية. سعرك المبكر ما زال متاحًا."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার ফ্রি রিমাইন্ডার গতকাল শেষ হয়েছে। একটি Pillie Plus প্ল্যান বেছে নিন, আপনার পরের প্যাচের জন্য এগুলো ফিরে আসবে। আপনার শুরুর দাম এখনও আছে।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Els teus recordatoris gratis es van acabar ahir. Tria un pla de Pillie Plus i tornaran per al teu proper pegat. El teu preu pionera encara és aquí."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoje připomínky zdarma včera skončily. Vyber si plán Pillie Plus a budou zpátky před další náplastí. Tvoje raná cena pořád platí."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dine gratis påmindelser sluttede i går. Vælg en Pillie Plus-plan, så er de tilbage til dit næste plaster. Din tidlige pris gælder stadig."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine kostenlosen Erinnerungen sind gestern abgelaufen. Wähl einen Pillie-Plus-Tarif, dann sind sie für dein nächstes Pflaster wieder da. Dein Frühpreis gilt noch."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Οι δωρεάν υπενθυμίσεις σου έληξαν χθες. Διάλεξε ένα πρόγραμμα Pillie Plus και επιστρέφουν για το επόμενο αυτοκόλλητό σου. Η πρώιμη τιμή σου ισχύει ακόμη."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Your free reminders ended yesterday. Pick a Pillie Plus plan and they’re back for your next patch. Your early price is still here."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus recordatorios gratis terminaron ayer. Elige un plan de Pillie Plus y volverán para tu próximo parche. Tu precio pionera sigue aquí."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ilmaiset muistutuksesi päättyivät eilen. Valitse Pillie Plus -paketti, niin ne palaavat ennen seuraavaa laastariasi. Varhainen hintasi on yhä voimassa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes rappels gratuits se sont arrêtés hier. Choisis une formule Pillie Plus et ils reviennent pour ton prochain patch. Ton prix pionnière est toujours là."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારાં મફત રિમાઇન્ડર ગઈકાલે પૂરાં થયાં. Pillie Plus નો કોઈ પ્લાન પસંદ કરો અને તમારા આગલા પેચ માટે તે પાછાં આવશે. તમારી શરૂઆતની કિંમત હજી છે."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके मुफ़्त रिमाइंडर कल ख़त्म हो गए। Pillie Plus का कोई प्लान चुनें और ये आपके अगले पैच के लिए वापस आ जाएँगे। आपकी शुरुआती क़ीमत अब भी मौजूद है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoji besplatni podsjetnici završili su jučer. Odaberi plan Pillie Plus i vratit će se prije sljedećeg flastera. Tvoja rana cijena i dalje vrijedi."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az ingyenes emlékeztetőid tegnap véget értek. Válassz Pillie Plus csomagot, és a következő tapaszodnál már újra itt lesznek. A korai árad még érvényes."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengingat gratismu berakhir kemarin. Pilih paket Pillie Plus dan pengingat kembali untuk koyo berikutnya. Harga awalmu masih berlaku."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi promemoria gratis sono finiti ieri. Scegli un piano Pillie Plus e tornano per il tuo prossimo cerotto. Il tuo prezzo da pioniera è ancora qui."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料リマインダーは昨日で終了しました。Pillie Plusのプランを選べば、次のパッチからまた届きます。早期価格はまだ有効です。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನಿಮ್ಮ ಉಚಿತ ಜ್ಞಾಪನೆಗಳು ನಿನ್ನೆ ಮುಗಿದವು. ಒಂದು Pillie Plus ಪ್ಲಾನ್ ಆರಿಸಿ, ನಿಮ್ಮ ಮುಂದಿನ ಪ್ಯಾಚ್‌ಗೆ ಅವು ಮರಳಿ ಬರುತ್ತವೆ. ನಿಮ್ಮ ಆರಂಭಿಕ ಬೆಲೆ ಇನ್ನೂ ಇದೆ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무료 알림이 어제 끝났어요. Pillie Plus 플랜을 고르면 다음 패치부터 다시 알려 드려요. 초기 가격은 아직 그대로예요."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നിങ്ങളുടെ സൗജന്യ റിമൈൻഡറുകൾ ഇന്നലെ അവസാനിച്ചു. ഒരു Pillie Plus പ്ലാൻ തിരഞ്ഞെടുക്കൂ, നിങ്ങളുടെ അടുത്ത പാച്ചിന് അവ തിരിച്ചുവരും. നിങ്ങളുടെ ആദ്യകാല വില ഇപ്പോഴും ലഭ്യമാണ്."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुमचे मोफत रिमाइंडर काल संपले. Pillie Plus चा एखादा प्लॅन निवडा आणि तुमच्या पुढच्या पॅचसाठी ते परत येतील. तुमची सुरुवातीची किंमत अजूनही आहे."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peringatan percuma kamu tamat semalam. Pilih pelan Pillie Plus dan peringatan kembali untuk tampalan kamu yang seterusnya. Harga awal kamu masih ada."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De gratis påminnelsene dine tok slutt i går. Velg en Pillie Plus-plan, så er de tilbake til neste plaster. Tidligprisen din gjelder fortsatt."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je gratis herinneringen zijn gisteren gestopt. Kies een Pillie Plus-plan en ze zijn er weer voor je volgende pleister. Je vroege prijs is er nog."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆପଣଙ୍କ ମାଗଣା ରିମାଇଣ୍ଡର୍ ଗତକାଲି ଶେଷ ହୋଇଗଲା। Pillie Plus ର ଏକ ପ୍ଲାନ୍ ବାଛନ୍ତୁ, ଆପଣଙ୍କ ପରବର୍ତ୍ତୀ ପ୍ୟାଚ୍ ପାଇଁ ଏଗୁଡ଼ିକ ଫେରି ଆସିବ। ଆପଣଙ୍କ ପ୍ରାରମ୍ଭିକ ମୂଲ୍ୟ ଏବେ ବି ଅଛି।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤੁਹਾਡੇ ਮੁਫ਼ਤ ਰਿਮਾਈਂਡਰ ਕੱਲ੍ਹ ਖ਼ਤਮ ਹੋ ਗਏ। Pillie Plus ਦਾ ਕੋਈ ਪਲਾਨ ਚੁਣੋ ਅਤੇ ਇਹ ਤੁਹਾਡੇ ਅਗਲੇ ਪੈਚ ਲਈ ਵਾਪਸ ਆ ਜਾਣਗੇ। ਤੁਹਾਡੀ ਸ਼ੁਰੂਆਤੀ ਕੀਮਤ ਅਜੇ ਵੀ ਮੌਜੂਦ ਹੈ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twoje darmowe przypomnienia skończyły się wczoraj. Wybierz plan Pillie Plus, a wrócą przed następnym plastrem. Twoja wczesna cena wciąż obowiązuje."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus lembretes grátis acabaram ontem. Escolha um plano do Pillie Plus e eles voltam para o seu próximo adesivo. Seu preço pioneira continua aqui."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os teus lembretes grátis terminaram ontem. Escolhe um plano do Pillie Plus e voltam para o teu próximo adesivo. O teu preço pioneira continua cá."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mementourile tale gratuite s-au încheiat ieri. Alege un plan Pillie Plus și revin pentru următorul plasture. Prețul tău de început e încă aici."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бесплатные напоминания закончились вчера. Выбери план Pillie Plus, и они вернутся к следующему пластырю. Твоя ранняя цена всё ещё в силе."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoje pripomienky zadarmo včera skončili. Vyber si plán Pillie Plus a budú späť pred ďalšou náplasťou. Tvoja raná cena stále platí."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoji brezplačni opomniki so se končali včeraj. Izberi paket Pillie Plus in vrnejo se pred naslednjim obližem. Tvoja zgodnja cena še vedno velja."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dina gratis påminnelser upphörde i går. Välj en Pillie Plus-plan så är de tillbaka till ditt nästa plåster. Ditt tidiga pris finns kvar."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உங்கள் இலவச நினைவூட்டல்கள் நேற்று முடிந்தன. ஒரு Pillie Plus திட்டத்தைத் தேர்ந்தெடுங்கள், உங்கள் அடுத்த பேட்ச்சுக்கு அவை திரும்ப வரும். உங்கள் முன்கூட்டிய விலை இன்னும் உள்ளது."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ ఉచిత రిమైండర్లు నిన్న ముగిశాయి. ఒక Pillie Plus ప్లాన్ ఎంచుకోండి, మీ తదుపరి ప్యాచ్‌కు అవి తిరిగి వస్తాయి. మీ తొలి ధర ఇంకా అందుబాటులో ఉంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การแจ้งเตือนฟรีของคุณหมดเมื่อวานนี้ เลือกแพ็กเกจ Pillie Plus แล้วการแจ้งเตือนจะกลับมาทันแผ่นแปะถัดไป ราคาผู้ใช้แรกของคุณยังใช้ได้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretsiz hatırlatmaların dün bitti. Bir Pillie Plus planı seç, bir sonraki bandın için geri gelsinler. Erken fiyatın hâlâ geçerli."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Безкоштовні нагадування закінчилися вчора. Обери план Pillie Plus, і вони повернуться до наступного пластиру. Твоя рання ціна все ще діє."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کی مفت یاد دہانیاں کل ختم ہو گئیں۔ Pillie Plus کا کوئی پلان چنیں اور یہ آپ کے اگلے پیچ کے لیے واپس آ جائیں گی۔ آپ کی ابتدائی قیمت اب بھی موجود ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lời nhắc miễn phí của bạn đã kết thúc hôm qua. Chọn một gói Pillie Plus và lời nhắc sẽ trở lại cho miếng dán tiếp theo. Giá sớm của bạn vẫn còn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的免费提醒昨天已结束。选择一个 Pillie Plus 方案，下次换贴片前提醒就会回来。你的早期价格仍然有效。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的免費提醒昨天已結束。選擇一個 Pillie Plus 方案，下次換貼片前提醒就會回來。你的早期價格仍然有效。"
           }
         }
       }
@@ -19462,10 +21784,268 @@
     "notification.legacy_sunset.ended.patch.no_early_price.body": {
       "comment": "Push the day after the last free day, patch users, no early price [legacy sunset, ADR 0008]",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتهت تذكيراتك المجانية أمس. اختاري خطة Pillie Plus وستعود قبل لصقتك التالية."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার ফ্রি রিমাইন্ডার গতকাল শেষ হয়েছে। একটি Pillie Plus প্ল্যান বেছে নিন, আপনার পরের প্যাচের জন্য এগুলো ফিরে আসবে।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Els teus recordatoris gratis es van acabar ahir. Tria un pla de Pillie Plus i tornaran per al teu proper pegat."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoje připomínky zdarma včera skončily. Vyber si plán Pillie Plus a budou zpátky před další náplastí."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dine gratis påmindelser sluttede i går. Vælg en Pillie Plus-plan, så er de tilbage til dit næste plaster."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine kostenlosen Erinnerungen sind gestern abgelaufen. Wähl einen Pillie-Plus-Tarif, dann sind sie für dein nächstes Pflaster wieder da."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Οι δωρεάν υπενθυμίσεις σου έληξαν χθες. Διάλεξε ένα πρόγραμμα Pillie Plus και επιστρέφουν για το επόμενο αυτοκόλλητό σου."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Your free reminders ended yesterday. Pick a Pillie Plus plan and they’re back for your next patch."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus recordatorios gratis terminaron ayer. Elige un plan de Pillie Plus y volverán para tu próximo parche."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ilmaiset muistutuksesi päättyivät eilen. Valitse Pillie Plus -paketti, niin ne palaavat ennen seuraavaa laastariasi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes rappels gratuits se sont arrêtés hier. Choisis une formule Pillie Plus et ils reviennent pour ton prochain patch."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારાં મફત રિમાઇન્ડર ગઈકાલે પૂરાં થયાં. Pillie Plus નો કોઈ પ્લાન પસંદ કરો અને તમારા આગલા પેચ માટે તે પાછાં આવશે."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके मुफ़्त रिमाइंडर कल ख़त्म हो गए। Pillie Plus का कोई प्लान चुनें और ये आपके अगले पैच के लिए वापस आ जाएँगे।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoji besplatni podsjetnici završili su jučer. Odaberi plan Pillie Plus i vratit će se prije sljedećeg flastera."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az ingyenes emlékeztetőid tegnap véget értek. Válassz Pillie Plus csomagot, és a következő tapaszodnál már újra itt lesznek."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengingat gratismu berakhir kemarin. Pilih paket Pillie Plus dan pengingat kembali untuk koyo berikutnya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi promemoria gratis sono finiti ieri. Scegli un piano Pillie Plus e tornano per il tuo prossimo cerotto."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料リマインダーは昨日で終了しました。Pillie Plusのプランを選べば、次のパッチからまた届きます。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನಿಮ್ಮ ಉಚಿತ ಜ್ಞಾಪನೆಗಳು ನಿನ್ನೆ ಮುಗಿದವು. ಒಂದು Pillie Plus ಪ್ಲಾನ್ ಆರಿಸಿ, ನಿಮ್ಮ ಮುಂದಿನ ಪ್ಯಾಚ್‌ಗೆ ಅವು ಮರಳಿ ಬರುತ್ತವೆ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무료 알림이 어제 끝났어요. Pillie Plus 플랜을 고르면 다음 패치부터 다시 알려 드려요."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നിങ്ങളുടെ സൗജന്യ റിമൈൻഡറുകൾ ഇന്നലെ അവസാനിച്ചു. ഒരു Pillie Plus പ്ലാൻ തിരഞ്ഞെടുക്കൂ, നിങ്ങളുടെ അടുത്ത പാച്ചിന് അവ തിരിച്ചുവരും."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुमचे मोफत रिमाइंडर काल संपले. Pillie Plus चा एखादा प्लॅन निवडा आणि तुमच्या पुढच्या पॅचसाठी ते परत येतील."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peringatan percuma kamu tamat semalam. Pilih pelan Pillie Plus dan peringatan kembali untuk tampalan kamu yang seterusnya."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De gratis påminnelsene dine tok slutt i går. Velg en Pillie Plus-plan, så er de tilbake til neste plaster."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je gratis herinneringen zijn gisteren gestopt. Kies een Pillie Plus-plan en ze zijn er weer voor je volgende pleister."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆପଣଙ୍କ ମାଗଣା ରିମାଇଣ୍ଡର୍ ଗତକାଲି ଶେଷ ହୋଇଗଲା। Pillie Plus ର ଏକ ପ୍ଲାନ୍ ବାଛନ୍ତୁ, ଆପଣଙ୍କ ପରବର୍ତ୍ତୀ ପ୍ୟାଚ୍ ପାଇଁ ଏଗୁଡ଼ିକ ଫେରି ଆସିବ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤੁਹਾਡੇ ਮੁਫ਼ਤ ਰਿਮਾਈਂਡਰ ਕੱਲ੍ਹ ਖ਼ਤਮ ਹੋ ਗਏ। Pillie Plus ਦਾ ਕੋਈ ਪਲਾਨ ਚੁਣੋ ਅਤੇ ਇਹ ਤੁਹਾਡੇ ਅਗਲੇ ਪੈਚ ਲਈ ਵਾਪਸ ਆ ਜਾਣਗੇ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twoje darmowe przypomnienia skończyły się wczoraj. Wybierz plan Pillie Plus, a wrócą przed następnym plastrem."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus lembretes grátis acabaram ontem. Escolha um plano do Pillie Plus e eles voltam para o seu próximo adesivo."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os teus lembretes grátis terminaram ontem. Escolhe um plano do Pillie Plus e voltam para o teu próximo adesivo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mementourile tale gratuite s-au încheiat ieri. Alege un plan Pillie Plus și revin pentru următorul plasture."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бесплатные напоминания закончились вчера. Выбери план Pillie Plus, и они вернутся к следующему пластырю."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoje pripomienky zadarmo včera skončili. Vyber si plán Pillie Plus a budú späť pred ďalšou náplasťou."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoji brezplačni opomniki so se končali včeraj. Izberi paket Pillie Plus in vrnejo se pred naslednjim obližem."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dina gratis påminnelser upphörde i går. Välj en Pillie Plus-plan så är de tillbaka till ditt nästa plåster."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உங்கள் இலவச நினைவூட்டல்கள் நேற்று முடிந்தன. ஒரு Pillie Plus திட்டத்தைத் தேர்ந்தெடுங்கள், உங்கள் அடுத்த பேட்ச்சுக்கு அவை திரும்ப வரும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ ఉచిత రిమైండర్లు నిన్న ముగిశాయి. ఒక Pillie Plus ప్లాన్ ఎంచుకోండి, మీ తదుపరి ప్యాచ్‌కు అవి తిరిగి వస్తాయి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การแจ้งเตือนฟรีของคุณหมดเมื่อวานนี้ เลือกแพ็กเกจ Pillie Plus แล้วการแจ้งเตือนจะกลับมาทันแผ่นแปะถัดไป"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretsiz hatırlatmaların dün bitti. Bir Pillie Plus planı seç, bir sonraki bandın için geri gelsinler."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Безкоштовні нагадування закінчилися вчора. Обери план Pillie Plus, і вони повернуться до наступного пластиру."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کی مفت یاد دہانیاں کل ختم ہو گئیں۔ Pillie Plus کا کوئی پلان چنیں اور یہ آپ کے اگلے پیچ کے لیے واپس آ جائیں گی۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lời nhắc miễn phí của bạn đã kết thúc hôm qua. Chọn một gói Pillie Plus và lời nhắc sẽ trở lại cho miếng dán tiếp theo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的免费提醒昨天已结束。选择一个 Pillie Plus 方案，下次换贴片前提醒就会回来。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的免費提醒昨天已結束。選擇一個 Pillie Plus 方案，下次換貼片前提醒就會回來。"
           }
         }
       }
@@ -19473,10 +22053,268 @@
     "notification.legacy_sunset.ended.ring.body": {
       "comment": "Push the day after the last free day, ring users, early price on sale [legacy sunset, ADR 0008]",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتهت تذكيراتك المجانية أمس. اختاري خطة Pillie Plus وستعود قبل حلقتك التالية. سعرك المبكر ما زال متاحًا."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার ফ্রি রিমাইন্ডার গতকাল শেষ হয়েছে। একটি Pillie Plus প্ল্যান বেছে নিন, আপনার পরের রিংয়ের জন্য এগুলো ফিরে আসবে। আপনার শুরুর দাম এখনও আছে।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Els teus recordatoris gratis es van acabar ahir. Tria un pla de Pillie Plus i tornaran per al teu proper anell. El teu preu pionera encara és aquí."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoje připomínky zdarma včera skončily. Vyber si plán Pillie Plus a budou zpátky před dalším kroužkem. Tvoje raná cena pořád platí."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dine gratis påmindelser sluttede i går. Vælg en Pillie Plus-plan, så er de tilbage til din næste ring. Din tidlige pris gælder stadig."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine kostenlosen Erinnerungen sind gestern abgelaufen. Wähl einen Pillie-Plus-Tarif, dann sind sie für deinen nächsten Ring wieder da. Dein Frühpreis gilt noch."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Οι δωρεάν υπενθυμίσεις σου έληξαν χθες. Διάλεξε ένα πρόγραμμα Pillie Plus και επιστρέφουν για τον επόμενο δακτύλιό σου. Η πρώιμη τιμή σου ισχύει ακόμη."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Your free reminders ended yesterday. Pick a Pillie Plus plan and they’re back for your next ring. Your early price is still here."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus recordatorios gratis terminaron ayer. Elige un plan de Pillie Plus y volverán para tu próximo anillo. Tu precio pionera sigue aquí."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ilmaiset muistutuksesi päättyivät eilen. Valitse Pillie Plus -paketti, niin ne palaavat ennen seuraavaa rengastasi. Varhainen hintasi on yhä voimassa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes rappels gratuits se sont arrêtés hier. Choisis une formule Pillie Plus et ils reviennent pour ton prochain anneau. Ton prix pionnière est toujours là."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારાં મફત રિમાઇન્ડર ગઈકાલે પૂરાં થયાં. Pillie Plus નો કોઈ પ્લાન પસંદ કરો અને તમારી આગલી રિંગ માટે તે પાછાં આવશે. તમારી શરૂઆતની કિંમત હજી છે."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके मुफ़्त रिमाइंडर कल ख़त्म हो गए। Pillie Plus का कोई प्लान चुनें और ये आपकी अगली रिंग के लिए वापस आ जाएँगे। आपकी शुरुआती क़ीमत अब भी मौजूद है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoji besplatni podsjetnici završili su jučer. Odaberi plan Pillie Plus i vratit će se prije sljedećeg prstena. Tvoja rana cijena i dalje vrijedi."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az ingyenes emlékeztetőid tegnap véget értek. Válassz Pillie Plus csomagot, és a következő gyűrűdnél már újra itt lesznek. A korai árad még érvényes."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengingat gratismu berakhir kemarin. Pilih paket Pillie Plus dan pengingat kembali untuk cincin berikutnya. Harga awalmu masih berlaku."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi promemoria gratis sono finiti ieri. Scegli un piano Pillie Plus e tornano per il tuo prossimo anello. Il tuo prezzo da pioniera è ancora qui."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料リマインダーは昨日で終了しました。Pillie Plusのプランを選べば、次のリングからまた届きます。早期価格はまだ有効です。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನಿಮ್ಮ ಉಚಿತ ಜ್ಞಾಪನೆಗಳು ನಿನ್ನೆ ಮುಗಿದವು. ಒಂದು Pillie Plus ಪ್ಲಾನ್ ಆರಿಸಿ, ನಿಮ್ಮ ಮುಂದಿನ ರಿಂಗ್‌ಗೆ ಅವು ಮರಳಿ ಬರುತ್ತವೆ. ನಿಮ್ಮ ಆರಂಭಿಕ ಬೆಲೆ ಇನ್ನೂ ಇದೆ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무료 알림이 어제 끝났어요. Pillie Plus 플랜을 고르면 다음 링부터 다시 알려 드려요. 초기 가격은 아직 그대로예요."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നിങ്ങളുടെ സൗജന്യ റിമൈൻഡറുകൾ ഇന്നലെ അവസാനിച്ചു. ഒരു Pillie Plus പ്ലാൻ തിരഞ്ഞെടുക്കൂ, നിങ്ങളുടെ അടുത്ത റിംഗിന് അവ തിരിച്ചുവരും. നിങ്ങളുടെ ആദ്യകാല വില ഇപ്പോഴും ലഭ്യമാണ്."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुमचे मोफत रिमाइंडर काल संपले. Pillie Plus चा एखादा प्लॅन निवडा आणि तुमच्या पुढच्या रिंगसाठी ते परत येतील. तुमची सुरुवातीची किंमत अजूनही आहे."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peringatan percuma kamu tamat semalam. Pilih pelan Pillie Plus dan peringatan kembali untuk cincin kamu yang seterusnya. Harga awal kamu masih ada."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De gratis påminnelsene dine tok slutt i går. Velg en Pillie Plus-plan, så er de tilbake til neste ring. Tidligprisen din gjelder fortsatt."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je gratis herinneringen zijn gisteren gestopt. Kies een Pillie Plus-plan en ze zijn er weer voor je volgende ring. Je vroege prijs is er nog."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆପଣଙ୍କ ମାଗଣା ରିମାଇଣ୍ଡର୍ ଗତକାଲି ଶେଷ ହୋଇଗଲା। Pillie Plus ର ଏକ ପ୍ଲାନ୍ ବାଛନ୍ତୁ, ଆପଣଙ୍କ ପରବର୍ତ୍ତୀ ରିଙ୍ଗ ପାଇଁ ଏଗୁଡ଼ିକ ଫେରି ଆସିବ। ଆପଣଙ୍କ ପ୍ରାରମ୍ଭିକ ମୂଲ୍ୟ ଏବେ ବି ଅଛି।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤੁਹਾਡੇ ਮੁਫ਼ਤ ਰਿਮਾਈਂਡਰ ਕੱਲ੍ਹ ਖ਼ਤਮ ਹੋ ਗਏ। Pillie Plus ਦਾ ਕੋਈ ਪਲਾਨ ਚੁਣੋ ਅਤੇ ਇਹ ਤੁਹਾਡੀ ਅਗਲੀ ਰਿੰਗ ਲਈ ਵਾਪਸ ਆ ਜਾਣਗੇ। ਤੁਹਾਡੀ ਸ਼ੁਰੂਆਤੀ ਕੀਮਤ ਅਜੇ ਵੀ ਮੌਜੂਦ ਹੈ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twoje darmowe przypomnienia skończyły się wczoraj. Wybierz plan Pillie Plus, a wrócą przed następnym krążkiem. Twoja wczesna cena wciąż obowiązuje."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus lembretes grátis acabaram ontem. Escolha um plano do Pillie Plus e eles voltam para o seu próximo anel. Seu preço pioneira continua aqui."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os teus lembretes grátis terminaram ontem. Escolhe um plano do Pillie Plus e voltam para o teu próximo anel. O teu preço pioneira continua cá."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mementourile tale gratuite s-au încheiat ieri. Alege un plan Pillie Plus și revin pentru următorul inel. Prețul tău de început e încă aici."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бесплатные напоминания закончились вчера. Выбери план Pillie Plus, и они вернутся к следующему кольцу. Твоя ранняя цена всё ещё в силе."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoje pripomienky zadarmo včera skončili. Vyber si plán Pillie Plus a budú späť pred ďalším krúžkom. Tvoja raná cena stále platí."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoji brezplačni opomniki so se končali včeraj. Izberi paket Pillie Plus in vrnejo se pred naslednjim obročkom. Tvoja zgodnja cena še vedno velja."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dina gratis påminnelser upphörde i går. Välj en Pillie Plus-plan så är de tillbaka till din nästa ring. Ditt tidiga pris finns kvar."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உங்கள் இலவச நினைவூட்டல்கள் நேற்று முடிந்தன. ஒரு Pillie Plus திட்டத்தைத் தேர்ந்தெடுங்கள், உங்கள் அடுத்த ரிங்குக்கு அவை திரும்ப வரும். உங்கள் முன்கூட்டிய விலை இன்னும் உள்ளது."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ ఉచిత రిమైండర్లు నిన్న ముగిశాయి. ఒక Pillie Plus ప్లాన్ ఎంచుకోండి, మీ తదుపరి రింగ్‌కు అవి తిరిగి వస్తాయి. మీ తొలి ధర ఇంకా అందుబాటులో ఉంది."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การแจ้งเตือนฟรีของคุณหมดเมื่อวานนี้ เลือกแพ็กเกจ Pillie Plus แล้วการแจ้งเตือนจะกลับมาทันวงแหวนถัดไป ราคาผู้ใช้แรกของคุณยังใช้ได้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretsiz hatırlatmaların dün bitti. Bir Pillie Plus planı seç, bir sonraki halkan için geri gelsinler. Erken fiyatın hâlâ geçerli."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Безкоштовні нагадування закінчилися вчора. Обери план Pillie Plus, і вони повернуться до наступного кільця. Твоя рання ціна все ще діє."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کی مفت یاد دہانیاں کل ختم ہو گئیں۔ Pillie Plus کا کوئی پلان چنیں اور یہ آپ کی اگلی رِنگ کے لیے واپس آ جائیں گی۔ آپ کی ابتدائی قیمت اب بھی موجود ہے۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lời nhắc miễn phí của bạn đã kết thúc hôm qua. Chọn một gói Pillie Plus và lời nhắc sẽ trở lại cho vòng tiếp theo. Giá sớm của bạn vẫn còn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的免费提醒昨天已结束。选择一个 Pillie Plus 方案，下次换阴道环前提醒就会回来。你的早期价格仍然有效。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的免費提醒昨天已結束。選擇一個 Pillie Plus 方案，下次換陰道環前提醒就會回來。你的早期價格仍然有效。"
           }
         }
       }
@@ -19484,10 +22322,268 @@
     "notification.legacy_sunset.ended.ring.no_early_price.body": {
       "comment": "Push the day after the last free day, ring users, no early price [legacy sunset, ADR 0008]",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتهت تذكيراتك المجانية أمس. اختاري خطة Pillie Plus وستعود قبل حلقتك التالية."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার ফ্রি রিমাইন্ডার গতকাল শেষ হয়েছে। একটি Pillie Plus প্ল্যান বেছে নিন, আপনার পরের রিংয়ের জন্য এগুলো ফিরে আসবে।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Els teus recordatoris gratis es van acabar ahir. Tria un pla de Pillie Plus i tornaran per al teu proper anell."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoje připomínky zdarma včera skončily. Vyber si plán Pillie Plus a budou zpátky před dalším kroužkem."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dine gratis påmindelser sluttede i går. Vælg en Pillie Plus-plan, så er de tilbage til din næste ring."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine kostenlosen Erinnerungen sind gestern abgelaufen. Wähl einen Pillie-Plus-Tarif, dann sind sie für deinen nächsten Ring wieder da."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Οι δωρεάν υπενθυμίσεις σου έληξαν χθες. Διάλεξε ένα πρόγραμμα Pillie Plus και επιστρέφουν για τον επόμενο δακτύλιό σου."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Your free reminders ended yesterday. Pick a Pillie Plus plan and they’re back for your next ring."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus recordatorios gratis terminaron ayer. Elige un plan de Pillie Plus y volverán para tu próximo anillo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ilmaiset muistutuksesi päättyivät eilen. Valitse Pillie Plus -paketti, niin ne palaavat ennen seuraavaa rengastasi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes rappels gratuits se sont arrêtés hier. Choisis une formule Pillie Plus et ils reviennent pour ton prochain anneau."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારાં મફત રિમાઇન્ડર ગઈકાલે પૂરાં થયાં. Pillie Plus નો કોઈ પ્લાન પસંદ કરો અને તમારી આગલી રિંગ માટે તે પાછાં આવશે."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके मुफ़्त रिमाइंडर कल ख़त्म हो गए। Pillie Plus का कोई प्लान चुनें और ये आपकी अगली रिंग के लिए वापस आ जाएँगे।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoji besplatni podsjetnici završili su jučer. Odaberi plan Pillie Plus i vratit će se prije sljedećeg prstena."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az ingyenes emlékeztetőid tegnap véget értek. Válassz Pillie Plus csomagot, és a következő gyűrűdnél már újra itt lesznek."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengingat gratismu berakhir kemarin. Pilih paket Pillie Plus dan pengingat kembali untuk cincin berikutnya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi promemoria gratis sono finiti ieri. Scegli un piano Pillie Plus e tornano per il tuo prossimo anello."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料リマインダーは昨日で終了しました。Pillie Plusのプランを選べば、次のリングからまた届きます。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನಿಮ್ಮ ಉಚಿತ ಜ್ಞಾಪನೆಗಳು ನಿನ್ನೆ ಮುಗಿದವು. ಒಂದು Pillie Plus ಪ್ಲಾನ್ ಆರಿಸಿ, ನಿಮ್ಮ ಮುಂದಿನ ರಿಂಗ್‌ಗೆ ಅವು ಮರಳಿ ಬರುತ್ತವೆ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무료 알림이 어제 끝났어요. Pillie Plus 플랜을 고르면 다음 링부터 다시 알려 드려요."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നിങ്ങളുടെ സൗജന്യ റിമൈൻഡറുകൾ ഇന്നലെ അവസാനിച്ചു. ഒരു Pillie Plus പ്ലാൻ തിരഞ്ഞെടുക്കൂ, നിങ്ങളുടെ അടുത്ത റിംഗിന് അവ തിരിച്ചുവരും."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुमचे मोफत रिमाइंडर काल संपले. Pillie Plus चा एखादा प्लॅन निवडा आणि तुमच्या पुढच्या रिंगसाठी ते परत येतील."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peringatan percuma kamu tamat semalam. Pilih pelan Pillie Plus dan peringatan kembali untuk cincin kamu yang seterusnya."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De gratis påminnelsene dine tok slutt i går. Velg en Pillie Plus-plan, så er de tilbake til neste ring."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je gratis herinneringen zijn gisteren gestopt. Kies een Pillie Plus-plan en ze zijn er weer voor je volgende ring."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆପଣଙ୍କ ମାଗଣା ରିମାଇଣ୍ଡର୍ ଗତକାଲି ଶେଷ ହୋଇଗଲା। Pillie Plus ର ଏକ ପ୍ଲାନ୍ ବାଛନ୍ତୁ, ଆପଣଙ୍କ ପରବର୍ତ୍ତୀ ରିଙ୍ଗ ପାଇଁ ଏଗୁଡ଼ିକ ଫେରି ଆସିବ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤੁਹਾਡੇ ਮੁਫ਼ਤ ਰਿਮਾਈਂਡਰ ਕੱਲ੍ਹ ਖ਼ਤਮ ਹੋ ਗਏ। Pillie Plus ਦਾ ਕੋਈ ਪਲਾਨ ਚੁਣੋ ਅਤੇ ਇਹ ਤੁਹਾਡੀ ਅਗਲੀ ਰਿੰਗ ਲਈ ਵਾਪਸ ਆ ਜਾਣਗੇ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twoje darmowe przypomnienia skończyły się wczoraj. Wybierz plan Pillie Plus, a wrócą przed następnym krążkiem."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus lembretes grátis acabaram ontem. Escolha um plano do Pillie Plus e eles voltam para o seu próximo anel."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os teus lembretes grátis terminaram ontem. Escolhe um plano do Pillie Plus e voltam para o teu próximo anel."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mementourile tale gratuite s-au încheiat ieri. Alege un plan Pillie Plus și revin pentru următorul inel."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бесплатные напоминания закончились вчера. Выбери план Pillie Plus, и они вернутся к следующему кольцу."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoje pripomienky zadarmo včera skončili. Vyber si plán Pillie Plus a budú späť pred ďalším krúžkom."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoji brezplačni opomniki so se končali včeraj. Izberi paket Pillie Plus in vrnejo se pred naslednjim obročkom."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dina gratis påminnelser upphörde i går. Välj en Pillie Plus-plan så är de tillbaka till din nästa ring."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உங்கள் இலவச நினைவூட்டல்கள் நேற்று முடிந்தன. ஒரு Pillie Plus திட்டத்தைத் தேர்ந்தெடுங்கள், உங்கள் அடுத்த ரிங்குக்கு அவை திரும்ப வரும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ ఉచిత రిమైండర్లు నిన్న ముగిశాయి. ఒక Pillie Plus ప్లాన్ ఎంచుకోండి, మీ తదుపరి రింగ్‌కు అవి తిరిగి వస్తాయి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การแจ้งเตือนฟรีของคุณหมดเมื่อวานนี้ เลือกแพ็กเกจ Pillie Plus แล้วการแจ้งเตือนจะกลับมาทันวงแหวนถัดไป"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretsiz hatırlatmaların dün bitti. Bir Pillie Plus planı seç, bir sonraki halkan için geri gelsinler."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Безкоштовні нагадування закінчилися вчора. Обери план Pillie Plus, і вони повернуться до наступного кільця."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کی مفت یاد دہانیاں کل ختم ہو گئیں۔ Pillie Plus کا کوئی پلان چنیں اور یہ آپ کی اگلی رِنگ کے لیے واپس آ جائیں گی۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lời nhắc miễn phí của bạn đã kết thúc hôm qua. Chọn một gói Pillie Plus và lời nhắc sẽ trở lại cho vòng tiếp theo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的免费提醒昨天已结束。选择一个 Pillie Plus 方案，下次换阴道环前提醒就会回来。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的免費提醒昨天已結束。選擇一個 Pillie Plus 方案，下次換陰道環前提醒就會回來。"
           }
         }
       }
@@ -19495,10 +22591,268 @@
     "notification.winback.slot2.free_reminders_ended.body": {
       "comment": "ENG-173 win-back push the day after a grandfathered install's free reminders ended [legacy sunset, ADR 0008]",
       "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتهت تذكيراتك المجانية. انقري لاستعادتها."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার ফ্রি রিমাইন্ডার শেষ হয়েছে। ফিরিয়ে আনতে ট্যাপ করুন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Els teus recordatoris gratis s’han acabat. Toca per recuperar-los."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoje připomínky zdarma skončily. Klepni a vrať si je."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dine gratis påmindelser er slut. Tryk for at få dem tilbage."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine kostenlosen Erinnerungen sind vorbei. Tippe, um sie zurückzuholen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Οι δωρεάν υπενθυμίσεις σου έληξαν. Πάτησε για να τις πάρεις πίσω."
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Your free reminders have ended. Tap to bring them back."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus recordatorios gratis han terminado. Toca para recuperarlos."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ilmaiset muistutuksesi ovat päättyneet. Napauta, niin saat ne takaisin."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes rappels gratuits sont terminés. Touche pour les retrouver."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારાં મફત રિમાઇન્ડર પૂરાં થયાં છે. તેમને પાછાં લાવવા ટૅપ કરો."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके मुफ़्त रिमाइंडर ख़त्म हो गए हैं। इन्हें वापस लाने के लिए टैप करें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoji besplatni podsjetnici su završili. Dodirni da ih vratiš."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az ingyenes emlékeztetőid véget értek. Koppints, és visszakapod őket."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengingat gratismu sudah berakhir. Ketuk untuk mengaktifkannya lagi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tuoi promemoria gratis sono finiti. Tocca per riattivarli."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料リマインダーは終了しました。タップして再開できます。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನಿಮ್ಮ ಉಚಿತ ಜ್ಞಾಪನೆಗಳು ಮುಗಿದಿವೆ. ಅವುಗಳನ್ನು ಮರಳಿ ಪಡೆಯಲು ಟ್ಯಾಪ್ ಮಾಡಿ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무료 알림이 끝났어요. 탭해서 다시 켜세요."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നിങ്ങളുടെ സൗജന്യ റിമൈൻഡറുകൾ അവസാനിച്ചു. അവ തിരികെ കൊണ്ടുവരാൻ ടാപ്പ് ചെയ്യുക."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुमचे मोफत रिमाइंडर संपले आहेत. ते परत आणण्यासाठी टॅप करा."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peringatan percuma kamu telah tamat. Ketik untuk mendapatkannya semula."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De gratis påminnelsene dine er over. Trykk for å få dem tilbake."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je gratis herinneringen zijn gestopt. Tik om ze terug te halen."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆପଣଙ୍କ ମାଗଣା ରିମାଇଣ୍ଡର୍ ଶେଷ ହୋଇଯାଇଛି। ଫେରାଇ ଆଣିବାକୁ ଟ୍ୟାପ୍ କରନ୍ତୁ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤੁਹਾਡੇ ਮੁਫ਼ਤ ਰਿਮਾਈਂਡਰ ਖ਼ਤਮ ਹੋ ਗਏ ਹਨ। ਇਨ੍ਹਾਂ ਨੂੰ ਵਾਪਸ ਲਿਆਉਣ ਲਈ ਟੈਪ ਕਰੋ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twoje darmowe przypomnienia się skończyły. Stuknij, żeby je odzyskać."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus lembretes grátis acabaram. Toque para trazê-los de volta."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os teus lembretes grátis terminaram. Toca para os recuperar."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mementourile tale gratuite s-au încheiat. Atinge ca să le recuperezi."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бесплатные напоминания закончились. Нажми, чтобы вернуть их."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoje pripomienky zadarmo skončili. Ťukni a vráť si ich."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoji brezplačni opomniki so se končali. Tapni, da jih vrneš."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dina gratis påminnelser har upphört. Tryck för att få tillbaka dem."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உங்கள் இலவச நினைவூட்டல்கள் முடிந்துவிட்டன. அவற்றைத் திரும்பப் பெற தட்டுங்கள்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ ఉచిత రిమైండర్లు ముగిశాయి. వాటిని తిరిగి పొందడానికి ట్యాప్ చేయండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การแจ้งเตือนฟรีของคุณหมดแล้ว แตะเพื่อเปิดอีกครั้ง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretsiz hatırlatmaların sona erdi. Geri getirmek için dokun."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Безкоштовні нагадування закінчилися. Торкнися, щоб повернути їх."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کی مفت یاد دہانیاں ختم ہو گئی ہیں۔ انہیں واپس لانے کے لیے ٹیپ کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lời nhắc miễn phí của bạn đã kết thúc. Chạm để bật lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的免费提醒已结束。轻点即可找回。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的免費提醒已結束。輕點即可找回。"
           }
         }
       }
