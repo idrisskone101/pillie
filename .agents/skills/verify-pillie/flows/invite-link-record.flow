@@ -4,6 +4,7 @@
 # the welcome screen; Close returns to it, from the intro and from the done
 # screen. Onboarding does not move.
 fresh
+log start
 openurl pillie://record
 wait id friendRecorderIntro 20                 # FriendRecorderView.swift
 expect text "Record a sound for your friend"
@@ -47,3 +48,4 @@ tap --id settingsSubScreenClose
 gone id friendRecorderIntro
 wait id reminderSoundTrimListen 10
 shot back-to-sheet
+log stop
