@@ -30,3 +30,9 @@ tap --id settingsSubScreenClose
 gone id reminderSoundImportError
 wait id reminderSoundCustom_0
 shot closed
+
+# What recorder mode sends, opened in Pillie: "Take your pill bestie.m4a".
+openurl pillie://debug/sound-shared?preset=owl&kind=m4a
+wait id reminderSoundTrimListen 20
+expect text "Take your pill bestie"
+shot m4a-trim

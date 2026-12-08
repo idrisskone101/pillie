@@ -812,6 +812,18 @@ struct PillieApp: App {
                         .error("Pillie QA sound-shared could not write its file: \(error.localizedDescription, privacy: .public)")
                 }
             }
+        case "/friend-recorder":
+            // QA shortcut: recorder mode on "Pick the best part" with a bundled
+            // sound prepared through the real import, since a simulator has no
+            // microphone. `preset` is a PresetSound raw value.
+            let name = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?.first(where: { $0.name == "preset" })?.value ?? PresetSound.honk.rawValue
+            guard let preset = PresetSound(rawValue: name) else {
+                os.Logger(subsystem: "com.idrisskone.pillie", category: "qa")
+                    .error("Pillie QA friend-recorder ignored unknown preset \(name, privacy: .public)")
+                return
+            }
+            friendRecorder = .preset(preset)
         case "/request-notification-permission":
             // QA control (#168): surface the system notification prompt on
             // installs seeded past onboarding, where the real permission step

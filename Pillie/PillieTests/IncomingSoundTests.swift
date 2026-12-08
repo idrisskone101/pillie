@@ -85,3 +85,9 @@ struct SoundFileNameTests {
         #expect(SoundFileName.shareBaseName(for: "Don't forget", fallback: "Sound") == "Don't forget")
     }
 }
+
+struct PillieAppStoreTests {
+    @Test func theLinkIsPilliesAppStorePage() {
+        #expect(PillieAppStore.url.absoluteString == "https://apps.apple.com/app/id6759352439")
+    }
+}
