@@ -34,9 +34,7 @@ import os
 final class AppsFlyerManager: NSObject {
     static let shared = AppsFlyerManager()
 
-    /// Public Apple App ID for "Pillie: Birth Control Reminder" (AppsFlyer app
-    /// `id6759352439`). Digits only — AppsFlyer rejects an `id` prefix.
-    private let appleAppID = "6759352439"
+    private let appleAppID = PillieAppStore.appleID
 
     private let log = Logger(subsystem: "com.idrisskone.pillie", category: "AppsFlyer")
 

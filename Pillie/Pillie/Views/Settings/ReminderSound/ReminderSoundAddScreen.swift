@@ -11,13 +11,14 @@ import UniformTypeIdentifiers
 
 /// "Add your own sound" (Paper, "Reminder sound", board 3): the coral screen
 /// the picker's card grows into, with a tile per `ReminderSoundAddTile`. Record
-/// opens the Record screen; Video and Audio file pick something, prepare it
-/// here, and hand the draft on.
+/// and Ask a friend open their own screens; Video and Audio file pick
+/// something, prepare it here, and hand the draft on.
 struct ReminderSoundAddScreen: View {
     /// The content is on screen; false while the surface grows or shrinks.
     let shown: Bool
     let onBack: () -> Void
-    let onRecord: () -> Void
+    /// Record or Ask a friend.
+    let onOpen: (ReminderSoundAddTile) -> Void
     let onDraft: (SoundDraft, ReminderSoundAddTile) -> Void
     /// Each tile's frame in the sheet, so the next screen can grow from it.
     let onTileFrame: (ReminderSoundAddTile, CGRect) -> Void
@@ -124,8 +125,8 @@ struct ReminderSoundAddScreen: View {
             .accessibilityIdentifier("reminderSoundSource_\(tile.rawValue)")
         } else {
             switch tile {
-            case .record:
-                Button(action: onRecord) { tileFace(tile, isLoading: false) }
+            case .record, .friend:
+                Button { onOpen(tile) } label: { tileFace(tile, isLoading: false) }
                     .buttonStyle(SettingsPressStyle())
                     .disabled(importing != nil)
                     .accessibilityIdentifier("reminderSoundSource_\(tile.rawValue)")
@@ -262,6 +263,8 @@ struct ReminderSoundTileIcon: View {
             PillieIcon(.photo, tone: .ink, size: 24)
         case .file:
             PillieIcon(.music, tone: .ink, size: 24)
+        case .friend:
+            PillieIcon(.chat, tone: .ink, size: 24)
         }
     }
 }
@@ -276,6 +279,7 @@ enum ReminderSoundAddColor {
         case .record: PillieTheme.coral
         case .video: PillieTheme.lavender
         case .file: PillieTheme.sage
+        case .friend: PillieTheme.amberFaded
         }
     }
 }
