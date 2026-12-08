@@ -1,0 +1,15 @@
+# The App Review screenshot for the early lifetime product
+# (com.idrisskone.pillie.plus.lifetime.early): the sunset plans screen with
+# Lifetime selected. The full-size PNG of the last shot is `.full.png`.
+
+launch
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+openurl pillie://debug/legacy-sunset?day=0&lifetime=1&lang=en
+wait id legacySunsetNotice 15
+tap --id legacySunsetNoticeSeeOptions
+wait text "Keep your reminders." 15
+tap --id paywallTile.lifetime
+sleep 1
+expect text "a thank-you price for early users"
+shot early-lifetime-selected

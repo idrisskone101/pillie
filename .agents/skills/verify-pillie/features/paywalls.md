@@ -204,6 +204,8 @@ CTA, a reassurance line, and Restore · Terms · Privacy. The board is a
 - `flows/legacy-sunset-locales.flow` (ADR 0008) — the notice and the plans
   screen in German and Japanese through `lang=de` and `lang=ja`. It checks
   the words only, since the storefront sets the price.
+- `flows/legacy-sunset-review-shot.flow` (ADR 0008) — the plans screen with
+  the early Lifetime selected, for the product's App Review screenshot.
 - Not driven by a flow, and why:
   - `paywall-plus-upsell` is reachable only from `features/settings.md`'s
     locked rows on a free account, not from a debug deep link, and its
