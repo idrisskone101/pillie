@@ -47,11 +47,11 @@ nonisolated enum ReminderSoundFile {
         return FileManager.default.fileExists(atPath: url.path)
     }
 
-    private static func customFileName(_ id: UUID) -> String {
+    static func customFileName(_ id: UUID) -> String {
         "\(id.uuidString).caf"
     }
 
-    private static var librarySoundsDirectory: URL? {
+    static var librarySoundsDirectory: URL? {
         FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask).first?
             .appendingPathComponent("Sounds", isDirectory: true)
     }

@@ -53,6 +53,24 @@ struct ReminderSoundSettings: Codable, Equatable {
         }
     }
 
+    /// The settings once a sound is gone (a deleted own sound): the first
+    /// reminder falls back to the iPhone sound, the mix loses it (and an empty
+    /// mix stops shuffling), and follow-ups go back to the first reminder's sound.
+    func removing(_ choice: ReminderSoundChoice) -> ReminderSoundSettings {
+        var next = self
+        if next.first == choice {
+            next.first = .system
+        }
+        next.mix.remove(choice)
+        if next.mix.isEmpty {
+            next.isShuffling = false
+        }
+        if next.followUp == .choice(choice) {
+            next.followUp = .sameAsFirst
+        }
+        return next
+    }
+
     /// A count of days that goes up by one from each local day to the next.
     /// `dueDayEpoch` is a local midnight, so it is shifted by six hours before
     /// dividing: no time zone that keeps daylight saving has its midnight
