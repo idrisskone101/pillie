@@ -128,7 +128,9 @@ final class SubscriptionManager: NSObject {
     /// resolve after launch has planned reminders, so a value that flips this
     /// user's terms replans like an access change.
     private(set) var hardPaywallEnabled = true {
-        didSet { refreshTrialEndTerms() }
+        didSet {
+            if refreshTrialEndTerms() { onEntitlementChange?(hasPlusAccess) }
+        }
     }
 
     /// The legacy sunset's start, once a grandfathered install has one
@@ -178,15 +180,19 @@ final class SubscriptionManager: NSObject {
         activeLegacySunset?.phase(calendar: calendar, now: now)
     }
 
-    private func refreshTrialEndTerms(now: Date = Date()) {
+    /// Returns whether the terms changed. Only a kill-switch flip replans
+    /// from here: an access refresh reports its own change, and a sunset's
+    /// reminders are already planned to its end.
+    @discardableResult
+    private func refreshTrialEndTerms(now: Date = Date()) -> Bool {
         let terms = HardPaywallPolicy.terms(
             for: resolvedTermsCohort,
             hardPaywallEnabled: hardPaywallEnabled,
             legacySunset: legacySunsetPhase(now: now)
         )
-        guard terms != trialEndTerms else { return }
+        guard terms != trialEndTerms else { return false }
         trialEndTerms = terms
-        onEntitlementChange?(hasPlusAccess)
+        return true
     }
 
     /// Records the sunset's start once. Later calls keep the first date.
