@@ -3,6 +3,7 @@
 //  Pillie
 //
 
+import os
 import SwiftUI
 import UIKit
 import UserNotifications
@@ -10,9 +11,14 @@ import UserNotifications
 /// Settings > Reminder sound (Pillie+), a sheet (Paper, "Reminder sound ·
 /// picker", boards 2, 8 and 9). Two tabs: the first reminder's sound, with
 /// Shuffle, and the follow-ups' sound. Every tap saves and reschedules; tapping
-/// a row also plays it. "Send me a test" floats at the bottom.
+/// a row also plays it. "Send me a test" floats at the bottom. The coral
+/// card at the top opens "Add your own sound" over the list, and the sounds
+/// the person made sit in Your sounds.
 struct ReminderSoundSheet: View {
     let store: PillStore
+
+    /// Frames the add flow grows from and lands on are measured in this space.
+    static let coordinateSpace = "reminderSoundSheet"
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
@@ -23,19 +29,76 @@ struct ReminderSoundSheet: View {
     @State private var tab: ReminderSoundTab = .first
     @State private var player = ReminderSoundPreviewPlayer()
     @State private var testSentAt: Date?
+    @State private var addFlow: ReminderSoundAddFlow?
+    @State private var opensOnDraft = false
+    @State private var addCardFrame: CGRect?
+    @State private var rowFrames: [UUID: CGRect] = [:]
+    @State private var renaming: CustomSound?
+    @State private var renameText = ""
+    @State private var deleting: CustomSound?
 
     @Namespace private var tabThumb
 
     private let settingsFeedback = SettingsInteractionFeedback()
 
     private var settings: ReminderSoundSettings { store.reminderSound }
+    private var library: CustomSoundLibrary { .shared }
+
+    private static let logger = Logger(subsystem: "com.idrisskone.pillie", category: "reminder-sound")
 
     var body: some View {
+        ZStack {
+            picker
+                .accessibilityHidden(addFlow != nil)
+            if addFlow != nil {
+                ReminderSoundAddFlowLayer(
+                    flow: $addFlow,
+                    store: store,
+                    player: player,
+                    addCardFrame: addCardFrame,
+                    rowFrames: rowFrames,
+                    opensOnDraft: opensOnDraft
+                )
+            }
+        }
+        .coordinateSpace(.named(Self.coordinateSpace))
+        .interactiveDismissDisabled(isAddingWork)
+        .task {
+            await openPendingDraft()
+        }
+        .onChange(of: addFlow == nil) { _, closed in
+            if closed { opensOnDraft = false }
+        }
+        .alert(
+            string("reminder_sound.custom.rename.title"),
+            isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } }),
+            presenting: renaming
+        ) { sound in
+            TextField(sound.name, text: $renameText)
+                .accessibilityIdentifier("reminderSoundRenameField")
+            Button(string("global.action.cancel"), role: .cancel) {}
+            Button(string("global.action.save")) { rename(sound) }
+        }
+        .confirmationDialog(
+            deleting.map { PillieLocalization.formatted("reminder_sound.custom.delete.title", locale: locale, arguments: $0.name) } ?? "",
+            isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
+            titleVisibility: .visible,
+            presenting: deleting
+        ) { sound in
+            Button(string("reminder_sound.custom.delete"), role: .destructive) { delete(sound) }
+            Button(string("global.action.cancel"), role: .cancel) {}
+        } message: { _ in
+            Text(string("reminder_sound.custom.delete.message"))
+        }
+    }
+
+    private var picker: some View {
         VStack(alignment: .leading, spacing: 12) {
             header
             tabs
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 12) {
+                    addCard
                     switch tab {
                     case .first:
                         shuffleCard
@@ -43,6 +106,9 @@ struct ReminderSoundSheet: View {
                         sameAsFirstCard
                     }
                     card { row(.system) }
+                    if !library.sounds.isEmpty {
+                        yourSounds
+                    }
                     ForEach(PresetSoundGroup.allCases, id: \.self) { group in
                         VStack(alignment: .leading, spacing: 8) {
                             SettingsSectionHeader(title: string(group.titleKey))
@@ -193,7 +259,7 @@ struct ReminderSoundSheet: View {
                 detail: ReminderSoundNames.firstReminder(settings, locale: locale),
                 preview: previewControl(for: todaysFirst, named: ReminderSoundNames.name(todaysFirst, locale: locale)),
                 mark: .single(isSelected: isSelected),
-                identifierSuffix: "same_as_first"
+                identifier: .sound("same_as_first")
             ) {
                 settingsFeedback.chooseOption(accessibilityReduceMotion: accessibilityReduceMotion)
                 save(settings.followingFirst())
@@ -202,16 +268,20 @@ struct ReminderSoundSheet: View {
         }
     }
 
-    private func row(_ choice: ReminderSoundChoice) -> some View {
+    private func row(
+        _ choice: ReminderSoundChoice,
+        detail: String? = nil,
+        identifier: ReminderSoundRow.Identifier? = nil
+    ) -> some View {
         let name = ReminderSoundNames.name(choice, locale: locale)
         let isSelected = settings.isSelected(choice, on: tab)
         let multiSelect = tab == .first && settings.isShuffling
         return ReminderSoundRow(
             title: name,
-            detail: nil,
+            detail: detail,
             preview: previewControl(for: choice, named: name),
             mark: multiSelect ? .multiple(isSelected: isSelected) : .single(isSelected: isSelected),
-            identifierSuffix: ReminderSoundNames.identifierSuffix(choice)
+            identifier: identifier ?? .sound(ReminderSoundNames.identifierSuffix(choice))
         ) {
             settingsFeedback.chooseOption(accessibilityReduceMotion: accessibilityReduceMotion)
             save(settings.selecting(choice, on: tab))
@@ -240,6 +310,138 @@ struct ReminderSoundSheet: View {
         .background(PillieTheme.cardWhite)
         .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         .shadow(color: ReminderSoundColor.cardShadow, radius: 1, y: 1)
+    }
+
+    // MARK: - Your own sounds
+
+    /// Paper, board 2: the coral card that grows into "Add your own sound".
+    private var addCard: some View {
+        Button(action: openAdd) {
+            HStack(spacing: 14) {
+                PillieIcon(.plus, tone: .white, size: 16)
+                    .frame(width: 40, height: 40)
+                    .background(PillieTheme.textPrimary, in: Circle())
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(string("reminder_sound.add.card.title"))
+                        .font(.pillie(18, weight: .bold))
+                        .foregroundStyle(PillieTheme.textPrimary)
+                    Text(string("reminder_sound.add.card.detail"))
+                        .font(.pillie(14))
+                        .foregroundStyle(PillieTheme.textPrimary.opacity(0.72))
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 14)
+            // Faded while open: the coral surface stands in for it.
+            .opacity(addFlow == nil ? 1 : 0)
+            .animation(ReminderSoundSurfaceMotion.contentOut, value: addFlow == nil)
+            .background(PillieTheme.coral, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+        }
+        .buttonStyle(SettingsPressStyle())
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier("reminderSoundAddCard")
+        .onGeometryChange(for: CGRect.self) {
+            $0.frame(in: .named(Self.coordinateSpace))
+        } action: { frame in
+            addCardFrame = frame
+        }
+    }
+
+    /// Paper, board 7: the person's sounds, newest first, above Calm.
+    private var yourSounds: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            SettingsSectionHeader(title: string("reminder_sound.custom.group"))
+                .padding(.top, 8)
+            card {
+                ForEach(Array(library.sounds.enumerated()), id: \.element.id) { index, sound in
+                    if index > 0 {
+                        ReminderSoundDivider()
+                    }
+                    row(
+                        .custom(sound.id),
+                        detail: ReminderSoundNames.detail(sound, locale: locale),
+                        identifier: .custom(index)
+                    )
+                    .onGeometryChange(for: CGRect.self) {
+                        $0.frame(in: .named(Self.coordinateSpace))
+                    } action: { frame in
+                        rowFrames[sound.id] = frame
+                    }
+                    .contextMenu {
+                        Button(string("reminder_sound.custom.rename")) { startRename(sound) }
+                        Button(string("reminder_sound.custom.delete"), role: .destructive) { deleting = sound }
+                    }
+                    .accessibilityAction(named: string("reminder_sound.custom.rename")) { startRename(sound) }
+                    .accessibilityAction(named: string("reminder_sound.custom.delete")) { deleting = sound }
+                }
+            }
+        }
+    }
+
+    private func openAdd() {
+        settingsFeedback.openRow(accessibilityReduceMotion: accessibilityReduceMotion)
+        player.stop()
+        opensOnDraft = false
+        addFlow = ReminderSoundAddFlow(tab: tab)
+    }
+
+    /// Recording or trimming: a stray swipe must not throw the take away.
+    private var isAddingWork: Bool {
+        guard let addFlow else { return false }
+        return addFlow.step != .sources
+    }
+
+    private func startRename(_ sound: CustomSound) {
+        renameText = sound.name
+        renaming = sound
+    }
+
+    private func rename(_ sound: CustomSound) {
+        do {
+            try library.rename(sound.id, to: renameText)
+        } catch {
+            Self.logger.error("Pillie custom sound rename failed \(sound.id.uuidString, privacy: .public): \(error.localizedDescription, privacy: .public)")
+        }
+    }
+
+    /// Settings let go of the sound first, so no reminder is left pointing at a file that is gone.
+    private func delete(_ sound: CustomSound) {
+        settingsFeedback.sensitiveOrDestructiveChange(accessibilityReduceMotion: accessibilityReduceMotion)
+        if player.playing == .custom(sound.id) {
+            player.stop()
+        }
+        save(settings.removing(.custom(sound.id)))
+        do {
+            try withAnimation(PillieMotion.animation(for: .standard, accessibilityReduceMotion: accessibilityReduceMotion)) {
+                try library.delete(sound.id)
+            }
+            rowFrames[sound.id] = nil
+        } catch {
+            Self.logger.error("Pillie custom sound delete failed \(sound.id.uuidString, privacy: .public): \(error.localizedDescription, privacy: .public)")
+        }
+    }
+
+    /// Starts each visit with an empty drafts folder, then opens a draft the
+    /// debug link asked for.
+    private func openPendingDraft() async {
+        guard addFlow == nil else { return }
+        SoundImport.clearWorkingDirectory()
+        #if DEBUG
+        guard let preset = ReminderSoundDebugDraft.take(),
+              let url = Bundle.main.url(forResource: preset.rawValue, withExtension: "caf")
+        else { return }
+        do {
+            let draft = try await SoundImport.prepare(url, source: .file)
+            opensOnDraft = true
+            addFlow = ReminderSoundAddFlow(tab: tab, step: .trim(draft))
+        } catch {
+            Self.logger.error("Pillie debug sound draft failed: \(error.localizedDescription, privacy: .public)")
+        }
+        #endif
     }
 
     // MARK: - Send me a test
@@ -357,42 +559,58 @@ private struct ReminderSoundRow: View {
         }
     }
 
+    /// What ends up in the accessibility identifier.
+    enum Identifier {
+        /// `reminderSound_<suffix>`.
+        case sound(String)
+        /// `reminderSoundCustom_<index>`, an own sound by its place in Your sounds.
+        case custom(Int)
+    }
+
     let title: String
     let detail: String?
     let preview: Preview
     let mark: Mark
-    let identifierSuffix: String
+    let identifier: Identifier
     let action: () -> Void
 
     var body: some View {
         HStack(spacing: 12) {
             previewSlot
-            Button(action: action) {
-                HStack(spacing: 12) {
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(title)
-                            .font(.pillie(17, weight: mark.isSelected ? .semibold : .medium))
-                            .foregroundStyle(PillieTheme.textPrimary)
-                        if let detail {
-                            Text(detail)
-                                .font(.pillie(13))
-                                .foregroundStyle(PillieTheme.textMuted)
-                        }
-                    }
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    markView
-                }
-                .frame(minHeight: detail == nil ? 54 : 62)
-                .contentShape(Rectangle())
+            switch identifier {
+            case .sound(let suffix):
+                choiceButton.accessibilityIdentifier("reminderSound_\(suffix)")
+            case .custom(let index):
+                choiceButton.accessibilityIdentifier("reminderSoundCustom_\(index)")
             }
-            .buttonStyle(.plain)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(detail.map { "\(title), \($0)" } ?? title)
-            .accessibilityAddTraits(mark.isSelected ? [.isButton, .isSelected] : .isButton)
-            .accessibilityIdentifier("reminderSound_\(identifierSuffix)")
         }
         .padding(.horizontal, 16)
+    }
+
+    private var choiceButton: some View {
+        Button(action: action) {
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(title)
+                        .font(.pillie(17, weight: mark.isSelected ? .semibold : .medium))
+                        .foregroundStyle(PillieTheme.textPrimary)
+                    if let detail {
+                        Text(detail)
+                            .font(.pillie(13))
+                            .foregroundStyle(PillieTheme.textMuted)
+                    }
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                markView
+            }
+            .frame(minHeight: detail == nil ? 54 : 62)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(detail.map { "\(title), \($0)" } ?? title)
+        .accessibilityAddTraits(mark.isSelected ? [.isButton, .isSelected] : .isButton)
     }
 
     @ViewBuilder

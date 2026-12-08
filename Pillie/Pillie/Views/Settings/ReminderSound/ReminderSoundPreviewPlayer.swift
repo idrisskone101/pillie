@@ -12,6 +12,7 @@ import os
 @Observable
 final class ReminderSoundPreviewPlayer {
     private(set) var playing: ReminderSoundChoice?
+    private(set) var playingFile: URL?
 
     @ObservationIgnored private var player: AVAudioPlayer?
     @ObservationIgnored private var finish: Task<Void, Never>?
@@ -28,29 +29,42 @@ final class ReminderSoundPreviewPlayer {
     func play(_ choice: ReminderSoundChoice) {
         stop()
         guard let url = ReminderSoundFile.previewURL(for: choice) else { return }
+        guard start(url, label: choice.storageValue) else { return }
+        playing = choice
+    }
+
+    /// A rendered draft on the trim screen.
+    func playFile(_ url: URL) {
+        stop()
+        guard start(url, label: url.lastPathComponent) else { return }
+        playingFile = url
+    }
+
+    private func start(_ url: URL, label: String) -> Bool {
         do {
             try AVAudioSession.sharedInstance().setCategory(.ambient)
             try AVAudioSession.sharedInstance().setActive(true)
             let player = try AVAudioPlayer(contentsOf: url)
             guard player.play() else {
-                os_log(.error, "Pillie reminder sound preview did not start: %{public}@", choice.storageValue)
-                return
+                os_log(.error, "Pillie reminder sound preview did not start: %{public}@", label)
+                return false
             }
             self.player = player
-            playing = choice
             let duration = player.duration
             finish = Task { [weak self] in
                 guard (try? await Task.sleep(for: .seconds(duration + 0.1))) != nil else { return }
-                guard let self, self.playing == choice else { return }
+                guard let self, self.player === player else { return }
                 self.stop()
             }
+            return true
         } catch {
             os_log(
                 .error,
                 "Pillie reminder sound preview failed: %{public}@ %{public}@",
-                choice.storageValue,
+                label,
                 error.localizedDescription
             )
+            return false
         }
     }
 
@@ -60,5 +74,6 @@ final class ReminderSoundPreviewPlayer {
         player?.stop()
         player = nil
         playing = nil
+        playingFile = nil
     }
 }

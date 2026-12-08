@@ -86,11 +86,32 @@ enum ReminderSoundNames {
         switch choice {
         case .preset(let sound):
             return PillieLocalization.string(sound.nameKey, locale: locale)
-        // Nothing records an own sound yet, so the only one there can be has
-        // no file and plays the iPhone's sound.
-        case .system, .custom:
+        case .custom(let id):
+            // A deleted sound plays the iPhone's sound, so it reads as that.
+            return CustomSoundLibrary.shared.sound(id)?.name
+                ?? PillieLocalization.string("reminder_sound.system", locale: locale)
+        case .system:
             return PillieLocalization.string("reminder_sound.system", locale: locale)
         }
+    }
+
+    /// "13 sec · recorded".
+    static func detail(_ sound: CustomSound, locale: Locale) -> String {
+        PillieLocalization.formatted(
+            "reminder_sound.custom.detail.\(sound.source.rawValue)",
+            locale: locale,
+            arguments: Int64(wholeSeconds(sound.duration))
+        )
+    }
+
+    /// Lengths read in whole seconds, and never as zero.
+    static func wholeSeconds(_ duration: TimeInterval) -> Int {
+        max(1, Int(duration.rounded()))
+    }
+
+    /// "0:09".
+    static func clock(_ seconds: TimeInterval, locale: Locale) -> String {
+        Duration.seconds(Int(seconds)).formatted(Duration.TimeFormatStyle(pattern: .minuteSecond, locale: locale))
     }
 
     /// The first reminder's sound, or "Shuffle".
@@ -108,6 +129,29 @@ enum ReminderSoundNames {
         case .custom(let id): id.uuidString
         }
     }
+}
+
+extension CustomSoundSource {
+    var titleKey: String { "reminder_sound.add.source.\(rawValue).title" }
+    var detailKey: String { "reminder_sound.add.source.\(rawValue).detail" }
+    var defaultNameKey: String { "reminder_sound.custom.default_name.\(rawValue)" }
+}
+
+/// Where "Add your own sound" stands while it is open over the picker.
+struct ReminderSoundAddFlow: Equatable {
+    enum Step: Equatable {
+        /// The coral screen with a tile per source.
+        case sources
+        case record
+        case trim(SoundDraft)
+    }
+
+    /// The tab the person came from: a saved sound is picked there.
+    let tab: ReminderSoundTab
+    var step: Step = .sources
+    /// The tile the white screen grew from. Nil when there is none to shrink
+    /// back into, and the screen fades instead.
+    var origin: CustomSoundSource?
 }
 
 /// "Send me a test": the words a real reminder in that slot would carry today.
