@@ -92,7 +92,8 @@ struct LegacySunsetHomeContent: Equatable {
     }
 
     let chipLabel: String
-    let markNumber: String
+    /// Days left before the last free day. Nil on the last free day, which shows the bell.
+    let markNumber: String?
     let urgency: Urgency
     let title: String
     let line: String
@@ -130,7 +131,7 @@ struct LegacySunsetHomeContent: Equatable {
         }
         return LegacySunsetHomeContent(
             chipLabel: commerce("legacy_sunset.chip", lastFreeDay),
-            markNumber: max(daysLeft, 1).formatted(.number.locale(locale)),
+            markNumber: daysLeft == 0 ? nil : daysLeft.formatted(.number.locale(locale)),
             urgency: urgency,
             title: commerce(daysLeft == 0 ? "legacy_sunset.strip.last_day.title" : "legacy_sunset.strip.title"),
             line: line,

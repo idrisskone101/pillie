@@ -13,9 +13,7 @@ struct LegacySunsetStrip: View {
 
     var body: some View {
         HomeStripRow(title: content.title, actionDropsWhenTight: true) {
-            Text(content.markNumber)
-                .font(.pillie(20, weight: .extraBold))
-                .foregroundStyle(PillieTheme.textPrimary)
+            mark
                 .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 .frame(width: 44, height: 44)
                 .background(markFill, in: Circle())
@@ -29,6 +27,16 @@ struct LegacySunsetStrip: View {
         .homeStripSurface()
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("homeLegacySunsetStrip")
+    }
+
+    @ViewBuilder private var mark: some View {
+        if let number = content.markNumber {
+            Text(number)
+                .font(.pillie(20, weight: .extraBold))
+                .foregroundStyle(PillieTheme.textPrimary)
+        } else {
+            PillieIcon(.bell, tone: .ink, size: 22)
+        }
     }
 
     private var markFill: Color {

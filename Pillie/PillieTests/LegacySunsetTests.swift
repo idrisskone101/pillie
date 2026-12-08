@@ -193,7 +193,7 @@ struct LegacySunsetHomeContentTests {
     @Test func `The last free day says tonight`() throws {
         let content = try #require(home(date(2026, 11, 24, 9)))
         #expect(content.urgency == .lastDay)
-        #expect(content.markNumber == "1")
+        #expect(content.markNumber == nil)
         #expect(content.title == "Last free day")
         #expect(content.line == "Reminders end tonight")
     }
