@@ -302,6 +302,10 @@ struct PillieApp: App {
             HistoryDiscoveryAnnouncement.seedForFreshInstallIfNeeded(
                 hasExistingAppState: Self.hasExistingAppState(in: .standard)
             )
+            WhatsNewSeenVersion.seedForFreshInstallIfNeeded(
+                hasExistingAppState: Self.hasExistingAppState(in: .standard),
+                current: WhatsNewSeenVersion.current()
+            )
         }
 
         let schema = Schema([PillPack.self, PillDay.self])
