@@ -1,2 +1,3 @@
+"NSMicrophoneUsageDescription" = "Pillie käyttää mikrofonia vain, kun äänität muistutusääntä. Äänitys pysyy iPhonessasi.";
 "NSMotionUsageDescription" = "Pillie käyttää liiketunnistusta huomatakseen, kun ravistat puhelinta kuitataksesi.";
 "NSUserTrackingUsageDescription" = "Salli seuranta, jotta Pillie voi mitata, mitkä kanavat toivat sinut tänne, ja parantaa sovellusta. Emme koskaan myy henkilötietojasi.";

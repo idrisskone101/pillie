@@ -1,0 +1,38 @@
+# Settings › Reminder sound › Add your own sound (Plus): a bundled sound opens
+# on "Pick the best part" through the real import (the simulator has no
+# microphone), Chipmunk is picked and saved, the sound lands first in Your
+# sounds and is picked, and Follow-ups lists it too. Then the coral card opens
+# the Add screen and the Record tile opens Record.
+fresh
+launch
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+openurl pillie://debug/sound-draft?preset=sad_trombone
+wait id reminderSoundTrimListen 20             # ReminderSoundTrimScreen.swift
+wait text "Pick the best part"
+shot trim
+
+tap --id reminderSoundEffect_chipmunk
+tap --id reminderSoundSave
+wait id reminderSoundCustom_0 20               # ReminderSoundSheet.swift, Your sounds
+gone text "Pick the best part"
+expect text "Sound file"
+expect text "from a file"
+shot your-sounds
+
+tap --id reminderSoundTabFollowUps
+wait text "Same as first reminder"
+expect id reminderSoundCustom_0
+shot follow-ups
+
+tap --id reminderSoundTabFirst
+wait id reminderSoundAddCard
+tap --id reminderSoundAddCard
+wait id reminderSoundSource_record              # ReminderSoundAddScreen.swift
+wait text "Up to 30 seconds. Make it funny."
+shot add
+
+tap --id reminderSoundSource_record
+wait id reminderSoundRecordButton               # ReminderSoundRecordScreen.swift
+wait text "Say what gets you to take it."
+shot record

@@ -61,6 +61,82 @@ navigation bar is hidden; the left-edge swipe still goes back.
   `#reminder-words-cancel`, checkmark `#reminder-words-done`, Reset
   `#reminder-words-reset`), a Tone control (`#reminder-tone-gentle` …) and
   pinned Save/Cancel; a free account gets a `PlusUpsellSheet` instead. `CustomReminderMessagesEditor.swift`.
+- `settings-reminder-sound` - "Reminder sound" (`#settingsReminderSoundRow`,
+  under Reminder messages; value is the first reminder's sound, "iPhone
+  default", or "Shuffle") opens `ReminderSoundSheet`
+  (`Views/Settings/ReminderSound/`) for Plus accounts; a free account gets a
+  `PlusUpsellSheet`. Two tabs (`#reminderSoundTabFirst`,
+  `#reminderSoundTabFollowUps`). First reminder: a Shuffle switch
+  (`#reminderSoundShuffle`, "A new sound each day" or "N in the mix"), then
+  iPhone default (`#reminderSound_system`) and 19 sounds in Calm, Nature,
+  Cute and Funny (`#reminderSound_<file stem>`, e.g. `#reminderSound_kalimba`).
+  A tap picks the sound and plays it; the round play button (VoiceOver "Play
+  Kalimba") only plays. With Shuffle on, the rows become checkboxes for the
+  mix, and the last one cannot be unchecked. Follow-ups: "Same as first
+  reminder" (`#reminderSound_same_as_first`, naming that sound) over the same
+  list. "Send me a test" (`#reminderSoundTest`) sends one notification 5 s out
+  with the visible tab's sound (id `pillie_sound_test`, outside the managed
+  reminder ids) and reads "Coming in 5 seconds…" meanwhile; with
+  notifications off it reads "Turn on notifications". Each change saves and
+  reschedules: pending reminders keep their ids and come back with the new
+  sound (`soundName` in `userInfo`).
+- `settings-reminder-sound-add` - "Add your own sound" in the same sheet. A
+  coral card (`#reminderSoundAddCard`) tops both tabs and grows into the coral
+  Add screen: a tile per source (`#reminderSoundSource_record`, `_video`,
+  `_file`). Record (`#reminderSoundRecordButton`, a 0:30 timer and a live
+  waveform) asks for the microphone; Video opens the Photos picker on videos;
+  Audio file opens Files. A loading tile reads "Tap to cancel"; an import
+  error shows as a line under the tiles (`#reminderSoundImportError`). "Pick
+  the best part" has the waveform window, Listen (`#reminderSoundTrimListen`),
+  four voices (`#reminderSoundEffect_normal|chipmunk|deep|echo`), a name
+  (`#reminderSoundNameField`) and Save (`#reminderSoundSave`). Saving picks
+  the sound on the tab you came from and lists it first in Your sounds
+  (`#reminderSoundCustom_<index>`, "6 sec · from a file"), above Calm on both
+  tabs. A long press offers Rename and Delete; Delete asks once, and a
+  deleted sound leaves the settings (first reminder back to iPhone default).
+  Files live in Library/Sounds, the index in Application
+  Support/ReminderSounds. On a simulator, `/sound-draft` opens the trim
+  screen on a bundled sound.
+- `settings-reminder-sound-shared` - A sound file someone sent, opened in
+  Pillie from Files, Messages or a share sheet (`public.audio`, Pillie is an
+  Alternate handler). Onboarded with Plus: the Settings tab and the Reminder
+  sound sheet open, a spinner (`#reminderSoundSharedPreparing`) reads the
+  file through the real import, and "Pick the best part" opens headed "Sent
+  to you" with the file's own name when it reads like one ("Owl voice memo"
+  from `..Owl  voice..memo.caf`), otherwise "A friend's sound". Nothing is kept
+  until Save; the row reads "<n> sec · sent to you". A file the import refuses
+  shows "That sound didn't work" and the reason (`#reminderSoundImportError`)
+  with Close. Without Plus the Reminder sound upsell opens; during onboarding
+  the file is dropped. Pillie's copy of the file is deleted either way. On a
+  simulator, `/sound-shared` sends one.
+- `settings-reminder-sound-ask-friend` - The fourth tile on the Add screen,
+  "Ask a friend" (`#reminderSoundSource_friend`, "They record it for you"),
+  grows into a white screen: "Let them nag you", the message as the friend
+  will see it with the invite link `idrisskone101.github.io/pillie/record`
+  (`#reminderSoundFriendPreview`), a line saying the App Store page shows
+  Pillie is a birth control reminder, three numbered steps, a line for
+  Android friends, and "Send the link" (`#reminderSoundFriendSend`), a
+  ShareLink with the message and `PillieAppStore.recordInviteURL`. That page
+  (`docs/record.html`, built from the catalog by `make record-page`) has "Get
+  Pillie" (App Store) and "Open the recorder" (`pillie://record`), plus a
+  Smart App Banner whose app-argument is `pillie://record`. Nothing goes
+  through a server: the friend records in recorder mode and sends the `.m4a`
+  back, and the person opens it in Pillie (`settings-reminder-sound-shared`).
+- `friend-recorder` - Recorder mode, the friend's side: a full-screen cover
+  over everything, sheets included (`FriendRecorderPresenter` presents it
+  from the top-most controller), from `pillie://record` or the welcome
+  screen's "Recording a sound for a friend?". During onboarding, Close (intro
+  or done screen) returns to the onboarding screen underneath, the welcome
+  screen on a fresh install. Intro ("Record a sound for your friend",
+  `#friendRecorderIntro`, `#friendRecorderStart`), then the same Record and
+  "Pick the best part" screens with "Send it back" (`#reminderSoundSave`). It
+  renders the take, encodes an AAC `.m4a` named after the sound, and opens
+  the share sheet; when the sheet closes, "Sent? You're done."
+  (`#friendRecorderDone`) with Record another (`#friendRecorderAgain`) and
+  Close (`#friendRecorderClose`). Nothing is saved to the friend's library,
+  every file it made is deleted, and onboarding does not move. No paywall,
+  account, notification prompt or extra analytics. On a simulator,
+  `/friend-recorder` opens it on the trim screen.
 - `settings-supply-reminder` - "Supply reminder" ("5 days before", "1 patch
   left" for the patch, "Off" when switched off; hidden entirely for the ring
   method) pushes `SupplyReminderScreen` (ENG-271): a switch
@@ -166,6 +242,37 @@ navigation bar is hidden; the left-edge swipe still goes back.
   the steppers and leaves the 08:00 reminder alone; back on returns the count
   it had. Ends on the Supply reminder sheet, whose date line
   (`#supplyReminderDate`) says the reminder comes once per pack.
+- `flows/settings-reminder-sound.flow` - on `/plus-home`, the row reads
+  "iPhone default", the sheet opens on First reminder, Kalimba is picked,
+  Follow-ups shows "Same as first reminder" naming Kalimba, Shuffle on reads
+  "1 in the mix", and after the close button the row reads "Shuffle".
+- `flows/settings-reminder-sound-add.flow` - `/sound-draft?preset=sad_trombone`
+  opens "Pick the best part"; Chipmunk and Save land the sound as
+  `#reminderSoundCustom_0` ("Sound file", "from a file"), Follow-ups lists it,
+  then the coral card opens the Add screen and the Record tile opens Record.
+- `flows/settings-reminder-sound-shared.flow` - `/sound-shared?preset=owl`
+  opens "Pick the best part" headed "Sent to you" with "Owl voice memo" in
+  the name; Save lands it as `#reminderSoundCustom_0` ("sent to you"). Then
+  `kind=text` shows `#reminderSoundImportError` with "That sound didn't
+  work", and Close goes back to the picker. Last, `kind=m4a` opens the file
+  recorder mode sends, named "Take your pill bestie".
+- `flows/settings-reminder-sound-ask-friend.flow` - Back from a
+  `/sound-draft` trim screen to the Add screen, then the Ask a friend tile
+  opens "Let them nag you" with the preview and its invite link, the App
+  Store line and `#reminderSoundFriendSend`.
+- `flows/friend-recorder.flow` - `/friend-recorder?preset=honk` opens recorder
+  mode on "Pick the best part"; "Send it back" opens the share sheet, which
+  the flow sees through `#friendRecorderSharing` (labelled with the file
+  name, present only while the sheet is up, since the system sheet is a
+  remote view with no readable children). A tap on the dimmed cover above the
+  medium sheet closes it, `#friendRecorderDone` shows, and Close returns to
+  Today.
+- `flows/invite-link-record.flow` - `pillie://record` on a fresh install
+  opens recorder mode over the welcome screen, and Close (intro, then the
+  done screen after a `/friend-recorder` take) returns to it. Then, onboarded
+  with the Reminder sound sheet open on a `/sound-draft` trim screen,
+  `pillie://record` opens recorder mode over the sheet, and Close returns to
+  the sheet.
 - `flows/settings-supply-reminder.flow` (ENG-271) — pins the clock on pill
   17 of 21 + 7, grants notifications, and dumps the pending requests to
   `app.log` three times: the `pillie_refill_reminder_` request fires on the

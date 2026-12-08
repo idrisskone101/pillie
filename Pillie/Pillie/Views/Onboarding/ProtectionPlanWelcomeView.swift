@@ -40,7 +40,11 @@ struct ProtectionPlanWelcomeView: View {
     var body: some View {
         ProtectionPlanScaffold(
             primaryTitle: content.primaryCTA,
-            onPrimary: onBuildPlan
+            onPrimary: onBuildPlan,
+            footerLinkTitle: PillieLocalization.string("onboarding.welcome.friend_recorder"),
+            onFooterLink: {
+                NotificationCenter.default.post(name: .pillieOpenFriendRecorder, object: nil)
+            }
         ) {
             VStack(spacing: 0) {
                 brandLockup

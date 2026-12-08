@@ -1,2 +1,3 @@
+"NSMicrophoneUsageDescription" = "Pillie hanya memakai mikrofon saat kamu merekam suara pengingat. Rekamannya tetap di iPhone kamu.";
 "NSMotionUsageDescription" = "Pillie menggunakan sensor gerak untuk mendeteksi saat kamu menggoyangkan ponsel untuk check-in.";
 "NSUserTrackingUsageDescription" = "Izinkan pelacakan agar Pillie bisa mengukur saluran yang membawamu ke sini dan menyempurnakan aplikasi. Kami tidak pernah menjual data pribadimu.";

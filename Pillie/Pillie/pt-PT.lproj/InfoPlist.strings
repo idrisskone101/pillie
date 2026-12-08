@@ -1,2 +1,3 @@
+"NSMicrophoneUsageDescription" = "O Pillie usa o microfone só enquanto gravas um som de lembrete. A gravação fica no teu iPhone.";
 "NSMotionUsageDescription" = "O Pillie usa o movimento para perceber quando abanas o telemóvel para registar.";
 "NSUserTrackingUsageDescription" = "Permite o rastreio para o Pillie saber que canais te trouxeram até aqui e melhorar a app. Nunca vendemos os teus dados pessoais.";

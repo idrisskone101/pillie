@@ -1,0 +1,34 @@
+# Recorder mode (Ask a friend, the friend's side). The debug link opens it on
+# "Pick the best part" with a bundled sound prepared through the real import,
+# since a simulator has no microphone. "Send it back" renders the take, encodes
+# "My sound.m4a" and opens the share sheet. Closing the sheet deletes the
+# files and shows the done screen, and Close returns to where the app was.
+fresh
+launch
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+openurl pillie://debug/friend-recorder?preset=honk
+wait id reminderSoundTrimListen 20             # ReminderSoundTrimScreen.swift
+wait text "Send it back"
+shot trim
+
+tap --id reminderSoundSave
+# The share sheet is a remote view with no readable children; the cover names
+# the file it shares while the sheet is up.
+wait id friendRecorderSharing 20               # FriendRecorderView.swift
+expect label "My sound.m4a"
+shot share-sheet
+
+# The sheet sits at its medium detent; a tap on the dimmed cover above it
+# closes it the way a person would.
+tap -x 201 -y 150
+gone id friendRecorderSharing 10
+wait id friendRecorderDone 10
+expect text "Sent? You're done."
+expect id friendRecorderAgain
+shot done
+
+tap --id friendRecorderClose
+gone id friendRecorderDone
+wait text Today
+shot closed

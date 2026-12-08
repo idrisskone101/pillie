@@ -58,6 +58,8 @@ final class NotificationManager {
     private let trialWarningPrefix = "pillie_trial_warning_"
     private let winbackPrefix = "pillie_winback_"
     private let legacySunsetPrefix = "pillie_legacy_sunset_"
+    /// Outside every managed prefix, so the reconcile never removes or counts it.
+    private let reminderSoundTestID = "pillie_sound_test"
     private let categoryID = "PILL_REMINDER"
     /// The same reminder with Snooze, a Plus perk (ADR 0004).
     private let plusCategoryID = "PILL_REMINDER_PLUS"
@@ -86,6 +88,9 @@ final class NotificationManager {
         // Shared with the delivery decision so the payload and the
         // `trial_expiry_warning_sent` reader can never drift apart (#168).
         static let trialWarningDay = TrialExpiryWarningDelivery.dayKey
+        /// The sound file a due reminder plays. `UNNotificationSound` does not
+        /// expose its name, so the reword path reads it from here.
+        static let soundName = "soundName"
     }
 
     struct ManagedReminderDiff {
@@ -168,6 +173,25 @@ final class NotificationManager {
 
             self.pendingRescheduleWorkItem = workItem
             DispatchQueue.main.asyncAfter(deadline: .now() + self.rescheduleDebounceDelay, execute: workItem)
+        }
+    }
+
+    /// The sound picker's "Send me a test": one notification `delay` seconds
+    /// out. It carries no category and no payload, so a tap only opens the app.
+    func sendReminderSoundTest(title: String, body: String, soundName: String?, delay: TimeInterval) {
+        guard !isRunningTests else { return }
+        let content = UNMutableNotificationContent()
+        content.title = title
+        content.body = body
+        content.sound = ReminderSoundFile.notificationSound(named: soundName)
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: delay, repeats: false)
+        let request = UNNotificationRequest(identifier: reminderSoundTestID, content: content, trigger: trigger)
+        let errorReporter = NotificationScheduleBatchErrorReporter(report: trackSchedulingError)
+        center.removePendingNotificationRequests(withIdentifiers: [reminderSoundTestID])
+        center.add(request) { error in
+            if let error {
+                errorReporter.reportOnce(error)
+            }
         }
     }
 
@@ -420,6 +444,7 @@ final class NotificationManager {
         let customBody = store.customDueReminderBody
         let customRetryTitle = store.customRetryReminderTitle
         let customRetryBody = store.customRetryReminderBody
+        let reminderSound = store.reminderSound
 
         return intents.map { intent in
             switch intent {
@@ -431,6 +456,7 @@ final class NotificationManager {
                     customBody: customBody,
                     customRetryTitle: customRetryTitle,
                     customRetryBody: customRetryBody,
+                    reminderSound: reminderSound,
                     isPlus: isPlus
                 )
             case .supply(let supply):
@@ -561,6 +587,7 @@ final class NotificationManager {
         customBody: String,
         customRetryTitle: String,
         customRetryBody: String,
+        reminderSound: ReminderSoundSettings,
         isPlus: Bool
     ) -> UNNotificationRequest {
         let content = UNMutableNotificationContent()
@@ -603,17 +630,27 @@ final class NotificationManager {
                 isPlus: isPlus
             )
         }
-        content.sound = .default
+        // The chosen sound is a Plus perk, gated like the custom copy above.
+        let soundName = isPlus
+            ? ReminderSoundFile.name(
+                for: reminderSound.choice(for: ReminderSoundSlot(due.kind), dueDayEpoch: due.dueDayEpoch)
+            )
+            : nil
+        content.sound = ReminderSoundFile.notificationSound(named: soundName)
         // The new-pack nudge carries no Complete action: the pack is started on Home.
         if due.kind != .newPack {
             content.categoryIdentifier = due.offersSnooze ? plusCategoryID : categoryID
         }
-        content.userInfo = [
+        var userInfo: [AnyHashable: Any] = [
             PayloadKey.dueDayEpoch: due.dueDayEpoch,
             PayloadKey.dueDayTimeZone: calendar.timeZone.identifier,
             PayloadKey.actionTypeRaw: due.action.type.rawValue,
             PayloadKey.requestKind: due.kind.rawValue
         ]
+        if let soundName {
+            userInfo[PayloadKey.soundName] = soundName
+        }
+        content.userInfo = userInfo
 
         var components = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: due.fireDate)
         if components.second == nil {
@@ -826,8 +863,9 @@ final class NotificationManager {
                 existingDeliveredIDs: [],
                 newRequestIDs: newManagedIDs
             )
-            // Identifiers carry the due day and fire time, not the words, so a language
-            // change or new custom copy keeps every ID. Re-adding an ID replaces its content.
+            // Identifiers carry the due day and fire time, not the words or the sound, so a
+            // language change, new custom copy or a new sound keeps every ID. Re-adding an ID
+            // replaces its content.
             let rewordedIDs = Self.rewordedReminderIDs(
                 existing: Dictionary(
                     existingManaged.map { ($0.identifier, ReminderWording($0.content)) },
@@ -948,18 +986,25 @@ final class NotificationManager {
     struct ReminderWording: Equatable {
         let title: String
         let body: String
+        /// The sound file, or nil for the iPhone's own sound.
+        let sound: String?
 
-        init(title: String, body: String) {
+        init(title: String, body: String, sound: String? = nil) {
             self.title = title
             self.body = body
+            self.sound = sound
         }
 
         init(_ content: UNNotificationContent) {
-            self.init(title: content.title, body: content.body)
+            self.init(
+                title: content.title,
+                body: content.body,
+                sound: content.userInfo[PayloadKey.soundName] as? String
+            )
         }
     }
 
-    /// Pending reminders that keep their identifier but now need different words.
+    /// Pending reminders that keep their identifier but now need different words or a different sound.
     static func rewordedReminderIDs(
         existing: [String: ReminderWording],
         new: [String: ReminderWording]

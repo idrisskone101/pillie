@@ -8,6 +8,7 @@
 enum SettingsDestination: Hashable, Identifiable {
     case method
     case reminderMessages
+    case reminderSound
     case cycleDay
     case supplyReminder
     case appBlocking
@@ -19,6 +20,7 @@ enum SettingsDestination: Hashable, Identifiable {
 
     enum PlusUpsell: Hashable {
         case reminderMessages
+        case reminderSound
         case followUps
         case appBlocking
     }
@@ -36,7 +38,7 @@ enum SettingsDestination: Hashable, Identifiable {
         switch self {
         case .language:
             return .push
-        case .method, .reminderMessages, .cycleDay, .supplyReminder, .appBlocking, .upsell:
+        case .method, .reminderMessages, .reminderSound, .cycleDay, .supplyReminder, .appBlocking, .upsell:
             return .sheet
         #if DEBUG
         case .developerMenu:

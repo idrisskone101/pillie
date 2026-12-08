@@ -45,6 +45,16 @@ struct SettingsView: View {
         .manageSubscriptionsSheet(isPresented: $showManageSubscription)
         .whatsNewPanel($whatsNew)
         .openLineMailFallbackAlert(isPresented: $showOpenLineMailFallback)
+        .onReceive(NotificationCenter.default.publisher(for: .pillieIncomingSoundFile)) { _ in
+            openIncomingSound()
+        }
+        .onAppear(perform: openIncomingSound)
+        #if DEBUG
+        .onReceive(NotificationCenter.default.publisher(for: .pillieDebugOpenSoundDraft)) { _ in
+            path = []
+            sheet = .reminderSound
+        }
+        #endif
     }
 
     private var root: some View {
@@ -118,6 +128,16 @@ struct SettingsView: View {
                 ) {
                     open(hasPlus ? .reminderMessages : .upsell(.reminderMessages))
                 }
+                SettingsRowDivider()
+                SettingsNavigationRow(
+                    glyph: .music,
+                    title: string("settings.reminder_sound.title"),
+                    value: hasPlus ? .text(ReminderSoundNames.firstReminder(store.reminderSound, locale: locale)) : .plus,
+                    trailing: 16
+                ) {
+                    open(hasPlus ? .reminderSound : .upsell(.reminderSound))
+                }
+                .accessibilityIdentifier("settingsReminderSoundRow")
                 SettingsRowDivider()
                 if hasPlus {
                     followUpToggle
@@ -356,6 +376,11 @@ struct SettingsView: View {
                 .presentationDetents([.large])
                 .presentationDragIndicator(.hidden)
                 .presentationBackground(PillieTheme.bg)
+        case .reminderSound:
+            ReminderSoundSheet(store: store)
+                .presentationDetents([.large])
+                .presentationDragIndicator(.hidden)
+                .presentationBackground(PillieTheme.bg)
         case .cycleDay:
             if store.pack.method == .pill {
                 CycleDaySheet(store: store)
@@ -391,6 +416,8 @@ struct SettingsView: View {
         switch upsell {
         case .reminderMessages:
             PlusUpsellSheet.customReminders()
+        case .reminderSound:
+            PlusUpsellSheet.reminderSound()
         case .followUps:
             PlusUpsellSheet.smartReminders()
         case .appBlocking:
@@ -401,6 +428,22 @@ struct SettingsView: View {
     private func open(_ destination: SettingsDestination) {
         let response = settingsFeedback.openRow(accessibilityReduceMotion: accessibilityReduceMotion)
         withAnimation(response.motionProfile.animation) { show(destination) }
+    }
+
+    /// A sound file opened in Pillie. The sheet takes the file itself, so a
+    /// sheet that is already open picks it up too.
+    private func openIncomingSound() {
+        switch IncomingSoundFile.pending {
+        case .file:
+            path = []
+            sheet = .reminderSound
+        case .upsell:
+            guard IncomingSoundFile.takeUpsell() else { return }
+            path = []
+            sheet = .upsell(.reminderSound)
+        case nil:
+            return
+        }
     }
 
     private func openSensitive(_ destination: SettingsDestination) {

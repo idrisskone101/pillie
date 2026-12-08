@@ -4535,6 +4535,1310 @@
       "en": "It stops when you start the pack.",
       "de": "Sie endet, sobald du die Packung beginnst.",
       "it": "Si ferma quando inizi la confezione."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "settings.reminder_sound.title",
+      "create": true,
+      "comment": "Settings row and sheet title for the sound reminders play [notification]",
+      "en": "Reminder sound",
+      "de": "Erinnerungston",
+      "it": "Suono del promemoria"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.tab.first",
+      "create": true,
+      "comment": "Reminder sound sheet tab: the sound of the day's first reminder [notification]",
+      "en": "First reminder",
+      "de": "Erste Erinnerung",
+      "it": "Primo promemoria"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.tab.follow_ups",
+      "create": true,
+      "comment": "Reminder sound sheet tab: the sound of the follow-up reminders [notification]",
+      "en": "Follow-ups",
+      "de": "Folgeerinnerungen",
+      "it": "Ripetuti"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.shuffle.title",
+      "create": true,
+      "comment": "Reminder sound switch that plays a different sound from a chosen set each day; also the Settings row value while it is on [notification]",
+      "en": "Shuffle",
+      "de": "Zufällig",
+      "it": "Casuale"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.shuffle.detail",
+      "create": true,
+      "comment": "Line beside the Shuffle switch while it is off [notification]",
+      "en": "A new sound each day",
+      "de": "Jeden Tag ein neuer Ton",
+      "it": "Un suono nuovo ogni giorno"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.shuffle.in_mix",
+      "create": true,
+      "comment": "Line beside the Shuffle switch while it is on; placeholder is how many sounds are in the shuffle [notification]",
+      "en": {
+        "one": "%lld in the mix",
+        "other": "%lld in the mix"
+      },
+      "de": {
+        "one": "%lld im Mix",
+        "other": "%lld im Mix"
+      },
+      "it": {
+        "one": "%lld nel mix",
+        "other": "%lld nel mix"
+      }
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.system",
+      "create": true,
+      "comment": "Reminder sound option: the iPhone's standard notification sound [notification]",
+      "en": "iPhone default",
+      "de": "iPhone-Standard",
+      "it": "Predefinito iPhone"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.same_as_first",
+      "create": true,
+      "comment": "Follow-ups tab option: follow-ups play the same sound as that day's first reminder [notification]",
+      "en": "Same as first reminder",
+      "de": "Wie die erste Erinnerung",
+      "it": "Come il primo promemoria"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.play",
+      "create": true,
+      "comment": "VoiceOver label of a sound's preview button; placeholder is the sound's name [standard]",
+      "en": "Play %@",
+      "de": "%@ abspielen",
+      "it": "Riproduci %@"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.stop",
+      "create": true,
+      "comment": "VoiceOver label of a sound's preview button while it plays; placeholder is the sound's name [standard]",
+      "en": "Stop %@",
+      "de": "%@ stoppen",
+      "it": "Ferma %@"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.test.send",
+      "create": true,
+      "comment": "Button at the bottom of the Reminder sound sheet that sends one test notification with the chosen sound [notification]",
+      "en": "Send me a test",
+      "de": "Schick mir einen Test",
+      "it": "Mandami una prova"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.test.waiting",
+      "create": true,
+      "comment": "The test button while the test notification is on its way; it arrives five seconds after the tap [notification]",
+      "en": "Coming in 5 seconds…",
+      "de": "Kommt in 5 Sekunden…",
+      "it": "Arriva tra 5 secondi…"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.test.turn_on",
+      "create": true,
+      "comment": "The test button when notifications are off; opens the permission prompt or Pillie's notification settings [notification]",
+      "en": "Turn on notifications",
+      "de": "Mitteilungen aktivieren",
+      "it": "Attiva le notifiche"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.group.calm",
+      "create": true,
+      "comment": "Reminder sound list header: gentle sounds [notification]",
+      "en": "Calm",
+      "de": "Ruhig",
+      "it": "Rilassanti"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.group.nature",
+      "create": true,
+      "comment": "Reminder sound list header: birds, water, wind [notification]",
+      "en": "Nature",
+      "de": "Natur",
+      "it": "Natura"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.group.cute",
+      "create": true,
+      "comment": "Reminder sound list header: small animal and bubble sounds [notification]",
+      "en": "Cute",
+      "de": "Niedlich",
+      "it": "Teneri"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.group.funny",
+      "create": true,
+      "comment": "Reminder sound list header: comic sound effects [notification]",
+      "en": "Funny",
+      "de": "Lustig",
+      "it": "Divertenti"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.soft_chime",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Soft chime",
+      "de": "Sanftes Glöckchen",
+      "it": "Campanella dolce"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.music_box",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Music box",
+      "de": "Spieluhr",
+      "it": "Carillon"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.harp_glint",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Harp glint",
+      "de": "Harfenklang",
+      "it": "Tocco d’arpa"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.kalimba",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Kalimba",
+      "de": "Kalimba",
+      "it": "Kalimba"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.marimba",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Marimba",
+      "de": "Marimba",
+      "it": "Marimba"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.singing_bowl",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Singing bowl",
+      "de": "Klangschale",
+      "it": "Campana tibetana"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.songbird",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Songbird",
+      "de": "Singvogel",
+      "it": "Uccellino"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.water_drop",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Water drop",
+      "de": "Wassertropfen",
+      "it": "Goccia d’acqua"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.wind_chimes",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Wind chimes",
+      "de": "Windspiel",
+      "it": "Campane a vento"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.owl",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Owl",
+      "de": "Eule",
+      "it": "Gufo"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.bubble_pop",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Bubble pop",
+      "de": "Blubberblase",
+      "it": "Bolla che scoppia"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.kitten_mew",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Kitten mew",
+      "de": "Kätzchen-Miau",
+      "it": "Miagolio di gattino"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.puppy_yip",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Puppy yip",
+      "de": "Welpen-Wuff",
+      "it": "Guaito di cucciolo"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.honk",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Honk",
+      "de": "Tröt",
+      "it": "Trombetta"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.dramatic_sting",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Dramatic sting",
+      "de": "Dramatischer Tusch",
+      "it": "Colpo di scena"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.rubber_duck",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Rubber duck",
+      "de": "Quietscheente",
+      "it": "Paperella di gomma"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.boing",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Boing",
+      "de": "Boing",
+      "it": "Boing"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.slide_whistle",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Slide whistle",
+      "de": "Lotusflöte",
+      "it": "Fischietto a coulisse"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.sad_trombone",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Sad trombone",
+      "de": "Traurige Posaune",
+      "it": "Trombone triste"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Commerce",
+      "key": "paywall.feature.reminder_sound.compact",
+      "create": true,
+      "comment": "Compact feature title for comparison rows and chips [paywall]",
+      "en": "Reminder sound",
+      "de": "Erinnerungston",
+      "it": "Suono del promemoria"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Commerce",
+      "key": "paywall.upsell.reminder_sound.body",
+      "create": true,
+      "comment": "Reminder sound plus-gate body",
+      "en": "Choose the sound your reminders play. With Plus the daily reminder and the follow-ups can each have their own.",
+      "de": "Wähle den Ton für deine Erinnerungen. Mit Plus bekommen die tägliche Erinnerung und die Folgeerinnerungen je einen eigenen.",
+      "it": "Scegli il suono dei tuoi promemoria. Con Plus il promemoria giornaliero e quelli ripetuti possono avere ciascuno il proprio."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.add.card.title",
+      "create": true,
+      "comment": "Reminder sound picker: card at the top that opens Add your own sound [standard]",
+      "en": "Add your own sound",
+      "de": "Eigenen Ton hinzufügen",
+      "it": "Aggiungi un tuo suono"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.add.card.detail",
+      "create": true,
+      "comment": "Line under Add your own sound on the picker card [standard]",
+      "en": "Record it, or get a friend to",
+      "de": "Nimm ihn auf oder lass Freunde ran",
+      "it": "Registralo tu o fallo fare a un amico"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.add.title",
+      "create": true,
+      "comment": "Title of the Add your own sound screen [standard]",
+      "en": "Add your own sound",
+      "de": "Eigenen Ton hinzufügen",
+      "it": "Aggiungi un tuo suono"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.add.subtitle",
+      "create": true,
+      "comment": "Line under the Add your own sound title; sounds can be at most 30 seconds [standard]",
+      "en": "Up to 30 seconds. Make it funny.",
+      "de": "Bis zu 30 Sekunden. Mach’s lustig.",
+      "it": "Fino a 30 secondi. Falla ridere."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.add.source.record.title",
+      "create": true,
+      "comment": "Add your own sound tile: record with the microphone [standard]",
+      "en": "Record",
+      "de": "Aufnehmen",
+      "it": "Registra"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.add.source.record.detail",
+      "create": true,
+      "comment": "Line under the Record tile [standard]",
+      "en": "Use your own voice",
+      "de": "Mit deiner Stimme",
+      "it": "Usa la tua voce"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.add.source.video.title",
+      "create": true,
+      "comment": "Add your own sound tile: take the sound from a video [standard]",
+      "en": "Video",
+      "de": "Video",
+      "it": "Video"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.add.source.video.detail",
+      "create": true,
+      "comment": "Line under the Video tile; Photos is the iPhone app [standard]",
+      "en": "From your Photos",
+      "de": "Aus deinen Fotos",
+      "it": "Dalle tue Foto"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.add.source.file.title",
+      "create": true,
+      "comment": "Add your own sound tile: pick an audio file [standard]",
+      "en": "Audio file",
+      "de": "Audiodatei",
+      "it": "File audio"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.add.source.file.detail",
+      "create": true,
+      "comment": "Line under the Audio file tile; Files is the iPhone app [standard]",
+      "en": "From your Files",
+      "de": "Aus deinen Dateien",
+      "it": "Dai tuoi File"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.add.cancel_import",
+      "create": true,
+      "comment": "Line on a tile while its sound loads; tapping the tile stops loading [standard]",
+      "en": "Tap to cancel",
+      "de": "Tippen zum Abbrechen",
+      "it": "Tocca per annullare"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.record.title",
+      "create": true,
+      "comment": "Title of the Record screen [standard]",
+      "en": "Record",
+      "de": "Aufnehmen",
+      "it": "Registra"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.record.of_max",
+      "create": true,
+      "comment": "Under the recording timer; placeholder is the longest length, like 0:30 [standard]",
+      "en": "of %@",
+      "de": "von %@",
+      "it": "di %@"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.record.prompt",
+      "create": true,
+      "comment": "Record screen prompt: say the words that get you to take your pill [standard]",
+      "en": "Say what gets you to take it.",
+      "de": "Sag, was dich zum Einnehmen bringt.",
+      "it": "Di’ cosa ti convince a prenderla."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.record.start",
+      "create": true,
+      "comment": "Under the record button before recording [standard]",
+      "en": "Tap to record",
+      "de": "Tippen zum Aufnehmen",
+      "it": "Tocca per registrare"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.record.stop",
+      "create": true,
+      "comment": "Under the record button while recording [standard]",
+      "en": "Tap to stop",
+      "de": "Tippen zum Stoppen",
+      "it": "Tocca per fermare"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.record.preparing",
+      "create": true,
+      "comment": "Under the record button while the recording is prepared for trimming [standard]",
+      "en": "One sec…",
+      "de": "Moment…",
+      "it": "Un attimo…"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.record.denied.title",
+      "create": true,
+      "comment": "Record screen when microphone access is off for Pillie [standard]",
+      "en": "Pillie can't hear you",
+      "de": "Pillie hört dich nicht",
+      "it": "Pillie non ti sente"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.record.denied.body",
+      "create": true,
+      "comment": "Record screen when microphone access is off; Settings is the iPhone app [standard]",
+      "en": "Turn on the microphone for Pillie in Settings, then come back and record.",
+      "de": "Erlaube Pillie in den Einstellungen das Mikrofon und komm dann zum Aufnehmen zurück.",
+      "it": "Attiva il microfono per Pillie in Impostazioni, poi torna qui a registrare."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.record.denied.open",
+      "create": true,
+      "comment": "Button that opens Pillie's page in the iPhone Settings app [standard]",
+      "en": "Open Settings",
+      "de": "Einstellungen öffnen",
+      "it": "Apri Impostazioni"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.record.failed",
+      "create": true,
+      "comment": "Record screen error when recording could not start [standard]",
+      "en": "The microphone didn't start. Try again.",
+      "de": "Das Mikrofon ist nicht angesprungen. Versuch es noch mal.",
+      "it": "Il microfono non è partito. Riprova."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.trim.title",
+      "create": true,
+      "comment": "Title of the screen where you choose which part of the sound to keep [standard]",
+      "en": "Pick the best part",
+      "de": "Such dir das Beste raus",
+      "it": "Scegli il pezzo migliore"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.trim.seconds",
+      "create": true,
+      "comment": "Length of the part being kept; placeholder is whole seconds [standard]",
+      "en": {
+        "one": "%lld second",
+        "other": "%lld seconds"
+      },
+      "de": {
+        "one": "%lld Sekunde",
+        "other": "%lld Sekunden"
+      },
+      "it": {
+        "one": "%lld secondo",
+        "other": "%lld secondi"
+      }
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.trim.listen",
+      "create": true,
+      "comment": "Button that plays the kept part with its effect [standard]",
+      "en": "Listen",
+      "de": "Anhören",
+      "it": "Ascolta"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.trim.stop",
+      "create": true,
+      "comment": "Button that stops the preview [standard]",
+      "en": "Stop",
+      "de": "Stopp",
+      "it": "Ferma"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.trim.window",
+      "create": true,
+      "comment": "VoiceOver label of the box that marks the part to keep [standard]",
+      "en": "Part to keep",
+      "de": "Ausschnitt",
+      "it": "Parte da tenere"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.trim.window.value",
+      "create": true,
+      "comment": "VoiceOver value of the part to keep; placeholders are times like 0:03 and 0:16 [standard]",
+      "en": "%1$@ to %2$@",
+      "de": "%1$@ bis %2$@",
+      "it": "Da %1$@ a %2$@"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.trim.start",
+      "create": true,
+      "comment": "VoiceOver label of the handle at the start of the kept part [standard]",
+      "en": "Start of the part",
+      "de": "Anfang des Ausschnitts",
+      "it": "Inizio della parte"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.trim.end",
+      "create": true,
+      "comment": "VoiceOver label of the handle at the end of the kept part [standard]",
+      "en": "End of the part",
+      "de": "Ende des Ausschnitts",
+      "it": "Fine della parte"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.trim.name",
+      "create": true,
+      "comment": "Label beside the sound's name field [standard]",
+      "en": "Name",
+      "de": "Name",
+      "it": "Nome"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.trim.save",
+      "create": true,
+      "comment": "Button that saves the new sound [standard]",
+      "en": "Save sound",
+      "de": "Ton speichern",
+      "it": "Salva suono"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.trim.save_failed",
+      "create": true,
+      "comment": "Error when saving the new sound failed [standard]",
+      "en": "That didn't save. Try again.",
+      "de": "Das hat nicht gespeichert. Versuch es noch mal.",
+      "it": "Non si è salvato. Riprova."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.effect.normal",
+      "create": true,
+      "comment": "Voice effect: unchanged [standard]",
+      "en": "Normal",
+      "de": "Normal",
+      "it": "Normale"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.effect.chipmunk",
+      "create": true,
+      "comment": "Voice effect: higher, squeaky voice [standard]",
+      "en": "Chipmunk",
+      "de": "Helium",
+      "it": "Elio"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.effect.deep",
+      "create": true,
+      "comment": "Voice effect: lower, deeper voice [standard]",
+      "en": "Deep",
+      "de": "Tief",
+      "it": "Profonda"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.effect.echo",
+      "create": true,
+      "comment": "Voice effect: echo [standard]",
+      "en": "Echo",
+      "de": "Echo",
+      "it": "Eco"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.custom.group",
+      "create": true,
+      "comment": "Reminder sound list header: sounds the person added [standard]",
+      "en": "Your sounds",
+      "de": "Deine Töne",
+      "it": "I tuoi suoni"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.custom.default_name.record",
+      "create": true,
+      "comment": "Name of a recorded sound when none is typed [standard]",
+      "en": "My sound",
+      "de": "Mein Ton",
+      "it": "Il mio suono"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.custom.default_name.video",
+      "create": true,
+      "comment": "Name of a sound taken from a video when none is typed [standard]",
+      "en": "Video sound",
+      "de": "Ton aus Video",
+      "it": "Suono da video"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.custom.default_name.file",
+      "create": true,
+      "comment": "Name of a sound taken from an audio file when none is typed [standard]",
+      "en": "Sound file",
+      "de": "Tondatei",
+      "it": "Suono da file"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.custom.detail.record",
+      "create": true,
+      "comment": "Under an own sound's name; placeholder is its length in whole seconds [standard]",
+      "en": {
+        "one": "%lld sec · recorded",
+        "other": "%lld sec · recorded"
+      },
+      "de": {
+        "one": "%lld s · aufgenommen",
+        "other": "%lld s · aufgenommen"
+      },
+      "it": {
+        "one": "%lld s · registrato",
+        "other": "%lld s · registrato"
+      }
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.custom.detail.video",
+      "create": true,
+      "comment": "Under an own sound's name; placeholder is its length in whole seconds [standard]",
+      "en": {
+        "one": "%lld sec · from a video",
+        "other": "%lld sec · from a video"
+      },
+      "de": {
+        "one": "%lld s · aus einem Video",
+        "other": "%lld s · aus einem Video"
+      },
+      "it": {
+        "one": "%lld s · da un video",
+        "other": "%lld s · da un video"
+      }
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.custom.detail.file",
+      "create": true,
+      "comment": "Under an own sound's name; placeholder is its length in whole seconds [standard]",
+      "en": {
+        "one": "%lld sec · from a file",
+        "other": "%lld sec · from a file"
+      },
+      "de": {
+        "one": "%lld s · aus einer Datei",
+        "other": "%lld s · aus einer Datei"
+      },
+      "it": {
+        "one": "%lld s · da un file",
+        "other": "%lld s · da un file"
+      }
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.custom.rename",
+      "create": true,
+      "comment": "Menu action on an own sound [standard]",
+      "en": "Rename",
+      "de": "Umbenennen",
+      "it": "Rinomina"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.custom.rename.title",
+      "create": true,
+      "comment": "Title of the box for a sound's new name [standard]",
+      "en": "Rename sound",
+      "de": "Ton umbenennen",
+      "it": "Rinomina suono"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.custom.delete",
+      "create": true,
+      "comment": "Menu action on an own sound [standard]",
+      "en": "Delete",
+      "de": "Löschen",
+      "it": "Elimina"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.custom.delete.title",
+      "create": true,
+      "comment": "Delete confirmation title; placeholder is the sound's name [standard]",
+      "en": "Delete %@?",
+      "de": "%@ löschen?",
+      "it": "Eliminare %@?"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.custom.delete.message",
+      "create": true,
+      "comment": "Delete confirmation: reminders that used the sound get another one [standard]",
+      "en": "Any reminder that uses it gets another sound.",
+      "de": "Erinnerungen mit diesem Ton bekommen einen anderen.",
+      "it": "I promemoria che lo usano avranno un altro suono."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.import.error.no_audio",
+      "create": true,
+      "comment": "The picked video or file has no sound [standard]",
+      "en": "There's no sound in that one. Try another.",
+      "de": "Da ist kein Ton drin. Versuch was anderes.",
+      "it": "Lì dentro non c’è audio. Provane un altro."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.import.error.unreadable",
+      "create": true,
+      "comment": "The picked file cannot be opened, or is copy protected [standard]",
+      "en": "Pillie can't open that one. It may be protected.",
+      "de": "Pillie kann das nicht öffnen. Vielleicht ist es geschützt.",
+      "it": "Pillie non riesce ad aprirlo. Forse è protetto."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.import.error.too_short",
+      "create": true,
+      "comment": "The picked sound is shorter than half a second [standard]",
+      "en": "That's under half a second. Pick something longer.",
+      "de": "Das ist kürzer als eine halbe Sekunde. Nimm etwas Längeres.",
+      "it": "Dura meno di mezzo secondo. Scegli qualcosa di più lungo."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.import.error.too_long",
+      "create": true,
+      "comment": "The picked video or file is longer than 20 minutes [standard]",
+      "en": "That's over 20 minutes. Pick something shorter.",
+      "de": "Das ist länger als 20 Minuten. Nimm etwas Kürzeres.",
+      "it": "Dura più di 20 minuti. Scegli qualcosa di più corto."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.import.error.failed",
+      "create": true,
+      "comment": "Getting the sound failed for another reason [standard]",
+      "en": "That didn't work. Try again, or pick another.",
+      "de": "Hat nicht geklappt. Versuch es noch mal oder nimm etwas anderes.",
+      "it": "Non ha funzionato. Riprova o scegline un altro."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.shared.title",
+      "create": true,
+      "comment": "Header of Pick the best part for a sound file someone sent and the person opened in Pillie [standard]",
+      "en": "Sent to you",
+      "de": "An dich geschickt",
+      "it": "Inviato a te"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.shared.preparing",
+      "create": true,
+      "comment": "Shown while Pillie reads a sound file someone sent [standard]",
+      "en": "Getting the sound ready…",
+      "de": "Ton wird vorbereitet…",
+      "it": "Preparo il suono…"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.shared.failed.title",
+      "create": true,
+      "comment": "Title when a sound file someone sent cannot be used; the reason shows below [standard]",
+      "en": "That sound didn't work",
+      "de": "Dieser Ton hat nicht geklappt",
+      "it": "Questo suono non funziona"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.custom.default_name.shared",
+      "create": true,
+      "comment": "Name of a sound someone sent when none is typed and the file's name is not a real name [standard]",
+      "en": "A friend's sound",
+      "de": "Ton von Freunden",
+      "it": "Suono di un amico"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.custom.detail.shared",
+      "create": true,
+      "comment": "Under an own sound's name, for a sound someone sent; placeholder is its length in whole seconds [standard]",
+      "en": {
+        "one": "%lld sec · sent to you",
+        "other": "%lld sec · sent to you"
+      },
+      "de": {
+        "one": "%lld s · an dich geschickt",
+        "other": "%lld s · an dich geschickt"
+      },
+      "it": {
+        "one": "%lld s · inviato a te",
+        "other": "%lld s · inviato a te"
+      }
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.friend.tile.title",
+      "create": true,
+      "comment": "Tile on Add your own sound that opens Ask a friend [standard]",
+      "en": "Ask a friend",
+      "de": "Freunde fragen",
+      "it": "Chiedi a un amico"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.friend.tile.detail",
+      "create": true,
+      "comment": "Line under Ask a friend on its tile [standard]",
+      "en": "They record it for you",
+      "de": "Sie nehmen ihn für dich auf",
+      "it": "Lo registra per te"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.friend.title",
+      "create": true,
+      "comment": "Header of the Ask a friend screen [standard]",
+      "en": "Ask a friend",
+      "de": "Freunde fragen",
+      "it": "Chiedi a un amico"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.friend.headline",
+      "create": true,
+      "comment": "Big title on Ask a friend [standard]",
+      "en": "Let them nag you",
+      "de": "Lass dich nerven",
+      "it": "Fatti assillare"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.friend.subtitle",
+      "create": true,
+      "comment": "Line under the big title on Ask a friend [standard]",
+      "en": "They get Pillie, record a sound and send it back to you.",
+      "de": "Sie holen sich Pillie, nehmen einen Ton auf und schicken ihn dir zurück.",
+      "it": "Scarica Pillie, registra un suono e te lo rimanda."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.friend.message",
+      "create": true,
+      "comment": "Message sent to a friend with the invite page link after it. Must not say what the reminder is for [standard]",
+      "en": "Will you record my reminder sound? Say anything, up to 30 seconds.",
+      "de": "Nimmst du meinen Erinnerungston auf? Sag irgendwas, bis zu 30 Sekunden.",
+      "it": "Mi registri il suono del mio promemoria? Di’ quello che vuoi, fino a 30 secondi."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.friend.store_note",
+      "create": true,
+      "comment": "Under the message preview on Ask a friend: what the friend sees when they open the link [standard]",
+      "en": "The link leads to Pillie on the App Store, which says Pillie is a birth control reminder.",
+      "de": "Der Link führt zu Pillie im App Store. Dort steht, dass Pillie an die Verhütung erinnert.",
+      "it": "Il link porta a Pillie sull’App Store, dove si legge che Pillie è un promemoria per il contraccettivo."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.friend.step.send",
+      "create": true,
+      "comment": "Ask a friend, step 1 of 3 [standard]",
+      "en": "Send them the link.",
+      "de": "Schick ihnen den Link.",
+      "it": "Mandagli il link."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.friend.step.record",
+      "create": true,
+      "comment": "Ask a friend, step 2 of 3: the friend installs Pillie, then taps the invite link again [standard]",
+      "en": "They get Pillie, then tap the link again to record.",
+      "de": "Sie holen sich Pillie und tippen dann noch mal auf den Link, um aufzunehmen.",
+      "it": "Scarica Pillie, poi tocca di nuovo il link per registrare."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.friend.step.add",
+      "create": true,
+      "comment": "Ask a friend, step 3 of 3 [standard]",
+      "en": "They send the sound back. Open it in Pillie to add it.",
+      "de": "Sie schicken dir den Ton zurück. Öffne ihn in Pillie, um ihn hinzuzufügen.",
+      "it": "Ti rimanda il suono. Aprilo in Pillie per aggiungerlo."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.friend.android",
+      "create": true,
+      "comment": "Small line on Ask a friend for friends without an iPhone [standard]",
+      "en": "Friend on Android? They can send you a voice memo instead.",
+      "de": "Freunde mit Android? Sie können dir stattdessen eine Sprachnachricht schicken.",
+      "it": "Amici con Android? Possono mandarti un memo vocale."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.friend.send",
+      "create": true,
+      "comment": "Button on Ask a friend that opens the share sheet [standard]",
+      "en": "Send the link",
+      "de": "Link senden",
+      "it": "Manda il link"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.recorder.intro.title",
+      "create": true,
+      "comment": "Title when a friend opens Pillie to record a sound for someone [standard]",
+      "en": "Record a sound for your friend",
+      "de": "Nimm einen Ton für Freunde auf",
+      "it": "Registra un suono per un amico"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.recorder.intro.subtitle",
+      "create": true,
+      "comment": "Line under the recorder title [standard]",
+      "en": "Up to 30 seconds. They'll hear it when it's time.",
+      "de": "Bis zu 30 Sekunden. Er spielt, wenn es so weit ist.",
+      "it": "Fino a 30 secondi. Suonerà al momento giusto."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.recorder.intro.start",
+      "create": true,
+      "comment": "Button that opens Record for a friend [standard]",
+      "en": "Start recording",
+      "de": "Aufnahme starten",
+      "it": "Inizia a registrare"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.recorder.prompt",
+      "create": true,
+      "comment": "Line under the waveform while a friend records [standard]",
+      "en": "Say anything you want them to hear.",
+      "de": "Sag irgendwas, das sie hören sollen.",
+      "it": "Di’ quello che vuoi fargli sentire."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.recorder.send",
+      "create": true,
+      "comment": "Button on Pick the best part in recorder mode; opens the share sheet [standard]",
+      "en": "Send it back",
+      "de": "Zurückschicken",
+      "it": "Rimandalo"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.recorder.file_name",
+      "create": true,
+      "comment": "File name of a shared sound when its name has nothing usable [standard]",
+      "en": "A sound for you",
+      "de": "Ein Ton für dich",
+      "it": "Un suono per te"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.recorder.done.title",
+      "create": true,
+      "comment": "Shown after the share sheet closes in recorder mode [standard]",
+      "en": "Sent? You're done.",
+      "de": "Geschickt? Fertig.",
+      "it": "Inviato? Hai finito."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.recorder.done.again",
+      "create": true,
+      "comment": "Button on the recorder's done screen [standard]",
+      "en": "Record another",
+      "de": "Noch einen aufnehmen",
+      "it": "Registrane un altro"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.recorder.done.close",
+      "create": true,
+      "comment": "Button on the recorder's done screen [standard]",
+      "en": "Close",
+      "de": "Schließen",
+      "it": "Chiudi"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "onboarding.welcome.friend_recorder",
+      "create": true,
+      "comment": "Small link under the first onboarding screen's button, for someone who installed Pillie to record a sound for a friend [standard]",
+      "en": "Recording a sound for a friend?",
+      "de": "Du nimmst einen Ton für Freunde auf?",
+      "it": "Registri un suono per un amico?"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.recorder.web.title",
+      "create": true,
+      "comment": "Invite page docs/record.html, built by Pillie/scripts/record-page/build.py: headline. Must not say what the reminder is for [standard]",
+      "en": "Record a reminder sound for your friend",
+      "de": "Nimm einen Erinnerungston für Freunde auf",
+      "it": "Registra un suono di promemoria per un amico"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.recorder.web.get",
+      "create": true,
+      "comment": "Invite page docs/record.html, built by Pillie/scripts/record-page/build.py: step 1 button, opens the App Store [standard]",
+      "en": "Get Pillie",
+      "de": "Pillie laden",
+      "it": "Scarica Pillie"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.recorder.web.open",
+      "create": true,
+      "comment": "Invite page docs/record.html, built by Pillie/scripts/record-page/build.py: step 2 button, opens the recorder in Pillie [standard]",
+      "en": "Open the recorder",
+      "de": "Rekorder öffnen",
+      "it": "Apri il registratore"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.recorder.web.open_hint",
+      "create": true,
+      "comment": "Invite page docs/record.html, built by Pillie/scripts/record-page/build.py: line under the step 2 button [standard]",
+      "en": "Already have Pillie? Tap this.",
+      "de": "Du hast Pillie schon? Dann tipp hier.",
+      "it": "Hai già Pillie? Tocca qui."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.recorder.web.nothing_happened",
+      "create": true,
+      "comment": "Invite page docs/record.html, built by Pillie/scripts/record-page/build.py: shown when the step 2 button opened nothing because Pillie is not installed [standard]",
+      "en": "Nothing happened? Get Pillie first, then come back to this link.",
+      "de": "Nichts passiert? Hol dir erst Pillie und komm dann zu diesem Link zurück.",
+      "it": "Non è successo niente? Prima scarica Pillie, poi torna su questo link."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.recorder.web.android",
+      "create": true,
+      "comment": "Invite page docs/record.html, built by Pillie/scripts/record-page/build.py: note shown only to visitors not on an iPhone or iPad. 'Your friend' is the person who asked for the sound [standard]",
+      "en": "On Android? Send your friend a voice memo instead. It works the same way.",
+      "de": "Du hast Android? Schick stattdessen eine Sprachnachricht. Das klappt genauso.",
+      "it": "Hai Android? Manda all’amico un memo vocale. Funziona allo stesso modo."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.recorder.web.subtitle",
+      "create": true,
+      "comment": "Invite page docs/record.html, built by Pillie/scripts/record-page/build.py: line under the headline [standard]",
+      "en": "Up to 30 seconds. They'll hear it when it's time.",
+      "de": "Bis zu 30 Sekunden. Er spielt, wenn es so weit ist.",
+      "it": "Fino a 30 secondi. Suonerà al momento giusto."
     }
   ]
 }

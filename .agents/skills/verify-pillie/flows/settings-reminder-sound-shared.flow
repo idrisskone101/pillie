@@ -1,0 +1,38 @@
+# Settings › Reminder sound › a sound file someone sent, opened in Pillie
+# (Plus). The debug link writes a bundled sound to a temporary file named
+# `..Owl  voice..memo.caf` and hands it to the same router as a real file:
+# "Pick the best part" opens with the cleaned-up name, Save lands it in Your
+# sounds as "sent to you". Then a text file named like a voice memo shows the
+# import's error on its own screen, and Close goes back to the picker.
+fresh
+launch
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+openurl pillie://debug/sound-shared?preset=owl
+wait id reminderSoundTrimListen 20             # ReminderSoundTrimScreen.swift
+wait text "Sent to you"
+expect text "Owl voice memo"                   # the name field, from the file's name
+shot trim
+
+tap --id reminderSoundSave
+wait id reminderSoundCustom_0 20               # ReminderSoundSheet.swift, Your sounds
+gone text "Sent to you"
+expect text "Owl voice memo"
+expect text "sent to you"
+shot your-sounds
+
+openurl pillie://debug/sound-shared?preset=owl&kind=text
+wait id reminderSoundImportError 20            # ReminderSoundIncomingScreen.swift
+expect text "That sound didn't work"
+shot error
+
+tap --id settingsSubScreenClose
+gone id reminderSoundImportError
+wait id reminderSoundCustom_0
+shot closed
+
+# What recorder mode sends, opened in Pillie: "Take your pill bestie.m4a".
+openurl pillie://debug/sound-shared?preset=owl&kind=m4a
+wait id reminderSoundTrimListen 20
+expect text "Take your pill bestie"
+shot m4a-trim

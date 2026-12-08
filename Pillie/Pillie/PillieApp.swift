@@ -98,6 +98,12 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
             AppsFlyerManager.shared.configure()
         }
 
+        // Reminder sound files a killed launch left behind. Only day-old
+        // items go, so a file being opened right now is safe.
+        if !Self.isRunningTests {
+            Task(priority: .utility) { await SoundFileSweep.run(now: .now) }
+        }
+
         return true
     }
 
@@ -379,10 +385,13 @@ struct PillieApp: App {
                     AppDelegate.store = store
                     SubscriptionManager.shared.updateActiveDaySchedule(pack: store.activePack)
                 }
-                #if DEBUG
                 .onOpenURL { url in
-                    handleDebugDeepLink(url)
+                    open(IncomingLink(url))
                 }
+                .onReceive(NotificationCenter.default.publisher(for: .pillieOpenFriendRecorder)) { _ in
+                    FriendRecorderPresenter.present(.intro, locale: languagePreference.locale)
+                }
+                #if DEBUG
                 .fullScreenCover(isPresented: $showsPackCardGallery) {
                     PackCardGalleryView(only: packCardGalleryCard)
                 }
@@ -541,6 +550,28 @@ struct PillieApp: App {
         OnboardingFlow.isOnboardingActive(
             rawStep: UserDefaults.standard.integer(forKey: OnboardingFlow.stepStorageKey)
         )
+    }
+
+    private func open(_ link: IncomingLink) {
+        switch link {
+        case .soundFile(let url):
+            IncomingSoundFile.receive(
+                url,
+                decision: .decide(
+                    isOnboarded: !Self.isOnboardingActive,
+                    hasPlus: SubscriptionManager.shared.hasPlusAccess
+                )
+            )
+        #if DEBUG
+        case .debug(let url):
+            handleDebugDeepLink(url)
+        #endif
+        case .friendRecorder:
+            FriendRecorderPresenter.present(.intro, locale: languagePreference.locale)
+        case .unknown:
+            os.Logger(subsystem: "com.idrisskone.pillie", category: "links")
+                .info("Pillie ignored a link it does not open")
+        }
     }
 
     #if DEBUG
@@ -742,6 +773,56 @@ struct PillieApp: App {
             SubscriptionManager.shared.setPlusForTesting(true)
             UserDefaults.standard.set(false, forKey: OnboardingFlow.selectedFreePlanStorageKey)
             UserDefaults.standard.set(OnboardingFlow.Step.complete.rawValue, forKey: OnboardingFlow.stepStorageKey)
+        case "/sound-draft":
+            // QA shortcut: Settings > Reminder sound on "Pick the best part" with a
+            // bundled sound prepared through the real import, since a simulator
+            // has no microphone. `preset` is a PresetSound raw value.
+            let name = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?.first(where: { $0.name == "preset" })?.value
+            guard let preset = name.flatMap(PresetSound.init(rawValue:)) else {
+                os.Logger(subsystem: "com.idrisskone.pillie", category: "qa")
+                    .error("Pillie QA sound-draft ignored unknown preset \(name ?? "nil", privacy: .public)")
+                return
+            }
+            SubscriptionManager.shared.setPlusForTesting(true)
+            NotificationCenter.default.post(name: .pillieOpenTab, object: PillieTab.settings)
+            ReminderSoundDebugDraft.request(preset)
+        case "/sound-shared":
+            // QA shortcut: a sound file someone sent, opened in Pillie. It goes
+            // through the same router as a real one. `kind=text` sends a text
+            // file named like a voice memo, which the import refuses;
+            // `kind=m4a` sends what recorder mode shares.
+            let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems
+            let name = items?.first(where: { $0.name == "preset" })?.value ?? PresetSound.owl.rawValue
+            let kind = items?.first(where: { $0.name == "kind" })?.value
+                .flatMap(ReminderSoundDebugShared.Kind.init(rawValue:)) ?? .audio
+            guard let preset = PresetSound(rawValue: name) else {
+                os.Logger(subsystem: "com.idrisskone.pillie", category: "qa")
+                    .error("Pillie QA sound-shared ignored unknown preset \(name, privacy: .public)")
+                return
+            }
+            SubscriptionManager.shared.setPlusForTesting(true)
+            Task {
+                do {
+                    let file = try await ReminderSoundDebugShared.write(preset, kind: kind)
+                    open(IncomingLink(file))
+                } catch {
+                    os.Logger(subsystem: "com.idrisskone.pillie", category: "qa")
+                        .error("Pillie QA sound-shared could not write its file: \(error.localizedDescription, privacy: .public)")
+                }
+            }
+        case "/friend-recorder":
+            // QA shortcut: recorder mode on "Pick the best part" with a bundled
+            // sound prepared through the real import, since a simulator has no
+            // microphone. `preset` is a PresetSound raw value.
+            let name = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?.first(where: { $0.name == "preset" })?.value ?? PresetSound.honk.rawValue
+            guard let preset = PresetSound(rawValue: name) else {
+                os.Logger(subsystem: "com.idrisskone.pillie", category: "qa")
+                    .error("Pillie QA friend-recorder ignored unknown preset \(name, privacy: .public)")
+                return
+            }
+            FriendRecorderPresenter.present(.preset(preset), locale: languagePreference.locale)
         case "/request-notification-permission":
             // QA control (#168): surface the system notification prompt on
             // installs seeded past onboarding, where the real permission step

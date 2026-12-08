@@ -832,3 +832,12 @@ struct ReminderSchedulePlanner {
         Int(calendar.startOfDay(for: date).timeIntervalSince1970)
     }
 }
+
+extension ReminderSoundSlot {
+    init(_ kind: ReminderSchedulePlanner.DueReminderKind) {
+        switch kind {
+        case .base, .snooze, .newPack: self = .first
+        case .retry: self = .followUp
+        }
+    }
+}

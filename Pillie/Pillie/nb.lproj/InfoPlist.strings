@@ -1,2 +1,3 @@
+"NSMicrophoneUsageDescription" = "Pillie bruker mikrofonen bare mens du tar opp en påminnelseslyd. Opptaket blir på iPhonen din.";
 "NSMotionUsageDescription" = "Pillie bruker bevegelse for å merke når du rister telefonen for å krysse av.";
 "NSUserTrackingUsageDescription" = "Tillat sporing så Pillie kan måle hvilke kanaler som førte deg hit, og gjøre appen bedre. Vi selger aldri personopplysningene dine.";
