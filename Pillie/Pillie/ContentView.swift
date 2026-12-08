@@ -22,6 +22,7 @@ struct ContentView: View {
   @State private var legacySunsetNotice: LegacySunsetNoticeContent?
   @State private var legacySunsetWantsPlans = false
   @State private var showLegacySunsetPlans = false
+  @State private var legacySunsetRetryScheduled = false
   @State private var whatsNewCheckScheduled = false
   @Environment(\.scenePhase) private var scenePhase
   @State private var onboardingCommerceResolution = CommerceResolutionAttempt()
@@ -489,15 +490,6 @@ struct ContentView: View {
 	            .onChange(of: showLegacySunsetPlans) { _, showing in
 	              if !showing { scheduleWhatsNewCheck() }
 	            }
-	            .onChange(of: whatsNew == nil) { _, closed in
-	              // A sunset that started under the panel gives its notice now.
-	              guard closed else { return }
-	              Task { @MainActor in
-	                // The panel is still leaving the screen on this pass.
-	                try? await Task.sleep(for: .milliseconds(600))
-	                evaluateLegacySunset()
-	              }
-	            }
 	          }
 	        }
         }
@@ -723,15 +715,31 @@ struct ContentView: View {
     if decision == .start {
       manager.startLegacySunset()
     }
-    guard legacySunsetNoticeIsDue, legacySunsetNotice == nil, whatsNew == nil,
-          !showUpdateTrialAnnouncement, !Self.rootIsPresenting,
-          let offer = manager.legacySunsetOffer,
+    guard legacySunsetNoticeIsDue, legacySunsetNotice == nil else { return }
+    guard whatsNew == nil, !showUpdateTrialAnnouncement, !Self.rootIsPresenting else {
+      retryLegacySunsetNoticeSoon()
+      return
+    }
+    guard let offer = manager.legacySunsetOffer,
           let content = LegacySunsetNoticeContent.make(offer: offer, calendar: .current, now: Date())
     else { return }
     UserDefaults.standard.set(true, forKey: LegacySunsetNoticeContent.shownStorageKey)
     // Same one-tick deferral as Home's covers: a write from inside an
     // update pass can be rolled back.
     DispatchQueue.main.async { legacySunsetNotice = content }
+  }
+
+  /// The notice is due but something else owns the screen. Looks again each
+  /// second until that closes, so a sunset that starts under a sheet or the
+  /// What's New panel still gives its notice in the same session.
+  private func retryLegacySunsetNoticeSoon() {
+    guard !legacySunsetRetryScheduled else { return }
+    legacySunsetRetryScheduled = true
+    Task { @MainActor in
+      try? await Task.sleep(for: .seconds(1))
+      legacySunsetRetryScheduled = false
+      evaluateLegacySunset()
+    }
   }
 
   /// Home presents its sheets and covers from inside the tab panes, and they
