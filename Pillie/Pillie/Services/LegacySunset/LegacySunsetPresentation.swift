@@ -18,7 +18,7 @@ struct LegacySunsetOffer: Equatable {
 struct LegacySunsetNoticeContent: Equatable {
     static let shownStorageKey = "legacySunsetNoticeShown"
 
-    let freeDays: Int
+    let daysLeft: Int
     let tileNumber: String
     let handwritten: String
     let title: String
@@ -39,7 +39,8 @@ struct LegacySunsetNoticeContent: Equatable {
         now: Date,
         locale: Locale = PillieLocalization.appLocale
     ) -> LegacySunsetNoticeContent? {
-        guard let days = offer.sunset.phase(calendar: calendar, now: now).freeDaysCountingToday else { return nil }
+        guard case .free(let daysLeft) = offer.sunset.phase(calendar: calendar, now: now) else { return nil }
+        let days = max(daysLeft, 1)
         func commerce(_ key: String, _ arguments: CVarArg...) -> String {
             String(
                 format: PillieLocalization.string(key, table: "Commerce", locale: locale),
@@ -54,7 +55,7 @@ struct LegacySunsetNoticeContent: Equatable {
             locale: locale
         )
         return LegacySunsetNoticeContent(
-            freeDays: days,
+            daysLeft: days,
             tileNumber: days.formatted(.number.locale(locale)),
             handwritten: commerce(days == 1 ? "legacy_sunset.notice.handwritten.one" : "legacy_sunset.notice.handwritten.other"),
             title: commerce("legacy_sunset.notice.title"),
@@ -78,7 +79,7 @@ struct LegacySunsetNoticeContent: Equatable {
 
 /// `fullScreenCover(item:)` identity: the content is fixed while it is up.
 extension LegacySunsetNoticeContent: Identifiable {
-    var id: Int { freeDays }
+    var id: Int { daysLeft }
 }
 
 struct LegacySunsetHomeContent: Equatable {
@@ -129,7 +130,7 @@ struct LegacySunsetHomeContent: Equatable {
         }
         return LegacySunsetHomeContent(
             chipLabel: commerce("legacy_sunset.chip", lastFreeDay),
-            markNumber: (daysLeft + 1).formatted(.number.locale(locale)),
+            markNumber: max(daysLeft, 1).formatted(.number.locale(locale)),
             urgency: urgency,
             title: commerce(daysLeft == 0 ? "legacy_sunset.strip.last_day.title" : "legacy_sunset.strip.title"),
             line: line,
