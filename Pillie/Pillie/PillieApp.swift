@@ -708,7 +708,9 @@ struct PillieApp: App {
             UserDefaults.standard.removeObject(forKey: TrialExpiryWarningDelivery.sentDaysStorageKey)
             UserDefaults.standard.removeObject(forKey: TrialEndPaywallAutoPresentation.shownStorageKey)
             WinbackStorage.clear()
+            UserDefaults.standard.removeObject(forKey: LegacySunsetNoticeContent.shownStorageKey)
             SubscriptionManager.shared.debugOverrideTrialGrantDate(nil)
+            SubscriptionManager.shared.debugSetLegacySunset(start: nil)
             reconcileScreenTimeState()
         case "/fixed-now":
             // QA control: pin the dose clock. `at` is unix seconds or ISO 8601;
@@ -920,6 +922,16 @@ struct PillieApp: App {
                 return
             }
             DebugQA.applyRoutineDay(method.contraceptiveMethod, cycleDay: day, store: store)
+            reconcileScreenTimeState()
+        case "/legacy-sunset":
+            let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+            func value(_ name: String) -> String? { query.first { $0.name == name }?.value }
+            DebugQA.applyLegacySunset(
+                day: value("day").flatMap(Int.init) ?? 0,
+                showsEarlyLifetime: value("lifetime") != "0",
+                keepsTrialGrant: value("grant") != "0",
+                store: store
+            )
             reconcileScreenTimeState()
         case "/pill-pack":
             // QA shortcut: an onboarded Plus pill user on any pack, at cycle day `day`.

@@ -300,8 +300,10 @@ enum DebugQA {
             UserDefaults.standard.removeObject(forKey: TrialExpiryWarningDelivery.sentDaysStorageKey)
             UserDefaults.standard.removeObject(forKey: TrialEndPaywallAutoPresentation.shownStorageKey)
             UserDefaults.standard.removeObject(forKey: HonestPaywallScreen.debugSuccessStateKey)
+            UserDefaults.standard.removeObject(forKey: LegacySunsetNoticeContent.shownStorageKey)
             SubscriptionManager.shared.debugOverrideTrialGrantDate(nil)
             SubscriptionManager.shared.debugSetHardPaywallEnabled(nil)
+            SubscriptionManager.shared.debugSetLegacySunset(start: nil)
         }
 
         reconcile(store: store)
@@ -344,6 +346,34 @@ enum DebugQA {
         NotificationCenter.default.post(name: .pillieDebugQADidApply, object: nil)
     }
 
+    /// `pillie://debug/legacy-sunset?day=0|4|7|8&lifetime=1|0&grant=1|0`: an
+    /// onboarded, non-paying pre-cutover install on that day of its sunset.
+    /// `lifetime=1` shows the early lifetime row at the fixture price;
+    /// `grant=0` drops the old trial grant, the lapsed-entitlement edge case.
+    static func applyLegacySunset(day: Int, showsEarlyLifetime: Bool, keepsTrialGrant: Bool, store: PillStore) {
+        completeOnboarding()
+        persistInstallCohort(.preCutover)
+        store.replacePack(with: .marketingScreenshot())
+        resetTrialPresentationFlags()
+        UserDefaults.standard.set(true, forKey: ExistingUserTrialGrant.handledStorageKey)
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: PillieClock.now)
+        let manager = SubscriptionManager.shared
+        manager.setPlusForTesting(false)
+        manager.debugSetHardPaywallEnabled(true)
+        manager.debugOverrideTrialGrantDate(
+            keepsTrialGrant ? calendar.date(byAdding: .day, value: -60, to: today) : nil,
+            termsCohort: .preCutover
+        )
+        manager.updateActiveDaySchedule(pack: store.activePack)
+        manager.debugSetLegacySunset(
+            start: calendar.date(byAdding: .day, value: -day, to: PillieClock.now),
+            earlyLifetimePrice: showsEarlyLifetime ? "$34.99" : nil
+        )
+        reconcile(store: store)
+        NotificationCenter.default.post(name: .pillieDebugQADidApply, object: nil)
+    }
+
     static func applyPillPack(_ regimen: PackRegimen, cycleDay: Int, store: PillStore) {
         completeOnboarding()
         SubscriptionManager.shared.setPlusForTesting(true)
@@ -377,6 +407,8 @@ enum DebugQA {
         UserDefaults.standard.removeObject(forKey: TrialEndPaywallAutoPresentation.shownStorageKey)
         UserDefaults.standard.removeObject(forKey: TrialEndPaywallAutoPresentation.rollbackShownStorageKey)
         UserDefaults.standard.removeObject(forKey: HonestPaywallScreen.debugSuccessStateKey)
+        UserDefaults.standard.removeObject(forKey: LegacySunsetNoticeContent.shownStorageKey)
+        SubscriptionManager.shared.debugSetLegacySunset(start: nil)
     }
 
     private static func persistInstallCohort(_ cohort: TrialTermsCohort) {

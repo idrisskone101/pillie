@@ -28,3 +28,21 @@ Trial-end `paywall_viewed`, plan-selection, purchase, and restore events carry t
 - An offline or failed RevenueCat offerings refresh uses the ratified enabled default; a successful later launch still picks up an operator rollback.
 - App Store Connect configuration and RevenueCat package/entitlement mapping are operational release dependencies; attaching a build or submitting a version is not part of this decision.
 - ADR 0007 continues to govern trial granting, duration, Plus Access, warnings, and legacy expiry behavior.
+
+## 2026-12-08: legacy ends with a 7-day sunset
+
+Version 3 ends free reminders for grandfathered installs too. "Legacy remains legacy" above now holds only while the kill switch is off.
+
+**One value, recorded once.** `LegacySunset` holds the moment a non-paying pre-cutover install first opened version 3. It is saved in the Keychain beside the grant, so a reinstall cannot restart it, and clearing the grant keeps it. `LegacySunsetStart` records it once the install has finished onboarding, RevenueCat has answered, the hard paywall is enabled, and the install has no Plus access. An install with Plus or a running trial gets no sunset. If that access lapses later, the sunset starts then. Post-cutover installs never get one.
+
+**Terms flip when the free days end.** The sunset gives 7 more free days: the last free day is the start day plus 7, and reminders stop at the local midnight after it. `HardPaywallPolicy.terms` returns hard-paywall terms for a pre-cutover install only once its sunset has ended. During the free days, and with no sunset recorded, the terms stay legacy. `SubscriptionManager.trialEndTerms` is that one resolution, recomputed on every access refresh (launch, foreground, local midnight, clock change, entitlement change, kill-switch change), so Home, blocking, and reminders re-read it at the boundary.
+
+**No grant is needed for the wall.** An install that was entitled when the existing-user trial ran has no trial grant. The trial-end content, auto-presentation, and board resolver accept an ended sunset in place of a grant.
+
+**What the user sees.** A thank-you notice shows once over Home and wins over What's New, which waits for the next Home pass. Home shows a "Free until" chip and a strip ranked just below reminders-off. The plans screen is the classic layout with Close for every `paywall_design_v1` arm, and it is not an experiment exposure. After the free days the wall is the classic hard wall with no Close. Three notices fire: 3 days before the last free day at 20:00, on the last free day at 10:00, and the next day at the reminder time. Dose reminders are planned up to the sunset's end. Win-backs key off the same moment, without the expiry-day slot, which the third notice replaces. Plus users get none of this.
+
+**An early lifetime price, only when it exists.** These installs read the RevenueCat offering `early_user`. A lifetime package with product `com.idrisskone.pillie.plus.lifetime.early` adds a Lifetime row at its StoreKit price. Without that package, every lifetime mention is hidden. No price is written in the app.
+
+**The kill switch still rolls everyone back.** With `hard_paywall_enabled` false, no sunset starts, a recorded one is ignored, and terms are legacy.
+
+Trial-end paywall events from a pre-cutover install on hard terms carry `source = legacy_sunset`. The plans screen reports `surface = legacy_sunset`.

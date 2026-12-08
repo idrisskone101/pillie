@@ -1,0 +1,24 @@
+# ADR 0008 legacy sunset wall: day 8, the classic hard wall with no Close.
+# A relaunch presents it, the way the trial-end wall comes up.
+
+launch
+wait text Today 15
+openurl pillie://debug/legacy-sunset?day=8&lifetime=1&lang=en
+launch
+wait text "Free reminders have ended." 20
+expect text "pick up where you left off"
+expect text "Daily reminders come back"
+expect id paywallTile.lifetime
+expect id paywallRestoreButton
+expect-not id paywallClose
+shot wall-with-early-price
+
+# No trial grant at all: an install that was entitled when the trial
+# announcement ran and lapsed later.
+openurl pillie://debug/legacy-sunset?day=8&lifetime=0&grant=0&lang=en
+launch
+wait text "Free reminders have ended." 20
+expect-not id paywallTile.lifetime
+expect-not id paywallClose
+shot wall-no-grant-no-early-price
+openurl pillie://debug/trial-clear

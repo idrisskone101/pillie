@@ -1,0 +1,35 @@
+# ADR 0008 legacy sunset: the thank-you notice over Home on day 0 of the
+# 7 free days. Closing it keeps the days running and it never comes back.
+
+launch
+wait text Today 15
+openurl pillie://debug/legacy-sunset?day=0&lifetime=1&lang=en
+wait id legacySunsetNotice 15
+expect text "Thank you for being here from the start."
+expect text "more days free, on us"
+expect text "Your reminders stay free for 7 more days"
+expect text "After that, they continue with Pillie Plus"
+expect text "As a thank-you, lifetime is $34.99 for you"
+expect id legacySunsetNoticeSeeOptions
+shot notice-with-early-price
+
+tap --id legacySunsetNoticeNotNow
+gone id legacySunsetNotice
+wait id legacySunsetChip 10
+shot home-after-not-now
+launch
+wait text Today 15
+expect-not id legacySunsetNotice
+note the notice stays closed after a relaunch
+
+openurl pillie://debug/legacy-sunset?day=0&lifetime=0&lang=en
+wait id legacySunsetNotice 15
+expect-not text "As a thank-you, lifetime is"
+shot notice-without-early-price
+tap --id legacySunsetNoticeSeeOptions
+wait text "Keep your reminders." 15
+expect id paywallClose
+shot notice-see-options-plans
+tap --id paywallClose --element-type Button
+gone text "Keep your reminders."
+openurl pillie://debug/trial-clear

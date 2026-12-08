@@ -1,0 +1,35 @@
+# ADR 0008 legacy sunset plans screen: the classic layout with Close for
+# every design arm, Lifetime first only when the early price is on sale.
+
+launch
+wait text Today 15
+openurl pillie://debug/legacy-sunset?day=4&lifetime=1&lang=en
+wait id legacySunsetNotice 15
+tap --id legacySunsetNoticeNotNow
+gone id legacySunsetNotice
+tap --id homeLegacySunsetSeePlans
+wait text "Keep your reminders." 15
+expect text "a thank-you price for early users"
+expect text "Daily reminders stay on"
+expect id paywallTile.lifetime
+expect id paywallTile.annual
+expect id paywallTile.monthly
+expect id paywallClose
+expect id paywallRestoreButton
+shot plans-with-early-price
+tap --id paywallClose --element-type Button
+gone text "Keep your reminders."
+
+openurl pillie://debug/legacy-sunset?day=4&lifetime=0&lang=en
+wait id legacySunsetNotice 15
+tap --id legacySunsetNoticeNotNow
+gone id legacySunsetNotice
+tap --id legacySunsetChip
+wait text "Keep your reminders." 15
+expect-not id paywallTile.lifetime
+expect-not text "a thank-you price for early users"
+expect id paywallTile.annual
+shot plans-without-early-price
+tap --id paywallClose --element-type Button
+gone text "Keep your reminders."
+openurl pillie://debug/trial-clear
