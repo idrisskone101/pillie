@@ -1,0 +1,86 @@
+# The What's New panel (Views/WhatsNew) in every layout, from debug links that
+# put a release up over Home without touching the seen version. Then a tile
+# that opens History, a Plus-only tile for someone without Plus, and German.
+launch
+openurl pillie://debug/whats-new?version=off&seen=clear
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+
+openurl pillie://debug/whats-new?release=launch
+wait id whatsNewTile.garden 10
+sleep 1
+shot full-launch
+tap --id whatsNewClose
+gone id whatsNewPanel
+
+openurl pillie://debug/whats-new?release=two
+wait id whatsNewTile.new-look 10
+sleep 1
+shot two-features
+tap --id whatsNewClose
+gone id whatsNewPanel
+
+openurl pillie://debug/whats-new?release=single-notes
+wait text "Two more plots to plant" 10
+sleep 1
+shot one-feature-notes
+tap --id whatsNewClose
+gone id whatsNewPanel
+
+openurl pillie://debug/whats-new?release=single
+wait text "Use a sound of your own" 10
+sleep 1
+shot one-feature-alone
+tap --id whatsNewClose
+gone id whatsNewPanel
+
+openurl pillie://debug/whats-new?release=notes
+wait text "A little tidier" 10
+sleep 1
+shot notes-only-sheet
+tap --id whatsNewClose
+gone text "A little tidier"
+
+openurl pillie://debug/whats-new?release=five
+wait id whatsNewTile.history 10
+sleep 1
+shot five-features
+tap --id whatsNewClose
+gone id whatsNewPanel
+openurl pillie://debug/whats-new?release=six
+wait id whatsNewTile.follow-ups 10
+sleep 1
+shot six-draws-five
+gesture scroll-down
+sleep 1
+shot six-scrolled
+tap --id whatsNewTile.history
+gone id whatsNewPanel
+wait id historyMonthTitle 10
+shot routed-to-history
+
+openurl pillie://debug/trial-clear
+openurl pillie://debug/review-prompt?lang=en
+wait text Today 15
+openurl pillie://debug/whats-new?release=plus
+wait id whatsNewTile.sounds 10
+sleep 1
+shot plus-tag-free-user
+tap --id whatsNewTile.sounds
+wait id paywallClose 10
+shot plus-tile-paywall
+tap --id paywallClose --element-type Button
+gone id paywallClose
+wait id whatsNewPanel 10
+tap --id whatsNewClose
+gone id whatsNewPanel
+
+openurl pillie://debug/plus-home?lang=de
+wait label Einstellungen 15
+openurl pillie://debug/whats-new?release=launch
+wait id whatsNewTile.garden 10
+sleep 1
+shot full-launch-de
+tap --id whatsNewClose
+gone id whatsNewPanel
+openurl pillie://debug/plus-home?lang=en

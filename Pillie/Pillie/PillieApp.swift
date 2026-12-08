@@ -957,6 +957,37 @@ struct PillieApp: App {
                 info["reduceMotion"] = reduced == "1"
             }
             NotificationCenter.default.post(name: .pillieHistoryFold, object: nil, userInfo: info)
+        case "/whats-new":
+            // QA control: `version=3.0|off` runs the app as that marketing
+            // version (relaunch to take effect at launch), `seen=clear|<v>`
+            // sets the last seen version, and `release=<name>` puts up that
+            // panel now (WhatsNewDebugFixtures). `button=done` opens it the
+            // way Settings does. Presenting from here never marks it seen.
+            let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+            func value(_ name: String) -> String? { items.first { $0.name == name }?.value }
+            if let version = value("version") {
+                if AppVersion(version) != nil {
+                    UserDefaults.standard.set(version, forKey: WhatsNewSeenVersion.debugAppVersionKey)
+                } else {
+                    UserDefaults.standard.removeObject(forKey: WhatsNewSeenVersion.debugAppVersionKey)
+                }
+            }
+            if let seen = value("seen") {
+                if let version = AppVersion(seen) {
+                    WhatsNewSeenVersion.markSeen(version)
+                } else {
+                    UserDefaults.standard.removeObject(forKey: WhatsNewSeenVersion.storageKey)
+                }
+            }
+            if let name = value("release"), let release = WhatsNewDebugFixtures.release(named: name) {
+                let presentation = WhatsNewPresentation(
+                    release: release,
+                    source: value("button") == "done" ? .settings : .preview
+                )
+                DispatchQueue.main.async {
+                    NotificationCenter.default.post(name: .pillieDebugPresentWhatsNew, object: presentation)
+                }
+            }
         case "/review-prompt":
             // QA shortcut (#133): land on Home with an unbroken Streak past the pill
             // threshold so the Review Prompt's Sentiment Gate card surfaces and the

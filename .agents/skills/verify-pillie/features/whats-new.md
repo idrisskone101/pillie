@@ -1,0 +1,51 @@
+# What's New
+
+A release's "What's New" panel: one entry in `WhatsNewCatalog`
+(`Services/WhatsNew/WhatsNewCatalog.swift`), drawn by `WhatsNewPanel`
+(`Views/WhatsNew/`). `WhatsNewLayout.make` picks the layout from the entry's
+counts: the bento grid (two to five features), one full-width tile (with or
+without notes), or a short notes-only sheet.
+
+## When it shows
+
+`WhatsNewEligibility` decides at launch: onboarding complete, the splash
+gone, nothing else on screen or due (the update-trial sheet, the access
+check, Home's trial-end paywall, any presented controller), and a catalog
+entry at or below the app version that is newer than `whatsNewLastSeenVersion`.
+Dismissing the launch panel writes the current version there. Fresh installs
+are seeded with their own version, so they never see it. The real app is
+2.2.3 and the only entry is 3.0, so a normal run shows nothing.
+
+Settings > More has a "What's new" row (`#settingsWhatsNewRow`) when an entry
+exists at or below the app version. It reopens that entry with Done and does
+not touch the seen version.
+
+## Debug link
+
+`pillie://debug/whats-new` (`PillieApp.swift`, fixtures in
+`WhatsNewDebugFixtures.swift`):
+
+- `version=3.0|off` runs the app as that marketing version. Relaunch for the
+  launch check to see it.
+- `seen=clear|<version>` sets the last seen version.
+- `release=launch|two|single-notes|single|notes|five|six|plus` puts that panel
+  up now; `button=done` opens it the way Settings does. This never marks it seen.
+
+## Flows
+
+- `whats-new.flow`: every layout, a tile that opens History, the Plus tag and
+  upsell for a free user, and German.
+- `whats-new-launch.flow`: the panel on a real launch once, not on the next
+  launch, the Settings row reopening with Done, the row hidden on 2.2.3, and
+  the AccessibilityL text size.
+
+## Ids
+
+`#whatsNewPanel`, `#whatsNewClose` (Continue or Done), `#whatsNewNotes`,
+`#whatsNewTile.<feature id>` (`garden`, `new-look`, `sounds`, `history`,
+`follow-ups`).
+
+## Not reachable here
+
+- An iPhone SE height. The harness pins one iPhone 17 Pro simulator, so the
+  short-screen layout (compact row, 32 pt headline) is not driven by a flow.

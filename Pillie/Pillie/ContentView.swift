@@ -479,6 +479,9 @@ struct ContentView: View {
     .onReceive(NotificationCenter.default.publisher(for: .pillieDebugQADidApply)) { _ in
       evaluateExistingUserTrialGrant()
     }
+    .onReceive(NotificationCenter.default.publisher(for: .pillieDebugPresentWhatsNew)) { note in
+      whatsNew = note.object as? WhatsNewPresentation
+    }
     #endif
     .task {
       withAnimation(.easeOut(duration: 0.5)) {

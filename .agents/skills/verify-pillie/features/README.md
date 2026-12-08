@@ -22,6 +22,7 @@ One file per user-facing area. Each names the flows that drive it and the state 
 - [Settings](./settings.md) is every settings editor and the in-app language switch.
 - [Paywalls](./paywalls.md) is the four honest-paywall boards, Plus upsells, and the commerce verification states.
 - [Developer menu](./developer-menu.md) is the debug-only QA scenario sheet.
+- [What's New](./whats-new.md) is the release panel after an update and its Settings row.
 
 ## Harness flows
 

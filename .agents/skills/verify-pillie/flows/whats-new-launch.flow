@@ -1,0 +1,57 @@
+# What's New on a real launch: an existing user on version 3.0 sees the
+# panel once after the splash, Continue marks it seen, and the next launch
+# stays on Home. Settings then reopens it with Done; on the real 2.2.3 build
+# the row is hidden. Last, the panel at the AccessibilityL text size.
+launch
+openurl pillie://debug/plus-home?lang=en
+openurl pillie://debug/whats-new?version=3.0&seen=clear
+launch
+wait id whatsNewTile.garden 20
+sleep 1
+shot launch-shows-once
+tap --id whatsNewClose
+gone id whatsNewPanel
+launch
+wait text Today 15
+sleep 3
+expect-not id whatsNewPanel
+shot next-launch-stays-on-home
+
+tap --label Settings
+wait id settingsLanguageRow 10
+gesture scroll-down
+gesture scroll-down
+wait id settingsWhatsNewRow 10
+shot settings-row
+tap --id settingsWhatsNewRow
+wait id whatsNewTile.garden 10
+wait label Done 10
+sleep 1
+shot settings-reopens-with-done
+tap --id whatsNewClose
+gone id whatsNewPanel
+
+openurl pillie://debug/whats-new?version=off
+launch
+wait text Today 15
+tap --label Settings
+wait id settingsLanguageRow 10
+gesture scroll-down
+gesture scroll-down
+sleep 1
+expect-not id settingsWhatsNewRow
+shot settings-row-hidden-on-2-2-3
+
+launch -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+openurl pillie://debug/whats-new?release=launch
+wait id whatsNewTile.garden 10
+sleep 1
+shot large-text-top
+swipe --start-x 200 --start-y 600 --end-x 200 --end-y 160 --duration 0.6
+sleep 1
+shot large-text-scrolled
+tap --id whatsNewClose
+gone id whatsNewPanel
+openurl pillie://debug/whats-new?seen=clear
