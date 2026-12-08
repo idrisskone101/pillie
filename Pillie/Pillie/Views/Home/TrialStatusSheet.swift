@@ -31,7 +31,6 @@ struct TrialIndicatorBadge: View {
             .background(PillieTheme.coralLight, in: Capsule())
         }
         .buttonStyle(.plain)
-        .accessibilityIdentifier("trialIndicator")
     }
 }
 

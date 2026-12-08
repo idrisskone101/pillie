@@ -19,6 +19,9 @@ struct ContentView: View {
   @State private var updateTrialWantsBlockerSetup = false
   @State private var showUpdateTrialBlockerSetup = false
   @State private var whatsNew: WhatsNewPresentation?
+  @State private var legacySunsetNotice: LegacySunsetNoticeContent?
+  @State private var legacySunsetWantsPlans = false
+  @State private var showLegacySunsetPlans = false
   @State private var whatsNewCheckScheduled = false
   @Environment(\.scenePhase) private var scenePhase
   @State private var onboardingCommerceResolution = CommerceResolutionAttempt()
@@ -39,7 +42,8 @@ struct ContentView: View {
   private var onboardingTrialEndTerms: TrialEndAccessTerms {
     HardPaywallPolicy.terms(
       for: currentTrialTermsCohort,
-      hardPaywallEnabled: subscriptionManager.hardPaywallEnabled
+      hardPaywallEnabled: subscriptionManager.hardPaywallEnabled,
+      legacySunset: subscriptionManager.legacySunsetPhase()
     )
   }
 
@@ -60,6 +64,7 @@ struct ContentView: View {
       hardPaywallEnabled: subscriptionManager.hardPaywallEnabled,
       entitlementResolved: subscriptionManager.hasResolvedEntitlement,
       configurationResolved: subscriptionManager.hasResolvedHardPaywallConfiguration,
+      legacySunset: subscriptionManager.legacySunsetPhase(now: now),
       calendar: .current,
       now: now
     )
@@ -391,19 +396,28 @@ struct ContentView: View {
 	            .transition(.opacity)
 	            .onAppear {
 	              evaluateExistingUserTrialGrant()
+	              evaluateLegacySunset()
 	              scheduleWhatsNewCheck()
 	            }
 	            .onChange(of: subscriptionManager.hasResolvedEntitlement) { _, _ in
 	              // Entitlement usually resolves after the first render — re-run
 	              // the check once RevenueCat state is actually known.
 	              evaluateExistingUserTrialGrant()
+	              evaluateLegacySunset()
 	              scheduleWhatsNewCheck()
 	            }
 	            .onChange(of: subscriptionManager.hasResolvedHardPaywallConfiguration) { _, _ in
+	              evaluateLegacySunset()
 	              scheduleWhatsNewCheck()
 	            }
+	            .onChange(of: subscriptionManager.hasPlusAccess) { _, _ in
+	              // A lapsed subscription or an expired trial starts the sunset then.
+	              evaluateLegacySunset()
+	            }
 	            .onChange(of: scenePhase) { _, phase in
-	              if phase == .active { scheduleWhatsNewCheck() }
+	              guard phase == .active else { return }
+	              evaluateLegacySunset()
+	              scheduleWhatsNewCheck()
 	            }
 	            .sheet(
 	              isPresented: $showUpdateTrialAnnouncement,
@@ -437,6 +451,37 @@ struct ContentView: View {
 	              // runs under the freshly granted trial's Plus Access, so a valid
 	              // save activates blocking exactly like any Plus user's.
 	              BlockedAppsEditor(surface: .updateTrial)
+	            }
+	            .fullScreenCover(
+	              item: $legacySunsetNotice,
+	              onDismiss: {
+	                // The plans open only once the notice has fully gone.
+	                if legacySunsetWantsPlans {
+	                  legacySunsetWantsPlans = false
+	                  showLegacySunsetPlans = true
+	                }
+	              }
+	            ) { content in
+	              LegacySunsetNoticeView(
+	                content: content,
+	                onSeeOptions: {
+	                  ProductAnalyticsTelemetry.live.legacySunsetNoticeOptionsTapped()
+	                  legacySunsetWantsPlans = true
+	                  legacySunsetNotice = nil
+	                },
+	                onNotNow: {
+	                  ProductAnalyticsTelemetry.live.legacySunsetNoticeDismissed()
+	                  legacySunsetNotice = nil
+	                }
+	              )
+	              .onAppear { ProductAnalyticsTelemetry.live.legacySunsetNoticeViewed() }
+	            }
+	            .fullScreenCover(isPresented: $showLegacySunsetPlans) {
+	              HonestPaywallHost(
+	                entry: .legacySunset,
+	                surface: .legacySunset,
+	                onDismiss: { showLegacySunsetPlans = false }
+	              )
 	            }
 	            .whatsNewPanel($whatsNew)
 	          }
@@ -478,6 +523,7 @@ struct ContentView: View {
     }
     .onReceive(NotificationCenter.default.publisher(for: .pillieDebugQADidApply)) { _ in
       evaluateExistingUserTrialGrant()
+      evaluateLegacySunset()
     }
     .onReceive(NotificationCenter.default.publisher(for: .pillieDebugPresentWhatsNew)) { note in
       whatsNew = note.object as? WhatsNewPresentation
@@ -590,6 +636,9 @@ struct ContentView: View {
   private var isOtherRootPresentationActive: Bool {
     showUpdateTrialAnnouncement
       || showUpdateTrialBlockerSetup
+      || legacySunsetNotice != nil
+      || showLegacySunsetPlans
+      || legacySunsetNoticeIsDue
       || rootCommerceGate == .verifyingAccess
       || trialEndPaywallIsDue
       || Self.rootIsPresenting
@@ -608,9 +657,14 @@ struct ContentView: View {
     #else
     let now = Date()
     #endif
+    let legacySunset = manager.legacySunsetPhase(now: now)
     return TrialEndPaywallAutoPresentation.shouldPresent(
       state: manager.plusAccessState,
-      terms: HardPaywallPolicy.terms(for: cohort, hardPaywallEnabled: manager.hardPaywallEnabled),
+      terms: HardPaywallPolicy.terms(
+        for: cohort,
+        hardPaywallEnabled: manager.hardPaywallEnabled,
+        legacySunset: legacySunset
+      ),
       termsCohort: cohort,
       entitlementResolved: true,
       configurationResolved: true,
@@ -618,9 +672,52 @@ struct ContentView: View {
       rollbackAlreadyShown: UserDefaults.standard.bool(
         forKey: TrialEndPaywallAutoPresentation.rollbackShownStorageKey
       ),
+      legacySunset: legacySunset,
       calendar: .current,
       now: now
     )
+  }
+
+  private var legacySunsetNoticeIsDue: Bool {
+    LegacySunsetNoticeContent.isDue(
+      offer: subscriptionManager.legacySunsetOffer,
+      hasPlusAccess: subscriptionManager.hasPlusAccess,
+      alreadyShown: UserDefaults.standard.bool(forKey: LegacySunsetNoticeContent.shownStorageKey),
+      calendar: .current,
+      now: Date()
+    )
+  }
+
+  /// ADR 0008: a grandfathered install that does not pay starts its 7 free
+  /// days on the first launch of this version where commerce state is known,
+  /// then sees the thank-you notice once. `LegacySunsetStart` decides; the
+  /// manager writes the start date once.
+  private func evaluateLegacySunset() {
+    guard !isLoading else { return }
+    let manager = subscriptionManager
+    let decision = LegacySunsetStart.evaluate(
+      LegacySunsetStart.State(
+        termsCohort: manager.resolvedTermsCohort,
+        alreadyStarted: manager.legacySunset != nil,
+        isOnboardingComplete: !OnboardingFlow.isOnboardingActive(rawStep: onboardingStep),
+        isEntitlementResolved: manager.hasResolvedEntitlement,
+        isConfigurationResolved: manager.hasResolvedHardPaywallConfiguration,
+        hardPaywallEnabled: manager.hardPaywallEnabled,
+        hasPlusAccess: manager.hasPlusAccess
+      )
+    )
+    if decision == .start {
+      manager.startLegacySunset()
+    }
+    guard legacySunsetNoticeIsDue, legacySunsetNotice == nil, whatsNew == nil,
+          !showUpdateTrialAnnouncement, !Self.rootIsPresenting,
+          let offer = manager.legacySunsetOffer,
+          let content = LegacySunsetNoticeContent.make(offer: offer, calendar: .current, now: Date())
+    else { return }
+    UserDefaults.standard.set(true, forKey: LegacySunsetNoticeContent.shownStorageKey)
+    // Same one-tick deferral as Home's covers: a write from inside an
+    // update pass can be rolled back.
+    DispatchQueue.main.async { legacySunsetNotice = content }
   }
 
   /// Home presents its sheets and covers from inside the tab panes, and they
@@ -845,6 +942,7 @@ struct ContentView: View {
       hardPaywallEnabled: subscriptionManager.hardPaywallEnabled,
       entitlementResolved: subscriptionManager.hasResolvedEntitlement,
       configurationResolved: subscriptionManager.hasResolvedHardPaywallConfiguration,
+      legacySunset: subscriptionManager.legacySunsetPhase(now: now),
       calendar: .current,
       now: now
     )
