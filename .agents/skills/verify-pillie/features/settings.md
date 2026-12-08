@@ -61,6 +61,25 @@ navigation bar is hidden; the left-edge swipe still goes back.
   `#reminder-words-cancel`, checkmark `#reminder-words-done`, Reset
   `#reminder-words-reset`), a Tone control (`#reminder-tone-gentle` …) and
   pinned Save/Cancel; a free account gets a `PlusUpsellSheet` instead. `CustomReminderMessagesEditor.swift`.
+- `settings-reminder-sound` - "Reminder sound" (`#settingsReminderSoundRow`,
+  under Reminder messages; value is the first reminder's sound, "iPhone
+  default", or "Shuffle") opens `ReminderSoundSheet`
+  (`Views/Settings/ReminderSound/`) for Plus accounts; a free account gets a
+  `PlusUpsellSheet`. Two tabs (`#reminderSoundTabFirst`,
+  `#reminderSoundTabFollowUps`). First reminder: a Shuffle switch
+  (`#reminderSoundShuffle`, "A new sound each day" or "N in the mix"), then
+  iPhone default (`#reminderSound_system`) and 19 sounds in Calm, Nature,
+  Cute and Funny (`#reminderSound_<file stem>`, e.g. `#reminderSound_kalimba`).
+  A tap picks the sound and plays it; the round play button (VoiceOver "Play
+  Kalimba") only plays. With Shuffle on, the rows become checkboxes for the
+  mix, and the last one cannot be unchecked. Follow-ups: "Same as first
+  reminder" (`#reminderSound_same_as_first`, naming that sound) over the same
+  list. "Send me a test" (`#reminderSoundTest`) sends one notification 5 s out
+  with the visible tab's sound (id `pillie_sound_test`, outside the managed
+  reminder ids) and reads "Coming in 5 seconds…" meanwhile; with
+  notifications off it reads "Turn on notifications". Each change saves and
+  reschedules: pending reminders keep their ids and come back with the new
+  sound (`soundName` in `userInfo`).
 - `settings-supply-reminder` - "Supply reminder" ("5 days before", "1 patch
   left" for the patch, "Off" when switched off; hidden entirely for the ring
   method) pushes `SupplyReminderScreen` (ENG-271): a switch
@@ -166,6 +185,10 @@ navigation bar is hidden; the left-edge swipe still goes back.
   the steppers and leaves the 08:00 reminder alone; back on returns the count
   it had. Ends on the Supply reminder sheet, whose date line
   (`#supplyReminderDate`) says the reminder comes once per pack.
+- `flows/settings-reminder-sound.flow` - on `/plus-home`, the row reads
+  "iPhone default", the sheet opens on First reminder, Kalimba is picked,
+  Follow-ups shows "Same as first reminder" naming Kalimba, Shuffle on reads
+  "1 in the mix", and after the close button the row reads "Shuffle".
 - `flows/settings-supply-reminder.flow` (ENG-271) — pins the clock on pill
   17 of 21 + 7, grants notifications, and dumps the pending requests to
   `app.log` three times: the `pillie_refill_reminder_` request fires on the
