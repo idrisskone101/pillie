@@ -459,6 +459,8 @@ struct ContentView: View {
 	                if legacySunsetWantsPlans {
 	                  legacySunsetWantsPlans = false
 	                  showLegacySunsetPlans = true
+	                } else {
+	                  scheduleWhatsNewCheck()
 	                }
 	              }
 	            ) { content in
@@ -484,6 +486,18 @@ struct ContentView: View {
 	              )
 	            }
 	            .whatsNewPanel($whatsNew)
+	            .onChange(of: showLegacySunsetPlans) { _, showing in
+	              if !showing { scheduleWhatsNewCheck() }
+	            }
+	            .onChange(of: whatsNew == nil) { _, closed in
+	              // A sunset that started under the panel gives its notice now.
+	              guard closed else { return }
+	              Task { @MainActor in
+	                // The panel is still leaving the screen on this pass.
+	                try? await Task.sleep(for: .milliseconds(600))
+	                evaluateLegacySunset()
+	              }
+	            }
 	          }
 	        }
         }

@@ -243,11 +243,13 @@ enum DebugQA {
                 blockerConfigured: true,
                 success: false
             )
+        // Legacy terms after the trial now exist only with the kill switch off:
+        // with it on, a pre-cutover install starts its sunset (ADR 0008).
         case .trialExpiredGrandfatherBlocker:
             applyExpiredPaywall(
                 store: store,
                 cohort: .preCutover,
-                hardPaywallEnabled: true,
+                hardPaywallEnabled: false,
                 blockerConfigured: true,
                 success: false
             )
@@ -255,7 +257,7 @@ enum DebugQA {
             applyExpiredPaywall(
                 store: store,
                 cohort: .preCutover,
-                hardPaywallEnabled: true,
+                hardPaywallEnabled: false,
                 blockerConfigured: false,
                 success: false
             )
@@ -272,7 +274,7 @@ enum DebugQA {
             applyExpiredPaywall(
                 store: store,
                 cohort: .preCutover,
-                hardPaywallEnabled: true,
+                hardPaywallEnabled: false,
                 blockerConfigured: false,
                 success: false,
                 pack: .freshReinstall()
