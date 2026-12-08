@@ -21,6 +21,13 @@ struct LegacySunset: Equatable {
         /// the last free day.
         case free(daysLeft: Int)
         case ended
+
+        /// The count every surface shows: free days left counting today, 8 on
+        /// the start day down to 1 on the last free day, so no number repeats.
+        var freeDaysCountingToday: Int? {
+            guard case .free(let daysLeft) = self else { return nil }
+            return daysLeft + 1
+        }
     }
 
     /// Start of the last day with free reminders: the start day plus 7.

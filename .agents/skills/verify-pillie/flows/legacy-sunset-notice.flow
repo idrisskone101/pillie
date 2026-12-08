@@ -6,7 +6,7 @@ openurl pillie://debug/legacy-sunset?day=0&lifetime=1&lang=en
 wait id legacySunsetNotice 15
 expect text "Thank you for being here from the start."
 expect text "more days free, on us"
-expect text "Your reminders stay free for 7 more days"
+expect text "Your reminders stay free for 8 more days"
 expect text "After that, they continue with Pillie Plus"
 expect text "As a thank-you, lifetime is $34.99 for you"
 expect id legacySunsetNoticeSeeOptions

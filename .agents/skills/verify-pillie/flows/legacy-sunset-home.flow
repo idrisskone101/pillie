@@ -9,6 +9,7 @@ gone id legacySunsetNotice
 wait id homeLegacySunsetStrip 10
 expect id legacySunsetChip
 expect text "Free reminders end"
+expect text "4"
 expect id homeLegacySunsetSeePlans
 shot home-day-4
 
@@ -18,6 +19,7 @@ tap --id legacySunsetNoticeNotNow
 gone id legacySunsetNotice
 wait id homeLegacySunsetStrip 10
 expect text "Tomorrow, on"
+expect text "2"
 shot home-day-6
 
 openurl pillie://debug/legacy-sunset?day=7&lifetime=1&lang=en
@@ -26,5 +28,6 @@ tap --id legacySunsetNoticeNotNow
 gone id legacySunsetNotice
 wait text "Last free day" 10
 expect text "Reminders end tonight"
+expect text "1"
 shot home-last-free-day
 openurl pillie://debug/trial-clear

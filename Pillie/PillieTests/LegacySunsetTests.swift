@@ -121,11 +121,11 @@ struct LegacySunsetNoticeContentTests {
 
     @Test func `Day 0 thanks the user and names the last free day`() throws {
         let content = try #require(notice(price: "$34.99", now: date(2026, 11, 17, 19)))
-        #expect(content.tileNumber == "7")
+        #expect(content.tileNumber == "8")
         #expect(content.handwritten == "more days free, on us")
         #expect(content.title == "Thank you for being here from the start.")
         #expect(content.body.hasSuffix("Your reminders stay free until **Tuesday, November 24**, then continue with Pillie Plus."))
-        #expect(content.freeRow == "Your reminders stay free for 7 more days")
+        #expect(content.freeRow == "Your reminders stay free for 8 more days")
         #expect(content.thenRow == "After that, they continue with Pillie Plus")
         #expect(content.earlyPriceRow == "As a thank-you, lifetime is $34.99 for you")
         #expect(content.promise == "We’ll remind you 3 days before and again on the last day.")
@@ -167,10 +167,10 @@ struct LegacySunsetHomeContentTests {
         LegacySunsetHomeContent.make(sunset: sunset, calendar: paris, now: now, locale: english)
     }
 
-    @Test func `Day 0 is calm and counts 7 days`() throws {
+    @Test func `Day 0 is calm and counts today too`() throws {
         let content = try #require(home(date(2026, 11, 17, 19)))
         #expect(content.chipLabel == "Free until Nov 24")
-        #expect(content.markNumber == "7")
+        #expect(content.markNumber == "8")
         #expect(content.urgency == .calm)
         #expect(content.title == "Free reminders end")
         #expect(content.line == "In 7 days, on Nov 24")
@@ -180,14 +180,14 @@ struct LegacySunsetHomeContentTests {
     @Test func `The last 3 days turn amber`() throws {
         let content = try #require(home(date(2026, 11, 21, 9)))
         #expect(content.urgency == .soon)
-        #expect(content.markNumber == "3")
+        #expect(content.markNumber == "4")
         #expect(content.line == "In 3 days, on Nov 24")
     }
 
     @Test func `The day before says tomorrow`() throws {
         let content = try #require(home(date(2026, 11, 23, 9)))
         #expect(content.line == "Tomorrow, on Nov 24")
-        #expect(content.markNumber == "1")
+        #expect(content.markNumber == "2")
     }
 
     @Test func `The last free day says tonight`() throws {
@@ -196,6 +196,20 @@ struct LegacySunsetHomeContentTests {
         #expect(content.markNumber == "1")
         #expect(content.title == "Last free day")
         #expect(content.line == "Reminders end tonight")
+    }
+
+    @Test func `The mark counts down 8 to 1 without a repeat`() {
+        let marks = (17...24).compactMap { home(date(2026, 11, $0, 9))?.markNumber }
+        #expect(marks == ["8", "7", "6", "5", "4", "3", "2", "1"])
+        let tiles = (17...24).compactMap { day in
+            LegacySunsetNoticeContent.make(
+                offer: LegacySunsetOffer(sunset: sunset, earlyLifetimePrice: nil),
+                calendar: paris,
+                now: date(2026, 11, day, 9),
+                locale: english
+            )?.tileNumber
+        }
+        #expect(tiles == marks)
     }
 
     @Test func `Home shows nothing once it has ended`() {
