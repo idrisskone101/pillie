@@ -561,6 +561,17 @@ struct PillieApp: App {
         defer { applyDebugTrialLength(from: url) }
 
         switch url.path {
+        case "/garden":
+            let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems
+            let number = { (name: String) in query?.first(where: { $0.name == name })?.value.flatMap(Int.init) }
+            let sample = Garden.sample(
+                days: number("days") ?? 9,
+                missed: number("missed") ?? 0,
+                poured: query?.first(where: { $0.name == "water" })?.value == "poured",
+                today: DayStamp(store.today)
+            )
+            NotificationCenter.default.post(name: .pillieDebugGarden, object: sample)
+            NotificationCenter.default.post(name: .pillieOpenTab, object: PillieTab.garden)
         case "/posthog-smoke":
             ProductAnalyticsTelemetry.live.appLaunched(source: .home)
             ProductAnalyticsTelemetry.live.onboardingStarted(step: .welcome)
