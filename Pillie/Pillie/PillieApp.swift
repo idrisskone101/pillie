@@ -252,6 +252,8 @@ struct PillieApp: App {
     @State private var store: PillStore
     @State private var languagePreference = AppLanguagePreference()
     @State private var showFirstInterventionConfirmation = false
+    /// Recorder mode, over everything.
+    @State private var friendRecorder: FriendRecorderStart?
     #if DEBUG
     @State private var showsPackCardGallery = false
     /// `pillie://debug/pack-card?card=a2-late` shows that one card.
@@ -381,6 +383,14 @@ struct PillieApp: App {
                 }
                 .onOpenURL { url in
                     open(IncomingLink(url))
+                }
+                .onReceive(NotificationCenter.default.publisher(for: .pillieOpenFriendRecorder)) { _ in
+                    friendRecorder = .intro
+                }
+                .fullScreenCover(item: $friendRecorder) { start in
+                    FriendRecorderView(start: start) { friendRecorder = nil }
+                        .environment(\.locale, languagePreference.locale)
+                        .preferredColorScheme(.light)
                 }
                 #if DEBUG
                 .fullScreenCover(isPresented: $showsPackCardGallery) {
@@ -557,7 +567,9 @@ struct PillieApp: App {
         case .debug(let url):
             handleDebugDeepLink(url)
         #endif
-        case .friendRecorder, .unknown:
+        case .friendRecorder:
+            friendRecorder = .intro
+        case .unknown:
             os.Logger(subsystem: "com.idrisskone.pillie", category: "links")
                 .info("Pillie ignored a link it does not open")
         }
@@ -779,7 +791,8 @@ struct PillieApp: App {
         case "/sound-shared":
             // QA shortcut: a sound file someone sent, opened in Pillie. It goes
             // through the same router as a real one. `kind=text` sends a text
-            // file named like a voice memo, which the import refuses.
+            // file named like a voice memo, which the import refuses;
+            // `kind=m4a` sends what recorder mode shares.
             let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems
             let name = items?.first(where: { $0.name == "preset" })?.value ?? PresetSound.owl.rawValue
             let kind = items?.first(where: { $0.name == "kind" })?.value
@@ -790,12 +803,14 @@ struct PillieApp: App {
                 return
             }
             SubscriptionManager.shared.setPlusForTesting(true)
-            do {
-                let file = try ReminderSoundDebugShared.write(preset, kind: kind)
-                open(IncomingLink(file))
-            } catch {
-                os.Logger(subsystem: "com.idrisskone.pillie", category: "qa")
-                    .error("Pillie QA sound-shared could not write its file: \(error.localizedDescription, privacy: .public)")
+            Task {
+                do {
+                    let file = try await ReminderSoundDebugShared.write(preset, kind: kind)
+                    open(IncomingLink(file))
+                } catch {
+                    os.Logger(subsystem: "com.idrisskone.pillie", category: "qa")
+                        .error("Pillie QA sound-shared could not write its file: \(error.localizedDescription, privacy: .public)")
+                }
             }
         case "/request-notification-permission":
             // QA control (#168): surface the system notification prompt on
