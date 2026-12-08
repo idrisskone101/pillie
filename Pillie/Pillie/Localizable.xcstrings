@@ -202243,7 +202243,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Record it, or use a video or a file"
+            "value": "Record it, or get a friend to"
           }
         }
       }
@@ -202920,6 +202920,248 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "reminder_sound.friend.tile.title": {
+      "comment": "Tile on Add your own sound that opens Ask a friend [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask a friend"
+          }
+        }
+      }
+    },
+    "reminder_sound.friend.tile.detail": {
+      "comment": "Line under Ask a friend on its tile [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They record it for you"
+          }
+        }
+      }
+    },
+    "reminder_sound.friend.title": {
+      "comment": "Header of the Ask a friend screen [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask a friend"
+          }
+        }
+      }
+    },
+    "reminder_sound.friend.headline": {
+      "comment": "Big title on Ask a friend [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let them nag you"
+          }
+        }
+      }
+    },
+    "reminder_sound.friend.subtitle": {
+      "comment": "Line under the big title on Ask a friend [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They record a sound in Pillie and send it back to you."
+          }
+        }
+      }
+    },
+    "reminder_sound.friend.message": {
+      "comment": "Message sent to a friend with Pillie's App Store link after it. Must not say what the reminder is for. The quoted part must match onboarding.welcome.friend_recorder [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Will you record my reminder sound? Get Pillie, tap \"Recording a sound for a friend?\" and say anything, up to 30 seconds."
+          }
+        }
+      }
+    },
+    "reminder_sound.friend.store_note": {
+      "comment": "Under the message preview on Ask a friend: what the friend sees when they open the link [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The link opens Pillie's App Store page, which says Pillie is a birth control reminder."
+          }
+        }
+      }
+    },
+    "reminder_sound.friend.step.send": {
+      "comment": "Ask a friend, step 1 of 3 [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send them the link."
+          }
+        }
+      }
+    },
+    "reminder_sound.friend.step.record": {
+      "comment": "Ask a friend, step 2 of 3. The quoted part must match onboarding.welcome.friend_recorder [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They get Pillie and tap \"Recording a sound for a friend?\" on its first screen."
+          }
+        }
+      }
+    },
+    "reminder_sound.friend.step.add": {
+      "comment": "Ask a friend, step 3 of 3 [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They send the sound back. Open it in Pillie to add it."
+          }
+        }
+      }
+    },
+    "reminder_sound.friend.android": {
+      "comment": "Small line on Ask a friend for friends without an iPhone [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Friend on Android? They can send you a voice memo instead."
+          }
+        }
+      }
+    },
+    "reminder_sound.friend.send": {
+      "comment": "Button on Ask a friend that opens the share sheet [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send the link"
+          }
+        }
+      }
+    },
+    "reminder_sound.recorder.intro.title": {
+      "comment": "Title when a friend opens Pillie to record a sound for someone [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record a sound for your friend"
+          }
+        }
+      }
+    },
+    "reminder_sound.recorder.intro.subtitle": {
+      "comment": "Line under the recorder title [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up to 30 seconds. They'll hear it when it's time."
+          }
+        }
+      }
+    },
+    "reminder_sound.recorder.intro.start": {
+      "comment": "Button that opens Record for a friend [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start recording"
+          }
+        }
+      }
+    },
+    "reminder_sound.recorder.prompt": {
+      "comment": "Line under the waveform while a friend records [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Say anything you want them to hear."
+          }
+        }
+      }
+    },
+    "reminder_sound.recorder.send": {
+      "comment": "Button on Pick the best part in recorder mode; opens the share sheet [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send it back"
+          }
+        }
+      }
+    },
+    "reminder_sound.recorder.file_name": {
+      "comment": "File name of a shared sound when its name has nothing usable [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A sound for you"
+          }
+        }
+      }
+    },
+    "reminder_sound.recorder.done.title": {
+      "comment": "Shown after the share sheet closes in recorder mode [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent? You're done."
+          }
+        }
+      }
+    },
+    "reminder_sound.recorder.done.again": {
+      "comment": "Button on the recorder's done screen [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record another"
+          }
+        }
+      }
+    },
+    "reminder_sound.recorder.done.close": {
+      "comment": "Button on the recorder's done screen [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "onboarding.welcome.friend_recorder": {
+      "comment": "Small link under the first onboarding screen's button, for someone who installed Pillie to record a sound for a friend [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recording a sound for a friend?"
           }
         }
       }
