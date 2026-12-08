@@ -9,7 +9,7 @@ import UserNotifications
 /// Turns a sound choice into what a notification plays. A preset lives in the
 /// app bundle; a person's own sound lives in Library/Sounds, where iOS also
 /// looks for notification sounds.
-enum ReminderSoundFile {
+nonisolated enum ReminderSoundFile {
     /// The file name a notification plays, or nil for the iPhone's own sound.
     /// An own sound whose file is gone falls back to the iPhone's sound.
     static func name(
