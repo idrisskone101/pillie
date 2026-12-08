@@ -10,12 +10,17 @@ import SwiftUI
 /// the part to keep, Listen, the four voices, a name, and Save. Listen plays
 /// the rendered file, the same one Save keeps, so what you hear is what you get.
 struct ReminderSoundTrimScreen: View {
-    @Binding var draft: SoundDraft
+    /// The draft as it arrived. The person's edits live here, in this screen,
+    /// so a drag redraws this screen and nothing behind it.
+    let initial: SoundDraft
     let shown: Bool
     let player: ReminderSoundPreviewPlayer
+    /// "Save sound", or "Send it back" in recorder mode.
+    var saveTitleKey = "reminder_sound.trim.save"
     let onBack: () -> Void
-    /// Adds the rendered sound to the library and picks it.
-    let onSave: (RenderedSound) throws -> Void
+    /// Keeps the edited draft's rendered file: the library adds it, recorder
+    /// mode shares it. A throw shows the "didn't save" line.
+    let onSave: (SoundDraft, RenderedSound) async throws -> Void
 
     @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
@@ -25,6 +30,10 @@ struct ReminderSoundTrimScreen: View {
     @State private var isRendering = false
     @State private var isSaving = false
     @State private var failed = false
+    @State private var trim: ClosedRange<TimeInterval>?
+    @State private var effect: SoundEffect?
+    /// Nil until the person types, so a suggested name can still be cleared.
+    @State private var name: String?
     @FocusState private var nameFocused: Bool
 
     private static let logger = Logger(subsystem: "com.idrisskone.pillie", category: "reminder-sound")
@@ -34,7 +43,19 @@ struct ReminderSoundTrimScreen: View {
         let effect: SoundEffect
     }
 
+    private var draft: SoundDraft {
+        var draft = initial
+        draft.trim = trim ?? initial.trim
+        draft.effect = effect ?? initial.effect
+        draft.name = name ?? initial.name
+        return draft
+    }
+
     private var key: RenderKey { RenderKey(trim: draft.trim, effect: draft.effect) }
+
+    private var trimBinding: Binding<ClosedRange<TimeInterval>> {
+        Binding(get: { trim ?? initial.trim }, set: { trim = $0 })
+    }
 
     private var isListening: Bool {
         guard let rendered, rendered.key == key else { return false }
@@ -95,7 +116,7 @@ struct ReminderSoundTrimScreen: View {
 
     private var trimCard: some View {
         VStack(spacing: 12) {
-            ReminderSoundTrimWaveform(peaks: draft.peaks, duration: draft.duration, trim: $draft.trim)
+            ReminderSoundTrimWaveform(peaks: initial.peaks, duration: initial.duration, trim: trimBinding)
             HStack {
                 Text(PillieLocalization.formatted(
                     "reminder_sound.trim.seconds",
@@ -146,7 +167,7 @@ struct ReminderSoundTrimScreen: View {
                 let isSelected = draft.effect == effect
                 Button {
                     withAnimation(PillieMotion.animation(for: .commitSpring, accessibilityReduceMotion: accessibilityReduceMotion)) {
-                        draft.effect = effect
+                        self.effect = effect
                     }
                 } label: {
                     VStack(spacing: 6) {
@@ -167,6 +188,7 @@ struct ReminderSoundTrimScreen: View {
                         in: RoundedRectangle(cornerRadius: 20, style: .continuous)
                     )
                     .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                    .modifier(ReminderSoundPop(trigger: draft.effect, isActive: isSelected, from: 0.92, spring: .commitSpring))
                 }
                 .buttonStyle(SettingsPressStyle())
                 .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
@@ -177,17 +199,12 @@ struct ReminderSoundTrimScreen: View {
 
     private var nameField: some View {
         HStack(spacing: 12) {
-            TextField(string(draft.source.defaultNameKey), text: $draft.name)
+            TextField(string(draft.source.defaultNameKey), text: nameBinding)
                 .font(.pillie(17, weight: .medium))
                 .foregroundStyle(PillieTheme.textPrimary)
                 .submitLabel(.done)
                 .focused($nameFocused)
                 .accessibilityIdentifier("reminderSoundNameField")
-                .onChange(of: draft.name) { _, name in
-                    if name.count > CustomSound.nameLimit {
-                        draft.name = String(name.prefix(CustomSound.nameLimit))
-                    }
-                }
             Text(string("reminder_sound.trim.name"))
                 .font(.pillie(14))
                 .foregroundStyle(PillieTheme.textMuted)
@@ -200,13 +217,21 @@ struct ReminderSoundTrimScreen: View {
         .onTapGesture { nameFocused = true }
     }
 
+    /// Starts on the draft's suggested name; cut to the row's limit as it is typed.
+    private var nameBinding: Binding<String> {
+        Binding(
+            get: { name ?? initial.name },
+            set: { name = String($0.prefix(CustomSound.nameLimit)) }
+        )
+    }
+
     private var saveButton: some View {
         Button(action: save) {
             ZStack {
                 if isSaving {
                     ProgressView().tint(.white)
                 } else {
-                    Text(string("reminder_sound.trim.save"))
+                    Text(string(saveTitleKey))
                         .font(.pillie(18, weight: .bold))
                         .foregroundStyle(.white)
                 }
@@ -241,7 +266,7 @@ struct ReminderSoundTrimScreen: View {
             defer { isSaving = false }
             guard let sound = await render() else { return }
             do {
-                try onSave(sound)
+                try await onSave(draft, sound)
                 // The library moved the file; nothing is left to discard.
                 rendered = nil
             } catch {

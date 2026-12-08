@@ -19,8 +19,10 @@ struct ReminderSoundAddFlowLayer: View {
     let addCardFrame: CGRect?
     /// Your sounds rows, in the sheet's coordinate space.
     let rowFrames: [UUID: CGRect]
-    /// Whether the debug link opened the flow straight on a draft.
+    /// Whether the flow opened straight on a draft (a shared file, or the debug link).
     let opensOnDraft: Bool
+    /// The white screen has landed on the new row: its check can pop.
+    let onLanded: (UUID) -> Void
 
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
     @Environment(\.locale) private var locale
@@ -103,10 +105,7 @@ struct ReminderSoundAddFlowLayer: View {
             .transition(.opacity)
         case .trim(let draft):
             ReminderSoundTrimScreen(
-                draft: Binding(
-                    get: { draft },
-                    set: { flow?.step = .trim($0) }
-                ),
+                initial: draft,
                 shown: motion.detailShown,
                 player: player,
                 onBack: closeDetail,
@@ -225,8 +224,8 @@ struct ReminderSoundAddFlowLayer: View {
 
     /// Keeps the file, picks it on the tab the person came from, and shrinks
     /// the white screen into its new row.
-    private func save(_ rendered: RenderedSound) throws {
-        guard let flow, case .trim(let draft) = flow.step else { return }
+    private func save(_ draft: SoundDraft, _ rendered: RenderedSound) throws {
+        guard let flow else { return }
         let name = CustomSound.resolvedName(
             draft.name,
             fallback: PillieLocalization.string(draft.source.defaultNameKey, locale: locale)
@@ -257,6 +256,7 @@ struct ReminderSoundAddFlowLayer: View {
             withAnimation(PillieMotion.animation(for: .surfaceClose, accessibilityReduceMotion: true)) {
                 motion.detailVisible = false
             } completion: {
+                onLanded(id)
                 flow = nil
             }
             return
@@ -265,6 +265,7 @@ struct ReminderSoundAddFlowLayer: View {
         withAnimation(PillieMotion.animation(for: .surfaceClose).delay(ReminderSoundSurfaceMotion.contentOutDuration)) {
             motion.detailGrown = false
         } completion: {
+            onLanded(id)
             withAnimation(ReminderSoundSurfaceMotion.landedFade) {
                 motion.detailVisible = false
             } completion: {

@@ -36,6 +36,8 @@ struct ReminderSoundSheet: View {
     @State private var renaming: CustomSound?
     @State private var renameText = ""
     @State private var deleting: CustomSound?
+    /// The sound Save just landed on; its check pops once.
+    @State private var landedSound: UUID?
 
     @Namespace private var tabThumb
 
@@ -57,7 +59,8 @@ struct ReminderSoundSheet: View {
                     player: player,
                     addCardFrame: addCardFrame,
                     rowFrames: rowFrames,
-                    opensOnDraft: opensOnDraft
+                    opensOnDraft: opensOnDraft,
+                    onLanded: { landedSound = $0 }
                 )
             }
         }
@@ -271,7 +274,8 @@ struct ReminderSoundSheet: View {
     private func row(
         _ choice: ReminderSoundChoice,
         detail: String? = nil,
-        identifier: ReminderSoundRow.Identifier? = nil
+        identifier: ReminderSoundRow.Identifier? = nil,
+        popsMark: Bool = false
     ) -> some View {
         let name = ReminderSoundNames.name(choice, locale: locale)
         let isSelected = settings.isSelected(choice, on: tab)
@@ -281,7 +285,8 @@ struct ReminderSoundSheet: View {
             detail: detail,
             preview: previewControl(for: choice, named: name),
             mark: multiSelect ? .multiple(isSelected: isSelected) : .single(isSelected: isSelected),
-            identifier: identifier ?? .sound(ReminderSoundNames.identifierSuffix(choice))
+            identifier: identifier ?? .sound(ReminderSoundNames.identifierSuffix(choice)),
+            popsMark: popsMark
         ) {
             settingsFeedback.chooseOption(accessibilityReduceMotion: accessibilityReduceMotion)
             save(settings.selecting(choice, on: tab))
@@ -364,7 +369,8 @@ struct ReminderSoundSheet: View {
                     row(
                         .custom(sound.id),
                         detail: ReminderSoundNames.detail(sound, locale: locale),
-                        identifier: .custom(index)
+                        identifier: .custom(index),
+                        popsMark: landedSound == sound.id
                     )
                     .onGeometryChange(for: CGRect.self) {
                         $0.frame(in: .named(Self.coordinateSpace))
@@ -572,6 +578,7 @@ private struct ReminderSoundRow: View {
     let preview: Preview
     let mark: Mark
     let identifier: Identifier
+    var popsMark = false
     let action: () -> Void
 
     var body: some View {
@@ -603,6 +610,7 @@ private struct ReminderSoundRow: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 markView
+                    .modifier(ReminderSoundPop(trigger: popsMark, isActive: popsMark, from: 0.4, spring: .rewardSpring))
             }
             .frame(minHeight: detail == nil ? 54 : 62)
             .contentShape(Rectangle())
