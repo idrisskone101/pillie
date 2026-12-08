@@ -4535,6 +4535,395 @@
       "en": "It stops when you start the pack.",
       "de": "Sie endet, sobald du die Packung beginnst.",
       "it": "Si ferma quando inizi la confezione."
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "settings.reminder_sound.title",
+      "create": true,
+      "comment": "Settings row and sheet title for the sound reminders play [notification]",
+      "en": "Reminder sound",
+      "de": "Erinnerungston",
+      "it": "Suono del promemoria"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.tab.first",
+      "create": true,
+      "comment": "Reminder sound sheet tab: the sound of the day's first reminder [notification]",
+      "en": "First reminder",
+      "de": "Erste Erinnerung",
+      "it": "Primo promemoria"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.tab.follow_ups",
+      "create": true,
+      "comment": "Reminder sound sheet tab: the sound of the follow-up reminders [notification]",
+      "en": "Follow-ups",
+      "de": "Folgeerinnerungen",
+      "it": "Ripetuti"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.shuffle.title",
+      "create": true,
+      "comment": "Reminder sound switch that plays a different sound from a chosen set each day; also the Settings row value while it is on [notification]",
+      "en": "Shuffle",
+      "de": "Zufällig",
+      "it": "Casuale"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.shuffle.detail",
+      "create": true,
+      "comment": "Line beside the Shuffle switch while it is off [notification]",
+      "en": "A new sound each day",
+      "de": "Jeden Tag ein neuer Ton",
+      "it": "Un suono nuovo ogni giorno"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.shuffle.in_mix",
+      "create": true,
+      "comment": "Line beside the Shuffle switch while it is on; placeholder is how many sounds are in the shuffle [notification]",
+      "en": {
+        "one": "%lld in the mix",
+        "other": "%lld in the mix"
+      },
+      "de": {
+        "one": "%lld im Mix",
+        "other": "%lld im Mix"
+      },
+      "it": {
+        "one": "%lld nel mix",
+        "other": "%lld nel mix"
+      }
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.system",
+      "create": true,
+      "comment": "Reminder sound option: the iPhone's standard notification sound [notification]",
+      "en": "iPhone default",
+      "de": "iPhone-Standard",
+      "it": "Predefinito iPhone"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.same_as_first",
+      "create": true,
+      "comment": "Follow-ups tab option: follow-ups play the same sound as that day's first reminder [notification]",
+      "en": "Same as first reminder",
+      "de": "Wie die erste Erinnerung",
+      "it": "Come il primo promemoria"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.play",
+      "create": true,
+      "comment": "VoiceOver label of a sound's preview button; placeholder is the sound's name [standard]",
+      "en": "Play %@",
+      "de": "%@ abspielen",
+      "it": "Riproduci %@"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.stop",
+      "create": true,
+      "comment": "VoiceOver label of a sound's preview button while it plays; placeholder is the sound's name [standard]",
+      "en": "Stop %@",
+      "de": "%@ stoppen",
+      "it": "Ferma %@"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.test.send",
+      "create": true,
+      "comment": "Button at the bottom of the Reminder sound sheet that sends one test notification with the chosen sound [notification]",
+      "en": "Send me a test",
+      "de": "Schick mir einen Test",
+      "it": "Mandami una prova"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.test.waiting",
+      "create": true,
+      "comment": "The test button while the test notification is on its way; it arrives five seconds after the tap [notification]",
+      "en": "Coming in 5 seconds…",
+      "de": "Kommt in 5 Sekunden…",
+      "it": "Arriva tra 5 secondi…"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.test.turn_on",
+      "create": true,
+      "comment": "The test button when notifications are off; opens the permission prompt or Pillie's notification settings [notification]",
+      "en": "Turn on notifications",
+      "de": "Mitteilungen aktivieren",
+      "it": "Attiva le notifiche"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.group.calm",
+      "create": true,
+      "comment": "Reminder sound list header: gentle sounds [notification]",
+      "en": "Calm",
+      "de": "Ruhig",
+      "it": "Rilassanti"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.group.nature",
+      "create": true,
+      "comment": "Reminder sound list header: birds, water, wind [notification]",
+      "en": "Nature",
+      "de": "Natur",
+      "it": "Natura"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.group.cute",
+      "create": true,
+      "comment": "Reminder sound list header: small animal and bubble sounds [notification]",
+      "en": "Cute",
+      "de": "Niedlich",
+      "it": "Teneri"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.group.funny",
+      "create": true,
+      "comment": "Reminder sound list header: comic sound effects [notification]",
+      "en": "Funny",
+      "de": "Lustig",
+      "it": "Divertenti"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.soft_chime",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Soft chime",
+      "de": "Sanftes Glöckchen",
+      "it": "Campanella dolce"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.music_box",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Music box",
+      "de": "Spieluhr",
+      "it": "Carillon"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.harp_glint",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Harp glint",
+      "de": "Harfenklang",
+      "it": "Tocco d’arpa"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.kalimba",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Kalimba",
+      "de": "Kalimba",
+      "it": "Kalimba"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.marimba",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Marimba",
+      "de": "Marimba",
+      "it": "Marimba"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.singing_bowl",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Singing bowl",
+      "de": "Klangschale",
+      "it": "Campana tibetana"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.songbird",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Songbird",
+      "de": "Singvogel",
+      "it": "Uccellino"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.water_drop",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Water drop",
+      "de": "Wassertropfen",
+      "it": "Goccia d’acqua"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.wind_chimes",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Wind chimes",
+      "de": "Windspiel",
+      "it": "Campane a vento"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.owl",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Owl",
+      "de": "Eule",
+      "it": "Gufo"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.bubble_pop",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Bubble pop",
+      "de": "Blubberblase",
+      "it": "Bolla che scoppia"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.kitten_mew",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Kitten mew",
+      "de": "Kätzchen-Miau",
+      "it": "Miagolio di gattino"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.puppy_yip",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Puppy yip",
+      "de": "Welpen-Wuff",
+      "it": "Guaito di cucciolo"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.honk",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Honk",
+      "de": "Tröt",
+      "it": "Trombetta"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.dramatic_sting",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Dramatic sting",
+      "de": "Dramatischer Tusch",
+      "it": "Colpo di scena"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.rubber_duck",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Rubber duck",
+      "de": "Quietscheente",
+      "it": "Paperella di gomma"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.boing",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Boing",
+      "de": "Boing",
+      "it": "Boing"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.slide_whistle",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Slide whistle",
+      "de": "Lotusflöte",
+      "it": "Fischietto a coulisse"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Localizable",
+      "key": "reminder_sound.preset.sad_trombone",
+      "create": true,
+      "comment": "Name of a reminder sound [notification]",
+      "en": "Sad trombone",
+      "de": "Traurige Posaune",
+      "it": "Trombone triste"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Commerce",
+      "key": "paywall.feature.reminder_sound.compact",
+      "create": true,
+      "comment": "Compact feature title for comparison rows and chips [paywall]",
+      "en": "Reminder sound",
+      "de": "Erinnerungston",
+      "it": "Suono del promemoria"
+    },
+    {
+      "issue": "reminder-sound",
+      "table": "Commerce",
+      "key": "paywall.upsell.reminder_sound.body",
+      "create": true,
+      "comment": "Reminder sound plus-gate body",
+      "en": "Choose the sound your reminders play. With Plus the daily reminder and the follow-ups can each have their own.",
+      "de": "Wähle den Ton für deine Erinnerungen. Mit Plus bekommen die tägliche Erinnerung und die Folgeerinnerungen je einen eigenen.",
+      "it": "Scegli il suono dei tuoi promemoria. Con Plus il promemoria giornaliero e quelli ripetuti possono avere ciascuno il proprio."
     }
   ]
 }

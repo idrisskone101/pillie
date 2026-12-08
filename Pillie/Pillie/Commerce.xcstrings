@@ -71619,6 +71619,264 @@
             "state": "translated",
             "value": "Reminder sound"
           }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suono del promemoria"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erinnerungston"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son du rappel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonido del recordatorio"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Som do lembrete"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herinneringsgeluid"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Påminnelseljud"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Påmindelseslyd"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Påminnelseslyd"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muistutusääni"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Som do lembrete"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So del recordatori"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dźwięk przypomnienia"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zvuk připomínky"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звук напоминания"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звук нагадування"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リマインダーの音"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알림 소리"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunyi peringatan"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunetul mementoului"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zvuk pripomienky"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เสียงแจ้งเตือน"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提醒铃声"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रिमाइंडर की आवाज़"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zvuk podsjetnika"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emlékeztetőhang"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatırlatma sesi"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "நினைவூட்டல் ஒலி"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suara pengingat"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صوت التذكير"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Âm báo lời nhắc"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "রিমাইন্ডারের শব্দ"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "یاد دہانی کی آواز"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zvok opomnika"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ήχος υπενθύμισης"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "రిమైండర్ శబ్దం"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提醒鈴聲"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "રિમાઇન્ડરનો અવાજ"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಜ್ಞಾಪನೆಯ ಧ್ವನಿ"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "റിമൈൻഡർ ശബ്ദം"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रिमाइंडरचा आवाज"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ରିମାଇଣ୍ଡର୍ ଶବ୍ଦ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਰਿਮਾਈਂਡਰ ਦੀ ਆਵਾਜ਼"
+          }
         }
       }
     },
@@ -71629,6 +71887,264 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choose the sound your reminders play. With Plus the daily reminder and the follow-ups can each have their own."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli il suono dei tuoi promemoria. Con Plus il promemoria giornaliero e quelli ripetuti possono avere ciascuno il proprio."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle den Ton für deine Erinnerungen. Mit Plus bekommen die tägliche Erinnerung und die Folgeerinnerungen je einen eigenen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisis le son de tes rappels. Avec Plus, le rappel quotidien et les relances peuvent chacun avoir le leur."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige el sonido de tus recordatorios. Con Plus, el recordatorio diario y los de seguimiento pueden tener cada uno el suyo."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha o som dos seus lembretes. Com o Plus, o lembrete diário e os de acompanhamento podem ter cada um o seu."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies het geluid van je herinneringen. Met Plus krijgen de dagelijkse herinnering en de vervolgherinneringen elk een eigen geluid."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Välj ljudet som dina påminnelser spelar. Med Plus kan den dagliga påminnelsen och uppföljningarna få var sitt."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vælg den lyd, dine påmindelser spiller. Med Plus kan den daglige påmindelse og de opfølgende have hver sin."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velg lyden påminnelsene dine spiller. Med Plus kan den daglige påminnelsen og oppfølgingene ha hver sin."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valitse ääni, jonka muistutuksesi soittavat. Plusilla päivittäinen muistutus ja jatkomuistutukset voivat saada kumpikin oman äänensä."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolhe o som dos teus lembretes. Com o Plus, o lembrete diário e os de seguimento podem ter cada um o seu."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tria el so dels teus recordatoris. Amb el Plus, el recordatori diari i els de seguiment poden tenir cadascun el seu."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz dźwięk swoich przypomnień. Z Plus codzienne i ponowne przypomnienia mogą mieć osobne dźwięki."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyber si zvuk svých připomínek. S Plus může mít denní připomínka i ty následné každá svůj."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выбери звук своих напоминаний. С Plus у ежедневного напоминания и у повторных может быть свой звук."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обери звук своїх нагадувань. З Plus щоденне нагадування й повторні можуть мати кожне свій звук."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リマインダーで鳴る音を選べます。Plusなら、毎日のリマインダーとフォローアップにそれぞれ別の音を設定できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알림에서 울릴 소리를 골라 보세요. Plus에서는 매일 알림과 후속 알림에 각각 다른 소리를 쓸 수 있어요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih bunyi peringatan kamu. Dengan Plus, peringatan harian dan peringatan susulan boleh ada bunyi sendiri."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alege sunetul mementourilor tale. Cu Plus, mementoul zilnic și cele repetate pot avea fiecare sunetul lor."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyber si zvuk svojich pripomienok. S Plus môže mať denná pripomienka aj tie následné každá svoj."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เลือกเสียงที่การแจ้งเตือนของคุณจะเล่น เมื่อมี Plus การแจ้งเตือนประจำวันและการแจ้งเตือนซ้ำตั้งเสียงแยกกันได้"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择提醒播放的声音。有了 Plus，每日提醒和后续提醒可以各用各的声音。"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चुनें कि आपके रिमाइंडर कौन-सी आवाज़ बजाएँ। Plus के साथ रोज़ के रिमाइंडर और फ़ॉलो-अप, दोनों की अपनी अलग आवाज़ हो सकती है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odaberi zvuk svojih podsjetnika. S Plusom dnevni podsjetnik i ponovni podsjetnici mogu imati svaki svoj."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Válaszd ki, milyen hangon szóljanak az emlékeztetőid. A Plusszal a napi és az ismétlő emlékeztetők külön hangot kaphatnak."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatırlatmalarının hangi sesle çalacağını seç. Plus ile günlük hatırlatma ve takip hatırlatmaları ayrı ses alabilir."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உங்கள் நினைவூட்டல்கள் எந்த ஒலியை இசைக்க வேண்டும் என்று தேர்ந்தெடுங்கள். Plus மூலம் தினசரி நினைவூட்டலுக்கும் தொடர் நினைவூட்டல்களுக்கும் தனித்தனி ஒலி வைக்கலாம்."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih suara pengingatmu. Dengan Plus, pengingat harian dan pengingat lanjutan bisa punya suara masing-masing."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختاري الصوت الذي تصدره تذكيراتك. مع Plus يمكن أن يكون للتذكير اليومي ولتذكيرات المتابعة صوت خاص بكل منها."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn âm thanh cho lời nhắc của bạn. Với Plus, lời nhắc hàng ngày và lời nhắc lặp lại có thể có âm riêng."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার রিমাইন্ডার কোন শব্দে বাজবে, বেছে নিন। Plus থাকলে দৈনিক রিমাইন্ডার আর ফলো-আপ দুটোর জন্য আলাদা শব্দ রাখতে পারবেন।"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "چنیں کہ آپ کی یاد دہانیاں کون سی آواز بجائیں۔ Plus کے ساتھ روزانہ کی یاد دہانی اور فالو اپ، دونوں کی الگ آواز ہو سکتی ہے۔"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izberi zvok svojih opomnikov. S Plus ima lahko dnevni opomnik svoj zvok, ponovni opomniki pa svojega."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Διάλεξε τον ήχο των υπενθυμίσεών σου. Με το Plus η καθημερινή υπενθύμιση και οι επαναληπτικές μπορούν να έχουν η καθεμία τον δικό της."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ రిమైండర్లు ఏ శబ్దం చేయాలో ఎంచుకోండి. Plusతో రోజువారీ రిమైండర్‌కు, ఫాలో-అప్‌లకు వేర్వేరు శబ్దాలు పెట్టుకోవచ్చు."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選擇提醒播放的聲音。有了 Plus，每日提醒和後續提醒可以各用各的聲音。"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારાં રિમાઇન્ડર કયો અવાજ વગાડે તે પસંદ કરો. Plus સાથે રોજના રિમાઇન્ડર અને ફૉલો-અપ, બંનેનો અલગ અવાજ રાખી શકાય છે."
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನಿಮ್ಮ ಜ್ಞಾಪನೆಗಳು ಯಾವ ಧ್ವನಿ ಮಾಡಬೇಕು ಎಂದು ಆರಿಸಿ. Plus ಜೊತೆ ದೈನಂದಿನ ಜ್ಞಾಪನೆಗೆ ಮತ್ತು ಮರು ಜ್ಞಾಪನೆಗಳಿಗೆ ಬೇರೆ ಬೇರೆ ಧ್ವನಿ ಇಡಬಹುದು."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നിങ്ങളുടെ റിമൈൻഡറുകൾക്ക് ഏത് ശബ്ദം വേണമെന്ന് തിരഞ്ഞെടുക്കൂ. Plus ഉപയോഗിച്ച് ദൈനംദിന റിമൈൻഡറിനും ഫോളോ-അപ്പുകൾക്കും വെവ്വേറെ ശബ്ദം നൽകാം."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुमचे रिमाइंडर कोणता आवाज वाजवतील ते निवडा. Plus सह रोजचा रिमाइंडर आणि फॉलो-अप, दोघांना वेगळा आवाज देता येतो."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆପଣଙ୍କ ରିମାଇଣ୍ଡର୍ କେଉଁ ଶବ୍ଦ ବଜାଇବ ବାଛନ୍ତୁ। Plus ସହ ଦୈନିକ ରିମାଇଣ୍ଡର୍ ଓ ଫଲୋ-ଅପ୍ ପାଇଁ ଅଲଗା ଅଲଗା ଶବ୍ଦ ରଖିପାରିବେ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਚੁਣੋ ਕਿ ਤੁਹਾਡੇ ਰਿਮਾਈਂਡਰ ਕਿਹੜੀ ਆਵਾਜ਼ ਵਜਾਉਣ। Plus ਨਾਲ ਰੋਜ਼ਾਨਾ ਰਿਮਾਈਂਡਰ ਅਤੇ ਫ਼ਾਲੋ-ਅੱਪ ਦੀ ਵੱਖਰੀ-ਵੱਖਰੀ ਆਵਾਜ਼ ਹੋ ਸਕਦੀ ਹੈ।"
           }
         }
       }
