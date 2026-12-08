@@ -79,28 +79,24 @@ struct WhatsNewTile: View {
             .overlay(alignment: .topTrailing) { accessory.padding(14) }
         case .side(let alone):
             VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .top, spacing: 6) {
-                    WhatsNewArt(art: feature.art, width: width - 28 - accessoryRoom, maxRows: alone ? 5 : 2)
-                    Spacer(minLength: 0)
-                    accessory
-                }
+                WhatsNewArt(art: feature.art, width: width - 28 - accessoryRoom, maxRows: alone ? 5 : 2)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 Spacer(minLength: 6)
                 words(labelSize: 11, labelColor: PillieTheme.textPrimary.opacity(0.7), titleSize: 18, titleLeading: 22, titleWeight: .bold, gap: 1)
                     .layoutPriority(1)
             }
             .padding(14)
+            .overlay(alignment: .topTrailing) { accessory.padding(14) }
         case .extra:
             VStack(alignment: .leading, spacing: 0) {
-                HStack(alignment: .top) {
-                    extraArt
-                    Spacer(minLength: 0)
-                    accessory
-                }
+                extraArt
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 Spacer(minLength: 6)
                 words(labelSize: 11, labelColor: PillieTheme.textPrimary.opacity(0.7), titleSize: 18, titleLeading: 22, titleWeight: .bold, gap: 1)
                     .layoutPriority(1)
             }
             .padding(14)
+            .overlay(alignment: .topTrailing) { accessory.padding(14) }
         case .single(let fills):
             VStack(alignment: .leading, spacing: 0) {
                 words(
@@ -218,8 +214,10 @@ struct WhatsNewTile: View {
         }
     }
 
+    /// Room the art and words leave for the top-trailing arrow or Plus tag.
     private var accessoryRoom: CGFloat {
-        isPlusLocked || opens ? 34 : 0
+        if isPlusLocked { return 62 }
+        return opens ? 34 : 0
     }
 
     private var accessibilityText: String {

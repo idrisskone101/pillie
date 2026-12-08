@@ -59,7 +59,7 @@ enum WhatsNewDebugFixtures {
                 notes: launchNotes
             )
         case "five":
-            return make("90.6", features: [garden, look, sounds, history, followUps], notes: [])
+            return make("90.6", features: [garden, look, sounds, history, followUps], notes: launchNotes)
         case "six":
             return make("90.7", features: [garden, look, sounds, history, followUps, look], notes: [])
         case "plus":

@@ -30,7 +30,12 @@ struct WhatsNewArt: View {
                 Color.clear.frame(height: 0)
             }
         case .soundWave:
-            WhatsNewSoundWave()
+            ViewThatFits(in: .horizontal) {
+                WhatsNewSoundWave(bars: 7)
+                WhatsNewSoundWave(bars: 5)
+                WhatsNewSoundWave(bars: 3)
+            }
+            .frame(width: width, alignment: .leading)
         case .icon(let glyph):
             WhatsNewIconBadge(glyph: glyph, side: 44)
         }
@@ -184,7 +189,10 @@ struct WhatsNewBlisters: View {
 
 /// A play button and a short wave: the first three bars played, the rest to come.
 struct WhatsNewSoundWave: View {
-    private static let bars: [CGFloat] = [16, 34, 46, 24, 38, 18, 10]
+    /// Fewer bars where a tag shares the tile's top edge.
+    var bars = 7
+
+    private static let heights: [CGFloat] = [16, 34, 46, 24, 38, 18, 10]
 
     var body: some View {
         HStack(spacing: 8) {
@@ -199,10 +207,10 @@ struct WhatsNewSoundWave: View {
                         .offset(x: 1)
                 }
             HStack(spacing: 4) {
-                ForEach(Self.bars.indices, id: \.self) { index in
+                ForEach(0..<min(bars, Self.heights.count), id: \.self) { index in
                     Capsule()
                         .fill(PillieTheme.textPrimary.opacity(index < 3 ? 1 : 0.3))
-                        .frame(width: 5, height: Self.bars[index])
+                        .frame(width: 5, height: Self.heights[index])
                 }
             }
         }

@@ -45,15 +45,15 @@ openurl pillie://debug/whats-new?release=five
 wait id whatsNewTile.history 10
 sleep 1
 shot five-features
+gesture scroll-down
+sleep 1
+shot five-scrolled-under-footer
 tap --id whatsNewClose
 gone id whatsNewClose
 openurl pillie://debug/whats-new?release=six
 wait id whatsNewTile.follow-ups 10
 sleep 1
 shot six-draws-five
-gesture scroll-down
-sleep 1
-shot six-scrolled
 tap --id whatsNewTile.history
 gone id whatsNewClose
 wait id historyMonthTitle 10
