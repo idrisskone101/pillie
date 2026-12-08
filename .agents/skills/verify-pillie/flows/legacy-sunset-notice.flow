@@ -1,7 +1,10 @@
 # ADR 0008 legacy sunset: the thank-you notice over Home on day 0 of the
 # 7 free days. Closing it keeps the days running and it never comes back.
 
+# A wall left up by an earlier flow would hold the notice back.
 launch
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
 openurl pillie://debug/legacy-sunset?day=0&lifetime=1&lang=en
 wait id legacySunsetNotice 15
 expect text "Thank you for being here from the start."
