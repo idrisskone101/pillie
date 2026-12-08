@@ -17,7 +17,9 @@ shot fresh-closed
 openurl pillie://debug/friend-recorder?preset=honk
 wait id reminderSoundTrimListen 20             # ReminderSoundTrimScreen.swift
 tap --id reminderSoundSave
-wait id friendRecorderSharing 20
+wait id friendRecorderSharing 20               # FriendRecorderView.swift
+expect label "My sound.m4a"
+shot fresh-share-sheet
 tap -x 201 -y 150
 gone id friendRecorderSharing 10
 wait id friendRecorderDone 10
