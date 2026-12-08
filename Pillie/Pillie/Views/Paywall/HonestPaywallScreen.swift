@@ -37,8 +37,18 @@ struct HonestPaywallScreen: View {
     }
 
     private var offeringsSnapshot: PaywallOfferingsSnapshot? {
-        let snapshot = PaywallOfferingsSnapshot.parse(offerings, earlyLifetime: sellsEarlyLifetime)
+        var snapshot = PaywallOfferingsSnapshot.parse(offerings, earlyLifetime: sellsEarlyLifetime)
         #if DEBUG
+        if UserDefaults.standard.bool(forKey: Self.debugUSStorePricesKey) {
+            snapshot = .fixture(
+                annualDisplay: "$29.99",
+                monthlyDisplay: "$4.99",
+                lifetimeDisplay: snapshot?.lifetimeDisplay,
+                annual: Decimal(string: "29.99")!,
+                monthly: Decimal(string: "4.99")!,
+                lifetime: snapshot?.lifetimePrice
+            )
+        }
         let display = sellsEarlyLifetime
             ? subscriptionManager.debugEarlyLifetimePrice
             : UserDefaults.standard.string(forKey: Self.debugLifetimeDisplayKey)

@@ -13,5 +13,8 @@ extension HonestPaywallScreen {
     /// The RevenueCat Test Store offering has no lifetime package; this price
     /// stands in for one so simulator QA can see the Lifetime tile.
     static let debugLifetimeDisplayKey = "honestPaywallDebugLifetimeDisplay"
+    /// The Test Store sells Year and Month at $0.99. This shows the App Store's
+    /// US prices instead, for screenshots that go to App Review.
+    static let debugUSStorePricesKey = "honestPaywallDebugUSStorePrices"
 }
 #endif

@@ -901,6 +901,12 @@ struct PillieApp: App {
             } else {
                 UserDefaults.standard.removeObject(forKey: HonestPaywallScreen.debugLifetimeDisplayKey)
             }
+        case "/paywall-prices":
+            // QA: `store=us` shows Year and Month at the App Store's US prices
+            // in place of the Test Store's; anything else goes back.
+            let store = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?.first(where: { $0.name == "store" })?.value
+            UserDefaults.standard.set(store == "us", forKey: HonestPaywallScreen.debugUSStorePricesKey)
         case "/pack-card":
             packCardGalleryCard = URLComponents(url: url, resolvingAgainstBaseURL: false)?
                 .queryItems?.first(where: { $0.name == "card" })?.value
