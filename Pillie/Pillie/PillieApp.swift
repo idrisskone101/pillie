@@ -98,6 +98,12 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
             AppsFlyerManager.shared.configure()
         }
 
+        // Reminder sound files a killed launch left behind. Only day-old
+        // items go, so a file being opened right now is safe.
+        if !Self.isRunningTests {
+            Task(priority: .utility) { await SoundFileSweep.run(now: .now) }
+        }
+
         return true
     }
 

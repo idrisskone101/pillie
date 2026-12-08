@@ -91,3 +91,28 @@ struct PillieAppStoreTests {
         #expect(PillieAppStore.url.absoluteString == "https://apps.apple.com/app/id6759352439")
     }
 }
+
+struct SoundFileSweepTests {
+    private let now = Date(timeIntervalSince1970: 1_800_000_000)
+
+    @Test func onlyItemsOlderThanADayGo() {
+        let old = URL(fileURLWithPath: "/tmp/ReminderSoundShare/old")
+        let fresh = URL(fileURLWithPath: "/tmp/ReminderSoundShare/fresh")
+        let edge = URL(fileURLWithPath: "/Documents/Inbox/edge.m4a")
+        let changed = [
+            old: now.addingTimeInterval(-(24 * 60 * 60 + 1)),
+            fresh: now.addingTimeInterval(-60),
+            edge: now.addingTimeInterval(-24 * 60 * 60),
+        ]
+        #expect(SoundFileSweep.expired(changed, now: now) == [old])
+    }
+
+    @Test func aFileOpenedThisLaunchStays() {
+        let opening = URL(fileURLWithPath: "/Documents/Inbox/Owl voice memo.caf")
+        #expect(SoundFileSweep.expired([opening: now], now: now).isEmpty)
+    }
+
+    @Test func nothingToSweepIsNothing() {
+        #expect(SoundFileSweep.expired([:], now: now).isEmpty)
+    }
+}
