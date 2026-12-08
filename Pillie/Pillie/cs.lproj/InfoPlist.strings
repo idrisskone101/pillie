@@ -1,2 +1,3 @@
+"NSMicrophoneUsageDescription" = "Pillie používá mikrofon jen při nahrávání zvuku připomínky. Nahrávka zůstane ve tvém iPhonu.";
 "NSMotionUsageDescription" = "Pillie používá pohybové senzory, aby poznala, kdy zatřeseš telefonem a odškrtneš si den.";
 "NSUserTrackingUsageDescription" = "Povol sledování, aby Pillie zjistila, které kanály tě sem přivedly, a mohla aplikaci zlepšovat. Tvoje osobní údaje nikdy neprodáváme.";

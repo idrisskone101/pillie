@@ -1,2 +1,3 @@
+"NSMicrophoneUsageDescription" = "Pillie mikrofonu yalnızca bir hatırlatma sesi kaydederken kullanır. Kayıt iPhone’unda kalır.";
 "NSMotionUsageDescription" = "Pillie, işaretlemek için telefonunu salladığını algılamak üzere hareket sensörünü kullanır.";
 "NSUserTrackingUsageDescription" = "Pillie’nin seni buraya hangi kanalların getirdiğini ölçebilmesi ve uygulamayı geliştirebilmesi için takibe izin ver. Kişisel verilerini asla satmayız.";

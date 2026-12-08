@@ -1,2 +1,3 @@
+"NSMicrophoneUsageDescription" = "Pillie koristi mikrofon samo dok snimaš zvuk podsjetnika. Snimka ostaje na tvom iPhoneu.";
 "NSMotionUsageDescription" = "Pillie koristi senzor pokreta da prepozna protresanje telefona kad se javljaš.";
 "NSUserTrackingUsageDescription" = "Dopusti praćenje da Pillie sazna koji su te kanali doveli ovamo i poboljša aplikaciju. Nikad ne prodajemo tvoje osobne podatke.";
