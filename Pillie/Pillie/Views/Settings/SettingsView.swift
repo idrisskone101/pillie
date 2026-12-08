@@ -119,6 +119,16 @@ struct SettingsView: View {
                     open(hasPlus ? .reminderMessages : .upsell(.reminderMessages))
                 }
                 SettingsRowDivider()
+                SettingsNavigationRow(
+                    glyph: .music,
+                    title: string("settings.reminder_sound.title"),
+                    value: hasPlus ? .text(ReminderSoundNames.firstReminder(store.reminderSound, locale: locale)) : .plus,
+                    trailing: 16
+                ) {
+                    open(hasPlus ? .reminderSound : .upsell(.reminderSound))
+                }
+                .accessibilityIdentifier("settingsReminderSoundRow")
+                SettingsRowDivider()
                 if hasPlus {
                     followUpToggle
                     if store.autoReminderRetryLimit > 0 {
@@ -356,6 +366,11 @@ struct SettingsView: View {
                 .presentationDetents([.large])
                 .presentationDragIndicator(.hidden)
                 .presentationBackground(PillieTheme.bg)
+        case .reminderSound:
+            ReminderSoundSheet(store: store)
+                .presentationDetents([.large])
+                .presentationDragIndicator(.hidden)
+                .presentationBackground(PillieTheme.bg)
         case .cycleDay:
             if store.pack.method == .pill {
                 CycleDaySheet(store: store)
@@ -391,6 +406,8 @@ struct SettingsView: View {
         switch upsell {
         case .reminderMessages:
             PlusUpsellSheet.customReminders()
+        case .reminderSound:
+            PlusUpsellSheet.reminderSound()
         case .followUps:
             PlusUpsellSheet.smartReminders()
         case .appBlocking:

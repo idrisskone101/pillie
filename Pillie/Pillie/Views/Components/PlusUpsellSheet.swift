@@ -37,6 +37,12 @@ struct PlusUpsellContent: Equatable {
         subtitleKey: "paywall.upsell.custom_messages.body",
         paywallSurface: .plusUpsell
     )
+
+    static let reminderSound = PlusUpsellContent(
+        localizedFeatureKey: "paywall.feature.reminder_sound.compact",
+        subtitleKey: "paywall.upsell.reminder_sound.body",
+        paywallSurface: .plusUpsell
+    )
 }
 
 struct PlusUpsellSheet: View {
@@ -65,6 +71,10 @@ struct PlusUpsellSheet: View {
 
     static func customReminders() -> PlusUpsellSheet {
         PlusUpsellSheet(content: .customReminders)
+    }
+
+    static func reminderSound() -> PlusUpsellSheet {
+        PlusUpsellSheet(content: .reminderSound)
     }
     @State private var showPaywall = false
     @State private var hasTrackedView = false

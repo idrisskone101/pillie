@@ -157,6 +157,43 @@ struct ReminderSoundTests {
         #expect(PresetSoundGroup.funny.sounds == [.honk, .dramaticSting, .rubberDuck, .boing, .slideWhistle, .sadTrombone])
     }
 
+    @Test func pickingARowSetsTheSoundForItsTab() {
+        let start = ReminderSoundSettings()
+
+        #expect(start.selecting(.preset(.owl), on: .first).first == .preset(.owl))
+        #expect(start.selecting(.preset(.owl), on: .first).followUp == .sameAsFirst)
+        #expect(start.selecting(.preset(.honk), on: .followUps).followUp == .choice(.preset(.honk)))
+        #expect(start.selecting(.preset(.honk), on: .followUps).followingFirst().followUp == .sameAsFirst)
+    }
+
+    @Test func shuffleStartsWithTheCurrentSoundAndKeepsOne() {
+        let shuffling = settings { $0.first = .preset(.marimba) }.shuffling(true)
+        #expect(shuffling.mix == [.preset(.marimba)])
+        #expect(shuffling.isSelected(.preset(.marimba), on: .first))
+
+        let two = shuffling.selecting(.preset(.owl), on: .first)
+        #expect(two.mix == [.preset(.marimba), .preset(.owl)])
+        #expect(two.first == .preset(.marimba))
+
+        let one = two.selecting(.preset(.marimba), on: .first)
+        #expect(one.mix == [.preset(.owl)])
+        #expect(one.selecting(.preset(.owl), on: .first).mix == [.preset(.owl)])
+
+        let off = one.shuffling(false)
+        #expect(off.isShuffling == false)
+        #expect(off.mix == [.preset(.owl)])
+        #expect(off.isSelected(.preset(.marimba), on: .first))
+    }
+
+    @Test func theSettingsRowNamesTheFirstSoundOrShuffle() {
+        let english = Locale(identifier: "en")
+
+        #expect(ReminderSoundNames.firstReminder(ReminderSoundSettings(), locale: english) == "iPhone default")
+        #expect(ReminderSoundNames.firstReminder(settings { $0.first = .preset(.dramaticSting) }, locale: english)
+            == "Dramatic sting")
+        #expect(ReminderSoundNames.firstReminder(ReminderSoundSettings().shuffling(true), locale: english) == "Shuffle")
+    }
+
     @Test func aNewSoundRewritesThePendingReminder() {
         typealias Wording = NotificationManager.ReminderWording
         let existing = [
