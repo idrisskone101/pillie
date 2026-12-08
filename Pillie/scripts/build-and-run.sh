@@ -9,12 +9,9 @@
 
 set -euo pipefail
 
-SCHEME="${PILLIE_SCHEME:-Pillie}"
+SCHEME="Pillie"
 PROJECT="Pillie.xcodeproj"
-case "$SCHEME" in
-  PillieClip) BUNDLE_ID="com.idrisskone.pillie.Clip" ;;
-  *) BUNDLE_ID="com.idrisskone.pillie" ;;
-esac
+BUNDLE_ID="com.idrisskone.pillie"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_DIR="$SCRIPT_DIR/.."
 REPO_ROOT="$(cd "$PROJECT_DIR/.." && pwd)"
@@ -23,7 +20,7 @@ pillie_select_developer_dir
 UDID="$(pillie_default_simulator_udid)"
 DERIVED_DATA="$(pillie_derived_data_for_repo_root "$REPO_ROOT")"
 
-APP_PATH="$DERIVED_DATA/Build/Products/Debug-iphonesimulator/$SCHEME.app"
+APP_PATH="$DERIVED_DATA/Build/Products/Debug-iphonesimulator/Pillie.app"
 BUILD=1
 RUN=1
 CONSOLE=0
@@ -41,7 +38,6 @@ Default launch is headless so the command returns after simctl prints the app PI
 
 Environment:
   PILLIE_DERIVED_DATA=/tmp/PillieDerivedData-demo
-  PILLIE_SCHEME=PillieClip       build or run the App Clip instead of the app
   PILLIE_SIMULATOR_UDID=<simulator-udid>
   PILLIE_BUILD_JOBS=<n>          compile cores (default 4)
   PILLIE_KEEP_EXTRA_SIMS=YES     leave other booted simulators running

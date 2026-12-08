@@ -33,7 +33,7 @@ FLOWS_DIR := $(ROOT)/.agents/skills/verify-pillie/flows
 flow_files = $(if $(filter all,$(FLOW)),$(sort $(wildcard $(FLOWS_DIR)/*.flow)),$(foreach f,$(FLOW),$(if $(wildcard $(f)),$(f),$(FLOWS_DIR)/$(f).flow)))
 
 .PHONY: help diagnose build run build-and-run test screenshot console \
-	worktree agent-verify udid build-clip run-clip qa measure-frames flow ns-mac-flow \
+	worktree agent-verify udid qa measure-frames flow ns-mac-flow \
 	ns-mac-status ns-mac-start ns-mac-stop ns-mac-done ns-mac-sync ns-mac-diagnose \
 	ns-mac-exec ns-mac-verify ns-mac-screenshot ns-mac-qa ns-mac-check-sync \
 	ns-mac-ensure-tools ensure-qa-tools swift-taste swift-taste-selftest verify-flows sim-qa-selftest icons icons-check
@@ -45,8 +45,6 @@ help:
 		"  make build                    Compile only" \
 		"  make run                      Install + headless launch" \
 		"  make build-and-run            Build, install, headless launch" \
-		"  make build-clip               Compile the PillieClip App Clip only" \
-		"  make run-clip                 Build, install, launch the App Clip" \
 		"  make test TESTS=Class         Focused XCTest class or method" \
 		"  make screenshot               1x screenshot for visual QA" \
 		"  make console                  Blocking app console" \
@@ -91,12 +89,6 @@ run:
 
 build-and-run:
 	@$(BUILD_CMD)
-
-build-clip:
-	@PILLIE_SCHEME=PillieClip $(SCRIPTS)/build-and-run.sh --build-only
-
-run-clip:
-	@PILLIE_SCHEME=PillieClip $(SCRIPTS)/build-and-run.sh
 
 test:
 	@if [ -z "$(TESTS)" ]; then \
