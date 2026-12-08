@@ -83,9 +83,7 @@ struct HonestPaywallChrome: Equatable {
 enum PaywallCTAVerb: Equatable {
     case keep
     case get
-    /// The legacy sunset's plans: "Keep my reminders".
     case keepReminders
-    /// The legacy sunset's wall: "Get my reminders back".
     case getRemindersBack
 }
 

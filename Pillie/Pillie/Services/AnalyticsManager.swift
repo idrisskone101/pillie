@@ -785,7 +785,6 @@ enum AnalyticsSource: String {
   case firstReminder = "first_reminder"
   /// The trial-end wall opened from a win-back push tap (ENG-173).
   case winback
-  /// A grandfathered install's 7 free days and the wall after them (ADR 0008).
   case legacySunset = "legacy_sunset"
 }
 
@@ -808,7 +807,6 @@ enum AnalyticsPaywallSurface: String, CaseIterable {
   case plusUpsell = "plus_upsell"
   /// The onboarding access-verification screen's Restore button (ENG-74).
   case onboardingVerification = "onboarding_verification"
-  /// The legacy sunset's plans, from its notice, Home strip or chip.
   case legacySunset = "legacy_sunset"
 }
 

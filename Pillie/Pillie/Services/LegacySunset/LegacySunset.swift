@@ -9,7 +9,6 @@
 
 import Foundation
 
-/// The 7 free days a pre-cutover install gets from its first launch of v3.
 struct LegacySunset: Equatable {
     static let freeDays = 7
 
@@ -60,9 +59,7 @@ enum LegacySunsetStart {
     }
 
     enum Reason: Equatable {
-        /// Only grandfathered installs ever had free reminders to sunset.
         case postCutoverInstall
-        /// The start date is written once and never moves.
         case alreadyStarted
         case stillOnboarding
         /// `hasPlusAccess` is a stale `false` until RevenueCat answers.

@@ -1008,8 +1008,6 @@ struct ProductAnalyticsTelemetry {
   // none can leak; the Native Review Request firing and Feedback Escape Hatch text are
   // never reported beyond this coarse funnel signal.
 
-  // The legacy sunset's notice and Home strip (ADR 0008).
-
   static let legacySunsetStripViewedDayKey = "pillie_analytics_legacy_sunset_strip_viewed_day"
 
   func legacySunsetNoticeViewed() {

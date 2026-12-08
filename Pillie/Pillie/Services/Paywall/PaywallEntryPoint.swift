@@ -12,7 +12,6 @@ enum PaywallEntryPoint: Equatable {
     case protectionOffCard
     case plusUpsell
     case trialEndAutoPresent
-    /// The legacy sunset's plans: its notice, Home strip and chip.
     case legacySunset
 }
 

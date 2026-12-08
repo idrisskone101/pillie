@@ -98,7 +98,6 @@ enum HomeDueTag: Equatable {
 enum HomeStrip: Equatable {
     /// Notifications were refused before the first reminder (`FirstReminderHandoff.remindersOff`).
     case remindersOff
-    /// A grandfathered install's 7 free days are running out (ADR 0008).
     case legacySunset(LegacySunsetHomeContent)
     case plusSetup(PlusSetupProgress)
     case blockingSetup(BlockingStatusCardContent)

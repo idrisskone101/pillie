@@ -15,7 +15,6 @@ struct LegacySunsetOffer: Equatable {
     let earlyLifetimePrice: String?
 }
 
-/// The one-time thank-you notice shown over Home when the sunset starts.
 struct LegacySunsetNoticeContent: Equatable {
     static let shownStorageKey = "legacySunsetNoticeShown"
 
@@ -83,7 +82,6 @@ extension LegacySunsetNoticeContent: Identifiable {
     var id: Int { daysLeft }
 }
 
-/// The chip under "Today" and the strip above the pack during the 7 days.
 struct LegacySunsetHomeContent: Equatable {
     enum Urgency: Equatable {
         case calm
