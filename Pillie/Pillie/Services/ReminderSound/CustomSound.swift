@@ -25,11 +25,13 @@ nonisolated struct CustomSound: Codable, Identifiable, Hashable {
     }
 }
 
-/// Where a sound came from. The Add screen draws one tile per case, in this order.
+/// Where a sound came from.
 nonisolated enum CustomSoundSource: String, Codable, CaseIterable, Hashable {
     case record
     case video
     case file
+    /// A file someone sent and the person opened in Pillie.
+    case shared
 
     /// A source written by a later version reads as a file.
     init(from decoder: any Decoder) throws {

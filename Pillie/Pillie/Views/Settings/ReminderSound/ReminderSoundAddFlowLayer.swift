@@ -28,7 +28,7 @@ struct ReminderSoundAddFlowLayer: View {
     @Environment(\.locale) private var locale
 
     @State private var motion = Motion()
-    @State private var tileFrames: [CustomSoundSource: CGRect] = [:]
+    @State private var tileFrames: [ReminderSoundAddTile: CGRect] = [:]
 
     private let settingsFeedback = SettingsInteractionFeedback()
     private static let logger = Logger(subsystem: "com.idrisskone.pillie", category: "reminder-sound")
@@ -64,8 +64,8 @@ struct ReminderSoundAddFlowLayer: View {
                         shown: motion.addShown,
                         onBack: closeAdd,
                         onRecord: { openDetail(.record, from: .record) },
-                        onDraft: { draft in openDetail(.trim(draft), from: draft.source) },
-                        onTileFrame: { source, frame in tileFrames[source] = frame }
+                        onDraft: { draft, tile in openDetail(.trim(draft), from: tile) },
+                        onTileFrame: { tile, frame in tileFrames[tile] = frame }
                     )
                 }
                 .opacity(motion.addVisible ? 1 : 0)
@@ -166,13 +166,13 @@ struct ReminderSoundAddFlowLayer: View {
 
     // MARK: - The white screen
 
-    private func openDetail(_ step: ReminderSoundAddFlow.Step, from source: CustomSoundSource) {
+    private func openDetail(_ step: ReminderSoundAddFlow.Step, from tile: ReminderSoundAddTile) {
         settingsFeedback.openRow(accessibilityReduceMotion: accessibilityReduceMotion)
         player.stop()
         motion.detailGrown = false
         motion.detailShown = false
         motion.detailVisible = true
-        flow?.origin = source
+        flow?.origin = tile
         flow?.step = step
     }
 

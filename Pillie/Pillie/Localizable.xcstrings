@@ -202856,6 +202856,73 @@
           }
         }
       }
+    },
+    "reminder_sound.shared.title": {
+      "comment": "Header of Pick the best part for a sound file someone sent and the person opened in Pillie [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent to you"
+          }
+        }
+      }
+    },
+    "reminder_sound.shared.preparing": {
+      "comment": "Shown while Pillie reads a sound file someone sent [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getting the sound ready…"
+          }
+        }
+      }
+    },
+    "reminder_sound.shared.failed.title": {
+      "comment": "Title when a sound file someone sent cannot be used; the reason shows below [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That sound didn't work"
+          }
+        }
+      }
+    },
+    "reminder_sound.custom.default_name.shared": {
+      "comment": "Name of a sound someone sent when none is typed and the file's name is not a real name [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A friend's sound"
+          }
+        }
+      }
+    },
+    "reminder_sound.custom.detail.shared": {
+      "comment": "Under an own sound's name, for a sound someone sent; placeholder is its length in whole seconds [standard]",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sec · sent to you"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sec · sent to you"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "version": "1.0"

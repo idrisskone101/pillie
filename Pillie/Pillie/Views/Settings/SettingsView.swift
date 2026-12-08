@@ -45,6 +45,10 @@ struct SettingsView: View {
         .manageSubscriptionsSheet(isPresented: $showManageSubscription)
         .whatsNewPanel($whatsNew)
         .openLineMailFallbackAlert(isPresented: $showOpenLineMailFallback)
+        .onReceive(NotificationCenter.default.publisher(for: .pillieIncomingSoundFile)) { _ in
+            openIncomingSound()
+        }
+        .onAppear(perform: openIncomingSound)
         #if DEBUG
         .onReceive(NotificationCenter.default.publisher(for: .pillieDebugOpenSoundDraft)) { _ in
             path = []
@@ -424,6 +428,22 @@ struct SettingsView: View {
     private func open(_ destination: SettingsDestination) {
         let response = settingsFeedback.openRow(accessibilityReduceMotion: accessibilityReduceMotion)
         withAnimation(response.motionProfile.animation) { show(destination) }
+    }
+
+    /// A sound file opened in Pillie. The sheet takes the file itself, so a
+    /// sheet that is already open picks it up too.
+    private func openIncomingSound() {
+        switch IncomingSoundFile.pending {
+        case .file:
+            path = []
+            sheet = .reminderSound
+        case .upsell:
+            guard IncomingSoundFile.takeUpsell() else { return }
+            path = []
+            sheet = .upsell(.reminderSound)
+        case nil:
+            return
+        }
     }
 
     private func openSensitive(_ destination: SettingsDestination) {

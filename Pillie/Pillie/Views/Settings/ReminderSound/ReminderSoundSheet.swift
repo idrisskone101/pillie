@@ -38,6 +38,8 @@ struct ReminderSoundSheet: View {
     @State private var deleting: CustomSound?
     /// The sound Save just landed on; its check pops once.
     @State private var landedSound: UUID?
+    /// A sound file someone sent, while it is read or if it failed.
+    @State private var incoming: ReminderSoundIncoming?
 
     @Namespace private var tabThumb
 
@@ -51,7 +53,7 @@ struct ReminderSoundSheet: View {
     var body: some View {
         ZStack {
             picker
-                .accessibilityHidden(addFlow != nil)
+                .accessibilityHidden(addFlow != nil || incoming != nil)
             if addFlow != nil {
                 ReminderSoundAddFlowLayer(
                     flow: $addFlow,
@@ -63,11 +65,21 @@ struct ReminderSoundSheet: View {
                     onLanded: { landedSound = $0 }
                 )
             }
+            if let incoming {
+                ReminderSoundIncomingScreen(state: incoming) {
+                    withAnimation(quickFade) { self.incoming = nil }
+                }
+                .transition(.opacity)
+            }
         }
         .coordinateSpace(.named(Self.coordinateSpace))
-        .interactiveDismissDisabled(isAddingWork)
+        .interactiveDismissDisabled(isAddingWork || incoming == .preparing)
         .task {
             await openPendingDraft()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .pillieIncomingSoundFile)) { _ in
+            guard let url = IncomingSoundFile.takeFile() else { return }
+            Task { await openIncoming(url) }
         }
         .onChange(of: addFlow == nil) { _, closed in
             if closed { opensOnDraft = false }
@@ -396,6 +408,32 @@ struct ReminderSoundSheet: View {
     }
 
     /// Recording or trimming: a stray swipe must not throw the take away.
+    private var quickFade: Animation {
+        PillieMotion.animation(for: .quick, accessibilityReduceMotion: accessibilityReduceMotion)
+    }
+
+    /// A file someone sent replaces whatever the person was adding, and opens
+    /// on Pick the best part. Nothing is kept until Save.
+    private func openIncoming(_ url: URL) async {
+        if case .trim(let draft)? = addFlow?.step {
+            SoundImport.discard(draft)
+        }
+        player.stop()
+        addFlow = nil
+        withAnimation(quickFade) { incoming = .preparing }
+        do {
+            let draft = try await IncomingSoundFile.prepare(url)
+            opensOnDraft = true
+            addFlow = ReminderSoundAddFlow(tab: tab, step: .trim(draft))
+            withAnimation(quickFade) { incoming = nil }
+        } catch let error as SoundImportError {
+            withAnimation(quickFade) { incoming = .failed(error) }
+        } catch {
+            Self.logger.error("Pillie stopped reading a sent sound: \(error.localizedDescription, privacy: .public)")
+            incoming = nil
+        }
+    }
+
     private var isAddingWork: Bool {
         guard let addFlow else { return false }
         return addFlow.step != .sources
@@ -436,6 +474,10 @@ struct ReminderSoundSheet: View {
     private func openPendingDraft() async {
         guard addFlow == nil else { return }
         SoundImport.clearWorkingDirectory()
+        if let url = IncomingSoundFile.takeFile() {
+            await openIncoming(url)
+            return
+        }
         #if DEBUG
         guard let preset = ReminderSoundDebugDraft.take(),
               let url = Bundle.main.url(forResource: preset.rawValue, withExtension: "caf")

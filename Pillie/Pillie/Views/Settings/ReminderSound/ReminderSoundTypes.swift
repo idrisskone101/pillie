@@ -132,9 +132,26 @@ enum ReminderSoundNames {
 }
 
 extension CustomSoundSource {
+    /// The small title over "Pick the best part".
+    var titleKey: String {
+        switch self {
+        case .record, .video, .file: "reminder_sound.add.source.\(rawValue).title"
+        case .shared: "reminder_sound.shared.title"
+        }
+    }
+
+    var defaultNameKey: String { "reminder_sound.custom.default_name.\(rawValue)" }
+}
+
+/// The Add screen's tiles, in grid order: two to a row, so a new way to add
+/// a sound is one more case.
+enum ReminderSoundAddTile: String, CaseIterable, Hashable {
+    case record
+    case video
+    case file
+
     var titleKey: String { "reminder_sound.add.source.\(rawValue).title" }
     var detailKey: String { "reminder_sound.add.source.\(rawValue).detail" }
-    var defaultNameKey: String { "reminder_sound.custom.default_name.\(rawValue)" }
 }
 
 /// Where "Add your own sound" stands while it is open over the picker.
@@ -151,7 +168,13 @@ struct ReminderSoundAddFlow: Equatable {
     var step: Step = .sources
     /// The tile the white screen grew from. Nil when there is none to shrink
     /// back into, and the screen fades instead.
-    var origin: CustomSoundSource?
+    var origin: ReminderSoundAddTile?
+}
+
+/// A file opened in Pillie, between arriving and its trim screen.
+enum ReminderSoundIncoming: Equatable {
+    case preparing
+    case failed(SoundImportError)
 }
 
 /// "Send me a test": the words a real reminder in that slot would carry today.

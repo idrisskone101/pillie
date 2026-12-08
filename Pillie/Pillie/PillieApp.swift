@@ -379,10 +379,10 @@ struct PillieApp: App {
                     AppDelegate.store = store
                     SubscriptionManager.shared.updateActiveDaySchedule(pack: store.activePack)
                 }
-                #if DEBUG
                 .onOpenURL { url in
-                    handleDebugDeepLink(url)
+                    open(IncomingLink(url))
                 }
+                #if DEBUG
                 .fullScreenCover(isPresented: $showsPackCardGallery) {
                     PackCardGalleryView(only: packCardGalleryCard)
                 }
@@ -541,6 +541,26 @@ struct PillieApp: App {
         OnboardingFlow.isOnboardingActive(
             rawStep: UserDefaults.standard.integer(forKey: OnboardingFlow.stepStorageKey)
         )
+    }
+
+    private func open(_ link: IncomingLink) {
+        switch link {
+        case .soundFile(let url):
+            IncomingSoundFile.receive(
+                url,
+                decision: .decide(
+                    isOnboarded: !Self.isOnboardingActive,
+                    hasPlus: SubscriptionManager.shared.hasPlusAccess
+                )
+            )
+        #if DEBUG
+        case .debug(let url):
+            handleDebugDeepLink(url)
+        #endif
+        case .friendRecorder, .unknown:
+            os.Logger(subsystem: "com.idrisskone.pillie", category: "links")
+                .info("Pillie ignored a link it does not open")
+        }
     }
 
     #if DEBUG

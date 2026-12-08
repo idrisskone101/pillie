@@ -10,7 +10,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 /// "Add your own sound" (Paper, "Reminder sound", board 3): the coral screen
-/// the picker's card grows into, with a tile per `CustomSoundSource`. Record
+/// the picker's card grows into, with a tile per `ReminderSoundAddTile`. Record
 /// opens the Record screen; Video and Audio file pick something, prepare it
 /// here, and hand the draft on.
 struct ReminderSoundAddScreen: View {
@@ -18,13 +18,13 @@ struct ReminderSoundAddScreen: View {
     let shown: Bool
     let onBack: () -> Void
     let onRecord: () -> Void
-    let onDraft: (SoundDraft) -> Void
+    let onDraft: (SoundDraft, ReminderSoundAddTile) -> Void
     /// Each tile's frame in the sheet, so the next screen can grow from it.
-    let onTileFrame: (CustomSoundSource, CGRect) -> Void
+    let onTileFrame: (ReminderSoundAddTile, CGRect) -> Void
 
     @Environment(\.locale) private var locale
 
-    @State private var importing: CustomSoundSource?
+    @State private var importing: ReminderSoundAddTile?
     @State private var importTask: Task<Void, Never>?
     @State private var importError: SoundImportError?
     @State private var photoItem: PhotosPickerItem?
@@ -63,12 +63,12 @@ struct ReminderSoundAddScreen: View {
             .padding(.bottom, 10)
             .reminderSoundEntrance(shown, order: 1)
             LazyVGrid(columns: columns, spacing: 12) {
-                ForEach(Array(CustomSoundSource.allCases.enumerated()), id: \.element) { index, source in
-                    tile(source)
+                ForEach(Array(ReminderSoundAddTile.allCases.enumerated()), id: \.element) { index, tile in
+                    self.tile(tile)
                         .onGeometryChange(for: CGRect.self) {
                             $0.frame(in: .named(ReminderSoundSheet.coordinateSpace))
                         } action: { frame in
-                            onTileFrame(source, frame)
+                            onTileFrame(tile, frame)
                         }
                         .reminderSoundEntrance(shown, order: 2 + index / 2)
                 }
@@ -93,7 +93,7 @@ struct ReminderSoundAddScreen: View {
         .onChange(of: photoItem) { _, item in
             guard let item else { return }
             photoItem = nil
-            runImport(.video) {
+            runImport(.video, as: .video) {
                 guard let movie = try await item.loadTransferable(type: PickedMovie.self) else {
                     throw SoundImportError.unreadable
                 }
@@ -103,7 +103,7 @@ struct ReminderSoundAddScreen: View {
         .fileImporter(isPresented: $showsFiles, allowedContentTypes: [.audio]) { result in
             switch result {
             case .success(let url):
-                runImport(.file) { url }
+                runImport(.file, as: .file) { url }
             case .failure(let error):
                 Self.logger.error("Pillie sound file picker failed: \(error.localizedDescription, privacy: .public)")
                 importError = .unreadable
@@ -115,54 +115,54 @@ struct ReminderSoundAddScreen: View {
     // MARK: - Tiles
 
     @ViewBuilder
-    private func tile(_ source: CustomSoundSource) -> some View {
-        if importing == source {
+    private func tile(_ tile: ReminderSoundAddTile) -> some View {
+        if importing == tile {
             Button { cancelImport() } label: {
-                tileFace(source, isLoading: true)
+                tileFace(tile, isLoading: true)
             }
             .buttonStyle(SettingsPressStyle())
-            .accessibilityIdentifier("reminderSoundSource_\(source.rawValue)")
+            .accessibilityIdentifier("reminderSoundSource_\(tile.rawValue)")
         } else {
-            switch source {
+            switch tile {
             case .record:
-                Button(action: onRecord) { tileFace(source, isLoading: false) }
+                Button(action: onRecord) { tileFace(tile, isLoading: false) }
                     .buttonStyle(SettingsPressStyle())
                     .disabled(importing != nil)
-                    .accessibilityIdentifier("reminderSoundSource_\(source.rawValue)")
+                    .accessibilityIdentifier("reminderSoundSource_\(tile.rawValue)")
             case .video:
                 PhotosPicker(selection: $photoItem, matching: .videos, photoLibrary: .shared()) {
-                    tileFace(source, isLoading: false)
+                    tileFace(tile, isLoading: false)
                 }
                 .buttonStyle(SettingsPressStyle())
                 .disabled(importing != nil)
-                .accessibilityIdentifier("reminderSoundSource_\(source.rawValue)")
+                .accessibilityIdentifier("reminderSoundSource_\(tile.rawValue)")
             case .file:
-                Button { showsFiles = true } label: { tileFace(source, isLoading: false) }
+                Button { showsFiles = true } label: { tileFace(tile, isLoading: false) }
                     .buttonStyle(SettingsPressStyle())
                     .disabled(importing != nil)
-                    .accessibilityIdentifier("reminderSoundSource_\(source.rawValue)")
+                    .accessibilityIdentifier("reminderSoundSource_\(tile.rawValue)")
             }
         }
     }
 
-    private func tileFace(_ source: CustomSoundSource, isLoading: Bool) -> some View {
+    private func tileFace(_ tile: ReminderSoundAddTile, isLoading: Bool) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             ZStack {
-                Circle().fill(ReminderSoundAddColor.iconFill(source))
+                Circle().fill(ReminderSoundAddColor.iconFill(tile))
                 if isLoading {
                     ProgressView()
                         .tint(PillieTheme.textPrimary)
                 } else {
-                    ReminderSoundSourceIcon(source: source)
+                    ReminderSoundTileIcon(tile: tile)
                 }
             }
             .frame(width: 48, height: 48)
             Spacer(minLength: 12)
             VStack(alignment: .leading, spacing: 2) {
-                Text(string(source.titleKey))
+                Text(string(tile.titleKey))
                     .font(.pillie(18, weight: .bold))
                     .foregroundStyle(PillieTheme.textPrimary)
-                Text(string(isLoading ? "reminder_sound.add.cancel_import" : source.detailKey))
+                Text(string(isLoading ? "reminder_sound.add.cancel_import" : tile.detailKey))
                     .font(.pillie(14))
                     .foregroundStyle(PillieTheme.textMuted)
             }
@@ -180,11 +180,15 @@ struct ReminderSoundAddScreen: View {
 
     /// Gets a file from the picker, then prepares it. One import at a time;
     /// tapping its tile again cancels it.
-    private func runImport(_ source: CustomSoundSource, pick: @escaping () async throws -> URL) {
+    private func runImport(
+        _ tile: ReminderSoundAddTile,
+        as source: CustomSoundSource,
+        pick: @escaping () async throws -> URL
+    ) {
         importTask?.cancel()
         withAnimation(PillieMotion.animation(for: .quick)) {
             importError = nil
-            importing = source
+            importing = tile
         }
         importTask = Task {
             do {
@@ -198,7 +202,7 @@ struct ReminderSoundAddScreen: View {
                     return
                 }
                 importing = nil
-                onDraft(draft)
+                onDraft(draft, tile)
             } catch is CancellationError {
                 return
             } catch let error as SoundImportError {
@@ -244,11 +248,11 @@ struct ReminderSoundAddScreen: View {
 }
 
 /// The tile's glyph. The icon set has no microphone yet, so Record uses SF Symbols.
-struct ReminderSoundSourceIcon: View {
-    let source: CustomSoundSource
+struct ReminderSoundTileIcon: View {
+    let tile: ReminderSoundAddTile
 
     var body: some View {
-        switch source {
+        switch tile {
         case .record:
             Image(systemName: "mic.fill")
                 .font(.system(size: 20, weight: .semibold))
@@ -267,8 +271,8 @@ enum ReminderSoundAddColor {
     static let tileShadow = Color(hex: "292524").opacity(0.05)
     static let message = Color.white.opacity(0.7)
 
-    static func iconFill(_ source: CustomSoundSource) -> Color {
-        switch source {
+    static func iconFill(_ tile: ReminderSoundAddTile) -> Color {
+        switch tile {
         case .record: PillieTheme.coral
         case .video: PillieTheme.lavender
         case .file: PillieTheme.sage
