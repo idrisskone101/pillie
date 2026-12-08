@@ -212,6 +212,10 @@ struct MainTabView: View {
         }
         .background(PillieTheme.bg.ignoresSafeArea())
         .ignoresSafeArea(.container, edges: .bottom)
+        .onReceive(NotificationCenter.default.publisher(for: .pillieOpenTab)) { note in
+            guard let tab = note.object as? PillieTab else { return }
+            switchTab(to: tab)
+        }
         #if DEBUG || PILLIE_FRAME_PROBE
         .task {
             if TabSwitchFrameProbe.isLoopRequested {

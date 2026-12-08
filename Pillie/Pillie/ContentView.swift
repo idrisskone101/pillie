@@ -18,6 +18,9 @@ struct ContentView: View {
   @State private var showUpdateTrialAnnouncement = false
   @State private var updateTrialWantsBlockerSetup = false
   @State private var showUpdateTrialBlockerSetup = false
+  @State private var whatsNew: WhatsNewPresentation?
+  @State private var whatsNewCheckScheduled = false
+  @Environment(\.scenePhase) private var scenePhase
   @State private var onboardingCommerceResolution = CommerceResolutionAttempt()
   @State private var isResolvingOnboardingAccess = false
   @State private var onboardingAccessResolutionFailed = false
@@ -388,11 +391,19 @@ struct ContentView: View {
 	            .transition(.opacity)
 	            .onAppear {
 	              evaluateExistingUserTrialGrant()
+	              scheduleWhatsNewCheck()
 	            }
 	            .onChange(of: subscriptionManager.hasResolvedEntitlement) { _, _ in
 	              // Entitlement usually resolves after the first render — re-run
 	              // the check once RevenueCat state is actually known.
 	              evaluateExistingUserTrialGrant()
+	              scheduleWhatsNewCheck()
+	            }
+	            .onChange(of: subscriptionManager.hasResolvedHardPaywallConfiguration) { _, _ in
+	              scheduleWhatsNewCheck()
+	            }
+	            .onChange(of: scenePhase) { _, phase in
+	              if phase == .active { scheduleWhatsNewCheck() }
 	            }
 	            .sheet(
 	              isPresented: $showUpdateTrialAnnouncement,
@@ -403,6 +414,8 @@ struct ContentView: View {
 	                if updateTrialWantsBlockerSetup {
 	                  updateTrialWantsBlockerSetup = false
 	                  showUpdateTrialBlockerSetup = true
+	                } else {
+	                  scheduleWhatsNewCheck()
 	                }
 	              }
 	            ) {
@@ -419,12 +432,13 @@ struct ContentView: View {
 	              .presentationDragIndicator(.hidden)
 	              .presentationBackground(PillieTheme.bg)
 	            }
-	            .sheet(isPresented: $showUpdateTrialBlockerSetup) {
+	            .sheet(isPresented: $showUpdateTrialBlockerSetup, onDismiss: scheduleWhatsNewCheck) {
 	              // The existing Settings blocker editor: completing setup here
 	              // runs under the freshly granted trial's Plus Access, so a valid
 	              // save activates blocking exactly like any Plus user's.
 	              BlockedAppsEditor(surface: .updateTrial)
 	            }
+	            .whatsNewPanel($whatsNew)
 	          }
 	        }
         }
@@ -465,6 +479,9 @@ struct ContentView: View {
     .onReceive(NotificationCenter.default.publisher(for: .pillieDebugQADidApply)) { _ in
       evaluateExistingUserTrialGrant()
     }
+    .onReceive(NotificationCenter.default.publisher(for: .pillieDebugPresentWhatsNew)) { note in
+      whatsNew = note.object as? WhatsNewPresentation
+    }
     #endif
     .task {
       withAnimation(.easeOut(duration: 0.5)) {
@@ -479,6 +496,7 @@ struct ContentView: View {
       // Entitlement may have resolved while the splash was still covering the
       // app; the announcement check waits for the splash, so re-run it now.
       evaluateExistingUserTrialGrant()
+      scheduleWhatsNewCheck()
     }
     .onAppear {
       resumeMovedOnboardingStep()
@@ -535,6 +553,82 @@ struct ContentView: View {
       ProductAnalyticsTelemetry.live.updateTrialGranted()
     }
     showUpdateTrialAnnouncement = true
+  }
+
+  /// The "What's New" panel for this version, once, after the app has loaded
+  /// and before anything else pops up. The short wait lets a presentation
+  /// decided on the same pass start first (Home presents the trial-end paywall
+  /// a tick late), so the classifier sees it and defers.
+  private func scheduleWhatsNewCheck() {
+    guard !whatsNewCheckScheduled, whatsNew == nil, !isLoading else { return }
+    whatsNewCheckScheduled = true
+    Task { @MainActor in
+      try? await Task.sleep(for: .milliseconds(600))
+      whatsNewCheckScheduled = false
+      presentWhatsNewIfEligible()
+    }
+  }
+
+  private func presentWhatsNewIfEligible() {
+    guard whatsNew == nil else { return }
+    let decision = WhatsNewEligibility.evaluate(
+      WhatsNewEligibility.State(
+        currentVersion: WhatsNewSeenVersion.current(),
+        lastSeenVersion: WhatsNewSeenVersion.lastSeen(),
+        isOnboardingComplete: !OnboardingFlow.isOnboardingActive(rawStep: onboardingStep),
+        isSplashShowing: isLoading,
+        isOtherPresentationActive: isOtherRootPresentationActive
+      )
+    )
+    guard case .show(let release) = decision else { return }
+    whatsNew = WhatsNewPresentation(release: release, source: .launch)
+  }
+
+  /// Anything that owns the screen now or is about to: the update-trial
+  /// announcement and its blocker setup, the access check, the trial-end
+  /// paywall Home is about to present, or any sheet already up.
+  private var isOtherRootPresentationActive: Bool {
+    showUpdateTrialAnnouncement
+      || showUpdateTrialBlockerSetup
+      || rootCommerceGate == .verifyingAccess
+      || trialEndPaywallIsDue
+      || Self.rootIsPresenting
+  }
+
+  /// Mirrors Home's auto-present decision. Unresolved commerce state counts
+  /// as due, because Home has not decided yet.
+  private var trialEndPaywallIsDue: Bool {
+    let manager = subscriptionManager
+    guard manager.hasResolvedEntitlement, manager.hasResolvedHardPaywallConfiguration else { return true }
+    let cohort = manager.trialTermsCohort
+      ?? manager.trialGrantDate.map(HardPaywallPolicy.cohort(forTrialGrantedAt:))
+      ?? .preCutover
+    #if DEBUG
+    let now = manager.debugTrialEndEvaluationDate ?? Date()
+    #else
+    let now = Date()
+    #endif
+    return TrialEndPaywallAutoPresentation.shouldPresent(
+      state: manager.plusAccessState,
+      terms: HardPaywallPolicy.terms(for: cohort, hardPaywallEnabled: manager.hardPaywallEnabled),
+      termsCohort: cohort,
+      entitlementResolved: true,
+      configurationResolved: true,
+      alreadyShown: UserDefaults.standard.bool(forKey: TrialEndPaywallAutoPresentation.shownStorageKey),
+      rollbackAlreadyShown: UserDefaults.standard.bool(
+        forKey: TrialEndPaywallAutoPresentation.rollbackShownStorageKey
+      ),
+      calendar: .current,
+      now: now
+    )
+  }
+
+  /// Home presents its sheets and covers from inside the tab panes, and they
+  /// all land on the window's root controller: the one place to ask.
+  private static var rootIsPresenting: Bool {
+    UIApplication.shared.connectedScenes
+      .compactMap { ($0 as? UIWindowScene)?.keyWindow?.rootViewController }
+      .contains { $0.presentedViewController != nil }
   }
 
   private func handoffFromProtectionPlanIntro() {

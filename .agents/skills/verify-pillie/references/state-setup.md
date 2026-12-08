@@ -28,6 +28,7 @@ In a flow: `openurl pillie://debug/<path>?lang=en`. The runner accepts the iOS "
 | `/restore-outcome?result=error\|none\|restored\|clear` | Restore Purchases returns that outcome without calling RevenueCat: `error` is a network failure (`error_category=network`), `none` finds no active purchase, `restored` also turns Plus on, `clear` goes back to real RevenueCat. Lasts until relaunch. |
 | `/honest-paywall?board=duringTrial\|settingsFree\|trialEndedReturningHard\|trialEndedReturningLegacy` | One paywall board |
 | `/update-trial-announcement` | Onboarded free user; the next launch shows the trial announcement |
+| `/whats-new?version=3.0\|off&seen=clear\|<v>&release=<name>&button=done` | What's New: run as that app version (relaunch), set the last seen version, or put a panel up now (`launch`, `two`, `single-notes`, `single`, `notes`, `five`, `six`, `plus`). See `features/whats-new.md`. |
 | `/review-prompt` | Home with the review prompt card eligible |
 | `/intervention-seed?count=N` | N fake shield intercepts (the shield itself never shows on a simulator) |
 | `/routine-day?method=patch\|ring&day=N` | Onboarded Plus user on a fresh 21 + 7 patch or ring routine at cycle day N (1 to 28), earlier tasks logged, no start-day grace. Pair with `/fixed-now` to cross days. |
