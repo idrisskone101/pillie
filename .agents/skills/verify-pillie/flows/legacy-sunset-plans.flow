@@ -2,7 +2,6 @@
 # every design arm, Lifetime first only when the early price is on sale.
 
 launch
-wait text Today 15
 openurl pillie://debug/legacy-sunset?day=4&lifetime=1&lang=en
 wait id legacySunsetNotice 15
 tap --id legacySunsetNoticeNotNow

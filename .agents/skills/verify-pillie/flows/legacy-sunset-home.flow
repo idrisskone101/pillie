@@ -2,7 +2,6 @@
 # strip, calm on day 4, solid amber on the last free day.
 
 launch
-wait text Today 15
 openurl pillie://debug/legacy-sunset?day=4&lifetime=1&lang=en
 wait id legacySunsetNotice 15
 tap --id legacySunsetNoticeNotNow

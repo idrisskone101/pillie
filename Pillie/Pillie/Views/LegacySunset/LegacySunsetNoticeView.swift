@@ -29,6 +29,7 @@ struct LegacySunsetNoticeView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .scrollBounceBehavior(.basedOnSize)
+            .accessibilityIdentifier("legacySunsetNotice")
 
             actions
         }
@@ -44,7 +45,6 @@ struct LegacySunsetNoticeView: View {
             .ignoresSafeArea()
         }
         .interactiveDismissDisabled()
-        .accessibilityIdentifier("legacySunsetNotice")
     }
 
     private var tileRow: some View {

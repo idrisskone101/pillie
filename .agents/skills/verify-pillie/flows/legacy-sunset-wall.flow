@@ -2,7 +2,6 @@
 # A relaunch presents it, the way the trial-end wall comes up.
 
 launch
-wait text Today 15
 openurl pillie://debug/legacy-sunset?day=8&lifetime=1&lang=en
 launch
 wait text "Free reminders have ended." 20
