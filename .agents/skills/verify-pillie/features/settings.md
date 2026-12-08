@@ -120,8 +120,11 @@ navigation bar is hidden; the left-edge swipe still goes back.
   recorder mode and sends the `.m4a` back, and the person opens it in Pillie
   (`settings-reminder-sound-shared`).
 - `friend-recorder` - Recorder mode, the friend's side: a full-screen cover
-  over everything, from `pillie://record` or the welcome screen's "Recording
-  a sound for a friend?". Intro ("Record a sound for your friend",
+  over everything, sheets included (`FriendRecorderPresenter` presents it
+  from the top-most controller), from `pillie://record` or the welcome
+  screen's "Recording a sound for a friend?". During onboarding, Close (intro
+  or done screen) returns to the onboarding screen underneath, the welcome
+  screen on a fresh install. Intro ("Record a sound for your friend",
   `#friendRecorderIntro`, `#friendRecorderStart`), then the same Record and
   "Pick the best part" screens with "Send it back" (`#reminderSoundSave`). It
   renders the take, encodes an AAC `.m4a` named after the sound, and opens
@@ -261,6 +264,12 @@ navigation bar is hidden; the left-edge swipe still goes back.
   remote view with no readable children). A tap on the dimmed cover above the
   medium sheet closes it, `#friendRecorderDone` shows, and Close returns to
   Today.
+- `flows/invite-link-record.flow` - `pillie://record` on a fresh install
+  opens recorder mode over the welcome screen, and Close (intro, then the
+  done screen after a `/friend-recorder` take) returns to it. Then, onboarded
+  with the Reminder sound sheet open on a `/sound-draft` trim screen,
+  `pillie://record` opens recorder mode over the sheet, and Close returns to
+  the sheet.
 - `flows/settings-supply-reminder.flow` (ENG-271) — pins the clock on pill
   17 of 21 + 7, grants notifications, and dumps the pending requests to
   `app.log` three times: the `pillie_refill_reminder_` request fires on the

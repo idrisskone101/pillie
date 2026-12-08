@@ -8,23 +8,21 @@ import SwiftUI
 import UIKit
 
 /// Where recorder mode opens.
-enum FriendRecorderStart: Hashable, Identifiable {
+enum FriendRecorderStart {
     case intro
     #if DEBUG
     /// `pillie://debug/friend-recorder?preset=<name>`: "Pick the best part"
     /// on a bundled sound, since a simulator has no microphone.
     case preset(PresetSound)
     #endif
-
-    var id: Self { self }
 }
 
 /// Recorder mode: a friend records a reminder sound for someone who uses
-/// Pillie and sends it back as an `.m4a` through the share sheet. It sits
-/// above everything, asks for nothing but the microphone, and keeps nothing:
-/// every file it made is deleted when the share sheet closes or the friend
-/// leaves. Reached from `pillie://record`, the first onboarding screen, and
-/// the PillieClip App Clip, where it is the whole app.
+/// Pillie and sends it back as an `.m4a` through the share sheet.
+/// `FriendRecorderPresenter` shows it above everything. It asks for nothing
+/// but the microphone, and keeps nothing: every file it made is deleted when
+/// the share sheet closes or the friend leaves. Reached from `pillie://record`
+/// (the invite page and its Smart App Banner) and the first onboarding screen.
 struct FriendRecorderView: View {
     enum Step: Equatable {
         case intro
@@ -35,9 +33,7 @@ struct FriendRecorderView: View {
     }
 
     let start: FriendRecorderStart
-    /// Nil in the App Clip, where there is nothing to go back to: no Close
-    /// on the intro or the done screen.
-    let onClose: (() -> Void)?
+    let onClose: () -> Void
 
     @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
@@ -100,11 +96,8 @@ struct FriendRecorderView: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
                 Spacer(minLength: 0)
-                if onClose != nil {
-                    SettingsGlassButton(kind: .close, action: close)
-                }
+                SettingsGlassButton(kind: .close, action: close)
             }
-            .frame(height: 40)
             .padding(.top, 8)
             Spacer(minLength: 24)
             Image(systemName: "mic.fill")
@@ -150,17 +143,15 @@ struct FriendRecorderView: View {
                 Button(string("reminder_sound.recorder.done.again")) { go(to: .recording) }
                     .buttonStyle(.pillieDark)
                     .accessibilityIdentifier("friendRecorderAgain")
-                if onClose != nil {
-                    Button(action: close) {
-                        Text(string("reminder_sound.recorder.done.close"))
-                            .font(.pillieBodyBold())
-                            .foregroundStyle(PillieTheme.textPrimary)
-                            .frame(maxWidth: .infinity, minHeight: 52)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(SettingsPressStyle())
-                    .accessibilityIdentifier("friendRecorderClose")
+                Button(action: close) {
+                    Text(string("reminder_sound.recorder.done.close"))
+                        .font(.pillieBodyBold())
+                        .foregroundStyle(PillieTheme.textPrimary)
+                        .frame(maxWidth: .infinity, minHeight: 52)
+                        .contentShape(Rectangle())
                 }
+                .buttonStyle(SettingsPressStyle())
+                .accessibilityIdentifier("friendRecorderClose")
             }
             .padding(.bottom, 16)
         }
@@ -219,7 +210,7 @@ struct FriendRecorderView: View {
 
     private func close() {
         discardFiles()
-        onClose?()
+        onClose()
     }
 
     private func discardFiles() {

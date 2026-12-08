@@ -258,8 +258,6 @@ struct PillieApp: App {
     @State private var store: PillStore
     @State private var languagePreference = AppLanguagePreference()
     @State private var showFirstInterventionConfirmation = false
-    /// Recorder mode, over everything.
-    @State private var friendRecorder: FriendRecorderStart?
     #if DEBUG
     @State private var showsPackCardGallery = false
     /// `pillie://debug/pack-card?card=a2-late` shows that one card.
@@ -391,12 +389,7 @@ struct PillieApp: App {
                     open(IncomingLink(url))
                 }
                 .onReceive(NotificationCenter.default.publisher(for: .pillieOpenFriendRecorder)) { _ in
-                    friendRecorder = .intro
-                }
-                .fullScreenCover(item: $friendRecorder) { start in
-                    FriendRecorderView(start: start) { friendRecorder = nil }
-                        .environment(\.locale, languagePreference.locale)
-                        .preferredColorScheme(.light)
+                    FriendRecorderPresenter.present(.intro, locale: languagePreference.locale)
                 }
                 #if DEBUG
                 .fullScreenCover(isPresented: $showsPackCardGallery) {
@@ -574,7 +567,7 @@ struct PillieApp: App {
             handleDebugDeepLink(url)
         #endif
         case .friendRecorder:
-            friendRecorder = .intro
+            FriendRecorderPresenter.present(.intro, locale: languagePreference.locale)
         case .unknown:
             os.Logger(subsystem: "com.idrisskone.pillie", category: "links")
                 .info("Pillie ignored a link it does not open")
@@ -829,7 +822,7 @@ struct PillieApp: App {
                     .error("Pillie QA friend-recorder ignored unknown preset \(name, privacy: .public)")
                 return
             }
-            friendRecorder = .preset(preset)
+            FriendRecorderPresenter.present(.preset(preset), locale: languagePreference.locale)
         case "/request-notification-permission":
             // QA control (#168): surface the system notification prompt on
             // installs seeded past onboarding, where the real permission step
