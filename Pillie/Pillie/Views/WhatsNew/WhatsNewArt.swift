@@ -34,6 +34,7 @@ struct WhatsNewArt: View {
                 WhatsNewSoundWave(bars: 7)
                 WhatsNewSoundWave(bars: 5)
                 WhatsNewSoundWave(bars: 3)
+                WhatsNewSoundWave(bars: 0)
             }
             .frame(width: width, alignment: .leading)
         case .icon(let glyph):
@@ -148,7 +149,7 @@ struct WhatsNewBlisters: View {
 
     private var columns: Int {
         let fit = Int((width + Self.columnGap) / (Self.side + Self.columnGap))
-        return width > 160 ? min(max(fit, 3), 7) : 3
+        return max(2, min(fit, width > 160 ? 7 : 3))
     }
 
     var body: some View {
@@ -206,11 +207,13 @@ struct WhatsNewSoundWave: View {
                         .frame(width: 10, height: 11)
                         .offset(x: 1)
                 }
-            HStack(spacing: 4) {
-                ForEach(0..<min(bars, Self.heights.count), id: \.self) { index in
-                    Capsule()
-                        .fill(PillieTheme.textPrimary.opacity(index < 3 ? 1 : 0.3))
-                        .frame(width: 5, height: Self.heights[index])
+            if bars > 0 {
+                HStack(spacing: 4) {
+                    ForEach(0..<min(bars, Self.heights.count), id: \.self) { index in
+                        Capsule()
+                            .fill(PillieTheme.textPrimary.opacity(index < 3 ? 1 : 0.3))
+                            .frame(width: 5, height: Self.heights[index])
+                    }
                 }
             }
         }

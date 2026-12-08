@@ -50,7 +50,7 @@ struct WhatsNewPanel: View {
                 let width = proxy.size.width - PillieTheme.screenHorizontalPadding * 2
                 ViewThatFits(in: .vertical) {
                     page(width: width, compact: compact)
-                        .frame(height: proxy.size.height, alignment: .top)
+                        .frame(minHeight: proxy.size.height, alignment: .top)
                         .onAppear { scrolls = false }
                     ScrollView(.vertical, showsIndicators: false) {
                         page(width: width, compact: compact)
