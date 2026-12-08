@@ -390,10 +390,6 @@ struct PillieApp: App {
                 .onOpenURL { url in
                     open(IncomingLink(url))
                 }
-                .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
-                    guard let url = activity.webpageURL else { return }
-                    open(IncomingLink(url))
-                }
                 .onReceive(NotificationCenter.default.publisher(for: .pillieOpenFriendRecorder)) { _ in
                     friendRecorder = .intro
                 }
