@@ -1,0 +1,376 @@
+{
+  "keys": {
+    "notice.handwritten.one": {
+      "key": "legacy_sunset.notice.handwritten.one",
+      "catalog": "Commerce",
+      "comment": "Handwritten line under the tilted tile showing 1 on the thank-you notice. The tile carries the number, so the line has none [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "notice.handwritten.other": {
+      "key": "legacy_sunset.notice.handwritten.other",
+      "catalog": "Commerce",
+      "comment": "Handwritten line under the tilted tile showing 2 to 7 on the thank-you notice. The tile carries the number, so the line has none [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "notice.title": {
+      "key": "legacy_sunset.notice.title",
+      "catalog": "Commerce",
+      "comment": "Thank-you notice title [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "notice.body": {
+      "key": "legacy_sunset.notice.body",
+      "catalog": "Commerce",
+      "comment": "Thank-you notice body. %@ is the last free day, weekday and date (Monday, November 24). Keep the ** bold markers around it [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "notice.row.free_days": {
+      "key": "legacy_sunset.notice.row.free_days",
+      "catalog": "Commerce",
+      "comment": "Thank-you notice row. %lld is the free days left [legacy sunset, ADR 0008]",
+      "kind": "plural"
+    },
+    "notice.row.then_plus": {
+      "key": "legacy_sunset.notice.row.then_plus",
+      "catalog": "Commerce",
+      "comment": "Thank-you notice row [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "notice.row.early_price": {
+      "key": "legacy_sunset.notice.row.early_price",
+      "catalog": "Commerce",
+      "comment": "Thank-you notice row. %@ is the localized early lifetime price from the App Store [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "notice.promise": {
+      "key": "legacy_sunset.notice.promise",
+      "catalog": "Commerce",
+      "comment": "Small line above the notice buttons [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "notice.see_options": {
+      "key": "legacy_sunset.notice.see_options",
+      "catalog": "Commerce",
+      "comment": "Notice primary button, opens the plans [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "notice.not_now": {
+      "key": "legacy_sunset.notice.not_now",
+      "catalog": "Commerce",
+      "comment": "Notice secondary button, closes it [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "chip": {
+      "key": "legacy_sunset.chip",
+      "catalog": "Commerce",
+      "comment": "Home chip where the trial chip sits. %@ is the last free day, short month and day (Nov 24) [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "strip.title": {
+      "key": "legacy_sunset.strip.title",
+      "catalog": "Commerce",
+      "comment": "Home strip title during the free days [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "strip.line": {
+      "key": "legacy_sunset.strip.line",
+      "catalog": "Commerce",
+      "comment": "Home strip line. %1$lld is the days left, %2$@ the last free day, short month and day (Nov 24) [legacy sunset, ADR 0008]",
+      "kind": "days"
+    },
+    "strip.line.tomorrow": {
+      "key": "legacy_sunset.strip.line.tomorrow",
+      "catalog": "Commerce",
+      "comment": "Home strip line the day before the last free day. %@ is the last free day, short month and day (Nov 24) [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "strip.last_day.title": {
+      "key": "legacy_sunset.strip.last_day.title",
+      "catalog": "Commerce",
+      "comment": "Home strip title on the last free day [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "strip.last_day.line": {
+      "key": "legacy_sunset.strip.last_day.line",
+      "catalog": "Commerce",
+      "comment": "Home strip line on the last free day [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "strip.see_plans": {
+      "key": "legacy_sunset.strip.see_plans",
+      "catalog": "Commerce",
+      "comment": "Home strip button, opens the plans [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "plans.title": {
+      "key": "legacy_sunset.plans.title",
+      "catalog": "Commerce",
+      "comment": "Plans screen title during the free days [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "plans.subtitle": {
+      "key": "legacy_sunset.plans.subtitle",
+      "catalog": "Commerce",
+      "comment": "Plans screen subtitle. %@ is the last free day, month and day (November 24) [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "plans.chip.reminders": {
+      "key": "legacy_sunset.plans.chip.reminders",
+      "catalog": "Commerce",
+      "comment": "Plans screen benefit row [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "plans.chip.blocking": {
+      "key": "legacy_sunset.plans.chip.blocking",
+      "catalog": "Commerce",
+      "comment": "Plans screen benefit row [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "plans.chip.history": {
+      "key": "legacy_sunset.plans.chip.history",
+      "catalog": "Commerce",
+      "comment": "Plans screen benefit row [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "plans.aside": {
+      "key": "legacy_sunset.plans.aside",
+      "catalog": "Commerce",
+      "comment": "Handwritten line on the plans screen, shown only with the early lifetime price [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "plans.year.primary_line": {
+      "key": "legacy_sunset.plans.year.primary_line",
+      "catalog": "Commerce",
+      "comment": "Year plan row line. %1$@ is the monthly equivalent price with its own per-month unit ($2.50/mo), %2$@ the yearly price [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "plans.lifetime.primary_line": {
+      "key": "legacy_sunset.plans.lifetime.primary_line",
+      "catalog": "Commerce",
+      "comment": "Lifetime plan row line. %@ is the localized early lifetime price from the App Store [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "plans.lifetime.tag": {
+      "key": "legacy_sunset.plans.lifetime.tag",
+      "catalog": "Commerce",
+      "comment": "Tag on the lifetime plan row, shown in capitals [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "plans.cta.year": {
+      "key": "legacy_sunset.plans.cta.year",
+      "catalog": "Commerce",
+      "comment": "Plans screen button with the year plan picked. %@ is the yearly price [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "plans.cta.month": {
+      "key": "legacy_sunset.plans.cta.month",
+      "catalog": "Commerce",
+      "comment": "Plans screen button with the month plan picked. %@ is the monthly price [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "plans.cta.once": {
+      "key": "legacy_sunset.plans.cta.once",
+      "catalog": "Commerce",
+      "comment": "Plans screen button with lifetime picked. %@ is the lifetime price [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "wall.title": {
+      "key": "legacy_sunset.wall.title",
+      "catalog": "Commerce",
+      "comment": "Wall title after the free days [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "wall.subtitle": {
+      "key": "legacy_sunset.wall.subtitle",
+      "catalog": "Commerce",
+      "comment": "Wall subtitle when the early lifetime price is on sale [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "wall.subtitle.no_early_price": {
+      "key": "legacy_sunset.wall.subtitle.no_early_price",
+      "catalog": "Commerce",
+      "comment": "Wall subtitle when no early lifetime price is on sale [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "wall.chip.reminders": {
+      "key": "legacy_sunset.wall.chip.reminders",
+      "catalog": "Commerce",
+      "comment": "Wall benefit row [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "wall.chip.blocking": {
+      "key": "legacy_sunset.wall.chip.blocking",
+      "catalog": "Commerce",
+      "comment": "Wall benefit row [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "wall.chip.history": {
+      "key": "legacy_sunset.wall.chip.history",
+      "catalog": "Commerce",
+      "comment": "Wall benefit row [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "wall.aside": {
+      "key": "legacy_sunset.wall.aside",
+      "catalog": "Commerce",
+      "comment": "Handwritten line on the wall [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "wall.cta.year": {
+      "key": "legacy_sunset.wall.cta.year",
+      "catalog": "Commerce",
+      "comment": "Wall button with the year plan picked. %@ is the yearly price [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "wall.cta.month": {
+      "key": "legacy_sunset.wall.cta.month",
+      "catalog": "Commerce",
+      "comment": "Wall button with the month plan picked. %@ is the monthly price [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "wall.cta.once": {
+      "key": "legacy_sunset.wall.cta.once",
+      "catalog": "Commerce",
+      "comment": "Wall button with lifetime picked. %@ is the lifetime price [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "three_days.title": {
+      "key": "notification.legacy_sunset.three_days.title",
+      "catalog": "Notifications",
+      "comment": "Push 3 days before the last free day [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "three_days": {
+      "key": "notification.legacy_sunset.three_days.body",
+      "catalog": "Notifications",
+      "comment": "Push 3 days before the last free day, early lifetime price on sale. %@ is the weekday of the last free day [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "three_days.no_early_price": {
+      "key": "notification.legacy_sunset.three_days.no_early_price.body",
+      "catalog": "Notifications",
+      "comment": "Push 3 days before the last free day, no early price. %@ is the weekday of the last free day [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "last_day.title": {
+      "key": "notification.legacy_sunset.last_day.title",
+      "catalog": "Notifications",
+      "comment": "Push on the last free day, 10:00 [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "last_day": {
+      "key": "notification.legacy_sunset.last_day.body",
+      "catalog": "Notifications",
+      "comment": "Push on the last free day, 10:00 [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "ended.title": {
+      "key": "notification.legacy_sunset.ended.title",
+      "catalog": "Notifications",
+      "comment": "Push the day after the last free day, at the reminder time [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "ended.pill": {
+      "key": "notification.legacy_sunset.ended.pill.body",
+      "catalog": "Notifications",
+      "comment": "Push the day after the last free day, pill users, early price on sale [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "ended.pill.no_early_price": {
+      "key": "notification.legacy_sunset.ended.pill.no_early_price.body",
+      "catalog": "Notifications",
+      "comment": "Push the day after the last free day, pill users, no early price [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "ended.patch": {
+      "key": "notification.legacy_sunset.ended.patch.body",
+      "catalog": "Notifications",
+      "comment": "Push the day after the last free day, patch users, early price on sale [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "ended.patch.no_early_price": {
+      "key": "notification.legacy_sunset.ended.patch.no_early_price.body",
+      "catalog": "Notifications",
+      "comment": "Push the day after the last free day, patch users, no early price [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "ended.ring": {
+      "key": "notification.legacy_sunset.ended.ring.body",
+      "catalog": "Notifications",
+      "comment": "Push the day after the last free day, ring users, early price on sale [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "ended.ring.no_early_price": {
+      "key": "notification.legacy_sunset.ended.ring.no_early_price.body",
+      "catalog": "Notifications",
+      "comment": "Push the day after the last free day, ring users, no early price [legacy sunset, ADR 0008]",
+      "kind": "string"
+    },
+    "winback.slot2": {
+      "key": "notification.winback.slot2.free_reminders_ended.body",
+      "catalog": "Notifications",
+      "comment": "ENG-173 win-back push the day after a grandfathered install's free reminders ended [legacy sunset, ADR 0008]",
+      "kind": "string"
+    }
+  },
+  "locales": {
+    "en": {
+      "notice.handwritten.one": "more day free, on us",
+      "notice.handwritten.other": "more days free, on us",
+      "notice.title": "Thank you for being here from the start.",
+      "notice.body": "You picked Pillie early, back when it was free, and you’ve stuck with it since. That means a lot. To keep Pillie going, it’s now a paid app for everyone. Your reminders stay free until **%@**, then continue with Pillie Plus.",
+      "notice.row.free_days": {
+        "one": "Your reminders stay free for %lld more day",
+        "other": "Your reminders stay free for %lld more days"
+      },
+      "notice.row.then_plus": "After that, they continue with Pillie Plus",
+      "notice.row.early_price": "As a thank-you, lifetime is %@ for you",
+      "notice.promise": "We’ll remind you 3 days before and again on the last day.",
+      "notice.see_options": "See my options",
+      "notice.not_now": "Not now",
+      "chip": "Free until %@",
+      "strip.title": "Free reminders end",
+      "strip.line": {
+        "format": "In %#@days@, on %2$@",
+        "one": "%arg day",
+        "other": "%arg days"
+      },
+      "strip.line.tomorrow": "Tomorrow, on %@",
+      "strip.last_day.title": "Last free day",
+      "strip.last_day.line": "Reminders end tonight",
+      "strip.see_plans": "See plans",
+      "plans.title": "Keep your reminders.",
+      "plans.subtitle": "Thank you for being an early user. Your free reminders end on %@. Pick a Pillie Plus plan and they keep coming.",
+      "plans.chip.reminders": "Daily reminders stay on",
+      "plans.chip.blocking": "App blocking turns on",
+      "plans.chip.history": "Your history stays here",
+      "plans.aside": "a thank-you price for early users",
+      "plans.year.primary_line": "%1$@ · %2$@ a year",
+      "plans.lifetime.primary_line": "%@, paid once",
+      "plans.lifetime.tag": "Early price",
+      "plans.cta.year": "Keep my reminders · %@ a year",
+      "plans.cta.month": "Keep my reminders · %@ a month",
+      "plans.cta.once": "Keep my reminders · %@ once",
+      "wall.title": "Free reminders have ended.",
+      "wall.subtitle.no_early_price": "Thank you for all the time you’ve spent with Pillie. Pick a Pillie Plus plan to turn your reminders back on.",
+      "wall.chip.reminders": "Daily reminders come back",
+      "wall.chip.blocking": "App blocking turns on",
+      "wall.chip.history": "Your history is still here",
+      "wall.aside": "pick up where you left off",
+      "wall.cta.year": "Get my reminders back · %@ a year",
+      "wall.cta.month": "Get my reminders back · %@ a month",
+      "wall.cta.once": "Get my reminders back · %@ once",
+      "three_days.title": "Your free reminders end in 3 days",
+      "three_days": "Thank you for being with Pillie from the start. Pick a Pillie Plus plan by %@ to keep your reminders, at your early price.",
+      "three_days.no_early_price": "Thank you for being with Pillie from the start. Pick a Pillie Plus plan by %@ to keep your reminders.",
+      "last_day.title": "Last day of free reminders",
+      "last_day": "They end tonight. Thank you for using Pillie for this long. Pick a Pillie Plus plan to keep them coming.",
+      "ended.title": "Your reminders are off",
+      "ended.pill.no_early_price": "Your free reminders ended yesterday. Pick a Pillie Plus plan and they’re back for your next pill.",
+      "ended.patch.no_early_price": "Your free reminders ended yesterday. Pick a Pillie Plus plan and they’re back for your next patch.",
+      "ended.ring.no_early_price": "Your free reminders ended yesterday. Pick a Pillie Plus plan and they’re back for your next ring.",
+      "winback.slot2": "Your free reminders have ended. Tap to bring them back.",
+      "early": " Your early price is still here."
+    }
+  }
+}
