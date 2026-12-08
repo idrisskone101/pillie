@@ -22,6 +22,7 @@ struct SettingsView: View {
     @State private var showPaywall = false
     @State private var showManageSubscription = false
     @State private var showOpenLineMailFallback = false
+    @State private var whatsNew: WhatsNewPresentation?
     /// The repeat count a switched-off follow-up comes back with.
     @State private var repeatsBeforeOff: Int?
 
@@ -42,6 +43,7 @@ struct SettingsView: View {
             )
         }
         .manageSubscriptionsSheet(isPresented: $showManageSubscription)
+        .whatsNewPanel($whatsNew)
         .openLineMailFallbackAlert(isPresented: $showOpenLineMailFallback)
     }
 
@@ -287,6 +289,16 @@ struct SettingsView: View {
                 }
                 .accessibilityIdentifier("settingsLanguageRow")
                 SettingsRowDivider()
+                if let release = WhatsNewCatalog.latest(atOrBelow: WhatsNewSeenVersion.current()) {
+                    SettingsNavigationRow(glyph: .star, title: string("settings.whats_new.title")) {
+                        let response = settingsFeedback.openRow(accessibilityReduceMotion: accessibilityReduceMotion)
+                        withAnimation(response.motionProfile.animation) {
+                            whatsNew = WhatsNewPresentation(release: release, source: .settings)
+                        }
+                    }
+                    .accessibilityIdentifier("settingsWhatsNewRow")
+                    SettingsRowDivider()
+                }
                 SettingsNavigationRow(glyph: .bulb, title: string("settings.support.suggestion")) {
                     openMailOrFallback(OpenLine.mailURL(for: .suggestion, locale: locale))
                     ProductAnalyticsTelemetry.live.openLineSuggestionTapped()
