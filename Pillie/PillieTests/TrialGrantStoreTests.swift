@@ -82,6 +82,29 @@ final class TrialGrantStoreTests: XCTestCase {
         XCTAssertNil(store.loadTrialLength(), "\(name): clear should remove the trial length")
     }
 
+    private func assertLegacySunsetContract(_ store: TrialGrantStoring, _ name: String) {
+        defer { store.clearLegacySunsetStart() }
+        store.clearLegacySunsetStart()
+        XCTAssertNil(store.loadLegacySunsetStart(), "\(name): cleared store has no sunset")
+
+        let start = Date(timeIntervalSince1970: 1_795_000_000)
+        store.saveLegacySunsetStart(start)
+        store.clearGrantDate()
+        XCTAssertEqual(
+            store.loadLegacySunsetStart()?.timeIntervalSince1970 ?? 0,
+            start.timeIntervalSince1970,
+            accuracy: 0.001,
+            "\(name): clearing the grant keeps the sunset start"
+        )
+        store.clearLegacySunsetStart()
+        XCTAssertNil(store.loadLegacySunsetStart(), "\(name): clear removes the sunset start")
+    }
+
+    func testLegacySunsetStartSurvivesAGrantClear() {
+        assertLegacySunsetContract(InMemoryTrialGrantStore(), "in-memory")
+        assertLegacySunsetContract(KeychainTrialGrantStore(), "keychain")
+    }
+
     func testInMemoryStoreHonorsContract() {
         assertContract(InMemoryTrialGrantStore(), "in-memory")
     }
