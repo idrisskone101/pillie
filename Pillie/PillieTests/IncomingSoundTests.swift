@@ -15,13 +15,13 @@ struct IncomingLinkTests {
     }
 
     @Test func theAppClipLinkOpensTheRecorder() {
-        #expect(IncomingLink(URL(string: "https://appclip.apple.com/id?p=com.idrisskone.pillie.Clip")!) == .friendRecorder)
-        #expect(IncomingLink(URL(string: "https://appclip.apple.com/id?p=com.idrisskone.pillie.Clip&from=owl")!) == .friendRecorder)
+        #expect(IncomingLink(URL(string: "https://appclip.apple.com/id?=com.idrisskone.pillie.Clip")!) == .friendRecorder)
+        #expect(IncomingLink(URL(string: "https://appclip.apple.com/id?=com.idrisskone.pillie.Clip&from=owl")!) == .friendRecorder)
         #expect(IncomingLink(PillieAppStore.clipURL) == .friendRecorder)
     }
 
     @Test func anotherAppClipIsUnknown() {
-        #expect(IncomingLink(URL(string: "https://appclip.apple.com/id?p=com.example.other.Clip")!) == .unknown)
+        #expect(IncomingLink(URL(string: "https://appclip.apple.com/id?=com.example.other.Clip")!) == .unknown)
         #expect(IncomingLink(URL(string: "https://appclip.apple.com/id?bundle=com.idrisskone.pillie.Clip")!) == .unknown)
         #expect(IncomingLink(URL(string: "https://example.com/id?=com.idrisskone.pillie.Clip")!) == .unknown)
     }

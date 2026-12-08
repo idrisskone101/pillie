@@ -15,8 +15,8 @@ nonisolated enum PillieAppStore {
     static let clipBundleID = "com.idrisskone.pillie.Clip"
     /// Apple's default App Clip link. It opens nothing until a release with
     /// the clip is live on the App Store.
-    /// https://developer.apple.com/help/app-store-connect/offer-app-clip-experiences/offer-a-default-app-clip-experience
-    static let clipURL = URL(string: "https://appclip.apple.com/id?p=\(clipBundleID)")!
+    /// https://developer.apple.com/documentation/appclip/configuring-the-launch-experience-of-your-app-clip
+    static let clipURL = URL(string: "https://appclip.apple.com/id?=\(clipBundleID)")!
 
     /// True for the default App Clip link, with or without extra parameters.
     static func isClipURL(_ url: URL) -> Bool {
@@ -25,6 +25,6 @@ nonisolated enum PillieAppStore {
               url.path == "/id",
               let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems
         else { return false }
-        return items.contains { $0.name == "p" && $0.value == clipBundleID }
+        return items.contains { $0.name.isEmpty && $0.value == clipBundleID }
     }
 }

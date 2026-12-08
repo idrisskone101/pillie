@@ -57,7 +57,7 @@ iOS also removes an unused App Clip after 30 days.
 
 ## What you cannot test yet
 
-The default App Clip link is `https://appclip.apple.com/id?p=com.idrisskone.pillie.Clip` (`PillieAppStore.clipURL`). It works only after App Store review approves a version that contains the clip and that version is live. Until then:
+The default App Clip link is `https://appclip.apple.com/id?=com.idrisskone.pillie.Clip` (`PillieAppStore.clipURL`). It works only after App Store review approves a version that contains the clip and that version is live. Until then:
 
 - The link opens nothing.
 - The App Clip card cannot be seen.

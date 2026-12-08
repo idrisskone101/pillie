@@ -53,7 +53,7 @@
       <EnvironmentVariables>
          <EnvironmentVariable
             key = "_XCAppClipURL"
-            value = "https://appclip.apple.com/id?p=com.idrisskone.pillie.Clip"
+            value = "https://appclip.apple.com/id?=com.idrisskone.pillie.Clip"
             isEnabled = "YES">
          </EnvironmentVariable>
       </EnvironmentVariables>
