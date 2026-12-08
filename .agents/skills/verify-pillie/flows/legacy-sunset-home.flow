@@ -1,0 +1,30 @@
+# ADR 0008 legacy sunset on Home: the "Free until" chip and the countdown
+# strip, calm on day 4, solid amber on the last free day.
+
+launch
+openurl pillie://debug/legacy-sunset?day=4&lifetime=1&lang=en
+wait id legacySunsetNotice 15
+tap --id legacySunsetNoticeNotNow
+gone id legacySunsetNotice
+wait id homeLegacySunsetStrip 10
+expect id legacySunsetChip
+expect text "Free reminders end"
+expect id homeLegacySunsetSeePlans
+shot home-day-4
+
+openurl pillie://debug/legacy-sunset?day=6&lifetime=1&lang=en
+wait id legacySunsetNotice 15
+tap --id legacySunsetNoticeNotNow
+gone id legacySunsetNotice
+wait id homeLegacySunsetStrip 10
+expect text "Tomorrow, on"
+shot home-day-6
+
+openurl pillie://debug/legacy-sunset?day=7&lifetime=1&lang=en
+wait id legacySunsetNotice 15
+tap --id legacySunsetNoticeNotNow
+gone id legacySunsetNotice
+wait text "Last free day" 10
+expect text "Reminders end tonight"
+shot home-last-free-day
+openurl pillie://debug/trial-clear

@@ -11,7 +11,7 @@ enum WinbackPlanner {
 
     static func plan(_ input: WinbackPlanInput) -> [WinbackIntent] {
         let expiryDay = input.calendar.startOfDay(for: input.expiry)
-        return WinbackSlot.allCases.compactMap { slot in
+        return input.ending.slots.compactMap { slot in
             guard let words = message(for: slot, input),
                   let fire = fireDate(for: slot, expiryDay: expiryDay, input),
                   fire > input.now,
@@ -49,7 +49,7 @@ enum WinbackPlanner {
         _ input: WinbackPlanInput
     ) -> (variant: WinbackVariant, detail: WinbackDetail)? {
         let context = input.context
-        let blocker = input.cohort == .blockerConfigured
+        let blocker = input.cohort == .blockerConfigured && input.ending == .trialEnded
         let reminderTime = WinbackDetail.reminderTime(hour: input.reminderHour, minute: input.reminderMinute)
         switch slot {
         case .expiryDay:
@@ -57,7 +57,8 @@ enum WinbackPlanner {
         case .dayAfter:
             // Blocker users stay out of the A/B: their line is about the lock.
             if blocker { return (variant: .blocker, detail: reminderTime) }
-            return (variant: context.slot2Arm == .challenger ? .notAReminder : .reminder, detail: reminderTime)
+            if context.slot2Arm == .challenger { return (variant: .notAReminder, detail: reminderTime) }
+            return (variant: input.ending == .trialEnded ? .reminder : .freeRemindersEnded, detail: reminderTime)
         case .lastNote:
             let days = context.daysLogged
             guard days >= 3 else { return (variant: .new, detail: .daysLogged(days)) }
@@ -75,4 +76,5 @@ struct WinbackPlanInput {
     let cohort: TrialEndPaywallCohort
     let context: WinbackContext
     let calendar: Calendar
+    var ending: WinbackEnding = .trialEnded
 }

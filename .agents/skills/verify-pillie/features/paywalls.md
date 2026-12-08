@@ -96,6 +96,16 @@ CTA, a reassurance line, and Restore · Terms · Privacy. The board is a
   keeps the board it opened on, so Plus turning on does not drop the screen.
   `Services/Paywall/PaywallSuccess.swift`, `Views/Paywall/PaywallSuccessSheet.swift`,
   `Views/Paywall/PaywallPhoneMockup.swift`.
+- `paywall-legacy-sunset` (ADR 0008, December 2026) — a non-paying
+  pre-cutover install gets 7 more free days from its first v3 open: a
+  thank-you notice over Home once (`#legacySunsetNotice`), the "Free until"
+  chip (`#legacySunsetChip`) and countdown strip (`#homeLegacySunsetStrip`),
+  then the plans screen (moment `legacySunset(.free)`: classic layout with
+  Close for every design arm, no experiment exposure) and after the last free
+  day the wall (moment `legacySunset(.ended)`: classic, no Close). Lifetime
+  shows only with an `early_user` offering. Debug
+  `pillie://debug/legacy-sunset?day=0|4|7|8&lifetime=1|0&grant=1|0`.
+  `Services/LegacySunset/`, `Views/LegacySunset/`.
 - `paywall-commerce-access-verification` — a transient full-screen loading
   gate (`#commerceAccessVerification`) shown (a) at the app root right after
   onboarding, before `MainTabView`, while RevenueCat resolves, and (b) inside
@@ -183,6 +193,19 @@ CTA, a reassurance line, and Restore · Terms · Privacy. The board is a
   the S3 purchase label wraps inside the capsule, scrolled copy fades out under
   the top fade before the status bar and the X, and the classic days badge
   grows with its digits.
+- `flows/legacy-sunset-notice.flow`, `legacy-sunset-home.flow`,
+  `legacy-sunset-plans.flow`, `legacy-sunset-wall.flow` (ADR 0008) — the
+  thank-you notice with and without the early price, and that it stays
+  closed after a relaunch; the chip and strip on days 4, 6 and 7; the plans
+  screen from the strip and the chip, Lifetime first only with
+  `lifetime=1`; the wall after a relaunch on day 8, with and without a trial
+  grant. Every `/legacy-sunset` link puts the notice back up, so each step
+  closes it first. The fixture price is $34.99.
+- `flows/legacy-sunset-locales.flow` (ADR 0008) — the notice and the plans
+  screen in German and Japanese through `lang=de` and `lang=ja`. It checks
+  the words only, since the storefront sets the price.
+- `flows/legacy-sunset-review-shot.flow` (ADR 0008) — the plans screen with
+  the early Lifetime selected, for the product's App Review screenshot.
 - Not driven by a flow, and why:
   - `paywall-plus-upsell` is reachable only from `features/settings.md`'s
     locked rows on a free account, not from a debug deep link, and its

@@ -677,6 +677,11 @@ enum AnalyticsEvent: String, CaseIterable {
   case trialStatusSheetViewed = "trial_status_sheet_viewed"
   /// The Plus setup strip was on Today; recorded at most once per day.
   case plusSetupStripViewed = "plus_setup_strip_viewed"
+  case legacySunsetNoticeViewed = "legacy_sunset_notice_viewed"
+  case legacySunsetNoticeOptionsTapped = "legacy_sunset_notice_options_tapped"
+  case legacySunsetNoticeDismissed = "legacy_sunset_notice_dismissed"
+  case legacySunsetStripViewed = "legacy_sunset_strip_viewed"
+  case legacySunsetStripTapped = "legacy_sunset_strip_tapped"
   case plusSetupStripTapped = "plus_setup_strip_tapped"
   case plusSetupStep = "plus_setup_step"
   /// Today's "set up app blocking" card was on screen; at most once per day.
@@ -780,6 +785,7 @@ enum AnalyticsSource: String {
   case firstReminder = "first_reminder"
   /// The trial-end wall opened from a win-back push tap (ENG-173).
   case winback
+  case legacySunset = "legacy_sunset"
 }
 
 /// How a win-back push (ENG-173) rides an event.
@@ -801,6 +807,7 @@ enum AnalyticsPaywallSurface: String, CaseIterable {
   case plusUpsell = "plus_upsell"
   /// The onboarding access-verification screen's Restore button (ENG-74).
   case onboardingVerification = "onboarding_verification"
+  case legacySunset = "legacy_sunset"
 }
 
 /// What opened the blocked-apps editor after onboarding. Sent as `surface`,

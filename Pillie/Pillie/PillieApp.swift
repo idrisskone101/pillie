@@ -708,7 +708,9 @@ struct PillieApp: App {
             UserDefaults.standard.removeObject(forKey: TrialExpiryWarningDelivery.sentDaysStorageKey)
             UserDefaults.standard.removeObject(forKey: TrialEndPaywallAutoPresentation.shownStorageKey)
             WinbackStorage.clear()
+            UserDefaults.standard.removeObject(forKey: LegacySunsetNoticeContent.shownStorageKey)
             SubscriptionManager.shared.debugOverrideTrialGrantDate(nil)
+            SubscriptionManager.shared.debugSetLegacySunset(start: nil)
             reconcileScreenTimeState()
         case "/fixed-now":
             // QA control: pin the dose clock. `at` is unix seconds or ISO 8601;
@@ -899,6 +901,12 @@ struct PillieApp: App {
             } else {
                 UserDefaults.standard.removeObject(forKey: HonestPaywallScreen.debugLifetimeDisplayKey)
             }
+        case "/paywall-prices":
+            // QA: `store=us` shows Year and Month at the App Store's US prices
+            // in place of the Test Store's; anything else goes back.
+            let store = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?.first(where: { $0.name == "store" })?.value
+            UserDefaults.standard.set(store == "us", forKey: HonestPaywallScreen.debugUSStorePricesKey)
         case "/pack-card":
             packCardGalleryCard = URLComponents(url: url, resolvingAgainstBaseURL: false)?
                 .queryItems?.first(where: { $0.name == "card" })?.value
@@ -920,6 +928,16 @@ struct PillieApp: App {
                 return
             }
             DebugQA.applyRoutineDay(method.contraceptiveMethod, cycleDay: day, store: store)
+            reconcileScreenTimeState()
+        case "/legacy-sunset":
+            let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+            func value(_ name: String) -> String? { query.first { $0.name == name }?.value }
+            DebugQA.applyLegacySunset(
+                day: value("day").flatMap(Int.init) ?? 0,
+                showsEarlyLifetime: value("lifetime") != "0",
+                keepsTrialGrant: value("grant") != "0",
+                store: store
+            )
             reconcileScreenTimeState()
         case "/pill-pack":
             // QA shortcut: an onboarded Plus pill user on any pack, at cycle day `day`.

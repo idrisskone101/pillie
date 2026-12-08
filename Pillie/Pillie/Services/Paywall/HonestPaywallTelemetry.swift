@@ -17,7 +17,7 @@ enum HonestPaywallTelemetry {
         board: HonestPaywallBoard,
         trialEndContent: TrialEndPaywallContent?
     ) -> HonestPaywallTelemetryMode {
-        if case .trialEnded = board.moment, let trialEndContent {
+        if board.isTrialEnd, let trialEndContent {
             return .trialEnd(trialEndContent)
         }
         return .surface

@@ -1,6 +1,6 @@
 # What's New on a real launch: an existing user on version 3.0 sees the
 # panel once after the splash, Continue marks it seen, and the next launch
-# stays on Home. Settings then reopens it with Done; on the real 2.2.3 build
+# stays on Home. Settings then reopens it with Done; on a 2.2.3 build
 # the row is hidden. Last, the panel at the AccessibilityL text size.
 launch
 openurl pillie://debug/plus-home?lang=en
@@ -31,7 +31,7 @@ shot settings-reopens-with-done
 tap --id whatsNewClose
 gone id whatsNewClose
 
-openurl pillie://debug/whats-new?version=off
+openurl pillie://debug/whats-new?version=2.2.3
 launch
 wait text Today 15
 tap --label Settings

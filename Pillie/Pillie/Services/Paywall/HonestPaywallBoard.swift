@@ -14,9 +14,16 @@ struct HonestPaywallBoard: Equatable {
 
     var isTrialEnd: Bool {
         switch moment {
-        case .trialEnded: true
-        case .duringTrial, .settingsFree: false
+        case .trialEnded, .legacySunset(.ended): true
+        case .duringTrial, .settingsFree, .legacySunset(.free): false
         }
+    }
+
+    /// The legacy sunset's plans and wall keep the classic layout for every
+    /// paywall_design_v1 arm and are no experiment exposure.
+    var joinsDesignExperiment: Bool {
+        if case .legacySunset = moment { return false }
+        return true
     }
 }
 
@@ -30,10 +37,13 @@ enum HonestPaywallMoment: Equatable {
     case duringTrial
     case trialEnded(TrialEndAccessTerms)
     case settingsFree
+    /// A grandfathered install's 7 free days (the plans, with Close) or the
+    /// wall after them (no Close, like the hard trial-end wall).
+    case legacySunset(LegacySunset.Phase)
 
     var chrome: HonestPaywallChrome {
         switch self {
-        case .duringTrial, .settingsFree:
+        case .duringTrial, .settingsFree, .legacySunset(.free):
             HonestPaywallChrome(
                 showsClose: true,
                 allowsInteractiveDismiss: true,
@@ -45,7 +55,7 @@ enum HonestPaywallMoment: Equatable {
                 allowsInteractiveDismiss: true,
                 showsContinueFree: true
             )
-        case .trialEnded(.hardPaywall):
+        case .trialEnded(.hardPaywall), .legacySunset(.ended):
             HonestPaywallChrome(
                 showsClose: false,
                 allowsInteractiveDismiss: false,
@@ -58,6 +68,8 @@ enum HonestPaywallMoment: Equatable {
         switch self {
         case .duringTrial, .trialEnded: .keep
         case .settingsFree: .get
+        case .legacySunset(.free): .keepReminders
+        case .legacySunset(.ended): .getRemindersBack
         }
     }
 }
@@ -71,6 +83,8 @@ struct HonestPaywallChrome: Equatable {
 enum PaywallCTAVerb: Equatable {
     case keep
     case get
+    case keepReminders
+    case getRemindersBack
 }
 
 struct HonestPaywallStory: Equatable {

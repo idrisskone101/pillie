@@ -16,14 +16,16 @@ enum OnboardingCompletionRoute: Equatable {
         hardPaywallEnabled: Bool,
         entitlementResolved: Bool,
         configurationResolved: Bool,
+        legacySunset: LegacySunset.Phase? = nil,
         calendar: Calendar,
         now: Date
     ) -> OnboardingCompletionRoute {
         if state.hasEntitlement || state.trialActive(calendar: calendar, now: now) {
             return .complete
         }
-        guard state.trialGrantDate != nil else { return .complete }
-        guard termsCohort == .postCutover else { return .complete }
+        let sunsetEnded = termsCohort == .preCutover && legacySunset == .ended
+        guard state.trialGrantDate != nil || sunsetEnded else { return .complete }
+        guard termsCohort == .postCutover || sunsetEnded else { return .complete }
         if configurationResolved, !hardPaywallEnabled {
             return .complete
         }
@@ -32,7 +34,8 @@ enum OnboardingCompletionRoute: Equatable {
         }
         return HardPaywallPolicy.terms(
             for: termsCohort,
-            hardPaywallEnabled: hardPaywallEnabled
+            hardPaywallEnabled: hardPaywallEnabled,
+            legacySunset: legacySunset
         ) == .hardPaywall ? .hardPaywall : .complete
     }
 }
@@ -47,6 +50,7 @@ enum RootCommerceGate: Equatable {
         hardPaywallEnabled: Bool,
         entitlementResolved: Bool,
         configurationResolved: Bool,
+        legacySunset: LegacySunset.Phase? = nil,
         calendar: Calendar,
         now: Date
     ) -> RootCommerceGate {
@@ -56,6 +60,7 @@ enum RootCommerceGate: Equatable {
             hardPaywallEnabled: hardPaywallEnabled,
             entitlementResolved: entitlementResolved,
             configurationResolved: configurationResolved,
+            legacySunset: legacySunset,
             calendar: calendar,
             now: now
         ) {

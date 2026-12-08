@@ -41,6 +41,18 @@ enum PilliePlusPackageResolver {
             $0[keyPath: productIdentifier] == plan.productID
         }
     }
+
+    /// The early-user lifetime, matched by product id only: a lifetime
+    /// package that sells any other product is not the thank-you price.
+    static func resolveEarlyLifetime<Package>(
+        preferredPackage: Package?,
+        availablePackages: [Package],
+        productIdentifier: KeyPath<Package, String>
+    ) -> Package? {
+        ([preferredPackage].compactMap { $0 } + availablePackages).first {
+            $0[keyPath: productIdentifier] == SubscriptionManager.earlyLifetimeProductID
+        }
+    }
 }
 
 enum CommercePresentation {

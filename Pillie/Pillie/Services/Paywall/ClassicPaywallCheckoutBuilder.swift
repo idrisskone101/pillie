@@ -40,12 +40,15 @@ enum ClassicPaywallCheckoutBuilder {
             )
         }
 
+        let isLegacySunset = verb == .keepReminders || verb == .getRemindersBack
         var offers: [ClassicTileContent] = [
             ClassicTileContent(
                 intent: .subscribe(.year),
                 title: commerce("paywall.stack.year.title", locale),
                 primaryLine: PillieLocalization.formatted(
-                    "paywall.classic.paywall.stack.year.primary_line",
+                    isLegacySunset
+                        ? "legacy_sunset.plans.year.primary_line"
+                        : "paywall.classic.paywall.stack.year.primary_line",
                     table: "Commerce",
                     locale: locale,
                     arguments: monthlyEquivalentDisplay ?? "-",
@@ -64,7 +67,23 @@ enum ClassicPaywallCheckoutBuilder {
                 ctaPrice: offerings.monthlyDisplay
             )
         ]
-        if let lifetimeDisplay = offerings.lifetimeDisplay {
+        if let lifetimeDisplay = offerings.lifetimeDisplay, isLegacySunset {
+            // The thank-you price leads the list; Year stays the default pick.
+            offers.insert(ClassicTileContent(
+                intent: .lifetime,
+                title: commerce("paywall.stack.lifetime.title", locale),
+                primaryLine: PillieLocalization.formatted(
+                    "legacy_sunset.plans.lifetime.primary_line",
+                    table: "Commerce",
+                    locale: locale,
+                    arguments: lifetimeDisplay
+                ),
+                trailingPrice: nil,
+                savingsBadge: nil,
+                tag: commerce("legacy_sunset.plans.lifetime.tag", locale),
+                ctaPrice: lifetimeDisplay
+            ), at: 0)
+        } else if let lifetimeDisplay = offerings.lifetimeDisplay {
             offers.append(ClassicTileContent(
                 intent: .lifetime,
                 title: commerce("paywall.stack.lifetime.title", locale),
@@ -76,7 +95,9 @@ enum ClassicPaywallCheckoutBuilder {
         }
 
         // A lifetime selection can outlive offerings that stop exposing it.
-        let selected = offers.first { $0.intent == selection } ?? offers[0]
+        let selected = offers.first { $0.intent == selection }
+            ?? offers.first { $0.intent == .subscribe(.year) }
+            ?? offers[0]
 
         return ClassicPaywallCheckout(
             selectedIntent: selected.intent,
@@ -152,6 +173,12 @@ enum ClassicPaywallCheckoutBuilder {
         case (.get, .subscribe(.year)): "paywall.classic.paywall.cta.get_plus.billed_yearly"
         case (.get, .subscribe(.month)): "paywall.classic.paywall.cta.get_plus.billed_monthly"
         case (.get, .lifetime): "paywall.classic.paywall.cta.get_plus.once"
+        case (.keepReminders, .subscribe(.year)): "legacy_sunset.plans.cta.year"
+        case (.keepReminders, .subscribe(.month)): "legacy_sunset.plans.cta.month"
+        case (.keepReminders, .lifetime): "legacy_sunset.plans.cta.once"
+        case (.getRemindersBack, .subscribe(.year)): "legacy_sunset.wall.cta.year"
+        case (.getRemindersBack, .subscribe(.month)): "legacy_sunset.wall.cta.month"
+        case (.getRemindersBack, .lifetime): "legacy_sunset.wall.cta.once"
         }
     }
 
@@ -188,6 +215,7 @@ private struct ClassicTileContent {
     let primaryLine: String
     let trailingPrice: String?
     let savingsBadge: ClassicPaywallSavingsBadge?
+    var tag: String? = nil
     let ctaPrice: String
     var accessibilityLabel: String?
 
@@ -198,9 +226,10 @@ private struct ClassicTileContent {
             primaryLine: primaryLine,
             trailingPrice: trailingPrice,
             savingsBadge: savingsBadge,
+            tag: tag,
             isSelected: isSelected,
             accessibilityLabel: accessibilityLabel
-                ?? [title, primaryLine, savingsBadge?.label ?? trailingPrice]
+                ?? [title, primaryLine, tag ?? savingsBadge?.label ?? trailingPrice]
                     .compactMap { $0 }
                     .joined(separator: ", ")
         )

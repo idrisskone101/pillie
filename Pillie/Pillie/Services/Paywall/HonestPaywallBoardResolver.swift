@@ -16,9 +16,23 @@ enum HonestPaywallBoardResolver {
         now: Date,
         locale: Locale,
         hardPaywallEnabled: Bool,
-        termsCohort: TrialTermsCohort?
+        termsCohort: TrialTermsCohort?,
+        legacySunset: LegacySunsetOffer? = nil
     ) -> HonestPaywallBoard? {
         guard !access.hasEntitlement else { return nil }
+
+        let sunsetPhase = legacySunset?.sunset.phase(calendar: calendar, now: now)
+        if let legacySunset, let sunsetPhase,
+           entry == .legacySunset || Self.showsTrialEndedBoard(entry) {
+            let story = ClassicPaywallStoryFactory.legacySunset(
+                legacySunset.sunset,
+                phase: sunsetPhase,
+                showsEarlyPrice: legacySunset.earlyLifetimePrice != nil,
+                calendar: calendar,
+                locale: locale
+            )
+            return HonestPaywallBoard(moment: .legacySunset(sunsetPhase), layout: .classic(.trialEnded(story)))
+        }
 
         if let clock = access.trialClock, clock.isActive(calendar: calendar, now: now) {
             let displayedDaysRemaining = clock.displayedDaysRemaining(calendar: calendar, now: now)
@@ -44,7 +58,8 @@ enum HonestPaywallBoardResolver {
                 ?? .postCutover
             let terms = HardPaywallPolicy.terms(
                 for: cohort,
-                hardPaywallEnabled: hardPaywallEnabled
+                hardPaywallEnabled: hardPaywallEnabled,
+                legacySunset: sunsetPhase
             )
             let layout: HonestPaywallLayout = switch design {
             case .s3:
@@ -76,7 +91,7 @@ enum HonestPaywallBoardResolver {
         switch entry {
         case .trialEndAutoPresent, .protectionOffCard:
             true
-        case .trialStatus, .settingsSubscription, .homeBlockingCard, .plusUpsell:
+        case .trialStatus, .settingsSubscription, .homeBlockingCard, .plusUpsell, .legacySunset:
             false
         }
     }
