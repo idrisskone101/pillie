@@ -33,6 +33,7 @@ struct WhatsNewPanel: View {
             }
         }
         .background(PillieTheme.bg.ignoresSafeArea())
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("whatsNewPanel")
         .onAppear { appeared = true }
         .fullScreenCover(isPresented: $showPaywall) {
@@ -128,7 +129,8 @@ struct WhatsNewPanel: View {
                     }
                 }
             }
-            .frame(height: compact ? 300 : 398)
+            // The board's 398 pt row on a 350 pt-wide page, kept in proportion.
+            .frame(height: ((compact ? 300 : 398) * width / 350).rounded())
             switch extra {
             case .none:
                 EmptyView()

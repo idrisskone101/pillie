@@ -52,7 +52,7 @@ struct WhatsNewFeature: Equatable, Identifiable {
 
 /// A marketing version (`2.2.3`) compared number by number. Trailing zeros
 /// are dropped, so `3`, `3.0` and `3.0.0` are the same version.
-struct AppVersion: Comparable, Hashable, CustomStringConvertible {
+nonisolated struct AppVersion: Comparable, Hashable, CustomStringConvertible {
     let components: [Int]
 
     init?(_ string: String) {

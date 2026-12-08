@@ -10,11 +10,11 @@ wait id whatsNewTile.garden 20
 sleep 1
 shot launch-shows-once
 tap --id whatsNewClose
-gone id whatsNewPanel
+gone id whatsNewClose
 launch
 wait text Today 15
 sleep 3
-expect-not id whatsNewPanel
+expect-not id whatsNewClose
 shot next-launch-stays-on-home
 
 tap --label Settings
@@ -29,7 +29,7 @@ wait label Done 10
 sleep 1
 shot settings-reopens-with-done
 tap --id whatsNewClose
-gone id whatsNewPanel
+gone id whatsNewClose
 
 openurl pillie://debug/whats-new?version=off
 launch
@@ -53,5 +53,5 @@ swipe --start-x 200 --start-y 600 --end-x 200 --end-y 160 --duration 0.6
 sleep 1
 shot large-text-scrolled
 tap --id whatsNewClose
-gone id whatsNewPanel
+gone id whatsNewClose
 openurl pillie://debug/whats-new?seen=clear

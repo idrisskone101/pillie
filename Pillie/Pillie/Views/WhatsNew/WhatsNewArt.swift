@@ -51,7 +51,7 @@ struct WhatsNewGardenTray: View {
 
     private var plot: CGSize {
         let side = ((width - Self.inset * 2 - Self.gap * CGFloat(columns - 1)) / CGFloat(columns)).rounded(.down)
-        return CGSize(width: side, height: (side * 89 / 79).rounded(.down))
+        return CGSize(width: side, height: (side * 1.08).rounded(.down))
     }
 
     var body: some View {
@@ -165,9 +165,11 @@ struct WhatsNewBlisters: View {
     }
 
     private func blister(_ asset: String, isToday: Bool) -> some View {
+        // The pack art pads the blister with white; draw it larger and keep the middle.
         Image(asset)
             .resizable()
             .interpolation(.high)
+            .frame(width: Self.side * 1.7, height: Self.side * 1.7)
             .frame(width: Self.side, height: Self.side)
             .clipShape(Circle())
             .background {
