@@ -59503,6 +59503,469 @@
           }
         }
       }
+    },
+    "legacy_sunset.notice.handwritten.one": {
+      "comment": "Handwritten line under the tilted tile showing 1 on the thank-you notice. The tile carries the number, so the line has none [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "more day free, on us"
+          }
+        }
+      }
+    },
+    "legacy_sunset.notice.handwritten.other": {
+      "comment": "Handwritten line under the tilted tile showing 2 to 7 on the thank-you notice. The tile carries the number, so the line has none [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "more days free, on us"
+          }
+        }
+      }
+    },
+    "legacy_sunset.notice.title": {
+      "comment": "Thank-you notice title [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thank you for being here from the start."
+          }
+        }
+      }
+    },
+    "legacy_sunset.notice.body": {
+      "comment": "Thank-you notice body. %@ is the last free day, weekday and date (Monday, November 24). Keep the ** bold markers around it [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You picked Pillie early, back when it was free, and you’ve stuck with it since. That means a lot. To keep Pillie going, it’s now a paid app for everyone. Your reminders stay free until **%@**, then continue with Pillie Plus."
+          }
+        }
+      }
+    },
+    "legacy_sunset.notice.row.free_days": {
+      "comment": "Thank-you notice row. %lld is the free days left [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Your reminders stay free for %lld more day"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Your reminders stay free for %lld more days"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "legacy_sunset.notice.row.then_plus": {
+      "comment": "Thank-you notice row [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After that, they continue with Pillie Plus"
+          }
+        }
+      }
+    },
+    "legacy_sunset.notice.row.early_price": {
+      "comment": "Thank-you notice row. %@ is the localized early lifetime price from the App Store [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As a thank-you, lifetime is %@ for you"
+          }
+        }
+      }
+    },
+    "legacy_sunset.notice.promise": {
+      "comment": "Small line above the notice buttons [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We’ll remind you 3 days before and again on the last day."
+          }
+        }
+      }
+    },
+    "legacy_sunset.notice.see_options": {
+      "comment": "Notice primary button, opens the plans [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See my options"
+          }
+        }
+      }
+    },
+    "legacy_sunset.notice.not_now": {
+      "comment": "Notice secondary button, closes it [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not now"
+          }
+        }
+      }
+    },
+    "legacy_sunset.chip": {
+      "comment": "Home chip where the trial chip sits. %@ is the last free day, short month and day (Nov 24) [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free until %@"
+          }
+        }
+      }
+    },
+    "legacy_sunset.strip.title": {
+      "comment": "Home strip title during the free days [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free reminders end"
+          }
+        }
+      }
+    },
+    "legacy_sunset.strip.line": {
+      "comment": "Home strip line. %1$lld is the days left, %2$@ the last free day, short month and day (Nov 24) [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In %#@days@, on %2$@"
+          },
+          "substitutions": {
+            "days": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg day"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%arg days"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "legacy_sunset.strip.line.tomorrow": {
+      "comment": "Home strip line the day before the last free day. %@ is the last free day, short month and day (Nov 24) [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tomorrow, on %@"
+          }
+        }
+      }
+    },
+    "legacy_sunset.strip.last_day.title": {
+      "comment": "Home strip title on the last free day [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last free day"
+          }
+        }
+      }
+    },
+    "legacy_sunset.strip.last_day.line": {
+      "comment": "Home strip line on the last free day [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminders end tonight"
+          }
+        }
+      }
+    },
+    "legacy_sunset.strip.see_plans": {
+      "comment": "Home strip button, opens the plans [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See plans"
+          }
+        }
+      }
+    },
+    "legacy_sunset.plans.title": {
+      "comment": "Plans screen title during the free days [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep your reminders."
+          }
+        }
+      }
+    },
+    "legacy_sunset.plans.subtitle": {
+      "comment": "Plans screen subtitle. %@ is the last free day, month and day (November 24) [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thank you for being an early user. Your free reminders end on %@. Pick a Pillie Plus plan and they keep coming."
+          }
+        }
+      }
+    },
+    "legacy_sunset.plans.chip.reminders": {
+      "comment": "Plans screen benefit row [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily reminders stay on"
+          }
+        }
+      }
+    },
+    "legacy_sunset.plans.chip.blocking": {
+      "comment": "Plans screen benefit row [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App blocking turns on"
+          }
+        }
+      }
+    },
+    "legacy_sunset.plans.chip.history": {
+      "comment": "Plans screen benefit row [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your history stays here"
+          }
+        }
+      }
+    },
+    "legacy_sunset.plans.aside": {
+      "comment": "Handwritten line on the plans screen, shown only with the early lifetime price [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a thank-you price for early users"
+          }
+        }
+      }
+    },
+    "legacy_sunset.plans.year.primary_line": {
+      "comment": "Year plan row line. %1$@ is the monthly equivalent price with its own per-month unit ($2.50/mo), %2$@ the yearly price [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@ a year"
+          }
+        }
+      }
+    },
+    "legacy_sunset.plans.lifetime.primary_line": {
+      "comment": "Lifetime plan row line. %@ is the localized early lifetime price from the App Store [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, paid once"
+          }
+        }
+      }
+    },
+    "legacy_sunset.plans.lifetime.tag": {
+      "comment": "Tag on the lifetime plan row, shown in capitals [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Early price"
+          }
+        }
+      }
+    },
+    "legacy_sunset.plans.cta.year": {
+      "comment": "Plans screen button with the year plan picked. %@ is the yearly price [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep my reminders · %@ a year"
+          }
+        }
+      }
+    },
+    "legacy_sunset.plans.cta.month": {
+      "comment": "Plans screen button with the month plan picked. %@ is the monthly price [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep my reminders · %@ a month"
+          }
+        }
+      }
+    },
+    "legacy_sunset.plans.cta.once": {
+      "comment": "Plans screen button with lifetime picked. %@ is the lifetime price [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep my reminders · %@ once"
+          }
+        }
+      }
+    },
+    "legacy_sunset.wall.title": {
+      "comment": "Wall title after the free days [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free reminders have ended."
+          }
+        }
+      }
+    },
+    "legacy_sunset.wall.subtitle": {
+      "comment": "Wall subtitle when the early lifetime price is on sale [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thank you for all the time you’ve spent with Pillie. Pick a Pillie Plus plan to turn your reminders back on. Your early price is still here."
+          }
+        }
+      }
+    },
+    "legacy_sunset.wall.subtitle.no_early_price": {
+      "comment": "Wall subtitle when no early lifetime price is on sale [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thank you for all the time you’ve spent with Pillie. Pick a Pillie Plus plan to turn your reminders back on."
+          }
+        }
+      }
+    },
+    "legacy_sunset.wall.chip.reminders": {
+      "comment": "Wall benefit row [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily reminders come back"
+          }
+        }
+      }
+    },
+    "legacy_sunset.wall.chip.blocking": {
+      "comment": "Wall benefit row [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App blocking turns on"
+          }
+        }
+      }
+    },
+    "legacy_sunset.wall.chip.history": {
+      "comment": "Wall benefit row [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your history is still here"
+          }
+        }
+      }
+    },
+    "legacy_sunset.wall.aside": {
+      "comment": "Handwritten line on the wall [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pick up where you left off"
+          }
+        }
+      }
+    },
+    "legacy_sunset.wall.cta.year": {
+      "comment": "Wall button with the year plan picked. %@ is the yearly price [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get my reminders back · %@ a year"
+          }
+        }
+      }
+    },
+    "legacy_sunset.wall.cta.month": {
+      "comment": "Wall button with the month plan picked. %@ is the monthly price [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get my reminders back · %@ a month"
+          }
+        }
+      }
+    },
+    "legacy_sunset.wall.cta.once": {
+      "comment": "Wall button with lifetime picked. %@ is the lifetime price [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get my reminders back · %@ once"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

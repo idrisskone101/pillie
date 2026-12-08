@@ -431,7 +431,7 @@ struct ProductAnalyticsTelemetry {
   ) {
     analytics.track(
       .paywallViewed,
-      source: .trialEnd,
+      source: trialEndSource(terms: terms, termsCohort: termsCohort),
       surface: .trialEnd,
       trialTermsCohort: termsCohort ?? TrialTermsCohort(terms: terms),
       trialEndCohort: cohort,
@@ -559,7 +559,7 @@ struct ProductAnalyticsTelemetry {
   ) {
     analytics.track(
       .restoreStarted,
-      source: .trialEnd,
+      source: trialEndSource(terms: terms, termsCohort: termsCohort),
       surface: .trialEnd,
       restoreOutcome: nil,
       trialTermsCohort: termsCohort ?? TrialTermsCohort(terms: terms),
@@ -576,7 +576,7 @@ struct ProductAnalyticsTelemetry {
   ) {
     analytics.track(
       outcome.analyticsEvent,
-      source: .trialEnd,
+      source: trialEndSource(terms: terms, termsCohort: termsCohort),
       surface: .trialEnd,
       restoreOutcome: outcome,
       trialTermsCohort: termsCohort ?? TrialTermsCohort(terms: terms),
@@ -607,7 +607,7 @@ struct ProductAnalyticsTelemetry {
   ) {
     analytics.track(
       event,
-      source: .trialEnd,
+      source: trialEndSource(terms: terms, termsCohort: termsCohort),
       surface: .trialEnd,
       plan: plan,
       result: result,
@@ -616,6 +616,12 @@ struct ProductAnalyticsTelemetry {
       winback: winback,
       isPlus: isPlus()
     )
+  }
+
+  /// A grandfathered install only meets the hard wall once its legacy
+  /// sunset has ended, so that wall reports `source: legacy_sunset`.
+  private func trialEndSource(terms: TrialEndAccessTerms, termsCohort: TrialTermsCohort?) -> AnalyticsSource {
+    terms == .hardPaywall && termsCohort == .preCutover ? .legacySunset : .trialEnd
   }
 
   private func winbackAttribution() -> AnalyticsWinback? {
@@ -833,6 +839,8 @@ struct ProductAnalyticsTelemetry {
       return .upsell
     case .onboardingVerification:
       return .onboarding
+    case .legacySunset:
+      return .legacySunset
     }
   }
 
@@ -999,6 +1007,34 @@ struct ProductAnalyticsTelemetry {
   // attached (PRD #132 / ADR 0001/0004). There is no payload field for any of them, so
   // none can leak; the Native Review Request firing and Feedback Escape Hatch text are
   // never reported beyond this coarse funnel signal.
+
+  // The legacy sunset's notice and Home strip (ADR 0008).
+
+  static let legacySunsetStripViewedDayKey = "pillie_analytics_legacy_sunset_strip_viewed_day"
+
+  func legacySunsetNoticeViewed() {
+    track(.legacySunsetNoticeViewed, source: .legacySunset)
+  }
+
+  func legacySunsetNoticeOptionsTapped() {
+    track(.legacySunsetNoticeOptionsTapped, source: .legacySunset)
+  }
+
+  func legacySunsetNoticeDismissed() {
+    track(.legacySunsetNoticeDismissed, source: .legacySunset)
+  }
+
+  /// At most once per day the strip is on Home, like the Plus setup strip.
+  func legacySunsetStripViewed(now: Date = PillieClock.now, defaults: UserDefaults = .standard) {
+    let day = Int(Calendar.current.startOfDay(for: now).timeIntervalSince1970)
+    guard defaults.object(forKey: Self.legacySunsetStripViewedDayKey) as? Int != day else { return }
+    defaults.set(day, forKey: Self.legacySunsetStripViewedDayKey)
+    track(.legacySunsetStripViewed, source: .home)
+  }
+
+  func legacySunsetStripTapped() {
+    track(.legacySunsetStripTapped, source: .home)
+  }
 
   func reviewPromptShown() {
     track(.reviewPromptShown, source: .home)

@@ -31,10 +31,18 @@ struct HonestPaywallScreen: View {
     private let plusFeedback = PlusPaywallInteractionFeedback(performanceTier: PerformanceTier.current)
     private let winbackRouter = WinbackRouter.shared
 
+    private var sellsEarlyLifetime: Bool {
+        if case .legacySunset = board.moment { return true }
+        return false
+    }
+
     private var offeringsSnapshot: PaywallOfferingsSnapshot? {
-        let snapshot = offerings.flatMap(PaywallOfferingsSnapshot.parse)
+        let snapshot = PaywallOfferingsSnapshot.parse(offerings, earlyLifetime: sellsEarlyLifetime)
         #if DEBUG
-        if let display = UserDefaults.standard.string(forKey: Self.debugLifetimeDisplayKey) {
+        let display = sellsEarlyLifetime
+            ? subscriptionManager.debugEarlyLifetimePrice
+            : UserDefaults.standard.string(forKey: Self.debugLifetimeDisplayKey)
+        if let display {
             return snapshot?.withLifetimeDisplay(display)
         }
         #endif
@@ -149,7 +157,11 @@ struct HonestPaywallScreen: View {
     }
 
     private func purchase(_ intent: PaywallPurchaseIntent) {
-        guard let package = PaywallPurchaseBridge.package(for: intent, offerings: offerings) else {
+        guard let package = PaywallPurchaseBridge.package(
+            for: intent,
+            offerings: offerings,
+            sellsEarlyLifetime: sellsEarlyLifetime
+        ) else {
             activeAlert = .purchaseError(CommercePresentation.offeringsUnavailableMessage(locale: locale))
             return
         }
@@ -290,7 +302,8 @@ struct HonestPaywallScreen: View {
             now: Date(),
             locale: locale,
             hardPaywallEnabled: subscriptionManager.hardPaywallEnabled,
-            termsCohort: subscriptionManager.trialTermsCohort
+            termsCohort: subscriptionManager.trialTermsCohort,
+            legacySunset: subscriptionManager.legacySunsetPhase()
         )
     }
 

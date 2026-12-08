@@ -39,16 +39,20 @@ enum TrialEndPaywallAutoPresentation {
         configurationResolved: Bool = true,
         alreadyShown: Bool,
         rollbackAlreadyShown: Bool = false,
+        legacySunset: LegacySunset.Phase? = nil,
         calendar: Calendar,
         now: Date
     ) -> Bool {
+        // A running sunset has its own notice; the one-shot legacy offer
+        // and its Continue Free would contradict it.
+        if case .free = legacySunset, terms == .legacy { return false }
         let shouldShowForTerms = terms == .hardPaywall
             || !alreadyShown
             || (termsCohort == .postCutover && !rollbackAlreadyShown)
         guard entitlementResolved, configurationResolved,
               shouldShowForTerms,
               !state.hasEntitlement,
-              state.trialGrantDate != nil else {
+              state.trialGrantDate != nil || (legacySunset == .ended && terms == .hardPaywall) else {
             return false
         }
         return !state.trialActive(calendar: calendar, now: now)

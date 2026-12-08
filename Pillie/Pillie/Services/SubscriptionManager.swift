@@ -128,24 +128,73 @@ final class SubscriptionManager: NSObject {
     /// resolve after launch has planned reminders, so a value that flips this
     /// user's terms replans like an access change.
     private(set) var hardPaywallEnabled = true {
+        didSet { refreshTrialEndTerms() }
+    }
+
+    /// The legacy sunset's start, once a grandfathered install has one
+    /// (Keychain-backed, never restarted).
+    private(set) var legacySunset: LegacySunset?
+
+    /// The StoreKit price of the `early_user` offering's lifetime package, or
+    /// nil when that offering or package does not exist. Kept across launches
+    /// so reminders planned before the offerings refresh name the same price.
+    private(set) var legacySunsetEarlyLifetimePrice: String? = UserDefaults.standard.string(
+        forKey: SubscriptionManager.earlyLifetimePriceStorageKey
+    ) {
         didSet {
-            guard trialEndTerms(hardPaywallEnabled: oldValue) != trialEndTerms else { return }
-            onEntitlementChange?(hasPlusAccess)
+            guard oldValue != legacySunsetEarlyLifetimePrice else { return }
+            UserDefaults.standard.set(legacySunsetEarlyLifetimePrice, forKey: Self.earlyLifetimePriceStorageKey)
+            if activeLegacySunset != nil { onEntitlementChange?(hasPlusAccess) }
         }
     }
 
+    private static let earlyLifetimePriceStorageKey = "legacySunsetEarlyLifetimePrice"
+
     /// The terms this user's trial ends on. Only legacy (grandfathered) terms
     /// keep daily reminders free; an unknown cohort reads as hard paywall so no
-    /// surface promises free reminders the app won't keep.
-    var trialEndTerms: TrialEndAccessTerms {
-        trialEndTerms(hardPaywallEnabled: hardPaywallEnabled)
+    /// surface promises free reminders the app won't keep. Stored, not computed:
+    /// a legacy sunset flips it at local midnight, and `refreshPlusAccess`
+    /// (launch, foreground, day change) is where that flip is noticed.
+    private(set) var trialEndTerms: TrialEndAccessTerms = .hardPaywall
+
+    /// The install's cohort, with the stored install assignment for a user who
+    /// was never granted a trial.
+    var resolvedTermsCohort: TrialTermsCohort {
+        trialTermsCohort ?? TrialInstallCohort.storedAssignment() ?? .postCutover
     }
 
-    private func trialEndTerms(hardPaywallEnabled: Bool) -> TrialEndAccessTerms {
-        HardPaywallPolicy.terms(
-            for: trialTermsCohort ?? TrialInstallCohort.storedAssignment() ?? .postCutover,
-            hardPaywallEnabled: hardPaywallEnabled
+    /// The sunset when it governs this install: grandfathered, recorded, and
+    /// the kill switch on. Nil rolls every surface back to legacy.
+    var activeLegacySunset: LegacySunset? {
+        guard hardPaywallEnabled, resolvedTermsCohort == .preCutover else { return nil }
+        return legacySunset
+    }
+
+    var legacySunsetOffer: LegacySunsetOffer? {
+        activeLegacySunset.map { LegacySunsetOffer(sunset: $0, earlyLifetimePrice: legacySunsetEarlyLifetimePrice) }
+    }
+
+    func legacySunsetPhase(now: Date = Date(), calendar: Calendar = .current) -> LegacySunset.Phase? {
+        activeLegacySunset?.phase(calendar: calendar, now: now)
+    }
+
+    private func refreshTrialEndTerms(now: Date = Date()) {
+        let terms = HardPaywallPolicy.terms(
+            for: resolvedTermsCohort,
+            hardPaywallEnabled: hardPaywallEnabled,
+            legacySunset: legacySunsetPhase(now: now)
         )
+        guard terms != trialEndTerms else { return }
+        trialEndTerms = terms
+        onEntitlementChange?(hasPlusAccess)
+    }
+
+    /// Records the sunset's start once. Later calls keep the first date.
+    func startLegacySunset(now: Date = Date()) {
+        guard legacySunset == nil else { return }
+        trialGrantStore.saveLegacySunsetStart(now)
+        legacySunset = LegacySunset(startedAt: now)
+        onEntitlementChange?(hasPlusAccess)
     }
 
     /// Auto-presentation waits for this first launch refresh so a dashboard kill
@@ -198,6 +247,10 @@ final class SubscriptionManager: NSObject {
     static let monthlyProductID = "com.idrisskone.pillie.plus.monthly"
     static let annualProductID = "com.idrisskone.pillie.plus.annual"
     static let lifetimeProductID = "com.idrisskone.pillie.plus.lifetime"
+    /// The thank-you lifetime for grandfathered installs (ADR 0008 sunset).
+    /// Sold only from the `early_user` offering, mapped to `pillie_plus`.
+    static let earlyLifetimeProductID = "com.idrisskone.pillie.plus.lifetime.early"
+    static let earlyUserOfferingID = "early_user"
     /// Retired extend annual (ENG-172). The app no longer sells it. RevenueCat
     /// still attaches it to `pillie_plus`. Entitlement and restore read that
     /// entitlement, and the day-5 reminder stays only while this product is
@@ -226,7 +279,9 @@ final class SubscriptionManager: NSObject {
         } else if let trialGrantDate {
             trialTermsCohort = HardPaywallPolicy.cohort(forTrialGrantedAt: trialGrantDate)
         }
+        legacySunset = trialGrantStore.loadLegacySunsetStart().map(LegacySunset.init(startedAt:))
         hasPlusAccess = plusAccessState.hasPlusAccess(calendar: .current, now: Date())
+        refreshTrialEndTerms()
         if ProcessRuntime.isRunningTests {
             resolveStorefrontWithoutPurchases()
         }
@@ -308,6 +363,7 @@ final class SubscriptionManager: NSObject {
         let validUntil = PlusAccessMirror.validUntil(state: plusAccessState, calendar: .current)
         ScreenTimeSharedState.setPlusAccessValidUntil(validUntil)
         AppBlockingManager.shared.scheduleAccessExpiryWake(validUntil: validUntil)
+        refreshTrialEndTerms(now: now)
         let newValue = plusAccessState.hasPlusAccess(calendar: .current, now: now)
         guard hasPlusAccess != newValue else { return }
         hasPlusAccess = newValue
@@ -583,6 +639,13 @@ final class SubscriptionManager: NSObject {
         hardPaywallEnabled = configuration.isEnabled
         #endif
         hasResolvedHardPaywallConfiguration = true
+        legacySunsetEarlyLifetimePrice = PaywallPurchaseBridge.earlyLifetimePackage(in: offerings)?
+            .storeProduct.localizedPriceString
+        #if DEBUG
+        if let debugEarlyLifetimePrice {
+            legacySunsetEarlyLifetimePrice = debugEarlyLifetimePrice
+        }
+        #endif
         return offerings
     }
 
@@ -635,6 +698,31 @@ final class SubscriptionManager: NSObject {
     #if DEBUG
     private(set) var debugTrialEndEvaluationDate: Date?
     private var debugHardPaywallEnabledOverride: Bool?
+    /// Simulator QA: the Test Store has no `early_user` offering, so this
+    /// price stands in for its lifetime package, across relaunches. Nil shows
+    /// no early price.
+    var debugEarlyLifetimePrice: String? {
+        UserDefaults.standard.string(forKey: Self.debugEarlyLifetimePriceKey)
+    }
+
+    private static let debugEarlyLifetimePriceKey = "debugLegacySunsetEarlyLifetimePrice"
+
+    /// Simulator QA (`/legacy-sunset`): a grandfathered install whose sunset
+    /// started at `start`. Nil removes it; the next start check records a
+    /// fresh one for an install that still qualifies.
+    func debugSetLegacySunset(start: Date?, earlyLifetimePrice: String? = nil) {
+        UserDefaults.standard.set(earlyLifetimePrice, forKey: Self.debugEarlyLifetimePriceKey)
+        legacySunsetEarlyLifetimePrice = earlyLifetimePrice
+        if let start {
+            trialGrantStore.saveLegacySunsetStart(start)
+            trialGrantStore.saveTermsCohort(.preCutover)
+            trialTermsCohort = .preCutover
+        } else {
+            trialGrantStore.clearLegacySunsetStart()
+        }
+        legacySunset = start.map(LegacySunset.init(startedAt:))
+        refreshPlusAccess()
+    }
 
     /// Simulator QA fault injection: `restore()` returns this without calling
     /// RevenueCat, so every restore outcome is reachable from a deep link.
@@ -672,6 +760,7 @@ final class SubscriptionManager: NSObject {
         } else {
             trialTermsCohort = nil
         }
+        legacySunset = store.loadLegacySunsetStart().map(LegacySunset.init(startedAt:))
         refreshPlusAccess()
     }
 

@@ -96,8 +96,8 @@ struct ClassicPaywallCheckoutChrome: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-                if let badge = tile.savingsBadge {
-                    Text(badge.label)
+                if let label = tile.tag ?? tile.savingsBadge?.label {
+                    Text(label)
                         .font(.pillie(11, weight: .extraBold))
                         .pillieTracking(0.44)
                         .textCase(.uppercase)

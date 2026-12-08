@@ -103,18 +103,26 @@ enum HardPaywallPolicy {
     ) -> TrialEndAccessTerms {
         terms(
             for: cohort(forTrialGrantedAt: grantDate),
-            hardPaywallEnabled: hardPaywallEnabled
+            hardPaywallEnabled: hardPaywallEnabled,
+            legacySunset: nil
         )
     }
 
+    /// The one authority for trial-end terms. A grandfathered install keeps
+    /// legacy terms until its `LegacySunset` ends; the kill switch rolls every
+    /// cohort, sunset included, back to legacy.
     static func terms(
         for cohort: TrialTermsCohort,
-        hardPaywallEnabled: Bool
+        hardPaywallEnabled: Bool,
+        legacySunset: LegacySunset.Phase?
     ) -> TrialEndAccessTerms {
-        guard hardPaywallEnabled, cohort == .postCutover else {
-            return .legacy
+        guard hardPaywallEnabled else { return .legacy }
+        switch cohort {
+        case .postCutover:
+            return .hardPaywall
+        case .preCutover:
+            return legacySunset == .ended ? .hardPaywall : .legacy
         }
-        return .hardPaywall
     }
 }
 
@@ -218,25 +226,31 @@ struct TrialEndPaywallContent: Equatable {
         now: Date,
         locale: Locale = PillieLocalization.appLocale,
         hardPaywallEnabled: Bool = false,
-        termsCohort: TrialTermsCohort? = nil
+        termsCohort: TrialTermsCohort? = nil,
+        legacySunset: LegacySunset.Phase? = nil
     ) -> TrialEndPaywallContent? {
-        guard !state.hasEntitlement, let clock = state.trialClock,
-              !clock.isActive(calendar: calendar, now: now) else {
-            return nil
-        }
-        let assignedTermsCohort = termsCohort
-            ?? HardPaywallPolicy.cohort(forTrialGrantedAt: clock.grantDate)
+        guard !state.hasEntitlement else { return nil }
+        let clock = state.trialClock
+        if let clock, clock.isActive(calendar: calendar, now: now) { return nil }
+        // An install that was entitled when the trial migration ran has no
+        // grant. Its sunset still ends in the wall.
+        guard clock != nil || legacySunset == .ended,
+              let assignedTermsCohort = termsCohort
+                ?? clock.map({ HardPaywallPolicy.cohort(forTrialGrantedAt: $0.grantDate) })
+        else { return nil }
         let terms = HardPaywallPolicy.terms(
             for: assignedTermsCohort,
-            hardPaywallEnabled: hardPaywallEnabled
+            hardPaywallEnabled: hardPaywallEnabled,
+            legacySunset: legacySunset
         )
+        guard clock != nil || terms == .hardPaywall else { return nil }
         let cohort: TrialEndPaywallCohort = blockerConfigSaved ? .blockerConfigured : .reminderOnly
         return localized(
             cohort: cohort,
             terms: terms,
             termsCohort: assignedTermsCohort,
             clock: clock,
-            stats: stats,
+            stats: clock == nil ? .none : stats,
             calendar: calendar,
             locale: locale
         )
@@ -246,7 +260,7 @@ struct TrialEndPaywallContent: Equatable {
         cohort: TrialEndPaywallCohort,
         terms: TrialEndAccessTerms,
         termsCohort: TrialTermsCohort,
-        clock: ReverseTrialClock,
+        clock: ReverseTrialClock?,
         stats: TrialEndOwnStats,
         calendar: Calendar,
         locale: Locale
@@ -303,11 +317,9 @@ struct TrialEndPaywallContent: Equatable {
                 kicker: commerce(TrialLength.copyKey(
                     terms == .legacy ? "trial.end.legacy.record" : "trial.end.kicker"
                 )),
-                dateRange: localizedRecordDateRange(
-                    clock: clock,
-                    calendar: calendar,
-                    locale: locale
-                ),
+                dateRange: clock.map {
+                    localizedRecordDateRange(clock: $0, calendar: calendar, locale: locale)
+                } ?? "",
                 rows: rows,
                 quietShieldNote: nil
             )

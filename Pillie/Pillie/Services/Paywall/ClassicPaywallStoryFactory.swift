@@ -73,6 +73,58 @@ enum ClassicPaywallStoryFactory {
         }
     }
 
+    /// The legacy sunset's plans (`.free`) or wall (`.ended`). The aside
+    /// names the thank-you price, so it only shows with the Lifetime row.
+    static func legacySunset(
+        _ sunset: LegacySunset,
+        phase: LegacySunset.Phase,
+        showsEarlyPrice: Bool,
+        calendar: Calendar,
+        locale: Locale
+    ) -> ClassicPaywallTrialEndedStory {
+        switch phase {
+        case .free:
+            ClassicPaywallTrialEndedStory(
+                title: commerce("legacy_sunset.plans.title", locale),
+                subtitle: PillieLocalization.formatted(
+                    "legacy_sunset.plans.subtitle",
+                    table: "Commerce",
+                    locale: locale,
+                    arguments: LegacySunsetDates.string(
+                        sunset.lastFreeDay(calendar: calendar),
+                        .monthDay,
+                        calendar: calendar,
+                        locale: locale
+                    )
+                ),
+                body: .chips(
+                    [
+                        ClassicPaywallBenefitChip(label: commerce("legacy_sunset.plans.chip.reminders", locale), tint: .sage),
+                        ClassicPaywallBenefitChip(label: commerce("legacy_sunset.plans.chip.blocking", locale), tint: .lavender),
+                        ClassicPaywallBenefitChip(label: commerce("legacy_sunset.plans.chip.history", locale), tint: .coralSoft),
+                    ],
+                    aside: showsEarlyPrice ? commerce("legacy_sunset.plans.aside", locale) : ""
+                )
+            )
+        case .ended:
+            ClassicPaywallTrialEndedStory(
+                title: commerce("legacy_sunset.wall.title", locale),
+                subtitle: commerce(
+                    showsEarlyPrice ? "legacy_sunset.wall.subtitle" : "legacy_sunset.wall.subtitle.no_early_price",
+                    locale
+                ),
+                body: .chips(
+                    [
+                        ClassicPaywallBenefitChip(label: commerce("legacy_sunset.wall.chip.reminders", locale), tint: .sage),
+                        ClassicPaywallBenefitChip(label: commerce("legacy_sunset.wall.chip.blocking", locale), tint: .lavender),
+                        ClassicPaywallBenefitChip(label: commerce("legacy_sunset.wall.chip.history", locale), tint: .coralSoft),
+                    ],
+                    aside: commerce("legacy_sunset.wall.aside", locale)
+                )
+            )
+        }
+    }
+
     static func settingsFree(locale: Locale) -> ClassicPaywallSettingsStory {
         ClassicPaywallSettingsStory(
             title: commerce("paywall.classic.paywall.story.settings_free.title", locale),

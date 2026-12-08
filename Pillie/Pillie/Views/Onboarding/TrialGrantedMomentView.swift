@@ -130,19 +130,10 @@ struct TrialGrantedMomentView: View {
     @State private var blobPhase: CGFloat = 0
     private let performanceTier = PerformanceTier.current
     private let subscriptionManager = SubscriptionManager.shared
-    private var trialEndTerms: TrialEndAccessTerms {
-        let termsCohort = subscriptionManager.trialTermsCohort
-            ?? TrialInstallCohort.storedAssignment()
-            ?? HardPaywallPolicy.cohort(forTrialGrantedAt: Date())
-        return HardPaywallPolicy.terms(
-            for: termsCohort,
-            hardPaywallEnabled: subscriptionManager.hardPaywallEnabled
-        )
-    }
     private var content: TrialGrantedMomentContent {
         TrialGrantedMomentContent.localized(
             locale: locale,
-            trialEndTerms: trialEndTerms
+            trialEndTerms: subscriptionManager.trialEndTerms
         )
     }
 
