@@ -202225,6 +202225,637 @@
           }
         }
       }
+    },
+    "reminder_sound.add.card.title": {
+      "comment": "Reminder sound picker: card at the top that opens Add your own sound [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add your own sound"
+          }
+        }
+      }
+    },
+    "reminder_sound.add.card.detail": {
+      "comment": "Line under Add your own sound on the picker card [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record it, or use a video or a file"
+          }
+        }
+      }
+    },
+    "reminder_sound.add.title": {
+      "comment": "Title of the Add your own sound screen [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add your own sound"
+          }
+        }
+      }
+    },
+    "reminder_sound.add.subtitle": {
+      "comment": "Line under the Add your own sound title; sounds can be at most 30 seconds [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up to 30 seconds. Make it funny."
+          }
+        }
+      }
+    },
+    "reminder_sound.add.source.record.title": {
+      "comment": "Add your own sound tile: record with the microphone [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record"
+          }
+        }
+      }
+    },
+    "reminder_sound.add.source.record.detail": {
+      "comment": "Line under the Record tile [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use your own voice"
+          }
+        }
+      }
+    },
+    "reminder_sound.add.source.video.title": {
+      "comment": "Add your own sound tile: take the sound from a video [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video"
+          }
+        }
+      }
+    },
+    "reminder_sound.add.source.video.detail": {
+      "comment": "Line under the Video tile; Photos is the iPhone app [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From your Photos"
+          }
+        }
+      }
+    },
+    "reminder_sound.add.source.file.title": {
+      "comment": "Add your own sound tile: pick an audio file [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio file"
+          }
+        }
+      }
+    },
+    "reminder_sound.add.source.file.detail": {
+      "comment": "Line under the Audio file tile; Files is the iPhone app [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From your Files"
+          }
+        }
+      }
+    },
+    "reminder_sound.add.cancel_import": {
+      "comment": "Line on a tile while its sound loads; tapping the tile stops loading [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to cancel"
+          }
+        }
+      }
+    },
+    "reminder_sound.record.title": {
+      "comment": "Title of the Record screen [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record"
+          }
+        }
+      }
+    },
+    "reminder_sound.record.of_max": {
+      "comment": "Under the recording timer; placeholder is the longest length, like 0:30 [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of %@"
+          }
+        }
+      }
+    },
+    "reminder_sound.record.prompt": {
+      "comment": "Record screen prompt: say the words that get you to take your pill [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Say what gets you to take it."
+          }
+        }
+      }
+    },
+    "reminder_sound.record.start": {
+      "comment": "Under the record button before recording [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to record"
+          }
+        }
+      }
+    },
+    "reminder_sound.record.stop": {
+      "comment": "Under the record button while recording [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to stop"
+          }
+        }
+      }
+    },
+    "reminder_sound.record.preparing": {
+      "comment": "Under the record button while the recording is prepared for trimming [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One sec…"
+          }
+        }
+      }
+    },
+    "reminder_sound.record.denied.title": {
+      "comment": "Record screen when microphone access is off for Pillie [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie can't hear you"
+          }
+        }
+      }
+    },
+    "reminder_sound.record.denied.body": {
+      "comment": "Record screen when microphone access is off; Settings is the iPhone app [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on the microphone for Pillie in Settings, then come back and record."
+          }
+        }
+      }
+    },
+    "reminder_sound.record.denied.open": {
+      "comment": "Button that opens Pillie's page in the iPhone Settings app [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
+          }
+        }
+      }
+    },
+    "reminder_sound.record.failed": {
+      "comment": "Record screen error when recording could not start [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The microphone didn't start. Try again."
+          }
+        }
+      }
+    },
+    "reminder_sound.trim.title": {
+      "comment": "Title of the screen where you choose which part of the sound to keep [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick the best part"
+          }
+        }
+      }
+    },
+    "reminder_sound.trim.seconds": {
+      "comment": "Length of the part being kept; placeholder is whole seconds [standard]",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld second"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld seconds"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "reminder_sound.trim.listen": {
+      "comment": "Button that plays the kept part with its effect [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen"
+          }
+        }
+      }
+    },
+    "reminder_sound.trim.stop": {
+      "comment": "Button that stops the preview [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        }
+      }
+    },
+    "reminder_sound.trim.window": {
+      "comment": "VoiceOver label of the box that marks the part to keep [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Part to keep"
+          }
+        }
+      }
+    },
+    "reminder_sound.trim.window.value": {
+      "comment": "VoiceOver value of the part to keep; placeholders are times like 0:03 and 0:16 [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ to %2$@"
+          }
+        }
+      }
+    },
+    "reminder_sound.trim.start": {
+      "comment": "VoiceOver label of the handle at the start of the kept part [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start of the part"
+          }
+        }
+      }
+    },
+    "reminder_sound.trim.end": {
+      "comment": "VoiceOver label of the handle at the end of the kept part [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End of the part"
+          }
+        }
+      }
+    },
+    "reminder_sound.trim.name": {
+      "comment": "Label beside the sound's name field [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "reminder_sound.trim.save": {
+      "comment": "Button that saves the new sound [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save sound"
+          }
+        }
+      }
+    },
+    "reminder_sound.trim.save_failed": {
+      "comment": "Error when saving the new sound failed [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That didn't save. Try again."
+          }
+        }
+      }
+    },
+    "reminder_sound.effect.normal": {
+      "comment": "Voice effect: unchanged [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal"
+          }
+        }
+      }
+    },
+    "reminder_sound.effect.chipmunk": {
+      "comment": "Voice effect: higher, squeaky voice [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chipmunk"
+          }
+        }
+      }
+    },
+    "reminder_sound.effect.deep": {
+      "comment": "Voice effect: lower, deeper voice [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deep"
+          }
+        }
+      }
+    },
+    "reminder_sound.effect.echo": {
+      "comment": "Voice effect: echo [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Echo"
+          }
+        }
+      }
+    },
+    "reminder_sound.custom.group": {
+      "comment": "Reminder sound list header: sounds the person added [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your sounds"
+          }
+        }
+      }
+    },
+    "reminder_sound.custom.default_name.record": {
+      "comment": "Name of a recorded sound when none is typed [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My sound"
+          }
+        }
+      }
+    },
+    "reminder_sound.custom.default_name.video": {
+      "comment": "Name of a sound taken from a video when none is typed [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video sound"
+          }
+        }
+      }
+    },
+    "reminder_sound.custom.default_name.file": {
+      "comment": "Name of a sound taken from an audio file when none is typed [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sound file"
+          }
+        }
+      }
+    },
+    "reminder_sound.custom.detail.record": {
+      "comment": "Under an own sound's name; placeholder is its length in whole seconds [standard]",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sec · recorded"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sec · recorded"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "reminder_sound.custom.detail.video": {
+      "comment": "Under an own sound's name; placeholder is its length in whole seconds [standard]",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sec · from a video"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sec · from a video"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "reminder_sound.custom.detail.file": {
+      "comment": "Under an own sound's name; placeholder is its length in whole seconds [standard]",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sec · from a file"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sec · from a file"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "reminder_sound.custom.rename": {
+      "comment": "Menu action on an own sound [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename"
+          }
+        }
+      }
+    },
+    "reminder_sound.custom.rename.title": {
+      "comment": "Title of the box for a sound's new name [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename sound"
+          }
+        }
+      }
+    },
+    "reminder_sound.custom.delete": {
+      "comment": "Menu action on an own sound [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "reminder_sound.custom.delete.title": {
+      "comment": "Delete confirmation title; placeholder is the sound's name [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete %@?"
+          }
+        }
+      }
+    },
+    "reminder_sound.custom.delete.message": {
+      "comment": "Delete confirmation: reminders that used the sound get another one [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any reminder that uses it gets another sound."
+          }
+        }
+      }
+    },
+    "reminder_sound.import.error.no_audio": {
+      "comment": "The picked video or file has no sound [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There's no sound in that one. Try another."
+          }
+        }
+      }
+    },
+    "reminder_sound.import.error.unreadable": {
+      "comment": "The picked file cannot be opened, or is copy protected [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie can't open that one. It may be protected."
+          }
+        }
+      }
+    },
+    "reminder_sound.import.error.too_short": {
+      "comment": "The picked sound is shorter than half a second [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That's under half a second. Pick something longer."
+          }
+        }
+      }
+    },
+    "reminder_sound.import.error.too_long": {
+      "comment": "The picked video or file is longer than 20 minutes [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That's over 20 minutes. Pick something shorter."
+          }
+        }
+      }
+    },
+    "reminder_sound.import.error.failed": {
+      "comment": "Getting the sound failed for another reason [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That didn't work. Try again, or pick another."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
