@@ -97,6 +97,18 @@ navigation bar is hidden; the left-edge swipe still goes back.
   Files live in Library/Sounds, the index in Application
   Support/ReminderSounds. On a simulator, `/sound-draft` opens the trim
   screen on a bundled sound.
+- `settings-reminder-sound-shared` - A sound file someone sent, opened in
+  Pillie from Files, Messages or a share sheet (`public.audio`, Pillie is an
+  Alternate handler). Onboarded with Plus: the Settings tab and the Reminder
+  sound sheet open, a spinner (`#reminderSoundSharedPreparing`) reads the
+  file through the real import, and "Pick the best part" opens headed "Sent
+  to you" with the file's own name when it reads like one ("Owl voice memo"
+  from `..Owl  voice..memo.caf`), otherwise "A friend's sound". Nothing is kept
+  until Save; the row reads "<n> sec · sent to you". A file the import refuses
+  shows "That sound didn't work" and the reason (`#reminderSoundImportError`)
+  with Close. Without Plus the Reminder sound upsell opens; during onboarding
+  the file is dropped. Pillie's copy of the file is deleted either way. On a
+  simulator, `/sound-shared` sends one.
 - `settings-supply-reminder` - "Supply reminder" ("5 days before", "1 patch
   left" for the patch, "Off" when switched off; hidden entirely for the ring
   method) pushes `SupplyReminderScreen` (ENG-271): a switch
@@ -210,6 +222,11 @@ navigation bar is hidden; the left-edge swipe still goes back.
   opens "Pick the best part"; Chipmunk and Save land the sound as
   `#reminderSoundCustom_0` ("Sound file", "from a file"), Follow-ups lists it,
   then the coral card opens the Add screen and the Record tile opens Record.
+- `flows/settings-reminder-sound-shared.flow` - `/sound-shared?preset=owl`
+  opens "Pick the best part" headed "Sent to you" with "Owl voice memo" in
+  the name; Save lands it as `#reminderSoundCustom_0` ("sent to you"). Then
+  `kind=text` shows `#reminderSoundImportError` with "That sound didn't
+  work", and Close goes back to the picker.
 - `flows/settings-supply-reminder.flow` (ENG-271) — pins the clock on pill
   17 of 21 + 7, grants notifications, and dumps the pending requests to
   `app.log` three times: the `pillie_refill_reminder_` request fires on the

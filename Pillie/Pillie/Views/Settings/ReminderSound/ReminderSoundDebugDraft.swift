@@ -25,6 +25,39 @@ enum ReminderSoundDebugDraft {
     }
 }
 
+/// `pillie://debug/sound-shared?preset=<name>[&kind=text]`: a sound file sent
+/// by someone, opened in Pillie. It writes a bundled sound to a temporary
+/// file with a messy name, or a text file named like a voice memo, and hands
+/// it to the same router a real file goes through.
+enum ReminderSoundDebugShared {
+    enum Kind: String {
+        case audio
+        case text
+    }
+
+    private static var folder: URL {
+        FileManager.default.temporaryDirectory.appendingPathComponent("IncomingDebug", isDirectory: true)
+    }
+
+    static func write(_ preset: PresetSound, kind: Kind) throws -> URL {
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        switch kind {
+        case .audio:
+            guard let bundled = Bundle.main.url(forResource: preset.rawValue, withExtension: "caf") else {
+                throw CocoaError(.fileNoSuchFile)
+            }
+            let file = folder.appendingPathComponent("..\(preset.rawValue.capitalized)  voice..memo.caf")
+            try? FileManager.default.removeItem(at: file)
+            try FileManager.default.copyItem(at: bundled, to: file)
+            return file
+        case .text:
+            let file = folder.appendingPathComponent("Voice memo.m4a")
+            try Data("This is not a sound.".utf8).write(to: file)
+            return file
+        }
+    }
+}
+
 extension Notification.Name {
     static let pillieDebugOpenSoundDraft = Notification.Name("pillieDebugOpenSoundDraft")
 }

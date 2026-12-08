@@ -776,6 +776,27 @@ struct PillieApp: App {
             SubscriptionManager.shared.setPlusForTesting(true)
             NotificationCenter.default.post(name: .pillieOpenTab, object: PillieTab.settings)
             ReminderSoundDebugDraft.request(preset)
+        case "/sound-shared":
+            // QA shortcut: a sound file someone sent, opened in Pillie. It goes
+            // through the same router as a real one. `kind=text` sends a text
+            // file named like a voice memo, which the import refuses.
+            let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems
+            let name = items?.first(where: { $0.name == "preset" })?.value ?? PresetSound.owl.rawValue
+            let kind = items?.first(where: { $0.name == "kind" })?.value
+                .flatMap(ReminderSoundDebugShared.Kind.init(rawValue:)) ?? .audio
+            guard let preset = PresetSound(rawValue: name) else {
+                os.Logger(subsystem: "com.idrisskone.pillie", category: "qa")
+                    .error("Pillie QA sound-shared ignored unknown preset \(name, privacy: .public)")
+                return
+            }
+            SubscriptionManager.shared.setPlusForTesting(true)
+            do {
+                let file = try ReminderSoundDebugShared.write(preset, kind: kind)
+                open(IncomingLink(file))
+            } catch {
+                os.Logger(subsystem: "com.idrisskone.pillie", category: "qa")
+                    .error("Pillie QA sound-shared could not write its file: \(error.localizedDescription, privacy: .public)")
+            }
         case "/request-notification-permission":
             // QA control (#168): surface the system notification prompt on
             // installs seeded past onboarding, where the real permission step
