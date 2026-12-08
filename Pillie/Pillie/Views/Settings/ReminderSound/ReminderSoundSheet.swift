@@ -746,3 +746,49 @@ private enum ReminderSoundColor {
     static let divider = Color(hex: "F3F1EC")
     static let checkboxBorder = Color(hex: "DAD7D1")
 }
+
+/// "Send me a test": the words a real reminder in that slot would carry today.
+enum ReminderSoundTest {
+    static let delay: TimeInterval = 5
+
+    static func copy(
+        for slot: ReminderSoundSlot,
+        store: PillStore,
+        isPlus: Bool
+    ) -> (title: String, body: String) {
+        let action = store.dueAction(on: store.today)
+            ?? DoseScheduleEngine.nextDueActions(from: store.today, limit: 1, pack: store.pack).first
+        switch (slot, action) {
+        case (.first, let action?):
+            return (
+                CustomReminderCopy.effective(
+                    custom: store.customDueReminderTitle,
+                    default: action.reminderTitle,
+                    cap: CustomReminderCopy.titleCap,
+                    isPlus: isPlus
+                ),
+                CustomReminderCopy.effective(
+                    custom: store.customDueReminderBody,
+                    default: action.reminderBody,
+                    cap: CustomReminderCopy.bodyCap,
+                    isPlus: isPlus
+                )
+            )
+        case (.first, nil), (.followUp, _):
+            return (
+                CustomReminderCopy.effective(
+                    custom: store.customRetryReminderTitle,
+                    default: NotificationManager.defaultRetryTitle,
+                    cap: CustomReminderCopy.titleCap,
+                    isPlus: isPlus
+                ),
+                CustomReminderCopy.effective(
+                    custom: store.customRetryReminderBody,
+                    default: NotificationManager.defaultRetryBody,
+                    cap: CustomReminderCopy.bodyCap,
+                    isPlus: isPlus
+                )
+            )
+        }
+    }
+}

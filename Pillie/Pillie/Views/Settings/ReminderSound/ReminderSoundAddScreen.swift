@@ -269,21 +269,6 @@ struct ReminderSoundTileIcon: View {
     }
 }
 
-enum ReminderSoundAddColor {
-    static let grabber = Color(hex: "292524").opacity(0.18)
-    static let tileShadow = Color(hex: "292524").opacity(0.05)
-    static let message = Color.white.opacity(0.7)
-
-    static func iconFill(_ tile: ReminderSoundAddTile) -> Color {
-        switch tile {
-        case .record: PillieTheme.coral
-        case .video: PillieTheme.lavender
-        case .file: PillieTheme.sage
-        case .friend: PillieTheme.amberFaded
-        }
-    }
-}
-
 /// A video from Photos, copied out of the picker's temporary file before it goes.
 private nonisolated struct PickedMovie: Transferable {
     let url: URL

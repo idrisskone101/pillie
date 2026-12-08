@@ -110,13 +110,6 @@ enum ReminderSoundSlot: Hashable {
     case first
     /// Each follow-up after the first reminder.
     case followUp
-
-    init(_ kind: ReminderSchedulePlanner.DueReminderKind) {
-        switch kind {
-        case .base, .snooze, .newPack: self = .first
-        case .retry: self = .followUp
-        }
-    }
 }
 
 enum ReminderSoundChoice: Hashable, Codable, Comparable {

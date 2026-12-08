@@ -3,7 +3,7 @@
 //  Pillie
 //
 
-import Foundation
+import SwiftUI
 
 /// The two halves of the Reminder sound sheet.
 enum ReminderSoundTab: CaseIterable, Hashable {
@@ -185,48 +185,17 @@ enum ReminderSoundIncoming: Equatable {
     case failed(SoundImportError)
 }
 
-/// "Send me a test": the words a real reminder in that slot would carry today.
-enum ReminderSoundTest {
-    static let delay: TimeInterval = 5
+enum ReminderSoundAddColor {
+    static let grabber = Color(hex: "292524").opacity(0.18)
+    static let tileShadow = Color(hex: "292524").opacity(0.05)
+    static let message = Color.white.opacity(0.7)
 
-    static func copy(
-        for slot: ReminderSoundSlot,
-        store: PillStore,
-        isPlus: Bool
-    ) -> (title: String, body: String) {
-        let action = store.dueAction(on: store.today)
-            ?? DoseScheduleEngine.nextDueActions(from: store.today, limit: 1, pack: store.pack).first
-        switch (slot, action) {
-        case (.first, let action?):
-            return (
-                CustomReminderCopy.effective(
-                    custom: store.customDueReminderTitle,
-                    default: action.reminderTitle,
-                    cap: CustomReminderCopy.titleCap,
-                    isPlus: isPlus
-                ),
-                CustomReminderCopy.effective(
-                    custom: store.customDueReminderBody,
-                    default: action.reminderBody,
-                    cap: CustomReminderCopy.bodyCap,
-                    isPlus: isPlus
-                )
-            )
-        case (.first, nil), (.followUp, _):
-            return (
-                CustomReminderCopy.effective(
-                    custom: store.customRetryReminderTitle,
-                    default: NotificationManager.defaultRetryTitle,
-                    cap: CustomReminderCopy.titleCap,
-                    isPlus: isPlus
-                ),
-                CustomReminderCopy.effective(
-                    custom: store.customRetryReminderBody,
-                    default: NotificationManager.defaultRetryBody,
-                    cap: CustomReminderCopy.bodyCap,
-                    isPlus: isPlus
-                )
-            )
+    static func iconFill(_ tile: ReminderSoundAddTile) -> Color {
+        switch tile {
+        case .record: PillieTheme.coral
+        case .video: PillieTheme.lavender
+        case .file: PillieTheme.sage
+        case .friend: PillieTheme.amberFaded
         }
     }
 }

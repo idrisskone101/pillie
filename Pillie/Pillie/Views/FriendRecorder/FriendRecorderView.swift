@@ -23,7 +23,8 @@ enum FriendRecorderStart: Hashable, Identifiable {
 /// Pillie and sends it back as an `.m4a` through the share sheet. It sits
 /// above everything, asks for nothing but the microphone, and keeps nothing:
 /// every file it made is deleted when the share sheet closes or the friend
-/// leaves. Reached from `pillie://record` and the first onboarding screen.
+/// leaves. Reached from `pillie://record`, the first onboarding screen, and
+/// the PillieClip App Clip, where it is the whole app.
 struct FriendRecorderView: View {
     enum Step: Equatable {
         case intro
@@ -34,7 +35,9 @@ struct FriendRecorderView: View {
     }
 
     let start: FriendRecorderStart
-    let onClose: () -> Void
+    /// Nil in the App Clip, where there is nothing to go back to: no Close
+    /// on the intro or the done screen.
+    let onClose: (() -> Void)?
 
     @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
@@ -97,8 +100,11 @@ struct FriendRecorderView: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
                 Spacer(minLength: 0)
-                SettingsGlassButton(kind: .close, action: close)
+                if onClose != nil {
+                    SettingsGlassButton(kind: .close, action: close)
+                }
             }
+            .frame(height: 40)
             .padding(.top, 8)
             Spacer(minLength: 24)
             Image(systemName: "mic.fill")
@@ -144,15 +150,17 @@ struct FriendRecorderView: View {
                 Button(string("reminder_sound.recorder.done.again")) { go(to: .recording) }
                     .buttonStyle(.pillieDark)
                     .accessibilityIdentifier("friendRecorderAgain")
-                Button(action: close) {
-                    Text(string("reminder_sound.recorder.done.close"))
-                        .font(.pillieBodyBold())
-                        .foregroundStyle(PillieTheme.textPrimary)
-                        .frame(maxWidth: .infinity, minHeight: 52)
-                        .contentShape(Rectangle())
+                if onClose != nil {
+                    Button(action: close) {
+                        Text(string("reminder_sound.recorder.done.close"))
+                            .font(.pillieBodyBold())
+                            .foregroundStyle(PillieTheme.textPrimary)
+                            .frame(maxWidth: .infinity, minHeight: 52)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(SettingsPressStyle())
+                    .accessibilityIdentifier("friendRecorderClose")
                 }
-                .buttonStyle(SettingsPressStyle())
-                .accessibilityIdentifier("friendRecorderClose")
             }
             .padding(.bottom, 16)
         }
@@ -211,7 +219,7 @@ struct FriendRecorderView: View {
 
     private func close() {
         discardFiles()
-        onClose()
+        onClose?()
     }
 
     private func discardFiles() {
