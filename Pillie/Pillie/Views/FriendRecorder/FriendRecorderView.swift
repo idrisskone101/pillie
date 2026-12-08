@@ -78,10 +78,11 @@ struct FriendRecorderView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(PillieTheme.cardWhite.ignoresSafeArea())
+        .overlay(alignment: .top) { sharingMarker }
         .sheet(isPresented: isSharing) {
             if case .sharing(_, let file) = step {
                 FriendRecorderShareSheet(file: file, onFinish: finishSharing)
-                    .presentationDetents([.medium, .large])
+                    .presentationDetents([.medium])
                     .ignoresSafeArea()
             }
         }
@@ -155,6 +156,18 @@ struct FriendRecorderView: View {
             .padding(.bottom, 16)
         }
         .padding(.horizontal, PillieTheme.screenHorizontalPadding)
+    }
+
+    /// The system share sheet is a remote view with nothing a flow can read,
+    /// so the cover names the file it is sharing while the sheet is up.
+    @ViewBuilder private var sharingMarker: some View {
+        if case .sharing(_, let file) = step {
+            Color.clear
+                .frame(width: 1, height: 1)
+                .accessibilityElement()
+                .accessibilityLabel(file.lastPathComponent)
+                .accessibilityIdentifier("friendRecorderSharing")
+        }
     }
 
     // MARK: - Steps

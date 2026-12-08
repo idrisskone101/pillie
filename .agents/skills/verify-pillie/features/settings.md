@@ -255,9 +255,12 @@ navigation bar is hidden; the left-edge swipe still goes back.
   opens "Let them nag you" with the preview, the App Store line and
   `#reminderSoundFriendSend`.
 - `flows/friend-recorder.flow` - `/friend-recorder?preset=honk` opens recorder
-  mode on "Pick the best part"; "Send it back" opens the share sheet, its
-  Close shows `#friendRecorderDone`, and Close returns to Today. The share
-  sheet's "Close" label is not yet proven on a simulator.
+  mode on "Pick the best part"; "Send it back" opens the share sheet, which
+  the flow sees through `#friendRecorderSharing` (labelled with the file
+  name, present only while the sheet is up, since the system sheet is a
+  remote view with no readable children). A tap on the dimmed cover above the
+  medium sheet closes it, `#friendRecorderDone` shows, and Close returns to
+  Today.
 - `flows/settings-supply-reminder.flow` (ENG-271) — pins the clock on pill
   17 of 21 + 7, grants notifications, and dumps the pending requests to
   `app.log` three times: the `pillie_refill_reminder_` request fires on the
