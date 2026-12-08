@@ -32,8 +32,9 @@ ships it to **TestFlight internal testing** so you can tap-test on your phone be
   needs to bump once the current version actually ships. `scripts/ensure-marketing-version.mjs`
   makes that call: it queries App Store Connect (via the `asc` CLI, asccli.sh) and bumps every
   `MARKETING_VERSION` to the next free patch only when the current one is on a closed train. Run
-  `node scripts/ensure-marketing-version.mjs --profile "Pillie ASO"` before a release build. Keep
-  all targets on the same value.
+  `node scripts/ensure-marketing-version.mjs --profile "Pillie ASO"` before a release build. The
+  app, its extensions and the PillieClip App Clip inherit both numbers from the project-level
+  build settings, so they cannot drift apart.
 
 ## If a build fails
 

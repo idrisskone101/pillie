@@ -23,6 +23,7 @@ DEFAULT_ROOTS = (
     REPO_ROOT / "Pillie" / "Pillie",
     REPO_ROOT / "Pillie" / "PillieShieldAction",
     REPO_ROOT / "Pillie" / "PillieDeviceActivityMonitor",
+    REPO_ROOT / "Pillie" / "PillieClip",
 )
 DUMP_DIR_NAMES = frozenset({"Views", "Helpers", "Utils", "Utilities"})
 SKIP_DIR_NAMES = frozenset({".build", "DerivedData", "__pycache__"})
