@@ -143,6 +143,13 @@ class PillStore {
     var customRetryReminderBody: String {
         didSet { UserDefaults.standard.set(customRetryReminderBody, forKey: Self.customRetryReminderBodyKey) }
     }
+    /// The reminder sound (Pillie+). A Personalization Setting like the custom
+    /// copy: kept but ignored when Plus lapses.
+    var reminderSound: ReminderSoundSettings {
+        didSet {
+            UserDefaults.standard.set(try? JSONEncoder().encode(reminderSound), forKey: Self.reminderSoundKey)
+        }
+    }
     /// Whether the Home Review Prompt's Sentiment Gate has been permanently answered
     /// (PRD #132 / ADR 0005). A positive OR negative response sets this once and the card
     /// never returns. Default off.
@@ -298,6 +305,7 @@ class PillStore {
     private static let customDueReminderBodyKey = "pillie_custom_due_reminder_body"
     private static let customRetryReminderTitleKey = "pillie_custom_retry_reminder_title"
     private static let customRetryReminderBodyKey = "pillie_custom_retry_reminder_body"
+    private static let reminderSoundKey = "pillie_reminder_sound"
     private static let reviewPromptPermanentlySuppressedKey = "pillie_review_prompt_permanently_suppressed"
     private static let reviewPromptLastSoftDismissalKey = "pillie_review_prompt_last_soft_dismissal"
     private static let reviewPromptSoftDismissalCountKey = "pillie_review_prompt_soft_dismissal_count"
@@ -1639,6 +1647,9 @@ class PillStore {
         self.customDueReminderBody = defaults.string(forKey: Self.customDueReminderBodyKey) ?? ""
         self.customRetryReminderTitle = defaults.string(forKey: Self.customRetryReminderTitleKey) ?? ""
         self.customRetryReminderBody = defaults.string(forKey: Self.customRetryReminderBodyKey) ?? ""
+        self.reminderSound = defaults.data(forKey: Self.reminderSoundKey)
+            .flatMap { try? JSONDecoder().decode(ReminderSoundSettings.self, from: $0) }
+            ?? ReminderSoundSettings()
 
         // Default off: set once a user answers the Review Prompt's Sentiment Gate (#133).
         self.reviewPromptPermanentlySuppressed = defaults.bool(forKey: Self.reviewPromptPermanentlySuppressedKey)

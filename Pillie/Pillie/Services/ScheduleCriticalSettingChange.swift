@@ -124,6 +124,17 @@ enum ScheduleCriticalSettingChange {
         ProductAnalyticsTelemetry.live.supplyReminderSaved()
     }
 
+    /// Saves the reminder sound (Pillie+). Pending reminders keep their
+    /// identifiers and are re-added with the new sound by the reword path.
+    static func saveSettingsReminderSound(
+        store: PillStore,
+        settings: ReminderSoundSettings
+    ) {
+        guard settings != store.reminderSound else { return }
+        store.reminderSound = settings
+        NotificationManager.shared.requestReschedule(from: store, reason: "settings-reminder-sound")
+    }
+
     /// Saves the Custom Reminder Message copy (Pillie+) for the Due Action Reminder and
     /// the Auto-Reminder Retry, then reschedules so the new words take effect on the next
     /// build. Words never affect timing, snooze, retry cadence, or supply scheduling —
