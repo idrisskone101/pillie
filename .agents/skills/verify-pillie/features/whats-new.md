@@ -14,7 +14,7 @@ check, Home's trial-end paywall, any presented controller), and a catalog
 entry at or below the app version that is newer than `whatsNewLastSeenVersion`.
 Dismissing the launch panel writes the current version there. Fresh installs
 are seeded with their own version, so they never see it. The real app is
-2.2.3 and the only entry is 3.0, so a normal run shows nothing.
+3.0 and so is the only entry, so an install updated from 2.x sees it once.
 
 Settings > More has a "What's new" row (`#settingsWhatsNewRow`) when an entry
 exists at or below the app version. It reopens that entry with Done and does
@@ -36,7 +36,7 @@ not touch the seen version.
 - `whats-new.flow`: every layout, a tile that opens History, the Plus tag and
   upsell for a free user, and German.
 - `whats-new-launch.flow`: the panel on a real launch once, not on the next
-  launch, the Settings row reopening with Done, the row hidden on 2.2.3, and
+  launch, the Settings row reopening with Done, the row hidden on a 2.2.3 build, and
   the AccessibilityL text size.
 
 ## Ids
