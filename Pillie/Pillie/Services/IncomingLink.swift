@@ -10,7 +10,9 @@ nonisolated enum IncomingLink: Equatable {
     /// A file opened in Pillie from Files, Messages, or a share sheet. With
     /// `LSSupportsOpeningDocumentsInPlace` off, it is Pillie's own copy.
     case soundFile(URL)
-    /// `pillie://record`: a friend records a reminder sound to send back.
+    /// `pillie://record`, or the App Clip link: a friend records a reminder
+    /// sound to send back. Once Pillie is installed it replaces the clip and
+    /// receives the clip's link itself.
     case friendRecorder
     #if DEBUG
     /// `pillie://debug/...`: QA shortcuts.
@@ -21,6 +23,10 @@ nonisolated enum IncomingLink: Equatable {
     init(_ url: URL) {
         if url.isFileURL {
             self = .soundFile(url)
+            return
+        }
+        if PillieAppStore.isClipURL(url) {
+            self = .friendRecorder
             return
         }
         guard url.scheme?.lowercased() == "pillie" else {
