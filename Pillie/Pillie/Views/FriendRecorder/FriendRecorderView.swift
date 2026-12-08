@@ -79,6 +79,7 @@ struct FriendRecorderView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(PillieTheme.cardWhite.ignoresSafeArea())
         .overlay(alignment: .top) { sharingMarker }
+        .environment(\.reminderSoundShowsGrabber, false)
         .sheet(isPresented: isSharing) {
             if case .sharing(_, let file) = step {
                 FriendRecorderShareSheet(file: file, onFinish: finishSharing)

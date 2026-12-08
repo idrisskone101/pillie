@@ -237,12 +237,16 @@ struct ReminderSoundSubHeader: View {
     let title: String
     let onBack: () -> Void
 
+    @Environment(\.reminderSoundShowsGrabber) private var showsGrabber
+
     var body: some View {
         VStack(spacing: 12) {
-            Capsule()
-                .fill(ReminderSoundWaveColor.idle)
-                .frame(width: 36, height: 5)
-                .accessibilityHidden(true)
+            if showsGrabber {
+                Capsule()
+                    .fill(ReminderSoundWaveColor.idle)
+                    .frame(width: 36, height: 5)
+                    .accessibilityHidden(true)
+            }
             HStack {
                 SettingsGlassButton(kind: .back, action: onBack)
                 Spacer(minLength: 8)
@@ -257,6 +261,11 @@ struct ReminderSoundSubHeader: View {
             .padding(.top, 8)
         }
     }
+}
+
+extension EnvironmentValues {
+    /// Off where the Record and trim screens fill the screen instead of a sheet.
+    @Entry var reminderSoundShowsGrabber = true
 }
 
 enum ReminderSoundWaveColor {
