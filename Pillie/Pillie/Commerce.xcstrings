@@ -71610,6 +71610,28 @@
           }
         }
       }
+    },
+    "paywall.feature.reminder_sound.compact": {
+      "comment": "Compact feature title for comparison rows and chips [paywall]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminder sound"
+          }
+        }
+      }
+    },
+    "paywall.upsell.reminder_sound.body": {
+      "comment": "Reminder sound plus-gate body",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the sound your reminders play. With Plus the daily reminder and the follow-ups can each have their own."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

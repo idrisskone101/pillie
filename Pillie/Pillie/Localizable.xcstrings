@@ -191953,6 +191953,414 @@
           }
         }
       }
+    },
+    "settings.reminder_sound.title": {
+      "comment": "Settings row and sheet title for the sound reminders play [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminder sound"
+          }
+        }
+      }
+    },
+    "reminder_sound.tab.first": {
+      "comment": "Reminder sound sheet tab: the sound of the day's first reminder [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First reminder"
+          }
+        }
+      }
+    },
+    "reminder_sound.tab.follow_ups": {
+      "comment": "Reminder sound sheet tab: the sound of the follow-up reminders [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Follow-ups"
+          }
+        }
+      }
+    },
+    "reminder_sound.shuffle.title": {
+      "comment": "Reminder sound switch that plays a different sound from a chosen set each day; also the Settings row value while it is on [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shuffle"
+          }
+        }
+      }
+    },
+    "reminder_sound.shuffle.detail": {
+      "comment": "Line beside the Shuffle switch while it is off [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A new sound each day"
+          }
+        }
+      }
+    },
+    "reminder_sound.shuffle.in_mix": {
+      "comment": "Line beside the Shuffle switch while it is on; placeholder is how many sounds are in the shuffle [notification]",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld in the mix"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld in the mix"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "reminder_sound.system": {
+      "comment": "Reminder sound option: the iPhone's standard notification sound [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone default"
+          }
+        }
+      }
+    },
+    "reminder_sound.same_as_first": {
+      "comment": "Follow-ups tab option: follow-ups play the same sound as that day's first reminder [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same as first reminder"
+          }
+        }
+      }
+    },
+    "reminder_sound.play": {
+      "comment": "VoiceOver label of a sound's preview button; placeholder is the sound's name [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play %@"
+          }
+        }
+      }
+    },
+    "reminder_sound.stop": {
+      "comment": "VoiceOver label of a sound's preview button while it plays; placeholder is the sound's name [standard]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop %@"
+          }
+        }
+      }
+    },
+    "reminder_sound.test.send": {
+      "comment": "Button at the bottom of the Reminder sound sheet that sends one test notification with the chosen sound [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send me a test"
+          }
+        }
+      }
+    },
+    "reminder_sound.test.waiting": {
+      "comment": "The test button while the test notification is on its way; it arrives five seconds after the tap [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coming in 5 seconds…"
+          }
+        }
+      }
+    },
+    "reminder_sound.test.turn_on": {
+      "comment": "The test button when notifications are off; opens the permission prompt or Pillie's notification settings [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on notifications"
+          }
+        }
+      }
+    },
+    "reminder_sound.group.calm": {
+      "comment": "Reminder sound list header: gentle sounds [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calm"
+          }
+        }
+      }
+    },
+    "reminder_sound.group.nature": {
+      "comment": "Reminder sound list header: birds, water, wind [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nature"
+          }
+        }
+      }
+    },
+    "reminder_sound.group.cute": {
+      "comment": "Reminder sound list header: small animal and bubble sounds [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cute"
+          }
+        }
+      }
+    },
+    "reminder_sound.group.funny": {
+      "comment": "Reminder sound list header: comic sound effects [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Funny"
+          }
+        }
+      }
+    },
+    "reminder_sound.preset.soft_chime": {
+      "comment": "Name of a reminder sound [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soft chime"
+          }
+        }
+      }
+    },
+    "reminder_sound.preset.music_box": {
+      "comment": "Name of a reminder sound [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Music box"
+          }
+        }
+      }
+    },
+    "reminder_sound.preset.harp_glint": {
+      "comment": "Name of a reminder sound [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harp glint"
+          }
+        }
+      }
+    },
+    "reminder_sound.preset.kalimba": {
+      "comment": "Name of a reminder sound [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalimba"
+          }
+        }
+      }
+    },
+    "reminder_sound.preset.marimba": {
+      "comment": "Name of a reminder sound [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marimba"
+          }
+        }
+      }
+    },
+    "reminder_sound.preset.singing_bowl": {
+      "comment": "Name of a reminder sound [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Singing bowl"
+          }
+        }
+      }
+    },
+    "reminder_sound.preset.songbird": {
+      "comment": "Name of a reminder sound [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Songbird"
+          }
+        }
+      }
+    },
+    "reminder_sound.preset.water_drop": {
+      "comment": "Name of a reminder sound [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Water drop"
+          }
+        }
+      }
+    },
+    "reminder_sound.preset.wind_chimes": {
+      "comment": "Name of a reminder sound [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wind chimes"
+          }
+        }
+      }
+    },
+    "reminder_sound.preset.owl": {
+      "comment": "Name of a reminder sound [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Owl"
+          }
+        }
+      }
+    },
+    "reminder_sound.preset.bubble_pop": {
+      "comment": "Name of a reminder sound [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bubble pop"
+          }
+        }
+      }
+    },
+    "reminder_sound.preset.kitten_mew": {
+      "comment": "Name of a reminder sound [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kitten mew"
+          }
+        }
+      }
+    },
+    "reminder_sound.preset.puppy_yip": {
+      "comment": "Name of a reminder sound [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puppy yip"
+          }
+        }
+      }
+    },
+    "reminder_sound.preset.honk": {
+      "comment": "Name of a reminder sound [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Honk"
+          }
+        }
+      }
+    },
+    "reminder_sound.preset.dramatic_sting": {
+      "comment": "Name of a reminder sound [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dramatic sting"
+          }
+        }
+      }
+    },
+    "reminder_sound.preset.rubber_duck": {
+      "comment": "Name of a reminder sound [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rubber duck"
+          }
+        }
+      }
+    },
+    "reminder_sound.preset.boing": {
+      "comment": "Name of a reminder sound [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boing"
+          }
+        }
+      }
+    },
+    "reminder_sound.preset.slide_whistle": {
+      "comment": "Name of a reminder sound [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slide whistle"
+          }
+        }
+      }
+    },
+    "reminder_sound.preset.sad_trombone": {
+      "comment": "Name of a reminder sound [notification]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sad trombone"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
