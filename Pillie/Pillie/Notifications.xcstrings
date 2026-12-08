@@ -19359,6 +19359,138 @@
           }
         }
       }
+    },
+    "notification.legacy_sunset.three_days.title": {
+      "comment": "Push 3 days before the last free day [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your free reminders end in 3 days"
+          }
+        }
+      }
+    },
+    "notification.legacy_sunset.three_days.body": {
+      "comment": "Push 3 days before the last free day, early lifetime price on sale. %@ is the weekday of the last free day [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thank you for being with Pillie from the start. Pick a Pillie Plus plan by %@ to keep your reminders, at your early price."
+          }
+        }
+      }
+    },
+    "notification.legacy_sunset.three_days.no_early_price.body": {
+      "comment": "Push 3 days before the last free day, no early price. %@ is the weekday of the last free day [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thank you for being with Pillie from the start. Pick a Pillie Plus plan by %@ to keep your reminders."
+          }
+        }
+      }
+    },
+    "notification.legacy_sunset.last_day.title": {
+      "comment": "Push on the last free day, 10:00 [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last day of free reminders"
+          }
+        }
+      }
+    },
+    "notification.legacy_sunset.last_day.body": {
+      "comment": "Push on the last free day, 10:00 [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They end tonight. Thank you for using Pillie for this long. Pick a Pillie Plus plan to keep them coming."
+          }
+        }
+      }
+    },
+    "notification.legacy_sunset.ended.title": {
+      "comment": "Push the day after the last free day, at the reminder time [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your reminders are off"
+          }
+        }
+      }
+    },
+    "notification.legacy_sunset.ended.pill.body": {
+      "comment": "Push the day after the last free day, pill users, early price on sale [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your free reminders ended yesterday. Pick a Pillie Plus plan and they’re back for your next pill. Your early price is still here."
+          }
+        }
+      }
+    },
+    "notification.legacy_sunset.ended.pill.no_early_price.body": {
+      "comment": "Push the day after the last free day, pill users, no early price [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your free reminders ended yesterday. Pick a Pillie Plus plan and they’re back for your next pill."
+          }
+        }
+      }
+    },
+    "notification.legacy_sunset.ended.patch.body": {
+      "comment": "Push the day after the last free day, patch users, early price on sale [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your free reminders ended yesterday. Pick a Pillie Plus plan and they’re back for your next patch. Your early price is still here."
+          }
+        }
+      }
+    },
+    "notification.legacy_sunset.ended.patch.no_early_price.body": {
+      "comment": "Push the day after the last free day, patch users, no early price [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your free reminders ended yesterday. Pick a Pillie Plus plan and they’re back for your next patch."
+          }
+        }
+      }
+    },
+    "notification.legacy_sunset.ended.ring.body": {
+      "comment": "Push the day after the last free day, ring users, early price on sale [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your free reminders ended yesterday. Pick a Pillie Plus plan and they’re back for your next ring. Your early price is still here."
+          }
+        }
+      }
+    },
+    "notification.legacy_sunset.ended.ring.no_early_price.body": {
+      "comment": "Push the day after the last free day, ring users, no early price [legacy sunset, ADR 0008]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your free reminders ended yesterday. Pick a Pillie Plus plan and they’re back for your next ring."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
