@@ -6,12 +6,11 @@
 # Forces every target's build number (CURRENT_PROJECT_VERSION) to Xcode Cloud's
 # unique, monotonically increasing $CI_BUILD_NUMBER. This guarantees:
 #   1. TestFlight never rejects an upload for a duplicate/non-increasing build.
-#   2. The app, its 3 extensions (DeviceActivityMonitor, ShieldAction,
-#      ShieldConfiguration) and the PillieClip App Clip all share one build
-#      number, which TestFlight requires for an app bundled with them.
+#   2. The app and its 3 extensions (DeviceActivityMonitor, ShieldAction,
+#      ShieldConfiguration) all share one build number, which TestFlight
+#      requires for an app bundled with extensions.
 #
-# The app, extensions and clip inherit the version from the project-level
-# build settings, and every Info.plist resolves CFBundleVersion from
+# All target Info.plists already resolve CFBundleVersion from
 # $(CURRENT_PROJECT_VERSION), so overriding it in the project file is enough.
 
 set -e
