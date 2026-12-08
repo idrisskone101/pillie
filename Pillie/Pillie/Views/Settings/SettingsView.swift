@@ -45,6 +45,12 @@ struct SettingsView: View {
         .manageSubscriptionsSheet(isPresented: $showManageSubscription)
         .whatsNewPanel($whatsNew)
         .openLineMailFallbackAlert(isPresented: $showOpenLineMailFallback)
+        #if DEBUG
+        .onReceive(NotificationCenter.default.publisher(for: .pillieDebugOpenSoundDraft)) { _ in
+            path = []
+            sheet = .reminderSound
+        }
+        #endif
     }
 
     private var root: some View {

@@ -80,6 +80,23 @@ navigation bar is hidden; the left-edge swipe still goes back.
   notifications off it reads "Turn on notifications". Each change saves and
   reschedules: pending reminders keep their ids and come back with the new
   sound (`soundName` in `userInfo`).
+- `settings-reminder-sound-add` - "Add your own sound" in the same sheet. A
+  coral card (`#reminderSoundAddCard`) tops both tabs and grows into the coral
+  Add screen: a tile per source (`#reminderSoundSource_record`, `_video`,
+  `_file`). Record (`#reminderSoundRecordButton`, a 0:30 timer and a live
+  waveform) asks for the microphone; Video opens the Photos picker on videos;
+  Audio file opens Files. A loading tile reads "Tap to cancel"; an import
+  error shows as a line under the tiles (`#reminderSoundImportError`). "Pick
+  the best part" has the waveform window, Listen (`#reminderSoundTrimListen`),
+  four voices (`#reminderSoundEffect_normal|chipmunk|deep|echo`), a name
+  (`#reminderSoundNameField`) and Save (`#reminderSoundSave`). Saving picks
+  the sound on the tab you came from and lists it first in Your sounds
+  (`#reminderSoundCustom_<index>`, "6 sec · from a file"), above Calm on both
+  tabs. A long press offers Rename and Delete; Delete asks once, and a
+  deleted sound leaves the settings (first reminder back to iPhone default).
+  Files live in Library/Sounds, the index in Application
+  Support/ReminderSounds. On a simulator, `/sound-draft` opens the trim
+  screen on a bundled sound.
 - `settings-supply-reminder` - "Supply reminder" ("5 days before", "1 patch
   left" for the patch, "Off" when switched off; hidden entirely for the ring
   method) pushes `SupplyReminderScreen` (ENG-271): a switch
@@ -189,6 +206,10 @@ navigation bar is hidden; the left-edge swipe still goes back.
   "iPhone default", the sheet opens on First reminder, Kalimba is picked,
   Follow-ups shows "Same as first reminder" naming Kalimba, Shuffle on reads
   "1 in the mix", and after the close button the row reads "Shuffle".
+- `flows/settings-reminder-sound-add.flow` - `/sound-draft?preset=sad_trombone`
+  opens "Pick the best part"; Chipmunk and Save land the sound as
+  `#reminderSoundCustom_0` ("Sound file", "from a file"), Follow-ups lists it,
+  then the coral card opens the Add screen and the Record tile opens Record.
 - `flows/settings-supply-reminder.flow` (ENG-271) — pins the clock on pill
   17 of 21 + 7, grants notifications, and dumps the pending requests to
   `app.log` three times: the `pillie_refill_reminder_` request fires on the

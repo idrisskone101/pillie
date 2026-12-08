@@ -742,6 +742,20 @@ struct PillieApp: App {
             SubscriptionManager.shared.setPlusForTesting(true)
             UserDefaults.standard.set(false, forKey: OnboardingFlow.selectedFreePlanStorageKey)
             UserDefaults.standard.set(OnboardingFlow.Step.complete.rawValue, forKey: OnboardingFlow.stepStorageKey)
+        case "/sound-draft":
+            // QA shortcut: Settings > Reminder sound on "Pick the best part" with a
+            // bundled sound prepared through the real import, since a simulator
+            // has no microphone. `preset` is a PresetSound raw value.
+            let name = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?.first(where: { $0.name == "preset" })?.value
+            guard let preset = name.flatMap(PresetSound.init(rawValue:)) else {
+                os.Logger(subsystem: "com.idrisskone.pillie", category: "qa")
+                    .error("Pillie QA sound-draft ignored unknown preset \(name ?? "nil", privacy: .public)")
+                return
+            }
+            SubscriptionManager.shared.setPlusForTesting(true)
+            NotificationCenter.default.post(name: .pillieOpenTab, object: PillieTab.settings)
+            ReminderSoundDebugDraft.request(preset)
         case "/request-notification-permission":
             // QA control (#168): surface the system notification prompt on
             // installs seeded past onboarding, where the real permission step
