@@ -6,7 +6,7 @@ import Foundation
 /// This is the prototype's engine (`scripts/garden-rig/engine.js`) in Swift. Every number is the prototype's,
 /// and `scripts/garden-rig/run.sh` proves the two agree.
 final class PlantRig {
-    let species: PlantSpecies?
+    let kind: PlantKind
     let parts: PlantParts
     /// 0 planted ... 4 grown.
     var growthTarget: Double
@@ -47,18 +47,15 @@ final class PlantRig {
         var radius: Double
     }
 
-    /// Builds the plant from its recipe and settles it at rest. The same species always grows the same plant.
-    convenience init(species: PlantSpecies, parts: PlantParts, growth: Double, dryness: Double) throws {
-        try self.init(body: PlantRecipe.body(species, parts: parts), species: species, growth: growth, dryness: dryness)
-    }
-
-    init(body recipe: RigBody, species: PlantSpecies? = nil, growth: Double, dryness: Double) throws {
-        var body = recipe
+    /// Builds the plant from its recipe and settles it at rest. The same kind always grows the same plant.
+    init(kind: PlantKind, parts: PlantParts, growth: Double, dryness: Double) throws {
+        guard let build = PlantRecipe.all[kind] else { throw PlantRecipe.NotDrawn(kind: kind) }
+        var body = build(parts)
         body.finish()
         let start = body.part(body.start.part)
         if let name = body.missing.first { throw PlantPartsError.missingPart(name) }
-        self.species = species
-        parts = body.parts
+        self.kind = kind
+        self.parts = body.parts
         chains = body.chains
         heads = body.heads
         fruits = body.fruits

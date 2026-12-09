@@ -1,6 +1,7 @@
 # The plant gallery (ENG-282, GardenPlantGalleryView.swift): daisy and tomato at every
 # stage and condition, to compare with the board "Every plant, every state" (section 19).
 # Then a finger dragged across a grown plant, a leaf cut with the shears, and water growing it back.
+# Then every plant the rig draws on one sheet (ENG-283), and five of them through every state.
 launch
 openurl "pillie://debug/plants?plant=daisy&stage=0&dry=0"
 wait label "daisy, Planted, Fresh" 15
@@ -80,6 +81,74 @@ shot daisy-cut
 tap --id plantGalleryWater
 sleep 5
 shot daisy-regrown
+
+# Every drawn plant on one sheet: grown, then budding, leaves, wilting and dead.
+openurl "pillie://debug/plants?sheet=1&stage=4&dry=0"
+wait label "chives" 15
+sleep 2
+shot sheet-grown
+openurl "pillie://debug/plants?sheet=1&stage=3&dry=0"
+wait label "chives" 10
+sleep 2
+shot sheet-budding
+openurl "pillie://debug/plants?sheet=1&stage=2&dry=0"
+wait label "chives" 10
+sleep 2
+shot sheet-leaves
+openurl "pillie://debug/plants?sheet=1&stage=1&dry=0"
+wait label "chives" 10
+sleep 2
+shot sheet-sprout
+openurl "pillie://debug/plants?sheet=1&stage=4&dry=2"
+wait label "chives" 10
+sleep 2
+shot sheet-wilting
+openurl "pillie://debug/plants?sheet=1&stage=4&dry=4"
+wait label "chives" 10
+sleep 2
+shot sheet-dead
+
+# Five plants that each use a different part of the rig, at every stage and condition.
+openurl "pillie://debug/plants?plant=sunflower&stage=4&dry=0"
+wait label "sunflower, Grown, Fresh" 10
+sleep 2
+shot sunflower-grown
+swipe --start-x 200 --start-y 780 --end-x 200 --end-y 640 --duration 0.6
+wait id plantGalleryStates 10
+sleep 1
+shot sunflower-every-state
+openurl "pillie://debug/plants?plant=rose&stage=4&dry=0"
+wait label "rose, Grown, Fresh" 10
+sleep 2
+shot rose-grown
+swipe --start-x 200 --start-y 780 --end-x 200 --end-y 640 --duration 0.6
+wait id plantGalleryStates 10
+sleep 1
+shot rose-every-state
+openurl "pillie://debug/plants?plant=bluebell&stage=4&dry=0"
+wait label "bluebell, Grown, Fresh" 10
+sleep 2
+shot bluebell-grown
+swipe --start-x 200 --start-y 780 --end-x 200 --end-y 640 --duration 0.6
+wait id plantGalleryStates 10
+sleep 1
+shot bluebell-every-state
+openurl "pillie://debug/plants?plant=strawberry&stage=4&dry=0"
+wait label "strawberry, Grown, Fresh" 10
+sleep 2
+shot strawberry-grown
+swipe --start-x 200 --start-y 780 --end-x 200 --end-y 640 --duration 0.6
+wait id plantGalleryStates 10
+sleep 1
+shot strawberry-every-state
+openurl "pillie://debug/plants?plant=pea&stage=4&dry=0"
+wait label "pea, Grown, Fresh" 10
+sleep 2
+shot pea-grown
+swipe --start-x 200 --start-y 780 --end-x 200 --end-y 640 --duration 0.6
+wait id plantGalleryStates 10
+sleep 1
+shot pea-every-state
 
 # The same gallery from the Developer menu.
 launch
