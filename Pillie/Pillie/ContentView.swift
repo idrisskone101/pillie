@@ -469,7 +469,7 @@ struct ContentView: View {
 	              // save activates blocking exactly like any Plus user's.
 	              BlockedAppsEditor(surface: .updateTrial)
 	            }
-	            .fullScreenCover(isPresented: $showEarlyGiftOffer, onDismiss: scheduleWhatsNewCheck) {
+	            .fullScreenCover(isPresented: $showEarlyGiftOffer, onDismiss: closeEarlyGiftOffer) {
 	              EarlyGiftFlow(
 	                mode: .offer,
 	                onLater: { showEarlyGiftOffer = false },
@@ -706,10 +706,16 @@ struct ContentView: View {
       retryEarlyGiftOfferSoon()
       return
     }
-    UserDefaults.standard.set(true, forKey: EarlyGiftContent.offerShownStorageKey)
     // Same one-tick deferral as Home's covers: a write from inside an
     // update pass can be rolled back.
     DispatchQueue.main.async { showEarlyGiftOffer = true }
+  }
+
+  /// The offer counts as shown once it is closed, so an app quit while it
+  /// is up brings it back on the next launch, still ahead of What's New.
+  private func closeEarlyGiftOffer() {
+    UserDefaults.standard.set(true, forKey: EarlyGiftContent.offerShownStorageKey)
+    scheduleWhatsNewCheck()
   }
 
   /// The gift is due but something else owns the screen. Looks again each

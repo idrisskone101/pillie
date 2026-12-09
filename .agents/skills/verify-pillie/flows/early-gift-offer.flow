@@ -52,3 +52,4 @@ gone id earlyGift
 wait id homeEarlyGiftStrip 10
 shot home-row-day-27
 openurl pillie://debug/trial-clear
+openurl pillie://debug/whats-new?version=off

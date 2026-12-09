@@ -2,6 +2,7 @@
 # Japanese.
 
 launch
+openurl pillie://debug/whats-new?version=off&seen=99.0
 openurl pillie://debug/plus-home?lang=de
 sleep 3
 openurl pillie://debug/early-gift?day=0&claimed=1&lang=de

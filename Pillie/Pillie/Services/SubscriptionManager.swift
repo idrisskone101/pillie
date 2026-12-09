@@ -693,6 +693,23 @@ final class SubscriptionManager: NSObject {
         setEntitlement(customerInfo.entitlements[Self.entitlementID]?.isActive == true)
     }
 
+    /// Back from an offer code redemption in the App Store. RevenueCat asks for
+    /// `syncPurchases` there: the purchase happened outside the app.
+    func syncAfterOfferCodeRedemption() async {
+        guard isConfigured else { return }
+        #if DEBUG
+        if let debugEntitlementOverride {
+            setEntitlement(debugEntitlementOverride)
+            return
+        }
+        #endif
+        guard let customerInfo = try? await Purchases.shared.syncPurchases() else {
+            await refreshStatus()
+            return
+        }
+        setEntitlement(customerInfo.entitlements[Self.entitlementID]?.isActive == true)
+    }
+
     /// Resolves both pieces of launch commerce state used by the hard-wall gate.
     /// Keeping them in one awaited operation prevents onboarding or the root gate
     /// from retrying customer info while silently leaving the kill switch pending.

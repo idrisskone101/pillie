@@ -90,10 +90,9 @@ struct EarlyGiftFlow: View {
         }
     }
 
-    /// Back from Apple's redemption. RevenueCat sees the new transaction; the
-    /// refresh is the same one a cancelled purchase runs.
+    /// Back from Apple's redemption, in the App Store or in the in-app sheet.
     private func endRedemption() async {
-        await subscriptionManager.refreshStatus()
+        await subscriptionManager.syncAfterOfferCodeRedemption()
         send(.redemptionEnded(entitled: subscriptionManager.hasEntitlement))
     }
 

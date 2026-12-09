@@ -23,7 +23,7 @@ struct EarlyGiftContent: Equatable {
         }
     }
 
-    /// Set once the gift has shown itself over Home on its own.
+    /// Set once the gift, shown over Home on its own, has been closed.
     static let offerShownStorageKey = "earlyGiftOfferShown"
 
     let mode: Mode

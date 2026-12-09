@@ -3,6 +3,7 @@
 # The thank-you shows once, and Home loses the gift row.
 
 launch
+openurl pillie://debug/whats-new?version=off&seen=99.0
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
 openurl pillie://debug/early-gift?day=10&claimed=1&lang=en
