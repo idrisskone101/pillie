@@ -210,13 +210,28 @@ navigation bar is hidden; the left-edge swipe still goes back.
 - `settings-support` — "Share an idea" / "Report a problem" rows open a
   `mailto:` composer via `OpenLine`, with a copy-address fallback alert when
   no mail client is configured.
+- `settings-garden` (ENG-299) - with the garden switch on, a Garden group
+  sits between App blocking and More, also while the garden is locked
+  without Plus, so anyone can hide the tab. "Waters itself"
+  (`#settingsGardenWatersItselfToggle`, "Your pill waters the garden when you
+  take it.") shows only while the garden is not frozen: on, the pill waters
+  the garden and the can leaves the tray and the Home card. "Show the garden"
+  (`#settingsGardenShowToggle`, "Off hides it from Home and the tabs. Seeds
+  keep adding up.") is on by default. Off freezes the garden
+  (`GardenStore.setHidden`), drops the Garden tab and the Home card, and
+  leaves the Settings pane where it was (`TabPaneContainer` removes only the
+  Garden pane). Back on, the Garden wall's toast (`#gardenToast`) says "Just
+  as you left it. 3 seeds were saved." the first time it is on screen, or
+  "Just as you left it." when no seed came. Both are the person's switches,
+  apart from the developer switch `GardenSwitch`.
 - `settings-developer` (Debug builds only) — "Jump to a QA state" row
   (`#settingsDeveloperMenuRow`) opens the developer menu. See `features/developer-menu.md`.
 
 ## How to get to it (user POV)
 
 - Tap the Settings tab.
-- Scroll down: Supply reminder, App blocking, the More group (Pillie Plus,
+- Scroll down: Supply reminder, App blocking, the Garden group (garden switch
+  on only), the More group (Pillie Plus,
   Language, Share an idea, Report a problem) and (debug) Developer sit below
   the first screen's fold.
 - The time wheel, the two steppers and the break-week switch change in place. Any
@@ -237,6 +252,17 @@ navigation bar is hidden; the left-edge swipe still goes back.
 - `flows/settings-large-text.flow` - Settings at AccessibilityL, top, middle
   and bottom. The two stepper rows stack with the icon in the rows' icon
   column and the stepper under the title.
+  `flows/settings-large-text-garden-hidden.flow` is the same with the garden
+  switch on and the garden hidden (`pillie://debug/garden?hidden=1`): three
+  tabs, and the Garden group with Show the garden off.
+- `flows/settings-garden.flow` - Waters itself on a `garden?days=9` sample:
+  on, the Garden tray has no `#gardenCan` and the Home card reads "Watered";
+  off, the can is back. Then Show the garden on a new real garden
+  (`switch=on&reset=1`, clock pinned): off leaves three tabs, no
+  `#homeGardenCard`, and the switch still on screen (a tap lands only on
+  screen, so the pane kept its place); a pill taken while hidden; on brings
+  four tabs and the card back, and the Garden tab's toast reads "Just as you
+  left it. 1 seed was saved." with "Seeds, 6". Ends with `switch=off`.
 - `flows/settings-follow-ups.flow` - a first launch shows the switch on, 30
   min and 1 time; the pending dump in `app.log` holds one follow-up. Off hides
   the steppers and leaves the 08:00 reminder alone; back on returns the count
