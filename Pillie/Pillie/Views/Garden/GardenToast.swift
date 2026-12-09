@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A short line in a white pill under the header (the board's `.toast`). It
-/// fades in, stays about 2.4 seconds and fades out. A new line replaces the one showing and
+/// fades in, stays about 3 seconds and fades out. A new line replaces the one showing and
 /// starts the clock again. VoiceOver reads it out. It never takes a touch.
 struct GardenToast: View {
     @Binding var message: Message?
@@ -23,7 +23,7 @@ struct GardenToast: View {
     /// 118 pt down, the close shelf's name and hint about 56.
     static let wallTop: CGFloat = 128
     static let closeTop: CGFloat = 66
-    static let shownFor: Duration = .seconds(2.4)
+    static let shownFor: Duration = .seconds(3.2)
 
     var body: some View {
         ZStack {

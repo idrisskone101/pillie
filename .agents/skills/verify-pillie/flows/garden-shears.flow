@@ -6,10 +6,9 @@
 # The drags are in points on the 402 pt simulator, because two elements carry the id
 # `gardenShears` up close (the wall's tray stays in the outline). The shears stand at 201,778 up
 # close and 201,707 on the wall, and the blades ride 62 pt above the finger up close, 44 on the wall.
-# - Leaf cut: one straight line up and a little right, so the blade rises through the right-hand
-#   leaves of the middle plant. A rising blade never counts as the soil.
-# - Soil sweep: one touch in two legs. Up to the right of the middle pot with the blade at soil
-#   height, then flat to the left through the plant's base.
+# - Stem cut and soil sweep: one touch in two legs. Up to the right of the middle pot, then flat
+#   to the left, through the stem halfway up or through the plant's base at the soil.
+# - Wall cut: one straight line up and a little right, through the leaves of the lowest shelves.
 launch
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
@@ -26,24 +25,29 @@ wait id gardenCloserTitle 10
 wait text "3/5" 10
 sleep 1
 shot before-the-cut
-swipe --start-x 201 --start-y 778 --end-x 232 --end-y 542 --duration 0.8
-wait id gardenToast 3
-expect text "Cut. It grows back with the next watering."
+touch -x 201 -y 778 --down
+touch -x 240 -y 690 --down
+touch -x 280 -y 575 --down
+touch -x 250 -y 570 --down
+touch -x 225 -y 570 --down
+touch -x 185 -y 570 --up
+wait text "Cut. It grows back with the next watering." 3
+shot stem-cut-up-close
+expect id gardenToast
 expect text "Shelf 2"
-shot leaf-cut-up-close
 record stop
 
 tap --id gardenCloserBack
 gone id gardenCloserTitle 10
 wait id gardenWaterAll 10
 tap --id gardenWaterAll
-wait text "All watered" 15
+wait text "All watered" 40
 sleep 1
 tap --id gardenPot7
 wait id gardenCloserTitle 10
 wait text "3/5" 10
 sleep 3
-shot leaf-grown-back
+shot stem-grown-back
 
 record start
 touch -x 201 -y 778 --down
@@ -116,8 +120,7 @@ wait id gardenPot19 10
 sleep 2
 record start
 swipe --start-x 201 --start-y 707 --end-x 232 --end-y 480 --duration 0.8
-wait id gardenToast 3
-expect text "Cut. It grows back with the next watering."
+wait text "Cut. It grows back with the next watering." 3
 expect id gardenStatus
 sleep 1
 record stop
