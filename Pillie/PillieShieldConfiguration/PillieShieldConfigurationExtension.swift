@@ -67,7 +67,7 @@ final class PillieShieldConfigurationExtension: ShieldConfigurationDataSource {
             backgroundColor: Palette.glassTint,
             icon: UIImage(named: "ShieldIcon"),
             title: ShieldConfiguration.Label(
-                text: localized("shield.title"),
+                text: "\(localized("shield.title")) ✨",
                 color: Palette.title
             ),
             subtitle: ShieldConfiguration.Label(
@@ -75,7 +75,7 @@ final class PillieShieldConfigurationExtension: ShieldConfigurationDataSource {
                 color: Palette.subtitle
             ),
             primaryButtonLabel: ShieldConfiguration.Label(
-                text: "\(localized("shield.primary_action")) ✨",
+                text: localized("shield.primary_action"),
                 color: Palette.buttonLabel
             ),
             primaryButtonBackgroundColor: Palette.buttonBackground
