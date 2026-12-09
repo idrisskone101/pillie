@@ -126,7 +126,7 @@ struct GardenView: View {
         .onChange(of: garden.canOffer) { _, offer in
             if let canSale, canSale.offer != offer { self.canSale = nil }
         }
-        .onChange(of: planting == .choosing) { if planting == .choosing { gardenStore.saw(.seedMenu) } }
+        .onChange(of: planting.isChoosing) { if planting.isChoosing { gardenStore.saw(.seedMenu) } }
         .sheet(isPresented: menuIsOpen) {
             SeedMenuView(garden: garden, onPlant: choose)
         }
