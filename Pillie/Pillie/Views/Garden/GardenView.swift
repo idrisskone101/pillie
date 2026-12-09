@@ -1,5 +1,6 @@
 import SwiftData
 import SwiftUI
+import os
 
 /// The Garden tab: the wall of shelves, and under it the tray with the can, the shears and Seeds.
 /// The can is dragged up onto the shelves, so the tray sits where a thumb starts.
@@ -23,6 +24,7 @@ struct GardenView: View {
     private var isRunning: Bool { gardenStore.isShowing && scenePhase == .active }
 
     var body: some View {
+        let _ = os.Logger(subsystem: "com.idrisskone.pillie", category: "frames").notice("TEMPBODY")
         VStack(spacing: 0) {
             GardenHeader(seeds: garden.seeds)
                 .padding(.horizontal, PillieTheme.screenHorizontalPadding)

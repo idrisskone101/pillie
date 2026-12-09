@@ -1,4 +1,6 @@
 import SwiftUI
+import os
+import QuartzCore
 
 /// The wall, drawn once per simulated frame: boards, pots, plants and the water in the air. Over the
 /// drawing sit the things a finger or VoiceOver can find: each pot, and the next shelf.
@@ -18,7 +20,9 @@ struct GardenSceneView: View {
     var body: some View {
         Canvas { context, _ in
             _ = scene.frame
+            let t0 = CACurrentMediaTime()
             draw(in: &context)
+            os.Logger(subsystem: "com.idrisskone.pillie", category: "frames").notice("TEMPDRAW \((CACurrentMediaTime() - t0) * 1000) ms shelves \(shelvesInView.count)")
         }
         .drawingGroup()
         .accessibilityHidden(true)
