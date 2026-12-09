@@ -150,6 +150,74 @@ wait id plantGalleryStates 10
 sleep 1
 shot pea-every-state
 
+# The last 24 plants (ENG-285) on one sheet: grown, then budding, leaves, sprout, wilting and dead.
+openurl "pillie://debug/plants?sheet=3&stage=4&dry=0"
+wait label "bay" 15
+sleep 2
+shot sheet3-grown
+openurl "pillie://debug/plants?sheet=3&stage=3&dry=0"
+wait label "bay" 10
+sleep 2
+shot sheet3-budding
+openurl "pillie://debug/plants?sheet=3&stage=2&dry=0"
+wait label "bay" 10
+sleep 2
+shot sheet3-leaves
+openurl "pillie://debug/plants?sheet=3&stage=1&dry=0"
+wait label "bay" 10
+sleep 2
+shot sheet3-sprout
+openurl "pillie://debug/plants?sheet=3&stage=4&dry=2"
+wait label "bay" 10
+sleep 2
+shot sheet3-wilting
+openurl "pillie://debug/plants?sheet=3&stage=4&dry=4"
+wait label "bay" 10
+sleep 2
+shot sheet3-dead
+
+# Five of the last 24, each built a different way, at every stage and condition.
+openurl "pillie://debug/plants?plant=iris&stage=4&dry=0"
+wait label "iris, Grown, Fresh" 10
+sleep 2
+shot iris-grown
+swipe --start-x 200 --start-y 780 --end-x 200 --end-y 640 --duration 0.6
+wait id plantGalleryStates 10
+sleep 1
+shot iris-every-state
+openurl "pillie://debug/plants?plant=fuchsia&stage=4&dry=0"
+wait label "fuchsia, Grown, Fresh" 10
+sleep 2
+shot fuchsia-grown
+swipe --start-x 200 --start-y 780 --end-x 200 --end-y 640 --duration 0.6
+wait id plantGalleryStates 10
+sleep 1
+shot fuchsia-every-state
+openurl "pillie://debug/plants?plant=lilyvalley&stage=4&dry=0"
+wait label "lilyvalley, Grown, Fresh" 10
+sleep 2
+shot lilyvalley-grown
+swipe --start-x 200 --start-y 780 --end-x 200 --end-y 640 --duration 0.6
+wait id plantGalleryStates 10
+sleep 1
+shot lilyvalley-every-state
+openurl "pillie://debug/plants?plant=zucchini&stage=4&dry=0"
+wait label "zucchini, Grown, Fresh" 10
+sleep 2
+shot zucchini-grown
+swipe --start-x 200 --start-y 780 --end-x 200 --end-y 640 --duration 0.6
+wait id plantGalleryStates 10
+sleep 1
+shot zucchini-every-state
+openurl "pillie://debug/plants?plant=lemon&stage=4&dry=0"
+wait label "lemon, Grown, Fresh" 10
+sleep 2
+shot lemon-grown
+swipe --start-x 200 --start-y 780 --end-x 200 --end-y 640 --duration 0.6
+wait id plantGalleryStates 10
+sleep 1
+shot lemon-every-state
+
 # The same gallery from the Developer menu.
 launch
 openurl "pillie://debug/plus-home?lang=en"
