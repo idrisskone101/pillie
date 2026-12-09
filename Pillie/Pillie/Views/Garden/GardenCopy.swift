@@ -16,7 +16,6 @@ enum GardenCopy {
 
     private static let english = [
         "garden.pot.empty": "Empty pot",
-        "garden.action.plant": "Plant %@",
     ]
 
     /// The name on the seed packet. Each batch of plants adds its names to the catalog as `garden.plant.<kind>`.
@@ -104,8 +103,55 @@ enum GardenCopy {
         GardenCopy.formatted("garden.shelves.below", locale: locale, arguments: count)
     }
 
-    private static func seeds(_ count: Int, locale: Locale) -> String {
+    /// A seed menu tab: "Flowers".
+    static func group(_ group: PlantGroup, locale: Locale) -> String {
+        GardenCopy.text("garden.seeds.group.\(group.rawValue)", locale: locale)
+    }
+
+    /// What a plant goes into the soil as: "Bulb".
+    static func start(of kind: PlantKind, locale: Locale) -> String {
+        GardenCopy.text("garden.start.\(startKey(kind.row.start))", locale: locale)
+    }
+
+    /// "Goes in as a bulb. Grown after 4 waterings."
+    static func goesIn(_ kind: PlantKind, locale: Locale) -> String {
+        GardenCopy.text("garden.seeds.goes_in.\(startKey(kind.row.start))", locale: locale)
+    }
+
+    /// A seed menu tile for VoiceOver: "Daffodil, Bulb, 10 seeds".
+    static func tile(_ kind: PlantKind, locale: Locale) -> String {
+        [name(of: kind, locale: locale), start(of: kind, locale: locale), seeds(kind.row.price, locale: locale)].joined(separator: ", ")
+    }
+
+    /// An empty pot while she carries a packet, for VoiceOver: "Plant Daffodil".
+    static func plantAction(_ kind: PlantKind, locale: Locale) -> String {
+        GardenCopy.formatted("garden.action.plant", locale: locale, arguments: name(of: kind, locale: locale))
+    }
+
+    /// "Seeds, 13", the seed count chips' label.
+    static func seedChip(_ count: Int, locale: Locale) -> String {
+        "\(GardenCopy.text("garden.seeds.title", locale: locale)), \(count.formatted(.number.locale(locale)))"
+    }
+
+    static func seeds(_ count: Int, locale: Locale) -> String {
         GardenCopy.formatted("garden.count.seeds", locale: locale, arguments: count)
+    }
+
+    private static func startKey(_ start: PlantStart) -> String {
+        switch start {
+        case .seeds: "seeds"
+        case .bulb: "bulb"
+        case .youngPlant: "young_plant"
+        case .corm: "corm"
+        case .tuber: "tuber"
+        case .bareRoot: "bare_root"
+        case .rhizome: "rhizome"
+        case .pip: "pip"
+        case .crown: "crown"
+        case .onionSet: "onion_set"
+        case .clove: "clove"
+        case .seedPotato: "seed_potato"
+        }
     }
 
     private static func stage(of plant: GardenPlant, locale: Locale) -> String {
