@@ -8,7 +8,7 @@ import SwiftUI
 struct GardenPlantGalleryView: View {
     struct Route: Identifiable {
         var species = PlantSpecies.daisy
-        var stage = GardenPlant.fullyGrown
+        var stage = GardenPlantGalleryPot.stages.count - 1
         var dryness = 0
         var id: String { "\(species.rawValue)-\(stage)-\(dryness)" }
 
@@ -18,7 +18,7 @@ struct GardenPlantGalleryView: View {
             let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
             func value(_ name: String) -> String? { query.first { $0.name == name }?.value }
             species = value("plant").flatMap(PlantSpecies.init(rawValue:)) ?? .daisy
-            stage = value("stage").flatMap(Int.init).map { min(max($0, 0), GardenPlant.fullyGrown) } ?? GardenPlant.fullyGrown
+            stage = value("stage").flatMap(Int.init).map { min(max($0, 0), GardenPlantGalleryPot.stages.count - 1) } ?? GardenPlantGalleryPot.stages.count - 1
             dryness = value("dry").flatMap(Int.init).map { min(max($0, 0), GardenPlantGalleryPot.conditions.count - 1) } ?? 0
         }
     }

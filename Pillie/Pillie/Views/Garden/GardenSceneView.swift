@@ -27,7 +27,7 @@ struct GardenSceneView: View {
         }
         .overlay(alignment: .topLeading) {
             if let unlock = garden.nextShelf {
-                GardenNextShelf(unlock: unlock, canOpen: unlock.seeds.map { garden.seeds >= $0 } ?? false, onOpen: onOpenShelf)
+                GardenNextShelf(unlock: unlock, canOpen: garden.seeds >= unlock.seeds, onOpen: onOpenShelf)
                     .frame(width: layout.width)
                     .offset(y: layout.height - layout.shelvesHeight)
             }
@@ -99,7 +99,7 @@ struct GardenSceneView: View {
             .accessibilityIdentifier("gardenPot\(pot)")
             .accessibilityActions {
                 if plant == nil {
-                    ForEach(packets.filter { garden.canPlant($0, in: pot) }, id: \.self) { species in
+                    ForEach(packets.filter { garden.canPlant($0.kind, in: pot) }, id: \.self) { species in
                         Button(GardenCopy.formatted("garden.action.plant", locale: locale, arguments: GardenCopy.name(of: species, locale: locale))) {
                             onPlant(species, pot)
                         }
@@ -136,7 +136,7 @@ private struct GardenNextShelf: View {
                 .overlay(Capsule().strokeBorder(Color(hex: "F0EEEA"), lineWidth: 1))
                 .accessibilityElement(children: .combine)
 
-                if let seeds = unlock.seeds, canOpen {
+                if canOpen {
                     Button(action: onOpen) {
                         HStack(spacing: 5) {
                             Text(GardenCopy.text("garden.shelf.open_now", locale: locale))
@@ -144,7 +144,7 @@ private struct GardenNextShelf: View {
                                 .resizable()
                                 .scaledToFit()
                                 .frame(width: 13)
-                            Text(seeds, format: .number.locale(locale))
+                            Text(unlock.seeds, format: .number.locale(locale))
                         }
                         .font(.pillie(13, weight: .bold))
                         .foregroundStyle(.white)
@@ -153,7 +153,7 @@ private struct GardenNextShelf: View {
                         .background(Capsule().fill(PillieTheme.textPrimary))
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(Text(verbatim: "\(GardenCopy.text("garden.shelf.open_now", locale: locale)), \(GardenCopy.text("garden.seeds.title", locale: locale)), \(seeds.formatted(.number.locale(locale)))"))
+                    .accessibilityLabel(Text(verbatim: "\(GardenCopy.text("garden.shelf.open_now", locale: locale)), \(GardenCopy.text("garden.seeds.title", locale: locale)), \(unlock.seeds.formatted(.number.locale(locale)))"))
                     .accessibilityIdentifier("gardenOpenShelfButton")
                 }
             }

@@ -111,22 +111,23 @@ final class GardenScene {
         guard layout.width > 0, let parts = loadedParts() else { return }
         for pot in pots.keys where garden.plants[pot] == nil { pots[pot] = nil }
         for (index, plant) in garden.plants {
+            guard let species = plant.kind.drawn else { continue }
             let placement = placement(for: index)
-            if let pot = pots[index], pot.rig.species == plant.species {
+            if let pot = pots[index], pot.rig.species == species {
                 if moved {
                     pot.placement = placement
                     pot.still = nil
                 }
-                guard pot.rig.growthTarget != Double(plant.stage) || pot.rig.drynessTarget != Double(plant.dryness) else { continue }
-                pot.rig.settle(growth: Double(plant.stage), dryness: Double(plant.dryness))
+                guard pot.rig.growthTarget != plant.growth || pot.rig.drynessTarget != plant.dryness else { continue }
+                pot.rig.settle(growth: plant.growth, dryness: plant.dryness)
                 pot.still = nil
             } else {
                 do {
-                    let rig = try PlantRig(species: plant.species, parts: parts, growth: Double(plant.stage), dryness: Double(plant.dryness))
+                    let rig = try PlantRig(species: species, parts: parts, growth: plant.growth, dryness: plant.dryness)
                     rig.crumbSeed = 117 + Double(index) * 31
                     pots[index] = Pot(rig: rig, placement: placement)
                 } catch {
-                    Self.log.error("No rig for \(plant.species.rawValue, privacy: .public): \(String(describing: error), privacy: .public)")
+                    Self.log.error("No rig for \(species.rawValue, privacy: .public): \(String(describing: error), privacy: .public)")
                 }
             }
         }
@@ -137,8 +138,8 @@ final class GardenScene {
     func grow(to garden: Garden) {
         for (index, plant) in garden.plants {
             guard let pot = pots[index] else { continue }
-            pot.rig.growthTarget = Double(plant.stage)
-            pot.rig.drynessTarget = Double(plant.dryness)
+            pot.rig.growthTarget = plant.growth
+            pot.rig.drynessTarget = plant.dryness
             pot.still = nil
         }
         feedback.watered(bloomed: false)
@@ -318,10 +319,10 @@ final class GardenScene {
         pot.soakCooldown = 1.1
         pot.rig.regrow()
         guard let plant = onSoaked(index) else { return }
-        let grew = Double(plant.stage) > pot.rig.growthTarget
-        pot.rig.growthTarget = Double(plant.stage)
-        pot.rig.drynessTarget = Double(plant.dryness)
-        feedback.watered(bloomed: grew && plant.stage == GardenPlant.fullyGrown)
+        let grew = plant.growth > pot.rig.growthTarget
+        pot.rig.growthTarget = plant.growth
+        pot.rig.drynessTarget = plant.dryness
+        feedback.watered(bloomed: grew && plant.stage == .grown)
     }
 
     // MARK: - Pictures
