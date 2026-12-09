@@ -6,7 +6,11 @@ import CoreGraphics
 /// The shears in her hand, in scene points. The blades meet at `blade`, which rides above the
 /// finger so the finger does not hide it.
 struct GardenShears: Equatable {
-    var blade: CGPoint
+    private(set) var blade: CGPoint
+    /// Follows the blade on a leash `leash` long, so the line from it to the blade is the way
+    /// the blade has been going lately, however slowly.
+    private var trail: CGPoint
+    private let leash: CGFloat
     /// The blade's sideways speed in scene points a second. It tilts the shears and throws a cut
     /// piece the way the blade went.
     var swipe: CGFloat = 0
@@ -19,15 +23,30 @@ struct GardenShears: Equatable {
     /// Below the soil, the share of the pot's width a blade can pass through the pot and still
     /// count, so a finger can hit the soil on the wall too.
     static let intoPot: CGFloat = 0.2
-    /// A sweep is this many times faster sideways than up or down, and at least this fast on
-    /// screen, in points a second. Shears carried past a pot, or lifted through it, are slower or steeper.
+    static let leashOnScreen: CGFloat = 24
+    /// A sweep has gone this many times further sideways than up or down over the leash.
     static let sweepSlant: CGFloat = 2
-    static let sweepSpeed: CGFloat = 160
 
-    /// The blade is being swept sideways on purpose. A drag reports its speed over the last few
-    /// touches, so one sideways wobble in a slow lift is not a sweep.
-    static func isSweep(dx: CGFloat, dy: CGFloat, atLeast speed: CGFloat) -> Bool {
-        abs(dx) >= speed && abs(dx) >= sweepSlant * abs(dy)
+    /// `leash` is how much of the blade's path says which way it is going: about a fingertip on screen.
+    init(blade: CGPoint, leash: CGFloat) {
+        self.blade = blade
+        self.leash = leash
+        trail = blade
+    }
+
+    mutating func move(to point: CGPoint) {
+        blade = point
+        let dx = blade.x - trail.x, dy = blade.y - trail.y
+        let length = (dx * dx + dy * dy).squareRoot()
+        guard length > leash else { return }
+        trail = CGPoint(x: blade.x - dx / length * leash, y: blade.y - dy / length * leash)
+    }
+
+    /// The blade has been going sideways on purpose: a full leash of travel, far flatter than
+    /// it is steep. One sideways wobble in a lift out of the tray is not a sweep.
+    var isSweeping: Bool {
+        let dx = abs(blade.x - trail.x), dy = abs(blade.y - trail.y)
+        return dx * dx + dy * dy >= leash * leash * 0.98 && dx >= Self.sweepSlant * dy
     }
 
     /// The blade's move from `a` to `b` crosses a pot at the soil: it goes more sideways than up or

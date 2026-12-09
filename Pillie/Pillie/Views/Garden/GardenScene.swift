@@ -487,7 +487,7 @@ final class GardenScene {
     /// One tool at a time: no shears while the can is up or rain is falling.
     func liftShears(at blade: CGPoint) {
         guard can == nil, rain == nil else { return }
-        shears = GardenShears(blade: blade)
+        shears = GardenShears(blade: blade, leash: GardenShears.leashOnScreen / (near?.scale ?? 1))
         feedback.prepare()
         feedback.prepareSnip()
         feedback.lift()
@@ -498,10 +498,9 @@ final class GardenScene {
     func moveShears(to blade: CGPoint, velocity: CGVector) -> GardenCut? {
         guard var shears else { return nil }
         let from = shears.blade
-        shears.blade = blade
+        shears.move(to: blade)
         shears.swipe = velocity.dx
-        let sweeps = GardenShears.isSweep(dx: velocity.dx, dy: velocity.dy, atLeast: GardenShears.sweepSpeed / (near?.scale ?? 1))
-        let cut = cutAcross(from: from, to: blade, swipe: velocity.dx, sweeps: sweeps)
+        let cut = cutAcross(from: from, to: blade, swipe: velocity.dx, sweeps: shears.isSweeping)
         if case .trimmed = cut {
             shears.snips += 1
             feedback.snip()

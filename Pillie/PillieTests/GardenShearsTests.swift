@@ -32,13 +32,33 @@ struct GardenShearsTests {
         #expect(!Self.cuts(CGPoint(x: 80, y: 209), CGPoint(x: 120, y: 209)))
     }
 
-    @Test("Only a fast, flat stroke is a sweep, so a wobble in a slow lift cuts nothing at the soil")
+    private static func shears(along path: [CGPoint]) -> GardenShears {
+        var shears = GardenShears(blade: path[0], leash: 24)
+        for point in path.dropFirst() { shears.move(to: point) }
+        return shears
+    }
+
+    @Test("A sweep is a leash of sideways travel, however slow")
     func sweep() {
-        #expect(GardenShears.isSweep(dx: 400, dy: 60, atLeast: 160))
-        #expect(GardenShears.isSweep(dx: -160, dy: 80, atLeast: 160))
-        #expect(!GardenShears.isSweep(dx: 40, dy: -300, atLeast: 160))
-        #expect(!GardenShears.isSweep(dx: 120, dy: 0, atLeast: 160))
-        #expect(!GardenShears.isSweep(dx: 300, dy: -200, atLeast: 160))
+        let slow = (0...30).map { CGPoint(x: 100 + CGFloat($0), y: 200) }
+        #expect(Self.shears(along: slow).isSweeping)
+        #expect(Self.shears(along: [CGPoint(x: 100, y: 200), CGPoint(x: 60, y: 210)]).isSweeping)
+    }
+
+    @Test("A lift with a sideways wobble, a short nudge and a slanted carry are not sweeps")
+    func notSweeps() {
+        let wobblyLift = (0...40).map { CGPoint(x: 100 + CGFloat($0 % 2) * 3, y: 300 - CGFloat($0) * 2) }
+        #expect(!Self.shears(along: wobblyLift).isSweeping)
+        #expect(!Self.shears(along: wobblyLift + [CGPoint(x: 106, y: 220)]).isSweeping)
+        #expect(!Self.shears(along: [CGPoint(x: 100, y: 200), CGPoint(x: 115, y: 200)]).isSweeping)
+        #expect(!Self.shears(along: [CGPoint(x: 100, y: 200), CGPoint(x: 140, y: 170)]).isSweeping)
+    }
+
+    @Test("After a lift, a sweep needs a leash of flat travel before it counts")
+    func liftThenSweep() {
+        let lift = (0...20).map { CGPoint(x: 100, y: 300 - CGFloat($0) * 5) }
+        #expect(!Self.shears(along: lift + [CGPoint(x: 110, y: 200)]).isSweeping)
+        #expect(Self.shears(along: lift + [CGPoint(x: 115, y: 200), CGPoint(x: 130, y: 200), CGPoint(x: 145, y: 200)]).isSweeping)
     }
 
     @Test("A swipe beside the pot that stops short of the soil point does not")
