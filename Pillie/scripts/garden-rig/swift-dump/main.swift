@@ -40,76 +40,6 @@ struct Spec: Decodable {
     var cut: Cut
 }
 
-// Two plants the app does not ship yet, to prove the parts of the engine daisy and tomato never reach:
-// a bulb's habit and shoot, petals placed by hand, bud colours, a swelling root and another leaflet kit.
-enum Extra {
-    static let tulipHead = HeadKit(
-        count: 5, petals: ["tuP2", "tuP2", "tuP3", "tuP3", "tuP1"], petalWidth: 0.37, sepals: [], sepalAngles: [],
-        lift: 0, r0: 0, petalLength: 0.98, jitter: 0.5, hit: 0.5,
-        placed: [.init(phi: -0.46, front: false, flip: 1, width: 0.74), .init(phi: 0.46, front: false, flip: -1, width: 0.74),
-                 .init(phi: -0.2, front: false, flip: 1, width: 0.62), .init(phi: 0.2, front: false, flip: -1, width: 0.62),
-                 .init(phi: 0, front: true, flip: 1, width: 1.04)],
-        bud: UnripeColor(id: "tu", lo: .init(r: 122, g: 150, b: 52), hi: .init(r: 206, g: 216, b: 128), mid: nil)
-    )
-
-    static func tulip(parts: PlantParts) -> RigBody {
-        var b = RigBody(parts: parts, seed: 10, start: .bulb, sprout: .spear, habit: .bulb)
-        let g = TubeColors(body: "#86a558", light: "#b4c98a", shade: "#63843c")
-        let s0 = b.stem(lengths: [0, 8, 66, 150, 190], lean: 0.03, curve: 0.07, w0: 6, w1: 4.8, f: 1.5, colors: g)
-        b.head(on: s0, kit: tulipHead, size: 1.16, bud: 2.2...3.0, opening: 3.15...3.95, tilt: 0.04)
-        let s1 = b.stem(lengths: [0, 0, 36, 112, 154], lean: 0.27, curve: 0.10, w0: 5.4, w1: 4.3, f: 1.7, dx: 6, colors: g)
-        b.head(on: s1, kit: tulipHead, size: 1.02, bud: 2.5...3.2, opening: 3.3...3.98, tilt: 0.1)
-        let s2 = b.stem(lengths: [0, 0, 26, 90, 124], lean: -0.30, curve: -0.08, w0: 5.2, w1: 4.1, f: 1.8, dx: -6, colors: g)
-        b.head(on: s2, kit: tulipHead, size: 0.94, bud: 2.7...3.3, opening: 3.4...4.0, tilt: -0.12)
-        b.sprouts(on: s0, off: 1.3...1.9)
-        func lf(_ st: RigChain, _ part: String, _ d: Double, _ side: Double, _ a0: Double, _ len: Double,
-                _ on: ClosedRange<Double>, z: Double = -1, n: Int = 4, curl: Double = 0.5, flip: Double? = nil) {
-            b.leaf(on: st, part, at: .distance(d), side: side, a0: a0, size: b.size(part, length: len), on: on, z: z, n: n,
-                   curl: curl, f: 3.1, flip: flip ?? side * 0.8)
-        }
-        lf(s0, "tuL1", 4, -1, -0.34, 122, 1.1...2.5)
-        lf(s0, "tuL2", 5, 1, 0.4, 108, 1.25...2.6)
-        lf(s1, "tuL1", 4, 1, 0.3, 96, 1.9...2.9, z: 1)
-        lf(s2, "tuL2", 4, -1, -0.32, 82, 1.8...2.8, z: 1)
-        lf(s0, "tuL3", 7, 1, 0.8, 62, 1.5...2.4, n: 3, curl: 0.4, flip: 0.7)
-        lf(s0, "tuL3", 7, -1, -0.85, 56, 1.6...2.5, n: 3, curl: 0.4, flip: -0.7)
-        return b
-    }
-
-    static let frond = [
-        Leaflet(part: "caF2", frac: 0.3, side: -1, a0: -1.0, length: 34), Leaflet(part: "caF1", frac: 0.3, side: 1, a0: 0.98, length: 34),
-        Leaflet(part: "caF1", frac: 0.5, side: -1, a0: -0.92, length: 33), Leaflet(part: "caF2", frac: 0.5, side: 1, a0: 0.9, length: 33),
-        Leaflet(part: "caF5", frac: 0.68, side: -1, a0: -0.84, length: 28), Leaflet(part: "caF3", frac: 0.68, side: 1, a0: 0.82, length: 30),
-        Leaflet(part: "caF6", frac: 0.85, side: -1, a0: -0.76, length: 19), Leaflet(part: "caF6", frac: 0.85, side: 1, a0: 0.76, length: 19),
-        Leaflet(part: "caF4", frac: 1, side: 0, a0: 0.04, length: 26),
-    ]
-    static let frondSmall = [
-        Leaflet(part: "caF6", frac: 0.42, side: -1, a0: -1.0, length: 19), Leaflet(part: "caF6", frac: 0.42, side: 1, a0: 1.0, length: 19),
-        Leaflet(part: "caF5", frac: 0.7, side: -1, a0: -0.85, length: 20), Leaflet(part: "caF3", frac: 0.7, side: 1, a0: 0.85, length: 21),
-        Leaflet(part: "caF1", frac: 1, side: 0, a0: 0.04, length: 26),
-    ]
-
-    static func carrot(parts: PlantParts) -> RigBody {
-        var b = RigBody(parts: parts, seed: 37, start: .seeds, sprout: .grass, habit: .soft)
-        let cr = b.stem(lengths: [0, 22, 12, 10, 10], lean: 0, curve: 0, w0: 6.5, w1: 5.5, f: 2.6, n: 3, kink: 0)
-        b.root = RigRoot(part: b.part("caRoot"), length: 82, up: 46, on: 2.7...3.9)
-        b.sprouts(on: cr, off: 1.3...1.9)
-        func fr(_ a0: Double, _ length: Double, _ on: ClosedRange<Double>, z: Double = 1, kit: [Leaflet] = frond) {
-            b.compound(on: cr, at: .distance(5), side: a0 < 0 ? -1 : 1, a0: a0, length: length, on: on, z: z, kit: kit,
-                       w0: 2.3, w1: 1.5, f: 3.2)
-        }
-        fr(-0.05, 128, 1.1...2.3, z: -1)
-        fr(-0.36, 112, 1.25...2.4, z: -1)
-        fr(0.32, 116, 1.4...2.5, z: -1)
-        fr(-0.66, 92, 1.8...2.8)
-        fr(0.62, 96, 1.9...2.9)
-        fr(-0.98, 62, 2.3...3.2, kit: frondSmall)
-        fr(0.95, 66, 2.4...3.3, kit: frondSmall)
-        fr(0.12, 100, 2.6...3.5)
-        return b
-    }
-}
-
 func r5(_ v: Double) -> Double { (v * 1e5).rounded() / 1e5 }
 func tri(_ a: [Double], _ k: Int) -> [Double] { [r5(a[k * 3]), r5(a[k * 3 + 1]), r5(a[k * 3 + 2])] }
 
@@ -160,11 +90,8 @@ do {
     var out: [String: Any] = [:]
     func fmt(_ v: Double) -> String { v == v.rounded() ? String(Int(v)) : String(v) }
     func make(_ kind: String, _ growth: Double, _ dryness: Double) throws -> PlantRig {
-        switch kind {
-        case "tulip": try PlantRig(body: Extra.tulip(parts: parts), growth: growth, dryness: dryness)
-        case "carrot": try PlantRig(body: Extra.carrot(parts: parts), growth: growth, dryness: dryness)
-        default: try PlantRig(species: PlantSpecies(rawValue: kind)!, parts: parts, growth: growth, dryness: dryness)
-        }
+        guard let kind = PlantKind(rawValue: kind) else { throw PlantPartsError.malformed("cases.json", "no plant named \(kind)") }
+        return try PlantRig(kind: kind, parts: parts, growth: growth, dryness: dryness)
     }
 
     for kind in spec.species {
@@ -327,8 +254,7 @@ do {
     var fills: Set<String> = ["#8ea83a", "#b9c95c", "#6c8a2a", "#e3e9a8", "#d8b968"]
     for name in parts.names { for layer in parts.layers(of: try parts.part(named: name)) where !layer.isInk { fills.insert(layer.fill) } }
     var colors: [String: String] = [:]
-    let raws: [UnripeColor?] = [nil, Extra.tulipHead.bud,
-                                UnripeColor(id: "st", lo: .init(r: 176, g: 190, b: 92), hi: .init(r: 244, g: 242, b: 206), mid: .init(r: 246, g: 170, b: 130))]
+    let raws: [UnripeColor?] = [nil, HeadKit.tulip.bud, FruitKit.strawberry.unripe]
     for (n, hex) in fills.sorted().enumerated() {
         for step in 0...32 {
             let d = Double(step) * 0.125

@@ -16,8 +16,37 @@ struct PlantRigTests {
         #expect(abs(value - expected) <= tolerance, "\(value) is not \(expected)", sourceLocation: sourceLocation)
     }
 
+    @Test func everyDrawnPlantFindsItsPartsAtEveryStageAndCondition() throws {
+        let parts = try parts()
+        #expect(PlantRecipe.drawn.prefix(4) == [.daisy, .tulip, .daffodil, .sunflower])
+        #expect(PlantRecipe.drawn.count >= 24)
+        for kind in PlantRecipe.drawn {
+            for stage in 0...4 {
+                for dryness in 0...4 {
+                    let rig = try PlantRig(kind: kind, parts: parts, growth: Double(stage), dryness: Double(dryness))
+                    rig.pose()
+                    #expect(stage == 0 || !rig.items.isEmpty, "\(kind) draws nothing at stage \(stage), dryness \(dryness)")
+                }
+            }
+        }
+    }
+
+    @Test func aPlantNoBatchHasDrawnHasNoRig() throws {
+        guard let kind = PlantKind.allCases.first(where: { PlantRecipe.all[$0] == nil }) else { return }
+        let parts = try parts()
+        #expect(throws: PlantRecipe.NotDrawn(kind: kind)) { try PlantRig(kind: kind, parts: parts, growth: 4, dryness: 0) }
+    }
+
+    @Test func aGrownSunflowerStandsWhereThePrototypeDoes() throws {
+        let rig = try PlantRig(kind: .sunflower, parts: try parts(), growth: 4, dryness: 0)
+        let stem = rig.chains[0]
+        expectNear(stem.px[stem.n], 10.86884)
+        expectNear(stem.py[stem.n], -219.34282)
+        expectNear(rig.heads[0].radius, 49.68)
+    }
+
     @Test func freshDaisyStandsWhereThePrototypeDoes() throws {
-        let rig = try PlantRig(species: .daisy, parts: try parts(), growth: 4, dryness: 0)
+        let rig = try PlantRig(kind: .daisy, parts: try parts(), growth: 4, dryness: 0)
         let stem = rig.chains[0]
         expectNear(stem.px[stem.n], 1.95265)
         expectNear(stem.py[stem.n], -197.8239)
@@ -35,7 +64,7 @@ struct PlantRigTests {
     }
 
     @Test func driedDaisyHangsAndDropsItsPetals() throws {
-        let rig = try PlantRig(species: .daisy, parts: try parts(), growth: 4, dryness: 3)
+        let rig = try PlantRig(kind: .daisy, parts: try parts(), growth: 4, dryness: 3)
         let stem = rig.chains[0]
         expectNear(stem.px[stem.n], 79.57458)
         expectNear(stem.py[stem.n], -100.47758)
@@ -44,7 +73,7 @@ struct PlantRigTests {
     }
 
     @Test func ripeTomatoHangsWhereThePrototypeDoes() throws {
-        let rig = try PlantRig(species: .tomato, parts: try parts(), growth: 4, dryness: 0)
+        let rig = try PlantRig(kind: .tomato, parts: try parts(), growth: 4, dryness: 0)
         let fruit = rig.fruits[0]
         expectNear(fruit.x, 41.32845)
         expectNear(fruit.y, -82.6749)
@@ -54,7 +83,7 @@ struct PlantRigTests {
     }
 
     @Test func fingerSweepPushesTheDaisyAside() throws {
-        let rig = try PlantRig(species: .daisy, parts: try parts(), growth: 4, dryness: 0)
+        let rig = try PlantRig(kind: .daisy, parts: try parts(), growth: 4, dryness: 0)
         let dt = 1.0 / 60, frames = 40
         var clock = 0.0, previous = Vec2.zero, touchFrames = 0
         for f in 0..<frames {
@@ -108,13 +137,13 @@ struct PlantRigTests {
     }
 
     @Test func aSeedWaitsUnderTheSoilWithNothingAboveIt() throws {
-        let rig = try PlantRig(species: .daisy, parts: try parts(), growth: 0, dryness: 0)
+        let rig = try PlantRig(kind: .daisy, parts: try parts(), growth: 0, dryness: 0)
         #expect(rig.items.isEmpty)
         #expect(rig.startMark != nil)
     }
 
     @Test func aCutLeafFallsAndGrowsBackWithWater() throws {
-        let rig = try PlantRig(species: .daisy, parts: try parts(), growth: 4, dryness: 0)
+        let rig = try PlantRig(kind: .daisy, parts: try parts(), growth: 4, dryness: 0)
         let leaf = try #require(rig.items.compactMap { if case .leaf(let leaf) = $0 { leaf } else { nil } }.first)
         let across = Vec2(x: leaf.spine[18], y: leaf.spine[19])
         let from = Vec2(x: across.x - 20, y: across.y - 20), to = Vec2(x: across.x + 20, y: across.y + 20)
@@ -162,8 +191,8 @@ struct PlantRigTests {
         let open = try clock.measure { parts = try PlantParts(contentsOf: url) }
         let loaded = try #require(parts)
         let build = try clock.measure {
-            _ = try PlantRig(species: .daisy, parts: loaded, growth: 4, dryness: 0)
-            _ = try PlantRig(species: .tomato, parts: loaded, growth: 4, dryness: 0)
+            _ = try PlantRig(kind: .daisy, parts: loaded, growth: 4, dryness: 0)
+            _ = try PlantRig(kind: .tomato, parts: loaded, growth: 4, dryness: 0)
         }
         print("GardenParts.bin open: \(open), first daisy and tomato: \(build)")
         #expect(open < .seconds(1))
@@ -171,7 +200,7 @@ struct PlantRigTests {
 
     /// The prototype's watering run: one drop a frame for a second, across the pot, from 260 pt above the soil.
     private func water(soil: Vec2, shelfY: Double) throws -> (water: Double, wet: Double, beads: Int, patters: Int) {
-        let rig = try PlantRig(species: .daisy, parts: try parts(), growth: 4, dryness: 0)
+        let rig = try PlantRig(kind: .daisy, parts: try parts(), growth: 4, dryness: 0)
         let at = RigPlacement(soil: soil, scale: 1, potWidth: 130, shelfY: shelfY)
         let water = GardenWater(seed: 12345)
         let dt = 1.0 / 60

@@ -108,6 +108,16 @@ switch on or off. The pot is `#plantGalleryPot`. Its label is the plant, stage a
 "Moving" otherwise. A drag on it is a finger, or a blade after a tap on "Shears".
 `#plantGalleryWater` rains on it, and enough water grows back what was cut. Under it,
 `#plantGalleryStates` is one row of the board "Every plant, every state".
+The plant is chosen from the `#plantGalleryKind` menu, which lists every plant a batch has drawn.
+
+`pillie://debug/plants?sheet=1&stage=4&dry=0` shows all of them on one screen in that one
+state, five across, each labelled with its plant ("chives"). It is the sheet to hold against
+section 19 of the board.
+
+A plant is one file in `Views/Garden/Plant/Recipes/` and one line in its batch's table
+(`FirstBatch.swift`, `SecondBatch.swift`, `ThirdBatch.swift`). Add it to `species` in
+`Pillie/scripts/garden-rig/cases.json` and `run.sh` proves it against the prototype. Its name
+is the catalog key `garden.plant.<kind>`.
 
 ## Not reachable on a simulator
 
@@ -120,7 +130,9 @@ switch on or off. The pot is `#plantGalleryPot`. Its label is the plant, stage a
 - `garden.flow`: the tab on day 9 with a full can, a tap on the can growing every plant,
   a packet dragged onto an empty pot, a garden two days missed, and German.
 - `plant-gallery.flow`: daisy and tomato at every stage and condition, a finger dragged
-  across a grown daisy, a leaf cut with the shears, and water growing it back.
+  across a grown daisy, a leaf cut with the shears, and water growing it back. Then the sheet
+  of every drawn plant in six states, and sunflower, rose, bluebell, strawberry and pea at
+  every stage and condition.
 - `garden-switch.flow`: the switch off (three tabs), on (four tabs, Garden third, the Garden
   tab open), Settings and History from the four-tab bar, and off again.
 - `garden-follows-log.flow`: the real garden with the Garden pane closed. A pill logged on

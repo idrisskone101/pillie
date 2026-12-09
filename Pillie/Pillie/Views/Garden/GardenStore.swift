@@ -112,23 +112,6 @@ final class GardenStore {
     }
 }
 
-extension PlantSpecies {
-    /// The plant table's row for a plant the rig can draw.
-    var kind: PlantKind {
-        switch self {
-        case .daisy: .daisy
-        case .tomato: .tomato
-        }
-    }
-}
-
-extension PlantKind {
-    /// The rig's drawing for this plant. Nil until the rig can draw it.
-    var drawn: PlantSpecies? {
-        PlantSpecies.allCases.first { $0.kind == self }
-    }
-}
-
 extension GardenPlant {
     /// The rig's growth, 0 planted to 4 grown.
     var growth: Double { Double(stage.rawValue) }

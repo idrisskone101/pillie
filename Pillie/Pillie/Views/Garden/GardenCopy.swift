@@ -29,8 +29,6 @@ enum GardenCopy {
         "garden.can.water_all": "Water every plant",
         "garden.shelf.opens": "Opens at %lld days in a row",
         "garden.shelf.open_now": "Open now",
-        "garden.plant.daisy": "Daisy",
-        "garden.plant.tomato": "Tomato",
         "garden.pot.empty": "Empty pot",
         "garden.stage.seed": "Seed",
         "garden.stage.sprout": "Sprout",
@@ -45,17 +43,15 @@ enum GardenCopy {
         "garden.action.plant": "Plant %@",
     ]
 
-    static func name(of species: PlantSpecies, locale: Locale) -> String {
-        switch species {
-        case .daisy: GardenCopy.text("garden.plant.daisy", locale: locale)
-        case .tomato: GardenCopy.text("garden.plant.tomato", locale: locale)
-        }
+    /// The name on the seed packet. Each batch of plants adds its names to the catalog as `garden.plant.<kind>`.
+    static func name(of kind: PlantKind, locale: Locale) -> String {
+        GardenCopy.text("garden.plant.\(kind.rawValue)", locale: locale)
     }
 
     /// "Daisy, Bud, Thirsty", or "Empty pot".
     static func pot(_ plant: GardenPlant?, locale: Locale) -> String {
         guard let plant else { return GardenCopy.text("garden.pot.empty", locale: locale) }
-        let words = [plant.kind.drawn.map { name(of: $0, locale: locale) }, stage(of: plant, locale: locale), condition(of: plant, locale: locale)].compactMap { $0 }
+        let words = [name(of: plant.kind, locale: locale), stage(of: plant, locale: locale), condition(of: plant, locale: locale)].compactMap { $0 }
         return words.joined(separator: ", ")
     }
 

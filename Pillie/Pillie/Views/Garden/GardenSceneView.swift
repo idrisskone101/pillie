@@ -8,8 +8,8 @@ struct GardenSceneView: View {
     let layout: GardenLayout
     /// The empty pot a dragged packet would land in.
     let packetTarget: Int?
-    let packets: [PlantSpecies]
-    let onPlant: (PlantSpecies, Int) -> Void
+    let packets: [PlantKind]
+    let onPlant: (PlantKind, Int) -> Void
     let onOpenShelf: () -> Void
 
     @Environment(\.locale) private var locale
@@ -99,9 +99,9 @@ struct GardenSceneView: View {
             .accessibilityIdentifier("gardenPot\(pot)")
             .accessibilityActions {
                 if plant == nil {
-                    ForEach(packets.filter { garden.canPlant($0.kind, in: pot) }, id: \.self) { species in
-                        Button(GardenCopy.formatted("garden.action.plant", locale: locale, arguments: GardenCopy.name(of: species, locale: locale))) {
-                            onPlant(species, pot)
+                    ForEach(packets.filter { garden.canPlant($0, in: pot) }, id: \.self) { kind in
+                        Button(GardenCopy.formatted("garden.action.plant", locale: locale, arguments: GardenCopy.name(of: kind, locale: locale))) {
+                            onPlant(kind, pot)
                         }
                     }
                 }

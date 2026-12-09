@@ -4,19 +4,19 @@ import SwiftUI
 /// The gestures come from the screen, which knows where the shelves are.
 struct GardenTray<CanDrag: Gesture, PacketDrag: Gesture>: View {
     let garden: Garden
-    let liftedPacket: PlantSpecies?
+    let liftedPacket: PlantKind?
     let canIsLifted: Bool
     let canDrag: CanDrag
     let onCanTap: () -> Void
-    let packetDrag: (PlantSpecies) -> PacketDrag
+    let packetDrag: (PlantKind) -> PacketDrag
 
     @Environment(\.locale) private var locale
 
     var body: some View {
         HStack(alignment: .bottom, spacing: 10) {
             can
-            ForEach(PlantSpecies.allCases, id: \.self) { species in
-                packet(species)
+            ForEach(GardenPacket.onTray, id: \.self) { kind in
+                packet(kind)
             }
             Spacer(minLength: 0)
         }
@@ -56,36 +56,39 @@ struct GardenTray<CanDrag: Gesture, PacketDrag: Gesture>: View {
         .accessibilityIdentifier("gardenCan")
     }
 
-    private func packet(_ species: PlantSpecies) -> some View {
-        let affordable = garden.canAfford(species.kind)
+    private func packet(_ kind: PlantKind) -> some View {
+        let affordable = garden.canAfford(kind)
         return VStack(spacing: 2) {
-            GardenPacket(species: species)
-                .opacity(liftedPacket == species ? 0.18 : affordable ? 1 : 0.45)
+            GardenPacket(kind: kind)
+                .opacity(liftedPacket == kind ? 0.18 : affordable ? 1 : 0.45)
             HStack(spacing: 3) {
                 Image("GardenSeed")
                     .resizable()
                     .scaledToFit()
                     .frame(width: 11, height: 11)
-                Text(species.kind.row.price, format: .number.locale(locale))
+                Text(kind.row.price, format: .number.locale(locale))
                     .font(.pillie(12, weight: .bold))
                     .foregroundStyle(affordable ? PillieTheme.textPrimary : PillieTheme.textMuted)
             }
         }
         .contentShape(Rectangle())
-        .gesture(packetDrag(species))
+        .gesture(packetDrag(kind))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(verbatim: "\(GardenCopy.name(of: species, locale: locale)), \(GardenCopy.text("garden.seeds.title", locale: locale)), \(species.kind.row.price.formatted(.number.locale(locale)))"))
-        .accessibilityIdentifier("gardenPacket.\(species.rawValue)")
+        .accessibilityLabel(Text(verbatim: "\(GardenCopy.name(of: kind, locale: locale)), \(GardenCopy.text("garden.seeds.title", locale: locale)), \(kind.row.price.formatted(.number.locale(locale)))"))
+        .accessibilityIdentifier("gardenPacket.\(kind.rawValue)")
     }
 }
 
 /// A seed packet with its plant drawn above the envelope.
 struct GardenPacket: View {
-    let species: PlantSpecies
+    /// The packets on the tray until the seed menu (ENG-289) offers every plant.
+    static let onTray: [PlantKind] = [.daisy, .tomato]
+
+    let kind: PlantKind
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            Image(species == .daisy ? "GardenPacketDaisy" : "GardenPacketTomato")
+            Image(kind == .daisy ? "GardenPacketDaisy" : "GardenPacketTomato")
                 .resizable()
                 .scaledToFit()
                 .frame(height: 34)
