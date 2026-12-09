@@ -1,0 +1,189 @@
+{
+  "_comment": "ENG-297 garden copy: the button on Home's garden card. Applied to Localizable.xcstrings by apply-garden-missed-copy.py garden-home-copy.json. Order of each locale's list follows `keys`.",
+  "keys": [
+    "garden.home.water",
+    "garden.home.open"
+  ],
+  "comments": {
+    "garden.home.water": "Button on Home's garden card while the watering can has water to pour. Opens the Garden tab [standard]",
+    "garden.home.open": "Quiet button on Home's garden card when there is nothing to pour. Opens the Garden tab [standard]"
+  },
+  "locales": {
+    "ar": [
+      "اسقي",
+      "فتح"
+    ],
+    "bn": [
+      "জল দাও",
+      "খুলুন"
+    ],
+    "ca": [
+      "Regar",
+      "Obrir"
+    ],
+    "cs": [
+      "Zalít",
+      "Otevřít"
+    ],
+    "da": [
+      "Vand",
+      "Åbn"
+    ],
+    "de": [
+      "Gießen",
+      "Öffnen"
+    ],
+    "el": [
+      "Πότισε",
+      "Άνοιγμα"
+    ],
+    "en": [
+      "Water",
+      "Open"
+    ],
+    "es": [
+      "Regar",
+      "Abrir"
+    ],
+    "fi": [
+      "Kastele",
+      "Avaa"
+    ],
+    "fr": [
+      "Arroser",
+      "Ouvrir"
+    ],
+    "gu": [
+      "પાણી આપો",
+      "ખોલો"
+    ],
+    "hi": [
+      "सींचें",
+      "खोलें"
+    ],
+    "hr": [
+      "Zalij",
+      "Otvori"
+    ],
+    "hu": [
+      "Locsolás",
+      "Megnyitás"
+    ],
+    "id": [
+      "Siram",
+      "Buka"
+    ],
+    "it": [
+      "Annaffia",
+      "Apri"
+    ],
+    "ja": [
+      "水やり",
+      "開く"
+    ],
+    "kn": [
+      "ನೀರು ಹಾಕಿ",
+      "ತೆರೆಯಿರಿ"
+    ],
+    "ko": [
+      "물 주기",
+      "열기"
+    ],
+    "ml": [
+      "നനയ്ക്കുക",
+      "തുറക്കുക"
+    ],
+    "mr": [
+      "पाणी द्या",
+      "उघडा"
+    ],
+    "ms": [
+      "Siram",
+      "Buka"
+    ],
+    "nb": [
+      "Vann",
+      "Åpne"
+    ],
+    "nl": [
+      "Water geven",
+      "Openen"
+    ],
+    "or": [
+      "ପାଣି ଦିଅନ୍ତୁ",
+      "ଖୋଲନ୍ତୁ"
+    ],
+    "pa": [
+      "ਪਾਣੀ ਦਿਓ",
+      "ਖੋਲ੍ਹੋ"
+    ],
+    "pl": [
+      "Podlej",
+      "Otwórz"
+    ],
+    "pt-BR": [
+      "Regar",
+      "Abrir"
+    ],
+    "pt-PT": [
+      "Regar",
+      "Abrir"
+    ],
+    "ro": [
+      "Udă",
+      "Deschide"
+    ],
+    "ru": [
+      "Полить",
+      "Открыть"
+    ],
+    "sk": [
+      "Polej",
+      "Otvoriť"
+    ],
+    "sl": [
+      "Zalij",
+      "Odpri"
+    ],
+    "sv": [
+      "Vattna",
+      "Öppna"
+    ],
+    "ta": [
+      "நீர் ஊற்றுங்கள்",
+      "திற"
+    ],
+    "te": [
+      "నీరు పోయండి",
+      "తెరవండి"
+    ],
+    "th": [
+      "รดน้ำ",
+      "เปิด"
+    ],
+    "tr": [
+      "Sula",
+      "Aç"
+    ],
+    "uk": [
+      "Полити",
+      "Відкрити"
+    ],
+    "ur": [
+      "پانی دیں",
+      "کھولیں"
+    ],
+    "vi": [
+      "Tưới nước",
+      "Mở"
+    ],
+    "zh-Hans": [
+      "浇水",
+      "打开"
+    ],
+    "zh-Hant": [
+      "澆水",
+      "打開"
+    ]
+  }
+}

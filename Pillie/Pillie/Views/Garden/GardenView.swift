@@ -177,19 +177,12 @@ struct GardenView: View {
     private var hint: GardenHint {
         GardenHint(
             garden,
-            rest: rest,
+            rest: gardenStore.rest(from: store),
             wear: wear,
             canIsLifted: scene.can != nil,
             rainShelf: scene.rainingShelf,
             pillTakenAt: store.takenAt(on: store.today)
         )
-    }
-
-    private var rest: GardenHint.Rest? {
-        #if DEBUG
-        if let sample = gardenStore.sample { return sample.rest }
-        #endif
-        return GardenHint.Rest(store.scheduleSnapshot(for: store.today))
     }
 
     private var wear: GardenHint.Wear? {
@@ -426,7 +419,7 @@ struct GardenView: View {
             seeds: garden.seeds,
             streakNow: store.currentStreak,
             streakIfCovered: store.streak(alsoCovering: offer.days),
-            hasPillToTake: rest == nil && !isTodayOnTrack
+            hasPillToTake: gardenStore.rest(from: store) == nil && !isTodayOnTrack
         )
         purchase = nil
         scene.feedback.prepare()
@@ -538,22 +531,6 @@ private struct CanSale: Identifiable {
 private struct CanPurchase {
     let offer: CanOffer
     let cans: Int
-}
-
-private extension GardenHint.Rest {
-    /// Nil on a day with something to take. Only a pill pack numbers its break days: a patch or
-    /// ring week off starts on the hormone-active day it comes off, so its count would be one off.
-    init?(_ snapshot: PillScheduleSnapshot?) {
-        guard let snapshot, !snapshot.countsTowardAdherence else { return nil }
-        let pack = snapshot.pack
-        let day = snapshot.cycleDayIndex - pack.activeDays + 1
-        let days = pack.cycleLength - pack.activeDays
-        if snapshot.isBreak, pack.method == .pill, days > 0, (1...days).contains(day) {
-            self = .breakDay(day, of: days)
-        } else {
-            self = .day
-        }
-    }
 }
 
 private extension GardenHint.Wear {

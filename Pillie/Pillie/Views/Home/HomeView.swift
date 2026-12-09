@@ -10,6 +10,8 @@ import StoreKit
 
 struct HomeView: View {
     @Environment(PillStore.self) var store
+    /// Nil while the garden switch is off.
+    @Environment(GardenStore.self) private var gardenStore: GardenStore?
     @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -465,6 +467,13 @@ struct HomeView: View {
                             .padding(.top, 20)
                             .modifier(FadeInUp(appeared: appeared, delay: 0.2))
                             .transition(.opacity)
+                        }
+
+                        // Under the pack, which keeps its size: the page grows and scrolls.
+                        if let gardenStore {
+                            HomeGardenCard(gardenStore: gardenStore)
+                                .modifier(FadeInUp(appeared: appeared, delay: 0.25))
+                                .transition(.opacity)
                         }
                     }
                     .padding(.top, strip == nil ? 18 : 8)
