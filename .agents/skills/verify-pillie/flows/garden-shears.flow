@@ -22,7 +22,7 @@ sleep 2
 record start
 tap --id gardenPot7
 wait id gardenCloserTitle 10
-wait text "3/5" 10
+wait id gardenCloserDots 10
 sleep 1
 shot before-the-cut
 touch -x 201 -y 778 --down
@@ -45,7 +45,7 @@ wait text "All watered" 40
 sleep 1
 tap --id gardenPot7
 wait id gardenCloserTitle 10
-wait text "3/5" 10
+wait id gardenCloserDots 10
 sleep 3
 shot stem-grown-back
 
@@ -97,7 +97,7 @@ sleep 2
 shot dead-wall
 tap --id gardenPot2
 wait id gardenCloserTitle 10
-wait text "3/5" 10
+wait id gardenCloserDots 10
 sleep 1
 record start
 touch -x 201 -y 778 --down

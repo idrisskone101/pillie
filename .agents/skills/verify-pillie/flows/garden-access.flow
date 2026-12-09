@@ -48,7 +48,7 @@ shot pot-cleared
 
 openurl "pillie://debug/garden-action?pot=7&do=step_closer"
 wait id gardenCloserTitle 10
-wait text "3/5" 10
+wait id gardenCloserDots 10
 expect id gardenCloserPot1
 sleep 1
 shot up-close

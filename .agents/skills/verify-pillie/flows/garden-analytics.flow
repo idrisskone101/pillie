@@ -29,7 +29,7 @@ openurl "pillie://debug/garden?shelves=4&planted=20"
 wait id gardenPot19 10
 tap --id gardenPot7
 wait id gardenCloserTitle 10
-wait text "3/5" 10
+wait id gardenCloserDots 10
 touch -x 201 -y 778 --down
 touch -x 240 -y 690 --down
 touch -x 280 -y 575 --down
@@ -48,7 +48,7 @@ wait text "All watered" 40
 sleep 3
 tap -x 201 -y 439
 wait id gardenCloserTitle 10
-wait text "3/5" 10
+wait id gardenCloserDots 10
 touch -x 201 -y 778 --down
 touch -x 240 -y 690 --down
 touch -x 290 -y 605 --down
