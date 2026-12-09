@@ -34,13 +34,19 @@ struct GardenTests {
     /// working out the whole log each time as the store does. The last letter is today.
     /// Returns what the last day's settle did.
     @discardableResult
-    private static func live(_ pattern: String, _ garden: inout Garden) -> [GardenChange] {
+    private static func live(_ pattern: String, plus: Bool = true, _ garden: inout Garden) -> [GardenChange] {
         let days = log(pattern)
         var changes: [GardenChange] = []
         for end in days.indices where garden.today.map({ days[end].day > $0 }) ?? true {
-            changes = garden.settle(Array(days[...end]), today: days[end].day)
+            changes = garden.follow(Array(days[...end]), today: days[end].day, hasPlus: plus)
         }
         return changes
+    }
+
+    /// `pattern`'s days with `pattern`'s last day as today, for the calls that settle as they go.
+    @discardableResult
+    private static func hide(_ on: Bool, at pattern: String, _ garden: inout Garden) -> [GardenChange] {
+        garden.setHidden(on, days: log(pattern), today: day(pattern.count))
     }
 
     /// `pattern` lived, then a daisy planted in pot 0 and poured.
@@ -638,8 +644,10 @@ struct GardenTests {
     @Test("Garden hidden")
     func gardenHidden() {
         var garden = Self.daisy(after: "T")
-        let hidden = garden.setHidden(true)
+        let hidden = Self.hide(true, at: "T", &garden)
         #expect(hidden == [])
+        #expect(garden.plants[0]?.stage == .sprout)
+        #expect(garden.water == .poured)
         let changes = Self.live("TMMMMMT", &garden)
         #expect(changes == [.seedsPaid(1, reason: .day)])
         #expect(garden.seeds == 2)
@@ -657,27 +665,90 @@ struct GardenTests {
     @Test("Garden turned back on")
     func gardenTurnedBackOn() {
         var garden = Self.daisy(after: "T")
-        garden.setHidden(true)
+        Self.hide(true, at: "T", &garden)
         Self.live("TMMMMMT", &garden)
-        garden.setHidden(false)
+        let shown = Self.hide(false, at: "TMMMMMT", &garden)
+        #expect(shown == [.canFilled])
+        #expect(garden.seeds == 2)
         let changes = Self.live("TMMMMMTT", &garden)
-        #expect(changes == [.seedsPaid(1, reason: .day), .canFilled])
+        #expect(changes == [.seedsPaid(1, reason: .day), .watered(pots: [0], by: .soakedIn), .grew(pot: 0, kind: .daisy, to: .leaves), .canFilled])
         #expect(garden.seeds == 3)
+        #expect(garden.plants[0]?.condition == .fresh)
         let poured = garden.pour(0)
-        #expect(poured == [.watered(pots: [0], by: .poured), .grew(pot: 0, kind: .daisy, to: .leaves)])
+        #expect(poured == [.watered(pots: [0], by: .poured), .grew(pot: 0, kind: .daisy, to: .budding)])
+    }
+
+    @Test("Garden hidden, then turned back on after four missed days")
+    func gardenHiddenThenTurnedBackOnAfterFourMissedDays() {
+        var garden = Self.daisy(after: Self.fortnight)
+        Self.hide(true, at: Self.fortnight, &garden)
+        let shown = Self.hide(false, at: Self.fortnight + "MMMMMR", &garden)
+        #expect(shown == [])
+        #expect(garden.isFrozen == false)
+        #expect(garden.plants[0]?.condition == .fresh)
+        let changes = Self.live(Self.fortnight + "MMMMMRT", &garden)
+        #expect(changes == [.seedsPaid(1, reason: .day), .canFilled])
+        #expect(garden.plants[0]?.condition == .fresh)
+        #expect(garden.canOffer == nil)
     }
 
     @Test("No Pillie Plus")
     func noPilliePlus() {
         var garden = Self.daisy(after: "T")
-        garden.setLocked(true)
+        Self.live("TMMMMR", plus: false, &garden)
         #expect(garden.isFrozen)
-        Self.live("TMMMMR", &garden)
         #expect(garden.plants[0]?.condition == .fresh)
-        garden.setLocked(false)
         let changes = Self.live("TMMMMRMR", &garden)
         #expect(changes == [.dried(plants: 1, by: .missedDay)])
+        #expect(garden.isFrozen == false)
         #expect(garden.plants[0]?.condition == .thirsty)
+    }
+
+    @Test("No Pillie Plus: it lapses while the app is closed")
+    func noPilliePlusItLapsesWhileTheAppIsClosed() {
+        var garden = Self.daisy(after: "T")
+        Self.live("TT", &garden)
+        garden.pour(0)
+        #expect(garden.seeds == 2)
+        #expect(garden.plants[0]?.stage == .leaves)
+        let locked = garden.follow(Self.log("TTTMMMMR"), today: Self.day(8), hasPlus: false)
+        #expect(locked == [.seedsPaid(1, reason: .day)])
+        #expect(garden.isFrozen)
+        let back = garden.follow(Self.log("TTTMMMMRT"), today: Self.day(9), hasPlus: true)
+        #expect(back == [.seedsPaid(1, reason: .day), .canFilled])
+        #expect(garden.isFrozen == false)
+        #expect(garden.seeds == 4)
+        #expect(garden.plants[0]?.stage == .leaves)
+        #expect(garden.plants[0]?.condition == .fresh)
+        #expect(garden.water == .full)
+        #expect(garden.canOffer == nil)
+    }
+
+    @Test("No Pillie Plus: back with missed days behind it")
+    func noPilliePlusBackWithMissedDaysBehindIt() {
+        var garden = Self.daisy(after: Self.fortnight)
+        let locked = garden.follow(Self.log(Self.fortnight + "MMMMMR"), today: Self.day(20), hasPlus: false)
+        #expect(locked == [])
+        let back = garden.follow(Self.log(Self.fortnight + "MMMMMR"), today: Self.day(20), hasPlus: true)
+        #expect(back == [])
+        #expect(garden.plants[0]?.condition == .fresh)
+        let changes = Self.live(Self.fortnight + "MMMMMRT", &garden)
+        #expect(changes == [.seedsPaid(1, reason: .day), .canFilled])
+        #expect(garden.plants[0]?.condition == .fresh)
+        #expect(garden.canOffer == nil)
+    }
+
+    @Test("No Pillie Plus and hidden: Plus back, still frozen")
+    func noPilliePlusAndHiddenPlusBackStillFrozen() {
+        var garden = Self.daisy(after: "T")
+        Self.hide(true, at: "T", &garden)
+        Self.live("TMMMMR", plus: false, &garden)
+        let back = garden.follow(Self.log("TMMMMRT"), today: Self.day(7), hasPlus: true)
+        #expect(back == [.seedsPaid(1, reason: .day)])
+        #expect(garden.isFrozen)
+        #expect(garden.isLocked == false)
+        #expect(garden.seeds == 2)
+        #expect(garden.plants[0]?.condition == .fresh)
     }
 
     @Test("New phone or reinstall")
@@ -697,6 +768,40 @@ struct GardenTests {
         let again = garden.settle(Self.log("TTMTR"), today: Self.day(5))
         #expect(again == [])
         #expect(garden == before)
+    }
+
+    @Test("Clock changes and travel: set back a day, then forward again")
+    func clockChangesAndTravelSetBackADayThenForwardAgain() {
+        var garden = Self.daisy(after: "T")
+        Self.live("TTTMT", &garden)
+        let before = garden
+        #expect(garden.seeds == 4)
+        #expect(garden.plants[0]?.condition == .thirsty)
+        #expect(garden.water == .full)
+        let back = garden.settle(Self.log("TTTM"), today: Self.day(4))
+        #expect(back == [.recovered(plants: 1, by: .corrected)])
+        let forward = garden.settle(Self.log("TTTMT"), today: Self.day(5))
+        #expect(forward == [.dried(plants: 1, by: .corrected)])
+        #expect(garden.seeds == 4)
+        #expect(garden.water == .full)
+        #expect(garden == before)
+    }
+
+    @Test("Pill logged from the notification while the app was closed")
+    func pillLoggedFromTheNotificationWhileTheAppWasClosed() {
+        var garden = Self.daisy(after: "T")
+        Self.live("TR", &garden)
+        #expect(garden.water == .empty)
+        let changes = garden.settle(Self.log("TRTR"), today: Self.day(4))
+        #expect(changes == [
+            .seedsPaid(1, reason: .day),
+            .canFilled,
+            .watered(pots: [0], by: .soakedIn),
+            .grew(pot: 0, kind: .daisy, to: .leaves),
+        ])
+        #expect(garden.seeds == 2)
+        #expect(garden.water == .empty)
+        #expect(garden.plants[0]?.stage == .leaves)
     }
 }
 #endif
