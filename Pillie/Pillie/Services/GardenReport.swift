@@ -12,7 +12,8 @@ enum GardenEvent: Equatable {
     case seedMenuOpened(seeds: Int, potsEmpty: Int, blocked: SeedMenuBlock)
     /// `shelf` counts from 1.
     case plantPlanted(PlantKind, price: Int, shelf: Int, seeds: Int, first: Bool)
-    case plantGrown(PlantKind, days: Int)
+    /// `days` from planting to the day of the can that grew it, nil when no one can was that day's.
+    case plantGrown(PlantKind, days: Int?)
     case plantCut(CutAction, PlantKind, stage: GardenPlant.Stage)
     case shelfZoomed(shelf: Int)
     case shelfOfferViewed(shelf: Int, price: Int, seeds: Int, daysLeft: Int)
@@ -21,7 +22,8 @@ enum GardenEvent: Equatable {
     case wallDied(plantsLost: Int, shelvesOpen: Int, seeds: Int)
     case canOfferViewed(CanSurface, missedDays: MissedDays, seeds: Int, canAfford: Bool)
     /// One purchase, however many cans it holds. Cans are only sold in the Garden tab.
-    case canBought(cans: Int, missedDays: MissedDays, keptStreak: Bool, seeds: Int)
+    /// `missedDays` is the offer's, nil when no can was on offer before buying.
+    case canBought(cans: Int, missedDays: MissedDays?, keptStreak: Bool, seeds: Int)
     case lockedViewed(plantsAlive: Int, seeds: Int, hadPlus: Bool)
     /// `settings_change_saved`, the event every other setting already sends.
     case settingSaved(GardenSetting, enabled: Bool)
@@ -30,6 +32,9 @@ enum GardenEvent: Equatable {
         case tab
         case homeCard = "home_card"
         case seedRow = "seed_row"
+
+        /// Rides `pillieOpenTab` when something other than the tab bar opens the garden.
+        static let userInfoKey = "gardenOpenSource"
     }
 
     enum HomeCardAction: String, Equatable {
@@ -349,7 +354,7 @@ struct GardenReport: Codable, Equatable {
                 if stage == .grown, let plant = after.plants[pot] ?? before.plants[pot] {
                     let key = Plant(pot: pot, kind: kind, plantedOn: plant.plantedOn)
                     if grown.insert(key).inserted {
-                        events.append(.plantGrown(kind, days: plant.plantedOn.days(to: canDay ?? after.today ?? plant.plantedOn)))
+                        events.append(.plantGrown(kind, days: canDay.map { plant.plantedOn.days(to: $0) }))
                     }
                     milestones.insert(.grown)
                 }
@@ -378,7 +383,7 @@ struct GardenReport: Codable, Equatable {
             if owed.method <= .auto || isEmpty || isGone { events += flushCan() }
         }
         if cans > 0 {
-            let missed = GardenEvent.MissedDays(before.canOffer?.missedDays ?? cans)
+            let missed = before.canOffer.map { GardenEvent.MissedDays($0.missedDays) }
             events.append(.canBought(cans: cans, missedDays: missed, keptStreak: after.isRunCovered, seeds: after.seeds))
         }
         let earned = seeds.filter { $0.amount != 0 }.map { GardenEvent.seedsChanged(amount: $0.amount, reason: $0.reason, seeds: after.seeds) }

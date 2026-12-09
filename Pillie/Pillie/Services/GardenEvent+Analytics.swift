@@ -74,8 +74,10 @@ extension GardenEvent {
                 "seeds": .int(seeds),
                 "first": .bool(first),
             ]
-        case .plantGrown(let kind, let days):
+        case .plantGrown(let kind, let days?):
             ["plant": .string(kind.rawValue), "group": .string(kind.row.group.rawValue), "days": .int(days)]
+        case .plantGrown(let kind, nil):
+            ["plant": .string(kind.rawValue), "group": .string(kind.row.group.rawValue)]
         case .plantCut(let action, let kind, let stage):
             ["action": .string(action.rawValue), "plant": .string(kind.rawValue), "stage": .string(stage.analyticsName)]
         case .shelfZoomed(let shelf):
@@ -102,11 +104,18 @@ extension GardenEvent {
                 "seeds": .int(seeds),
                 "can_afford": .bool(canAfford),
             ]
-        case .canBought(let cans, let missedDays, let keptStreak, let seeds):
+        case .canBought(let cans, let missedDays?, let keptStreak, let seeds):
             [
                 "surface": .string(CanSurface.garden.rawValue),
                 "cans": .int(cans),
                 "missed_days": .int(missedDays.value),
+                "kept_streak": .bool(keptStreak),
+                "seeds": .int(seeds),
+            ]
+        case .canBought(let cans, nil, let keptStreak, let seeds):
+            [
+                "surface": .string(CanSurface.garden.rawValue),
+                "cans": .int(cans),
                 "kept_streak": .bool(keptStreak),
                 "seeds": .int(seeds),
             ]

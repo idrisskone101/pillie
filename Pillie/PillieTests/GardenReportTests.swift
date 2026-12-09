@@ -206,6 +206,14 @@ struct GardenReportTests {
         ])
     }
 
+    @Test func aPlantGrownByACanBetweenTheFirstAndLastFillOfOneSettleSendsNoDays() {
+        var store = Store()
+        store.live("T")
+        store.plant(.daisy, in: 0)
+        store.step(.set(.watersItself, on: true)) { $0.setWatersItself(true) }
+        #expect(store.settle("TTTTT").filter(Self.isGrown) == [.plantGrown(.daisy, days: nil)])
+    }
+
     // MARK: - The wall's condition
 
     @Test func missedDaysDryTheWallStepByStepAndTheFourthKillsIt() {
@@ -285,15 +293,18 @@ struct GardenReportTests {
     @Test func theHomeCardAndItsCanOfferAreReportedOnceADay() {
         var store = Store()
         store.live("TTTTMT")
-        let first = store.step(.saw(.homeCard))
-        #expect(first.count == 2)
-        #expect(first.last == .canOfferViewed(.home, missedDays: GardenEvent.MissedDays(1), seeds: 10, canAfford: true))
+        #expect(store.step(.saw(.homeCard)) == [
+            .homeCardViewed(GardenEvent.Wall(plantsAlive: 0, plantsDead: 0, potsEmpty: 5, shelvesOpen: 1, seeds: 10, condition: .resting, can: .full)),
+            .canOfferViewed(.home, missedDays: GardenEvent.MissedDays(1), seeds: 10, canAfford: true),
+        ])
         #expect(store.step(.saw(.homeCard)) == [])
         #expect(store.step(.saw(.seedRowCanOffer)) == [.canOfferViewed(.seedRow, missedDays: GardenEvent.MissedDays(1), seeds: 10, canAfford: true)])
         #expect(store.step(.saw(.seedRowCanOffer)) == [])
 
         store.live("TTTTMTT")
-        #expect(store.step(.saw(.homeCard)).count == 1)
+        #expect(store.step(.saw(.homeCard)) == [
+            .homeCardViewed(GardenEvent.Wall(plantsAlive: 0, plantsDead: 0, potsEmpty: 5, shelvesOpen: 1, seeds: 11, condition: .resting, can: .full)),
+        ])
     }
 
     @Test func theSeedMenuSaysWhatBlocksPlanting() {
@@ -360,7 +371,14 @@ struct GardenReportTests {
         #expect(store.step(.saw(.tab(.tab))) == [])
         #expect(store.step(.saw(.homeCard)) == [])
         #expect(store.step(.saw(.seedMenu)) == [])
-        #expect(store.live("TTTTTTT", plus: false).allSatisfy { if case .seedsChanged = $0 { true } else { false } })
+        #expect(store.live("TTTTTTT", plus: false) == [
+            .seedsChanged(amount: 1, reason: .day, seeds: 7),
+            .seedsChanged(amount: 1, reason: .day, seeds: 8),
+            .seedsChanged(amount: 1, reason: .day, seeds: 9),
+            .seedsChanged(amount: 1, reason: .day, seeds: 10),
+            .seedsChanged(amount: 1, reason: .day, seeds: 11),
+            .seedsChanged(amount: 4, reason: .seventhDay, seeds: 15),
+        ])
     }
 
     @Test func aGardenThatHadPlusSaysSoWhenLocked() {
