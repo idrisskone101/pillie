@@ -2,7 +2,7 @@
 import SwiftUI
 
 /// `pillie://debug/plants?plant=tomato&stage=4&dry=2`: any plant at any stage and condition, on a pot.
-/// `pillie://debug/plants?sheet=1` puts every plant on one screen instead, at that stage and condition.
+/// `pillie://debug/plants?sheet=2` puts a batch of 24 plants on one screen instead (1, 2 or 3), at that stage and condition.
 /// A finger bends it, the shears cut it, and Water rains on it, which also grows back what was cut.
 /// The strip under the pot is one row of the board "Every plant, every state": the five stages, then
 /// the four conditions a grown plant passes through.
@@ -11,8 +11,8 @@ struct GardenPlantGalleryView: View {
         var kind = PlantKind.daisy
         var stage = GardenPlantGalleryPot.stages.count - 1
         var dryness = 0
-        var showsEveryPlant = false
-        var id: String { "\(kind.rawValue)-\(stage)-\(dryness)-\(showsEveryPlant)" }
+        var batch: Int?
+        var id: String { "\(kind.rawValue)-\(stage)-\(dryness)-\(batch ?? 0)" }
 
         init() {}
 
@@ -21,7 +21,7 @@ struct GardenPlantGalleryView: View {
             func value(_ name: String) -> String? { query.first { $0.name == name }?.value }
             kind = value("plant").flatMap(PlantKind.init(rawValue:)) ?? .daisy
             stage = value("stage").flatMap(Int.init).map { min(max($0, 0), GardenPlantGalleryPot.stages.count - 1) } ?? GardenPlantGalleryPot.stages.count - 1
-            showsEveryPlant = value("sheet") == "1"
+            batch = value("sheet").flatMap(Int.init).flatMap { GardenPlantGallerySheet.batches.indices.contains($0 - 1) ? $0 : nil }
             dryness = value("dry").flatMap(Int.init).map { min(max($0, 0), GardenPlantGalleryPot.conditions.count - 1) } ?? 0
         }
     }
@@ -34,7 +34,7 @@ struct GardenPlantGalleryView: View {
     @State private var kind: PlantKind
     @State private var stage: Int
     @State private var dryness: Int
-    private let showsEveryPlant: Bool
+    private let batch: Int?
     @State private var tool = Tool.finger
     @State private var resting = false
     @State private var pot = GardenPlantGalleryPot()
@@ -45,12 +45,12 @@ struct GardenPlantGalleryView: View {
         _kind = State(initialValue: route.kind)
         _stage = State(initialValue: route.stage)
         _dryness = State(initialValue: route.dryness)
-        showsEveryPlant = route.showsEveryPlant
+        batch = route.batch
     }
 
     var body: some View {
-        if showsEveryPlant {
-            GardenPlantGallerySheet(state: .init(stage: stage, dryness: dryness))
+        if let batch {
+            GardenPlantGallerySheet(batch: batch, state: .init(stage: stage, dryness: dryness))
         } else {
             onePlant
         }
@@ -215,13 +215,18 @@ private struct GardenPlantGalleryStrip: View {
     }
 }
 
-/// Every plant the rig can draw, in one state, five across like a shelf: one screenshot to hold against the board.
+/// One batch of plants in one state, five across like a shelf: one screenshot to hold against the board.
 private struct GardenPlantGallerySheet: View {
+    static let batches = [PlantRecipe.firstBatch, PlantRecipe.secondBatch, PlantRecipe.thirdBatch]
+
+    let batch: Int
     let state: GardenPlantGalleryPot.BoardState
+
+    private var kinds: [PlantKind] { PlantKind.allCases.filter { Self.batches[batch - 1][$0] != nil } }
 
     var body: some View {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 5), spacing: 6) {
-            ForEach(PlantRecipe.drawn, id: \.self) { kind in
+            ForEach(kinds, id: \.self) { kind in
                 VStack(spacing: 2) {
                     GardenPlantGalleryStill(kind: kind, state: state, height: 130, size: 0.6)
                     Text(verbatim: kind.rawValue.capitalized)
@@ -236,7 +241,7 @@ private struct GardenPlantGallerySheet: View {
         .padding(.horizontal, 4)
         .frame(maxHeight: .infinity, alignment: .top)
         .background(PillieTheme.bg.ignoresSafeArea())
-        .navigationTitle(Text(verbatim: "\(state.name), every plant"))
+        .navigationTitle(Text(verbatim: "\(state.name), batch \(batch)"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }
