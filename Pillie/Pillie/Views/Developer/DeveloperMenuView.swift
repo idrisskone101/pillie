@@ -27,6 +27,19 @@ struct DeveloperMenuView: View {
                     }
                     .accessibilityIdentifier("developerIconGalleryRow")
 
+                    NavigationLink {
+                        GardenPlantGalleryView(route: .init())
+                    } label: {
+                        Text(verbatim: "Plant gallery")
+                            .font(.pillie(16, weight: .semibold))
+                            .foregroundStyle(PillieTheme.textPrimary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 20)
+                            .padding(.vertical, 16)
+                            .background(PillieTheme.cardWhite, in: .rect(cornerRadius: PillieTheme.cardRadius))
+                    }
+                    .accessibilityIdentifier("developerPlantGalleryRow")
+
                     Toggle(isOn: $gardenIsOn) {
                         Text(verbatim: "Garden tab")
                             .font(.pillie(16, weight: .semibold))

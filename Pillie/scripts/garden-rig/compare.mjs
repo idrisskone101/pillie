@@ -9,8 +9,8 @@ import fs from 'node:fs';
 
 const [js32, js64, swift] = process.argv.slice(2).map(p => JSON.parse(fs.readFileSync(p, 'utf8')));
 const ANGLE_KEYS = new Set(['ang', 'rot', 'psi', 'bend']);
-const SCALE_KEYS = new Set(['sx', 'sy', 'sc', 'open', 'rp', 'water', 'wet']);
-const EXACT_KEYS = new Set(['vis', 't', 'part', 'counts', 'beads', 'drops', 'fx', 'patters', 'touchFrames']);
+const SCALE_KEYS = new Set(['sx', 'sy', 'sc', 'open', 'rp', 'water', 'wet', 'u1', 'dry', 'tipDry', 'alpha']);
+const EXACT_KEYS = new Set(['vis', 't', 'part', 'counts', 'beads', 'drops', 'fx', 'patters', 'touchFrames', 'cutEnd', 'did', 'fell']);
 const bounds = {
   settle: { pos: 0.75, ang: 0.02, scale: 0.02 },
   dynamic: { pos: 0.75, ang: 0.02, scale: 0.02 },

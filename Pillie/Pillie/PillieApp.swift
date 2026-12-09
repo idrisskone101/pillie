@@ -263,6 +263,7 @@ struct PillieApp: App {
     /// `pillie://debug/pack-card?card=a2-late` shows that one card.
     @State private var packCardGalleryCard: String?
     @State private var iconGalleryRoute: PillieIconGalleryView.Route?
+    @State private var plantGalleryRoute: GardenPlantGalleryView.Route?
     @State private var showsCountdownCardGallery = false
     /// `pillie://debug/countdown-card?card=patch-late` shows that one card.
     @State private var countdownCardGalleryCard: String?
@@ -401,6 +402,12 @@ struct PillieApp: App {
                 .fullScreenCover(item: $iconGalleryRoute) { route in
                     NavigationStack {
                         PillieIconGalleryView(route: route)
+                    }
+                }
+                .fullScreenCover(item: $plantGalleryRoute) { route in
+                    NavigationStack {
+                        GardenPlantGalleryView(route: route)
+                            .id(route.id)
                     }
                 }
                 #endif
@@ -1000,6 +1007,8 @@ struct PillieApp: App {
             showsCountdownCardGallery = true
         case "/icons":
             iconGalleryRoute = PillieIconGalleryView.Route(url: url)
+        case "/plants":
+            plantGalleryRoute = GardenPlantGalleryView.Route(url: url)
         case "/routine-day":
             let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
             guard

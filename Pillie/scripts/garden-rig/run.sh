@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Proves the Swift plant rig matches the prototype engine: builds the pure-Swift rig with swift-dump,
 # runs both, and compares. Needs swiftc (Linux toolchain is fine) and Node 22.
+# engine.js is the prototype's engine, a copy of swift-port-kit/engine/engine.js.
 # Usage: scripts/garden-rig/run.sh [path/to/engine.js]
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 app="$here/../../Pillie"
 plant="$app/Views/Garden/Plant"
-parts="$app/Resources/GardenParts.json"
-engine="${1:-/home/user/garden-proto/rig2/engine.js}"
+parts="$app/Resources/GardenParts.bin"
+engine="${1:-$here/engine.js}"
 node="${NODE:-$(command -v node || echo /opt/node22/bin/node)}"
 swiftc="${SWIFTC:-$(command -v swiftc || echo /opt/swift/usr/bin/swiftc)}"
 out="${TMPDIR:-/tmp}/garden-rig"

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Watercolour wash colours: a part's drawn colour, aged by dryness and, for tomato layers, ripeness.
+/// Watercolour wash colours: a part's drawn colour, aged by dryness and, for fruit and buds, ripeness.
 enum PlantColor {
     struct RGB: Hashable, Sendable {
         var r: Double
@@ -8,15 +8,24 @@ enum PlantColor {
         var b: Double
     }
 
-    /// Paint colour for a wash layer, as whole 0...255 channels. Ripeness only applies to tomato body layers.
-    static func paint(_ hex: String, dryness: Double, ripeness: Double? = nil) -> RGB {
+    /// Paint colour for a wash layer, as whole 0...255 channels. Ripeness applies to fruit and bud layers:
+    /// with `unripe` they ripen from that kit's colours, otherwise the tomato's reds ripen from green.
+    static func paint(_ hex: String, dryness: Double, ripeness: Double? = nil, unripe raw: UnripeColor? = nil) -> RGB {
         let dq = Int((dryness * 16).rounded(.toNearestOrAwayFromZero))
         let rq = ripeness.map { Int(($0 * 20).rounded(.toNearestOrAwayFromZero)) } ?? -1
-        let key = Key(hex: hex, dq: dq, rq: rq)
+        let key = Key(hex: hex, dq: dq, rq: rq, raw: raw?.id)
         if let hit = cache[key] { return hit }
         var rgb = Self.rgb(hex)
-        if rq >= 0, let green = unripe[hex] {
-            let r = Double(rq) / 20
+        let r = Double(rq) / 20
+        if rq >= 0, let raw {
+            let light = (rgb.r * 0.3 + rgb.g * 0.59 + rgb.b * 0.11) / 255
+            let green = mix(raw.lo, raw.hi, clamp((light - 0.35) / 0.5, 0, 1))
+            if let mid = raw.mid {
+                rgb = r < 0.55 ? mix(green, mid, r / 0.55 * 0.8) : mix(mix(green, mid, 0.8), rgb, (r - 0.55) / 0.45)
+            } else {
+                rgb = mix(green, rgb, r)
+            }
+        } else if rq >= 0, let green = tomatoGreen[hex] {
             let orange = RGB(r: 236, g: 170, b: 58)
             rgb = r < 0.55
                 ? mix(green, orange, r / 0.55 * 0.75)
@@ -30,8 +39,9 @@ enum PlantColor {
     }
 
     /// A plant drying out: whites go parchment, greens go straw, reds go rust, the rest go ochre.
+    /// Past dried, everything greys: the plant is dead.
     static func dry(_ input: RGB, _ d: Double) -> RGB {
-        let a = min(1, d / 2), b = clamp(d - 2, 0, 1)
+        let a = min(1, d / 2), b = clamp(d - 2, 0, 1), e = clamp(d - 3, 0, 1)
         let (h, ch, l) = hue(input)
         var rgb = input
         if ch < 46 && l > 0.62 {
@@ -47,6 +57,7 @@ enum PlantColor {
             rgb = mix(rgb, RGB(r: 204, g: 164, b: 62), 0.5 * a)
             rgb = mix(rgb, RGB(r: 142, g: 112, b: 60), 0.65 * b)
         }
+        if e > 0 { rgb = mix(rgb, RGB(r: 112, g: 98, b: 84), 0.62 * e) }
         return rgb
     }
 
@@ -60,12 +71,13 @@ enum PlantColor {
         var hex: String
         var dq: Int
         var rq: Int
+        var raw: String?
     }
 
     private static var cache: [Key: RGB] = [:]
 
     /// The green each tomato body layer starts from before it ripens.
-    private static let unripe: [String: RGB] = [
+    private static let tomatoGreen: [String: RGB] = [
         "#fc4a27": RGB(r: 168, g: 186, b: 52),
         "#f22412": RGB(r: 132, g: 158, b: 30),
         "#fd6843": RGB(r: 190, g: 202, b: 78),

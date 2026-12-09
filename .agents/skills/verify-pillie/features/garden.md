@@ -23,7 +23,9 @@ an undo, a day fixed in History, yesterday caught up late, the day rolling over,
 access changing. It waits for RevenueCat before it reads Plus as off. A Debug build logs each
 settle's cost under category `garden`: `garden settle: 412 days, 3.2 ms, 0 changes`. `GardenScene` runs the plants: each is a `PlantRig` (`Views/Garden/Plant/`), a
 tree of jointed chains with springs, drawn from the vector parts in
-`Resources/GardenParts.json`.
+`Resources/GardenParts.bin` (packed from the prototype's parts by
+`Pillie/scripts/garden-rig/pack-parts.py`). `Pillie/scripts/garden-rig/run.sh` proves the rig
+against the prototype's engine on Linux, with no simulator.
 
 The rules have Linux tests: `Pillie/scripts/garden-rules/run.sh` runs
 `PillieTests/GardenTests.swift`, one test per rule in the garden's edge-case table and one per
@@ -96,6 +98,17 @@ A frozen garden reads "All watered" because no plant can take water. Hiding does
 remove the tab or the Home card: that screen is a later ticket. `GardenTests` builds every
 state above from the same parser, so the table's values are proved on Linux.
 
+## Plant gallery
+
+`pillie://debug/plants?plant=tomato&stage=4&dry=2` (`Views/Developer/GardenPlantGalleryView.swift`,
+also the "Plant gallery" row of the developer menu, `#developerPlantGalleryRow`) shows one
+plant on a pot at any stage (0 to 4) and condition (`dry` 0 to 4, 4 is dead), with the garden
+switch on or off. The pot is `#plantGalleryPot`. Its label is the plant, stage and condition
+("tomato, Grown, Wilting") and its value is "Resting" once nothing has moved for a moment,
+"Moving" otherwise. A drag on it is a finger, or a blade after a tap on "Shears".
+`#plantGalleryWater` rains on it, and enough water grows back what was cut. Under it,
+`#plantGalleryStates` is one row of the board "Every plant, every state".
+
 ## Not reachable on a simulator
 
 - Haptics.
@@ -106,6 +119,8 @@ state above from the same parser, so the table's values are proved on Linux.
 
 - `garden.flow`: the tab on day 9 with a full can, a tap on the can growing every plant,
   a packet dragged onto an empty pot, a garden two days missed, and German.
+- `plant-gallery.flow`: daisy and tomato at every stage and condition, a finger dragged
+  across a grown daisy, a leaf cut with the shears, and water growing it back.
 - `garden-switch.flow`: the switch off (three tabs), on (four tabs, Garden third, the Garden
   tab open), Settings and History from the four-tab bar, and off again.
 - `garden-follows-log.flow`: the real garden with the Garden pane closed. A pill logged on
