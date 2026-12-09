@@ -90,7 +90,7 @@ struct GardenMissedTests {
     func newSeedBesideTheDead() throws {
         var garden = try Self.garden("log=TTTTTTTTTTTTMMMMT&seeds=10")
         garden.plant(.daisy, in: 4)
-        #expect(GardenHint(garden, rest: nil) == .canFull)
+        #expect(GardenHint(garden, rest: nil) == .canFull(worn: nil))
         let tomorrow = Self.today.advanced(by: 1, calendar: Self.calendar)
         garden.settle([GardenDay(day: tomorrow, kind: .rest, streak: 1)], today: tomorrow)
         #expect(garden.plants[4]?.stage == .sprout)

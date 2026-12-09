@@ -33,6 +33,9 @@ struct Garden: Codable, Equatable {
     /// The top shelf the streak opened, until the wall has been seen with it. Bought shelves are
     /// never marked.
     private(set) var newShelf: Int?
+    /// The garden began with a streak that opened shelves, and the wall has not been seen yet.
+    /// Optional so a garden saved without it still decodes.
+    private var beganAhead: Bool?
     private(set) var watersItself = false
     private(set) var isHidden = false
     /// No Pillie Plus.
@@ -66,6 +69,9 @@ struct Garden: Codable, Equatable {
     }
 
     var potCount: Int { shelves * Self.potsPerShelf }
+
+    /// The days in a row behind the shelves a new garden opened with. Nil once the wall has been seen.
+    var headStart: Int? { beganAhead == true ? bestStreak : nil }
 
     /// What opens the next shelf. Nil once every shelf is open.
     var nextShelf: GardenShelf.Unlock? {
@@ -164,8 +170,9 @@ struct Garden: Codable, Equatable {
         bestStreak = max(bestStreak, days.map(\.streak).max() ?? 0)
         if shelves > shelvesBefore {
             changes += (shelvesBefore + 1...shelves).map { .shelfOpened(shelf: $0, by: .streak) }
-            // On the very first settle every shelf is new, so none is marked.
-            if self.today != nil { newShelf = shelves }
+            // On the very first settle every shelf is new, so none is marked: the hint row says
+            // what the streak opened instead.
+            if self.today != nil { newShelf = shelves } else { beganAhead = true }
         }
         if watersItself {
             changes += water(plants.keys.sorted(), from: .itself)
@@ -364,6 +371,7 @@ struct Garden: Codable, Equatable {
 
     mutating func shelfSeen() {
         newShelf = nil
+        beganAhead = nil
     }
 
     /// Turning it on with water in the can pours it.

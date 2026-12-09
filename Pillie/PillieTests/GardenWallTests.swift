@@ -20,23 +20,23 @@ struct GardenWallTests {
 
     // MARK: - The hint row
 
-    @Test("A new garden before today's pill: the can is empty")
+    @Test("A new garden before today's pill points at the seeds, with an empty can")
     func newGarden() {
         let hint = GardenHint(Garden(), rest: nil)
-        #expect(hint == .canEmpty)
-        #expect(hint.statusKey == "garden.status.can_empty")
-        #expect(hint.hintKey == "garden.hint.pill_fills")
+        #expect(hint == .nothingPlanted(.seeds(5, daisy: 5), can: .empty))
+        #expect(hint.statusKey == "garden.status.have_seeds")
+        #expect(hint.hintKey == "garden.hint.daisy_costs")
     }
 
-    @Test("An empty can on a break day rests")
+    @Test("A new garden on a break day rests, and its seeds wait for water")
     func breakDay() {
-        #expect(GardenHint(Garden(), rest: .day) == .resting(.day))
+        #expect(GardenHint(Garden(), rest: .day) == .nothingPlanted(.resting, can: .resting))
     }
 
     @Test("A full can and nothing planted points at the seeds")
     func fullCanNothingPlanted() {
         let hint = GardenHint(Self.gardenAfterOnePill(), rest: nil)
-        #expect(hint == .nothingToWater)
+        #expect(hint == .nothingPlanted(.canWaits, can: .full))
         #expect(hint.hintKey == "garden.hint.plant_first")
     }
 
@@ -45,7 +45,7 @@ struct GardenWallTests {
         var garden = Self.gardenAfterOnePill()
         garden.plant(.daisy, in: 0)
         let hint = GardenHint(garden, rest: .day)
-        #expect(hint == .canFull)
+        #expect(hint == .canFull(worn: nil))
         #expect(hint.statusKey == "garden.status.can_full")
         #expect(hint.hintKey == "garden.hint.drag_to_pour")
     }

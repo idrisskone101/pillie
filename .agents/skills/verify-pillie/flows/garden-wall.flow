@@ -14,7 +14,7 @@ expect label "Empty pot"
 expect id gardenLockChip
 expect text "Opens at 7 days in a row, or 15 seeds"
 expect id gardenStatus
-expect text "Can is empty"
+expect text "You have 5 seeds"
 expect id gardenCan
 expect id gardenShears
 expect label Shears
