@@ -24,7 +24,7 @@ struct PouringCan: Equatable {
 
     var center: CGPoint {
         let rose = Self.turned(Self.roseHoles[1], in: size, by: Self.lean)
-        return CGPoint(x: point.x - rose.x + Self.drift * scale, y: point.y - 46 * scale - size.height / 2)
+        return CGPoint(x: point.x - rose.x + Self.drift * scale, y: point.y - Self.lift * scale - size.height / 2)
     }
 
     var isPouring: Bool { hasWater && tilt < -0.3 }
@@ -63,6 +63,9 @@ struct PouringCan: Equatable {
 
     /// How far the can leans to pour.
     private static let lean = -0.52
+    /// How far the can's foot rides above the finger, on a can 132 wide. High enough that the rose
+    /// clears the soil of a pot whose board the finger is just under.
+    private static let lift: CGFloat = 64
     /// The stream leaves the rose heading left and lands about this far left of it, on a can 132 wide.
     private static let drift: CGFloat = 12
 
