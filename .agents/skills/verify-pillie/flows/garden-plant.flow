@@ -63,7 +63,7 @@ wait id gardenCancelCarry 10
 swipe --start-x 324 --start-y 712 --end-x 200 --end-y 300 --duration 0.8
 expect id gardenCancelCarry
 expect label "Seeds, 13"
-swipe --start-x 324 --start-y 712 --end-x 271 --end-y 590 --duration 0.8
+swipe --start-x 324 --start-y 712 --end-x 271 --end-y 570 --duration 0.8
 wait label "Seeds, 3" 10
 wait label "Daffodil, Seed" 10
 expect-not id gardenCancelCarry
