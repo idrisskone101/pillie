@@ -61,7 +61,7 @@ struct GardenView: View {
                 .padding(.bottom, 14)
         }
         .padding(.bottom, TabCapsuleLayout.barHeight)
-        .modifier(GardenWallFade(closer: closer))
+        .opacity(closer.wallOpacity)
         .allowsHitTesting(!closer.isNear)
         .accessibilityHidden(closer.isNear)
         .overlay { GardenCloserView(closer: closer, scene: scene, garden: garden, onRemove: cutAtSoil) { tray(isUpClose: true) } }
@@ -189,7 +189,7 @@ struct GardenView: View {
             rest: gardenStore.rest(from: store),
             wear: wear,
             canIsLifted: scene.can != nil,
-            shearsAreLifted: scene.shears != nil,
+            shearsAreLifted: scene.shears != nil && !closer.isNear,
             rainShelf: scene.rainingShelf,
             pillTakenAt: store.takenAt(on: store.today)
         )
@@ -554,15 +554,6 @@ private extension GardenHint.Wear {
         case .ring: self = .ring(day: index + 1, of: snapshot.pack.activeDays)
         case .pill: return nil
         }
-    }
-}
-
-/// The wall's opacity, read here so a pinch that moves it every frame draws only this again.
-private struct GardenWallFade: ViewModifier {
-    let closer: GardenCloser
-
-    func body(content: Content) -> some View {
-        content.opacity(closer.wallOpacity)
     }
 }
 

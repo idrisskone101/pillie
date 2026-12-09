@@ -90,14 +90,16 @@ struct GardenSceneView: View {
     private static func drawCutLine(at placement: RigPlacement, opacity: CGFloat, in context: inout GraphicsContext) {
         let width = CGFloat(placement.potWidth)
         let line = GardenShears.cutLine(soil: CGPoint(x: placement.soil.x, y: placement.soil.y), plantScale: CGFloat(placement.scale), potWidth: width)
-        context.stroke(
-            Path { path in
-                path.move(to: line.from)
-                path.addLine(to: line.to)
-            },
-            with: .color(PillieTheme.textPrimary.opacity(Double(opacity) * 0.5)),
-            style: StrokeStyle(lineWidth: width * 0.035, lineCap: .round, dash: [width * 0.08, width * 0.07])
-        )
+        let path = Path { path in
+            path.move(to: line.from)
+            path.addLine(to: line.to)
+        }
+        // Light under dark, so the dashes read over soil, leaves and the wall alike.
+        let dash = [width * 0.09, width * 0.09]
+        context.stroke(path, with: .color(PillieTheme.cardWhite.opacity(Double(opacity) * 0.9)),
+                       style: StrokeStyle(lineWidth: width * 0.085, lineCap: .round, dash: dash))
+        context.stroke(path, with: .color(PillieTheme.textPrimary.opacity(Double(opacity) * 0.85)),
+                       style: StrokeStyle(lineWidth: width * 0.04, lineCap: .round, dash: dash))
     }
 
     private func potElement(_ pot: Int) -> some View {

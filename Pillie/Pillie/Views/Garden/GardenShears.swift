@@ -71,9 +71,9 @@ struct GardenShears: Equatable {
     }
 
     /// The dashed line drawn across the base of a plant while the shears are up: the middle of the
-    /// band a sweep cuts at the soil, a little over half the pot wide.
+    /// band a sweep cuts at the soil, wider than the pot so its ends show past the leaves.
     static func cutLine(soil: CGPoint, plantScale: CGFloat, potWidth: CGFloat) -> (from: CGPoint, to: CGPoint) {
-        let y = soil.y - soilBand * plantScale / 2, half = potWidth * 0.3
+        let y = soil.y - soilBand * plantScale / 2, half = potWidth * 0.6
         return (CGPoint(x: soil.x - half, y: y), CGPoint(x: soil.x + half, y: y))
     }
 

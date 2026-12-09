@@ -111,9 +111,9 @@ struct GardenShearsTests {
     @Test("The cut line crosses the middle of the base, a little over half the pot wide")
     func cutLine() {
         let close = GardenShears.cutLine(soil: CGPoint(x: 100, y: 200), plantScale: 1, potWidth: 40)
-        #expect(close.from == CGPoint(x: 88, y: 188))
-        #expect(close.to == CGPoint(x: 112, y: 188))
+        #expect(close.from == CGPoint(x: 76, y: 188))
+        #expect(close.to == CGPoint(x: 124, y: 188))
         let wall = GardenShears.cutLine(soil: CGPoint(x: 100, y: 200), plantScale: 0.25, potWidth: 40)
-        #expect(wall.from == CGPoint(x: 88, y: 197))
+        #expect(wall.from == CGPoint(x: 76, y: 197))
     }
 }
