@@ -67,7 +67,7 @@ struct EarlyGiftScreen: View {
                 .foregroundStyle(PillieTheme.textPrimary)
                 .rotationEffect(.degrees(-2))
                 .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: 240, alignment: .leading)
+                .frame(maxWidth: 190, alignment: .leading)
         }
     }
 
