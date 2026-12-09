@@ -461,6 +461,11 @@ final class GardenScene {
     private func waterPots(_ indices: [Int]) -> [GardenFeedback.Drink] {
         guard !indices.isEmpty else { return [] }
         var drinks: [GardenFeedback.Drink] = []
+        for index in indices {
+            guard let pot = pots[index], pot.rig.hasCuts else { continue }
+            pot.rig.regrow()
+            pot.still = nil
+        }
         for (index, plant) in onWatered(indices) {
             guard let pot = pots[index] else { continue }
             if let drink = Self.drink(from: pot.rig, to: plant) { drinks.append(drink) }
@@ -495,7 +500,8 @@ final class GardenScene {
         let from = shears.blade
         shears.blade = blade
         shears.swipe = velocity.dx
-        let cut = cutAcross(from: from, to: blade, swipe: velocity.dx)
+        let sweeps = GardenShears.isSweep(dx: velocity.dx, dy: velocity.dy, atLeast: GardenShears.sweepSpeed / (near?.scale ?? 1))
+        let cut = cutAcross(from: from, to: blade, swipe: velocity.dx, sweeps: sweeps)
         if case .trimmed = cut {
             shears.snips += 1
             feedback.snip()
@@ -511,13 +517,13 @@ final class GardenScene {
 
     /// A resting plant is cut too: its rig still holds the pose its picture shows. Shelves out of
     /// sight are never cut.
-    private func cutAcross(from a: CGPoint, to b: CGPoint, swipe: CGFloat) -> GardenCut? {
+    private func cutAcross(from a: CGPoint, to b: CGPoint, swipe: CGFloat, sweeps: Bool) -> GardenCut? {
         guard a != b else { return nil }
         let open = openShelves
         let reached = pots
             .filter { open.contains($0.key / Garden.potsPerShelf) && (reaches(a, $0.value) || reaches(b, $0.value)) }
             .sorted { $0.key < $1.key }
-        for (index, pot) in reached {
+        for (index, pot) in reached where sweeps {
             let soil = CGPoint(x: pot.placement.soil.x, y: pot.placement.soil.y)
             if GardenShears.cutsAtSoil(from: a, to: b, soil: soil, plantScale: pot.placement.scale, potWidth: pot.placement.potWidth) {
                 return .atSoil(pot: index)

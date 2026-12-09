@@ -22,8 +22,9 @@ struct GardenView: View {
     @State private var toast: GardenToast.Message?
     /// The living plant the shears reached the soil of, while the sheet asks.
     @State private var removing: GardenRemoveSheet.Pot?
-    /// The drag that opened the sheet cuts nothing more. She lifts and drags again.
-    @State private var shearsAreSpent = false
+    /// This drag has picked the shears up. Once they are put down, by the sheet or a step back,
+    /// it cuts nothing more. She lifts and drags again.
+    @State private var hasLiftedShears = false
     /// Falls when the shears' drag ends, and also when the system takes it away without an end.
     @GestureState private var holdsShears = false
 
@@ -67,7 +68,7 @@ struct GardenView: View {
         .onChange(of: holdsShears) {
             guard !holdsShears else { return }
             scene.dropShears()
-            shearsAreSpent = false
+            hasLiftedShears = false
         }
         .background(PillieTheme.bg.ignoresSafeArea())
         .onChange(of: isRunning, initial: true) {
@@ -208,20 +209,21 @@ struct GardenView: View {
         DragGesture(minimumDistance: 6, coordinateSpace: .named(Self.space))
             .updating($holdsShears) { _, holds, _ in holds = true }
             .onChanged { drag in
-                guard !shearsAreSpent, scene.can == nil, scene.rainingShelf == nil else { return }
+                guard scene.can == nil, scene.rainingShelf == nil, !garden.isFrozen else { return }
                 let camera = closer.camera(wallOrigin: scene.origin)
                 let above = closer.isNear ? Self.bladeAboveFinger.near : Self.bladeAboveFinger.wall
                 let blade = camera.scene(CGPoint(x: drag.location.x, y: drag.location.y - above))
-                guard scene.shears != nil else {
+                guard hasLiftedShears else {
+                    hasLiftedShears = true
                     scene.liftShears(at: blade)
                     return
                 }
+                guard scene.shears != nil else { return }
                 let velocity = CGVector(dx: drag.velocity.width / camera.scale, dy: drag.velocity.height / camera.scale)
                 switch scene.moveShears(to: blade, velocity: velocity) {
                 case .trimmed:
-                    toast = GardenToast.Message(GardenCopy.text("garden.shears.cut", locale: locale))
+                    say("garden.shears.cut")
                 case .atSoil(let pot):
-                    shearsAreSpent = garden.plants[pot]?.isDead == false
                     cutAtSoil(pot)
                 case nil:
                     break
@@ -275,7 +277,13 @@ struct GardenView: View {
     private func remove(_ pot: Int) {
         guard gardenStore.remove(pot) else { return }
         scene.feedback.cleared()
-        toast = GardenToast.Message(GardenCopy.text("garden.shears.cleared", locale: locale))
+        say("garden.shears.cleared")
+    }
+
+    /// A line already showing stays as it is, so a run of cuts is read out once.
+    private func say(_ key: String) {
+        let text = GardenCopy.text(key, locale: locale)
+        if toast?.text != text { toast = GardenToast.Message(text) }
     }
 
     /// VoiceOver's way to plant, from a pot's actions.

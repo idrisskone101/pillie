@@ -18,11 +18,21 @@ struct GardenShears: Equatable {
     static let soilBand: CGFloat = 12
     /// Below the soil, the share of the pot's width a blade can pass through the pot and still
     /// count, so a finger can hit the soil on the wall too.
-    static let intoPot: CGFloat = 0.4
+    static let intoPot: CGFloat = 0.2
+    /// A sweep is this many times faster sideways than up or down, and at least this fast on
+    /// screen, in points a second. Shears carried past a pot, or lifted through it, are slower or steeper.
+    static let sweepSlant: CGFloat = 2
+    static let sweepSpeed: CGFloat = 160
 
-    /// The blade's move from `a` to `b` cuts at the soil of a pot: it goes more sideways than up or
-    /// down, and crosses the line through the soil point just above or below it. Lifting the
-    /// shears up through a pot never counts. `plantScale` is the pot's rig units in scene points.
+    /// The blade is being swept sideways on purpose. A drag reports its speed over the last few
+    /// touches, so one sideways wobble in a slow lift is not a sweep.
+    static func isSweep(dx: CGFloat, dy: CGFloat, atLeast speed: CGFloat) -> Bool {
+        abs(dx) >= speed && abs(dx) >= sweepSlant * abs(dy)
+    }
+
+    /// The blade's move from `a` to `b` crosses a pot at the soil: it goes more sideways than up or
+    /// down, and crosses the line through the soil point just above or below it. It cuts there
+    /// only when the stroke is also a sweep. `plantScale` is the pot's rig units in scene points.
     static func cutsAtSoil(from a: CGPoint, to b: CGPoint, soil: CGPoint, plantScale: CGFloat, potWidth: CGFloat) -> Bool {
         let dx = b.x - a.x, dy = b.y - a.y
         guard dx != 0, abs(dx) >= abs(dy) else { return false }
