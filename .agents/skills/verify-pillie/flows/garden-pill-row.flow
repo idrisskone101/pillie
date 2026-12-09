@@ -1,0 +1,143 @@
+# The garden's row under the week on the pill taken screen (ENG-298, board section 2), case by
+# case. A sample link opens the Garden tab, so each case goes back to Today to take the pill.
+# A sample does not follow the pill log: the row is today settled on track on a copy of the
+# sample, so each sample ends on a rest day, which the pill turns into a day on track. The
+# clock moves a day between cases so there is a pill to take each time. The ending confirms
+# itself 2.3 s after the week lands, so each case waits on the row's own label and shoots.
+fresh
+launch
+wait text "Get started" 15
+openurl "pillie://debug/plus-home?lang=en"
+openurl pillie://debug/trial-grant?lang=en
+openurl pillie://debug/fixed-now?at=2026-09-15T15:00:00Z
+tap --id developerMenuAvatarButton
+wait text "PACK & CALENDAR" 10
+tap --label "Missed the last 2 days"
+wait text "Take pill" 10
+
+# An ordinary day: one seed, and the can is full.
+openurl "pillie://debug/garden?days=9&rest=1"
+wait id gardenSeedChip 15
+tap --label Today
+tap --id homeTakeButton
+wait id shakeConfirmStage 10
+tap --id shakeTapToConfirmFallback
+wait label "1 seed earned, The watering can is full" 10
+shot ordinary-day
+wait text "Taken today" 15
+
+# The 21st day in a row: four seeds, and no new shelf (shelf 3 opened at 14).
+openurl pillie://debug/fixed-now?at=2026-09-16T15:00:00Z
+openurl "pillie://debug/garden?days=20&rest=1"
+wait id gardenSeedChip 15
+tap --label Today
+tap --id homeTakeButton
+wait id shakeConfirmStage 10
+tap --id shakeTapToConfirmFallback
+wait label "4 seeds earned, A week in a row. The can is full." 10
+shot seventh-day
+wait text "Taken today" 15
+
+# The seventh day opens shelf 2.
+openurl pillie://debug/fixed-now?at=2026-09-17T15:00:00Z
+openurl "pillie://debug/garden?log=TTTTTTR"
+wait id gardenSeedChip 15
+tap --label Today
+tap --id homeTakeButton
+wait id shakeConfirmStage 10
+tap --id shakeTapToConfirmFallback
+wait label "4 seeds earned, A new shelf is open" 10
+shot shelf-opened
+wait text "Taken today" 15
+
+# The first pill back after two missed days: cans are on sale until the day ends.
+openurl pillie://debug/fixed-now?at=2026-09-18T15:00:00Z
+openurl "pillie://debug/garden?log=TTTMMR"
+wait id gardenSeedChip 15
+tap --label Today
+tap --id homeTakeButton
+wait id shakeConfirmStage 10
+tap --id shakeTapToConfirmFallback
+wait label "1 seed earned, A can for the days you missed is on sale today" 10
+shot after-missed-days
+wait text "Taken today" 15
+
+# A garden that waters itself.
+openurl pillie://debug/fixed-now?at=2026-09-19T15:00:00Z
+openurl "pillie://debug/garden?days=9&rest=1&itself=1"
+wait id gardenSeedChip 15
+tap --label Today
+tap --id homeTakeButton
+wait id shakeConfirmStage 10
+tap --id shakeTapToConfirmFallback
+wait label "1 seed earned, Your garden was watered" 10
+shot waters-itself
+wait text "Taken today" 15
+
+# A first visit, nothing planted: 5 seeds become 6, and a daisy costs 5.
+openurl pillie://debug/fixed-now?at=2026-09-20T15:00:00Z
+openurl "pillie://debug/garden?days=0"
+wait id gardenSeedChip 15
+tap --label Today
+tap --id homeTakeButton
+wait id shakeConfirmStage 10
+tap --id shakeTapToConfirmFallback
+wait label "1 seed earned, You have 6. A daisy costs 5." 10
+shot nothing-planted
+wait text "Taken today" 15
+
+# A hidden garden is frozen: the week shows and no row comes after it. The wait lands about a
+# second into the 2.3 s ending, past the row's 0.7 s delay, so the shot is the proof.
+openurl pillie://debug/fixed-now?at=2026-09-21T15:00:00Z
+openurl "pillie://debug/garden?days=9&rest=1&hidden=1"
+wait id gardenSeedChip 15
+tap --label Today
+tap --id homeTakeButton
+wait id shakeConfirmStage 10
+tap --id shakeTapToConfirmFallback
+wait id shakeWeekRow 10
+shot hidden
+wait text "Taken today" 15
+
+# The row is a button: it checks in and opens the Garden tab. A selector tap waits for the row
+# to stop rising, which leaves it about a second before the ending confirms itself.
+openurl pillie://debug/fixed-now?at=2026-09-22T15:00:00Z
+openurl "pillie://debug/garden?days=9&rest=1"
+wait id gardenSeedChip 15
+tap --label Today
+tap --id homeTakeButton
+wait id shakeConfirmStage 10
+tap --id shakeTapToConfirmFallback
+wait id shakeGardenRow 10
+tap --id shakeGardenRow
+gone id shakeConfirmStage 10
+wait id gardenSeedChip 15
+shot row-opens-garden
+tap --label Today
+wait text "Taken today" 10
+
+# The real garden, following the real log: started over, it has settled today and holds 5 seeds.
+openurl pillie://debug/fixed-now?at=2026-09-23T15:00:00Z
+openurl "pillie://debug/garden?switch=on&reset=1"
+wait id gardenSeedChip 15
+tap --label Today
+tap --id homeTakeButton
+wait id shakeConfirmStage 10
+tap --id shakeTapToConfirmFallback
+wait label "1 seed earned, You have 6. A daisy costs 5." 10
+shot real-garden
+wait text "Taken today" 15
+
+# The garden switched off: the screen is as it was before the garden.
+openurl pillie://debug/fixed-now?at=2026-09-24T15:00:00Z
+openurl pillie://debug/garden?switch=off
+wait text "Take pill" 15
+tap --id homeTakeButton
+wait id shakeConfirmStage 10
+tap --id shakeTapToConfirmFallback
+wait id shakeWeekRow 10
+shot switch-off
+wait text "Taken today" 15
+
+openurl pillie://debug/garden?switch=off
+openurl pillie://debug/fixed-now?at=off

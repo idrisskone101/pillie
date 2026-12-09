@@ -78,6 +78,16 @@ enum GardenCopy {
         return (status, detail)
     }
 
+    /// The row on the pill taken screen: "1 seed earned" and "The watering can is full".
+    static func pillRow(_ row: GardenPillRow, locale: Locale) -> (title: String, subtitle: String) {
+        let subtitle = if case .nothingPlanted(let seeds, let price) = row.news {
+            formatted(row.subtitleKey, locale: locale, arguments: Int64(seeds), Int64(price))
+        } else {
+            text(row.subtitleKey, locale: locale)
+        }
+        return (text(row.titleKey, locale: locale), subtitle)
+    }
+
     /// "Opens at 7 days in a row, or 15 seeds", over the outline of the next shelf.
     static func shelfOpens(_ unlock: GardenShelf.Unlock, locale: Locale) -> String {
         GardenCopy.formatted(

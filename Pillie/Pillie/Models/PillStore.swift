@@ -516,9 +516,10 @@ class PillStore {
 
     /// The days after `day` up to today, oldest first, each with its verdict and the run
     /// ending on it. The garden settles from these, so it counts what the streak counts.
-    func gardenDays(after day: DayStamp?) -> [GardenDay] {
+    /// `takingToday` reads today as taken before it is logged, for the pill screen's forecast.
+    func gardenDays(after day: DayStamp?, takingToday: Bool = false) -> [GardenDay] {
         GardenDay.days(
-            from: streakWalk(from: today, countingFirstAsTaken: false),
+            from: streakWalk(from: today, countingFirstAsTaken: takingToday),
             carried: activePack == nil ? 0 : streakCarry?.days ?? 0,
             after: day,
             today: DayStamp(today)

@@ -331,6 +331,36 @@ streak. A link alone therefore shows "Your streak has already ended" unless the 
 missed the same days: `garden-can.flow` pairs a sample missed on November 10 with the History
 board, which missed it too, to show the sheet that keeps the streak.
 
+## After the pill (ENG-298)
+
+On the pill taken screen (`ShakeConfirmView`), once the week shows, one white row under it says
+what this pill does for the garden (board section 2): "1 seed earned" or "4 seeds earned", then
+one line, the first that holds: a new shelf is open, a can for the missed days is on sale today,
+"You have 6. A daisy costs 5." when no plant is alive, the garden was watered (it waters itself),
+the plants are thirsty, a week in a row, or the can is full. Home works it out once as the screen
+opens, before the log, by settling a copy of the garden with today counted as taken
+(`GardenStore.pillRow`, the pure `GardenPillRow`). Nothing is kept. There is no row for a late
+log, a frozen garden (hidden or without Plus), a pill that pays no seed (a sugar pill, today
+already on track), or with the switch off; then the screen is as it was. A sample forecasts
+today on track after its log, so a sample that ends on a rest day shows a row and one that ends
+on track does not. The row is `#shakeGardenRow`, one button labelled "1 seed earned, The
+watering can is full". A tap checks in and opens the Garden tab. Done stays, 12 pt under the
+row, and the ending still confirms itself after 2.3 s.
+`PillieTests/GardenPillRowTests.swift` proves every case on Linux.
+
+| Case | Link | Row |
+| --- | --- | --- |
+| An ordinary day | `pillie://debug/garden?days=9&rest=1` | 1 seed earned, The watering can is full |
+| Every seventh day | `pillie://debug/garden?days=20&rest=1` | 4 seeds earned, A week in a row. The can is full. |
+| A shelf the streak opens | `pillie://debug/garden?log=TTTTTTR` | 4 seeds earned, A new shelf is open |
+| After missed days | `pillie://debug/garden?log=TTTMMR` | 1 seed earned, A can for the days you missed is on sale today |
+| After a dead wall | `pillie://debug/garden?days=12&missed=4` | 1 seed earned, You have 1. A daisy costs 5. |
+| Waters itself | `pillie://debug/garden?days=9&rest=1&itself=1` | 1 seed earned, Your garden was watered |
+| Nothing planted | `pillie://debug/garden?days=0` | 1 seed earned, You have 6. A daisy costs 5. |
+| Thirsty | `pillie://debug/garden?log=TTTTTTTTTTMMTR` | 1 seed earned, The can is full. Your plants are thirsty. |
+| Hidden | `pillie://debug/garden?days=9&rest=1&hidden=1` | None |
+| Already on track | `pillie://debug/garden?days=9` | None |
+
 ## Watering (ENG-288)
 
 The can is poured by hand: dragged from the tray over the shelves, it pours drops that soak
@@ -457,6 +487,10 @@ names such a case and judges it by the float64 run only (green bean and coriande
   the streak opened with its chip (`days=7`), the pinned lock chip opening the short sheet
   after a streak ended (`shelves=4&days=0&seeds=14`), and what the sixth shelf needs
   (`shelves=5&seeds=31`).
+- `garden-pill-row.flow`: the row under the week on the pill taken screen, case by case beside
+  board section 2: an ordinary day, the 21st day, a shelf opened, after missed days, waters
+  itself, nothing planted, hidden (no row), a tap on the row that opens the Garden tab, the real
+  garden following the real log, and the switch off (no row).
 - `garden-plant.flow`: the seed menu on each tab, a daffodil carried (rings) and planted for 10
   of 13 seeds, then not enough seeds, no seeds, every pot full, a packet dropped on a taken pot
   and cancelled, and the menu in German and in Arabic.
