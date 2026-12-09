@@ -124,7 +124,8 @@ struct GardenMissedTests {
         let hint = try Self.hint("log=TTTTTTTTTTTTTTMMRR&break=2")
         #expect(hint == .onSale(.resting(.breakDay(2, of: 7)), missedDays: 2))
         #expect(hint.statusKey == "garden.status.resting")
-        #expect(hint.hintKey == "garden.hint.missed_days")
+        #expect(hint.hintKey == "garden.hint.break_day")
+        #expect(hint.action == .buyCan)
         #expect(hint.can == .resting)
     }
 

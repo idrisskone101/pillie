@@ -71,6 +71,7 @@ openurl "pillie://debug/garden?log=TTTTTTTTTTTTTTMMRR&break=2"
 wait label "Daisy, In bloom, Wilting" 10
 expect text "Resting"
 expect text "Break day 2 of 7"
+expect id gardenBuyCan
 sleep 2
 shot break-after-missed-days
 

@@ -151,8 +151,16 @@ enum GardenHint: Equatable {
         case .itself(.watered): "garden.hint.with_your_pill"
         case .itself(.notWatered): "garden.hint.pill_waters"
         case .covered: "garden.hint.covered"
-        case .onSale(let base, _):
-            if case .trouble = base { base.hintKey } else { "garden.hint.missed_days" }
+        case .onSale(let base, _): base.keepsHintOnSale ? base.hintKey : "garden.hint.missed_days"
+        }
+    }
+
+    /// Trouble and a day of rest already say what matters more than the count of missed days,
+    /// so they keep their own words beside Buy a can.
+    var keepsHintOnSale: Bool {
+        switch self {
+        case .trouble, .resting, .itself(.resting): true
+        default: false
         }
     }
 
