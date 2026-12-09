@@ -124,15 +124,17 @@ struct EarlyGiftScreen: View {
         .accessibilityIdentifier("earlyGiftTicket")
     }
 
+    private static let rowFills = [PillieTheme.sage, PillieTheme.lavender, PillieTheme.coralLight]
+
     private var rows: some View {
         VStack(alignment: .leading, spacing: 8) {
-            ForEach(Array(zip(content.rows, [PillieTheme.sage, PillieTheme.lavender, PillieTheme.coralLight])), id: \.0) { text, fill in
+            ForEach(Array(zip(content.rows, Self.rowFills)), id: \.0) { row in
                 HStack(spacing: 10) {
                     PillieIcon(.check, tone: .ink, size: 12)
                         .frame(width: 22, height: 22)
                         .background(.white, in: Circle())
                         .accessibilityHidden(true)
-                    Text(text)
+                    Text(row.0)
                         .font(.pillie(15, weight: .semibold))
                         .foregroundStyle(PillieTheme.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -141,7 +143,7 @@ struct EarlyGiftScreen: View {
                 .padding(.trailing, 18)
                 .padding(.vertical, 10)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .background(fill, in: Capsule())
+                .background(row.1, in: Capsule())
             }
         }
     }
