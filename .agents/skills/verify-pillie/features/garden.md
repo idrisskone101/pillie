@@ -79,6 +79,28 @@ tap on it still waters every plant.
   are there. The wall's elements and the tab bar are hidden from the outline.
 - `rm=1` on the debug link steps closer as with Reduce Motion until a link without it.
 
+## Shears (ENG-291)
+
+The shears are dragged out of the tray like the can, on the wall and up close. The blades ride
+above the finger (62 pt up close, 44 on the wall) and cut the first leaf or stem they cross
+(`GardenScene.moveShears`, the rig's `cut(from:to:swipe:)`). A cut falls and grows back with the
+next watering of any kind: by hand, Water all, a garden that waters itself, or the pill. A move
+more sideways than up that crosses a pot's soil line just above or below the soil is a cut at
+the soil (`GardenShears.cutsAtSoil`, `PillieTests/GardenShearsTests.swift` on Linux): a dead
+plant clears at once, a living one, or a seed not up yet, asks first in a sheet. The rest of
+that drag cuts nothing. A cut never gives seeds back. Up close, with the shears in hand, the
+line under the shelf's name reads "Swipe a leaf or a stem to cut it", or "Cut at the soil to
+clear the pot" when a plant on that shelf is dead. VoiceOver removes a plant with the
+"Remove plant" action on `#gardenPotN` or a close-up label.
+
+- The toast under the header is `#gardenToast`: "Cut. It grows back with the next watering."
+  or "Pot cleared". It goes after about 3 s, so `wait text` for it straight after the cut.
+- The sheet: "Remove this plant?", `#gardenRemoveConfirm` (Remove) and `#gardenRemoveKeep`
+  (Keep it).
+- Flow: `garden-shears.flow`, on `pillie://debug/garden?shelves=4&planted=20` (living plants) and
+  `pillie://debug/garden?days=12&missed=4` (a dead wall, pots 0 to 2 dead). It drives the shears by point: up close two elements carry
+  `#gardenShears`, and a sweep at the soil is one touch in two legs (`touch --down` steps).
+
 ## What a flow can reach
 
 - The tab: `#tabBarGarden`. The header chip is `#gardenSeedChip`, the hint row
@@ -104,7 +126,7 @@ tap on it still waters every plant.
   the rest" once some plants drank. It shows only when the can has water for a planted pot.
 - The tray: the can is `#gardenCan`, labelled "Watering can", its value "Full", "Pouring",
   "Tomorrow" or "Empty". A drag pours; a tap does nothing. A garden that waters itself has no
-  can. `#gardenShears` and `#gardenSeeds` are there and do nothing yet (ENG-291, ENG-289).
+  can. `#gardenShears` is dragged out to cut (below). `#gardenSeeds` does nothing yet (ENG-289).
 
 ## Debug link
 

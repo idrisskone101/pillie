@@ -21,8 +21,20 @@ struct GardenView: View {
     @State private var shelvesInView: Range<Int> = 0..<0
     @State private var shelfOffer: ShelfOffer?
     @State private var openingShelf: Int?
+    @State private var toast: GardenToast.Message?
+    /// The living plant the shears reached the soil of, while the sheet asks.
+    @State private var removing: GardenRemoveSheet.Pot?
+    /// This drag has picked the shears up. Once they are put down, by the sheet or a step back,
+    /// it cuts nothing more. She lifts and drags again.
+    @State private var hasLiftedShears = false
+    /// Falls when the shears' drag ends, and also when the system takes it away without an end.
+    @GestureState private var holdsShears = false
 
     private static let space = "garden"
+    /// The blades ride this far above the finger, so the finger does not hide them (`blade` in
+    /// the prototype, up close). On the wall the shears are drawn smaller and ride closer.
+    private static let bladeAboveFinger: (near: CGFloat, wall: CGFloat) = (62, 44)
+    private static let shearsWidth: (near: CGFloat, wall: CGFloat) = (40, 28)
 
     private var garden: Garden { gardenStore.garden }
     private var isRunning: Bool { gardenStore.isShowing && scenePhase == .active }
@@ -43,10 +55,23 @@ struct GardenView: View {
         .opacity(closer.showsWall ? 1 : 0)
         .allowsHitTesting(!closer.isNear)
         .accessibilityHidden(closer.isNear)
-        .overlay { GardenCloserView(closer: closer, scene: scene, garden: garden) { tray(isUpClose: true) } }
+        .overlay { GardenCloserView(closer: closer, scene: scene, garden: garden, onRemove: cutAtSoil) { tray(isUpClose: true) } }
         .onGeometryChange(for: CGSize.self) { $0.size } action: { screen = $0 }
         .coordinateSpace(.named(Self.space))
         .overlay(alignment: .topLeading) { floatingCan }
+        .overlay(alignment: .topLeading) { floatingShears }
+        .overlay(alignment: .top) { GardenToast(message: $toast, isUpClose: closer.isNear) }
+        .sheet(item: $removing) { pot in
+            GardenRemoveSheet {
+                removing = nil
+                remove(pot.id)
+            }
+        }
+        .onChange(of: holdsShears) {
+            guard !holdsShears else { return }
+            scene.dropShears()
+            hasLiftedShears = false
+        }
         .background(PillieTheme.bg.ignoresSafeArea())
         .onChange(of: isRunning, initial: true) {
             scene.configure(displayScale: displayScale, calmMotion: reduceMotion)
@@ -71,7 +96,10 @@ struct GardenView: View {
     }
 
     private func tray(isUpClose: Bool = false) -> some View {
-        GardenTray(hint: hint, canIsLifted: scene.can != nil, isUpClose: isUpClose, canDrag: canDrag, onWaterAll: scene.startRain)
+        GardenTray(
+            hint: hint, canIsLifted: scene.can != nil, shearsAreLifted: scene.shears != nil, isUpClose: isUpClose,
+            canDrag: canDrag, shearsDrag: shearsDrag, onWaterAll: scene.startRain
+        )
     }
 
     private var hint: GardenHint {
@@ -89,7 +117,7 @@ struct GardenView: View {
     private var wall: some View {
         GeometryReader { area in
             ScrollView(.vertical, showsIndicators: false) {
-                GardenSceneView(scene: scene, garden: garden, layout: layout, shelvesInView: shelvesInView, shelfAway: closer.shelfAway, onPlant: plant, onShelfTap: offerShelf)
+                GardenSceneView(scene: scene, garden: garden, layout: layout, shelvesInView: shelvesInView, shelfAway: closer.shelfAway, onPlant: plant, onRemove: cutAtSoil, onShelfTap: offerShelf)
                     .overlay(alignment: .topLeading) { GardenShelfMarks(layout: layout, newShelf: garden.newShelf, openingShelf: openingShelf) }
                     .onGeometryChange(for: CGPoint.self) { $0.frame(in: .named(Self.space)).origin } action: { scene.origin = $0 }
                     .onGeometryChange(for: CGFloat.self) { -$0.frame(in: .scrollView).minY } action: {
@@ -180,7 +208,7 @@ struct GardenView: View {
     private var canDrag: some Gesture {
         DragGesture(minimumDistance: 6, coordinateSpace: .named(Self.space))
             .onChanged { drag in
-                guard scene.rainingShelf == nil else { return }
+                guard scene.rainingShelf == nil, scene.shears == nil else { return }
                 let camera = closer.camera(wallOrigin: scene.origin)
                 if scene.can == nil {
                     let width = closer.closeUp?.canWidth ?? layout.canWidth
@@ -205,6 +233,89 @@ struct GardenView: View {
                 .allowsHitTesting(false)
                 .accessibilityHidden(true)
         }
+    }
+
+    // MARK: - The shears
+
+    private var shearsDrag: some Gesture {
+        DragGesture(minimumDistance: 6, coordinateSpace: .named(Self.space))
+            .updating($holdsShears) { _, holds, _ in holds = true }
+            .onChanged { drag in
+                guard scene.can == nil, scene.rainingShelf == nil, !garden.isFrozen else { return }
+                let camera = closer.camera(wallOrigin: scene.origin)
+                let above = closer.isNear ? Self.bladeAboveFinger.near : Self.bladeAboveFinger.wall
+                let blade = camera.scene(CGPoint(x: drag.location.x, y: drag.location.y - above))
+                guard hasLiftedShears else {
+                    hasLiftedShears = true
+                    scene.liftShears(at: blade)
+                    return
+                }
+                guard scene.shears != nil else { return }
+                let velocity = CGVector(dx: drag.velocity.width / camera.scale, dy: drag.velocity.height / camera.scale)
+                switch scene.moveShears(to: blade, velocity: velocity) {
+                case .trimmed:
+                    say("garden.shears.cut")
+                case .atSoil(let pot):
+                    cutAtSoil(pot)
+                case nil:
+                    break
+                }
+            }
+            .onEnded { _ in scene.dropShears() }
+    }
+
+    /// Drawn as the prototype holds them: the top of the picture just above the blade point, leaning
+    /// with the swipe, the blades squeezing shut on each cut. With calm motion they neither lean nor squeeze.
+    @ViewBuilder
+    private var floatingShears: some View {
+        if let shears = scene.shears {
+            let camera = closer.camera(wallOrigin: scene.origin)
+            let blade = camera.screen(shears.blade)
+            let width = closer.isNear ? Self.shearsWidth.near : Self.shearsWidth.wall
+            let height = width * 198 / 113
+            let isCalm = closer.calmMotion
+            let lean = Double(min(max(shears.swipe * camera.scale / 2600, -0.4), 0.4))
+            Image("GardenShears")
+                .resizable()
+                .frame(width: width, height: height)
+                .keyframeAnimator(initialValue: CGFloat(1), trigger: shears.snips) { picture, squeeze in
+                    picture.scaleEffect(x: isCalm ? 1 : squeeze, y: 1)
+                } keyframes: { _ in
+                    KeyframeTrack {
+                        CubicKeyframe(0.78, duration: 0.08)
+                        CubicKeyframe(1, duration: 0.08)
+                    }
+                }
+                .rotationEffect(.radians(isCalm ? 0 : lean))
+                .position(x: blade.x, y: blade.y - 6 + height / 2)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
+    }
+
+    /// The shears at the soil, or VoiceOver's Remove: a dead plant goes at once, a living one,
+    /// or a seed not up yet, asks first.
+    private func cutAtSoil(_ pot: Int) {
+        guard let plant = garden.plants[pot], !garden.isFrozen else { return }
+        guard plant.isDead else {
+            scene.dropShears()
+            removing = GardenRemoveSheet.Pot(id: pot)
+            return
+        }
+        remove(pot)
+    }
+
+    /// A cut never gives the seeds back.
+    private func remove(_ pot: Int) {
+        guard gardenStore.remove(pot) else { return }
+        scene.feedback.cleared()
+        say("garden.shears.cleared")
+    }
+
+    /// A line already showing stays as it is, so a run of cuts is read out once.
+    private func say(_ key: String) {
+        let text = GardenCopy.text(key, locale: locale)
+        if toast?.text != text { toast = GardenToast.Message(text) }
     }
 
     /// VoiceOver's way to plant, from a pot's actions.

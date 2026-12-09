@@ -11,6 +11,8 @@ struct GardenSceneView: View {
     /// The shelf she is stepping closer to, drawn over the wall on its way and left out here.
     var shelfAway: Int?
     let onPlant: (PlantKind, Int) -> Void
+    /// Cuts a plant at the soil, as the shears do.
+    let onRemove: (Int) -> Void
     let onShelfTap: () -> Void
 
     /// What VoiceOver can plant until the seed menu (ENG-289) offers every plant.
@@ -94,6 +96,8 @@ struct GardenSceneView: View {
                             onPlant(kind, pot)
                         }
                     }
+                } else {
+                    Button(GardenCopy.text("garden.action.remove", locale: locale)) { onRemove(pot) }
                 }
             }
             .allowsHitTesting(false)
