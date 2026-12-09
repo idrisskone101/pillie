@@ -15,8 +15,8 @@ final class PillieShieldConfigurationExtension: ShieldConfigurationDataSource {
         static let glassTint = UIColor(red: 41/255, green: 37/255, blue: 36/255, alpha: 0.35) // #292524
         static let title = UIColor(red: 253/255, green: 252/255, blue: 248/255, alpha: 1) // #FDFCF8
         static let subtitle = UIColor(red: 253/255, green: 252/255, blue: 248/255, alpha: 0.78) // #FDFCF8
-        static let buttonBackground = UIColor(red: 68/255, green: 64/255, blue: 60/255, alpha: 1) // #44403C
-        static let buttonLabel = UIColor.white
+        static let buttonBackground = UIColor.white
+        static let buttonLabel = UIColor.black
     }
 
     private let defaults = AppGroupConstants.sharedDefaults
