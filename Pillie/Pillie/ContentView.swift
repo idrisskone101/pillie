@@ -533,8 +533,10 @@ struct ContentView: View {
         isLoading = false
       }
       // Entitlement may have resolved while the splash was still covering the
-      // app; the announcement check waits for the splash, so re-run it now.
+      // app; the announcement and gift checks wait for the splash, so re-run
+      // them now.
       evaluateExistingUserTrialGrant()
+      evaluateEarlyGift()
       scheduleWhatsNewCheck()
     }
     .onAppear {

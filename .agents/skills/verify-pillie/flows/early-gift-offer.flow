@@ -2,6 +2,8 @@
 # What's New, Later closes it for good, and the Home row reopens it.
 
 launch
+openurl pillie://debug/trial-clear
+launch
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
 openurl pillie://debug/whats-new?version=3.0&seen=clear

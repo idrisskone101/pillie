@@ -3,6 +3,8 @@
 # back.
 
 launch
+openurl pillie://debug/trial-clear
+launch
 openurl pillie://debug/early-gift?day=31&lang=en
 launch
 wait id earlyGift 20

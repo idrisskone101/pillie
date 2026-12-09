@@ -2,6 +2,8 @@
 # gift. Nothing starts and the install keeps legacy terms.
 
 launch
+openurl pillie://debug/trial-clear
+launch
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
 openurl pillie://debug/early-gift?day=0&code=0&lang=en

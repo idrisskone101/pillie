@@ -2,6 +2,8 @@
 # Japanese.
 
 launch
+openurl pillie://debug/trial-clear
+launch
 openurl pillie://debug/whats-new?version=off&seen=99.0
 openurl pillie://debug/plus-home?lang=de
 sleep 3
