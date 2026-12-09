@@ -108,3 +108,7 @@ state above from the same parser, so the table's values are proved on Linux.
   a packet dragged onto an empty pot, a garden two days missed, and German.
 - `garden-switch.flow`: the switch off (three tabs), on (four tabs, Garden third, the Garden
   tab open), Settings and History from the four-tab bar, and off again.
+- `garden-follows-log.flow`: the real garden with the Garden pane closed. A pill logged on
+  Home, undone and logged again reads the same seeds; a missed day corrected in History pays
+  its seed; a pill logged from the notification fills the can.
+- `garden-states.flow`: every link in the table above opens the state it names.

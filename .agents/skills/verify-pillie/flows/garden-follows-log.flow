@@ -1,0 +1,67 @@
+# The garden follows the pill log with the Garden pane closed: a pill logged on Home, undone and
+# logged again pays one seed; a missed day corrected in History pays its seed; a pill logged
+# from the notification fills the can. The clock is pinned so the days are known. The last
+# lines unpin it and turn the garden switch off for the next flow.
+launch
+openurl pillie://debug/fixed-now?at=2026-09-15T15:00:00Z
+openurl "pillie://debug/pill-pack?active=21&break=7&day=10&lang=en"
+wait id homeTakeButton 15
+log start
+openurl "pillie://debug/garden?switch=on&reset=1"
+wait id gardenSeedChip 15
+wait label "Seeds, 5" 10
+wait text "Can is empty" 10
+shot new-garden
+
+tap --label Home
+tap --id homeTakeButton
+wait text "Shake to check in" 10
+tap --id shakeTapToConfirmFallback
+wait id homeUndoButton 15
+tap --label Garden
+wait label "Seeds, 6" 10
+wait text "Can is full" 10
+shot pill-logged
+
+tap --label Home
+tap --id homeUndoButton
+wait text "Take pill" 10
+tap --label Garden
+wait label "Seeds, 5" 10
+wait text "Can is empty" 10
+shot pill-undone
+
+tap --label Home
+tap --id homeTakeButton
+wait text "Shake to check in" 10
+tap --id shakeTapToConfirmFallback
+wait id homeUndoButton 15
+tap --label Garden
+wait label "Seeds, 6" 10
+wait text "Can is full" 10
+shot pill-logged-again
+
+# Two days on: September 16 went by unlogged.
+openurl pillie://debug/fixed-now?at=2026-09-17T15:00:00Z
+wait text "Can is empty" 10
+expect label "Seeds, 6"
+shot a-day-missed
+
+tap --label History
+wait text "September 16, 2026: Missed" 10
+tap --id historyEditableDay.2026-9.16
+wait id historyDayAction.taken 10
+tap --id historyDayAction.taken
+wait text "September 16, 2026: Done" 10
+tap --label Garden
+wait label "Seeds, 7" 10
+shot missed-day-corrected
+
+openurl pillie://debug/notification-complete?lang=en
+wait label "Seeds, 8" 10
+wait text "Can is full" 10
+shot logged-from-the-notification
+log stop
+
+openurl pillie://debug/fixed-now?at=off
+openurl pillie://debug/garden?switch=off
