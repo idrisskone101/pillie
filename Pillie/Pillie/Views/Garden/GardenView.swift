@@ -16,6 +16,8 @@ struct GardenView: View {
     /// Changes only when a shelf comes wholly into view or leaves it, so a scroll redraws the
     /// wall a few times, not every frame.
     @State private var shelvesInView: Range<Int> = 0..<0
+    @State private var shelfOffer: ShelfOffer?
+    @State private var openingShelf: Int?
 
     private static let space = "garden"
 
@@ -56,6 +58,9 @@ struct GardenView: View {
         .onAppear {
             scene.onSoaked = { pot in gardenStore.water(pot) ? gardenStore.garden.plants[pot] : nil }
         }
+        .sheet(item: $shelfOffer, onDismiss: revealOpenedShelf) { offer in
+            GardenShelfSheet(offer: offer, onOpen: openShelf)
+        }
     }
 
     private var isBreakDay: Bool {
@@ -67,7 +72,8 @@ struct GardenView: View {
     private var wall: some View {
         GeometryReader { area in
             ScrollView(.vertical, showsIndicators: false) {
-                GardenSceneView(scene: scene, garden: garden, layout: layout, shelvesInView: shelvesInView, onPlant: plant)
+                GardenSceneView(scene: scene, garden: garden, layout: layout, shelvesInView: shelvesInView, onPlant: plant, onShelfTap: offerShelf)
+                    .overlay(alignment: .topLeading) { GardenShelfMarks(layout: layout, newShelf: garden.newShelf, openingShelf: openingShelf) }
                     .onGeometryChange(for: CGPoint.self) { $0.frame(in: .named(Self.space)).origin } action: { scene.origin = $0 }
                     .onGeometryChange(for: CGFloat.self) { -$0.frame(in: .scrollView).minY } action: {
                         scene.scrolled(to: $0)
@@ -103,8 +109,11 @@ struct GardenView: View {
     private var topPin: some View {
         let above = layout.shelves - shelvesInView.upperBound
         if layout.lockPlace == .pin, let unlock = garden.nextShelf {
-            GardenWallChip(icon: .lock, text: GardenCopy.nextShelfOpens(garden.shelves + 1, unlock, locale: locale))
-                .accessibilityIdentifier("gardenLockChip")
+            Button(action: offerShelf) {
+                GardenWallChip(icon: .lock, text: GardenCopy.nextShelfOpens(garden.shelves + 1, unlock, locale: locale))
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("gardenLockChip")
         } else if layout.scrolls, !shelvesInView.isEmpty, above > 0 {
             GardenWallChip(icon: .chevronDown, upsideDown: true, text: GardenCopy.shelvesAbove(above, locale: locale))
                 .accessibilityIdentifier("gardenShelvesAbove")
@@ -117,6 +126,29 @@ struct GardenView: View {
         if layout.scrolls, !shelvesInView.isEmpty, below > 0 {
             GardenWallChip(icon: .chevronDown, text: GardenCopy.shelvesBelow(below, locale: locale))
                 .accessibilityIdentifier("gardenShelvesBelow")
+        }
+    }
+
+    // MARK: - The next shelf
+
+    /// A frozen garden offers nothing, so its outline opens no sheet.
+    private func offerShelf() {
+        shelfOffer = garden.shelfOffer(streak: store.currentStreak)
+    }
+
+    /// The new shelf stays covered until the sheet has gone, then fades in.
+    private func openShelf() {
+        let shelf = garden.shelves + 1
+        guard gardenStore.buyNextShelf() else { return }
+        openingShelf = shelf
+        scene.feedback.shelfOpened()
+        shelfOffer = nil
+    }
+
+    private func revealOpenedShelf() {
+        guard openingShelf != nil else { return }
+        withAnimation(PillieMotion.animation(for: .entrance, accessibilityReduceMotion: reduceMotion)) {
+            openingShelf = nil
         }
     }
 

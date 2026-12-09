@@ -9,6 +9,7 @@ struct GardenSceneView: View {
     /// The shelves wholly on screen. The board hides a shelf that is only partly in view.
     let shelvesInView: Range<Int>
     let onPlant: (PlantKind, Int) -> Void
+    let onShelfTap: () -> Void
 
     /// What VoiceOver can plant until the seed menu (ENG-289) offers every plant.
     private static let plantable: [PlantKind] = [.daisy, .tomato]
@@ -28,7 +29,11 @@ struct GardenSceneView: View {
         }
         .overlay(alignment: .topLeading) {
             if layout.lockPlace == .row, let unlock = garden.nextShelf {
-                GardenLockRow(text: GardenCopy.shelfOpens(unlock, locale: locale))
+                GardenLockRow(
+                    text: GardenCopy.shelfOpens(unlock, locale: locale),
+                    shelf: GardenCopy.formatted("garden.shelf.sheet.title_short", locale: locale, arguments: garden.shelves + 1),
+                    onTap: onShelfTap
+                )
                     .frame(width: layout.lockRowFrame.width, height: layout.lockRowFrame.height)
                     .offset(y: layout.lockRowFrame.minY)
             }
@@ -88,21 +93,32 @@ struct GardenSceneView: View {
 }
 
 /// The shelf not opened yet: a dashed outline where it will hang, and what opens it (`.lockrow`).
-/// Tapping it comes with ENG-294.
+/// The whole row is a button for the shelf's sheet.
 private struct GardenLockRow: View {
     let text: String
+    /// "Shelf 2", what VoiceOver calls the outline.
+    let shelf: String
+    let onTap: () -> Void
 
     var body: some View {
         ZStack(alignment: .top) {
-            RoundedRectangle(cornerRadius: 10)
-                .strokeBorder(PillieTheme.textPrimary.opacity(0.22), style: StrokeStyle(lineWidth: 2, dash: [6, 4]))
-                .frame(height: 24)
-                .padding(.horizontal, 10)
-                .padding(.bottom, 5)
-                .frame(maxHeight: .infinity, alignment: .bottom)
-                .accessibilityHidden(true)
-            GardenWallChip(icon: .lock, text: text)
-                .accessibilityIdentifier("gardenLockChip")
+            Button(action: onTap) {
+                RoundedRectangle(cornerRadius: 10)
+                    .strokeBorder(PillieTheme.textPrimary.opacity(0.22), style: StrokeStyle(lineWidth: 2, dash: [6, 4]))
+                    .frame(height: 24)
+                    .padding(.horizontal, 10)
+                    .padding(.bottom, 5)
+                    .frame(maxHeight: .infinity, alignment: .bottom)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(shelf)
+            .accessibilityIdentifier("gardenLockRow")
+            Button(action: onTap) {
+                GardenWallChip(icon: .lock, text: text)
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("gardenLockChip")
         }
     }
 }

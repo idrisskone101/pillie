@@ -42,6 +42,10 @@ final class GardenFeedback {
         medium.impactOccurred()
     }
 
+    func shelfOpened() {
+        notification.notificationOccurred(.success)
+    }
+
     func refused() {
         notification.notificationOccurred(.warning)
     }

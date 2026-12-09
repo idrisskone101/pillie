@@ -68,6 +68,17 @@ enum GardenCopy {
         )
     }
 
+    /// "It opens by itself in 4 days, at 7 days in a row. Or open it today for 15 seeds.", or, when
+    /// seeds are missing, "… Opening it today costs 15 seeds and you have 3."
+    static func shelfSheetBody(_ offer: ShelfOffer, locale: Locale) -> String {
+        let days = GardenCopy.formatted("home.countdown.days", locale: locale, arguments: offer.daysLeft)
+        let streak = GardenCopy.formatted("history.day.streak", locale: locale, arguments: offer.unlock.streak)
+        let price = seeds(offer.unlock.seeds, locale: locale)
+        return offer.missing == 0
+            ? GardenCopy.formatted("garden.shelf.sheet.body", locale: locale, arguments: days, streak, price)
+            : GardenCopy.formatted("garden.shelf.sheet.body_short", locale: locale, arguments: days, streak, price, offer.seeds)
+    }
+
     static func shelvesAbove(_ count: Int, locale: Locale) -> String {
         GardenCopy.formatted("garden.shelves.above", locale: locale, arguments: count)
     }
