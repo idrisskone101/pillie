@@ -19,13 +19,6 @@ final class PillieShieldConfigurationExtension: ShieldConfigurationDataSource {
         static let buttonLabel = UIColor.black
     }
 
-    private let defaults = AppGroupConstants.sharedDefaults
-
-    private var blockingReason: String {
-        defaults?.string(forKey: AppGroupKeys.blockingReason)
-            ?? localized("shield.blocking_reason")
-    }
-
     private nonisolated func localized(_ key: String) -> String {
         Bundle.main.localizedString(forKey: key, value: nil, table: "Shield")
     }
@@ -46,7 +39,7 @@ final class PillieShieldConfigurationExtension: ShieldConfigurationDataSource {
         makeShieldConfiguration(blocked: webDomain.domain)
     }
 
-    /// "Instagram will be waiting." when the system gives a name, else "This app will be waiting."
+    /// "Instagram will be right here." when the system gives a name, else "This app will be right here."
     private nonisolated func waitingLine(blocked name: String?) -> String {
         guard let name = name?.trimmingCharacters(in: .whitespacesAndNewlines), !name.isEmpty else {
             return localized("shield.secondary")
@@ -62,9 +55,7 @@ final class PillieShieldConfigurationExtension: ShieldConfigurationDataSource {
         // never recorded.
         BlockerInterventionSharedState().recordIntercept()
 
-        let reason = blockingReason.trimmingCharacters(in: .whitespacesAndNewlines)
-        let first = reason.isEmpty ? localized("shield.subtitle") : reason
-        let subtitleText = "\n\(first)\n\n\(waitingLine(blocked: name))"
+        let subtitleText = "\n\(localized("shield.subtitle"))\n\n\(waitingLine(blocked: name))"
 
         return ShieldConfiguration(
             // The tint must stay translucent, since an opaque background color
