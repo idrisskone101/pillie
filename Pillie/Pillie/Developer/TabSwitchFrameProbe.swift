@@ -294,12 +294,13 @@ final class TabSwitchFrameProbe: NSObject {
     }
 
     /// Scrolls the selected tab's page to its end and back, `name` being the tab. `settle` is how
-    /// long the page gets to come to rest first.
-    func runScrollLoop(_ name: String, settle: Duration = .seconds(3), rounds: Int = 3) async {
+    /// long the page gets to come to rest first. With `point`, a place in the window, it scrolls
+    /// the scroll view under that point instead: a page can hold a smaller one, as the garden's wall.
+    func runScrollLoop(_ name: String, settle: Duration = .seconds(3), under point: CGPoint? = nil, rounds: Int = 3) async {
         results.removeAll()
         layoutSamples.removeAll()
         try? await Task.sleep(for: settle)
-        guard let scrollView = Self.visibleScrollView() else {
+        guard let scrollView = point.map(Self.scrollView(under:)) ?? Self.visibleScrollView() else {
             emit("PILLIE_FRAMES \(name) scroll view not found")
             emitSummary()
             return
@@ -320,6 +321,20 @@ final class TabSwitchFrameProbe: NSObject {
             finishWindow()
         }
         emitSummary()
+    }
+
+    private static func scrollView(under point: CGPoint) -> UIScrollView? {
+        let window = UIApplication.shared.connectedScenes
+            .compactMap { ($0 as? UIWindowScene)?.keyWindow }
+            .first
+        var view = window?.hitTest(point, with: nil)
+        while let candidate = view {
+            if let scrollView = candidate as? UIScrollView, scrollView.contentSize.height > scrollView.bounds.height + 1 {
+                return scrollView
+            }
+            view = candidate.superview
+        }
+        return nil
     }
 
     /// The on-screen vertical scroll view with the most to scroll: the selected tab's page.
