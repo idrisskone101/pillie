@@ -1,0 +1,68 @@
+# Stepping closer to a shelf (ENG-290) beside board section 7: a tap on a pot of the second
+# shelf brings that shelf forward with the pot in the middle, a swipe along the board slides to
+# the last pot, and the arrow steps back to the wall where it was. Then the same step with
+# Reduce Motion (`rm=1`), which is a fade. The recordings hold the moves themselves. The last
+# line turns the garden switch off.
+launch
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+
+openurl "pillie://debug/garden?shelves=4&planted=20"
+wait id gardenPot19 10
+wait label "Tomato, Sprout" 10
+expect label Settings
+sleep 2
+shot wall
+
+record start
+tap --id gardenPot7
+wait id gardenCloserTitle 10
+wait text "Shelf 2" 10
+expect text "Swipe along the shelf"
+expect id gardenCloserBack
+expect id gardenCloserLabel2
+expect text "3/5"
+expect id gardenCan
+expect id gardenShears
+expect id gardenSeeds
+# The tab bar is out of reach up close: a tap where Today sits changes nothing.
+# (The ax dump still lists views SwiftUI hides, so absence cannot be asserted.)
+tap -x 100 -y 816
+sleep 1
+expect text "Shelf 2"
+sleep 2
+shot closer
+
+swipe --start-x 330 --start-y 600 --end-x 60 --end-y 600 --duration 0.6
+wait text "5/5" 10
+sleep 1
+shot closer-last-pot
+
+tap --id gardenCloserBack
+gone id gardenCloserTitle 10
+wait id gardenStatus 10
+wait label Settings 10
+expect id gardenPot19
+sleep 2
+record stop
+shot back-on-the-wall
+
+openurl "pillie://debug/garden?shelves=4&planted=20&rm=1"
+wait id gardenPot19 10
+sleep 2
+record start
+tap --id gardenPot7
+wait text "Shelf 2" 10
+expect text "3/5"
+sleep 1
+shot reduce-motion-closer
+tap --id gardenCloserBack
+gone id gardenCloserTitle 10
+wait id gardenStatus 10
+sleep 1
+record stop
+shot reduce-motion-back-on-the-wall
+
+openurl "pillie://debug/garden?shelves=4&planted=20"
+openurl pillie://debug/plus-home?lang=en
+openurl pillie://debug/garden?switch=off

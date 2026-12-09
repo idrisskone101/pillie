@@ -8,7 +8,20 @@ import os
 final class GardenStore {
     private(set) var garden: Garden
     /// The Garden pane is on screen. Panes stay alive off screen, so the scene's clock needs telling.
-    var isShowing = false
+    /// Leaving the pane means the new shelf has been seen.
+    var isShowing = false {
+        didSet { if oldValue, !isShowing { shelfSeen() } }
+    }
+    /// "The garden dried out" shows once, the first time the pane shows a dead plant. Kept beside
+    /// the garden, not in it, so saved gardens still decode.
+    private(set) var hasSeenDriedOutNote: Bool
+    #if DEBUG
+    /// The debug sample on show. It does not follow the pill log.
+    private(set) var sample: GardenDebugSample?
+    #endif
+    /// Where planting starts on a debug sample. The Garden screen takes it and sets it back to nil.
+    /// Only a Debug build's link sets it.
+    var debugPlanting: GardenPlanting?
 
     /// What the tab shows. The one place this is worked out for the app.
     var access: GardenAccess {
@@ -16,9 +29,9 @@ final class GardenStore {
     }
 
     @ObservationIgnored private let defaults: UserDefaults
-    @ObservationIgnored private var followsStreak = true
 
     private static let storageKey = "garden.v2"
+    private static let driedOutNoteKey = "garden.driedOutNoteSeen"
     #if DEBUG
     private static let logger = Logger(subsystem: "com.idrisskone.pillie", category: "garden")
     #endif
@@ -26,6 +39,29 @@ final class GardenStore {
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         garden = Self.savedGarden(defaults: defaults) ?? Garden()
+        hasSeenDriedOutNote = defaults.bool(forKey: Self.driedOutNoteKey)
+    }
+
+    var owesDriedOutNote: Bool {
+        isShowing && !hasSeenDriedOutNote && !garden.isFrozen && garden.plants.values.contains(where: \.isDead)
+    }
+
+    /// Set as the note is shown, so a note closed by quitting the app still counts as seen.
+    func markDriedOutNoteSeen() {
+        setDriedOutNoteSeen(true)
+    }
+
+    private func setDriedOutNoteSeen(_ seen: Bool) {
+        hasSeenDriedOutNote = seen
+        defaults.set(seen, forKey: Self.driedOutNoteKey)
+    }
+
+    private var followsStreak: Bool {
+        #if DEBUG
+        sample == nil
+        #else
+        true
+        #endif
     }
 
     /// Missed days a bought watering can covered, read the same way `init` reads the whole
@@ -69,14 +105,30 @@ final class GardenStore {
         return drinking.reduce(into: [:]) { plants, pot in plants[pot] = garden.plants[pot] }
     }
 
+    /// One purchase, saved once however many cans it holds.
+    func buyCans(_ count: Int) -> [GardenChange] {
+        change { $0.buyCans(count) }
+    }
+
     @discardableResult
-    func buyCan() -> Bool {
-        !change { $0.buyCan() }.isEmpty
+    func buyNextShelf() -> Bool {
+        !change { $0.buyNextShelf() }.isEmpty
+    }
+
+    private func shelfSeen() {
+        change { $0.shelfSeen() }
     }
 
     @discardableResult
     func remove(_ pot: Int) -> Bool {
         !change { $0.remove(pot) }.isEmpty
+    }
+
+    /// Empties every pot with a dead plant. Living plants and seeds in the soil stay.
+    func clearDeadPots() {
+        change { garden in
+            for (pot, plant) in garden.plants where plant.isDead { garden.remove(pot) }
+        }
     }
 
     func setWatersItself(_ on: Bool) {
@@ -88,22 +140,49 @@ final class GardenStore {
         change { $0.setHidden(on, days: days, today: today) }
     }
 
+    /// What today's pill does for the garden, for the pill taken screen, which opens before the
+    /// log. Nil for a late log, a frozen garden, or a pill that pays no seed. Nothing is kept.
+    func pillRow(after log: PillStore.TodayLog?, from store: PillStore) -> GardenPillRow? {
+        guard case .due = log else { return nil }
+        #if DEBUG
+        if let sample {
+            let today = DayStamp(store.today)
+            return garden.pillRow(settling: [GardenDay(day: today, kind: .onTrack, streak: sample.streakTakingToday)], today: today)
+        }
+        #endif
+        let (days, today) = gardenDays(from: store, takingToday: true)
+        return garden.pillRow(settling: days, today: today)
+    }
+
+    /// What today is when it has nothing to take, for the hint row and the Home card. A debug
+    /// sample does not follow the pack, so it brings its own.
+    func rest(from store: PillStore) -> GardenHint.Rest? {
+        #if DEBUG
+        if let sample { return sample.rest }
+        #endif
+        return GardenHint.Rest(store.scheduleSnapshot(for: store.today))
+    }
+
     /// The log from the garden's first day. A debug sample settles against none of it.
-    private func gardenDays(from store: PillStore) -> (days: [GardenDay], today: DayStamp) {
+    private func gardenDays(from store: PillStore, takingToday: Bool = false) -> (days: [GardenDay], today: DayStamp) {
         guard followsStreak else { return ([], garden.today ?? DayStamp(store.today)) }
-        return (store.gardenDays(after: garden.firstDay.map { $0.advanced(by: -1) }), DayStamp(store.today))
+        return (store.gardenDays(after: garden.firstDay.map { $0.advanced(by: -1) }, takingToday: takingToday), DayStamp(store.today))
     }
 
     #if DEBUG
     /// A sample stops following the streak until relaunch. Starting over follows it again.
     func take(_ request: DebugRequest) {
         switch request {
-        case .show(let sample):
-            followsStreak = false
-            garden = sample
+        case .show(let sample, let today):
+            self.sample = sample
+            garden = sample.garden(today: today)
+            if let owesNote = sample.owesDriedOutNote { setDriedOutNoteSeen(!owesNote) }
+            debugPlanting = sample.planting
         case .startOver:
-            followsStreak = true
+            sample = nil
             garden = Garden()
+            setDriedOutNoteSeen(false)
+            debugPlanting = .idle
         }
         save()
     }
@@ -129,6 +208,22 @@ final class GardenStore {
 extension GardenPlant {
     /// The rig's growth, 0 planted to 4 grown.
     var growth: Double { Double(stage.rawValue) }
-    /// The rig's dryness, 0 fresh to 3 dried. A dead plant is drawn dried.
-    var dryness: Double { Double(min(condition.rawValue, GardenPlant.Condition.dried.rawValue)) }
+    /// The rig's dryness, 0 fresh to 4 dead.
+    var dryness: Double { Double(condition.rawValue) }
+}
+
+private extension GardenHint.Rest {
+    /// Nil on a day with something to take. Only a pill pack numbers its break days: a patch or
+    /// ring week off starts on the hormone-active day it comes off, so its count would be one off.
+    init?(_ snapshot: PillScheduleSnapshot?) {
+        guard let snapshot, !snapshot.countsTowardAdherence else { return nil }
+        let pack = snapshot.pack
+        let day = snapshot.cycleDayIndex - pack.activeDays + 1
+        let days = pack.cycleLength - pack.activeDays
+        if snapshot.isBreak, pack.method == .pill, days > 0, (1...days).contains(day) {
+            self = .breakDay(day, of: days)
+        } else {
+            self = .day
+        }
+    }
 }

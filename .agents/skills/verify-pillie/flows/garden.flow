@@ -16,7 +16,7 @@ sleep 3
 shot watered-and-grown
 
 openurl pillie://debug/garden?days=12&missed=2
-wait text "Can is empty" 10
+wait text "2 missed days" 10
 sleep 2
 shot two-days-missed
 

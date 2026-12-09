@@ -10,6 +10,8 @@ import StoreKit
 
 struct HomeView: View {
     @Environment(PillStore.self) var store
+    /// Nil while the garden switch is off.
+    @Environment(GardenStore.self) private var gardenStore: GardenStore?
     @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -33,6 +35,8 @@ struct HomeView: View {
     @State private var dishSpot = ScreenSpot()
     /// The streak and the week the shake screen ends on, read before the log.
     @State private var shakeStreak: ShakeStreak?
+    /// What the pill does for the garden, also read before the log.
+    @State private var shakeGarden: GardenPillRow?
     @State private var showBlockingSetup = false
     @State private var blockingEditorSurface: AnalyticsBlockerSetupSurface = .homeBlockingCard
     @State private var showBlockingPaywall = false
@@ -466,6 +470,13 @@ struct HomeView: View {
                             .modifier(FadeInUp(appeared: appeared, delay: 0.2))
                             .transition(.opacity)
                         }
+
+                        // Under the pack, which keeps its size: the page grows and scrolls.
+                        if let gardenStore {
+                            HomeGardenCard(gardenStore: gardenStore)
+                                .modifier(FadeInUp(appeared: appeared, delay: 0.25))
+                                .transition(.opacity)
+                        }
                     }
                     .padding(.top, strip == nil ? 18 : 8)
                     .animation(slotChange, value: strip)
@@ -596,6 +607,7 @@ struct HomeView: View {
                 ShakeConfirmView(
                     action: shown.action,
                     streak: shakeStreak,
+                    garden: shakeGarden,
                     origin: { shakeOrigin(tone: state.tone, card: state.card) },
                     onConfirm: { landCheckIn(shown) },
                     onLeave: shakeLeft,
@@ -768,6 +780,7 @@ struct HomeView: View {
             stripAtShake = screenState.strip
             shake = .covered
             shakeStreak = ShakeStreak(before: store.currentStreak, week: store.shakeWeek(after: shakeLog))
+            shakeGarden = gardenStore?.pillRow(after: shakeLog, from: store)
             // The card grows into the screen itself, so the cover arrives with no slide of its own.
             withoutAnimation { showShakeConfirm = true }
             tabCapsule?.setCovered(true)

@@ -5851,6 +5851,76 @@
       "it": "Un annaffiatoio ha coperto questo giorno."
     },
     {
+      "issue": "ENG-294",
+      "table": "Localizable",
+      "key": "garden.shelf.sheet.title",
+      "create": true,
+      "comment": "Garden, shelf sheet (ENG-294): title when the person holds enough seeds to open the next shelf early. %lld = the shelf's number [standard]",
+      "en": "Open shelf %lld now?",
+      "de": "Regal %lld jetzt öffnen?",
+      "it": "Aprire la mensola %lld adesso?"
+    },
+    {
+      "issue": "ENG-294",
+      "table": "Localizable",
+      "key": "garden.shelf.sheet.title_short",
+      "create": true,
+      "comment": "Garden, shelf sheet (ENG-294): title when the person does not hold enough seeds yet. %lld = the shelf's number [standard]",
+      "en": "Shelf %lld",
+      "de": "Regal %lld",
+      "it": "Mensola %lld"
+    },
+    {
+      "issue": "ENG-294",
+      "table": "Localizable",
+      "key": "garden.shelf.sheet.body",
+      "create": true,
+      "comment": "Garden, shelf sheet (ENG-294). %1$@ = days left such as '4 days', %2$@ = the streak that opens it such as '7 days in a row', %3$@ = the price such as '15 seeds'. The three phrases are inserted as they are [standard]",
+      "en": "It opens by itself in %1$@, at %2$@. Or open it today for %3$@.",
+      "de": "Es öffnet sich von selbst: %2$@ (noch %1$@). Oder öffne es heute für %3$@.",
+      "it": "Si apre da sola tra %1$@, con %2$@. Oppure aprila oggi per %3$@."
+    },
+    {
+      "issue": "ENG-294",
+      "table": "Localizable",
+      "key": "garden.shelf.sheet.body_short",
+      "create": true,
+      "comment": "Garden, shelf sheet (ENG-294), not enough seeds. %1$@ = days left such as '4 days', %2$@ = the streak such as '7 days in a row', %3$@ = the price such as '15 seeds', %4$lld = the seeds the person holds. The phrases are inserted as they are [standard]",
+      "en": "It opens by itself in %1$@, at %2$@. Opening it today costs %3$@ and you have %4$lld.",
+      "de": "Es öffnet sich von selbst: %2$@ (noch %1$@). Heute kostet es %3$@, du hast %4$lld.",
+      "it": "Si apre da sola tra %1$@, con %2$@. Aprirla oggi costa %3$@ e ne hai %4$lld."
+    },
+    {
+      "issue": "ENG-294",
+      "table": "Localizable",
+      "key": "garden.shelf.open_for",
+      "create": true,
+      "comment": "Garden, shelf sheet (ENG-294): the button that opens the shelf. A seed picture sits before it. %lld = the price in seeds [standard]",
+      "en": "Open for %lld",
+      "de": "Für %lld öffnen",
+      "it": "Apri per %lld"
+    },
+    {
+      "issue": "ENG-294",
+      "table": "Localizable",
+      "key": "garden.shelf.wait",
+      "create": true,
+      "comment": "Garden, shelf sheet (ENG-294): closes the sheet without opening the shelf, to wait for the streak [standard]",
+      "en": "Wait",
+      "de": "Warten",
+      "it": "Aspetta"
+    },
+    {
+      "issue": "ENG-294",
+      "table": "Localizable",
+      "key": "garden.shelf.new",
+      "create": true,
+      "comment": "Garden wall (ENG-294): chip over a shelf the streak just opened, shown once [standard]",
+      "en": "New shelf",
+      "de": "Neues Regal",
+      "it": "Nuova mensola"
+    },
+    {
       "issue": "garden-plus",
       "table": "Commerce",
       "key": "paywall.feature.garden.compact",

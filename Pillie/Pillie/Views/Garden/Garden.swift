@@ -30,6 +30,12 @@ struct Garden: Codable, Equatable {
     private(set) var bestStreak = 0
     /// Shelves opened with seeds ahead of their streak, counted from shelf two.
     private(set) var shelvesBought = 0
+    /// The top shelf the streak opened, until the wall has been seen with it. Bought shelves are
+    /// never marked.
+    private(set) var newShelf: Int?
+    /// The garden began with a streak that opened shelves, and the wall has not been seen yet.
+    /// Optional so a garden saved without it still decodes.
+    private var beganAhead: Bool?
     private(set) var watersItself = false
     private(set) var isHidden = false
     /// No Pillie Plus.
@@ -64,9 +70,18 @@ struct Garden: Codable, Equatable {
 
     var potCount: Int { shelves * Self.potsPerShelf }
 
+    /// The days in a row behind the shelves a new garden opened with. Nil once the wall has been seen.
+    var headStart: Int? { beganAhead == true ? bestStreak : nil }
+
     /// What opens the next shelf. Nil once every shelf is open.
     var nextShelf: GardenShelf.Unlock? {
         GardenShelf.unlocks.indices.contains(shelves - 1) ? GardenShelf.unlocks[shelves - 1] : nil
+    }
+
+    /// `streak` is the one on Home. Nil once every shelf is open, or while the garden is frozen.
+    func shelfOffer(streak: Int) -> ShelfOffer? {
+        guard !isFrozen, let unlock = nextShelf else { return nil }
+        return ShelfOffer(shelf: shelves + 1, unlock: unlock, daysLeft: max(1, unlock.streak - streak), seeds: seeds)
     }
 
     var water: GardenWaterLevel {
@@ -75,14 +90,28 @@ struct Garden: Codable, Equatable {
         return plants.keys.contains(where: canWater) ? .full : .poured
     }
 
+    /// Missed days behind today since the last day on track that no can has covered. Breaks and
+    /// frozen days pause it.
+    var missedDays: Int {
+        guard let today else { return 0 }
+        return currentRun(before: today).count { !$0.frozen && !coveredDays.contains($0.day) }
+    }
+
     /// Nil when there is nothing to buy: no missed day behind today, every one covered, or the
-    /// wall already dead, which a can never undoes.
+    /// wall already dead, which a can never undoes. A missed day lived frozen dried nothing, so
+    /// no can covers it.
     var canOffer: CanOffer? {
         guard !isFrozen, let today else { return nil }
+        let open = currentRun(before: today).filter { !$0.frozen && !coveredDays.contains($0.day) }.map(\.day).sorted()
+        guard !open.isEmpty, open.count < Self.fatalRun else { return nil }
+        return CanOffer(days: open)
+    }
+
+    /// Cans covered every missed day behind today, and none was lived frozen, which no can covers.
+    var isRunCovered: Bool {
+        guard !isFrozen, let today else { return false }
         let run = currentRun(before: today)
-        let open = run.filter { !coveredDays.contains($0) }
-        guard let oldest = open.min(), open.count < Self.fatalRun else { return nil }
-        return CanOffer(day: oldest, missedDays: open.count, keepsStreak: run.count <= 2 && open.count == 1)
+        return !run.isEmpty && run.allSatisfy { !$0.frozen && coveredDays.contains($0.day) }
     }
 
     func canAfford(_ kind: PlantKind) -> Bool { seeds >= kind.row.price }
@@ -90,6 +119,8 @@ struct Garden: Codable, Equatable {
     func canPlant(_ kind: PlantKind, in pot: Int) -> Bool {
         today != nil && !isFrozen && (0..<potCount).contains(pot) && plants[pot] == nil && canAfford(kind)
     }
+
+    var hasEmptyPot: Bool { (0..<potCount).contains { plants[$0] == nil } }
 
     func canWater(_ pot: Int) -> Bool {
         guard !isFrozen, let can, let plant = plants[pot], !plant.isDead else { return false }
@@ -139,6 +170,9 @@ struct Garden: Codable, Equatable {
         bestStreak = max(bestStreak, days.map(\.streak).max() ?? 0)
         if shelves > shelvesBefore {
             changes += (shelvesBefore + 1...shelves).map { .shelfOpened(shelf: $0, by: .streak) }
+            // On the very first settle every shelf is new, so none is marked: the hint row says
+            // what the streak opened instead.
+            if self.today != nil { newShelf = shelves } else { beganAhead = true }
         }
         if watersItself {
             changes += water(plants.keys.sorted(), from: .itself)
@@ -268,13 +302,13 @@ struct Garden: Codable, Equatable {
         return fatal
     }
 
-    /// The missed days behind today since the last day on track, newest first. Breaks and frozen
-    /// days pause it, so it survives the first day back.
-    private func currentRun(before today: DayStamp) -> [DayStamp] {
-        var run: [DayStamp] = []
+    /// The missed days behind today since the last day on track, newest first, with whether each
+    /// was lived frozen. Breaks pause it, so it survives the first day back.
+    private func currentRun(before today: DayStamp) -> [(day: DayStamp, frozen: Bool)] {
+        var run: [(day: DayStamp, frozen: Bool)] = []
         for (day, applied) in ledger.sorted(by: { $0.key > $1.key }) where day < today {
             if applied.kind == .onTrack { break }
-            if applied.kind == .missed, !applied.frozen { run.append(day) }
+            if applied.kind == .missed { run.append((day, applied.frozen)) }
         }
         return run
     }
@@ -314,8 +348,17 @@ struct Garden: Codable, Equatable {
         balance -= Self.canPrice
         coveredDays.insert(offer.day)
         let lifted = step(plantsBy: nil) { $0.recover() }
-        return [.canBought(covering: offer.day, keepsStreak: offer.keepsStreak)]
+        return [.canBought(covering: offer.day)]
             + (lifted > 0 ? [.recovered(plants: lifted, by: .boughtCan)] : [])
+    }
+
+    /// Buys `count` cans at once, or none when the open days or the seeds fall short.
+    @discardableResult
+    mutating func buyCans(_ count: Int) -> [GardenChange] {
+        guard let offer = canOffer, (1...offer.missedDays).contains(count), seeds >= count * Self.canPrice else { return [] }
+        var changes: [GardenChange] = []
+        for _ in 0..<count { changes += buyCan() }
+        return changes
     }
 
     @discardableResult
@@ -324,6 +367,11 @@ struct Garden: Codable, Equatable {
         balance -= price
         shelvesBought = shelves
         return [.shelfOpened(shelf: shelves, by: .seeds(price))]
+    }
+
+    mutating func shelfSeen() {
+        newShelf = nil
+        beganAhead = nil
     }
 
     /// Turning it on with water in the can pours it.
@@ -413,19 +461,23 @@ extension Garden {
         balance = seeds
     }
 
+    /// Like the fills below, it clears the new-shelf mark, so a set-up wall shows no chip.
     mutating func debugOpen(shelves: Int) {
         shelvesBought = max(shelvesBought, min(shelves, GardenShelf.unlocks.count + 1) - 1)
+        newShelf = nil
     }
 
     /// Opens every shelf and fills every pot, alternating `kinds`, at every stage in turn.
     mutating func debugFillEveryPot(with kinds: [PlantKind], wateredOn day: DayStamp) {
         shelvesBought = GardenShelf.unlocks.count
         plants = [:]
+        newShelf = nil
         debugFill(pots: potCount, with: kinds, wateredOn: day)
     }
 
     /// Plants the first `count` pots of the open shelves, alternating `kinds`, at every stage in turn.
     mutating func debugFill(pots count: Int, with kinds: [PlantKind], wateredOn day: DayStamp) {
+        newShelf = nil
         for pot in 0..<min(count, potCount) {
             var plant = GardenPlant(kind: kinds[pot % kinds.count], plantedOn: day)
             for _ in 0..<pot % GardenPlant.Stage.allCases.count { _ = plant.water(on: day) }

@@ -24,8 +24,8 @@ struct GardenWateringTests {
 
     @Test("A full can in the tray: drag it to pour, or Water all")
     func canFull() {
-        let hint = GardenHint(Self.garden(plants: 10), isBreakDay: false)
-        #expect(hint == .canFull)
+        let hint = GardenHint(Self.garden(plants: 10), rest: nil)
+        #expect(hint == .canFull(worn: nil))
         #expect(hint.statusKey == "garden.status.can_full")
         #expect(hint.hintKey == "garden.hint.drag_to_pour")
         #expect(hint.action == .waterAll)
@@ -35,7 +35,7 @@ struct GardenWateringTests {
 
     @Test("The can lifted with water: hold it over a plant, and no button")
     func canLifted() {
-        let hint = GardenHint(Self.garden(plants: 10), isBreakDay: false, canIsLifted: true)
+        let hint = GardenHint(Self.garden(plants: 10), rest: nil, canIsLifted: true)
         #expect(hint == .holdOverPlant)
         #expect(hint.statusKey == "garden.status.can_full")
         #expect(hint.hintKey == "garden.hint.hold_over_plant")
@@ -47,7 +47,7 @@ struct GardenWateringTests {
     func plantsToGo() {
         var garden = Self.garden(plants: 10)
         for pot in 0..<4 { garden.pour(pot) }
-        let hint = GardenHint(garden, isBreakDay: false)
+        let hint = GardenHint(garden, rest: nil)
         #expect(garden.potsToWater == [4, 5, 6, 7, 8, 9])
         #expect(hint == .plantsToGo(6))
         #expect(hint.statusKey == "garden.status.can_full")
@@ -58,20 +58,20 @@ struct GardenWateringTests {
 
     @Test("Rain on the second shelf from the bottom of four reads shelf 3 of 4, and the can is pouring")
     func raining() {
-        let hint = GardenHint(Self.garden(plants: 10), isBreakDay: false, rainShelf: 1)
+        let hint = GardenHint(Self.garden(plants: 10), rest: nil, rainShelf: 1)
         #expect(hint == .raining(shelf: 3, of: 4))
         #expect(hint.statusKey == "garden.status.watering")
         #expect(hint.hintKey == "garden.hint.shelf_of")
         #expect(hint.action == nil)
         #expect(hint.can == .pouring)
-        #expect(GardenHint(Self.garden(plants: 10), isBreakDay: false, rainShelf: 3) == .raining(shelf: 1, of: 4))
+        #expect(GardenHint(Self.garden(plants: 10), rest: nil, rainShelf: 3) == .raining(shelf: 1, of: 4))
     }
 
     @Test("Every plant poured: all watered, the can reads tomorrow, no button")
     func allWatered() {
         var garden = Self.garden(plants: 10)
         garden.pourAll()
-        let hint = GardenHint(garden, isBreakDay: false)
+        let hint = GardenHint(garden, rest: nil)
         #expect(garden.water == .poured)
         #expect(hint == .allWatered)
         #expect(hint.action == nil)
@@ -80,14 +80,16 @@ struct GardenWateringTests {
 
     @Test("A full can and nothing planted offers no button")
     func nothingToWater() {
-        let hint = GardenHint(Self.garden(plants: 0), isBreakDay: false)
-        #expect(hint == .nothingToWater)
+        let hint = GardenHint(Self.garden(plants: 0), rest: nil)
+        #expect(hint == .nothingPlanted(.canWaits, can: .full))
         #expect(hint.action == nil)
     }
 
     @Test("An empty can lifted anyway still reads Can is empty")
     func emptyCanLifted() {
-        let hint = GardenHint(Garden(), isBreakDay: false, canIsLifted: true)
+        var garden = Garden()
+        garden.settle([GardenDay(day: Self.today, kind: .rest, streak: 0)], today: Self.today)
+        let hint = GardenHint(garden, rest: nil, canIsLifted: true)
         #expect(hint == .canEmpty)
         #expect(hint.statusKey == "garden.status.can_empty")
         #expect(hint.hintKey == "garden.hint.pill_fills")
@@ -100,26 +102,28 @@ struct GardenWateringTests {
         var garden = Self.garden(plants: 10)
         garden.setWatersItself(true)
         let taken = Date(timeIntervalSince1970: 1_796_000_000)
-        let hint = GardenHint(garden, isBreakDay: false, pillTakenAt: taken)
+        let hint = GardenHint(garden, rest: nil, pillTakenAt: taken)
         #expect(hint == .itself(.watered(at: taken)))
         #expect(hint.statusKey == "garden.status.watered_at")
         #expect(hint.hintKey == "garden.hint.with_your_pill")
         #expect(hint.action == nil)
         #expect(hint.can == nil)
-        #expect(GardenHint(garden, isBreakDay: false).statusKey == "garden.status.watered")
+        #expect(GardenHint(garden, rest: nil).statusKey == "garden.status.watered")
     }
 
     @Test("Watering itself before the pill: not watered yet, or resting on a break day")
     func itselfNotWatered() {
         var garden = Garden()
+        garden.settle([GardenDay(day: Self.today, kind: .rest, streak: 0)], today: Self.today)
+        garden.plant(.daisy, in: 0)
         garden.setWatersItself(true)
-        let waiting = GardenHint(garden, isBreakDay: false)
+        let waiting = GardenHint(garden, rest: nil)
         #expect(waiting == .itself(.notWatered))
         #expect(waiting.statusKey == "garden.status.not_watered")
         #expect(waiting.hintKey == "garden.hint.pill_waters")
         #expect(waiting.can == nil)
-        let resting = GardenHint(garden, isBreakDay: true)
-        #expect(resting == .itself(.resting))
+        let resting = GardenHint(garden, rest: .day)
+        #expect(resting == .itself(.resting(.day)))
         #expect(resting.statusKey == "garden.status.resting")
         #expect(resting.hintKey == "garden.hint.nothing_dries")
         #expect(resting.can == nil)
@@ -129,7 +133,7 @@ struct GardenWateringTests {
     func itselfIgnoresTheScreen() {
         var garden = Self.garden(plants: 10)
         garden.setWatersItself(true)
-        #expect(GardenHint(garden, isBreakDay: false, canIsLifted: true, rainShelf: 2) == .itself(.watered(at: nil)))
+        #expect(GardenHint(garden, rest: nil, canIsLifted: true, rainShelf: 2) == .itself(.watered(at: nil)))
     }
 
     // MARK: - The rain

@@ -54,23 +54,98 @@ shelf is clipped to the board's scene box, top shelf first, so a tall plant stan
 the board above and stops at the top of its box. `GardenHint` picks the one hint line from the
 garden's state; `PillieTests/GardenWallTests.swift` proves it and the layout on Linux.
 
+The hint row teaches the first days (ENG-295, board section 13), with no tutorial. With nothing
+planted it reads, first match wins: "5 shelves open, Your 86 days count" on the first visit of
+a garden that began with a streak that opened shelves (`Garden.headStart`: marked on the very first
+settle, read as the best streak so it counts the days since, and cleared with the new-shelf mark
+when the pane is left); "Nothing to water, Plant a
+seed first" while the can is full; "You have 5 seeds, A daisy costs 5. Tap Seeds." with seeds for
+a daisy; or "Resting, Seeds planted today wait for water" on a day with nothing to take. With
+fewer than 5 seeds, in a frozen garden, or while she holds an empty can, it reads as before
+("Can is empty", or a break day). On a worn patch or ring
+day a full can reads "Can is full, Patch on, day 3 of 7" or "Ring in, day 10 of 21" with Water
+all (`GardenHint.Wear`, from today's schedule: a patch counts its own week, a ring the 21 days).
+`PillieTests/GardenFirstDaysTests.swift` lists every hint the row can show, each built from a
+debug link, and fails when a hint has no row.
+
+## Stepping closer (ENG-290)
+
+A tap on a shelf brings it forward at a little over twice the size, with the tapped pot in the
+middle (board section 7). `GardenCloseUp` (pure, `PillieTests/GardenCloseUpTests.swift` on
+Linux) is the geometry: the close shelf's place, where it rests when slid, and the camera
+between the wall and up close. `GardenCloser` is the state and the timing, from
+`docs/design/MOTION.md`: touch down dips the shelf 3 percent, release grows it about the tapped
+pot on Surface open while the wall and the tab capsule fade, then the shelf's name, the pot
+labels, the dots and the tools fade in and rise. The arrow, a pinch or VoiceOver's escape goes
+back: labels first, then the shelf shrinks home on Surface close and the wall fades back.
+With Reduce Motion the two views cross-fade and nothing travels. `GardenCloserView` draws the
+travelling shelf afresh at every size, so it is sharp the whole way, and the scene keeps the
+resting plants' pictures that much sharper (`GardenScene.look(at:)`).
+
+Up close a drag that starts on the pots or the board slides the shelf point for point and
+settles on the nearest pot (a flick goes one pot on). A drag that starts above the soil pushes
+the plants, and a quick flick there also goes one pot on. The can pours the same way, and a
+tap on it still waters every plant.
+
+- Up close: `#gardenCloserTitle` ("Shelf 2"), `#gardenCloserBack`, a label under each planted
+  pot `#gardenCloserLabel0` to `4` ("Tomato, Sprout"), and `#gardenCloserDots`, whose value is
+  the pot in the middle ("3/5"). The tray's `#gardenCan`, `#gardenShears` and `#gardenSeeds`
+  are there. The wall's elements and the tab bar are hidden from the outline.
+- `rm=1` on the debug link steps closer as with Reduce Motion until a link without it.
+
+## Shears (ENG-291)
+
+The shears are dragged out of the tray like the can, on the wall and up close. The blades ride
+above the finger (62 pt up close, 44 on the wall) and cut the first leaf or stem they cross
+(`GardenScene.moveShears`, the rig's `cut(from:to:swipe:)`). A cut falls and grows back with the
+next watering of any kind: by hand, Water all, a garden that waters itself, or the pill. A move
+more sideways than up that crosses a pot's soil line just above or below the soil is a cut at
+the soil (`GardenShears.cutsAtSoil`, `PillieTests/GardenShearsTests.swift` on Linux): a dead
+plant clears at once, a living one, or a seed not up yet, asks first in a sheet. The rest of
+that drag cuts nothing. A cut never gives seeds back. Up close, with the shears in hand, the
+line under the shelf's name reads "Swipe a leaf or a stem to cut it", or "Cut at the soil to
+clear the pot" when a plant on that shelf is dead. VoiceOver removes a plant with the
+"Remove plant" action on `#gardenPotN` or a close-up label.
+
+- The toast under the header is `#gardenToast`: "Cut. It grows back with the next watering."
+  or "Pot cleared". It goes after about 3 s, so `wait text` for it straight after the cut.
+- The sheet: "Remove this plant?", `#gardenRemoveConfirm` (Remove) and `#gardenRemoveKeep`
+  (Keep it).
+- Flow: `garden-shears.flow`, on `pillie://debug/garden?shelves=4&planted=20` (living plants) and
+  `pillie://debug/garden?days=12&missed=4&note=0` (a dead wall, pots 0 to 2 dead). It drives the shears by point: up close two elements carry
+  `#gardenShears`, and a sweep at the soil is one touch in two legs (`touch --down` steps).
+
 ## What a flow can reach
 
 - The tab: `#tabBarGarden`. The header chip is `#gardenSeedChip`, the hint row
   `#gardenStatus` ("Can is full, Drag it to pour").
 - Pots are `#gardenPot0` upward, the first shelf (the lowest) first, five to a shelf.
-  A pot's label is its plant, stage and condition ("Daisy, Bud, Thirsty"), or "Empty pot".
-  Its actions plant a seed with VoiceOver.
+  A pot's label is its plant, stage and condition ("Daisy, Bud, Thirsty", "Daisy, In bloom,
+  Dead"), or "Empty pot".
+  While she carries a seed packet an empty pot is a button labelled "Plant Daffodil", and a
+  tap on any pot drops the packet there.
 - The next shelf's chip is `#gardenLockChip`: "Opens at 7 days in a row, or 15 seeds" over
   the outline above the top shelf, or "Shelf 5 opens at 60 days, or 60 seeds" pinned at the
-  top when four open shelves fill the wall. It does nothing yet (ENG-294).
+  top when four open shelves fill the wall. The outline under it is `#gardenLockRow`
+  (labelled "Shelf 2"). Both are buttons for the shelf's sheet (ENG-294), which a frozen
+  garden never opens.
+- The shelf's sheet, with 15 or more seeds for shelf 2: "Open shelf 2 now?", `#gardenShelfOpen`
+  ("Open for 15") and `#gardenShelfWait` ("Wait"). Short of seeds: "Shelf 2", a disabled
+  `#gardenShelfMissing` ("12 more seeds") and `#gardenShelfClose`. Its days left come from
+  Home's streak (`PillStore.currentStreak`), not from a debug sample's log. Opening takes the
+  seeds and the new shelf fades in once the sheet has gone.
+- `#gardenNewShelf` ("New shelf") sits over a shelf the streak opened, until the Garden pane
+  is left. A bought shelf never has it.
 - On a wall that scrolls, `#gardenShelvesAbove` ("2 more shelves above") and
   `#gardenShelvesBelow` count the shelves out of view.
 - The hint row's button is `#gardenWaterAll`: "Water all" while nothing is poured, "Water
   the rest" once some plants drank. It shows only when the can has water for a planted pot.
 - The tray: the can is `#gardenCan`, labelled "Watering can", its value "Full", "Pouring",
-  "Tomorrow" or "Empty". A drag pours; a tap does nothing. A garden that waters itself has no
-  can. `#gardenShears` and `#gardenSeeds` are there and do nothing yet (ENG-291, ENG-289).
+  "Tomorrow", "Empty" or "Resting". A drag pours; a tap does nothing. A garden that waters itself has no
+  can. `#gardenShears` is dragged out to cut (below).
+  `#gardenSeeds` opens the seed menu, and holds the carried packet (labelled with its plant)
+  while she plants. `#gardenCancelCarry` is the Cancel pill in the hint row, in place of Water all.
+- The seed menu and planting: see "The seed menu" below.
 
 ## Debug link
 
@@ -79,50 +154,80 @@ read by `GardenDebugLink` in `GardenDebugSamples.swift`) turns the switch on and
 Garden tab on a garden lived through the real rules, opened once a day, from a log pattern:
 
 - `log=TTTMMRRT`: one letter a day, T on track, M missed, R rest. The last letter is today.
+- `streak=N` is the run already going before the log's first day, so `days=0&streak=86` is a
+  garden that starts on an update with an 86-day streak and today's pill not taken: it opens
+  five shelves on its first settle and the hint row says so.
 - Or the shorthand `days=N` (default 9), `missed=M`, `rest=K`: N days on track, M missed, then
   K rest days, at least one after missed days. `days=0` alone is a first visit.
 - Every on-track day plants the first empty pot as seeds allow, and every day's water but
-  today's is poured. `water=poured` pours today's too.
-- `cans=N` buys N watering cans on the first day back from missed days. Nothing is planted
-  before that day, so the seeds are there. `MainTabs` mirrors the sample's covered days into
+  today's is poured. `water=poured` pours today's too. `bare=1` plants nothing.
+- `cans=N` buys up to N watering cans, as many as are on offer, on the first day after missed
+  days that is not missed, with the seeds they cost added first. `MainTabs` mirrors the sample's covered days into
   `PillStore.canCoveredDays`, so Home and History bridge the real streak when the covered day
   is one the real pill log also missed (`garden-covered-day.flow`).
+- `menu=1` opens the garden with the seed menu up, and `carry=<kind>` (`carry=daffodil`)
+  opens it carrying that plant's packet. `carry` wins when both are given.
 - Then `seeds=S` sets the seeds, `shelves=K` opens shelves (1 to 6), `full=1` opens six
   shelves and plants all thirty pots (daisy and tomato in turn, every stage in turn),
   `planted=N` plants the first N pots of the open shelves the same way,
   `itself=1` waters itself, `hidden=1` hides it and `plus=off` settles it without Plus.
+- A sample whose log reaches 7 days in a row (`days=7`, and the default 9) shows shelf 2 with
+  `#gardenNewShelf`, because it settles day by day. `shelves=`, `full=` and `planted=` clear
+  the mark.
+- `break=N` (1 to 7) makes today break day N of 7 in the hint row. A sample does not follow
+  the pill log, so the hint row takes today from the sample: without `break` today has a pill
+  to take, whatever the real pack says.
+- `patch=D` (1 to 7) or `ring=D` (1 to 21) makes today worn day D of a patch's 7 or a ring's 21
+  in the hint row. Like `break`, it is read from the sample, not the real pack.
+- `note=1` forgets that "The garden dried out" was seen, so a sample with a dead plant shows it
+  again. `note=0` marks it seen. Without `note` the flag is left as it is.
 
 A sample stops following the streak until the app relaunches. `switch=on` only turns the
 switch on: the real garden, following the real log. `switch=on&reset=1` also replaces the
-saved garden (`garden.v2`) with a new one that follows the log again, so a flow starts from a
-new garden. `switch=off` turns the switch off. Open `/plus-home` first.
+saved garden (`garden.v2`) with a new one that follows the log again and forgets the note
+(`garden.driedOutNoteSeen`), so a flow starts from a new garden. `switch=off` turns the switch off. Open `/plus-home` first.
 
 Each state, with what a flow can assert (the seed chip's label, pot labels by id, and the
 status row's words):
 
 | State | Link | Seed chip | Pots | Status |
 | --- | --- | --- | --- | --- |
-| A first visit | `pillie://debug/garden?days=0` | Seeds, 5 | Five, every one "Empty pot" | Can is empty |
+| A first visit | `pillie://debug/garden?days=0` | Seeds, 5 | Five, every one "Empty pot" | You have 5 seeds, A daisy costs 5. Tap Seeds. The can reads Empty |
+| Updating with an 86-day streak | `pillie://debug/garden?days=0&streak=86` | Seeds, 5 | Twenty-five, every one "Empty pot", no `#gardenNewShelf` | 5 shelves open, Your 86 days count |
+| A full can and nothing planted | `pillie://debug/garden?days=1&bare=1` | Seeds, 6 | Five, every one "Empty pot" | Nothing to water, Plant a seed first |
+| A first visit on a break day | `pillie://debug/garden?days=0&break=3` | Seeds, 5 | Five, every one "Empty pot" | Resting, Seeds planted today wait for water. The can reads Resting |
+| A worn patch day | `pillie://debug/garden?days=9&patch=3` | Seeds, 2 | As nine days | Can is full, Patch on, day 3 of 7, Water all |
+| A worn ring day | `pillie://debug/garden?days=9&ring=10` | Seeds, 2 | As nine days | Can is full, Ring in, day 10 of 21, Water all |
 | A streak of nine days | `pillie://debug/garden?days=9` | Seeds, 2 | Ten. `#gardenPot0` "Daisy, In bloom", `#gardenPot2` "Daisy, Leaves", `#gardenPot3` "Empty pot" | Can is full |
-| Two missed days in a row | `pillie://debug/garden?days=12&missed=2` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Wilting", `#gardenPot3` "Daisy, Sprout, Wilting" | Can is empty |
-| A break week | `pillie://debug/garden?days=21&rest=7` | Seeds, 0 | Fifteen. `#gardenPot5` "Daisy, Bud", `#gardenPot6` "Daisy, Sprout" | Can is empty |
-| A break in the middle of missed days | `pillie://debug/garden?log=TTTTTTTTTTTTTTMMRRMR` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Dried out", three missed days, not dead | Can is empty |
-| The first day back, pill taken | `pillie://debug/garden?log=TTTTTTTTTMMT` | Seeds, 3 | `#gardenPot0` "Daisy, In bloom, Wilting" | Can is full |
-| A dead wall | `pillie://debug/garden?days=12&missed=4` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Dried out" (dead is drawn dried) | Can is empty |
+| One missed day | `pillie://debug/garden?days=12&missed=1` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Thirsty" | Thirsty, 1 missed day |
+| Two missed days in a row | `pillie://debug/garden?days=12&missed=2` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Wilting", `#gardenPot3` "Daisy, Sprout, Wilting" | Wilting, 2 missed days |
+| Three missed days in a row | `pillie://debug/garden?days=12&missed=3` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Dried out" | Dried out, One more and they die |
+| A break week | `pillie://debug/garden?days=21&rest=7` | Seeds, 0 | Fifteen. `#gardenPot5` "Daisy, Bud", `#gardenPot6` "Daisy, Sprout" | Can is empty (no `break`, so today has a pill to take) |
+| Day 3 of a break week | `pillie://debug/garden?days=21&rest=3&break=3` | Seeds, 0 | As a break week | Resting, Break day 3 of 7. Nothing dries. The can reads Resting |
+| A break after missed days | `pillie://debug/garden?log=TTTTTTTTTTTTTTMMRR&break=2` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Wilting" | Resting, Break day 2 of 7 |
+| A break in the middle of missed days | `pillie://debug/garden?log=TTTTTTTTTTTTTTMMRRMR` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Dried out", three missed days, not dead | Dried out, One more and they die |
+| The first day back, pill taken | `pillie://debug/garden?log=TTTTTTTTTMMT` | Seeds, 3 | `#gardenPot0` "Daisy, In bloom, Wilting" | Can is full, 2 missed days, and `#gardenBuyCan` |
+| A dead wall | `pillie://debug/garden?days=12&missed=4&note=0` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Dead" | Water no longer helps, Cut them at the soil and replant |
+| A dead wall, the note owed | `pillie://debug/garden?days=12&missed=4&note=1` | Seeds, 0 | As a dead wall | The sheet `#gardenDriedOutNote` over it |
 | 40 seeds | `pillie://debug/garden?seeds=40` | Seeds, 40 | As nine days | Can is full |
 | Four shelves open | `pillie://debug/garden?shelves=4` | Seeds, 2 | Twenty, up to `#gardenPot19` | Can is full |
 | A half-planted wall of four shelves | `pillie://debug/garden?shelves=4&planted=10` | Seeds, 2 | Twenty. `#gardenPot0` "Daisy, Seed", `#gardenPot1` "Tomato, Sprout", `#gardenPot4` "Daisy, In bloom", `#gardenPot10` "Empty pot" | Can is full |
+| The shelf sheet, enough seeds | `pillie://debug/garden?days=3&seeds=16` | Seeds, 16 | Five | Can is full |
+| The shelf sheet, short of seeds | `pillie://debug/garden?days=3&seeds=3` | Seeds, 3 | Five | Can is full |
+| A shelf the streak opened | `pillie://debug/garden?days=7` | Seeds, 0 | Ten, `#gardenNewShelf` over shelf 2 | Can is full |
+| Four shelves after a streak ended | `pillie://debug/garden?shelves=4&days=0&seeds=14` | Seeds, 14 | Twenty, every one "Empty pot", lock chip pinned | You have 14 seeds |
+| Five shelves open | `pillie://debug/garden?shelves=5&seeds=31` | Seeds, 31 | Twenty-five | Can is full |
 | A full wall of thirty | `pillie://debug/garden?full=1` | Seeds, 2 | `#gardenPot0` "Daisy, Seed", `#gardenPot1` "Tomato, Sprout", `#gardenPot4` "Daisy, In bloom", `#gardenPot29` "Tomato, Ripe" | Can is full |
 | Waters itself | `pillie://debug/garden?itself=1` | Seeds, 2 | `#gardenPot2` "Daisy, Bud" | Watered, or Watered at the time today's pill was taken. No `#gardenCan` |
 | Hidden | `pillie://debug/garden?hidden=1` | Seeds, 2 | `#gardenPot2` "Daisy, Leaves" | All watered |
 | No Pillie Plus | `pillie://debug/garden?plus=off` | Seeds, 2 | Not reachable: `GardenLockedView` replaces the wall and tray (below) | n/a |
 | The real garden | `pillie://debug/garden?switch=on` | The saved garden's | The saved garden's | Follows the log |
-| A new real garden | `pillie://debug/garden?switch=on&reset=1` | Seeds, 5, or 6 if today is logged | Every one "Empty pot", five unless the current streak opens more shelves | Follows today |
+| A new real garden | `pillie://debug/garden?switch=on&reset=1` | Seeds, 5, or 6 if today is logged | Every one "Empty pot", five unless the current streak opens more shelves | You have 5 seeds, or Nothing to water once today is logged, or the shelves a streak opened (`garden-first.flow`) |
 
 A hidden garden reads "All watered" because no plant can take water; with no Pillie Plus the
-tab shows its own locked screen instead (below). Hiding does not yet remove the tab or the Home
-card: that screen is a later ticket. `GardenTests` builds every state above from the same
-parser, so the table's values are proved on Linux.
+tab shows its own locked screen instead (below). Hiding does not yet
+remove the tab or the Home card: that screen is a later ticket. `GardenTests`, `GardenMissedTests` and
+`GardenFirstDaysTests` build every state above from the same parser, so the table's values are proved on Linux.
 
 ## Locked (no Pillie Plus)
 
@@ -141,6 +246,39 @@ can, shears, Seeds, or pot actions reachable. Under it, one line, `#gardenLocked
 - Plus back (`pillie://debug/garden?days=9`, no `plus=off`): `GardenView` again, the wall as it
   was.
 
+## The seed menu (ENG-289)
+
+Seeds in the tray opens the menu (`Views/Garden/SeedMenu/`, board sections 8 and 14,
+`plants-r5/board/app.js` `picker`). It always opens, whatever the garden's state. It lists every
+plant a batch has drawn (`PlantRecipe.drawn`) in three tabs, Flowers, Food and Herbs, each with
+its count, three across, scrolling with a fade at the foot. A tile shows the plant fully grown,
+drawn once by the engine (`SeedPictures`, one picture a frame, kept for the session), its name,
+what it goes into the soil as, and its price. A plant she cannot afford is faded and can still
+be picked. The menu opens on the first plant she can afford in the first tab that has one, and a
+tab opens on its first affordable plant (`SeedCatalog`).
+
+The footer is `SeedOffer` (`SeedMenuTypes.swift`), in this order: every pot full ("Every pot
+is full", a grey "No empty pot"), no seeds at all ("No seeds yet", no button), not enough ("Costs
+20. You have 13.", a grey "7 more seeds"), or the plant ("Goes in as a bulb. Grown after 4
+waterings.", a dark "Plant for 10"). `GardenPlanting` is the one planting state on the screen:
+idle, choosing, carrying a plant, or just planted.
+
+Plant closes the menu and she carries the packet: it waits in the tray where Seeds was, the hint
+row reads the plant's name and "Drop it on an empty pot" with Cancel at its end, and every empty
+pot on the shelves in view rings. She taps an empty pot, or drags the packet up to one; the ring
+under her finger turns solid. An empty pot takes it: the seeds go (`Garden.plant`), the badge
+"10 spent" shows over the pot for two seconds, and the hint row reads "Planted, It comes up
+with the next watering" for four. A taken pot shows "This pot is taken" for two seconds and she
+keeps carrying; a drop off the pots goes back to the tray. Cancel ends the carry. Nothing is
+spent except by `Garden.plant`. `PillieTests/GardenSeedMenuTests.swift` proves the footer, the
+opening plant, the link items and the spending rules on Linux.
+
+What a flow can reach: `#seedMenu` (the sheet), `#seedMenuCount` ("Seeds, 13"),
+`#seedTab.flowers`, `#seedTab.food` and `#seedTab.herbs` ("Flowers, 12", selected trait),
+`#seedTile.<kind>` ("Daffodil, Bulb, 10 seeds", selected trait), `#seedMenuTitle` (the footer's
+first line), `#seedMenuPlant` (the button, whenever there is one), `#gardenCancelCarry`,
+`#gardenPotTaken` (the tip) and `#gardenSeedsSpent` (the badge).
+
 ## A watering can keeps the streak (ENG-281)
 
 A run of one or two missed days, every one covered by a bought can, neither adds to the
@@ -149,6 +287,97 @@ day still reads as missed everywhere but the streak: the pill log, `scheduleSnap
 reminders, pack position and blocking do not change, and the garden still counts the day as
 missed. History's day card for a covered missed day adds one sage line, "A watering can
 covered this day." (`history.day.can_covered`), above the same buttons any missed day gets.
+
+## Buying a watering can (ENG-293)
+
+After a missed day the can is empty and cans are for sale, one for each missed day behind
+today that no can covered (`Garden.canOffer`). A can costs 10 seeds, covers the oldest open
+day and lifts every dry plant a step. It never grows a plant and never touches the pill log.
+The offer lasts until the end of the first day back, so the pill can come first. Four missed
+days kill the wall and nothing is for sale. A missed day lived frozen is not for sale: it dried
+nothing. `CanOffer` is only the days for sale. Whether cans keep the streak is the streak's
+to say, never the garden's: the garden's ledger starts on its first day and reads a day before
+tracking as rest, so it cannot see the whole run. Cans keep the streak when
+`PillStore.streak(alsoCovering: offer.days)` is longer than `currentStreak`.
+`Garden.buyCans` buys one or two at once, saved as one change.
+
+- While cans are for sale the hint row reads as it would (with the offer's count of missed
+  days when the row is not about dry or dead plants) and its button is `#gardenBuyCan`, "Buy a
+  can" with a seed and 10, in place of Water all. Not while the can is lifted or Water all
+  rains. A garden that waters itself shows it the same way, with no can in the tray. When Buy
+  a can took Water all's place, `#gardenStatus` carries a VoiceOver action, "Water all", that
+  rains as the button would.
+- Once cans cover every missed day behind today, none of it lived frozen, the can is empty and
+  every living plant is fresh, the row reads "Watered" and "What you missed is covered".
+- `#gardenBuyCan` opens the sheet (`GardenCanSheet`, content from the pure `GardenCanPitch`):
+  title `#gardenCanSheet` ("Buy a watering can?" or "Not enough seeds"), the primary button
+  `#gardenCanBuy`, the outlined one-can button `#gardenCanBuyOne` when two cans are on offer,
+  and `#gardenCanLater` (Not now, or Close). `GardenCanPitch` takes the streak now and the
+  streak with every offered day covered as plain numbers. When the second is longer, one
+  missed day reads "your N days hold" with "Buy for 10", and two read "Buy both and your N days
+  hold" with "2 cans for 20" and "1 can for 10" (or the one can and "7 more seeds" when only one
+  is affordable). When it is not, three open days are the plants' last day and anything else
+  is "Your streak has already ended", each with "Buy for 10". Fewer than 10 seeds: "4 more
+  seeds", disabled, and the free way only while today still has a pill to take (not on a break
+  or skipped day, not once today is on track).
+- The sheet holds the offer it opened on. If the garden settles to another offer while it is
+  open (the day rolls over, Plus lapses), it closes, and a purchase goes through only against
+  the offer the sheet showed.
+- A buy button closes the sheet, and the cans are bought once it has gone: the plants ease up
+  a step on the wall, the seed chip counts down, a soft knock, and the toast `#gardenToast`
+  reads "Your 11 days hold" when the streak after the purchase is longer than before it, else
+  "A missed day is covered".
+- `PillieTests/GardenCanTests.swift` proves the hint and the sheet on Linux, including logs
+  lived through `GardenDay.days`, `Garden` and `StreakWalk` together (the rules package links
+  `StreakWalk.swift` and `GardenDayWalk.swift`; `StreakVerdict+Snapshot.swift` stays out).
+  `GardenTests` proves the rules.
+
+| Case | Link |
+| --- | --- |
+| No missed day | `pillie://debug/garden?days=9` |
+| One missed day | `pillie://debug/garden?days=12&missed=1&seeds=13` |
+| Two missed days | `pillie://debug/garden?days=12&missed=2&seeds=22` |
+| Three missed days | `pillie://debug/garden?days=12&missed=3&seeds=13` |
+| Four missed days | `pillie://debug/garden?days=12&missed=4&note=0&seeds=13` |
+| Not enough seeds | `pillie://debug/garden?days=12&missed=2&seeds=6` |
+| Pill taken first after missed days | `pillie://debug/garden?log=TTTTTTTTTMMT&seeds=14` |
+| Waters itself | `pillie://debug/garden?days=12&missed=2&itself=1&seeds=13` |
+| After buying | `pillie://debug/garden?days=12&missed=1&cans=1&seeds=3` |
+
+A sample does not follow the pill log, but the sheet and the toast ask the real log about the
+streak. A link alone therefore shows "Your streak has already ended" unless the real log
+missed the same days: `garden-can.flow` pairs a sample missed on November 10 with the History
+board, which missed it too, to show the sheet that keeps the streak.
+
+## After the pill (ENG-298)
+
+On the pill taken screen (`ShakeConfirmView`), once the week shows, one white row under it says
+what this pill does for the garden (board section 2): "1 seed earned" or "4 seeds earned", then
+one line, the first that holds: a new shelf is open, a can for the missed days is on sale today,
+"You have 6. A daisy costs 5." when no plant is alive, the garden was watered (it waters itself),
+the plants are thirsty, a week in a row, or the can is full. Home works it out once as the screen
+opens, before the log, by settling a copy of the garden with today counted as taken
+(`GardenStore.pillRow`, the pure `GardenPillRow`). Nothing is kept. There is no row for a late
+log, a frozen garden (hidden or without Plus), a pill that pays no seed (a sugar pill, today
+already on track), or with the switch off; then the screen is as it was. A sample forecasts
+today on track after its log, so a sample that ends on a rest day shows a row and one that ends
+on track does not. The row is `#shakeGardenRow`, one button labelled "1 seed earned, The
+watering can is full". A tap checks in and opens the Garden tab. Done stays, 12 pt under the
+row, and the ending still confirms itself after 2.3 s.
+`PillieTests/GardenPillRowTests.swift` proves every case on Linux.
+
+| Case | Link | Row |
+| --- | --- | --- |
+| An ordinary day | `pillie://debug/garden?days=9&rest=1` | 1 seed earned, The watering can is full |
+| Every seventh day | `pillie://debug/garden?days=20&rest=1` | 4 seeds earned, A week in a row. The can is full. |
+| A shelf the streak opens | `pillie://debug/garden?log=TTTTTTR` | 4 seeds earned, A new shelf is open |
+| After missed days | `pillie://debug/garden?log=TTTMMR` | 1 seed earned, A can for the days you missed is on sale today |
+| After a dead wall | `pillie://debug/garden?days=12&missed=4` | 1 seed earned, You have 1. A daisy costs 5. |
+| Waters itself | `pillie://debug/garden?days=9&rest=1&itself=1` | 1 seed earned, Your garden was watered |
+| Nothing planted | `pillie://debug/garden?days=0` | 1 seed earned, You have 6. A daisy costs 5. |
+| Thirsty | `pillie://debug/garden?log=TTTTTTTTTTMMTR` | 1 seed earned, The can is full. Your plants are thirsty. |
+| Hidden | `pillie://debug/garden?days=9&rest=1&hidden=1` | None |
+| Already on track | `pillie://debug/garden?days=9` | None |
 
 ## Watering (ENG-288)
 
@@ -163,9 +392,38 @@ reads "Watering" and "Shelf 2 of 4", the can reads "Pouring", and it cannot be l
 
 `GardenHint` picks the hint row from the garden and what the screen is doing: a full can
 ("Drag it to pour", Water all), the can lifted ("Hold it over a plant"), some plants poured
-("6 plants to go", Water the rest), rain, all watered, an empty can, a break day, and a garden
+("6 plants to go", Water the rest), rain, all watered, an empty can, missed days, a dead
+wall, a break day, and a garden
 that waters itself ("Watered at 8:02 AM" and "with your pill", or not watered yet before
 the pill). `PillieTests/GardenWateringTests.swift` proves every case and the rain's timing on Linux.
+
+## Missed days (ENG-292)
+
+The rules for drying and dying are unchanged. What changed is what the Garden tab says and
+shows. `Garden.missedDays` counts the missed days behind today since the last day on track
+that no can covered; breaks and frozen days pause it. `GardenHint` reads it:
+
+- An empty can with a living plant drier than fresh: the driest plant's word ("Thirsty",
+  "Wilting", "Dried out") and "1 missed day", "2 missed days" or "One more and they die". On
+  the first day back before the pill the count is 0 and the hint is "Today's pill fills it"
+  ("Today's pill waters it" for a garden that waters itself). The hint row's dot is amber
+  (`#D08A56`) instead of green.
+- A dead plant, and either no living plant or an empty can: "Water no longer helps" and "Cut
+  them at the soil and replant", amber. Survivors that drank today read "All watered".
+- A day with nothing to take wins over dry plants: "Resting" and "Break day 3 of 7. Nothing
+  dries." on a pill break, or "Nothing dries today" on a skipped day or a patch or ring day
+  off. The can reads "Resting". `GardenView` reads today from `scheduleSnapshot`; only a pill
+  pack numbers its break days.
+- The status and the hint share one line when they fit, else the hint goes under the status.
+  Neither is cut short.
+- A dead plant is drawn dead (rig dryness 4) and its pot reads "Dead".
+- "The garden dried out" (`GardenDriedOutNote`, `#gardenDriedOutNote`) shows once, the first
+  time the pane shows a dead plant in a garden that is not frozen. `GardenStore` keeps the
+  seen flag in UserDefaults (`garden.driedOutNoteSeen`) and sets it as the sheet opens.
+  `#gardenDriedOutClear` ("Clear the pots") empties every pot with a dead plant;
+  `#gardenDriedOutLater` ("Not now") and a swipe down close it.
+
+`PillieTests/GardenMissedTests.swift` proves each case on Linux.
 
 ## Plant gallery
 
@@ -204,6 +462,9 @@ names such a case and judges it by the float64 run only (green bean and coriande
 
 - `garden.flow`: the tab on day 9 with a full can, Water all growing every plant,
   a garden two days missed, and German.
+- `garden-closer.flow`: steps closer to the second shelf from a tap on its middle pot, slides
+  to the last pot, steps back, then does the same step with `rm=1`. `01-record.mp4` and
+  `02-record.mp4` hold the moves.
 - `garden-water.flow`: watering beside board section 6. The can dragged over `#gardenPot0`
   with the `drag` step grows it a stage and offers Water the rest; Water the rest rains down
   four shelves to "All watered"; an empty can dragged anyway changes nothing; a garden that
@@ -223,6 +484,33 @@ names such a case and judges it by the float64 run only (green bean and coriande
   its seed; a pill logged from the notification fills the can.
 - `garden-covered-day.flow`: a can covering Nov 10 on the History board (ENG-281). The line
   shows on the 10th and not on the uncovered 4th, and Home's streak reads 11.
-- `garden-states.flow`: every link in the table above opens the state it names.
+- `garden-states.flow`: every link in the table above opens the state it names, but for the
+  missed-day rows `garden-missed.flow` covers and the first-days rows `garden-first.flow` covers.
+- `garden-first.flow`: the first days beside board section 13 (ENG-295). A new real garden
+  reads "You have 5 seeds"; a daisy planted from Seeds into `#gardenPot2`; today's pill fills
+  the can and Water all brings up a sprout. Then an 86-day head start (`days=0&streak=86`), a
+  full can with nothing planted (`days=1&bare=1`), a first visit on a break day
+  (`days=0&break=3`), and a worn patch day and ring day (`days=9&patch=3`, `days=9&ring=10`).
+- `garden-can.flow`: buying a can beside board section 15, on the History board's real log
+  with a garden missed on November 10. Buy a can, the sheet, Buy for 10, then the plants a step
+  fresher, Seeds 13 to 3, "Your 11 days hold", History's November 10 still missed with the
+  can's line, and Home's streak 11. Then a two-day sheet whose days the real log took ("Your streak has already ended") and the not-enough-seeds sheet.
+- `garden-missed.flow`: missed days beside board sections 10, 11, 17 and 18. One, two and
+  three missed days; the dead wall with "The garden dried out", shown once and not again after
+  the same link or a relaunch; Clear the pots; day 3 of a break week; a break after two missed
+  days.
+- `garden-shelves.flow`: shelves beside board section 16 (ENG-294). The outline opens the
+  sheet that sells shelf 2 and buying it brings five pots without the new-shelf chip
+  (`days=3&seeds=16`), the short sheet with 12 seeds missing (`days=3&seeds=3`), a shelf
+  the streak opened with its chip (`days=7`), the pinned lock chip opening the short sheet
+  after a streak ended (`shelves=4&days=0&seeds=14`), and what the sixth shelf needs
+  (`shelves=5&seeds=31`).
+- `garden-pill-row.flow`: the row under the week on the pill taken screen, case by case beside
+  board section 2: an ordinary day, the 21st day, a shelf opened, after missed days, waters
+  itself, nothing planted, hidden (no row), a tap on the row that opens the Garden tab, the real
+  garden following the real log, and the switch off (no row).
+- `garden-plant.flow`: the seed menu on each tab, a daffodil carried (rings) and planted for 10
+  of 13 seeds, then not enough seeds, no seeds, every pot full, a packet dropped on a taken pot
+  and cancelled, and the menu in German and in Arabic.
 - `garden-locked.flow`: the locked screen with no Pillie Plus, a tap on the dimmed wall doing
   nothing, the upsell sheet, Plus coming back, and a locked garden never planted.

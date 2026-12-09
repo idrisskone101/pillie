@@ -1,0 +1,70 @@
+# Buying a watering can (ENG-293) beside board section 15. After one missed day the hint row
+# offers Buy a can, the sheet asks once, and buying lifts the plants a step, takes 10 seeds and
+# keeps the streak. History still shows the day as missed, with the can's line. The real log is
+# the History board: November 2026, pills 4 and 10 missed, today the 17th. The garden's log rests
+# from the 11th, so the can for the 10th is still on sale today. Then a two-day sheet whose days
+# the real log took, and the not-enough-seeds sheet. The last line turns the garden switch off.
+launch
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl pillie://debug/history-state?state=board&lang=en
+wait text Today 15
+wait label "Your streak, 6" 10
+
+openurl "pillie://debug/garden?log=TTTTTMRRRRRRR&seeds=13"
+wait label "Daisy, In bloom, Thirsty" 10
+expect text "1 missed day"
+expect label "Seeds, 13"
+wait id gardenBuyCan 10
+sleep 2
+shot offer
+tap --id gardenBuyCan
+wait id gardenCanSheet 10
+expect text "Buy a watering can?"
+expect text "your 11 days hold"
+expect id gardenCanLater
+sleep 1
+shot sheet-one-day
+tap --id gardenCanBuy
+gone id gardenCanSheet 10
+wait text "Your 11 days hold" 10
+wait label "Daisy, In bloom" 10
+expect label "Seeds, 3"
+expect text "What you missed is covered"
+shot bought
+
+tap --label History
+wait id historyMonthTitle 10
+wait text "November 2026" 10
+wait label "11 days in a row" 10
+tap --id historyEditableDay.2026-11.10
+wait text "A watering can covered this day." 10
+expect text "Pill 10 is still in the pack"
+shot history-still-missed
+tap --label Today
+wait label "Your streak, 11" 10
+shot home-kept-streak
+
+# The sheet asks the real log whether cans keep the streak. The board's log took Nov 15 and
+# 16, which this garden missed, so covering them keeps nothing: one can, and the streak ended.
+openurl "pillie://debug/garden?days=12&missed=2&seeds=22"
+wait label "Daisy, In bloom, Wilting" 10
+tap --id gardenBuyCan
+wait id gardenCanSheet 10
+expect text "Your streak has already ended"
+sleep 1
+shot sheet-two-days-streak-ended
+tap --id gardenCanLater
+gone id gardenCanSheet 10
+
+openurl "pillie://debug/garden?days=12&missed=2&seeds=6"
+wait label "Daisy, In bloom, Wilting" 10
+tap --id gardenBuyCan
+wait text "Not enough seeds" 10
+expect text "4 more seeds"
+sleep 1
+shot sheet-short
+tap --id gardenCanLater
+gone text "Not enough seeds" 10
+
+openurl pillie://debug/plus-home?lang=en
+openurl pillie://debug/garden?switch=off

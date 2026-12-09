@@ -10,14 +10,40 @@ struct GardenView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.displayScale) private var displayScale
     @Environment(\.locale) private var locale
+    @Environment(\.tabCapsule) private var tabCapsule
 
     @State private var scene = GardenScene()
+    @State private var closer = GardenCloser()
+    @State private var screen = CGSize.zero
     @State private var layout = GardenLayout.empty
     /// Changes only when a shelf comes wholly into view or leaves it, so a scroll redraws the
     /// wall a few times, not every frame.
     @State private var shelvesInView: Range<Int> = 0..<0
+    @State private var planting = GardenPlanting.idle
+    /// Her finger, in the screen's space, while she drags the packet.
+    @State private var packetAt: CGPoint?
+    @State private var takenPot: Int?
+    @State private var shelfOffer: ShelfOffer?
+    @State private var openingShelf: Int?
+    @State private var showsDriedOutNote = false
+    @State private var toast: GardenToast.Message?
+    /// The living plant the shears reached the soil of, while the sheet asks.
+    @State private var removing: GardenRemoveSheet.Pot?
+    /// The offer the can sheet is open on. It closes if the garden settles to another.
+    @State private var canSale: CanSale?
+    /// What the sheet's button asked for, bought once the sheet has gone so the plants lift in view.
+    @State private var purchase: CanPurchase?
+    /// This drag has picked the shears up. Once they are put down, by the sheet or a step back,
+    /// it cuts nothing more. She lifts and drags again.
+    @State private var hasLiftedShears = false
+    /// Falls when the shears' drag ends, and also when the system takes it away without an end.
+    @GestureState private var holdsShears = false
 
     private static let space = "garden"
+    /// The blades ride this far above the finger, so the finger does not hide them (`blade` in
+    /// the prototype, up close). On the wall the shears are drawn smaller and ride closer.
+    private static let bladeAboveFinger: (near: CGFloat, wall: CGFloat) = (62, 44)
+    private static let shearsWidth: (near: CGFloat, wall: CGFloat) = (40, 28)
 
     private var garden: Garden { gardenStore.garden }
     private var isRunning: Bool { gardenStore.isShowing && scenePhase == .active }
@@ -29,14 +55,33 @@ struct GardenView: View {
                 .padding(.top, PillieTheme.tabRootTopPadding)
                 .padding(.bottom, 10)
             wall
-            GardenTray(hint: hint, canIsLifted: scene.can != nil, canDrag: canDrag, onWaterAll: scene.startRain)
-            .padding(.horizontal, 14)
-            .padding(.top, 10)
-            .padding(.bottom, 14)
+            tray()
+                .padding(.horizontal, 14)
+                .padding(.top, 10)
+                .padding(.bottom, 14)
         }
         .padding(.bottom, TabCapsuleLayout.barHeight)
+        .opacity(closer.showsWall ? 1 : 0)
+        .allowsHitTesting(!closer.isNear)
+        .accessibilityHidden(closer.isNear)
+        .overlay { GardenCloserView(closer: closer, scene: scene, garden: garden, onRemove: cutAtSoil) { tray(isUpClose: true) } }
+        .onGeometryChange(for: CGSize.self) { $0.size } action: { screen = $0 }
         .coordinateSpace(.named(Self.space))
         .overlay(alignment: .topLeading) { floatingCan }
+        .overlay(alignment: .topLeading) { floatingShears }
+        .overlay(alignment: .topLeading) { floatingPacket }
+        .overlay(alignment: .top) { GardenToast(message: $toast, isUpClose: closer.isNear) }
+        .sheet(item: $removing) { pot in
+            GardenRemoveSheet {
+                removing = nil
+                remove(pot.id)
+            }
+        }
+        .onChange(of: holdsShears) {
+            guard !holdsShears else { return }
+            scene.dropShears()
+            hasLiftedShears = false
+        }
         .background(PillieTheme.bg.ignoresSafeArea())
         .onChange(of: isRunning, initial: true) {
             scene.configure(displayScale: displayScale, calmMotion: reduceMotion)
@@ -44,22 +89,107 @@ struct GardenView: View {
         }
         .onChange(of: garden, initial: true) { scene.adopt(garden, layout: layout) }
         .onChange(of: layout) {
+            closer.reset(on: scene)
             scene.adopt(garden, layout: layout)
             showShelves()
         }
+        .onChange(of: reduceMotion, initial: true) { closer.reducesMotion = reduceMotion }
+        .onChange(of: gardenStore.isShowing) { closer.reset(on: scene) }
+        .onChange(of: garden.shelves) { closer.reset(on: scene) }
         .onAppear {
+            closer.onCover = { [tabCapsule] in tabCapsule?.setCovered($0, fades: true) }
             scene.onWatered = { pots in gardenStore.water(pots) }
         }
+        .sheet(item: $shelfOffer, onDismiss: revealOpenedShelf) { offer in
+            GardenShelfSheet(offer: offer, onOpen: openShelf)
+        }
+        .onChange(of: gardenStore.owesDriedOutNote, initial: true) { _, owed in
+            guard owed else { return }
+            gardenStore.markDriedOutNoteSeen()
+            showsDriedOutNote = true
+        }
+        .sheet(isPresented: $showsDriedOutNote) {
+            GardenDriedOutNote {
+                gardenStore.clearDeadPots()
+                showsDriedOutNote = false
+            }
+        }
+        .sheet(item: $canSale, onDismiss: buyAskedCans) { sale in
+            GardenCanSheet(pitch: sale.pitch) { cans in
+                purchase = CanPurchase(offer: sale.offer, cans: cans)
+                canSale = nil
+            }
+        }
+        .onChange(of: garden.canOffer) { _, offer in
+            if let canSale, canSale.offer != offer { self.canSale = nil }
+        }
+        .sheet(isPresented: menuIsOpen) {
+            SeedMenuView(garden: garden, onPlant: { planting = .carrying($0) })
+        }
+        .onChange(of: planting.carried) { _, kind in
+            if kind != nil, closer.isNear { closer.stepBack(on: scene) }
+        }
+        .onChange(of: hotPot) { _, pot in
+            if pot != nil { scene.feedback.brush() }
+        }
+        .onChange(of: isRunning) {
+            if !isRunning { packetAt = nil }
+        }
+        .onChange(of: scene.can != nil) { _, lifted in
+            if lifted { endPlantedLine() }
+        }
+        .task(id: planting) {
+            guard case .planted = planting, (try? await Task.sleep(for: .seconds(4))) != nil else { return }
+            endPlantedLine()
+        }
+        .task(id: takenPot) {
+            guard takenPot != nil, (try? await Task.sleep(for: .seconds(2))) != nil else { return }
+            takenPot = nil
+        }
+        .onChange(of: gardenStore.debugPlanting, initial: true) { _, next in
+            guard let next else { return }
+            gardenStore.debugPlanting = nil
+            packetAt = nil
+            takenPot = nil
+            planting = next
+        }
+    }
+
+    private func tray(isUpClose: Bool = false) -> some View {
+        GardenTray(
+            hint: hint, canIsLifted: scene.can != nil, shearsAreLifted: scene.shears != nil, isUpClose: isUpClose,
+            canDrag: canDrag, shearsDrag: shearsDrag,
+            onWaterAll: {
+                endPlantedLine()
+                scene.startRain()
+            },
+            onBuyCan: openCanSheet,
+            seeds: GardenTraySeeds(
+                planting: planting,
+                packetIsLifted: packetAt != nil,
+                packetDrag: packetDrag,
+                open: { planting = .choosing },
+                cancel: endCarry
+            )
+        )
     }
 
     private var hint: GardenHint {
         GardenHint(
             garden,
-            isBreakDay: store.scheduleSnapshot(for: store.today)?.countsTowardAdherence == false,
+            rest: gardenStore.rest(from: store),
+            wear: wear,
             canIsLifted: scene.can != nil,
             rainShelf: scene.rainingShelf,
             pillTakenAt: store.takenAt(on: store.today)
         )
+    }
+
+    private var wear: GardenHint.Wear? {
+        #if DEBUG
+        if let sample = gardenStore.sample { return sample.wear }
+        #endif
+        return GardenHint.Wear(store.scheduleSnapshot(for: store.today))
     }
 
     /// The shelves scroll inside the wall and rest on whole shelves, lowest shelves first. The
@@ -67,13 +197,23 @@ struct GardenView: View {
     private var wall: some View {
         GeometryReader { area in
             ScrollView(.vertical, showsIndicators: false) {
-                GardenSceneView(scene: scene, garden: garden, layout: layout, shelvesInView: shelvesInView, onPlant: plant)
+                GardenSceneView(scene: scene, garden: garden, layout: layout, shelvesInView: shelvesInView, shelfAway: closer.shelfAway, marks: potMarks, onPotTap: tapPot, onRemove: cutAtSoil, onShelfTap: offerShelf)
+                    .overlay(alignment: .topLeading) { GardenShelfMarks(layout: layout, newShelf: garden.newShelf, openingShelf: openingShelf) }
                     .onGeometryChange(for: CGPoint.self) { $0.frame(in: .named(Self.space)).origin } action: { scene.origin = $0 }
                     .onGeometryChange(for: CGFloat.self) { -$0.frame(in: .scrollView).minY } action: {
                         scene.scrolled(to: $0)
+                        closer.cancelPress(on: scene)
                         showShelves()
                     }
                     .modifier(GardenFingerTouch(onMove: { scene.touch(at: $0, velocity: $1) }, onLift: { scene.liftFinger() }))
+                    .modifier(GardenShelfPress(
+                        onDown: {
+                            guard planting.carried == nil else { return }
+                            closer.pressDown(at: $0, on: scene, screen: screen)
+                        },
+                        onCancel: { closer.cancelPress(on: scene) },
+                        onTap: { closer.release(on: scene) }
+                    ))
             }
             .defaultScrollAnchor(.bottom)
             .scrollBounceBehavior(.basedOnSize)
@@ -86,11 +226,17 @@ struct GardenView: View {
         .overlay(alignment: .top) {
             LinearGradient(stops: [.init(color: PillieTheme.bg, location: 0.1), .init(color: PillieTheme.bg.opacity(0), location: 1)], startPoint: .top, endPoint: .bottom)
                 .frame(height: 38)
+                .opacity(lockRowIsAtTop ? 0 : 1)
                 .allowsHitTesting(false)
                 .accessibilityHidden(true)
         }
         .overlay(alignment: .top) { topPin }
         .overlay(alignment: .bottom) { bottomPin.padding(.bottom, 8) }
+    }
+
+    /// The next shelf's outline sits where the fade is once a wall that scrolls is at its top.
+    private var lockRowIsAtTop: Bool {
+        layout.scrolls && layout.lockPlace == .row && shelvesInView.upperBound == layout.shelves
     }
 
     private func showShelves() {
@@ -103,8 +249,11 @@ struct GardenView: View {
     private var topPin: some View {
         let above = layout.shelves - shelvesInView.upperBound
         if layout.lockPlace == .pin, let unlock = garden.nextShelf {
-            GardenWallChip(icon: .lock, text: GardenCopy.nextShelfOpens(garden.shelves + 1, unlock, locale: locale))
-                .accessibilityIdentifier("gardenLockChip")
+            Button(action: offerShelf) {
+                GardenWallChip(icon: .lock, text: GardenCopy.nextShelfOpens(garden.shelves + 1, unlock, locale: locale))
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("gardenLockChip")
         } else if layout.scrolls, !shelvesInView.isEmpty, above > 0 {
             GardenWallChip(icon: .chevronDown, upsideDown: true, text: GardenCopy.shelvesAbove(above, locale: locale))
                 .accessibilityIdentifier("gardenShelvesAbove")
@@ -120,17 +269,43 @@ struct GardenView: View {
         }
     }
 
+    // MARK: - The next shelf
+
+    /// A frozen garden offers nothing, so its outline opens no sheet.
+    private func offerShelf() {
+        shelfOffer = garden.shelfOffer(streak: store.currentStreak)
+    }
+
+    /// The new shelf stays covered until the sheet has gone, then fades in.
+    private func openShelf() {
+        let shelf = garden.shelves + 1
+        guard gardenStore.buyNextShelf() else { return }
+        openingShelf = shelf
+        scene.feedback.shelfOpened()
+        shelfOffer = nil
+    }
+
+    private func revealOpenedShelf() {
+        guard openingShelf != nil else { return }
+        withAnimation(PillieMotion.animation(for: .entrance, accessibilityReduceMotion: reduceMotion)) {
+            openingShelf = nil
+        }
+    }
+
     // MARK: - The can
 
     private var canDrag: some Gesture {
         DragGesture(minimumDistance: 6, coordinateSpace: .named(Self.space))
             .onChanged { drag in
-                guard scene.rainingShelf == nil else { return }
+                guard scene.rainingShelf == nil, scene.shears == nil else { return }
+                let camera = closer.camera(wallOrigin: scene.origin)
                 if scene.can == nil {
-                    scene.liftCan(at: scenePoint(drag.location), hasWater: garden.water == .full)
+                    let width = closer.closeUp?.canWidth ?? layout.canWidth
+                    scene.liftCan(at: camera.scene(drag.location), hasWater: garden.water == .full, width: width)
                     if garden.water != .full { scene.feedback.refused() }
                 }
-                scene.moveCan(to: scenePoint(drag.location), velocity: vector(drag.velocity))
+                let velocity = CGVector(dx: drag.velocity.width / camera.scale, dy: drag.velocity.height / camera.scale)
+                scene.moveCan(to: camera.scene(drag.location), velocity: velocity)
             }
             .onEnded { _ in scene.dropCan() }
     }
@@ -138,28 +313,237 @@ struct GardenView: View {
     @ViewBuilder
     private var floatingCan: some View {
         if let can = scene.can {
+            let camera = closer.camera(wallOrigin: scene.origin)
             Image("GardenCan")
                 .resizable()
-                .frame(width: can.size.width, height: can.size.height)
+                .frame(width: can.size.width * camera.scale, height: can.size.height * camera.scale)
                 .rotationEffect(.radians(can.tilt))
-                .position(x: can.center.x + scene.origin.x, y: can.center.y + scene.origin.y)
+                .position(camera.screen(can.center))
                 .allowsHitTesting(false)
                 .accessibilityHidden(true)
         }
     }
 
-    /// VoiceOver's way to plant, from a pot's actions.
-    private func plant(_ kind: PlantKind, _ pot: Int) {
-        guard gardenStore.plant(kind, in: pot) else { return }
-        scene.feedback.planted()
+    // MARK: - The shears
+
+    private var shearsDrag: some Gesture {
+        DragGesture(minimumDistance: 6, coordinateSpace: .named(Self.space))
+            .updating($holdsShears) { _, holds, _ in holds = true }
+            .onChanged { drag in
+                guard scene.can == nil, scene.rainingShelf == nil, !garden.isFrozen else { return }
+                let camera = closer.camera(wallOrigin: scene.origin)
+                let above = closer.isNear ? Self.bladeAboveFinger.near : Self.bladeAboveFinger.wall
+                let blade = camera.scene(CGPoint(x: drag.location.x, y: drag.location.y - above))
+                guard hasLiftedShears else {
+                    hasLiftedShears = true
+                    scene.liftShears(at: blade)
+                    return
+                }
+                guard scene.shears != nil else { return }
+                let velocity = CGVector(dx: drag.velocity.width / camera.scale, dy: drag.velocity.height / camera.scale)
+                switch scene.moveShears(to: blade, velocity: velocity) {
+                case .trimmed:
+                    say("garden.shears.cut")
+                case .atSoil(let pot):
+                    cutAtSoil(pot)
+                case nil:
+                    break
+                }
+            }
+            .onEnded { _ in scene.dropShears() }
+    }
+
+    /// Drawn as the prototype holds them: the top of the picture just above the blade point, leaning
+    /// with the swipe, the blades squeezing shut on each cut. With calm motion they neither lean nor squeeze.
+    @ViewBuilder
+    private var floatingShears: some View {
+        if let shears = scene.shears {
+            let camera = closer.camera(wallOrigin: scene.origin)
+            let blade = camera.screen(shears.blade)
+            let width = closer.isNear ? Self.shearsWidth.near : Self.shearsWidth.wall
+            let height = width * 198 / 113
+            let isCalm = closer.calmMotion
+            let lean = Double(min(max(shears.swipe * camera.scale / 2600, -0.4), 0.4))
+            Image("GardenShears")
+                .resizable()
+                .frame(width: width, height: height)
+                .keyframeAnimator(initialValue: CGFloat(1), trigger: shears.snips) { picture, squeeze in
+                    picture.scaleEffect(x: isCalm ? 1 : squeeze, y: 1)
+                } keyframes: { _ in
+                    KeyframeTrack {
+                        CubicKeyframe(0.78, duration: 0.08)
+                        CubicKeyframe(1, duration: 0.08)
+                    }
+                }
+                .rotationEffect(.radians(isCalm ? 0 : lean))
+                .position(x: blade.x, y: blade.y - 6 + height / 2)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
+    }
+
+    /// The shears at the soil, or VoiceOver's Remove: a dead plant goes at once, a living one,
+    /// or a seed not up yet, asks first.
+    private func cutAtSoil(_ pot: Int) {
+        guard let plant = garden.plants[pot], !garden.isFrozen else { return }
+        guard plant.isDead else {
+            scene.dropShears()
+            removing = GardenRemoveSheet.Pot(id: pot)
+            return
+        }
+        remove(pot)
+    }
+
+    /// A cut never gives the seeds back.
+    private func remove(_ pot: Int) {
+        guard gardenStore.remove(pot) else { return }
+        scene.feedback.cleared()
+        say("garden.shears.cleared")
+    }
+
+    /// A line already showing stays as it is, so a run of cuts is read out once.
+    private func say(_ key: String) {
+        let text = GardenCopy.text(key, locale: locale)
+        if toast?.text != text { toast = GardenToast.Message(text) }
+    }
+
+    // MARK: - Buying a can
+
+    /// The streak, not the garden, says whether cans keep it: the garden's ledger starts on its
+    /// first day and does not see the whole run.
+    private func openCanSheet() {
+        guard let offer = garden.canOffer else { return }
+        let isTodayOnTrack = garden.can != nil && garden.can == garden.today
+        let pitch = GardenCanPitch(
+            offer: offer,
+            seeds: garden.seeds,
+            streakNow: store.currentStreak,
+            streakIfCovered: store.streak(alsoCovering: offer.days),
+            hasPillToTake: gardenStore.rest(from: store) == nil && !isTodayOnTrack
+        )
+        purchase = nil
+        scene.feedback.prepare()
+        canSale = CanSale(offer: offer, pitch: pitch)
+    }
+
+    /// Buys only against the offer the sheet showed. The plants ease up a step before the garden
+    /// is adopted, so the lift plays on the wall.
+    private func buyAskedCans() {
+        guard let purchase else { return }
+        self.purchase = nil
+        let before = store.currentStreak
+        guard garden.canOffer == purchase.offer, !gardenStore.buyCans(purchase.cans).isEmpty else { return }
+        scene.ease(to: garden)
+        scene.feedback.drank(.perkedUp)
+        let after = store.streak(alsoCovering: garden.coveredDays)
+        let text = after > before
+            ? GardenCopy.formatted("garden.can.toast.holds", locale: locale, arguments: after)
+            : GardenCopy.text("garden.can.toast.covered", locale: locale)
+        toast = GardenToast.Message(text)
+    }
+
+    // MARK: - Planting
+
+    /// The menu is up only while she chooses. Closing it any way but Plant chooses nothing.
+    private var menuIsOpen: Binding<Bool> {
+        Binding(
+            get: { planting == .choosing },
+            set: { isOpen in
+                if !isOpen, planting == .choosing { planting = .idle }
+            }
+        )
+    }
+
+    private var hotPot: Int? {
+        guard let packetAt, let pot = layout.pot(at: scenePoint(packetAt), in: shelvesInView), garden.plants[pot] == nil else { return nil }
+        return pot
+    }
+
+    private var potMarks: SeedPotMarks {
+        var marks = SeedPotMarks(carrying: planting.carried, hotPot: hotPot, takenPot: takenPot)
+        if case .planted(let pot, let price) = planting { marks.spent = SeedPotMarks.Spent(pot: pot, price: price) }
+        return marks
     }
 
     private func scenePoint(_ point: CGPoint) -> CGPoint {
-        CGPoint(x: point.x - scene.origin.x, y: point.y - scene.origin.y)
+        closer.camera(wallOrigin: scene.origin).scene(point)
     }
 
-    private func vector(_ velocity: CGSize) -> CGVector {
-        CGVector(dx: velocity.width, dy: velocity.height)
+    private var packetDrag: some Gesture {
+        DragGesture(minimumDistance: 6, coordinateSpace: .named(Self.space))
+            .onChanged { packetAt = $0.location }
+            .onEnded { drag in
+                packetAt = nil
+                guard let pot = layout.pot(at: scenePoint(drag.location), in: shelvesInView) else { return }
+                tapPot(pot)
+            }
+    }
+
+    /// The packet under her finger: the plant over it, tilted, the finger near its foot.
+    @ViewBuilder
+    private var floatingPacket: some View {
+        if let packetAt, let kind = planting.carried {
+            let unit = layout.unit
+            SeedPacket(kind: kind, width: 48 * unit, lift: 44.0 / 48)
+                .frame(width: 48 * unit, height: 70 * unit, alignment: .bottom)
+                .rotationEffect(.degrees(7))
+                .position(x: packetAt.x - 10 * unit, y: packetAt.y - 47 * unit)
+                .allowsHitTesting(false)
+        }
+    }
+
+    /// A packet dropped or a pot tapped while she carries one. Only an empty pot takes it, and only
+    /// `Garden.plant` spends seeds, so anything else leaves her carrying with nothing spent.
+    private func tapPot(_ pot: Int) {
+        guard let kind = planting.carried else { return }
+        guard garden.plants[pot] == nil else {
+            takenPot = pot
+            scene.feedback.refused()
+            return
+        }
+        guard gardenStore.plant(kind, in: pot) else {
+            scene.feedback.refused()
+            return
+        }
+        scene.feedback.planted()
+        takenPot = nil
+        planting = .planted(pot: pot, price: kind.row.price)
+    }
+
+    private func endCarry() {
+        packetAt = nil
+        takenPot = nil
+        planting = .idle
+    }
+
+    private func endPlantedLine() {
+        if case .planted = planting { planting = .idle }
+    }
+}
+
+/// The can sheet's offer and what it said about it, for `.sheet(item:)`.
+private struct CanSale: Identifiable {
+    let offer: CanOffer
+    let pitch: GardenCanPitch
+    let id = UUID()
+}
+
+private struct CanPurchase {
+    let offer: CanOffer
+    let cans: Int
+}
+
+private extension GardenHint.Wear {
+    /// Nil unless today is a wearing day that counts. A patch is numbered within its own week.
+    init?(_ snapshot: PillScheduleSnapshot?) {
+        guard let snapshot, snapshot.isWornDay || snapshot.countsTowardAdherence else { return nil }
+        let index = snapshot.cycleDayIndex
+        guard (0..<snapshot.pack.activeDays).contains(index) else { return nil }
+        switch snapshot.pack.method {
+        case .patch: self = .patch(day: index % RoutineDialDay.daysPerPatch + 1, of: RoutineDialDay.daysPerPatch)
+        case .ring: self = .ring(day: index + 1, of: snapshot.pack.activeDays)
+        case .pill: return nil
+        }
     }
 }
 
@@ -189,10 +573,18 @@ struct GardenHeader: View {
                 .allowsTightening(true)
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: 0)
-            seedChip
+            GardenSeedChip(seeds: seeds)
         }
     }
-    private var seedChip: some View {
+}
+
+/// The seeds she holds, in a white chip (`.chip`).
+struct GardenSeedChip: View {
+    let seeds: Int
+
+    @Environment(\.locale) private var locale
+
+    var body: some View {
         HStack(spacing: 6) {
             Image("GardenSeed")
                 .resizable()

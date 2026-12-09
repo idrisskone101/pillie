@@ -47,6 +47,8 @@ struct ShakeConfirmationInteractionFeedback {
 struct ShakeConfirmView: View {
     let action: DoseScheduleAction
     let streak: ShakeStreak
+    /// What this pill does for the garden, under the week. Nil leaves the screen as it was before the garden.
+    let garden: GardenPillRow?
     /// Where Home's card is now: read when the screen opens, and again when it leaves.
     let origin: () -> ShakeOrigin?
     /// Logs the check-in. Home puts its card in the taken layout before the way back starts.
@@ -61,6 +63,8 @@ struct ShakeConfirmView: View {
     @Environment(\.locale) private var locale
     @State private var shakeManager: ShakeDetectionManager
     @State private var hasConfirmed = false
+    /// The garden's row was tapped: the Garden tab opens once the screen has gone.
+    @State private var opensGarden = false
     @State private var isRevealed = false
     @State private var from: ShakeOrigin?
     /// The circle's place on the settled screen, in global points. The plate rests at its centre.
@@ -97,12 +101,17 @@ struct ShakeConfirmView: View {
     /// The clips were drawn for the old 270 plinth. This puts the blister 203 across on the 236 plate, as on the board.
     private static let clipScale: CGFloat = 0.857
     private static let shakesWithoutAClip = 3
+    /// Board section 2: the garden's row sits 12 under the week, and Done 12 under the row.
+    private static let gardenRowGap: CGFloat = 12
+    /// Today's room under the week: 30, then Done, 10, and Cancel.
+    private static let buttonsTop: CGFloat = 30
     /// Time for Home to lay its card out in the taken layout under the cover.
     private static let landingLayoutWait: Duration = .milliseconds(50)
 
     init(
         action: DoseScheduleAction,
         streak: ShakeStreak,
+        garden: GardenPillRow?,
         origin: @escaping () -> ShakeOrigin?,
         onConfirm: @escaping () -> Void,
         onLeave: @escaping (ShakeLeave) -> Void,
@@ -110,6 +119,7 @@ struct ShakeConfirmView: View {
     ) {
         self.action = action
         self.streak = streak
+        self.garden = garden
         self.origin = origin
         self.onConfirm = onConfirm
         self.onLeave = onLeave
@@ -314,7 +324,7 @@ struct ShakeConfirmView: View {
             withAnimation(ShakeMotion.calmFade) {
                 motion.faded = false
             } completion: {
-                onDismiss()
+                dismissed()
             }
             return
         }
@@ -334,7 +344,14 @@ struct ShakeConfirmView: View {
             motion.veiled = false
             motion.paged = false
         } completion: {
-            onDismiss()
+            dismissed()
+        }
+    }
+
+    private func dismissed() {
+        onDismiss()
+        if opensGarden {
+            NotificationCenter.default.post(name: .pillieOpenTab, object: PillieTab.garden)
         }
     }
 
@@ -352,6 +369,11 @@ struct ShakeConfirmView: View {
             try? await Task.sleep(for: Self.landingLayoutWait)
             leave(.checkedIn)
         }
+    }
+
+    private func openGarden() {
+        opensGarden = true
+        confirm()
     }
 
     // MARK: - Screen
@@ -380,7 +402,6 @@ struct ShakeConfirmView: View {
                 .modifier(entrance(1))
 
             actions
-                .padding(.top, 30)
                 .padding(.horizontal, 20)
 
             Spacer(minLength: 12)
@@ -598,7 +619,28 @@ struct ShakeConfirmView: View {
         .frame(height: ShakeWeekRow.height, alignment: .top)
     }
 
+    /// With a garden row the block keeps its final height from the start, so the circle never
+    /// moves: at the reveal Done slides down under the row, into the room Cancel leaves.
     private var actions: some View {
+        ZStack(alignment: .top) {
+            if let garden, isRevealed {
+                ShakeGardenRow(row: garden, popsIn: !isCalm, onTap: openGarden)
+                    .padding(.top, Self.gardenRowGap)
+                    .opacity(motion.contentShown ? 1 : 0)
+                    .animation(ShakeMotion.contentOut, value: motion.contentShown)
+                    .transition(.identity)
+            }
+
+            buttons
+                .padding(.top, garden != nil && isRevealed ? Self.gardenRowGap * 2 + ShakeGardenRow.height : Self.buttonsTop)
+                // Calm motion never travels: Done fades out where it was and in under the row.
+                .id(isCalm && garden != nil && isRevealed)
+                .transition(.opacity)
+        }
+        .frame(height: garden == nil ? nil : Self.gardenRowGap * 2 + ShakeGardenRow.height + PillieTheme.ctaHeight, alignment: .top)
+    }
+
+    private var buttons: some View {
         VStack(spacing: 10) {
             Button {
                 if isRevealed {

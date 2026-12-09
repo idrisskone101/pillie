@@ -1,0 +1,125 @@
+# The seed menu and planting (ENG-289) beside board sections 8 and 14: the menu on each tab, a
+# daffodil carried and planted for 10 of 13 seeds, then the four cases that cannot plant, and the
+# menu in German and in Arabic. The last line turns the garden switch off.
+launch
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+
+openurl "pillie://debug/garden?seeds=13&shelves=2&planted=3"
+wait label "Seeds, 13" 15
+wait id gardenPot4 10
+expect label "Empty pot"
+tap --id gardenSeeds
+wait id seedMenu 10
+wait id seedTile.daisy 10
+expect id seedMenuCount
+expect id seedTab.flowers
+expect id seedTab.food
+expect id seedTab.herbs
+expect text "Goes in as seeds. Grown after 4 waterings."
+expect text "Plant for 5"
+sleep 2
+shot menu-flowers
+
+tap --id seedTab.food
+wait id seedTile.tomato 10
+expect-not id seedTile.daisy
+sleep 2
+shot menu-food
+
+tap --id seedTab.herbs
+wait id seedTile.basil 10
+expect-not id seedTile.tomato
+sleep 2
+shot menu-herbs
+
+tap --id seedTab.flowers
+wait id seedTile.daffodil 10
+tap --id seedTile.daffodil
+wait text "Goes in as a bulb. Grown after 4 waterings." 10
+expect text "Plant for 10"
+tap --id seedMenuPlant
+gone id seedMenu 10
+wait id gardenCancelCarry 10
+expect text "Drop it on an empty pot"
+expect label "Plant Daffodil"
+expect label "Seeds, 13"
+sleep 2
+shot carrying-rings
+
+tap --id gardenPot4
+wait label "Seeds, 3" 10
+wait label "Daffodil, Seed" 10
+expect text "Planted"
+expect text "It comes up with the next watering"
+expect id gardenSeedsSpent
+expect-not id gardenCancelCarry
+shot planted
+
+# The same by drag. A drop off the pots sends the packet back with nothing spent, then a drop on
+# an empty pot plants. The points are the tray packet and pot 3 on an iPhone 17 Pro.
+openurl "pillie://debug/garden?seeds=13&shelves=2&planted=3&carry=daffodil"
+wait id gardenCancelCarry 10
+swipe --start-x 324 --start-y 712 --end-x 200 --end-y 300 --duration 0.8
+expect id gardenCancelCarry
+expect label "Seeds, 13"
+swipe --start-x 324 --start-y 712 --end-x 271 --end-y 570 --duration 0.8
+wait label "Seeds, 3" 10
+wait label "Daffodil, Seed" 10
+expect-not id gardenCancelCarry
+shot planted-by-drag
+
+openurl "pillie://debug/garden?seeds=13&shelves=2&planted=3&menu=1"
+wait id seedMenu 10
+wait id seedTile.sunflower 10
+tap --id seedTile.sunflower
+wait text "7 more seeds" 10
+expect text "Costs 20. You have 13."
+sleep 2
+shot not-enough-seeds
+
+openurl "pillie://debug/garden?seeds=0&menu=1"
+wait text "No seeds yet" 10
+expect-not id seedMenuPlant
+sleep 2
+shot no-seeds
+
+openurl "pillie://debug/garden?full=1&seeds=31&menu=1"
+wait text "Every pot is full" 10
+expect text "No empty pot"
+expect text "Thirty pots is the whole wall. Clear a pot to plant something new."
+sleep 2
+shot every-pot-full
+
+openurl "pillie://debug/garden?seeds=13&carry=daffodil"
+gone id seedMenu 10
+wait id gardenCancelCarry 10
+tap --id gardenPot0
+wait id gardenPotTaken 10
+expect text "This pot is taken"
+expect label "Seeds, 13"
+expect id gardenCancelCarry
+shot dropped-on-taken-pot
+tap --id gardenCancelCarry
+gone id gardenCancelCarry 10
+expect label "Seeds, 13"
+expect label "Seeds"
+shot cancelled
+
+openurl "pillie://debug/garden?seeds=13&menu=1&lang=de"
+wait id seedMenu 10
+wait id seedTile.daisy 10
+sleep 2
+shot menu-german
+
+launch -AppleLanguages "(ar)" -AppleLocale ar
+openurl pillie://debug/plus-home?lang=ar
+wait id developerMenuAvatarButton 15
+openurl "pillie://debug/garden?seeds=13&menu=1&lang=ar"
+wait id seedMenu 10
+wait id seedTile.daisy 10
+sleep 2
+shot menu-arabic
+
+openurl pillie://debug/plus-home?lang=en
+openurl pillie://debug/garden?switch=off

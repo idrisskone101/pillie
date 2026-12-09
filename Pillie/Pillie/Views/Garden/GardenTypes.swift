@@ -126,15 +126,33 @@ enum GardenChange: Equatable {
     case shelfOpened(shelf: Int, by: ShelfKey)
     case planted(pot: Int, kind: PlantKind, price: Int)
     case removed(pot: Int, kind: PlantKind, wasDead: Bool)
-    case canBought(covering: DayStamp, keepsStreak: Bool)
+    case canBought(covering: DayStamp)
 }
 
-/// A can for sale: it covers the oldest missed day not yet covered. Its price is `Garden.canPrice`.
+/// Cans for sale, one for each missed day in the current run that no can has covered yet. The
+/// next can covers the oldest. Each costs `Garden.canPrice`. Whether they keep the streak is the
+/// streak's to say: the garden's ledger starts on its first day and cannot see the whole run.
 struct CanOffer: Equatable {
-    let day: DayStamp
-    /// Missed days in the current run that no can has covered yet.
-    let missedDays: Int
-    let keepsStreak: Bool
+    /// Oldest first, never empty.
+    let days: [DayStamp]
+
+    var day: DayStamp { days[0] }
+    var missedDays: Int { days.count }
+}
+
+/// The next shelf, for the sheet behind its outline: when the streak opens it, and what it costs now.
+struct ShelfOffer: Equatable, Identifiable {
+    /// Counted from 1, the shelf every garden starts with.
+    let shelf: Int
+    let unlock: GardenShelf.Unlock
+    /// Days in a row still to go, at least 1: a shelf the streak has reached is already open.
+    let daysLeft: Int
+    /// Seeds held.
+    let seeds: Int
+
+    var id: Int { shelf }
+    /// Seeds still to earn before it can be bought. 0 when it can.
+    var missing: Int { max(0, unlock.seeds - seeds) }
 }
 
 enum GardenWaterLevel: Equatable {

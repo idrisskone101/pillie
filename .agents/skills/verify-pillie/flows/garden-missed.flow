@@ -1,0 +1,79 @@
+# Missed days, the resting garden and the dead wall (ENG-292) beside board sections 10, 11, 17
+# and 18: one, two and three missed days, the dead wall with "The garden dried out" shown once
+# and never again, Clear the pots, a break week, and a break after missed days. The last line
+# turns the garden switch off.
+launch
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+
+openurl "pillie://debug/garden?days=12&missed=1"
+wait label "Daisy, In bloom, Thirsty" 10
+expect text "Thirsty"
+expect text "1 missed day"
+sleep 2
+shot one-missed-day
+
+openurl "pillie://debug/garden?days=12&missed=2"
+wait label "Daisy, In bloom, Wilting" 10
+expect text "2 missed days"
+sleep 2
+shot two-missed-days
+
+openurl "pillie://debug/garden?days=12&missed=3"
+wait label "Daisy, In bloom, Dried out" 10
+expect text "One more and they die"
+sleep 2
+shot three-missed-days
+
+openurl "pillie://debug/garden?days=12&missed=4&note=1"
+wait id gardenDriedOutNote 10
+expect text "The garden dried out"
+expect id gardenDriedOutClear
+sleep 2
+shot dried-out-note
+tap --id gardenDriedOutLater
+gone id gardenDriedOutNote 10
+wait text "Water no longer helps" 10
+expect text "Cut them at the soil and replant"
+expect label "Daisy, In bloom, Dead"
+sleep 2
+shot dead-wall
+
+# Shown once: neither the same link nor a relaunch brings the note back.
+openurl "pillie://debug/garden?days=12&missed=4"
+wait label "Daisy, In bloom, Dead" 10
+sleep 2
+expect-not id gardenDriedOutNote
+launch
+openurl "pillie://debug/garden?days=12&missed=4"
+wait label "Daisy, In bloom, Dead" 15
+sleep 2
+expect-not id gardenDriedOutNote
+shot not-shown-again
+
+openurl "pillie://debug/garden?days=12&missed=4&note=1"
+wait id gardenDriedOutNote 10
+tap --id gardenDriedOutClear
+gone id gardenDriedOutNote 10
+wait label "Empty pot" 10
+expect-not label "Daisy, In bloom, Dead"
+sleep 2
+shot pots-cleared
+
+openurl "pillie://debug/garden?days=21&rest=3&break=3"
+wait text "Break day 3 of 7. Nothing dries." 10
+expect text "Resting"
+expect id gardenCan
+sleep 2
+shot break-week
+
+openurl "pillie://debug/garden?log=TTTTTTTTTTTTTTMMRR&break=2"
+wait label "Daisy, In bloom, Wilting" 10
+expect text "Resting"
+expect text "Break day 2 of 7"
+expect id gardenBuyCan
+sleep 2
+shot break-after-missed-days
+
+openurl pillie://debug/plus-home?lang=en
+openurl pillie://debug/garden?switch=off
