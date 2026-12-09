@@ -84,9 +84,10 @@ struct GardenView: View {
         }
         .background(PillieTheme.bg.ignoresSafeArea())
         .onChange(of: isRunning, initial: true) {
-            scene.configure(displayScale: displayScale, calmMotion: reduceMotion)
+            scene.configure(displayScale: displayScale, calmMotion: closer.calmMotion)
             if isRunning { scene.start() } else { scene.stop() }
         }
+        .onChange(of: closer.calmMotion) { scene.configure(displayScale: displayScale, calmMotion: closer.calmMotion) }
         .onChange(of: garden, initial: true) { scene.adopt(garden, layout: layout) }
         .onChange(of: layout) {
             closer.reset(on: scene)

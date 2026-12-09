@@ -72,11 +72,24 @@ struct GardenSceneView: View {
         }
         for index in pots {
             guard let living = scene.pots[index] else { continue }
-            if let still = living.still {
-                row.draw(still.image, in: still.frame)
+            if let fade = living.fade {
+                var before = row
+                before.opacity = 1 - fade.shown
+                before.draw(fade.from.image, in: fade.from.frame)
+                var after = row
+                after.opacity = fade.shown
+                drawPlant(living, in: &after)
             } else {
-                PlantPainter.draw(living.rig, at: living.placement, in: &row)
+                drawPlant(living, in: &row)
             }
+        }
+    }
+
+    private static func drawPlant(_ living: GardenScene.Pot, in context: inout GraphicsContext) {
+        if let still = living.still {
+            context.draw(still.image, in: still.frame)
+        } else {
+            PlantPainter.draw(living.rig, at: living.placement, in: &context)
         }
     }
 

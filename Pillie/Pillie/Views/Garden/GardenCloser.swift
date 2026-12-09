@@ -29,8 +29,8 @@ final class GardenCloser {
     private(set) var shelfOpacity: CGFloat = 1
     private(set) var isPinching = false
 
-    /// Reduce Motion is on.
-    @ObservationIgnored var reducesMotion = false
+    /// Reduce Motion is on. Watched, so the scene hears when `calmMotion` changes.
+    var reducesMotion = false
     #if DEBUG
     /// `pillie://debug/garden?rm=1` steps closer as with Reduce Motion, so a flow can show the fade.
     static var debugCalmMotion = false

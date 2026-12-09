@@ -51,9 +51,12 @@ final class GardenScene {
     let feedback = GardenFeedback()
 
     final class Pot {
-        let rig: PlantRig
+        /// Built afresh when calm motion brings a drink straight to rest.
+        var rig: PlantRig
         var placement: RigPlacement
         var still: Still?
+        /// With calm motion, the picture before a change, fading out as the plant fades in.
+        var fade: Fade?
         var calmFor: TimeInterval = 0
         var soakCooldown: TimeInterval = 0
         /// The plant's last water as the scene last saw it. A new one grows back what was cut.
@@ -64,6 +67,15 @@ final class GardenScene {
             let frame: CGRect
             /// How much larger than the wall this picture can be shown and stay sharp.
             var detail: CGFloat = 1
+        }
+
+        struct Fade {
+            let from: Still
+            /// How far through the fade, 0 to 1.
+            var progress: Double = 0
+
+            /// The plant's opacity now, on Reduce Motion's standard ease in and out.
+            var shown: Double { progress * progress * (3 - 2 * progress) }
         }
 
         init(rig: PlantRig, placement: RigPlacement) {
@@ -175,6 +187,10 @@ final class GardenScene {
     func ease(to garden: Garden) {
         for (index, plant) in garden.plants {
             guard let pot = pots[index], pot.rig.kind == plant.kind else { continue }
+            guard !calmMotion else {
+                crossFade(index, pot, toGrowth: plant.growth, dryness: plant.dryness)
+                continue
+            }
             pot.rig.growthTarget = plant.growth
             pot.rig.drynessTarget = plant.dryness
             pot.still = nil
@@ -229,6 +245,7 @@ final class GardenScene {
     private func tick(_ link: CADisplayLink) {
         let dt = min(1.0 / 30, max(1.0 / 60, link.targetTimestamp - link.timestamp))
         time += dt
+        let isFading = fadeOn(dt)
         fall(dt)
         pour(dt)
         blow()
@@ -260,7 +277,7 @@ final class GardenScene {
             if pot.calmFor > 0.4, pot.rig.loose.isEmpty { pot.still = picture(of: pot, detail: detail(of: index)) }
         }
         frame &+= 1
-        if awake.allSatisfy({ $0.pot.still != nil }), !isSharpening, water.drops.isEmpty, water.specks.isEmpty, finger == nil, can == nil, gust == nil, rain == nil { rest() }
+        if awake.allSatisfy({ $0.pot.still != nil }), !isSharpening, !isFading, water.drops.isEmpty, water.specks.isEmpty, finger == nil, can == nil, gust == nil, rain == nil { rest() }
     }
 
     /// Stops the clock until the next gust is due.
@@ -401,11 +418,20 @@ final class GardenScene {
     func trim(_ pot: Int) -> Bool {
         guard rain == nil, can == nil, shears == nil, let living = pots[pot] else { return false }
         let rig = living.rig
+        let before = calmMotion ? picture(before: pot, living) : nil
         guard Self.trimPoints(of: rig).contains(where: { rig.cut(near: $0, reach: 2) }) else { return false }
-        living.still = nil
         feedback.prepareSnip()
         feedback.snip()
-        wake()
+        guard calmMotion else {
+            living.still = nil
+            wake()
+            return true
+        }
+        // What was cut is simply gone, and the plant stands as it will once it settles.
+        rig.loose.removeAll()
+        rig.relax()
+        rig.pose(falling: false)
+        startFade(pot, living, from: before)
         return true
     }
 
@@ -519,17 +545,69 @@ final class GardenScene {
         var drinks: [GardenFeedback.Drink] = []
         for index in indices {
             guard let pot = pots[index], pot.rig.hasCuts else { continue }
+            guard !calmMotion else {
+                crossFade(index, pot, toGrowth: pot.rig.growthTarget, dryness: pot.rig.drynessTarget)
+                continue
+            }
             pot.rig.regrow()
             pot.still = nil
         }
         for (index, plant) in onWatered(indices) {
             guard let pot = pots[index] else { continue }
             if let drink = Self.drink(from: pot.rig, to: plant) { drinks.append(drink) }
+            guard !calmMotion else {
+                crossFade(index, pot, toGrowth: plant.growth, dryness: plant.dryness)
+                continue
+            }
             pot.rig.growthTarget = plant.growth
             pot.rig.drynessTarget = plant.dryness
             pot.still = nil
         }
         return drinks
+    }
+
+    // MARK: - Calm motion
+
+    /// How long a change takes to cross-fade with calm motion (`docs/design/MOTION.md`, rule 8).
+    private static let fadeDuration = PillieMotion.profile(for: .standard, accessibilityReduceMotion: true).duration
+
+    /// With calm motion a plant does not grow, perk up or grow back on screen. It is built afresh,
+    /// at rest where the drink leaves it, and fades in over the picture of it before.
+    private func crossFade(_ index: Int, _ pot: Pot, toGrowth growth: Double, dryness: Double) {
+        guard let parts = loadedParts() else { return }
+        do {
+            let rig = try PlantRig(kind: pot.rig.kind, parts: parts, growth: growth, dryness: dryness)
+            rig.crumbSeed = pot.rig.crumbSeed
+            let before = picture(before: index, pot)
+            pot.rig = rig
+            startFade(index, pot, from: before)
+        } catch {
+            Self.log.error("No rig for \(pot.rig.kind.rawValue, privacy: .public): \(String(describing: error), privacy: .public)")
+        }
+    }
+
+    /// The pot as it looks now. A fade already under way keeps the picture it started from.
+    private func picture(before index: Int, _ pot: Pot) -> Pot.Still? {
+        pot.fade?.from ?? pot.still ?? picture(of: pot, detail: detail(of: index))
+    }
+
+    /// The changed plant rests as a picture and fades in over `before`.
+    private func startFade(_ index: Int, _ pot: Pot, from before: Pot.Still?) {
+        pot.still = picture(of: pot, detail: detail(of: index))
+        pot.fade = before.map { Pot.Fade(from: $0) }
+        wake()
+    }
+
+    /// Moves every fade on. True while one is still showing.
+    private func fadeOn(_ dt: TimeInterval) -> Bool {
+        var isFading = false
+        for pot in pots.values {
+            guard var fade = pot.fade else { continue }
+            fade.progress += dt / Self.fadeDuration
+            pot.fade = fade.progress < 1 ? fade : nil
+            isFading = isFading || pot.fade != nil
+        }
+        return isFading
     }
 
     private static func drink(from rig: PlantRig, to plant: GardenPlant) -> GardenFeedback.Drink? {
