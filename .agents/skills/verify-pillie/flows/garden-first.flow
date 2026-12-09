@@ -1,0 +1,91 @@
+# The first days (ENG-295) beside board section 13: a new real garden points at Seeds, the first
+# daisy goes in, today's pill fills the can and Water all brings it up. Then the samples: a
+# garden that starts with an 86-day streak, a full can with nothing planted, a first visit on a
+# break day, and a worn patch day and ring day. The clock is pinned so the day is known. The
+# last lines unpin it and turn the garden switch off for the next flow.
+launch
+openurl pillie://debug/fixed-now?at=2026-09-15T15:00:00Z
+openurl "pillie://debug/pill-pack?active=21&break=7&day=10&lang=en"
+wait id homeTakeButton 15
+openurl "pillie://debug/garden?switch=on&reset=1"
+wait id gardenSeedChip 15
+wait label "Seeds, 5" 10
+wait id gardenPot4 10
+expect-not id gardenPot5
+wait text "You have 5 seeds" 10
+expect text "A daisy costs 5. Tap Seeds."
+expect-not id gardenWaterAll
+sleep 2
+shot first-visit
+
+tap --id gardenSeeds
+wait id seedMenu 10
+wait id seedTile.daisy 10
+tap --id seedTile.daisy
+wait text "Plant for 5" 10
+tap --id seedMenuPlant
+gone id seedMenu 10
+wait id gardenCancelCarry 10
+tap --id gardenPot2
+wait label "Seeds, 0" 10
+wait label "Daisy, Seed" 10
+sleep 1
+shot first-seed-in
+
+tap --label Today
+tap --id homeTakeButton
+wait text "Shake to check in" 10
+tap --id shakeTapToConfirmFallback
+wait id homeUndoButton 15
+tap --label Garden
+wait label "Seeds, 1" 10
+wait text "Can is full" 10
+expect text "Drag it to pour"
+tap --id gardenWaterAll
+wait label "Daisy, Sprout" 10
+wait text "All watered" 10
+sleep 1
+shot first-seed-watered
+
+openurl "pillie://debug/garden?days=0&streak=86"
+wait label "Seeds, 5" 10
+wait text "5 shelves open" 10
+expect text "Your 86 days count"
+expect id gardenPot24
+expect-not id gardenNewShelf
+sleep 2
+shot head-start
+
+openurl "pillie://debug/garden?days=1&bare=1"
+wait label "Seeds, 6" 10
+wait text "Nothing to water" 10
+expect text "Plant a seed first"
+expect label "Empty pot"
+expect-not id gardenWaterAll
+sleep 2
+shot full-can-empty-pots
+
+openurl "pillie://debug/garden?days=0&break=3"
+wait label "Seeds, 5" 10
+wait text "Resting" 10
+expect text "Seeds planted today wait for water"
+sleep 2
+shot first-visit-on-a-break
+
+openurl "pillie://debug/garden?days=9&patch=3"
+wait label "Daisy, In bloom" 10
+wait text "Can is full" 10
+expect text "Patch on, day 3 of 7"
+expect id gardenWaterAll
+sleep 2
+shot patch-day
+
+openurl "pillie://debug/garden?days=9&ring=10"
+wait text "Can is full" 10
+expect text "day 10 of 21"
+expect id gardenWaterAll
+sleep 2
+shot ring-day
+
+openurl pillie://debug/fixed-now?at=off
+openurl pillie://debug/garden?switch=off
