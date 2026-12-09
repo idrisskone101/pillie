@@ -489,8 +489,8 @@ names such a case and judges it by the float64 run only (green bean and coriande
   (`shelves=5&seeds=31`).
 - `garden-pill-row.flow`: the row under the week on the pill taken screen, case by case beside
   board section 2: an ordinary day, the 21st day, a shelf opened, after missed days, waters
-  itself, nothing planted, hidden (no row), a tap on the row that opens the Garden tab, and the
-  switch off (no row).
+  itself, nothing planted, hidden (no row), a tap on the row that opens the Garden tab, the real
+  garden following the real log, and the switch off (no row).
 - `garden-plant.flow`: the seed menu on each tab, a daffodil carried (rings) and planted for 10
   of 13 seeds, then not enough seeds, no seeds, every pot full, a packet dropped on a taken pot
   and cancelled, and the menu in German and in Arabic.

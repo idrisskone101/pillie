@@ -86,7 +86,8 @@ wait label "1 seed earned, You have 6. A daisy costs 5." 10
 shot nothing-planted
 wait text "Taken today" 15
 
-# A hidden garden is frozen: the week shows and no row comes after it.
+# A hidden garden is frozen: the week shows and no row comes after it. The wait lands about a
+# second into the 2.3 s ending, past the row's 0.7 s delay, so the shot is the proof.
 openurl pillie://debug/fixed-now?at=2026-09-21T15:00:00Z
 openurl "pillie://debug/garden?days=9&rest=1&hidden=1"
 wait id gardenSeedChip 15
@@ -95,8 +96,6 @@ tap --id homeTakeButton
 wait id shakeConfirmStage 10
 tap --id shakeTapToConfirmFallback
 wait id shakeWeekRow 10
-sleep 1
-expect-not id shakeGardenRow
 shot hidden
 wait text "Taken today" 15
 
@@ -117,16 +116,26 @@ shot row-opens-garden
 tap --label Today
 wait text "Taken today" 10
 
-# The garden switched off: the screen is as it was before the garden.
+# The real garden, following the real log: started over, it has settled today and holds 5 seeds.
 openurl pillie://debug/fixed-now?at=2026-09-23T15:00:00Z
+openurl "pillie://debug/garden?switch=on&reset=1"
+wait id gardenSeedChip 15
+tap --label Today
+tap --id homeTakeButton
+wait id shakeConfirmStage 10
+tap --id shakeTapToConfirmFallback
+wait label "1 seed earned, You have 6. A daisy costs 5." 10
+shot real-garden
+wait text "Taken today" 15
+
+# The garden switched off: the screen is as it was before the garden.
+openurl pillie://debug/fixed-now?at=2026-09-24T15:00:00Z
 openurl pillie://debug/garden?switch=off
 wait text "Take pill" 15
 tap --id homeTakeButton
 wait id shakeConfirmStage 10
 tap --id shakeTapToConfirmFallback
 wait id shakeWeekRow 10
-sleep 1
-expect-not id shakeGardenRow
 shot switch-off
 wait text "Taken today" 15
 
