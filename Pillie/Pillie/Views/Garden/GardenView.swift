@@ -16,6 +16,10 @@ struct GardenView: View {
     /// Changes only when a shelf comes wholly into view or leaves it, so a scroll redraws the
     /// wall a few times, not every frame.
     @State private var shelvesInView: Range<Int> = 0..<0
+    @State private var planting = GardenPlanting.idle
+    /// Her finger, in the screen's space, while she drags the packet.
+    @State private var packetAt: CGPoint?
+    @State private var takenPot: Int?
 
     private static let space = "garden"
 
@@ -34,7 +38,17 @@ struct GardenView: View {
                 hint: GardenHint(garden, isBreakDay: isBreakDay),
                 canIsLifted: scene.can != nil,
                 canDrag: canDrag,
-                onCanTap: waterEveryPlant
+                onCanTap: {
+                    endPlantedLine()
+                    waterEveryPlant()
+                },
+                seeds: GardenTraySeeds(
+                    planting: planting,
+                    packetIsLifted: packetAt != nil,
+                    packetDrag: packetDrag,
+                    open: { planting = .choosing },
+                    cancel: endCarry
+                )
             )
             .padding(.horizontal, 14)
             .padding(.top, 10)
@@ -43,6 +57,7 @@ struct GardenView: View {
         .padding(.bottom, TabCapsuleLayout.barHeight)
         .coordinateSpace(.named(Self.space))
         .overlay(alignment: .topLeading) { floatingCan }
+        .overlay(alignment: .topLeading) { floatingPacket }
         .background(PillieTheme.bg.ignoresSafeArea())
         .onChange(of: isRunning, initial: true) {
             scene.configure(displayScale: displayScale, calmMotion: reduceMotion)
@@ -56,6 +71,33 @@ struct GardenView: View {
         .onAppear {
             scene.onSoaked = { pot in gardenStore.water(pot) ? gardenStore.garden.plants[pot] : nil }
         }
+        .sheet(isPresented: menuIsOpen) {
+            SeedMenuView(garden: garden, onPlant: { planting = .carrying($0) })
+        }
+        .onChange(of: hotPot) { _, pot in
+            if pot != nil { scene.feedback.brush() }
+        }
+        .onChange(of: isRunning) {
+            if !isRunning { packetAt = nil }
+        }
+        .onChange(of: scene.can != nil) { _, lifted in
+            if lifted { endPlantedLine() }
+        }
+        .task(id: planting) {
+            guard case .planted = planting, (try? await Task.sleep(for: .seconds(4))) != nil else { return }
+            endPlantedLine()
+        }
+        .task(id: takenPot) {
+            guard takenPot != nil, (try? await Task.sleep(for: .seconds(2))) != nil else { return }
+            takenPot = nil
+        }
+        .onChange(of: gardenStore.debugPlanting, initial: true) { _, next in
+            guard let next else { return }
+            gardenStore.debugPlanting = nil
+            packetAt = nil
+            takenPot = nil
+            planting = next
+        }
     }
 
     private var isBreakDay: Bool {
@@ -67,7 +109,7 @@ struct GardenView: View {
     private var wall: some View {
         GeometryReader { area in
             ScrollView(.vertical, showsIndicators: false) {
-                GardenSceneView(scene: scene, garden: garden, layout: layout, shelvesInView: shelvesInView, onPlant: plant)
+                GardenSceneView(scene: scene, garden: garden, layout: layout, shelvesInView: shelvesInView, marks: potMarks, onPotTap: tapPot)
                     .onGeometryChange(for: CGPoint.self) { $0.frame(in: .named(Self.space)).origin } action: { scene.origin = $0 }
                     .onGeometryChange(for: CGFloat.self) { -$0.frame(in: .scrollView).minY } action: {
                         scene.scrolled(to: $0)
@@ -157,10 +199,78 @@ struct GardenView: View {
         scene.grow(to: gardenStore.garden)
     }
 
-    /// VoiceOver's way to plant, from a pot's actions.
-    private func plant(_ kind: PlantKind, _ pot: Int) {
-        guard gardenStore.plant(kind, in: pot) else { return }
+    // MARK: - Planting
+
+    /// The menu is up only while she chooses. Closing it any way but Plant chooses nothing.
+    private var menuIsOpen: Binding<Bool> {
+        Binding(
+            get: { planting == .choosing },
+            set: { isOpen in
+                if !isOpen, planting == .choosing { planting = .idle }
+            }
+        )
+    }
+
+    private var hotPot: Int? {
+        guard let packetAt, let pot = layout.pot(at: scenePoint(packetAt), in: shelvesInView), garden.plants[pot] == nil else { return nil }
+        return pot
+    }
+
+    private var potMarks: SeedPotMarks {
+        var marks = SeedPotMarks(carrying: planting.carried, hotPot: hotPot, takenPot: takenPot)
+        if case .planted(let pot, let price) = planting { marks.spent = SeedPotMarks.Spent(pot: pot, price: price) }
+        return marks
+    }
+
+    private var packetDrag: some Gesture {
+        DragGesture(minimumDistance: 6, coordinateSpace: .named(Self.space))
+            .onChanged { packetAt = $0.location }
+            .onEnded { drag in
+                packetAt = nil
+                guard let pot = layout.pot(at: scenePoint(drag.location), in: shelvesInView) else { return }
+                tapPot(pot)
+            }
+    }
+
+    /// The packet under her finger: the plant over it, tilted, the finger near its foot.
+    @ViewBuilder
+    private var floatingPacket: some View {
+        if let packetAt, let kind = planting.carried {
+            let unit = layout.unit
+            SeedPacket(kind: kind, width: 48 * unit, lift: 44.0 / 48)
+                .frame(width: 48 * unit, height: 70 * unit, alignment: .bottom)
+                .rotationEffect(.degrees(7))
+                .position(x: packetAt.x - 10 * unit, y: packetAt.y - 47 * unit)
+                .allowsHitTesting(false)
+        }
+    }
+
+    /// A packet dropped or a pot tapped while she carries one. Only an empty pot takes it, and only
+    /// `Garden.plant` spends seeds, so anything else leaves her carrying with nothing spent.
+    private func tapPot(_ pot: Int) {
+        guard let kind = planting.carried else { return }
+        guard garden.plants[pot] == nil else {
+            takenPot = pot
+            scene.feedback.refused()
+            return
+        }
+        guard gardenStore.plant(kind, in: pot) else {
+            scene.feedback.refused()
+            return
+        }
         scene.feedback.planted()
+        takenPot = nil
+        planting = .planted(pot: pot, price: kind.row.price)
+    }
+
+    private func endCarry() {
+        packetAt = nil
+        takenPot = nil
+        planting = .idle
+    }
+
+    private func endPlantedLine() {
+        if case .planted = planting { planting = .idle }
     }
 
     private func scenePoint(_ point: CGPoint) -> CGPoint {
