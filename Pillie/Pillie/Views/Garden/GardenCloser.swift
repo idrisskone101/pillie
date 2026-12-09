@@ -24,9 +24,9 @@ final class GardenCloser {
     private(set) var travel: CGFloat = 0
     private(set) var press: CGFloat = 0
     private(set) var slide: CGFloat = 0
-    /// The wall on the way in, and with calm motion. On the way back, and under a pinch, the
-    /// wall follows `travel` instead: see `wallOpacity`.
-    private var showsWall = true
+    /// Stored, not derived from `travel`, and changed in the same animation as `travel`: the
+    /// screen only animates what it had already read, and it reads this one.
+    private(set) var wallOpacity: CGFloat = 1
     private(set) var showsChrome = false
     /// The travelling shelf. With calm motion it fades in up close while the wall keeps its own.
     private(set) var shelfOpacity: CGFloat = 1
@@ -64,17 +64,6 @@ final class GardenCloser {
 
     var isNear: Bool {
         if case .near = phase { true } else { false }
-    }
-
-    /// Derived from `travel` while the shelf shrinks home or a pinch pulls it, so the wall comes in
-    /// on the shelf's own spring and under the fingers. Each switch between the two happens where
-    /// they agree, so it never jumps.
-    var wallOpacity: CGFloat {
-        switch phase {
-        case .leaving where !calmMotion: 1 - travel
-        case .near where isPinching: 1 - travel
-        default: showsWall ? 1 : 0
-        }
     }
 
     /// The shelf the wall leaves out because it is drawn on its way.
@@ -130,10 +119,10 @@ final class GardenCloser {
             }
             withAnimation(PillieMotion.animation(for: .standard, accessibilityReduceMotion: true)) {
                 shelfOpacity = 1
-                showsWall = false
+                wallOpacity = 0
             }
         } else {
-            withAnimation(.easeOut(duration: 0.12)) { showsWall = false }
+            withAnimation(.easeOut(duration: 0.12)) { wallOpacity = 0 }
             withAnimation(PillieMotion.animation(for: .surfaceOpen)) {
                 travel = 1
                 press = 0
@@ -160,7 +149,7 @@ final class GardenCloser {
         if calmMotion {
             withAnimation(PillieMotion.animation(for: .standard, accessibilityReduceMotion: true)) {
                 shelfOpacity = 0
-                showsWall = true
+                wallOpacity = 1
             } completion: { [weak self] in
                 self?.land(closeUp, on: scene)
             }
@@ -171,6 +160,7 @@ final class GardenCloser {
         } else {
             withAnimation(PillieMotion.animation(for: .surfaceClose)) {
                 travel = 0
+                wallOpacity = 1
             } completion: { [weak self] in
                 guard let self, phase == .leaving(closeUp) else { return }
                 scene.feedback.seated()
@@ -187,7 +177,7 @@ final class GardenCloser {
             travel = 0
             press = 0
             shelfOpacity = 1
-            showsWall = true
+            wallOpacity = 1
         }
         scene.look(at: nil)
     }
@@ -278,6 +268,7 @@ final class GardenCloser {
         let scale = closeUp.scale
         guard scale > 1 else { return }
         travel = min(max((magnification * scale - 1) / (scale - 1), 0), 1)
+        wallOpacity = 1 - travel
     }
 
     func endPinch(_ magnification: CGFloat, on scene: GardenScene) {
@@ -293,11 +284,11 @@ final class GardenCloser {
     private func restoreFromPinch() {
         guard case .near(let closeUp) = phase else { return }
         showsChrome = true
-        // In one transaction, so the wall leaves on the same spring as the shelf.
         withAnimation(PillieMotion.animation(for: .surfaceClose, accessibilityReduceMotion: calmMotion)) {
-            isPinching = false
             travel = 1
+            wallOpacity = 0
         }
+        isPinching = false
         column = closeUp.column(atSlide: slide)
         settle(on: column, of: closeUp, fingerVelocity: 0)
     }

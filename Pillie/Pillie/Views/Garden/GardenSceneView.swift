@@ -94,12 +94,12 @@ struct GardenSceneView: View {
             path.move(to: line.from)
             path.addLine(to: line.to)
         }
-        // Light under dark, so the dashes read over soil, leaves and the wall alike.
-        let dash = [width * 0.09, width * 0.09]
-        context.stroke(path, with: .color(PillieTheme.cardWhite.opacity(Double(opacity) * 0.9)),
-                       style: StrokeStyle(lineWidth: width * 0.085, lineCap: .round, dash: dash))
-        context.stroke(path, with: .color(PillieTheme.textPrimary.opacity(Double(opacity) * 0.85)),
-                       style: StrokeStyle(lineWidth: width * 0.04, lineCap: .round, dash: dash))
+        // Thin dark dashes over a faint light edge, so they read over soil and leaves and stay quiet on the wall.
+        let dash = [width * 0.06, width * 0.07]
+        context.stroke(path, with: .color(PillieTheme.cardWhite.opacity(Double(opacity) * 0.6)),
+                       style: StrokeStyle(lineWidth: width * 0.05, lineCap: .round, dash: dash))
+        context.stroke(path, with: .color(PillieTheme.textPrimary.opacity(Double(opacity) * 0.6)),
+                       style: StrokeStyle(lineWidth: width * 0.022, lineCap: .round, dash: dash))
     }
 
     private func potElement(_ pot: Int) -> some View {
