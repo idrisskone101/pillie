@@ -1,61 +1,157 @@
-import CoreGraphics
+import Foundation
 
-/// Where the shelves, pots and plants sit, from the board "Pot size and shelves".
-/// The first shelf is the lowest. Later shelves open above it.
+/// Where the shelves, pots and plants sit, from the board "The garden wall" (`phA`, `wrow` and the
+/// wall scene in `plants-r5/board/`). The board draws a shelf row 390 wide and 112 tall and shows
+/// it at 105/112, so on a 390 pt phone a row is 105 pt and a pot 43 pt. `unit` is one board pixel
+/// in points. Shelf 0 is the lowest. Later shelves open above it.
 struct GardenLayout: Equatable {
-    /// One number sizes everything on the shelves. 1 is three pots across a phone, 0.72 is four.
-    static let size: CGFloat = 0.72
-    static let nextShelfHeight: CGFloat = 84
+    static let boardPhoneWidth: CGFloat = 390
+    static let pitch: CGFloat = 112
+    static let shownScale: CGFloat = 105 / 112
+    static let shelvesInView = 4
+    /// The wall scene (`gen.py` WALL, `render.js`): margin beside the board, scene height, how far
+    /// the scene reaches below the row, the board's vertical squash, pot width and plant scale.
+    static let margin: CGFloat = 4
+    static let sceneHeight: CGFloat = 212
+    static let below: CGFloat = 14
+    static let squash: CGFloat = 0.8
+    static let potWidth: CGFloat = 46
+    static let plantScale: CGFloat = 0.27
+    /// `.lockrow`, which the board does not scale with the rows.
+    static let lockRowHeight: CGFloat = 58
+    /// `canAt` in the watering scenes.
+    static let canWidth: CGFloat = 84
+    /// A shelf this far out of view still counts as in view (the board's 3 px).
+    static let slack: CGFloat = 3
+
+    /// The board picture `plank2` (1498 x 170): its back edge, front edge and top face, as shares of its height.
+    enum Board {
+        static let aspect: CGFloat = 170.0 / 1498
+        static let back: CGFloat = 0.085
+        static let front: CGFloat = 0.59
+        static let surface: CGFloat = 0.335
+    }
+
+    /// The pot picture `pot2` (374 x 397): the foot of the pot and the soil, as shares of its height.
+    enum Pot {
+        static let aspect: CGFloat = 397.0 / 374
+        static let foot: CGFloat = 348.0 / 397
+        static let soil: CGFloat = 68.0 / 397
+    }
+
+    /// Where the outline of the next shelf goes. It sits above the top shelf, or, when the open
+    /// shelves just fill the wall and it would make the wall scroll, in a pin at the top.
+    enum LockPlace: Equatable {
+        case none, row, pin
+    }
 
     let width: CGFloat
     let shelves: Int
-    /// Room above the top shelf for the outline of the next one.
-    let showsNextShelf: Bool
-    /// The area the shelves sit at the bottom of. Taller than the shelves when they all fit on screen.
-    let minHeight: CGFloat
+    let hasLockedShelf: Bool
+    /// The height of the wall on screen.
+    let viewport: CGFloat
 
-    var rowHeight: CGFloat { 196 * Self.size }
-    var potSize: CGSize { CGSize(width: 86 * Self.size, height: 86 * Self.size * 218 / 223) }
-    var plankSize: CGSize { CGSize(width: width - 8, height: (width - 8) * 89 / 1098) }
-    var plantScale: CGFloat { 0.44 * Self.size }
-    var potCount: Int { shelves * Garden.potsPerShelf }
+    static let empty = GardenLayout(width: 0, shelves: 1, hasLockedShelf: false, viewport: 0)
 
-    var shelvesHeight: CGFloat {
-        CGFloat(shelves) * rowHeight + (showsNextShelf ? Self.nextShelfHeight : 0)
+    /// Board pixels to points. Sized by width as the board is, but smaller where that keeps four
+    /// whole shelves on screen, and never below 85 percent of the width's size.
+    var unit: CGFloat {
+        let byWidth = width / Self.boardPhoneWidth * Self.shownScale
+        let byHeight = viewport / (CGFloat(Self.shelvesInView) * Self.pitch)
+        return max(byWidth * 0.85, min(byWidth, byHeight))
     }
 
-    var height: CGFloat { max(minHeight, shelvesHeight) }
+    var rowHeight: CGFloat { Self.pitch * unit }
+    var rowWidth: CGFloat { Self.boardPhoneWidth * unit }
+    var potSize: CGSize { CGSize(width: Self.potWidth * unit, height: Self.potWidth * unit * Pot.aspect) }
+    var plantScale: CGFloat { Self.plantScale * unit }
+    var canWidth: CGFloat { Self.canWidth * unit }
+    var potCount: Int { shelves * Garden.potsPerShelf }
+    var lockRowHeight: CGFloat { Self.lockRowHeight * unit / Self.shownScale }
 
+    var lockPlace: LockPlace {
+        guard hasLockedShelf else { return .none }
+        let rows = CGFloat(shelves) * rowHeight
+        return rows <= viewport && rows + lockRowHeight > viewport ? .pin : .row
+    }
+
+    private var stackHeight: CGFloat {
+        CGFloat(shelves) * rowHeight + (lockPlace == .row ? lockRowHeight : 0)
+    }
+
+    var scrolls: Bool { stackHeight > viewport + 0.5 }
+
+    /// The whole wall. When it scrolls, the room left over above it (the board's `.apad`) lets it
+    /// rest on whole shelves at the top as well as the bottom.
+    var height: CGFloat {
+        guard scrolls, rowHeight > 0 else { return viewport }
+        return stackHeight + viewport.truncatingRemainder(dividingBy: rowHeight)
+    }
+
+    var maxOffset: CGFloat { max(0, height - viewport) }
+
+    func rowTop(_ shelf: Int) -> CGFloat {
+        height - CGFloat(shelf + 1) * rowHeight
+    }
+
+    private var rowX: CGFloat { (width - rowWidth) / 2 }
+
+    var lockRowFrame: CGRect {
+        CGRect(x: 0, y: rowTop(shelves - 1) - lockRowHeight, width: width, height: lockRowHeight)
+    }
+
+    /// The board picture, before the squash.
     func plankFrame(shelf: Int) -> CGRect {
-        let top = height - CGFloat(shelf) * rowHeight - plankSize.height - 2 * Self.size
-        return CGRect(x: (width - plankSize.width) / 2, y: top, width: plankSize.width, height: plankSize.height)
+        let boardWidth = (Self.boardPhoneWidth - 2 * Self.margin) * unit
+        let boardHeight = boardWidth * Board.aspect
+        return CGRect(x: rowX + Self.margin * unit, y: rowTop(shelf) + rowHeight - boardHeight * Self.squash, width: boardWidth, height: boardHeight)
+    }
+
+    /// The top face of the board, where the pots stand and loose pieces land.
+    func surfaceY(shelf: Int) -> CGFloat {
+        let plank = plankFrame(shelf: shelf)
+        return plank.minY + plank.height * Board.surface * Self.squash
+    }
+
+    func potCenterX(column: Int) -> CGFloat {
+        let boardWidth = Self.boardPhoneWidth - 2 * Self.margin
+        return rowX + (Self.margin + boardWidth * (CGFloat(column) + 0.5) / CGFloat(Garden.potsPerShelf)) * unit
     }
 
     func potFrame(_ pot: Int) -> CGRect {
-        let shelf = pot / Garden.potsPerShelf
-        let column = CGFloat(pot % Garden.potsPerShelf)
-        let centerX = width * (2 * column + 1) / CGFloat(2 * Garden.potsPerShelf)
-        let top = plankFrame(shelf: shelf).minY + 7 * Self.size - potSize.height
-        return CGRect(x: centerX - potSize.width / 2, y: top, width: potSize.width, height: potSize.height)
+        let size = potSize
+        let top = surfaceY(shelf: pot / Garden.potsPerShelf) - size.height * Pot.foot
+        return CGRect(x: potCenterX(column: pot % Garden.potsPerShelf) - size.width / 2, y: top, width: size.width, height: size.height)
     }
 
     /// Where a plant comes out of the soil.
     func soilPoint(_ pot: Int) -> CGPoint {
         let frame = potFrame(pot)
-        return CGPoint(x: frame.midX, y: frame.minY + 21 * Self.size)
+        return CGPoint(x: frame.midX, y: frame.minY + frame.height * Pot.soil)
     }
 
-    /// The pot whose plant, or whose empty soil, is nearest a point in the scene.
-    func nearestPot(to point: CGPoint, within reach: CGFloat) -> Int? {
-        let nearest = (0..<potCount).min {
-            distance(from: point, toPot: $0) < distance(from: point, toPot: $1)
+    /// What one shelf may draw on: its row, the board's shadow below it, and as far up as the
+    /// board's scene reaches. A tall plant reaches the front of the shelf above and stops there.
+    func sceneBox(shelf: Int) -> CGRect {
+        let top = rowTop(shelf) + (Self.pitch - Self.sceneHeight + Self.below) * unit
+        return CGRect(x: rowX, y: top, width: rowWidth, height: Self.sceneHeight * unit)
+    }
+
+    /// The shelves wholly in view when the wall is scrolled `offset` down from its top. The
+    /// board hides a shelf that is only partly in view.
+    func shelvesInView(atOffset offset: CGFloat) -> Range<Int> {
+        let shown = (0..<shelves).filter {
+            rowTop($0) - offset >= -Self.slack && rowTop($0) + rowHeight - offset <= viewport + Self.slack
         }
-        guard let nearest, distance(from: point, toPot: nearest) <= reach else { return nil }
-        return nearest
+        guard let lowest = shown.first, let highest = shown.last else { return 0..<0 }
+        return lowest..<(highest + 1)
     }
 
-    private func distance(from point: CGPoint, toPot pot: Int) -> CGFloat {
-        let frame = potFrame(pot)
-        return hypot(point.x - frame.midX, point.y - frame.midY)
+    /// Where a scroll comes to rest: the offset nearest `proposed` at which the lowest shelf in view
+    /// sits on the bottom edge, or the very top.
+    func restingOffset(near proposed: CGFloat) -> CGFloat {
+        guard scrolls, rowHeight > 0 else { return 0 }
+        let stops = stride(from: maxOffset, to: 0, by: -rowHeight).map { $0 } + [0]
+        return stops.min { abs($0 - proposed) < abs($1 - proposed) } ?? 0
     }
 }

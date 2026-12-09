@@ -1,16 +1,14 @@
 import SwiftUI
 
-/// The shelves, drawn once per simulated frame: planks, pots, plants and the water in the air.
-/// Over the drawing sit the things a finger or VoiceOver can find: each pot, and the next shelf.
+/// The wall, drawn once per simulated frame: boards, pots, plants and the water in the air. Over the
+/// drawing sit the things a finger or VoiceOver can find: each pot, and the next shelf.
 struct GardenSceneView: View {
     let scene: GardenScene
     let garden: Garden
     let layout: GardenLayout
-    /// The empty pot a dragged packet would land in.
-    let packetTarget: Int?
-    let packets: [PlantSpecies]
+    /// The shelves wholly on screen. The board hides a shelf that is only partly in view.
+    let shelvesInView: Range<Int>
     let onPlant: (PlantSpecies, Int) -> Void
-    let onOpenShelf: () -> Void
 
     @Environment(\.locale) private var locale
 
@@ -26,80 +24,55 @@ struct GardenSceneView: View {
             }
         }
         .overlay(alignment: .topLeading) {
-            if let unlock = garden.nextShelf {
-                GardenNextShelf(unlock: unlock, canOpen: garden.seeds >= unlock.seeds, onOpen: onOpenShelf)
-                    .frame(width: layout.width)
-                    .offset(y: layout.height - layout.shelvesHeight)
+            if layout.lockPlace == .row, let unlock = garden.nextShelf {
+                GardenLockRow(text: GardenCopy.shelfOpens(unlock, locale: locale))
+                    .frame(width: layout.lockRowFrame.width, height: layout.lockRowFrame.height)
+                    .offset(y: layout.lockRowFrame.minY)
             }
         }
         .frame(width: layout.width, height: layout.height)
     }
 
+    /// Top shelf first, so a tall plant on a lower shelf stands in front of the board above it.
     private func draw(in context: inout GraphicsContext) {
-        let plank = context.resolve(Image("GardenPlank"))
-        let pot = context.resolve(Image("GardenPot"))
-        let dryPot = context.resolve(Image("GardenPotDry"))
-        for shelf in (0..<layout.shelves).reversed() {
-            context.draw(plank, in: layout.plankFrame(shelf: shelf))
-            for column in 0..<Garden.potsPerShelf {
-                let index = shelf * Garden.potsPerShelf + column
-                let frame = layout.potFrame(index)
-                let living = scene.pots[index]
-                context.draw(pot, in: frame)
-                if let rig = living?.rig {
-                    drawSoil(of: rig, in: frame, dryPot: dryPot, context: &context)
-                }
-                if index == packetTarget {
-                    drawLanding(at: layout.soilPoint(index), context: &context)
-                }
+        for shelf in shelvesInView.reversed() {
+            var row = context
+            row.clip(to: Path(layout.sceneBox(shelf: shelf)))
+            if let picture = scene.shelfPicture {
+                row.draw(picture.image, in: picture.frame.offsetBy(dx: 0, dy: layout.rowTop(shelf) - layout.rowTop(0)))
+            } else {
+                GardenShelfPainter.drawRow(shelf, of: layout, in: &row)
             }
-            for column in 0..<Garden.potsPerShelf {
-                guard let living = scene.pots[shelf * Garden.potsPerShelf + column] else { continue }
+            let pots = (0..<Garden.potsPerShelf).map { shelf * Garden.potsPerShelf + $0 }
+            for index in pots {
+                guard let rig = scene.pots[index]?.rig else { continue }
+                GardenShelfPainter.drawSoil(of: layout.potFrame(index), dryness: rig.dryness, wet: rig.wet, in: &row)
+            }
+            for index in pots {
+                guard let living = scene.pots[index] else { continue }
                 if let still = living.still {
-                    context.draw(still.image, in: still.frame)
+                    row.draw(still.image, in: still.frame)
                 } else {
-                    PlantPainter.draw(living.rig, at: living.placement, in: &context)
+                    PlantPainter.draw(living.rig, at: living.placement, in: &row)
                 }
             }
         }
         PlantPainter.draw(scene.water, in: &context)
     }
 
-    private func drawSoil(of rig: PlantRig, in frame: CGRect, dryPot: GraphicsContext.ResolvedImage, context: inout GraphicsContext) {
-        let dry = min(1, max(0, rig.dryness / 2.2 - rig.wet))
-        if dry > 0.01 {
-            context.opacity = dry
-            context.draw(dryPot, in: frame)
-            context.opacity = 1
-        }
-        if rig.wet > 0.02 {
-            let soil = CGRect(
-                x: frame.midX - frame.width * 0.36,
-                y: frame.minY + frame.height * 0.215 + 2 - frame.height * 0.085,
-                width: frame.width * 0.72,
-                height: frame.height * 0.17
-            )
-            context.fill(Path(ellipseIn: soil), with: .color(Color(hex: "2A1A12").opacity(rig.wet * 0.33)))
-        }
-    }
-
-    private func drawLanding(at soil: CGPoint, context: inout GraphicsContext) {
-        let ring = CGRect(x: soil.x - layout.potSize.width * 0.42, y: soil.y - 9, width: layout.potSize.width * 0.84, height: 18)
-        context.stroke(Path(ellipseIn: ring), with: .color(PillieTheme.textPrimary.opacity(0.55)), style: StrokeStyle(lineWidth: 1.5, dash: [4, 4]))
-    }
-
     private func potElement(_ pot: Int) -> some View {
         let frame = layout.potFrame(pot)
         let plant = garden.plants[pot]
+        let reach = plant == nil ? 0 : layout.rowHeight * 0.45
         return Color.clear
-            .frame(width: frame.width, height: frame.height + (plant == nil ? 0 : layout.rowHeight * 0.45))
+            .frame(width: frame.width, height: frame.height + reach)
             .contentShape(Rectangle())
             .accessibilityElement()
             .accessibilityLabel(GardenCopy.pot(plant, locale: locale))
             .accessibilityIdentifier("gardenPot\(pot)")
             .accessibilityActions {
                 if plant == nil {
-                    ForEach(packets.filter { garden.canPlant($0.kind, in: pot) }, id: \.self) { species in
+                    ForEach(PlantSpecies.allCases.filter { garden.canPlant($0.kind, in: pot) }, id: \.self) { species in
                         Button(GardenCopy.formatted("garden.action.plant", locale: locale, arguments: GardenCopy.name(of: species, locale: locale))) {
                             onPlant(species, pot)
                         }
@@ -107,65 +80,56 @@ struct GardenSceneView: View {
                 }
             }
             .allowsHitTesting(false)
-            .offset(x: frame.minX, y: frame.maxY - frame.height - (plant == nil ? 0 : layout.rowHeight * 0.45))
+            .offset(x: frame.minX, y: frame.minY - reach)
     }
 }
 
-/// The shelf not opened yet: an outline where it will hang, and what opens it.
-private struct GardenNextShelf: View {
-    static let height: CGFloat = 76
-
-    let unlock: GardenShelf.Unlock
-    let canOpen: Bool
-    let onOpen: () -> Void
-
-    @Environment(\.locale) private var locale
+/// The shelf not opened yet: a dashed outline where it will hang, and what opens it (`.lockrow`).
+/// Tapping it comes with ENG-294.
+private struct GardenLockRow: View {
+    let text: String
 
     var body: some View {
-        VStack(spacing: 8) {
-            HStack(spacing: 8) {
-                HStack(spacing: 6) {
-                    PillieIcon(.lock, size: 14)
-                    Text(GardenCopy.formatted("garden.shelf.opens", locale: locale, arguments: Int64(unlock.streak)))
-                        .font(.pillie(13, weight: .semibold))
-                }
-                .foregroundStyle(PillieTheme.textMuted)
-                .padding(.horizontal, 12)
-                .frame(height: 30)
-                .background(Capsule().fill(PillieTheme.cardWhite))
-                .overlay(Capsule().strokeBorder(Color(hex: "F0EEEA"), lineWidth: 1))
-                .accessibilityElement(children: .combine)
-
-                if canOpen {
-                    Button(action: onOpen) {
-                        HStack(spacing: 5) {
-                            Text(GardenCopy.text("garden.shelf.open_now", locale: locale))
-                            Image("GardenSeed")
-                                .resizable()
-                                .scaledToFit()
-                                .frame(width: 13)
-                            Text(unlock.seeds, format: .number.locale(locale))
-                        }
-                        .font(.pillie(13, weight: .bold))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 12)
-                        .frame(height: 30)
-                        .background(Capsule().fill(PillieTheme.textPrimary))
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(Text(verbatim: "\(GardenCopy.text("garden.shelf.open_now", locale: locale)), \(GardenCopy.text("garden.seeds.title", locale: locale)), \(unlock.seeds.formatted(.number.locale(locale)))"))
-                    .accessibilityIdentifier("gardenOpenShelfButton")
-                }
-            }
-            .fixedSize()
-            .dynamicTypeSize(...DynamicTypeSize.xLarge)
-
+        ZStack(alignment: .top) {
             RoundedRectangle(cornerRadius: 10)
-                .strokeBorder(PillieTheme.textPrimary.opacity(0.18), style: StrokeStyle(lineWidth: 1.5, dash: [6, 5]))
-                .frame(height: 38)
+                .strokeBorder(PillieTheme.textPrimary.opacity(0.22), style: StrokeStyle(lineWidth: 2, dash: [6, 4]))
+                .frame(height: 24)
                 .padding(.horizontal, 10)
+                .padding(.bottom, 5)
+                .frame(maxHeight: .infinity, alignment: .bottom)
                 .accessibilityHidden(true)
+            GardenWallChip(icon: .lock, text: text)
+                .accessibilityIdentifier("gardenLockChip")
         }
-        .frame(height: Self.height)
+    }
+}
+
+/// A white chip on the wall: the lock chip and the pins that say how many shelves are out of view.
+struct GardenWallChip: View {
+    let icon: PillieIcon.Glyph
+    var upsideDown = false
+    let text: String
+
+    var body: some View {
+        HStack(spacing: 6) {
+            PillieIcon(icon, size: 13)
+                .rotationEffect(.degrees(upsideDown ? 180 : 0))
+            Text(text)
+                .font(.pillie(13, weight: .bold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+        }
+        .foregroundStyle(PillieTheme.textMuted)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
+        .background {
+            Capsule()
+                .fill(PillieTheme.cardWhite)
+                .shadow(color: .black.opacity(0.05), radius: 3, y: 2)
+        }
+        .overlay(Capsule().strokeBorder(PillieTheme.listLine, lineWidth: 1))
+        .fixedSize()
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
+        .accessibilityElement(children: .combine)
     }
 }

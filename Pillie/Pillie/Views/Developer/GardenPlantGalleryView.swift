@@ -197,7 +197,7 @@ private struct GardenPlantGalleryStrip: View {
 private struct GardenPlantGalleryStill: View {
     let species: PlantSpecies
     let state: GardenPlantGalleryPot.BoardState
-    @State private var pot = GardenPlantGalleryPot(size: GardenLayout.size)
+    @State private var pot = GardenPlantGalleryPot(potWidth: GardenLayout.potWidth * GardenLayout.shownScale)
 
     var body: some View {
         Canvas { context, size in

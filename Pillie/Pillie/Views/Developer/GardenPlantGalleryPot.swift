@@ -21,8 +21,8 @@ final class GardenPlantGalleryPot {
     static let boardRow = stages.indices.map { BoardState(stage: $0, dryness: 0) }
         + conditions.indices.dropFirst().map { BoardState(stage: stages.count - 1, dryness: $0) }
 
-    /// How big the pot is drawn, as a multiple of a pot at three across a phone. The shelves use `GardenLayout.size`.
-    private let size: CGFloat
+    /// How wide the pot is drawn. The plant is sized to it as on the wall.
+    private let potWidth: CGFloat
     private var rig: PlantRig?
     private let water = GardenWater()
     private var placement = RigPlacement(soil: .zero, scale: 1, potWidth: 1, shelfY: 0)
@@ -34,8 +34,8 @@ final class GardenPlantGalleryPot {
     private var lastDate: Date?
     private var calmFor = 0.0
 
-    init(size: CGFloat = 1.3) {
-        self.size = size
+    init(potWidth: CGFloat = 112) {
+        self.potWidth = potWidth
     }
 
     /// Nothing has moved for a moment, so the clock can stop.
@@ -96,7 +96,7 @@ final class GardenPlantGalleryPot {
             let reach = placement.potWidth * 0.5
             water.emit(
                 at: Vec2(x: placement.soil.x + .random(in: -reach...reach), y: 4),
-                velocity: Vec2(x: .random(in: -6...6), y: 90 * size), radius: 2.4
+                velocity: Vec2(x: .random(in: -6...6), y: 90 * potWidth / 86), radius: 2.4
             )
         }
         rig.step(dt: dt, time: time, wind: 0, finger: finger, floor: placement.floor)
@@ -111,25 +111,23 @@ final class GardenPlantGalleryPot {
     }
 
     private func place(in canvas: CGSize) {
-        let potSize = CGSize(width: 86 * size, height: 86 * size * 218 / 223)
-        plank = CGRect(x: 0, y: canvas.height - 22 * size, width: canvas.width, height: canvas.width * 89 / 1098)
-        pot = CGRect(x: (canvas.width - potSize.width) / 2, y: plank.minY + 7 * size - potSize.height, width: potSize.width, height: potSize.height)
+        let boardHeight = canvas.width * GardenLayout.Board.aspect
+        plank = CGRect(x: 0, y: canvas.height - 2 - boardHeight * GardenLayout.squash, width: canvas.width, height: boardHeight)
+        let surface = plank.minY + boardHeight * GardenLayout.Board.surface * GardenLayout.squash
+        let potHeight = potWidth * GardenLayout.Pot.aspect
+        pot = CGRect(x: (canvas.width - potWidth) / 2, y: surface - potHeight * GardenLayout.Pot.foot, width: potWidth, height: potHeight)
         placement = RigPlacement(
-            soil: Vec2(x: pot.midX, y: pot.minY + 21 * size), scale: 0.44 * size, potWidth: potSize.width, shelfY: plank.minY
+            soil: Vec2(x: pot.midX, y: pot.minY + potHeight * GardenLayout.Pot.soil),
+            scale: potWidth * GardenLayout.plantScale / GardenLayout.potWidth, potWidth: potWidth, shelfY: surface
         )
     }
 
     func draw(in context: inout GraphicsContext, size canvas: CGSize) {
         place(in: canvas)
-        context.draw(context.resolve(Image("GardenPlank")), in: plank)
-        context.draw(context.resolve(Image("GardenPot")), in: pot)
+        GardenShelfPainter.drawShelf(plank, squash: GardenLayout.squash, pots: [pot.midX], potWidth: potWidth, in: &context)
+        GardenShelfPainter.drawPot(pot, in: &context)
         guard let rig else { return }
-        let dry = min(1, max(0, rig.dryness / 2.2 - rig.wet))
-        if dry > 0.01 {
-            context.opacity = dry
-            context.draw(context.resolve(Image("GardenPotDry")), in: pot)
-            context.opacity = 1
-        }
+        GardenShelfPainter.drawSoil(of: pot, dryness: rig.dryness, wet: rig.wet, in: &context)
         PlantPainter.draw(rig, at: placement, in: &context)
         PlantPainter.draw(water, in: &context)
     }

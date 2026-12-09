@@ -15,8 +15,16 @@ final class GardenScene {
     private(set) var frame = 0
     private(set) var can: PouringCan?
 
-    @ObservationIgnored private(set) var layout = GardenLayout(width: 0, shelves: 1, showsNextShelf: false, minHeight: 0)
+    @ObservationIgnored private(set) var layout = GardenLayout.empty
     @ObservationIgnored private(set) var pots: [Int: Pot] = [:]
+    /// One open shelf with its pots, drawn once per layout. Every open shelf looks the same.
+    @ObservationIgnored private(set) var shelfPicture: Pot.Still?
+    /// The scene's top-left corner in the screen's space. It moves when the wall scrolls.
+    @ObservationIgnored var origin: CGPoint = .zero
+    /// How far the wall is scrolled down from its top.
+    @ObservationIgnored var scrollOffset: CGFloat = 0
+    /// The shelves wholly on screen. A gust only crosses one of these.
+    @ObservationIgnored var shelvesInView: Range<Int> = 0..<0
     let water = GardenWater()
     /// A pot has soaked up enough water for one watering. The owner answers with the plant as it now stands.
     @ObservationIgnored var onSoaked: (Int) -> GardenPlant? = { _ in nil }
@@ -58,19 +66,21 @@ final class GardenScene {
         var tiltVelocity: Double = 0
         var owed: Double = 0
         let hasWater: Bool
+        let width: CGFloat
 
-        static let width = 132 * GardenLayout.size
-        static var size: CGSize { CGSize(width: width, height: width * 230 / 349) }
+        var size: CGSize { CGSize(width: width, height: width * 230 / 349) }
+        /// The pouring numbers were tuned for a can 132 wide.
+        var scale: CGFloat { width / 132 }
 
         var center: CGPoint {
-            CGPoint(x: point.x + 8 * GardenLayout.size, y: point.y - 46 * GardenLayout.size - Self.size.height / 2)
+            CGPoint(x: point.x + 8 * scale, y: point.y - 46 * scale - size.height / 2)
         }
 
         var isPouring: Bool { hasWater && tilt < -0.3 }
 
         /// A point on the can picture, given as a share of its width and height.
         func point(atShare share: CGPoint) -> CGPoint {
-            let local = CGPoint(x: (share.x - 0.5) * Self.size.width, y: (share.y - 0.5) * Self.size.height)
+            let local = CGPoint(x: (share.x - 0.5) * size.width, y: (share.y - 0.5) * size.height)
             let turn = CGAffineTransform(rotationAngle: tilt)
             let turned = local.applying(turn)
             return CGPoint(x: center.x + turned.x, y: center.y + turned.y)
@@ -109,6 +119,7 @@ final class GardenScene {
         let moved = layout != self.layout
         self.layout = layout
         guard layout.width > 0, let parts = loadedParts() else { return }
+        if moved || shelfPicture == nil { shelfPicture = pictureOfShelf() }
         for pot in pots.keys where garden.plants[pot] == nil { pots[pot] = nil }
         for (index, plant) in garden.plants {
             guard let species = plant.kind.drawn else { continue }
@@ -189,7 +200,7 @@ final class GardenScene {
             pot.calmFor = pot.rig.isCalm && tip == nil && !rained && wind < 0.02 ? pot.calmFor + dt : 0
             awake.append(pot)
         }
-        let shelves = (0..<layout.shelves).map { Double(layout.plankFrame(shelf: $0).minY) + 3 }
+        let shelves = (0..<layout.shelves).map { Double(layout.surfaceY(shelf: $0)) + 3 }
         let events = water.step(dt: dt, time: time, plants: pots.values.map { ($0.rig, $0.placement) }, shelves: shelves)
         if events.patters > 0 { feedback.patter() }
         for pot in awake {
@@ -219,8 +230,11 @@ final class GardenScene {
             nextGust = time + .random(in: 5...9, using: &random)
         }
         guard gust == nil, !calmMotion, time >= nextGust, !pots.isEmpty else { return }
-        let shelves = Set(pots.keys.map { $0 / Garden.potsPerShelf })
-        guard let shelf = shelves.randomElement(using: &random) else { return }
+        let shelves = Set(pots.keys.map { $0 / Garden.potsPerShelf }).filter { shelvesInView.contains($0) }
+        guard let shelf = shelves.randomElement(using: &random) else {
+            nextGust = time + .random(in: 5...9, using: &random)
+            return
+        }
         gust = Gust(shelf: shelf, start: time)
     }
 
@@ -265,7 +279,7 @@ final class GardenScene {
     // MARK: - Water
 
     func liftCan(at point: CGPoint, hasWater: Bool) {
-        can = PouringCan(point: point, hasWater: hasWater)
+        can = PouringCan(point: point, hasWater: hasWater, width: layout.canWidth)
         feedback.prepare()
         feedback.lift()
         wake()
@@ -293,7 +307,7 @@ final class GardenScene {
         can.tiltVelocity += (180 * (target - can.tilt) - 17 * can.tiltVelocity) * dt
         can.tilt += can.tiltVelocity * dt
         if can.isPouring {
-            let size = Double(GardenLayout.size)
+            let size = Double(can.scale)
             can.owed += dt * 64
             while can.owed > 1 {
                 can.owed -= 1
@@ -333,7 +347,7 @@ final class GardenScene {
             soil: Vec2(x: Double(soil.x), y: Double(soil.y)),
             scale: Double(layout.plantScale),
             potWidth: Double(layout.potSize.width),
-            shelfY: Double(layout.plankFrame(shelf: pot / Garden.potsPerShelf).minY)
+            shelfY: Double(layout.surfaceY(shelf: pot / Garden.potsPerShelf))
         )
     }
 
@@ -360,6 +374,24 @@ final class GardenScene {
             image: Image(decorative: image, scale: displayScale),
             frame: box.offsetBy(dx: pot.placement.soil.x, dy: pot.placement.soil.y)
         )
+    }
+
+    private func pictureOfShelf() -> Pot.Still? {
+        let layout = layout
+        let box = CGRect(x: 0, y: layout.rowTop(0), width: layout.width, height: layout.rowHeight + GardenLayout.below * layout.unit)
+        let renderer = ImageRenderer(
+            content: Canvas { context, _ in
+                context.translateBy(x: 0, y: -box.minY)
+                GardenShelfPainter.drawRow(0, of: layout, in: &context)
+            }
+            .frame(width: box.width, height: box.height)
+        )
+        renderer.scale = displayScale
+        guard let image = renderer.cgImage else {
+            Self.log.error("No picture of a shelf \(box.width) wide")
+            return nil
+        }
+        return Pot.Still(image: Image(decorative: image, scale: displayScale), frame: box)
     }
 
     private func loadedParts() -> PlantParts? {

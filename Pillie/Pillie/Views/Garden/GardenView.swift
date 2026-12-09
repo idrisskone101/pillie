@@ -1,8 +1,8 @@
 import SwiftData
 import SwiftUI
 
-/// The Garden tab: the shelves, and under them the can and the seed packets. The can and the
-/// packets are dragged up onto the shelves, so the tray sits where a thumb starts.
+/// The Garden tab: the wall of shelves, and under it the tray with the can, the shears and Seeds.
+/// The can is dragged up onto the shelves, so the tray sits where a thumb starts.
 struct GardenView: View {
     @Environment(PillStore.self) private var store
     @Environment(GardenStore.self) private var gardenStore
@@ -12,54 +12,47 @@ struct GardenView: View {
     @Environment(\.locale) private var locale
 
     @State private var scene = GardenScene()
-    @State private var layout = GardenLayout(width: 0, shelves: 1, showsNextShelf: false, minHeight: 0)
-    /// The scene's top-left corner in this screen's space. It moves when the shelves scroll.
-    @State private var sceneOrigin: CGPoint = .zero
-    @State private var packet: PacketDrag?
+    @State private var layout = GardenLayout.empty
+    /// Changes only when a shelf comes wholly into view or leaves it, so a scroll redraws the
+    /// wall a few times, not every frame.
+    @State private var shelvesInView: Range<Int> = 0..<0
 
     private static let space = "garden"
-
-    private struct PacketDrag: Equatable {
-        let species: PlantSpecies
-        var point: CGPoint
-        var target: Int?
-    }
 
     private var garden: Garden { gardenStore.garden }
     private var isRunning: Bool { gardenStore.isShowing && scenePhase == .active }
 
     var body: some View {
         VStack(spacing: 0) {
-            GardenHeader(streak: store.currentStreak, seeds: garden.seeds)
+            GardenHeader(seeds: garden.seeds)
                 .padding(.horizontal, PillieTheme.screenHorizontalPadding)
                 .padding(.top, PillieTheme.tabRootTopPadding)
-            GardenStatusRow(
-                water: garden.water,
-                hint: GardenCopy.hint(garden.water, hasPlants: !garden.plants.isEmpty, isBreakDay: isBreakDay, locale: locale)
-            )
-            .padding(.horizontal, PillieTheme.screenHorizontalPadding)
-            .padding(.top, 12)
-            shelves
+                .padding(.bottom, 10)
+            wall
             GardenTray(
-                garden: garden,
-                liftedPacket: packet?.species,
+                water: garden.water,
+                hint: GardenHint(garden, isBreakDay: isBreakDay),
                 canIsLifted: scene.can != nil,
                 canDrag: canDrag,
-                onCanTap: waterEveryPlant,
-                packetDrag: packetDrag
+                onCanTap: waterEveryPlant
             )
+            .padding(.horizontal, 14)
+            .padding(.top, 10)
+            .padding(.bottom, 14)
         }
         .padding(.bottom, TabCapsuleLayout.barHeight)
         .coordinateSpace(.named(Self.space))
         .overlay(alignment: .topLeading) { floatingCan }
-        .overlay(alignment: .topLeading) { floatingPacket }
         .background(PillieTheme.bg.ignoresSafeArea())
         .onChange(of: isRunning, initial: true) {
             scene.configure(displayScale: displayScale, calmMotion: reduceMotion)
             if isRunning { scene.start() } else { scene.stop() }
         }
         .onChange(of: garden, initial: true) { scene.adopt(garden, layout: layout) }
-        .onChange(of: layout) { scene.adopt(garden, layout: layout) }
+        .onChange(of: layout) {
+            scene.adopt(garden, layout: layout)
+            showShelves()
+        }
         .onAppear {
             scene.onSoaked = { pot in gardenStore.water(pot) ? gardenStore.garden.plants[pot] : nil }
         }
@@ -69,26 +62,61 @@ struct GardenView: View {
         store.scheduleSnapshot(for: store.today)?.countsTowardAdherence == false
     }
 
-    private var shelves: some View {
+    /// The shelves scroll inside the wall and rest on whole shelves, lowest shelves first. The
+    /// wall is a picture, so it reads left to right in every language.
+    private var wall: some View {
         GeometryReader { area in
             ScrollView(.vertical, showsIndicators: false) {
-                GardenSceneView(
-                    scene: scene,
-                    garden: garden,
-                    layout: layout,
-                    packetTarget: packet?.target,
-                    packets: PlantSpecies.allCases,
-                    onPlant: plant,
-                    onOpenShelf: openShelf
-                )
-                .onGeometryChange(for: CGPoint.self) { $0.frame(in: .named(Self.space)).origin } action: { sceneOrigin = $0 }
-                .simultaneousGesture(fingerDrag)
+                GardenSceneView(scene: scene, garden: garden, layout: layout, shelvesInView: shelvesInView, onPlant: plant)
+                    .onGeometryChange(for: CGPoint.self) { $0.frame(in: .named(Self.space)).origin } action: { scene.origin = $0 }
+                    .onGeometryChange(for: CGFloat.self) { -$0.frame(in: .scrollView).minY } action: {
+                        scene.scrollOffset = $0
+                        showShelves()
+                    }
+                    .simultaneousGesture(fingerDrag)
             }
             .defaultScrollAnchor(.bottom)
             .scrollBounceBehavior(.basedOnSize)
-            .onChange(of: GardenLayout(width: area.size.width, shelves: garden.shelves, showsNextShelf: garden.nextShelf != nil, minHeight: area.size.height), initial: true) { _, next in
+            .scrollTargetBehavior(GardenShelfStops(layout: layout))
+            .onChange(of: GardenLayout(width: area.size.width, shelves: garden.shelves, hasLockedShelf: garden.nextShelf != nil, viewport: area.size.height), initial: true) { _, next in
                 layout = next
             }
+        }
+        .environment(\.layoutDirection, .leftToRight)
+        .overlay(alignment: .top) {
+            LinearGradient(stops: [.init(color: PillieTheme.bg, location: 0.1), .init(color: PillieTheme.bg.opacity(0), location: 1)], startPoint: .top, endPoint: .bottom)
+                .frame(height: 38)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
+        .overlay(alignment: .top) { topPin }
+        .overlay(alignment: .bottom) { bottomPin.padding(.bottom, 8) }
+    }
+
+    private func showShelves() {
+        let shown = layout.shelvesInView(atOffset: scene.scrollOffset)
+        scene.shelvesInView = shown
+        if shown != shelvesInView { shelvesInView = shown }
+    }
+
+    @ViewBuilder
+    private var topPin: some View {
+        let above = layout.shelves - shelvesInView.upperBound
+        if layout.lockPlace == .pin, let unlock = garden.nextShelf {
+            GardenWallChip(icon: .lock, text: GardenCopy.nextShelfOpens(garden.shelves + 1, unlock, locale: locale))
+                .accessibilityIdentifier("gardenLockChip")
+        } else if layout.scrolls, !shelvesInView.isEmpty, above > 0 {
+            GardenWallChip(icon: .chevronDown, upsideDown: true, text: GardenCopy.shelvesAbove(above, locale: locale))
+                .accessibilityIdentifier("gardenShelvesAbove")
+        }
+    }
+
+    @ViewBuilder
+    private var bottomPin: some View {
+        let below = shelvesInView.lowerBound
+        if layout.scrolls, !shelvesInView.isEmpty, below > 0 {
+            GardenWallChip(icon: .chevronDown, text: GardenCopy.shelvesBelow(below, locale: locale))
+                .accessibilityIdentifier("gardenShelvesBelow")
         }
     }
 
@@ -119,9 +147,9 @@ struct GardenView: View {
         if let can = scene.can {
             Image("GardenCan")
                 .resizable()
-                .frame(width: GardenScene.PouringCan.size.width, height: GardenScene.PouringCan.size.height)
+                .frame(width: can.size.width, height: can.size.height)
                 .rotationEffect(.radians(can.tilt))
-                .position(x: can.center.x + sceneOrigin.x, y: can.center.y + sceneOrigin.y)
+                .position(x: can.center.x + scene.origin.x, y: can.center.y + scene.origin.y)
                 .allowsHitTesting(false)
                 .accessibilityHidden(true)
         }
@@ -137,53 +165,14 @@ struct GardenView: View {
         scene.grow(to: gardenStore.garden)
     }
 
-    // MARK: - Seed packets
-
-    private func packetDrag(_ species: PlantSpecies) -> some Gesture {
-        DragGesture(minimumDistance: 6, coordinateSpace: .named(Self.space))
-            .onChanged { drag in
-                guard garden.canAfford(species.kind) else {
-                    if packet == nil { scene.feedback.refused() }
-                    packet = nil
-                    return
-                }
-                if packet == nil { scene.feedback.lift() }
-                let seedPoint = scenePoint(CGPoint(x: drag.location.x, y: drag.location.y - 34))
-                let target = layout.nearestPot(to: seedPoint, within: layout.potSize.width * 0.9)
-                    .flatMap { garden.canPlant(species.kind, in: $0) ? $0 : nil }
-                if let target, target != packet?.target { scene.feedback.brush() }
-                packet = PacketDrag(species: species, point: drag.location, target: target)
-            }
-            .onEnded { _ in
-                if let target = packet?.target { plant(species, target) }
-                withAnimation(PillieMotion.animation(for: .quick)) { packet = nil }
-            }
-    }
-
-    @ViewBuilder
-    private var floatingPacket: some View {
-        if let packet {
-            GardenPacket(species: packet.species)
-                .scaleEffect(1.15)
-                .position(x: packet.point.x, y: packet.point.y - 40)
-                .allowsHitTesting(false)
-                .accessibilityHidden(true)
-                .transition(.opacity)
-        }
-    }
-
+    /// VoiceOver's way to plant, from a pot's actions.
     private func plant(_ species: PlantSpecies, _ pot: Int) {
         guard gardenStore.plant(species.kind, in: pot) else { return }
         scene.feedback.planted()
     }
 
-    private func openShelf() {
-        guard gardenStore.buyNextShelf() else { return }
-        InteractionFeedback.live.perform(.meaningfulCommit)
-    }
-
     private func scenePoint(_ point: CGPoint) -> CGPoint {
-        CGPoint(x: point.x - sceneOrigin.x, y: point.y - sceneOrigin.y)
+        CGPoint(x: point.x - scene.origin.x, y: point.y - scene.origin.y)
     }
 
     private func vector(_ velocity: CGSize) -> CGVector {
@@ -191,38 +180,35 @@ struct GardenView: View {
     }
 }
 
-/// "9 days in a row", then "Garden" with the seeds she holds.
+/// Brings a scroll to rest on whole shelves (the board's `scroll-snap-align: end`).
+private struct GardenShelfStops: ScrollTargetBehavior {
+    let layout: GardenLayout
+
+    func updateTarget(_ target: inout ScrollTarget, context: TargetContext) {
+        target.rect.origin.y = layout.restingOffset(near: target.rect.minY)
+    }
+}
+
+/// "Garden" in one line with the seeds she holds, placed like the other tab roots' titles.
 private struct GardenHeader: View {
-    let streak: Int
     let seeds: Int
 
     @Environment(\.locale) private var locale
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text(GardenCopy.streak(streak, locale: locale) ?? " ")
-                .font(.pillie(15, weight: .medium))
-                .foregroundStyle(PillieTheme.textMuted)
+        HStack(spacing: 12) {
+            Text(GardenCopy.text("garden.navigation.title", locale: locale))
+                .font(.pillie(42, weight: .extraBold))
+                .pillieTracking(42 * -0.02)
+                .foregroundStyle(PillieTheme.textPrimary)
                 .lineLimit(1)
-                .minimumScaleFactor(0.8)
-                .frame(height: 38, alignment: .leading)
-                .accessibilityHidden(streak <= 0)
-
-            HStack(spacing: 12) {
-                Text(GardenCopy.text("garden.navigation.title", locale: locale))
-                    .font(.pillie(42, weight: .extraBold))
-                    .pillieTracking(42 * -0.02)
-                    .foregroundStyle(PillieTheme.textPrimary)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.65)
-                    .allowsTightening(true)
-                    .accessibilityAddTraits(.isHeader)
-                Spacer(minLength: 0)
-                seedChip
-            }
+                .minimumScaleFactor(0.65)
+                .allowsTightening(true)
+                .accessibilityAddTraits(.isHeader)
+            Spacer(minLength: 0)
+            seedChip
         }
     }
-
     private var seedChip: some View {
         HStack(spacing: 6) {
             Image("GardenSeed")
@@ -248,40 +234,6 @@ private struct GardenHeader: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: "\(GardenCopy.text("garden.seeds.title", locale: locale)), \(seeds.formatted(.number.locale(locale)))"))
         .accessibilityIdentifier("gardenSeedChip")
-    }
-}
-
-/// The can's state as a chip, and one line on what to do about it.
-private struct GardenStatusRow: View {
-    let water: GardenWaterLevel
-    let hint: String
-
-    @Environment(\.locale) private var locale
-
-    var body: some View {
-        HStack(spacing: 10) {
-            HStack(spacing: 6) {
-                Circle()
-                    .fill(water == .empty ? PillieTheme.textMuted.opacity(0.6) : PillieTheme.IconTone.sage.line)
-                    .frame(width: 7, height: 7)
-                Text(GardenCopy.status(water, locale: locale))
-                    .font(.pillie(14, weight: .semibold))
-                    .foregroundStyle(PillieTheme.textPrimary)
-            }
-            .padding(.horizontal, 11)
-            .frame(minHeight: 30)
-            .background(Capsule().fill(water == .empty ? Color(hex: "F0EEEA") : PillieTheme.sage))
-            .fixedSize()
-
-            Text(hint)
-                .font(.pillie(14))
-                .foregroundStyle(PillieTheme.textMuted)
-                .lineLimit(2)
-                .minimumScaleFactor(0.85)
-            Spacer(minLength: 0)
-        }
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("gardenStatus")
     }
 }
 
