@@ -293,7 +293,7 @@ struct SettingsView: View {
         }
     }
 
-    /// Shown with the garden switch on, locked or not, so she can hide the tab without Plus.
+    /// Shown with the garden switch on, locked or not, so the tab can be hidden without Plus.
     @ViewBuilder
     private var gardenSection: some View {
         if let gardenStore {

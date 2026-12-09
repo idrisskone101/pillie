@@ -216,7 +216,7 @@ private struct MainTabs: View {
     @Environment(\.modelContext) private var modelContext
     private let performanceTier = PerformanceTier.current
 
-    /// The garden's tab shows while the switch is on and she has not hidden it. A locked garden keeps it.
+    /// The garden's tab shows while the switch is on and the garden is not hidden. A locked garden keeps it.
     private var tabs: [PillieTab] {
         garden?.garden.isHidden == false ? PillieTab.allCases : PillieTab.allCases.filter { $0 != .garden }
     }
