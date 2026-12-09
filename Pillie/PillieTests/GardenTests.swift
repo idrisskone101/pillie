@@ -56,8 +56,10 @@ struct GardenTests {
 
     @Test func todayStillOpenEarnsNothingAndSettlesLater() {
         var garden = Garden()
-        #expect(garden.settle([Self.day(1, .neutral, streak: 0)], today: Self.stamp(1)) == 0)
-        #expect(garden.settle([Self.day(1, .counts)], today: Self.stamp(1)) == 1)
+        let earned = garden.settle([Self.day(1, .neutral, streak: 0)], today: Self.stamp(1))
+        #expect(earned == 0)
+        let earnedAgain = garden.settle([Self.day(1, .counts)], today: Self.stamp(1))
+        #expect(earnedAgain == 1)
     }
 
     @Test func undoingTodaysCheckInTakesTheSeedAndTheWaterBack() {
@@ -66,24 +68,29 @@ struct GardenTests {
         garden.settle([Self.day(1, .neutral, streak: 0)], today: Self.stamp(1))
         #expect(garden.seeds == 5)
         #expect(garden.water == .empty)
-        #expect(garden.settle([Self.day(1, .counts)], today: Self.stamp(1)) == 1)
+        let earned = garden.settle([Self.day(1, .counts)], today: Self.stamp(1))
+        #expect(earned == 1)
     }
 
     @Test func plantingSpendsSeedsAndNeedsAnEmptyPot() {
         var garden = Garden()
-        #expect(garden.plant(.daisy, in: 0))
+        let planted = garden.plant(.daisy, in: 0)
+        #expect(planted)
         #expect(garden.seeds == 0)
         #expect(garden.plants[0]?.stage == 0)
-        #expect(!garden.plant(.daisy, in: 1))
+        let plantedAgain = garden.plant(.daisy, in: 1)
+        #expect(!plantedAgain)
         #expect(!garden.canPlant(.daisy, in: 0))
         #expect(!garden.canPlant(.daisy, in: 4))
     }
 
     @Test func pouringGrowsAPlantOneStageOncePerCheckIn() {
         var garden = Self.planted()
-        #expect(garden.water(0))
+        let watered = garden.water(0)
+        #expect(watered)
         #expect(garden.plants[0]?.stage == 1)
-        #expect(!garden.water(0))
+        let wateredAgain = garden.water(0)
+        #expect(!wateredAgain)
         #expect(garden.water == .poured)
     }
 
@@ -148,10 +155,12 @@ struct GardenTests {
         for day in days { garden.settle([day], today: day.day) }
         #expect(garden.seeds == 15)
         #expect(garden.shelves == 1)
-        #expect(garden.buyNextShelf())
+        let bought = garden.buyNextShelf()
+        #expect(bought)
         #expect(garden.seeds == 0)
         #expect(garden.shelves == 2)
-        #expect(!garden.buyNextShelf())
+        let boughtAgain = garden.buyNextShelf()
+        #expect(!boughtAgain)
     }
 
     @Test func gardenDaysCountTheRunTheWayTheStreakDoes() {
