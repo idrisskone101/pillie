@@ -3801,6 +3801,36 @@
     {
       "issue": "blocking-rehearsal",
       "table": "Localizable",
+      "key": "onboarding.blocking_rehearsal.pause_card.title",
+      "create": true,
+      "comment": "Blocking rehearsal beat 2 pause-card title; same wording as shield.title in Shield.xcstrings [standard]",
+      "en": "Quick pause",
+      "de": "Kurze Pause",
+      "it": "Breve pausa"
+    },
+    {
+      "issue": "blocking-rehearsal",
+      "table": "Localizable",
+      "key": "onboarding.blocking_rehearsal.pause_card.body",
+      "create": true,
+      "comment": "Blocking rehearsal beat 2 pause-card first line; same wording as shield.subtitle in Shield.xcstrings [standard]",
+      "en": "Check in, then scroll away.",
+      "de": "Hak ab, dann scroll weiter.",
+      "it": "Conferma, poi scorri pure."
+    },
+    {
+      "issue": "blocking-rehearsal",
+      "table": "Localizable",
+      "key": "onboarding.blocking_rehearsal.pause_card.waiting",
+      "create": true,
+      "comment": "Blocking rehearsal beat 2 pause-card second line; %@ is the featured app name; same wording as shield.secondary.named in Shield.xcstrings [standard]",
+      "en": "%@ will be right here.",
+      "de": "%@ wartet genau hier.",
+      "it": "%@ ti aspetta qui."
+    },
+    {
+      "issue": "blocking-rehearsal",
+      "table": "Localizable",
       "key": "onboarding.blocking_rehearsal.shake.eyebrow",
       "create": true,
       "comment": "Blocking rehearsal beat 3 eyebrow above Shake to check in; uppercased in SwiftUI [standard]",
