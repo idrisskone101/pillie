@@ -93,7 +93,7 @@ final class GardenWater {
                 return
             }
         }
-        guard let shelf = shelves.first(where: { d.position.y > $0 }) else { return }
+        guard let shelf = shelves.first(where: { d.position.y > $0 && d.position.y < $0 + Self.shelfReach }) else { return }
         finish(&d)
         specks.append(Speck(position: Vec2(x: d.position.x, y: shelf + 2), velocity: Vec2(x: (random.next() - 0.5) * 80, y: -60),
                             radius: 1.2, life: 0.25, tint: .shelf))
