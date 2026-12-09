@@ -47,6 +47,7 @@ struct PillieTabBar: View {
                 .accessibilityLabel(tab.label(locale: locale))
                 .accessibilityIdentifier(tab.accessibilityIdentifier)
                 .accessibilityAddTraits(selectedTab == tab ? .isSelected : [])
+                .accessibilityHidden(capsule.isOutOfReach)
             }
         }
         .padding(TabCapsuleLayout.padding + TabCapsuleLayout.rim)
