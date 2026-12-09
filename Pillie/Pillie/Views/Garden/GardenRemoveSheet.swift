@@ -37,7 +37,7 @@ struct GardenRemoveSheet: View {
                         .font(.pillie(15, weight: .bold))
                         .foregroundStyle(PillieTheme.textMuted)
                         .frame(maxWidth: .infinity)
-                        .frame(height: PillieTheme.quietButtonHeight)
+                        .frame(minHeight: PillieTheme.quietButtonHeight)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)

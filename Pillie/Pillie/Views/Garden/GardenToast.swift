@@ -8,6 +8,7 @@ struct GardenToast: View {
     let isUpClose: Bool
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     struct Message: Hashable {
         let text: String
@@ -31,8 +32,9 @@ struct GardenToast: View {
                 Text(message.text)
                     .font(.pillie(15, weight: .bold))
                     .foregroundStyle(PillieTheme.textPrimary)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 1)
+                    .minimumScaleFactor(dynamicTypeSize.isAccessibilitySize ? 1 : 0.7)
+                    .multilineTextAlignment(.center)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 9)
                     .background {
@@ -42,7 +44,7 @@ struct GardenToast: View {
                     }
                     .overlay(Capsule().strokeBorder(PillieTheme.listLine, lineWidth: 1))
                     .padding(.horizontal, PillieTheme.screenHorizontalPadding)
-                    .dynamicTypeSize(...DynamicTypeSize.xLarge)
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility3)
                     .id(message)
                     .transition(.opacity)
                     .accessibilityIdentifier("gardenToast")

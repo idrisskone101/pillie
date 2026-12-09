@@ -9,6 +9,7 @@ struct GardenShelfSheet: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var height: CGFloat = 320
 
     private var canOpen: Bool { offer.missing == 0 }
@@ -67,7 +68,7 @@ struct GardenShelfSheet: View {
                 .font(.pillie(15, weight: .bold))
                 .foregroundStyle(PillieTheme.textMuted)
                 .frame(maxWidth: .infinity)
-                .frame(height: PillieTheme.quietButtonHeight)
+                .frame(minHeight: PillieTheme.quietButtonHeight)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -92,11 +93,12 @@ struct GardenShelfSheet: View {
             Button {} label: {
                 Text(GardenCopy.formatted("garden.shelf.missing_seeds", locale: locale, arguments: offer.missing))
                     .font(.pillie(18, weight: .semibold))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.6)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1)
+                    .minimumScaleFactor(dynamicTypeSize.isAccessibilitySize ? 1 : 0.6)
                     .foregroundStyle(PillieTheme.textFaint)
                     .frame(maxWidth: .infinity)
-                    .frame(height: PillieTheme.ctaHeight)
+                    .padding(.vertical, dynamicTypeSize.isAccessibilitySize ? 10 : 0)
+                    .frame(minHeight: PillieTheme.ctaHeight)
                     .background(Capsule().fill(PillieTheme.hairline))
             }
             .buttonStyle(.plain)

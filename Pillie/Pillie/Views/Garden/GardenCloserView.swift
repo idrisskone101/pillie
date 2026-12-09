@@ -12,6 +12,7 @@ struct GardenCloserView<Tray: View>: View {
     @ViewBuilder let tray: Tray
 
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         if let closeUp = closer.closeUp {
@@ -83,6 +84,7 @@ struct GardenCloserView<Tray: View>: View {
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("gardenCloserTitle")
                 GardenCloserHint(scene: scene, hasDeadPlant: (0..<Garden.potsPerShelf).contains { garden.plants[closeUp.pot(column: $0)]?.isDead == true })
+                    .lineLimit(dynamicTypeSize > .large ? 2 : 1)
             }
             .lineLimit(1)
             .minimumScaleFactor(0.7)
@@ -92,7 +94,7 @@ struct GardenCloserView<Tray: View>: View {
         .padding(.leading, 16)
         .padding(.trailing, PillieTheme.screenHorizontalPadding)
         .padding(.top, 6)
-        .dynamicTypeSize(...DynamicTypeSize.xLarge)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
     }
 
     /// A white pill under each planted pot: its name, then its stage, or how dry it is. VoiceOver

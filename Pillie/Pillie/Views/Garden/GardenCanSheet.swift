@@ -45,7 +45,7 @@ struct GardenCanSheet: View {
                         .font(.pillie(15, weight: .bold))
                         .foregroundStyle(PillieTheme.textMuted)
                         .frame(maxWidth: .infinity)
-                        .frame(height: PillieTheme.quietButtonHeight)
+                        .frame(minHeight: PillieTheme.quietButtonHeight)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -116,6 +116,7 @@ struct GardenCanSheet: View {
 }
 
 /// The sheet's buttons (`.wsheet .btn`): dark, outlined (`.btn.lite`) or greyed out (`.btn.off`).
+/// At accessibility sizes a label may take two lines, and the button grows to hold them.
 private struct GardenCanButtonStyle: ButtonStyle {
     enum Look {
         case dark, lite, off
@@ -123,14 +124,19 @@ private struct GardenCanButtonStyle: ButtonStyle {
 
     let look: Look
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label
+        let isLarge = dynamicTypeSize.isAccessibilitySize
+        return configuration.label
             .font(.pillie(17, weight: .bold))
-            .lineLimit(1)
-            .minimumScaleFactor(0.6)
+            .lineLimit(isLarge ? 2 : 1)
+            .minimumScaleFactor(isLarge ? 1 : 0.6)
             .foregroundStyle(foreground)
             .frame(maxWidth: .infinity)
-            .frame(height: 54)
+            .padding(.vertical, isLarge ? 10 : 0)
+            .frame(minHeight: 54)
+            .frame(height: isLarge ? nil : 54)
             .background(Capsule().fill(background))
             .overlay(Capsule().strokeBorder(look == .lite ? PillieTheme.hairline : .clear, lineWidth: 1.5))
             .contentShape(Capsule())

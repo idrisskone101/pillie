@@ -47,7 +47,6 @@ struct HomeGardenCard: View {
             .contentShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
         }
         .buttonStyle(.plain)
-        .dynamicTypeSize(...DynamicTypeSize.xLarge)
         .accessibilityLabel(GardenCopy.homeCard(row, seeds: garden.seeds, locale: locale))
         .accessibilityIdentifier("homeGardenCard")
         // The Garden tab changes the garden pot by pot. The picture catches up when she leaves it.
@@ -65,6 +64,7 @@ struct HomeGardenCard: View {
                 .pillieTracking(20 * -0.01)
                 .foregroundStyle(PillieTheme.textPrimary)
                 .lineLimit(1)
+                .minimumScaleFactor(0.65)
             Spacer(minLength: 0)
             HStack(spacing: 5) {
                 Image("GardenSeed")
@@ -97,31 +97,31 @@ struct HomeGardenCard: View {
     }
 }
 
-/// `.gcan`: the can, what it says, and Water or Open.
+/// `.gcan`: the can, what it says, and Water or Open. At accessibility sizes Water or Open goes
+/// under the words.
 private struct HomeGardenRowView: View {
     let row: HomeGardenRow
 
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        let line = GardenCopy.line(row.hint, locale: locale)
         HStack(spacing: 12) {
             picture
                 .frame(width: 48, height: 44)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 1) {
-                Text(line.status)
-                    .font(.pillie(15, weight: .bold))
-                    .foregroundStyle(PillieTheme.textPrimary)
-                Text(line.hint)
-                    .font(.pillie(13, weight: .medium))
-                    .foregroundStyle(PillieTheme.textMuted)
-            }
-            .multilineTextAlignment(.leading)
-            .fixedSize(horizontal: false, vertical: true)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            if let button = row.button {
-                label(button)
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: 8) {
+                    words
+                    if let button = row.button {
+                        label(button)
+                    }
+                }
+            } else {
+                words
+                if let button = row.button {
+                    label(button)
+                }
             }
         }
         .padding(10)
@@ -134,6 +134,21 @@ private struct HomeGardenRowView: View {
                         .strokeBorder(row.hint.isWarning ? Color(hex: "F6E3CC") : PillieTheme.listLine, lineWidth: 1)
                 )
         }
+    }
+
+    private var words: some View {
+        let line = GardenCopy.line(row.hint, locale: locale)
+        return VStack(alignment: .leading, spacing: 1) {
+            Text(line.status)
+                .font(.pillie(15, weight: .bold))
+                .foregroundStyle(PillieTheme.textPrimary)
+            Text(line.hint)
+                .font(.pillie(13, weight: .medium))
+                .foregroundStyle(PillieTheme.textMuted)
+        }
+        .multilineTextAlignment(.leading)
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     @ViewBuilder
@@ -161,7 +176,7 @@ private struct HomeGardenRowView: View {
             .foregroundStyle(isQuiet ? PillieTheme.textPrimary : .white)
             .lineLimit(1)
             .padding(.horizontal, 18)
-            .frame(height: 40)
+            .frame(minHeight: 40)
             .background(Capsule().fill(isQuiet ? PillieTheme.cardWhite : PillieTheme.textPrimary))
             .overlay { if isQuiet { Capsule().strokeBorder(PillieTheme.listLine, lineWidth: 1.5) } }
             .fixedSize()
