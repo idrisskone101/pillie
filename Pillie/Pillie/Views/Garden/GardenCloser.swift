@@ -3,8 +3,9 @@ import SwiftUI
 
 /// Stepping closer to a shelf and back (board section 7, timings from `docs/design/MOTION.md`).
 /// The shelf is the one thing that travels: it grows about the pot she tapped on Surface open
-/// and shrinks home on Surface close. The wall fades where it stands, and what is new up close
-/// fades in after it. With calm motion nothing travels and the two views cross-fade.
+/// and shrinks home on Surface close. On the way in the wall fades where it stands, and what is
+/// new up close fades in after it. On the way back the wall comes in with the shelf's travel, so
+/// it is whole as the shelf lands. With calm motion nothing travels and the two views cross-fade.
 @MainActor
 @Observable
 final class GardenCloser {
@@ -23,7 +24,9 @@ final class GardenCloser {
     private(set) var travel: CGFloat = 0
     private(set) var press: CGFloat = 0
     private(set) var slide: CGFloat = 0
-    private(set) var showsWall = true
+    /// The wall on the way in, and with calm motion. On the way back, and under a pinch, the
+    /// wall follows `travel` instead: see `wallOpacity`.
+    private var showsWall = true
     private(set) var showsChrome = false
     /// The travelling shelf. With calm motion it fades in up close while the wall keeps its own.
     private(set) var shelfOpacity: CGFloat = 1
@@ -61,6 +64,17 @@ final class GardenCloser {
 
     var isNear: Bool {
         if case .near = phase { true } else { false }
+    }
+
+    /// Derived from `travel` while the shelf shrinks home or a pinch pulls it, so the wall comes in
+    /// on the shelf's own spring and under the fingers. Each switch between the two happens where
+    /// they agree, so it never jumps.
+    var wallOpacity: CGFloat {
+        switch phase {
+        case .leaving where !calmMotion: 1 - travel
+        case .near where isPinching: 1 - travel
+        default: showsWall ? 1 : 0
+        }
     }
 
     /// The shelf the wall leaves out because it is drawn on its way.
@@ -130,7 +144,8 @@ final class GardenCloser {
 
     // MARK: - Out
 
-    /// What was new goes first, then the shelf shrinks home and the wall fades back around it.
+    /// What was new fades quickly as the shelf starts home, and the wall comes in as it shrinks.
+    /// A soft tap as it sets off, and a firmer one as the shelf settles in its place on the wall.
     func stepBack(on scene: GardenScene) {
         guard case .near(let closeUp) = phase else { return }
         phase = .leaving(closeUp)
@@ -141,6 +156,7 @@ final class GardenCloser {
         scene.dropShears()
         onCover(false)
         showsChrome = false
+        scene.feedback.stepsBack()
         if calmMotion {
             withAnimation(PillieMotion.animation(for: .standard, accessibilityReduceMotion: true)) {
                 shelfOpacity = 0
@@ -148,12 +164,17 @@ final class GardenCloser {
             } completion: { [weak self] in
                 self?.land(closeUp, on: scene)
             }
+        } else if travel == 0 {
+            // A pinch already brought it all the way home.
+            scene.feedback.seated()
+            land(closeUp, on: scene)
         } else {
-            withAnimation(PillieMotion.animation(for: .surfaceClose).delay(0.09)) { travel = 0 }
-            withAnimation(.easeInOut(duration: 0.25).delay(0.39)) {
-                showsWall = true
+            withAnimation(PillieMotion.animation(for: .surfaceClose)) {
+                travel = 0
             } completion: { [weak self] in
-                self?.land(closeUp, on: scene)
+                guard let self, phase == .leaving(closeUp) else { return }
+                scene.feedback.seated()
+                land(closeUp, on: scene)
             }
         }
     }
@@ -271,9 +292,12 @@ final class GardenCloser {
     /// A pinch that let go, or was taken away, before it went far: back up close, on a pot.
     private func restoreFromPinch() {
         guard case .near(let closeUp) = phase else { return }
-        isPinching = false
         showsChrome = true
-        withAnimation(PillieMotion.animation(for: .surfaceClose, accessibilityReduceMotion: calmMotion)) { travel = 1 }
+        // In one transaction, so the wall leaves on the same spring as the shelf.
+        withAnimation(PillieMotion.animation(for: .surfaceClose, accessibilityReduceMotion: calmMotion)) {
+            isPinching = false
+            travel = 1
+        }
         column = closeUp.column(atSlide: slide)
         settle(on: column, of: closeUp, fingerVelocity: 0)
     }

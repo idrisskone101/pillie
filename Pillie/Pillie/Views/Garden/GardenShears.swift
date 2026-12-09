@@ -17,15 +17,15 @@ struct GardenShears: Equatable {
     /// Cuts made in this hold. Each one squeezes the blades.
     var snips = 0
 
-    /// Above the soil, a cut this low is at the soil. The rig never cuts a stem lower than 5 of
-    /// its units, so a blade here is not trimming anything.
-    static let soilBand: CGFloat = 12
+    /// Above the soil, the base of the plant in rig units, three quarters of the way up to the
+    /// pot's rim (31). A blade here cuts at the soil or not at all, so it never leaves a stump.
+    /// The lowest leaves of basil, cosmos, cucumber and sunflower start at 24 or higher. Leaves
+    /// that rise from the soil are trimmed above it.
+    static let soilBand: CGFloat = 24
     /// Below the soil, the share of the pot's width a blade can pass through the pot and still
     /// count, so a finger can hit the soil on the wall too.
     static let intoPot: CGFloat = 0.2
     static let leashOnScreen: CGFloat = 24
-    /// A sweep has gone this many times further sideways than up or down over the leash.
-    static let sweepSlant: CGFloat = 2
 
     /// `leash` is how much of the blade's path says which way it is going: about a fingertip on screen.
     init(blade: CGPoint, leash: CGFloat) {
@@ -42,17 +42,49 @@ struct GardenShears: Equatable {
         trail = CGPoint(x: blade.x - dx / length * leash, y: blade.y - dy / length * leash)
     }
 
-    /// The blade has been going sideways on purpose: a full leash of travel, far flatter than
-    /// it is steep. One sideways wobble in a lift out of the tray is not a sweep.
+    /// The blade has been going sideways on purpose: a full leash of travel, more sideways than
+    /// up or down. One sideways wobble in a lift out of the tray is not a sweep.
     var isSweeping: Bool {
         let dx = abs(blade.x - trail.x), dy = abs(blade.y - trail.y)
-        return dx * dx + dy * dy >= leash * leash * 0.98 && dx >= Self.sweepSlant * dy
+        return dx * dx + dy * dy >= leash * leash * 0.98 && dx >= dy
+    }
+
+    /// What the blade's move from `a` to `b` does to one pot. A sweep across the base of the plant
+    /// cuts it at the soil. Anything else in the base cuts nothing, and only the part of the move
+    /// above it can trim. Nil when no part of the move is above the base.
+    static func stroke(from a: CGPoint, to b: CGPoint, sweeps: Bool, soil: CGPoint, plantScale: CGFloat, potWidth: CGFloat) -> Stroke? {
+        if sweeps, cutsAtSoil(from: a, to: b, soil: soil, plantScale: plantScale, potWidth: potWidth) { return .atSoil }
+        let top = soil.y - soilBand * plantScale
+        switch (a.y < top, b.y < top) {
+        case (true, true): return .trims(from: a, to: b)
+        case (false, false): return nil
+        case (true, false): return .trims(from: a, to: point(on: a, b, atY: top))
+        case (false, true): return .trims(from: point(on: a, b, atY: top), to: b)
+        }
+    }
+
+    /// What `stroke` found.
+    enum Stroke: Equatable {
+        case atSoil
+        /// The part of the move above the base of the plant, which may cut a leaf or a stem.
+        case trims(from: CGPoint, to: CGPoint)
+    }
+
+    /// The dashed line drawn across the base of a plant while the shears are up: the middle of the
+    /// band a sweep cuts at the soil, a little over half the pot wide.
+    static func cutLine(soil: CGPoint, plantScale: CGFloat, potWidth: CGFloat) -> (from: CGPoint, to: CGPoint) {
+        let y = soil.y - soilBand * plantScale / 2, half = potWidth * 0.3
+        return (CGPoint(x: soil.x - half, y: y), CGPoint(x: soil.x + half, y: y))
+    }
+
+    private static func point(on a: CGPoint, _ b: CGPoint, atY y: CGFloat) -> CGPoint {
+        CGPoint(x: a.x + (b.x - a.x) * (y - a.y) / (b.y - a.y), y: y)
     }
 
     /// The blade's move from `a` to `b` crosses a pot at the soil: it goes more sideways than up or
-    /// down, and crosses the line through the soil point just above or below it. It cuts there
-    /// only when the stroke is also a sweep. `plantScale` is the pot's rig units in scene points.
-    static func cutsAtSoil(from a: CGPoint, to b: CGPoint, soil: CGPoint, plantScale: CGFloat, potWidth: CGFloat) -> Bool {
+    /// down, and crosses the line through the soil point in the base of the plant or just below
+    /// it. `plantScale` is the pot's rig units in scene points.
+    private static func cutsAtSoil(from a: CGPoint, to b: CGPoint, soil: CGPoint, plantScale: CGFloat, potWidth: CGFloat) -> Bool {
         let dx = b.x - a.x, dy = b.y - a.y
         guard dx != 0, abs(dx) >= abs(dy) else { return false }
         let t = (soil.x - a.x) / dx

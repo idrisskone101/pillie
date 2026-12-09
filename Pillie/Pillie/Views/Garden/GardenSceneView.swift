@@ -79,6 +79,25 @@ struct GardenSceneView: View {
                 PlantPainter.draw(living.rig, at: living.placement, in: &row)
             }
         }
+        guard scene.cutLines > 0 else { return }
+        for index in pots {
+            guard let placement = scene.pots[index]?.placement else { continue }
+            drawCutLine(at: placement, opacity: scene.cutLines, in: &row)
+        }
+    }
+
+    /// Where a sweep of the shears cuts the plant at the soil.
+    private static func drawCutLine(at placement: RigPlacement, opacity: CGFloat, in context: inout GraphicsContext) {
+        let width = CGFloat(placement.potWidth)
+        let line = GardenShears.cutLine(soil: CGPoint(x: placement.soil.x, y: placement.soil.y), plantScale: CGFloat(placement.scale), potWidth: width)
+        context.stroke(
+            Path { path in
+                path.move(to: line.from)
+                path.addLine(to: line.to)
+            },
+            with: .color(PillieTheme.textPrimary.opacity(Double(opacity) * 0.5)),
+            style: StrokeStyle(lineWidth: width * 0.035, lineCap: .round, dash: [width * 0.08, width * 0.07])
+        )
     }
 
     private func potElement(_ pot: Int) -> some View {

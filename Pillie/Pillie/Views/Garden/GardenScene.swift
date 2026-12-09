@@ -17,6 +17,9 @@ final class GardenScene {
     private(set) var shears: GardenShears?
     /// The shelf under Water all's rain, counted from the lowest. Changes once a shelf, not once a frame.
     private(set) var rainingShelf: Int?
+    /// How far the cut lines at the base of each plant have faded in, from 0 to 1. They show while
+    /// the shears are up.
+    @ObservationIgnored private(set) var cutLines: CGFloat = 0
 
     @ObservationIgnored private(set) var layout = GardenLayout.empty
     @ObservationIgnored private(set) var pots: [Int: Pot] = [:]
@@ -218,6 +221,7 @@ final class GardenScene {
         finger = nil
         can = nil
         shears = nil
+        cutLines = 0
     }
 
     private func wake() {
@@ -232,6 +236,7 @@ final class GardenScene {
         fall(dt)
         pour(dt)
         blow()
+        fadeCutLines(dt)
         var awake: [(index: Int, pot: Pot)] = []
         var isSharpening = false
         for (index, pot) in pots {
@@ -260,7 +265,7 @@ final class GardenScene {
             if pot.calmFor > 0.4, pot.rig.loose.isEmpty { pot.still = picture(of: pot, detail: detail(of: index)) }
         }
         frame &+= 1
-        if awake.allSatisfy({ $0.pot.still != nil }), !isSharpening, water.drops.isEmpty, water.specks.isEmpty, finger == nil, can == nil, gust == nil, rain == nil { rest() }
+        if awake.allSatisfy({ $0.pot.still != nil }), !isSharpening, water.drops.isEmpty, water.specks.isEmpty, finger == nil, can == nil, gust == nil, rain == nil, cutLines == cutLinesTarget { rest() }
     }
 
     /// Stops the clock until the next gust is due.
@@ -508,6 +513,7 @@ final class GardenScene {
         feedback.prepare()
         feedback.prepareSnip()
         feedback.lift()
+        wake()
     }
 
     /// Moves the blade, and cuts what it crossed on the way. A cut at the soil is only reported:
@@ -528,28 +534,45 @@ final class GardenScene {
     }
 
     func dropShears() {
+        guard shears != nil else { return }
         shears = nil
+        wake()
+    }
+
+    private var cutLinesTarget: CGFloat { shears == nil ? 0 : 1 }
+
+    /// Quick, 160 ms, linear. With calm motion they are simply there.
+    private func fadeCutLines(_ dt: TimeInterval) {
+        let target = cutLinesTarget
+        guard !calmMotion else {
+            cutLines = target
+            return
+        }
+        let step = CGFloat(dt / 0.16)
+        cutLines = target > cutLines ? min(target, cutLines + step) : max(target, cutLines - step)
     }
 
     /// A resting plant is cut too: its rig still holds the pose its picture shows. Shelves out of
-    /// sight are never cut.
+    /// sight are never cut. A cut at the soil goes before any trim the same move makes.
     private func cutAcross(from a: CGPoint, to b: CGPoint, swipe: CGFloat, sweeps: Bool) -> GardenCut? {
         guard a != b else { return nil }
         let open = openShelves
-        let reached = pots
+        let strokes = pots
             .filter { open.contains($0.key / Garden.potsPerShelf) && (reaches(a, $0.value) || reaches(b, $0.value)) }
             .sorted { $0.key < $1.key }
-        for (index, pot) in reached where sweeps {
-            let soil = CGPoint(x: pot.placement.soil.x, y: pot.placement.soil.y)
-            if GardenShears.cutsAtSoil(from: a, to: b, soil: soil, plantScale: pot.placement.scale, potWidth: pot.placement.potWidth) {
-                return .atSoil(pot: index)
+            .compactMap { entry -> (index: Int, pot: Pot, stroke: GardenShears.Stroke)? in
+                let placement = entry.value.placement
+                let soil = CGPoint(x: placement.soil.x, y: placement.soil.y)
+                return GardenShears.stroke(from: a, to: b, sweeps: sweeps, soil: soil, plantScale: placement.scale, potWidth: placement.potWidth)
+                    .map { (entry.key, entry.value, $0) }
             }
-        }
-        for (index, pot) in reached {
+        if let soil = strokes.first(where: { $0.stroke == .atSoil }) { return .atSoil(pot: soil.index) }
+        for (index, pot, stroke) in strokes {
+            guard case .trims(let from, let to) = stroke else { continue }
             let placement = pot.placement
-            let from = placement.rigPoint(Vec2(x: Double(a.x), y: Double(a.y)))
-            let to = placement.rigPoint(Vec2(x: Double(b.x), y: Double(b.y)))
-            guard pot.rig.cut(from: from, to: to, swipe: Double(swipe) / placement.scale) else { continue }
+            let rigFrom = placement.rigPoint(Vec2(x: Double(from.x), y: Double(from.y)))
+            let rigTo = placement.rigPoint(Vec2(x: Double(to.x), y: Double(to.y)))
+            guard pot.rig.cut(from: rigFrom, to: rigTo, swipe: Double(swipe) / placement.scale) else { continue }
             pot.still = nil
             return .trimmed(pot: index)
         }

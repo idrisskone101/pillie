@@ -70,6 +70,25 @@ struct GardenMissedTests {
         #expect(hint.action == nil)
     }
 
+    @Test("With the shears up over a dead wall the row says how to clear a pot, and the can still reads empty")
+    func shearsOverTheDead() throws {
+        let garden = try Self.garden("days=12&missed=4")
+        let hint = GardenHint(garden, rest: nil, shearsAreLifted: true)
+        #expect(hint == .shears(.trouble(.dead(plants: 4), hasCan: true), hasDeadPlant: true))
+        #expect(hint.statusKey == "garden.tool.shears")
+        #expect(hint.hintKey == "garden.shears.hint_dead")
+        #expect(hint.can == .empty)
+        #expect(hint.action == nil)
+    }
+
+    @Test("The shears put a can for sale aside while they are up")
+    func shearsOverAnOffer() throws {
+        let garden = try Self.garden("days=12&missed=3")
+        #expect(GardenHint(garden, rest: nil, shearsAreLifted: true) == .shears(.trouble(.dry(.dried, missedDays: 3), hasCan: true), hasDeadPlant: false))
+        #expect(GardenHint(garden, rest: nil, shearsAreLifted: true).action == nil)
+        #expect(GardenHint(garden, rest: nil).action == .buyCan)
+    }
+
     @Test("A dead wall stays dead after the pill is taken, though the can is full")
     func deadWallThenPill() throws {
         let garden = try Self.garden("log=TTTTTTTTTTTTMMMMT&seeds=0")
