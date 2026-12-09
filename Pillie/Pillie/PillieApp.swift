@@ -407,6 +407,7 @@ struct PillieApp: App {
                 .fullScreenCover(item: $plantGalleryRoute) { route in
                     NavigationStack {
                         GardenPlantGalleryView(route: route)
+                            .id(route.id)
                     }
                 }
                 #endif
