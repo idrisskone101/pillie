@@ -81,10 +81,16 @@ final class GardenStore {
     }
 
     #if DEBUG
-    /// Shows a made-up garden and stops following the streak, for QA states.
-    func showForDebug(_ sample: Garden) {
-        followsStreak = false
-        garden = sample
+    /// A sample stops following the streak until relaunch. Starting over follows it again.
+    func take(_ request: DebugRequest) {
+        switch request {
+        case .show(let sample):
+            followsStreak = false
+            garden = sample
+        case .startOver:
+            followsStreak = true
+            garden = Garden()
+        }
         save()
     }
     #endif

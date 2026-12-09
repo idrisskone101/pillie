@@ -300,9 +300,9 @@ private struct MainTabs: View {
 
     #if DEBUG
     private func showPendingGarden() {
-        guard let garden, let sample = Garden.pendingSample else { return }
-        Garden.pendingSample = nil
-        garden.showForDebug(sample)
+        guard let garden, let request = GardenStore.pendingDebug else { return }
+        GardenStore.pendingDebug = nil
+        garden.take(request)
         switchTab(to: .garden)
     }
     #endif

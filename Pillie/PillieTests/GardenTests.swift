@@ -803,5 +803,161 @@ struct GardenTests {
         #expect(garden.water == .empty)
         #expect(garden.plants[0]?.stage == .leaves)
     }
+
+    // MARK: - Debug states
+
+    /// The garden a `pillie://debug/garden` link shows on December 28.
+    private static func sample(_ query: String) throws -> Garden {
+        let link = try #require(URL(string: "pillie://debug/garden?" + query))
+        guard case .sample(let sample) = GardenDebugLink(link) else {
+            Issue.record("not a sample: \(query)")
+            return Garden()
+        }
+        return sample.garden(today: day(28))
+    }
+
+    private static func stages(_ garden: Garden) -> [GardenPlant.Stage] {
+        garden.plants.keys.sorted().compactMap { garden.plants[$0]?.stage }
+    }
+
+    @Test("Debug link: the switch")
+    func debugLinkTheSwitch() throws {
+        let off = GardenDebugLink(try #require(URL(string: "pillie://debug/garden?switch=off&days=3")))
+        let on = GardenDebugLink(try #require(URL(string: "pillie://debug/garden?switch=on&days=3")))
+        let startOver = GardenDebugLink(try #require(URL(string: "pillie://debug/garden?switch=on&reset=1")))
+        #expect(off == .off)
+        #expect(on == .on(startOver: false))
+        #expect(startOver == .on(startOver: true))
+    }
+
+    @Test("Debug state: a first visit")
+    func debugStateAFirstVisit() throws {
+        let garden = try Self.sample("days=0")
+        #expect(garden.seeds == 5)
+        #expect(garden.shelves == 1)
+        #expect(garden.potCount == 5)
+        #expect(garden.plants.isEmpty)
+        #expect(garden.water == .empty)
+        #expect(garden.today == Self.day(28))
+    }
+
+    @Test("Debug state: a streak of nine days")
+    func debugStateAStreakOfNineDays() throws {
+        let garden = try Self.sample("days=9")
+        let bare = try Self.sample("")
+        let spelled = try Self.sample("log=TTTTTTTTT")
+        #expect(bare == garden)
+        #expect(spelled == garden)
+        #expect(garden.seeds == 2)
+        #expect(garden.shelves == 2)
+        #expect(Self.stages(garden) == [.grown, .grown, .leaves])
+        #expect(garden.water == .full)
+        let poured = try Self.sample("days=9&water=poured")
+        #expect(Self.stages(poured) == [.grown, .grown, .budding])
+        #expect(poured.water == .poured)
+    }
+
+    @Test("Debug state: two missed days in a row")
+    func debugStateTwoMissedDaysInARow() throws {
+        let garden = try Self.sample("days=12&missed=2")
+        let spelled = try Self.sample("log=TTTTTTTTTTTTMMR")
+        #expect(spelled == garden)
+        #expect(garden.seeds == 0)
+        #expect(garden.plants.count == 4)
+        #expect(garden.plants.values.allSatisfy { $0.condition == .wilting })
+        #expect(garden.water == .empty)
+        #expect(garden.canOffer == CanOffer(day: Self.day(26), missedDays: 2, keepsStreak: false))
+    }
+
+    @Test("Debug state: a break week")
+    func debugStateABreakWeek() throws {
+        let garden = try Self.sample("days=21&rest=7")
+        #expect(garden.seeds == 0)
+        #expect(garden.shelves == 3)
+        #expect(garden.plants.count == 7)
+        #expect(garden.plants.values.allSatisfy { $0.condition == .fresh })
+        #expect(garden.water == .empty)
+        #expect(garden.canOffer == nil)
+    }
+
+    @Test("Debug state: a break in the middle of missed days")
+    func debugStateABreakInTheMiddleOfMissedDays() throws {
+        let garden = try Self.sample("log=TTTTTTTTTTTTTTMMRRMR")
+        #expect(garden.plants.count == 5)
+        #expect(garden.plants.values.allSatisfy { $0.condition == .dried })
+        #expect(garden.canOffer == CanOffer(day: Self.day(23), missedDays: 3, keepsStreak: false))
+    }
+
+    @Test("Debug state: the first day back, pill taken")
+    func debugStateTheFirstDayBackPillTaken() throws {
+        let garden = try Self.sample("log=TTTTTTTTTMMT")
+        #expect(garden.seeds == 3)
+        #expect(garden.water == .full)
+        #expect(garden.plants.values.allSatisfy { $0.condition == .wilting })
+        #expect(garden.canOffer == CanOffer(day: Self.day(26), missedDays: 2, keepsStreak: false))
+    }
+
+    @Test("Debug state: a dead wall")
+    func debugStateADeadWall() throws {
+        let garden = try Self.sample("days=12&missed=4")
+        #expect(garden.plants.count == 4)
+        #expect(garden.plants.values.allSatisfy { $0.isDead })
+        #expect(garden.canOffer == nil)
+    }
+
+    @Test("Debug state: forty seeds")
+    func debugStateFortySeeds() throws {
+        let garden = try Self.sample("seeds=40")
+        #expect(garden.seeds == 40)
+        #expect(garden.plants.count == 3)
+    }
+
+    @Test("Debug state: four shelves open")
+    func debugStateFourShelvesOpen() throws {
+        let garden = try Self.sample("shelves=4")
+        #expect(garden.shelves == 4)
+        #expect(garden.potCount == 20)
+        #expect(garden.nextShelf == GardenShelf.Unlock(streak: 60, seeds: 60))
+        let tooMany = try Self.sample("shelves=9")
+        #expect(tooMany.shelves == 6)
+    }
+
+    @Test("Debug state: a full wall of thirty")
+    func debugStateAFullWallOfThirty() throws {
+        let garden = try Self.sample("full=1")
+        #expect(garden.shelves == 6)
+        #expect(garden.plants.count == 30)
+        #expect(garden.plants[0]?.kind == .daisy)
+        #expect(garden.plants[1]?.kind == .tomato)
+        #expect(Self.stages(garden).prefix(5) == [.planted, .sprout, .leaves, .budding, .grown])
+        #expect(garden.plants.values.allSatisfy { $0.condition == .fresh })
+        #expect(garden.water == .full)
+    }
+
+    @Test("Debug state: waters itself")
+    func debugStateWatersItself() throws {
+        let garden = try Self.sample("itself=1")
+        #expect(garden.watersItself)
+        #expect(Self.stages(garden) == [.grown, .grown, .budding])
+        #expect(garden.water == .poured)
+    }
+
+    @Test("Debug state: hidden")
+    func debugStateHidden() throws {
+        let garden = try Self.sample("hidden=1")
+        #expect(garden.isHidden)
+        #expect(garden.isFrozen)
+        #expect(Self.stages(garden) == [.grown, .grown, .leaves])
+        #expect(garden.seeds == 2)
+    }
+
+    @Test("Debug state: no Pillie Plus")
+    func debugStateNoPilliePlus() throws {
+        let garden = try Self.sample("plus=off")
+        #expect(garden.isLocked)
+        #expect(garden.isHidden == false)
+        #expect(Self.stages(garden) == [.grown, .grown, .leaves])
+        #expect(garden.seeds == 2)
+    }
 }
 #endif
