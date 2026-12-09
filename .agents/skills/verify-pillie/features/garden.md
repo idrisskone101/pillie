@@ -108,7 +108,8 @@ clear the pot" when a plant on that shelf is dead. VoiceOver removes a plant wit
 - Pots are `#gardenPot0` upward, the first shelf (the lowest) first, five to a shelf.
   A pot's label is its plant, stage and condition ("Daisy, Bud, Thirsty", "Daisy, In bloom,
   Dead"), or "Empty pot".
-  Its actions plant a seed with VoiceOver.
+  While she carries a seed packet an empty pot is a button labelled "Plant Daffodil", and a
+  tap on any pot drops the packet there.
 - The next shelf's chip is `#gardenLockChip`: "Opens at 7 days in a row, or 15 seeds" over
   the outline above the top shelf, or "Shelf 5 opens at 60 days, or 60 seeds" pinned at the
   top when four open shelves fill the wall. The outline under it is `#gardenLockRow`
@@ -127,7 +128,10 @@ clear the pot" when a plant on that shelf is dead. VoiceOver removes a plant wit
   the rest" once some plants drank. It shows only when the can has water for a planted pot.
 - The tray: the can is `#gardenCan`, labelled "Watering can", its value "Full", "Pouring",
   "Tomorrow", "Empty" or "Resting". A drag pours; a tap does nothing. A garden that waters itself has no
-  can. `#gardenShears` is dragged out to cut (below). `#gardenSeeds` does nothing yet (ENG-289).
+  can. `#gardenShears` is dragged out to cut (below).
+  `#gardenSeeds` opens the seed menu, and holds the carried packet (labelled with its plant)
+  while she plants. `#gardenCancelCarry` is the Cancel pill in the hint row, in place of Water all.
+- The seed menu and planting: see "The seed menu" below.
 
 ## Debug link
 
@@ -144,6 +148,8 @@ Garden tab on a garden lived through the real rules, opened once a day, from a l
   before that day, so the seeds are there. `MainTabs` mirrors the sample's covered days into
   `PillStore.canCoveredDays`, so Home and History bridge the real streak when the covered day
   is one the real pill log also missed (`garden-covered-day.flow`).
+- `menu=1` opens the garden with the seed menu up, and `carry=<kind>` (`carry=daffodil`)
+  opens it carrying that plant's packet. `carry` wins when both are given.
 - Then `seeds=S` sets the seeds, `shelves=K` opens shelves (1 to 6), `full=1` opens six
   shelves and plants all thirty pots (daisy and tomato in turn, every stage in turn),
   `planted=N` plants the first N pots of the open shelves the same way,
@@ -197,6 +203,39 @@ status row's words):
 A frozen garden reads "All watered" because no plant can take water. Hiding does not yet
 remove the tab or the Home card: that screen is a later ticket. `GardenTests` and `GardenMissedTests` build
 every state above from the same parser, so the table's values are proved on Linux.
+
+## The seed menu (ENG-289)
+
+Seeds in the tray opens the menu (`Views/Garden/SeedMenu/`, board sections 8 and 14,
+`plants-r5/board/app.js` `picker`). It always opens, whatever the garden's state. It lists every
+plant a batch has drawn (`PlantRecipe.drawn`) in three tabs, Flowers, Food and Herbs, each with
+its count, three across, scrolling with a fade at the foot. A tile shows the plant fully grown,
+drawn once by the engine (`SeedPictures`, one picture a frame, kept for the session), its name,
+what it goes into the soil as, and its price. A plant she cannot afford is faded and can still
+be picked. The menu opens on the first plant she can afford in the first tab that has one, and a
+tab opens on its first affordable plant (`SeedCatalog`).
+
+The footer is `SeedOffer` (`SeedMenuTypes.swift`), in this order: every pot full ("Every pot
+is full", a grey "No empty pot"), no seeds at all ("No seeds yet", no button), not enough ("Costs
+20. You have 13.", a grey "7 more seeds"), or the plant ("Goes in as a bulb. Grown after 4
+waterings.", a dark "Plant for 10"). `GardenPlanting` is the one planting state on the screen:
+idle, choosing, carrying a plant, or just planted.
+
+Plant closes the menu and she carries the packet: it waits in the tray where Seeds was, the hint
+row reads the plant's name and "Drop it on an empty pot" with Cancel at its end, and every empty
+pot on the shelves in view rings. She taps an empty pot, or drags the packet up to one; the ring
+under her finger turns solid. An empty pot takes it: the seeds go (`Garden.plant`), the badge
+"10 spent" shows over the pot for two seconds, and the hint row reads "Planted, It comes up
+with the next watering" for four. A taken pot shows "This pot is taken" for two seconds and she
+keeps carrying; a drop off the pots goes back to the tray. Cancel ends the carry. Nothing is
+spent except by `Garden.plant`. `PillieTests/GardenSeedMenuTests.swift` proves the footer, the
+opening plant, the link items and the spending rules on Linux.
+
+What a flow can reach: `#seedMenu` (the sheet), `#seedMenuCount` ("Seeds, 13"),
+`#seedTab.flowers`, `#seedTab.food` and `#seedTab.herbs` ("Flowers, 12", selected trait),
+`#seedTile.<kind>` ("Daffodil, Bulb, 10 seeds", selected trait), `#seedMenuTitle` (the footer's
+first line), `#seedMenuPlant` (the button, whenever there is one), `#gardenCancelCarry`,
+`#gardenPotTaken` (the tip) and `#gardenSeedsSpent` (the badge).
 
 ## A watering can keeps the streak (ENG-281)
 
@@ -324,3 +363,6 @@ names such a case and judges it by the float64 run only (green bean and coriande
   the streak opened with its chip (`days=7`), the pinned lock chip opening the short sheet
   after a streak ended (`shelves=4&days=0&seeds=14`), and what the sixth shelf needs
   (`shelves=5&seeds=31`).
+- `garden-plant.flow`: the seed menu on each tab, a daffodil carried (rings) and planted for 10
+  of 13 seeds, then not enough seeds, no seeds, every pot full, a packet dropped on a taken pot
+  and cancelled, and the menu in German and in Arabic.

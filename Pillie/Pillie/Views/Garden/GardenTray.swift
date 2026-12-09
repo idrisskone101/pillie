@@ -1,10 +1,10 @@
 import SwiftUI
 
 /// The white card under the wall (`.atray`): the hint row with its button, then the can, the
-/// shears and Seeds. A garden that waters itself has no can. What Seeds do comes with ENG-289.
-/// The can's and the shears' drags come from the screen, which knows where the shelves are.
+/// shears and Seeds. A garden that waters itself has no can. Seeds opens the seed menu, then
+/// holds the packet she carries. The drags come from the screen, which knows where the shelves are.
 /// Up close the same tools stand larger, with no card or hint under the shelf (`.tray.big`).
-struct GardenTray<CanDrag: Gesture, ShearsDrag: Gesture>: View {
+struct GardenTray<CanDrag: Gesture, ShearsDrag: Gesture, PacketDrag: Gesture>: View {
     let hint: GardenHint
     let canIsLifted: Bool
     let shearsAreLifted: Bool
@@ -12,6 +12,7 @@ struct GardenTray<CanDrag: Gesture, ShearsDrag: Gesture>: View {
     let canDrag: CanDrag
     let shearsDrag: ShearsDrag
     let onWaterAll: () -> Void
+    let seeds: GardenTraySeeds<PacketDrag>
 
     @Environment(\.locale) private var locale
 
@@ -28,11 +29,11 @@ struct GardenTray<CanDrag: Gesture, ShearsDrag: Gesture>: View {
                     Spacer(minLength: 0)
                     shears
                     Spacer(minLength: 0)
-                    seeds
+                    seedsTool
                 } else {
                     // Half the row each spaces the two around, as `.atools.two` does.
                     shears.frame(maxWidth: .infinity)
-                    seeds.frame(maxWidth: .infinity)
+                    seedsTool.frame(maxWidth: .infinity)
                 }
             }
             .frame(height: 92)
@@ -54,7 +55,6 @@ struct GardenTray<CanDrag: Gesture, ShearsDrag: Gesture>: View {
 
     /// One line when it fits, else the status over the hint. Never cut short: other languages run longer.
     private var hintRow: some View {
-        let line = GardenCopy.line(hint, locale: locale)
         let status = Text(line.status)
             .font(.pillie(14, weight: .bold))
             .foregroundStyle(PillieTheme.textPrimary)
@@ -81,11 +81,70 @@ struct GardenTray<CanDrag: Gesture, ShearsDrag: Gesture>: View {
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("gardenStatus")
             Spacer(minLength: 0)
-            if let action = hint.action {
+            if seeds.planting.carried != nil {
+                cancelButton
+            } else if let action = hint.action {
                 waterButton(action)
             }
         }
         .frame(minHeight: 28)
+    }
+
+    /// The bold word, then the muted line. While she plants they say so (`.ahint`).
+    private var line: (status: String, hint: String) {
+        switch seeds.planting {
+        case .carrying(let kind):
+            (GardenCopy.name(of: kind, locale: locale), GardenCopy.text("garden.hint.drop_on_empty_pot", locale: locale))
+        case .planted:
+            (GardenCopy.text("garden.status.planted", locale: locale), GardenCopy.text("garden.hint.comes_up", locale: locale))
+        case .idle, .choosing:
+            GardenCopy.line(hint, locale: locale)
+        }
+    }
+
+    /// `.hbtn` while she carries a packet: puts it back.
+    private var cancelButton: some View {
+        Button(action: seeds.cancel) {
+            Text(GardenCopy.text("global.action.cancel", locale: locale))
+                .font(.pillie(13, weight: .bold))
+                .foregroundStyle(.white)
+                .lineLimit(1)
+                .padding(.horizontal, 12)
+                .frame(height: 28)
+                .background(Capsule().fill(PillieTheme.textPrimary))
+        }
+        .buttonStyle(.plain)
+        .fixedSize()
+        .layoutPriority(2)
+        .accessibilityIdentifier("gardenCancelCarry")
+    }
+
+    /// The fanned packets open the seed menu. While she carries a plant, its packet waits here and
+    /// is dragged up to a pot.
+    @ViewBuilder
+    private var seedsTool: some View {
+        if let kind = seeds.planting.carried {
+            let name = GardenCopy.name(of: kind, locale: locale)
+            GardenTool(label: name, width: toolWidth) {
+                SeedPacket(kind: kind, width: 40)
+                    .frame(width: 54, height: 70, alignment: .bottom)
+                    .scaleEffect(isUpClose ? 1.28 : 1, anchor: .bottom)
+                    .opacity(seeds.packetIsLifted ? 0.18 : 1)
+            }
+            .contentShape(Rectangle())
+            .gesture(seeds.packetDrag)
+            .accessibilityLabel(name)
+            .accessibilityIdentifier("gardenSeeds")
+        } else {
+            let title = GardenCopy.text("garden.seeds.title", locale: locale)
+            Button(action: seeds.open) {
+                GardenTool(label: title, width: toolWidth) { GardenSeedFan().scaleEffect(isUpClose ? 1.28 : 1, anchor: .bottom) }
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(title)
+            .accessibilityIdentifier("gardenSeeds")
+        }
     }
 
     /// `.warn i`: amber while plants dry or lie dead.
@@ -140,13 +199,6 @@ struct GardenTray<CanDrag: Gesture, ShearsDrag: Gesture>: View {
         .gesture(shearsDrag)
         .accessibilityLabel(label)
         .accessibilityIdentifier("gardenShears")
-    }
-
-    private var seeds: some View {
-        let label = GardenCopy.text("garden.seeds.title", locale: locale)
-        return GardenTool(label: label, width: toolWidth) { GardenSeedFan().scaleEffect(isUpClose ? 1.28 : 1, anchor: .bottom) }
-            .accessibilityLabel(label)
-            .accessibilityIdentifier("gardenSeeds")
     }
 }
 
