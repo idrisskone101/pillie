@@ -250359,539 +250359,539 @@
       }
     },
     "garden.hint.fills_tomorrow": {
-      "comment": "Hint row, after 'All watered': taking tomorrow's pill fills the watering can again [standard]",
+      "comment": "Hint row, after 'All watered': tomorrow's check-in fills the watering can again. Never say the pill fills it [standard]",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يمتلئ الإبريق بحبة الغد"
+            "value": "يمتلئ الإبريق بتسجيل الغد"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "কালকের পিলে ঝারি ভরবে"
+            "value": "কালকের টিকে ঝারি ভরবে"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "La regadora s'omple amb la píndola de demà"
+            "value": "La regadora s'omple amb la confirmació de demà"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Konev se naplní zítřejší pilulkou"
+            "value": "Konev se naplní zítřejším odškrtnutím"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kanden fyldes med morgendagens pille"
+            "value": "Kanden fyldes med morgendagens kryds"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Kanne füllt sich mit der Pille von morgen"
+            "value": "Die Kanne füllt sich mit dem Häkchen von morgen"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Το ποτιστήρι γεμίζει με το αυριανό χάπι"
+            "value": "Το ποτιστήρι γεμίζει με την αυριανή σημείωση"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The can fills with tomorrow's pill"
+            "value": "The can fills with tomorrow’s check-in"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La regadera se llena con la píldora de mañana"
+            "value": "La regadera se llena cuando marques lo de mañana"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kannu täyttyy huomisesta pillerista"
+            "value": "Kannu täyttyy huomisesta kuittauksesta"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L'arrosoir se remplit avec la pilule de demain"
+            "value": "L'arrosoir se remplit avec la validation de demain"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "કાલની ગોળીથી ઝારી ભરાશે"
+            "value": "કાલની નોંધથી ઝારી ભરાશે"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "कल की गोली से झारी भरेगी"
+            "value": "कल की एंट्री से झारी भरेगी"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kantica se puni sutrašnjom pilulom"
+            "value": "Kantica se puni sutrašnjim javljanjem"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A kanna a holnapi tablettával telik meg"
+            "value": "A kanna a holnapi kipipálással telik meg"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Penyiram terisi dengan pil besok"
+            "value": "Penyiram terisi dengan check-in besok"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "L'annaffiatoio si riempie con la pillola di domani"
+            "value": "L'annaffiatoio si riempie con la conferma di domani"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "明日のピルでじょうろが満たされます"
+            "value": "明日の記録でじょうろが満たされます"
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ನಾಳೆಯ ಮಾತ್ರೆಯಿಂದ ಡಬ್ಬಿ ತುಂಬುತ್ತದೆ"
+            "value": "ನಾಳೆಯ ದಾಖಲಿನಿಂದ ಡಬ್ಬಿ ತುಂಬುತ್ತದೆ"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "내일 약을 먹으면 물뿌리개가 차요"
+            "value": "내일 체크하면 물뿌리개가 차요"
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "നാളത്തെ ഗുളികയോടെ പാത്രം നിറയും"
+            "value": "നാളത്തെ രേഖപ്പെടുത്തലോടെ പാത്രം നിറയും"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "उद्याच्या गोळीने झारी भरेल"
+            "value": "उद्याच्या नोंदीने झारी भरेल"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Penyiram diisi dengan pil esok"
+            "value": "Penyiram diisi dengan pengesahan esok"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kannen fylles med morgendagens pille"
+            "value": "Kannen fylles med morgendagens avkrysning"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "De gieter vult zich met de pil van morgen"
+            "value": "De gieter vult zich met het vinkje van morgen"
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "କାଲିର ବଟିକାରେ ଝାରି ଭରିବ"
+            "value": "କାଲିର ଦର୍ଜରେ ଝାରି ଭରିବ"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਕੱਲ੍ਹ ਦੀ ਗੋਲੀ ਨਾਲ ਫੁਹਾਰਾ ਭਰੇਗਾ"
+            "value": "ਕੱਲ੍ਹ ਦਰਜ ਕਰਨ ਨਾਲ ਫੁਹਾਰਾ ਭਰੇਗਾ"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Konewka napełni się jutrzejszą tabletką"
+            "value": "Konewka napełni się jutrzejszym odhaczeniem"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "O regador enche com a pílula de amanhã"
+            "value": "O regador enche com o registro de amanhã"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "O regador enche com a pílula de amanhã"
+            "value": "O regador enche com o registo de amanhã"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stropitoarea se umple cu pastila de mâine"
+            "value": "Stropitoarea se umple cu bifarea de mâine"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Лейка наполнится завтрашней таблеткой"
+            "value": "Лейка наполнится завтрашней отметкой"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Krhla sa naplní zajtrajšou tabletkou"
+            "value": "Krhla sa naplní zajtrajším odškrtnutím"
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zalivalka se napolni z jutrišnjo tableto"
+            "value": "Zalivalka se napolni z jutrišnjo kljukico"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kannan fylls med morgondagens piller"
+            "value": "Kannan fylls med morgondagens bock"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "நாளைய மாத்திரையால் நீர்க்குடம் நிறையும்"
+            "value": "நாளைய பதிவால் நீர்க்குடம் நிறையும்"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "రేపటి మాత్రతో డబ్బా నిండుతుంది"
+            "value": "రేపటి నమోదుతో డబ్బా నిండుతుంది"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "บัวรดน้ำจะเต็มเมื่อกินยาพรุ่งนี้"
+            "value": "บัวรดน้ำจะเต็มเมื่อเช็กอินพรุ่งนี้"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kova yarınki hapla dolar"
+            "value": "Kova yarınki işaretlemeyle dolar"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Лійка наповниться завтрашньою пігулкою"
+            "value": "Лійка наповниться завтрашньою відміткою"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "کل کی گولی سے فوارہ بھرے گا"
+            "value": "کل کے اندراج سے فوارہ بھرے گا"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bình tưới đầy lại với viên thuốc ngày mai"
+            "value": "Bình tưới đầy lại khi điểm danh ngày mai"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "明天服药后水壶会装满"
+            "value": "明天打卡后水壶会装满"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "明天服藥後水壺會裝滿"
+            "value": "明天打卡後水壺會裝滿"
           }
         }
       }
     },
     "garden.hint.pill_fills": {
-      "comment": "Hint row, after 'Can is empty': taking today's pill fills the watering can [standard]",
+      "comment": "Hint row, after 'Can is empty': today's check-in fills the watering can. 'it' = the can. Never say the pill fills it [standard]",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "حبة اليوم تملؤه"
+            "value": "تسجيل اليوم يملؤه"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "আজকের পিলে এটি ভরবে"
+            "value": "আজকের টিকে এটি ভরবে"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "La píndola d'avui l'omple"
+            "value": "La confirmació d'avui l'omple"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Naplní ji dnešní pilulka"
+            "value": "Naplní ji dnešní odškrtnutí"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dagens pille fylder den"
+            "value": "Dagens kryds fylder den"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Pille von heute füllt sie"
+            "value": "Das Häkchen von heute füllt sie"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Το σημερινό χάπι το γεμίζει"
+            "value": "Η σημερινή σημείωση το γεμίζει"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Today's pill fills it"
+            "value": "Today’s check-in fills it"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La píldora de hoy la llena"
+            "value": "Se llena al marcar lo de hoy"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tämän päivän pilleri täyttää sen"
+            "value": "Tämän päivän kuittaus täyttää sen"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La pilule du jour le remplit"
+            "value": "La validation du jour le remplit"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "આજની ગોળીથી તે ભરાશે"
+            "value": "આજની નોંધથી તે ભરાશે"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आज की गोली इसे भरेगी"
+            "value": "आज की एंट्री इसे भरेगी"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Današnja pilula je puni"
+            "value": "Današnje javljanje je puni"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A mai tabletta megtölti"
+            "value": "A mai kipipálás megtölti"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pil hari ini mengisinya"
+            "value": "Check-in hari ini mengisinya"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La pillola di oggi lo riempie"
+            "value": "La conferma di oggi lo riempie"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "今日のピルで満たされます"
+            "value": "今日の記録で満たされます"
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ಇಂದಿನ ಮಾತ್ರೆ ಅದನ್ನು ತುಂಬುತ್ತದೆ"
+            "value": "ಇಂದಿನ ದಾಖಲು ಅದನ್ನು ತುಂಬುತ್ತದೆ"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "오늘 약을 먹으면 차요"
+            "value": "오늘 체크하면 차요"
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "ഇന്നത്തെ ഗുളിക അത് നിറയ്ക്കും"
+            "value": "ഇന്നത്തെ രേഖപ്പെടുത്തൽ അത് നിറയ്ക്കും"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "आजची गोळी ती भरेल"
+            "value": "आजची नोंद ती भरेल"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pil hari ini mengisinya"
+            "value": "Pengesahan hari ini mengisinya"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dagens pille fyller den"
+            "value": "Dagens avkrysning fyller den"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "De pil van vandaag vult hem"
+            "value": "Het vinkje van vandaag vult hem"
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "ଆଜିର ବଟିକା ଏହାକୁ ଭରିବ"
+            "value": "ଆଜିର ଦର୍ଜ ଏହାକୁ ଭରିବ"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਅੱਜ ਦੀ ਗੋਲੀ ਇਸਨੂੰ ਭਰੇਗੀ"
+            "value": "ਅੱਜ ਦਰਜ ਕਰਨ ਨਾਲ ਇਹ ਭਰੇਗਾ"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dzisiejsza tabletka ją napełni"
+            "value": "Dzisiejsze odhaczenie ją napełni"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A pílula de hoje enche ele"
+            "value": "O registro de hoje enche ele"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "A pílula de hoje enche-o"
+            "value": "O registo de hoje enche-o"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pastila de azi o umple"
+            "value": "Bifarea de azi o umple"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сегодняшняя таблетка её наполнит"
+            "value": "Сегодняшняя отметка её наполнит"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Naplní ju dnešná tabletka"
+            "value": "Naplní ju dnešné odškrtnutie"
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Današnja tableta jo napolni"
+            "value": "Današnja kljukica jo napolni"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dagens piller fyller den"
+            "value": "Dagens bock fyller den"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "இன்றைய மாத்திரை அதை நிரப்பும்"
+            "value": "இன்றைய பதிவு அதை நிரப்பும்"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ఈరోజు మాత్ర దాన్ని నింపుతుంది"
+            "value": "ఈరోజు నమోదు దాన్ని నింపుతుంది"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ยาวันนี้จะเติมให้เต็ม"
+            "value": "เช็กอินวันนี้จะเติมให้เต็ม"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bugünkü hap onu doldurur"
+            "value": "Bugünkü işaretleme onu doldurur"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сьогоднішня пігулка її наповнить"
+            "value": "Сьогоднішня відмітка її наповнить"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "آج کی گولی اسے بھرے گی"
+            "value": "آج کا اندراج اسے بھرے گا"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Viên thuốc hôm nay làm đầy bình"
+            "value": "Điểm danh hôm nay sẽ làm đầy bình"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "今天服药后会装满"
+            "value": "今天打卡后会装满"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "今天服藥後會裝滿"
+            "value": "今天打卡後會裝滿"
           }
         }
       }
@@ -255470,270 +255470,270 @@
       }
     },
     "garden.shears.hint": {
-      "comment": "Hint under a close shelf's name while the shears are in hand [standard]",
+      "comment": "Hint under a close shelf's name while the shears are in hand: cutting a plant at the soil removes it [standard]",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "اسحبي على ورقة أو ساق لقصّها"
+            "value": "قصّي عند التراب لإزالة النبات"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "পাতা বা ডাঁটায় সোয়াইপ করে কাটো"
+            "value": "মাটির কাছে কেটে গাছ তুলে ফেলো"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Llisca sobre una fulla o una tija per tallar-la"
+            "value": "Talla arran de terra per treure una planta"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Přejeď po listu nebo stonku a odstřihneš ho"
+            "value": "Odstřihni u země a odstraníš rostlinu"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stryg hen over et blad eller en stilk for at klippe det"
+            "value": "Klip ved jorden for at fjerne en plante"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wische über ein Blatt oder einen Stiel, um es abzuschneiden"
+            "value": "Schneide am Boden ab, um eine Pflanze zu entfernen"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Σύρε πάνω σε ένα φύλλο ή έναν μίσχο για να το κόψεις"
+            "value": "Κόψε στο χώμα για να αφαιρέσεις ένα φυτό"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Swipe a leaf or a stem to cut it"
+            "value": "Cut at the soil to remove a plant"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desliza sobre una hoja o un tallo para cortarlo"
+            "value": "Corta a nivel de la tierra para quitar una planta"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pyyhkäise lehteä tai vartta leikataksesi sen"
+            "value": "Leikkaa mullan tasalta poistaaksesi kasvin"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fais glisser sur une feuille ou une tige pour la couper"
+            "value": "Coupe au niveau de la terre pour retirer une plante"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "પાંદડા અથવા ડાંડલી પર સ્વાઇપ કરીને કાપો"
+            "value": "છોડ કાઢવા માટી પાસેથી કાપો"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "पत्ते या तने पर स्वाइप करके काटें"
+            "value": "पौधा हटाने के लिए मिट्टी के पास से काटें"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Povuci po listu ili stabljici da ga odrežeš"
+            "value": "Odreži pri zemlji da ukloniš biljku"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Húzd el egy levélen vagy száron, hogy levágd"
+            "value": "Vágd el a földnél, hogy eltávolíts egy növényt"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Geser daun atau batang untuk memotongnya"
+            "value": "Potong di tanah untuk menghapus tanaman"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Scorri su una foglia o uno stelo per tagliarlo"
+            "value": "Taglia a livello della terra per rimuovere una pianta"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "葉や茎をスワイプして切る"
+            "value": "土のところで切って植物を取り除く"
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ಎಲೆ ಅಥವಾ ಕಾಂಡದ ಮೇಲೆ ಸ್ವೈಪ್ ಮಾಡಿ ಕತ್ತರಿಸಿ"
+            "value": "ಗಿಡ ತೆಗೆಯಲು ಮಣ್ಣಿನ ಬಳಿ ಕತ್ತರಿಸಿ"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "잎이나 줄기를 스와이프해서 잘라 보세요"
+            "value": "흙 쪽을 잘라서 식물을 제거해요"
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "ഇല അല്ലെങ്കിൽ തണ്ടിൽ സ്വൈപ്പ് ചെയ്ത് മുറിക്കൂ"
+            "value": "ചെടി നീക്കാൻ മണ്ണിനരികെ മുറിക്കൂ"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "पान किंवा देठावर स्वाइप करून कापा"
+            "value": "रोप हटवण्यासाठी मातीजवळ कापा"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Leret daun atau batang untuk memotongnya"
+            "value": "Potong di tanah untuk membuang pokok"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sveip over et blad eller en stilk for å klippe det"
+            "value": "Klipp ved jorden for å fjerne en plante"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Veeg over een blaadje of steeltje om het te knippen"
+            "value": "Knip bij de aarde om een plant te verwijderen"
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "ପତ୍ର କିମ୍ବା ଡାଳ ଉପରେ ସ୍ୱାଇପ୍ କରି କାଟନ୍ତୁ"
+            "value": "ଗଛ ହଟାଇବାକୁ ମାଟି ପାଖରେ କାଟନ୍ତୁ"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਪੱਤੇ ਜਾਂ ਤਣੇ ਉੱਤੇ ਸਵਾਈਪ ਕਰ ਕੇ ਕੱਟੋ"
+            "value": "ਬੂਟਾ ਹਟਾਉਣ ਲਈ ਮਿੱਟੀ ਕੋਲੋਂ ਕੱਟੋ"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przesuń po listku lub ogonku, aby go przeciąć"
+            "value": "Przetnij przy ziemi, aby usunąć roślinę"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deslize sobre uma folha ou um caule para cortá-lo"
+            "value": "Corte na altura da terra para remover uma planta"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desliza sobre uma folha ou um caule para o cortar"
+            "value": "Corta ao nível da terra para remover uma planta"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Glisează peste o frunză sau o tulpină ca să o tai"
+            "value": "Taie la nivelul pământului ca să elimini o plantă"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Смахни по листу или стеблю, чтобы срезать его"
+            "value": "Срежь у земли, чтобы убрать растение"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Potiahni po liste alebo stonke a odstrihni ho"
+            "value": "Odstrihni pri zemi a odstrániš rastlinu"
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Podrsaj po listu ali steblu, da ga odrežeš"
+            "value": "Odreži pri zemlji, da odstraniš rastlino"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Svep över ett blad eller en stjälk för att klippa av det"
+            "value": "Klipp vid jorden för att ta bort en planta"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "ஒரு இலை அல்லது தண்டின் மீது ஸ்வைப் செய்து வெட்டவும்"
+            "value": "செடியை அகற்ற மண்ணின் அருகே வெட்டவும்"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ఆకు లేదా కాడ మీద స్వైప్ చేసి కత్తిరించండి"
+            "value": "మొక్కను తీసివేయడానికి మట్టి దగ్గర కత్తిరించండి"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ปัดบนใบหรือก้านเพื่อตัด"
+            "value": "ตัดที่ดินเพื่อนำต้นไม้ออก"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bir yaprağı veya sapı kaydırarak kes"
+            "value": "Bir bitkiyi kaldırmak için toprağa yakından kes"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Проведи по листку або стеблинці, щоб зрізати"
+            "value": "Зріж біля землі, щоб прибрати рослину"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "پتی یا تنے پر سوائپ کر کے کاٹیں"
+            "value": "پودا ہٹانے کے لیے مٹی کے پاس سے کاٹیں"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vuốt trên lá hoặc cuống để cắt"
+            "value": "Cắt sát đất để bỏ cây"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "滑动叶子或茎来剪断它"
+            "value": "贴着土剪断，移除植物"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "滑動葉子或莖來剪斷它"
+            "value": "貼著土剪斷，移除植物"
           }
         }
       }
@@ -264691,270 +264691,270 @@
       }
     },
     "garden.hint.with_your_pill": {
-      "comment": "Muted text right after 'Watered at 8:02 AM' or 'Watered': it happened when the pill was taken [standard]",
+      "comment": "Muted text right after 'Watered at 8:02 AM' or 'Watered': it happened with her check-in. Never name the pill [standard]",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "مع حبتك"
+            "value": "مع تسجيلك"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "তোমার পিলের সাথে"
+            "value": "তোমার টিকের সাথে"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "amb la teva píndola"
+            "value": "amb la teva confirmació"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "s tvojí pilulkou"
+            "value": "s tvým odškrtnutím"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "med din pille"
+            "value": "med dit kryds"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "mit deiner Pille"
+            "value": "mit deinem Häkchen"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "με το χάπι σου"
+            "value": "με τη σημείωσή σου"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "with your pill"
+            "value": "with your check-in"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "con tu píldora"
+            "value": "al marcar lo de hoy"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "pillerilläsi"
+            "value": "kuittauksellasi"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "avec ta pilule"
+            "value": "avec ta validation"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "તમારી ગોળી સાથે"
+            "value": "તમારી નોંધ સાથે"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आपकी गोली के साथ"
+            "value": "आपकी एंट्री के साथ"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "s tvojom pilulom"
+            "value": "s tvojim javljanjem"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "a tablettáddal"
+            "value": "a kipipálásoddal"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "dengan pil kamu"
+            "value": "dengan check-in kamu"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "con la tua pillola"
+            "value": "con la tua conferma"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ピルと一緒に"
+            "value": "記録と一緒に"
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ನಿಮ್ಮ ಮಾತ್ರೆಯೊಂದಿಗೆ"
+            "value": "ನಿಮ್ಮ ದಾಖಲಿನೊಂದಿಗೆ"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "약과 함께"
+            "value": "체크와 함께"
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "നിങ്ങളുടെ ഗുളികയോടെ"
+            "value": "നിങ്ങളുടെ രേഖപ്പെടുത്തലോടെ"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "तुमच्या गोळीसोबत"
+            "value": "तुमच्या नोंदीसोबत"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "dengan pil anda"
+            "value": "dengan pengesahan anda"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "med pillen din"
+            "value": "med avkrysningen din"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "met je pil"
+            "value": "met je vinkje"
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "ତୁମର ବଟିକା ସହିତ"
+            "value": "ତୁମର ଦର୍ଜ ସହିତ"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਤੁਹਾਡੀ ਗੋਲੀ ਨਾਲ"
+            "value": "ਤੁਹਾਡੇ ਦਰਜ ਕਰਨ ਨਾਲ"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "z twoją tabletką"
+            "value": "z twoim odhaczeniem"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "com a sua pílula"
+            "value": "com o seu registro"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "com a tua pílula"
+            "value": "com o teu registo"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "cu pastila ta"
+            "value": "cu bifarea ta"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "с твоей таблеткой"
+            "value": "с твоей отметкой"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "s tvojou tabletkou"
+            "value": "s tvojím odškrtnutím"
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "s tvojo tableto"
+            "value": "s tvojo kljukico"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "med ditt piller"
+            "value": "med din bock"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "உங்கள் மாத்திரையுடன்"
+            "value": "உங்கள் பதிவுடன்"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "మీ మాత్రతో"
+            "value": "మీ నమోదుతో"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "พร้อมกับยาของคุณ"
+            "value": "พร้อมกับการเช็กอินของคุณ"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "hapınla"
+            "value": "işaretlemenle"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "з твоєю пігулкою"
+            "value": "з твоєю відміткою"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "آپ کی گولی کے ساتھ"
+            "value": "آپ کے اندراج کے ساتھ"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "cùng viên thuốc của bạn"
+            "value": "khi bạn điểm danh"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "和你的药一起"
+            "value": "和你的打卡一起"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "和你的藥一起"
+            "value": "和你的打卡一起"
           }
         }
       }
@@ -265229,270 +265229,270 @@
       }
     },
     "garden.hint.pill_waters": {
-      "comment": "Hint row, after 'Not watered yet': taking today's pill waters the garden. 'it' = the garden [standard]",
+      "comment": "Hint row, after 'Not watered yet': today's check-in waters the garden. 'it' = the garden. Never say the pill waters it [standard]",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "حبة اليوم تسقيها"
+            "value": "تسجيل اليوم يسقيها"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "আজকের পিল এটিকে জল দেবে"
+            "value": "আজকের টিক এটিকে জল দেবে"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "La píndola d'avui el rega"
+            "value": "La confirmació d'avui el rega"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zalije ji dnešní pilulka"
+            "value": "Zalije ji dnešní odškrtnutí"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dagens pille vander den"
+            "value": "Dagens kryds vander den"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Pille von heute gießt ihn"
+            "value": "Das Häkchen von heute gießt ihn"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Το σημερινό χάπι τον ποτίζει"
+            "value": "Η σημερινή σημείωση τον ποτίζει"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Today's pill waters it"
+            "value": "Today’s check-in waters it"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La píldora de hoy lo riega"
+            "value": "Se riega al marcar lo de hoy"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tämän päivän pilleri kastelee sen"
+            "value": "Tämän päivän kuittaus kastelee sen"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La pilule du jour l'arrose"
+            "value": "La validation du jour l'arrose"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "આજની ગોળી તેને પાણી આપશે"
+            "value": "આજની નોંધ તેને પાણી આપશે"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आज की गोली इसे सींचेगी"
+            "value": "आज की एंट्री इसे सींचेगी"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Današnja pilula ga zalijeva"
+            "value": "Današnje javljanje ga zalijeva"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A mai tabletta meglocsolja"
+            "value": "A mai kipipálás meglocsolja"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pil hari ini menyiraminya"
+            "value": "Check-in hari ini menyiraminya"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La pillola di oggi lo annaffia"
+            "value": "La conferma di oggi lo annaffia"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "今日のピルで水やりされます"
+            "value": "今日の記録で水やりされます"
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ಇಂದಿನ ಮಾತ್ರೆ ಅದಕ್ಕೆ ನೀರು ಹಾಕುತ್ತದೆ"
+            "value": "ಇಂದಿನ ದಾಖಲು ಅದಕ್ಕೆ ನೀರು ಹಾಕುತ್ತದೆ"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "오늘 약을 먹으면 물을 줘요"
+            "value": "오늘 체크하면 물을 줘요"
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "ഇന്നത്തെ ഗുളിക അതിനെ നനയ്ക്കും"
+            "value": "ഇന്നത്തെ രേഖപ്പെടുത്തൽ അതിനെ നനയ്ക്കും"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "आजची गोळी त्याला पाणी घालेल"
+            "value": "आजची नोंद त्याला पाणी घालेल"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pil hari ini menyiraminya"
+            "value": "Pengesahan hari ini menyiraminya"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dagens pille vanner den"
+            "value": "Dagens avkrysning vanner den"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "De pil van vandaag begiet hem"
+            "value": "Het vinkje van vandaag begiet hem"
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "ଆଜିର ବଟିକା ଏହାକୁ ପାଣି ଦେବ"
+            "value": "ଆଜିର ଦର୍ଜ ଏହାକୁ ପାଣି ଦେବ"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਅੱਜ ਦੀ ਗੋਲੀ ਇਸਨੂੰ ਪਾਣੀ ਦੇਵੇਗੀ"
+            "value": "ਅੱਜ ਦਰਜ ਕਰਨ ਨਾਲ ਇਸਨੂੰ ਪਾਣੀ ਮਿਲੇਗਾ"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dzisiejsza tabletka go poleje"
+            "value": "Dzisiejsze odhaczenie go poleje"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A pílula de hoje rega ele"
+            "value": "O registro de hoje rega ele"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "A pílula de hoje rega-o"
+            "value": "O registo de hoje rega-o"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pastila de azi o udă"
+            "value": "Bifarea de azi o udă"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сегодняшняя таблетка поливает его"
+            "value": "Сегодняшняя отметка польёт его"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Poleje ju dnešná tabletka"
+            "value": "Poleje ju dnešné odškrtnutie"
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Današnja tableta ga zalije"
+            "value": "Današnja kljukica ga zalije"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dagens piller vattnar den"
+            "value": "Dagens bock vattnar den"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "இன்றைய மாத்திரை அதற்கு நீர் ஊற்றும்"
+            "value": "இன்றைய பதிவு அதற்கு நீர் ஊற்றும்"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ఈరోజు మాత్ర దానికి నీరు పోస్తుంది"
+            "value": "ఈరోజు నమోదు దానికి నీరు పోస్తుంది"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ยาวันนี้จะรดน้ำให้"
+            "value": "เช็กอินวันนี้จะรดน้ำให้"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bugünkü hap onu sular"
+            "value": "Bugünkü işaretleme onu sular"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сьогоднішня пігулка поливає його"
+            "value": "Сьогоднішня відмітка поллє його"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "آج کی گولی اسے پانی دے گی"
+            "value": "آج کا اندراج اسے پانی دے گا"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Viên thuốc hôm nay tưới cho khu vườn"
+            "value": "Điểm danh hôm nay sẽ tưới cho khu vườn"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "今天服药后会浇水"
+            "value": "今天打卡后会浇水"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "今天服藥後會澆水"
+            "value": "今天打卡後會澆水"
           }
         }
       }
@@ -280820,270 +280820,270 @@
       }
     },
     "garden.seeds.none.body": {
-      "comment": "Seed menu footer when she has no seeds: where seeds come from. 'One' and 'four' are seeds. Every day she takes her pill earns one seed, and every seventh day in a row earns four [standard]",
+      "comment": "Seed menu footer when she has no seeds: where seeds come from. 'One' and 'four' are seeds. Every check-in earns one seed, and every seventh day in a row earns four. Never say the pill brings seeds [standard]",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Each pill brings one. Every seventh day in a row brings four."
+            "value": "Each check-in brings one. Every seventh day in a row brings four."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ogni pillola ne porta uno. Ogni settimo giorno di fila ne porta quattro."
+            "value": "Ogni conferma ne porta uno. Ogni settimo giorno di fila ne porta quattro."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jede Pille bringt einen. Jeder siebte Tag in Folge bringt vier."
+            "value": "Jedes Häkchen bringt einen. Jeder siebte Tag in Folge bringt vier."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chaque pilule en donne une. Chaque septième jour de suite en donne quatre."
+            "value": "Chaque validation en donne une. Chaque septième jour de suite en donne quatre."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cada píldora te da una. Cada séptimo día seguido te da cuatro."
+            "value": "Cada día que marcas te da una. Cada séptimo día seguido te da cuatro."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cada pílula traz uma. Cada sétimo dia seguido traz quatro."
+            "value": "Cada registro traz uma. Cada sétimo dia seguido traz quatro."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Elke pil levert er één op. Elke zevende dag op rij levert er vier op."
+            "value": "Elk vinkje levert er één op. Elke zevende dag op rij levert er vier op."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Varje piller ger ett. Var sjunde dag i rad ger fyra."
+            "value": "Varje bock ger ett. Var sjunde dag i rad ger fyra."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hver pille giver ét. Hver syvende dag i træk giver fire."
+            "value": "Hvert kryds giver ét. Hver syvende dag i træk giver fire."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hver pille gir ett. Hver sjuende dag på rad gir fire."
+            "value": "Hver avkrysning gir ett. Hver sjuende dag på rad gir fire."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jokainen pilleri tuo yhden. Joka seitsemäs päivä putkeen tuo neljä."
+            "value": "Jokainen kuittaus tuo yhden. Joka seitsemäs päivä putkeen tuo neljä."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cada pílula traz uma. Cada sétimo dia seguido traz quatro."
+            "value": "Cada registo traz uma. Cada sétimo dia seguido traz quatro."
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cada píndola en dona una. Cada setè dia seguit en dona quatre."
+            "value": "Cada confirmació en dona una. Cada setè dia seguit en dona quatre."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Każda tabletka daje jedno. Co siódmy dzień z rzędu daje cztery."
+            "value": "Każde odhaczenie daje jedno. Co siódmy dzień z rzędu daje cztery."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Každá pilulka přinese jedno. Každý sedmý den v řadě přinese čtyři."
+            "value": "Každé odškrtnutí přinese jedno. Každý sedmý den v řadě přinese čtyři."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "За каждую таблетку ты получаешь одно семечко, а за каждый седьмой день подряд четыре."
+            "value": "За каждую отметку ты получаешь одно семечко, а за каждый седьмой день подряд четыре."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "За кожну пігулку отримуєш одну насінину, а за кожен сьомий день поспіль чотири."
+            "value": "За кожну відмітку отримуєш одну насінину, а за кожен сьомий день поспіль чотири."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ピルを1回飲むと1個、7日連続するたびに4個もらえます。"
+            "value": "1回記録するごとに1個、7日連続するたびに4個もらえます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "약을 먹을 때마다 1개, 7일 연속일 때마다 4개를 받아요."
+            "value": "체크할 때마다 1개, 7일 연속일 때마다 4개를 받아요."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Setiap pil memberi satu. Setiap hari ketujuh berturut-turut memberi empat."
+            "value": "Setiap pengesahan memberi satu. Setiap hari ketujuh berturut-turut memberi empat."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fiecare pastilă îți aduce una. Fiecare a șaptea zi la rând îți aduce patru."
+            "value": "Fiecare bifare îți aduce una. Fiecare a șaptea zi la rând îți aduce patru."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Každá tabletka prinesie jedno. Každý siedmy deň v rade prinesie štyri."
+            "value": "Každé odškrtnutie prinesie jedno. Každý siedmy deň v rade prinesie štyri."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "กินยาแต่ละครั้งได้ 1 เมล็ด และทุกวันที่เจ็ดติดต่อกันได้ 4 เมล็ด"
+            "value": "เช็กอินแต่ละครั้งได้ 1 เมล็ด และทุกวันที่เจ็ดติดต่อกันได้ 4 เมล็ด"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "每服一次药得一颗，每连续第七天得四颗。"
+            "value": "每打卡一次得一颗，每连续第七天得四颗。"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "हर गोली एक बीज देती है। लगातार हर सातवाँ दिन चार देता है।"
+            "value": "हर एंट्री एक बीज देती है। लगातार हर सातवाँ दिन चार देता है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Svaka pilula donosi jednu. Svaki sedmi dan zaredom donosi četiri."
+            "value": "Svako javljanje donosi jednu. Svaki sedmi dan zaredom donosi četiri."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Minden tabletta hoz egyet. Minden hetedik nap egymás után négyet hoz."
+            "value": "Minden kipipálás hoz egyet. Minden hetedik nap egymás után négyet hoz."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Her hap bir tane getirir. Üst üste her yedinci gün dört tane getirir."
+            "value": "Her işaretleme bir tane getirir. Üst üste her yedinci gün dört tane getirir."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "ஒவ்வொரு மாத்திரைக்கும் ஒன்று. தொடர்ந்து ஒவ்வொரு ஏழாவது நாளுக்கும் நான்கு."
+            "value": "ஒவ்வொரு பதிவுக்கும் ஒன்று. தொடர்ந்து ஒவ்வொரு ஏழாவது நாளுக்கும் நான்கு."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Setiap pil memberi satu. Setiap hari ketujuh berturut-turut memberi empat."
+            "value": "Setiap check-in memberi satu. Setiap hari ketujuh berturut-turut memberi empat."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "كل حبة تمنحكِ بذرة. وكل يوم سابع متتالٍ يمنحكِ أربعًا."
+            "value": "كل تسجيل يمنحكِ بذرة. وكل يوم سابع متتالٍ يمنحكِ أربعًا."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mỗi viên thuốc cho một hạt. Mỗi ngày thứ bảy liên tiếp cho bốn hạt."
+            "value": "Mỗi lần điểm danh cho một hạt. Mỗi ngày thứ bảy liên tiếp cho bốn hạt."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "প্রতিটি পিলে একটি করে। টানা প্রতি সপ্তম দিনে চারটি।"
+            "value": "প্রতিটি টিকে একটি করে। টানা প্রতি সপ্তম দিনে চারটি।"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "ہر گولی ایک بیج دیتی ہے۔ لگاتار ہر ساتواں دن چار دیتا ہے۔"
+            "value": "ہر اندراج ایک بیج دیتا ہے۔ لگاتار ہر ساتواں دن چار دیتا ہے۔"
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vsaka tableta prinese eno. Vsak sedmi dan zapored prinese štiri."
+            "value": "Vsaka kljukica prinese eno. Vsak sedmi dan zapored prinese štiri."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Κάθε χάπι φέρνει έναν. Κάθε έβδομη μέρα στη σειρά φέρνει τέσσερις."
+            "value": "Κάθε σημείωση φέρνει έναν. Κάθε έβδομη μέρα στη σειρά φέρνει τέσσερις."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ప్రతి మాత్రకు ఒకటి. వరుసగా ప్రతి ఏడో రోజుకు నాలుగు."
+            "value": "ప్రతి నమోదుకు ఒకటి. వరుసగా ప్రతి ఏడో రోజుకు నాలుగు."
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "每服一次藥得一顆，每連續第七天得四顆。"
+            "value": "每打卡一次得一顆，每連續第七天得四顆。"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "દરેક ગોળી એક બીજ આપે છે. સતત દર સાતમો દિવસ ચાર આપે છે."
+            "value": "દરેક નોંધ એક બીજ આપે છે. સતત દર સાતમો દિવસ ચાર આપે છે."
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ಪ್ರತಿ ಮಾತ್ರೆಗೆ ಒಂದು. ಸತತ ಪ್ರತಿ ಏಳನೇ ದಿನಕ್ಕೆ ನಾಲ್ಕು."
+            "value": "ಪ್ರತಿ ದಾಖಲಿಗೆ ಒಂದು. ಸತತ ಪ್ರತಿ ಏಳನೇ ದಿನಕ್ಕೆ ನಾಲ್ಕು."
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "ഓരോ ഗുളികയ്ക്കും ഒന്ന്. തുടർച്ചയായ ഓരോ ഏഴാം ദിവസത്തിനും നാല്."
+            "value": "ഓരോ രേഖപ്പെടുത്തലിനും ഒന്ന്. തുടർച്ചയായ ഓരോ ഏഴാം ദിവസത്തിനും നാല്."
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "प्रत्येक गोळीमागे एक. सलग प्रत्येक सातव्या दिवशी चार."
+            "value": "प्रत्येक नोंदीमागे एक. सलग प्रत्येक सातव्या दिवशी चार."
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "ପ୍ରତି ବଟିକାରେ ଗୋଟିଏ। ଲଗାତାର ପ୍ରତି ସପ୍ତମ ଦିନରେ ଚାରିଟି।"
+            "value": "ପ୍ରତି ଦର୍ଜରେ ଗୋଟିଏ। ଲଗାତାର ପ୍ରତି ସପ୍ତମ ଦିନରେ ଚାରିଟି।"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਹਰ ਗੋਲੀ ਇੱਕ ਬੀਜ ਦਿੰਦੀ ਹੈ। ਲਗਾਤਾਰ ਹਰ ਸੱਤਵਾਂ ਦਿਨ ਚਾਰ ਦਿੰਦਾ ਹੈ।"
+            "value": "ਹਰ ਵਾਰ ਦਰਜ ਕਰਨ ਨਾਲ ਇੱਕ ਬੀਜ ਮਿਲਦਾ ਹੈ। ਲਗਾਤਾਰ ਹਰ ਸੱਤਵਾਂ ਦਿਨ ਚਾਰ ਦਿੰਦਾ ਹੈ।"
           }
         }
       }
@@ -288072,270 +288072,270 @@
       }
     },
     "garden.can.sheet.free_way": {
-      "comment": "Second line of the not-enough-seeds sheet, shown only while today's pill is not yet taken [standard]",
+      "comment": "Second line of the not-enough-seeds sheet, shown only while today's check-in is not done yet. Never say the pill fills the can [standard]",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تملأ حبة اليوم الإبريق مجانًا وتجلب بذرة."
+            "value": "يملأ تسجيل اليوم الإبريق مجانًا ويجلب بذرة."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "আজকের পিলে ঝারি ফ্রিতে ভরে এবং একটি বীজ আনে।"
+            "value": "আজকের টিকে ঝারি ফ্রিতে ভরে এবং একটি বীজ আনে।"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "La píndola d'avui omple la regadora gratis i porta una llavor."
+            "value": "La confirmació d'avui omple la regadora gratis i porta una llavor."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dnešní pilulka naplní konev zdarma a přinese semínko."
+            "value": "Dnešní odškrtnutí naplní konev zdarma a přinese semínko."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dagens pille fylder kanden gratis og giver et frø."
+            "value": "Dagens kryds fylder kanden gratis og giver et frø."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Pille von heute füllt die Kanne kostenlos und bringt einen Samen."
+            "value": "Das Häkchen von heute füllt die Kanne kostenlos und bringt einen Samen."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Το σημερινό χάπι γεμίζει δωρεάν το ποτιστήρι και φέρνει έναν σπόρο."
+            "value": "Η σημερινή σημείωση γεμίζει δωρεάν το ποτιστήρι και φέρνει έναν σπόρο."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Today's pill fills the can for free and brings a seed."
+            "value": "Today’s check-in fills the can for free and brings a seed."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La píldora de hoy llena la regadera gratis y trae una semilla."
+            "value": "Al marcar lo de hoy, la regadera se llena gratis y te llega una semilla."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tämän päivän pilleri täyttää kannun ilmaiseksi ja tuo siemenen."
+            "value": "Tämän päivän kuittaus täyttää kannun ilmaiseksi ja tuo siemenen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La pilule du jour remplit l'arrosoir gratuitement et apporte une graine."
+            "value": "La validation du jour remplit l'arrosoir gratuitement et apporte une graine."
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "આજની ગોળી ઝારીને મફતમાં ભરે છે અને એક બીજ લાવે છે."
+            "value": "આજની નોંધ ઝારીને મફતમાં ભરે છે અને એક બીજ લાવે છે."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आज की गोली झारी को मुफ़्त भरती है और एक बीज लाती है।"
+            "value": "आज की एंट्री झारी को मुफ़्त भरती है और एक बीज लाती है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Današnja pilula puni kanticu besplatno i donosi sjemenku."
+            "value": "Današnje javljanje puni kanticu besplatno i donosi sjemenku."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A mai tabletta ingyen megtölti a kannát, és hoz egy magot."
+            "value": "A mai kipipálás ingyen megtölti a kannát, és hoz egy magot."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pil hari ini mengisi penyiram secara gratis dan membawa satu benih."
+            "value": "Check-in hari ini mengisi penyiram secara gratis dan membawa satu benih."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La pillola di oggi riempie l'annaffiatoio gratis e porta un seme."
+            "value": "La conferma di oggi riempie l'annaffiatoio gratis e porta un seme."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "今日のピルでじょうろが無料で満たされ、種が1つ届きます。"
+            "value": "今日の記録でじょうろが無料で満たされ、種が1つ届きます。"
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ಇಂದಿನ ಮಾತ್ರೆ ಡಬ್ಬಿಯನ್ನು ಉಚಿತವಾಗಿ ತುಂಬಿಸಿ ಒಂದು ಬೀಜವನ್ನು ತರುತ್ತದೆ."
+            "value": "ಇಂದಿನ ದಾಖಲು ಡಬ್ಬಿಯನ್ನು ಉಚಿತವಾಗಿ ತುಂಬಿಸಿ ಒಂದು ಬೀಜವನ್ನು ತರುತ್ತದೆ."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "오늘 약을 먹으면 물뿌리개가 무료로 차고 씨앗 1개가 생겨요."
+            "value": "오늘 체크하면 물뿌리개가 무료로 차고 씨앗 1개가 생겨요."
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "ഇന്നത്തെ ഗുളിക പാത്രം സൗജന്യമായി നിറയ്ക്കുകയും ഒരു വിത്ത് നൽകുകയും ചെയ്യും."
+            "value": "ഇന്നത്തെ രേഖപ്പെടുത്തൽ പാത്രം സൗജന്യമായി നിറയ്ക്കുകയും ഒരു വിത്ത് നൽകുകയും ചെയ്യും."
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "आजची गोळी झारी मोफत भरते आणि एक बी आणते."
+            "value": "आजची नोंद झारी मोफत भरते आणि एक बी आणते."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pil hari ini mengisi penyiram secara percuma dan membawa satu benih."
+            "value": "Pengesahan hari ini mengisi penyiram secara percuma dan membawa satu benih."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dagens pille fyller kannen gratis og gir et frø."
+            "value": "Dagens avkrysning fyller kannen gratis og gir et frø."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "De pil van vandaag vult de gieter gratis en levert een zaadje op."
+            "value": "Het vinkje van vandaag vult de gieter gratis en levert een zaadje op."
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "ଆଜିର ବଟିକା ଝାରିକୁ ମାଗଣାରେ ଭରିଦିଏ ଏବଂ ଗୋଟିଏ ମଞ୍ଜି ଆଣିଦିଏ।"
+            "value": "ଆଜିର ଦର୍ଜ ଝାରିକୁ ମାଗଣାରେ ଭରିଦିଏ ଏବଂ ଗୋଟିଏ ମଞ୍ଜି ଆଣିଦିଏ।"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਅੱਜ ਦੀ ਗੋਲੀ ਫੁਹਾਰੇ ਨੂੰ ਮੁਫ਼ਤ ਭਰਦੀ ਹੈ ਅਤੇ ਇੱਕ ਬੀਜ ਲਿਆਉਂਦੀ ਹੈ।"
+            "value": "ਅੱਜ ਦਰਜ ਕਰਨ ਨਾਲ ਫੁਹਾਰਾ ਮੁਫ਼ਤ ਭਰਦਾ ਹੈ ਅਤੇ ਇੱਕ ਬੀਜ ਮਿਲਦਾ ਹੈ।"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dzisiejsza tabletka napełni konewkę za darmo i da nasiono."
+            "value": "Dzisiejsze odhaczenie napełni konewkę za darmo i da nasiono."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "A pílula de hoje enche o regador de graça e traz uma semente."
+            "value": "O registro de hoje enche o regador de graça e traz uma semente."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "A pílula de hoje enche o regador de graça e traz uma semente."
+            "value": "O registo de hoje enche o regador de graça e traz uma semente."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pastila de azi umple gratis stropitoarea și aduce o sămânță."
+            "value": "Bifarea de azi umple gratis stropitoarea și aduce o sămânță."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сегодняшняя таблетка бесплатно наполнит лейку и принесёт семечко."
+            "value": "Сегодняшняя отметка бесплатно наполнит лейку и принесёт семечко."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dnešná tabletka naplní krhlu zadarmo a prinesie semienko."
+            "value": "Dnešné odškrtnutie naplní krhlu zadarmo a prinesie semienko."
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Današnja tableta brezplačno napolni zalivalko in prinese seme."
+            "value": "Današnja kljukica brezplačno napolni zalivalko in prinese seme."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dagens piller fyller kannan gratis och ger ett frö."
+            "value": "Dagens bock fyller kannan gratis och ger ett frö."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "இன்றைய மாத்திரை நீர்க்குடத்தை இலவசமாக நிரப்பி ஒரு விதையைத் தரும்."
+            "value": "இன்றைய பதிவு நீர்க்குடத்தை இலவசமாக நிரப்பி ஒரு விதையைத் தரும்."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ఈరోజు మాత్ర డబ్బాను ఉచితంగా నింపి ఒక విత్తనాన్ని తెస్తుంది."
+            "value": "ఈరోజు నమోదు డబ్బాను ఉచితంగా నింపి ఒక విత్తనాన్ని తెస్తుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ยาวันนี้เติมบัวรดน้ำให้ฟรีและนำเมล็ดมาให้หนึ่งเมล็ด"
+            "value": "เช็กอินวันนี้เติมบัวรดน้ำให้ฟรีและได้เมล็ดหนึ่งเมล็ด"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bugünkü hap kovayı ücretsiz doldurur ve bir tohum getirir."
+            "value": "Bugünkü işaretleme kovayı ücretsiz doldurur ve bir tohum getirir."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Сьогоднішня пігулка безкоштовно наповнить лійку і принесе насінину."
+            "value": "Сьогоднішня відмітка безкоштовно наповнить лійку і принесе насінину."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "آج کی گولی فوارے کو مفت بھرتی ہے اور ایک بیج لاتی ہے۔"
+            "value": "آج کا اندراج فوارے کو مفت بھرتا ہے اور ایک بیج لاتا ہے۔"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Viên thuốc hôm nay làm đầy bình tưới miễn phí và mang lại một hạt giống."
+            "value": "Điểm danh hôm nay làm đầy bình tưới miễn phí và mang lại một hạt giống."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "今天服药后水壶会免费装满，还会带来一颗种子。"
+            "value": "今天打卡后水壶会免费装满，还会带来一颗种子。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "今天服藥後水壺會免費裝滿，還會帶來一顆種子。"
+            "value": "今天打卡後水壺會免費裝滿，還會帶來一顆種子。"
           }
         }
       }
@@ -299250,270 +299250,270 @@
       }
     },
     "settings.garden.waters_itself.body": {
-      "comment": "Detail under the 'Waters itself' switch in Settings: your pill waters the garden when you take it [standard]",
+      "comment": "Detail under the 'Waters itself' switch in Settings: a check-in waters the garden for her. Never say the pill waters it [standard]",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "حبتك تسقي الحديقة عندما تأخذينها."
+            "value": "التسجيل يسقي الحديقة نيابةً عنكِ."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "আপনার পিল বাগানে জল দেয় যখন আপনি এটা খান।"
+            "value": "টিক দিলেই আপনার বাগানে জল দেওয়া হয়ে যায়।"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "La teva píndola rega el jardí quan la prens."
+            "value": "Una confirmació rega el jardí per tu."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tvoje pilulka zalévá zahradu, když si ji vezmeš."
+            "value": "Odškrtnutí zalije zahradu za tebe."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Din pille vander haven, når du tager den."
+            "value": "Et kryds vander haven for dig."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deine Pille gießt den Garten, wenn du sie nimmst."
+            "value": "Ein Häkchen gießt den Garten für dich."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Το χάπι σου ποτίζει τον κήπο όταν το παίρνεις."
+            "value": "Μια σημείωση ποτίζει τον κήπο για σένα."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your pill waters the garden when you take it."
+            "value": "A check-in waters the garden for you."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tu píldora riega el jardín cuando la tomas."
+            "value": "Al marcar lo de hoy, el jardín se riega solo."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pillerisi kastelee puutarhan, kun otat sen."
+            "value": "Kuittaus kastelee puutarhan puolestasi."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ta pilule arrose le jardin quand tu la prends."
+            "value": "Une validation arrose le jardin pour toi."
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "તમારી ગોળી બગીચાને પાણી આપે છે જ્યારે તમે તે લો છો."
+            "value": "એક નોંધથી તમારા બગીચાને પાણી મળી જાય છે."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आपकी गोली बगीचे को पानी देती है जब आप इसे लेती हैं।"
+            "value": "एक एंट्री आपके लिए बगीचे को पानी दे देती है।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tvoja pilula zalijeva vrt kad je uzmeš."
+            "value": "Javljanje zalijeva vrt umjesto tebe."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A tablettád megöntözi a kertet, amikor beveszed."
+            "value": "Egy kipipálás megöntözi helyetted a kertet."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pilmu menyiram taman saat kamu meminumnya."
+            "value": "Check-in menyiram taman untukmu."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La tua pillola annaffia il giardino quando la prendi."
+            "value": "Una conferma annaffia il giardino per te."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ピルを飲むと、ガーデンに水やりされます。"
+            "value": "記録すると、ガーデンに水やりされます。"
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ನೀವು ತೆಗೆದುಕೊಂಡಾಗ ನಿಮ್ಮ ಮಾತ್ರೆ ತೋಟಕ್ಕೆ ನೀರು ಹಾಕುತ್ತದೆ."
+            "value": "ಒಂದು ದಾಖಲು ನಿಮಗಾಗಿ ತೋಟಕ್ಕೆ ನೀರು ಹಾಕುತ್ತದೆ."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "약을 먹으면 정원에 물을 줘요."
+            "value": "체크하면 정원에 물을 줘요."
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "നിങ്ങൾ കഴിക്കുമ്പോൾ നിങ്ങളുടെ ഗുളിക പൂന്തോട്ടത്തെ നനയ്ക്കുന്നു."
+            "value": "ഒരു രേഖപ്പെടുത്തൽ നിങ്ങൾക്കായി പൂന്തോട്ടം നനയ്ക്കും."
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "तुमची गोळी बागेला पाणी घालते, जेव्हा तुम्ही ती घेता."
+            "value": "एक नोंद तुमच्यासाठी बागेला पाणी घालते."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pil anda menyiram taman apabila anda meminumnya."
+            "value": "Pengesahan menyiram taman untuk anda."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pillen din vanner hagen når du tar den."
+            "value": "En avkrysning vanner hagen for deg."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Je pil begiet de tuin als je hem inneemt."
+            "value": "Een vinkje begiet de tuin voor je."
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "ଆପଣଙ୍କ ବଟିକା ବଗିଚାକୁ ପାଣି ଦିଏ ଯେତେବେଳେ ଆପଣ ଏହାକୁ ଖାଆନ୍ତି।"
+            "value": "ଗୋଟିଏ ଦର୍ଜ ଆପଣଙ୍କ ପାଇଁ ବଗିଚାକୁ ପାଣି ଦିଏ।"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਤੁਹਾਡੀ ਗੋਲੀ ਬਗੀਚੇ ਨੂੰ ਪਾਣੀ ਦਿੰਦੀ ਹੈ ਜਦੋਂ ਤੁਸੀਂ ਇਹ ਲੈਂਦੇ ਹੋ।"
+            "value": "ਦਰਜ ਕਰਨ ਨਾਲ ਤੁਹਾਡੇ ਬਗੀਚੇ ਨੂੰ ਪਾਣੀ ਮਿਲ ਜਾਂਦਾ ਹੈ।"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Twoja tabletka podlewa ogród, kiedy ją zażywasz."
+            "value": "Odhaczenie podlewa ogród za ciebie."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sua pílula rega o jardim quando você a toma."
+            "value": "Um registro rega o jardim por você."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "A tua pílula rega o jardim quando a tomas."
+            "value": "Um registo rega o jardim por ti."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pastila ta udă grădina atunci când o iei."
+            "value": "O bifare udă grădina pentru tine."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Твоя таблетка поливает сад, когда ты её принимаешь."
+            "value": "Отметка поливает сад за тебя."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tvoja tabletka zalieva záhradu, keď ju užiješ."
+            "value": "Odškrtnutie zaleje záhradu za teba."
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tvoja tableta zaliva vrt, ko jo vzameš."
+            "value": "Kljukica zalije vrt namesto tebe."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ditt piller vattnar trädgården när du tar det."
+            "value": "En bock vattnar trädgården åt dig."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "நீங்கள் எடுக்கும்போது உங்கள் மாத்திரை தோட்டத்திற்கு நீர் ஊற்றும்."
+            "value": "ஒரு பதிவு உங்களுக்காக தோட்டத்திற்கு நீர் ஊற்றும்."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "మీరు తీసుకున్నప్పుడు మీ మాత్ర తోటకు నీరు పోస్తుంది."
+            "value": "ఒక నమోదు మీ కోసం తోటకు నీరు పోస్తుంది."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ยาของคุณรดน้ำให้สวนตอนที่คุณกินมัน"
+            "value": "เช็กอินแล้วสวนจะได้รับการรดน้ำให้เอง"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hapını aldığında bahçeyi sular."
+            "value": "İşaretleme bahçeyi senin yerine sular."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Твоя пігулка поливає сад, коли ти її приймаєш."
+            "value": "Відмітка поливає сад за тебе."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "آپ کی گولی باغ کو پانی دیتی ہے جب آپ اسے لیتی ہیں۔"
+            "value": "ایک اندراج آپ کے لیے باغ کو پانی دے دیتا ہے۔"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Viên thuốc của bạn tưới khu vườn khi bạn uống nó."
+            "value": "Chỉ cần điểm danh, khu vườn sẽ được tưới giúp bạn."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "服药后会给花园浇水。"
+            "value": "打卡后会自动给花园浇水。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "服藥後會幫花園澆水。"
+            "value": "打卡後會自動幫花園澆水。"
           }
         }
       }
