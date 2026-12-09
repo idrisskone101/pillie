@@ -5,7 +5,7 @@ launch
 openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
 openurl pillie://debug/history-state?state=board&lang=en
 wait text Today 15
-openurl pillie://debug/garden?days=5&missed=1&cans=1&back=6
+openurl pillie://debug/garden?log=TTTTTMTTTTTTR&cans=1
 wait id gardenCan 10
 sleep 1
 tap --label History

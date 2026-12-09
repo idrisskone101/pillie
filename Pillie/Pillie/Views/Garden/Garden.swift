@@ -103,7 +103,8 @@ struct Garden: Codable, Equatable {
     /// out are left alone.
     @discardableResult
     mutating func settle(_ days: [GardenDay], today: DayStamp) -> [GardenChange] {
-        let previousToday = self.today
+        // Days before the newest one settled are history, even when the clock has gone back.
+        let newest = ledger.keys.max()
         let fatalBefore = fatalDays
         let shelvesBefore = shelves
         let days = days.filter { $0.day <= today }
@@ -113,7 +114,7 @@ struct Garden: Codable, Equatable {
             let target = record(for: day, today: today)
             let old = ledger[day.day]
             guard target != old else { continue }
-            let isLive = previousToday.map { day.day >= $0 } ?? true
+            let isLive = newest.map { day.day >= $0 } ?? true
             changes += paySeeds(from: old?.seeds ?? 0, to: target.seeds, on: day.day, today: today, isLive: isLive)
             let oldEffect = old?.effect ?? .nothing
             ledger[day.day] = target
@@ -138,15 +139,16 @@ struct Garden: Codable, Equatable {
         return changes
     }
 
-    /// What the ledger should hold for `day`. Today is never missed while it is still open, and a
-    /// day keeps the frozen flag it was first settled with.
+    /// What the ledger should hold for `day`. Today is never missed while it is still open. A day
+    /// keeps the frozen flag it was first settled with, so freezing never takes back what today
+    /// already gave, except that today wakes with the garden.
     private func record(for day: GardenDay, today: DayStamp) -> Applied {
         let kind: GardenDay.Kind = day.day == today && day.kind != .onTrack ? .rest : day.kind
         let seeds = switch kind {
         case .onTrack: day.streak > 0 && day.streak.isMultiple(of: 7) ? Self.seventhDaySeeds : Self.daySeeds
         case .missed, .rest: 0
         }
-        let frozen = day.day == today ? isFrozen : ledger[day.day]?.frozen ?? isFrozen
+        let frozen = day.day == today && !isFrozen ? false : ledger[day.day]?.frozen ?? isFrozen
         return Applied(kind: kind, seeds: seeds, frozen: frozen)
     }
 
@@ -323,16 +325,30 @@ struct Garden: Codable, Equatable {
         return on ? water(plants.keys.sorted(), from: .itself) : []
     }
 
+    /// Days lived hidden pay their seeds and do nothing to the plants, like days without Plus.
     @discardableResult
-    mutating func setHidden(_ on: Bool) -> [GardenChange] {
-        isHidden = on
-        return []
+    mutating func setHidden(_ on: Bool, days: [GardenDay], today: DayStamp) -> [GardenChange] {
+        set(\.isHidden, on, days: days, today: today)
     }
 
+    /// The store's way in. `hasPlus` false freezes the garden before the days are settled; when it
+    /// comes back the days are first settled frozen, then the garden wakes and today is settled again.
     @discardableResult
-    mutating func setLocked(_ on: Bool) -> [GardenChange] {
-        isLocked = on
-        return []
+    mutating func follow(_ days: [GardenDay], today: DayStamp, hasPlus: Bool) -> [GardenChange] {
+        set(\.isLocked, !hasPlus, days: days, today: today)
+    }
+
+    /// A freeze takes effect before the days are settled, so a gap lived frozen is never missed.
+    /// A wake takes effect after they are settled frozen, so only today is settled awake.
+    private mutating func set(_ flag: WritableKeyPath<Garden, Bool>, _ on: Bool, days: [GardenDay], today: DayStamp) -> [GardenChange] {
+        let wakes = self[keyPath: flag] && !on
+        guard wakes else {
+            self[keyPath: flag] = on
+            return settle(days, today: today)
+        }
+        let frozen = settle(days, today: today)
+        self[keyPath: flag] = false
+        return frozen + settle(days, today: today)
     }
 
     // MARK: - Plants
@@ -381,3 +397,27 @@ private extension GardenChange.WaterSource {
         }
     }
 }
+
+#if DEBUG
+extension Garden {
+    /// Debug links set what the rules only reach over months.
+    mutating func debugSet(seeds: Int) {
+        balance = seeds
+    }
+
+    mutating func debugOpen(shelves: Int) {
+        shelvesBought = max(shelvesBought, min(shelves, GardenShelf.unlocks.count + 1) - 1)
+    }
+
+    /// Opens every shelf and fills every pot, alternating `kinds`, at every stage in turn.
+    mutating func debugFillEveryPot(with kinds: [PlantKind], wateredOn day: DayStamp) {
+        shelvesBought = GardenShelf.unlocks.count
+        plants = [:]
+        for pot in 0..<potCount {
+            var plant = GardenPlant(kind: kinds[pot % kinds.count], plantedOn: day)
+            for _ in 0..<pot % GardenPlant.Stage.allCases.count { _ = plant.water(on: day) }
+            plants[pot] = plant
+        }
+    }
+}
+#endif

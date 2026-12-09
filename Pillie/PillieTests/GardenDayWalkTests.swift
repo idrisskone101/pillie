@@ -76,5 +76,39 @@ struct GardenDayWalkTests {
         )
         #expect(days == [Self.day(2, .rest, streak: 0), Self.day(3, .onTrack, streak: 1)])
     }
+    @Test("Patch and ring: every worn day counts")
+    func everyWornDayIsOnTrack() {
+        let walk = Self.walk([(4, .counts), (3, .counts), (2, .counts), (1, .counts)])
+        let days = GardenDay.days(
+            from: walk,
+            carried: 0,
+            after: DayStamp(Self.date(1), calendar: Self.calendar),
+            today: DayStamp(Self.date(4), calendar: Self.calendar),
+            calendar: Self.calendar
+        )
+        #expect(days == [
+            Self.day(2, .onTrack, streak: 2),
+            Self.day(3, .onTrack, streak: 3),
+            Self.day(4, .onTrack, streak: 4),
+        ])
+    }
+
+    @Test("Patch and ring: a missed change is one missed day, and the days after it rest")
+    func aMissedChangeIsOneMissedDay() {
+        let walk = Self.walk([(5, .neutral), (4, .neutral), (3, .neutral), (2, .missed), (1, .counts)])
+        let days = GardenDay.days(
+            from: walk,
+            carried: 0,
+            after: DayStamp(Self.date(1), calendar: Self.calendar),
+            today: DayStamp(Self.date(5), calendar: Self.calendar),
+            calendar: Self.calendar
+        )
+        #expect(days == [
+            Self.day(2, .missed, streak: 0),
+            Self.day(3, .rest, streak: 0),
+            Self.day(4, .rest, streak: 0),
+            Self.day(5, .rest, streak: 0),
+        ])
+    }
 }
 #endif

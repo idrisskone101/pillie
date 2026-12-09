@@ -46,23 +46,6 @@ enum WinbackVariant: String, Codable {
     case days
     /// Slot 4 for someone who logged two days or fewer.
     case new
-    /// Slot 2 for a grandfathered install whose free reminders ended (ADR 0008).
-    case freeRemindersEnded = "free_reminders_ended"
-}
-
-/// What ended, so the words stay true: a Reverse Trial, or a grandfathered
-/// install's free reminders after its legacy sunset (ADR 0008). The sunset's
-/// own day-8 notice stands in for slot 1, and it never had an app lock to lose.
-enum WinbackEnding: Equatable {
-    case trialEnded
-    case freeRemindersEnded
-
-    var slots: [WinbackSlot] {
-        switch self {
-        case .trialEnded: WinbackSlot.allCases
-        case .freeRemindersEnded: [.dayAfter, .lastNote]
-        }
-    }
 }
 
 /// What the words name, one case per slot.

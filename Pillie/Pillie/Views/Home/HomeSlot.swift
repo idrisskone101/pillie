@@ -14,12 +14,12 @@ struct HomeSlot: View {
         switch strip {
         case .remindersOff:
             RemindersOffStrip()
-        case .legacySunset(let content):
-            LegacySunsetStrip(content: content) {
-                ProductAnalyticsTelemetry.live.legacySunsetStripTapped()
-                onAction(.openLegacySunsetPlans)
+        case .earlyGift(let content):
+            EarlyGiftStrip(content: content) {
+                ProductAnalyticsTelemetry.live.earlyGiftRowTapped()
+                onAction(.openEarlyGift)
             }
-            .onAppear { ProductAnalyticsTelemetry.live.legacySunsetStripViewed() }
+            .onAppear { ProductAnalyticsTelemetry.live.earlyGiftRowViewed() }
         case .plusSetup(let progress):
             PlusSetupStrip(progress: progress) {
                 ProductAnalyticsTelemetry.live.plusSetupStripTapped(completedCount: progress.completedCount)

@@ -143,7 +143,6 @@ struct WinbackPlannerTests {
             (.expiryDay, .blocker, "slot1.title", "slot1.blocker.body"),
             (.dayAfter, .reminder, "slot2.title", "slot2.body"),
             (.dayAfter, .notAReminder, "slot2.challenger.title", "slot2.challenger.body"),
-            (.dayAfter, .freeRemindersEnded, "slot2.title", "slot2.free_reminders_ended.body"),
             (.dayAfter, .blocker, "slot2.blocker.title", "slot2.blocker.body"),
             (.lastNote, .days, "slot4.title", "slot4.body"),
             (.lastNote, .blocker, "slot4.title", "slot4.blocker.body"),

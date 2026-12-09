@@ -29,7 +29,9 @@ Trial-end `paywall_viewed`, plan-selection, purchase, and restore events carry t
 - App Store Connect configuration and RevenueCat package/entitlement mapping are operational release dependencies; attaching a build or submitting a version is not part of this decision.
 - ADR 0007 continues to govern trial granting, duration, Plus Access, warnings, and legacy expiry behavior.
 
-## 2026-12-08: legacy ends with a 7-day sunset
+## 2026-12-08: legacy ends with a 7-day sunset (superseded)
+
+Superseded the same day by "early users get lifetime Pillie Plus as a gift" below. Kept as history; none of this ships.
 
 Version 3 ends free reminders for grandfathered installs too. "Legacy remains legacy" above now holds only while the kill switch is off.
 
@@ -46,3 +48,21 @@ Version 3 ends free reminders for grandfathered installs too. "Legacy remains le
 **The kill switch still rolls everyone back.** With `hard_paywall_enabled` false, no sunset starts, a recorded one is ignored, and terms are legacy.
 
 Trial-end paywall events from a pre-cutover install on hard terms carry `source = legacy_sunset`. The plans screen reports `surface = legacy_sunset`.
+
+## 2026-12-08: early users get lifetime Pillie Plus as a gift
+
+This replaces the sunset above. Grandfathered installs are not asked to pay. They are given lifetime Pillie Plus for free through an Apple offer code, and the paid path for them is gone: no early lifetime price, no plans screen, no sunset win-back.
+
+**Who gets it.** The same population the sunset had: a pre-cutover install that has finished onboarding, with no Plus and no running trial, once RevenueCat has answered and the hard paywall is enabled. `EarlyGiftStart` decides, and an owner of `pillie_plus` is an ordinary Plus member.
+
+**The code comes from RevenueCat.** The current offering's metadata key `early_gift_code` holds the offer code. `EarlyGiftCode` accepts only ASCII letters and digits. A missing, empty or malformed code means no gift: the 30 days do not start and the install stays legacy. No code is written in the app.
+
+**One value, recorded once.** `EarlyGift` holds the moment of the first version 3 open, saved in the Keychain (account `early_gift_start`) so a reinstall cannot restart it. For 30 days the phase is `waiting(daysLeft:)` and the terms stay legacy. From local midnight after day 30 the phase is `required`: `HardPaywallPolicy.terms(for:hardPaywallEnabled:earlyGift:)` returns hard-paywall terms, reminders stop, and the gift screen is the wall. Claiming stays free forever.
+
+**Claiming.** The gift screen opens `https://apps.apple.com/redeem?ctx=offercodes&id=6759352439&code=<CODE>`. If the system refuses the URL, StoreKit's offer code sheet opens and the screen shows the code to type. The claim is a state machine, `EarlyGiftClaim`: idle, redeeming, claimed. When the app becomes active while a claim is in flight it refreshes the entitlement; with Plus active it shows the thank-you once, otherwise it returns quietly to the gift screen. Plus turning on from any source also completes the claim.
+
+**What the user sees.** The gift screen shows over Home, before What's New, with Later, until it is closed once; an app quit while it is up shows it again on the next launch. Home shows a gift row in the strip slot that reopens it. From the first required day the gift screen replaces the root, without Later, with Restore purchases wired like the hard wall. The trial-end paywall never comes up for a gifted install. Two notices: 3 days before day 30 at 20:00, and on the first required day at the reminder time. Win-backs are off for a gifted install.
+
+**The kill switch still rolls everyone back.** With `hard_paywall_enabled` false the gift is hidden, no gift starts, a recorded one is ignored, and terms are legacy.
+
+Gift events are `early_gift_viewed` (with `mode = offer | required`), `early_gift_claim_tapped`, `early_gift_later_tapped`, `early_gift_claimed`, `early_gift_row_viewed` (once a day) and `early_gift_row_tapped`, with `source = early_gift`. A free redemption has no package, so no purchase event fires; RevenueCat records the redemption.

@@ -240,6 +240,7 @@ private struct MainTabs: View {
             )
         }
         .background(PillieTheme.bg.ignoresSafeArea())
+        .background { if let garden { GardenFollower(garden: garden) } }
         .ignoresSafeArea(.container, edges: .bottom)
         .onChange(of: selectedTab, initial: true) { garden?.isShowing = selectedTab == .garden }
         .onChange(of: garden?.garden.coveredDays, initial: true) { old, new in
@@ -305,9 +306,9 @@ private struct MainTabs: View {
 
     #if DEBUG
     private func showPendingGarden() {
-        guard let garden, let sample = Garden.pendingSample else { return }
-        Garden.pendingSample = nil
-        garden.showForDebug(sample)
+        guard let garden, let request = GardenStore.pendingDebug else { return }
+        GardenStore.pendingDebug = nil
+        garden.take(request)
         switchTab(to: .garden)
     }
     #endif

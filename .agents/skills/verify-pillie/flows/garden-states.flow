@@ -1,0 +1,72 @@
+# Every garden debug state in features/garden.md opens the state it names. The last line turns
+# the garden switch off for the next flow.
+launch
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+
+openurl pillie://debug/garden?days=0
+wait label "Seeds, 5" 15
+wait text "Can is empty" 10
+expect-not id gardenPot5
+shot first-visit
+
+openurl pillie://debug/garden?days=9
+wait label "Seeds, 2" 10
+wait text "Can is full" 10
+wait label "Daisy, In bloom" 10
+shot streak-of-nine
+
+openurl "pillie://debug/garden?days=12&missed=2"
+wait label "Daisy, In bloom, Wilting" 10
+wait text "Can is empty" 10
+shot two-missed
+
+openurl "pillie://debug/garden?days=21&rest=7"
+wait id gardenPot14 10
+wait label "Daisy, Bud" 10
+wait text "Can is empty" 10
+shot break-week
+
+openurl pillie://debug/garden?log=TTTTTTTTTTTTTTMMRRMR
+wait label "Daisy, In bloom, Dried out" 10
+shot break-inside-missed-days
+
+openurl pillie://debug/garden?log=TTTTTTTTTMMT
+wait label "Seeds, 3" 10
+wait text "Can is full" 10
+expect label "Daisy, In bloom, Wilting"
+shot first-day-back
+
+openurl "pillie://debug/garden?days=12&missed=4"
+wait label "Seeds, 0" 10
+wait label "Daisy, In bloom, Dried out" 10
+shot dead-wall
+
+openurl pillie://debug/garden?seeds=40
+wait label "Seeds, 40" 10
+shot forty-seeds
+
+openurl pillie://debug/garden?shelves=4
+wait id gardenPot19 10
+expect-not id gardenPot20
+shot four-shelves
+
+openurl pillie://debug/garden?full=1
+wait id gardenPot29 10
+wait label "Tomato, Ripe" 10
+shot full-wall
+
+openurl pillie://debug/garden?itself=1
+wait text "All watered" 10
+wait label "Daisy, Bud" 10
+shot waters-itself
+
+openurl pillie://debug/garden?hidden=1
+wait text "All watered" 10
+shot hidden
+
+openurl pillie://debug/garden?plus=off
+wait text "All watered" 10
+shot no-plus
+
+openurl pillie://debug/garden?switch=off

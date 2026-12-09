@@ -57,7 +57,7 @@ final class NotificationManager {
     private let cycleTransitionPrefix = "pillie_cycle_notice_"
     private let trialWarningPrefix = "pillie_trial_warning_"
     private let winbackPrefix = "pillie_winback_"
-    private let legacySunsetPrefix = "pillie_legacy_sunset_"
+    private let earlyGiftPrefix = "pillie_early_gift_"
     /// Outside every managed prefix, so the reconcile never removes or counts it.
     private let reminderSoundTestID = "pillie_sound_test"
     private let categoryID = "PILL_REMINDER"
@@ -430,8 +430,7 @@ final class NotificationManager {
                 trialSchedule: SubscriptionManager.shared.plusAccessState.schedule,
                 trialLivedDays: SubscriptionManager.shared.plusAccessState.trialLivedDays,
                 trialLength: SubscriptionManager.shared.trialLength,
-                legacySunset: SubscriptionManager.shared.activeLegacySunset,
-                legacySunsetEarlyPrice: SubscriptionManager.shared.legacySunsetEarlyLifetimePrice != nil
+                earlyGift: SubscriptionManager.shared.activeEarlyGift
             )
         )
 
@@ -471,8 +470,8 @@ final class NotificationManager {
                 )
             case .winback(let winback):
                 return makeWinbackRequest(for: winback, calendar: calendar, locale: locale)
-            case .legacySunsetNotice(let notice):
-                return makeLegacySunsetRequest(for: notice, calendar: calendar, locale: locale)
+            case .earlyGiftNotice(let notice):
+                return makeEarlyGiftRequest(for: notice, calendar: calendar, locale: locale)
             }
         }
     }
@@ -481,12 +480,11 @@ final class NotificationManager {
     /// grant and no entitlement, so nobody else pays for the dose-history walk.
     private func winbackContext(store: PillStore) -> WinbackContext? {
         let subscription = SubscriptionManager.shared
-        // A grandfathered install's win-backs follow its sunset, with or
-        // without a trial behind it (ADR 0008).
-        let sunsetStart = subscription.activeLegacySunset?.startedAt
-        guard subscription.trialEndTerms == .hardPaywall || sunsetStart != nil,
+        // Win-backs sell Plus; a gifted install is never asked to pay.
+        guard subscription.trialEndTerms == .hardPaywall,
+              subscription.activeEarlyGift == nil,
               !subscription.hasEntitlement,
-              let grantDate = subscription.trialGrantDate ?? sunsetStart
+              let grantDate = subscription.trialGrantDate
         else { return nil }
         return WinbackContext(
             daysLogged: store.doseRecord(from: grantDate, to: store.today).taken,
@@ -519,23 +517,20 @@ final class NotificationManager {
         return UNNotificationRequest(identifier: id, content: content, trigger: trigger)
     }
 
-    /// Builds a legacy sunset notice (ADR 0008). Informational, so no
-    /// category; the id carries the copy inputs so a changed price or method
-    /// replaces the pending request.
-    private func makeLegacySunsetRequest(
-        for notice: ReminderSchedulePlanner.LegacySunsetNoticeIntent,
+    /// Builds an early gift notice (ADR 0008). Informational, so no category.
+    private func makeEarlyGiftRequest(
+        for notice: ReminderSchedulePlanner.EarlyGiftNoticeIntent,
         calendar: Calendar,
         locale: Locale
     ) -> UNNotificationRequest {
         let content = UNMutableNotificationContent()
-        content.title = LegacySunsetNoticeCopy.title(for: notice, locale: locale)
-        content.body = LegacySunsetNoticeCopy.body(for: notice, calendar: calendar, locale: locale)
+        content.title = EarlyGiftNoticeCopy.title(for: notice.kind, locale: locale)
+        content.body = EarlyGiftNoticeCopy.body(for: notice.kind, locale: locale)
         content.sound = .default
 
         let components = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: notice.fireDate)
         let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
-        let id = "\(legacySunsetPrefix)\(notice.kind.rawValue)_\(notice.method.rawValue)_"
-            + "\(notice.mentionsEarlyPrice ? "early" : "plain")_\(Int(notice.fireDate.timeIntervalSince1970))"
+        let id = "\(earlyGiftPrefix)\(notice.kind.rawValue)_\(Int(notice.fireDate.timeIntervalSince1970))"
         return UNNotificationRequest(identifier: id, content: content, trigger: trigger)
     }
 
@@ -1078,7 +1073,7 @@ final class NotificationManager {
             || id.hasPrefix(cycleTransitionPrefix)
             || id.hasPrefix(trialWarningPrefix)
             || id.hasPrefix(winbackPrefix)
-            || id.hasPrefix(legacySunsetPrefix)
+            || id.hasPrefix(earlyGiftPrefix)
     }
 
     static func fireDate(from request: UNNotificationRequest) -> Date? {

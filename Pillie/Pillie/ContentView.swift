@@ -19,10 +19,10 @@ struct ContentView: View {
   @State private var updateTrialWantsBlockerSetup = false
   @State private var showUpdateTrialBlockerSetup = false
   @State private var whatsNew: WhatsNewPresentation?
-  @State private var legacySunsetNotice: LegacySunsetNoticeContent?
-  @State private var legacySunsetWantsPlans = false
-  @State private var showLegacySunsetPlans = false
-  @State private var legacySunsetRetryScheduled = false
+  @State private var showEarlyGiftOffer = false
+  @State private var earlyGiftRetryScheduled = false
+  /// Keeps the gift wall up past the entitlement flip, for its thank-you.
+  @State private var earlyGiftWallHeld = false
   @State private var whatsNewCheckScheduled = false
   @Environment(\.scenePhase) private var scenePhase
   @State private var onboardingCommerceResolution = CommerceResolutionAttempt()
@@ -44,7 +44,7 @@ struct ContentView: View {
     HardPaywallPolicy.terms(
       for: currentTrialTermsCohort,
       hardPaywallEnabled: subscriptionManager.hardPaywallEnabled,
-      legacySunset: subscriptionManager.legacySunsetPhase()
+      earlyGift: subscriptionManager.earlyGiftPhase()
     )
   }
 
@@ -65,7 +65,7 @@ struct ContentView: View {
       hardPaywallEnabled: subscriptionManager.hardPaywallEnabled,
       entitlementResolved: subscriptionManager.hasResolvedEntitlement,
       configurationResolved: subscriptionManager.hasResolvedHardPaywallConfiguration,
-      legacySunset: subscriptionManager.legacySunsetPhase(now: now),
+      earlyGift: subscriptionManager.earlyGiftPhase(now: now),
       calendar: .current,
       now: now
     )
@@ -392,32 +392,48 @@ struct ContentView: View {
 	            .task {
 	              await resolveRootCommerceAccess()
 	            }
+	          } else if subscriptionManager.earlyGiftWallIsUp || earlyGiftWallHeld {
+	            EarlyGiftFlow(
+	              mode: .required,
+	              onLater: {},
+	              onFinish: { earlyGiftWallHeld = false }
+	            )
+	            .transition(.opacity)
+	            .onAppear { earlyGiftWallHeld = true }
+	            .onChange(of: subscriptionManager.earlyGiftWallIsUp) { _, isUp in
+	              // The kill switch or a withdrawn code lifts the wall; a claim
+	              // keeps it for the thank-you.
+	              if !isUp, !subscriptionManager.hasEntitlement { earlyGiftWallHeld = false }
+	            }
 	          } else {
 	            MainTabView()
 	            .transition(.opacity)
 	            .onAppear {
 	              evaluateExistingUserTrialGrant()
-	              evaluateLegacySunset()
+	              evaluateEarlyGift()
 	              scheduleWhatsNewCheck()
 	            }
 	            .onChange(of: subscriptionManager.hasResolvedEntitlement) { _, _ in
 	              // Entitlement usually resolves after the first render — re-run
 	              // the check once RevenueCat state is actually known.
 	              evaluateExistingUserTrialGrant()
-	              evaluateLegacySunset()
+	              evaluateEarlyGift()
 	              scheduleWhatsNewCheck()
 	            }
 	            .onChange(of: subscriptionManager.hasResolvedHardPaywallConfiguration) { _, _ in
-	              evaluateLegacySunset()
+	              evaluateEarlyGift()
 	              scheduleWhatsNewCheck()
 	            }
+	            .onChange(of: subscriptionManager.earlyGiftCode) { _, _ in
+	              evaluateEarlyGift()
+	            }
 	            .onChange(of: subscriptionManager.hasPlusAccess) { _, _ in
-	              // A lapsed subscription or an expired trial starts the sunset then.
-	              evaluateLegacySunset()
+	              // A lapsed subscription or an expired trial hands out the gift then.
+	              evaluateEarlyGift()
 	            }
 	            .onChange(of: scenePhase) { _, phase in
 	              guard phase == .active else { return }
-	              evaluateLegacySunset()
+	              evaluateEarlyGift()
 	              scheduleWhatsNewCheck()
 	            }
 	            .sheet(
@@ -453,43 +469,14 @@ struct ContentView: View {
 	              // save activates blocking exactly like any Plus user's.
 	              BlockedAppsEditor(surface: .updateTrial)
 	            }
-	            .fullScreenCover(
-	              item: $legacySunsetNotice,
-	              onDismiss: {
-	                // The plans open only once the notice has fully gone.
-	                if legacySunsetWantsPlans {
-	                  legacySunsetWantsPlans = false
-	                  showLegacySunsetPlans = true
-	                } else {
-	                  scheduleWhatsNewCheck()
-	                }
-	              }
-	            ) { content in
-	              LegacySunsetNoticeView(
-	                content: content,
-	                onSeeOptions: {
-	                  ProductAnalyticsTelemetry.live.legacySunsetNoticeOptionsTapped()
-	                  legacySunsetWantsPlans = true
-	                  legacySunsetNotice = nil
-	                },
-	                onNotNow: {
-	                  ProductAnalyticsTelemetry.live.legacySunsetNoticeDismissed()
-	                  legacySunsetNotice = nil
-	                }
-	              )
-	              .onAppear { ProductAnalyticsTelemetry.live.legacySunsetNoticeViewed() }
-	            }
-	            .fullScreenCover(isPresented: $showLegacySunsetPlans) {
-	              HonestPaywallHost(
-	                entry: .legacySunset,
-	                surface: .legacySunset,
-	                onDismiss: { showLegacySunsetPlans = false }
+	            .fullScreenCover(isPresented: $showEarlyGiftOffer, onDismiss: scheduleWhatsNewCheck) {
+	              EarlyGiftFlow(
+	                mode: .offer,
+	                onLater: closeEarlyGiftOffer,
+	                onFinish: closeEarlyGiftOffer
 	              )
 	            }
 	            .whatsNewPanel($whatsNew)
-	            .onChange(of: showLegacySunsetPlans) { _, showing in
-	              if !showing { scheduleWhatsNewCheck() }
-	            }
 	          }
 	        }
         }
@@ -529,7 +516,7 @@ struct ContentView: View {
     }
     .onReceive(NotificationCenter.default.publisher(for: .pillieDebugQADidApply)) { _ in
       evaluateExistingUserTrialGrant()
-      evaluateLegacySunset()
+      evaluateEarlyGift()
     }
     .onReceive(NotificationCenter.default.publisher(for: .pillieDebugPresentWhatsNew)) { note in
       whatsNew = note.object as? WhatsNewPresentation
@@ -546,8 +533,10 @@ struct ContentView: View {
         isLoading = false
       }
       // Entitlement may have resolved while the splash was still covering the
-      // app; the announcement check waits for the splash, so re-run it now.
+      // app; the announcement and gift checks wait for the splash, so re-run
+      // them now.
       evaluateExistingUserTrialGrant()
+      evaluateEarlyGift()
       scheduleWhatsNewCheck()
     }
     .onAppear {
@@ -642,9 +631,9 @@ struct ContentView: View {
   private var isOtherRootPresentationActive: Bool {
     showUpdateTrialAnnouncement
       || showUpdateTrialBlockerSetup
-      || legacySunsetNotice != nil
-      || showLegacySunsetPlans
-      || legacySunsetNoticeIsDue
+      || showEarlyGiftOffer
+      || earlyGiftOfferIsDue
+      || subscriptionManager.earlyGiftWallIsUp
       || rootCommerceGate == .verifyingAccess
       || trialEndPaywallIsDue
       || Self.rootIsPresenting
@@ -663,13 +652,13 @@ struct ContentView: View {
     #else
     let now = Date()
     #endif
-    let legacySunset = manager.legacySunsetPhase(now: now)
+    let earlyGift = manager.earlyGiftPhase(now: now)
     return TrialEndPaywallAutoPresentation.shouldPresent(
       state: manager.plusAccessState,
       terms: HardPaywallPolicy.terms(
         for: cohort,
         hardPaywallEnabled: manager.hardPaywallEnabled,
-        legacySunset: legacySunset
+        earlyGift: earlyGift
       ),
       termsCohort: cohort,
       entitlementResolved: true,
@@ -678,67 +667,69 @@ struct ContentView: View {
       rollbackAlreadyShown: UserDefaults.standard.bool(
         forKey: TrialEndPaywallAutoPresentation.rollbackShownStorageKey
       ),
-      legacySunset: legacySunset,
+      earlyGift: earlyGift,
       calendar: .current,
       now: now
     )
   }
 
-  private var legacySunsetNoticeIsDue: Bool {
-    LegacySunsetNoticeContent.isDue(
-      offer: subscriptionManager.legacySunsetOffer,
+  private var earlyGiftOfferIsDue: Bool {
+    EarlyGiftContent.isOfferDue(
+      phase: subscriptionManager.earlyGiftPhase(),
       hasPlusAccess: subscriptionManager.hasPlusAccess,
-      alreadyShown: UserDefaults.standard.bool(forKey: LegacySunsetNoticeContent.shownStorageKey),
-      calendar: .current,
-      now: Date()
+      alreadyShown: UserDefaults.standard.bool(forKey: EarlyGiftContent.offerShownStorageKey)
     )
   }
 
-  /// ADR 0008: a grandfathered install that does not pay starts its 7 free
-  /// days on the first launch of this version where commerce state is known,
-  /// then sees the thank-you notice once. `LegacySunsetStart` decides; the
-  /// manager writes the start date once.
-  private func evaluateLegacySunset() {
+  /// ADR 0008: a grandfathered install that does not pay is handed the gift
+  /// on the first launch of this version where commerce state and the gift
+  /// code are known, then sees the gift once over Home. `EarlyGiftStart`
+  /// decides; the manager writes the start date once.
+  private func evaluateEarlyGift() {
     guard !isLoading else { return }
     let manager = subscriptionManager
-    let decision = LegacySunsetStart.evaluate(
-      LegacySunsetStart.State(
+    let decision = EarlyGiftStart.evaluate(
+      EarlyGiftStart.State(
         termsCohort: manager.resolvedTermsCohort,
-        alreadyStarted: manager.legacySunset != nil,
+        alreadyStarted: manager.earlyGift != nil,
         isOnboardingComplete: !OnboardingFlow.isOnboardingActive(rawStep: onboardingStep),
         isEntitlementResolved: manager.hasResolvedEntitlement,
         isConfigurationResolved: manager.hasResolvedHardPaywallConfiguration,
         hardPaywallEnabled: manager.hardPaywallEnabled,
+        hasGiftCode: manager.earlyGiftCode != nil,
         hasPlusAccess: manager.hasPlusAccess
       )
     )
     if decision == .start {
-      manager.startLegacySunset()
+      manager.startEarlyGift()
     }
-    guard legacySunsetNoticeIsDue, legacySunsetNotice == nil else { return }
+    guard earlyGiftOfferIsDue, !showEarlyGiftOffer else { return }
     guard whatsNew == nil, !showUpdateTrialAnnouncement, !Self.rootIsPresenting else {
-      retryLegacySunsetNoticeSoon()
+      retryEarlyGiftOfferSoon()
       return
     }
-    guard let offer = manager.legacySunsetOffer,
-          let content = LegacySunsetNoticeContent.make(offer: offer, calendar: .current, now: Date())
-    else { return }
-    UserDefaults.standard.set(true, forKey: LegacySunsetNoticeContent.shownStorageKey)
     // Same one-tick deferral as Home's covers: a write from inside an
     // update pass can be rolled back.
-    DispatchQueue.main.async { legacySunsetNotice = content }
+    DispatchQueue.main.async { showEarlyGiftOffer = true }
   }
 
-  /// The notice is due but something else owns the screen. Looks again each
-  /// second until that closes, so a sunset that starts under a sheet or the
-  /// What's New panel still gives its notice in the same session.
-  private func retryLegacySunsetNoticeSoon() {
-    guard !legacySunsetRetryScheduled else { return }
-    legacySunsetRetryScheduled = true
+  /// The offer counts as shown once the person closes it. A quit, or the
+  /// root swapping Home out from under the cover, brings it back.
+  private func closeEarlyGiftOffer() {
+    UserDefaults.standard.set(true, forKey: EarlyGiftContent.offerShownStorageKey)
+    showEarlyGiftOffer = false
+  }
+
+  /// The gift is due but something else owns the screen. Looks again each
+  /// second until that closes, so a gift handed out under a sheet or the
+  /// What's New panel still shows in the same session.
+  private func retryEarlyGiftOfferSoon() {
+    guard !earlyGiftRetryScheduled else { return }
+    earlyGiftRetryScheduled = true
     Task { @MainActor in
       try? await Task.sleep(for: .seconds(1))
-      legacySunsetRetryScheduled = false
-      evaluateLegacySunset()
+      earlyGiftRetryScheduled = false
+      evaluateEarlyGift()
     }
   }
 
@@ -964,7 +955,7 @@ struct ContentView: View {
       hardPaywallEnabled: subscriptionManager.hardPaywallEnabled,
       entitlementResolved: subscriptionManager.hasResolvedEntitlement,
       configurationResolved: subscriptionManager.hasResolvedHardPaywallConfiguration,
-      legacySunset: subscriptionManager.legacySunsetPhase(now: now),
+      earlyGift: subscriptionManager.earlyGiftPhase(now: now),
       calendar: .current,
       now: now
     )

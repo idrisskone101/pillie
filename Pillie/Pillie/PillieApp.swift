@@ -263,6 +263,7 @@ struct PillieApp: App {
     /// `pillie://debug/pack-card?card=a2-late` shows that one card.
     @State private var packCardGalleryCard: String?
     @State private var iconGalleryRoute: PillieIconGalleryView.Route?
+    @State private var plantGalleryRoute: GardenPlantGalleryView.Route?
     @State private var showsCountdownCardGallery = false
     /// `pillie://debug/countdown-card?card=patch-late` shows that one card.
     @State private var countdownCardGalleryCard: String?
@@ -401,6 +402,12 @@ struct PillieApp: App {
                 .fullScreenCover(item: $iconGalleryRoute) { route in
                     NavigationStack {
                         PillieIconGalleryView(route: route)
+                    }
+                }
+                .fullScreenCover(item: $plantGalleryRoute) { route in
+                    NavigationStack {
+                        GardenPlantGalleryView(route: route)
+                            .id(route.id)
                     }
                 }
                 #endif
@@ -593,23 +600,7 @@ struct PillieApp: App {
 
         switch url.path {
         case "/garden":
-            let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems
-            let number = { (name: String) in query?.first(where: { $0.name == name })?.value.flatMap(Int.init) }
-            guard query?.first(where: { $0.name == "switch" })?.value != "off" else {
-                GardenSwitch.isOn = false
-                return
-            }
-            GardenSwitch.isOn = true
-            let sample = Garden.sample(
-                days: number("days") ?? 9,
-                missed: number("missed") ?? 0,
-                poured: query?.first(where: { $0.name == "water" })?.value == "poured",
-                cans: number("cans") ?? 0,
-                back: number("back") ?? 0,
-                today: DayStamp(store.today)
-            )
-            Garden.pendingSample = sample
-            NotificationCenter.default.post(name: .pillieDebugGarden, object: nil)
+            GardenStore.open(GardenDebugLink(url), today: DayStamp(store.today))
         case "/posthog-smoke":
             ProductAnalyticsTelemetry.live.appLaunched(source: .home)
             ProductAnalyticsTelemetry.live.onboardingStarted(step: .welcome)
@@ -757,9 +748,9 @@ struct PillieApp: App {
             UserDefaults.standard.removeObject(forKey: TrialExpiryWarningDelivery.sentDaysStorageKey)
             UserDefaults.standard.removeObject(forKey: TrialEndPaywallAutoPresentation.shownStorageKey)
             WinbackStorage.clear()
-            UserDefaults.standard.removeObject(forKey: LegacySunsetNoticeContent.shownStorageKey)
+            UserDefaults.standard.removeObject(forKey: EarlyGiftContent.offerShownStorageKey)
             SubscriptionManager.shared.debugOverrideTrialGrantDate(nil)
-            SubscriptionManager.shared.debugSetLegacySunset(start: nil)
+            SubscriptionManager.shared.debugSetEarlyGift(start: nil, code: nil)
             reconcileScreenTimeState()
         case "/fixed-now":
             // QA control: pin the dose clock. `at` is unix seconds or ISO 8601;
@@ -1016,6 +1007,8 @@ struct PillieApp: App {
             showsCountdownCardGallery = true
         case "/icons":
             iconGalleryRoute = PillieIconGalleryView.Route(url: url)
+        case "/plants":
+            plantGalleryRoute = GardenPlantGalleryView.Route(url: url)
         case "/routine-day":
             let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
             guard
@@ -1028,12 +1021,13 @@ struct PillieApp: App {
             }
             DebugQA.applyRoutineDay(method.contraceptiveMethod, cycleDay: day, store: store)
             reconcileScreenTimeState()
-        case "/legacy-sunset":
+        case "/early-gift":
             let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
             func value(_ name: String) -> String? { query.first { $0.name == name }?.value }
-            DebugQA.applyLegacySunset(
+            DebugQA.applyEarlyGift(
                 day: value("day").flatMap(Int.init) ?? 0,
-                showsEarlyLifetime: value("lifetime") != "0",
+                hasCode: value("code") != "0",
+                claims: value("claimed") == "1",
                 keepsTrialGrant: value("grant") != "0",
                 store: store
             )
