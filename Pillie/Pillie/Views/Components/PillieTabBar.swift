@@ -240,6 +240,7 @@ private struct MainTabs: View {
             )
         }
         .background(PillieTheme.bg.ignoresSafeArea())
+        .background { if let garden { GardenFollower(garden: garden) } }
         .ignoresSafeArea(.container, edges: .bottom)
         .onChange(of: selectedTab, initial: true) { garden?.isShowing = selectedTab == .garden }
         .onReceive(NotificationCenter.default.publisher(for: .pillieOpenTab)) { note in
