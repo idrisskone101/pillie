@@ -22,6 +22,9 @@
       "Bash(Pillie/scripts/diagnose.sh:*)",
       "Bash(Pillie/scripts/create-worktree.sh:*)",
       "Bash(python3 Pillie/scripts/namespace-mac-api.py exec:*)",
+      "Bash(gh pr merge:*)",
+      "Bash(gh api -X PUT repos/idrisskone101/pillie/pulls/*/merge*)",
+      "Bash(gh api -X PUT repos/idrisskone101/pillie/pulls/*/ccr/auto_merge*)",
       "WebFetch(domain:raw.githubusercontent.com)",
       "mcp__XcodeBuildMCP"
     ]
