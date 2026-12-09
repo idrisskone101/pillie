@@ -302,7 +302,7 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   shelves are one picture (`HomeGardenPicture`), drawn again only when the garden changes and
   Home is the tab on show. The pack keeps its frame: after the flow,
   `Pillie/scripts/compare-ax-frames.py .../NN-pack-with-card.ax.txt .../NN-pack-without-card.ax.txt
-  homeTakeButton homePackOptions homePackDueTag` prints both frames and fails when they
+  homeTakeButton homePackOptions homePackLateTag` prints both frames and fails when they
   differ. Run it on the iPhone 16e too (`PILLIE_SIMULATOR_UDID`). Frame timing: `frames
   homescroll` with the garden on, against the same run with it off.
 - `flows/tab-root-tops.flow` — Today, History, Settings and Garden start at the same
