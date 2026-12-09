@@ -26,6 +26,8 @@ final class GardenPlantGalleryPot {
     private var rig: PlantRig?
     private let water = GardenWater()
     private var placement = RigPlacement(soil: .zero, scale: 1, potWidth: 1, shelfY: 0)
+    private var plank = CGRect.zero
+    private var pot = CGRect.zero
     private var finger: RigFinger?
     private var rainLeft = 0.0
     private var time = 0.0
@@ -70,25 +72,28 @@ final class GardenPlantGalleryPot {
 
     func cut(from a: CGPoint, to b: CGPoint, speed: Double) {
         calmFor = 0
-        rig?.cut(
-            from: placement.rigPoint(Vec2(x: a.x, y: a.y)), to: placement.rigPoint(Vec2(x: b.x, y: b.y)),
-            swipe: speed / placement.scale
-        )
+        let from = placement.rigPoint(Vec2(x: a.x, y: a.y)), to = placement.rigPoint(Vec2(x: b.x, y: b.y))
+        if a == b {
+            rig?.cut(near: to)
+        } else {
+            rig?.cut(from: from, to: to, swipe: speed / placement.scale)
+        }
     }
 
     func rain() {
         calmFor = 0
-        rainLeft = 1.2
+        rainLeft = 2.5
     }
 
-    func advance(to date: Date) {
+    func advance(to date: Date, size canvas: CGSize) {
         defer { lastDate = date }
+        place(in: canvas)
         guard let rig, let lastDate, date > lastDate else { return }
-        let dt = min(1.0 / 30, max(1.0 / 240, date.timeIntervalSince(lastDate)))
+        let dt = min(1.0 / 30, max(1.0 / 60, date.timeIntervalSince(lastDate)))
         time += dt
         if rainLeft > 0 {
             rainLeft -= dt
-            let reach = placement.potWidth * 0.7
+            let reach = placement.potWidth * 0.5
             water.emit(
                 at: Vec2(x: placement.soil.x + .random(in: -reach...reach), y: 4),
                 velocity: Vec2(x: .random(in: -6...6), y: 90 * size), radius: 2.4
@@ -105,13 +110,17 @@ final class GardenPlantGalleryPot {
         calmFor = still ? calmFor + dt : 0
     }
 
-    func draw(in context: inout GraphicsContext, size canvas: CGSize) {
+    private func place(in canvas: CGSize) {
         let potSize = CGSize(width: 86 * size, height: 86 * size * 218 / 223)
-        let plank = CGRect(x: 0, y: canvas.height - 22 * size, width: canvas.width, height: canvas.width * 89 / 1098)
-        let pot = CGRect(x: (canvas.width - potSize.width) / 2, y: plank.minY + 7 * size - potSize.height, width: potSize.width, height: potSize.height)
+        plank = CGRect(x: 0, y: canvas.height - 22 * size, width: canvas.width, height: canvas.width * 89 / 1098)
+        pot = CGRect(x: (canvas.width - potSize.width) / 2, y: plank.minY + 7 * size - potSize.height, width: potSize.width, height: potSize.height)
         placement = RigPlacement(
             soil: Vec2(x: pot.midX, y: pot.minY + 21 * size), scale: 0.44 * size, potWidth: potSize.width, shelfY: plank.minY
         )
+    }
+
+    func draw(in context: inout GraphicsContext, size canvas: CGSize) {
+        place(in: canvas)
         context.draw(context.resolve(Image("GardenPlank")), in: plank)
         context.draw(context.resolve(Image("GardenPot")), in: pot)
         guard let rig else { return }

@@ -108,9 +108,9 @@ struct GardenPlantGalleryView: View {
 
     /// The pot. The clock stops while the plant rests, the way a shelf of the garden does.
     private var plant: some View {
-        TimelineView(.animation(paused: resting)) { timeline in
+        TimelineView(.animation(minimumInterval: 1.0 / 60, paused: resting)) { timeline in
             Canvas { context, size in
-                pot.advance(to: timeline.date)
+                pot.advance(to: timeline.date, size: size)
                 pot.draw(in: &context, size: size)
             }
         }
@@ -124,7 +124,7 @@ struct GardenPlantGalleryView: View {
                     case .finger:
                         pot.touch(at: drag.location, velocity: CGVector(dx: drag.velocity.width, dy: drag.velocity.height))
                     case .shears:
-                        if let lastTouch { pot.cut(from: lastTouch, to: drag.location, speed: drag.velocity.width) }
+                        pot.cut(from: lastTouch ?? drag.location, to: drag.location, speed: drag.velocity.width)
                     }
                     lastTouch = drag.location
                 }

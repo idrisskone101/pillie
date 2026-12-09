@@ -62,10 +62,16 @@ final class PlantParts: @unchecked Sendable {
         lock.lock()
         defer { lock.unlock() }
         if let hit = decoded[part.id] { return hit }
-        // The index was checked when the file was opened; a truncated layer block draws as nothing.
-        let layers = (try? decodeLayers(at: offsets[part.id])) ?? []
-        decoded[part.id] = layers
-        return layers
+        do {
+            let layers = try decodeLayers(at: offsets[part.id])
+            decoded[part.id] = layers
+            return layers
+        } catch {
+            // The part draws as nothing, and says so once.
+            decoded[part.id] = []
+            FileHandle.standardError.write(Data("garden parts: \(part.name) did not decode: \(error)\n".utf8))
+            return []
+        }
     }
 
     private func decodeLayers(at offset: Int) throws -> [PartLayer] {

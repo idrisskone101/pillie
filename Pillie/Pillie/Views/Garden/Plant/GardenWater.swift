@@ -43,7 +43,7 @@ final class GardenWater {
         for plant in plants {
             for shed in plant.rig.takeShedDrops() {
                 drops.append(Drop(position: plant.at.scenePoint(shed.position), velocity: shed.velocity * plant.at.scale,
-                                  radius: shed.radius, life: 2, spent: true))
+                                  radius: shed.radius * plant.at.scale, life: 2, spent: true))
             }
         }
         var i = 0
@@ -71,7 +71,7 @@ final class GardenWater {
         for (rig, at) in plants {
             if abs(d.position.x - at.soil.x) > at.potWidth * 1.4 { continue }
             if !d.spent,
-               let hit = rig.hit(position: at.rigPoint(d.position), velocity: d.velocity / at.scale, radius: d.radius,
+               let hit = rig.hit(position: at.rigPoint(d.position), velocity: d.velocity / at.scale, radius: d.radius / at.scale,
                                  random: &random) {
                 splash(d, count: hit.splashes, normal: hit.normal)
                 finish(&d)

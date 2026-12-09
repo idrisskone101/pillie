@@ -38,6 +38,8 @@ final class PlantRig {
     var touching: Set<Int> = []
     var shed: [ShedDrop] = []
     var sinceCut = 1.0
+    /// Scatters the crumbs of soil around the stem. Give each pot its own so no two look alike.
+    var crumbSeed = 117.0
 
     struct ShedDrop {
         var position: Vec2
@@ -122,10 +124,10 @@ final class PlantRig {
     }
 
     /// Every joint, petal and fruit has stopped moving, no bead is rolling, nothing is falling or growing back,
-    /// and growth and dryness reached their targets. Joints are judged by how far they turned, because one
+    /// the soil has dried, and growth and dryness reached their targets. Joints are judged by how far they turned, because one
     /// pressed against its limit keeps a speed without moving.
     var isCalm: Bool {
-        guard abs(growthTarget - growth) < 1e-3, abs(drynessTarget - dryness) < 1e-3, loose.isEmpty else { return false }
+        guard abs(growthTarget - growth) < 1e-3, abs(drynessTarget - dryness) < 1e-3, loose.isEmpty, wet < 0.02 else { return false }
         for c in chains {
             if c.re < 1 || c.growsBack { return false }
             guard c.vis else { continue }
@@ -355,11 +357,9 @@ final class PlantRig {
                 let rx = c.aSx[i] - x * m, ry = c.aSy[i] - y * m, t = (Double(i) + 0.5) / Double(c.n)
                 var k: Double
                 if c.isStem {
-                    // A stalk: stiffness from its thickness.
                     let wd = lerp(c.w0, c.w1, t)
                     k = spring.kb * wd * wd * wd * wd / max(8, c.seg) * lerp(1, stemT, t.squareRoot())
                 } else {
-                    // Leaves and side stalks: tuned by how fast they bounce.
                     k = c.w * c.w * iRef * (1 - 0.5 * t) * lerp(1, tmin, spring.soft)
                 }
                 k = min(k * spring.kmul, inertia * wmax * wmax)

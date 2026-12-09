@@ -152,7 +152,6 @@ extension PlantRig {
                 list.append(.rigid(PoseRigid(part: centre, position: Vec2(x: cx, y: cy), rotation: ax, sx: cs, sy: cs,
                                              dryness: dry, owner: .head(index), chain: c.id)))
             }
-            // A flower that has lost its petals leaves a seed pod.
             if let pod = h.pod {
                 let pk = ramp(dry, 1.9, 2.9)
                 if pk > 0.02 {
@@ -197,7 +196,7 @@ extension PlantRig {
         return (0..<7).map { i in
             let n = Double(i)
             let r = (2.2 + hash01(n * 5.1) * 2.6) * k
-            return SoilCrumb(center: Vec2(x: (hash01(n + 117) - 0.5) * 30 * k, y: 1 + hash01(n * 2.3) * 4),
+            return SoilCrumb(center: Vec2(x: (hash01(n + crumbSeed) - 0.5) * 30 * k, y: 1 + hash01(n * 2.3) * 4),
                              radius: r, dark: i % 3 != 0)
         }
     }

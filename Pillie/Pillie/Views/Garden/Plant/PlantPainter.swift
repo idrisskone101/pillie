@@ -8,11 +8,11 @@ enum PlantPainter {
         var ctx = context
         ctx.translateBy(x: placement.soil.x, y: placement.soil.y)
         ctx.scaleBy(x: placement.scale, y: placement.scale)
-        let parts = rig.parts
+        let parts = rig.parts, scale = placement.scale
         if let start = rig.startMark { drawStart(start, parts: parts, in: ctx) }
-        if let cane = rig.caneMark { drawCane(cane, in: ctx) }
-        draw(rig.items, parts: parts, in: ctx)
-        for bead in rig.beadMarks { drawBead(bead, in: ctx) }
+        if let cane = rig.caneMark { drawCane(cane, scale: scale, in: ctx) }
+        draw(rig.items, parts: parts, scale: scale, in: ctx)
+        for bead in rig.beadMarks { drawBead(bead, scale: scale, in: ctx) }
         for crumb in rig.soilCrumbs {
             let r = crumb.radius
             let rect = CGRect(x: crumb.center.x - r * 1.4, y: crumb.center.y - r, width: r * 2.8, height: r * 2)
@@ -24,15 +24,17 @@ enum PlantPainter {
             c.translateBy(x: piece.position.x, y: piece.position.y)
             c.rotate(by: .radians(piece.angle))
             c.translateBy(x: -piece.origin.x, y: -piece.origin.y)
-            draw(piece.items, parts: parts, in: c)
+            draw(piece.items, parts: parts, scale: scale, in: c)
         }
     }
 
-    private static func draw(_ items: [PoseItem], parts: PlantParts, in ctx: GraphicsContext) {
+    /// `scale` is how big a rig unit is on screen. The prototype sets its thinnest lines in screen points,
+    /// so they stay legible on a small plant.
+    private static func draw(_ items: [PoseItem], parts: PlantParts, scale: Double, in ctx: GraphicsContext) {
         for item in items {
             switch item {
-            case .tube(let tube): drawTube(tube, in: ctx)
-            case .leaf(let leaf): drawLeaf(leaf, parts: parts, in: ctx)
+            case .tube(let tube): drawTube(tube, scale: scale, in: ctx)
+            case .leaf(let leaf): drawLeaf(leaf, parts: parts, scale: scale, in: ctx)
             case .rigid(let rigid): drawRigid(rigid, parts: parts, in: ctx)
             case .cup(let cup): drawCup(cup, in: ctx)
             }
@@ -70,8 +72,8 @@ enum PlantPainter {
 
     // MARK: Pieces
 
-    private static func drawTube(_ tube: PoseTube, in ctx: GraphicsContext) {
-        let s = tube.samples, m = tube.count, line = clamp(tube.w0 * 0.24, 1.25, 1.8)
+    private static func drawTube(_ tube: PoseTube, scale: Double, in ctx: GraphicsContext) {
+        let s = tube.samples, m = tube.count, line = clamp(tube.w0 * scale * 0.24, 1.25, 1.8) / scale
         var outerL: [CGPoint] = [], outerR: [CGPoint] = [], innerL: [CGPoint] = [], innerR: [CGPoint] = []
         outerL.reserveCapacity(m); outerR.reserveCapacity(m); innerL.reserveCapacity(m); innerR.reserveCapacity(m)
         for k in 0..<m {
@@ -105,9 +107,9 @@ enum PlantPainter {
     }
 
     /// A leaf whose tip is drier than its base is painted in three bands, base to tip.
-    private static func drawLeaf(_ leaf: PoseLeaf, parts: PlantParts, in context: GraphicsContext) {
+    private static func drawLeaf(_ leaf: PoseLeaf, parts: PlantParts, scale: Double, in context: GraphicsContext) {
         guard leaf.tipDryness > leaf.dryness + 0.2, leaf.isWhole else {
-            drawLeafWash(leaf, parts: parts, in: context)
+            drawLeafWash(leaf, parts: parts, scale: scale, in: context)
             return
         }
         let d0 = leaf.dryness, d1 = leaf.tipDryness
@@ -118,11 +120,11 @@ enum PlantPainter {
             band.bend = 1
             var ctx = context
             ctx.clip(to: bandPath(leaf, from, to))
-            drawLeafWash(band, parts: parts, in: ctx)
+            drawLeafWash(band, parts: parts, scale: scale, in: ctx)
         }
     }
 
-    private static func drawLeafWash(_ leaf: PoseLeaf, parts: PlantParts, in context: GraphicsContext) {
+    private static func drawLeafWash(_ leaf: PoseLeaf, parts: PlantParts, scale: Double, in context: GraphicsContext) {
         let part = leaf.part, tab = leaf.spine, layers = parts.layers(of: part)
         if leaf.drawsRigid {
             var ctx = context
@@ -153,7 +155,6 @@ enum PlantPainter {
             ctx.fill(path, with: .color(layer.isInk ? ink : paint(layer.fill, leaf.dryness)), style: evenOdd)
         }
         guard !leaf.isWhole else { return }
-        // The cut edge is inked across the leaf.
         ctx.clip(to: silhouette)
         let reach = part.half * 1.3
         var edge = Path()
@@ -161,7 +162,7 @@ enum PlantPainter {
             edge.move(to: warp(leaf, -reach, -u * part.length))
             edge.addLine(to: warp(leaf, reach, -u * part.length))
         }
-        ctx.stroke(edge, with: .color(ink), lineWidth: max(1.4, 5.5 * leaf.scale * (part.length > 350 ? 1.8 : 1)))
+        ctx.stroke(edge, with: .color(ink), lineWidth: max(1.4 / scale, 5.5 * leaf.scale * (part.length > 350 ? 1.8 : 1)))
     }
 
     /// The strip of a leaf between two shares of its length, a little wider than the leaf.
@@ -215,12 +216,12 @@ enum PlantPainter {
         fillLayers(start.part, parts: parts, dryness: 0, ripeness: nil, unripe: nil, in: ctx)
     }
 
-    private static func drawCane(_ cane: CaneMark, in ctx: GraphicsContext) {
+    private static func drawCane(_ cane: CaneMark, scale: Double, in ctx: GraphicsContext) {
         let w = cane.width
         var line = Path()
         line.move(to: CGPoint(x: cane.base.x, y: cane.base.y))
         line.addLine(to: CGPoint(x: cane.top.x, y: cane.top.y))
-        ctx.stroke(line, with: .color(ink), style: StrokeStyle(lineWidth: w + 2.4, lineCap: .round))
+        ctx.stroke(line, with: .color(ink), style: StrokeStyle(lineWidth: w + 2.4 / scale, lineCap: .round))
         ctx.stroke(line, with: .color(Color(hex: "#d8b968")), style: StrokeStyle(lineWidth: w, lineCap: .round))
         var shine = Path()
         shine.move(to: CGPoint(x: cane.base.x - w * 0.2, y: cane.base.y))
@@ -231,17 +232,17 @@ enum PlantPainter {
             ties.move(to: CGPoint(x: tie.x - w * 0.5, y: tie.y))
             ties.addLine(to: CGPoint(x: tie.x + w * 0.5, y: tie.y))
         }
-        ctx.stroke(ties, with: .color(Color(hex: "#8a6a2c")), style: StrokeStyle(lineWidth: 1.1, lineCap: .round))
+        ctx.stroke(ties, with: .color(Color(hex: "#8a6a2c")), style: StrokeStyle(lineWidth: 1.1 / scale, lineCap: .round))
     }
 
-    private static func drawBead(_ bead: BeadMark, in context: GraphicsContext) {
+    private static func drawBead(_ bead: BeadMark, scale: Double, in context: GraphicsContext) {
         let r = bead.radius
         var ctx = context
         ctx.translateBy(x: bead.center.x, y: bead.center.y)
         ctx.rotate(by: .radians(bead.angle))
         let body = Path(ellipseIn: CGRect(x: -r * 1.25, y: -r, width: r * 2.5, height: r * 2))
         ctx.fill(body, with: .color(beadFill))
-        ctx.stroke(body, with: .color(dropLine), lineWidth: 0.9)
+        ctx.stroke(body, with: .color(dropLine), lineWidth: 0.9 / scale)
         context.fill(circle(Vec2(x: bead.center.x - r * 0.35, y: bead.center.y - r * 0.35), r * 0.3), with: .color(.white))
     }
 

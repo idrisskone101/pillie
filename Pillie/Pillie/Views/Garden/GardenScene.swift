@@ -123,6 +123,7 @@ final class GardenScene {
             } else {
                 do {
                     let rig = try PlantRig(species: plant.species, parts: parts, growth: Double(plant.stage), dryness: Double(plant.dryness))
+                    rig.crumbSeed = 117 + Double(index) * 31
                     pots[index] = Pot(rig: rig, placement: placement)
                 } catch {
                     Self.log.error("No rig for \(plant.species.rawValue, privacy: .public): \(String(describing: error), privacy: .public)")
@@ -138,6 +139,7 @@ final class GardenScene {
             guard let pot = pots[index] else { continue }
             pot.rig.growthTarget = Double(plant.stage)
             pot.rig.drynessTarget = Double(plant.dryness)
+            pot.still = nil
         }
         feedback.watered(bloomed: false)
         wake()
@@ -148,7 +150,8 @@ final class GardenScene {
     func start() {
         guard link == nil else { return }
         let link = CADisplayLink(target: DisplayLinkTarget { [weak self] link in self?.tick(link) }, selector: #selector(DisplayLinkTarget.tick))
-        link.preferredFrameRateRange = PillieFrameRate.promotional
+        // The prototype's push, drag and landing numbers are per 60 Hz frame, so the garden runs at 60.
+        link.preferredFrameRateRange = CAFrameRateRange(minimum: 60, maximum: 60, preferred: 60)
         link.add(to: .main, forMode: .common)
         self.link = link
     }
@@ -169,7 +172,7 @@ final class GardenScene {
     }
 
     private func tick(_ link: CADisplayLink) {
-        let dt = min(1.0 / 30, max(1.0 / 240, link.targetTimestamp - link.timestamp))
+        let dt = min(1.0 / 30, max(1.0 / 60, link.targetTimestamp - link.timestamp))
         time += dt
         pour(dt)
         blow()
@@ -347,7 +350,11 @@ final class GardenScene {
                 .frame(width: box.width, height: box.height)
         )
         renderer.scale = displayScale
-        guard let image = renderer.cgImage else { return nil }
+        guard let image = renderer.cgImage else {
+            Self.log.error("No picture of the resting plant in a pot at x \(pot.placement.soil.x)")
+            pot.calmFor = -5
+            return nil
+        }
         return Pot.Still(
             image: Image(decorative: image, scale: displayScale),
             frame: box.offsetBy(dx: pot.placement.soil.x, dy: pot.placement.soil.y)
