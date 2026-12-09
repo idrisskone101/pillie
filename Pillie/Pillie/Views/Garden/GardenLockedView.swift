@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 
 /// The Garden tab's pane: the real wall normally, the locked screen with no Pillie Plus.
