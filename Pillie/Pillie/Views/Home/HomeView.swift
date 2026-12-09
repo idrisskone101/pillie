@@ -470,9 +470,8 @@ struct HomeView: View {
                         }
 
                         // Under the pack, which keeps its size: the page grows and scrolls.
-                        if let gardenStore, !gardenStore.garden.isFrozen {
+                        if let gardenStore {
                             HomeGardenCard(gardenStore: gardenStore)
-                                .padding(.top, 16)
                                 .modifier(FadeInUp(appeared: appeared, delay: 0.25))
                                 .transition(.opacity)
                         }

@@ -1,7 +1,8 @@
 import SwiftUI
 
 /// The garden under the pill pack on Home (`.gcard`): the seeds, the can's row and two shelves.
-/// The whole card opens the Garden tab. Shown only while the garden is open.
+/// The whole card opens the Garden tab. A hidden or locked garden has no card, and the check is
+/// made here so that Home does not follow every change to the garden.
 struct HomeGardenCard: View {
     let gardenStore: GardenStore
 
@@ -19,8 +20,14 @@ struct HomeGardenCard: View {
     }
 
     var body: some View {
+        if !garden.isFrozen {
+            card.padding(.top, 16)
+        }
+    }
+
+    private var card: some View {
         let row = HomeGardenRow(garden, rest: gardenStore.rest(from: store), pillTakenAt: store.takenAt(on: store.today))
-        Button {
+        return Button {
             NotificationCenter.default.post(name: .pillieOpenTab, object: PillieTab.garden)
         } label: {
             VStack(spacing: 0) {
@@ -44,7 +51,7 @@ struct HomeGardenCard: View {
         .accessibilityIdentifier("homeGardenCard")
         // The Garden tab changes the garden pot by pot. The picture catches up when she leaves it.
         .task(id: gardenStore.isShowing ? nil : subject) {
-            guard !gardenStore.isShowing else { return }
+            guard !gardenStore.isShowing, picture?.subject != subject else { return }
             picture = HomeGardenPicture(subject)
         }
     }

@@ -101,8 +101,10 @@ struct HomeGardenRowTests {
     @Test("A taller wall shows the two shelves still growing, the lower pair on a tie")
     func growingShelves() throws {
         #expect(try Self.sample("days=3&shelves=4").garden(today: Self.today).homeShelves == 0..<2)
-        // Fifteen pots planted at every stage in turn: shelves 0 to 2 are planted, each with one grown plant.
-        #expect(try Self.sample("days=3&shelves=4&planted=15").garden(today: Self.today).homeShelves == 0..<2)
+        var garden = try Self.sample("days=3&shelves=4&seeds=100").garden(today: Self.today)
+        for pot in 10...15 { garden.plant(.daisy, in: pot) }
+        // Three plants on shelf 0, five on shelf 2, one on shelf 3.
+        #expect(garden.homeShelves == 2..<4)
     }
 }
 #endif

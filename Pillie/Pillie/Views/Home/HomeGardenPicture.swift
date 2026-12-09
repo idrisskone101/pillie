@@ -5,6 +5,7 @@ import SwiftUI
 /// garden changes and kept, so Home never runs the plant engine. The board draws these rows the
 /// full width of the card (`hsc`, 326 wide), where the wall draws them at 105/112.
 struct HomeGardenPicture {
+    let subject: Subject
     let image: Image
 
     /// What a picture is of. A new one is drawn when this changes.
@@ -59,6 +60,7 @@ struct HomeGardenPicture {
             Self.log.error("No picture of the garden for Home, \(subject.width) wide")
             return nil
         }
+        self.subject = subject
         image = Image(decorative: picture, scale: subject.displayScale)
     }
 
