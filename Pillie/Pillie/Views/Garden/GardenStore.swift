@@ -8,7 +8,10 @@ import os
 final class GardenStore {
     private(set) var garden: Garden
     /// The Garden pane is on screen. Panes stay alive off screen, so the scene's clock needs telling.
-    var isShowing = false
+    /// Leaving the pane means the new shelf has been seen.
+    var isShowing = false {
+        didSet { if oldValue, !isShowing { shelfSeen() } }
+    }
 
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private var followsStreak = true
@@ -62,6 +65,15 @@ final class GardenStore {
     @discardableResult
     func buyCan() -> Bool {
         !change { $0.buyCan() }.isEmpty
+    }
+
+    @discardableResult
+    func buyNextShelf() -> Bool {
+        !change { $0.buyNextShelf() }.isEmpty
+    }
+
+    private func shelfSeen() {
+        change { $0.shelfSeen() }
     }
 
     @discardableResult
