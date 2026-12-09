@@ -31,21 +31,21 @@ struct GardenMissedTests {
 
     // MARK: - Missed days
 
-    @Test("One missed day: thirsty, 1 missed day, an empty can, an amber dot")
+    @Test("One missed day: thirsty, 1 missed day, an empty can, an amber dot, and a can for sale")
     func oneMissedDay() throws {
         let hint = try Self.hint("days=12&missed=1")
-        #expect(hint == .trouble(.dry(.thirsty, missedDays: 1), hasCan: true))
+        #expect(hint == .onSale(.trouble(.dry(.thirsty, missedDays: 1), hasCan: true), missedDays: 1))
         #expect(hint.statusKey == "garden.condition.thirsty")
         #expect(hint.hintKey == "garden.hint.missed_days")
         #expect(hint.can == .empty)
         #expect(hint.isWarning)
-        #expect(hint.action == nil)
+        #expect(hint.action == .buyCan)
     }
 
     @Test("Two missed days: wilting, 2 missed days")
     func twoMissedDays() throws {
         let hint = try Self.hint("days=12&missed=2")
-        #expect(hint == .trouble(.dry(.wilting, missedDays: 2), hasCan: true))
+        #expect(hint == .onSale(.trouble(.dry(.wilting, missedDays: 2), hasCan: true), missedDays: 2))
         #expect(hint.statusKey == "garden.condition.wilting")
         #expect(hint.hintKey == "garden.hint.missed_days")
     }
@@ -53,7 +53,7 @@ struct GardenMissedTests {
     @Test("Three missed days: dried out, one more and they die")
     func threeMissedDays() throws {
         let hint = try Self.hint("days=12&missed=3")
-        #expect(hint == .trouble(.dry(.dried, missedDays: 3), hasCan: true))
+        #expect(hint == .onSale(.trouble(.dry(.dried, missedDays: 3), hasCan: true), missedDays: 3))
         #expect(hint.statusKey == "garden.condition.dried")
         #expect(hint.hintKey == "garden.hint.one_more")
     }
@@ -116,12 +116,16 @@ struct GardenMissedTests {
         #expect(hint.can == .resting)
     }
 
-    @Test("A break inside missed days keeps the plants as they were, and the count waits")
+    @Test("A break inside missed days keeps the plants as they were, the count waits, and the can stays for sale")
     func breakInsideMissedDays() throws {
         let garden = try Self.garden("log=TTTTTTTTTTTTTTMMRR&break=2")
         #expect(garden.plants[0]?.condition == .wilting)
         #expect(garden.missedDays == 2)
-        #expect(try Self.hint("log=TTTTTTTTTTTTTTMMRR&break=2") == .resting(.breakDay(2, of: 7)))
+        let hint = try Self.hint("log=TTTTTTTTTTTTTTMMRR&break=2")
+        #expect(hint == .onSale(.resting(.breakDay(2, of: 7)), missedDays: 2))
+        #expect(hint.statusKey == "garden.status.resting")
+        #expect(hint.hintKey == "garden.hint.missed_days")
+        #expect(hint.can == .resting)
     }
 
     @Test("The first day back before the pill: still dry, and the pill fills the can")
@@ -140,7 +144,7 @@ struct GardenMissedTests {
         #expect(garden.missedDays == 2)
         garden.buyCan()
         #expect(garden.missedDays == 1)
-        #expect(GardenHint(garden, rest: nil) == .trouble(.dry(.thirsty, missedDays: 1), hasCan: true))
+        #expect(GardenHint(garden, rest: nil) == .onSale(.trouble(.dry(.thirsty, missedDays: 1), hasCan: true), missedDays: 1))
     }
 
     // MARK: - Watering itself
@@ -148,7 +152,7 @@ struct GardenMissedTests {
     @Test("Watering itself: missed days read the same, with no can and the pill watering it")
     func itselfMissed() throws {
         let two = try Self.hint("days=12&missed=2&itself=1")
-        #expect(two == .trouble(.dry(.wilting, missedDays: 2), hasCan: false))
+        #expect(two == .onSale(.trouble(.dry(.wilting, missedDays: 2), hasCan: false), missedDays: 2))
         #expect(two.hintKey == "garden.hint.missed_days")
         #expect(two.can == nil)
         let back = GardenHint(try Self.garden("log=TTTTTTTTTMMMTR&itself=1"), rest: nil)

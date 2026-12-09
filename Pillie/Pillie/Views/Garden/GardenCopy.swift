@@ -52,6 +52,9 @@ enum GardenCopy {
 
     /// The hint row's two halves: "Can is full" and "6 plants to go", or "Watered at 8:02 AM" and "with your pill".
     static func line(_ hint: GardenHint, locale: Locale) -> (status: String, hint: String) {
+        if case .onSale(let base, let missedDays) = hint {
+            return (line(base, locale: locale).status, formatted(hint.hintKey, locale: locale, arguments: missedDays))
+        }
         let status = switch hint {
         case .itself(.watered(let at?)):
             formatted(hint.statusKey, locale: locale, arguments: at.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(locale)))

@@ -131,8 +131,8 @@ Garden tab on a garden lived through the real rules, opened once a day, from a l
   K rest days, at least one after missed days. `days=0` alone is a first visit.
 - Every on-track day plants the first empty pot as seeds allow, and every day's water but
   today's is poured. `water=poured` pours today's too.
-- `cans=N` buys N watering cans on the first day back from missed days. Nothing is planted
-  before that day, so the seeds are there. `MainTabs` mirrors the sample's covered days into
+- `cans=N` buys up to N watering cans, as many as are on offer, on the first day after missed
+  days that is not missed, with the seeds they cost added first. `MainTabs` mirrors the sample's covered days into
   `PillStore.canCoveredDays`, so Home and History bridge the real streak when the covered day
   is one the real pill log also missed (`garden-covered-day.flow`).
 - Then `seeds=S` sets the seeds, `shelves=K` opens shelves (1 to 6), `full=1` opens six
@@ -164,7 +164,7 @@ status row's words):
 | Day 3 of a break week | `pillie://debug/garden?days=21&rest=3&break=3` | Seeds, 0 | As a break week | Resting, Break day 3 of 7. Nothing dries. The can reads Resting |
 | A break after missed days | `pillie://debug/garden?log=TTTTTTTTTTTTTTMMRR&break=2` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Wilting" | Resting, Break day 2 of 7 |
 | A break in the middle of missed days | `pillie://debug/garden?log=TTTTTTTTTTTTTTMMRRMR` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Dried out", three missed days, not dead | Dried out, One more and they die |
-| The first day back, pill taken | `pillie://debug/garden?log=TTTTTTTTTMMT` | Seeds, 3 | `#gardenPot0` "Daisy, In bloom, Wilting" | Can is full |
+| The first day back, pill taken | `pillie://debug/garden?log=TTTTTTTTTMMT` | Seeds, 3 | `#gardenPot0` "Daisy, In bloom, Wilting" | Can is full, 2 missed days, and `#gardenBuyCan` |
 | A dead wall | `pillie://debug/garden?days=12&missed=4&note=0` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Dead" | Water no longer helps, Cut them at the soil and replant |
 | A dead wall, the note owed | `pillie://debug/garden?days=12&missed=4&note=1` | Seeds, 0 | As a dead wall | The sheet `#gardenDriedOutNote` over it |
 | 40 seeds | `pillie://debug/garden?seeds=40` | Seeds, 40 | As nine days | Can is full |
@@ -189,6 +189,67 @@ day still reads as missed everywhere but the streak: the pill log, `scheduleSnap
 reminders, pack position and blocking do not change, and the garden still counts the day as
 missed. History's day card for a covered missed day adds one sage line, "A watering can
 covered this day." (`history.day.can_covered`), above the same buttons any missed day gets.
+
+## Buying a watering can (ENG-293)
+
+After a missed day the can is empty and cans are for sale, one for each missed day behind
+today that no can covered (`Garden.canOffer`). A can costs 10 seeds, covers the oldest open
+day and lifts every dry plant a step. It never grows a plant and never touches the pill log.
+The offer lasts until the end of the first day back, so the pill can come first. Four missed
+days kill the wall and nothing is for sale. A missed day lived frozen is not for sale: it dried
+nothing. `CanOffer` is only the days for sale. Whether cans keep the streak is the streak's
+to say, never the garden's: the garden's ledger starts on its first day and reads a day before
+tracking as rest, so it cannot see the whole run. Cans keep the streak when
+`PillStore.streak(alsoCovering: offer.days)` is longer than `currentStreak`.
+`Garden.buyCans` buys one or two at once, saved as one change.
+
+- While cans are for sale the hint row reads as it would (with the offer's count of missed
+  days when the row is not about dry or dead plants) and its button is `#gardenBuyCan`, "Buy a
+  can" with a seed and 10, in place of Water all. Not while the can is lifted or Water all
+  rains. A garden that waters itself shows it the same way, with no can in the tray. When Buy
+  a can took Water all's place, `#gardenStatus` carries a VoiceOver action, "Water all", that
+  rains as the button would.
+- Once cans cover every missed day behind today, none of it lived frozen, the can is empty and
+  every living plant is fresh, the row reads "Watered" and "What you missed is covered".
+- `#gardenBuyCan` opens the sheet (`GardenCanSheet`, content from the pure `GardenCanPitch`):
+  title `#gardenCanSheet` ("Buy a watering can?" or "Not enough seeds"), the primary button
+  `#gardenCanBuy`, the outlined one-can button `#gardenCanBuyOne` when two cans are on offer,
+  and `#gardenCanLater` (Not now, or Close). `GardenCanPitch` takes the streak now and the
+  streak with every offered day covered as plain numbers. When the second is longer, one
+  missed day reads "your N days hold" with "Buy for 10", and two read "Buy both and your N days
+  hold" with "2 cans for 20" and "1 can for 10" (or the one can and "7 more seeds" when only one
+  is affordable). When it is not, three open days are the plants' last day and anything else
+  is "Your streak has already ended", each with "Buy for 10". Fewer than 10 seeds: "4 more
+  seeds", disabled, and the free way only while today still has a pill to take (not on a break
+  or skipped day, not once today is on track).
+- The sheet holds the offer it opened on. If the garden settles to another offer while it is
+  open (the day rolls over, Plus lapses), it closes, and a purchase goes through only against
+  the offer the sheet showed.
+- A buy button closes the sheet, and the cans are bought once it has gone: the plants ease up
+  a step on the wall, the seed chip counts down, a soft knock, and the toast `#gardenToast`
+  reads "Your 11 days hold" when the streak after the purchase is longer than before it, else
+  "A missed day is covered".
+- `PillieTests/GardenCanTests.swift` proves the hint and the sheet on Linux, including logs
+  lived through `GardenDay.days`, `Garden` and `StreakWalk` together (the rules package links
+  `StreakWalk.swift` and `GardenDayWalk.swift`; `StreakVerdict+Snapshot.swift` stays out).
+  `GardenTests` proves the rules.
+
+| Case | Link |
+| --- | --- |
+| No missed day | `pillie://debug/garden?days=9` |
+| One missed day | `pillie://debug/garden?days=12&missed=1&seeds=13` |
+| Two missed days | `pillie://debug/garden?days=12&missed=2&seeds=22` |
+| Three missed days | `pillie://debug/garden?days=12&missed=3&seeds=13` |
+| Four missed days | `pillie://debug/garden?days=12&missed=4&note=0&seeds=13` |
+| Not enough seeds | `pillie://debug/garden?days=12&missed=2&seeds=6` |
+| Pill taken first after missed days | `pillie://debug/garden?log=TTTTTTTTTMMT&seeds=14` |
+| Waters itself | `pillie://debug/garden?days=12&missed=2&itself=1&seeds=13` |
+| After buying | `pillie://debug/garden?days=12&missed=1&cans=1&seeds=3` |
+
+A sample does not follow the pill log, but the sheet and the toast ask the real log about the
+streak. A link alone therefore shows "Your streak has already ended" unless the real log
+missed the same days: `garden-can.flow` pairs a sample missed on November 10 with the History
+board, which missed it too, to show the sheet that keeps the streak.
 
 ## Watering (ENG-288)
 
@@ -297,6 +358,10 @@ names such a case and judges it by the float64 run only (green bean and coriande
   shows on the 10th and not on the uncovered 4th, and Home's streak reads 11.
 - `garden-states.flow`: every link in the table above opens the state it names, but for the
   missed-day rows `garden-missed.flow` covers.
+- `garden-can.flow`: buying a can beside board section 15, on the History board's real log
+  with a garden missed on November 10. Buy a can, the sheet, Buy for 10, then the plants a step
+  fresher, Seeds 13 to 3, "Your 11 days hold", History's November 10 still missed with the
+  can's line, and Home's streak 11. Then a two-day sheet whose days the real log took ("Your streak has already ended") and the not-enough-seeds sheet.
 - `garden-missed.flow`: missed days beside board sections 10, 11, 17 and 18. One, two and
   three missed days; the dead wall with "The garden dried out", shown once and not again after
   the same link or a relaunch; Clear the pots; day 3 of a break week; a break after two missed

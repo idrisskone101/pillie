@@ -278,15 +278,19 @@ struct GardenTests {
         #expect(changes == [.dried(plants: 1, by: .missedDay)])
         #expect(garden.plants[0]?.condition == .thirsty)
         #expect(garden.water == .empty)
-        #expect(garden.canOffer == CanOffer(day: Self.day(8), missedDays: 1, keepsStreak: true))
+        #expect(garden.canOffer == CanOffer(days: [Self.day(8)]))
+        #expect(garden.isRunCovered == false)
 
         let bought = garden.buyCan()
-        #expect(bought == [.canBought(covering: Self.day(8), keepsStreak: true), .recovered(plants: 1, by: .boughtCan)])
+        #expect(bought == [.canBought(covering: Self.day(8)), .recovered(plants: 1, by: .boughtCan)])
         #expect(garden.seeds == 0)
         #expect(garden.coveredDays == [Self.day(8)])
         #expect(garden.plants[0]?.condition == .fresh)
         #expect(garden.plants[0]?.stage == .sprout)
         #expect(garden.canOffer == nil)
+        #expect(garden.isRunCovered)
+        Self.live("TTTTTTTMRTT", &garden)
+        #expect(garden.isRunCovered == false)
     }
 
     @Test("Two missed days")
@@ -295,18 +299,62 @@ struct GardenTests {
         #expect(garden.seeds == 20)
         Self.live(Self.fortnight + "MMR", &garden)
         #expect(garden.plants[0]?.condition == .wilting)
-        #expect(garden.canOffer == CanOffer(day: Self.day(15), missedDays: 2, keepsStreak: false))
+        #expect(garden.canOffer == CanOffer(days: [Self.day(15), Self.day(16)]))
 
         let first = garden.buyCan()
-        #expect(first == [.canBought(covering: Self.day(15), keepsStreak: false), .recovered(plants: 1, by: .boughtCan)])
+        #expect(first == [.canBought(covering: Self.day(15)), .recovered(plants: 1, by: .boughtCan)])
         #expect(garden.plants[0]?.condition == .thirsty)
-        #expect(garden.canOffer == CanOffer(day: Self.day(16), missedDays: 1, keepsStreak: true))
+        #expect(garden.canOffer == CanOffer(days: [Self.day(16)]))
 
         let second = garden.buyCan()
-        #expect(second == [.canBought(covering: Self.day(16), keepsStreak: true), .recovered(plants: 1, by: .boughtCan)])
+        #expect(second == [.canBought(covering: Self.day(16)), .recovered(plants: 1, by: .boughtCan)])
         #expect(garden.plants[0]?.condition == .fresh)
         #expect(garden.coveredDays == [Self.day(15), Self.day(16)])
         #expect(garden.seeds == 0)
+    }
+
+    @Test("Two missed days: both cans in one purchase")
+    func twoMissedDaysBothCansInOnePurchase() {
+        var garden = Self.daisy(after: Self.fortnight)
+        Self.live(Self.fortnight + "MMR", &garden)
+        let bought = garden.buyCans(2)
+        #expect(bought == [
+            .canBought(covering: Self.day(15)), .recovered(plants: 1, by: .boughtCan),
+            .canBought(covering: Self.day(16)), .recovered(plants: 1, by: .boughtCan),
+        ])
+        #expect(garden.seeds == 0)
+        #expect(garden.plants[0]?.condition == .fresh)
+        #expect(garden.canOffer == nil)
+        #expect(garden.isRunCovered)
+    }
+
+    @Test("Two missed days: seeds for one can buy neither of two")
+    func twoMissedDaysSeedsForOneCanBuyNeitherOfTwo() {
+        var garden = Self.daisy(after: Self.fortnight)
+        Self.live(Self.fortnight + "MMR", &garden)
+        garden.debugSet(seeds: 15)
+        #expect(garden.buyCans(2) == [])
+        #expect(garden.buyCans(3) == [])
+        #expect(garden.seeds == 15)
+        #expect(garden.coveredDays == [])
+        #expect(garden.buyCans(1) == [.canBought(covering: Self.day(15)), .recovered(plants: 1, by: .boughtCan)])
+        #expect(garden.seeds == 5)
+    }
+
+    @Test("Two missed days, one of them lived hidden: a can covers only the one the plants felt")
+    func twoMissedDaysOneOfThemLivedHidden() {
+        var garden = Self.daisy(after: Self.fortnight)
+        Self.hide(true, at: Self.fortnight, &garden)
+        Self.live(Self.fortnight + "M", &garden)
+        Self.hide(false, at: Self.fortnight + "MM", &garden)
+        Self.live(Self.fortnight + "MMR", &garden)
+        #expect(garden.plants[0]?.condition == .thirsty)
+        #expect(garden.missedDays == 1)
+        #expect(garden.canOffer == CanOffer(days: [Self.day(16)]))
+        let bought = garden.buyCan()
+        #expect(bought == [.canBought(covering: Self.day(16)), .recovered(plants: 1, by: .boughtCan)])
+        #expect(garden.canOffer == nil)
+        #expect(garden.isRunCovered == false)
     }
 
     @Test("Three missed days")
@@ -314,13 +362,13 @@ struct GardenTests {
         var garden = Self.daisy(after: Self.fortnight)
         Self.live(Self.fortnight + "MMMR", &garden)
         #expect(garden.plants[0]?.condition == .dried)
-        #expect(garden.canOffer == CanOffer(day: Self.day(15), missedDays: 3, keepsStreak: false))
+        #expect(garden.canOffer == CanOffer(days: [Self.day(15), Self.day(16), Self.day(17)]))
         let first = garden.buyCan()
-        #expect(first == [.canBought(covering: Self.day(15), keepsStreak: false), .recovered(plants: 1, by: .boughtCan)])
+        #expect(first == [.canBought(covering: Self.day(15)), .recovered(plants: 1, by: .boughtCan)])
         #expect(garden.plants[0]?.condition == .wilting)
         garden.buyCan()
         #expect(garden.plants[0]?.condition == .thirsty)
-        #expect(garden.canOffer == CanOffer(day: Self.day(17), missedDays: 1, keepsStreak: false))
+        #expect(garden.canOffer == CanOffer(days: [Self.day(17)]))
     }
 
     @Test("Four missed days")
@@ -332,6 +380,8 @@ struct GardenTests {
         #expect(changes == [.wallDied(plants: 1)])
         #expect(garden.plants[0]?.condition == .dead)
         #expect(garden.plants[1]?.condition == .fresh)
+        #expect(garden.canOffer == nil)
+        #expect(garden.buyCan() == [])
 
         Self.live(Self.fortnight + "MMMMRTT", &garden)
         let poured = garden.pour(0)
@@ -376,9 +426,11 @@ struct GardenTests {
     func pillTakenFirstAfterMissedDays() {
         var garden = Garden()
         Self.live("TMT", &garden)
-        #expect(garden.canOffer == CanOffer(day: Self.day(2), missedDays: 1, keepsStreak: true))
+        #expect(garden.canOffer == CanOffer(days: [Self.day(2)]))
+        #expect(garden.water == .full)
         Self.live("TMTT", &garden)
         #expect(garden.canOffer == nil)
+        #expect(garden.buyCan() == [])
     }
 
     @Test("No missed day")
@@ -426,7 +478,7 @@ struct GardenTests {
         let changes = Self.live("TMR", &garden)
         #expect(changes == [.dried(plants: 1, by: .missedDay)])
         #expect(garden.plants[0]?.condition == .thirsty)
-        #expect(garden.canOffer == CanOffer(day: Self.day(2), missedDays: 1, keepsStreak: true))
+        #expect(garden.canOffer == CanOffer(days: [Self.day(2)]))
     }
 
     // MARK: - Seeds
@@ -542,7 +594,7 @@ struct GardenTests {
         Self.live("TTTTTTT", &garden)
         #expect(garden.shelves == 2)
         let missed = Self.live("TTTTTTTMR", &garden)
-        let back = Self.live("TTTTTTTMRT", &garden)
+        let back = Self.live("TTTTTTTMRTT", &garden)
         #expect(missed == [])
         #expect(back == [.seedsPaid(1, reason: .day), .canFilled])
         #expect(garden.shelves == 2)
@@ -866,7 +918,7 @@ struct GardenTests {
         #expect(garden.plants.count == 4)
         #expect(garden.plants.values.allSatisfy { $0.condition == .wilting })
         #expect(garden.water == .empty)
-        #expect(garden.canOffer == CanOffer(day: Self.day(26), missedDays: 2, keepsStreak: false))
+        #expect(garden.canOffer == CanOffer(days: [Self.day(26), Self.day(27)]))
     }
 
     @Test("Debug state: a break week")
@@ -885,7 +937,7 @@ struct GardenTests {
         let garden = try Self.sample("log=TTTTTTTTTTTTTTMMRRMR")
         #expect(garden.plants.count == 5)
         #expect(garden.plants.values.allSatisfy { $0.condition == .dried })
-        #expect(garden.canOffer == CanOffer(day: Self.day(23), missedDays: 3, keepsStreak: false))
+        #expect(garden.canOffer == CanOffer(days: [Self.day(23), Self.day(24), Self.day(27)]))
     }
 
     @Test("Debug state: the first day back, pill taken")
@@ -894,7 +946,7 @@ struct GardenTests {
         #expect(garden.seeds == 3)
         #expect(garden.water == .full)
         #expect(garden.plants.values.allSatisfy { $0.condition == .wilting })
-        #expect(garden.canOffer == CanOffer(day: Self.day(26), missedDays: 2, keepsStreak: false))
+        #expect(garden.canOffer == CanOffer(days: [Self.day(26), Self.day(27)]))
     }
 
     @Test("Debug state: a dead wall")

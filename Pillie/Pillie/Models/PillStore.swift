@@ -487,6 +487,12 @@ class PillStore {
         streak(from: today, countingFirstAsTaken: true)
     }
 
+    /// The streak as it would stand with `days` covered by watering cans too, so the can sheet
+    /// can name the run a purchase keeps before anything is bought.
+    func streak(alsoCovering days: some Sequence<DayStamp>) -> Int {
+        streak(from: today, countingFirstAsTaken: false, covered: canCoveredDays.union(days))
+    }
+
     /// The streak once Home's button has logged `log`, with the last seven days it is
     /// read from (the shake screen's ending). A late log leaves the missed task missed,
     /// so the streak starts over on today's wearing day.
@@ -521,17 +527,18 @@ class PillStore {
 
     /// The run ending on `currentDay`. A run that reaches `streakResetDate` unbroken
     /// goes on with the run a same-method reset carried over.
-    private func streak(from currentDay: Date, countingFirstAsTaken: Bool) -> Int {
+    private func streak(from currentDay: Date, countingFirstAsTaken: Bool, covered: Set<DayStamp>? = nil) -> Int {
         guard activePack != nil else { return 0 }
         return StreakWalk.streak(
-            of: streakWalk(from: currentDay, countingFirstAsTaken: countingFirstAsTaken),
+            of: streakWalk(from: currentDay, countingFirstAsTaken: countingFirstAsTaken, covered: covered),
             carried: streakCarry?.days ?? 0
         )
     }
 
     /// Every calendar day from `currentDay` back to where the routine began, each with its
     /// verdict, with any bridgeable run of missed days a watering can covered read as such.
-    private func streakWalk(from currentDay: Date, countingFirstAsTaken: Bool) -> some Sequence<StreakWalkDay> {
+    /// `covered` is `canCoveredDays` when nil.
+    private func streakWalk(from currentDay: Date, countingFirstAsTaken: Bool, covered: Set<DayStamp>? = nil) -> some Sequence<StreakWalkDay> {
         let calendar = Calendar.current
         let routine = activePack?.method
         let start = calendar.startOfDay(for: currentDay)
@@ -552,7 +559,7 @@ class PillStore {
                     isBeforeReset: resetCutoff.map { snapshot.date < $0 } ?? false
                 )
             }
-        return StreakWalk.bridged(walk, covered: canCoveredDays, calendar: calendar)
+        return StreakWalk.bridged(walk, covered: covered ?? canCoveredDays, calendar: calendar)
     }
 
     /// Checked in after the day it was due had ended. A check-in after the reminder on

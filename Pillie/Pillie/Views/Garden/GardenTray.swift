@@ -12,6 +12,7 @@ struct GardenTray<CanDrag: Gesture, ShearsDrag: Gesture>: View {
     let canDrag: CanDrag
     let shearsDrag: ShearsDrag
     let onWaterAll: () -> Void
+    let onBuyCan: () -> Void
 
     @Environment(\.locale) private var locale
 
@@ -79,10 +80,15 @@ struct GardenTray<CanDrag: Gesture, ShearsDrag: Gesture>: View {
                 }
             }
             .accessibilityElement(children: .combine)
+            .accessibilityActions {
+                if let water = hint.actionSetAside {
+                    Button(GardenCopy.text(water.key, locale: locale), action: onWaterAll)
+                }
+            }
             .accessibilityIdentifier("gardenStatus")
             Spacer(minLength: 0)
             if let action = hint.action {
-                waterButton(action)
+                hintButton(action)
             }
         }
         .frame(minHeight: 28)
@@ -95,10 +101,28 @@ struct GardenTray<CanDrag: Gesture, ShearsDrag: Gesture>: View {
             .frame(width: 8, height: 8)
     }
 
-    /// `.hbtn`: Water all, or Water the rest. A button, so VoiceOver waters without a drag.
-    private func waterButton(_ action: GardenHint.Action) -> some View {
-        Button(action: onWaterAll) {
-            Text(GardenCopy.text(action.key, locale: locale))
+    /// `.hbtn`: Water all, Water the rest, or Buy a can with its price after a seed. A button, so
+    /// VoiceOver waters without a drag.
+    @ViewBuilder
+    private func hintButton(_ action: GardenHint.Action) -> some View {
+        let title = GardenCopy.text(action.key, locale: locale)
+        if action == .buyCan {
+            hintCapsule(action: onBuyCan) {
+                Text(title)
+                Image("GardenSeed").resizable().scaledToFit().frame(width: 12)
+                Text(Garden.canPrice, format: .number.locale(locale))
+            }
+            .accessibilityLabel(GardenCopy.formatted("garden.action.buy_can.a11y", locale: locale, arguments: Garden.canPrice))
+            .accessibilityIdentifier("gardenBuyCan")
+        } else {
+            hintCapsule(action: onWaterAll) { Text(title) }
+                .accessibilityIdentifier("gardenWaterAll")
+        }
+    }
+
+    private func hintCapsule<Label: View>(action: @escaping () -> Void, @ViewBuilder label: () -> Label) -> some View {
+        Button(action: action) {
+            HStack(spacing: 4) { label() }
                 .font(.pillie(13, weight: .bold))
                 .foregroundStyle(.white)
                 .lineLimit(1)
@@ -109,7 +133,6 @@ struct GardenTray<CanDrag: Gesture, ShearsDrag: Gesture>: View {
         .buttonStyle(.plain)
         .fixedSize()
         .layoutPriority(2)
-        .accessibilityIdentifier("gardenWaterAll")
     }
 
     private func canTool(_ can: GardenHint.Can) -> some View {
