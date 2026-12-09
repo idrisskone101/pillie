@@ -1,163 +1,140 @@
 import Foundation
 
-/// The garden and its rules. Days come in from the streak walk, so nothing here reads a clock.
-///
-/// A day on track earns a seed and fills the can. Water poured on a plant grows it one stage,
-/// or lifts one step of dryness first. A missed day dries every plant one step. A break day
-/// changes nothing.
-///
-/// Saved as JSON. A field added later must decode when it is absent, or the saved garden is lost.
-struct Garden: Codable, Equatable {
-    static let potsPerShelf = 4
-    static let starterSeeds = 5
-
-    private(set) var seeds = Garden.starterSeeds
-    private(set) var plants: [Int: GardenPlant] = [:]
-    /// The day whose check-in filled the can. Nil is an empty can.
-    private(set) var can: DayStamp?
-    private(set) var settledThrough: DayStamp?
-    private(set) var bestStreak = 0
-    /// Shelves opened with seeds ahead of their streak, counted from shelf two.
-    private(set) var shelvesBought = 0
-    private var award: Award?
-
-    /// What the newest settled day gave, kept so undoing that check-in takes it back.
-    private struct Award: Codable, Equatable {
-        let day: DayStamp
-        let seeds: Int
-        let settledBefore: DayStamp?
+/// One calendar day as the garden sees it: what kind of day it was and the run that ends on it.
+struct GardenDay: Equatable {
+    enum Kind: String, Codable {
+        case onTrack, missed, rest
     }
 
-    var shelves: Int {
-        1 + max(GardenShelf.unlocks.prefix { bestStreak >= $0.streak }.count, shelvesBought)
-    }
-
-    var potCount: Int { shelves * Self.potsPerShelf }
-
-    /// What opens the next shelf. Nil once every shelf is open.
-    var nextShelf: GardenShelf.Unlock? {
-        GardenShelf.unlocks.indices.contains(shelves - 1) ? GardenShelf.unlocks[shelves - 1] : nil
-    }
-
-    var water: GardenWaterLevel {
-        guard can != nil else { return .empty }
-        if plants.isEmpty { return .full }
-        return plants.keys.contains(where: canWater) ? .full : .poured
-    }
-
-    func canAfford(_ species: PlantSpecies) -> Bool { seeds >= species.seedCost }
-
-    func canPlant(_ species: PlantSpecies, in pot: Int) -> Bool {
-        (0..<potCount).contains(pot) && plants[pot] == nil && canAfford(species)
-    }
-
-    func canWater(_ pot: Int) -> Bool {
-        guard let can, let plant = plants[pot] else { return false }
-        return plant.wateredFor != can
-    }
-
-    /// Folds in every day after the last one settled. `days` is oldest first and ends on
-    /// `today`, which settles only once it counts. Returns the seeds this call earned.
-    @discardableResult
-    mutating func settle(_ days: [GardenDay], today: DayStamp) -> Int {
-        takeBackAwardIfUndone(days, today: today)
-        bestStreak = max(bestStreak, days.map(\.streak).max() ?? 0)
-        var earned = 0
-        for day in days where isUnsettled(day.day, today: today) {
-            if day.day == today, day.verdict != .counts { break }
-            pourLeftover(before: day.day)
-            let settledBefore = settledThrough
-            switch day.verdict {
-            case .counts:
-                let seedsForDay = day.streak > 0 && day.streak.isMultiple(of: 7) ? 4 : 1
-                seeds += seedsForDay
-                earned += seedsForDay
-                can = day.day
-                award = Award(day: day.day, seeds: seedsForDay, settledBefore: settledBefore)
-            case .missed:
-                for pot in plants.keys { plants[pot]?.dry() }
-                can = nil
-            case .neutral, .unrecorded:
-                break
-            }
-            settledThrough = day.day
-        }
-        pourLeftover(before: today)
-        return earned
-    }
-
-    @discardableResult
-    mutating func plant(_ species: PlantSpecies, in pot: Int) -> Bool {
-        guard canPlant(species, in: pot) else { return false }
-        seeds -= species.seedCost
-        plants[pot] = GardenPlant(species: species)
-        return true
-    }
-
-    @discardableResult
-    mutating func water(_ pot: Int) -> Bool {
-        guard let can, canWater(pot) else { return false }
-        plants[pot]?.water(for: can)
-        return true
-    }
-
-    @discardableResult
-    mutating func buyNextShelf() -> Bool {
-        guard let price = nextShelf?.seeds, seeds >= price else { return false }
-        seeds -= price
-        shelvesBought = shelves
-        return true
-    }
-
-    private func isUnsettled(_ day: DayStamp, today: DayStamp) -> Bool {
-        guard let settledThrough else { return day >= today }
-        return day > settledThrough
-    }
-
-    /// Water nobody poured reaches every plant overnight, so pouring is never a chore owed.
-    private mutating func pourLeftover(before day: DayStamp) {
-        guard let filled = can, filled < day else { return }
-        for pot in plants.keys where canWater(pot) { plants[pot]?.water(for: filled) }
-        can = nil
-    }
-
-    private mutating func takeBackAwardIfUndone(_ days: [GardenDay], today: DayStamp) {
-        guard let given = award, given.day == today,
-              days.last(where: { $0.day == today })?.verdict != .counts else { return }
-        seeds = max(0, seeds - given.seeds)
-        if can == today { can = nil }
-        settledThrough = given.settledBefore
-        award = nil
-    }
+    let day: DayStamp
+    let kind: Kind
+    /// The run ending on this day, as the streak counts it.
+    let streak: Int
 }
 
 struct GardenPlant: Codable, Equatable {
-    static let fullyGrown = 4
-    static let driest = 3
+    enum Stage: Int, Codable, Comparable, CaseIterable {
+        case planted, sprout, leaves, budding, grown
 
-    let species: PlantSpecies
-    /// 0 seed, 1 sprout, 2 leaves, 3 bud or growing, 4 bloom or ripe.
-    private(set) var stage = 0
-    /// 0 fresh, 1 thirsty, 2 wilting, 3 dried.
-    private(set) var dryness = 0
-    private(set) var wateredFor: DayStamp?
-
-    init(species: PlantSpecies) {
-        self.species = species
+        static func < (lhs: Stage, rhs: Stage) -> Bool { lhs.rawValue < rhs.rawValue }
     }
 
-    fileprivate mutating func water(for day: DayStamp) {
-        wateredFor = day
-        if dryness > 0 {
-            dryness -= 1
-        } else {
-            stage = min(Self.fullyGrown, stage + 1)
+    enum Condition: Int, Codable, Comparable, CaseIterable {
+        case fresh, thirsty, wilting, dried, dead
+
+        static func < (lhs: Condition, rhs: Condition) -> Bool { lhs.rawValue < rhs.rawValue }
+    }
+
+    /// The last water a plant took, kept so a day taken back can take its water back too.
+    struct Watering: Codable, Equatable {
+        enum Effect: String, Codable {
+            case grew, recovered, none
         }
+
+        let day: DayStamp
+        let effect: Effect
     }
 
-    fileprivate mutating func dry() {
-        dryness = min(Self.driest, dryness + 1)
+    let kind: PlantKind
+    let plantedOn: DayStamp
+    private(set) var stage = Stage.planted
+    private(set) var condition = Condition.fresh
+    private(set) var watered: Watering?
+
+    init(kind: PlantKind, plantedOn: DayStamp) {
+        self.kind = kind
+        self.plantedOn = plantedOn
     }
+
+    /// Seeds and bulbs wait in the soil until their first water. They do not dry and they
+    /// survive the day the wall dies.
+    var isUnderground: Bool { stage == .planted }
+    var isDead: Bool { condition == .dead }
+    var isDry: Bool { condition > .fresh && !isDead }
+
+    /// A dry plant drinks itself one step fresher first. Only a fresh plant grows.
+    mutating func water(on day: DayStamp) -> Watering.Effect {
+        let effect: Watering.Effect
+        if isDry {
+            condition = condition.step(-1)
+            effect = .recovered
+        } else if stage < .grown {
+            stage = stage.step(1)
+            effect = .grew
+        } else {
+            effect = .none
+        }
+        watered = Watering(day: day, effect: effect)
+        return effect
+    }
+
+    mutating func takeWaterBack() -> Watering.Effect? {
+        guard let effect = watered?.effect else { return nil }
+        switch effect {
+        case .grew: stage = stage.step(-1)
+        case .recovered: condition = condition.step(1)
+        case .none: break
+        }
+        watered = nil
+        return effect
+    }
+
+    /// One step drier, stopping at dried. False when nothing changed.
+    mutating func dry() -> Bool {
+        guard condition < .dried else { return false }
+        condition = condition.step(1)
+        return true
+    }
+
+    mutating func recover() -> Bool {
+        guard isDry else { return false }
+        condition = condition.step(-1)
+        return true
+    }
+
+    mutating func die() {
+        condition = .dead
+    }
+
+    mutating func revive() {
+        condition = .dried
+    }
+}
+
+/// What one call did to the garden, in the order it happened, for the screens to play back.
+enum GardenChange: Equatable {
+    enum SeedReason: Equatable { case day, seventhDay, corrected }
+    enum TakeBackReason: Equatable { case undone, corrected }
+    enum WaterSource: Equatable { case poured, soakedIn, itself }
+    enum DryReason: Equatable { case missedDay, corrected, undone }
+    enum RecoverReason: Equatable { case poured, soakedIn, itself, boughtCan, corrected }
+    enum ShelfKey: Equatable { case streak, seeds(Int) }
+
+    case seedsPaid(Int, reason: SeedReason)
+    case seedsTakenBack(Int, reason: TakeBackReason)
+    case canFilled
+    /// `pots` is sorted.
+    case watered(pots: [Int], by: WaterSource)
+    case waterTakenBack(pots: [Int])
+    case grew(pot: Int, kind: PlantKind, to: GardenPlant.Stage)
+    case dried(plants: Int, by: DryReason)
+    case recovered(plants: Int, by: RecoverReason)
+    case wallDied(plants: Int)
+    /// Dead plants a corrected log brought back, as dried.
+    case revived(plants: Int)
+    /// `shelf` counts from 1, the shelf every garden starts with.
+    case shelfOpened(shelf: Int, by: ShelfKey)
+    case planted(pot: Int, kind: PlantKind, price: Int)
+    case removed(pot: Int, kind: PlantKind, wasDead: Bool)
+    case canBought(covering: DayStamp, keepsStreak: Bool)
+}
+
+/// A can for sale: it covers the oldest missed day not yet covered. Its price is `Garden.canPrice`.
+struct CanOffer: Equatable {
+    let day: DayStamp
+    /// Missed days in the current run that no can has covered yet.
+    let missedDays: Int
+    let keepsStreak: Bool
 }
 
 enum GardenWaterLevel: Equatable {
@@ -171,8 +148,7 @@ enum GardenWaterLevel: Equatable {
 enum GardenShelf {
     struct Unlock: Equatable {
         let streak: Int
-        /// Nil when only the streak opens it.
-        let seeds: Int?
+        let seeds: Int
     }
 
     /// What opens each shelf after the first: a streak reached, or seeds paid early.
@@ -181,59 +157,27 @@ enum GardenShelf {
         Unlock(streak: 14, seeds: 25),
         Unlock(streak: 30, seeds: 40),
         Unlock(streak: 60, seeds: 60),
-        Unlock(streak: 100, seeds: nil),
+        Unlock(streak: 100, seeds: 85),
     ]
 }
 
-/// One calendar day as the garden sees it: its verdict and the run that ends on it.
-struct GardenDay: Equatable {
-    let day: DayStamp
-    let verdict: StreakVerdict
-    let streak: Int
-
-    /// The days after `after` from a streak walk, oldest first. `walk` is newest first from
-    /// today. With no `after`, only today comes back: a new garden starts counting now.
-    static func days(
-        from walk: some Sequence<StreakWalkDay>,
-        carried: Int,
-        after: DayStamp?,
-        today: DayStamp,
-        calendar: Calendar = .current
-    ) -> [GardenDay] {
-        let cutoff = after ?? today.advanced(by: -1, calendar: calendar)
-        var newestFirst: [(day: DayStamp, verdict: StreakVerdict)] = []
-        var run = carried
-        for step in walk {
-            if step.isBeforeReset { break }
-            let day = DayStamp(step.date, calendar: calendar)
-            newestFirst.append((day, step.verdict))
-            if day <= cutoff, step.verdict.endsRun {
-                run = 0
-                break
-            }
-        }
-        var days: [GardenDay] = []
-        for step in newestFirst.reversed() {
-            switch step.verdict {
-            case .counts: run += 1
-            case .neutral: break
-            case .missed, .unrecorded: run = 0
-            }
-            if step.day > cutoff {
-                days.append(GardenDay(day: step.day, verdict: step.verdict, streak: run))
-            }
-        }
-        return days
-    }
-}
-
 /// A calendar day as year, month and day, so a saved garden reads the same in any time zone.
+/// Saved as one number, 20261209.
 struct DayStamp: Codable, Comparable, Hashable {
     private let value: Int
 
     init(_ date: Date, calendar: Calendar = .current) {
         let parts = calendar.dateComponents([.year, .month, .day], from: date)
         value = (parts.year ?? 0) * 10_000 + (parts.month ?? 0) * 100 + (parts.day ?? 0)
+    }
+
+    init(from decoder: Decoder) throws {
+        value = try decoder.singleValueContainer().decode(Int.self)
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(value)
     }
 
     static func < (lhs: DayStamp, rhs: DayStamp) -> Bool { lhs.value < rhs.value }
@@ -244,20 +188,9 @@ struct DayStamp: Codable, Comparable, Hashable {
     }
 }
 
-extension PlantSpecies {
-    var seedCost: Int {
-        switch self {
-        case .daisy: 5
-        case .tomato: 10
-        }
-    }
-}
-
-private extension StreakVerdict {
-    var endsRun: Bool {
-        switch self {
-        case .missed, .unrecorded: true
-        case .counts, .neutral: false
-        }
+private extension RawRepresentable where RawValue == Int, Self: CaseIterable {
+    /// The case `by` steps along, held at the first and last case.
+    func step(_ by: Int) -> Self {
+        Self(rawValue: rawValue + by) ?? self
     }
 }
