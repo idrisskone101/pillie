@@ -4,201 +4,699 @@ import Testing
 
 @testable import Pillie
 
+/// One test per rule in the garden's edge-case table, named after its row. Pure values only, so
+/// `scripts/garden-rules/run.sh` runs this file on Linux.
 struct GardenTests {
     private static let calendar = Calendar(identifier: .gregorian)
+    private static let fortnight = String(repeating: "T", count: 14)
 
-    private static func stamp(_ day: Int) -> DayStamp {
-        DayStamp(calendar.date(from: DateComponents(year: 2026, month: 12, day: day)) ?? .distantPast, calendar: calendar)
+    /// Day `number` counted from December 1, 2026.
+    private static func day(_ number: Int) -> DayStamp {
+        DayStamp(calendar.date(from: DateComponents(year: 2026, month: 12, day: number)) ?? .distantPast, calendar: calendar)
     }
 
-    private static func day(_ day: Int, _ verdict: StreakVerdict, streak: Int = 1) -> GardenDay {
-        GardenDay(day: stamp(day), verdict: verdict, streak: streak)
+    /// A log from day 1, one letter a day: T on track, M missed, R rest. The streak counts the
+    /// way the app's does: a rest day neither adds nor ends it.
+    private static func log(_ pattern: String) -> [GardenDay] {
+        var run = 0
+        return pattern.enumerated().map { index, letter in
+            let kind: GardenDay.Kind = letter == "T" ? .onTrack : letter == "M" ? .missed : .rest
+            switch kind {
+            case .onTrack: run += 1
+            case .missed: run = 0
+            case .rest: break
+            }
+            return GardenDay(day: day(index + 1), kind: kind, streak: run)
+        }
     }
 
-    /// A garden with a daisy in pot 0, settled through day 1 with a full can.
-    private static func planted() -> Garden {
+    /// Opens the app once a day through `pattern`, from the day after the garden last settled,
+    /// working out the whole log each time as the store does. The last letter is today.
+    /// Returns what the last day's settle did.
+    @discardableResult
+    private static func live(_ pattern: String, _ garden: inout Garden) -> [GardenChange] {
+        let days = log(pattern)
+        var changes: [GardenChange] = []
+        for end in days.indices where garden.today.map({ days[end].day > $0 }) ?? true {
+            changes = garden.settle(Array(days[...end]), today: days[end].day)
+        }
+        return changes
+    }
+
+    /// `pattern` lived, then a daisy planted in pot 0 and poured.
+    private static func daisy(after pattern: String) -> Garden {
         var garden = Garden()
-        garden.settle([day(1, .counts)], today: stamp(1))
+        live(pattern, &garden)
         garden.plant(.daisy, in: 0)
+        garden.pour(0)
         return garden
     }
 
-    @Test func aNewGardenHasOneShelfAndEnoughSeedsForADaisy() {
-        let garden = Garden()
+    // MARK: - Starting out
+
+    @Test("First visit, nothing planted")
+    func firstVisitNothingPlanted() {
+        var garden = Garden()
         #expect(garden.seeds == 5)
-        #expect(garden.potCount == 4)
-        #expect(garden.canAfford(.daisy))
-        #expect(!garden.canAfford(.tomato))
+        #expect(garden.shelves == 1)
+        #expect(garden.potCount == 5)
         #expect(garden.water == .empty)
+        #expect(garden.canAfford(.daisy))
+        #expect(!garden.canAfford(.tulip))
+        #expect(!garden.canPlant(.daisy, in: 0))
+        let changes = Self.live("R", &garden)
+        #expect(changes == [])
+        #expect(garden.canPlant(.daisy, in: 4))
+        #expect(!garden.canPlant(.daisy, in: 5))
     }
 
-    @Test func aDayOnTrackEarnsOneSeedAndFillsTheCan() {
+    @Test("A full can and nothing planted")
+    func aFullCanAndNothingPlanted() {
         var garden = Garden()
-        let earned = garden.settle([Self.day(1, .counts)], today: Self.stamp(1))
-        #expect(earned == 1)
+        Self.live("T", &garden)
+        let poured = garden.pourAll()
+        #expect(poured == [])
+        #expect(garden.water == .full)
+    }
+
+    @Test("Updating with a streak already running")
+    func updatingWithAStreakAlreadyRunning() {
+        var garden = Garden()
+        let changes = garden.settle([GardenDay(day: Self.day(20), kind: .onTrack, streak: 20)], today: Self.day(20))
+        #expect(changes == [
+            .seedsPaid(1, reason: .day),
+            .canFilled,
+            .shelfOpened(shelf: 2, by: .streak),
+            .shelfOpened(shelf: 3, by: .streak),
+        ])
+        #expect(garden.shelves == 3)
+        #expect(garden.seeds == 6)
+    }
+
+    @Test("First visit during a break week")
+    func firstVisitDuringABreakWeek() {
+        var garden = Garden()
+        Self.live("R", &garden)
+        let planted = garden.plant(.daisy, in: 0)
+        #expect(planted == [.planted(pot: 0, kind: .daisy, price: 5)])
+        #expect(garden.seeds == 0)
+        Self.live("RR", &garden)
+        #expect(garden.plants[0]?.stage == .planted)
+        Self.live("RRT", &garden)
+        garden.pour(0)
+        #expect(garden.plants[0]?.stage == .sprout)
+    }
+
+    // MARK: - An ordinary day
+
+    @Test("Pill taken")
+    func pillTaken() {
+        var garden = Garden()
+        let changes = garden.settle(Self.log("T"), today: Self.day(1))
+        #expect(changes == [.seedsPaid(1, reason: .day), .canFilled])
         #expect(garden.seeds == 6)
         #expect(garden.water == .full)
     }
 
-    @Test func settlingTheSameDayTwiceEarnsOnce() {
+    @Test("Every seventh day in a row")
+    func everySeventhDayInARow() {
         var garden = Garden()
-        garden.settle([Self.day(1, .counts)], today: Self.stamp(1))
-        let again = garden.settle([Self.day(1, .counts)], today: Self.stamp(1))
-        #expect(again == 0)
-        #expect(garden.seeds == 6)
+        let changes = Self.live("TTTTTTT", &garden)
+        #expect(changes == [.seedsPaid(4, reason: .seventhDay), .canFilled, .shelfOpened(shelf: 2, by: .streak)])
+        #expect(garden.seeds == 15)
     }
 
-    @Test func everySeventhDayInARowEarnsFour() {
+    @Test("Water never poured, or half poured")
+    func waterNeverPouredOrHalfPoured() {
         var garden = Garden()
-        let earned = garden.settle([Self.day(7, .counts, streak: 7)], today: Self.stamp(7))
-        #expect(earned == 4)
-    }
-
-    @Test func todayStillOpenEarnsNothingAndSettlesLater() {
-        var garden = Garden()
-        let earned = garden.settle([Self.day(1, .neutral, streak: 0)], today: Self.stamp(1))
-        #expect(earned == 0)
-        let earnedAgain = garden.settle([Self.day(1, .counts)], today: Self.stamp(1))
-        #expect(earnedAgain == 1)
-    }
-
-    @Test func undoingTodaysCheckInTakesTheSeedAndTheWaterBack() {
-        var garden = Garden()
-        garden.settle([Self.day(1, .counts)], today: Self.stamp(1))
-        garden.settle([Self.day(1, .neutral, streak: 0)], today: Self.stamp(1))
-        #expect(garden.seeds == 5)
+        Self.live("TTTTT", &garden)
+        garden.plant(.daisy, in: 0)
+        garden.plant(.daisy, in: 1)
+        garden.pour(0)
+        let changes = Self.live("TTTTTR", &garden)
+        #expect(changes == [.watered(pots: [1], by: .soakedIn), .grew(pot: 1, kind: .daisy, to: .sprout)])
+        #expect(garden.plants[0]?.stage == .sprout)
+        #expect(garden.plants[1]?.stage == .sprout)
         #expect(garden.water == .empty)
-        let earned = garden.settle([Self.day(1, .counts)], today: Self.stamp(1))
-        #expect(earned == 1)
     }
 
-    @Test func plantingSpendsSeedsAndNeedsAnEmptyPot() {
+    @Test("Pill logged from the notification")
+    func pillLoggedFromTheNotification() {
         var garden = Garden()
-        let planted = garden.plant(.daisy, in: 0)
-        #expect(planted)
+        Self.live("R", &garden)
+        let changes = garden.settle(Self.log("T"), today: Self.day(1))
+        #expect(changes == [.seedsPaid(1, reason: .day), .canFilled])
+        #expect(garden.water == .full)
+    }
+
+    @Test("Empty can dragged anyway")
+    func emptyCanDraggedAnyway() {
+        var garden = Self.daisy(after: "T")
+        Self.live("TR", &garden)
+        let poured = garden.pour(0)
+        #expect(poured == [])
+        #expect(garden.water == .empty)
+        #expect(garden.plants[0]?.stage == .sprout)
+    }
+
+    @Test("Water on a watered plant, an empty pot or a dead plant")
+    func waterOnAWateredPlantAnEmptyPotOrADeadPlant() {
+        var garden = Self.daisy(after: "T")
+        let onWatered = garden.pour(0)
+        let onEmpty = garden.pour(1)
+        #expect(onWatered == [])
+        #expect(onEmpty == [])
+        #expect(garden.plants[0]?.stage == .sprout)
+
+        Self.live("TMMMMRT", &garden)
+        #expect(garden.plants[0]?.condition == .dead)
+        let onDead = garden.pour(0)
+        let onAll = garden.pourAll()
+        #expect(onDead == [])
+        #expect(onAll == [])
+        #expect(garden.plants[0]?.condition == .dead)
+    }
+
+    @Test("Pill undone on Home")
+    func pillUndoneOnHome() {
+        var garden = Self.daisy(after: "T")
+        #expect(garden.seeds == 1)
+        let undone = garden.settle(Self.log("R"), today: Self.day(1))
+        #expect(undone == [.seedsTakenBack(1, reason: .undone), .waterTakenBack(pots: [0])])
         #expect(garden.seeds == 0)
-        #expect(garden.plants[0]?.stage == 0)
-        let plantedAgain = garden.plant(.daisy, in: 1)
-        #expect(!plantedAgain)
-        #expect(!garden.canPlant(.daisy, in: 0))
-        #expect(!garden.canPlant(.daisy, in: 4))
-    }
-
-    @Test func pouringGrowsAPlantOneStageOncePerCheckIn() {
-        var garden = Self.planted()
-        let watered = garden.water(0)
-        #expect(watered)
-        #expect(garden.plants[0]?.stage == 1)
-        let wateredAgain = garden.water(0)
-        #expect(!wateredAgain)
-        #expect(garden.water == .poured)
-    }
-
-    @Test func waterNobodyPouredReachesThePlantsOvernight() {
-        var garden = Self.planted()
-        garden.settle([Self.day(2, .neutral, streak: 1)], today: Self.stamp(2))
-        #expect(garden.plants[0]?.stage == 1)
+        #expect(garden.plants[0]?.stage == .planted)
         #expect(garden.water == .empty)
+
+        let retaken = garden.settle(Self.log("T"), today: Self.day(1))
+        #expect(retaken == [.seedsPaid(1, reason: .day), .canFilled])
+        let poured = garden.pour(0)
+        #expect(poured == [.watered(pots: [0], by: .poured), .grew(pot: 0, kind: .daisy, to: .sprout)])
+        #expect(garden.seeds == 1)
+        #expect(garden.plants[0]?.stage == .sprout)
     }
 
-    @Test func aMissedDayDriesEveryPlantOneStepAndEmptiesTheCan() {
-        var garden = Self.planted()
-        garden.water(0)
-        garden.settle([Self.day(2, .missed, streak: 0), Self.day(3, .neutral, streak: 0)], today: Self.stamp(3))
-        #expect(garden.plants[0]?.dryness == 1)
-        #expect(garden.plants[0]?.stage == 1)
-        #expect(garden.water == .empty)
+    @Test("Pill undone on Home, after its seed was spent")
+    func pillUndoneOnHomeAfterItsSeedWasSpent() {
+        var garden = Garden()
+        Self.live("TTTTT", &garden)
+        garden.plant(.tulip, in: 0)
+        #expect(garden.seeds == 0)
+        let undone = garden.settle(Self.log("TTTTR"), today: Self.day(5))
+        #expect(undone == [.seedsTakenBack(1, reason: .undone)])
+        #expect(garden.seeds == 0)
+        let retaken = garden.settle(Self.log("TTTTT"), today: Self.day(5))
+        #expect(retaken == [.seedsPaid(1, reason: .day), .canFilled])
+        #expect(garden.seeds == 0)
     }
 
-    @Test func waterLiftsDrynessBeforeItGrowsThePlant() {
-        var garden = Self.planted()
-        garden.water(0)
-        garden.settle([Self.day(2, .missed, streak: 0), Self.day(3, .counts)], today: Self.stamp(3))
-        garden.water(0)
-        #expect(garden.plants[0]?.dryness == 0)
-        #expect(garden.plants[0]?.stage == 1)
+    @Test("A past day fixed in History, or caught up late")
+    func aPastDayFixedInHistory() {
+        var garden = Self.daisy(after: "T")
+        Self.live("TMT", &garden)
+        #expect(garden.seeds == 2)
+        #expect(garden.plants[0]?.condition == .thirsty)
+
+        let taken = garden.settle(Self.log("TTT"), today: Self.day(3))
+        #expect(taken == [.seedsPaid(1, reason: .corrected), .recovered(plants: 1, by: .corrected)])
+        #expect(garden.seeds == 3)
+        #expect(garden.plants[0]?.condition == .fresh)
+        let takenAgain = garden.settle(Self.log("TTT"), today: Self.day(3))
+        #expect(takenAgain == [])
+
+        let missed = garden.settle(Self.log("TMT"), today: Self.day(3))
+        #expect(missed == [.seedsTakenBack(1, reason: .corrected), .dried(plants: 1, by: .corrected)])
+        #expect(garden.seeds == 2)
+        #expect(garden.plants[0]?.condition == .thirsty)
     }
 
-    @Test func drynessStopsAtDried() {
-        var garden = Self.planted()
-        let missed = (2...6).map { Self.day($0, .missed, streak: 0) }
-        garden.settle(missed + [Self.day(7, .neutral, streak: 0)], today: Self.stamp(7))
-        #expect(garden.plants[0]?.dryness == 3)
+    @Test("A past day fixed in History brings a dead wall back")
+    func aPastDayFixedInHistoryBringsADeadWallBack() {
+        var garden = Self.daisy(after: "T")
+        Self.live("TMMMMR", &garden)
+        #expect(garden.plants[0]?.condition == .dead)
+        let changes = garden.settle(Self.log("TMTMMR"), today: Self.day(6))
+        #expect(changes == [.seedsPaid(1, reason: .corrected), .revived(plants: 1)])
+        #expect(garden.plants[0]?.condition == .dried)
     }
 
-    @Test func aBreakDayChangesNothing() {
-        var garden = Self.planted()
-        garden.water(0)
+    @Test("A past day fixed in History after a can covered it")
+    func aPastDayFixedInHistoryAfterACanCoveredIt() {
+        var garden = Self.daisy(after: "TTTTTTT")
+        Self.live("TTTTTTTMMR", &garden)
+        garden.buyCan()
+        #expect(garden.plants[0]?.condition == .thirsty)
+        let changes = garden.settle(Self.log("TTTTTTTTMR"), today: Self.day(10))
+        #expect(changes == [.seedsPaid(1, reason: .corrected)])
+        #expect(garden.coveredDays == [])
+        #expect(garden.seeds == 1)
+        #expect(garden.plants[0]?.condition == .thirsty)
+    }
+
+    @Test("A day marked as skipped")
+    func aDayMarkedAsSkipped() {
+        var garden = Self.daisy(after: "T")
         let before = garden.plants[0]
-        garden.settle([Self.day(2, .neutral, streak: 1), Self.day(3, .neutral, streak: 1)], today: Self.stamp(3))
+        let changes = Self.live("TRR", &garden)
+        #expect(changes == [])
         #expect(garden.plants[0] == before)
         #expect(garden.seeds == 1)
     }
 
-    @Test func aSevenDayStreakOpensTheSecondShelf() {
+    // MARK: - Missed days
+
+    @Test("One missed day")
+    func oneMissedDay() {
+        var garden = Self.daisy(after: "TTTTTTT")
+        #expect(garden.seeds == 10)
+        let changes = Self.live("TTTTTTTMR", &garden)
+        #expect(changes == [.dried(plants: 1, by: .missedDay)])
+        #expect(garden.plants[0]?.condition == .thirsty)
+        #expect(garden.water == .empty)
+        #expect(garden.canOffer == CanOffer(day: Self.day(8), missedDays: 1, keepsStreak: true))
+
+        let bought = garden.buyCan()
+        #expect(bought == [.canBought(covering: Self.day(8), keepsStreak: true), .recovered(plants: 1, by: .boughtCan)])
+        #expect(garden.seeds == 0)
+        #expect(garden.coveredDays == [Self.day(8)])
+        #expect(garden.plants[0]?.condition == .fresh)
+        #expect(garden.plants[0]?.stage == .sprout)
+        #expect(garden.canOffer == nil)
+    }
+
+    @Test("Two missed days")
+    func twoMissedDays() {
+        var garden = Self.daisy(after: Self.fortnight)
+        #expect(garden.seeds == 20)
+        Self.live(Self.fortnight + "MMR", &garden)
+        #expect(garden.plants[0]?.condition == .wilting)
+        #expect(garden.canOffer == CanOffer(day: Self.day(15), missedDays: 2, keepsStreak: false))
+
+        let first = garden.buyCan()
+        #expect(first == [.canBought(covering: Self.day(15), keepsStreak: false), .recovered(plants: 1, by: .boughtCan)])
+        #expect(garden.plants[0]?.condition == .thirsty)
+        #expect(garden.canOffer == CanOffer(day: Self.day(16), missedDays: 1, keepsStreak: true))
+
+        let second = garden.buyCan()
+        #expect(second == [.canBought(covering: Self.day(16), keepsStreak: true), .recovered(plants: 1, by: .boughtCan)])
+        #expect(garden.plants[0]?.condition == .fresh)
+        #expect(garden.coveredDays == [Self.day(15), Self.day(16)])
+        #expect(garden.seeds == 0)
+    }
+
+    @Test("Three missed days")
+    func threeMissedDays() {
+        var garden = Self.daisy(after: Self.fortnight)
+        Self.live(Self.fortnight + "MMMR", &garden)
+        #expect(garden.plants[0]?.condition == .dried)
+        #expect(garden.canOffer == CanOffer(day: Self.day(15), missedDays: 3, keepsStreak: false))
+        let first = garden.buyCan()
+        #expect(first == [.canBought(covering: Self.day(15), keepsStreak: false), .recovered(plants: 1, by: .boughtCan)])
+        #expect(garden.plants[0]?.condition == .wilting)
+        garden.buyCan()
+        #expect(garden.plants[0]?.condition == .thirsty)
+        #expect(garden.canOffer == CanOffer(day: Self.day(17), missedDays: 1, keepsStreak: false))
+    }
+
+    @Test("Four missed days")
+    func fourMissedDays() {
+        var garden = Self.daisy(after: Self.fortnight)
+        Self.live(Self.fortnight + "M", &garden)
+        garden.plant(.daisy, in: 1)
+        let changes = Self.live(Self.fortnight + "MMMMR", &garden)
+        #expect(changes == [.wallDied(plants: 1)])
+        #expect(garden.plants[0]?.condition == .dead)
+        #expect(garden.plants[1]?.condition == .fresh)
+
+        Self.live(Self.fortnight + "MMMMRTT", &garden)
+        let poured = garden.pour(0)
+        #expect(poured == [])
+        #expect(garden.plants[0]?.condition == .dead)
+        #expect(garden.plants[1]?.stage == .sprout)
+    }
+
+    @Test("Four missed days: a covered day does not count")
+    func fourMissedDaysACoveredDayDoesNotCount() {
+        var garden = Self.daisy(after: Self.fortnight)
+        Self.live(Self.fortnight + "MMMR", &garden)
+        garden.buyCan()
+        let changes = Self.live(Self.fortnight + "MMMMR", &garden)
+        #expect(changes == [.dried(plants: 1, by: .missedDay)])
+        #expect(garden.plants[0]?.condition == .dried)
+    }
+
+    @Test("Seeds and bulbs still underground")
+    func seedsAndBulbsStillUnderground() {
         var garden = Garden()
-        garden.settle([Self.day(7, .counts, streak: 7)], today: Self.stamp(7))
+        Self.live("TTTTTM", &garden)
+        garden.plant(.tulip, in: 0)
+        Self.live("TTTTTMMMMR", &garden)
+        #expect(garden.plants[0]?.stage == .planted)
+        #expect(garden.plants[0]?.condition == .fresh)
+    }
+
+    @Test("Not enough seeds for a can")
+    func notEnoughSeedsForACan() {
+        var garden = Self.daisy(after: "T")
+        Self.live("TMR", &garden)
+        #expect(garden.canOffer != nil)
+        let bought = garden.buyCan()
+        #expect(bought == [])
+        #expect(garden.seeds == 1)
+        #expect(garden.coveredDays == [])
+        #expect(garden.plants[0]?.condition == .thirsty)
+    }
+
+    @Test("Pill taken first, after missed days")
+    func pillTakenFirstAfterMissedDays() {
+        var garden = Garden()
+        Self.live("TMT", &garden)
+        #expect(garden.canOffer == CanOffer(day: Self.day(2), missedDays: 1, keepsStreak: true))
+        Self.live("TMTT", &garden)
+        #expect(garden.canOffer == nil)
+    }
+
+    @Test("No missed day")
+    func noMissedDay() {
+        var garden = Garden()
+        #expect(garden.canOffer == nil)
+        Self.live("TTTTTTTTTTR", &garden)
+        #expect(garden.canOffer == nil)
+        let bought = garden.buyCan()
+        #expect(bought == [])
+        #expect(garden.seeds == 18)
+    }
+
+    @Test("A break week in the middle of missed days")
+    func aBreakWeekInTheMiddleOfMissedDays() {
+        var garden = Self.daisy(after: Self.fortnight)
+        Self.live(Self.fortnight + "MMRRMM", &garden)
+        #expect(garden.plants[0]?.condition == .dried)
+        let changes = Self.live(Self.fortnight + "MMRRMMM", &garden)
+        #expect(changes == [.wallDied(plants: 1)])
+        #expect(garden.plants[0]?.condition == .dead)
+    }
+
+    @Test("Coming back after a long time")
+    func comingBackAfterALongTime() {
+        var garden = Self.daisy(after: "T")
+        let changes = garden.settle(Self.log("T" + String(repeating: "M", count: 10) + "R"), today: Self.day(12))
+        #expect(changes == [
+            .dried(plants: 1, by: .missedDay),
+            .dried(plants: 1, by: .missedDay),
+            .dried(plants: 1, by: .missedDay),
+            .wallDied(plants: 1),
+        ])
+        #expect(garden.plants[0]?.condition == .dead)
+        #expect(garden.canOffer == nil)
+    }
+
+    @Test("Waters itself, then a missed day")
+    func watersItselfThenAMissedDay() {
+        var garden = Garden()
+        Self.live("T", &garden)
+        garden.plant(.daisy, in: 0)
+        let turnedOn = garden.setWatersItself(true)
+        #expect(turnedOn == [.watered(pots: [0], by: .itself), .grew(pot: 0, kind: .daisy, to: .sprout)])
+        let changes = Self.live("TMR", &garden)
+        #expect(changes == [.dried(plants: 1, by: .missedDay)])
+        #expect(garden.plants[0]?.condition == .thirsty)
+        #expect(garden.canOffer == CanOffer(day: Self.day(2), missedDays: 1, keepsStreak: true))
+    }
+
+    // MARK: - Seeds
+
+    @Test("Not enough seeds for a plant")
+    func notEnoughSeedsForAPlant() {
+        var garden = Garden()
+        Self.live("R", &garden)
+        #expect(!garden.canAfford(.tulip))
+        let planted = garden.plant(.tulip, in: 0)
+        #expect(planted == [])
+        #expect(garden.seeds == 5)
+        #expect(garden.plants.isEmpty)
+    }
+
+    @Test("Every pot full")
+    func everyPotFull() {
+        var garden = Garden()
+        garden.settle(Self.log(String(repeating: "TTTTTTM", count: 5)), today: Self.day(35))
+        #expect(garden.seeds == 35)
+        #expect(garden.potCount == 5)
+        for pot in 0..<5 { garden.plant(.daisy, in: pot) }
+        #expect(garden.seeds == 10)
+        var refused = 0
+        for pot in -1...5 where garden.plant(.daisy, in: pot).isEmpty { refused += 1 }
+        #expect(refused == 7)
+        #expect(garden.seeds == 10)
+    }
+
+    @Test("Packet dropped on a taken pot, or off the shelf")
+    func packetDroppedOnATakenPotOrOffTheShelf() {
+        var garden = Garden()
+        Self.live("TTTTT", &garden)
+        garden.plant(.daisy, in: 0)
+        let onTaken = garden.plant(.daisy, in: 0)
+        let offShelf = garden.plant(.daisy, in: 5)
+        let belowShelf = garden.plant(.daisy, in: -1)
+        #expect(onTaken == [])
+        #expect(offShelf == [])
+        #expect(belowShelf == [])
+        #expect(garden.seeds == 5)
+    }
+
+    @Test("Planting while the garden is wilting or resting")
+    func plantingWhileTheGardenIsWiltingOrResting() {
+        var garden = Self.daisy(after: "TTTTTTT")
+        Self.live("TTTTTTTMMR", &garden)
+        #expect(garden.plants[0]?.condition == .wilting)
+        let planted = garden.plant(.daisy, in: 1)
+        #expect(planted == [.planted(pot: 1, kind: .daisy, price: 5)])
+        Self.live("TTTTTTTMMMR", &garden)
+        #expect(garden.plants[1]?.stage == .planted)
+        #expect(garden.plants[1]?.condition == .fresh)
+        #expect(garden.plants[0]?.condition == .dried)
+    }
+
+    @Test("72 kinds in one menu")
+    func seventyTwoKindsInOneMenu() {
+        let kinds = PlantKind.allCases
+        #expect(kinds.count == 72)
+        #expect(Set(kinds.map(\.row.price)).isSubset(of: [5, 10, 20]))
+        #expect(kinds.filter { $0.row.group == .flowers }.count == 36)
+        #expect(kinds.filter { $0.row.group == .food }.count == 24)
+        #expect(kinds.filter { $0.row.group == .herbs }.count == 12)
+    }
+
+    // MARK: - Shelves
+
+    @Test("Locked shelf tapped")
+    func lockedShelfTapped() {
+        var garden = Garden()
+        garden.settle(Self.log(String(repeating: "TTTTTTM", count: 37)), today: Self.day(259))
+        #expect(garden.seeds == 227)
+        #expect(garden.shelves == 1)
+        var opened: [GardenChange] = []
+        for _ in 1...5 { opened += garden.buyNextShelf() }
+        #expect(opened == [
+            .shelfOpened(shelf: 2, by: .seeds(15)),
+            .shelfOpened(shelf: 3, by: .seeds(25)),
+            .shelfOpened(shelf: 4, by: .seeds(40)),
+            .shelfOpened(shelf: 5, by: .seeds(60)),
+            .shelfOpened(shelf: 6, by: .seeds(85)),
+        ])
+        #expect(garden.seeds == 2)
+        #expect(garden.potCount == 30)
+        #expect(garden.nextShelf == nil)
+    }
+
+    @Test("Not enough seeds for the shelf")
+    func notEnoughSeedsForTheShelf() {
+        var garden = Garden()
+        Self.live("T", &garden)
+        #expect(garden.nextShelf == GardenShelf.Unlock(streak: 7, seeds: 15))
+        let bought = garden.buyNextShelf()
+        #expect(bought == [])
+        #expect(garden.seeds == 6)
+        #expect(garden.shelves == 1)
+    }
+
+    @Test("Shelf opened by the streak")
+    func shelfOpenedByTheStreak() {
+        let expected = [(6, 1), (7, 2), (13, 2), (14, 3), (29, 3), (30, 4), (59, 4), (60, 5), (99, 5), (100, 6)]
+        for (days, shelves) in expected {
+            var garden = Garden()
+            garden.settle(Self.log(String(repeating: "T", count: days)), today: Self.day(days))
+            #expect(garden.shelves == shelves, "after \(days) days in a row")
+        }
+    }
+
+    @Test("Streak ends")
+    func streakEnds() {
+        var garden = Garden()
+        Self.live("TTTTTTT", &garden)
+        #expect(garden.shelves == 2)
+        let missed = Self.live("TTTTTTTMR", &garden)
+        let back = Self.live("TTTTTTTMRT", &garden)
+        #expect(missed == [])
+        #expect(back == [.seedsPaid(1, reason: .day), .canFilled])
         #expect(garden.shelves == 2)
         #expect(garden.nextShelf == GardenShelf.Unlock(streak: 14, seeds: 25))
     }
 
-    @Test func aMissedDayNeverClosesAShelf() {
+    @Test("The sixth shelf")
+    func theSixthShelf() {
         var garden = Garden()
-        garden.settle([Self.day(7, .counts, streak: 7)], today: Self.stamp(7))
-        garden.settle([Self.day(8, .missed, streak: 0), Self.day(9, .counts)], today: Self.stamp(9))
-        #expect(garden.shelves == 2)
+        garden.settle(Self.log(String(repeating: "T", count: 99)), today: Self.day(99))
+        #expect(garden.nextShelf == GardenShelf.Unlock(streak: 100, seeds: 85))
+        let changes = garden.settle(Self.log(String(repeating: "T", count: 100)), today: Self.day(100))
+        #expect(changes == [.seedsPaid(1, reason: .day), .canFilled, .shelfOpened(shelf: 6, by: .streak)])
+        #expect(garden.nextShelf == nil)
     }
 
-    @Test func seedsOpenTheNextShelfEarly() {
+    @Test("All six shelves full")
+    func allSixShelvesFull() {
         var garden = Garden()
-        let days = (1...10).map { Self.day($0, .counts, streak: $0 > 6 ? 1 : $0) }
-        for day in days { garden.settle([day], today: day.day) }
-        #expect(garden.seeds == 15)
-        #expect(garden.shelves == 1)
-        let bought = garden.buyNextShelf()
-        #expect(bought)
+        garden.settle(Self.log(String(repeating: "T", count: 105)), today: Self.day(105))
+        #expect(garden.seeds == 155)
+        #expect(garden.potCount == 30)
+        for pot in 0..<30 { garden.plant(.daisy, in: pot) }
+        #expect(garden.plants.count == 30)
+        #expect(garden.seeds == 5)
+        let past = garden.plant(.daisy, in: 30)
+        #expect(past == [])
+        let removed = garden.remove(0)
+        #expect(removed == [.removed(pot: 0, kind: .daisy, wasDead: false)])
+        let replanted = garden.plant(.daisy, in: 0)
+        #expect(replanted == [.planted(pot: 0, kind: .daisy, price: 5)])
         #expect(garden.seeds == 0)
-        #expect(garden.shelves == 2)
-        let boughtAgain = garden.buyNextShelf()
-        #expect(!boughtAgain)
     }
 
-    @Test func gardenDaysCountTheRunTheWayTheStreakDoes() {
-        let walk = [
-            (5, StreakVerdict.neutral), (4, .counts), (3, .counts), (2, .missed), (1, .counts),
-        ].map { day, verdict in
-            StreakWalkDay(
-                date: Self.calendar.date(from: DateComponents(year: 2026, month: 12, day: day)) ?? .distantPast,
-                verdict: verdict,
-                isBeforeReset: false
-            )
+    // MARK: - Plants
+
+    @Test("Living plant removed")
+    func livingPlantRemoved() {
+        var garden = Self.daisy(after: "T")
+        let removed = garden.remove(0)
+        #expect(removed == [.removed(pot: 0, kind: .daisy, wasDead: false)])
+        #expect(garden.seeds == 1)
+        #expect(garden.plants.isEmpty)
+        let again = garden.remove(0)
+        #expect(again == [])
+    }
+
+    @Test("Dead plant")
+    func deadPlant() {
+        var garden = Self.daisy(after: "T")
+        Self.live("TMMMMR", &garden)
+        let removed = garden.remove(0)
+        #expect(removed == [.removed(pot: 0, kind: .daisy, wasDead: true)])
+        #expect(garden.seeds == 1)
+        #expect(garden.plants.isEmpty)
+    }
+
+    @Test("A grown plant")
+    func aGrownPlant() {
+        var garden = Self.daisy(after: "T")
+        for pattern in ["TT", "TTT", "TTTT"] {
+            Self.live(pattern, &garden)
+            garden.pour(0)
         }
-        let days = GardenDay.days(from: walk, carried: 0, after: Self.stamp(1), today: Self.stamp(5), calendar: Self.calendar)
-        #expect(days == [
-            Self.day(2, .missed, streak: 0),
-            Self.day(3, .counts, streak: 1),
-            Self.day(4, .counts, streak: 2),
-            Self.day(5, .neutral, streak: 2),
+        #expect(garden.plants[0]?.stage == .grown)
+        Self.live("TTTTT", &garden)
+        let full = garden.pour(0)
+        #expect(full == [.watered(pots: [0], by: .poured)])
+        Self.live("TTTTTMR", &garden)
+        #expect(garden.plants[0]?.condition == .thirsty)
+        Self.live("TTTTTMRT", &garden)
+        let thirsty = garden.pour(0)
+        #expect(thirsty == [.watered(pots: [0], by: .poured), .recovered(plants: 1, by: .poured)])
+        #expect(garden.plants[0]?.stage == .grown)
+        #expect(garden.plants[0]?.condition == .fresh)
+    }
+
+    // MARK: - Settings, time away and access
+
+    @Test("Waters itself")
+    func watersItself() {
+        var garden = Garden()
+        Self.live("T", &garden)
+        let turnedOn = garden.setWatersItself(true)
+        #expect(turnedOn == [])
+        garden.plant(.daisy, in: 0)
+        let changes = Self.live("TT", &garden)
+        #expect(changes == [
+            .seedsPaid(1, reason: .day),
+            .watered(pots: [0], by: .soakedIn),
+            .grew(pot: 0, kind: .daisy, to: .sprout),
+            .canFilled,
+            .watered(pots: [0], by: .itself),
+            .grew(pot: 0, kind: .daisy, to: .leaves),
         ])
+        #expect(garden.water == .poured)
     }
 
-    @Test func aNewGardenOnlySeesTodayButKeepsTheRunBehindIt() {
-        let walk = [(3, StreakVerdict.counts), (2, .counts), (1, .counts)].map { day, verdict in
-            StreakWalkDay(
-                date: Self.calendar.date(from: DateComponents(year: 2026, month: 12, day: day)) ?? .distantPast,
-                verdict: verdict,
-                isBeforeReset: false
-            )
-        }
-        let days = GardenDay.days(from: walk, carried: 4, after: nil, today: Self.stamp(3), calendar: Self.calendar)
-        #expect(days == [Self.day(3, .counts, streak: 7)])
+    @Test("Garden hidden")
+    func gardenHidden() {
+        var garden = Self.daisy(after: "T")
+        let hidden = garden.setHidden(true)
+        #expect(hidden == [])
+        let changes = Self.live("TMMMMMT", &garden)
+        #expect(changes == [.seedsPaid(1, reason: .day)])
+        #expect(garden.seeds == 2)
+        #expect(garden.plants[0]?.stage == .sprout)
+        #expect(garden.plants[0]?.condition == .fresh)
+        #expect(garden.canOffer == nil)
+        let poured = garden.pour(0)
+        let planted = garden.plant(.daisy, in: 1)
+        let removed = garden.remove(0)
+        #expect(poured == [])
+        #expect(planted == [])
+        #expect(removed == [])
     }
 
-    @Test func aSavedGardenComesBackTheSame() throws {
-        var garden = Self.planted()
-        garden.water(0)
+    @Test("Garden turned back on")
+    func gardenTurnedBackOn() {
+        var garden = Self.daisy(after: "T")
+        garden.setHidden(true)
+        Self.live("TMMMMMT", &garden)
+        garden.setHidden(false)
+        let changes = Self.live("TMMMMMTT", &garden)
+        #expect(changes == [.seedsPaid(1, reason: .day), .canFilled])
+        #expect(garden.seeds == 3)
+        let poured = garden.pour(0)
+        #expect(poured == [.watered(pots: [0], by: .poured), .grew(pot: 0, kind: .daisy, to: .leaves)])
+    }
+
+    @Test("No Pillie Plus")
+    func noPilliePlus() {
+        var garden = Self.daisy(after: "T")
+        garden.setLocked(true)
+        #expect(garden.isFrozen)
+        Self.live("TMMMMR", &garden)
+        #expect(garden.plants[0]?.condition == .fresh)
+        garden.setLocked(false)
+        let changes = Self.live("TMMMMRMR", &garden)
+        #expect(changes == [.dried(plants: 1, by: .missedDay)])
+        #expect(garden.plants[0]?.condition == .thirsty)
+    }
+
+    @Test("New phone or reinstall")
+    func newPhoneOrReinstall() throws {
+        var garden = Self.daisy(after: Self.fortnight)
+        Self.live(Self.fortnight + "MMR", &garden)
+        garden.buyCan()
         let saved = try JSONEncoder().encode(garden)
         #expect(try JSONDecoder().decode(Garden.self, from: saved) == garden)
+    }
+
+    @Test("Clock changes and travel")
+    func clockChangesAndTravel() {
+        var garden = Self.daisy(after: "T")
+        Self.live("TTMTR", &garden)
+        let before = garden
+        let again = garden.settle(Self.log("TTMTR"), today: Self.day(5))
+        #expect(again == [])
+        #expect(garden == before)
     }
 }
 #endif

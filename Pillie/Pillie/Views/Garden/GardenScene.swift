@@ -111,17 +111,18 @@ final class GardenScene {
         guard layout.width > 0, let parts = loadedParts() else { return }
         for pot in pots.keys where garden.plants[pot] == nil { pots[pot] = nil }
         for (index, plant) in garden.plants {
+            guard let species = plant.kind.drawn else { continue }
             let placement = placement(for: index)
-            if let pot = pots[index], pot.rig.species == plant.species {
+            if let pot = pots[index], pot.rig.species == species {
                 if moved {
                     pot.placement = placement
                     pot.still = nil
                 }
-                guard pot.rig.growthTarget != Double(plant.stage) || pot.rig.drynessTarget != Double(plant.dryness) else { continue }
-                pot.rig.settle(growth: Double(plant.stage), dryness: Double(plant.dryness))
+                guard pot.rig.growthTarget != plant.growth || pot.rig.drynessTarget != plant.dryness else { continue }
+                pot.rig.settle(growth: plant.growth, dryness: plant.dryness)
                 pot.still = nil
             } else {
-                let rig = PlantRig(species: plant.species, parts: parts, growth: Double(plant.stage), dryness: Double(plant.dryness))
+                let rig = PlantRig(species: species, parts: parts, growth: plant.growth, dryness: plant.dryness)
                 pots[index] = Pot(rig: rig, placement: placement)
             }
         }
@@ -132,8 +133,8 @@ final class GardenScene {
     func grow(to garden: Garden) {
         for (index, plant) in garden.plants {
             guard let pot = pots[index] else { continue }
-            pot.rig.growthTarget = Double(plant.stage)
-            pot.rig.drynessTarget = Double(plant.dryness)
+            pot.rig.growthTarget = plant.growth
+            pot.rig.drynessTarget = plant.dryness
         }
         feedback.watered(bloomed: false)
         wake()
@@ -311,10 +312,10 @@ final class GardenScene {
         pot.rig.water = 0
         pot.soakCooldown = 1.1
         guard let plant = onSoaked(index) else { return }
-        let grew = Double(plant.stage) > pot.rig.growthTarget
-        pot.rig.growthTarget = Double(plant.stage)
-        pot.rig.drynessTarget = Double(plant.dryness)
-        feedback.watered(bloomed: grew && plant.stage == GardenPlant.fullyGrown)
+        let grew = plant.growth > pot.rig.growthTarget
+        pot.rig.growthTarget = plant.growth
+        pot.rig.drynessTarget = plant.dryness
+        feedback.watered(bloomed: grew && plant.stage == .grown)
     }
 
     // MARK: - Pictures

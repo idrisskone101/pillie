@@ -10,19 +10,19 @@ extension Garden {
         let firstDay = today.advanced(by: missed > 0 ? -(days + missed) : 1 - days)
         for index in 0..<days {
             let day = firstDay.advanced(by: index)
-            garden.settle([GardenDay(day: day, verdict: .counts, streak: index + 1)], today: day)
-            let wanted: PlantSpecies = index % 3 == 1 ? .tomato : .daisy
+            garden.settle([GardenDay(day: day, kind: .onTrack, streak: index + 1)], today: day)
+            let wanted: PlantKind = index % 3 == 1 ? .tomato : .daisy
             if let pot = (0..<garden.potCount).first(where: { garden.plants[$0] == nil }) {
-                if !garden.plant(wanted, in: pot) { garden.plant(.daisy, in: pot) }
+                if garden.plant(wanted, in: pot).isEmpty { garden.plant(.daisy, in: pot) }
             }
             guard index < days - 1 || poured || missed > 0 else { continue }
-            for pot in garden.plants.keys { garden.water(pot) }
+            garden.pourAll()
         }
         guard missed > 0 else { return garden }
         let missedDays = (0..<missed).map {
-            GardenDay(day: today.advanced(by: $0 - missed), verdict: .missed, streak: 0)
+            GardenDay(day: today.advanced(by: $0 - missed), kind: .missed, streak: 0)
         }
-        garden.settle(missedDays + [GardenDay(day: today, verdict: .neutral, streak: 0)], today: today)
+        garden.settle(missedDays + [GardenDay(day: today, kind: .rest, streak: 0)], today: today)
         return garden
     }
 }

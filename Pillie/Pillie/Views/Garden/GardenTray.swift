@@ -57,7 +57,7 @@ struct GardenTray<CanDrag: Gesture, PacketDrag: Gesture>: View {
     }
 
     private func packet(_ species: PlantSpecies) -> some View {
-        let affordable = garden.canAfford(species)
+        let affordable = garden.canAfford(species.kind)
         return VStack(spacing: 2) {
             GardenPacket(species: species)
                 .opacity(liftedPacket == species ? 0.18 : affordable ? 1 : 0.45)
@@ -66,7 +66,7 @@ struct GardenTray<CanDrag: Gesture, PacketDrag: Gesture>: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: 11, height: 11)
-                Text(species.seedCost, format: .number.locale(locale))
+                Text(species.kind.row.price, format: .number.locale(locale))
                     .font(.pillie(12, weight: .bold))
                     .foregroundStyle(affordable ? PillieTheme.textPrimary : PillieTheme.textMuted)
             }
@@ -74,7 +74,7 @@ struct GardenTray<CanDrag: Gesture, PacketDrag: Gesture>: View {
         .contentShape(Rectangle())
         .gesture(packetDrag(species))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(verbatim: "\(GardenCopy.name(of: species, locale: locale)), \(GardenCopy.text("garden.seeds.title", locale: locale)), \(species.seedCost.formatted(.number.locale(locale)))"))
+        .accessibilityLabel(Text(verbatim: "\(GardenCopy.name(of: species, locale: locale)), \(GardenCopy.text("garden.seeds.title", locale: locale)), \(species.kind.row.price.formatted(.number.locale(locale)))"))
         .accessibilityIdentifier("gardenPacket.\(species.rawValue)")
     }
 }
