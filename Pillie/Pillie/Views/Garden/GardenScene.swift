@@ -48,6 +48,8 @@ final class GardenScene {
     @ObservationIgnored private var rain: GardenRain?
     @ObservationIgnored private var nextGust: TimeInterval = 2.5
     @ObservationIgnored private var time: TimeInterval = 0
+    /// The marks on the pots are still turning or fading until then, so the clock keeps running.
+    @ObservationIgnored private var marksMoveUntil: TimeInterval = 0
     @ObservationIgnored private var random = SystemRandomNumberGenerator()
     @ObservationIgnored private var link: CADisplayLink?
     @ObservationIgnored private var gustTimer: Task<Void, Never>?
@@ -61,6 +63,11 @@ final class GardenScene {
         var soakCooldown: TimeInterval = 0
         /// The plant's last water as the scene last saw it. A new one grows back what was cut.
         var watered: GardenPlant.Watering?
+        /// Whether it still waits for the water in the can, for the mark on its pot.
+        var thirst: GardenThirst?
+        /// When it took the water, on the scene's clock, so the mark can turn. Nil for a plant
+        /// that had drunk before the scene saw it.
+        var drankAt: TimeInterval?
 
         struct Still {
             let image: Image
@@ -72,35 +79,6 @@ final class GardenScene {
         init(rig: PlantRig, placement: RigPlacement) {
             self.rig = rig
             self.placement = placement
-        }
-    }
-
-    struct PouringCan: Equatable {
-        var point: CGPoint
-        var velocity: CGVector = .zero
-        var held: TimeInterval = 0
-        var tilt: Double = 0
-        var tiltVelocity: Double = 0
-        var owed: Double = 0
-        let hasWater: Bool
-        let width: CGFloat
-
-        var size: CGSize { CGSize(width: width, height: width * 230 / 349) }
-        /// The pouring numbers were tuned for a can 132 wide.
-        var scale: CGFloat { width / 132 }
-
-        var center: CGPoint {
-            CGPoint(x: point.x + 8 * scale, y: point.y - 46 * scale - size.height / 2)
-        }
-
-        var isPouring: Bool { hasWater && tilt < -0.3 }
-
-        /// A point on the can picture, given as a share of its width and height.
-        func point(atShare share: CGPoint) -> CGPoint {
-            let local = CGPoint(x: (share.x - 0.5) * size.width, y: (share.y - 0.5) * size.height)
-            let turn = CGAffineTransform(rotationAngle: tilt)
-            let turned = local.applying(turn)
-            return CGPoint(x: center.x + turned.x, y: center.y + turned.y)
         }
     }
 
@@ -124,6 +102,8 @@ final class GardenScene {
     }
 
     // MARK: - State in
+
+    var isCalm: Bool { calmMotion }
 
     func configure(displayScale: CGFloat, calmMotion: Bool) {
         self.displayScale = displayScale
@@ -154,6 +134,12 @@ final class GardenScene {
                         pot.still = nil
                     }
                 }
+                let thirst = garden.thirst(of: index)
+                if pot.thirst == .waiting, thirst == .watered {
+                    pot.drankAt = time
+                    marksMoveUntil = time + GardenWaterMark.turn + GardenWaterMark.linger + GardenWaterMark.fade
+                }
+                pot.thirst = thirst
                 if pot.rig.growthTarget != plant.growth || pot.rig.drynessTarget != plant.dryness {
                     pot.rig.settle(growth: plant.growth, dryness: plant.dryness)
                     pot.still = nil
@@ -164,6 +150,7 @@ final class GardenScene {
                     rig.crumbSeed = 117 + Double(index) * 31
                     let pot = Pot(rig: rig, placement: placement)
                     pot.watered = plant.watered
+                    pot.thirst = garden.thirst(of: index)
                     pots[index] = pot
                 } catch {
                     Self.log.error("No rig for \(plant.kind.rawValue, privacy: .public): \(String(describing: error), privacy: .public)")
@@ -242,7 +229,7 @@ final class GardenScene {
         for (index, pot) in pots {
             let wind = gust.map { $0.shelf == index / Garden.potsPerShelf ? $0.strength(at: pot.placement.soil.x, width: Double(layout.width), time: time) : 0 } ?? 0
             let tip = fingertip(over: pot)
-            let rained = isRainedOn(pot)
+            let rained = isRainedOn(pot, shelf: index / Garden.potsPerShelf)
             if let still = pot.still, tip == nil, !rained, wind < 0.02 {
                 // One picture a frame, so stepping closer never draws five plants in one frame.
                 if still.detail != detail(of: index), !isSharpening {
@@ -258,14 +245,14 @@ final class GardenScene {
             awake.append((index, pot))
         }
         let shelves = (0..<layout.shelves).map { Double(layout.surfaceY(shelf: $0)) + 3 }
-        let events = water.step(dt: dt, time: time, plants: pots.values.map { ($0.rig, $0.placement) }, shelves: shelves)
-        if events.patters > 0 { feedback.patter() }
+        let plants = pots.map { GardenWater.Plant(rig: $0.value.rig, at: $0.value.placement, shelf: $0.key / Garden.potsPerShelf) }
+        feedback.patter(water.step(dt: dt, plants: plants, shelves: shelves).landings, over: dt)
         for (index, pot) in awake {
             pot.rig.pose()
             if pot.calmFor > 0.4, pot.rig.loose.isEmpty { pot.still = picture(of: pot, detail: detail(of: index)) }
         }
         frame &+= 1
-        if awake.allSatisfy({ $0.pot.still != nil }), !isSharpening, water.drops.isEmpty, water.specks.isEmpty, finger == nil, can == nil, gust == nil, rain == nil, cutLines == cutLinesTarget { rest() }
+        if awake.allSatisfy({ $0.pot.still != nil }), !isSharpening, water.drops.isEmpty, water.specks.isEmpty, finger == nil, can == nil, gust == nil, rain == nil, time >= marksMoveUntil, cutLines == cutLinesTarget { rest() }
     }
 
     /// Stops the clock until the next gust is due.
@@ -345,13 +332,12 @@ final class GardenScene {
             && abs(Double(point.y) - soil.y) < Double(layout.rowHeight) * 1.2
     }
 
-    /// Water is falling in this pot's column, between the shelf above and its own.
-    private func isRainedOn(_ pot: Pot) -> Bool {
+    /// Water meant for this pot's shelf is falling in its column.
+    private func isRainedOn(_ pot: Pot, shelf: Int) -> Bool {
         let soil = pot.placement.soil
         let reach = pot.placement.potWidth * 1.4
-        let top = soil.y - Double(layout.rowHeight) * 1.3
         return water.drops.contains {
-            abs($0.position.x - soil.x) < reach && $0.position.y > top && $0.position.y < pot.placement.shelfY + 4
+            $0.shelf == shelf && abs($0.position.x - soil.x) < reach && $0.position.y < pot.placement.shelfY + 4
         }
     }
 
@@ -363,7 +349,7 @@ final class GardenScene {
     /// `width` is the can's in the scene. Up close the scene is drawn larger, and the can with it.
     func liftCan(at point: CGPoint, hasWater: Bool, width: CGFloat) {
         guard shears == nil else { return }
-        can = PouringCan(point: point, hasWater: hasWater, width: width)
+        can = PouringCan(point: point, hasWater: hasWater, width: width, shelf: aim(at: point))
         feedback.prepare()
         feedback.lift()
         wake()
@@ -371,7 +357,13 @@ final class GardenScene {
 
     func moveCan(to point: CGPoint, velocity: CGVector) {
         can?.point = point
-        can?.velocity = velocity
+        can?.velocity = Vec2(x: Double(velocity.dx), y: Double(velocity.dy))
+        can?.shelf = aim(at: point)
+    }
+
+    /// The shelf a can held at `point` waters: the one up close, or the one her finger is on.
+    private func aim(at point: CGPoint) -> Int {
+        near?.shelf ?? layout.shelf(pouredOnAt: point.y)
     }
 
     func dropCan() {
@@ -382,6 +374,7 @@ final class GardenScene {
     /// clock stopped, every plant drinks at once.
     func startRain() {
         guard rain == nil, can == nil, shears == nil else { return }
+        feedback.prepare()
         feedback.rainStarts()
         let next = GardenRain(shelves: layout.shelves)
         guard !calmMotion, link != nil else {
@@ -413,12 +406,10 @@ final class GardenScene {
     }
 
     private func rainDrops(on shelf: Int) {
-        // Under the shelf above, a drop inside that board's reach would land on it or soak into its pots.
-        let roof = shelf + 1 < layout.shelves ? Double(layout.surfaceY(shelf: shelf + 1)) + 3 + GardenWater.shelfReach + 2 : -Double.infinity
         for index in Self.potIndices(on: shelf) {
             guard let pot = pots[index] else { continue }
             let soil = pot.placement.soil
-            let top = max(soil.y - 66 * Double(layout.unit), roof)
+            let top = soil.y - 66 * Double(layout.unit)
             for _ in 0..<2 {
                 water.emit(
                     at: Vec2(
@@ -426,7 +417,8 @@ final class GardenScene {
                         y: top + Double.random(in: 0...6, using: &random)
                     ),
                     velocity: Vec2(x: Double.random(in: -6...6, using: &random), y: Double.random(in: 40...90, using: &random)),
-                    radius: Double.random(in: 1.5...2.3, using: &random)
+                    radius: Double.random(in: 1.5...2.3, using: &random),
+                    shelf: shelf
                 )
             }
         }
@@ -436,36 +428,25 @@ final class GardenScene {
         Array(shelf * Garden.potsPerShelf..<(shelf + 1) * Garden.potsPerShelf)
     }
 
-    private static let roseHoles: [CGPoint] = [
-        CGPoint(x: 0.07, y: 0.14), CGPoint(x: 0.105, y: 0.20), CGPoint(x: 0.14, y: 0.26),
-        CGPoint(x: 0.085, y: 0.25), CGPoint(x: 0.13, y: 0.16),
-    ]
-
     private func pour(_ dt: TimeInterval) {
-        guard var can else { return }
-        can.held += dt
-        let lean = can.hasWater ? -0.52 : -0.16
-        let target = lean * ramp(can.held, 0, 0.2) + clamp(Double(can.velocity.dx) * 0.0005, -0.18, 0.18)
-        can.tiltVelocity += (180 * (target - can.tilt) - 17 * can.tiltVelocity) * dt
-        can.tilt += can.tiltVelocity * dt
-        if can.isPouring {
-            let size = Double(can.scale)
-            can.owed += dt * 64
-            while can.owed > 1 {
-                can.owed -= 1
-                let hole = Int.random(in: Self.roseHoles.indices, using: &random)
-                let mouth = can.point(atShare: Self.roseHoles[hole])
-                water.emit(
-                    at: Vec2(x: Double(mouth.x) + Double.random(in: -0.75...0.75, using: &random), y: Double(mouth.y)),
-                    velocity: Vec2(
-                        x: (-52 + Double(hole) * 7 + Double.random(in: -4.5...4.5, using: &random)) * size + Double(can.velocity.dx) * 0.3,
-                        y: (78 + Double(hole) * 6 + Double.random(in: 0...26, using: &random)) * size + Double(can.velocity.dy) * 0.2
-                    ),
-                    radius: (1.9 + Double.random(in: 0...1.1, using: &random)) * 0.8
-                )
-            }
+        can?.pour(dt, into: water, using: &random)
+    }
+
+    /// The mark on a pot's face: a drop that fills while a plant waits for its water, then a tick.
+    /// The ticks stay while any plant still waits, so a half-watered wall reads at a glance, and
+    /// leave a moment after the last plant has drunk.
+    func waterMark(of index: Int) -> GardenWaterMark? {
+        guard let pot = pots[index], let thirst = pot.thirst else { return nil }
+        switch thirst {
+        case .waiting:
+            return .waiting(filled: min(1, pot.rig.water))
+        case .watered:
+            let since = pot.drankAt.map { time - $0 }
+            if pots.values.contains(where: { $0.thirst == .waiting }) { return .watered(since: since, leaving: 0) }
+            guard let lastDrink = pots.values.compactMap(\.drankAt).max() else { return nil }
+            let leaving = (time - lastDrink - GardenWaterMark.turn - GardenWaterMark.linger) / GardenWaterMark.fade
+            return leaving < 1 ? .watered(since: since, leaving: max(0, leaving)) : nil
         }
-        self.can = can
     }
 
     private func soak(_ index: Int, _ pot: Pot, dt: TimeInterval) {

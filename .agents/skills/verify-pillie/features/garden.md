@@ -466,8 +466,10 @@ names such a case and judges it by the float64 run only (green bean and coriande
 - `garden-closer.flow`: steps closer to the second shelf from a tap on its middle pot, slides
   to the last pot, steps back, then does the same step with `rm=1`. `01-record.mp4` and
   `02-record.mp4` hold the moves.
-- `garden-water.flow`: watering beside board section 6. The can dragged over `#gardenPot0`
-  with the `drag` step grows it a stage and offers Water the rest; Water the rest rains down
+- `garden-water.flow`: watering beside board section 6. The can dragged straight onto
+  `#gardenPot0` with the `drag` step grows it a stage and offers Water the rest, a pot on the
+  next shelf and one up close drink the same way, and the shots show the drop on each pot
+  still waiting and the tick on each that drank; Water the rest rains down
   four shelves to "All watered"; an empty can dragged anyway changes nothing; a garden that
   waters itself has no can.
 - `garden-wall.flow`: the wall beside board section 5. An empty first shelf with the next

@@ -79,6 +79,9 @@ struct GardenSceneView: View {
                 PlantPainter.draw(living.rig, at: living.placement, in: &row)
             }
         }
+        for index in pots {
+            scene.waterMark(of: index)?.draw(on: layout.potFrame(index), calm: scene.isCalm, in: &row)
+        }
         guard scene.cutLines > 0 else { return }
         for index in pots {
             guard let placement = scene.pots[index]?.placement else { continue }

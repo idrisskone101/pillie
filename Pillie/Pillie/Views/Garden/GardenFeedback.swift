@@ -1,7 +1,8 @@
+import CoreHaptics
 import UIKit
 
 /// The garden's touch language, by the prototype's names (`HAP` in the engine): a tick when a
-/// finger meets a leaf, a patter while water lands, and when a plant drinks a soft knock as it
+/// finger meets a leaf, a tap for every drop that lands, and when a plant drinks a soft knock as it
 /// perks up, a medium one as it grows, and the success beat as a bloom opens. The shears snip
 /// with a rigid knock. Stepping back from a shelf is a soft tap as it sets off and a light one
 /// as it settles on the wall.
@@ -15,9 +16,22 @@ final class GardenFeedback {
     private let notification = UINotificationFeedbackGenerator()
     private var lastBrush: TimeInterval = 0
 
+    /// Plays the drops. Nil on hardware without it, where the soft generator stands in.
+    private var engine: CHHapticEngine?
+
     func prepare() {
         selection.prepare()
         soft.prepare()
+        startEngine()
+    }
+
+    private func startEngine() {
+        guard engine == nil, CHHapticEngine.capabilitiesForHardware().supportsHaptics, let engine = try? CHHapticEngine() else { return }
+        engine.playsHapticsOnly = true
+        engine.isAutoShutdownEnabled = true
+        engine.resetHandler = { [weak engine] in try? engine?.start() }
+        guard (try? engine.start()) != nil else { return }
+        self.engine = engine
     }
 
     func brush() {
@@ -42,8 +56,45 @@ final class GardenFeedback {
         light.impactOccurred()
     }
 
-    func patter() {
-        soft.impactOccurred(intensity: 0.35)
+    /// One tap for each drop that landed this frame, spread over the frame so two never land as
+    /// one. A drop on a leaf is crisp, one in the soil dull, one on the board a light click, and a
+    /// bigger drop lands harder. Rain lands more drops than a hand can tell apart, so a frame
+    /// plays four at most.
+    func patter(_ landings: [WaterEvents.Landing], over frame: TimeInterval) {
+        let landings = landings.prefix(4)
+        guard !landings.isEmpty else { return }
+        guard let engine else {
+            soft.impactOccurred(intensity: 0.35)
+            return
+        }
+        let events = landings.enumerated().map { index, landing in
+            let size = Float(min(1, max(0, (landing.radius - 1.2) / 1.2)))
+            let (intensity, sharpness): (Float, Float) = switch landing.on {
+            case .plant: (0.42 + 0.28 * size, 0.55)
+            case .soil: (0.5 + 0.3 * size, 0.15)
+            case .shelf: (0.3 + 0.15 * size, 0.85)
+            }
+            return CHHapticEvent(
+                eventType: .hapticTransient,
+                parameters: [
+                    CHHapticEventParameter(parameterID: .hapticIntensity, value: intensity),
+                    CHHapticEventParameter(parameterID: .hapticSharpness, value: sharpness),
+                ],
+                relativeTime: frame * Double(index) / Double(landings.count)
+            )
+        }
+        do {
+            let player = try engine.makePlayer(with: CHHapticPattern(events: events, parameters: []))
+            do {
+                try player.start(atTime: CHHapticTimeImmediate)
+            } catch {
+                // The engine stops when it has been idle and when the app leaves the foreground.
+                try engine.start()
+                try player.start(atTime: CHHapticTimeImmediate)
+            }
+        } catch {
+            soft.impactOccurred(intensity: 0.35)
+        }
     }
 
     /// What one drink did to a plant.

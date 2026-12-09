@@ -133,6 +133,15 @@ struct GardenLayout: Equatable {
         return CGPoint(x: frame.midX, y: frame.minY + frame.height * Pot.soil)
     }
 
+    /// The shelf a can held with the finger at `y` pours on: the one whose pots the finger is on
+    /// or just under. A finger a quarter of a row under a board still means that board, so she
+    /// can hold the can below a pot and watch the water land.
+    func shelf(pouredOnAt y: CGFloat) -> Int {
+        guard rowHeight > 0 else { return 0 }
+        let above = (surfaceY(shelf: 0) + rowHeight * 0.25 - y) / rowHeight
+        return min(shelves - 1, max(0, Int(above.rounded(.down))))
+    }
+
     /// What one shelf may draw on: its row, the board's shadow below it, and as far up as the
     /// board's scene reaches. A tall plant reaches the front of the shelf above and stops there.
     func sceneBox(shelf: Int) -> CGRect {

@@ -12,11 +12,11 @@ import UIKit
 
 final class PillieShieldConfigurationExtension: ShieldConfigurationDataSource {
     private enum Palette {
-        static let background   = UIColor(red: 253/255, green: 252/255, blue: 248/255, alpha: 1) // #FDFCF8 cream
-        static let title        = UIColor(red: 41/255,  green: 37/255,  blue: 36/255,  alpha: 1) // #292524
-        static let subtitle     = UIColor(red: 120/255, green: 113/255, blue: 108/255, alpha: 1) // #78716C
-        static let primaryBtnBg = UIColor(red: 41/255,  green: 37/255,  blue: 36/255,  alpha: 1) // #292524
-        static let coralLight   = UIColor(red: 255/255, green: 240/255, blue: 237/255, alpha: 1) // #FFF0ED
+        static let glassTint = UIColor(red: 41/255, green: 37/255, blue: 36/255, alpha: 0.35) // #292524
+        static let title = UIColor(red: 253/255, green: 252/255, blue: 248/255, alpha: 1) // #FDFCF8
+        static let subtitle = UIColor(red: 253/255, green: 252/255, blue: 248/255, alpha: 0.78) // #FDFCF8
+        static let buttonBackground = UIColor(red: 41/255, green: 37/255, blue: 36/255, alpha: 1) // #292524
+        static let buttonLabel = UIColor(red: 255/255, green: 183/255, blue: 178/255, alpha: 1) // #FFB7B2
     }
 
     private let defaults = AppGroupConstants.sharedDefaults
@@ -55,23 +55,19 @@ final class PillieShieldConfigurationExtension: ShieldConfigurationDataSource {
         BlockerInterventionSharedState().recordIntercept()
 
         let reason = blockingReason.trimmingCharacters(in: .whitespacesAndNewlines)
-        let subtitleText: String
-        if reason.isEmpty {
-            subtitleText = "\n\(localized("shield.subtitle"))\n\(localized("shield.secondary"))"
-        } else {
-            subtitleText = "\n\(reason)\n\(localized("shield.secondary"))"
-        }
+        let first = reason.isEmpty ? localized("shield.subtitle") : reason
+        let subtitleText = "\n\(first)\n\n\(localized("shield.secondary"))"
 
         return ShieldConfiguration(
-            backgroundBlurStyle: .systemUltraThinMaterialLight,
-            backgroundColor: Palette.coralLight,
-            // The asset carries transparent headroom so the badge renders lower
-            // in the system's fixed icon frame; the leading title newline drops
-            // the text block with it. Both are deliberate — the stock layout
-            // sits too high on the shield.
+            // The tint must stay translucent, since an opaque background color
+            // hides the blur. The colors are fixed because the system renders
+            // the shield outside our process, so dynamic light/dark colors
+            // cannot be trusted.
+            backgroundBlurStyle: .systemThinMaterialDark,
+            backgroundColor: Palette.glassTint,
             icon: UIImage(named: "ShieldIcon"),
             title: ShieldConfiguration.Label(
-                text: "\n\(localized("shield.title"))",
+                text: "\(localized("shield.title")) ✨",
                 color: Palette.title
             ),
             subtitle: ShieldConfiguration.Label(
@@ -80,9 +76,9 @@ final class PillieShieldConfigurationExtension: ShieldConfigurationDataSource {
             ),
             primaryButtonLabel: ShieldConfiguration.Label(
                 text: localized("shield.primary_action"),
-                color: .white
+                color: Palette.buttonLabel
             ),
-            primaryButtonBackgroundColor: Palette.primaryBtnBg
+            primaryButtonBackgroundColor: Palette.buttonBackground
         )
     }
 }
