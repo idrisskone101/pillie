@@ -1,5 +1,6 @@
 import SwiftData
 import SwiftUI
+import os
 
 /// The Garden tab: the wall of shelves, and under it the tray with the can, the shears and Seeds.
 /// The can is dragged up onto the shelves, so the tray sits where a thumb starts.
@@ -421,9 +422,11 @@ struct GardenView: View {
 
     private var packetDrag: some Gesture {
         DragGesture(minimumDistance: 6, coordinateSpace: .named(Self.space))
-            .onChanged { packetAt = $0.location }
+            .onChanged { packetAt = $0.location; os.Logger(subsystem: "com.idrisskone.pillie", category: "garden").notice("ZZ changed \($0.location.x) \($0.location.y)") }
             .onEnded { drag in
                 packetAt = nil
+                let zz = scenePoint(drag.location)
+                os.Logger(subsystem: "com.idrisskone.pillie", category: "garden").notice("ZZ ended \(drag.location.x) \(drag.location.y) scene \(zz.x) \(zz.y) origin \(scene.origin.y) in \(shelvesInView.lowerBound)..\(shelvesInView.upperBound) pot \(String(describing: layout.pot(at: zz, in: shelvesInView))) frame3 \(String(describing: layout.potFrame(3)))")
                 guard let pot = layout.pot(at: scenePoint(drag.location), in: shelvesInView) else { return }
                 tapPot(pot)
             }

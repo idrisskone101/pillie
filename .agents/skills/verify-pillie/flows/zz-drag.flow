@@ -1,0 +1,14 @@
+openurl "pillie://debug/garden?seeds=13&shelves=2&planted=3&carry=daffodil"
+wait id gardenCancelCarry 10
+sleep 1
+touch -x 324 -y 712 --down
+touch -x 322 -y 690 --down
+touch -x 310 -y 650 --down
+touch -x 290 -y 610 --down
+touch -x 271 -y 590 --down
+sleep 1
+shot mid
+touch -x 271 -y 590 --up
+sleep 1
+shot after
+wait label "Seeds, 3" 5
