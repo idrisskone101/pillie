@@ -1,0 +1,23 @@
+# ADR 0008, 2026-12-08: no early_gift_code in the offering metadata means no
+# gift. Nothing starts and the install keeps legacy terms.
+
+launch
+openurl pillie://debug/trial-clear
+launch
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+openurl pillie://debug/early-gift?day=0&code=0&lang=en
+launch
+wait text Today 20
+sleep 3
+expect-not id earlyGift
+expect-not id homeEarlyGiftStrip
+shot no-code-day-0
+
+openurl pillie://debug/early-gift?day=31&code=0&lang=en
+launch
+wait text Today 20
+sleep 3
+expect-not id earlyGift
+shot no-code-day-31
+openurl pillie://debug/trial-clear

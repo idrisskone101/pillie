@@ -265,8 +265,7 @@ final class ProductAnalyticsTelemetryPaywallTests: XCTestCase {
                 .homeBlockingCard,
                 .trialEnd,
                 .plusUpsell,
-                .onboardingVerification,
-                .legacySunset
+                .onboardingVerification
             ].map(\.rawValue)
         )
     }
@@ -398,10 +397,9 @@ final class ProductAnalyticsTelemetryPaywallTests: XCTestCase {
             .home,
             .trialEnd,
             .upsell,
-            .onboarding,
-            .legacySunset
+            .onboarding
         ])
-        XCTAssertEqual(recorder.surfaceEvents.map { $0.isPlus }, Array(repeating: true, count: 8))
+        XCTAssertEqual(recorder.surfaceEvents.map { $0.isPlus }, Array(repeating: true, count: 7))
     }
 
     func testAppLaunchReadsResolvedPlusAccessAtCaptureTime() {

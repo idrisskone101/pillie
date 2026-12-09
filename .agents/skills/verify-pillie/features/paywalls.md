@@ -96,16 +96,20 @@ CTA, a reassurance line, and Restore · Terms · Privacy. The board is a
   keeps the board it opened on, so Plus turning on does not drop the screen.
   `Services/Paywall/PaywallSuccess.swift`, `Views/Paywall/PaywallSuccessSheet.swift`,
   `Views/Paywall/PaywallPhoneMockup.swift`.
-- `paywall-legacy-sunset` (ADR 0008, December 2026) — a non-paying
-  pre-cutover install gets 7 more free days from its first v3 open: a
-  thank-you notice over Home once (`#legacySunsetNotice`), the "Free until"
-  chip (`#legacySunsetChip`) and countdown strip (`#homeLegacySunsetStrip`),
-  then the plans screen (moment `legacySunset(.free)`: classic layout with
-  Close for every design arm, no experiment exposure) and after the last free
-  day the wall (moment `legacySunset(.ended)`: classic, no Close). Lifetime
-  shows only with an `early_user` offering. Debug
-  `pillie://debug/legacy-sunset?day=0|4|7|8&lifetime=1|0&grant=1|0`.
-  `Services/LegacySunset/`, `Views/LegacySunset/`.
+- `early-gift` (ADR 0008, 2026-12-08) — not a paywall board. A pre-cutover
+  install with no Plus and no trial, when the RevenueCat offering metadata
+  has `early_gift_code`, is gifted lifetime Pillie Plus. The gift screen
+  (`#earlyGift`): coral gradient, a gift tile, a ticket card
+  (`#earlyGiftTicket`), three rows, "Claim my gift" (`#earlyGiftClaim`) and
+  Later (`#earlyGiftLater`). It shows once over Home before What's New, and
+  the Home strip slot row (`#homeEarlyGiftStrip`, Open `#homeEarlyGiftOpen`)
+  reopens it for 30 days. From day 31 it replaces the root without Later,
+  with Restore purchases (`#earlyGiftRestore`). Claim opens Apple's offer
+  code redemption, so never tap it on the simulator: `claimed=1` on the
+  debug link turns Plus on instead, and the thank-you (`#earlyGiftThanks`,
+  done `#earlyGiftThanksDone`) follows. `#earlyGiftTypedCode` shows the code
+  only when the redemption URL did not open. `Services/EarlyGift/*.swift`,
+  `Views/EarlyGift/*.swift`, `Views/Home/EarlyGiftStrip.swift`.
 - `paywall-commerce-access-verification` — a transient full-screen loading
   gate (`#commerceAccessVerification`) shown (a) at the app root right after
   onboarding, before `MainTabView`, while RevenueCat resolves, and (b) inside
@@ -137,6 +141,16 @@ CTA, a reassurance line, and Restore · Terms · Privacy. The board is a
   the Today indicator and `TrialStatusSheet` three days in ("5 days left",
   "Day 3"), and the hard trial-end wall, with no "14 days" on any of them. The
   wall is the honest paywall board, which names no length.
+- `flows/early-gift-offer.flow` — day 0: the gift screen before What's New,
+  Later, the Home row, no return after a relaunch, Open reopens it, day 27.
+- `flows/early-gift-thanks.flow` — `claimed=1` on day 10 and on the day-31
+  wall: the thank-you once, then Home without the gift row.
+- `flows/early-gift-required.flow` — day 31 with and without a trial grant:
+  no Later, Restore purchases, back after a relaunch; day 30 still waits.
+- `flows/early-gift-off.flow` — `code=0` (no metadata): no gift on day 0 or
+  day 31.
+- `flows/early-gift-locales.flow` — the gift screen and the thank-you in
+  German and Japanese.
 - `flows/paywall-restore.flow` — every restore outcome without RevenueCat,
   through `pillie://debug/restore-outcome?result=error|none|restored|clear`.
   On the hard trial-end board: error alert, then Try again into the
@@ -193,19 +207,6 @@ CTA, a reassurance line, and Restore · Terms · Privacy. The board is a
   the S3 purchase label wraps inside the capsule, scrolled copy fades out under
   the top fade before the status bar and the X, and the classic days badge
   grows with its digits.
-- `flows/legacy-sunset-notice.flow`, `legacy-sunset-home.flow`,
-  `legacy-sunset-plans.flow`, `legacy-sunset-wall.flow` (ADR 0008) — the
-  thank-you notice with and without the early price, and that it stays
-  closed after a relaunch; the chip and strip on days 4, 6 and 7; the plans
-  screen from the strip and the chip, Lifetime first only with
-  `lifetime=1`; the wall after a relaunch on day 8, with and without a trial
-  grant. Every `/legacy-sunset` link puts the notice back up, so each step
-  closes it first. The fixture price is $34.99.
-- `flows/legacy-sunset-locales.flow` (ADR 0008) — the notice and the plans
-  screen in German and Japanese through `lang=de` and `lang=ja`. It checks
-  the words only, since the storefront sets the price.
-- `flows/legacy-sunset-review-shot.flow` (ADR 0008) — the plans screen with
-  the early Lifetime selected, for the product's App Review screenshot.
 - Not driven by a flow, and why:
   - `paywall-plus-upsell` is reachable only from `features/settings.md`'s
     locked rows on a free account, not from a debug deep link, and its
@@ -228,7 +229,8 @@ CTA, a reassurance line, and Restore · Terms · Privacy. The board is a
 
 ## Gotchas
 
-- **Never tap** `paywall.action.upgrade` ("Get Pillie Plus"), a recurrence
+- **Never tap** `#earlyGiftClaim` (it opens Apple's offer code redemption),
+  `paywall.action.upgrade` ("Get Pillie Plus"), a recurrence
   toggle's underlying purchase button, `#commerceAccessRestoreButton`, or a
   `PlusUpsellSheet`'s "Restore" — the scheme's `Configuration.storekit` has
   real sandbox products, and a completed purchase/restore flips

@@ -302,10 +302,10 @@ enum DebugQA {
             UserDefaults.standard.removeObject(forKey: TrialExpiryWarningDelivery.sentDaysStorageKey)
             UserDefaults.standard.removeObject(forKey: TrialEndPaywallAutoPresentation.shownStorageKey)
             UserDefaults.standard.removeObject(forKey: HonestPaywallScreen.debugSuccessStateKey)
-            UserDefaults.standard.removeObject(forKey: LegacySunsetNoticeContent.shownStorageKey)
+            UserDefaults.standard.removeObject(forKey: EarlyGiftContent.offerShownStorageKey)
             SubscriptionManager.shared.debugOverrideTrialGrantDate(nil)
             SubscriptionManager.shared.debugSetHardPaywallEnabled(nil)
-            SubscriptionManager.shared.debugSetLegacySunset(start: nil)
+            SubscriptionManager.shared.debugSetEarlyGift(start: nil, code: nil)
         }
 
         reconcile(store: store)
@@ -348,11 +348,16 @@ enum DebugQA {
         NotificationCenter.default.post(name: .pillieDebugQADidApply, object: nil)
     }
 
-    /// `pillie://debug/legacy-sunset?day=0|4|7|8&lifetime=1|0&grant=1|0`: an
-    /// onboarded, non-paying pre-cutover install on that day of its sunset.
-    /// `lifetime=1` shows the early lifetime row at the fixture price;
-    /// `grant=0` drops the old trial grant, the lapsed-entitlement edge case.
-    static func applyLegacySunset(day: Int, showsEarlyLifetime: Bool, keepsTrialGrant: Bool, store: PillStore) {
+    /// The code the debug link offers, since the Test Store offering has none.
+    static let earlyGiftFixtureCode = "PILLIEGIFT"
+
+    /// `pillie://debug/early-gift?day=0|10|27|30|31&code=1|0&claimed=1|0&grant=1|0`:
+    /// an onboarded, non-paying pre-cutover install on that day of its gift
+    /// (31 is the wall). `code=0` is missing metadata: no gift starts.
+    /// `claimed=1` turns Plus on a moment later, as a redeemed code would,
+    /// since offer codes cannot be redeemed on the simulator. `grant=0` drops
+    /// the old trial grant, the lapsed-entitlement edge case.
+    static func applyEarlyGift(day: Int, hasCode: Bool, claims: Bool, keepsTrialGrant: Bool, store: PillStore) {
         completeOnboarding()
         persistInstallCohort(.preCutover)
         store.replacePack(with: .marketingScreenshot())
@@ -368,12 +373,17 @@ enum DebugQA {
             termsCohort: .preCutover
         )
         manager.updateActiveDaySchedule(pack: store.activePack)
-        manager.debugSetLegacySunset(
-            start: calendar.date(byAdding: .day, value: -day, to: PillieClock.now),
-            earlyLifetimePrice: showsEarlyLifetime ? "$34.99" : nil
+        manager.debugSetEarlyGift(
+            start: hasCode ? calendar.date(byAdding: .day, value: -day, to: PillieClock.now) : nil,
+            code: hasCode ? earlyGiftFixtureCode : ""
         )
         reconcile(store: store)
         NotificationCenter.default.post(name: .pillieDebugQADidApply, object: nil)
+        guard claims else { return }
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(8))
+            manager.setPlusForTesting(true)
+        }
     }
 
     static func applyPillPack(_ regimen: PackRegimen, cycleDay: Int, store: PillStore) {
@@ -409,8 +419,8 @@ enum DebugQA {
         UserDefaults.standard.removeObject(forKey: TrialEndPaywallAutoPresentation.shownStorageKey)
         UserDefaults.standard.removeObject(forKey: TrialEndPaywallAutoPresentation.rollbackShownStorageKey)
         UserDefaults.standard.removeObject(forKey: HonestPaywallScreen.debugSuccessStateKey)
-        UserDefaults.standard.removeObject(forKey: LegacySunsetNoticeContent.shownStorageKey)
-        SubscriptionManager.shared.debugSetLegacySunset(start: nil)
+        UserDefaults.standard.removeObject(forKey: EarlyGiftContent.offerShownStorageKey)
+        SubscriptionManager.shared.debugSetEarlyGift(start: nil, code: nil)
     }
 
     private static func persistInstallCohort(_ cohort: TrialTermsCohort) {

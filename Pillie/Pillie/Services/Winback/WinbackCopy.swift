@@ -36,8 +36,6 @@ enum WinbackCopy {
         switch (slot, variant) {
         case (.dayAfter, .notAReminder):
             "\(prefix).slot2.challenger.body"
-        case (.dayAfter, .freeRemindersEnded):
-            "\(prefix).slot2.free_reminders_ended.body"
         case (_, .blocker):
             "\(prefix).slot\(slot.rawValue).blocker.body"
         case (.lastNote, .new):

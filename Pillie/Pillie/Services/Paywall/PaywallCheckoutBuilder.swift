@@ -121,8 +121,7 @@ enum PaywallCheckoutBuilder {
         let key = switch (moment, intent) {
         case (_, .lifetime): "paywall.stack.footer.one_payment"
         case (.duringTrial, .subscribe): "paywall.footer.charged_today"
-        case (.trialEnded, .subscribe), (.settingsFree, .subscribe), (.legacySunset, .subscribe):
-            "paywall.footer.cancel_anytime"
+        case (.trialEnded, .subscribe), (.settingsFree, .subscribe): "paywall.footer.cancel_anytime"
         }
         return commerce(key, locale)
     }
@@ -132,13 +131,12 @@ enum PaywallCheckoutBuilder {
         intent: PaywallPurchaseIntent
     ) -> String {
         switch (verb, intent) {
-        // The sunset verbs only ever render in the classic layout.
-        case (.keep, .subscribe(.year)), (.keepReminders, .subscribe(.year)): "paywall.cta.keep_plus.billed_yearly"
-        case (.keep, .subscribe(.month)), (.keepReminders, .subscribe(.month)): "paywall.cta.keep_plus.billed_monthly"
-        case (.keep, .lifetime), (.keepReminders, .lifetime): "paywall.cta.keep_plus.once"
-        case (.get, .subscribe(.year)), (.getRemindersBack, .subscribe(.year)): "paywall.cta.get_plus.billed_yearly"
-        case (.get, .subscribe(.month)), (.getRemindersBack, .subscribe(.month)): "paywall.cta.get_plus.billed_monthly"
-        case (.get, .lifetime), (.getRemindersBack, .lifetime): "paywall.cta.get_plus.once"
+        case (.keep, .subscribe(.year)): "paywall.cta.keep_plus.billed_yearly"
+        case (.keep, .subscribe(.month)): "paywall.cta.keep_plus.billed_monthly"
+        case (.keep, .lifetime): "paywall.cta.keep_plus.once"
+        case (.get, .subscribe(.year)): "paywall.cta.get_plus.billed_yearly"
+        case (.get, .subscribe(.month)): "paywall.cta.get_plus.billed_monthly"
+        case (.get, .lifetime): "paywall.cta.get_plus.once"
         }
     }
 

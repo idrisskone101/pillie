@@ -39,8 +39,8 @@ struct HomeView: View {
     @State private var blockingPaywallSurface: AnalyticsPaywallSurface = .homeBlockingCard
     @State private var showTrialStatusSheet = false
     @State private var showTrialKeepPlusPaywall = false
-    @State private var showLegacySunsetPlans = false
     @State private var showPlusSetup = false
+    @State private var showEarlyGift = false
     @State private var trialEndPaywallPresentation = TrialEndPaywallPresentationState()
     #if DEBUG
     @State private var showDeveloperMenu = false
@@ -213,16 +213,16 @@ struct HomeView: View {
             locale: locale,
             hardPaywallEnabled: SubscriptionManager.shared.hardPaywallEnabled,
             termsCohort: SubscriptionManager.shared.trialTermsCohort,
-            legacySunset: SubscriptionManager.shared.legacySunsetPhase(now: trialEndEvaluationDate)
+            earlyGift: SubscriptionManager.shared.earlyGiftPhase(now: trialEndEvaluationDate)
         )
     }
 
-    /// The chip and strip for a grandfathered install's 7 free days, or nil
-    /// outside them and for anyone with Plus.
-    private var legacySunsetContent: LegacySunsetHomeContent? {
+    /// The row for a grandfathered install's unclaimed gift, or nil outside
+    /// its waiting days and for anyone with Plus.
+    private var earlyGiftContent: EarlyGiftHomeContent? {
         let manager = SubscriptionManager.shared
-        guard !manager.hasPlusAccess, let sunset = manager.activeLegacySunset else { return nil }
-        return LegacySunsetHomeContent.make(sunset: sunset, calendar: .current, now: Date(), locale: locale)
+        guard !manager.hasPlusAccess else { return nil }
+        return EarlyGiftHomeContent.make(phase: manager.earlyGiftPhase(), locale: locale)
     }
 
     private var trialEndEvaluationDate: Date {
@@ -267,7 +267,7 @@ struct HomeView: View {
                 forKey: TrialEndPaywallAutoPresentation.shownStorageKey),
             rollbackAlreadyShown: UserDefaults.standard.bool(
                 forKey: TrialEndPaywallAutoPresentation.rollbackShownStorageKey),
-            legacySunset: SubscriptionManager.shared.legacySunsetPhase(now: trialEndEvaluationDate),
+            earlyGift: SubscriptionManager.shared.earlyGiftPhase(now: trialEndEvaluationDate),
             calendar: Calendar.current,
             now: trialEndEvaluationDate
         ), trialEndPaywallContent != nil else { return }
@@ -299,7 +299,7 @@ struct HomeView: View {
     /// button) would show this pass. Feeds the Review Prompt's `higherPriorityCardShowing` input so the
     /// lowest-priority rating ask yields — at most one ask per Home visit (#132).
     private var higherPriorityCardShowing: Bool {
-        legacySunsetContent != nil || protectionOffContent != nil || blockingCardContent != nil
+        earlyGiftContent != nil || protectionOffContent != nil || blockingCardContent != nil
             || store.isRefillDue
     }
 
@@ -362,7 +362,7 @@ struct HomeView: View {
             streak: store.currentStreak,
             strip: HomeStrip.first(
                 remindersOff: store.firstReminderHandoff == .remindersOff,
-                legacySunset: legacySunsetContent,
+                earlyGift: earlyGiftContent,
                 plusSetup: plusSetupProgress.showsStrip(
                     inTrial: trialPresentation != nil,
                     finished: plusSetupFinished
@@ -429,14 +429,6 @@ struct HomeView: View {
                             }
                         )
                         .accessibilityIdentifier("trialIndicator")
-                        .padding(.top, 14)
-                        .modifier(FadeInUp(appeared: appeared, delay: 0.05))
-                        .transition(ctaStateTransition)
-                    } else if let sunset = legacySunsetContent {
-                        TrialIndicatorBadge(label: sunset.chipLabel) {
-                            showLegacySunsetPlans = true
-                        }
-                        .accessibilityIdentifier("legacySunsetChip")
                         .padding(.top, 14)
                         .modifier(FadeInUp(appeared: appeared, delay: 0.05))
                         .transition(ctaStateTransition)
@@ -521,10 +513,6 @@ struct HomeView: View {
         .onChange(of: SubscriptionManager.shared.trialGrantDate) { _, _ in
             autoPresentTrialEndPaywallIfNeeded()
         }
-        // A legacy sunset ends at local midnight with Plus Access already off.
-        .onChange(of: SubscriptionManager.shared.trialEndTerms) { _, _ in
-            autoPresentTrialEndPaywallIfNeeded()
-        }
         .onChange(of: SubscriptionManager.shared.hasPlusAccess) { previous, current in
             guard TrialEndPaywallAutoPresentation.shouldReevaluate(
                 previousPlusAccess: previous,
@@ -580,18 +568,18 @@ struct HomeView: View {
                 onDismiss: { trialEndPaywallPresentation.dismiss() }
             )
         }
+        .fullScreenCover(isPresented: $showEarlyGift) {
+            EarlyGiftFlow(
+                mode: .offer,
+                onLater: { showEarlyGift = false },
+                onFinish: { showEarlyGift = false }
+            )
+        }
         .sheet(isPresented: $showPlusSetup) {
             PlusSetupSheet(opening: .opening(for: plusSetupProgress))
                 .presentationDragIndicator(.hidden)
                 .presentationBackground(PillieTheme.bg)
                 .presentationCornerRadius(PillieTheme.cardRadius)
-        }
-        .fullScreenCover(isPresented: $showLegacySunsetPlans) {
-            HonestPaywallHost(
-                entry: .legacySunset,
-                surface: .legacySunset,
-                onDismiss: { showLegacySunsetPlans = false }
-            )
         }
         .fullScreenCover(isPresented: $showTrialKeepPlusPaywall) {
             HonestPaywallHost(
@@ -720,8 +708,8 @@ struct HomeView: View {
 
     private func handleStripAction(_ action: HomeStrip.Action) {
         switch action {
-        case .openLegacySunsetPlans:
-            showLegacySunsetPlans = true
+        case .openEarlyGift:
+            showEarlyGift = true
         case .openPlusSetup:
             showPlusSetup = true
         case .protectionOffPrimary:

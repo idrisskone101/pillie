@@ -19,10 +19,7 @@ struct PaywallOfferingsSnapshot: Equatable {
     /// be tested again, but neither paywall design sells it for now.
     static let sellsLifetime = false
 
-    /// `earlyLifetime` reads Lifetime from the `early_user` offering for the
-    /// legacy sunset's plans, and only there. Without that package the row is
-    /// gone, whatever `sellsLifetime` says.
-    static func parse(_ offerings: Offerings?, earlyLifetime: Bool = false) -> PaywallOfferingsSnapshot? {
+    static func parse(_ offerings: Offerings?) -> PaywallOfferingsSnapshot? {
         guard let offering = offerings?.current else { return nil }
 
         guard let annualPackage = PilliePlusPackageResolver.resolve(
@@ -42,18 +39,12 @@ struct PaywallOfferingsSnapshot: Equatable {
 
         let annualProduct = annualPackage.storeProduct
         let monthlyProduct = monthlyPackage.storeProduct
-        let lifetimePackage = if earlyLifetime {
-            PaywallPurchaseBridge.earlyLifetimePackage(in: offerings)
-        } else if sellsLifetime {
-            PilliePlusPackageResolver.resolve(
-                plan: .lifetime,
-                preferredPackage: offering.lifetime,
-                availablePackages: offering.availablePackages,
-                productIdentifier: \Package.storeProduct.productIdentifier
-            )
-        } else {
-            Package?.none
-        }
+        let lifetimePackage = !sellsLifetime ? nil : PilliePlusPackageResolver.resolve(
+            plan: .lifetime,
+            preferredPackage: offering.lifetime,
+            availablePackages: offering.availablePackages,
+            productIdentifier: \Package.storeProduct.productIdentifier
+        )
 
         return PaywallOfferingsSnapshot(
             annualPrice: annualProduct.price,
