@@ -32,17 +32,37 @@ final class GardenStore {
     }
 
     @ObservationIgnored private let defaults: UserDefaults
+    @ObservationIgnored private let telemetry: ProductAnalyticsTelemetry
+    @ObservationIgnored private var report: GardenReport
 
     private static let storageKey = "garden.v2"
     private static let driedOutNoteKey = "garden.driedOutNoteSeen"
+    private static let reportKey = "garden.report.v1"
     #if DEBUG
     private static let logger = Logger(subsystem: "com.idrisskone.pillie", category: "garden")
     #endif
 
-    init(defaults: UserDefaults = .standard) {
+    init(defaults: UserDefaults = .standard, telemetry: ProductAnalyticsTelemetry = .live) {
         self.defaults = defaults
-        garden = Self.savedGarden(defaults: defaults) ?? Garden()
+        self.telemetry = telemetry
+        let saved: Garden?
+        do {
+            saved = try Self.savedGarden(defaults: defaults)
+        } catch {
+            saved = nil
+            telemetry.trackError(.garden, error: error, context: ["operation": "read"])
+        }
+        let garden = saved ?? Garden()
+        self.garden = garden
         hasSeenDriedOutNote = defaults.bool(forKey: Self.driedOutNoteKey)
+        report = Self.savedReport(defaults: defaults) ?? GardenReport(baseline: garden)
+    }
+
+    /// The garden's person properties for `app_launched`. Nil with the switch off.
+    static func launchPerson(defaults: UserDefaults = .standard) -> GardenPersonState? {
+        guard GardenSwitch.isOn else { return nil }
+        let garden = (try? savedGarden(defaults: defaults)) ?? Garden()
+        return (savedReport(defaults: defaults) ?? GardenReport(baseline: garden)).person(of: garden)
     }
 
     var owesDriedOutNote: Bool {
@@ -70,11 +90,17 @@ final class GardenStore {
     /// Missed days a bought watering can covered, read the same way `init` reads the whole
     /// garden, so `PillStore.init` agrees with it at launch.
     static func savedCoveredDays(defaults: UserDefaults = .standard) -> Set<DayStamp> {
-        savedGarden(defaults: defaults)?.coveredDays ?? []
+        (try? savedGarden(defaults: defaults))?.coveredDays ?? []
     }
 
-    private static func savedGarden(defaults: UserDefaults) -> Garden? {
-        defaults.data(forKey: storageKey).flatMap { try? JSONDecoder().decode(Garden.self, from: $0) }
+    /// Throws when a saved garden does not decode. Nil when none was saved.
+    private static func savedGarden(defaults: UserDefaults) throws -> Garden? {
+        try defaults.data(forKey: storageKey).map { try JSONDecoder().decode(Garden.self, from: $0) }
+    }
+
+    /// A report that does not decode is taken again as a baseline, so nothing old reads as new.
+    private static func savedReport(defaults: UserDefaults) -> GardenReport? {
+        defaults.data(forKey: reportKey).flatMap { try? JSONDecoder().decode(GardenReport.self, from: $0) }
     }
 
     /// Works the garden out again from every day it has seen, so a day fixed in History reaches it.
@@ -85,7 +111,7 @@ final class GardenStore {
         let start = ContinuousClock.now
         #endif
         let (days, today) = gardenDays(from: store)
-        let changes = change { $0.follow(days, today: today, hasPlus: hasPlus) }
+        let changes = change(.changed) { $0.follow(days, today: today, hasPlus: hasPlus) }
         #if DEBUG
         let milliseconds = (ContinuousClock.now - start) / .milliseconds(1)
         Self.logger.notice("garden settle: \(days.count) days, \(milliseconds, format: .fixed(precision: 1)) ms, \(changes.count) changes")
@@ -95,53 +121,72 @@ final class GardenStore {
 
     @discardableResult
     func plant(_ kind: PlantKind, in pot: Int) -> Bool {
-        !change { $0.plant(kind, in: pot) }.isEmpty
+        !change(.changed) { $0.plant(kind, in: pot) }.isEmpty
     }
 
     /// Pours on the pots that can take it, and answers each plant that drank, as it now stands.
-    func water(_ pots: [Int]) -> [Int: GardenPlant] {
+    func water(_ pots: [Int], by pour: GardenPour) -> [Int: GardenPlant] {
         let drinking = pots.filter(garden.canWater)
         guard !drinking.isEmpty else { return [:] }
-        change { garden in
-            for pot in drinking { garden.pour(pot) }
+        change(.poured(pour)) { garden in
+            drinking.flatMap { garden.pour($0) }
         }
         return drinking.reduce(into: [:]) { plants, pot in plants[pot] = garden.plants[pot] }
     }
 
     /// One purchase, saved once however many cans it holds.
     func buyCans(_ count: Int) -> [GardenChange] {
-        change { $0.buyCans(count) }
+        change(.changed) { $0.buyCans(count) }
     }
 
     @discardableResult
     func buyNextShelf() -> Bool {
-        !change { $0.buyNextShelf() }.isEmpty
+        !change(.changed) { $0.buyNextShelf() }.isEmpty
     }
 
     private func shelfSeen() {
-        change { $0.shelfSeen() }
+        change(.changed) { garden in
+            garden.shelfSeen()
+            return []
+        }
     }
 
     @discardableResult
     func remove(_ pot: Int) -> Bool {
-        !change { $0.remove(pot) }.isEmpty
+        !change(.removed) { $0.remove(pot) }.isEmpty
     }
 
     /// Empties every pot with a dead plant. Living plants and seeds in the soil stay.
     func clearDeadPots() {
-        change { garden in
-            for (pot, plant) in garden.plants where plant.isDead { garden.remove(pot) }
+        change(.clearedDead) { garden in
+            let dead = garden.plants.filter { $0.value.isDead }.keys.sorted()
+            return dead.flatMap { garden.remove($0) }
         }
     }
 
+    /// A leaf or a stem the shears cut. It grows back, so the garden keeps nothing of it.
+    func trimmed(_ pot: Int) {
+        change(.trimmed(pot: pot)) { _ in [] }
+    }
+
+    /// A view's one line when something of the garden comes on screen.
+    func saw(_ sighting: GardenSighting) {
+        change(.saw(sighting)) { _ in [] }
+    }
+
+    /// The app went to the background, so a can left part poured is reported now.
+    func appLeft() {
+        change(.left) { _ in [] }
+    }
+
     func setWatersItself(_ on: Bool) {
-        change { $0.setWatersItself(on) }
+        change(.set(.watersItself, on: on)) { $0.setWatersItself(on) }
     }
 
     func setHidden(_ on: Bool, from store: PillStore) {
         let (days, today) = gardenDays(from: store)
         let held = garden.seedsWhenHidden
-        change { $0.setHidden(on, days: days, today: today) }
+        change(.set(.hidden, on: on)) { $0.setHidden(on, days: days, today: today) }
         // Counted after showing, which first settles any day the hidden garden had not seen.
         seedsSavedToast = on ? nil : held.map { max(0, garden.seeds - $0) }
     }
@@ -191,23 +236,42 @@ final class GardenStore {
             debugPlanting = .idle
         }
         save()
+        report = GardenReport(baseline: garden)
+        saveReport()
     }
     #endif
 
+    /// Every change to the garden, and every look at it, passes here, so each is saved and
+    /// reported once.
     @discardableResult
-    private func change<Result>(_ body: (inout Garden) -> Result) -> Result {
+    private func change(_ moment: GardenMoment, _ body: (inout Garden) -> [GardenChange]) -> [GardenChange] {
+        let before = garden
         var next = garden
-        let result = body(&next)
+        let changes = body(&next)
         if next != garden {
             garden = next
             save()
         }
-        return result
+        let reported = report
+        let batch = report.record(moment, changes: changes, before: before, after: garden, today: DayStamp(PillieClock.now), switchIsOn: GardenSwitch.isOn)
+        if report != reported { saveReport() }
+        for (index, event) in batch.events.enumerated() {
+            telemetry.garden(event, person: index == 0 ? batch.person : nil)
+        }
+        return changes
     }
 
     private func save() {
-        guard let data = try? JSONEncoder().encode(garden) else { return }
-        defaults.set(data, forKey: Self.storageKey)
+        do {
+            defaults.set(try JSONEncoder().encode(garden), forKey: Self.storageKey)
+        } catch {
+            telemetry.trackError(.garden, error: error, context: ["operation": "save"])
+        }
+    }
+
+    private func saveReport() {
+        guard let data = try? JSONEncoder().encode(report) else { return }
+        defaults.set(data, forKey: Self.reportKey)
     }
 }
 
