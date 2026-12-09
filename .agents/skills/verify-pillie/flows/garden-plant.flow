@@ -56,6 +56,19 @@ expect id gardenSeedsSpent
 expect-not id gardenCancelCarry
 shot planted
 
+# The same by drag. A drop off the pots sends the packet back with nothing spent, then a drop on
+# an empty pot plants. The points are the tray packet and pot 3 on an iPhone 17 Pro.
+openurl "pillie://debug/garden?seeds=13&shelves=2&planted=3&carry=daffodil"
+wait id gardenCancelCarry 10
+swipe --start-x 324 --start-y 712 --end-x 200 --end-y 300 --duration 0.8
+expect id gardenCancelCarry
+expect label "Seeds, 13"
+swipe --start-x 324 --start-y 712 --end-x 271 --end-y 590 --duration 0.8
+wait label "Seeds, 3" 10
+wait label "Daffodil, Seed" 10
+expect-not id gardenCancelCarry
+shot planted-by-drag
+
 openurl "pillie://debug/garden?seeds=13&shelves=2&planted=3&menu=1"
 wait id seedMenu 10
 wait id seedTile.sunflower 10
