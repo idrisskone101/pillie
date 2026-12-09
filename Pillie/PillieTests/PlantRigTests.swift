@@ -116,7 +116,7 @@ struct PlantRigTests {
                            radius: 2.4)
             }
             rig.step(dt: dt, time: clock, wind: 0)
-            patters += water.step(dt: dt, time: clock, plants: [(rig, at)]).patters
+            patters += water.step(dt: dt, time: clock, plants: [(rig, at)], shelves: [shelfY + 3]).patters
             rig.pose()
         }
         return (rig.water, rig.wet, rig.chains[6].beads.count, patters)

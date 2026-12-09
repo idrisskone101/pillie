@@ -119,8 +119,8 @@ final class GardenWater {
         events.patters += 1
     }
 
-    /// How far under a plank's top a drop still counts as landing on it. A frame's fall is shorter.
-    private static let shelfReach = 16.0
+    /// How far under a plank's top a drop still counts as landing on it. The fastest drop falls less in a frame.
+    private static let shelfReach = 40.0
 }
 
 struct WaterEvents: Equatable, Sendable {
