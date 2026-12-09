@@ -111,7 +111,16 @@ clear the pot" when a plant on that shelf is dead. VoiceOver removes a plant wit
   Its actions plant a seed with VoiceOver.
 - The next shelf's chip is `#gardenLockChip`: "Opens at 7 days in a row, or 15 seeds" over
   the outline above the top shelf, or "Shelf 5 opens at 60 days, or 60 seeds" pinned at the
-  top when four open shelves fill the wall. It does nothing yet (ENG-294).
+  top when four open shelves fill the wall. The outline under it is `#gardenLockRow`
+  (labelled "Shelf 2"). Both are buttons for the shelf's sheet (ENG-294), which a frozen
+  garden never opens.
+- The shelf's sheet, with 15 or more seeds for shelf 2: "Open shelf 2 now?", `#gardenShelfOpen`
+  ("Open for 15") and `#gardenShelfWait` ("Wait"). Short of seeds: "Shelf 2", a disabled
+  `#gardenShelfMissing` ("12 more seeds") and `#gardenShelfClose`. Its days left come from
+  Home's streak (`PillStore.currentStreak`), not from a debug sample's log. Opening takes the
+  seeds and the new shelf fades in once the sheet has gone.
+- `#gardenNewShelf` ("New shelf") sits over a shelf the streak opened, until the Garden pane
+  is left. A bought shelf never has it.
 - On a wall that scrolls, `#gardenShelvesAbove` ("2 more shelves above") and
   `#gardenShelvesBelow` count the shelves out of view.
 - The hint row's button is `#gardenWaterAll`: "Water all" while nothing is poured, "Water
@@ -139,6 +148,9 @@ Garden tab on a garden lived through the real rules, opened once a day, from a l
   shelves and plants all thirty pots (daisy and tomato in turn, every stage in turn),
   `planted=N` plants the first N pots of the open shelves the same way,
   `itself=1` waters itself, `hidden=1` hides it and `plus=off` settles it without Plus.
+- A sample whose log reaches 7 days in a row (`days=7`, and the default 9) shows shelf 2 with
+  `#gardenNewShelf`, because it settles day by day. `shelves=`, `full=` and `planted=` clear
+  the mark.
 - `break=N` (1 to 7) makes today break day N of 7 in the hint row. A sample does not follow
   the pill log, so the hint row takes today from the sample: without `break` today has a pill
   to take, whatever the real pack says.
@@ -170,6 +182,11 @@ status row's words):
 | 40 seeds | `pillie://debug/garden?seeds=40` | Seeds, 40 | As nine days | Can is full |
 | Four shelves open | `pillie://debug/garden?shelves=4` | Seeds, 2 | Twenty, up to `#gardenPot19` | Can is full |
 | A half-planted wall of four shelves | `pillie://debug/garden?shelves=4&planted=10` | Seeds, 2 | Twenty. `#gardenPot0` "Daisy, Seed", `#gardenPot1` "Tomato, Sprout", `#gardenPot4` "Daisy, In bloom", `#gardenPot10` "Empty pot" | Can is full |
+| The shelf sheet, enough seeds | `pillie://debug/garden?days=3&seeds=16` | Seeds, 16 | Five | Can is full |
+| The shelf sheet, short of seeds | `pillie://debug/garden?days=3&seeds=3` | Seeds, 3 | Five | Can is full |
+| A shelf the streak opened | `pillie://debug/garden?days=7` | Seeds, 0 | Ten, `#gardenNewShelf` over shelf 2 | Can is full |
+| Four shelves after a streak ended | `pillie://debug/garden?shelves=4&days=0&seeds=14` | Seeds, 14 | Twenty, every one "Empty pot", lock chip pinned | Can is empty |
+| Five shelves open | `pillie://debug/garden?shelves=5&seeds=31` | Seeds, 31 | Twenty-five | Can is full |
 | A full wall of thirty | `pillie://debug/garden?full=1` | Seeds, 2 | `#gardenPot0` "Daisy, Seed", `#gardenPot1` "Tomato, Sprout", `#gardenPot4` "Daisy, In bloom", `#gardenPot29` "Tomato, Ripe" | Can is full |
 | Waters itself | `pillie://debug/garden?itself=1` | Seeds, 2 | `#gardenPot2` "Daisy, Bud" | Watered, or Watered at the time today's pill was taken. No `#gardenCan` |
 | Hidden | `pillie://debug/garden?hidden=1` | Seeds, 2 | `#gardenPot2` "Daisy, Leaves" | All watered |
@@ -301,3 +318,9 @@ names such a case and judges it by the float64 run only (green bean and coriande
   three missed days; the dead wall with "The garden dried out", shown once and not again after
   the same link or a relaunch; Clear the pots; day 3 of a break week; a break after two missed
   days.
+- `garden-shelves.flow`: shelves beside board section 16 (ENG-294). The outline opens the
+  sheet that sells shelf 2 and buying it brings five pots without the new-shelf chip
+  (`days=3&seeds=16`), the short sheet with 12 seeds missing (`days=3&seeds=3`), a shelf
+  the streak opened with its chip (`days=7`), the pinned lock chip opening the short sheet
+  after a streak ended (`shelves=4&days=0&seeds=14`), and what the sixth shelf needs
+  (`shelves=5&seeds=31`).

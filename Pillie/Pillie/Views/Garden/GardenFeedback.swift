@@ -54,6 +54,10 @@ final class GardenFeedback {
         medium.impactOccurred()
     }
 
+    func shelfOpened() {
+        notification.notificationOccurred(.success)
+    }
+
     func prepareSnip() {
         rigid.prepare()
         medium.prepare()
