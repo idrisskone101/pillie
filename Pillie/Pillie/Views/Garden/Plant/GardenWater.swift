@@ -78,7 +78,7 @@ final class GardenWater {
                 if hit.patter { patter(time, &events) }
                 return
             }
-            if d.position.y > at.soil.y - 2 && d.position.y < at.shelfY && abs(d.position.x - at.soil.x) < at.potWidth * 0.36 {
+            if d.position.y > at.soil.y - 2 && abs(d.position.x - at.soil.x) < at.potWidth * 0.36 {
                 finish(&d)
                 rig.soak(radius: d.radius)
                 if d.radius > 1.6 {
@@ -93,7 +93,7 @@ final class GardenWater {
                 return
             }
         }
-        guard let shelf = shelves.first(where: { d.position.y > $0 && d.position.y < $0 + Self.shelfReach }) else { return }
+        guard let shelf = shelves.first(where: { d.position.y > $0 }) else { return }
         finish(&d)
         specks.append(Speck(position: Vec2(x: d.position.x, y: shelf + 2), velocity: Vec2(x: (random.next() - 0.5) * 80, y: -60),
                             radius: 1.2, life: 0.25, tint: .shelf))
