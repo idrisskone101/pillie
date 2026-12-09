@@ -93,7 +93,8 @@ final class GardenWater {
                 finish(&d)
                 return
             }
-            if from.y <= at.soil.y && d.position.y > at.soil.y && abs(d.position.x - at.soil.x) < at.potWidth * Self.soilReach {
+            let soilLine = at.soil.y - 2
+            if from.y <= soilLine && d.position.y > soilLine && abs(d.position.x - at.soil.x) < at.potWidth * Self.soilReach {
                 rig.soak(d.water)
                 if d.radius > 1.6 {
                     for _ in 0..<2 {
@@ -131,8 +132,8 @@ final class GardenWater {
         d.life = 0
     }
 
-    /// Half the soil's width, as a share of the pot's (`GardenShelfPainter.drawSoil`).
-    static let soilReach = 0.368
+    /// Half the soil's width, as a share of the pot's.
+    static let soilReach = 0.36
 }
 
 struct WaterEvents: Equatable, Sendable {
