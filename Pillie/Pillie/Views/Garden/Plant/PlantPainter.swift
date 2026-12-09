@@ -56,14 +56,14 @@ enum PlantPainter {
     // MARK: Pieces
 
     private static func drawTube(_ tube: PoseTube, in ctx: GraphicsContext) {
-        let s = tube.samples, m = tube.count, ink = clamp(tube.w0 * 0.24, 1.25, 1.8)
+        let s = tube.samples, m = tube.count, line = clamp(tube.w0 * 0.24, 1.25, 1.8)
         var outerL: [CGPoint] = [], outerR: [CGPoint] = [], innerL: [CGPoint] = [], innerR: [CGPoint] = []
         outerL.reserveCapacity(m); outerR.reserveCapacity(m); innerL.reserveCapacity(m); innerR.reserveCapacity(m)
         for k in 0..<m {
             let kk = Double(k), t = kk / Double(m - 1)
             let w = lerp(tube.w0, tube.w1, t) * (1 + 0.1 * (hash01(kk + tube.seed) - 0.5))
             let x = s[k * 3], y = s[k * 3 + 1], a = s[k * 3 + 2], nx = cos(a), ny = sin(a), hw = w / 2
-            let hi = max(0.4, hw - ink * (1 + 0.3 * (hash01(kk * 3.1 + tube.seed) - 0.5)))
+            let hi = max(0.4, hw - line * (1 + 0.3 * (hash01(kk * 3.1 + tube.seed) - 0.5)))
             outerL.append(CGPoint(x: x - nx * hw, y: y - ny * hw))
             outerR.append(CGPoint(x: x + nx * hw, y: y + ny * hw))
             innerL.append(CGPoint(x: x - nx * hi, y: y - ny * hi))
