@@ -45,6 +45,13 @@ Any user-facing copy you add or change ships translated into every shipped local
 - The Reverse Trial runs 14 calendar days for installs from ENG-242 on, and 14 hormone-active days for older installs (`TrialDayRule`). Calendar-day installs read "14 days" and never hear that a break week pauses the trial. Active-day installs read "14 active days" from the `.active_days` variant of the same key (`TrialDayRule.copyKey`). Add or change both variants together, in every locale. Outside trial copy, active-day wording belongs to pack regimen copy (`onboarding.regimen.21_7`). Calendar-relative lines stay calendar-relative (`ends tonight`, `ends on %@`, `in 5 days`).
 - Run `python3 Pillie/scripts/copy-rewrite/check-translated-copy.py` before you hand the copy change back.
 
+## Merging
+
+Merge a pull request only when Idriss has said to merge it, or a standing rule of his covers it. `.claude/settings.json` allows the merge commands below, so the permission check does not stop a merge that he has approved. Write the command exactly in one of these forms, as a command of its own, or the allow rule does not match.
+
+- On a Mac: `gh pr merge <number> --squash`
+- In a cloud session: `gh api -X PUT repos/idrisskone101/pillie/pulls/<number>/merge -f merge_method=squash`
+
 ## Worktrees
 
 Treat `/Users/idrisskone/Developer/Pillie` as the orchestration checkout. App edits go in a feature worktree; the loop is in `pillie-ios`. Edit this checkout directly only for `AGENTS.md`, `.agents/skills`, `opencode.json`, or worktree helper scripts, unless the user asks to work on `main`.
