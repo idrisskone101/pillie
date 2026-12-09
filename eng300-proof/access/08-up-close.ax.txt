@@ -1,0 +1,65 @@
+Application  "Pillie"  @0,0 402x874
+                Heading  "Garden"  @20,130 145x51
+                Group  #gardenSeedChip  "Seeds, 25"  @303,135 79x40
+                Image  "GardenSeed"  @315,147 20x18
+                StaticText  "25"  @341,143 25x24
+                Button  #gardenLockChip  "Shelf 5 opens at 60 days, or 60 seeds"  @63,191 275x28
+                StaticText  "Shelf 5 opens at 60 days, or 60 seeds"  @94,197 232x16
+                StaticText  #gardenStatus  "Can is full, 9 plants to go"  @28,630 177x17
+                StaticText  "Can is full"  @43,630 66x17
+                StaticText  "9 plants to go"  @116,630 90x17
+                Button  #gardenWaterAll  "Water the rest"  @262,625 112x28
+                Group  #gardenCan  "Watering can"  ="Full"  @26,661 104x92
+                Image  "GardenCan"  @39,686 78x51
+                StaticText  "Full"  @68,740 20x15
+                Group  #gardenShears  "Shears"  @149,661 104x92
+                Image  "GardenShears"  @185,681 32x56
+                StaticText  "Shears"  @181,740 40x15
+                Button  #gardenSeeds  "Seeds"  @272,661 104x92
+                Image  "GardenPacket"  @315,685 50x55
+                Image  "GardenPacket"  @284,685 50x55
+                Image  "GardenPacket"  @304,690 40x47
+                StaticText  "Seeds"  @306,740 36x15
+                GenericElement  #gardenCloserLabel0  "Tomato, Seed"  @-196,685 101x24
+                StaticText  "Tomato"  @-186,689 47x16
+                StaticText  "Seed"  @-134,690 29x15
+                Button  #gardenCloserPot1  "Empty pot"  @-24,529 104x111
+                GenericElement  #gardenCloserLabel2  "Tomato, Leaves"  @145,685 112x24
+                StaticText  "Tomato"  @155,689 47x16
+                StaticText  "Leaves"  @207,690 40x15
+                GenericElement  #gardenCloserLabel3  "Daisy, Bud"  @333,685 82x24
+                StaticText  "Daisy"  @343,689 35x16
+                StaticText  "Bud"  @383,690 23x15
+                GenericElement  #gardenCloserLabel4  "Tomato, Ripe"  @499,685 97x24
+                StaticText  "Tomato"  @509,689 47x16
+                StaticText  "Ripe"  @561,690 25x15
+                Button  #gardenCloserBack  "Back"  @16,70 44x44
+                Heading  #gardenCloserTitle  "Shelf 2"  @72,68 84x32
+                StaticText  "Swipe along the shelf"  @72,100 141x17
+                GenericElement  #gardenSeedChip  "Seeds, 25"  @303,72 79x40
+                Image  "GardenSeed"  @315,84 20x17
+                StaticText  "25"  @341,80 25x24
+                Slider  #gardenCloserDots  "Tomato, Leaves"  ="nan"  @166,714 70x7
+                GenericElement  #gardenCan  "Watering can"  ="Full"  @24,732 112x92
+                Image  "GardenCan"  @30,742 100x66
+                StaticText  "Full"  @70,811 20x15
+                GenericElement  #gardenShears  "Shears"  @145,732 112x92
+                Image  "GardenShears"  @180,734 42x74
+                StaticText  "Shears"  @181,811 40x15
+                Button  #gardenSeeds  "Seeds"  @266,732 112x92
+                Image  "GardenPacket"  @310,742 64x71
+                Image  "GardenPacket"  @271,742 64x71
+                Image  "GardenPacket"  @296,747 51x61
+                StaticText  "Seeds"  @304,811 36x15
+                Image  #PillieIcons/house  @90,804 25x25
+                Image  #PillieIcons/calendar  @156,804 25x25
+                Image  #PillieIcons/potted-plant  @222,804 25x25
+                Image  #PillieIcons/sliders  @288,804 25x25
+                Image  #PillieIcons/house  @90,804 25x25
+                Image  #PillieIcons/calendar  @156,804 25x25
+                Image  #PillieIcons/potted-plant  @222,804 25x25
+                Image  #PillieIcons/sliders  @288,804 25x25
+            Button  #tabBarToday  "Today"  @72,792 60x48
+            Button  #tabBarHistory  "History"  @138,792 60x48
+            Button  #tabBarGarden  "Garden"  @204,792 60x48
+            Button  #tabBarSettings  "Settings"  @270,792 60x48

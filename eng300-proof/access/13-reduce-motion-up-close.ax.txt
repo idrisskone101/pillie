@@ -1,0 +1,66 @@
+Application  "Pillie"  @0,0 402x874
+                Heading  "Garden"  @20,130 145x51
+                Group  #gardenSeedChip  "Seeds, 2"  @316,135 66x40
+                Image  "GardenSeed"  @328,147 20x18
+                StaticText  "2"  @354,143 12x24
+                Button  #gardenLockChip  "Shelf 5 opens at 60 days, or 60 seeds"  @63,191 275x28
+                StaticText  "Shelf 5 opens at 60 days, or 60 seeds"  @94,197 232x16
+                StaticText  #gardenStatus  "All watered, The can fills with tomorrow’s check-in"  @28,618 263x35
+                StaticText  "All watered"  @43,618 76x17
+                StaticText  "The can fills with tomorrow’s check-in"  @43,636 248x17
+                Group  #gardenCan  "Watering can"  ="Tomorrow"  @26,661 104x92
+                Image  "GardenCan"  @39,686 78x51
+                StaticText  "Tomorrow"  @49,740 57x15
+                Group  #gardenShears  "Shears"  @149,661 104x92
+                Image  "GardenShears"  @185,681 32x56
+                StaticText  "Shears"  @181,740 40x15
+                Button  #gardenSeeds  "Seeds"  @272,661 104x92
+                Image  "GardenPacket"  @315,685 50x55
+                Image  "GardenPacket"  @284,685 50x55
+                Image  "GardenPacket"  @304,690 40x47
+                StaticText  "Seeds"  @306,740 36x15
+                GenericElement  #gardenCloserLabel0  "Tomato, Sprout"  @-201,685 110x24
+                StaticText  "Tomato"  @-191,689 47x16
+                StaticText  "Sprout"  @-139,690 38x15
+                GenericElement  #gardenCloserLabel1  "Daisy, Leaves"  @-22,685 100x24
+                StaticText  "Daisy"  @-12,689 35x16
+                StaticText  "Leaves"  @28,690 40x15
+                GenericElement  #gardenCloserLabel2  "Tomato, Growing"  @141,685 120x24
+                StaticText  "Tomato"  @151,689 47x16
+                StaticText  "Growing"  @203,690 48x15
+                GenericElement  #gardenCloserLabel3  "Daisy, In bloom"  @320,685 109x24
+                StaticText  "Daisy"  @330,689 35x16
+                StaticText  "In bloom"  @370,690 49x15
+                GenericElement  #gardenCloserLabel4  "Tomato, Ripe"  @499,685 97x24
+                StaticText  "Tomato"  @509,689 47x16
+                StaticText  "Ripe"  @561,690 25x15
+                Button  #gardenCloserBack  "Back"  @16,70 44x44
+                Heading  #gardenCloserTitle  "Shelf 2"  @72,68 84x32
+                StaticText  "Swipe along the shelf"  @72,100 141x17
+                GenericElement  #gardenSeedChip  "Seeds, 2"  @316,72 66x40
+                Image  "GardenSeed"  @328,84 20x17
+                StaticText  "2"  @354,80 12x24
+                Slider  #gardenCloserDots  "Tomato, Growing"  ="nan"  @166,714 70x7
+                GenericElement  #gardenCan  "Watering can"  ="Tomorrow"  @24,732 112x92
+                Image  "GardenCan"  @30,742 100x66
+                StaticText  "Tomorrow"  @51,811 57x15
+                GenericElement  #gardenShears  "Shears"  @145,732 112x92
+                Image  "GardenShears"  @180,734 42x74
+                StaticText  "Shears"  @181,811 40x15
+                Button  #gardenSeeds  "Seeds"  @266,732 112x92
+                Image  "GardenPacket"  @310,742 64x71
+                Image  "GardenPacket"  @271,742 64x71
+                Image  "GardenPacket"  @296,747 51x61
+                StaticText  "Seeds"  @304,811 36x15
+                Image  #PillieIcons/house  @90,804 25x25
+                Image  #PillieIcons/calendar  @156,804 25x25
+                Image  #PillieIcons/potted-plant  @222,804 25x25
+                Image  #PillieIcons/sliders  @288,804 25x25
+                Image  #PillieIcons/house  @90,804 25x25
+                Image  #PillieIcons/calendar  @156,804 25x25
+                Image  #PillieIcons/potted-plant  @222,804 25x25
+                Image  #PillieIcons/sliders  @288,804 25x25
+            Button  #tabBarToday  "Today"  @72,792 60x48
+            Button  #tabBarHistory  "History"  @138,792 60x48
+            Button  #tabBarGarden  "Garden"  @204,792 60x48
+            Button  #tabBarSettings  "Settings"  @270,792 60x48

@@ -1,0 +1,54 @@
+Application  "Pillie"  @0,0 402x874
+                Heading  "Garden"  @20,130 145x51
+                GenericElement  #gardenSeedChip  "Seeds, 30"  @302,135 80x40
+                Image  "GardenSeed"  @314,147 20x18
+                StaticText  "30"  @340,143 26x24
+                Button  #gardenPot15  "Empty pot"  @39,257 42x45
+                Button  #gardenPot16  "Empty pot"  @110,257 42x45
+                Button  #gardenPot17  "Empty pot"  @180,257 42x45
+                Button  #gardenPot18  "Empty pot"  @250,257 42x45
+                Button  #gardenPot19  "Empty pot"  @320,257 42x45
+                Button  #gardenPot10  "Empty pot"  @39,360 42x45
+                Button  #gardenPot11  "Empty pot"  @110,360 42x45
+                Button  #gardenPot12  "Empty pot"  @180,360 42x45
+                Button  #gardenPot13  "Empty pot"  @250,360 42x45
+                Button  #gardenPot14  "Empty pot"  @320,360 42x45
+                Button  #gardenPot5  "Tomato, Seed"  @39,393 42x91
+                Button  #gardenPot6  "Daisy, Sprout"  @110,393 42x91
+                Button  #gardenPot7  "Tomato, Leaves"  @180,393 42x91
+                Button  #gardenPot8  "Daisy, Bud"  @250,393 42x91
+                Button  #gardenPot9  "Tomato, Ripe"  @320,393 42x91
+                Button  #gardenPot0  "Daisy, Seed"  @39,496 42x91
+                Button  #gardenPot1  "Tomato, Sprout"  @110,496 42x91
+                Button  #gardenPot2  "Daisy, Leaves"  @180,496 42x91
+                Button  #gardenPot3  "Tomato, Growing"  @250,496 42x91
+                Button  #gardenPot4  "Daisy, In bloom"  @320,496 42x91
+                Button  #gardenLockChip  "Shelf 5 opens at 60 days, or 60 seeds"  @63,191 275x28
+                StaticText  "Shelf 5 opens at 60 days, or 60 seeds"  @94,197 232x16
+                StaticText  #gardenStatus  "Can is full, Drag it to pour"  @28,630 182x17
+                StaticText  "Can is full"  @43,630 66x17
+                StaticText  "Drag it to pour"  @116,630 95x17
+                Button  #gardenWaterAll  "Water all"  @295,625 79x28
+                GenericElement  #gardenCan  "Watering can"  ="Full"  @26,661 104x92
+                Image  "GardenCan"  @39,686 78x51
+                StaticText  "Full"  @68,740 20x15
+                GenericElement  #gardenShears  "Shears"  @149,661 104x92
+                Image  "GardenShears"  @185,681 32x56
+                StaticText  "Shears"  @181,740 40x15
+                Button  #gardenSeeds  "Seeds"  @272,661 104x92
+                Image  "GardenPacket"  @315,685 50x55
+                Image  "GardenPacket"  @284,685 50x55
+                Image  "GardenPacket"  @304,690 40x47
+                StaticText  "Seeds"  @306,740 36x15
+                Image  #PillieIcons/house  @90,804 25x25
+                Image  #PillieIcons/calendar  @156,804 25x25
+                Image  #PillieIcons/potted-plant  @222,804 25x25
+                Image  #PillieIcons/sliders  @288,804 25x25
+                Image  #PillieIcons/house  @90,804 25x25
+                Image  #PillieIcons/calendar  @156,804 25x25
+                Image  #PillieIcons/potted-plant  @222,804 25x25
+                Image  #PillieIcons/sliders  @288,804 25x25
+            Button  #tabBarToday  "Today"  @72,792 60x48
+            Button  #tabBarHistory  "History"  @138,792 60x48
+            Button  #tabBarGarden  "Garden"  @204,792 60x48
+            Button  #tabBarSettings  "Settings"  @270,792 60x48

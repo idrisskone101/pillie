@@ -1,0 +1,53 @@
+Application  "Pillie"  @0,0 402x874
+                Heading  "Garden"  @20,130 145x51
+                GenericElement  #gardenSeedChip  "Seeds, 2"  @316,135 66x40
+                Image  "GardenSeed"  @328,147 20x18
+                StaticText  "2"  @354,143 12x24
+                Button  #gardenPot15  "Empty pot"  @42,255 42x44
+                Button  #gardenPot16  "Empty pot"  @111,255 42x44
+                Button  #gardenPot17  "Empty pot"  @180,255 41x44
+                Button  #gardenPot18  "Empty pot"  @249,255 42x44
+                Button  #gardenPot19  "Empty pot"  @318,255 42x44
+                Button  #gardenPot10  "Empty pot"  @42,357 42x44
+                Button  #gardenPot11  "Empty pot"  @111,357 42x44
+                Button  #gardenPot12  "Empty pot"  @180,357 41x44
+                Button  #gardenPot13  "Empty pot"  @249,357 42x44
+                Button  #gardenPot14  "Empty pot"  @318,357 42x44
+                Button  #gardenPot5  "Tomato, Sprout"  @42,390 42x90
+                Button  #gardenPot6  "Daisy, Leaves"  @111,390 42x90
+                Button  #gardenPot7  "Tomato, Growing"  @180,390 41x90
+                Button  #gardenPot8  "Daisy, In bloom"  @249,390 42x90
+                Button  #gardenPot9  "Tomato, Ripe"  @318,390 42x90
+                Button  #gardenPot0  "Daisy, Sprout"  @42,491 42x90
+                Button  #gardenPot1  "Tomato, Leaves"  @111,491 42x90
+                Button  #gardenPot2  "Daisy, Bud"  @180,491 41x90
+                Button  #gardenPot3  "Tomato, Ripe"  @249,491 42x90
+                Button  #gardenPot4  "Daisy, In bloom"  @318,491 42x90
+                Button  #gardenLockChip  "Shelf 5 opens at 60 days, or 60 seeds"  @63,191 275x28
+                StaticText  "Shelf 5 opens at 60 days, or 60 seeds"  @94,197 232x16
+                StaticText  #gardenStatus  "All watered, The can fills with tomorrow’s check-in"  @28,618 263x35
+                StaticText  "All watered"  @43,618 76x17
+                StaticText  "The can fills with tomorrow’s check-in"  @43,636 248x17
+                GenericElement  #gardenCan  "Watering can"  ="Tomorrow"  @26,661 104x92
+                Image  "GardenCan"  @39,686 78x51
+                StaticText  "Tomorrow"  @49,740 57x15
+                GenericElement  #gardenShears  "Shears"  @149,661 104x92
+                Image  "GardenShears"  @185,681 32x56
+                StaticText  "Shears"  @181,740 40x15
+                Button  #gardenSeeds  "Seeds"  @272,661 104x92
+                Image  "GardenPacket"  @315,685 50x55
+                Image  "GardenPacket"  @284,685 50x55
+                Image  "GardenPacket"  @304,690 40x47
+                StaticText  "Seeds"  @306,740 36x15
+                Image  #PillieIcons/house  @90,804 25x25
+                Image  #PillieIcons/calendar  @156,804 25x25
+                Image  #PillieIcons/potted-plant  @222,804 25x25
+                Image  #PillieIcons/sliders  @288,804 25x25
+                Image  #PillieIcons/house  @90,804 25x25
+                Image  #PillieIcons/calendar  @156,804 25x25
+                Image  #PillieIcons/potted-plant  @222,804 25x25
+                Image  #PillieIcons/sliders  @288,804 25x25
+            Button  #tabBarToday  "Today"  @72,792 60x48
+            Button  #tabBarHistory  "History"  @138,792 60x48
+            Button  #tabBarGarden  "Garden"  @204,792 60x48
+            Button  #tabBarSettings  "Settings"  @270,792 60x48
