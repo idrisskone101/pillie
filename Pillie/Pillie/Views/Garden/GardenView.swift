@@ -153,7 +153,7 @@ struct GardenView: View {
     private func packetDrag(_ species: PlantSpecies) -> some Gesture {
         DragGesture(minimumDistance: 6, coordinateSpace: .named(Self.space))
             .onChanged { drag in
-                guard garden.canAfford(species) else {
+                guard garden.canAfford(species.kind) else {
                     if packet == nil { scene.feedback.refused() }
                     packet = nil
                     return
@@ -161,7 +161,7 @@ struct GardenView: View {
                 if packet == nil { scene.feedback.lift() }
                 let seedPoint = scenePoint(CGPoint(x: drag.location.x, y: drag.location.y - 34))
                 let target = layout.nearestPot(to: seedPoint, within: layout.potSize.width * 0.9)
-                    .flatMap { garden.canPlant(species, in: $0) ? $0 : nil }
+                    .flatMap { garden.canPlant(species.kind, in: $0) ? $0 : nil }
                 if let target, target != packet?.target { scene.feedback.brush() }
                 packet = PacketDrag(species: species, point: drag.location, target: target)
             }
@@ -184,7 +184,7 @@ struct GardenView: View {
     }
 
     private func plant(_ species: PlantSpecies, _ pot: Int) {
-        guard gardenStore.plant(species, in: pot) else { return }
+        guard gardenStore.plant(species.kind, in: pot) else { return }
         scene.feedback.planted()
     }
 

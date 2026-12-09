@@ -55,7 +55,7 @@ enum GardenCopy {
     /// "Daisy, Bud, Thirsty", or "Empty pot".
     static func pot(_ plant: GardenPlant?, locale: Locale) -> String {
         guard let plant else { return GardenCopy.text("garden.pot.empty", locale: locale) }
-        let words = [name(of: plant.species, locale: locale), stage(of: plant, locale: locale)] + [condition(of: plant, locale: locale)].compactMap { $0 }
+        let words = [plant.kind.drawn.map { name(of: $0, locale: locale) }, stage(of: plant, locale: locale), condition(of: plant, locale: locale)].compactMap { $0 }
         return words.joined(separator: ", ")
     }
 
@@ -86,24 +86,24 @@ enum GardenCopy {
     }
 
     private static func stage(of plant: GardenPlant, locale: Locale) -> String {
-        let key = switch (plant.stage, plant.species) {
-        case (0, _): "garden.stage.seed"
-        case (1, _): "garden.stage.sprout"
-        case (2, _): "garden.stage.leaves"
-        case (3, .tomato): "garden.stage.growing"
-        case (3, _): "garden.stage.bud"
-        case (_, .tomato): "garden.stage.ripe"
-        default: "garden.stage.bloom"
+        let key = switch (plant.stage, plant.kind) {
+        case (.planted, _): "garden.stage.seed"
+        case (.sprout, _): "garden.stage.sprout"
+        case (.leaves, _): "garden.stage.leaves"
+        case (.budding, .tomato): "garden.stage.growing"
+        case (.budding, _): "garden.stage.bud"
+        case (.grown, .tomato): "garden.stage.ripe"
+        case (.grown, _): "garden.stage.bloom"
         }
         return GardenCopy.text(key, locale: locale)
     }
 
     private static func condition(of plant: GardenPlant, locale: Locale) -> String? {
-        let key: String? = switch plant.dryness {
-        case 1: "garden.condition.thirsty"
-        case 2: "garden.condition.wilting"
-        case 3...: "garden.condition.dried"
-        default: nil
+        let key: String? = switch plant.condition {
+        case .thirsty: "garden.condition.thirsty"
+        case .wilting: "garden.condition.wilting"
+        case .dried, .dead: "garden.condition.dried"
+        case .fresh: nil
         }
         return key.map { GardenCopy.text($0, locale: locale) }
     }
