@@ -13,10 +13,11 @@ struct EarlyGiftThanksView: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            GeometryReader { proxy in
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 14) {
                     tile
-                        .padding(.top, 72)
+                        .padding(.top, 40)
                         .padding(.bottom, 10)
                     Text(content.handwritten)
                         .font(.pillieHandwriting(size: 28, for: content.handwritten))
@@ -37,10 +38,12 @@ struct EarlyGiftThanksView: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, 28)
-                .frame(maxWidth: .infinity)
+                .padding(.bottom, 40)
+                .frame(maxWidth: .infinity, minHeight: proxy.size.height)
             }
             .scrollBounceBehavior(.basedOnSize)
             .accessibilityIdentifier("earlyGiftThanks")
+            }
 
             Button(action: onDone) {
                 Text(content.action)
@@ -110,9 +113,9 @@ private struct Confetti: View {
         Piece(x: 0.78, y: 0.2, color: PillieTheme.verifiedGreen, isDot: true, angle: 0),
         Piece(x: 0.06, y: 0.5, color: PillieTheme.amber, isDot: true, angle: 0),
         Piece(x: 0.92, y: 0.46, color: PillieTheme.coral, isDot: true, angle: 0),
-        Piece(x: 0.1, y: 0.82, color: PillieTheme.doneGreen, isDot: false, angle: 18),
-        Piece(x: 0.86, y: 0.8, color: PillieTheme.amber, isDot: false, angle: 34),
-        Piece(x: 0.3, y: 0.98, color: PillieTheme.breakLavenderLine, isDot: true, angle: 0),
+        Piece(x: 0.1, y: 0.76, color: PillieTheme.doneGreen, isDot: false, angle: 18),
+        Piece(x: 0.86, y: 0.74, color: PillieTheme.amber, isDot: false, angle: 34),
+        Piece(x: 0.2, y: 0.3, color: PillieTheme.breakLavenderLine, isDot: true, angle: 0),
     ]
 
     var body: some View {

@@ -1,5 +1,5 @@
 # ADR 0008, 2026-12-08: claiming the gift. Offer codes cannot be redeemed on
-# the simulator, so claimed=1 turns Plus on 3 seconds in, as Apple would.
+# the simulator, so claimed=1 turns Plus on 8 seconds in, as Apple would.
 # The thank-you shows once, and Home loses the gift row.
 
 launch

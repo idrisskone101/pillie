@@ -381,7 +381,7 @@ enum DebugQA {
         NotificationCenter.default.post(name: .pillieDebugQADidApply, object: nil)
         guard claims else { return }
         Task { @MainActor in
-            try? await Task.sleep(for: .seconds(3))
+            try? await Task.sleep(for: .seconds(8))
             manager.setPlusForTesting(true)
         }
     }
