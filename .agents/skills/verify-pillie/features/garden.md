@@ -142,8 +142,9 @@ switch on or off. The pot is `#plantGalleryPot`. Its label is the plant, stage a
 `#plantGalleryStates` is one row of the board "Every plant, every state".
 The plant is chosen from the `#plantGalleryKind` menu, which lists every plant a batch has drawn.
 
-`pillie://debug/plants?sheet=1&stage=4&dry=0` shows all of them on one screen in that one
-state, five across, each labelled with its plant ("chives"). It is the sheet to hold against
+`pillie://debug/plants?sheet=1&stage=4&dry=0` shows one batch of 24 on one screen in that one
+state, five across, each labelled with its plant ("chives") and found as
+`#plantGallerySheet.<kind>`. `sheet` is the batch: 1, 2 or 3. It is the sheet to hold against
 section 19 of the board.
 
 A plant is one file in `Views/Garden/Plant/Recipes/` and one line in its batch's table

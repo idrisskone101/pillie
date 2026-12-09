@@ -19,7 +19,8 @@ struct PlantRigTests {
     @Test func everyDrawnPlantFindsItsPartsAtEveryStageAndCondition() throws {
         let parts = try parts()
         #expect(PlantRecipe.drawn.prefix(4) == [.daisy, .tulip, .daffodil, .sunflower])
-        #expect(PlantRecipe.drawn.count >= 24)
+        #expect(PlantRecipe.drawn.count == 72)
+        #expect(PlantRecipe.drawn.contains(.crocus) && PlantRecipe.drawn.contains(.dill))
         for kind in PlantRecipe.drawn {
             for stage in 0...4 {
                 for dryness in 0...4 {
