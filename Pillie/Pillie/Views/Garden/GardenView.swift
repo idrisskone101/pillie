@@ -498,7 +498,7 @@ private extension GardenHint.Rest {
 private extension GardenHint.Wear {
     /// Nil unless today is a wearing day that counts. A patch is numbered within its own week.
     init?(_ snapshot: PillScheduleSnapshot?) {
-        guard let snapshot, snapshot.countsTowardAdherence else { return nil }
+        guard let snapshot, snapshot.isWornDay || snapshot.countsTowardAdherence else { return nil }
         let index = snapshot.cycleDayIndex
         guard (0..<snapshot.pack.activeDays).contains(index) else { return nil }
         switch snapshot.pack.method {

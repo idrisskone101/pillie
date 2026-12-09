@@ -56,11 +56,13 @@ garden's state; `PillieTests/GardenWallTests.swift` proves it and the layout on 
 
 The hint row teaches the first days (ENG-295, board section 13), with no tutorial. With nothing
 planted it reads, first match wins: "5 shelves open, Your 86 days count" on the first visit of
-a garden that began with a streak that opened shelves (`Garden.headStart`, set on the very first
-settle and cleared with the new-shelf mark when the pane is left); "Nothing to water, Plant a
+a garden that began with a streak that opened shelves (`Garden.headStart`: marked on the very first
+settle, read as the best streak so it counts the days since, and cleared with the new-shelf mark
+when the pane is left); "Nothing to water, Plant a
 seed first" while the can is full; "You have 5 seeds, A daisy costs 5. Tap Seeds." with seeds for
 a daisy; or "Resting, Seeds planted today wait for water" on a day with nothing to take. With
-fewer than 5 seeds it reads as before ("Can is empty", or a break day). On a worn patch or ring
+fewer than 5 seeds, in a frozen garden, or while she holds an empty can, it reads as before
+("Can is empty", or a break day). On a worn patch or ring
 day a full can reads "Can is full, Patch on, day 3 of 7" or "Ring in, day 10 of 21" with Water
 all (`GardenHint.Wear`, from today's schedule: a patch counts its own week, a ring the 21 days).
 `PillieTests/GardenFirstDaysTests.swift` lists every hint the row can show, each built from a

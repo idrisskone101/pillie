@@ -89,7 +89,6 @@ struct GardenWateringTests {
     func emptyCanLifted() {
         var garden = Garden()
         garden.settle([GardenDay(day: Self.today, kind: .rest, streak: 0)], today: Self.today)
-        garden.plant(.daisy, in: 0)
         let hint = GardenHint(garden, rest: nil, canIsLifted: true)
         #expect(hint == .canEmpty)
         #expect(hint.statusKey == "garden.status.can_empty")

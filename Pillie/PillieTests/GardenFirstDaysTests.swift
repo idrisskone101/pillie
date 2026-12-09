@@ -97,13 +97,24 @@ struct GardenFirstDaysTests {
         #expect(GardenHint(garden, rest: nil) == .nothingPlanted(.seeds(5, daisy: 5), can: .empty))
     }
 
-    @Test("A head start carries into a longer log settled day by day")
+    @Test("A head start counts the days since: 86 before the garden, then 3 on track")
     func headStartOverDays() throws {
         let garden = try Self.garden("days=3&streak=86&bare=1")
         #expect(garden.shelves == 5)
-        #expect(garden.headStart == 87)
+        #expect(garden.headStart == 89)
         #expect(garden.seeds == 8)
-        #expect(GardenHint(garden, rest: nil) == .nothingPlanted(.headStart(shelves: 5, days: 87), can: .full))
+        #expect(GardenHint(garden, rest: nil) == .nothingPlanted(.headStart(shelves: 5, days: 89), can: .full))
+    }
+
+    @Test("A frozen garden with nothing planted does not point at Seeds", arguments: ["days=0&plus=off", "days=0&hidden=1", "days=0&streak=86&plus=off"])
+    func frozenGardenKeepsItsLine(query: String) throws {
+        #expect(try Self.hint(query) == .canEmpty)
+    }
+
+    @Test("An empty can lifted over empty pots reads Can is empty, and a full one still waits")
+    func canLiftedOverEmptyPots() throws {
+        #expect(GardenHint(try Self.garden("days=0"), rest: nil, canIsLifted: true) == .canEmpty)
+        #expect(GardenHint(try Self.garden("days=1&bare=1"), rest: nil, canIsLifted: true) == .nothingPlanted(.canWaits, can: .full))
     }
 
     @Test("A streak under 7 opens no shelf, so there is no head start")

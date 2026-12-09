@@ -1,8 +1,9 @@
 # The first days (ENG-295) beside board section 13: a new real garden points at Seeds, the first
 # daisy goes in, today's pill fills the can and Water all brings it up. Then the samples: a
 # garden that starts with an 86-day streak, a full can with nothing planted, a first visit on a
-# break day, and a worn patch day and ring day. The clock is pinned so the day is known. The
-# last lines unpin it and turn the garden switch off for the next flow.
+# break day, a worn patch day and ring day, and the patch line on a real patch pack. The clock
+# is pinned so the day is known. The last lines unpin it and turn the garden switch off for the
+# next flow.
 launch
 openurl pillie://debug/fixed-now?at=2026-09-15T15:00:00Z
 openurl "pillie://debug/pill-pack?active=21&break=7&day=10&lang=en"
@@ -86,6 +87,29 @@ expect text "day 10 of 21"
 expect id gardenWaterAll
 sleep 2
 shot ring-day
+
+# A real patch pack on cycle day 10, the third day of the second patch, with nothing logged
+# today: the worn day fills the can, and once a daisy is in the row says the patch is on.
+openurl "pillie://debug/routine-day?method=patch&day=10&lang=en"
+wait text Today 15
+openurl "pillie://debug/garden?switch=on&reset=1"
+wait id gardenSeedChip 15
+wait id gardenPot4 10
+sleep 2
+shot real-patch-first-visit
+tap --id gardenSeeds
+wait id seedTile.daisy 10
+tap --id seedTile.daisy
+wait text "Plant for 5" 10
+tap --id seedMenuPlant
+gone id seedMenu 10
+tap --id gardenPot2
+wait label "Daisy, Seed" 10
+wait text "Patch on, day 3 of 7" 10
+expect text "Can is full"
+expect id gardenWaterAll
+sleep 1
+shot real-patch-day
 
 openurl pillie://debug/fixed-now?at=off
 openurl pillie://debug/garden?switch=off

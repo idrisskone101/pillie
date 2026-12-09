@@ -84,7 +84,9 @@ enum GardenHint: Equatable {
             self = .raining(shelf: garden.shelves - rainShelf, of: garden.shelves)
             return
         }
-        if garden.plants.isEmpty, let empty = NothingPlanted(garden, rest: rest) {
+        // An empty can in her hand says it is empty, whatever is planted.
+        let liftsEmptyCan = canIsLifted && garden.water != .full
+        if garden.plants.isEmpty, !liftsEmptyCan, let empty = NothingPlanted(garden, rest: rest) {
             let can: Can? = !hasCan ? nil : garden.water == .full ? .full : rest != nil ? .resting : .empty
             self = .nothingPlanted(empty, can: can)
             return
@@ -192,8 +194,10 @@ enum GardenHint: Equatable {
 }
 
 private extension GardenHint.NothingPlanted {
-    /// Nil when nothing here applies: too few seeds for a daisy, with no head start and no water.
+    /// Nil when nothing here applies: too few seeds for a daisy, with no head start and no water,
+    /// or a frozen garden, where nothing can be planted.
     init?(_ garden: Garden, rest: GardenHint.Rest?) {
+        guard !garden.isFrozen else { return nil }
         if let days = garden.headStart {
             self = .headStart(shelves: garden.shelves, days: days)
         } else if garden.water == .full, !garden.watersItself {

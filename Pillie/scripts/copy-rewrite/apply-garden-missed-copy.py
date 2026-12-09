@@ -27,7 +27,7 @@ def unit(value: str) -> dict:
 def main() -> int:
     source = HERE / (sys.argv[1] if len(sys.argv) > 1 else "garden-missed-copy.json")
     copy = json.loads(source.read_text(encoding="utf-8"))
-    copied = COPIED if len(sys.argv) == 1 else {}
+    copied = COPIED if source.name == "garden-missed-copy.json" else {}
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     strings = catalog["strings"]
     model = strings[PLURAL_MODEL]["localizations"]
