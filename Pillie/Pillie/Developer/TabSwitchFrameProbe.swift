@@ -47,6 +47,11 @@ final class TabSwitchFrameProbe: NSObject {
         UserDefaults.standard.bool(forKey: "PillieHomeScrollLoop")
     }
 
+    /// Scrolls the full garden wall up and down while measuring (ENG-287).
+    static var isGardenScrollLoopRequested: Bool {
+        UserDefaults.standard.bool(forKey: "PillieGardenScrollLoop")
+    }
+
     static var isShakeLoopRequested: Bool {
         UserDefaults.standard.bool(forKey: "PillieShakeLoop")
     }
@@ -288,21 +293,27 @@ final class TabSwitchFrameProbe: NSObject {
         emitSummary()
     }
 
-    func runHomeScrollLoop(rounds: Int = 3) async {
+    /// Scrolls the selected tab's page to its end and back, `name` being the tab. `settle` is how
+    /// long the page gets to come to rest first. With `point`, a place in the window, it scrolls
+    /// the scroll view under that point instead: a page can hold a smaller one, as the garden's wall.
+    func runScrollLoop(_ name: String, settle: Duration = .seconds(3), under point: CGPoint? = nil, rounds: Int = 3) async {
         results.removeAll()
         layoutSamples.removeAll()
-        try? await Task.sleep(for: .seconds(3))
-        guard let scrollView = Self.visibleScrollView() else {
-            emit("PILLIE_FRAMES home scroll view not found")
+        try? await Task.sleep(for: settle)
+        guard let scrollView = point.map(Self.scrollView(under:)) ?? Self.visibleScrollView() else {
+            emit("PILLIE_FRAMES \(name) scroll view not found")
             emitSummary()
             return
         }
         let top = -scrollView.adjustedContentInset.top
         let bottom = max(top, scrollView.contentSize.height + scrollView.adjustedContentInset.bottom - scrollView.bounds.height)
-        recordLayout(name: "home", key: "scroll_range", value: bottom - top)
-        emit("PILLIE_FRAMES home scroll view \(type(of: scrollView)) frame=\(scrollView.frame) content=\(scrollView.contentSize)")
+        recordLayout(name: name, key: "scroll_range", value: bottom - top)
+        emit("PILLIE_FRAMES \(name) scroll view \(type(of: scrollView)) frame=\(scrollView.frame) content=\(scrollView.contentSize)")
+        // A page that opens at its end, as the wall does, goes up first, so every window moves.
+        var stops = [("\(name)-down", bottom), ("\(name)-up", top)]
+        if abs(scrollView.contentOffset.y - bottom) < 1 { stops.reverse() }
         for _ in 0..<rounds {
-            for (label, y) in [("home-down", bottom), ("home-up", top)] {
+            for (label, y) in stops {
                 beginTransition(label: label, duration: 0.5)
                 scrollView.setContentOffset(CGPoint(x: 0, y: y), animated: true)
                 try? await Task.sleep(for: .milliseconds(900))
@@ -313,6 +324,20 @@ final class TabSwitchFrameProbe: NSObject {
             finishWindow()
         }
         emitSummary()
+    }
+
+    private static func scrollView(under point: CGPoint) -> UIScrollView? {
+        let window = UIApplication.shared.connectedScenes
+            .compactMap { ($0 as? UIWindowScene)?.keyWindow }
+            .first
+        var view = window?.hitTest(point, with: nil)
+        while let candidate = view {
+            if let scrollView = candidate as? UIScrollView, scrollView.contentSize.height > scrollView.bounds.height + 1 {
+                return scrollView
+            }
+            view = candidate.superview
+        }
+        return nil
     }
 
     /// The on-screen vertical scroll view with the most to scroll: the selected tab's page.

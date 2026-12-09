@@ -293,7 +293,7 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   blocking switch on, off (through the editor the line opens) and on again.
 - `flows/today-trial-large-text.flow` — the trial status sheet at
   accessibility-large text scrolls: the title is whole and Done is reachable.
-- `flows/tab-root-tops.flow` — Today, History and Settings start at the same
+- `flows/tab-root-tops.flow` — Today, History, Settings and Garden start at the same
   x and y (`PillieTheme.tabRootTopPadding`). `Pillie/scripts/tab-root-tops.py
   /tmp/pillie-flow/tab-root-tops` prints the frames and fails when they differ.
   Run it on the iPhone 16e too (`PILLIE_SIMULATOR_UDID`).

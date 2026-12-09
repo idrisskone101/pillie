@@ -1,112 +1,125 @@
 import SwiftUI
 
-/// The tools under the shelves: the watering can, then a packet for each plant she can grow.
-/// The gestures come from the screen, which knows where the shelves are.
-struct GardenTray<CanDrag: Gesture, PacketDrag: Gesture>: View {
-    let garden: Garden
-    let liftedPacket: PlantKind?
+/// The white card under the wall (`.atray`): the hint row, then the can, the shears and Seeds.
+/// What the shears and Seeds do comes with ENG-291 and ENG-289. The can's drag comes from the
+/// screen, which knows where the shelves are.
+struct GardenTray<CanDrag: Gesture>: View {
+    let water: GardenWaterLevel
+    let hint: GardenHint
     let canIsLifted: Bool
     let canDrag: CanDrag
     let onCanTap: () -> Void
-    let packetDrag: (PlantKind) -> PacketDrag
 
     @Environment(\.locale) private var locale
 
     var body: some View {
-        HStack(alignment: .bottom, spacing: 10) {
-            can
-            ForEach(GardenPacket.onTray, id: \.self) { kind in
-                packet(kind)
+        VStack(alignment: .leading, spacing: 0) {
+            hintRow
+                .padding(.horizontal, 2)
+                .padding(.bottom, 8)
+            HStack(alignment: .bottom, spacing: 0) {
+                can
+                Spacer(minLength: 0)
+                let shears = GardenCopy.text("garden.tool.shears", locale: locale)
+                GardenTool(label: shears) {
+                    Image("GardenShears").resizable().scaledToFit().frame(width: 32)
+                }
+                .accessibilityLabel(shears)
+                .accessibilityIdentifier("gardenShears")
+                Spacer(minLength: 0)
+                let seeds = GardenCopy.text("garden.seeds.title", locale: locale)
+                GardenTool(label: seeds) { GardenSeedFan() }
+                    .accessibilityLabel(seeds)
+                    .accessibilityIdentifier("gardenSeeds")
             }
-            Spacer(minLength: 0)
+            .frame(height: 92)
         }
-        .padding(.leading, 16)
-        .padding(.bottom, 8)
-        .frame(height: 104, alignment: .bottom)
-        .frame(maxWidth: .infinity)
-        .overlay(alignment: .top) {
-            Line()
-                .stroke(PillieTheme.textPrimary.opacity(0.12), style: StrokeStyle(lineWidth: 1.5, dash: [5, 5]))
-                .frame(height: 1.5)
+        .padding(12)
+        .background {
+            RoundedRectangle(cornerRadius: 26, style: .continuous)
+                .fill(PillieTheme.cardWhite)
+                .shadow(color: .black.opacity(0.05), radius: 5, y: 4)
         }
+        .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).strokeBorder(PillieTheme.listLine, lineWidth: 1))
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
     }
 
+    private var hintRow: some View {
+        HStack(spacing: 7) {
+            Circle()
+                .fill(PillieTheme.verifiedGreen)
+                .frame(width: 8, height: 8)
+            Text(GardenCopy.text(hint.statusKey, locale: locale))
+                .font(.pillie(14, weight: .bold))
+                .foregroundStyle(PillieTheme.textPrimary)
+                .layoutPriority(1)
+            Text(GardenCopy.text(hint.hintKey, locale: locale))
+                .font(.pillie(14, weight: .medium))
+                .foregroundStyle(PillieTheme.textMuted)
+            Spacer(minLength: 0)
+        }
+        .lineLimit(1)
+        .frame(minHeight: 28)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("gardenStatus")
+    }
+
     private var can: some View {
-        let isFull = garden.water == .full
-        return VStack(spacing: 2) {
+        let isFull = water == .full
+        return GardenTool(label: GardenCopy.canLabel(water, locale: locale)) {
             Image("GardenCan")
                 .resizable()
                 .scaledToFit()
-                .frame(width: 88, height: 60)
-                .saturation(isFull ? 1 : 0.35)
-                .opacity(canIsLifted ? 0.18 : isFull ? 1 : 0.7)
-            Text(GardenCopy.text(isFull ? "garden.can.label.full" : "garden.can.label.empty", locale: locale))
-                .font(.pillie(12, weight: .semibold))
-                .foregroundStyle(PillieTheme.textMuted)
+                .frame(width: 78)
+                .saturation(isFull ? 1 : 0.25)
+                .opacity(canIsLifted ? 0.18 : isFull ? 1 : 0.5)
         }
         .contentShape(Rectangle())
         .onTapGesture(perform: onCanTap)
         .gesture(canDrag)
-        .accessibilityElement(children: .ignore)
         .accessibilityLabel(GardenCopy.text("garden.can.water_all", locale: locale))
-        .accessibilityValue(GardenCopy.status(garden.water, locale: locale))
+        .accessibilityValue(GardenCopy.text(hint.statusKey, locale: locale))
         .accessibilityAddTraits(.isButton)
         .accessibilityAction(.default, onCanTap)
         .accessibilityIdentifier("gardenCan")
     }
-
-    private func packet(_ kind: PlantKind) -> some View {
-        let affordable = garden.canAfford(kind)
-        return VStack(spacing: 2) {
-            GardenPacket(kind: kind)
-                .opacity(liftedPacket == kind ? 0.18 : affordable ? 1 : 0.45)
-            HStack(spacing: 3) {
-                Image("GardenSeed")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 11, height: 11)
-                Text(kind.row.price, format: .number.locale(locale))
-                    .font(.pillie(12, weight: .bold))
-                    .foregroundStyle(affordable ? PillieTheme.textPrimary : PillieTheme.textMuted)
-            }
-        }
-        .contentShape(Rectangle())
-        .gesture(packetDrag(kind))
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(verbatim: "\(GardenCopy.name(of: kind, locale: locale)), \(GardenCopy.text("garden.seeds.title", locale: locale)), \(kind.row.price.formatted(.number.locale(locale)))"))
-        .accessibilityIdentifier("gardenPacket.\(kind.rawValue)")
-    }
 }
 
-/// A seed packet with its plant drawn above the envelope.
-struct GardenPacket: View {
-    /// The packets on the tray until the seed menu (ENG-289) offers every plant.
-    static let onTray: [PlantKind] = [.daisy, .tomato]
-
-    let kind: PlantKind
+/// One place in the tray (`.tool`): a picture standing 16 pt up, its name under it.
+private struct GardenTool<Picture: View>: View {
+    let label: String
+    @ViewBuilder let picture: Picture
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            Image(kind == .daisy ? "GardenPacketDaisy" : "GardenPacketTomato")
-                .resizable()
-                .scaledToFit()
-                .frame(height: 34)
-                .padding(.bottom, 34)
-            Image("GardenPacket")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 40)
+            picture
+                .padding(.bottom, 16)
+                .frame(maxHeight: .infinity, alignment: .bottom)
+                .accessibilityHidden(true)
+            Text(label)
+                .font(.pillie(12, weight: .semibold))
+                .foregroundStyle(PillieTheme.textMuted)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .offset(y: 2)
         }
-        .frame(width: 54, height: 70, alignment: .bottom)
+        .frame(width: 104, height: 92)
+        .accessibilityElement(children: .ignore)
     }
 }
 
-private struct Line: Shape {
-    func path(in rect: CGRect) -> Path {
-        Path { path in
-            path.move(to: CGPoint(x: rect.minX, y: rect.midY))
-            path.addLine(to: CGPoint(x: rect.maxX, y: rect.midY))
+/// Three seed packets fanned out (`.tool.seeds .spk.fan`).
+private struct GardenSeedFan: View {
+    var body: some View {
+        ZStack(alignment: .bottomLeading) {
+            packet.rotationEffect(.degrees(13), anchor: .bottom).brightness(-0.07).offset(x: 17, y: -1)
+            packet.rotationEffect(.degrees(-13), anchor: .bottom).brightness(-0.04).offset(x: -3, y: -1)
+            packet.offset(x: 7)
         }
+        .frame(width: 54, height: 70, alignment: .bottomLeading)
+    }
+
+    private var packet: some View {
+        Image("GardenPacket").resizable().scaledToFit().frame(width: 40)
     }
 }

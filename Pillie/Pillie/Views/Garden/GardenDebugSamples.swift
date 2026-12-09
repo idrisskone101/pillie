@@ -33,6 +33,8 @@ struct GardenDebugSample: Equatable {
     var shelves: Int?
     /// Every shelf open and every pot planted, at every stage in turn.
     var fillsEveryPot = false
+    /// The first pots of the open shelves planted, at every stage in turn.
+    var planted: Int?
     var watersItself = false
     var isHidden = false
     var hasPlus = true
@@ -54,6 +56,7 @@ struct GardenDebugSample: Equatable {
         seeds = number("seeds")
         shelves = number("shelves")
         fillsEveryPot = value("full") == "1"
+        planted = number("planted")
         watersItself = value("itself") == "1"
         isHidden = value("hidden") == "1"
         hasPlus = value("plus") != "off"
@@ -82,6 +85,7 @@ struct GardenDebugSample: Equatable {
         if let shelves { garden.debugOpen(shelves: shelves) }
         // Only these two can be drawn yet.
         if fillsEveryPot { garden.debugFillEveryPot(with: [.daisy, .tomato], wateredOn: days[0].day.advanced(by: -1)) }
+        if let planted { garden.debugFill(pots: planted, with: [.daisy, .tomato], wateredOn: days[0].day.advanced(by: -1)) }
         if let seeds { garden.debugSet(seeds: seeds) }
         if watersItself { garden.setWatersItself(true) }
         if isHidden { garden.setHidden(true, days: days, today: today) }

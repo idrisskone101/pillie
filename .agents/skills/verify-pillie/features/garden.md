@@ -1,6 +1,7 @@
 # Garden
 
-The Garden tab (`Views/Garden/`): shelves of pots, a watering can and seed packets.
+The Garden tab (`Views/Garden/`): a wall of shelves with five pots each, and under it a tray with
+the watering can, the shears and Seeds.
 `Garden` (`Garden.swift`, with its value types in `GardenTypes.swift` and the 72-row plant
 table in `PlantKind.swift`) holds the rules and `GardenStore` saves it. The garden keeps a
 ledger of what it applied for each day, and settling works the whole log out against it, so
@@ -41,17 +42,33 @@ the developer menu has a "Garden tab" switch (`#developerGardenSwitch`). It is k
 UserDefaults, so it stays as the last flow left it: end a garden flow with `switch=off`.
 With it on the bar reads Home, History, Garden, Settings.
 
+## The wall
+
+`GardenLayout` is every frame on the wall, from board section 5 (`plants-r5/board/app.js`
+`phA`, `wrow`, and the wall scene in `gen.py`): on a 390 pt phone a shelf row is 105 pt and a
+pot 43 pt, scaled with the width, and a little smaller where that keeps four whole shelves on
+screen. Past four the wall scrolls, opens on the lowest shelves, rests on whole shelves
+(`restingOffset`) and hides a shelf that is only partly in view. `GardenShelfPainter` draws the
+board, pots and shadows with the prototype's `drawShelf`, `glow` and `drawPot` numbers. Each
+shelf is clipped to the board's scene box, top shelf first, so a tall plant stands in front of
+the board above and stops at the top of its box. `GardenHint` picks the one hint line from the
+garden's state; `PillieTests/GardenWallTests.swift` proves it and the layout on Linux.
+
 ## What a flow can reach
 
-- The tab: `#tabBarGarden`. The header chip is `#gardenSeedChip`, the status row
-  `#gardenStatus`.
+- The tab: `#tabBarGarden`. The header chip is `#gardenSeedChip`, the hint row
+  `#gardenStatus` ("Can is full, Drag it to pour").
 - Pots are `#gardenPot0` upward, the first shelf (the lowest) first, five to a shelf.
   A pot's label is its plant, stage and condition ("Daisy, Bud, Thirsty"), or "Empty pot".
-- The can is `#gardenCan`. A tap waters every plant at once. Its value is the status.
-- Packets are `#gardenPacket.daisy` and `#gardenPacket.tomato`. Planting is a drag from a
-  packet to an empty pot: `swipe` from the packet's centre to the pot's centre, slowly.
-- The next shelf's early-open button is `#gardenOpenShelfButton`, shown only when the
-  seeds cover its price.
+  Its actions plant a seed with VoiceOver.
+- The next shelf's chip is `#gardenLockChip`: "Opens at 7 days in a row, or 15 seeds" over
+  the outline above the top shelf, or "Shelf 5 opens at 60 days, or 60 seeds" pinned at the
+  top when four open shelves fill the wall. It does nothing yet (ENG-294).
+- On a wall that scrolls, `#gardenShelvesAbove` ("2 more shelves above") and
+  `#gardenShelvesBelow` count the shelves out of view.
+- The tray: the can is `#gardenCan`. A tap waters every plant at once, and a drag pours.
+  Its value is the status. `#gardenShears` and `#gardenSeeds` are there and do nothing yet
+  (ENG-291, ENG-289).
 
 ## Debug link
 
@@ -70,6 +87,7 @@ Garden tab on a garden lived through the real rules, opened once a day, from a l
   is one the real pill log also missed (`garden-covered-day.flow`).
 - Then `seeds=S` sets the seeds, `shelves=K` opens shelves (1 to 6), `full=1` opens six
   shelves and plants all thirty pots (daisy and tomato in turn, every stage in turn),
+  `planted=N` plants the first N pots of the open shelves the same way,
   `itself=1` waters itself, `hidden=1` hides it and `plus=off` settles it without Plus.
 
 A sample stops following the streak until the app relaunches. `switch=on` only turns the
@@ -91,6 +109,7 @@ status row's words):
 | A dead wall | `pillie://debug/garden?days=12&missed=4` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Dried out" (dead is drawn dried) | Can is empty |
 | 40 seeds | `pillie://debug/garden?seeds=40` | Seeds, 40 | As nine days | Can is full |
 | Four shelves open | `pillie://debug/garden?shelves=4` | Seeds, 2 | Twenty, up to `#gardenPot19` | Can is full |
+| A half-planted wall of four shelves | `pillie://debug/garden?shelves=4&planted=10` | Seeds, 2 | Twenty. `#gardenPot0` "Daisy, Seed", `#gardenPot1` "Tomato, Sprout", `#gardenPot4` "Daisy, In bloom", `#gardenPot10` "Empty pot" | Can is full |
 | A full wall of thirty | `pillie://debug/garden?full=1` | Seeds, 2 | `#gardenPot0` "Daisy, Seed", `#gardenPot1` "Tomato, Sprout", `#gardenPot4` "Daisy, In bloom", `#gardenPot29` "Tomato, Ripe" | Can is full |
 | Waters itself | `pillie://debug/garden?itself=1` | Seeds, 2 | `#gardenPot2` "Daisy, Bud" | All watered |
 | Hidden | `pillie://debug/garden?hidden=1` | Seeds, 2 | `#gardenPot2` "Daisy, Leaves" | All watered |
@@ -141,7 +160,11 @@ is the catalog key `garden.plant.<kind>`.
 ## Flows
 
 - `garden.flow`: the tab on day 9 with a full can, a tap on the can growing every plant,
-  a packet dragged onto an empty pot, a garden two days missed, and German.
+  a garden two days missed, and German.
+- `garden-wall.flow`: the wall beside board section 5. An empty first shelf with the next
+  shelf outlined (`days=0`), a half-planted wall of four shelves with the lock chip pinned
+  (`shelves=4&planted=10`), and a full wall of thirty with its shelf pins, scrolled up
+  (`full=1`).
 - `plant-gallery.flow`: daisy and tomato at every stage and condition, a finger dragged
   across a grown daisy, a leaf cut with the shears, and water growing it back. Then the sheet
   of every drawn plant in six states, and sunflower, rose, bluebell, strawberry and pea at

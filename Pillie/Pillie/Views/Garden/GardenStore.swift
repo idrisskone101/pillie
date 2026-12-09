@@ -60,11 +60,6 @@ final class GardenStore {
     }
 
     @discardableResult
-    func buyNextShelf() -> Bool {
-        !change { $0.buyNextShelf() }.isEmpty
-    }
-
-    @discardableResult
     func buyCan() -> Bool {
         !change { $0.buyCan() }.isEmpty
     }
