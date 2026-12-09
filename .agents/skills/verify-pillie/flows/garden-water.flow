@@ -36,11 +36,10 @@ sleep 3
 shot all-watered
 
 openurl "pillie://debug/garden?days=12&missed=2"
-wait text "Can is empty" 10
+wait text "2 missed days" 10
 wait label "Daisy, In bloom, Wilting" 10
 drag gardenCan gardenPot0 37 40 2
-expect text "Can is empty"
-expect text "Today's pill fills it"
+expect text "2 missed days"
 expect label "Daisy, In bloom, Wilting"
 expect-not id gardenWaterAll
 sleep 1

@@ -37,13 +37,15 @@ enum GardenCopy {
         return (stage(of: plant, locale: locale), false)
     }
 
-    /// "Full", "Pouring" while Water all rains, "Tomorrow" once every plant has had today's water, or "Empty".
+    /// "Full", "Pouring" while Water all rains, "Tomorrow" once every plant has had today's water,
+    /// "Empty", or "Resting" on a day with nothing to take.
     static func canLabel(_ can: GardenHint.Can, locale: Locale) -> String {
         let key = switch can {
         case .full: "garden.can.label.full"
         case .pouring: "garden.can.label.pouring"
         case .tomorrow: "garden.can.label.tomorrow"
         case .empty: "garden.can.label.empty"
+        case .resting: "garden.can.label.resting"
         }
         return GardenCopy.text(key, locale: locale)
     }
@@ -59,6 +61,9 @@ enum GardenCopy {
         let detail = switch hint {
         case .plantsToGo(let count): formatted(hint.hintKey, locale: locale, arguments: count)
         case .raining(let shelf, let shelves): formatted(hint.hintKey, locale: locale, arguments: shelf, shelves)
+        case .resting(.breakDay(let day, let days)), .itself(.resting(.breakDay(let day, let days))):
+            formatted(hint.hintKey, locale: locale, arguments: day, days)
+        case .trouble(.dry(_, let missedDays), _): formatted(hint.hintKey, locale: locale, arguments: missedDays)
         default: text(hint.hintKey, locale: locale)
         }
         return (status, detail)
@@ -117,12 +122,6 @@ enum GardenCopy {
     }
 
     private static func condition(of plant: GardenPlant, locale: Locale) -> String? {
-        let key: String? = switch plant.condition {
-        case .thirsty: "garden.condition.thirsty"
-        case .wilting: "garden.condition.wilting"
-        case .dried, .dead: "garden.condition.dried"
-        case .fresh: nil
-        }
-        return key.map { GardenCopy.text($0, locale: locale) }
+        plant.condition.key.map { GardenCopy.text($0, locale: locale) }
     }
 }

@@ -250897,270 +250897,270 @@
       }
     },
     "garden.hint.nothing_dries": {
-      "comment": "Hint row, after 'Resting': on a break day no plant dries out [standard]",
+      "comment": "Hint row, after 'Resting': today has nothing to take (a skipped day), so no plant dries out [standard]",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لا شيء يجف في أيام الاستراحة"
+            "value": "لا شيء يجف اليوم"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "বিরতির দিনে কিছুই শুকায় না"
+            "value": "আজ কিছুই শুকায় না"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "En un dia de descans no s'asseca res"
+            "value": "Avui no s'asseca res"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Během pauzy nic neusychá"
+            "value": "Dnes nic neusychá"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Intet tørrer ud på en pausedag"
+            "value": "Intet tørrer ud i dag"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "An Pausentagen trocknet nichts aus"
+            "value": "Heute trocknet nichts aus"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Τις μέρες διαλείμματος τίποτα δεν ξεραίνεται"
+            "value": "Σήμερα τίποτα δεν ξεραίνεται"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nothing dries on a break day"
+            "value": "Nothing dries today"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "En un día de descanso nada se seca"
+            "value": "Hoy nada se seca"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Taukopäivänä mikään ei kuivu"
+            "value": "Tänään mikään ei kuivu"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rien ne sèche un jour de pause"
+            "value": "Rien ne sèche aujourd'hui"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "વિરામના દિવસે કંઈ સુકાતું નથી"
+            "value": "આજે કંઈ સુકાતું નથી"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "ब्रेक के दिन कुछ नहीं सूखता"
+            "value": "आज कुछ नहीं सूखता"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Na dan pauze ništa se ne suši"
+            "value": "Danas se ništa ne suši"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Szünnapon semmi sem szárad ki"
+            "value": "Ma semmi sem szárad ki"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak ada yang kering saat hari jeda"
+            "value": "Hari ini tidak ada yang kering"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nei giorni di pausa non si secca niente"
+            "value": "Oggi non si secca niente"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "お休みの日は何も枯れません"
+            "value": "今日は何も枯れません"
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ವಿರಾಮದ ದಿನ ಏನೂ ಒಣಗುವುದಿಲ್ಲ"
+            "value": "ಇಂದು ಏನೂ ಒಣಗುವುದಿಲ್ಲ"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "휴약일에는 아무것도 마르지 않아요"
+            "value": "오늘은 아무것도 마르지 않아요"
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "ഇടവേള ദിവസം ഒന്നും ഉണങ്ങില്ല"
+            "value": "ഇന്ന് ഒന്നും ഉണങ്ങില്ല"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "ब्रेकच्या दिवशी काहीही सुकत नाही"
+            "value": "आज काहीही सुकत नाही"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tiada yang kering pada hari rehat"
+            "value": "Hari ini tiada yang kering"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ingenting tørker ut på en pausedag"
+            "value": "Ingenting tørker ut i dag"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Op een pauzedag droogt niets uit"
+            "value": "Vandaag droogt er niets uit"
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "ବିରତି ଦିନ କିଛି ଶୁଖେ ନାହିଁ"
+            "value": "ଆଜି କିଛି ଶୁଖେ ନାହିଁ"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਬ੍ਰੇਕ ਵਾਲੇ ਦਿਨ ਕੁਝ ਨਹੀਂ ਸੁੱਕਦਾ"
+            "value": "ਅੱਜ ਕੁਝ ਨਹੀਂ ਸੁੱਕਦਾ"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "W dzień przerwy nic nie usycha"
+            "value": "Dziś nic nie usycha"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nada seca em um dia de pausa"
+            "value": "Hoje nada seca"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nada seca num dia de pausa"
+            "value": "Hoje nada seca"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Într-o zi de pauză nu se usucă nimic"
+            "value": "Azi nu se usucă nimic"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "В день перерыва ничего не сохнет"
+            "value": "Сегодня ничего не сохнет"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Počas prestávky nič nevysychá"
+            "value": "Dnes nič nevysychá"
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Na dan premora se nič ne posuši"
+            "value": "Danes se nič ne posuši"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inget torkar ut en pausdag"
+            "value": "Inget torkar ut i dag"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "இடைவேளை நாளில் எதுவும் வாடாது"
+            "value": "இன்று எதுவும் வாடாது"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "విరామ రోజున ఏదీ ఎండిపోదు"
+            "value": "ఈ రోజు ఏదీ ఎండిపోదు"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "วันพักไม่มีอะไรเหี่ยว"
+            "value": "วันนี้ไม่มีอะไรเหี่ยว"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mola gününde hiçbir şey kurumaz"
+            "value": "Bugün hiçbir şey kurumaz"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "У день перерви нічого не всихає"
+            "value": "Сьогодні нічого не всихає"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "وقفے کے دن کچھ نہیں سوکھتا"
+            "value": "آج کچھ نہیں سوکھتا"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ngày nghỉ không cây nào khô"
+            "value": "Hôm nay không cây nào khô"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "休息日什么都不会枯"
+            "value": "今天什么都不会枯"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "休息日什麼都不會枯"
+            "value": "今天什麼都不會枯"
           }
         }
       }
@@ -254125,12 +254125,12 @@
       }
     },
     "garden.condition.thirsty": {
-      "comment": "Garden plant condition after one missed day, shown in place of the stage [standard]",
+      "comment": "A garden plant one missed day dry. Read after the plant's name by VoiceOver ('Daisy, Bud, Thirsty') and as the status word in the hint row under the wall [standard]",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "عطشان"
+            "value": "عطشانة"
           }
         },
         "bn": {
@@ -254142,13 +254142,13 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Té set"
+            "value": "Assedegada"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Má žízeň"
+            "value": "Žíznivá"
           }
         },
         "da": {
@@ -254166,7 +254166,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Διψασμένο"
+            "value": "Διψάει"
           }
         },
         "en": {
@@ -254178,7 +254178,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sediento"
+            "value": "Con sed"
           }
         },
         "fi": {
@@ -254190,13 +254190,13 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "A soif"
+            "value": "Assoiffée"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "તરસ્યું"
+            "value": "તરસ્યો"
           }
         },
         "hi": {
@@ -254208,7 +254208,7 @@
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Žedno"
+            "value": "Žedna"
           }
         },
         "hu": {
@@ -254226,13 +254226,13 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Assetato"
+            "value": "Assetata"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "水切れ"
+            "value": "のどが渇いています"
           }
         },
         "kn": {
@@ -254244,7 +254244,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "목마름"
+            "value": "목말라요"
           }
         },
         "ml": {
@@ -254280,7 +254280,7 @@
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "ତୃଷିତ"
+            "value": "ଶୋଷିଲା"
           }
         },
         "pa": {
@@ -254298,13 +254298,13 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sedento"
+            "value": "Com sede"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sedento"
+            "value": "Com sede"
           }
         },
         "ro": {
@@ -254316,19 +254316,19 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Жаждет"
+            "value": "Хочет пить"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Smädné"
+            "value": "Smädná"
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Žejno"
+            "value": "Žejna"
           }
         },
         "sv": {
@@ -254364,7 +254364,7 @@
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Хоче води"
+            "value": "Хоче пити"
           }
         },
         "ur": {
@@ -254376,42 +254376,42 @@
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Khát"
+            "value": "Khát nước"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "缺水"
+            "value": "口渴"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "缺水"
+            "value": "口渴"
           }
         }
       }
     },
     "garden.condition.wilting": {
-      "comment": "Garden plant condition after two missed days [standard]",
+      "comment": "A garden plant two missed days dry. Read after the plant's name and as the status word in the hint row [standard]",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يذبل"
+            "value": "ذابلة"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "নিস্তেজ হচ্ছে"
+            "value": "নেতিয়ে পড়ছে"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Es marceix"
+            "value": "Pansida"
           }
         },
         "cs": {
@@ -254423,13 +254423,13 @@
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Visner"
+            "value": "Hænger"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verwelkt"
+            "value": "Welkt"
           }
         },
         "el": {
@@ -254447,31 +254447,31 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se marchita"
+            "value": "Mustia"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lakastuu"
+            "value": "Nuutunut"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fane"
+            "value": "Flétrie"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "સુકાતું"
+            "value": "કરમાઈ રહ્યો છે"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "मुरझाता"
+            "value": "मुरझा रहा है"
           }
         },
         "hr": {
@@ -254483,7 +254483,7 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fonnyad"
+            "value": "Hervad"
           }
         },
         "id": {
@@ -254495,13 +254495,13 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appassisce"
+            "value": "Appassita"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "しおれかけ"
+            "value": "しおれています"
           }
         },
         "kn": {
@@ -254513,7 +254513,7 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "시들어 감"
+            "value": "시들고 있어요"
           }
         },
         "ml": {
@@ -254537,7 +254537,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Visner"
+            "value": "Henger"
           }
         },
         "nl": {
@@ -254549,13 +254549,13 @@
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "ମଳିନ ହେଉଛି"
+            "value": "ଝାଉଁଳୁଛି"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਮੁਰਝਾਉਂਦਾ"
+            "value": "ਮੁਰਝਾ ਰਿਹਾ ਹੈ"
           }
         },
         "pl": {
@@ -254567,19 +254567,19 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Murchando"
+            "value": "Murcha"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "A murchar"
+            "value": "Murcha"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Se ofilește"
+            "value": "Ofilită"
           }
         },
         "ru": {
@@ -254597,13 +254597,13 @@
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Veni"
+            "value": "Vene"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vissnar"
+            "value": "Slokar"
           }
         },
         "ta": {
@@ -254639,7 +254639,7 @@
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "مرجھاتا"
+            "value": "مرجھا رہا ہے"
           }
         },
         "vi": {
@@ -254651,24 +254651,24 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "枯萎中"
+            "value": "打蔫"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "枯萎中"
+            "value": "發蔫"
           }
         }
       }
     },
     "garden.condition.dried": {
-      "comment": "Garden plant condition after three or more missed days [standard]",
+      "comment": "A garden plant three missed days dry, still alive. Read after the plant's name and as the status word in the hint row [standard]",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "جفّ تمامًا"
+            "value": "جافة"
           }
         },
         "bn": {
@@ -254680,13 +254680,13 @@
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ressecada"
+            "value": "Seca"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vyschlo"
+            "value": "Uschlá"
           }
         },
         "da": {
@@ -254716,7 +254716,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reseco"
+            "value": "Seca"
           }
         },
         "fi": {
@@ -254728,13 +254728,13 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Asséché"
+            "value": "Desséchée"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "સુકાઈ ગયું"
+            "value": "સુકાઈ ગયો"
           }
         },
         "hi": {
@@ -254746,7 +254746,7 @@
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Posušeno"
+            "value": "Osušena"
           }
         },
         "hu": {
@@ -254758,19 +254758,19 @@
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kering kerontang"
+            "value": "Kering"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seccato"
+            "value": "Secca"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "枯れた"
+            "value": "乾ききっています"
           }
         },
         "kn": {
@@ -254782,13 +254782,13 @@
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "다 마름"
+            "value": "말랐어요"
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "ഉണങ്ങിപ്പോയി"
+            "value": "ഉണങ്ങി"
           }
         },
         "mr": {
@@ -254800,13 +254800,13 @@
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kering kontang"
+            "value": "Kering"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tørket ut"
+            "value": "Uttørket"
           }
         },
         "nl": {
@@ -254830,7 +254830,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wyschła"
+            "value": "Uschnięta"
           }
         },
         "pt-BR": {
@@ -254854,19 +254854,19 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Высохла"
+            "value": "Засохло"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vyschnuté"
+            "value": "Uschnutá"
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Posušeno"
+            "value": "Posušena"
           }
         },
         "sv": {
@@ -254878,7 +254878,7 @@
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "வதங்கிவிட்டது"
+            "value": "காய்ந்துவிட்டது"
           }
         },
         "te": {
@@ -254890,19 +254890,19 @@
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "แห้งเหี่ยว"
+            "value": "แห้งแล้ว"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kurudu"
+            "value": "Kurumuş"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Висохла"
+            "value": "Засохла"
           }
         },
         "ur": {
@@ -265762,6 +265762,3320 @@
           "stringUnit": {
             "state": "translated",
             "value": "水壺"
+          }
+        }
+      }
+    },
+    "garden.condition.dead": {
+      "comment": "A garden plant that died after four missed days. Read after the plant's name by VoiceOver [standard]",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ميتة"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মরে গেছে"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morta"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odumřelá"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Død"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abgestorben"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Νεκρό"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dead"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muerta"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kuollut"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morte"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "મરી ગયો"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मर गया"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uginula"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elpusztult"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mati"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morta"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "枯れました"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಸತ್ತಿದೆ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "죽었어요"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നശിച്ചു"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मेले"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mati"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Død"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dood"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ମରିଗଲା"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਮਰ ਗਿਆ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Martwa"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morta"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morta"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moartă"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Погибло"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odumretá"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odmrla"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Död"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "இறந்துவிட்டது"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "చనిపోయింది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตายแล้ว"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ölü"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загинула"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مر گیا"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã chết"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已枯死"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已枯死"
+          }
+        }
+      }
+    },
+    "garden.hint.missed_days": {
+      "comment": "Hint row, after 'Thirsty' or 'Wilting': how many days in a row were missed. %lld = 1 or 2. States a fact, never blames [standard]",
+      "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "لا أيام فائتة"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يوم فائت واحد"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يومان فائتان"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld أيام فائتة"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يومًا فائتًا"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld يوم فائت"
+                }
+              }
+            }
+          }
+        },
+        "bn": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld দিন বাদ পড়েছে"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld দিন বাদ পড়েছে"
+                }
+              }
+            }
+          }
+        },
+        "ca": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dia saltat"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dies saltats"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dies saltats"
+                }
+              }
+            }
+          }
+        },
+        "cs": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld vynechaný den"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld vynechané dny"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld vynechaného dne"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld vynechaných dní"
+                }
+              }
+            }
+          }
+        },
+        "da": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld misset dag"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld missede dage"
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld verpasster Tag"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld verpasste Tage"
+                }
+              }
+            }
+          }
+        },
+        "el": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld χαμένη μέρα"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld χαμένες μέρες"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld missed day"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld missed days"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld día perdido"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld días perdidos"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld días perdidos"
+                }
+              }
+            }
+          }
+        },
+        "fi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld väliin jäänyt päivä"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld väliin jäänyttä päivää"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld jour manqué"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld jours manqués"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld jours manqués"
+                }
+              }
+            }
+          }
+        },
+        "gu": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld દિવસ ચૂકાયો"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld દિવસ ચૂકાયા"
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld दिन छूटा"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld दिन छूटे"
+                }
+              }
+            }
+          }
+        },
+        "hr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld propušten dan"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld propuštena dana"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld propuštenih dana"
+                }
+              }
+            }
+          }
+        },
+        "hu": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld kihagyott nap"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld kihagyott nap"
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld hari terlewat"
+                }
+              }
+            }
+          }
+        },
+        "it": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld giorno saltato"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld giorni saltati"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld giorni saltati"
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld日お休み"
+                }
+              }
+            }
+          }
+        },
+        "kn": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ದಿನ ತಪ್ಪಿದೆ"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ದಿನಗಳು ತಪ್ಪಿವೆ"
+                }
+              }
+            }
+          }
+        },
+        "ko": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld일 놓침"
+                }
+              }
+            }
+          }
+        },
+        "ml": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ദിവസം വിട്ടുപോയി"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ദിവസം വിട്ടുപോയി"
+                }
+              }
+            }
+          }
+        },
+        "mr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld दिवस चुकला"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld दिवस चुकले"
+                }
+              }
+            }
+          }
+        },
+        "ms": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld hari terlepas"
+                }
+              }
+            }
+          }
+        },
+        "nb": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld glemt dag"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld glemte dager"
+                }
+              }
+            }
+          }
+        },
+        "nl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld gemiste dag"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld gemiste dagen"
+                }
+              }
+            }
+          }
+        },
+        "or": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ଦିନ ଛାଡ଼ିଗଲା"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ଦିନ ଛାଡ଼ିଗଲା"
+                }
+              }
+            }
+          }
+        },
+        "pa": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ਦਿਨ ਖੁੰਝਿਆ"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ਦਿਨ ਖੁੰਝੇ"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld pominięty dzień"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld pominięte dni"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld pominiętych dni"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld pominiętego dnia"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dia perdido"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dias perdidos"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dias perdidos"
+                }
+              }
+            }
+          }
+        },
+        "pt-PT": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dia falhado"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dias falhados"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dias falhados"
+                }
+              }
+            }
+          }
+        },
+        "ro": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld zi ratată"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld zile ratate"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld de zile ratate"
+                }
+              }
+            }
+          }
+        },
+        "ru": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld пропущенный день"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld пропущенных дня"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld пропущенных дней"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld пропущенного дня"
+                }
+              }
+            }
+          }
+        },
+        "sk": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld vynechaný deň"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld vynechané dni"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld vynechaného dňa"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld vynechaných dní"
+                }
+              }
+            }
+          }
+        },
+        "sl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld izpuščen dan"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld izpuščena dneva"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld izpuščeni dnevi"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld izpuščenih dni"
+                }
+              }
+            }
+          }
+        },
+        "sv": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld missad dag"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld missade dagar"
+                }
+              }
+            }
+          }
+        },
+        "ta": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld நாள் தவறியது"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld நாட்கள் தவறின"
+                }
+              }
+            }
+          }
+        },
+        "te": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld రోజు తప్పింది"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld రోజులు తప్పాయి"
+                }
+              }
+            }
+          }
+        },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "พลาดไป %lld วัน"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld kaçırılan gün"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld kaçırılan gün"
+                }
+              }
+            }
+          }
+        },
+        "uk": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld пропущений день"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld пропущені дні"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld пропущених днів"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld пропущеного дня"
+                }
+              }
+            }
+          }
+        },
+        "ur": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld دن چھوٹا"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld دن چھوٹے"
+                }
+              }
+            }
+          }
+        },
+        "vi": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ngày bỏ lỡ"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "漏了 %lld 天"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hant": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "漏了 %lld 天"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "garden.hint.one_more": {
+      "comment": "Hint row, after 'Dried out': three days were missed and one more missed day kills the plants [standard]",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يوم آخر وتموت"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আর এক দিন গেলে এরা মরে যাবে"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un dia més i es moren"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ještě jeden den a uhynou"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Én dag mere, og de dør"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch ein Tag und sie sterben"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Άλλη μία μέρα και θα πεθάνουν"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One more and they die"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un día más y se mueren"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vielä päivä, ja ne kuolevat"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encore un jour et elles meurent"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "એક દિવસ વધુ, પછી તે મરી જશે"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक दिन और, फिर ये मर जाएँगे"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Još jedan dan i uginut će"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Még egy nap, és elpusztulnak"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satu hari lagi dan semuanya mati"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ancora un giorno e muoiono"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あと1日で枯れてしまいます"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಇನ್ನೊಂದು ದಿನ ಕಳೆದರೆ ಇವು ಸಾಯುತ್ತವೆ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "하루만 더 지나면 죽어요"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ഒരു ദിവസം കൂടി പോയാൽ ഇവ നശിക്കും"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आणखी एक दिवस, मग ती मरतील"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sehari lagi dan semuanya mati"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Én dag til, så dør de"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog één dag en ze gaan dood"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆଉ ଗୋଟିଏ ଦିନ, ତା'ପରେ ଏମାନେ ମରିଯିବେ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਇੱਕ ਦਿਨ ਹੋਰ, ਫਿਰ ਇਹ ਮਰ ਜਾਣਗੇ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeszcze jeden dzień i uschną"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais um dia e elas morrem"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais um dia e morrem"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Încă o zi și mor"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ещё один день, и они погибнут"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ešte jeden deň a uhynú"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Še en dan in bodo odmrle"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En dag till så dör de"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "இன்னும் ஒரு நாள் போனால் இவை இறந்துவிடும்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ఇంకో రోజు గడిస్తే ఇవి చనిపోతాయి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "อีกวันเดียวต้นไม้จะตาย"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir gün daha olursa ölürler"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ще один день, і вони загинуть"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ایک دن اور، پھر یہ مر جائیں گے"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thêm một ngày nữa là cây chết"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再漏一天就会枯死"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再漏一天就會枯死"
+          }
+        }
+      }
+    },
+    "garden.status.no_water_helps": {
+      "comment": "Hint row under the garden wall: status when the plants have died. Calm, no blame [standard]",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الماء لم يعد ينفع"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "জল দিয়ে আর লাভ নেই"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'aigua ja no hi ajuda"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voda už nepomůže"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vand hjælper ikke længere"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wasser hilft nicht mehr"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το νερό δεν βοηθά πια"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Water no longer helps"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El agua ya no ayuda"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vesi ei enää auta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'eau n'y fait plus rien"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "પાણી હવે કામ નહીં આવે"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पानी अब काम नहीं आएगा"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voda više ne pomaže"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A víz már nem segít"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Air sudah tidak menolong"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'acqua non serve più"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "もう水では戻りません"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನೀರು ಇನ್ನು ಪ್ರಯೋಜನವಿಲ್ಲ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이제 물을 줘도 소용없어요"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "വെള്ളം ഇനി ഗുണം ചെയ്യില്ല"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पाण्याचा आता उपयोग नाही"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Air tidak lagi membantu"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vann hjelper ikke lenger"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Water helpt niet meer"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ପାଣି ଆଉ କାମ ଦେବ ନାହିଁ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਪਾਣੀ ਹੁਣ ਕੰਮ ਨਹੀਂ ਆਵੇਗਾ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Woda już nie pomoże"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A água já não ajuda"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A água já não ajuda"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apa nu mai ajută"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вода уже не поможет"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voda už nepomôže"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voda ne pomaga več"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vatten hjälper inte längre"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "தண்ணீர் இனி உதவாது"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "నీరు ఇక పనిచేయదు"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รดน้ำก็ไม่ช่วยแล้ว"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Su artık işe yaramıyor"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вода вже не допоможе"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "پانی اب کام نہیں آئے گا"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tưới nước không còn tác dụng"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "浇水也没用了"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "澆水也沒用了"
+          }
+        }
+      }
+    },
+    "garden.hint.cut_at_soil": {
+      "comment": "Hint row, after 'Water no longer helps': dead plants are cut at soil level with the shears and the pots planted again [standard]",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قصّيها عند التربة وازرعي من جديد"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "মাটির কাছ থেকে কেটে নতুন করে লাগান"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Talla-les arran de terra i torna a plantar"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seřízni je u hlíny a zasaď nové"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klip dem af ved jorden, og plant igen"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An der Erde abschneiden und neu pflanzen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Κόψ' τα στο χώμα και φύτεψε ξανά"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cut them at the soil and replant"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Córtalas a ras de tierra y vuelve a plantar"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leikkaa ne mullan rajasta ja istuta uudet"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coupe-les au ras de la terre et replante"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તેમને માટી પાસેથી કાપો અને નવા વાવો"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इन्हें मिट्टी के पास से काटें और नए लगाएँ"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odreži ih pri zemlji i posadi nove"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vágd le őket a földnél, és ültess újat"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potong di permukaan tanah, lalu tanam lagi"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tagliale alla base e ripianta"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "土のきわで切って、植え直しましょう"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಮಣ್ಣಿನ ಬಳಿ ಕತ್ತರಿಸಿ, ಹೊಸದಾಗಿ ನೆಡಿ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "흙 바로 위에서 자르고 다시 심으세요"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "മണ്ണിനോട് ചേർത്ത് മുറിച്ച് പുതിയത് നടൂ"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ती मातीजवळ कापा आणि नवीन लावा"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potong di paras tanah dan tanam semula"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klipp dem av ved jorda og plant på nytt"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Knip ze af bij de aarde en plant opnieuw"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ମାଟି ପାଖରୁ କାଟି ନୂଆ ଲଗାନ୍ତୁ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਇਹਨਾਂ ਨੂੰ ਮਿੱਟੀ ਕੋਲੋਂ ਕੱਟੋ ਅਤੇ ਨਵੇਂ ਲਗਾਓ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zetnij je przy ziemi i posadź nowe"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corte rente à terra e plante de novo"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corta-as rente à terra e volta a plantar"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taie-le de la pământ și plantează din nou"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Срежьте их у земли и посадите новые"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odstrihni ich pri zemi a zasaď nové"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odreži jih pri zemlji in posadi nove"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klipp av dem vid jorden och plantera nytt"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "மண் மட்டத்தில் வெட்டி, புதிதாக நடுங்கள்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మట్టి దగ్గర కత్తిరించి, కొత్తవి నాటండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ตัดที่โคนแล้วปลูกใหม่"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toprak hizasından kes ve yeniden ek"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зріжте їх біля землі й посадіть нові"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انہیں مٹی کے پاس سے کاٹیں اور نئے لگائیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cắt sát mặt đất rồi trồng lại"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "贴着土剪掉，再重新种"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "貼著土剪掉，再重新種"
+          }
+        }
+      }
+    },
+    "garden.hint.break_day": {
+      "comment": "Hint row, after 'Resting': which day of the pill-free break today is, and that no plant dries during it. %1$lld = day of the break, %2$lld = days in the break [standard]",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يوم الاستراحة %1$lld من %2$lld. لا شيء يجف."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "বিরতির দিন %1$lld/%2$lld। কিছুই শুকায় না।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dia de descans %1$lld de %2$lld. No s'asseca res."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den pauzy %1$lld ze %2$lld. Nic neusychá."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausedag %1$lld af %2$lld. Intet tørrer ud."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausentag %1$lld von %2$lld. Nichts trocknet aus."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μέρα διαλείμματος %1$lld από %2$lld. Τίποτα δεν ξεραίνεται."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Break day %1$lld of %2$lld. Nothing dries."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Día de descanso %1$lld de %2$lld. Nada se seca."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taukopäivä %1$lld/%2$lld. Mikään ei kuivu."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jour de pause %1$lld sur %2$lld. Rien ne sèche."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "વિરામનો દિવસ %1$lld/%2$lld. કંઈ સુકાતું નથી."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ब्रेक का दिन %1$lld/%2$lld. कुछ नहीं सूखता."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dan pauze %1$lld od %2$lld. Ništa se ne suši."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szünnap: %1$lld/%2$lld. Semmi sem szárad ki."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hari jeda %1$lld dari %2$lld. Tidak ada yang kering."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giorno di pausa %1$lld di %2$lld. Non si secca niente."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "お休み%1$lld日目(全%2$lld日)。何も枯れません。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ವಿರಾಮದ ದಿನ %1$lld/%2$lld. ಏನೂ ಒಣಗುವುದಿಲ್ಲ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "휴약 %1$lld일째(총 %2$lld일). 아무것도 마르지 않아요."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ഇടവേള ദിവസം %1$lld/%2$lld. ഒന്നും ഉണങ്ങില്ല."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ब्रेकचा दिवस %1$lld/%2$lld. काहीही सुकत नाही."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hari rehat %1$lld daripada %2$lld. Tiada yang kering."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausedag %1$lld av %2$lld. Ingenting tørker ut."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pauzedag %1$lld van %2$lld. Er droogt niets uit."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ବିରତି ଦିନ %1$lld/%2$lld। କିଛି ଶୁଖେ ନାହିଁ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਬ੍ਰੇਕ ਦਾ ਦਿਨ %1$lld/%2$lld। ਕੁਝ ਨਹੀਂ ਸੁੱਕਦਾ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dzień przerwy %1$lld z %2$lld. Nic nie usycha."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dia de pausa %1$lld de %2$lld. Nada seca."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dia de pausa %1$lld de %2$lld. Nada seca."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziua de pauză %1$lld din %2$lld. Nu se usucă nimic."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "День перерыва %1$lld из %2$lld. Ничего не сохнет."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deň prestávky %1$lld zo %2$lld. Nič nevysychá."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dan premora %1$lld od %2$lld. Nič se ne posuši."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausdag %1$lld av %2$lld. Inget torkar ut."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "இடைவேளை நாள் %1$lld/%2$lld. எதுவும் வாடாது."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "విరామ రోజు %1$lld/%2$lld. ఏదీ ఎండిపోదు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "วันพักที่ %1$lld จาก %2$lld ไม่มีอะไรเหี่ยว"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mola günü %1$lld/%2$lld. Hiçbir şey kurumaz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "День перерви %1$lld з %2$lld. Нічого не всихає."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وقفے کا دن %1$lld از %2$lld۔ کچھ نہیں سوکھتا۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngày nghỉ %1$lld/%2$lld. Không cây nào khô."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "休息日第 %1$lld 天，共 %2$lld 天。什么都不会枯。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "休息日第 %1$lld 天，共 %2$lld 天。什麼都不會枯。"
+          }
+        }
+      }
+    },
+    "garden.dried_out.title": {
+      "comment": "Title of a note shown once, the first time someone sees that every garden plant has died [standard]",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جفّت الحديقة"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "বাগান শুকিয়ে গেছে"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El jardí s'ha assecat"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zahrada uschla"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haven tørrede ud"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Garten ist vertrocknet"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ο κήπος ξεράθηκε"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The garden dried out"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El jardín se secó"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puutarha kuivui"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le jardin a séché"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બગીચો સુકાઈ ગયો"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बगीचा सूख गया"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vrt se osušio"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiszáradt a kert"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kebunnya mengering"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il giardino si è seccato"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "お庭が枯れてしまいました"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ತೋಟ ಒಣಗಿದೆ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "정원이 말라 버렸어요"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "തോട്ടം ഉണങ്ങിപ്പോയി"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बाग सुकली"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taman sudah kering"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hagen tørket ut"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De tuin is uitgedroogd"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ବଗିଚା ଶୁଖିଗଲା"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਬਗੀਚਾ ਸੁੱਕ ਗਿਆ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ogród usechł"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O jardim secou"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O jardim secou"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grădina s-a uscat"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сад засох"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Záhrada vyschla"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vrt se je posušil"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trädgården torkade ut"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "தோட்டம் காய்ந்துவிட்டது"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "తోట ఎండిపోయింది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สวนแห้งไปแล้ว"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bahçe kurudu"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сад засох"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "باغ سوکھ گیا"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khu vườn đã khô héo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "花园干枯了"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "花園乾枯了"
+          }
+        }
+      }
+    },
+    "garden.dried_out.body": {
+      "comment": "Body of the note shown once over a dead garden. Kind, no blame. Shelves that were opened and seeds that were earned are kept [standard]",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مرّت أربعة أيام بلا ماء، ولم يكن ممكنًا إنقاذ هذه النباتات. رفوفك وبذورك ما زالت هنا."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "চার দিন জল ছাড়া কেটেছে, আর এই গাছগুলোকে বাঁচানো যায়নি। আপনার তাক আর বীজ এখনও এখানেই আছে।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Han passat quatre dies sense aigua i aquestes plantes no s'han pogut salvar. Els teus prestatges i les teves llavors encara són aquí."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Čtyři dny uběhly bez vody a tyhle rostliny se nepodařilo zachránit. Tvoje police i semínka tu pořád jsou."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der gik fire dage uden vand, og de her planter stod ikke til at redde. Dine hylder og dine frø er her stadig."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vier Tage vergingen ohne Wasser, und diese Pflanzen waren nicht mehr zu retten. Deine Regale und deine Samen sind noch da."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Πέρασαν τέσσερις μέρες χωρίς νερό και αυτά τα φυτά δεν μπόρεσαν να σωθούν. Τα ράφια και οι σπόροι σου είναι ακόμα εδώ."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Four days went by without water, and these plants could not be saved. Your shelves and your seeds are still here."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasaron cuatro días sin agua y estas plantas no se pudieron salvar. Tus estantes y tus semillas siguen aquí."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neljä päivää kului ilman vettä, eikä näitä kasveja voitu pelastaa. Hyllysi ja siemenesi ovat yhä tallessa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quatre jours ont passé sans eau, et ces plantes n'ont pas pu être sauvées. Tes étagères et tes graines sont toujours là."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ચાર દિવસ પાણી વગર ગયા અને આ છોડ બચી શક્યા નહીં. તમારી છાજલીઓ અને બીજ હજી અહીં જ છે."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चार दिन बिना पानी के बीत गए और ये पौधे बच नहीं सके. आपकी शेल्फ़ और बीज अब भी यहीं हैं."
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prošla su četiri dana bez vode i ove biljke nisu se mogle spasiti. Tvoje police i sjemenke još su ovdje."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Négy nap telt el víz nélkül, és ezeket a növényeket már nem lehetett megmenteni. A polcaid és a magjaid megmaradtak."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empat hari berlalu tanpa air, dan tanaman ini tidak bisa diselamatkan. Rak dan benihmu masih ada di sini."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sono passati quattro giorni senz'acqua e queste piante non si sono salvate. Le tue mensole e i tuoi semi sono ancora qui."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "水のない日が4日続き、この植物たちは助けられませんでした。棚とタネはそのまま残っています。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನಾಲ್ಕು ದಿನ ನೀರಿಲ್ಲದೆ ಕಳೆದವು, ಈ ಗಿಡಗಳನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಕಪಾಟುಗಳು ಮತ್ತು ಬೀಜಗಳು ಇನ್ನೂ ಇಲ್ಲೇ ಇವೆ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "물 없이 나흘이 지나서 이 식물들은 살릴 수 없었어요. 선반과 씨앗은 그대로 있어요."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നാല് ദിവസം വെള്ളമില്ലാതെ കടന്നുപോയി, ഈ ചെടികളെ രക്ഷിക്കാനായില്ല. നിങ്ങളുടെ തട്ടുകളും വിത്തുകളും ഇപ്പോഴും ഇവിടെയുണ്ട്."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चार दिवस पाण्याशिवाय गेले आणि ही रोपं वाचू शकली नाहीत. तुमचे शेल्फ आणि बिया अजून इथेच आहेत."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empat hari berlalu tanpa air, dan pokok-pokok ini tidak dapat diselamatkan. Rak dan benih anda masih ada di sini."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det gikk fire dager uten vann, og disse plantene lot seg ikke redde. Hyllene og frøene dine er her fortsatt."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er gingen vier dagen voorbij zonder water en deze planten waren niet meer te redden. Je planken en je zaadjes zijn er nog."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଚାରି ଦିନ ପାଣି ବିନା ବିତିଗଲା ଏବଂ ଏହି ଗଛଗୁଡ଼ିକୁ ବଞ୍ଚାଇ ହେଲା ନାହିଁ। ଆପଣଙ୍କ ଥାକ ଓ ମଞ୍ଜି ଏବେ ବି ଏଠାରେ ଅଛି।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਚਾਰ ਦਿਨ ਪਾਣੀ ਤੋਂ ਬਿਨਾਂ ਲੰਘ ਗਏ ਅਤੇ ਇਹ ਬੂਟੇ ਬਚ ਨਹੀਂ ਸਕੇ। ਤੁਹਾਡੀਆਂ ਸ਼ੈਲਫ਼ਾਂ ਅਤੇ ਬੀਜ ਅਜੇ ਵੀ ਇੱਥੇ ਹਨ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minęły cztery dni bez wody i tych roślin nie udało się uratować. Twoje półki i nasiona nadal tu są."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quatro dias se passaram sem água, e não deu para salvar estas plantas. Suas prateleiras e suas sementes continuam aqui."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passaram quatro dias sem água e não foi possível salvar estas plantas. As tuas prateleiras e as tuas sementes continuam aqui."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Au trecut patru zile fără apă și plantele acestea nu au mai putut fi salvate. Rafturile și semințele tale sunt tot aici."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Четыре дня прошли без воды, и эти растения спасти не удалось. Ваши полки и семена по-прежнему здесь."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Štyri dni prešli bez vody a tieto rastliny sa nepodarilo zachrániť. Tvoje police aj semienka sú stále tu."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Štirje dnevi so minili brez vode in teh rastlin ni bilo mogoče rešiti. Tvoje police in semena so še vedno tu."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det gick fyra dagar utan vatten, och de här växterna gick inte att rädda. Dina hyllor och dina frön finns kvar."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "நான்கு நாட்கள் தண்ணீர் இல்லாமல் கடந்தன, இந்தச் செடிகளைக் காப்பாற்ற முடியவில்லை. உங்கள் அலமாரிகளும் விதைகளும் இன்னும் இங்கேயே உள்ளன."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "నాలుగు రోజులు నీరు లేకుండా గడిచాయి, ఈ మొక్కలను కాపాడలేకపోయాం. మీ అరలు, విత్తనాలు ఇంకా ఇక్కడే ఉన్నాయి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ผ่านไปสี่วันโดยไม่มีน้ำ ต้นไม้เหล่านี้จึงช่วยไว้ไม่ได้ ชั้นวางและเมล็ดของคุณยังอยู่ที่นี่"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dört gün susuz geçti ve bu bitkiler kurtarılamadı. Rafların ve tohumların hâlâ burada."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чотири дні минули без води, і ці рослини врятувати не вдалося. Ваші полиці й насіння досі тут."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "چار دن پانی کے بغیر گزر گئے اور یہ پودے بچ نہ سکے۔ آپ کے شیلف اور بیج ابھی یہیں ہیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bốn ngày trôi qua không có nước và những cây này không cứu được nữa. Kệ và hạt giống của bạn vẫn còn đây."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "四天没有浇水，这些植物没能救回来。你的架子和种子都还在。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "四天沒有澆水，這些植物沒能救回來。你的架子和種子都還在。"
+          }
+        }
+      }
+    },
+    "garden.dried_out.clear": {
+      "comment": "Button on the dried-out note: empties every pot that holds a dead plant [standard]",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إفراغ الأصص"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "টব খালি করুন"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buida els testos"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyprázdnit květináče"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tøm potterne"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Töpfe leeren"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Άδειασε τις γλάστρες"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear the pots"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaciar las macetas"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tyhjennä ruukut"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vider les pots"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "કૂંડાં ખાલી કરો"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "गमले खाली करें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Isprazni tegle"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cserepek kiürítése"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kosongkan pot"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Svuota i vasi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鉢を空にする"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಕುಂಡಗಳನ್ನು ಖಾಲಿ ಮಾಡಿ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화분 비우기"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ചട്ടികൾ ഒഴിവാക്കൂ"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कुंड्या रिकाम्या करा"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kosongkan pasu"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tøm pottene"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potten leegmaken"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "କୁଣ୍ଡ ଖାଲି କରନ୍ତୁ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਗਮਲੇ ਖਾਲੀ ਕਰੋ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opróżnij doniczki"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esvaziar os vasos"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esvaziar os vasos"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Golește ghivecele"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Освободить горшки"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyprázdniť kvetináče"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izprazni lonce"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Töm krukorna"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "தொட்டிகளைக் காலி செய்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "కుండీలను ఖాళీ చేయండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เคลียร์กระถาง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saksıları boşalt"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звільнити горщики"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "گملے خالی کریں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dọn sạch chậu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清空花盆"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清空花盆"
+          }
+        }
+      }
+    },
+    "garden.can.label.resting": {
+      "comment": "Label under the watering can in the garden tray on a break day, when the garden rests [standard]",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استراحة"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "বিরতি"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descans"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pauza"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Διάλειμμα"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resting"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descanso"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tauko"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "વિરામ"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ब्रेक"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pauza"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szünet"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeda"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausa"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "お休み"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ವಿರಾಮ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "휴식"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ഇടവേള"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ब्रेक"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rehat"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pauze"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ବିରତି"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਬ੍ਰੇਕ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przerwa"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausa"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausa"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pauză"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перерыв"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prestávka"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premor"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paus"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "இடைவேளை"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "విరామం"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "พัก"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mola"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перерва"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وقفہ"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nghỉ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "休息中"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "休息中"
           }
         }
       }
