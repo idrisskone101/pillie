@@ -54,10 +54,12 @@ struct GardenView: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            // In front of the wall, so a tall plant passing under the title in a scroll goes behind the seed chip.
             GardenHeader(seeds: garden.seeds)
                 .padding(.horizontal, PillieTheme.screenHorizontalPadding)
                 .padding(.top, PillieTheme.tabRootTopPadding)
                 .padding(.bottom, 10)
+                .zIndex(1)
             wall
             tray()
                 .padding(.horizontal, 14)
@@ -613,6 +615,11 @@ private struct GardenShelfStops: ScrollTargetBehavior {
     let scene: GardenScene
 
     func updateTarget(_ target: inout ScrollTarget, context: TargetContext) {
+        // A wall that grew or shrank asks with no speed: it goes where the scroll view puts it.
+        guard context.velocity.dy != 0 else {
+            target.rect.origin.y = layout.restingOffset(near: target.rect.minY)
+            return
+        }
         let current = MainActor.assumeIsolated { scene.scrollOffset }
         target.rect.origin.y = layout.restingOffset(near: target.rect.minY, from: current)
     }
