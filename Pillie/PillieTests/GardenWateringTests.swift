@@ -25,7 +25,7 @@ struct GardenWateringTests {
     @Test("A full can in the tray: drag it to pour, or Water all")
     func canFull() {
         let hint = GardenHint(Self.garden(plants: 10), rest: nil)
-        #expect(hint == .canFull)
+        #expect(hint == .canFull(worn: nil))
         #expect(hint.statusKey == "garden.status.can_full")
         #expect(hint.hintKey == "garden.hint.drag_to_pour")
         #expect(hint.action == .waterAll)
@@ -81,13 +81,16 @@ struct GardenWateringTests {
     @Test("A full can and nothing planted offers no button")
     func nothingToWater() {
         let hint = GardenHint(Self.garden(plants: 0), rest: nil)
-        #expect(hint == .nothingToWater)
+        #expect(hint == .nothingPlanted(.canWaits, can: .full))
         #expect(hint.action == nil)
     }
 
     @Test("An empty can lifted anyway still reads Can is empty")
     func emptyCanLifted() {
-        let hint = GardenHint(Garden(), rest: nil, canIsLifted: true)
+        var garden = Garden()
+        garden.settle([GardenDay(day: Self.today, kind: .rest, streak: 0)], today: Self.today)
+        garden.plant(.daisy, in: 0)
+        let hint = GardenHint(garden, rest: nil, canIsLifted: true)
         #expect(hint == .canEmpty)
         #expect(hint.statusKey == "garden.status.can_empty")
         #expect(hint.hintKey == "garden.hint.pill_fills")
@@ -112,6 +115,8 @@ struct GardenWateringTests {
     @Test("Watering itself before the pill: not watered yet, or resting on a break day")
     func itselfNotWatered() {
         var garden = Garden()
+        garden.settle([GardenDay(day: Self.today, kind: .rest, streak: 0)], today: Self.today)
+        garden.plant(.daisy, in: 0)
         garden.setWatersItself(true)
         let waiting = GardenHint(garden, rest: nil)
         #expect(waiting == .itself(.notWatered))

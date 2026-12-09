@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Write the ENG-292 garden copy from garden-missed-copy.json into Localizable.xcstrings.
+"""Write garden copy from a JSON file into Localizable.xcstrings: garden-missed-copy.json
+(ENG-292) by default, or the file named as the first argument (garden-first-copy.json, ENG-295).
 
 Every locale must give every key, and a plural key must give exactly the CLDR categories the
 catalog already uses for that locale (read from garden.hint.plants_to_go). The tray's
-"Resting" under the can reuses the hint row's garden.status.resting.
+"Resting" under the can reuses the hint row's garden.status.resting, and is written with
+the default file only.
 """
 
 from __future__ import annotations
@@ -23,7 +25,9 @@ def unit(value: str) -> dict:
 
 
 def main() -> int:
-    copy = json.loads((HERE / "garden-missed-copy.json").read_text(encoding="utf-8"))
+    source = HERE / (sys.argv[1] if len(sys.argv) > 1 else "garden-missed-copy.json")
+    copy = json.loads(source.read_text(encoding="utf-8"))
+    copied = COPIED if len(sys.argv) == 1 else {}
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     strings = catalog["strings"]
     model = strings[PLURAL_MODEL]["localizations"]
@@ -45,13 +49,13 @@ def main() -> int:
             else:
                 localizations[locale] = unit(value)
         strings[key] = {"comment": copy["comments"][key], "localizations": localizations}
-    for key, (source, comment) in COPIED.items():
-        strings[key] = {"comment": comment, "localizations": json.loads(json.dumps(strings[source]["localizations"]))}
+    for key, (origin, comment) in copied.items():
+        strings[key] = {"comment": comment, "localizations": json.loads(json.dumps(strings[origin]["localizations"]))}
     if problems:
         print("\n".join(problems), file=sys.stderr)
         return 1
     CATALOG.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"wrote {len(copy['keys']) + len(COPIED)} keys in {len(copy['locales'])} locales")
+    print(f"wrote {len(copy['keys']) + len(copied)} keys in {len(copy['locales'])} locales")
     return 0
 
 
