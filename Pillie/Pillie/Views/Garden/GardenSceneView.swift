@@ -8,7 +8,10 @@ struct GardenSceneView: View {
     let layout: GardenLayout
     /// The shelves wholly on screen. The board hides a shelf that is only partly in view.
     let shelvesInView: Range<Int>
-    let onPlant: (PlantSpecies, Int) -> Void
+    let onPlant: (PlantKind, Int) -> Void
+
+    /// What VoiceOver can plant until the seed menu (ENG-289) offers every plant.
+    private static let plantable: [PlantKind] = [.daisy, .tomato]
 
     @Environment(\.locale) private var locale
 
@@ -72,9 +75,9 @@ struct GardenSceneView: View {
             .accessibilityIdentifier("gardenPot\(pot)")
             .accessibilityActions {
                 if plant == nil {
-                    ForEach(PlantSpecies.allCases.filter { garden.canPlant($0.kind, in: pot) }, id: \.self) { species in
-                        Button(GardenCopy.formatted("garden.action.plant", locale: locale, arguments: GardenCopy.name(of: species, locale: locale))) {
-                            onPlant(species, pot)
+                    ForEach(Self.plantable.filter { garden.canPlant($0, in: pot) }, id: \.self) { kind in
+                        Button(GardenCopy.formatted("garden.action.plant", locale: locale, arguments: GardenCopy.name(of: kind, locale: locale))) {
+                            onPlant(kind, pot)
                         }
                     }
                 }

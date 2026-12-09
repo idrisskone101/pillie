@@ -1,5 +1,8 @@
 {
-  "species": ["daisy", "tomato", "tulip", "carrot"],
+  "species": [
+    "daisy", "tulip", "daffodil", "sunflower", "poppy", "rose", "lavender", "bluebell", "marigold", "zinnia", "cosmos", "pansy",
+    "tomato", "strawberry", "chili", "carrot", "radish", "lettuce", "onion", "pea", "basil", "mint", "rosemary", "chives"
+  ],
   "settle": {
     "growth": [0, 0.6, 1, 2, 3, 3.5, 4],
     "dryness": [0, 1, 2, 3, 4]
@@ -21,7 +24,13 @@
       "daisy": [{ "name": "stem", "chain": 0, "at": 0.5 }, { "name": "soil", "chain": 1, "at": 0.02 }, { "name": "leaf", "leaf": 2, "at": 0.5 }],
       "tomato": [{ "name": "stem", "chain": 0, "at": 0.55 }, { "name": "fruit", "fruit": 0, "at": 0.5 }, { "name": "leafstalk", "chain": 3, "at": 0.4 }, { "name": "leaf", "leaf": 4, "at": 0.3 }],
       "tulip": [{ "name": "stem", "chain": 0, "at": 0.6 }, { "name": "leaf", "leaf": 0, "at": 0.45 }],
-      "carrot": [{ "name": "frond", "chain": 3, "at": 0.5 }]
+      "carrot": [{ "name": "frond", "chain": 3, "at": 0.5 }],
+      "rose": [{ "name": "side stem", "chain": 1, "at": 0.4 }, { "name": "leafstalk", "chain": 3, "at": 0.5 }],
+      "bluebell": [{ "name": "bell", "fruit": 2, "at": 0.5 }, { "name": "stem", "chain": 0, "at": 0.7 }],
+      "pea": [{ "name": "pod", "fruit": 0, "at": 0.5 }, { "name": "stem", "chain": 0, "at": 0.5 }],
+      "onion": [{ "name": "leaf", "leaf": 1, "at": 0.5 }],
+      "pansy": [{ "name": "stem", "chain": 0, "at": 0.5 }],
+      "rosemary": [{ "name": "branch", "chain": 0, "at": 0.3 }]
     }
   }
 }

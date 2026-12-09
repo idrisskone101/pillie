@@ -166,8 +166,8 @@ struct GardenView: View {
     }
 
     /// VoiceOver's way to plant, from a pot's actions.
-    private func plant(_ species: PlantSpecies, _ pot: Int) {
-        guard gardenStore.plant(species.kind, in: pot) else { return }
+    private func plant(_ kind: PlantKind, _ pot: Int) {
+        guard gardenStore.plant(kind, in: pot) else { return }
         scene.feedback.planted()
     }
 

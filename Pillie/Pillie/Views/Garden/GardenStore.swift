@@ -20,8 +20,17 @@ final class GardenStore {
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
-        garden = defaults.data(forKey: Self.storageKey)
-            .flatMap { try? JSONDecoder().decode(Garden.self, from: $0) } ?? Garden()
+        garden = Self.savedGarden(defaults: defaults) ?? Garden()
+    }
+
+    /// Missed days a bought watering can covered, read the same way `init` reads the whole
+    /// garden, so `PillStore.init` agrees with it at launch.
+    static func savedCoveredDays(defaults: UserDefaults = .standard) -> Set<DayStamp> {
+        savedGarden(defaults: defaults)?.coveredDays ?? []
+    }
+
+    private static func savedGarden(defaults: UserDefaults) -> Garden? {
+        defaults.data(forKey: storageKey).flatMap { try? JSONDecoder().decode(Garden.self, from: $0) }
     }
 
     /// Works the garden out again from every day it has seen, so a day fixed in History reaches it.
@@ -104,23 +113,6 @@ final class GardenStore {
     private func save() {
         guard let data = try? JSONEncoder().encode(garden) else { return }
         defaults.set(data, forKey: Self.storageKey)
-    }
-}
-
-extension PlantSpecies {
-    /// The plant table's row for a plant the rig can draw.
-    var kind: PlantKind {
-        switch self {
-        case .daisy: .daisy
-        case .tomato: .tomato
-        }
-    }
-}
-
-extension PlantKind {
-    /// The rig's drawing for this plant. Nil until the rig can draw it.
-    var drawn: PlantSpecies? {
-        PlantSpecies.allCases.first { $0.kind == self }
     }
 }
 

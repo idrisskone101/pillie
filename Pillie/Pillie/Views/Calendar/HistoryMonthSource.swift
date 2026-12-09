@@ -247,6 +247,8 @@ struct HistoryMonthSource {
             detail = streak > 0
                 ? .streak(PillieLocalization.formatted("history.day.streak", locale: locale, arguments: Int64(streak)))
                 : nil
+        } else if snapshot.status == .missed, store.canCoveredDays.contains(DayStamp(day)) {
+            detail = .canCovered(PillieLocalization.string("history.day.can_covered", locale: locale))
         } else {
             detail = facts.lateLine(locale: locale).map { .late($0) }
         }

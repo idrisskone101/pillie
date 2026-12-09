@@ -26,6 +26,9 @@ struct GardenDebugSample: Equatable {
     var log: [GardenDay.Kind]
     /// Today's water is already on the plants. Every earlier day's was poured.
     var poured = false
+    /// Cans bought on the first day back from missed days. Nothing is planted before then, so
+    /// the seeds are there to pay for them.
+    var cans = 0
     var seeds: Int?
     var shelves: Int?
     /// Every shelf open and every pot planted, at every stage in turn.
@@ -49,6 +52,7 @@ struct GardenDebugSample: Equatable {
                 + Array(repeating: .rest, count: max(number("rest") ?? 0, missed > 0 ? 1 : 0))
         }
         poured = value("water") == "poured"
+        cans = number("cans") ?? 0
         seeds = number("seeds")
         shelves = number("shelves")
         fillsEveryPot = value("full") == "1"
@@ -63,9 +67,13 @@ struct GardenDebugSample: Equatable {
         let days = Self.days(log.isEmpty ? [.rest] : log, today: today)
         var garden = Garden()
         var onTrackDays = 0
+        var cansToBuy = cans
         for end in days.indices {
             garden.settle(Array(days[...end]), today: days[end].day)
             if days[end].kind == .onTrack {
+                while cansToBuy > 0, !garden.buyCan().isEmpty { cansToBuy -= 1 }
+            }
+            if days[end].kind == .onTrack, cansToBuy == 0 {
                 let wanted: PlantKind = onTrackDays % 3 == 1 ? .tomato : .daisy
                 if let pot = (0..<garden.potCount).first(where: { garden.plants[$0] == nil }), garden.plant(wanted, in: pot).isEmpty {
                     garden.plant(.daisy, in: pot)

@@ -26,7 +26,7 @@ extension GardenDay {
         for step in newestFirst.reversed() {
             switch step.verdict {
             case .counts: run += 1
-            case .neutral: break
+            case .neutral, .covered: break
             case .missed, .unrecorded: run = 0
             }
             if step.day > cutoff {
@@ -39,10 +39,11 @@ extension GardenDay {
 
 private extension GardenDay.Kind {
     /// A day from before Pillie tracked the pack ends the run but was never missed, so it rests.
+    /// A bridged day is still a missed dose: the garden must see it the same as an uncovered one.
     init(_ verdict: StreakVerdict) {
         switch verdict {
         case .counts: self = .onTrack
-        case .missed: self = .missed
+        case .missed, .covered: self = .missed
         case .neutral, .unrecorded: self = .rest
         }
     }
@@ -52,7 +53,7 @@ private extension StreakVerdict {
     var endsRun: Bool {
         switch self {
         case .missed, .unrecorded: true
-        case .counts, .neutral: false
+        case .counts, .neutral, .covered: false
         }
     }
 }

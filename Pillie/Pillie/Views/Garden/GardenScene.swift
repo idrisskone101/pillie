@@ -122,9 +122,9 @@ final class GardenScene {
         if moved || shelfPicture == nil { shelfPicture = pictureOfShelf() }
         for pot in pots.keys where garden.plants[pot] == nil { pots[pot] = nil }
         for (index, plant) in garden.plants {
-            guard let species = plant.kind.drawn else { continue }
+            guard PlantRecipe.all[plant.kind] != nil else { continue }
             let placement = placement(for: index)
-            if let pot = pots[index], pot.rig.species == species {
+            if let pot = pots[index], pot.rig.kind == plant.kind {
                 if moved {
                     pot.placement = placement
                     pot.still = nil
@@ -134,11 +134,11 @@ final class GardenScene {
                 pot.still = nil
             } else {
                 do {
-                    let rig = try PlantRig(species: species, parts: parts, growth: plant.growth, dryness: plant.dryness)
+                    let rig = try PlantRig(kind: plant.kind, parts: parts, growth: plant.growth, dryness: plant.dryness)
                     rig.crumbSeed = 117 + Double(index) * 31
                     pots[index] = Pot(rig: rig, placement: placement)
                 } catch {
-                    Self.log.error("No rig for \(species.rawValue, privacy: .public): \(String(describing: error), privacy: .public)")
+                    Self.log.error("No rig for \(plant.kind.rawValue, privacy: .public): \(String(describing: error), privacy: .public)")
                 }
             }
         }

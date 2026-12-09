@@ -42,18 +42,18 @@ final class GardenPlantGalleryPot {
     var isResting: Bool { calmFor > 0.4 }
 
     /// Puts a plant on the pot. The same kind of plant grows or dries into the new state. Another kind replaces it.
-    func show(_ species: PlantSpecies, stage: Int, dryness: Int) {
+    func show(_ kind: PlantKind, stage: Int, dryness: Int) {
         calmFor = 0
-        if let rig, rig.species == species {
+        if let rig, rig.kind == kind {
             rig.growthTarget = Double(stage)
             rig.drynessTarget = Double(dryness)
             return
         }
         do {
-            rig = try PlantRig(species: species, parts: PlantParts.bundled(), growth: Double(stage), dryness: Double(dryness))
+            rig = try PlantRig(kind: kind, parts: PlantParts.bundled(), growth: Double(stage), dryness: Double(dryness))
         } catch {
             rig = nil
-            Self.log.error("No rig for \(species.rawValue, privacy: .public): \(String(describing: error), privacy: .public)")
+            Self.log.error("No rig for \(kind.rawValue, privacy: .public): \(String(describing: error), privacy: .public)")
         }
     }
 

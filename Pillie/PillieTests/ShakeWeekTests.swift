@@ -107,6 +107,13 @@ struct ShakeWeekTests {
         #expect(built.band == [false, false, false, false, true, true, true])
     }
 
+    @Test func `A watering can's covered day draws as missed but keeps the band open`() {
+        let built = week([taken, taken, taken, .covered, taken, taken, taken])
+        #expect(built.week.streak == 6)
+        #expect(built.marks == [.taken, .taken, .taken, .missed, .taken, .taken, .today])
+        #expect(built.band == Array(repeating: true, count: 7))
+    }
+
     @Test func `8 A break after a miss stays outside the band`() {
         let built = week([taken, missed, rest, rest, rest, taken, taken])
         #expect(built.week.streak == 2)
