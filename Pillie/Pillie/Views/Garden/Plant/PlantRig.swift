@@ -29,7 +29,7 @@ final class PlantRig {
     let fruits: [RigFruit]
     let habit: PlantHabit
     let start: PlantPart
-    let startKit: PlantStart
+    let startKit: RigStart
     let root: RigRoot?
     let cane: RigCane?
     /// How far a swelling root has lifted the plant.

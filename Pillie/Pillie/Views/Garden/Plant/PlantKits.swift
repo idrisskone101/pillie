@@ -26,7 +26,7 @@ struct PlantHabit: Sendable {
 }
 
 /// What goes into the soil. `size` is its height in points, `nest` and `sink` how deep it sits before and after.
-struct PlantStart: Sendable {
+struct RigStart: Sendable {
     var part: String
     var size: Double
     var nest: Double
@@ -34,23 +34,23 @@ struct PlantStart: Sendable {
     /// A set, crown or young plant stays in view a little longer than a seed.
     var keeps = false
 
-    static let seeds = PlantStart(part: "goSeeds", size: 13, nest: 0.3, sink: 1)
-    static let sun = PlantStart(part: "goSun", size: 17, nest: 0.25, sink: 1)
-    static let pea = PlantStart(part: "goPea", size: 11, nest: 0.3, sink: 1)
-    static let needle = PlantStart(part: "goNeedle", size: 17, nest: 0.3, sink: 1)
-    static let bulb = PlantStart(part: "goBulb", size: 32, nest: 0.18, sink: 1)
-    static let set = PlantStart(part: "goSet", size: 25, nest: 0.2, sink: 0.62, keeps: true)
-    static let corm = PlantStart(part: "goBulb", size: 26, nest: 0.18, sink: 1)
-    static let tuber = PlantStart(part: "goTuber", size: 30, nest: 0.25, sink: 1)
-    static let clove = PlantStart(part: "goClove", size: 22, nest: 0.22, sink: 1)
-    static let root = PlantStart(part: "goRoot", size: 36, nest: 0.3, sink: 0.7, keeps: true)
-    static let kernel = PlantStart(part: "goKernel", size: 13, nest: 0.3, sink: 1)
-    static let flat = PlantStart(part: "goFlat", size: 17, nest: 0.3, sink: 1)
-    static let rhizome = PlantStart(part: "goTuber", size: 30, nest: 0.25, sink: 1)
-    static let pip = PlantStart(part: "goBulb", size: 22, nest: 0.2, sink: 1)
-    static let spud = PlantStart(part: "goTuber", size: 30, nest: 0.25, sink: 1)
-    static let crown = PlantStart(part: "goCrown", size: 34, nest: 0.3, sink: 0.55, keeps: true)
-    static let plug = PlantStart(part: "goPlug", size: 38, nest: 0.1, sink: 0.5, keeps: true)
+    static let seeds = RigStart(part: "goSeeds", size: 13, nest: 0.3, sink: 1)
+    static let sun = RigStart(part: "goSun", size: 17, nest: 0.25, sink: 1)
+    static let pea = RigStart(part: "goPea", size: 11, nest: 0.3, sink: 1)
+    static let needle = RigStart(part: "goNeedle", size: 17, nest: 0.3, sink: 1)
+    static let bulb = RigStart(part: "goBulb", size: 32, nest: 0.18, sink: 1)
+    static let set = RigStart(part: "goSet", size: 25, nest: 0.2, sink: 0.62, keeps: true)
+    static let corm = RigStart(part: "goBulb", size: 26, nest: 0.18, sink: 1)
+    static let tuber = RigStart(part: "goTuber", size: 30, nest: 0.25, sink: 1)
+    static let clove = RigStart(part: "goClove", size: 22, nest: 0.22, sink: 1)
+    static let root = RigStart(part: "goRoot", size: 36, nest: 0.3, sink: 0.7, keeps: true)
+    static let kernel = RigStart(part: "goKernel", size: 13, nest: 0.3, sink: 1)
+    static let flat = RigStart(part: "goFlat", size: 17, nest: 0.3, sink: 1)
+    static let rhizome = RigStart(part: "goTuber", size: 30, nest: 0.25, sink: 1)
+    static let pip = RigStart(part: "goBulb", size: 22, nest: 0.2, sink: 1)
+    static let spud = RigStart(part: "goTuber", size: 30, nest: 0.25, sink: 1)
+    static let crown = RigStart(part: "goCrown", size: 34, nest: 0.3, sink: 0.55, keeps: true)
+    static let plug = RigStart(part: "goPlug", size: 38, nest: 0.1, sink: 0.5, keeps: true)
 }
 
 /// What comes up first.

@@ -62,7 +62,7 @@ enum PlantRecipe {
 /// always grows the same plant, petal for petal.
 struct RigBody {
     let parts: PlantParts
-    let start: PlantStart
+    let start: RigStart
     let sprout: PlantSprout
     let habit: PlantHabit
     var root: RigRoot?
@@ -74,7 +74,7 @@ struct RigBody {
     private(set) var missing: [String] = []
     private(set) var random: RigRandom
 
-    init(parts: PlantParts, seed: Int64, start: PlantStart, sprout: PlantSprout = .round, habit: PlantHabit) {
+    init(parts: PlantParts, seed: Int64, start: RigStart, sprout: PlantSprout = .round, habit: PlantHabit) {
         self.parts = parts
         self.start = start
         self.sprout = sprout
