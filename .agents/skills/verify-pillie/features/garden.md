@@ -1,0 +1,40 @@
+# Garden
+
+The Garden tab (`Views/Garden/`): shelves of pots, a watering can and seed packets.
+`Garden` (`GardenTypes.swift`) holds the rules and `GardenStore` saves it. A day the
+streak counts earns a seed and fills the can; pouring grows a plant one stage, or lifts
+one step of dryness first; a missed day dries every plant one step; a break day changes
+nothing. `GardenScene` runs the plants: each is a `PlantRig` (`Views/Garden/Plant/`), a
+tree of jointed chains with springs, drawn from the vector parts in
+`Resources/GardenParts.json`.
+
+## What a flow can reach
+
+- The tab: `#tabBarGarden`. The header chip is `#gardenSeedChip`, the status row
+  `#gardenStatus`.
+- Pots are `#gardenPot0` upward, the first shelf (the lowest) first, four to a shelf.
+  A pot's label is its plant, stage and condition ("Daisy, Bud, Thirsty"), or "Empty pot".
+- The can is `#gardenCan`. A tap waters every plant at once. Its value is the status.
+- Packets are `#gardenPacket.daisy` and `#gardenPacket.tomato`. Planting is a drag from a
+  packet to an empty pot: `swipe` from the packet's centre to the pot's centre, slowly.
+- The next shelf's early-open button is `#gardenOpenShelfButton`, shown only when the
+  seeds cover its price.
+
+## Debug link
+
+`pillie://debug/garden?days=N&missed=M&water=poured` (`PillieApp.swift`, samples in
+`GardenDebugSamples.swift`) opens the Garden tab on a garden grown by the real rules:
+`days` on track with everything planted and watered as seeds allow, then `missed` days
+missed. With no missed days the can is full unless `water=poured`. The sample stops
+following the streak until the app relaunches. Open `/plus-home` first.
+
+## Not reachable on a simulator
+
+- Haptics.
+- How the plants feel under a finger. A swipe across a plant proves it bends; judge the
+  feel on a phone in a Release build.
+
+## Flows
+
+- `garden.flow`: the tab on day 9 with a full can, a tap on the can growing every plant,
+  a packet dragged onto an empty pot, a garden two days missed, and German.

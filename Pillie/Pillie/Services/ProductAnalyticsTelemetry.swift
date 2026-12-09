@@ -10,12 +10,14 @@ struct ProductAnalyticsTelemetry {
 
   enum MainTab {
     case today
+    case garden
     case history
     case settings
 
     var analyticsScreen: AnalyticsScreen {
       switch self {
       case .today: return .home
+      case .garden: return .garden
       case .history: return .calendar
       case .settings: return .settings
       }
