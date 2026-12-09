@@ -40,6 +40,17 @@ struct GardenDebugSample: Equatable {
     var hasPlus = true
     /// `menu=1` opens the seed menu over the garden, `carry=<kind>` opens it carrying that plant.
     var planting = GardenPlanting.idle
+    /// Today is this day of a seven-day break. A sample does not follow the pill log, so without
+    /// it today has a pill to take.
+    var breakDay: Int?
+    /// True owes "The garden dried out" again, false marks it seen, nil leaves it as it is.
+    var owesDriedOutNote: Bool?
+
+    var rest: GardenHint.Rest? {
+        breakDay.map { .breakDay($0, of: 7) }
+    }
+    /// Step closer to a shelf as with Reduce Motion: a fade, and nothing travels.
+    var calmMotion = false
 
     /// `log=TMR` spells the days out. Without it, `days` on track (9 by default), then `missed`
     /// missed, then `rest` rest days, at least one after missed days so today is not missed.
@@ -67,6 +78,9 @@ struct GardenDebugSample: Equatable {
         } else if value("menu") == "1" {
             planting = .choosing
         }
+        breakDay = number("break").flatMap { (1...7).contains($0) ? $0 : nil }
+        owesDriedOutNote = value("note").map { $0 == "1" }
+        calmMotion = value("rm") == "1"
     }
 
     /// An empty log is a first visit: a new garden settled today as a rest day.

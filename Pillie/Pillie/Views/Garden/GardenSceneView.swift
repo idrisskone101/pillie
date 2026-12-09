@@ -9,8 +9,13 @@ struct GardenSceneView: View {
     let layout: GardenLayout
     /// The shelves wholly on screen. The board hides a shelf that is only partly in view.
     let shelvesInView: Range<Int>
+    /// The shelf she is stepping closer to, drawn over the wall on its way and left out here.
+    var shelfAway: Int?
     let marks: SeedPotMarks
     let onPotTap: (Int) -> Void
+    /// Cuts a plant at the soil, as the shears do.
+    let onRemove: (Int) -> Void
+    let onShelfTap: () -> Void
 
     @Environment(\.locale) private var locale
 
@@ -30,7 +35,11 @@ struct GardenSceneView: View {
         }
         .overlay(alignment: .topLeading) {
             if layout.lockPlace == .row, let unlock = garden.nextShelf {
-                GardenLockRow(text: GardenCopy.shelfOpens(unlock, locale: locale))
+                GardenLockRow(
+                    text: GardenCopy.shelfOpens(unlock, locale: locale),
+                    shelf: GardenCopy.formatted("garden.shelf.sheet.title_short", locale: locale, arguments: garden.shelves + 1),
+                    onTap: onShelfTap
+                )
                     .frame(width: layout.lockRowFrame.width, height: layout.lockRowFrame.height)
                     .offset(y: layout.lockRowFrame.minY)
             }
@@ -40,29 +49,36 @@ struct GardenSceneView: View {
 
     /// Top shelf first, so a tall plant on a lower shelf stands in front of the board above it.
     private func draw(in context: inout GraphicsContext) {
-        for shelf in shelvesInView.reversed() {
-            var row = context
-            row.clip(to: Path(layout.sceneBox(shelf: shelf)))
-            if let picture = scene.shelfPicture {
-                row.draw(picture.image, in: picture.frame.offsetBy(dx: 0, dy: layout.rowTop(shelf) - layout.rowTop(0)))
-            } else {
-                GardenShelfPainter.drawRow(shelf, of: layout, in: &row)
-            }
-            let pots = (0..<Garden.potsPerShelf).map { shelf * Garden.potsPerShelf + $0 }
-            for index in pots {
-                guard let rig = scene.pots[index]?.rig else { continue }
-                GardenShelfPainter.drawSoil(of: layout.potFrame(index), dryness: rig.dryness, wet: rig.wet, in: &row)
-            }
-            for index in pots {
-                guard let living = scene.pots[index] else { continue }
-                if let still = living.still {
-                    row.draw(still.image, in: still.frame)
-                } else {
-                    PlantPainter.draw(living.rig, at: living.placement, in: &row)
-                }
-            }
+        for shelf in shelvesInView.reversed() where shelf != shelfAway {
+            Self.draw(shelf, of: scene, picture: scene.shelfPicture, in: &context)
         }
         PlantPainter.draw(scene.water, in: &context)
+    }
+
+    /// One shelf with its soil and plants. `picture` is the scene's picture of a bare shelf at
+    /// wall size. Without it the board and pots are drawn afresh, sharp at any size.
+    static func draw(_ shelf: Int, of scene: GardenScene, picture: GardenScene.Pot.Still?, in context: inout GraphicsContext) {
+        let layout = scene.layout
+        var row = context
+        row.clip(to: Path(layout.sceneBox(shelf: shelf)))
+        if let picture {
+            row.draw(picture.image, in: picture.frame.offsetBy(dx: 0, dy: layout.rowTop(shelf) - layout.rowTop(0)))
+        } else {
+            GardenShelfPainter.drawRow(shelf, of: layout, in: &row)
+        }
+        let pots = (0..<Garden.potsPerShelf).map { shelf * Garden.potsPerShelf + $0 }
+        for index in pots {
+            guard let rig = scene.pots[index]?.rig else { continue }
+            GardenShelfPainter.drawSoil(of: layout.potFrame(index), dryness: rig.dryness, wet: rig.wet, in: &row)
+        }
+        for index in pots {
+            guard let living = scene.pots[index] else { continue }
+            if let still = living.still {
+                row.draw(still.image, in: still.frame)
+            } else {
+                PlantPainter.draw(living.rig, at: living.placement, in: &row)
+            }
+        }
     }
 
     private func potElement(_ pot: Int) -> some View {
@@ -78,27 +94,43 @@ struct GardenSceneView: View {
             .accessibilityLabel(offered.map { GardenCopy.plantAction($0, locale: locale) } ?? GardenCopy.pot(plant, locale: locale))
             .accessibilityAddTraits(offered == nil ? [] : .isButton)
             .accessibilityIdentifier("gardenPot\(pot)")
+            .accessibilityActions {
+                if plant != nil {
+                    Button(GardenCopy.text("garden.action.remove", locale: locale)) { onRemove(pot) }
+                }
+            }
             .allowsHitTesting(marks.carrying != nil)
             .offset(x: frame.minX, y: frame.minY - reach)
     }
 }
 
 /// The shelf not opened yet: a dashed outline where it will hang, and what opens it (`.lockrow`).
-/// Tapping it comes with ENG-294.
+/// The whole row is a button for the shelf's sheet.
 private struct GardenLockRow: View {
     let text: String
+    /// "Shelf 2", what VoiceOver calls the outline.
+    let shelf: String
+    let onTap: () -> Void
 
     var body: some View {
         ZStack(alignment: .top) {
-            RoundedRectangle(cornerRadius: 10)
-                .strokeBorder(PillieTheme.textPrimary.opacity(0.22), style: StrokeStyle(lineWidth: 2, dash: [6, 4]))
-                .frame(height: 24)
-                .padding(.horizontal, 10)
-                .padding(.bottom, 5)
-                .frame(maxHeight: .infinity, alignment: .bottom)
-                .accessibilityHidden(true)
-            GardenWallChip(icon: .lock, text: text)
-                .accessibilityIdentifier("gardenLockChip")
+            Button(action: onTap) {
+                RoundedRectangle(cornerRadius: 10)
+                    .strokeBorder(PillieTheme.textPrimary.opacity(0.22), style: StrokeStyle(lineWidth: 2, dash: [6, 4]))
+                    .frame(height: 24)
+                    .padding(.horizontal, 10)
+                    .padding(.bottom, 5)
+                    .frame(maxHeight: .infinity, alignment: .bottom)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(shelf)
+            .accessibilityIdentifier("gardenLockRow")
+            Button(action: onTap) {
+                GardenWallChip(icon: .lock, text: text)
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("gardenLockChip")
         }
     }
 }

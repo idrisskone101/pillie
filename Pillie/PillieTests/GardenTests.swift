@@ -577,6 +577,125 @@ struct GardenTests {
         #expect(garden.seeds == 0)
     }
 
+    @Test("Locked shelf tapped: the sheet's offer")
+    func lockedShelfTappedTheSheetsOffer() {
+        var garden = Garden()
+        garden.settle(Self.log("TTTTTMTTTTTMT"), today: Self.day(13))
+        let offer = garden.shelfOffer(streak: 1)
+        #expect(offer == ShelfOffer(shelf: 2, unlock: GardenShelf.Unlock(streak: 7, seeds: 15), daysLeft: 6, seeds: 16))
+        #expect(offer?.missing == 0)
+        let opened = garden.buyNextShelf()
+        #expect(opened == [.shelfOpened(shelf: 2, by: .seeds(15))])
+        #expect(garden.seeds == 1)
+        #expect(garden.newShelf == nil)
+        #expect(garden.shelfOffer(streak: 1) == ShelfOffer(shelf: 3, unlock: GardenShelf.Unlock(streak: 14, seeds: 25), daysLeft: 13, seeds: 1))
+    }
+
+    @Test("Not enough seeds for the shelf: the sheet's offer")
+    func notEnoughSeedsForTheShelfTheSheetsOffer() {
+        var garden = Garden()
+        Self.live("TTT", &garden)
+        let offer = garden.shelfOffer(streak: 3)
+        #expect(offer == ShelfOffer(shelf: 2, unlock: GardenShelf.Unlock(streak: 7, seeds: 15), daysLeft: 4, seeds: 8))
+        #expect(offer?.missing == 7)
+    }
+
+    @Test("The sheet never offers fewer than one day")
+    func theSheetNeverOffersFewerThanOneDay() {
+        var garden = Garden()
+        Self.live("TTT", &garden)
+        #expect([0, 6, 7, 9].map { garden.shelfOffer(streak: $0)?.daysLeft } == [7, 1, 1, 1])
+    }
+
+    @Test("No sheet once every shelf is open, or while the garden is frozen")
+    func noSheetOnceEveryShelfIsOpenOrWhileFrozen() {
+        var full = Garden()
+        full.settle(Self.log(String(repeating: "T", count: 100)), today: Self.day(100))
+        #expect(full.shelfOffer(streak: 100) == nil)
+        var hidden = Garden()
+        Self.live("TTT", &hidden)
+        Self.hide(true, at: "TTT", &hidden)
+        #expect(hidden.shelfOffer(streak: 3) == nil)
+        var locked = Garden()
+        Self.live("TTT", plus: false, &locked)
+        #expect(locked.shelfOffer(streak: 3) == nil)
+    }
+
+    @Test("Each shelf costs its own price, in order")
+    func eachShelfCostsItsOwnPriceInOrder() {
+        var garden = Garden()
+        garden.settle(Self.log(String(repeating: "TTTTTTM", count: 37)), today: Self.day(259))
+        var offers: [String] = []
+        while let offer = garden.shelfOffer(streak: 0) {
+            offers.append("shelf \(offer.shelf) for \(offer.unlock.seeds)")
+            garden.buyNextShelf()
+        }
+        #expect(offers == ["shelf 2 for 15", "shelf 3 for 25", "shelf 4 for 40", "shelf 5 for 60", "shelf 6 for 85"])
+        #expect(garden.seeds == 2)
+        #expect(garden.newShelf == nil)
+    }
+
+    @Test("Shelf opened by the streak is marked once")
+    func shelfOpenedByTheStreakIsMarkedOnce() {
+        var garden = Garden()
+        Self.live("TTTTTT", &garden)
+        #expect(garden.newShelf == nil)
+        Self.live("TTTTTTT", &garden)
+        #expect(garden.newShelf == 2)
+        Self.live("TTTTTTTT", &garden)
+        #expect(garden.newShelf == 2)
+        garden.shelfSeen()
+        #expect(garden.newShelf == nil)
+        Self.live("TTTTTTTTT", &garden)
+        #expect(garden.newShelf == nil)
+        #expect(garden.shelves == 2)
+    }
+
+    @Test("Shelves open on the first visit are not marked")
+    func shelvesOpenOnTheFirstVisitAreNotMarked() {
+        var garden = Garden()
+        garden.settle(Self.log(String(repeating: "T", count: 20)), today: Self.day(20))
+        #expect(garden.shelves == 3)
+        #expect(garden.newShelf == nil)
+        Self.live(String(repeating: "T", count: 30), &garden)
+        #expect(garden.shelves == 4)
+        #expect(garden.newShelf == 4)
+    }
+
+    @Test("Streak ends: the shelves stay, the next needs a new streak or seeds")
+    func streakEndsTheShelvesStay() {
+        var garden = Garden()
+        Self.live(Self.fortnight, &garden)
+        #expect(garden.shelves == 3)
+        #expect(garden.newShelf == 3)
+        garden.shelfSeen()
+        Self.live(Self.fortnight + "MRT", &garden)
+        #expect(garden.shelves == 3)
+        #expect(garden.newShelf == nil)
+        #expect(garden.shelfOffer(streak: 1) == ShelfOffer(shelf: 4, unlock: GardenShelf.Unlock(streak: 30, seeds: 40), daysLeft: 29, seeds: 26))
+        let bought = garden.buyNextShelf()
+        #expect(bought == [])
+        Self.live(Self.fortnight + "MR" + String(repeating: "T", count: 29), &garden)
+        #expect(garden.shelves == 3)
+        #expect(garden.newShelf == nil)
+        Self.live(Self.fortnight + "MR" + String(repeating: "T", count: 30), &garden)
+        #expect(garden.shelves == 4)
+        #expect(garden.newShelf == 4)
+    }
+
+    @Test("A garden saved before the new-shelf mark")
+    func aGardenSavedBeforeTheNewShelfMark() throws {
+        let saved = Data("""
+        {"balance":12,"plants":{},"today":20261209,"ledger":[],"coveredDays":[],"bestStreak":9,
+         "shelvesBought":0,"watersItself":false,"isHidden":false,"isLocked":false}
+        """.utf8)
+        let garden = try JSONDecoder().decode(Garden.self, from: saved)
+        #expect(garden.seeds == 12)
+        #expect(garden.shelves == 2)
+        #expect(garden.today == Self.day(9))
+        #expect(garden.newShelf == nil)
+    }
+
     // MARK: - Plants
 
     @Test("Living plant removed")
@@ -920,6 +1039,29 @@ struct GardenTests {
         #expect(garden.nextShelf == GardenShelf.Unlock(streak: 60, seeds: 60))
         let tooMany = try Self.sample("shelves=9")
         #expect(tooMany.shelves == 6)
+    }
+
+    @Test("Debug state: the shelf sheet")
+    func debugStateTheShelfSheet() throws {
+        let affordable = try Self.sample("days=3&seeds=16")
+        #expect(affordable.shelfOffer(streak: 3) == ShelfOffer(shelf: 2, unlock: GardenShelf.Unlock(streak: 7, seeds: 15), daysLeft: 4, seeds: 16))
+        let short = try Self.sample("days=3&seeds=3")
+        #expect(short.shelfOffer(streak: 3)?.missing == 12)
+        let pinned = try Self.sample("shelves=4&days=0&seeds=14")
+        #expect(pinned.shelfOffer(streak: 0) == ShelfOffer(shelf: 5, unlock: GardenShelf.Unlock(streak: 60, seeds: 60), daysLeft: 60, seeds: 14))
+        let sixth = try Self.sample("shelves=5&seeds=31")
+        #expect(sixth.shelfOffer(streak: 9)?.unlock == GardenShelf.Unlock(streak: 100, seeds: 85))
+    }
+
+    @Test("Debug state: a new shelf, and set-up walls without the mark")
+    func debugStateANewShelf() throws {
+        #expect(try Self.sample("days=7").newShelf == 2)
+        #expect(try Self.sample("days=7").shelves == 2)
+        #expect(try Self.sample("days=6").newShelf == nil)
+        #expect(try Self.sample("days=7&shelves=2").newShelf == nil)
+        #expect(try Self.sample("days=7&planted=3").newShelf == nil)
+        #expect(try Self.sample("full=1").newShelf == nil)
+        #expect(try Self.sample("shelves=4&planted=10").newShelf == nil)
     }
 
     @Test("Debug state: a full wall of thirty")

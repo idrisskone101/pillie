@@ -18,7 +18,8 @@ shot streak-of-nine
 
 openurl "pillie://debug/garden?days=12&missed=2"
 wait label "Daisy, In bloom, Wilting" 10
-wait text "Can is empty" 10
+wait text "2 missed days" 10
+expect text "Wilting"
 shot two-missed
 
 openurl "pillie://debug/garden?days=21&rest=7"
@@ -29,6 +30,7 @@ shot break-week
 
 openurl pillie://debug/garden?log=TTTTTTTTTTTTTTMMRRMR
 wait label "Daisy, In bloom, Dried out" 10
+wait text "One more and they die" 10
 shot break-inside-missed-days
 
 openurl pillie://debug/garden?log=TTTTTTTTTMMT
@@ -37,9 +39,11 @@ wait text "Can is full" 10
 expect label "Daisy, In bloom, Wilting"
 shot first-day-back
 
-openurl "pillie://debug/garden?days=12&missed=4"
+openurl "pillie://debug/garden?days=12&missed=4&note=0"
 wait label "Seeds, 0" 10
-wait label "Daisy, In bloom, Dried out" 10
+wait label "Daisy, In bloom, Dead" 10
+wait text "Water no longer helps" 10
+expect-not id gardenDriedOutNote
 shot dead-wall
 
 openurl pillie://debug/garden?seeds=40
@@ -57,8 +61,9 @@ wait label "Tomato, Ripe" 10
 shot full-wall
 
 openurl pillie://debug/garden?itself=1
-wait text "All watered" 10
+wait text "Watered" 10
 wait label "Daisy, Bud" 10
+expect-not id gardenCan
 shot waters-itself
 
 openurl pillie://debug/garden?hidden=1

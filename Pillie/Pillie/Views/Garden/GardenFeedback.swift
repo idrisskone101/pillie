@@ -1,12 +1,15 @@
 import UIKit
 
-/// The garden's touch language: a tick when a finger meets a leaf, a patter while water lands,
-/// a soft knock when a plant drinks, and the success beat for a bloom.
+/// The garden's touch language, by the prototype's names (`HAP` in the engine): a tick when a
+/// finger meets a leaf, a patter while water lands, and when a plant drinks a soft knock as it
+/// perks up, a medium one as it grows, and the success beat as a bloom opens. The shears snip
+/// with a rigid knock.
 @MainActor
 final class GardenFeedback {
     private let selection = UISelectionFeedbackGenerator()
     private let soft = UIImpactFeedbackGenerator(style: .soft)
     private let medium = UIImpactFeedbackGenerator(style: .medium)
+    private let rigid = UIImpactFeedbackGenerator(style: .rigid)
     private let notification = UINotificationFeedbackGenerator()
     private var lastBrush: TimeInterval = 0
 
@@ -30,15 +33,42 @@ final class GardenFeedback {
         soft.impactOccurred(intensity: 0.35)
     }
 
-    func watered(bloomed: Bool) {
-        if bloomed {
-            notification.notificationOccurred(.success)
-        } else {
-            medium.impactOccurred(intensity: 0.7)
+    /// What one drink did to a plant.
+    enum Drink {
+        case perkedUp, grew, bloomed
+    }
+
+    func drank(_ drink: Drink) {
+        switch drink {
+        case .perkedUp: soft.impactOccurred()
+        case .grew: medium.impactOccurred()
+        case .bloomed: notification.notificationOccurred(.success)
         }
     }
 
+    func rainStarts() {
+        soft.impactOccurred()
+    }
+
     func planted() {
+        medium.impactOccurred()
+    }
+
+    func shelfOpened() {
+        notification.notificationOccurred(.success)
+    }
+
+    func prepareSnip() {
+        rigid.prepare()
+        medium.prepare()
+    }
+
+    func snip() {
+        rigid.impactOccurred()
+    }
+
+    /// A pot cut clear at the soil.
+    func cleared() {
         medium.impactOccurred()
     }
 

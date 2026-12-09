@@ -122,7 +122,7 @@ final class GardenWater {
 
     /// How far under a plank's top a drop still counts as landing on it or soaking into a pot standing on it.
     /// The fastest drop falls less in a frame. Without it a pot would drink water falling past it to a lower shelf.
-    private static let shelfReach = 40.0
+    static let shelfReach = 40.0
 }
 
 struct WaterEvents: Equatable, Sendable {

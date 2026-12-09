@@ -15,18 +15,7 @@ enum GardenCopy {
     }
 
     private static let english = [
-        "garden.can.water_all": "Water every plant",
         "garden.pot.empty": "Empty pot",
-        "garden.stage.seed": "Seed",
-        "garden.stage.sprout": "Sprout",
-        "garden.stage.leaves": "Leaves",
-        "garden.stage.bud": "Bud",
-        "garden.stage.bloom": "In bloom",
-        "garden.stage.growing": "Growing",
-        "garden.stage.ripe": "Ripe",
-        "garden.condition.thirsty": "Thirsty",
-        "garden.condition.wilting": "Wilting",
-        "garden.condition.dried": "Dried out",
     ]
 
     /// The name on the seed packet. Each batch of plants adds its names to the catalog as `garden.plant.<kind>`.
@@ -41,14 +30,42 @@ enum GardenCopy {
         return words.joined(separator: ", ")
     }
 
-    /// "Full", "Tomorrow" once every plant has had today's water, or "Empty".
-    static func canLabel(_ water: GardenWaterLevel, locale: Locale) -> String {
-        let key = switch water {
+    /// The word after a plant's name on its label up close: how dry it is, or its stage while it is fresh.
+    static func state(of plant: GardenPlant, locale: Locale) -> (word: String, isDry: Bool) {
+        if let dry = condition(of: plant, locale: locale) { return (dry, true) }
+        return (stage(of: plant, locale: locale), false)
+    }
+
+    /// "Full", "Pouring" while Water all rains, "Tomorrow" once every plant has had today's water,
+    /// "Empty", or "Resting" on a day with nothing to take.
+    static func canLabel(_ can: GardenHint.Can, locale: Locale) -> String {
+        let key = switch can {
         case .full: "garden.can.label.full"
-        case .poured: "garden.can.label.tomorrow"
+        case .pouring: "garden.can.label.pouring"
+        case .tomorrow: "garden.can.label.tomorrow"
         case .empty: "garden.can.label.empty"
+        case .resting: "garden.can.label.resting"
         }
         return GardenCopy.text(key, locale: locale)
+    }
+
+    /// The hint row's two halves: "Can is full" and "6 plants to go", or "Watered at 8:02 AM" and "with your pill".
+    static func line(_ hint: GardenHint, locale: Locale) -> (status: String, hint: String) {
+        let status = switch hint {
+        case .itself(.watered(let at?)):
+            formatted(hint.statusKey, locale: locale, arguments: at.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(locale)))
+        default:
+            text(hint.statusKey, locale: locale)
+        }
+        let detail = switch hint {
+        case .plantsToGo(let count): formatted(hint.hintKey, locale: locale, arguments: count)
+        case .raining(let shelf, let shelves): formatted(hint.hintKey, locale: locale, arguments: shelf, shelves)
+        case .resting(.breakDay(let day, let days)), .itself(.resting(.breakDay(let day, let days))):
+            formatted(hint.hintKey, locale: locale, arguments: day, days)
+        case .trouble(.dry(_, let missedDays), _): formatted(hint.hintKey, locale: locale, arguments: missedDays)
+        default: text(hint.hintKey, locale: locale)
+        }
+        return (status, detail)
     }
 
     /// "Opens at 7 days in a row, or 15 seeds", over the outline of the next shelf.
@@ -65,6 +82,17 @@ enum GardenCopy {
             "garden.shelf.next_opens", locale: locale,
             arguments: shelf, GardenCopy.formatted("home.countdown.days", locale: locale, arguments: unlock.streak), seeds(unlock.seeds, locale: locale)
         )
+    }
+
+    /// "It opens by itself in 4 days, at 7 days in a row. Or open it today for 15 seeds.", or, when
+    /// seeds are missing, "… Opening it today costs 15 seeds and you have 3."
+    static func shelfSheetBody(_ offer: ShelfOffer, locale: Locale) -> String {
+        let days = GardenCopy.formatted("home.countdown.days", locale: locale, arguments: offer.daysLeft)
+        let streak = GardenCopy.formatted("history.day.streak", locale: locale, arguments: offer.unlock.streak)
+        let price = seeds(offer.unlock.seeds, locale: locale)
+        return offer.missing == 0
+            ? GardenCopy.formatted("garden.shelf.sheet.body", locale: locale, arguments: days, streak, price)
+            : GardenCopy.formatted("garden.shelf.sheet.body_short", locale: locale, arguments: days, streak, price, offer.seeds)
     }
 
     static func shelvesAbove(_ count: Int, locale: Locale) -> String {
@@ -140,12 +168,6 @@ enum GardenCopy {
     }
 
     private static func condition(of plant: GardenPlant, locale: Locale) -> String? {
-        let key: String? = switch plant.condition {
-        case .thirsty: "garden.condition.thirsty"
-        case .wilting: "garden.condition.wilting"
-        case .dried, .dead: "garden.condition.dried"
-        case .fresh: nil
-        }
-        return key.map { GardenCopy.text($0, locale: locale) }
+        plant.condition.key.map { GardenCopy.text($0, locale: locale) }
     }
 }

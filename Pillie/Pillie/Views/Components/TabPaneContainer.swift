@@ -203,11 +203,12 @@ extension TabPaneContainerViewController: UIGestureRecognizerDelegate {
 
     /// Same arrangement UIKit uses for the navigation pop gesture: pans inside the
     /// panes (scroll views, the History month drag) wait for an edge pan to fail,
-    /// so a swipe that starts at the screen edge always reaches the tab switch.
+    /// so a swipe that starts at the screen edge always reaches the tab switch. A press
+    /// does not wait: it has to see the finger land (the garden's shelf dips under it).
     func gestureRecognizer(
         _ gestureRecognizer: UIGestureRecognizer,
         shouldBeRequiredToFailBy otherGestureRecognizer: UIGestureRecognizer
     ) -> Bool {
-        true
+        !(otherGestureRecognizer is UILongPressGestureRecognizer)
     }
 }

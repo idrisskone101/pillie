@@ -26,7 +26,7 @@ RUNNER = ROOT / "Pillie/scripts/sim-flow.sh"
 
 # Steps whose runner branch reads positional args; fewer args crash it under set -u.
 MIN_ARGS = {"shot": 1, "appearance": 1, "statusbar": 1, "openurl": 1, "push": 1,
-            "record": 1, "log": 1, "privacy": 2, "defaults": 3}
+            "record": 1, "log": 1, "privacy": 2, "defaults": 3, "drag": 2}
 
 AXE_STEPS = {"tap", "swipe", "gesture", "touch", "type", "button", "key", "key-sequence", "key-combo", "sleep"}
 
@@ -97,6 +97,7 @@ def main():
                     errors.append(f"{where}: PillieApp.swift has no deep link `{path}`")
             ids = [rest[1]] if verb in ("wait", "gone", "expect", "expect-not") and rest[:1] == ["id"] and len(rest) > 1 else []
             ids += [rest[i + 1] for i, w in enumerate(rest[:-1]) if w == "--id"]
+            ids += rest[:2] if verb == "drag" else []
             for ident in ids:
                 if not known_id(ident):
                     errors.append(f"{where}: id `{ident}` is not an accessibilityIdentifier or SF Symbol in app source")
