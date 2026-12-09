@@ -223,7 +223,7 @@ private struct GardenPlantGallerySheet: View {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 5), spacing: 6) {
             ForEach(PlantRecipe.drawn, id: \.self) { kind in
                 VStack(spacing: 2) {
-                    GardenPlantGalleryStill(kind: kind, state: state, height: 122)
+                    GardenPlantGalleryStill(kind: kind, state: state, height: 130, size: 0.6)
                     Text(verbatim: kind.rawValue.capitalized)
                         .font(.pillie(10, weight: .semibold))
                         .foregroundStyle(PillieTheme.textMuted)
@@ -244,8 +244,15 @@ private struct GardenPlantGallerySheet: View {
 private struct GardenPlantGalleryStill: View {
     let kind: PlantKind
     let state: GardenPlantGalleryPot.BoardState
-    var height: CGFloat = 150
-    @State private var pot = GardenPlantGalleryPot(size: GardenLayout.size)
+    let height: CGFloat
+    @State private var pot: GardenPlantGalleryPot
+
+    init(kind: PlantKind, state: GardenPlantGalleryPot.BoardState, height: CGFloat = 150, size: CGFloat = GardenLayout.size) {
+        self.kind = kind
+        self.state = state
+        self.height = height
+        _pot = State(initialValue: GardenPlantGalleryPot(size: size))
+    }
 
     var body: some View {
         Canvas { context, size in

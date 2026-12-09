@@ -113,7 +113,7 @@ openurl "pillie://debug/plants?plant=sunflower&stage=4&dry=0"
 wait label "sunflower, Grown, Fresh" 10
 sleep 2
 shot sunflower-grown
-swipe --start-x 200 --start-y 780 --end-x 200 --end-y 480 --duration 0.6
+swipe --start-x 200 --start-y 780 --end-x 200 --end-y 640 --duration 0.6
 wait id plantGalleryStates 10
 sleep 1
 shot sunflower-every-state
@@ -121,7 +121,7 @@ openurl "pillie://debug/plants?plant=rose&stage=4&dry=0"
 wait label "rose, Grown, Fresh" 10
 sleep 2
 shot rose-grown
-swipe --start-x 200 --start-y 780 --end-x 200 --end-y 480 --duration 0.6
+swipe --start-x 200 --start-y 780 --end-x 200 --end-y 640 --duration 0.6
 wait id plantGalleryStates 10
 sleep 1
 shot rose-every-state
@@ -129,7 +129,7 @@ openurl "pillie://debug/plants?plant=bluebell&stage=4&dry=0"
 wait label "bluebell, Grown, Fresh" 10
 sleep 2
 shot bluebell-grown
-swipe --start-x 200 --start-y 780 --end-x 200 --end-y 480 --duration 0.6
+swipe --start-x 200 --start-y 780 --end-x 200 --end-y 640 --duration 0.6
 wait id plantGalleryStates 10
 sleep 1
 shot bluebell-every-state
@@ -137,7 +137,7 @@ openurl "pillie://debug/plants?plant=strawberry&stage=4&dry=0"
 wait label "strawberry, Grown, Fresh" 10
 sleep 2
 shot strawberry-grown
-swipe --start-x 200 --start-y 780 --end-x 200 --end-y 480 --duration 0.6
+swipe --start-x 200 --start-y 780 --end-x 200 --end-y 640 --duration 0.6
 wait id plantGalleryStates 10
 sleep 1
 shot strawberry-every-state
@@ -145,7 +145,7 @@ openurl "pillie://debug/plants?plant=pea&stage=4&dry=0"
 wait label "pea, Grown, Fresh" 10
 sleep 2
 shot pea-grown
-swipe --start-x 200 --start-y 780 --end-x 200 --end-y 480 --duration 0.6
+swipe --start-x 200 --start-y 780 --end-x 200 --end-y 640 --duration 0.6
 wait id plantGalleryStates 10
 sleep 1
 shot pea-every-state
