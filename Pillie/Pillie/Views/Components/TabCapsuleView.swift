@@ -209,7 +209,7 @@ final class TabCapsuleView: UIView {
             options: [covered ? .curveEaseIn : .curveEaseOut, .beginFromCurrentState]
         ) {
             self.alpha = covered ? 0 : 1
-            self.transform = covered ? CGAffineTransform(translationX: 0, y: ShakeMotion.capsuleDrop) : .identity
+            self.transform = covered && !fades ? CGAffineTransform(translationX: 0, y: ShakeMotion.capsuleDrop) : .identity
         }
     }
 

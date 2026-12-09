@@ -15,7 +15,7 @@ struct GardenCloserView<Tray: View>: View {
         if let closeUp = closer.closeUp {
             ZStack {
                 GardenCloserShelf(
-                    scene: scene, closeUp: closeUp, column: closer.column, wallOrigin: scene.origin,
+                    closer: closer, scene: scene, closeUp: closeUp, column: closer.column, wallOrigin: scene.origin,
                     drawsWater: closer.isNear, travel: closer.travel, press: closer.press, slide: closer.slide
                 )
                 .opacity(closer.shelfOpacity)
@@ -80,9 +80,7 @@ struct GardenCloserView<Tray: View>: View {
                     .foregroundStyle(PillieTheme.textPrimary)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("gardenCloserTitle")
-                Text(GardenCopy.text(scene.can == nil ? "garden.closer.swipe" : "garden.closer.hold_can", locale: locale))
-                    .font(.pillie(14, weight: .medium))
-                    .foregroundStyle(PillieTheme.textMuted)
+                GardenCloserHint(scene: scene)
             }
             .lineLimit(1)
             .minimumScaleFactor(0.7)
@@ -146,6 +144,19 @@ struct GardenCloserView<Tray: View>: View {
     }
 }
 
+/// The line under the shelf's name: how to move along it, or what to do with the can in hand.
+private struct GardenCloserHint: View {
+    let scene: GardenScene
+
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        Text(GardenCopy.text(scene.can == nil ? "garden.closer.swipe" : "garden.closer.hold_can", locale: locale))
+            .font(.pillie(14, weight: .medium))
+            .foregroundStyle(PillieTheme.textMuted)
+    }
+}
+
 /// What is new up close fades in and rises 10 points on Entrance, 50 ms after the piece before
 /// it, starting 160 ms after the shelf sets off. On the way back it fades first, in 120 ms.
 private struct GardenArrival: ViewModifier {
@@ -171,6 +182,7 @@ private struct GardenArrival: ViewModifier {
 /// The shelf on its way between the wall and up close, drawn afresh at every size so it is sharp
 /// the whole way. Its place and size come from the three numbers SwiftUI animates.
 private struct GardenCloserShelf: View, Animatable {
+    let closer: GardenCloser
     let scene: GardenScene
     let closeUp: GardenCloseUp
     let column: Int
@@ -191,6 +203,7 @@ private struct GardenCloserShelf: View, Animatable {
 
     var body: some View {
         let camera = closeUp.camera(travel: travel, press: press, slide: slide, column: column, wallOrigin: wallOrigin)
+        let _ = closer.drawnSlide = slide
         Canvas { context, _ in
             _ = scene.frame
             context.translateBy(x: camera.offset.x, y: camera.offset.y)
@@ -212,6 +225,8 @@ struct GardenShelfPress: ViewModifier {
     fileprivate static let slop: CGFloat = 10
 
     @State private var isDown = false
+    /// Falls when the touch ends, and also when the system takes it away without an end.
+    @GestureState private var isTouching = false
 
     func body(content: Content) -> some View {
         if #available(iOS 18.0, *) {
@@ -219,6 +234,7 @@ struct GardenShelfPress: ViewModifier {
         } else {
             content.simultaneousGesture(
                 DragGesture(minimumDistance: 0)
+                    .updating($isTouching) { _, isTouching, _ in isTouching = true }
                     .onChanged { drag in
                         if !isDown, drag.translation == .zero {
                             isDown = true
@@ -233,6 +249,15 @@ struct GardenShelfPress: ViewModifier {
                         isDown = false
                     }
             )
+            .onChange(of: isTouching) {
+                guard !isTouching else { return }
+                // After `onEnded` has had its turn: a touch still down then was taken away.
+                DispatchQueue.main.async {
+                    guard isDown else { return }
+                    isDown = false
+                    onCancel()
+                }
+            }
         }
     }
 }
@@ -255,7 +280,8 @@ private struct GardenPressRecognizer: UIGestureRecognizerRepresentable {
 
     func handleUIGestureRecognizerAction(_ recognizer: UILongPressGestureRecognizer, context: Context) {
         let coordinator = context.coordinator
-        let point = recognizer.location(in: recognizer.view)
+        // On the screen, not in the wall: the wall moves under a finger that scrolls it.
+        let point = recognizer.location(in: nil)
         switch recognizer.state {
         case .began:
             coordinator.start = point

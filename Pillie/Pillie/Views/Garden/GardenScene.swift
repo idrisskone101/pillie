@@ -272,6 +272,9 @@ final class GardenScene {
 
     /// The wind drops while the wall scrolls and for a second after, so a scroll moves pictures
     /// at rest and no plant is drawn afresh under it.
+    /// The wall moved a moment ago, so a touch now is one that stops it.
+    var isScrolling: Bool { CACurrentMediaTime() - scrolledAt < 0.15 }
+
     func scrolled(to offset: CGFloat) {
         guard abs(offset - scrollOffset) > 0.5 else { return }
         scrollOffset = offset

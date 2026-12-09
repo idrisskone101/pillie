@@ -383,7 +383,7 @@ private struct MainTabs: View {
 
     private func navigateTab(by offset: Int) {
         let allTabs = PillieTab.shown
-        guard let idx = allTabs.firstIndex(of: selectedTab) else { return }
+        guard !tabCapsule.isOutOfReach, let idx = allTabs.firstIndex(of: selectedTab) else { return }
         let newIndex = idx + offset
         guard allTabs.indices.contains(newIndex) else { return }
         switchTab(to: allTabs[newIndex])

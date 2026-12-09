@@ -41,6 +41,8 @@ final class GardenCloser {
     /// Fades the tab capsule out from under the close view, and back.
     @ObservationIgnored var onCover: (Bool) -> Void = { _ in }
     @ObservationIgnored private var drag: Drag?
+    /// Where the shelf is drawn this frame, which trails `slide` while it settles.
+    @ObservationIgnored var drawnSlide: CGFloat = 0
 
     private struct Drag {
         let slides: Bool
@@ -75,7 +77,7 @@ final class GardenCloser {
     /// A finger lands on the wall at a scene point. The shelf under it dips.
     func pressDown(at point: CGPoint, on scene: GardenScene, screen: CGSize) {
         let layout = scene.layout
-        guard phase == .wall, screen.width > 0,
+        guard phase == .wall, screen.width > 0, !scene.isScrolling,
               let shelf = scene.shelvesInView.first(where: { (layout.rowTop($0)..<layout.rowTop($0) + layout.rowHeight).contains(point.y) })
         else { return }
         let closeUp = GardenCloseUp(layout: layout, shelf: shelf, screen: screen)
@@ -185,6 +187,10 @@ final class GardenCloser {
     /// point for point. One that started on the plants pushes them.
     func touch(at point: CGPoint, velocity: CGVector, on scene: GardenScene) {
         guard case .near(let closeUp) = phase, !isPinching else { return }
+        if drag == nil, drawnSlide != slide {
+            // Caught while it settles: carry on from where it is drawn.
+            withoutAnimation { slide = drawnSlide }
+        }
         var drag = drag ?? Drag(slides: closeUp.slides(fromScreenY: point.y, slide: slide), startX: point.x, startSlide: slide, x: point.x)
         drag.x = point.x
         drag.velocity = velocity.dx
@@ -205,6 +211,7 @@ final class GardenCloser {
     /// The finger lifts. A slid shelf settles on the nearest pot, and a flick goes one pot on.
     func lift(on scene: GardenScene) {
         scene.liftFinger()
+        if isPinching { restoreFromPinch() }
         guard case .near(let closeUp) = phase, let drag else { return }
         self.drag = nil
         var target = column
@@ -253,13 +260,21 @@ final class GardenCloser {
 
     func endPinch(_ magnification: CGFloat, on scene: GardenScene) {
         guard isNear else { return }
-        isPinching = false
         if magnification < 0.8 {
             stepBack(on: scene)
         } else {
-            showsChrome = true
-            withAnimation(PillieMotion.animation(for: .surfaceClose, accessibilityReduceMotion: calmMotion)) { travel = 1 }
+            restoreFromPinch()
         }
+    }
+
+    /// A pinch that let go, or was taken away, before it went far: back up close, on a pot.
+    private func restoreFromPinch() {
+        guard case .near(let closeUp) = phase else { return }
+        isPinching = false
+        showsChrome = true
+        withAnimation(PillieMotion.animation(for: .surfaceClose, accessibilityReduceMotion: calmMotion)) { travel = 1 }
+        column = closeUp.column(atSlide: slide)
+        settle(on: column, of: closeUp, fingerVelocity: 0)
     }
 }
 
