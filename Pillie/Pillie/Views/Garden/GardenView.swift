@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 
 /// The Garden tab: the shelves, and under them the can and the seed packets. The can and the

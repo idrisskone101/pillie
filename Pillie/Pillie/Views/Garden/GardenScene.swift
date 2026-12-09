@@ -121,8 +121,7 @@ final class GardenScene {
                 pot.rig.settle(growth: Double(plant.stage), dryness: Double(plant.dryness))
                 pot.still = nil
             } else {
-                let rig = PlantRig(species: plant.species, parts: parts)
-                rig.settle(growth: Double(plant.stage), dryness: Double(plant.dryness))
+                let rig = PlantRig(species: plant.species, parts: parts, growth: Double(plant.stage), dryness: Double(plant.dryness))
                 pots[index] = Pot(rig: rig, placement: placement)
             }
         }

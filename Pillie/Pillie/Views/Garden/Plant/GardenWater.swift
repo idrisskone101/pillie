@@ -36,8 +36,9 @@ final class GardenWater {
     }
 
     /// One frame. Call after the rigs stepped and before they pose, as the prototype does.
+    /// `shelves` is the y of each plank's top: a drop that reaches one bursts there.
     @discardableResult
-    func step(dt: Double, time: Double, plants: [(rig: PlantRig, at: RigPlacement)]) -> WaterEvents {
+    func step(dt: Double, time: Double, plants: [(rig: PlantRig, at: RigPlacement)], shelves: [Double]) -> WaterEvents {
         var events = WaterEvents()
         for plant in plants {
             for shed in plant.rig.takeShedDrops() {
@@ -52,7 +53,7 @@ final class GardenWater {
             d.velocity.y += rigGravity * dt
             d.position = d.position + d.velocity * dt
             d.life -= dt
-            if !d.done { land(&d, time: time, plants: plants, events: &events) }
+            if !d.done { land(&d, time: time, plants: plants, shelves: shelves, events: &events) }
             drops[i] = d
             i += 1
         }
@@ -66,7 +67,7 @@ final class GardenWater {
         return events
     }
 
-    private func land(_ d: inout Drop, time: Double, plants: [(rig: PlantRig, at: RigPlacement)], events: inout WaterEvents) {
+    private func land(_ d: inout Drop, time: Double, plants: [(rig: PlantRig, at: RigPlacement)], shelves: [Double], events: inout WaterEvents) {
         for (rig, at) in plants {
             if abs(d.position.x - at.soil.x) > at.potWidth * 1.4 { continue }
             if !d.spent,
@@ -77,7 +78,7 @@ final class GardenWater {
                 if hit.patter { patter(time, &events) }
                 return
             }
-            if d.position.y > at.soil.y - 2 && abs(d.position.x - at.soil.x) < at.potWidth * 0.36 {
+            if d.position.y > at.soil.y - 2 && d.position.y < at.shelfY && abs(d.position.x - at.soil.x) < at.potWidth * 0.36 {
                 finish(&d)
                 rig.soak(radius: d.radius)
                 if d.radius > 1.6 {
@@ -92,7 +93,7 @@ final class GardenWater {
                 return
             }
         }
-        guard let shelf = nearestShelf(d.position.x, plants), d.position.y > shelf + 3 else { return }
+        guard let shelf = shelves.first(where: { d.position.y > $0 && d.position.y < $0 + Self.shelfReach }) else { return }
         finish(&d)
         specks.append(Speck(position: Vec2(x: d.position.x, y: shelf + 2), velocity: Vec2(x: (random.next() - 0.5) * 80, y: -60),
                             radius: 1.2, life: 0.25, tint: .shelf))
@@ -118,10 +119,8 @@ final class GardenWater {
         events.patters += 1
     }
 
-    /// The shelf under the plant nearest in x: plants side by side on one plank share it.
-    private func nearestShelf(_ x: Double, _ plants: [(rig: PlantRig, at: RigPlacement)]) -> Double? {
-        plants.min { abs($0.at.soil.x - x) < abs($1.at.soil.x - x) }?.at.shelfY
-    }
+    /// How far under a plank's top a drop still counts as landing on it. A frame's fall is shorter.
+    private static let shelfReach = 16.0
 }
 
 struct WaterEvents: Equatable, Sendable {
