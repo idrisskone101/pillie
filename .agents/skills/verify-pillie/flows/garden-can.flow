@@ -35,6 +35,7 @@ shot bought
 tap --label History
 wait id historyMonthTitle 10
 wait text "November 2026" 10
+wait label "11 days in a row" 10
 tap --id historyEditableDay.2026-11.10
 wait text "A watering can covered this day." 10
 expect text "Pill 10 is still in the pack"
