@@ -29,6 +29,10 @@ struct GardenView: View {
     @State private var toast: GardenToast.Message?
     /// The living plant the shears reached the soil of, while the sheet asks.
     @State private var removing: GardenRemoveSheet.Pot?
+    /// The offer the can sheet is open on. It closes if the garden settles to another.
+    @State private var canSale: CanSale?
+    /// What the sheet's button asked for, bought once the sheet has gone so the plants lift in view.
+    @State private var purchase: CanPurchase?
     /// This drag has picked the shears up. Once they are put down, by the sheet or a step back,
     /// it cuts nothing more. She lifts and drags again.
     @State private var hasLiftedShears = false
@@ -110,6 +114,15 @@ struct GardenView: View {
                 showsDriedOutNote = false
             }
         }
+        .sheet(item: $canSale, onDismiss: buyAskedCans) { sale in
+            GardenCanSheet(pitch: sale.pitch) { cans in
+                purchase = CanPurchase(offer: sale.offer, cans: cans)
+                canSale = nil
+            }
+        }
+        .onChange(of: garden.canOffer) { _, offer in
+            if let canSale, canSale.offer != offer { self.canSale = nil }
+        }
         .sheet(isPresented: menuIsOpen) {
             SeedMenuView(garden: garden, onPlant: { planting = .carrying($0) })
         }
@@ -150,6 +163,7 @@ struct GardenView: View {
                 endPlantedLine()
                 scene.startRain()
             },
+            onBuyCan: openCanSheet,
             seeds: GardenTraySeeds(
                 planting: planting,
                 packetIsLifted: packetAt != nil,
@@ -392,6 +406,41 @@ struct GardenView: View {
         if toast?.text != text { toast = GardenToast.Message(text) }
     }
 
+    // MARK: - Buying a can
+
+    /// The streak, not the garden, says whether cans keep it: the garden's ledger starts on its
+    /// first day and does not see the whole run.
+    private func openCanSheet() {
+        guard let offer = garden.canOffer else { return }
+        let isTodayOnTrack = garden.can != nil && garden.can == garden.today
+        let pitch = GardenCanPitch(
+            offer: offer,
+            seeds: garden.seeds,
+            streakNow: store.currentStreak,
+            streakIfCovered: store.streak(alsoCovering: offer.days),
+            hasPillToTake: rest == nil && !isTodayOnTrack
+        )
+        purchase = nil
+        scene.feedback.prepare()
+        canSale = CanSale(offer: offer, pitch: pitch)
+    }
+
+    /// Buys only against the offer the sheet showed. The plants ease up a step before the garden
+    /// is adopted, so the lift plays on the wall.
+    private func buyAskedCans() {
+        guard let purchase else { return }
+        self.purchase = nil
+        let before = store.currentStreak
+        guard garden.canOffer == purchase.offer, !gardenStore.buyCans(purchase.cans).isEmpty else { return }
+        scene.ease(to: garden)
+        scene.feedback.drank(.perkedUp)
+        let after = store.streak(alsoCovering: garden.coveredDays)
+        let text = after > before
+            ? GardenCopy.formatted("garden.can.toast.holds", locale: locale, arguments: after)
+            : GardenCopy.text("garden.can.toast.covered", locale: locale)
+        toast = GardenToast.Message(text)
+    }
+
     // MARK: - Planting
 
     /// The menu is up only while she chooses. Closing it any way but Plant chooses nothing.
@@ -469,6 +518,18 @@ struct GardenView: View {
     private func endPlantedLine() {
         if case .planted = planting { planting = .idle }
     }
+}
+
+/// The can sheet's offer and what it said about it, for `.sheet(item:)`.
+private struct CanSale: Identifiable {
+    let offer: CanOffer
+    let pitch: GardenCanPitch
+    let id = UUID()
+}
+
+private struct CanPurchase {
+    let offer: CanOffer
+    let cans: Int
 }
 
 private extension GardenHint.Rest {

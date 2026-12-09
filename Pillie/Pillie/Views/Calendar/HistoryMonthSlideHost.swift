@@ -584,6 +584,7 @@ struct HistoryMonthSlideHost: View {
         ReloadKey(
             protocolChangeVersion: store.protocolChangeVersion,
             dayRecordsRevision: store.dayRecordsRevision,
+            canCoveredDays: store.canCoveredDays,
             today: store.today,
             reminderHour: store.reminderHour,
             reminderMinute: store.reminderMinute,
@@ -681,6 +682,8 @@ struct HistoryMonthSlideHost: View {
 private struct ReloadKey: Equatable {
     let protocolChangeVersion: Int
     let dayRecordsRevision: Int
+    /// A bought watering can changes the streak and a day's card without touching the records.
+    let canCoveredDays: Set<DayStamp>
     let today: Date
     /// Today's card reads the reminder time, which a Settings edit changes without touching the records.
     let reminderHour: Int
