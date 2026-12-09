@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Where Today, History and Settings start (feedback F1).
+"""Where Today, History, Settings and Garden start (feedback F1).
 
 usage: tab-root-tops.py FLOW_DIR   (a `tab-root-tops` flow run)
-Prints the frame of each tab's first elements, and fails unless all three tabs
+Prints the frame of each tab's first elements, and fails unless all four tabs
 start at the same x and y.
 """
 import re, sys
@@ -10,7 +10,7 @@ from pathlib import Path
 
 run = Path(sys.argv[1])
 firsts = {}
-for tab in ("today", "history", "settings"):
+for tab in ("today", "history", "settings", "garden"):
     outline = next(run.glob(f"*-{tab}.ax.txt")).read_text().splitlines()
     rows = []
     for line in outline:
@@ -26,4 +26,4 @@ for tab in ("today", "history", "settings"):
     print(f"{tab:9} first content y {top} ({first[0]} {first[1]!r}), title y {heading[3]}, text starts at x {left}")
 if len(set(firsts.values())) != 1:
     sys.exit(f"FAIL: the tabs do not start together: {firsts}")
-print("ok: the three tabs start at the same x and y")
+print("ok: the four tabs start at the same x and y")
