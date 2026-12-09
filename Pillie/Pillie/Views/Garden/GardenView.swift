@@ -178,10 +178,18 @@ struct GardenView: View {
         GardenHint(
             garden,
             rest: gardenStore.rest(from: store),
+            wear: wear,
             canIsLifted: scene.can != nil,
             rainShelf: scene.rainingShelf,
             pillTakenAt: store.takenAt(on: store.today)
         )
+    }
+
+    private var wear: GardenHint.Wear? {
+        #if DEBUG
+        if let sample = gardenStore.sample { return sample.wear }
+        #endif
+        return GardenHint.Wear(store.scheduleSnapshot(for: store.today))
     }
 
     /// The shelves scroll inside the wall and rest on whole shelves, lowest shelves first. The
@@ -523,6 +531,20 @@ private struct CanSale: Identifiable {
 private struct CanPurchase {
     let offer: CanOffer
     let cans: Int
+}
+
+private extension GardenHint.Wear {
+    /// Nil unless today is a wearing day that counts. A patch is numbered within its own week.
+    init?(_ snapshot: PillScheduleSnapshot?) {
+        guard let snapshot, snapshot.isWornDay || snapshot.countsTowardAdherence else { return nil }
+        let index = snapshot.cycleDayIndex
+        guard (0..<snapshot.pack.activeDays).contains(index) else { return nil }
+        switch snapshot.pack.method {
+        case .patch: self = .patch(day: index % RoutineDialDay.daysPerPatch + 1, of: RoutineDialDay.daysPerPatch)
+        case .ring: self = .ring(day: index + 1, of: snapshot.pack.activeDays)
+        case .pill: return nil
+        }
+    }
 }
 
 /// Brings a scroll to rest on whole shelves (the board's `scroll-snap-align: end`).

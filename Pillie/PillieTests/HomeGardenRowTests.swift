@@ -72,11 +72,12 @@ struct HomeGardenRowTests {
         #expect(row.button == nil)
     }
 
-    @Test("Nothing planted yet, before the pill: the can is empty")
+    @Test("Nothing planted yet: the seeds to plant, and Open")
     func nothingPlanted() throws {
         let row = try Self.row("log=")
-        #expect(row.hint == .canEmpty)
-        #expect(row.button == nil)
+        #expect(row.hint == .nothingPlanted(.seeds(5, daisy: 5), can: .empty))
+        #expect(row.picture == .can(hasWater: false))
+        #expect(row.button == .open)
     }
 
     @Test("It waters itself: drops, no can, Open once watered")

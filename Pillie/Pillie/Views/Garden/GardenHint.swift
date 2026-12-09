@@ -4,14 +4,15 @@ import Foundation
 /// when there is something to tap. One case is shown at a time, picked from the garden and what
 /// the screen is doing, and it also says what the can in the tray reads.
 enum GardenHint: Equatable {
-    case canFull
+    case canFull(worn: Wear?)
     /// The can is up with water in it.
     case holdOverPlant
     /// Some plants drank today's water and this many still wait for it.
     case plantsToGo(Int)
     /// Water all is raining on shelf `shelf` of `shelves`, counted from the top.
     case raining(shelf: Int, of: Int)
-    case nothingToWater
+    /// No pot is planted. `can` is what the tray's can reads, nil when the pill waters the garden.
+    case nothingPlanted(NothingPlanted, can: Can?)
     case allWatered
     case canEmpty
     case resting(Rest)
@@ -25,6 +26,23 @@ enum GardenHint: Equatable {
     /// Cans are for sale for the open run of missed days: the row reads as `base` with its own
     /// count of missed days, and Buy a can takes the place of Water all until the day ends.
     indirect case onSale(GardenHint, missedDays: Int)
+
+    enum NothingPlanted: Equatable {
+        /// The first visit of a garden that began with a streak: the shelves it opened and its days.
+        case headStart(shelves: Int, days: Int)
+        /// The can is full and has nothing to pour on.
+        case canWaits
+        /// Seeds she holds, enough for a daisy, and what a daisy costs.
+        case seeds(Int, daisy: Int)
+        /// A day with nothing to take. Seeds planted now wait for the first water.
+        case resting
+    }
+
+    /// A patch or ring day that counts with nothing to log.
+    enum Wear: Equatable {
+        case patch(day: Int, of: Int)
+        case ring(day: Int, of: Int)
+    }
 
     /// Today has nothing to take.
     enum Rest: Equatable {
@@ -64,10 +82,11 @@ enum GardenHint: Equatable {
         case full, pouring, tomorrow, empty, resting
     }
 
-    /// `rest` is nil on a day with a pill to take. `rainShelf` is the shelf under Water all's
-    /// rain, counted from the lowest as the pots are.
-    init(_ garden: Garden, rest: Rest?, canIsLifted: Bool = false, rainShelf: Int? = nil, pillTakenAt: Date? = nil) {
-        let base = GardenHint(base: garden, rest: rest, canIsLifted: canIsLifted, rainShelf: rainShelf, pillTakenAt: pillTakenAt)
+    /// `rest` is nil on a day with a pill to take, and `wear` nil unless today is a worn patch or
+    /// ring day. `rainShelf` is the shelf under Water all's rain, counted from the lowest as the
+    /// pots are.
+    init(_ garden: Garden, rest: Rest?, wear: Wear? = nil, canIsLifted: Bool = false, rainShelf: Int? = nil, pillTakenAt: Date? = nil) {
+        let base = GardenHint(base: garden, rest: rest, wear: wear, canIsLifted: canIsLifted, rainShelf: rainShelf, pillTakenAt: pillTakenAt)
         if let offer = garden.canOffer, !canIsLifted, rainShelf == nil {
             self = .onSale(base, missedDays: offer.missedDays)
         } else {
@@ -75,10 +94,17 @@ enum GardenHint: Equatable {
         }
     }
 
-    private init(base garden: Garden, rest: Rest?, canIsLifted: Bool, rainShelf: Int?, pillTakenAt: Date?) {
+    private init(base garden: Garden, rest: Rest?, wear: Wear?, canIsLifted: Bool, rainShelf: Int?, pillTakenAt: Date?) {
         let hasCan = !garden.watersItself
         if hasCan, let rainShelf {
             self = .raining(shelf: garden.shelves - rainShelf, of: garden.shelves)
+            return
+        }
+        // An empty can in her hand says it is empty, whatever is planted.
+        let liftsEmptyCan = canIsLifted && garden.water != .full
+        if garden.plants.isEmpty, !liftsEmptyCan, let empty = NothingPlanted(garden, rest: rest) {
+            let can: Can? = !hasCan ? nil : garden.water == .full ? .full : rest != nil ? .resting : .empty
+            self = .nothingPlanted(empty, can: can)
             return
         }
         let living = garden.plants.values.filter { !$0.isDead }
@@ -102,14 +128,12 @@ enum GardenHint: Equatable {
         case (_, false):
             self = .itself(.watered(at: pillTakenAt))
         case (.full, true):
-            if garden.plants.isEmpty {
-                self = .nothingToWater
-            } else if canIsLifted {
+            if canIsLifted {
                 self = .holdOverPlant
             } else if garden.hasPouredToday {
                 self = .plantsToGo(garden.potsToWater.count)
             } else {
-                self = .canFull
+                self = .canFull(worn: wear)
             }
         case (.poured, true):
             self = .allWatered
@@ -120,7 +144,10 @@ enum GardenHint: Equatable {
         switch self {
         case .canFull, .holdOverPlant, .plantsToGo: "garden.status.can_full"
         case .raining: "garden.status.watering"
-        case .nothingToWater: "garden.status.nothing_to_water"
+        case .nothingPlanted(.headStart, _): "garden.status.shelves_open"
+        case .nothingPlanted(.canWaits, _): "garden.status.nothing_to_water"
+        case .nothingPlanted(.seeds, _): "garden.status.have_seeds"
+        case .nothingPlanted(.resting, _): "garden.status.resting"
         case .allWatered: "garden.status.all_watered"
         case .canEmpty: "garden.status.can_empty"
         case .resting, .itself(.resting): "garden.status.resting"
@@ -135,11 +162,16 @@ enum GardenHint: Equatable {
 
     var hintKey: String {
         switch self {
-        case .canFull: "garden.hint.drag_to_pour"
+        case .canFull(worn: nil): "garden.hint.drag_to_pour"
+        case .canFull(worn: .patch?): "garden.hint.patch_on"
+        case .canFull(worn: .ring?): "garden.hint.ring_in"
         case .holdOverPlant: "garden.hint.hold_over_plant"
         case .plantsToGo: "garden.hint.plants_to_go"
         case .raining: "garden.hint.shelf_of"
-        case .nothingToWater: "garden.hint.plant_first"
+        case .nothingPlanted(.headStart, _): "garden.hint.days_count"
+        case .nothingPlanted(.canWaits, _): "garden.hint.plant_first"
+        case .nothingPlanted(.seeds, _): "garden.hint.daisy_costs"
+        case .nothingPlanted(.resting, _): "garden.hint.seeds_wait"
         case .allWatered: "garden.hint.fills_tomorrow"
         case .canEmpty: "garden.hint.pill_fills"
         case .resting(.breakDay), .itself(.resting(.breakDay)): "garden.hint.break_day"
@@ -181,7 +213,8 @@ enum GardenHint: Equatable {
     /// Nil when the garden waters itself and the can has left the tray.
     var can: Can? {
         switch self {
-        case .canFull, .holdOverPlant, .plantsToGo, .nothingToWater: .full
+        case .nothingPlanted(_, let can): can
+        case .canFull, .holdOverPlant, .plantsToGo: .full
         case .raining: .pouring
         case .allWatered: .tomorrow
         case .canEmpty, .trouble(_, hasCan: true), .covered(hasCan: true): .empty
@@ -197,6 +230,23 @@ enum GardenHint: Equatable {
         case .trouble: true
         case .onSale(let base, _): base.isWarning
         default: false
+        }
+    }
+}
+
+private extension GardenHint.NothingPlanted {
+    /// Nil when nothing here applies: too few seeds for a daisy, with no head start and no water,
+    /// or a frozen garden, where nothing can be planted.
+    init?(_ garden: Garden, rest: GardenHint.Rest?) {
+        guard !garden.isFrozen else { return nil }
+        if let days = garden.headStart {
+            self = .headStart(shelves: garden.shelves, days: days)
+        } else if garden.water == .full, !garden.watersItself {
+            self = .canWaits
+        } else if garden.canAfford(.daisy) {
+            self = rest != nil ? .resting : .seeds(garden.seeds, daisy: PlantKind.daisy.row.price)
+        } else {
+            return nil
         }
     }
 }

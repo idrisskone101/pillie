@@ -58,10 +58,16 @@ enum GardenCopy {
         let status = switch hint {
         case .itself(.watered(let at?)):
             formatted(hint.statusKey, locale: locale, arguments: at.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(locale)))
+        case .nothingPlanted(.headStart(let shelves, _), _): formatted(hint.statusKey, locale: locale, arguments: shelves)
+        case .nothingPlanted(.seeds(let seeds, _), _): formatted(hint.statusKey, locale: locale, arguments: seeds)
         default:
             text(hint.statusKey, locale: locale)
         }
         let detail = switch hint {
+        case .canFull(worn: .patch(let day, let days)?), .canFull(worn: .ring(let day, let days)?):
+            formatted(hint.hintKey, locale: locale, arguments: day, days)
+        case .nothingPlanted(.headStart(_, let days), _): formatted(hint.hintKey, locale: locale, arguments: days)
+        case .nothingPlanted(.seeds(_, let price), _): formatted(hint.hintKey, locale: locale, arguments: price)
         case .plantsToGo(let count): formatted(hint.hintKey, locale: locale, arguments: count)
         case .raining(let shelf, let shelves): formatted(hint.hintKey, locale: locale, arguments: shelf, shelves)
         case .resting(.breakDay(let day, let days)), .itself(.resting(.breakDay(let day, let days))):

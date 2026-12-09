@@ -27,18 +27,20 @@ struct HomeGardenRow: Equatable {
 
     init(_ garden: Garden, rest: GardenHint.Rest?, pillTakenAt: Date? = nil) {
         let hint = GardenHint(garden, rest: rest, pillTakenAt: pillTakenAt)
-        self.hint = hint == .canFull ? .plantsToGo(garden.potsToWater.count) : hint
+        if case .canFull = hint {
+            self.hint = .plantsToGo(garden.potsToWater.count)
+        } else {
+            self.hint = hint
+        }
     }
 
     var picture: Picture {
-        switch hint {
-        case .resting, .itself(.resting): .moon
-        default:
-            switch hint.can {
-            case .full, .pouring: .can(hasWater: true)
-            case .tomorrow, .empty, .resting: .can(hasWater: false)
-            case nil: .drops
-            }
+        switch hint.can {
+        case .resting: .moon
+        case .full, .pouring: .can(hasWater: true)
+        case .tomorrow, .empty: .can(hasWater: false)
+        case nil:
+            if case .itself(.resting) = hint { .moon } else { .drops }
         }
     }
 
@@ -48,7 +50,7 @@ struct HomeGardenRow: Equatable {
         case .canFull, .holdOverPlant, .plantsToGo, .raining: .water
         case .canEmpty, .resting, .itself(.notWatered), .itself(.resting): nil
         // Cans are bought in the Garden tab, so a row with cans on sale offers the way in.
-        case .nothingToWater, .allWatered, .trouble, .itself(.watered), .covered, .onSale: .open
+        case .nothingPlanted, .allWatered, .trouble, .itself(.watered), .covered, .onSale: .open
         }
     }
 }

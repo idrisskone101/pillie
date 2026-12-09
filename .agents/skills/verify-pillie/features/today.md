@@ -298,7 +298,7 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   card is one button, `#homeGardenCard`, that opens the Garden tab; its label holds the title,
   the seeds and the row ("Can is full", "3 plants to go", "Water"). The row is the tray's hint
   as Home says it (`HomeGardenRow`): before the pill, can full, all watered, missed days,
-  resting, the dead wall, nothing planted, waters itself. A hidden garden has no card. The
+  resting, the dead wall, nothing planted ("You have 5 seeds", Open), waters itself. A hidden garden has no card. The
   shelves are one picture (`HomeGardenPicture`), drawn again only when the garden changes and
   Home is the tab on show. The pack keeps its frame: after the flow,
   `Pillie/scripts/compare-ax-frames.py .../NN-pack-with-card.ax.txt .../NN-pack-without-card.ax.txt

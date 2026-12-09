@@ -69,7 +69,8 @@ shot dead-wall
 openurl "pillie://debug/garden?log="
 wait label "Empty pot" 10
 tap --label Today
-wait text "Can is empty" 10
+wait text "You have 5 seeds" 10
+expect text "Open"
 gesture scroll-down
 sleep 1
 shot nothing-planted
