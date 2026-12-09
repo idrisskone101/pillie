@@ -94,11 +94,12 @@ clear the pot" when a plant on that shelf is dead. VoiceOver removes a plant wit
 "Remove plant" action on `#gardenPotN` or a close-up label.
 
 - The toast under the header is `#gardenToast`: "Cut. It grows back with the next watering."
-  or "Pot cleared". It goes after about 2.4 s.
+  or "Pot cleared". It goes after about 3 s, so `wait text` for it straight after the cut.
 - The sheet: "Remove this plant?", `#gardenRemoveConfirm` (Remove) and `#gardenRemoveKeep`
   (Keep it).
 - Flow: `garden-shears.flow`, on `pillie://debug/garden?shelves=4&planted=20` (living plants) and
-  `pillie://debug/garden?days=12&missed=4` (a dead wall, pots 0 to 3 dead).
+  `pillie://debug/garden?days=12&missed=4` (a dead wall, pots 0 to 2 dead). It drives the shears by point: up close two elements carry
+  `#gardenShears`, and a sweep at the soil is one touch in two legs (`touch --down` steps).
 
 ## What a flow can reach
 
