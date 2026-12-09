@@ -2,7 +2,7 @@
 # the card has, from its debug link. A garden link opens the Garden tab, so each state goes back
 # to Today. Then the card opens the Garden tab, a hidden garden has no card, and the pack is shot
 # with the garden off to compare its frame (Pillie/scripts/compare-ax-frames.py). The last link
-# turns the garden switch off.
+# turns the garden switch on again.
 launch
 openurl pillie://debug/plus-home?lang=en
 wait id homeTakeButton 15
@@ -109,3 +109,5 @@ wait id homeTakeButton 15
 expect-not id homeGardenCard
 sleep 1
 shot pack-without-card
+openurl "pillie://debug/garden?switch=on"
+wait id tabBarGarden 15

@@ -1,5 +1,4 @@
-# Every garden debug state in features/garden.md opens the state it names. The last line turns
-# the garden switch off for the next flow.
+# Every garden debug state in features/garden.md opens the state it names.
 launch
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
@@ -75,5 +74,3 @@ shot hidden
 openurl pillie://debug/garden?plus=off
 wait id gardenLockedButton 10
 shot no-plus
-
-openurl pillie://debug/garden?switch=off

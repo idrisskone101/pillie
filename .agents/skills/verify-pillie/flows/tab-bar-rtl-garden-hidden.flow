@@ -1,6 +1,6 @@
-# tab-bar-rtl.flow with the garden switch on and the garden hidden (ENG-299): the bar keeps
-# the three tabs it has with the switch off, at the same places. The steps below the link
-# are tab-bar-rtl.flow's; keep the two in step. The last line turns the garden switch off.
+# tab-bar-rtl.flow with the garden hidden (ENG-299): the bar has three
+# tabs, where a Debug build with the garden switch off has them. The steps below the link
+# are tab-bar-rtl.flow's; keep the two in step.
 # Tab capsule in Arabic: SwiftUI mirrors the buttons (Today on the right), and
 # the UIKit capsule, pane slide, and edge swipe must follow the same order
 # (TabCapsuleLayout.swift slot(for:), TabCapsuleView.swift, TabPaneContainer.swift).
@@ -10,7 +10,7 @@ launch -AppleLanguages "(ar)" -AppleLocale ar
 openurl "pillie://debug/plus-home?lang=ar"
 wait id developerMenuAvatarButton 15
 openurl pillie://debug/garden?hidden=1
-sleep 2  # the switch turning on builds the tabs again
+sleep 2  # hiding the garden builds the tabs again
 wait id developerMenuAvatarButton 15
 expect-not id tabBarGarden
 shot ar-today
@@ -45,4 +45,3 @@ gone id developerMenuAvatarButton 10
 expect-not id settingsLanguageRow
 sleep 1
 shot ar-dragged-left-to-history
-openurl pillie://debug/garden?switch=off

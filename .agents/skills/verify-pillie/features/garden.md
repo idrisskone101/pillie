@@ -1,7 +1,34 @@
 # Garden
 
-The Garden tab (`Views/Garden/`): a wall of shelves with five pots each, and under it a tray with
-the watering can, the shears and Seeds.
+The garden ships in v3 (ENG-303): it is on in every build, as the third tab, Home, History,
+Garden, Settings. It is a Pillie Plus feature. With Plus, on a trial or paid, the Garden tab
+(`Views/Garden/`) is a wall of shelves with five pots each, and under it a tray with the watering
+can, the shears and Seeds; Home has a garden card under the pill pack, and the pill taken screen
+has a seed row. Without Plus the tab stays and shows the same wall locked, with one button to get
+Plus, and Home shows nothing of the garden. Settings can make it water itself or hide it; hidden
+means three tabs and no card. A new garden starts with one shelf, five empty pots and 5 seeds.
+Picking and the vase (ENG-296) are not built.
+
+What it has to do in every case is the 56-row list in
+[references/garden-edge-cases.md](../references/garden-edge-cases.md). The walk of those rows on
+the simulator, with the flow and shot that proves each, is `docs/qa/garden-edge-case-walk.md`.
+
+## Debug links
+
+Debug builds only. Each is described in full further down.
+
+| Link | What it does |
+| --- | --- |
+| `pillie://debug/garden?…` | Opens the Garden tab on a sample garden lived through the real rules: `log`, `days`, `missed`, `rest`, `streak`, `water`, `bare`, `cans`, `seeds`, `shelves`, `full`, `planted`, `itself`, `hidden`, `plus=off`, `break`, `patch`, `ring`, `note`, `menu`, `carry`, `rm` ("Debug link" below) |
+| `pillie://debug/garden?switch=on&reset=1` | Replaces the saved garden with a new one that follows the real pill log |
+| `pillie://debug/garden?switch=off` and `switch=on` | Turns the whole garden off (three tabs, no garden code runs) and on again ("The switch") |
+| `pillie://debug/garden-action?pot=N&do=water\|trim\|remove\|plant_here\|plant\|step_closer` | Does to pot N what its VoiceOver action does (`garden-access.flow`) |
+| `pillie://debug/plants?plant=tomato&stage=4&dry=2` and `?sheet=1&stage=4&dry=0` | The plant gallery: one plant in any state, or a batch of 24 on one screen ("Plant gallery") |
+| `pillie://debug/whats-new?release=launch` | The v3 panel, whose garden tile opens the Garden tab (`features/whats-new.md`) |
+| `pillie://debug/trial-clear`, `pillie://debug/trial-grant` | Plus off and on for the real garden, where `plus=off` only locks a sample (`references/state-setup.md`) |
+
+## How it works
+
 `Garden` (`Garden.swift`, with its value types in `GardenTypes.swift` and the 72-row plant
 table in `PlantKind.swift`) holds the rules and `GardenStore` saves it. The garden keeps a
 ledger of what it applied for each day, and settling works the whole log out against it, so
@@ -36,11 +63,13 @@ debug state below, with only a Swift toolchain. Run it after any change to the r
 ## The switch
 
 The whole garden sits behind `GardenSwitch` (`Views/Garden/GardenSwitch.swift`), and the
-switch is on (ENG-303): a Release build always has the garden. Off means three tabs and no
-garden code runs, and only a Debug build can get there: `pillie://debug/garden?switch=off`,
-or the developer menu's "Garden tab" switch (`#developerGardenSwitch`). It is kept in
-UserDefaults, so a flow that turns it off ends with `pillie://debug/garden?switch=on`.
-With it on the bar reads Home, History, Garden, Settings.
+switch is on: a Release build always has the garden and cannot turn it off. Off means three
+tabs and no garden code runs, and only a Debug build can get there:
+`pillie://debug/garden?switch=off`, or the developer menu's "Garden tab" switch
+(`#developerGardenSwitch`). It is kept in UserDefaults, and a Debug build with nothing stored
+has it on. Flows start from the default, on. Only a flow about the off state turns it off, and
+it ends with `pillie://debug/garden?switch=on` (`garden-switch.flow`, `garden-pill-row.flow`,
+`garden-analytics.flow`, `today-garden-card.flow`).
 
 ## The wall
 
@@ -185,7 +214,7 @@ Garden tab on a garden lived through the real rules, opened once a day, from a l
 A sample stops following the streak until the app relaunches. `switch=on` only turns the
 switch on: the real garden, following the real log. `switch=on&reset=1` also replaces the
 saved garden (`garden.v2`) with a new one that follows the log again and forgets the note
-(`garden.driedOutNoteSeen`), so a flow starts from a new garden. `switch=off` turns the switch off. Open `/plus-home` first.
+(`garden.driedOutNoteSeen`), so a flow starts from a new garden. `switch=off` turns the switch off, and `switch=on` turns it back on. Open `/plus-home` first.
 
 Each state, with what a flow can assert (the seed chip's label, pot labels by id, and the
 status row's words):
@@ -480,11 +509,14 @@ names such a case and judges it by the float64 run only (green bean and coriande
   across a grown daisy, a leaf cut with the shears, and water growing it back. Then the sheet
   of every drawn plant in six states, and sunflower, rose, bluebell, strawberry and pea at
   every stage and condition.
-- `garden-switch.flow`: the switch off (three tabs), on (four tabs, Garden third, the Garden
-  tab open), Settings and History from the four-tab bar, and off again.
+- `garden-switch.flow`: the default with no link (four tabs, Garden third), the switch off
+  (three tabs, no Garden group in Settings), on again with the Garden tab open, and Settings and
+  History from the four-tab bar.
 - `garden-follows-log.flow`: the real garden with the Garden pane closed. A pill logged on
   Home, undone and logged again reads the same seeds; a missed day corrected in History pays
   its seed; a pill logged from the notification fills the can.
+- `garden-soak.flow`: water nobody poured soaks in overnight. A daisy planted and the can
+  filled on September 15, left unpoured; on the 16th it reads "Daisy, Sprout" with an empty can.
 - `garden-covered-day.flow`: a can covering Nov 10 on the History board (ENG-281). The line
   shows on the 10th and not on the uncovered 4th, and Home's streak reads 11.
 - `garden-states.flow`: every link in the table above opens the state it names, but for the

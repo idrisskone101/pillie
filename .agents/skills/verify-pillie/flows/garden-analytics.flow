@@ -1,7 +1,8 @@
 # Garden analytics (ENG-301). Walks open, water, step closer, cut, remove, a shelf offer, a shelf
 # bought, plant, missed days, a can bought, the Home card, the locked garden and both settings,
 # with the app's log on. `app.log` then holds one `Pillie analytics capture:` line for each
-# event. The last line turns the garden switch off.
+# event. The last lines turn the garden switch off, to show
+# that nothing is sent then, and on again.
 launch
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
@@ -131,3 +132,5 @@ openurl pillie://debug/plus-home?lang=en
 openurl pillie://debug/garden?switch=off
 sleep 3
 log stop
+openurl pillie://debug/garden?switch=on
+wait id tabBarGarden 15

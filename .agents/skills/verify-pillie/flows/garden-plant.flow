@@ -1,6 +1,6 @@
 # The seed menu and planting (ENG-289) beside board sections 8 and 14: the menu on each tab, a
 # daffodil carried and planted for 10 of 13 seeds, then the four cases that cannot plant, and the
-# menu in German and in Arabic. The last line turns the garden switch off.
+# menu in German and in Arabic.
 launch
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
@@ -122,4 +122,3 @@ sleep 2
 shot menu-arabic
 
 openurl pillie://debug/plus-home?lang=en
-openurl pillie://debug/garden?switch=off

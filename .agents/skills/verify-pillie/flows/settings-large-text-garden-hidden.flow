@@ -1,6 +1,6 @@
-# settings-large-text.flow with the garden switch on and the garden hidden (ENG-299): the bar keeps
-# the three tabs it has with the switch off, at the same places. The steps below the link
-# are settings-large-text.flow's; keep the two in step. The last line turns the garden switch off.
+# settings-large-text.flow with the garden hidden (ENG-299): the bar has three
+# tabs, where a Debug build with the garden switch off has them. The steps below the link
+# are settings-large-text.flow's; keep the two in step.
 # Settings at the AccessibilityL text size. The Follow up every and Repeat up
 # to rows stack: icon in the same column as the other rows, title beside it,
 # the stepper under the title (SettingsStepperRow). Then the Method sheet,
@@ -10,7 +10,7 @@ launch -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
 openurl pillie://debug/garden?hidden=1
-sleep 2  # the switch turning on builds the tabs again
+sleep 2  # hiding the garden builds the tabs again
 wait text Today 15
 expect-not id tabBarGarden
 tap -x 267 -y 816  # the Settings tab, in any language
@@ -24,4 +24,3 @@ swipe --start-x 200 --start-y 650 --end-x 200 --end-y 250 --duration 0.6
 swipe --start-x 200 --start-y 650 --end-x 200 --end-y 250 --duration 0.6
 sleep 1
 shot settings-ax-bottom
-openurl pillie://debug/garden?switch=off

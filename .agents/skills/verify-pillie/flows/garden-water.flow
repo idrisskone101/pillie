@@ -1,7 +1,7 @@
 # Watering (ENG-288) beside board section 6: the can poured by hand over a pot on the lowest
 # shelf, on the next shelf and up close, each pot's drop turning to a tick, Water the
 # rest raining down four shelves, an empty can dragged anyway, and a garden that waters
-# itself with no can in the tray. The last line turns the garden switch off.
+# itself with no can in the tray.
 launch
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
@@ -86,4 +86,3 @@ sleep 2
 shot waters-itself
 
 openurl pillie://debug/plus-home?lang=en
-openurl pillie://debug/garden?switch=off

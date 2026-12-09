@@ -294,7 +294,7 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
 - `flows/today-trial-large-text.flow` — the trial status sheet at
   accessibility-large text scrolls: the title is whole and Done is reachable.
 - `flows/today-garden-card.flow` — the garden card under the pack (ENG-297, board sections 1, 3
-  and 4), shown while the garden switch is on and the garden is neither hidden nor locked. The
+  and 4), shown while the garden is neither hidden nor locked. The
   card is one button, `#homeGardenCard`, that opens the Garden tab; its label holds the title,
   the seeds and the row ("Can is full", "3 plants to go", "Water"). The row is the tray's hint
   as Home says it (`HomeGardenRow`): before the pill, can full, all watered, missed days,
@@ -312,7 +312,7 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
 - `flows/tab-bar-rtl.flow` — the same capsule in Arabic: taps, edge swipes
   and drags along the capsule land on the tab in the mirrored order, and each
   shot shows the coral pill behind the selected tab.
-  `flows/tab-bar-rtl-garden-hidden.flow` runs it with the garden switch on and
+  `flows/tab-bar-rtl-garden-hidden.flow` runs it with
   the garden hidden (ENG-299). It fails on `redesign` before ENG-299 too.
 - `flows/tab-bar-drag.flow` — a finger moving along the capsule carries the
   pill and selects the nearest tab on release (feedback F7,
@@ -321,7 +321,7 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   on a tab that is not selected. `app.log` has one
   "tab drag crossed" line per tab crossed, which is the selection tick.
   `flows/tab-bar-drag-garden-hidden.flow` runs the same steps with the garden
-  switch on and the garden hidden (ENG-299): the three tabs keep their places.
+  hidden (ENG-299): the three tabs keep their places.
 - Not covered by an authored flow, and why: `ProtectionOffCard` needs an
   expired trial with a saved blocker config (reachable by combining
   `/trial-eve-of-break` with a larger `/trial-age?days=N`, past the 14-day

@@ -1,7 +1,6 @@
 # Feedback F1: Today, History, Settings and Garden start at the same y and the same x
 # (PillieTheme.tabRootTopPadding, screenHorizontalPadding). Read the first
 # element's frame in each outline; `Pillie/scripts/tab-root-tops.py DIR` prints the table.
-# The garden link turns the garden switch on; the last line turns it off.
 launch
 openurl "pillie://debug/plus-home?lang=en"
 wait id developerMenuAvatarButton 15
@@ -21,4 +20,3 @@ sleep 1
 shot garden
 tap --label Today
 wait id developerMenuAvatarButton 5
-openurl pillie://debug/garden?switch=off

@@ -1,7 +1,6 @@
 # The shears (ENG-291) beside board sections 7, 11 and 17: a leaf cut up close grows back with
 # Water all, a sweep at the soil of a living plant asks first ("Keep it" keeps it, Remove clears
-# the pot), a dead plant clears with no question, and the shears cut on the wall too. The last
-# line turns the garden switch off.
+# the pot), a dead plant clears with no question, and the shears cut on the wall too.
 #
 # The drags are in points on the 402 pt simulator, because two elements carry the id
 # `gardenShears` up close (the wall's tray stays in the outline). The shears stand at 201,778 up
@@ -127,4 +126,3 @@ record stop
 shot cut-on-the-wall
 
 openurl pillie://debug/plus-home?lang=en
-openurl pillie://debug/garden?switch=off

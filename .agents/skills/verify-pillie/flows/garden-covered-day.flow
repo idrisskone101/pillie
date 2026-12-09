@@ -22,4 +22,3 @@ tap --label Today
 wait label "Your streak, 11" 10
 shot home-kept-streak
 openurl pillie://debug/plus-home?lang=en
-openurl pillie://debug/garden?switch=off

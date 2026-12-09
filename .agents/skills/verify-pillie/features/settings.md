@@ -210,7 +210,7 @@ navigation bar is hidden; the left-edge swipe still goes back.
 - `settings-support` — "Share an idea" / "Report a problem" rows open a
   `mailto:` composer via `OpenLine`, with a copy-address fallback alert when
   no mail client is configured.
-- `settings-garden` (ENG-299) - with the garden switch on, a Garden group
+- `settings-garden` (ENG-299) - a Garden group
   sits between App blocking and More, also while the garden is locked
   without Plus, so anyone can hide the tab. "Waters itself"
   (`#settingsGardenWatersItselfToggle`, "A check-in waters the garden for
@@ -230,8 +230,7 @@ navigation bar is hidden; the left-edge swipe still goes back.
 ## How to get to it (user POV)
 
 - Tap the Settings tab.
-- Scroll down: Supply reminder, App blocking, the Garden group (garden switch
-  on only), the More group (Pillie Plus,
+- Scroll down: Supply reminder, App blocking, the Garden group, the More group (Pillie Plus,
   Language, Share an idea, Report a problem) and (debug) Developer sit below
   the first screen's fold.
 - The time wheel, the two steppers and the break-week switch change in place. Any
@@ -252,8 +251,8 @@ navigation bar is hidden; the left-edge swipe still goes back.
 - `flows/settings-large-text.flow` - Settings at AccessibilityL, top, middle
   and bottom. The two stepper rows stack with the icon in the rows' icon
   column and the stepper under the title.
-  `flows/settings-large-text-garden-hidden.flow` is the same with the garden
-  switch on and the garden hidden (`pillie://debug/garden?hidden=1`): three
+  `flows/settings-large-text-garden-hidden.flow` is the same with the
+  garden hidden (`pillie://debug/garden?hidden=1`): three
   tabs, and the Garden group with Show the garden off.
 - `flows/settings-garden.flow` - Waters itself on a `garden?days=9` sample:
   on, the Garden tray has no `#gardenCan` and the Home card reads "Watered";
@@ -262,7 +261,7 @@ navigation bar is hidden; the left-edge swipe still goes back.
   `#homeGardenCard`, and the switch still on screen (a tap lands only on
   screen, so the pane kept its place); a pill taken while hidden; on brings
   four tabs and the card back, and the Garden tab's toast reads "Just as you
-  left it. 1 seed was saved." with "Seeds, 6". Ends with `switch=off`.
+  left it. 1 seed was saved." with "Seeds, 6".
 - `flows/settings-follow-ups.flow` - a first launch shows the switch on, 30
   min and 1 time; the pending dump in `app.log` holds one follow-up. Off hides
   the steppers and leaves the 08:00 reminder alone; back on returns the count

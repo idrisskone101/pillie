@@ -1,8 +1,7 @@
 # Stepping closer to a shelf (ENG-290) beside board section 7: a tap on a pot of the second
 # shelf brings that shelf forward with the pot in the middle, a swipe along the board slides to
 # the last pot, and the arrow steps back to the wall where it was. Then the same step with
-# Reduce Motion (`rm=1`), which is a fade. The recordings hold the moves themselves. The last
-# line turns the garden switch off.
+# Reduce Motion (`rm=1`), which is a fade. The recordings hold the moves themselves.
 launch
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
@@ -65,4 +64,3 @@ shot reduce-motion-back-on-the-wall
 
 openurl "pillie://debug/garden?shelves=4&planted=20"
 openurl pillie://debug/plus-home?lang=en
-openurl pillie://debug/garden?switch=off
