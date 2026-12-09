@@ -53,6 +53,8 @@ struct ShakeGardenRow: View {
             .contentShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         }
         .buttonStyle(.plain)
+        // The row's height is fixed, so its text stops growing where two lines still fit.
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .accessibilityLabel(Text(verbatim: "\(copy.title), \(copy.subtitle)"))
         .accessibilityIdentifier("shakeGardenRow")
         .opacity(isShown ? 1 : 0)

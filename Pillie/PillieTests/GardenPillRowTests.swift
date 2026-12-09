@@ -27,6 +27,20 @@ struct GardenPillRowTests {
         return sample.garden(today: Self.today).pillRow(settling: [today], today: Self.today)
     }
 
+    @Test("A garden that has not settled today shows no row: older days would be credited to this pill")
+    func behindGarden() throws {
+        let sample = try Self.sample("days=9&rest=1")
+        let yesterday = Self.today.advanced(by: -1, calendar: Self.calendar)
+        let days = [
+            GardenDay(day: Self.today, kind: .onTrack, streak: 10),
+            GardenDay(day: Self.today.advanced(by: 1, calendar: Self.calendar), kind: .rest, streak: 10),
+        ]
+        let tomorrow = days[1].day
+        #expect(sample.garden(today: Self.today).pillRow(settling: days, today: tomorrow) == nil)
+        #expect(Garden().pillRow(settling: [days[0]], today: Self.today) == nil)
+        #expect(sample.garden(today: yesterday).pillRow(settling: [days[0]], today: Self.today) == nil)
+    }
+
     @Test("An ordinary day: one seed, and the can is full")
     func ordinaryDay() throws {
         let row = try #require(try Self.row("days=9&rest=1"))

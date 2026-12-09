@@ -32,7 +32,8 @@ struct GardenPillRow: Equatable {
             case .corrected: return nil
             }
         }.last
-        guard let paid else { return nil }
+        // Only a pill that fills the can is today's own: anything else is an older day catching up.
+        guard let paid, changes.contains(.canFilled) else { return nil }
         seeds = paid
         let opensShelf = changes.contains { change in
             if case .shelfOpened(_, by: .streak) = change { true } else { false }
@@ -77,9 +78,10 @@ struct GardenPillRow: Equatable {
 
 extension Garden {
     /// What settling `days` would do, worked out on a copy, so nothing is kept. Nil while the
-    /// garden is frozen: hidden, or without Plus.
+    /// garden is frozen (hidden, or without Plus), and until it has settled today: the changes
+    /// of a garden that is behind hold older days too, and the row would credit them to this pill.
     func pillRow(settling days: [GardenDay], today: DayStamp) -> GardenPillRow? {
-        guard !isFrozen else { return nil }
+        guard !isFrozen, self.today == today else { return nil }
         var next = self
         let changes = next.settle(days, today: today)
         return GardenPillRow(changes: changes, garden: next)
