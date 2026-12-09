@@ -50,7 +50,6 @@ struct HomeGardenCard: View {
         .buttonStyle(.plain)
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
         .accessibilityIdentifier("homeGardenCard")
-        .onAppear { gardenStore.saw(.homeCard) }
         // The Garden tab changes the garden pot by pot. The picture catches up when she leaves it.
         .task(id: gardenStore.isShowing ? nil : subject) {
             guard !gardenStore.isShowing, picture?.subject != subject else { return }

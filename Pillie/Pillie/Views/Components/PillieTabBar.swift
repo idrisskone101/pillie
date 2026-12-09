@@ -215,11 +215,17 @@ private struct MainTabs: View {
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
     @Environment(PillStore.self) private var store
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.scenePhase) private var scenePhase
     private let performanceTier = PerformanceTier.current
 
     /// The garden's tab shows unless the garden is off. A locked garden keeps it.
     private var tabs: [PillieTab] {
         (garden?.access ?? .off) == .off ? PillieTab.allCases.filter { $0 != .garden } : PillieTab.allCases
+    }
+
+    /// The day Home is on screen, nil while another tab or the background hides it.
+    private var homeShownOn: Date? {
+        selectedTab == .home && scenePhase == .active ? store.today : nil
     }
 
     var body: some View {
@@ -259,6 +265,8 @@ private struct MainTabs: View {
         .background { if let garden { GardenFollower(garden: garden) } }
         .ignoresSafeArea(.container, edges: .bottom)
         .onChange(of: selectedTab, initial: true) { garden?.isShowing = selectedTab == .garden }
+        .onChange(of: homeShownOn, initial: true) { if homeShownOn != nil { garden?.saw(.homeCard) } }
+        .onChange(of: scenePhase) { if scenePhase == .active, selectedTab == .garden { garden?.saw(.tab(.tab)) } }
         .onChange(of: tabs) { if !tabs.contains(selectedTab) { selectedTab = .home } }
         .onChange(of: garden?.garden.coveredDays, initial: true) { old, new in
             store.canCoveredDays = new ?? []
@@ -398,11 +406,6 @@ private struct MainTabs: View {
         guard allTabs.indices.contains(newIndex) else { return }
         switchTab(to: allTabs[newIndex])
     }
-}
-
-extension GardenEvent.OpenSource {
-    /// Rides `pillieOpenTab` when something other than the tab bar opens the garden.
-    static let userInfoKey = "gardenOpenSource"
 }
 
 private extension PillieTab {
