@@ -446,8 +446,8 @@ final class GardenScene {
         var stalks: [Vec2] = []
         for item in rig.items {
             switch item {
-            case .leaf(let leaf): middle(leaf.spine).map { leaves.append($0) }
-            case .tube(let tube): middle(tube.samples).map { stalks.append($0) }
+            case .leaf(let leaf): if let point = middle(leaf.spine) { leaves.append(point) }
+            case .tube(let tube): if let point = middle(tube.samples) { stalks.append(point) }
             case .rigid, .cup: break
             }
         }

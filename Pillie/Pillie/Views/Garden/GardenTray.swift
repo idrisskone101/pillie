@@ -266,7 +266,7 @@ private struct GardenTool<Picture: View>: View {
     @ViewBuilder let picture: Picture
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @ScaledMetric private var line: CGFloat = 16
+    @ScaledMetric var line: CGFloat = 16
 
     private var isLarger: Bool { !isUpClose && dynamicTypeSize > .large }
     private var labelRoom: CGFloat { isLarger ? line * 2 : 16 }
