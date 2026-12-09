@@ -74,12 +74,6 @@ struct GardenView: View {
         .onAppear {
             scene.onSoaked = { pot in gardenStore.water(pot) ? gardenStore.garden.plants[pot] : nil }
         }
-        #if DEBUG
-        .onReceive(NotificationCenter.default.publisher(for: .pillieDebugGarden)) { note in
-            guard let sample = note.object as? Garden else { return }
-            gardenStore.showForDebug(sample)
-        }
-        #endif
     }
 
     private var isBreakDay: Bool {

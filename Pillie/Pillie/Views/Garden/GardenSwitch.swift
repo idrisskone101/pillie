@@ -5,7 +5,7 @@ import Foundation
 /// menu or `pillie://debug/garden`.
 enum GardenSwitch {
     #if DEBUG
-    static let storageKey = "debug.garden.on"
+    static let storageKey = "pillieDebugGardenOn"
     static var isOn: Bool {
         get { UserDefaults.standard.bool(forKey: storageKey) }
         set { UserDefaults.standard.set(newValue, forKey: storageKey) }

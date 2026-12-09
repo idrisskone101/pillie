@@ -246,6 +246,10 @@ private struct MainTabs: View {
             guard let tab = note.object as? PillieTab, PillieTab.shown.contains(tab) else { return }
             switchTab(to: tab)
         }
+        #if DEBUG
+        .onAppear(perform: showPendingGarden)
+        .onReceive(NotificationCenter.default.publisher(for: .pillieDebugGarden)) { _ in showPendingGarden() }
+        #endif
         #if DEBUG || PILLIE_FRAME_PROBE
         .task {
             if TabSwitchFrameProbe.isLoopRequested {
@@ -292,6 +296,15 @@ private struct MainTabs: View {
         }
         #endif
     }
+
+    #if DEBUG
+    private func showPendingGarden() {
+        guard let garden, let sample = Garden.pendingSample else { return }
+        Garden.pendingSample = nil
+        garden.showForDebug(sample)
+        switchTab(to: .garden)
+    }
+    #endif
 
     /// Each pane is hosted in its own `UIHostingController`, which does not inherit
     /// the SwiftUI environment from this hierarchy, so the app-level values the

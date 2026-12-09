@@ -59,7 +59,7 @@ final class TabCapsuleTouchPad: UIView {
     }
 
     @objc private func tapped(_ tap: UITapGestureRecognizer) {
-        let tab = PillieTab.shown[layout.nearestTab(toX: tap.location(in: self).x)]
+        guard let tab = tab(at: layout.nearestTab(toX: tap.location(in: self).x)) else { return }
         onSelect(tab, .tap)
     }
 
@@ -71,13 +71,19 @@ final class TabCapsuleTouchPad: UIView {
         case .changed:
             tick(capsule.view?.moveHold(to: x))
         case .ended:
-            guard let index = capsule.view?.endHold(velocity: pan.velocity(in: self).x) else { return }
-            onSelect(PillieTab.shown[index], .drag)
+            guard let index = capsule.view?.endHold(velocity: pan.velocity(in: self).x),
+                  let tab = tab(at: index) else { return }
+            onSelect(tab, .drag)
         case .cancelled, .failed:
             capsule.view?.cancelHold()
         default:
             break
         }
+    }
+
+    private func tab(at position: Int) -> PillieTab? {
+        let shown = PillieTab.shown
+        return shown.indices.contains(position) ? shown[position] : nil
     }
 
     /// One light tick for each tab the pill crosses.

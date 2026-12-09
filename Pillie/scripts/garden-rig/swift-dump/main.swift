@@ -134,7 +134,7 @@ do {
                                velocity: Vec2(x: s.velocity[0], y: s.velocity[1]), radius: s.radius)
                 }
                 rig.step(dt: s.dt, time: clock, wind: 0)
-                patters += water.step(dt: s.dt, time: clock, plants: [(rig, at)]).patters
+                patters += water.step(dt: s.dt, time: clock, plants: [(rig, at)], shelves: [at.shelfY + 3]).patters
                 rig.pose()
             }
             var d = dump(rig)

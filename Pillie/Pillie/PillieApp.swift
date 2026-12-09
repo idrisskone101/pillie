@@ -599,7 +599,6 @@ struct PillieApp: App {
                 GardenSwitch.isOn = false
                 return
             }
-            let wasOn = GardenSwitch.isOn
             GardenSwitch.isOn = true
             let sample = Garden.sample(
                 days: number("days") ?? 9,
@@ -607,12 +606,8 @@ struct PillieApp: App {
                 poured: query?.first(where: { $0.name == "water" })?.value == "poured",
                 today: DayStamp(store.today)
             )
-            Task { @MainActor in
-                // Turning the switch on builds the tabs again. The new Garden pane has to be listening.
-                if !wasOn { try? await Task.sleep(for: .milliseconds(400)) }
-                NotificationCenter.default.post(name: .pillieDebugGarden, object: sample)
-                NotificationCenter.default.post(name: .pillieOpenTab, object: PillieTab.garden)
-            }
+            Garden.pendingSample = sample
+            NotificationCenter.default.post(name: .pillieDebugGarden, object: nil)
         case "/posthog-smoke":
             ProductAnalyticsTelemetry.live.appLaunched(source: .home)
             ProductAnalyticsTelemetry.live.onboardingStarted(step: .welcome)

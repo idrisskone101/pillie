@@ -27,8 +27,14 @@ extension Garden {
     }
 }
 
+extension Garden {
+    /// The sample a debug link asked for. The tabs take it when they hear `pillieDebugGarden`,
+    /// or when they are built if the link also turned the garden on.
+    @MainActor static var pendingSample: Garden?
+}
+
 extension Notification.Name {
-    /// Object: the `Garden` to show. The Garden tab shows it and stops following the streak.
+    /// `Garden.pendingSample` is waiting. The tabs show it and stop following the streak.
     static let pillieDebugGarden = Notification.Name("pillieDebugGarden")
 }
 #endif
