@@ -46,6 +46,8 @@ struct SeedMenuView: View {
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
         .frame(maxHeight: .infinity, alignment: .top)
         .background(PillieTheme.cardWhite.ignoresSafeArea())
+        // Three across holds no more than this. The accessibility sizes get their own layout.
+        .dynamicTypeSize(isLarge ? DynamicTypeSize.xSmall...DynamicTypeSize.accessibility5 : DynamicTypeSize.xSmall...DynamicTypeSize.xLarge)
         .presentationDetents([isLarge ? .large : .height(height)])
         .presentationDragIndicator(.hidden)
         .presentationBackground(PillieTheme.cardWhite)

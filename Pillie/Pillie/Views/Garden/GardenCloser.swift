@@ -239,6 +239,13 @@ final class GardenCloser {
         column = target
     }
 
+    /// VoiceOver's swipe up or down on the dots: the next pot along comes to the middle.
+    func show(column target: Int) {
+        guard case .near(let closeUp) = phase, (0..<Garden.potsPerShelf).contains(target) else { return }
+        settle(on: target, of: closeUp, fingerVelocity: 0)
+        column = target
+    }
+
     /// Surface close, starting from the finger's speed.
     private func settle(on target: Int, of closeUp: GardenCloseUp, fingerVelocity: CGFloat) {
         let stop = closeUp.stop(column: target)

@@ -188,7 +188,10 @@ final class GardenScene {
         for (index, plant) in garden.plants {
             guard let pot = pots[index], pot.rig.kind == plant.kind else { continue }
             guard !calmMotion else {
-                crossFade(index, pot, toGrowth: plant.growth, dryness: plant.dryness)
+                // A fresh rig has no cuts, so only a plant the can changed is built again.
+                if plant.growth != pot.rig.growthTarget || plant.dryness != pot.rig.drynessTarget {
+                    crossFade(index, pot, toGrowth: plant.growth, dryness: plant.dryness)
+                }
                 continue
             }
             pot.rig.growthTarget = plant.growth
@@ -407,10 +410,12 @@ final class GardenScene {
     }
 
     /// VoiceOver's Water on one pot: it drinks as if the can had soaked it, with the same feedback.
-    func water(_ pot: Int) {
-        guard rain == nil, can == nil, shears == nil else { return }
+    /// False while another tool is at work.
+    func water(_ pot: Int) -> Bool {
+        guard rain == nil, can == nil, shears == nil else { return false }
         if let drink = waterPots([pot]).first { feedback.drank(drink) }
         wake()
+        return true
     }
 
     /// VoiceOver's Trim: one cut, as a stroke of the shears would make, through the highest leaf
@@ -533,7 +538,8 @@ final class GardenScene {
         guard pot.rig.water >= 1, pot.soakCooldown <= 0 else { return }
         pot.rig.water = 0
         pot.soakCooldown = 1.1
-        pot.rig.regrow()
+        // With calm motion `waterPots` fades the cuts back in.
+        if !calmMotion { pot.rig.regrow() }
         if let drink = waterPots([index]).first { feedback.drank(drink) }
     }
 

@@ -44,8 +44,8 @@ struct GardenCloseUpTests {
     func emptyPotFrame() {
         let pot = Self.closeUp.potFrame(column: 2, slide: 234)
         #expect(Self.near(pot.midX, 195))
-        #expect(pot.maxY <= 604)
-        #expect(pot.width > 40)
+        #expect(Self.near(pot.width, 101.2))
+        #expect(Self.near(pot.maxY, 566.52))
     }
 
     @Test("A tap picks the nearest pot of the shelf")

@@ -39,6 +39,12 @@ struct GardenPotActionTests {
         #expect(try Self.offered("log=TTTR&bare=1&planted=2", pot: 1) == [.trim, .remove, .stepCloser])
     }
 
+    @Test("A plant that drank today's water is not offered Water again")
+    func wateredToday() throws {
+        #expect(try Self.offered("days=3", pot: 0) == [.water, .trim, .remove, .stepCloser])
+        #expect(try Self.offered("days=3&water=poured", pot: 0) == [.trim, .remove, .stepCloser])
+    }
+
     @Test("A dead plant can only be removed")
     func dead() throws {
         #expect(try Self.offered("days=12&missed=4", pot: 0) == [.remove, .stepCloser])

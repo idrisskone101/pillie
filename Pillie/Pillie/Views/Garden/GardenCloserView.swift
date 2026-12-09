@@ -165,6 +165,9 @@ struct GardenCloserView<Tray: View>: View {
         .accessibilityLabel(GardenCopy.pot(garden.plants[closeUp.pot(column: closer.column)], locale: locale))
         .accessibilityIdentifier("gardenCloserDots")
         .accessibilityValue(Text(verbatim: "\(closer.column + 1)/\(Garden.potsPerShelf)"))
+        .accessibilityAdjustableAction { direction in
+            closer.show(column: closer.column + (direction == .increment ? 1 : -1))
+        }
     }
 
     private func arrival(_ order: Int) -> GardenArrival {

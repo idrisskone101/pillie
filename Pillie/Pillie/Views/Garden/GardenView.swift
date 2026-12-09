@@ -551,9 +551,9 @@ struct GardenView: View {
             planting = .choosing(for: pot)
         case .water:
             endPlantedLine()
-            scene.water(pot)
+            if !scene.water(pot) { scene.feedback.refused() }
         case .trim:
-            if scene.trim(pot) { say("garden.shears.cut") }
+            if scene.trim(pot) { say("garden.shears.cut") } else { scene.feedback.refused() }
         case .remove:
             cutAtSoil(pot)
         case .stepCloser:
