@@ -14,6 +14,8 @@ final class GardenScene {
     /// Counts simulated frames. The canvas reads it, so each frame redraws.
     private(set) var frame = 0
     private(set) var can: PouringCan?
+    /// The shelf under Water all's rain, counted from the lowest. Changes once a shelf, not once a frame.
+    private(set) var rainingShelf: Int?
 
     @ObservationIgnored private(set) var layout = GardenLayout.empty
     @ObservationIgnored private(set) var pots: [Int: Pot] = [:]
@@ -27,13 +29,15 @@ final class GardenScene {
     /// The shelves wholly on screen. A gust only crosses one of these.
     @ObservationIgnored var shelvesInView: Range<Int> = 0..<0
     let water = GardenWater()
-    /// A pot has soaked up enough water for one watering. The owner answers with the plant as it now stands.
-    @ObservationIgnored var onSoaked: (Int) -> GardenPlant? = { _ in nil }
+    /// Pots that took a watering: one that soaked up enough, or a shelf the rain has passed. The
+    /// owner waters those that can still take it and answers with each plant that drank, as it now stands.
+    @ObservationIgnored var onWatered: ([Int]) -> [Int: GardenPlant] = { _ in [:] }
 
     @ObservationIgnored private var displayScale: CGFloat = 3
     @ObservationIgnored private var calmMotion = false
     @ObservationIgnored private var finger: Finger?
     @ObservationIgnored private var gust: Gust?
+    @ObservationIgnored private var rain: GardenRain?
     @ObservationIgnored private var nextGust: TimeInterval = 2.5
     @ObservationIgnored private var time: TimeInterval = 0
     @ObservationIgnored private var random = SystemRandomNumberGenerator()
@@ -146,18 +150,6 @@ final class GardenScene {
         wake()
     }
 
-    /// Takes a change she just made on screen, so the plants grow into it instead of jumping.
-    func grow(to garden: Garden) {
-        for (index, plant) in garden.plants {
-            guard let pot = pots[index] else { continue }
-            pot.rig.growthTarget = plant.growth
-            pot.rig.drynessTarget = plant.dryness
-            pot.still = nil
-        }
-        feedback.watered(bloomed: false)
-        wake()
-    }
-
     // MARK: - Clock
 
     func start() {
@@ -170,6 +162,7 @@ final class GardenScene {
     }
 
     func stop() {
+        endRain()
         link?.invalidate()
         link = nil
         gustTimer?.cancel()
@@ -187,6 +180,7 @@ final class GardenScene {
     private func tick(_ link: CADisplayLink) {
         let dt = min(1.0 / 30, max(1.0 / 60, link.targetTimestamp - link.timestamp))
         time += dt
+        fall(dt)
         pour(dt)
         blow()
         var awake: [Pot] = []
@@ -209,7 +203,7 @@ final class GardenScene {
             if pot.calmFor > 0.4, pot.rig.loose.isEmpty { pot.still = picture(of: pot) }
         }
         frame &+= 1
-        if awake.allSatisfy({ $0.still != nil }), water.drops.isEmpty, water.specks.isEmpty, finger == nil, can == nil, gust == nil { rest() }
+        if awake.allSatisfy({ $0.still != nil }), water.drops.isEmpty, water.specks.isEmpty, finger == nil, can == nil, gust == nil, rain == nil { rest() }
     }
 
     /// Stops the clock until the next gust is due.
@@ -308,6 +302,64 @@ final class GardenScene {
         can = nil
     }
 
+    /// Water all: rain passes down the open shelves, the top one first. With calm motion, or the
+    /// clock stopped, every plant drinks at once.
+    func startRain() {
+        guard rain == nil, can == nil else { return }
+        feedback.rainStarts()
+        let next = GardenRain(shelves: layout.shelves)
+        guard !calmMotion, link != nil else {
+            waterPots(next.remaining.flatMap(Self.potIndices(on:)))
+            wake()
+            return
+        }
+        rain = next
+        rainingShelf = next.shelf
+        wake()
+    }
+
+    /// Every plant on a shelf whose turn ended drinks, whatever the drops did.
+    private func fall(_ dt: TimeInterval) {
+        guard var rain else { return }
+        let finished = rain.advance(by: dt)
+        self.rain = rain.shelf == nil ? nil : rain
+        if rainingShelf != rain.shelf { rainingShelf = rain.shelf }
+        waterPots(finished.flatMap(Self.potIndices(on:)))
+        if let shelf = rain.shelf { rainDrops(on: shelf) }
+    }
+
+    /// The scene stopped mid-rain: the shelves still waiting drink at once.
+    private func endRain() {
+        guard let rain else { return }
+        self.rain = nil
+        rainingShelf = nil
+        waterPots(rain.remaining.flatMap(Self.potIndices(on:)))
+    }
+
+    private func rainDrops(on shelf: Int) {
+        // Under the shelf above, a drop inside that board's reach would land on it or soak into its pots.
+        let roof = shelf + 1 < layout.shelves ? Double(layout.surfaceY(shelf: shelf + 1)) + 3 + GardenWater.shelfReach + 2 : -Double.infinity
+        for index in Self.potIndices(on: shelf) {
+            guard let pot = pots[index] else { continue }
+            let soil = pot.placement.soil
+            let top = max(soil.y - 66 * Double(layout.unit), roof)
+            for _ in 0..<2 {
+                water.emit(
+                    at: Vec2(
+                        x: soil.x + Double.random(in: -0.3...0.3, using: &random) * pot.placement.potWidth,
+                        y: top + Double.random(in: 0...6, using: &random)
+                    ),
+                    velocity: Vec2(x: Double.random(in: -6...6, using: &random), y: Double.random(in: 40...90, using: &random)),
+                    radius: Double.random(in: 1.5...2.3, using: &random)
+                )
+            }
+        }
+    }
+
+    private static func potIndices(on shelf: Int) -> [Int] {
+        Array(shelf * Garden.potsPerShelf..<(shelf + 1) * Garden.potsPerShelf)
+    }
+
     private static let roseHoles: [CGPoint] = [
         CGPoint(x: 0.07, y: 0.14), CGPoint(x: 0.105, y: 0.20), CGPoint(x: 0.14, y: 0.26),
         CGPoint(x: 0.085, y: 0.25), CGPoint(x: 0.13, y: 0.16),
@@ -346,11 +398,29 @@ final class GardenScene {
         pot.rig.water = 0
         pot.soakCooldown = 1.1
         pot.rig.regrow()
-        guard let plant = onSoaked(index) else { return }
-        let grew = plant.growth > pot.rig.growthTarget
-        pot.rig.growthTarget = plant.growth
-        pot.rig.drynessTarget = plant.dryness
-        feedback.watered(bloomed: grew && plant.stage == .grown)
+        if let drink = waterPots([index]).first { feedback.drank(drink) }
+    }
+
+    /// Hands pots to the owner to water, and sets each plant that drank growing toward where it
+    /// now stands, so it never jumps.
+    @discardableResult
+    private func waterPots(_ indices: [Int]) -> [GardenFeedback.Drink] {
+        guard !indices.isEmpty else { return [] }
+        var drinks: [GardenFeedback.Drink] = []
+        for (index, plant) in onWatered(indices) {
+            guard let pot = pots[index] else { continue }
+            if let drink = Self.drink(from: pot.rig, to: plant) { drinks.append(drink) }
+            pot.rig.growthTarget = plant.growth
+            pot.rig.drynessTarget = plant.dryness
+            pot.still = nil
+        }
+        return drinks
+    }
+
+    private static func drink(from rig: PlantRig, to plant: GardenPlant) -> GardenFeedback.Drink? {
+        if plant.dryness < rig.drynessTarget { return .perkedUp }
+        guard plant.growth > rig.growthTarget else { return nil }
+        return plant.stage == .grown ? .bloomed : .grew
     }
 
     // MARK: - Pictures

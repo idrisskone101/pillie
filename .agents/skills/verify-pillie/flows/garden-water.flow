@@ -1,0 +1,59 @@
+# Watering (ENG-288) beside board section 6: the can poured by hand over one pot, Water the
+# rest raining down four shelves, an empty can dragged anyway, and a garden that waters
+# itself with no can in the tray. The last line turns the garden switch off.
+launch
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+
+openurl "pillie://debug/garden?shelves=4&planted=10"
+wait id gardenPot19 10
+wait label "Daisy, Seed" 10
+expect text "Can is full"
+expect text "Drag it to pour"
+expect id gardenWaterAll
+expect label "Water all"
+sleep 2
+shot can-full
+
+# The rose hangs about 37 pt left of the finger and 54 pt above it, so the finger ends right
+# of and under pot 0 to pour onto its soil.
+drag gardenCan gardenPot0 37 40 4
+wait label "Daisy, Sprout" 10
+expect text "plants to go"
+expect label "Water the rest"
+sleep 1
+shot poured-by-hand
+
+tap --id gardenWaterAll
+wait text "of 4" 3
+shot raining
+wait text "All watered" 10
+expect label "Tomato, Leaves"
+expect label "Daisy, In bloom"
+expect-not id gardenWaterAll
+expect text "Tomorrow"
+sleep 3
+shot all-watered
+
+openurl "pillie://debug/garden?days=12&missed=2"
+wait text "Can is empty" 10
+wait label "Daisy, In bloom, Wilting" 10
+drag gardenCan gardenPot0 37 40 2
+expect text "Can is empty"
+expect text "Today's pill fills it"
+expect label "Daisy, In bloom, Wilting"
+expect-not id gardenWaterAll
+sleep 1
+shot empty-can-dragged
+
+openurl pillie://debug/garden?itself=1
+wait id gardenShears 10
+expect-not id gardenCan
+expect id gardenSeeds
+expect text "Watered"
+expect-not id gardenWaterAll
+sleep 2
+shot waters-itself
+
+openurl pillie://debug/plus-home?lang=en
+openurl pillie://debug/garden?switch=off
