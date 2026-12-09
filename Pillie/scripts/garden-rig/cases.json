@@ -1,7 +1,9 @@
 {
   "species": [
     "daisy", "tulip", "daffodil", "sunflower", "poppy", "rose", "lavender", "bluebell", "marigold", "zinnia", "cosmos", "pansy",
-    "tomato", "strawberry", "chili", "carrot", "radish", "lettuce", "onion", "pea", "basil", "mint", "rosemary", "chives"
+    "tomato", "strawberry", "chili", "carrot", "radish", "lettuce", "onion", "pea", "basil", "mint", "rosemary", "chives",
+    "iris", "ranunculus", "anemone", "allium", "lupin", "snapdragon", "fuchsia", "morningglory", "coneflower", "calla", "lilyvalley", "chrysanthemum",
+    "zucchini", "broccoli", "cabbage", "potato", "greenbean", "leek", "raspberry", "lemon", "coriander", "oregano", "chamomile", "bay"
   ],
   "settle": {
     "growth": [0, 0.6, 1, 2, 3, 3.5, 4],
@@ -30,7 +32,13 @@
       "pea": [{ "name": "pod", "fruit": 0, "at": 0.5 }, { "name": "stem", "chain": 0, "at": 0.5 }],
       "onion": [{ "name": "leaf", "leaf": 1, "at": 0.5 }],
       "pansy": [{ "name": "stem", "chain": 0, "at": 0.5 }],
-      "rosemary": [{ "name": "branch", "chain": 0, "at": 0.3 }]
+      "rosemary": [{ "name": "branch", "chain": 0, "at": 0.3 }],
+      "iris": [{ "name": "stem", "chain": 0, "at": 0.6 }, { "name": "leaf", "leaf": 1, "at": 0.5 }],
+      "fuchsia": [{ "name": "flower", "fruit": 0, "at": 0.5 }, { "name": "side stem", "chain": 16, "at": 0.5 }],
+      "lilyvalley": [{ "name": "bell", "fruit": 2, "at": 0.5 }],
+      "zucchini": [{ "name": "fruit", "fruit": 0, "at": 0.5 }, { "name": "leafstalk", "chain": 3, "at": 0.5 }],
+      "leek": [{ "name": "leaf", "leaf": 1, "at": 0.5 }],
+      "lemon": [{ "name": "lemon", "fruit": 0, "at": 0.5 }, { "name": "branch", "chain": 1, "at": 0.4 }]
     }
   }
 }

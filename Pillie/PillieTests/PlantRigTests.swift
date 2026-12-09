@@ -31,6 +31,15 @@ struct PlantRigTests {
         }
     }
 
+    @Test func theLastBatchDrawsItsTwentyFourPlants() {
+        let last: [PlantKind] = [
+            .iris, .ranunculus, .anemone, .allium, .lupin, .snapdragon, .fuchsia, .morningglory, .coneflower, .calla,
+            .lilyvalley, .chrysanthemum, .zucchini, .broccoli, .cabbage, .potato, .greenbean, .leek, .raspberry, .lemon,
+            .coriander, .oregano, .chamomile, .bay,
+        ]
+        #expect(last.filter { !PlantRecipe.drawn.contains($0) } == [])
+    }
+
     @Test func aPlantNoBatchHasDrawnHasNoRig() throws {
         guard let kind = PlantKind.allCases.first(where: { PlantRecipe.all[$0] == nil }) else { return }
         let parts = try parts()
