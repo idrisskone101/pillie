@@ -54,7 +54,7 @@ struct HonestPaywallHost: View {
             locale: locale,
             hardPaywallEnabled: subscriptionManager.hardPaywallEnabled,
             termsCohort: subscriptionManager.trialTermsCohort,
-            legacySunset: subscriptionManager.legacySunsetPhase()
+            earlyGift: subscriptionManager.earlyGiftPhase()
         ).map { OpenedPaywall(board: $0, design: design) }
     }
 }

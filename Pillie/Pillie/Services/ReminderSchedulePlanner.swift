@@ -164,9 +164,9 @@ struct ReminderSchedulePlanner {
         var trialLivedDays: TrialLivedDays? = nil
         /// The trial_length_v1 length (`PlusAccessState.trialLength`).
         var trialLength: TrialLength = .fourteenDays
-        /// A grandfathered install's sunset while it governs (ADR 0008): its
-        /// access end replaces the long-past trial expiry.
-        var legacySunset: LegacySunset? = nil
+        /// A grandfathered install's early gift while it governs (ADR 0008):
+        /// its required day replaces the long-past trial expiry.
+        var earlyGift: EarlyGift? = nil
 
         var clock: ReminderClock {
             ReminderClock(
@@ -235,22 +235,18 @@ struct ReminderSchedulePlanner {
         let terms: TrialEndAccessTerms
     }
 
-    /// The legacy sunset's three notices (ADR 0008). Informational, never
-    /// Plus-gated, and none once the user has Plus.
-    struct LegacySunsetNoticeIntent: Hashable {
+    /// The early gift's two notices (ADR 0008). Informational, never
+    /// Plus-gated, and none once the gift is claimed.
+    struct EarlyGiftNoticeIntent: Hashable {
         enum Kind: String, CaseIterable {
-            /// Three days before the last free day, 20:00 like the trial warnings.
-            case threeDaysLeft = "three_days"
-            /// The last free day, 10:00, so "tonight" is true and there is a day to act.
-            case lastDay = "last_day"
-            /// The first day without reminders, at the reminder time it replaces.
-            case ended
+            /// Three days before the last waiting day, 20:00 like the trial warnings.
+            case waiting
+            /// The first required day, at the reminder time it replaces.
+            case required
         }
 
         let kind: Kind
         let fireDate: Date
-        let lastFreeDay: Date
-        let method: ContraceptiveMethod
     }
 
     enum Intent: Hashable {
@@ -259,16 +255,16 @@ struct ReminderSchedulePlanner {
         case cycleTransition(CycleTransitionIntent)
         case trialExpiryWarning(TrialExpiryWarningIntent)
         case winback(WinbackIntent)
-        case legacySunsetNotice(LegacySunsetNoticeIntent)
+        case earlyGiftNotice(EarlyGiftNoticeIntent)
 
         /// Fire date of a reminder that needs app access; `nil` for the trial
-        /// and sunset notices and win-backs, which belong to the paywall.
+        /// and gift notices and win-backs, which belong to the paywall.
         var reminderFireDate: Date? {
             switch self {
             case .due(let due): due.fireDate
             case .supply(let supply): supply.fireDate
             case .cycleTransition(let notice): notice.fireDate
-            case .trialExpiryWarning, .winback, .legacySunsetNotice: nil
+            case .trialExpiryWarning, .winback, .earlyGiftNotice: nil
             }
         }
     }
@@ -296,12 +292,12 @@ struct ReminderSchedulePlanner {
         // Trial expiry warnings (#168) are informational, never Plus-gated.
         let trialWarningIntents = planTrialExpiryWarnings(input)
         let winbackIntents = planWinbacks(input)
-        let sunsetNoticeIntents = planLegacySunsetNotices(input)
+        let giftNoticeIntents = planEarlyGiftNotices(input)
         let reservedAuxiliarySlots = (supplyIntent == nil ? 0 : 1)
             + (cycleTransitionIntent == nil ? 0 : 1)
             + trialWarningIntents.count
             + winbackIntents.count
-            + sunsetNoticeIntents.count
+            + giftNoticeIntents.count
         let dueReminderBudget = max(0, Self.maxPendingReminders - reservedAuxiliarySlots)
         guard dueReminderBudget > 0 else {
             var auxiliary: [Intent] = []
@@ -309,7 +305,7 @@ struct ReminderSchedulePlanner {
             if let cycleTransitionIntent { auxiliary.append(.cycleTransition(cycleTransitionIntent)) }
             auxiliary.append(contentsOf: trialWarningIntents.map(Intent.trialExpiryWarning))
             auxiliary.append(contentsOf: winbackIntents.map(Intent.winback))
-            auxiliary.append(contentsOf: sunsetNoticeIntents.map(Intent.legacySunsetNotice))
+            auxiliary.append(contentsOf: giftNoticeIntents.map(Intent.earlyGiftNotice))
             return Array(auxiliary.prefix(Self.maxPendingReminders))
         }
 
@@ -416,7 +412,7 @@ struct ReminderSchedulePlanner {
         }
         intents.append(contentsOf: trialWarningIntents.map(Intent.trialExpiryWarning))
         intents.append(contentsOf: winbackIntents.map(Intent.winback))
-        intents.append(contentsOf: sunsetNoticeIntents.map(Intent.legacySunsetNotice))
+        intents.append(contentsOf: giftNoticeIntents.map(Intent.earlyGiftNotice))
         return Array(intents.prefix(Self.maxPendingReminders))
     }
 
@@ -424,40 +420,32 @@ struct ReminderSchedulePlanner {
     /// they choose a plan. Grandfathered (legacy) users and subscribers keep
     /// their reminders. Only the trial notices may fire past this moment.
     private func hardPaywallAccessEnd(_ input: Input) -> Date? {
-        if let sunsetEnd = legacySunsetAccessEnd(input) { return sunsetEnd }
+        if let giftRequiredAt = earlyGiftAccessEnd(input) { return giftRequiredAt }
         guard input.trialEndTerms == .hardPaywall else { return nil }
         return trialAccessEnd(input)
     }
 
-    /// A grandfathered install's reminders stop when its sunset ends, while
-    /// its terms still read legacy during the 7 free days.
-    private func legacySunsetAccessEnd(_ input: Input) -> Date? {
-        guard !input.hasEntitlement, let sunset = input.legacySunset else { return nil }
-        return sunset.accessEnd(calendar: input.calendar)
+    /// A grandfathered install's reminders stop when its gift is required,
+    /// while its terms still read legacy during the 30 waiting days.
+    private func earlyGiftAccessEnd(_ input: Input) -> Date? {
+        guard !input.hasEntitlement, let gift = input.earlyGift else { return nil }
+        return gift.requiredAt(calendar: input.calendar)
     }
 
-    private func planLegacySunsetNotices(_ input: Input) -> [LegacySunsetNoticeIntent] {
-        guard !input.hasEntitlement, let sunset = input.legacySunset else { return [] }
-        let lastFreeDay = sunset.lastFreeDay(calendar: input.calendar)
-        let accessEnd = sunset.accessEnd(calendar: input.calendar)
-        return LegacySunsetNoticeIntent.Kind.allCases.compactMap { kind in
+    private func planEarlyGiftNotices(_ input: Input) -> [EarlyGiftNoticeIntent] {
+        guard !input.hasEntitlement, let gift = input.earlyGift else { return [] }
+        let lastWaitingDay = gift.lastWaitingDay(calendar: input.calendar)
+        return EarlyGiftNoticeIntent.Kind.allCases.compactMap { kind in
             let (day, hour, minute): (Date?, Int, Int) = switch kind {
-            case .threeDaysLeft:
-                (input.calendar.date(byAdding: .day, value: -3, to: lastFreeDay), 20, 0)
-            case .lastDay:
-                (lastFreeDay, 10, 0)
-            case .ended:
-                (accessEnd, input.reminderHour, input.reminderMinute)
+            case .waiting:
+                (input.calendar.date(byAdding: .day, value: -3, to: lastWaitingDay), 20, 0)
+            case .required:
+                (gift.requiredAt(calendar: input.calendar), input.reminderHour, input.reminderMinute)
             }
             guard let day else { return nil }
             let fireDate = reminderDate(on: day, hour: hour, minute: minute, calendar: input.calendar)
             guard fireDate > input.now else { return nil }
-            return LegacySunsetNoticeIntent(
-                kind: kind,
-                fireDate: fireDate,
-                lastFreeDay: lastFreeDay,
-                method: input.pack.method
-            )
+            return EarlyGiftNoticeIntent(kind: kind, fireDate: fireDate)
         }
     }
 

@@ -1000,30 +1000,37 @@ struct ProductAnalyticsTelemetry {
   // none can leak; the Native Review Request firing and Feedback Escape Hatch text are
   // never reported beyond this coarse funnel signal.
 
-  static let legacySunsetStripViewedDayKey = "pillie_analytics_legacy_sunset_strip_viewed_day"
+  static let earlyGiftRowViewedDayKey = "pillie_analytics_early_gift_row_viewed_day"
 
-  func legacySunsetNoticeViewed() {
-    track(.legacySunsetNoticeViewed, source: .legacySunset)
+  func earlyGiftViewed(_ mode: EarlyGiftContent.Mode) {
+    switch mode {
+    case .offer: track(.earlyGiftViewed, source: .earlyGift)
+    case .required: track(.earlyGiftWallViewed, source: .earlyGift)
+    }
   }
 
-  func legacySunsetNoticeOptionsTapped() {
-    track(.legacySunsetNoticeOptionsTapped, source: .legacySunset)
+  func earlyGiftClaimTapped() {
+    track(.earlyGiftClaimTapped, source: .earlyGift)
   }
 
-  func legacySunsetNoticeDismissed() {
-    track(.legacySunsetNoticeDismissed, source: .legacySunset)
+  func earlyGiftLaterTapped() {
+    track(.earlyGiftLaterTapped, source: .earlyGift)
   }
 
-  /// At most once per day the strip is on Home, like the Plus setup strip.
-  func legacySunsetStripViewed(now: Date = PillieClock.now, defaults: UserDefaults = .standard) {
+  func earlyGiftClaimed() {
+    track(.earlyGiftClaimed, source: .earlyGift)
+  }
+
+  /// At most once per day the row is on Home, like the Plus setup strip.
+  func earlyGiftRowViewed(now: Date = PillieClock.now, defaults: UserDefaults = .standard) {
     let day = Int(Calendar.current.startOfDay(for: now).timeIntervalSince1970)
-    guard defaults.object(forKey: Self.legacySunsetStripViewedDayKey) as? Int != day else { return }
-    defaults.set(day, forKey: Self.legacySunsetStripViewedDayKey)
-    track(.legacySunsetStripViewed, source: .home)
+    guard defaults.object(forKey: Self.earlyGiftRowViewedDayKey) as? Int != day else { return }
+    defaults.set(day, forKey: Self.earlyGiftRowViewedDayKey)
+    track(.earlyGiftRowViewed, source: .home)
   }
 
-  func legacySunsetStripTapped() {
-    track(.legacySunsetStripTapped, source: .home)
+  func earlyGiftRowTapped() {
+    track(.earlyGiftRowTapped, source: .home)
   }
 
   func reviewPromptShown() {

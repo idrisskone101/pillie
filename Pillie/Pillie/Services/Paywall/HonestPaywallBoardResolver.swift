@@ -17,7 +17,7 @@ enum HonestPaywallBoardResolver {
         locale: Locale,
         hardPaywallEnabled: Bool,
         termsCohort: TrialTermsCohort?,
-        legacySunset: LegacySunset.Phase? = nil
+        earlyGift: EarlyGift.Phase? = nil
     ) -> HonestPaywallBoard? {
         guard !access.hasEntitlement else { return nil }
 
@@ -46,7 +46,7 @@ enum HonestPaywallBoardResolver {
             let terms = HardPaywallPolicy.terms(
                 for: cohort,
                 hardPaywallEnabled: hardPaywallEnabled,
-                legacySunset: legacySunset
+                earlyGift: earlyGift
             )
             let layout: HonestPaywallLayout = switch design {
             case .s3:

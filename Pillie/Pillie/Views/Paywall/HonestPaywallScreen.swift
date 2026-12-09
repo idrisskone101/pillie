@@ -301,7 +301,7 @@ struct HonestPaywallScreen: View {
             locale: locale,
             hardPaywallEnabled: subscriptionManager.hardPaywallEnabled,
             termsCohort: subscriptionManager.trialTermsCohort,
-            legacySunset: subscriptionManager.legacySunsetPhase()
+            earlyGift: subscriptionManager.earlyGiftPhase()
         )
     }
 

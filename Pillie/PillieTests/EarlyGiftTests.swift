@@ -129,3 +129,147 @@ struct EarlyGiftClaimTests {
         #expect(EarlyGiftClaim.redeeming.next(.claimTapped) == .redeeming)
     }
 }
+
+struct EarlyGiftTermsTests {
+    @Test func `Early installs keep legacy terms until the gift is required`() {
+        func terms(_ phase: EarlyGift.Phase?) -> TrialEndAccessTerms {
+            HardPaywallPolicy.terms(for: .preCutover, hardPaywallEnabled: true, earlyGift: phase)
+        }
+        #expect(terms(nil) == .legacy)
+        #expect(terms(.waiting(daysLeft: 0)) == .legacy)
+        #expect(terms(.required) == .hardPaywall)
+    }
+
+    @Test func `The kill switch returns a required gift to legacy`() {
+        #expect(HardPaywallPolicy.terms(for: .preCutover, hardPaywallEnabled: false, earlyGift: .required) == .legacy)
+    }
+
+    @Test func `Post-cutover terms ignore the gift`() {
+        #expect(HardPaywallPolicy.terms(for: .postCutover, hardPaywallEnabled: true, earlyGift: nil) == .hardPaywall)
+        #expect(HardPaywallPolicy.terms(for: .postCutover, hardPaywallEnabled: true, earlyGift: .waiting(daysLeft: 3)) == .hardPaywall)
+    }
+}
+
+struct EarlyGiftTrialWallTests {
+    private func shouldPresent(grant: Date?, terms: TrialEndAccessTerms, phase: EarlyGift.Phase?, shown: Bool = false) -> Bool {
+        TrialEndPaywallAutoPresentation.shouldPresent(
+            state: PlusAccessState(hasEntitlement: false, trialGrantDate: grant),
+            terms: terms,
+            termsCohort: .preCutover,
+            entitlementResolved: true,
+            alreadyShown: shown,
+            earlyGift: phase,
+            calendar: paris,
+            now: date(2026, 12, 20)
+        )
+    }
+
+    @Test func `A gifted install never gets the trial-end paywall`() {
+        #expect(!shouldPresent(grant: date(2026, 6, 1), terms: .legacy, phase: .waiting(daysLeft: 3)))
+        #expect(!shouldPresent(grant: date(2026, 6, 1), terms: .hardPaywall, phase: .required))
+        #expect(!shouldPresent(grant: nil, terms: .hardPaywall, phase: .required))
+    }
+
+    @Test func `Without a gift the one-shot legacy wall is unchanged`() {
+        #expect(shouldPresent(grant: date(2026, 6, 1), terms: .legacy, phase: nil))
+        #expect(!shouldPresent(grant: date(2026, 6, 1), terms: .legacy, phase: nil, shown: true))
+        #expect(!shouldPresent(grant: nil, terms: .legacy, phase: nil))
+    }
+}
+
+@MainActor
+struct EarlyGiftReminderPlannerTests {
+    private let planner = ReminderSchedulePlanner()
+
+    private func plan(now: Date, giftStart: Date?, hasEntitlement: Bool = false) throws -> [ReminderSchedulePlanner.Intent] {
+        let grant = try #require(Calendar.current.date(byAdding: .day, value: -60, to: now))
+        let fixture = try InMemoryStoreFactory.makeStore(now: now, startDate: now)
+        defer { withExtendedLifetime(fixture) {} }
+        let store = fixture.store
+        let candidateDueActions = DoseScheduleEngine.nextDueActions(
+            from: now,
+            limit: ReminderSchedulePlanner.dueScanLimit,
+            pack: store.pack
+        )
+        return planner.planReminders(
+            ReminderSchedulePlanner.Input(
+                now: now,
+                scheduleDay: store.today,
+                pack: store.pack,
+                reminderHour: store.reminderHour,
+                reminderMinute: store.reminderMinute,
+                autoReminderIntervalMinutes: store.autoReminderIntervalMinutes,
+                autoReminderRetryLimit: store.autoReminderRetryLimit,
+                refillReminderThresholdDays: store.refillReminderThresholdDays,
+                patchRestockReminderThresholdPatches: store.patchRestockReminderThresholdPatches,
+                candidateDueActions: candidateDueActions,
+                statusByEpochDay: store.statusesByEpochDay(for: candidateDueActions.map(\.date)),
+                snoozeOverride: nil,
+                smartRemindersEnabled: false,
+                cycleTransitionEnabled: true,
+                trialGrantDate: grant,
+                hasEntitlement: hasEntitlement,
+                trialEndTerms: .legacy,
+                winback: nil,
+                servedBaseFireDateByDueDayEpoch: [:],
+                calendar: .current,
+                earlyGift: giftStart.map(EarlyGift.init(startedAt:))
+            )
+        )
+    }
+
+    private func notices(_ intents: [ReminderSchedulePlanner.Intent]) -> [ReminderSchedulePlanner.EarlyGiftNoticeIntent] {
+        intents.compactMap { intent in
+            if case .earlyGiftNotice(let notice) = intent { return notice }
+            return nil
+        }
+    }
+
+    @Test func `Two notices, 3 days before day 30 at 20:00 and on the first required day`() throws {
+        defer { InMemoryStoreFactory.resetClockAndDefaults() }
+        let now = InMemoryStoreFactory.fixedDate("2026-05-26", hour: 9)
+        let calendar = Calendar.current
+        let start = try #require(calendar.date(byAdding: .day, value: -2, to: now))
+
+        let planned = notices(try plan(now: now, giftStart: start))
+
+        #expect(planned.map(\.kind) == [.waiting, .required])
+        let parts = planned.map { calendar.dateComponents([.month, .day, .hour, .minute], from: $0.fireDate) }
+        #expect(parts.map(\.month) == [6, 6])
+        #expect(parts.map(\.day) == [20, 24])
+        #expect(parts.first?.hour == 20)
+        #expect(parts.first?.minute == 0)
+    }
+
+    @Test func `Nothing fires on day 0`() throws {
+        defer { InMemoryStoreFactory.resetClockAndDefaults() }
+        let now = InMemoryStoreFactory.fixedDate("2026-05-26", hour: 9)
+        let calendar = Calendar.current
+        let planned = notices(try plan(now: now, giftStart: now))
+        #expect(planned.allSatisfy { !calendar.isDate($0.fireDate, inSameDayAs: now) })
+    }
+
+    @Test func `Dose reminders stop when the gift is required`() throws {
+        defer { InMemoryStoreFactory.resetClockAndDefaults() }
+        let now = InMemoryStoreFactory.fixedDate("2026-05-26", hour: 9)
+        let calendar = Calendar.current
+        let start = try #require(calendar.date(byAdding: .day, value: -28, to: now))
+        let requiredAt = EarlyGift(startedAt: start).requiredAt(calendar: calendar)
+
+        let reminderDates = try plan(now: now, giftStart: start).compactMap(\.reminderFireDate)
+
+        #expect(!reminderDates.isEmpty)
+        #expect(reminderDates.allSatisfy { $0 < requiredAt })
+        let withoutGift = try plan(now: now, giftStart: nil).compactMap(\.reminderFireDate)
+        #expect(withoutGift.contains { $0 >= requiredAt })
+    }
+
+    @Test func `Past notices drop out and Plus members get none`() throws {
+        defer { InMemoryStoreFactory.resetClockAndDefaults() }
+        let now = InMemoryStoreFactory.fixedDate("2026-05-26", hour: 9)
+        let start = try #require(Calendar.current.date(byAdding: .day, value: -28, to: now))
+
+        #expect(notices(try plan(now: now, giftStart: start)).map(\.kind) == [.required])
+        #expect(notices(try plan(now: now, giftStart: start, hasEntitlement: true)).isEmpty)
+    }
+}

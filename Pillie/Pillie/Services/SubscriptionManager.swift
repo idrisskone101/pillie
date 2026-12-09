@@ -133,14 +133,32 @@ final class SubscriptionManager: NSObject {
         }
     }
 
-    /// The legacy sunset's start, once a grandfathered install has one
+    /// The early gift, once a grandfathered install has been handed one
     /// (Keychain-backed, never restarted).
-    private(set) var legacySunset: LegacySunset?
+    private(set) var earlyGift: EarlyGift?
+
+    /// The offer code from the current offering's metadata, nil when the key
+    /// is missing or invalid: then there is no gift at all. Kept across
+    /// launches so reminders planned before the offerings refresh agree with
+    /// the last answer.
+    private(set) var earlyGiftCode: EarlyGiftCode? = EarlyGiftCode(
+        UserDefaults.standard.string(forKey: SubscriptionManager.earlyGiftCodeStorageKey)
+    ) {
+        didSet {
+            guard oldValue != earlyGiftCode else { return }
+            UserDefaults.standard.set(earlyGiftCode?.rawValue, forKey: Self.earlyGiftCodeStorageKey)
+            guard earlyGift != nil else { return }
+            refreshTrialEndTerms()
+            onEntitlementChange?(hasPlusAccess)
+        }
+    }
+
+    private static let earlyGiftCodeStorageKey = "earlyGiftCode"
 
     /// The terms this user's trial ends on. Only legacy (grandfathered) terms
     /// keep daily reminders free; an unknown cohort reads as hard paywall so no
     /// surface promises free reminders the app won't keep. Stored, not computed:
-    /// a legacy sunset flips it at local midnight, and `refreshPlusAccess`
+    /// a required early gift flips it at local midnight, and `refreshPlusAccess`
     /// (launch, foreground, day change) is where that flip is noticed.
     private(set) var trialEndTerms: TrialEndAccessTerms = .hardPaywall
 
@@ -150,37 +168,44 @@ final class SubscriptionManager: NSObject {
         trialTermsCohort ?? TrialInstallCohort.storedAssignment() ?? .postCutover
     }
 
-    /// The sunset when it governs this install: grandfathered, recorded, and
-    /// the kill switch on. Nil rolls every surface back to legacy.
-    var activeLegacySunset: LegacySunset? {
-        guard hardPaywallEnabled, resolvedTermsCohort == .preCutover else { return nil }
-        return legacySunset
+    /// The gift when it governs this install: grandfathered, handed out, a
+    /// code on offer, and the kill switch on. Nil rolls every surface back to
+    /// legacy and hides the gift.
+    var activeEarlyGift: EarlyGift? {
+        guard hardPaywallEnabled, earlyGiftCode != nil, resolvedTermsCohort == .preCutover else { return nil }
+        return earlyGift
     }
 
-    func legacySunsetPhase(now: Date = Date(), calendar: Calendar = .current) -> LegacySunset.Phase? {
-        activeLegacySunset?.phase(calendar: calendar, now: now)
+    func earlyGiftPhase(now: Date = Date(), calendar: Calendar = .current) -> EarlyGift.Phase? {
+        activeEarlyGift?.phase(now: now, calendar: calendar)
+    }
+
+    /// The gift screen is the wall: required, unclaimed. Reads the stored
+    /// terms so the root re-renders when they flip at local midnight.
+    var earlyGiftWallIsUp: Bool {
+        !hasEntitlement && activeEarlyGift != nil && trialEndTerms == .hardPaywall
     }
 
     /// Returns whether the terms changed. Only a kill-switch flip replans
-    /// from here: an access refresh reports its own change, and a sunset's
-    /// reminders are already planned to its end.
+    /// from here: an access refresh reports its own change, and a gift's
+    /// reminders are already planned to its required day.
     @discardableResult
     private func refreshTrialEndTerms(now: Date = Date()) -> Bool {
         let terms = HardPaywallPolicy.terms(
             for: resolvedTermsCohort,
             hardPaywallEnabled: hardPaywallEnabled,
-            legacySunset: legacySunsetPhase(now: now)
+            earlyGift: earlyGiftPhase(now: now)
         )
         guard terms != trialEndTerms else { return false }
         trialEndTerms = terms
         return true
     }
 
-    /// Records the sunset's start once. Later calls keep the first date.
-    func startLegacySunset(now: Date = Date()) {
-        guard legacySunset == nil else { return }
-        trialGrantStore.saveLegacySunsetStart(now)
-        legacySunset = LegacySunset(startedAt: now)
+    /// Records the gift's start once. Later calls keep the first date.
+    func startEarlyGift(now: Date = Date()) {
+        guard earlyGift == nil else { return }
+        trialGrantStore.saveEarlyGiftStart(now)
+        earlyGift = EarlyGift(startedAt: now)
         onEntitlementChange?(hasPlusAccess)
     }
 
@@ -262,7 +287,7 @@ final class SubscriptionManager: NSObject {
         } else if let trialGrantDate {
             trialTermsCohort = HardPaywallPolicy.cohort(forTrialGrantedAt: trialGrantDate)
         }
-        legacySunset = trialGrantStore.loadLegacySunsetStart().map(LegacySunset.init(startedAt:))
+        earlyGift = trialGrantStore.loadEarlyGiftStart().map(EarlyGift.init(startedAt:))
         hasPlusAccess = plusAccessState.hasPlusAccess(calendar: .current, now: Date())
         refreshTrialEndTerms()
         if ProcessRuntime.isRunningTests {
@@ -622,6 +647,13 @@ final class SubscriptionManager: NSObject {
         hardPaywallEnabled = configuration.isEnabled
         #endif
         hasResolvedHardPaywallConfiguration = true
+        #if DEBUG
+        if let override = UserDefaults.standard.string(forKey: Self.debugEarlyGiftCodeKey) {
+            earlyGiftCode = EarlyGiftCode(override)
+            return offerings
+        }
+        #endif
+        earlyGiftCode = EarlyGiftCode(offeringMetadata: offerings.current?.metadata ?? [:])
         return offerings
     }
 
@@ -674,18 +706,30 @@ final class SubscriptionManager: NSObject {
     #if DEBUG
     private(set) var debugTrialEndEvaluationDate: Date?
     private var debugHardPaywallEnabledOverride: Bool?
-    /// Simulator QA (`/legacy-sunset`): a grandfathered install whose sunset
-    /// started at `start`. Nil removes it; the next start check records a
-    /// fresh one for an install that still qualifies.
-    func debugSetLegacySunset(start: Date?) {
+    /// Simulator QA (`/early-gift`): the Test Store offering has no
+    /// `early_gift_code`, so this code stands in for it across relaunches.
+    /// Nil goes back to the offering.
+    private static let debugEarlyGiftCodeKey = "debugEarlyGiftCode"
+
+    /// Simulator QA (`/early-gift`): a grandfathered install whose gift was
+    /// handed out at `start`, offered with `code` (nil: no code, so no gift).
+    /// A nil start removes the gift; the next start check records a fresh one
+    /// for an install that still qualifies.
+    func debugSetEarlyGift(start: Date?, code: String?) {
+        if let code {
+            UserDefaults.standard.set(code, forKey: Self.debugEarlyGiftCodeKey)
+        } else {
+            UserDefaults.standard.removeObject(forKey: Self.debugEarlyGiftCodeKey)
+        }
+        earlyGiftCode = EarlyGiftCode(code)
         if let start {
-            trialGrantStore.saveLegacySunsetStart(start)
+            trialGrantStore.saveEarlyGiftStart(start)
             trialGrantStore.saveTermsCohort(.preCutover)
             trialTermsCohort = .preCutover
         } else {
-            trialGrantStore.clearLegacySunsetStart()
+            trialGrantStore.clearEarlyGiftStart()
         }
-        legacySunset = start.map(LegacySunset.init(startedAt:))
+        earlyGift = start.map(EarlyGift.init(startedAt:))
         refreshPlusAccess()
     }
 
@@ -725,7 +769,7 @@ final class SubscriptionManager: NSObject {
         } else {
             trialTermsCohort = nil
         }
-        legacySunset = store.loadLegacySunsetStart().map(LegacySunset.init(startedAt:))
+        earlyGift = store.loadEarlyGiftStart().map(EarlyGift.init(startedAt:))
         refreshPlusAccess()
     }
 

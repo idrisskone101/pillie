@@ -183,12 +183,12 @@ struct TrialStatusPresentation: Equatable {
             protectionActive: protectionActive,
             trialEndDate: clock.expiryMoment(calendar: calendar),
             locale: locale,
-            // A sunset only starts once no trial is running, so an active
-            // trial never has one.
+            // A gift is only handed out once no trial is running, so an
+            // active trial never has one.
             trialEndTerms: HardPaywallPolicy.terms(
                 for: assignedTermsCohort,
                 hardPaywallEnabled: hardPaywallEnabled,
-                legacySunset: nil
+                earlyGift: nil
             ),
             calendar: calendar,
             fullDays: clock.fullDays,
