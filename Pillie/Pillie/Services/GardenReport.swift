@@ -111,16 +111,6 @@ enum GardenEvent: Equatable {
         let seeds: Int
         let condition: WallCondition
         let can: CanLevel
-
-        init(_ garden: Garden) {
-            plantsAlive = garden.plantsAlive
-            plantsDead = garden.plants.count - garden.plantsAlive
-            potsEmpty = garden.potCount - garden.plants.count
-            shelvesOpen = garden.shelves
-            seeds = garden.seeds
-            condition = garden.wallCondition
-            can = CanLevel(garden)
-        }
     }
 
     enum CanLevel: String, Equatable {
@@ -257,7 +247,7 @@ struct GardenReport: Codable, Equatable {
         var milestones: Set<Milestone> = []
         if !garden.plants.isEmpty { milestones.insert(.planted) }
         if garden.plants.values.contains(where: { $0.stage == .grown }) { milestones.insert(.grown) }
-        if !garden.isLocked || !garden.plants.isEmpty { milestones.insert(.hadPlus) }
+        if (garden.today != nil && !garden.isLocked) || !garden.plants.isEmpty { milestones.insert(.hadPlus) }
         self.milestones = milestones
         grown = Set(garden.plants.compactMap { pot, plant in
             plant.stage == .grown ? Plant(pot: pot, kind: plant.kind, plantedOn: plant.plantedOn) : nil
@@ -494,6 +484,20 @@ struct GardenReport: Codable, Equatable {
             default: false
             }
         }
+    }
+}
+
+extension GardenEvent.Wall {
+    init(_ garden: Garden) {
+        self.init(
+            plantsAlive: garden.plantsAlive,
+            plantsDead: garden.plants.count - garden.plantsAlive,
+            potsEmpty: garden.potCount - garden.plants.count,
+            shelvesOpen: garden.shelves,
+            seeds: garden.seeds,
+            condition: garden.wallCondition,
+            can: GardenEvent.CanLevel(garden)
+        )
     }
 }
 
