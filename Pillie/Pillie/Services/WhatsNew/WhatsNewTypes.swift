@@ -19,7 +19,7 @@ struct WhatsNewRelease: Equatable, Identifiable {
 
 struct WhatsNewFeature: Equatable, Identifiable {
     enum Art: Equatable {
-        case gardenTray
+        case gardenShelves
         case packBlisters
         case soundWave
         case icon(PillieIcon.Glyph)

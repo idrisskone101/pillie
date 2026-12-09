@@ -20,6 +20,16 @@ Settings > More has a "What's new" row (`#settingsWhatsNewRow`) when an entry
 exists at or below the app version. It reopens that entry with Done and does
 not touch the seen version.
 
+## The garden tile
+
+The garden tile's picture is `WhatsNewGardenShelves` (`Views/WhatsNew/`): shelves of
+grown plants in pots, two pots across in a narrow tile and four in a wide one,
+dropping shelves where the tile is short. `WhatsNewGardenPictures` draws each
+size once with the garden's own board, pots and plant engine, a plant a frame
+after the panel is up, and keeps it, so the picture fades in a moment after the
+panel and no plant ever runs there. Wait a second after `#whatsNewTile.garden`
+before a shot. The tile opens the Garden tab with `GardenEvent.OpenSource.whatsNew`.
+
 ## Debug link
 
 `pillie://debug/whats-new` (`PillieApp.swift`, fixtures in
@@ -34,8 +44,10 @@ not touch the seen version.
 ## Flows
 
 - `whats-new.flow`: every layout, the garden tile opening the Garden tab
-  (`garden_opened` with `source: whats_new`), a tile that opens History, the Plus tag and
-  upsell for a free user, and German.
+  (`app.log` holds `garden_opened` with `source=whats_new`), a tile that opens
+  History, the Plus tag and upsell for a free user, and German. Then the garden
+  tile with the garden hidden (the panel closes and Home stays, because there
+  is no Garden tab to open) and without Plus (the locked garden).
 - `whats-new-launch.flow`: the panel on a real launch once, not on the next
   launch, the Settings row reopening with Done, the row hidden on a 2.2.3 build, and
   the AccessibilityL text size.
