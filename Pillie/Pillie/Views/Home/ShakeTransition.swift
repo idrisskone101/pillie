@@ -88,6 +88,8 @@ enum ShakeMotion {
     static func weekMarkDelay(at index: Int, of count: Int) -> Double {
         index == count - 1 ? 0.62 : Double(index) * 0.055
     }
+    /// The garden's row rises in one step after today's mark (MOTION.md: 40 to 60 ms apart).
+    static let gardenRowDelay = 0.68
     /// The ending holds before the way back.
     static let endingHold = Duration.milliseconds(2300)
 

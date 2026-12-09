@@ -117,16 +117,29 @@ struct GardenDebugSample: Equatable {
         return garden
     }
 
-    /// The streak counts the way the app's does: a rest day neither adds to it nor ends it.
+    /// The run a pill taken today ends on. Today is never missed while it is open, so the pill
+    /// stands in for whatever its letter says.
+    var streakTakingToday: Int {
+        Self.runs(log.dropLast() + [.onTrack]).last ?? 1
+    }
+
     private static func days(_ log: [GardenDay.Kind], today: DayStamp) -> [GardenDay] {
+        zip(log.indices, zip(log, runs(log))).map { index, day in
+            GardenDay(day: today.advanced(by: index + 1 - log.count), kind: day.0, streak: day.1)
+        }
+    }
+
+    /// The run ending on each day, counted the way the app's streak is: a rest day neither adds
+    /// to it nor ends it.
+    private static func runs(_ log: some Sequence<GardenDay.Kind>) -> [Int] {
         var run = 0
-        return log.enumerated().map { index, kind in
+        return log.map { kind in
             switch kind {
             case .onTrack: run += 1
             case .missed: run = 0
             case .rest: break
             }
-            return GardenDay(day: today.advanced(by: index + 1 - log.count), kind: kind, streak: run)
+            return run
         }
     }
 }
