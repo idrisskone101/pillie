@@ -309,8 +309,11 @@ final class TabSwitchFrameProbe: NSObject {
         let bottom = max(top, scrollView.contentSize.height + scrollView.adjustedContentInset.bottom - scrollView.bounds.height)
         recordLayout(name: name, key: "scroll_range", value: bottom - top)
         emit("PILLIE_FRAMES \(name) scroll view \(type(of: scrollView)) frame=\(scrollView.frame) content=\(scrollView.contentSize)")
+        // A page that opens at its end, as the wall does, goes up first, so every window moves.
+        var stops = [("\(name)-down", bottom), ("\(name)-up", top)]
+        if abs(scrollView.contentOffset.y - bottom) < 1 { stops.reverse() }
         for _ in 0..<rounds {
-            for (label, y) in [("\(name)-down", bottom), ("\(name)-up", top)] {
+            for (label, y) in stops {
                 beginTransition(label: label, duration: 0.5)
                 scrollView.setContentOffset(CGPoint(x: 0, y: y), animated: true)
                 try? await Task.sleep(for: .milliseconds(900))
