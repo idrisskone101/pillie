@@ -294,9 +294,16 @@ private struct MainTabs: View {
                 return
             }
             if TabSwitchFrameProbe.isHomeScrollLoopRequested {
-                await TabSwitchFrameProbe.shared.runHomeScrollLoop()
+                await TabSwitchFrameProbe.shared.runScrollLoop("home")
                 return
             }
+            #if DEBUG
+            if TabSwitchFrameProbe.isGardenScrollLoopRequested, let wall = URL(string: "pillie://debug/garden?full=1") {
+                GardenStore.open(GardenDebugLink(wall), today: DayStamp(store.today))
+                await TabSwitchFrameProbe.shared.runScrollLoop("garden", settle: .seconds(15), under: CGPoint(x: 200, y: 400))
+                return
+            }
+            #endif
             if TabSwitchFrameProbe.isIdleProbeRequested {
                 await TabSwitchFrameProbe.shared.runIdleWindow()
             }

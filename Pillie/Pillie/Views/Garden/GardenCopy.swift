@@ -2,9 +2,9 @@ import Foundation
 
 /// The garden's words, in one place so the screen and VoiceOver say the same thing.
 enum GardenCopy {
-    /// A garden string by its catalog key. Only the tab's name is in the catalog so far, and each
-    /// later ticket moves its own screen's strings there, translated. Until then a key the
-    /// catalog lacks reads from `english`.
+    /// A garden string by its catalog key. The wall's strings are in the catalog, and each later
+    /// ticket moves its own screen's strings there, translated. Until then a key the catalog
+    /// lacks reads from `english`.
     static func text(_ key: String, locale: Locale) -> String {
         let found = PillieLocalization.string(key, locale: locale)
         return found == key ? english[key] ?? key : found
@@ -15,20 +15,7 @@ enum GardenCopy {
     }
 
     private static let english = [
-        "garden.seeds.title": "Seeds",
-        "garden.can.full": "Can is full",
-        "garden.can.full.hint": "Drag the can over your plants",
-        "garden.plant.hint": "Drag a seed packet onto a pot",
-        "garden.can.poured": "All watered",
-        "garden.can.poured.hint": "The can fills when you check in tomorrow",
-        "garden.can.empty": "Can is empty",
-        "garden.can.empty.hint": "Check in today to fill it",
-        "garden.can.break.hint": "It fills again after your break",
-        "garden.can.label.full": "Full",
-        "garden.can.label.empty": "Empty",
         "garden.can.water_all": "Water every plant",
-        "garden.shelf.opens": "Opens at %lld days in a row",
-        "garden.shelf.open_now": "Open now",
         "garden.pot.empty": "Empty pot",
         "garden.stage.seed": "Seed",
         "garden.stage.sprout": "Sprout",
@@ -55,30 +42,42 @@ enum GardenCopy {
         return words.joined(separator: ", ")
     }
 
-    static func status(_ water: GardenWaterLevel, locale: Locale) -> String {
+    /// "Full", "Tomorrow" once every plant has had today's water, or "Empty".
+    static func canLabel(_ water: GardenWaterLevel, locale: Locale) -> String {
         let key = switch water {
-        case .full: "garden.can.full"
-        case .poured: "garden.can.poured"
-        case .empty: "garden.can.empty"
+        case .full: "garden.can.label.full"
+        case .poured: "garden.can.label.tomorrow"
+        case .empty: "garden.can.label.empty"
         }
         return GardenCopy.text(key, locale: locale)
     }
 
-    static func hint(_ water: GardenWaterLevel, hasPlants: Bool, isBreakDay: Bool, locale: Locale) -> String {
-        let key = switch water {
-        case .full: hasPlants ? "garden.can.full.hint" : "garden.plant.hint"
-        case .poured: "garden.can.poured.hint"
-        case .empty: isBreakDay ? "garden.can.break.hint" : "garden.can.empty.hint"
-        }
-        return GardenCopy.text(key, locale: locale)
+    /// "Opens at 7 days in a row, or 15 seeds", over the outline of the next shelf.
+    static func shelfOpens(_ unlock: GardenShelf.Unlock, locale: Locale) -> String {
+        GardenCopy.formatted(
+            "garden.shelf.opens", locale: locale,
+            arguments: GardenCopy.formatted("history.day.streak", locale: locale, arguments: unlock.streak), seeds(unlock.seeds, locale: locale)
+        )
     }
 
-    static func streak(_ days: Int, locale: Locale) -> String? {
-        switch days {
-        case ...0: nil
-        case 1: GardenCopy.text("shake.streak.day_one", locale: locale)
-        default: GardenCopy.formatted("shake.streak.days_in_a_row", locale: locale, arguments: Int64(days))
-        }
+    /// "Shelf 5 opens at 60 days, or 60 seeds", pinned over a wall the open shelves fill.
+    static func nextShelfOpens(_ shelf: Int, _ unlock: GardenShelf.Unlock, locale: Locale) -> String {
+        GardenCopy.formatted(
+            "garden.shelf.next_opens", locale: locale,
+            arguments: shelf, GardenCopy.formatted("home.countdown.days", locale: locale, arguments: unlock.streak), seeds(unlock.seeds, locale: locale)
+        )
+    }
+
+    static func shelvesAbove(_ count: Int, locale: Locale) -> String {
+        GardenCopy.formatted("garden.shelves.above", locale: locale, arguments: count)
+    }
+
+    static func shelvesBelow(_ count: Int, locale: Locale) -> String {
+        GardenCopy.formatted("garden.shelves.below", locale: locale, arguments: count)
+    }
+
+    private static func seeds(_ count: Int, locale: Locale) -> String {
+        GardenCopy.formatted("garden.count.seeds", locale: locale, arguments: count)
     }
 
     private static func stage(of plant: GardenPlant, locale: Locale) -> String {

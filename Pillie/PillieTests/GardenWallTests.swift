@@ -1,0 +1,101 @@
+import Foundation
+import Testing
+
+@testable import Pillie
+
+/// The wall's pure values: which hint line shows, and where the shelves sit and rest. Value types
+/// only, so `scripts/garden-rules/run.sh` runs this file on Linux.
+struct GardenWallTests {
+    private static let calendar = Calendar(identifier: .gregorian)
+    private static let today = DayStamp(calendar.date(from: DateComponents(year: 2026, month: 12, day: 9)) ?? .distantPast, calendar: calendar)
+
+    private static func gardenAfterOnePill() -> Garden {
+        var garden = Garden()
+        garden.settle([GardenDay(day: today, kind: .onTrack, streak: 1)], today: today)
+        return garden
+    }
+
+    // MARK: - The hint row
+
+    @Test("A new garden before today's pill: the can is empty")
+    func newGarden() {
+        let hint = GardenHint(Garden(), isBreakDay: false)
+        #expect(hint == .canEmpty)
+        #expect(hint.statusKey == "garden.status.can_empty")
+        #expect(hint.hintKey == "garden.hint.pill_fills")
+    }
+
+    @Test("An empty can on a break day rests")
+    func breakDay() {
+        #expect(GardenHint(Garden(), isBreakDay: true) == .resting)
+    }
+
+    @Test("A full can and nothing planted points at the seeds")
+    func fullCanNothingPlanted() {
+        let hint = GardenHint(Self.gardenAfterOnePill(), isBreakDay: false)
+        #expect(hint == .nothingToWater)
+        #expect(hint.hintKey == "garden.hint.plant_first")
+    }
+
+    @Test("A full can and a plant: drag it to pour")
+    func fullCanWithPlant() {
+        var garden = Self.gardenAfterOnePill()
+        garden.plant(.daisy, in: 0)
+        let hint = GardenHint(garden, isBreakDay: true)
+        #expect(hint == .canFull)
+        #expect(hint.statusKey == "garden.status.can_full")
+        #expect(hint.hintKey == "garden.hint.drag_to_pour")
+    }
+
+    @Test("Every plant watered: the can fills with tomorrow's pill")
+    func allWatered() {
+        var garden = Self.gardenAfterOnePill()
+        garden.plant(.daisy, in: 0)
+        garden.pourAll()
+        let hint = GardenHint(garden, isBreakDay: false)
+        #expect(hint == .allWatered)
+        #expect(hint.hintKey == "garden.hint.fills_tomorrow")
+    }
+
+    // MARK: - The wall
+
+    @Test("On a 390 pt phone a pot is 43 pt wide and a shelf 105 pt tall, five across")
+    func boardSizes() {
+        let layout = GardenLayout(width: 390, shelves: 1, hasLockedShelf: false, viewport: 600)
+        #expect(layout.potSize.width == 43.125)
+        #expect(layout.rowHeight == 105)
+        #expect(layout.potFrame(0).midX == 51.75)
+        #expect(layout.potFrame(4).midX == 338.25)
+    }
+
+    @Test("Four whole shelves fit on an iPhone 17 Pro, and past four the wall scrolls")
+    func fourFit() {
+        let four = GardenLayout(width: 402, shelves: 4, hasLockedShelf: false, viewport: 430)
+        #expect(!four.scrolls)
+        #expect(four.shelvesInView(atOffset: 0) == 0..<4)
+        let six = GardenLayout(width: 402, shelves: 6, hasLockedShelf: false, viewport: 430)
+        #expect(six.scrolls)
+        #expect(six.shelvesInView(atOffset: six.maxOffset) == 0..<4)
+        #expect(six.shelvesInView(atOffset: 0) == 2..<6)
+    }
+
+    @Test("The wall rests on whole shelves")
+    func restsOnWholeShelves() {
+        let six = GardenLayout(width: 390, shelves: 6, hasLockedShelf: false, viewport: 480)
+        #expect(six.rowHeight == 105)
+        #expect(six.height == 690)
+        #expect(six.maxOffset == 210)
+        #expect(six.restingOffset(near: 150) == 105)
+        #expect(six.restingOffset(near: 190) == 210)
+        #expect(six.restingOffset(near: 20) == 0)
+        #expect(six.shelvesInView(atOffset: 105) == 1..<5)
+    }
+
+    @Test("The next shelf's outline sits above the top shelf, or in a pin when four fill the wall")
+    func lockPlace() {
+        #expect(GardenLayout(width: 390, shelves: 1, hasLockedShelf: true, viewport: 480).lockPlace == .row)
+        #expect(GardenLayout(width: 390, shelves: 4, hasLockedShelf: true, viewport: 450).lockPlace == .pin)
+        #expect(GardenLayout(width: 390, shelves: 5, hasLockedShelf: true, viewport: 480).lockPlace == .row)
+        #expect(GardenLayout(width: 390, shelves: 6, hasLockedShelf: false, viewport: 480).lockPlace == .none)
+    }
+}

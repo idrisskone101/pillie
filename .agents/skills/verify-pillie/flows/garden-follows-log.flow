@@ -20,7 +20,7 @@ tap --id shakeTapToConfirmFallback
 wait id homeUndoButton 15
 tap --label Garden
 wait label "Seeds, 6" 10
-wait text "Can is full" 10
+wait text "Nothing to water" 10
 shot pill-logged
 
 tap --label Today
@@ -38,7 +38,7 @@ tap --id shakeTapToConfirmFallback
 wait id homeUndoButton 15
 tap --label Garden
 wait label "Seeds, 6" 10
-wait text "Can is full" 10
+wait text "Nothing to water" 10
 shot pill-logged-again
 
 # Two days on: September 16 went by unlogged.
@@ -59,7 +59,7 @@ shot missed-day-corrected
 
 openurl pillie://debug/notification-complete?lang=en
 wait label "Seeds, 8" 10
-wait text "Can is full" 10
+wait text "Nothing to water" 10
 shot logged-from-the-notification
 log stop
 
