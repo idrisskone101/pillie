@@ -23,7 +23,7 @@ struct TabPaneContainer: UIViewControllerRepresentable {
 
     func makeUIViewController(context: Context) -> TabPaneContainerViewController {
         let controller = TabPaneContainerViewController(
-            panes: PillieTab.allCases.map { tab in
+            panes: PillieTab.shown.map { tab in
                 (tab, UIHostingController(rootView: makePane(tab)))
             }
         )

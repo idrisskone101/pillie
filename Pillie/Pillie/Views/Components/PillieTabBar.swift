@@ -7,7 +7,7 @@ import SwiftUI
 import SwiftData
 import UIKit
 
-/// The three tabs in a floating capsule. `TabCapsuleView` paints the glass,
+/// The tabs in a floating capsule. `TabCapsuleView` paints the glass,
 /// the coral pill and the icons. `TabCapsuleTouchPad` takes the finger: a tap,
 /// or a drag along the bar like the system tab bar. The buttons here are what
 /// VoiceOver and the flows find.
@@ -23,7 +23,7 @@ struct PillieTabBar: View {
 
     var body: some View {
         HStack(spacing: TabCapsuleLayout.tabGap) {
-            ForEach(PillieTab.allCases, id: \.rawValue) { tab in
+            ForEach(PillieTab.shown, id: \.rawValue) { tab in
                 Button {
                     onSelect(tab, .tap)
                 } label: {
@@ -89,12 +89,22 @@ struct PillieTabBar: View {
 enum PillieTab: Int, CaseIterable {
     case home
     case history
+    case garden
     case settings
+
+    /// The tabs on the bar, in order. The capsule and the panes count positions in this.
+    static var shown: [PillieTab] {
+        GardenSwitch.isOn ? allCases : allCases.filter { $0 != .garden }
+    }
+
+    var position: Int { Self.shown.firstIndex(of: self) ?? 0 }
 
     func label(locale: Locale = PillieLocalization.appLocale) -> String {
         switch self {
         case .home:
             return PillieLocalization.string("today.navigation.title", locale: locale)
+        case .garden:
+            return PillieLocalization.string("garden.navigation.title", locale: locale)
         case .history:
             return PillieLocalization.string("history.navigation.title", locale: locale)
         case .settings:
@@ -105,6 +115,7 @@ enum PillieTab: Int, CaseIterable {
     var glyph: PillieIcon.Glyph {
         switch self {
         case .home: .house
+        case .garden: .pottedPlant
         case .history: .calendar
         case .settings: .sliders
         }
@@ -113,6 +124,7 @@ enum PillieTab: Int, CaseIterable {
     var accessibilityIdentifier: String {
         switch self {
         case .home: "tabBarToday"
+        case .garden: "tabBarGarden"
         case .history: "tabBarHistory"
         case .settings: "tabBarSettings"
         }
@@ -133,7 +145,7 @@ final class TabCapsuleControl {
     weak var view: TabCapsuleView?
 
     func select(_ tab: PillieTab, animated: Bool) {
-        view?.select(index: tab.rawValue, animated: animated)
+        view?.select(index: tab.position, animated: animated)
     }
 
     /// A screen grows over the capsule, or shrinks back off it (ENG-266).
@@ -150,10 +162,10 @@ private struct TabCapsule: UIViewRepresentable {
     func makeUIView(context: Context) -> TabCapsuleView {
         let view = TabCapsuleView(
             style: style(in: context),
-            glyphs: PillieTab.allCases.map(\.glyph)
+            glyphs: PillieTab.shown.map(\.glyph)
         )
         control.view = view
-        view.select(index: selectedTab.rawValue, animated: false)
+        view.select(index: selectedTab.position, animated: false)
         return view
     }
 
@@ -165,7 +177,7 @@ private struct TabCapsule: UIViewRepresentable {
     private func style(in context: Context) -> TabCapsuleView.Style {
         TabCapsuleView.Style(
             layout: TabCapsuleLayout(
-                tabCount: PillieTab.allCases.count,
+                tabCount: PillieTab.shown.count,
                 isRightToLeft: context.environment.layoutDirection == .rightToLeft
             ),
             reduceTransparency: context.environment.accessibilityReduceTransparency,
@@ -174,9 +186,26 @@ private struct TabCapsule: UIViewRepresentable {
     }
 }
 
+/// The tab bar and its panes. Turning the garden on or off in a Debug build changes the
+/// tabs, so the whole screen is built again.
 struct MainTabView: View {
+    #if DEBUG
+    @AppStorage(GardenSwitch.storageKey) private var gardenIsOn = false
+    #endif
+
+    var body: some View {
+        #if DEBUG
+        MainTabs().id(gardenIsOn)
+        #else
+        MainTabs()
+        #endif
+    }
+}
+
+private struct MainTabs: View {
     @State private var selectedTab: PillieTab = .home
     @State private var tabCapsule = TabCapsuleControl()
+    @State private var garden = GardenSwitch.isOn ? GardenStore() : nil
     @AppStorage(HistoryDiscoveryAnnouncement.storageKey) private var historyDiscoveryDismissed = false
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
     @Environment(PillStore.self) private var store
@@ -185,7 +214,7 @@ struct MainTabView: View {
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            // All three panes stay alive inside a UIKit container so a tab switch
+            // Every pane stays alive inside a UIKit container so a tab switch
             // never rebuilds a screen, and the slide itself is a Core Animation
             // transform — committed once, interpolated off the main thread.
             TabPaneContainer(
@@ -212,10 +241,15 @@ struct MainTabView: View {
         }
         .background(PillieTheme.bg.ignoresSafeArea())
         .ignoresSafeArea(.container, edges: .bottom)
+        .onChange(of: selectedTab, initial: true) { garden?.isShowing = selectedTab == .garden }
         .onReceive(NotificationCenter.default.publisher(for: .pillieOpenTab)) { note in
-            guard let tab = note.object as? PillieTab else { return }
+            guard let tab = note.object as? PillieTab, PillieTab.shown.contains(tab) else { return }
             switchTab(to: tab)
         }
+        #if DEBUG
+        .onAppear(perform: showPendingGarden)
+        .onReceive(NotificationCenter.default.publisher(for: .pillieDebugGarden)) { _ in showPendingGarden() }
+        #endif
         #if DEBUG || PILLIE_FRAME_PROBE
         .task {
             if TabSwitchFrameProbe.isLoopRequested {
@@ -263,6 +297,15 @@ struct MainTabView: View {
         #endif
     }
 
+    #if DEBUG
+    private func showPendingGarden() {
+        guard let garden, let sample = Garden.pendingSample else { return }
+        Garden.pendingSample = nil
+        garden.showForDebug(sample)
+        switchTab(to: .garden)
+    }
+    #endif
+
     /// Each pane is hosted in its own `UIHostingController`, which does not inherit
     /// the SwiftUI environment from this hierarchy, so the app-level values the
     /// panes depend on are re-applied here. The bottom safe area is dropped to
@@ -274,6 +317,7 @@ struct MainTabView: View {
                 .font(.pillieBody())
                 .environment(\.tabCapsule, tabCapsule)
                 .environment(store)
+                .environment(garden)
                 .modelContainer(modelContext.container)
         )
     }
@@ -282,6 +326,7 @@ struct MainTabView: View {
     private func paneContent(for tab: PillieTab) -> some View {
         switch tab {
         case .home: HomeView()
+        case .garden: GardenView()
         case .history: HistoryView()
         case .settings: SettingsView()
         }
@@ -315,7 +360,7 @@ struct MainTabView: View {
     // MARK: - Edge Swipe
 
     private func navigateTab(by offset: Int) {
-        let allTabs = PillieTab.allCases
+        let allTabs = PillieTab.shown
         guard let idx = allTabs.firstIndex(of: selectedTab) else { return }
         let newIndex = idx + offset
         guard allTabs.indices.contains(newIndex) else { return }
@@ -327,6 +372,7 @@ private extension PillieTab {
     var analyticsTab: ProductAnalyticsTelemetry.MainTab {
         switch self {
         case .home: return .today
+        case .garden: return .garden
         case .history: return .history
         case .settings: return .settings
         }

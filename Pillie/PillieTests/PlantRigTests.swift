@@ -1,0 +1,124 @@
+import Foundation
+import Testing
+
+@testable import Pillie
+
+/// Expected numbers come from the prototype engine (`scripts/garden-rig/js-reference.mjs`, float32 build).
+/// `scripts/garden-rig/run.sh` checks the whole matrix; these pin a few so a Mac test run catches drift too.
+@MainActor
+struct PlantRigTests {
+    private func parts() throws -> PlantParts {
+        let url = try #require(Bundle.main.url(forResource: "GardenParts", withExtension: "json"))
+        return try PlantParts(contentsOf: url)
+    }
+
+    private func expectNear(_ value: Double, _ expected: Double, _ tolerance: Double = 0.01,
+                            sourceLocation: SourceLocation = #_sourceLocation) {
+        #expect(abs(value - expected) <= tolerance, "\(value) is not \(expected)", sourceLocation: sourceLocation)
+    }
+
+    @Test func freshDaisyStandsWhereThePrototypeDoes() throws {
+        let rig = PlantRig(species: .daisy, parts: try parts(), growth: 4, dryness: 0)
+        let stem = rig.chains[0]
+        expectNear(stem.px[stem.n], 1.94087)
+        expectNear(stem.py[stem.n], -197.82404)
+        expectNear(stem.ang[stem.n - 1], 0.08304, 1e-3)
+        expectNear(rig.heads[0].x, 3.90804)
+        expectNear(rig.heads[0].y, -211.48311)
+        #expect(rig.isCalm)
+    }
+
+    @Test func driedDaisyHangsAndDropsItsPetals() throws {
+        let rig = PlantRig(species: .daisy, parts: try parts(), growth: 4, dryness: 3)
+        let stem = rig.chains[0]
+        expectNear(stem.px[stem.n], 79.56899)
+        expectNear(stem.py[stem.n], -100.48526)
+        let rigid = rig.pose().filter { if case .rigid = $0 { true } else { false } }.count
+        #expect(rigid == 21)
+    }
+
+    @Test func ripeTomatoHangsWhereThePrototypeDoes() throws {
+        let rig = PlantRig(species: .tomato, parts: try parts(), growth: 4, dryness: 0)
+        let fruit = rig.fruits[0]
+        expectNear(fruit.x, 41.6666)
+        expectNear(fruit.y, -82.37263)
+        expectNear(fruit.r, 22.07088)
+        #expect(rig.pose().count == 47)
+    }
+
+    @Test func fingerSweepPushesTheDaisyAside() throws {
+        let rig = PlantRig(species: .daisy, parts: try parts(), growth: 4, dryness: 0)
+        let dt = 1.0 / 60, frames = 40
+        var clock = 0.0, previous = Vec2.zero, touchFrames = 0
+        for f in 0..<frames {
+            clock += dt
+            let u = Double(f) / Double(frames - 1)
+            let p = Vec2(x: -60 + 120 * u, y: -30 - 140 * u)
+            let v = f == 0 ? Vec2.zero : (p - previous) / dt
+            previous = p
+            if rig.step(dt: dt, time: clock, wind: 0, finger: RigFinger(position: p, velocity: v, radius: 15)) {
+                touchFrames += 1
+            }
+            rig.pose()
+        }
+        let stem = rig.chains[0]
+        expectNear(stem.px[stem.n], 77.52474)
+        expectNear(stem.py[stem.n], -176.95677)
+        #expect(touchFrames == 6)
+        #expect(!rig.isCalm)
+    }
+
+    @Test func wateringFeedsThePotAndBeadsALeaf() throws {
+        let result = try water(soil: Vec2(x: 0, y: 0), shelfY: 60)
+        expectNear(result.water, 0.8064, 1e-3)
+        expectNear(result.wet, 0.914, 1e-3)
+        #expect(result.beads == 3)
+        #expect(result.patters == 16)
+    }
+
+    @Test func wateringLandsTheSameWhereverThePotStands() throws {
+        let result = try water(soil: Vec2(x: 200, y: 300), shelfY: 360)
+        expectNear(result.water, 0.8064, 1e-3)
+        #expect(result.beads == 3)
+        #expect(result.patters == 16)
+    }
+
+    @Test func placementMapsSceneToRigSpace() {
+        let at = RigPlacement(soil: Vec2(x: 100, y: 400), scale: 0.5, potWidth: 120, shelfY: 430)
+        #expect(at.rigPoint(Vec2(x: 110, y: 380)) == Vec2(x: 20, y: -40))
+        #expect(at.scenePoint(Vec2(x: 20, y: -40)) == Vec2(x: 110, y: 380))
+    }
+
+    @Test func paintAgesLikeThePrototypeWash() {
+        #expect(PlantColor.paint("#8ea83a", dryness: 0) == PlantColor.RGB(r: 142, g: 168, b: 58))
+        #expect(PlantColor.paint("#8ea83a", dryness: 2) == PlantColor.RGB(r: 175, g: 172, b: 67))
+        #expect(PlantColor.paint("#fc4a27", dryness: 0, ripeness: 0) == PlantColor.RGB(r: 168, g: 186, b: 52))
+        #expect(PlantColor.paint("#fc4a27", dryness: 2.5, ripeness: 0.7) == PlantColor.RGB(r: 192, g: 139, b: 57))
+    }
+
+    @Test func partsFileMissingAPartIsRejected() {
+        #expect(throws: PlantPartsError.missingPart("centre")) {
+            try PlantParts(data: Data("{}".utf8))
+        }
+    }
+
+    /// The prototype's watering run: one drop a frame for a second, across the pot, from 260 pt above the soil.
+    private func water(soil: Vec2, shelfY: Double) throws -> (water: Double, wet: Double, beads: Int, patters: Int) {
+        let rig = PlantRig(species: .daisy, parts: try parts(), growth: 4, dryness: 0)
+        let at = RigPlacement(soil: soil, scale: 1, potWidth: 130, shelfY: shelfY)
+        let water = GardenWater(seed: 12345)
+        let dt = 1.0 / 60
+        var clock = 0.0, patters = 0
+        for f in 0..<150 {
+            clock += dt
+            if f < 60 {
+                water.emit(at: Vec2(x: soil.x - 70 + 140 * Double(f) / 59, y: soil.y - 260), velocity: Vec2(x: 6, y: 90),
+                           radius: 2.4)
+            }
+            rig.step(dt: dt, time: clock, wind: 0)
+            patters += water.step(dt: dt, time: clock, plants: [(rig, at)], shelves: [shelfY + 3]).patters
+            rig.pose()
+        }
+        return (rig.water, rig.wet, rig.chains[6].beads.count, patters)
+    }
+}

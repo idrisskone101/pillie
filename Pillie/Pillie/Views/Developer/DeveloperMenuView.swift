@@ -4,6 +4,7 @@ import SwiftUI
 struct DeveloperMenuView: View {
     @Environment(PillStore.self) private var store
     @Environment(\.dismiss) private var dismiss
+    @AppStorage(GardenSwitch.storageKey) private var gardenIsOn = false
 
     var body: some View {
         NavigationStack {
@@ -25,6 +26,17 @@ struct DeveloperMenuView: View {
                             .background(PillieTheme.cardWhite, in: .rect(cornerRadius: PillieTheme.cardRadius))
                     }
                     .accessibilityIdentifier("developerIconGalleryRow")
+
+                    Toggle(isOn: $gardenIsOn) {
+                        Text(verbatim: "Garden tab")
+                            .font(.pillie(16, weight: .semibold))
+                            .foregroundStyle(PillieTheme.textPrimary)
+                    }
+                    .tint(PillieTheme.coral)
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 12)
+                    .background(PillieTheme.cardWhite, in: .rect(cornerRadius: PillieTheme.cardRadius))
+                    .accessibilityIdentifier("developerGardenSwitch")
 
                     ForEach(DebugQASection.allCases) { section in
                         DeveloperMenuSectionView(
