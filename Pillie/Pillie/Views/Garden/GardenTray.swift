@@ -24,7 +24,7 @@ struct GardenTray<CanDrag: Gesture>: View {
                     Spacer(minLength: 0)
                     seeds
                 } else {
-                    // `.atools.two`: the two tools spaced around.
+                    // Half the row each spaces the two around, as `.atools.two` does.
                     shears.frame(maxWidth: .infinity)
                     seeds.frame(maxWidth: .infinity)
                 }
