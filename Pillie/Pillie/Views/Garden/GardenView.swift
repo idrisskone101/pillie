@@ -626,6 +626,8 @@ private struct GardenHeader: View {
             Spacer(minLength: 0)
             GardenSeedChip(seeds: seeds)
         }
+        // Already the largest words on the screen. Past this the title is cut short.
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
 }
 

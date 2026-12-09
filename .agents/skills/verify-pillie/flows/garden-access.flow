@@ -31,8 +31,12 @@ openurl "pillie://debug/garden-action?pot=1&do=water"
 sleep 3
 shot one-pot-watered
 
-openurl "pillie://debug/garden-action?pot=6&do=trim"
-wait text "Cut. It grows back with the next watering." 5
+# The link's own alert outlasts the 3 second toast, so the recording holds "Cut. It grows back
+# with the next watering." and the leaf falling from the daisy in bloom.
+record start
+openurl "pillie://debug/garden-action?pot=4&do=trim"
+sleep 1
+record stop
 shot trimmed
 
 openurl "pillie://debug/garden-action?pot=6&do=remove"

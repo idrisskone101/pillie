@@ -21,10 +21,6 @@ sleep 1
 shot carrying
 tap --id gardenCancelCarry
 
-openurl "pillie://debug/garden-action?pot=6&do=trim"
-wait id gardenToast 5
-shot toast
-
 openurl "pillie://debug/garden-action?pot=7&do=step_closer"
 wait id gardenCloserTitle 10
 sleep 1
@@ -36,7 +32,9 @@ openurl "pillie://debug/garden-action?pot=6&do=remove"
 wait id gardenRemoveConfirm 10
 sleep 1
 shot remove-sheet
-tap --id gardenRemoveKeep
+tap --id gardenRemoveConfirm
+wait text "Pot cleared" 5
+shot toast
 
 openurl "pillie://debug/garden?log=TTTTTTTTTMMT"
 wait id gardenBuyCan 10
@@ -51,7 +49,8 @@ gone id gardenCanSheet 10
 
 openurl "pillie://debug/garden?days=12"
 wait id gardenWaterAll 10
-tap --id gardenLockRow
+# The short wall pins the next shelf's chip over itself.
+tap --id gardenLockChip
 wait id gardenShelfClose 10
 sleep 1
 shot shelf-sheet
