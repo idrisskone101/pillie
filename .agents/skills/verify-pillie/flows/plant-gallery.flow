@@ -1,0 +1,91 @@
+# The plant gallery (ENG-282, GardenPlantGalleryView.swift): daisy and tomato at every
+# stage and condition, to compare with the board "Every plant, every state" (section 19).
+# Then a finger dragged across a grown plant, a leaf cut with the shears, and water growing it back.
+launch
+openurl "pillie://debug/plants?plant=daisy&stage=0&dry=0"
+wait label "daisy, Planted, Fresh" 15
+shot daisy-planted
+openurl "pillie://debug/plants?plant=daisy&stage=1&dry=0"
+wait label "daisy, Sprout, Fresh" 10
+shot daisy-sprout
+openurl "pillie://debug/plants?plant=daisy&stage=2&dry=0"
+wait label "daisy, Leaves, Fresh" 10
+shot daisy-leaves
+openurl "pillie://debug/plants?plant=daisy&stage=3&dry=0"
+wait label "daisy, Budding, Fresh" 10
+shot daisy-budding
+openurl "pillie://debug/plants?plant=daisy&stage=4&dry=1"
+wait label "daisy, Grown, Thirsty" 10
+shot daisy-thirsty
+openurl "pillie://debug/plants?plant=daisy&stage=4&dry=2"
+wait label "daisy, Grown, Wilting" 10
+shot daisy-wilting
+openurl "pillie://debug/plants?plant=daisy&stage=4&dry=3"
+wait label "daisy, Grown, Dried" 10
+shot daisy-dried
+openurl "pillie://debug/plants?plant=daisy&stage=4&dry=4"
+wait label "daisy, Grown, Dead" 10
+shot daisy-dead
+gesture scroll-down
+wait id plantGalleryStates 10
+shot daisy-every-state
+
+openurl "pillie://debug/plants?plant=tomato&stage=0&dry=0"
+wait label "tomato, Planted, Fresh" 10
+shot tomato-planted
+openurl "pillie://debug/plants?plant=tomato&stage=1&dry=0"
+wait label "tomato, Sprout, Fresh" 10
+shot tomato-sprout
+openurl "pillie://debug/plants?plant=tomato&stage=2&dry=0"
+wait label "tomato, Leaves, Fresh" 10
+shot tomato-leaves
+openurl "pillie://debug/plants?plant=tomato&stage=3&dry=0"
+wait label "tomato, Budding, Fresh" 10
+shot tomato-budding
+openurl "pillie://debug/plants?plant=tomato&stage=4&dry=1"
+wait label "tomato, Grown, Thirsty" 10
+shot tomato-thirsty
+openurl "pillie://debug/plants?plant=tomato&stage=4&dry=2"
+wait label "tomato, Grown, Wilting" 10
+shot tomato-wilting
+openurl "pillie://debug/plants?plant=tomato&stage=4&dry=3"
+wait label "tomato, Grown, Dried" 10
+shot tomato-dried
+openurl "pillie://debug/plants?plant=tomato&stage=4&dry=4"
+wait label "tomato, Grown, Dead" 10
+shot tomato-dead
+gesture scroll-down
+wait id plantGalleryStates 10
+shot tomato-every-state
+
+# A finger across a grown daisy: the leaves and stems follow it, then the plant comes to rest.
+openurl "pillie://debug/plants?plant=daisy&stage=4&dry=0"
+wait label "daisy, Grown, Fresh" 10
+sleep 2
+shot daisy-grown-resting
+record start
+swipe --start-x 110 --start-y 400 --end-x 300 --end-y 330 --duration 1.2
+swipe --start-x 300 --start-y 330 --end-x 110 --end-y 380 --duration 0.4
+shot daisy-pushed
+sleep 4
+record stop
+shot daisy-back-at-rest
+
+# The shears cut what the blade crosses, and water grows it back.
+tap --label Shears
+swipe --start-x 110 --start-y 410 --end-x 300 --end-y 360 --duration 0.8
+sleep 2
+shot daisy-cut
+tap --id plantGalleryWater
+sleep 5
+shot daisy-regrown
+
+# The same gallery from the Developer menu.
+launch
+openurl "pillie://debug/plus-home?lang=en"
+wait id developerMenuAvatarButton 15
+tap --id developerMenuAvatarButton
+wait id developerPlantGalleryRow 10
+tap --id developerPlantGalleryRow
+wait id plantGalleryPot 10
+shot from-developer-menu

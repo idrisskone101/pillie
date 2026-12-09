@@ -119,6 +119,11 @@ for (const kind of spec.species) {
     for (let f = 0; f < s.frames; f++) { clock += s.dt; frame(still, pl, s.dt, clock); still.pose(pl); }
     out[`grow ${kind}`] = dump(still, pl, pl.items); }
 
+  for (const g of spec.idle.growth) for (const d of spec.idle.dryness) {
+    const s = spec.idle, pl = fresh(still, kind, g, d); let clock = 0;
+    for (let f = 0; f < s.frames; f++) { clock += s.dt; frame(still, pl, s.dt, clock); still.pose(pl); }
+    out[`idle ${kind} g${g} d${d}`] = dump(still, pl, pl.items); }
+
   { const s = spec.drought, pl = fresh(still, kind, s.growth, s.from);
     pl.dryT = s.to; let clock = 0, fell = 0;
     for (let f = 0; f < s.frames; f++) { clock += s.dt; frame(still, pl, s.dt, clock); const before = still.__frags().length; still.pose(pl); fell += still.__frags().length - before; }

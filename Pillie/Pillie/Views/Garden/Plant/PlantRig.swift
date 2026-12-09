@@ -107,25 +107,30 @@ final class PlantRig {
         for c in chains where c.re < 1 { c.re = min(1, c.re + dt * 1.3) }
         update(dt: dt)
         var met = false
+        let before = chains.map(\.th)
         for _ in 0..<4 {
             physics(dt: dt / 4, time: time, wind: wind, quiet: false)
             if let finger, push(finger) { met = true }
             stepLoose(dt: dt / 4, floor: floor)
         }
         if finger == nil { touching.removeAll() }
+        for (c, was) in zip(chains, before) {
+            c.swing = (0..<c.n).reduce(0) { max($0, abs(c.th[$1] - was[$1])) } / dt
+        }
         fk()
         return met
     }
 
     /// Every joint, petal and fruit has stopped moving, no bead is rolling, nothing is falling or growing back,
-    /// and growth and dryness reached their targets.
+    /// and growth and dryness reached their targets. Joints are judged by how far they turned, because one
+    /// pressed against its limit keeps a speed without moving.
     var isCalm: Bool {
         guard abs(growthTarget - growth) < 1e-3, abs(drynessTarget - dryness) < 1e-3, loose.isEmpty else { return false }
         for c in chains {
             if c.re < 1 || c.growsBack { return false }
             guard c.vis else { continue }
             if !c.beads.isEmpty { return false }
-            for i in 0..<c.n where abs(c.om[i]) > 0.01 { return false }
+            if c.swing > 0.01 { return false }
         }
         for h in heads where h.vis {
             if h.re < 1 { return false }

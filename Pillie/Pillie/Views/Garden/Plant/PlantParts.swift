@@ -40,6 +40,16 @@ final class PlantParts: @unchecked Sendable {
         try self.init(data: Data(contentsOf: url, options: .alwaysMapped))
     }
 
+    /// The parts file that ships in the app, opened once.
+    static func bundled() throws -> PlantParts { try shipped.get() }
+
+    private static let shipped = Result {
+        guard let url = Bundle.main.url(forResource: "GardenParts", withExtension: "bin") else {
+            throw PlantPartsError.malformed("GardenParts.bin", "not in the app bundle")
+        }
+        return try PlantParts(contentsOf: url)
+    }
+
     var names: [String] { table.map(\.name) }
 
     func part(named name: String) throws -> PlantPart {

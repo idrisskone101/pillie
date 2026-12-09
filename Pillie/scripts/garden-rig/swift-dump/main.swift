@@ -11,6 +11,7 @@ struct Spec: Decodable {
     struct Settle: Decodable { var growth: [Double]; var dryness: [Double] }
     struct Impulse: Decodable { var growth: Double; var dryness: Double; var j: [Double]; var steps: Int; var dt: Double }
     struct Grow: Decodable { var from: [Double]; var to: [Double]; var frames: Int; var dt: Double }
+    struct Idle: Decodable { var growth: [Double]; var dryness: [Double]; var frames: Int; var dt: Double }
     struct Drought: Decodable { var growth: Double; var from: Double; var to: Double; var frames: Int; var dt: Double }
     struct Wind: Decodable { var growth: Double; var dryness: Double; var frames: Int; var dt: Double }
     struct Finger: Decodable {
@@ -31,6 +32,7 @@ struct Spec: Decodable {
     var settle: Settle
     var impulse: Impulse
     var grow: Grow
+    var idle: Idle
     var drought: Drought
     var wind: Wind
     var finger: Finger
@@ -191,6 +193,19 @@ do {
                 rig.pose()
             }
             out["grow \(kind)"] = dump(rig, items: rig.items)
+        }
+
+        for g in spec.idle.growth {
+            for d in spec.idle.dryness {
+                let s = spec.idle, rig = try make(kind, g, d)
+                var clock = 0.0
+                for _ in 0..<s.frames {
+                    clock += s.dt
+                    rig.step(dt: s.dt, time: clock, wind: 0)
+                    rig.pose()
+                }
+                out["idle \(kind) g\(fmt(g)) d\(fmt(d))"] = dump(rig, items: rig.items)
+            }
         }
 
         do {

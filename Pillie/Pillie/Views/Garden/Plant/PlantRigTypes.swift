@@ -295,6 +295,8 @@ final class RigChain {
 
     var th: [Double]
     var om: [Double]
+    /// The fastest any joint turned over the last frame, in radians a second.
+    var swing = 0.0
     var rest: [Double]
     var px: [Double]
     var py: [Double]

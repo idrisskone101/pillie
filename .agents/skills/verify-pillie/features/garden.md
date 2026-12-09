@@ -6,7 +6,9 @@ streak counts earns a seed and fills the can; pouring grows a plant one stage, o
 one step of dryness first; a missed day dries every plant one step; a break day changes
 nothing. `GardenScene` runs the plants: each is a `PlantRig` (`Views/Garden/Plant/`), a
 tree of jointed chains with springs, drawn from the vector parts in
-`Resources/GardenParts.json`.
+`Resources/GardenParts.bin` (packed from the prototype's parts by
+`Pillie/scripts/garden-rig/pack-parts.py`). `Pillie/scripts/garden-rig/run.sh` proves the rig
+against the prototype's engine on Linux, with no simulator.
 
 ## The switch
 
@@ -37,6 +39,17 @@ With it on the bar reads Home, History, Garden, Settings.
 missed. With no missed days the can is full unless `water=poured`. The sample stops
 following the streak until the app relaunches. Open `/plus-home` first.
 
+## Plant gallery
+
+`pillie://debug/plants?plant=tomato&stage=4&dry=2` (`Views/Developer/GardenPlantGalleryView.swift`,
+also the "Plant gallery" row of the developer menu, `#developerPlantGalleryRow`) shows one
+plant on a pot at any stage (0 to 4) and condition (`dry` 0 to 4, 4 is dead), with the garden
+switch on or off. The pot is `#plantGalleryPot`. Its label is the plant, stage and condition
+("tomato, Grown, Wilting") and its value is "Resting" once nothing has moved for a moment,
+"Moving" otherwise. A drag on it is a finger, or a blade after a tap on "Shears".
+`#plantGalleryWater` rains on it, and enough water grows back what was cut. Under it,
+`#plantGalleryStates` is one row of the board "Every plant, every state".
+
 ## Not reachable on a simulator
 
 - Haptics.
@@ -47,5 +60,7 @@ following the streak until the app relaunches. Open `/plus-home` first.
 
 - `garden.flow`: the tab on day 9 with a full can, a tap on the can growing every plant,
   a packet dragged onto an empty pot, a garden two days missed, and German.
+- `plant-gallery.flow`: daisy and tomato at every stage and condition, a finger dragged
+  across a grown daisy, a leaf cut with the shears, and water growing it back.
 - `garden-switch.flow`: the switch off (three tabs), on (four tabs, Garden third, the Garden
   tab open), Settings and History from the four-tab bar, and off again.

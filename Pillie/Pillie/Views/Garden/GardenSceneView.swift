@@ -39,7 +39,6 @@ struct GardenSceneView: View {
         let plank = context.resolve(Image("GardenPlank"))
         let pot = context.resolve(Image("GardenPot"))
         let dryPot = context.resolve(Image("GardenPotDry"))
-        let seed = context.resolve(Image("GardenSeed"))
         for shelf in (0..<layout.shelves).reversed() {
             context.draw(plank, in: layout.plankFrame(shelf: shelf))
             for column in 0..<Garden.potsPerShelf {
@@ -49,7 +48,6 @@ struct GardenSceneView: View {
                 context.draw(pot, in: frame)
                 if let rig = living?.rig {
                     drawSoil(of: rig, in: frame, dryPot: dryPot, context: &context)
-                    drawSeed(seed, fadedBy: rig.growth, at: layout.soilPoint(index), context: &context)
                 }
                 if index == packetTarget {
                     drawLanding(at: layout.soilPoint(index), context: &context)
@@ -83,16 +81,6 @@ struct GardenSceneView: View {
             )
             context.fill(Path(ellipseIn: soil), with: .color(Color(hex: "2A1A12").opacity(rig.wet * 0.33)))
         }
-    }
-
-    /// The seed lies on the soil until the sprout pushes past it.
-    private func drawSeed(_ seed: GraphicsContext.ResolvedImage, fadedBy growth: Double, at soil: CGPoint, context: inout GraphicsContext) {
-        let shown = 1 - min(1, max(0, (growth - 0.35) / 0.55))
-        guard shown > 0.02 else { return }
-        let width = 22 * layout.plantScale / 0.44
-        context.opacity = shown
-        context.draw(seed, in: CGRect(x: soil.x - width / 2, y: soil.y - width * 0.62, width: width, height: width * 85 / 98))
-        context.opacity = 1
     }
 
     private func drawLanding(at soil: CGPoint, context: inout GraphicsContext) {

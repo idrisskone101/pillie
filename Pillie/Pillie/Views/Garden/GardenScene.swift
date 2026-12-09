@@ -1,4 +1,5 @@
 import Observation
+import os
 import QuartzCore
 import SwiftUI
 
@@ -20,7 +21,6 @@ final class GardenScene {
     /// A pot has soaked up enough water for one watering. The owner answers with the plant as it now stands.
     @ObservationIgnored var onSoaked: (Int) -> GardenPlant? = { _ in nil }
 
-    @ObservationIgnored private var parts: PlantParts?
     @ObservationIgnored private var displayScale: CGFloat = 3
     @ObservationIgnored private var calmMotion = false
     @ObservationIgnored private var finger: Finger?
@@ -121,8 +121,12 @@ final class GardenScene {
                 pot.rig.settle(growth: Double(plant.stage), dryness: Double(plant.dryness))
                 pot.still = nil
             } else {
-                let rig = PlantRig(species: plant.species, parts: parts, growth: Double(plant.stage), dryness: Double(plant.dryness))
-                pots[index] = Pot(rig: rig, placement: placement)
+                do {
+                    let rig = try PlantRig(species: plant.species, parts: parts, growth: Double(plant.stage), dryness: Double(plant.dryness))
+                    pots[index] = Pot(rig: rig, placement: placement)
+                } catch {
+                    Self.log.error("No rig for \(plant.species.rawValue, privacy: .public): \(String(describing: error), privacy: .public)")
+                }
             }
         }
         wake()
@@ -169,28 +173,27 @@ final class GardenScene {
         time += dt
         pour(dt)
         blow()
-        var awake = 0
+        var awake: [Pot] = []
         for (index, pot) in pots {
             let wind = gust.map { $0.shelf == index / Garden.potsPerShelf ? $0.strength(at: pot.placement.soil.x, width: Double(layout.width), time: time) : 0 } ?? 0
             let tip = fingertip(over: pot)
             let rained = isRainedOn(pot)
             if pot.still != nil, tip == nil, !rained, wind < 0.02 { continue }
             pot.still = nil
-            if pot.rig.step(dt: dt, time: time, wind: wind, finger: tip) { feedback.brush() }
+            if pot.rig.step(dt: dt, time: time, wind: wind, finger: tip, floor: pot.placement.floor) { feedback.brush() }
             soak(index, pot, dt: dt)
-            if pot.rig.isCalm, tip == nil, !rained, wind < 0.02 {
-                pot.calmFor += dt
-                if pot.calmFor > 0.4 { pot.still = picture(of: pot) }
-            } else {
-                pot.calmFor = 0
-            }
-            awake += pot.still == nil ? 1 : 0
+            pot.calmFor = pot.rig.isCalm && tip == nil && !rained && wind < 0.02 ? pot.calmFor + dt : 0
+            awake.append(pot)
         }
         let shelves = (0..<layout.shelves).map { Double(layout.plankFrame(shelf: $0).minY) + 3 }
         let events = water.step(dt: dt, time: time, plants: pots.values.map { ($0.rig, $0.placement) }, shelves: shelves)
         if events.patters > 0 { feedback.patter() }
+        for pot in awake {
+            pot.rig.pose()
+            if pot.calmFor > 0.4, pot.rig.loose.isEmpty { pot.still = picture(of: pot) }
+        }
         frame &+= 1
-        if awake == 0, water.drops.isEmpty, water.specks.isEmpty, finger == nil, can == nil, gust == nil { rest() }
+        if awake.allSatisfy({ $0.still != nil }), water.drops.isEmpty, water.specks.isEmpty, finger == nil, can == nil, gust == nil { rest() }
     }
 
     /// Stops the clock until the next gust is due.
@@ -310,6 +313,7 @@ final class GardenScene {
         guard pot.rig.water >= 1, pot.soakCooldown <= 0 else { return }
         pot.rig.water = 0
         pot.soakCooldown = 1.1
+        pot.rig.regrow()
         guard let plant = onSoaked(index) else { return }
         let grew = Double(plant.stage) > pot.rig.growthTarget
         pot.rig.growthTarget = Double(plant.stage)
@@ -351,12 +355,15 @@ final class GardenScene {
     }
 
     private func loadedParts() -> PlantParts? {
-        if let parts { return parts }
-        guard let url = Bundle.main.url(forResource: "GardenParts", withExtension: "json"),
-              let data = try? Data(contentsOf: url) else { return nil }
-        parts = try? PlantParts(data: data)
-        return parts
+        do {
+            return try PlantParts.bundled()
+        } catch {
+            Self.log.error("Garden parts did not open: \(String(describing: error), privacy: .public)")
+            return nil
+        }
     }
+
+    private static let log = Logger(subsystem: "com.idrisskone.pillie", category: "garden")
 }
 
 private final class DisplayLinkTarget: NSObject {
