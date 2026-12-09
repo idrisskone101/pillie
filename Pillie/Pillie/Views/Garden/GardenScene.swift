@@ -22,7 +22,8 @@ final class GardenScene {
     /// The scene's top-left corner in the screen's space. It moves when the wall scrolls.
     @ObservationIgnored var origin: CGPoint = .zero
     /// How far the wall is scrolled down from its top.
-    @ObservationIgnored var scrollOffset: CGFloat = 0
+    @ObservationIgnored private(set) var scrollOffset: CGFloat = 0
+    @ObservationIgnored private var scrolledAt: CFTimeInterval = 0
     /// The shelves wholly on screen. A gust only crosses one of these.
     @ObservationIgnored var shelvesInView: Range<Int> = 0..<0
     let water = GardenWater()
@@ -230,12 +231,25 @@ final class GardenScene {
             nextGust = time + .random(in: 5...9, using: &random)
         }
         guard gust == nil, !calmMotion, time >= nextGust, !pots.isEmpty else { return }
+        guard CACurrentMediaTime() - scrolledAt > 1 else {
+            nextGust = time + 1
+            return
+        }
         let shelves = Set(pots.keys.map { $0 / Garden.potsPerShelf }).filter { shelvesInView.contains($0) }
         guard let shelf = shelves.randomElement(using: &random) else {
             nextGust = time + .random(in: 5...9, using: &random)
             return
         }
         gust = Gust(shelf: shelf, start: time)
+    }
+
+    /// The wind drops while the wall scrolls and for a second after, so a scroll moves pictures
+    /// at rest and no plant is drawn afresh under it.
+    func scrolled(to offset: CGFloat) {
+        guard abs(offset - scrollOffset) > 0.5 else { return }
+        scrollOffset = offset
+        scrolledAt = CACurrentMediaTime()
+        gust = nil
     }
 
     // MARK: - Finger

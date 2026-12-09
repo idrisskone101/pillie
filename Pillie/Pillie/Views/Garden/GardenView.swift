@@ -70,7 +70,7 @@ struct GardenView: View {
                 GardenSceneView(scene: scene, garden: garden, layout: layout, shelvesInView: shelvesInView, onPlant: plant)
                     .onGeometryChange(for: CGPoint.self) { $0.frame(in: .named(Self.space)).origin } action: { scene.origin = $0 }
                     .onGeometryChange(for: CGFloat.self) { -$0.frame(in: .scrollView).minY } action: {
-                        scene.scrollOffset = $0
+                        scene.scrolled(to: $0)
                         showShelves()
                     }
                     .modifier(GardenFingerTouch(onMove: { scene.touch(at: $0, velocity: $1) }, onLift: { scene.liftFinger() }))
