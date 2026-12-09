@@ -15,7 +15,6 @@ enum GardenCopy {
     }
 
     private static let english = [
-        "garden.can.water_all": "Water every plant",
         "garden.pot.empty": "Empty pot",
         "garden.action.plant": "Plant %@",
     ]
@@ -38,14 +37,31 @@ enum GardenCopy {
         return (stage(of: plant, locale: locale), false)
     }
 
-    /// "Full", "Tomorrow" once every plant has had today's water, or "Empty".
-    static func canLabel(_ water: GardenWaterLevel, locale: Locale) -> String {
-        let key = switch water {
+    /// "Full", "Pouring" while Water all rains, "Tomorrow" once every plant has had today's water, or "Empty".
+    static func canLabel(_ can: GardenHint.Can, locale: Locale) -> String {
+        let key = switch can {
         case .full: "garden.can.label.full"
-        case .poured: "garden.can.label.tomorrow"
+        case .pouring: "garden.can.label.pouring"
+        case .tomorrow: "garden.can.label.tomorrow"
         case .empty: "garden.can.label.empty"
         }
         return GardenCopy.text(key, locale: locale)
+    }
+
+    /// The hint row's two halves: "Can is full" and "6 plants to go", or "Watered at 8:02 AM" and "with your pill".
+    static func line(_ hint: GardenHint, locale: Locale) -> (status: String, hint: String) {
+        let status = switch hint {
+        case .itself(.watered(let at?)):
+            formatted(hint.statusKey, locale: locale, arguments: at.formatted(Date.FormatStyle(date: .omitted, time: .shortened).locale(locale)))
+        default:
+            text(hint.statusKey, locale: locale)
+        }
+        let detail = switch hint {
+        case .plantsToGo(let count): formatted(hint.hintKey, locale: locale, arguments: count)
+        case .raining(let shelf, let shelves): formatted(hint.hintKey, locale: locale, arguments: shelf, shelves)
+        default: text(hint.hintKey, locale: locale)
+        }
+        return (status, detail)
     }
 
     /// "Opens at 7 days in a row, or 15 seeds", over the outline of the next shelf.

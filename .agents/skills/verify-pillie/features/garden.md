@@ -91,9 +91,11 @@ tap on it still waters every plant.
   top when four open shelves fill the wall. It does nothing yet (ENG-294).
 - On a wall that scrolls, `#gardenShelvesAbove` ("2 more shelves above") and
   `#gardenShelvesBelow` count the shelves out of view.
-- The tray: the can is `#gardenCan`. A tap waters every plant at once, and a drag pours.
-  Its value is the status. `#gardenShears` and `#gardenSeeds` are there and do nothing yet
-  (ENG-291, ENG-289).
+- The hint row's button is `#gardenWaterAll`: "Water all" while nothing is poured, "Water
+  the rest" once some plants drank. It shows only when the can has water for a planted pot.
+- The tray: the can is `#gardenCan`, labelled "Watering can", its value "Full", "Pouring",
+  "Tomorrow" or "Empty". A drag pours; a tap does nothing. A garden that waters itself has no
+  can. `#gardenShears` and `#gardenSeeds` are there and do nothing yet (ENG-291, ENG-289).
 
 ## Debug link
 
@@ -136,7 +138,7 @@ status row's words):
 | Four shelves open | `pillie://debug/garden?shelves=4` | Seeds, 2 | Twenty, up to `#gardenPot19` | Can is full |
 | A half-planted wall of four shelves | `pillie://debug/garden?shelves=4&planted=10` | Seeds, 2 | Twenty. `#gardenPot0` "Daisy, Seed", `#gardenPot1` "Tomato, Sprout", `#gardenPot4` "Daisy, In bloom", `#gardenPot10` "Empty pot" | Can is full |
 | A full wall of thirty | `pillie://debug/garden?full=1` | Seeds, 2 | `#gardenPot0` "Daisy, Seed", `#gardenPot1` "Tomato, Sprout", `#gardenPot4` "Daisy, In bloom", `#gardenPot29` "Tomato, Ripe" | Can is full |
-| Waters itself | `pillie://debug/garden?itself=1` | Seeds, 2 | `#gardenPot2` "Daisy, Bud" | All watered |
+| Waters itself | `pillie://debug/garden?itself=1` | Seeds, 2 | `#gardenPot2` "Daisy, Bud" | Watered, or Watered at the time today's pill was taken. No `#gardenCan` |
 | Hidden | `pillie://debug/garden?hidden=1` | Seeds, 2 | `#gardenPot2` "Daisy, Leaves" | All watered |
 | No Pillie Plus | `pillie://debug/garden?plus=off` | Seeds, 2 | `#gardenPot2` "Daisy, Leaves" | All watered |
 | The real garden | `pillie://debug/garden?switch=on` | The saved garden's | The saved garden's | Follows the log |
@@ -155,6 +157,23 @@ reminders, pack position and blocking do not change, and the garden still counts
 missed. History's day card for a covered missed day adds one sage line, "A watering can
 covered this day." (`history.day.can_covered`), above the same buttons any missed day gets.
 
+## Watering (ENG-288)
+
+The can is poured by hand: dragged from the tray over the shelves, it pours drops that soak
+into the pot under them, and a pot that soaks enough drinks one watering. Water all, the button
+in the hint row, rains down every open shelf in turn, top shelf first, in about two seconds
+(`GardenRain`), shelves scrolled out of view included. Each shelf's plants drink when its turn
+ends, whatever the drops did, so when the rain ends the can reads "Tomorrow". If the pane
+closes or the app goes to the background mid-rain, the shelves still waiting drink at once.
+With Reduce Motion there is no rain and every plant drinks at once. While it rains the hint
+reads "Watering" and "Shelf 2 of 4", the can reads "Pouring", and it cannot be lifted.
+
+`GardenHint` picks the hint row from the garden and what the screen is doing: a full can
+("Drag it to pour", Water all), the can lifted ("Hold it over a plant"), some plants poured
+("6 plants to go", Water the rest), rain, all watered, an empty can, a break day, and a garden
+that waters itself ("Watered at 8:02 AM" and "with your pill", or not watered yet before
+the pill). `PillieTests/GardenWateringTests.swift` proves every case and the rain's timing on Linux.
+
 ## Plant gallery
 
 `pillie://debug/plants?plant=tomato&stage=4&dry=2` (`Views/Developer/GardenPlantGalleryView.swift`,
@@ -167,8 +186,9 @@ switch on or off. The pot is `#plantGalleryPot`. Its label is the plant, stage a
 `#plantGalleryStates` is one row of the board "Every plant, every state".
 The plant is chosen from the `#plantGalleryKind` menu, which lists every plant a batch has drawn.
 
-`pillie://debug/plants?sheet=1&stage=4&dry=0` shows all of them on one screen in that one
-state, five across, each labelled with its plant ("chives"). It is the sheet to hold against
+`pillie://debug/plants?sheet=1&stage=4&dry=0` shows one batch of 24 on one screen in that one
+state, five across, each labelled with its plant ("chives") and found as
+`#plantGallerySheet.<kind>`. `sheet` is the batch: 1, 2 or 3. It is the sheet to hold against
 section 19 of the board.
 
 A plant is one file in `Views/Garden/Plant/Recipes/` and one line in its batch's table
@@ -184,11 +204,15 @@ is the catalog key `garden.plant.<kind>`.
 
 ## Flows
 
-- `garden.flow`: the tab on day 9 with a full can, a tap on the can growing every plant,
+- `garden.flow`: the tab on day 9 with a full can, Water all growing every plant,
   a garden two days missed, and German.
 - `garden-closer.flow`: steps closer to the second shelf from a tap on its middle pot, slides
   to the last pot, steps back, then does the same step with `rm=1`. `01-record.mp4` and
   `02-record.mp4` hold the moves.
+- `garden-water.flow`: watering beside board section 6. The can dragged over `#gardenPot0`
+  with the `drag` step grows it a stage and offers Water the rest; Water the rest rains down
+  four shelves to "All watered"; an empty can dragged anyway changes nothing; a garden that
+  waters itself has no can.
 - `garden-wall.flow`: the wall beside board section 5. An empty first shelf with the next
   shelf outlined (`days=0`), a half-planted wall of four shelves with the lock chip pinned
   (`shelves=4&planted=10`), and a full wall of thirty with its shelf pins, scrolled up

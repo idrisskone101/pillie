@@ -1,4 +1,4 @@
-# The Garden tab: a garden nine days in with a full can, the can watering every
+# The Garden tab: a garden nine days in with a full can, Water all watering every
 # plant, a garden two days missed, and German.
 # The link turns the garden switch on. The last line turns it off again for the next flow.
 launch
@@ -10,7 +10,7 @@ wait text "Can is full" 10
 sleep 2
 shot day-nine-can-full
 
-tap --id gardenCan
+tap --id gardenWaterAll
 wait text "All watered" 10
 sleep 3
 shot watered-and-grown
