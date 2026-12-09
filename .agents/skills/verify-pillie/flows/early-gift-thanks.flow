@@ -28,10 +28,12 @@ sleep 2
 expect-not id earlyGiftThanks
 note the thank-you shows once
 
-openurl pillie://debug/early-gift?day=31&claimed=1&lang=en
+openurl pillie://debug/early-gift?day=31&lang=en
 launch
 wait id earlyGift 20
 expect-not id earlyGiftLater
+# A relaunch drops the delayed claim, so claim on the wall in this session.
+openurl pillie://debug/early-gift?day=31&claimed=1&lang=en
 wait id earlyGiftThanks 15
 shot thanks-from-wall
 tap --id earlyGiftThanksDone
