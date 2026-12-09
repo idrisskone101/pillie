@@ -1,14 +1,16 @@
 import SwiftUI
 
 /// The white card under the wall (`.atray`): the hint row with its button, then the can, the
-/// shears and Seeds. A garden that waters itself has no can. What the shears and Seeds do comes
-/// with ENG-291 and ENG-289. The can's drag comes from the screen, which knows where the shelves are.
+/// shears and Seeds. A garden that waters itself has no can. What Seeds do comes with ENG-289.
+/// The can's and the shears' drags come from the screen, which knows where the shelves are.
 /// Up close the same tools stand larger, with no card or hint under the shelf (`.tray.big`).
-struct GardenTray<CanDrag: Gesture>: View {
+struct GardenTray<CanDrag: Gesture, ShearsDrag: Gesture>: View {
     let hint: GardenHint
     let canIsLifted: Bool
+    let shearsAreLifted: Bool
     var isUpClose = false
     let canDrag: CanDrag
+    let shearsDrag: ShearsDrag
     let onWaterAll: () -> Void
 
     @Environment(\.locale) private var locale
@@ -132,7 +134,10 @@ struct GardenTray<CanDrag: Gesture>: View {
         let label = GardenCopy.text("garden.tool.shears", locale: locale)
         return GardenTool(label: label, width: toolWidth) {
             Image("GardenShears").resizable().scaledToFit().frame(width: isUpClose ? 42 : 32)
+                .opacity(shearsAreLifted ? 0.18 : 1)
         }
+        .contentShape(Rectangle())
+        .gesture(shearsDrag)
         .accessibilityLabel(label)
         .accessibilityIdentifier("gardenShears")
     }

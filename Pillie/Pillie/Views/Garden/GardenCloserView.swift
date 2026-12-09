@@ -7,6 +7,8 @@ struct GardenCloserView<Tray: View>: View {
     let closer: GardenCloser
     let scene: GardenScene
     let garden: Garden
+    /// VoiceOver's way to cut a plant at the soil, from its label's actions.
+    let onRemove: (Int) -> Void
     @ViewBuilder let tray: Tray
 
     @Environment(\.locale) private var locale
@@ -80,7 +82,7 @@ struct GardenCloserView<Tray: View>: View {
                     .foregroundStyle(PillieTheme.textPrimary)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("gardenCloserTitle")
-                GardenCloserHint(scene: scene)
+                GardenCloserHint(scene: scene, hasDeadPlant: (0..<Garden.potsPerShelf).contains { garden.plants[closeUp.pot(column: $0)]?.isDead == true })
             }
             .lineLimit(1)
             .minimumScaleFactor(0.7)
@@ -116,6 +118,7 @@ struct GardenCloserView<Tray: View>: View {
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(GardenCopy.pot(plant, locale: locale))
                 .accessibilityIdentifier("gardenCloserLabel\(column)")
+                .accessibilityAction(named: GardenCopy.text("garden.action.remove", locale: locale)) { onRemove(closeUp.pot(column: column)) }
                 .modifier(arrival(1))
                 .position(closeUp.labelCenter(column: column, slide: closer.slide))
                 .allowsHitTesting(false)
@@ -144,14 +147,20 @@ struct GardenCloserView<Tray: View>: View {
     }
 }
 
-/// The line under the shelf's name: how to move along it, or what to do with the can in hand.
+/// The line under the shelf's name: how to move along it, or what to do with the tool in hand.
 private struct GardenCloserHint: View {
     let scene: GardenScene
+    let hasDeadPlant: Bool
 
     @Environment(\.locale) private var locale
 
+    private var key: String {
+        if scene.shears != nil { return hasDeadPlant ? "garden.shears.hint_dead" : "garden.shears.hint" }
+        return scene.can == nil ? "garden.closer.swipe" : "garden.closer.hold_can"
+    }
+
     var body: some View {
-        Text(GardenCopy.text(scene.can == nil ? "garden.closer.swipe" : "garden.closer.hold_can", locale: locale))
+        Text(GardenCopy.text(key, locale: locale))
             .font(.pillie(14, weight: .medium))
             .foregroundStyle(PillieTheme.textMuted)
     }
