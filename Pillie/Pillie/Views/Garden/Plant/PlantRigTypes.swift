@@ -24,6 +24,9 @@ struct RigPlacement: Sendable {
     var potWidth: Double
     var shelfY: Double
 
+    /// Where loose pieces land, in rig space: just under the top of the plank.
+    var floor: Double { (shelfY + 3 - soil.y) / scale }
+
     func rigPoint(_ scene: Vec2) -> Vec2 { (scene - soil) / scale }
     func scenePoint(_ rig: Vec2) -> Vec2 { rig * scale + soil }
 }
@@ -41,6 +44,16 @@ enum PoseItem {
     case leaf(PoseLeaf)
     case rigid(PoseRigid)
     case cup(PoseCup)
+
+    /// The chain this piece hangs from.
+    var chain: Int {
+        switch self {
+        case .tube(let t): t.chain
+        case .leaf(let l): l.chain
+        case .rigid(let r): r.chain
+        case .cup(let c): c.chain
+        }
+    }
 }
 
 /// A stalk drawn as a tapered ribbon through `samples` (x, y, angle triples).
@@ -50,48 +63,84 @@ struct PoseTube {
     var w1: Double
     var dryness: Double
     var seed: Double
+    var colors: TubeColors
+    /// A cut stalk ends in a pale oval.
+    var cutEnd: Bool
+    /// The length drawn, short of the chain's own when it was cut.
+    var visible: Double
+    var chain: Int
 
     var count: Int { samples.count / 3 }
 }
 
 /// A leaf part warped along a 13-sample spine (`spine` holds x, y, angle triples).
 struct PoseLeaf {
-    var part: PartName
+    var part: PlantPart
     var spine: [Double]
     var scale: Double
     var flip: Double
+    /// The share of the leaf drawn: a trimmed leaf stops at `u1`, a cut piece starts at `u0`.
+    var u0 = 0.0
+    var u1 = 1.0
     var dryness: Double
+    /// Strap leaves yellow from the tip: the tip's dryness, or 0 when the whole leaf is one colour.
+    var tipDryness = 0.0
     var length: Double
     var bend: Double
     var chain: Int
 
+    var isWhole: Bool { u0 <= 0 && u1 >= 1 }
     /// Barely bent leaves draw as a rigid part; short ones tolerate more bend before warping.
-    var drawsRigid: Bool { bend < (length < 34 ? 0.3 : 0.04) }
+    var drawsRigid: Bool { isWhole && bend < (length < 34 ? 0.3 : 0.04) }
 }
 
 struct PoseRigid {
-    var part: PartName
+    var part: PlantPart
     var position: Vec2
     var rotation: Double
     var sx: Double
     var sy: Double
     var dryness: Double
     var ripeness: Double?
-    var offsetX: Double
-    var owner: Owner
+    var unripe: UnripeColor?
+    var offsetX = 0.0
+    /// A root is hidden below this line, where the soil is.
+    var floor: Double?
+    var owner: Owner = .plain
+    var chain: Int
 
     enum Owner: Equatable {
         case plain
-        case petal(head: Int)
-        case fruit(Int)
+        case petal(head: Int, petal: Int)
+        case head(Int)
+        case fruitBody(Int)
+        case fruitCap(Int)
     }
 }
 
-/// The green cup under a daisy head.
+/// The green cup under a flower head.
 struct PoseCup {
     var center: Vec2
     var radius: Double
     var dryness: Double
+    var chain: Int
+}
+
+/// The seed, bulb or young plant sinking into the soil, ready to draw.
+struct StartMark {
+    var part: PlantPart
+    var opacity: Double
+    var center: Vec2
+    var scale: Double
+}
+
+/// A cane for a climber, from the soil up.
+struct CaneMark {
+    var base: Vec2
+    var top: Vec2
+    var width: Double
+    /// Where the ties sit along it.
+    var ties: [Vec2]
 }
 
 /// A water bead resting on a leaf, ready to draw.
@@ -169,18 +218,28 @@ final class RigChain {
         var hook: Double?
         var kink: Double
         var dx: Double
+        var arch: Double
+        /// Where a side stalk leaves its parent.
+        var at: Double
     }
 
     struct Leaf {
-        var part: PartName
-        var partLength: Double
-        var partHalf: Double
+        var part: PlantPart
         var anchor: Anchor
         var side: Double
         var a0: Double
         var size: Double
         var on: ClosedRange<Double>
         var off: ClosedRange<Double>?
+        var curl: Double
+        var flip: Double
+        var flop: Flop?
+    }
+
+    /// Tops that fall over when the bulb is ready.
+    struct Flop {
+        var over: ClosedRange<Double>
+        var lean: Double
         var curl: Double
     }
 
@@ -197,6 +256,21 @@ final class RigChain {
         var side: Double
         var out: Double
         var green: ClosedRange<Double>
+        var a0: Double
+        var a1: Double
+    }
+
+    /// How a chain bounces. Defaults are the prototype's for a bare chain.
+    struct Spring {
+        var n = 3
+        /// Natural frequency in Hz.
+        var f = 1.6
+        var zeta = 0.2
+        var lim = 1.5
+        var soft = 0.85
+        var kmul = 1.0
+        var drag = 0.6
+        var kb = 2.5e7
     }
 
     let kind: Kind
@@ -205,19 +279,19 @@ final class RigChain {
     unowned let parent: RigChain?
     var children: [RigChain] = []
 
-    let zeta: Double
+    let spring: Spring
     /// Natural frequency in rad/s.
     let w: Double
-    let lim: Double
-    let soft: Double
     let w0: Double
     let w1: Double
     let z: Double
     let seed: Double
+    let colors: TubeColors
     let isStem: Bool
     let isLeaf: Bool
-    let drag = 0.6
-    let kb = 2.5e7
+    let isBranch: Bool
+    var head: Int?
+    var fruit: Int?
 
     var th: [Double]
     var om: [Double]
@@ -238,12 +312,30 @@ final class RigChain {
     var vis = false
     var mpl = 1.0
     var sc = 0.0
+    var amt = 0.0
     var gA = 0.0
     var payloadMass = 0.0
     var beads: [Bead] = []
 
+    /// Everything past this distance was cut off. Far beyond any length when the chain is whole.
+    var cutAt = RigChain.uncut
+    var growsBack = false
+    /// Cut away with the stalk it grew on.
+    var gone = false
+    /// 0...1 as a part that was cut or dropped grows back.
+    var re = 1.0
+    /// A leaf's age among its plant's leaves, 1 the oldest. Seed leaves have none.
+    var age: Double?
+    /// The dryness at which this leaf falls.
+    var dropAt = Double.infinity
+    var fell = false
+
     var first = true
     var bax = 0.0, bay = 0.0, bvx = 0.0, bvy = 0.0, bx0 = 0.0, by0 = 0.0
+
+    static let uncut = 1e9
+    var isCut: Bool { cutAt < 1e8 }
+    var shown: Double { min(len, cutAt) }
 
     struct Bead {
         var u: Double
@@ -254,22 +346,22 @@ final class RigChain {
         var age: Double
     }
 
-    init(kind: Kind, id: Int, parent: RigChain?, n: Int, frequency: Double, zeta: Double, lim: Double,
-         soft: Double = 0.85, w0: Double = 0, w1: Double = 0, z: Double = 1) {
+    init(kind: Kind, id: Int, parent: RigChain?, spring: Spring, w0: Double = 0, w1: Double = 0, z: Double = 1,
+         colors: TubeColors = .green) {
         self.kind = kind
         self.id = id
         self.parent = parent
-        self.n = n
-        self.zeta = zeta
-        self.w = frequency * rigTau
-        self.lim = lim
-        self.soft = soft
+        self.spring = spring
+        n = spring.n
+        w = spring.f * rigTau
         self.w0 = w0
         self.w1 = w1
         self.z = z
-        self.seed = Double(id) * 7.3 + 1
+        self.colors = colors
+        seed = Double(id) * 7.3 + 1
         if case .stem = kind { isStem = true } else { isStem = false }
         if case .leaf = kind { isLeaf = true } else { isLeaf = false }
+        if case .branch = kind { isBranch = true } else { isBranch = false }
         th = Array(repeating: 0, count: n)
         om = th
         rest = th
@@ -287,19 +379,24 @@ final class RigChain {
 
 final class RigHead {
     let chain: RigChain
+    let kit: HeadKit
     let size: Double
     let bud: ClosedRange<Double>
     let opening: ClosedRange<Double>
     let tilt: Double
     var petals: [Petal]
     let sepals: [Sepal]
+    let centre: PlantPart?
+    let pod: PlantPart?
 
     var x = 0.0, y = 0.0, rot = 0.0, radius = 1.0, open = 0.0, budAmount = 0.0, catchRadius = 0.0
     var vis = false
+    var gone = false
+    var re = 1.0
 
     struct Petal {
         var phi: Double
-        var part: PartName
+        var part: PlantPart
         var flip: Double
         var front: Bool
         var len: Double
@@ -313,34 +410,61 @@ final class RigHead {
 
     struct Sepal {
         var a: Double
-        var part: PartName
+        var part: PlantPart
         var out: Double
     }
 
-    init(chain: RigChain, size: Double, bud: ClosedRange<Double>, opening: ClosedRange<Double>, tilt: Double,
-         petals: [Petal], sepals: [Sepal]) {
+    init(chain: RigChain, kit: HeadKit, size: Double, bud: ClosedRange<Double>, opening: ClosedRange<Double>, tilt: Double,
+         petals: [Petal], sepals: [Sepal], centre: PlantPart?, pod: PlantPart?) {
         self.chain = chain
+        self.kit = kit
         self.size = size
         self.bud = bud
         self.opening = opening
         self.tilt = tilt
         self.petals = petals
         self.sepals = sepals
+        self.centre = centre
+        self.pod = pod
     }
 }
 
 final class RigFruit {
     let branch: RigChain
-    let size: Double
+    let kit: FruitKit
+    let body: PlantPart
+    let cap: PlantPart?
+    /// The body's scale at full size.
+    let bodyScale: Double
     let ripening: ClosedRange<Double>
 
-    var psi = 0.0, pv = 0.0, r = 1.0, ripeness = 0.0
+    var psi = 0.0, pv = 0.0, r = 1.0, hr = 1.0, ripeness = 0.0
     var x = 0.0, y = 0.0, cx = 0.0, cy = 0.0
     var vis = false
+    var gone = false
 
-    init(branch: RigChain, size: Double, ripening: ClosedRange<Double>) {
+    init(branch: RigChain, kit: FruitKit, body: PlantPart, cap: PlantPart?, bodyScale: Double, ripening: ClosedRange<Double>) {
         self.branch = branch
-        self.size = size
+        self.kit = kit
+        self.body = body
+        self.cap = cap
+        self.bodyScale = bodyScale
         self.ripening = ripening
     }
+}
+
+/// A root that pushes the plant up out of the soil as it swells, such as a carrot's.
+struct RigRoot {
+    var part: PlantPart
+    var length: Double
+    var up: Double
+    var on: ClosedRange<Double>
+}
+
+/// Something for a climber to climb.
+struct RigCane {
+    var height: Double
+    var dx: Double
+    var lean: Double
+    var on: ClosedRange<Double>
 }

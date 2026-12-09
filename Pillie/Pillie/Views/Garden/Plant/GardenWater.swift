@@ -78,7 +78,8 @@ final class GardenWater {
                 if hit.patter { patter(time, &events) }
                 return
             }
-            if d.position.y > at.soil.y - 2 && abs(d.position.x - at.soil.x) < at.potWidth * 0.36 {
+            if d.position.y > at.soil.y - 2 && d.position.y < at.shelfY + 3 + Self.shelfReach
+                && abs(d.position.x - at.soil.x) < at.potWidth * 0.36 {
                 finish(&d)
                 rig.soak(radius: d.radius)
                 if d.radius > 1.6 {
@@ -119,7 +120,8 @@ final class GardenWater {
         events.patters += 1
     }
 
-    /// How far under a plank's top a drop still counts as landing on it. The fastest drop falls less in a frame.
+    /// How far under a plank's top a drop still counts as landing on it or soaking into a pot standing on it.
+    /// The fastest drop falls less in a frame. Without it a pot would drink water falling past it to a lower shelf.
     private static let shelfReach = 40.0
 }
 
