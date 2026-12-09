@@ -95,6 +95,8 @@ enum AppErrorDomain: String {
   case notifications
   /// Deliberate QA errors fired from the DEBUG smoke deep link.
   case debug
+  /// The garden failed to save or to read, or its plant parts failed to load (ENG-301).
+  case garden
 }
 
 /// Coarse severity on `app_error` so the dashboard can split noise (`warning`)
@@ -348,6 +350,17 @@ protocol AnalyticsTracking {
     isPlus: Bool?
   )
 
+  /// The garden (ENG-301): its events, and its person properties, which also ride
+  /// `app_launched`.
+  func track(
+    _ event: AnalyticsEvent,
+    source: AnalyticsSource?,
+    acquisitionSource: AcquisitionSource?,
+    garden: GardenEvent?,
+    gardenPerson: GardenPersonState?,
+    isPlus: Bool?
+  )
+
   /// Report a handled failure as `app_error` + `$exception` (#179).
   func trackError(
     _ domain: AppErrorDomain,
@@ -595,6 +608,38 @@ extension AnalyticsTracking {
     )
   }
 
+  /// Recorders that predate the garden still see the event, minus the garden's fields.
+  func track(
+    _ event: AnalyticsEvent,
+    source: AnalyticsSource?,
+    acquisitionSource: AcquisitionSource?,
+    garden: GardenEvent?,
+    gardenPerson: GardenPersonState?,
+    isPlus: Bool?
+  ) {
+    track(
+      event,
+      source: source,
+      step: nil,
+      stepIndex: nil,
+      screen: nil,
+      plan: nil,
+      result: nil,
+      setting: nil,
+      acquisitionSource: acquisitionSource,
+      isPlus: isPlus,
+      hasBlockingSelection: nil,
+      interventionCount: nil,
+      shakeCount: nil,
+      trialWarningDay: nil,
+      trialEndCohort: nil,
+      titleCustomized: nil,
+      bodyCustomized: nil,
+      retryTitleCustomized: nil,
+      retryBodyCustomized: nil,
+    )
+  }
+
   private func trackLegacy(
     _ event: AnalyticsEvent,
     source: AnalyticsSource? = nil,
@@ -767,6 +812,25 @@ enum AnalyticsEvent: String, CaseIterable {
   /// (ENG-176). Recorded at most once per launch; the paired `app_error`
   /// carries the `BGTaskScheduler` code.
   case bgTaskScheduleFailed = "bg_task_schedule_failed"
+  // The garden (ENG-301), each sent once by `GardenReport`. Properties in
+  // `GardenEvent+Analytics.swift`.
+  case gardenOpened = "garden_opened"
+  case homeGardenCardViewed = "home_garden_card_viewed"
+  case homeGardenCardTapped = "home_garden_card_tapped"
+  case gardenSeedsChanged = "garden_seeds_changed"
+  case gardenWatered = "garden_watered"
+  case gardenSeedMenuOpened = "garden_seed_menu_opened"
+  case gardenPlantPlanted = "garden_plant_planted"
+  case gardenPlantGrown = "garden_plant_grown"
+  case gardenPlantCut = "garden_plant_cut"
+  case gardenShelfZoomed = "garden_shelf_zoomed"
+  case gardenShelfOfferViewed = "garden_shelf_offer_viewed"
+  case gardenShelfUnlocked = "garden_shelf_unlocked"
+  case gardenConditionChanged = "garden_condition_changed"
+  case gardenWallDied = "garden_wall_died"
+  case gardenCanOfferViewed = "garden_can_offer_viewed"
+  case gardenCanBought = "garden_can_bought"
+  case gardenLockedViewed = "garden_locked_viewed"
 }
 
 enum AnalyticsSource: String {
@@ -915,6 +979,8 @@ enum AnalyticsSetting: String {
   case blockedApps = "blocked_apps"
   case customReminders = "custom_reminders"
   case subscription
+  case gardenWatersItself = "garden_waters_itself"
+  case gardenHidden = "garden_hidden"
 }
 
 struct AnalyticsPayload {
@@ -961,6 +1027,8 @@ struct AnalyticsPayload {
   let reminderPassed: Bool?
   let streakChange: StreakChangeReport.Change?
   let winback: AnalyticsWinback?
+  let garden: GardenEvent?
+  let gardenPerson: GardenPersonState?
 
   init(
     source: AnalyticsSource? = nil,
@@ -996,7 +1064,9 @@ struct AnalyticsPayload {
     todayAnswer: TodayPillPick.Answer? = nil,
     reminderPassed: Bool? = nil,
     streakChange: StreakChangeReport.Change? = nil,
-    winback: AnalyticsWinback? = nil
+    winback: AnalyticsWinback? = nil,
+    garden: GardenEvent? = nil,
+    gardenPerson: GardenPersonState? = nil
   ) {
     self.source = source
     self.step = step
@@ -1032,6 +1102,8 @@ struct AnalyticsPayload {
     self.reminderPassed = reminderPassed
     self.streakChange = streakChange
     self.winback = winback
+    self.garden = garden
+    self.gardenPerson = gardenPerson
   }
 
   var properties: [String: AnalyticsPropertyValue] {
@@ -1140,6 +1212,9 @@ struct AnalyticsPayload {
         properties["error_category"] = .string(failure.category.rawValue)
       }
     }
+    if let garden {
+      properties.merge(garden.properties) { $1 }
+    }
     return properties
   }
 
@@ -1151,6 +1226,9 @@ struct AnalyticsPayload {
     var properties: [String: AnalyticsPropertyValue] = [:]
     if let acquisitionSource {
       properties["acquisition_source"] = .string(acquisitionSource.rawValue)
+    }
+    if let gardenPerson {
+      properties.merge(gardenPerson.personProperties) { $1 }
     }
     return properties
   }
@@ -1540,6 +1618,25 @@ final class AnalyticsManager: AnalyticsTracking {
     capture(event, payload: payload, source: .settings)
   }
 
+  func track(
+    _ event: AnalyticsEvent,
+    source: AnalyticsSource?,
+    acquisitionSource: AcquisitionSource?,
+    garden: GardenEvent?,
+    gardenPerson: GardenPersonState?,
+    isPlus: Bool?
+  ) {
+    let payload = AnalyticsPayload(
+      source: source,
+      acquisitionSource: acquisitionSource,
+      isPlus: isPlus,
+      garden: garden,
+      gardenPerson: gardenPerson
+    )
+
+    capture(event, payload: payload, source: source)
+  }
+
   private func capture(
     _ event: AnalyticsEvent,
     payload: AnalyticsPayload,
@@ -1556,10 +1653,11 @@ final class AnalyticsManager: AnalyticsTracking {
 
     #if DEBUG
       // Debug builds ship without a PostHog token, so the PII-free event mirror
-      // is the simulator verification surface.
+      // is the simulator verification surface. Person properties read `$set.key=value`.
+      let personProperties = payload.personProperties.map { "$set.\($0.key)=\($0.value.postHogValue)" }
       Logger(subsystem: "com.idrisskone.pillie", category: "analytics")
         .debug(
-          "Pillie analytics capture: \(event.rawValue, privacy: .public) \(properties.map { "\($0.key)=\($0.value.postHogValue)" }.sorted().joined(separator: " "), privacy: .public)"
+          "Pillie analytics capture: \(event.rawValue, privacy: .public) \((properties.map { "\($0.key)=\($0.value.postHogValue)" }.sorted() + personProperties.sorted()).joined(separator: " "), privacy: .public)"
         )
     #endif
 
