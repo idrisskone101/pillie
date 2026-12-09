@@ -2,7 +2,7 @@ import SwiftUI
 
 /// One plant in the seed menu (`.tile`): its picture fully grown, its name, what it goes into the
 /// soil as, and its price. A plant she cannot afford is faded and can still be picked. A long name
-/// wraps, and the menu's row grows with it.
+/// wraps at a syllable, and the menu's row grows with it.
 struct SeedTile: View {
     let kind: PlantKind
     let isPicked: Bool
@@ -18,7 +18,7 @@ struct SeedTile: View {
             VStack(spacing: 0) {
                 SeedPicture(kind: kind, box: CGSize(width: 72, height: 60))
                     .frame(maxWidth: .infinity)
-                Text(GardenCopy.name(of: kind, locale: locale))
+                Text(GardenCopy.name(of: kind, locale: locale).softHyphenated(for: locale))
                     .font(.pillie(14, weight: .bold))
                     .foregroundStyle(PillieTheme.textPrimary)
                     .multilineTextAlignment(.center)
@@ -62,5 +62,23 @@ struct SeedTile: View {
         .padding(.trailing, 7)
         .background(PillieTheme.cardWhite, in: Capsule())
         .overlay(Capsule().strokeBorder(PillieTheme.listLine, lineWidth: 1))
+    }
+}
+
+private extension String {
+    /// The word with a soft hyphen wherever the language may break it (the board's
+    /// `hyphens: manual`), so a name wider than a tile breaks at a syllable.
+    func softHyphenated(for locale: Locale) -> String {
+        let language = locale as CFLocale
+        guard CFStringIsHyphenationAvailableForLocale(language) else { return self }
+        let word = NSMutableString(string: self)
+        var end = word.length
+        while end > 0 {
+            let place = CFStringGetHyphenationLocationBeforeIndex(word, end, CFRange(location: 0, length: word.length), 0, language, nil)
+            guard place != kCFNotFound, place > 0 else { break }
+            word.insert("\u{00AD}", at: place)
+            end = place
+        }
+        return word as String
     }
 }
