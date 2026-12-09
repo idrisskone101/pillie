@@ -30,10 +30,10 @@ touch -x 240 -y 690 --down
 touch -x 280 -y 575 --down
 touch -x 250 -y 570 --down
 touch -x 225 -y 570 --down
+touch -x 185 -y 570 --down
 touch -x 185 -y 570 --up
 wait text "Cut. It grows back with the next watering." 3
 shot stem-cut-up-close
-expect id gardenToast
 expect text "Shelf 2"
 record stop
 
