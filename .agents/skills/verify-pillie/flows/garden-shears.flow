@@ -1,0 +1,107 @@
+# The shears (ENG-291) beside board sections 11 and 17: a leaf cut up close grows back with Water
+# all, a swipe at the soil of a living plant asks first ("Keep it" keeps it, Remove clears the
+# pot), a dead plant clears with no question, and the shears cut on the wall too. The last line
+# turns the garden switch off.
+#
+# Where the drags aim (tune on the simulator). The blades ride 62 pt above the finger up close
+# and 44 pt on the wall, and every drag is one straight line from the shears in the tray.
+# - Leaf cut up close: to just above the middle pot's label (column 2), 30 pt right, so the blade
+#   rises at a slant through that plant's leaves. Rising steeply, it never counts as the soil.
+# - Soil swipe up close: to the label of the pot right of the middle (column 3), 25 pt right and
+#   8 pt up, so the blade runs from under the middle pot to the right at a shallow slant and
+#   crosses that pot's soil line just above the board. More sideways than up is what counts.
+# - Wall cut: to the middle pot of shelf 2, so the blade rises through shelf 1 and 2's leaves.
+launch
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+
+openurl "pillie://debug/garden?shelves=4&planted=20"
+wait id gardenPot19 10
+wait label "Tomato, Leaves" 10
+expect text "Can is full"
+sleep 2
+
+record start
+tap --id gardenPot7
+wait id gardenCloserTitle 10
+wait text "3/5" 10
+expect id gardenCloserLabel3
+sleep 1
+drag gardenShears gardenCloserLabel2 30 -150 1
+wait id gardenToast 3
+expect text "Cut. It grows back with the next watering."
+expect text "Shelf 2"
+shot leaf-cut-up-close
+
+tap --id gardenCloserBack
+gone id gardenCloserTitle 10
+wait id gardenWaterAll 10
+tap --id gardenWaterAll
+wait text "All watered" 15
+sleep 1
+tap --id gardenPot7
+wait id gardenCloserTitle 10
+wait text "3/5" 10
+sleep 3
+shot leaf-grown-back
+
+drag gardenShears gardenCloserLabel3 25 -8 1
+wait text "Remove this plant?" 5
+expect id gardenRemoveConfirm
+sleep 1
+shot remove-asks
+tap --id gardenRemoveKeep
+gone text "Remove this plant?" 5
+expect id gardenCloserLabel3
+expect text "Shelf 2"
+sleep 1
+shot kept
+
+drag gardenShears gardenCloserLabel3 25 -8 1
+wait text "Remove this plant?" 5
+tap --id gardenRemoveConfirm
+wait text "Pot cleared" 5
+gone id gardenCloserLabel3 5
+sleep 1
+shot pot-cleared-up-close
+tap --id gardenCloserBack
+gone id gardenCloserTitle 10
+wait id gardenPot8 10
+wait label "Empty pot" 5
+record stop
+shot pot-cleared-on-the-wall
+
+openurl "pillie://debug/garden?days=12&missed=4"
+wait id gardenPot3 10
+wait label "Daisy, In bloom, Dried out" 10
+sleep 2
+record start
+tap --id gardenPot1
+wait id gardenCloserTitle 10
+wait text "2/5" 10
+expect id gardenCloserLabel2
+drag gardenShears gardenCloserLabel2 25 -8 1
+wait text "Pot cleared" 5
+expect-not text "Remove this plant?"
+gone id gardenCloserLabel2 5
+sleep 1
+record stop
+shot dead-pot-cleared
+
+tap --id gardenCloserBack
+gone id gardenCloserTitle 10
+openurl "pillie://debug/garden?shelves=4&planted=20"
+wait id gardenPot19 10
+sleep 2
+record start
+drag gardenShears gardenPot7 0 0 1
+wait id gardenToast 3
+expect text "Cut. It grows back with the next watering."
+expect id gardenStatus
+sleep 1
+record stop
+shot cut-on-the-wall
+
+openurl "pillie://debug/garden?shelves=4&planted=20"
+openurl pillie://debug/plus-home?lang=en
+openurl pillie://debug/garden?switch=off
