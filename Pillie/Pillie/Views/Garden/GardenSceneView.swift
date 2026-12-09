@@ -8,7 +8,7 @@ struct GardenSceneView: View {
     let scene: GardenScene
     let garden: Garden
     let layout: GardenLayout
-    /// The shelves wholly on screen. The board hides a shelf that is only partly in view.
+    /// The shelves wholly on screen, the ones a finger can reach.
     let shelvesInView: Range<Int>
     /// The shelf she is stepping closer to, drawn over the wall on its way and left out here.
     var shelfAway: Int?
@@ -47,9 +47,20 @@ struct GardenSceneView: View {
     }
 
     /// Top shelf first, so a tall plant on a lower shelf stands in front of the board above it.
+    /// A shelf on its way in or out is drawn as one faded picture, so its pots do not show through its leaves.
     private func draw(in context: inout GraphicsContext) {
-        for shelf in shelvesInView.reversed() where shelf != shelfAway {
-            Self.draw(shelf, of: scene, picture: scene.shelfPicture, in: &context)
+        for shelf in (0..<scene.layout.shelves).reversed() where shelf != shelfAway {
+            let presence = scene.layout.presence(of: shelf, atOffset: scene.scrollOffset)
+            guard presence > 0 else { continue }
+            guard presence < 1 else {
+                Self.draw(shelf, of: scene, picture: scene.shelfPicture, in: &context)
+                continue
+            }
+            var faded = context
+            faded.opacity = presence
+            faded.drawLayer { layer in
+                Self.draw(shelf, of: scene, picture: scene.shelfPicture, in: &layer)
+            }
         }
         PlantPainter.draw(scene.water, in: &context)
     }

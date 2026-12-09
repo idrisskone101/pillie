@@ -5,7 +5,7 @@ import UIKit
 /// finger meets a leaf, a tap for every drop that lands, and when a plant drinks a soft knock as it
 /// perks up, a medium one as it grows, and the success beat as a bloom opens. The shears snip
 /// with a rigid knock. Stepping back from a shelf is a soft tap as it sets off and a light one
-/// as it settles on the wall.
+/// as it settles on the wall. The wall scrolling on one shelf is a light tap too.
 @MainActor
 final class GardenFeedback {
     private let selection = UISelectionFeedbackGenerator()
@@ -22,6 +22,7 @@ final class GardenFeedback {
     func prepare() {
         selection.prepare()
         soft.prepare()
+        light.prepare()
         startEngine()
     }
 
@@ -39,6 +40,12 @@ final class GardenFeedback {
         guard now - lastBrush > 0.06 else { return }
         lastBrush = now
         selection.selectionChanged()
+    }
+
+    /// The wall has moved on one shelf.
+    func shelfStep() {
+        light.impactOccurred(intensity: 0.8)
+        light.prepare()
     }
 
     func lift() {

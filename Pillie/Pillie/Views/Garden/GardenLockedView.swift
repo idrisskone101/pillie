@@ -70,6 +70,7 @@ struct GardenLockedView: View {
                 .clipped()
                 .onChange(of: GardenLayout(width: area.size.width, shelves: garden.shelves, hasLockedShelf: false, viewport: area.size.height), initial: true) { _, next in
                     layout = next
+                    scene.scrolled(to: next.maxOffset)
                 }
         }
         .environment(\.layoutDirection, .leftToRight)

@@ -161,11 +161,35 @@ struct GardenLayout: Equatable {
         return lowest..<(highest + 1)
     }
 
-    /// Where a scroll comes to rest: the offset nearest `proposed` at which the lowest shelf in view
-    /// sits on the bottom edge, or the very top.
+    /// The offsets the wall rests at, top first: the very top, then each offset at which the
+    /// lowest shelf in view sits on the bottom edge.
+    var stops: [CGFloat] {
+        guard scrolls, rowHeight > 0 else { return [0] }
+        return [0] + stride(from: maxOffset, to: 0.5, by: -rowHeight).reversed()
+    }
+
     func restingOffset(near proposed: CGFloat) -> CGFloat {
-        guard scrolls, rowHeight > 0 else { return 0 }
-        let stops = stride(from: maxOffset, to: 0, by: -rowHeight).map { $0 } + [0]
-        return stops.min { abs($0 - proposed) < abs($1 - proposed) } ?? 0
+        stops.min { abs($0 - proposed) < abs($1 - proposed) } ?? 0
+    }
+
+    /// Where a swipe let go at `current` comes to rest: the stop nearest `proposed`, and no
+    /// further than the stops either side of `current`, so a flick never runs past a shelf.
+    func restingOffset(near proposed: CGFloat, from current: CGFloat) -> CGFloat {
+        let stops = stops
+        let before = stops.last { $0 <= current - Self.slack } ?? 0
+        let after = stops.first { $0 >= current + Self.slack } ?? maxOffset
+        return min(max(restingOffset(near: proposed), before), after)
+    }
+
+    /// How much of a shelf shows at `offset`, from 0 to 1. At a stop a shelf wholly in view shows
+    /// and any other is hidden, as on the board. Between two stops it is the share of the way, so
+    /// a shelf that arrives or leaves fades as it slides. Past either end the wall stays as it rests there.
+    func presence(of shelf: Int, atOffset offset: CGFloat) -> CGFloat {
+        let stops = stops
+        func shows(at stop: CGFloat) -> CGFloat { shelvesInView(atOffset: stop).contains(shelf) ? 1 : 0 }
+        guard let next = stops.firstIndex(where: { $0 >= offset }) else { return shows(at: maxOffset) }
+        guard next > 0 else { return shows(at: 0) }
+        let share = (offset - stops[next - 1]) / (stops[next] - stops[next - 1])
+        return shows(at: stops[next - 1]) * (1 - share) + shows(at: stops[next]) * share
     }
 }

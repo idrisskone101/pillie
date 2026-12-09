@@ -16,8 +16,8 @@ struct GardenView: View {
     @State private var closer = GardenCloser()
     @State private var screen = CGSize.zero
     @State private var layout = GardenLayout.empty
-    /// Changes only when a shelf comes wholly into view or leaves it, so a scroll redraws the
-    /// wall a few times, not every frame.
+    /// Changes only when a shelf comes wholly into view or leaves it, so a scroll lays the wall
+    /// out a few times, not every frame. The canvas alone is drawn every frame of a scroll.
     @State private var shelvesInView: Range<Int> = 0..<0
     @State private var planting = GardenPlanting.idle
     /// Her finger, in the screen's space, while she drags the packet.
@@ -215,7 +215,7 @@ struct GardenView: View {
         return GardenHint.Wear(store.scheduleSnapshot(for: store.today))
     }
 
-    /// The shelves scroll inside the wall and rest on whole shelves, lowest shelves first. The
+    /// The shelves scroll inside the wall one at a time and rest on whole shelves, lowest shelves first. The
     /// wall is a picture, so it reads left to right in every language.
     private var wall: some View {
         GeometryReader { area in
@@ -240,7 +240,7 @@ struct GardenView: View {
             }
             .defaultScrollAnchor(.bottom)
             .scrollBounceBehavior(.basedOnSize)
-            .scrollTargetBehavior(GardenShelfStops(layout: layout))
+            .scrollTargetBehavior(GardenShelfStops(layout: layout, scene: scene))
             .onChange(of: GardenLayout(width: area.size.width, shelves: garden.shelves, hasLockedShelf: garden.nextShelf != nil, viewport: area.size.height), initial: true) { _, next in
                 layout = next
             }
@@ -605,12 +605,15 @@ private extension GardenHint.Wear {
     }
 }
 
-/// Brings a scroll to rest on whole shelves (the board's `scroll-snap-align: end`).
+/// Brings a scroll to rest on whole shelves (the board's `scroll-snap-align: end`), one shelf on
+/// from where the finger let go.
 private struct GardenShelfStops: ScrollTargetBehavior {
     let layout: GardenLayout
+    let scene: GardenScene
 
     func updateTarget(_ target: inout ScrollTarget, context: TargetContext) {
-        target.rect.origin.y = layout.restingOffset(near: target.rect.minY)
+        let current = MainActor.assumeIsolated { scene.scrollOffset }
+        target.rect.origin.y = layout.restingOffset(near: target.rect.minY, from: current)
     }
 }
 
