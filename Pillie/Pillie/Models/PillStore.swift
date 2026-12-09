@@ -504,6 +504,17 @@ class PillStore {
         )
     }
 
+    /// The days after `day` up to today, oldest first, each with its verdict and the run
+    /// ending on it. The garden settles from these, so it counts what the streak counts.
+    func gardenDays(after day: DayStamp?) -> [GardenDay] {
+        GardenDay.days(
+            from: streakWalk(from: today, countingFirstAsTaken: false),
+            carried: activePack == nil ? 0 : streakCarry?.days ?? 0,
+            after: day,
+            today: DayStamp(today)
+        )
+    }
+
     /// The run ending on `currentDay`. A run that reaches `streakResetDate` unbroken
     /// goes on with the run a same-method reset carried over.
     private func streak(from currentDay: Date, countingFirstAsTaken: Bool) -> Int {

@@ -884,6 +884,7 @@ enum AnalyticsStep: String {
 
 enum AnalyticsScreen: String {
   case home
+  case garden
   case calendar
   case settings
 }

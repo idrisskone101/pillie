@@ -1,0 +1,16 @@
+{
+  "settle": {
+    "species": ["daisy", "tomato"],
+    "growth": [0.6, 1, 2, 3, 3.5, 4],
+    "dryness": [0, 1, 2, 3]
+  },
+  "impulse": { "growth": 4, "dryness": 0, "j": [30000, -10000], "steps": 120, "dt": 0.004166666666666667 },
+  "grow": { "from": [2, 0], "to": [4, 1], "frames": 90, "dt": 0.016666666666666666 },
+  "wind": { "growth": 4, "dryness": 0, "frames": 120, "dt": 0.016666666666666666 },
+  "finger": { "growth": 4, "dryness": 0, "frames": 40, "dt": 0.016666666666666666, "radius": 15, "from": [-60, -30], "to": [60, -170] },
+  "water": {
+    "growth": 4, "dryness": 0, "frames": 150, "dt": 0.016666666666666666,
+    "soil": [0, 0], "potWidth": 130, "shelfY": 60, "seed": 12345,
+    "emitFrames": 60, "spread": [-70, 70], "y": -260, "velocity": [6, 90], "radius": 2.4
+  }
+}

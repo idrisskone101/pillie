@@ -1,0 +1,372 @@
+import Observation
+import QuartzCore
+import SwiftUI
+
+/// The living shelves: one rig per planted pot, the water in the air, and the clock that moves them.
+///
+/// A plant nobody is touching rests as a picture and wakes when a finger, water or a gust reaches
+/// it, so a full garden costs about as much as the two or three plants that are moving. With
+/// nothing moving the clock stops.
+@MainActor
+@Observable
+final class GardenScene {
+    /// Counts simulated frames. The canvas reads it, so each frame redraws.
+    private(set) var frame = 0
+    private(set) var can: PouringCan?
+
+    @ObservationIgnored private(set) var layout = GardenLayout(width: 0, shelves: 1, showsNextShelf: false, minHeight: 0)
+    @ObservationIgnored private(set) var pots: [Int: Pot] = [:]
+    let water = GardenWater()
+    /// A pot has soaked up enough water for one watering. The owner answers with the plant as it now stands.
+    @ObservationIgnored var onSoaked: (Int) -> GardenPlant? = { _ in nil }
+
+    @ObservationIgnored private var parts: PlantParts?
+    @ObservationIgnored private var displayScale: CGFloat = 3
+    @ObservationIgnored private var calmMotion = false
+    @ObservationIgnored private var finger: Finger?
+    @ObservationIgnored private var gust: Gust?
+    @ObservationIgnored private var nextGust: TimeInterval = 2.5
+    @ObservationIgnored private var time: TimeInterval = 0
+    @ObservationIgnored private var random = SystemRandomNumberGenerator()
+    @ObservationIgnored private var link: CADisplayLink?
+    @ObservationIgnored private var gustTimer: Task<Void, Never>?
+    let feedback = GardenFeedback()
+
+    final class Pot {
+        let rig: PlantRig
+        var placement: RigPlacement
+        var still: Still?
+        var calmFor: TimeInterval = 0
+        var soakCooldown: TimeInterval = 0
+
+        struct Still {
+            let image: Image
+            let frame: CGRect
+        }
+
+        init(rig: PlantRig, placement: RigPlacement) {
+            self.rig = rig
+            self.placement = placement
+        }
+    }
+
+    struct PouringCan: Equatable {
+        var point: CGPoint
+        var velocity: CGVector = .zero
+        var held: TimeInterval = 0
+        var tilt: Double = 0
+        var tiltVelocity: Double = 0
+        var owed: Double = 0
+        let hasWater: Bool
+
+        static let width = 132 * GardenLayout.size
+        static var size: CGSize { CGSize(width: width, height: width * 230 / 349) }
+
+        var center: CGPoint {
+            CGPoint(x: point.x + 8 * GardenLayout.size, y: point.y - 46 * GardenLayout.size - Self.size.height / 2)
+        }
+
+        var isPouring: Bool { hasWater && tilt < -0.3 }
+
+        /// A point on the can picture, given as a share of its width and height.
+        func point(atShare share: CGPoint) -> CGPoint {
+            let local = CGPoint(x: (share.x - 0.5) * Self.size.width, y: (share.y - 0.5) * Self.size.height)
+            let turn = CGAffineTransform(rotationAngle: tilt)
+            let turned = local.applying(turn)
+            return CGPoint(x: center.x + turned.x, y: center.y + turned.y)
+        }
+    }
+
+    private struct Finger {
+        var point: CGPoint
+        var velocity: CGVector
+    }
+
+    /// A breath of wind crossing one shelf.
+    private struct Gust {
+        let shelf: Int
+        let start: TimeInterval
+        static let duration: TimeInterval = 3.2
+
+        func strength(at x: Double, width: Double, time: TimeInterval) -> Double {
+            let progress = (time - start) / Self.duration
+            let front = (progress * 1.6 - 0.3) * width
+            let distance = (x - front) / (width * 0.28)
+            return exp(-distance * distance) * sin(.pi * min(1, max(0, progress)))
+        }
+    }
+
+    // MARK: - State in
+
+    func configure(displayScale: CGFloat, calmMotion: Bool) {
+        self.displayScale = displayScale
+        self.calmMotion = calmMotion
+    }
+
+    /// Takes the garden as it stands. A plant whose stage changed while nobody watched is shown
+    /// already there: the garden never replays what was missed.
+    func adopt(_ garden: Garden, layout: GardenLayout) {
+        let moved = layout != self.layout
+        self.layout = layout
+        guard layout.width > 0, let parts = loadedParts() else { return }
+        for pot in pots.keys where garden.plants[pot] == nil { pots[pot] = nil }
+        for (index, plant) in garden.plants {
+            let placement = placement(for: index)
+            if let pot = pots[index], pot.rig.species == plant.species {
+                if moved {
+                    pot.placement = placement
+                    pot.still = nil
+                }
+                guard pot.rig.growthTarget != Double(plant.stage) || pot.rig.drynessTarget != Double(plant.dryness) else { continue }
+                pot.rig.settle(growth: Double(plant.stage), dryness: Double(plant.dryness))
+                pot.still = nil
+            } else {
+                let rig = PlantRig(species: plant.species, parts: parts, growth: Double(plant.stage), dryness: Double(plant.dryness))
+                pots[index] = Pot(rig: rig, placement: placement)
+            }
+        }
+        wake()
+    }
+
+    /// Takes a change she just made on screen, so the plants grow into it instead of jumping.
+    func grow(to garden: Garden) {
+        for (index, plant) in garden.plants {
+            guard let pot = pots[index] else { continue }
+            pot.rig.growthTarget = Double(plant.stage)
+            pot.rig.drynessTarget = Double(plant.dryness)
+        }
+        feedback.watered(bloomed: false)
+        wake()
+    }
+
+    // MARK: - Clock
+
+    func start() {
+        guard link == nil else { return }
+        let link = CADisplayLink(target: DisplayLinkTarget { [weak self] link in self?.tick(link) }, selector: #selector(DisplayLinkTarget.tick))
+        link.preferredFrameRateRange = PillieFrameRate.promotional
+        link.add(to: .main, forMode: .common)
+        self.link = link
+    }
+
+    func stop() {
+        link?.invalidate()
+        link = nil
+        gustTimer?.cancel()
+        gustTimer = nil
+        finger = nil
+        can = nil
+    }
+
+    private func wake() {
+        gustTimer?.cancel()
+        gustTimer = nil
+        link?.isPaused = false
+    }
+
+    private func tick(_ link: CADisplayLink) {
+        let dt = min(1.0 / 30, max(1.0 / 240, link.targetTimestamp - link.timestamp))
+        time += dt
+        pour(dt)
+        blow()
+        var awake = 0
+        for (index, pot) in pots {
+            let wind = gust.map { $0.shelf == index / Garden.potsPerShelf ? $0.strength(at: pot.placement.soil.x, width: Double(layout.width), time: time) : 0 } ?? 0
+            let tip = fingertip(over: pot)
+            let rained = isRainedOn(pot)
+            if pot.still != nil, tip == nil, !rained, wind < 0.02 { continue }
+            pot.still = nil
+            if pot.rig.step(dt: dt, time: time, wind: wind, finger: tip) { feedback.brush() }
+            soak(index, pot, dt: dt)
+            if pot.rig.isCalm, tip == nil, !rained, wind < 0.02 {
+                pot.calmFor += dt
+                if pot.calmFor > 0.4 { pot.still = picture(of: pot) }
+            } else {
+                pot.calmFor = 0
+            }
+            awake += pot.still == nil ? 1 : 0
+        }
+        let shelves = (0..<layout.shelves).map { Double(layout.plankFrame(shelf: $0).minY) + 3 }
+        let events = water.step(dt: dt, time: time, plants: pots.values.map { ($0.rig, $0.placement) }, shelves: shelves)
+        if events.patters > 0 { feedback.patter() }
+        frame &+= 1
+        if awake == 0, water.drops.isEmpty, water.specks.isEmpty, finger == nil, can == nil, gust == nil { rest() }
+    }
+
+    /// Stops the clock until the next gust is due.
+    private func rest() {
+        link?.isPaused = true
+        guard !calmMotion, gustTimer == nil else { return }
+        let wait = max(0.5, nextGust - time)
+        gustTimer = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(wait))
+            guard !Task.isCancelled, let self else { return }
+            self.time = max(self.time, self.nextGust)
+            self.wake()
+        }
+    }
+
+    private func blow() {
+        if let gust, time - gust.start > Gust.duration {
+            self.gust = nil
+            nextGust = time + .random(in: 5...9, using: &random)
+        }
+        guard gust == nil, !calmMotion, time >= nextGust, !pots.isEmpty else { return }
+        let shelves = Set(pots.keys.map { $0 / Garden.potsPerShelf })
+        guard let shelf = shelves.randomElement(using: &random) else { return }
+        gust = Gust(shelf: shelf, start: time)
+    }
+
+    // MARK: - Finger
+
+    func touch(at point: CGPoint, velocity: CGVector) {
+        if finger == nil { feedback.prepare() }
+        finger = Finger(point: point, velocity: velocity)
+        wake()
+    }
+
+    func liftFinger() {
+        finger = nil
+    }
+
+    private func fingertip(over pot: Pot) -> RigFinger? {
+        guard let finger else { return nil }
+        let soil = pot.placement.soil
+        let scale = pot.placement.scale
+        guard abs(Double(finger.point.x) - soil.x) < Double(layout.potSize.width) * 1.6,
+              abs(Double(finger.point.y) - soil.y) < Double(layout.rowHeight) * 1.2 else { return nil }
+        return RigFinger(
+            position: pot.placement.rigPoint(Vec2(x: Double(finger.point.x), y: Double(finger.point.y))),
+            velocity: Vec2(x: Double(finger.velocity.dx) / scale, y: Double(finger.velocity.dy) / scale),
+            radius: Self.fingerRadius / scale
+        )
+    }
+
+    /// Water is falling in this pot's column, between the shelf above and its own.
+    private func isRainedOn(_ pot: Pot) -> Bool {
+        let soil = pot.placement.soil
+        let reach = pot.placement.potWidth * 1.4
+        let top = soil.y - Double(layout.rowHeight) * 1.3
+        return water.drops.contains {
+            abs($0.position.x - soil.x) < reach && $0.position.y > top && $0.position.y < pot.placement.shelfY + 4
+        }
+    }
+
+    /// A fingertip is wider than this, but at shelf size a true-width one would flatten the plant.
+    private static let fingerRadius = 9.0
+
+    // MARK: - Water
+
+    func liftCan(at point: CGPoint, hasWater: Bool) {
+        can = PouringCan(point: point, hasWater: hasWater)
+        feedback.prepare()
+        feedback.lift()
+        wake()
+    }
+
+    func moveCan(to point: CGPoint, velocity: CGVector) {
+        can?.point = point
+        can?.velocity = velocity
+    }
+
+    func dropCan() {
+        can = nil
+    }
+
+    private static let roseHoles: [CGPoint] = [
+        CGPoint(x: 0.07, y: 0.14), CGPoint(x: 0.105, y: 0.20), CGPoint(x: 0.14, y: 0.26),
+        CGPoint(x: 0.085, y: 0.25), CGPoint(x: 0.13, y: 0.16),
+    ]
+
+    private func pour(_ dt: TimeInterval) {
+        guard var can else { return }
+        can.held += dt
+        let lean = can.hasWater ? -0.52 : -0.16
+        let target = lean * ramp(can.held, 0, 0.2) + clamp(Double(can.velocity.dx) * 0.0005, -0.18, 0.18)
+        can.tiltVelocity += (180 * (target - can.tilt) - 17 * can.tiltVelocity) * dt
+        can.tilt += can.tiltVelocity * dt
+        if can.isPouring {
+            let size = Double(GardenLayout.size)
+            can.owed += dt * 64
+            while can.owed > 1 {
+                can.owed -= 1
+                let hole = Int.random(in: Self.roseHoles.indices, using: &random)
+                let mouth = can.point(atShare: Self.roseHoles[hole])
+                water.emit(
+                    at: Vec2(x: Double(mouth.x) + Double.random(in: -0.75...0.75, using: &random), y: Double(mouth.y)),
+                    velocity: Vec2(
+                        x: (-52 + Double(hole) * 7 + Double.random(in: -4.5...4.5, using: &random)) * size + Double(can.velocity.dx) * 0.3,
+                        y: (78 + Double(hole) * 6 + Double.random(in: 0...26, using: &random)) * size + Double(can.velocity.dy) * 0.2
+                    ),
+                    radius: (1.9 + Double.random(in: 0...1.1, using: &random)) * 0.8
+                )
+            }
+        }
+        self.can = can
+    }
+
+    private func soak(_ index: Int, _ pot: Pot, dt: TimeInterval) {
+        pot.soakCooldown = max(0, pot.soakCooldown - dt)
+        guard pot.rig.water >= 1, pot.soakCooldown <= 0 else { return }
+        pot.rig.water = 0
+        pot.soakCooldown = 1.1
+        guard let plant = onSoaked(index) else { return }
+        let grew = Double(plant.stage) > pot.rig.growthTarget
+        pot.rig.growthTarget = Double(plant.stage)
+        pot.rig.drynessTarget = Double(plant.dryness)
+        feedback.watered(bloomed: grew && plant.stage == GardenPlant.fullyGrown)
+    }
+
+    // MARK: - Pictures
+
+    private func placement(for pot: Int) -> RigPlacement {
+        let soil = layout.soilPoint(pot)
+        return RigPlacement(
+            soil: Vec2(x: Double(soil.x), y: Double(soil.y)),
+            scale: Double(layout.plantScale),
+            potWidth: Double(layout.potSize.width),
+            shelfY: Double(layout.plankFrame(shelf: pot / Garden.potsPerShelf).minY)
+        )
+    }
+
+    /// The reach of the tallest, widest plant around its soil point, in rig units.
+    private static let plantBox = CGRect(x: -190, y: -300, width: 380, height: 340)
+
+    private func picture(of pot: Pot) -> Pot.Still? {
+        let scale = pot.placement.scale
+        let box = Self.plantBox.applying(CGAffineTransform(scaleX: scale, y: scale))
+        var local = pot.placement
+        local.soil = Vec2(x: Double(-box.minX), y: Double(-box.minY))
+        let rig = pot.rig
+        let renderer = ImageRenderer(
+            content: Canvas { context, _ in PlantPainter.draw(rig, at: local, in: &context) }
+                .frame(width: box.width, height: box.height)
+        )
+        renderer.scale = displayScale
+        guard let image = renderer.cgImage else { return nil }
+        return Pot.Still(
+            image: Image(decorative: image, scale: displayScale),
+            frame: box.offsetBy(dx: pot.placement.soil.x, dy: pot.placement.soil.y)
+        )
+    }
+
+    private func loadedParts() -> PlantParts? {
+        if let parts { return parts }
+        guard let url = Bundle.main.url(forResource: "GardenParts", withExtension: "json"),
+              let data = try? Data(contentsOf: url) else { return nil }
+        parts = try? PlantParts(data: data)
+        return parts
+    }
+}
+
+private final class DisplayLinkTarget: NSObject {
+    private let onTick: (CADisplayLink) -> Void
+
+    init(onTick: @escaping (CADisplayLink) -> Void) {
+        self.onTick = onTick
+    }
+
+    @objc func tick(_ link: CADisplayLink) {
+        onTick(link)
+    }
+}

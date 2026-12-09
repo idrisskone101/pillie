@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Proves the Swift plant rig matches the prototype engine: builds the pure-Swift rig with swift-dump,
+# runs both, and compares. Needs swiftc (Linux toolchain is fine) and Node 22.
+# Usage: scripts/garden-rig/run.sh [path/to/engine.js]
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+app="$here/../../Pillie"
+plant="$app/Views/Garden/Plant"
+parts="$app/Resources/GardenParts.json"
+engine="${1:-/home/user/garden-proto/rig2/engine.js}"
+node="${NODE:-$(command -v node || echo /opt/node22/bin/node)}"
+swiftc="${SWIFTC:-$(command -v swiftc || echo /opt/swift/usr/bin/swiftc)}"
+out="${TMPDIR:-/tmp}/garden-rig"
+mkdir -p "$out"
+
+sources=()
+for f in "$plant"/*.swift; do
+  grep -q '^import SwiftUI' "$f" || sources+=("$f")
+done
+"$swiftc" -O -swift-version 5 -module-name GardenRig -o "$out/swift-dump" "${sources[@]}" "$here/swift-dump/main.swift"
+
+"$out/swift-dump" "$here/cases.json" "$parts" > "$out/swift.json"
+"$node" "$here/js-reference.mjs" "$engine" "$parts" > "$out/js32.json"
+FLOAT64=1 "$node" "$here/js-reference.mjs" "$engine" "$parts" > "$out/js64.json"
+"$node" "$here/compare.mjs" "$out/js32.json" "$out/js64.json" "$out/swift.json"
