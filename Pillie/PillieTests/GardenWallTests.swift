@@ -82,6 +82,17 @@ struct GardenWallTests {
         #expect(six.shelvesInView(atOffset: 0) == 2..<6)
     }
 
+    @Test("Under the largest text a wall shorter than a shelf still shows one whole shelf")
+    func shortWall() {
+        let short = GardenLayout(width: 402, shelves: 3, hasLockedShelf: false, viewport: 70)
+        #expect(short.rowHeight == 70)
+        #expect(short.shelvesInView(atOffset: short.maxOffset) == 0..<1)
+        #expect(short.shelvesInView(atOffset: short.restingOffset(near: 0)) == 2..<3)
+        let room = GardenLayout(width: 402, shelves: 3, hasLockedShelf: false, viewport: 120)
+        #expect(room.shelvesInView(atOffset: room.maxOffset) == 0..<1)
+        #expect(room.rowHeight > 90)
+    }
+
     @Test("The wall rests on whole shelves")
     func restsOnWholeShelves() {
         let six = GardenLayout(width: 390, shelves: 6, hasLockedShelf: false, viewport: 480)
