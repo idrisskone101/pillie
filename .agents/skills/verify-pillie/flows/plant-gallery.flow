@@ -26,7 +26,7 @@ shot daisy-dried
 openurl "pillie://debug/plants?plant=daisy&stage=4&dry=4"
 wait label "daisy, Grown, Dead" 10
 shot daisy-dead
-gesture scroll-down
+swipe --start-x 200 --start-y 780 --end-x 200 --end-y 480 --duration 0.6
 wait id plantGalleryStates 10
 shot daisy-every-state
 
@@ -54,7 +54,7 @@ shot tomato-dried
 openurl "pillie://debug/plants?plant=tomato&stage=4&dry=4"
 wait label "tomato, Grown, Dead" 10
 shot tomato-dead
-gesture scroll-down
+swipe --start-x 200 --start-y 780 --end-x 200 --end-y 480 --duration 0.6
 wait id plantGalleryStates 10
 shot tomato-every-state
 
@@ -64,7 +64,8 @@ wait label "daisy, Grown, Fresh" 10
 sleep 2
 shot daisy-grown-resting
 record start
-swipe --start-x 110 --start-y 400 --end-x 300 --end-y 330 --duration 1.2
+sleep 1
+swipe --start-x 110 --start-y 400 --end-x 300 --end-y 330 --duration 2
 swipe --start-x 300 --start-y 330 --end-x 110 --end-y 380 --duration 0.4
 shot daisy-pushed
 sleep 4

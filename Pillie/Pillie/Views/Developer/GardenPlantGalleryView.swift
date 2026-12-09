@@ -44,43 +44,50 @@ struct GardenPlantGalleryView: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+        VStack(spacing: 16) {
+            VStack(spacing: 16) {
+                // The pot stays out of the scroll view, so a drag on it is always a finger on the plant.
                 picker("plantGallerySpecies", selection: $species, options: PlantSpecies.allCases) { $0.rawValue.capitalized }
                 plant
-                picker("plantGalleryStage", selection: $stage, options: Array(GardenPlantGalleryPot.stages.indices)) {
-                    GardenPlantGalleryPot.stages[$0]
-                }
-                picker("plantGalleryCondition", selection: $dryness, options: Array(GardenPlantGalleryPot.conditions.indices)) {
-                    GardenPlantGalleryPot.conditions[$0]
-                }
-                HStack(spacing: 12) {
-                    picker("plantGalleryTool", selection: $tool, options: Tool.allCases, title: \.rawValue)
-                    Button {
-                        pot.rain()
-                        resting = false
-                    } label: {
-                        Text(verbatim: "Water")
-                            .font(.pillie(15, weight: .semibold))
-                            .foregroundStyle(.white)
-                            .padding(.horizontal, 18)
-                            .frame(height: 32)
-                            .background(Capsule().fill(PillieTheme.textPrimary))
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("plantGalleryWater")
-                }
-                Text(verbatim: "Every state")
-                    .font(.pillie(14, weight: .semibold))
-                    .foregroundStyle(PillieTheme.textMuted)
-                GardenPlantGalleryStrip(species: species) { state in
-                    stage = state.stage
-                    dryness = state.dryness
-                }
             }
             .padding(.horizontal, PillieTheme.screenHorizontalPadding)
             .padding(.top, 8)
-            .padding(.bottom, PillieTheme.scrollBottomPaddingDefault)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    picker("plantGalleryStage", selection: $stage, options: Array(GardenPlantGalleryPot.stages.indices)) {
+                        GardenPlantGalleryPot.stages[$0]
+                    }
+                    picker("plantGalleryCondition", selection: $dryness, options: Array(GardenPlantGalleryPot.conditions.indices)) {
+                        GardenPlantGalleryPot.conditions[$0]
+                    }
+                    HStack(spacing: 12) {
+                        picker("plantGalleryTool", selection: $tool, options: Tool.allCases, title: \.rawValue)
+                        Button {
+                            pot.rain()
+                            resting = false
+                        } label: {
+                            Text(verbatim: "Water")
+                                .font(.pillie(15, weight: .semibold))
+                                .foregroundStyle(.white)
+                                .padding(.horizontal, 18)
+                                .frame(height: 32)
+                                .background(Capsule().fill(PillieTheme.textPrimary))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("plantGalleryWater")
+                    }
+                    Text(verbatim: "Every state")
+                        .font(.pillie(14, weight: .semibold))
+                        .foregroundStyle(PillieTheme.textMuted)
+                    GardenPlantGalleryStrip(species: species) { state in
+                        stage = state.stage
+                        dryness = state.dryness
+                    }
+                }
+                .padding(.horizontal, PillieTheme.screenHorizontalPadding)
+                .padding(.top, 8)
+                .padding(.bottom, PillieTheme.scrollBottomPaddingDefault)
+            }
         }
         .background(PillieTheme.bg.ignoresSafeArea())
         .navigationTitle(Text(verbatim: "Plants"))
