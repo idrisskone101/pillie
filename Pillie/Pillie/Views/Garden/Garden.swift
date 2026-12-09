@@ -105,6 +105,14 @@ struct Garden: Codable, Equatable {
         return plant.watered?.day != can
     }
 
+    var potsToWater: [Int] { plants.keys.filter(canWater).sorted() }
+
+    /// Some plant already drank the water in the can.
+    var hasPouredToday: Bool {
+        guard let can else { return false }
+        return plants.values.contains { $0.watered?.day == can }
+    }
+
     // MARK: - Settling
 
     /// Works the log out against what the garden already applied. `days` is oldest first, ends on

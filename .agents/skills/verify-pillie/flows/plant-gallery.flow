@@ -1,7 +1,7 @@
 # The plant gallery (ENG-282, GardenPlantGalleryView.swift): daisy and tomato at every
 # stage and condition, to compare with the board "Every plant, every state" (section 19).
 # Then a finger dragged across a grown plant, a leaf cut with the shears, and water growing it back.
-# Then every plant the rig draws on one sheet (ENG-283), and five of them through every state.
+# Then each batch of 24 plants on one sheet (ENG-283, ENG-284), and five of each through every state.
 launch
 openurl "pillie://debug/plants?plant=daisy&stage=0&dry=0"
 wait label "daisy, Planted, Fresh" 15
@@ -82,7 +82,7 @@ tap --id plantGalleryWater
 sleep 5
 shot daisy-regrown
 
-# Every drawn plant on one sheet: grown, then budding, leaves, wilting and dead.
+# The first 24 plants on one sheet: grown, then budding, leaves, wilting and dead.
 openurl "pillie://debug/plants?sheet=1&stage=4&dry=0"
 wait label "chives" 15
 sleep 2
@@ -149,6 +149,142 @@ swipe --start-x 200 --start-y 780 --end-x 200 --end-y 640 --duration 0.6
 wait id plantGalleryStates 10
 sleep 1
 shot pea-every-state
+
+# The second 24 plants on one sheet (ENG-284), in the same states.
+openurl "pillie://debug/plants?sheet=2&stage=4&dry=0"
+wait id plantGallerySheet.dill 15
+sleep 2
+shot sheet2-grown
+openurl "pillie://debug/plants?sheet=2&stage=3&dry=0"
+wait id plantGallerySheet.dill 10
+sleep 2
+shot sheet2-budding
+openurl "pillie://debug/plants?sheet=2&stage=2&dry=0"
+wait id plantGallerySheet.dill 10
+sleep 2
+shot sheet2-leaves
+openurl "pillie://debug/plants?sheet=2&stage=1&dry=0"
+wait id plantGallerySheet.dill 10
+sleep 2
+shot sheet2-sprout
+openurl "pillie://debug/plants?sheet=2&stage=4&dry=2"
+wait id plantGallerySheet.dill 10
+sleep 2
+shot sheet2-wilting
+openurl "pillie://debug/plants?sheet=2&stage=4&dry=4"
+wait id plantGallerySheet.dill 10
+sleep 2
+shot sheet2-dead
+
+# Five of the second 24, each with a part the first batch does not have, at every stage and condition.
+openurl "pillie://debug/plants?plant=foxglove&stage=4&dry=0"
+wait label "foxglove, Grown, Fresh" 10
+sleep 2
+shot foxglove-grown
+swipe --start-x 200 --start-y 780 --end-x 200 --end-y 640 --duration 0.6
+wait id plantGalleryStates 10
+sleep 1
+shot foxglove-every-state
+openurl "pillie://debug/plants?plant=hydrangea&stage=4&dry=0"
+wait label "hydrangea, Grown, Fresh" 10
+sleep 2
+shot hydrangea-grown
+swipe --start-x 200 --start-y 780 --end-x 200 --end-y 640 --duration 0.6
+wait id plantGalleryStates 10
+sleep 1
+shot hydrangea-every-state
+openurl "pillie://debug/plants?plant=pumpkin&stage=4&dry=0"
+wait label "pumpkin, Grown, Fresh" 10
+sleep 2
+shot pumpkin-grown
+swipe --start-x 200 --start-y 780 --end-x 200 --end-y 640 --duration 0.6
+wait id plantGalleryStates 10
+sleep 1
+shot pumpkin-every-state
+openurl "pillie://debug/plants?plant=corn&stage=4&dry=0"
+wait label "corn, Grown, Fresh" 10
+sleep 2
+shot corn-grown
+swipe --start-x 200 --start-y 780 --end-x 200 --end-y 640 --duration 0.6
+wait id plantGalleryStates 10
+sleep 1
+shot corn-every-state
+openurl "pillie://debug/plants?plant=sweetpea&stage=4&dry=0"
+wait label "sweetpea, Grown, Fresh" 10
+sleep 2
+shot sweetpea-grown
+swipe --start-x 200 --start-y 780 --end-x 200 --end-y 640 --duration 0.6
+wait id plantGalleryStates 10
+sleep 1
+shot sweetpea-every-state
+
+# The last 24 plants (ENG-285) on one sheet: grown, then budding, leaves, sprout, wilting and dead.
+openurl "pillie://debug/plants?sheet=3&stage=4&dry=0"
+wait id plantGallerySheet.bay 15
+sleep 2
+shot sheet3-grown
+openurl "pillie://debug/plants?sheet=3&stage=3&dry=0"
+wait id plantGallerySheet.bay 10
+sleep 2
+shot sheet3-budding
+openurl "pillie://debug/plants?sheet=3&stage=2&dry=0"
+wait id plantGallerySheet.bay 10
+sleep 2
+shot sheet3-leaves
+openurl "pillie://debug/plants?sheet=3&stage=1&dry=0"
+wait id plantGallerySheet.bay 10
+sleep 2
+shot sheet3-sprout
+openurl "pillie://debug/plants?sheet=3&stage=4&dry=2"
+wait id plantGallerySheet.bay 10
+sleep 2
+shot sheet3-wilting
+openurl "pillie://debug/plants?sheet=3&stage=4&dry=4"
+wait id plantGallerySheet.bay 10
+sleep 2
+shot sheet3-dead
+
+# Five of the last 24, each built a different way, at every stage and condition.
+openurl "pillie://debug/plants?plant=iris&stage=4&dry=0"
+wait label "iris, Grown, Fresh" 10
+sleep 2
+shot iris-grown
+swipe --start-x 200 --start-y 780 --end-x 200 --end-y 640 --duration 0.6
+wait id plantGalleryStates 10
+sleep 1
+shot iris-every-state
+openurl "pillie://debug/plants?plant=fuchsia&stage=4&dry=0"
+wait label "fuchsia, Grown, Fresh" 10
+sleep 2
+shot fuchsia-grown
+swipe --start-x 200 --start-y 780 --end-x 200 --end-y 640 --duration 0.6
+wait id plantGalleryStates 10
+sleep 1
+shot fuchsia-every-state
+openurl "pillie://debug/plants?plant=lilyvalley&stage=4&dry=0"
+wait label "lilyvalley, Grown, Fresh" 10
+sleep 2
+shot lilyvalley-grown
+swipe --start-x 200 --start-y 780 --end-x 200 --end-y 640 --duration 0.6
+wait id plantGalleryStates 10
+sleep 1
+shot lilyvalley-every-state
+openurl "pillie://debug/plants?plant=zucchini&stage=4&dry=0"
+wait label "zucchini, Grown, Fresh" 10
+sleep 2
+shot zucchini-grown
+swipe --start-x 200 --start-y 780 --end-x 200 --end-y 640 --duration 0.6
+wait id plantGalleryStates 10
+sleep 1
+shot zucchini-every-state
+openurl "pillie://debug/plants?plant=lemon&stage=4&dry=0"
+wait label "lemon, Grown, Fresh" 10
+sleep 2
+shot lemon-grown
+swipe --start-x 200 --start-y 780 --end-x 200 --end-y 640 --duration 0.6
+wait id plantGalleryStates 10
+sleep 1
+shot lemon-every-state
 
 # The same gallery from the Developer menu.
 launch

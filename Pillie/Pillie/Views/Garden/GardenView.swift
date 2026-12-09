@@ -31,13 +31,7 @@ struct GardenView: View {
                 .padding(.top, PillieTheme.tabRootTopPadding)
                 .padding(.bottom, 10)
             wall
-            GardenTray(
-                water: garden.water,
-                hint: GardenHint(garden, isBreakDay: isBreakDay),
-                canIsLifted: scene.can != nil,
-                canDrag: canDrag,
-                onCanTap: waterEveryPlant
-            )
+            GardenTray(hint: hint, canIsLifted: scene.can != nil, canDrag: canDrag, onWaterAll: scene.startRain)
             .padding(.horizontal, 14)
             .padding(.top, 10)
             .padding(.bottom, 14)
@@ -56,15 +50,21 @@ struct GardenView: View {
             showShelves()
         }
         .onAppear {
-            scene.onSoaked = { pot in gardenStore.water(pot) ? gardenStore.garden.plants[pot] : nil }
+            scene.onWatered = { pots in gardenStore.water(pots) }
         }
         .sheet(item: $shelfOffer, onDismiss: revealOpenedShelf) { offer in
             GardenShelfSheet(offer: offer, onOpen: openShelf)
         }
     }
 
-    private var isBreakDay: Bool {
-        store.scheduleSnapshot(for: store.today)?.countsTowardAdherence == false
+    private var hint: GardenHint {
+        GardenHint(
+            garden,
+            isBreakDay: store.scheduleSnapshot(for: store.today)?.countsTowardAdherence == false,
+            canIsLifted: scene.can != nil,
+            rainShelf: scene.rainingShelf,
+            pillTakenAt: store.takenAt(on: store.today)
+        )
     }
 
     /// The shelves scroll inside the wall and rest on whole shelves, lowest shelves first. The
@@ -157,6 +157,7 @@ struct GardenView: View {
     private var canDrag: some Gesture {
         DragGesture(minimumDistance: 6, coordinateSpace: .named(Self.space))
             .onChanged { drag in
+                guard scene.rainingShelf == nil else { return }
                 if scene.can == nil {
                     scene.liftCan(at: scenePoint(drag.location), hasWater: garden.water == .full)
                     if garden.water != .full { scene.feedback.refused() }
@@ -177,16 +178,6 @@ struct GardenView: View {
                 .allowsHitTesting(false)
                 .accessibilityHidden(true)
         }
-    }
-
-    /// The can's tap, and VoiceOver's way to water: every plant drinks at once.
-    private func waterEveryPlant() {
-        guard garden.water == .full else {
-            scene.feedback.refused()
-            return
-        }
-        for pot in garden.plants.keys.sorted() { gardenStore.water(pot) }
-        scene.grow(to: gardenStore.garden)
     }
 
     /// VoiceOver's way to plant, from a pot's actions.

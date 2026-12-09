@@ -1,7 +1,8 @@
 import UIKit
 
-/// The garden's touch language: a tick when a finger meets a leaf, a patter while water lands,
-/// a soft knock when a plant drinks, and the success beat for a bloom.
+/// The garden's touch language, by the prototype's names (`HAP` in the engine): a tick when a
+/// finger meets a leaf, a patter while water lands, and when a plant drinks a soft knock as it
+/// perks up, a medium one as it grows, and the success beat as a bloom opens.
 @MainActor
 final class GardenFeedback {
     private let selection = UISelectionFeedbackGenerator()
@@ -30,12 +31,21 @@ final class GardenFeedback {
         soft.impactOccurred(intensity: 0.35)
     }
 
-    func watered(bloomed: Bool) {
-        if bloomed {
-            notification.notificationOccurred(.success)
-        } else {
-            medium.impactOccurred(intensity: 0.7)
+    /// What one drink did to a plant.
+    enum Drink {
+        case perkedUp, grew, bloomed
+    }
+
+    func drank(_ drink: Drink) {
+        switch drink {
+        case .perkedUp: soft.impactOccurred()
+        case .grew: medium.impactOccurred()
+        case .bloomed: notification.notificationOccurred(.success)
         }
+    }
+
+    func rainStarts() {
+        soft.impactOccurred()
     }
 
     func planted() {
