@@ -4,7 +4,8 @@ import Testing
 
 /// The garden's events as PostHog receives them (ENG-301): through `ProductAnalyticsTelemetry`,
 /// `AnalyticsManager` and the client, with every property. When each is sent, and only once, is
-/// `GardenReportTests`, which runs on Linux.
+/// `GardenReportTests`, which runs on Linux. Serialized because the store tests set the garden switch.
+@Suite(.serialized)
 struct GardenAnalyticsTests {
     // Process-lifetime retention: deallocating a @MainActor class mid-test crashes the Xcode 27 beta host.
     private static var kept: [AnyObject] = []
@@ -14,17 +15,29 @@ struct GardenAnalyticsTests {
     )
 
     private func capture(_ send: (ProductAnalyticsTelemetry) -> Void) -> [ProductAnalyticsSpy.Event] {
+        let (telemetry, client) = spied()
+        send(telemetry)
+        return client.events
+    }
+
+    /// Telemetry through the real `AnalyticsManager` into a spy client.
+    private func spied() -> (ProductAnalyticsTelemetry, ProductAnalyticsSpy) {
         let client = ProductAnalyticsSpy()
-        let defaults = UserDefaults(suiteName: "GardenAnalyticsTests.\(UUID().uuidString)")!
+        let defaults = Self.freshDefaults()
         let analytics = AnalyticsManager(
             defaults: defaults,
             client: client,
             infoDictionary: ["PostHogProjectToken": "test-token", "PostHogHost": "https://us.i.posthog.com"]
         )
-        Self.kept += [defaults, analytics]
+        Self.kept += [analytics, client]
         analytics.configure()
-        send(ProductAnalyticsTelemetry(analytics: analytics, isPlus: { true }, acquisitionSource: { nil }))
-        return client.events
+        return (ProductAnalyticsTelemetry(analytics: analytics, isPlus: { true }, acquisitionSource: { nil }), client)
+    }
+
+    private static func freshDefaults() -> UserDefaults {
+        let defaults = UserDefaults(suiteName: "GardenAnalyticsTests.\(UUID().uuidString)")!
+        kept.append(defaults)
+        return defaults
     }
 
     private func sent(_ event: GardenEvent, person: GardenPersonState? = nil) -> ProductAnalyticsSpy.Event? {
@@ -140,6 +153,14 @@ struct GardenAnalyticsTests {
         ])
     }
 
+    @Test func aGrownPlantWithoutItsCansDaySendsNoDays() {
+        #expect(sent(.plantGrown(.basil, days: nil))?.properties == [
+            "plant": .string("basil"),
+            "group": .string("herbs"),
+            "is_plus": .bool(true),
+        ])
+    }
+
     @Test func gardenPlantCut() {
         let event = sent(.plantCut(.clearDead, .daisy, stage: .budding))
         #expect(event?.name == "garden_plant_cut")
@@ -234,6 +255,16 @@ struct GardenAnalyticsTests {
         ])
     }
 
+    @Test func aCanBoughtWithNoOfferSendsNoMissedDays() {
+        #expect(sent(.canBought(cans: 1, missedDays: nil, keptStreak: false, seeds: 4))?.properties == [
+            "surface": .string("garden"),
+            "cans": .int(1),
+            "kept_streak": .bool(false),
+            "seeds": .int(4),
+            "is_plus": .bool(true),
+        ])
+    }
+
     @Test func gardenLockedViewed() {
         let event = sent(.lockedViewed(plantsAlive: 2, seeds: 9, hadPlus: true))
         #expect(event?.name == "garden_locked_viewed")
@@ -293,6 +324,132 @@ struct GardenAnalyticsTests {
         #expect(off.map(\.name) == ["app_launched"])
         #expect(off.first?.personProperties == [:])
     }
+
+    // MARK: - Through the store
+
+    #if DEBUG
+    /// Day 4 of a run that planted a daisy on day 1 and watered it on days 1 to 3: the next can grows it.
+    private static func daisyAboutToGrow() -> Garden {
+        let calendar = Calendar(identifier: .gregorian)
+        let days = (1...4).map { number in
+            GardenDay(
+                day: DayStamp(calendar.date(from: DateComponents(year: 2026, month: 12, day: number)) ?? .distantPast, calendar: calendar),
+                kind: .onTrack,
+                streak: number
+            )
+        }
+        var garden = Garden()
+        for end in 1...4 {
+            _ = garden.follow(Array(days[..<end]), today: days[end - 1].day, hasPlus: true)
+            if end == 1 { _ = garden.plant(.daisy, in: 0) }
+            if end < 4 { _ = garden.pour(0) }
+        }
+        return garden
+    }
+
+    private static func savedDefaults(_ garden: Garden) throws -> UserDefaults {
+        let defaults = freshDefaults()
+        defaults.set(try JSONEncoder().encode(garden), forKey: "garden.v2")
+        return defaults
+    }
+
+    private func withSwitch<Result>(_ on: Bool, _ body: () throws -> Result) rethrows -> Result {
+        let was = GardenSwitch.isOn
+        GardenSwitch.isOn = on
+        defer { GardenSwitch.isOn = was }
+        return try body()
+    }
+
+    @Test func aStoreSendsItsBatchWithThePersonOnTheFirstEventOnly() throws {
+        let defaults = try Self.savedDefaults(Self.daisyAboutToGrow())
+        let (telemetry, client) = spied()
+        withSwitch(true) {
+            let store = GardenStore(defaults: defaults, telemetry: telemetry)
+            Self.kept.append(store)
+            store.setWatersItself(true)
+        }
+        #expect(client.events == [
+            ProductAnalyticsSpy.Event(
+                name: "settings_change_saved",
+                properties: [
+                    "source": .string("settings"),
+                    "setting": .string("garden_waters_itself"),
+                    "enabled": .bool(true),
+                    "is_plus": .bool(true),
+                ],
+                personProperties: [
+                    "garden_state": .string("grown"),
+                    "garden_plants_alive": .int(1),
+                    "garden_shelves_open": .int(1),
+                ]
+            ),
+            ProductAnalyticsSpy.Event(
+                name: "garden_plant_grown",
+                properties: ["plant": .string("daisy"), "group": .string("flowers"), "days": .int(3), "is_plus": .bool(true)],
+                personProperties: [:]
+            ),
+            ProductAnalyticsSpy.Event(
+                name: "garden_watered",
+                properties: ["method": .string("auto"), "plants_watered": .int(1), "plants_grew": .int(1), "is_plus": .bool(true)],
+                personProperties: [:]
+            ),
+        ])
+    }
+
+    @Test func aStoreSavesItsReportSoTheNextStoreSendsNothingTwice() throws {
+        let defaults = try Self.savedDefaults(Self.daisyAboutToGrow())
+        let (telemetry, client) = spied()
+        withSwitch(true) {
+            let first = GardenStore(defaults: defaults, telemetry: telemetry)
+            first.setWatersItself(true)
+            let next = GardenStore(defaults: defaults, telemetry: telemetry)
+            Self.kept += [first, next]
+            next.setWatersItself(true)
+        }
+        #expect(client.events.suffix(1) == [
+            ProductAnalyticsSpy.Event(
+                name: "settings_change_saved",
+                properties: [
+                    "source": .string("settings"),
+                    "setting": .string("garden_waters_itself"),
+                    "enabled": .bool(true),
+                    "is_plus": .bool(true),
+                ],
+                personProperties: [:]
+            ),
+        ])
+        #expect(client.events.map(\.name) == ["settings_change_saved", "garden_plant_grown", "garden_watered", "settings_change_saved"])
+    }
+
+    @Test func aStoreWithTheSwitchOffSendsNothing() throws {
+        let defaults = try Self.savedDefaults(Self.daisyAboutToGrow())
+        let (telemetry, client) = spied()
+        withSwitch(false) {
+            let store = GardenStore(defaults: defaults, telemetry: telemetry)
+            Self.kept.append(store)
+            store.setWatersItself(true)
+            store.saw(.tab(.tab))
+            store.saw(.homeCard)
+        }
+        #expect(client.events == [])
+    }
+
+    /// SwiftUI may build a store more than once for one screen, so only the launch reports a
+    /// garden that does not read.
+    @Test func aGardenThatDoesNotReadIsReportedOnceAtLaunch() {
+        let defaults = Self.freshDefaults()
+        defaults.set(Data("not a garden".utf8), forKey: "garden.v2")
+        let (telemetry, client) = spied()
+        withSwitch(true) {
+            Self.kept += [GardenStore(defaults: defaults, telemetry: telemetry), GardenStore(defaults: defaults, telemetry: telemetry)]
+            #expect(client.events == [])
+            _ = GardenStore.launchPerson(defaults: defaults, telemetry: telemetry)
+        }
+        #expect(client.events.map(\.name) == ["app_error"])
+        #expect(client.events.first?.properties["domain"] == .string("garden"))
+        #expect(client.events.first?.properties["operation"] == .string("read"))
+    }
+    #endif
 
     // MARK: - Failures and privacy
 

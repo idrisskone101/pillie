@@ -526,7 +526,9 @@ change and every look to `GardenReport` (`Services/GardenReport.swift`), which s
 once and remembers what it sent under `garden.report.v1`. A debug link replaces that memory
 with a baseline of the sample, so each link starts with today's once-a-day looks unsent.
 `PillieTests/GardenReportTests.swift` proves the rules on Linux (`scripts/garden-rules/run.sh`);
-`PillieTests/GardenAnalyticsTests.swift` proves every name and property through the client.
+`PillieTests/GardenAnalyticsTests.swift` proves every name and property through the client, and a
+real `GardenStore`'s batches through it. `MainTabs` reports Home on screen when Home is the
+selected tab in the foreground, again on a new day, never while another tab is showing.
 
 A Debug build has no PostHog token, so each capture is logged instead, one line per event,
 properties sorted, person properties after them as `$set.key=value`:
@@ -556,6 +558,7 @@ A walk that sends each event the simulator can reach once:
 | `pillie://debug/garden?menu=1`, `#seedTile.daisy`, `#seedMenuPlant`, an empty pot | `garden_seed_menu_opened`, `garden_plant_planted` |
 | `pillie://debug/garden?days=12&missed=2&seeds=22`, `#gardenBuyCan`, `#gardenCanBuy` | `garden_can_offer_viewed surface=garden missed_days=2`, `garden_can_bought cans=2`, `garden_condition_changed reason=can` |
 | `#tabBarHome` with that garden | `home_garden_card_viewed`, `garden_can_offer_viewed surface=home` |
+| Send the app home from the Garden tab and open it again | `garden_opened source=tab` |
 | `#homeGardenCard` | `home_garden_card_tapped`, `garden_opened source=home_card` |
 | `pillie://debug/garden?log=TTTMMR`, then take today's pill with shake and tap `#shakeGardenRow` | `garden_can_offer_viewed surface=seed_row`, `garden_opened source=seed_row` |
 | `pillie://debug/garden?days=12&missed=4&note=1`, the note's button | `garden_plant_cut action=clear_dead`, one per dead plant |
