@@ -59,10 +59,6 @@ struct ProductAnalyticsTelemetry {
   // user who has answered — including those who drop before completing onboarding (#140).
   /// `garden` is the garden's person properties, nil with the garden switch off.
   func appLaunched(source: AnalyticsSource? = nil, garden: GardenPersonState? = nil) {
-    guard let garden else {
-      track(.appLaunched, source: source, acquisitionSource: acquisitionSource())
-      return
-    }
     analytics.track(
       .appLaunched,
       source: source,

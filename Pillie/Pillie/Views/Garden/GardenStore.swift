@@ -45,23 +45,25 @@ final class GardenStore {
     init(defaults: UserDefaults = .standard, telemetry: ProductAnalyticsTelemetry = .live) {
         self.defaults = defaults
         self.telemetry = telemetry
-        let saved: Garden?
-        do {
-            saved = try Self.savedGarden(defaults: defaults)
-        } catch {
-            saved = nil
-            telemetry.trackError(.garden, error: error, context: ["operation": "read"])
-        }
-        let garden = saved ?? Garden()
+        // SwiftUI can build a store more than once for one screen, so `launchPerson` reports a
+        // garden that does not read, once per launch.
+        let garden = (try? Self.savedGarden(defaults: defaults)) ?? Garden()
         self.garden = garden
         hasSeenDriedOutNote = defaults.bool(forKey: Self.driedOutNoteKey)
         report = Self.savedReport(defaults: defaults) ?? GardenReport(baseline: garden)
     }
 
-    /// The garden's person properties for `app_launched`. Nil with the switch off.
-    static func launchPerson(defaults: UserDefaults = .standard) -> GardenPersonState? {
+    /// The garden's person properties for `app_launched`. Nil with the switch off. Reports a saved
+    /// garden that does not read, which is the one place that runs once a launch.
+    static func launchPerson(defaults: UserDefaults = .standard, telemetry: ProductAnalyticsTelemetry = .live) -> GardenPersonState? {
         guard GardenSwitch.isOn else { return nil }
-        let garden = (try? savedGarden(defaults: defaults)) ?? Garden()
+        let garden: Garden
+        do {
+            garden = try savedGarden(defaults: defaults) ?? Garden()
+        } catch {
+            telemetry.trackError(.garden, error: error, context: ["operation": "read"])
+            garden = Garden()
+        }
         return (savedReport(defaults: defaults) ?? GardenReport(baseline: garden)).person(of: garden)
     }
 
@@ -270,8 +272,11 @@ final class GardenStore {
     }
 
     private func saveReport() {
-        guard let data = try? JSONEncoder().encode(report) else { return }
-        defaults.set(data, forKey: Self.reportKey)
+        do {
+            defaults.set(try JSONEncoder().encode(report), forKey: Self.reportKey)
+        } catch {
+            telemetry.trackError(.garden, error: error, context: ["operation": "save_report"])
+        }
     }
 }
 
