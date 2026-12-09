@@ -340,7 +340,7 @@ private struct MainTabs: View {
     private func paneContent(for tab: PillieTab) -> some View {
         switch tab {
         case .home: HomeView()
-        case .garden: GardenView()
+        case .garden: GardenTab()
         case .history: HistoryView()
         case .settings: SettingsView()
         }

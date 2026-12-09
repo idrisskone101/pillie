@@ -738,6 +738,35 @@ struct GardenTests {
         #expect(garden.canOffer == nil)
     }
 
+    @Test("No Pillie Plus for ten mixed days: the plants and the seeds it paid come back untouched")
+    func noPilliePlusTenMixedDaysPlantsAndSeedsUntouched() {
+        var garden = Garden()
+        Self.live(Self.fortnight, &garden)
+        garden.plant(.daisy, in: 0)
+        garden.plant(.tomato, in: 1)
+        Self.live(Self.fortnight + "TTTTTTTT", &garden)
+        garden.pourAll()
+        #expect(garden.plants[0]?.stage == .grown)
+        #expect(garden.plants[1]?.stage == .grown)
+        let grown = garden.plants
+        let seedsBeforeLock = garden.seeds
+
+        // Five on track, four missed, the tenth (today) never missed.
+        let mixed = "TMTMTTMTMM"
+        let pattern = Self.fortnight + "TTTTTTTT" + mixed
+        Self.live(pattern, plus: false, &garden)
+        #expect(garden.isFrozen)
+        #expect(garden.plants == grown)
+        #expect(garden.seeds == seedsBeforeLock + 5)
+
+        let back = garden.follow(Self.log(pattern), today: Self.day(pattern.count), hasPlus: true)
+        #expect(back == [])
+        #expect(garden.isFrozen == false)
+        #expect(garden.plants == grown)
+        #expect(garden.seeds == seedsBeforeLock + 5)
+        #expect(garden.canOffer == nil)
+    }
+
     @Test("No Pillie Plus and hidden: Plus back, still frozen")
     func noPilliePlusAndHiddenPlusBackStillFrozen() {
         var garden = Self.daisy(after: "T")

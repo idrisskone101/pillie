@@ -10,6 +10,11 @@ final class GardenStore {
     /// The Garden pane is on screen. Panes stay alive off screen, so the scene's clock needs telling.
     var isShowing = false
 
+    /// What the tab shows. The one place this is worked out for the app.
+    var access: GardenAccess {
+        GardenAccess(switchIsOn: GardenSwitch.isOn, isHidden: garden.isHidden, hasPlus: !garden.isLocked)
+    }
+
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private var followsStreak = true
 

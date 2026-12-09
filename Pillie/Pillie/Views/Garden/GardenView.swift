@@ -182,7 +182,7 @@ private struct GardenShelfStops: ScrollTargetBehavior {
 }
 
 /// "Garden" in one line with the seeds she holds, placed like the other tab roots' titles.
-private struct GardenHeader: View {
+struct GardenHeader: View {
     let seeds: Int
 
     @Environment(\.locale) private var locale

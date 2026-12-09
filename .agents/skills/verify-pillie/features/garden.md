@@ -113,13 +113,31 @@ status row's words):
 | A full wall of thirty | `pillie://debug/garden?full=1` | Seeds, 2 | `#gardenPot0` "Daisy, Seed", `#gardenPot1` "Tomato, Sprout", `#gardenPot4` "Daisy, In bloom", `#gardenPot29` "Tomato, Ripe" | Can is full |
 | Waters itself | `pillie://debug/garden?itself=1` | Seeds, 2 | `#gardenPot2` "Daisy, Bud" | All watered |
 | Hidden | `pillie://debug/garden?hidden=1` | Seeds, 2 | `#gardenPot2` "Daisy, Leaves" | All watered |
-| No Pillie Plus | `pillie://debug/garden?plus=off` | Seeds, 2 | `#gardenPot2` "Daisy, Leaves" | All watered |
+| No Pillie Plus | `pillie://debug/garden?plus=off` | Seeds, 2 | Not reachable: `GardenLockedView` replaces the wall and tray (below) | n/a |
 | The real garden | `pillie://debug/garden?switch=on` | The saved garden's | The saved garden's | Follows the log |
 | A new real garden | `pillie://debug/garden?switch=on&reset=1` | Seeds, 5, or 6 if today is logged | Every one "Empty pot", five unless the current streak opens more shelves | Follows today |
 
-A frozen garden reads "All watered" because no plant can take water. Hiding does not yet
-remove the tab or the Home card: that screen is a later ticket. `GardenTests` builds every
-state above from the same parser, so the table's values are proved on Linux.
+A hidden garden reads "All watered" because no plant can take water; with no Pillie Plus the
+tab shows its own locked screen instead (below). Hiding does not yet remove the tab or the Home
+card: that screen is a later ticket. `GardenTests` builds every state above from the same
+parser, so the table's values are proved on Linux.
+
+## Locked (no Pillie Plus)
+
+Every garden surface reads `GardenStore.access` (`GardenAccess`, from `GardenSwitch.isOn`,
+`garden.isHidden` and `!garden.isLocked`): `.off` and `.open` show `GardenView`, `.locked` shows
+`GardenLockedView` (`Views/Garden/GardenLockedView.swift`). The locked screen keeps the real
+header (`#gardenSeedChip`) over her own wall exactly as she left it, dimmed and still, with no
+can, shears, Seeds, or pot actions reachable. Under it, one line, `#gardenLockedLine`
+("Your garden is paused until you have Pillie Plus."), and one button, `#gardenLockedButton`
+("Get Pillie Plus"), which opens `PlusUpsellSheet(content: .garden)`.
+
+- `pillie://debug/garden?days=9&plus=off`: `#gardenLockedButton`, `#gardenLockedLine`, Seeds, 2.
+  No `#gardenCan`, `#gardenShears`, `#gardenSeeds`, or pot id.
+- `pillie://debug/garden?days=0&plus=off`: the same locked screen over a first shelf of five
+  empty pots, none of them reachable either.
+- Plus back (`pillie://debug/garden?days=9`, no `plus=off`): `GardenView` again, the wall as it
+  was.
 
 ## A watering can keeps the streak (ENG-281)
 
@@ -177,3 +195,5 @@ is the catalog key `garden.plant.<kind>`.
 - `garden-covered-day.flow`: a can covering Nov 10 on the History board (ENG-281). The line
   shows on the 10th and not on the uncovered 4th, and Home's streak reads 11.
 - `garden-states.flow`: every link in the table above opens the state it names.
+- `garden-locked.flow`: the locked screen with no Pillie Plus, a tap on the dimmed wall doing
+  nothing, the upsell sheet, Plus coming back, and a locked garden never planted.

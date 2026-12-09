@@ -831,30 +831,30 @@ struct ProductAnalyticsTelemetry {
       return .settings
     case .trialEnd:
       return .trialEnd
-    case .plusUpsell:
+    case .plusUpsell, .garden:
       return .upsell
     case .onboardingVerification:
       return .onboarding
     }
   }
 
-  func plusUpsellViewed() {
-    trackPlusUpsell(.plusUpsellViewed)
+  func plusUpsellViewed(surface: AnalyticsPaywallSurface = .plusUpsell) {
+    trackPlusUpsell(.plusUpsellViewed, surface: surface)
   }
 
-  func plusUpsellDismissed() {
-    trackPlusUpsell(.plusUpsellDismissed)
+  func plusUpsellDismissed(surface: AnalyticsPaywallSurface = .plusUpsell) {
+    trackPlusUpsell(.plusUpsellDismissed, surface: surface)
   }
 
-  func plusUpsellUpgradeTapped() {
-    trackPlusUpsell(.plusUpsellUpgradeTapped)
+  func plusUpsellUpgradeTapped(surface: AnalyticsPaywallSurface = .plusUpsell) {
+    trackPlusUpsell(.plusUpsellUpgradeTapped, surface: surface)
   }
 
-  private func trackPlusUpsell(_ event: AnalyticsEvent) {
+  private func trackPlusUpsell(_ event: AnalyticsEvent, surface: AnalyticsPaywallSurface) {
     analytics.track(
       event,
-      source: .upsell,
-      surface: .plusUpsell,
+      source: source(for: surface),
+      surface: surface,
       plan: nil,
       result: nil,
       isPlus: isPlus()
