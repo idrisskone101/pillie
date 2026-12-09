@@ -273,3 +273,59 @@ struct EarlyGiftReminderPlannerTests {
         #expect(notices(try plan(now: now, giftStart: start, hasEntitlement: true)).isEmpty)
     }
 }
+
+struct EarlyGiftCopyTests {
+    private let english = Locale(identifier: "en")
+
+    @Test func `The gift screen reads the approved copy`() {
+        let content = EarlyGiftContent.make(mode: .offer, locale: english)
+        #expect(content.handwritten == "a little gift, for being early")
+        #expect(content.title == "Thank you for being here from the start.")
+        #expect(content.body == "You picked Pillie when it was brand new, and you’ve stuck with it since. That means a lot. Pillie is a paid app now, but not for you.")
+        #expect(content.ticketLabel == "Your gift")
+        #expect(content.ticketName == "Pillie Plus Lifetime")
+        #expect(content.ticketBadge == "Free")
+        #expect(content.rows == [
+            "Everything in Pillie Plus, for life",
+            "You’ll never be charged",
+            "No subscription, nothing to cancel",
+        ])
+        #expect(content.note == "Apple will ask you to confirm. No charge.")
+        #expect(content.claimAction == "Claim my gift")
+        #expect(content.laterAction == "Later")
+    }
+
+    @Test func `The typed code line names the code`() throws {
+        let code = try #require(EarlyGiftCode("EARLY2026"))
+        #expect(EarlyGiftContent.typedCodeLine(code, locale: english) == "If Apple asks for a code, enter EARLY2026")
+    }
+
+    @Test func `The thank-you and the Home row read the approved copy`() throws {
+        let thanks = EarlyGiftThanksContent.make(locale: english)
+        #expect(thanks.handwritten == "all yours, for good")
+        #expect(thanks.title == "Pillie Plus is yours for life.")
+        #expect(thanks.body == "Nothing to renew and nothing to pay, ever. Thank you for helping Pillie get this far.")
+        #expect(thanks.status == "Pillie Plus · Lifetime · Early member")
+        #expect(thanks.action == "Back to my pack")
+
+        let home = try #require(EarlyGiftHomeContent.make(phase: .waiting(daysLeft: 12), locale: english))
+        #expect(home.title == "Your gift is waiting")
+        #expect(home.line == "Lifetime Pillie Plus, free")
+        #expect(home.actionTitle == "Open")
+        #expect(EarlyGiftHomeContent.make(phase: .required, locale: english) == nil)
+        #expect(EarlyGiftHomeContent.make(phase: nil, locale: english) == nil)
+    }
+
+    @Test func `The two notices read the approved copy`() {
+        #expect(EarlyGiftNoticeCopy.title(for: .waiting, locale: english) == "Your gift is still waiting")
+        #expect(EarlyGiftNoticeCopy.body(for: .waiting, locale: english) == "Lifetime Pillie Plus, free, as a thank-you for being early. Open Pillie to claim it.")
+        #expect(EarlyGiftNoticeCopy.title(for: .required, locale: english) == "Claim your gift to keep your reminders")
+        #expect(EarlyGiftNoticeCopy.body(for: .required, locale: english) == "Pillie Plus is yours for life, free. It takes one tap.")
+    }
+
+    @Test func `German reads German`() {
+        let german = Locale(identifier: "de")
+        #expect(EarlyGiftContent.make(mode: .required, locale: german).claimAction == "Geschenk einlösen")
+        #expect(EarlyGiftThanksContent.make(locale: german).title == "Pillie Plus gehört dir für immer.")
+    }
+}
