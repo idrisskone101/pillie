@@ -8,7 +8,10 @@ import os
 final class GardenStore {
     private(set) var garden: Garden
     /// The Garden pane is on screen. Panes stay alive off screen, so the scene's clock needs telling.
-    var isShowing = false
+    /// Leaving the pane means the new shelf has been seen.
+    var isShowing = false {
+        didSet { if oldValue, !isShowing { shelfSeen() } }
+    }
     /// "The garden dried out" shows once, the first time the pane shows a dead plant. Kept beside
     /// the garden, not in it, so saved gardens still decode.
     private(set) var hasSeenDriedOutNote: Bool
@@ -97,6 +100,15 @@ final class GardenStore {
     /// One purchase, saved once however many cans it holds.
     func buyCans(_ count: Int) -> [GardenChange] {
         change { $0.buyCans(count) }
+    }
+
+    @discardableResult
+    func buyNextShelf() -> Bool {
+        !change { $0.buyNextShelf() }.isEmpty
+    }
+
+    private func shelfSeen() {
+        change { $0.shelfSeen() }
     }
 
     @discardableResult

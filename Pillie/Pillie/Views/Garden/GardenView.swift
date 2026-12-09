@@ -19,6 +19,8 @@ struct GardenView: View {
     /// Changes only when a shelf comes wholly into view or leaves it, so a scroll redraws the
     /// wall a few times, not every frame.
     @State private var shelvesInView: Range<Int> = 0..<0
+    @State private var shelfOffer: ShelfOffer?
+    @State private var openingShelf: Int?
     @State private var showsDriedOutNote = false
     @State private var toast: GardenToast.Message?
     /// The living plant the shears reached the soil of, while the sheet asks.
@@ -93,6 +95,9 @@ struct GardenView: View {
             closer.onCover = { [tabCapsule] in tabCapsule?.setCovered($0, fades: true) }
             scene.onWatered = { pots in gardenStore.water(pots) }
         }
+        .sheet(item: $shelfOffer, onDismiss: revealOpenedShelf) { offer in
+            GardenShelfSheet(offer: offer, onOpen: openShelf)
+        }
         .onChange(of: gardenStore.owesDriedOutNote, initial: true) { _, owed in
             guard owed else { return }
             gardenStore.markDriedOutNoteSeen()
@@ -144,7 +149,8 @@ struct GardenView: View {
     private var wall: some View {
         GeometryReader { area in
             ScrollView(.vertical, showsIndicators: false) {
-                GardenSceneView(scene: scene, garden: garden, layout: layout, shelvesInView: shelvesInView, shelfAway: closer.shelfAway, onPlant: plant, onRemove: cutAtSoil)
+                GardenSceneView(scene: scene, garden: garden, layout: layout, shelvesInView: shelvesInView, shelfAway: closer.shelfAway, onPlant: plant, onRemove: cutAtSoil, onShelfTap: offerShelf)
+                    .overlay(alignment: .topLeading) { GardenShelfMarks(layout: layout, newShelf: garden.newShelf, openingShelf: openingShelf) }
                     .onGeometryChange(for: CGPoint.self) { $0.frame(in: .named(Self.space)).origin } action: { scene.origin = $0 }
                     .onGeometryChange(for: CGFloat.self) { -$0.frame(in: .scrollView).minY } action: {
                         scene.scrolled(to: $0)
@@ -169,11 +175,17 @@ struct GardenView: View {
         .overlay(alignment: .top) {
             LinearGradient(stops: [.init(color: PillieTheme.bg, location: 0.1), .init(color: PillieTheme.bg.opacity(0), location: 1)], startPoint: .top, endPoint: .bottom)
                 .frame(height: 38)
+                .opacity(lockRowIsAtTop ? 0 : 1)
                 .allowsHitTesting(false)
                 .accessibilityHidden(true)
         }
         .overlay(alignment: .top) { topPin }
         .overlay(alignment: .bottom) { bottomPin.padding(.bottom, 8) }
+    }
+
+    /// The next shelf's outline sits where the fade is once a wall that scrolls is at its top.
+    private var lockRowIsAtTop: Bool {
+        layout.scrolls && layout.lockPlace == .row && shelvesInView.upperBound == layout.shelves
     }
 
     private func showShelves() {
@@ -186,8 +198,11 @@ struct GardenView: View {
     private var topPin: some View {
         let above = layout.shelves - shelvesInView.upperBound
         if layout.lockPlace == .pin, let unlock = garden.nextShelf {
-            GardenWallChip(icon: .lock, text: GardenCopy.nextShelfOpens(garden.shelves + 1, unlock, locale: locale))
-                .accessibilityIdentifier("gardenLockChip")
+            Button(action: offerShelf) {
+                GardenWallChip(icon: .lock, text: GardenCopy.nextShelfOpens(garden.shelves + 1, unlock, locale: locale))
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("gardenLockChip")
         } else if layout.scrolls, !shelvesInView.isEmpty, above > 0 {
             GardenWallChip(icon: .chevronDown, upsideDown: true, text: GardenCopy.shelvesAbove(above, locale: locale))
                 .accessibilityIdentifier("gardenShelvesAbove")
@@ -200,6 +215,29 @@ struct GardenView: View {
         if layout.scrolls, !shelvesInView.isEmpty, below > 0 {
             GardenWallChip(icon: .chevronDown, text: GardenCopy.shelvesBelow(below, locale: locale))
                 .accessibilityIdentifier("gardenShelvesBelow")
+        }
+    }
+
+    // MARK: - The next shelf
+
+    /// A frozen garden offers nothing, so its outline opens no sheet.
+    private func offerShelf() {
+        shelfOffer = garden.shelfOffer(streak: store.currentStreak)
+    }
+
+    /// The new shelf stays covered until the sheet has gone, then fades in.
+    private func openShelf() {
+        let shelf = garden.shelves + 1
+        guard gardenStore.buyNextShelf() else { return }
+        openingShelf = shelf
+        scene.feedback.shelfOpened()
+        shelfOffer = nil
+    }
+
+    private func revealOpenedShelf() {
+        guard openingShelf != nil else { return }
+        withAnimation(PillieMotion.animation(for: .entrance, accessibilityReduceMotion: reduceMotion)) {
+            openingShelf = nil
         }
     }
 

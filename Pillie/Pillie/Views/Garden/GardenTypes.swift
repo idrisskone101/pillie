@@ -140,6 +140,21 @@ struct CanOffer: Equatable {
     var missedDays: Int { days.count }
 }
 
+/// The next shelf, for the sheet behind its outline: when the streak opens it, and what it costs now.
+struct ShelfOffer: Equatable, Identifiable {
+    /// Counted from 1, the shelf every garden starts with.
+    let shelf: Int
+    let unlock: GardenShelf.Unlock
+    /// Days in a row still to go, at least 1: a shelf the streak has reached is already open.
+    let daysLeft: Int
+    /// Seeds held.
+    let seeds: Int
+
+    var id: Int { shelf }
+    /// Seeds still to earn before it can be bought. 0 when it can.
+    var missing: Int { max(0, unlock.seeds - seeds) }
+}
+
 enum GardenWaterLevel: Equatable {
     /// No check-in has filled the can since it was last poured out.
     case empty

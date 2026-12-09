@@ -30,6 +30,9 @@ struct Garden: Codable, Equatable {
     private(set) var bestStreak = 0
     /// Shelves opened with seeds ahead of their streak, counted from shelf two.
     private(set) var shelvesBought = 0
+    /// The top shelf the streak opened, until the wall has been seen with it. Bought shelves are
+    /// never marked.
+    private(set) var newShelf: Int?
     private(set) var watersItself = false
     private(set) var isHidden = false
     /// No Pillie Plus.
@@ -67,6 +70,12 @@ struct Garden: Codable, Equatable {
     /// What opens the next shelf. Nil once every shelf is open.
     var nextShelf: GardenShelf.Unlock? {
         GardenShelf.unlocks.indices.contains(shelves - 1) ? GardenShelf.unlocks[shelves - 1] : nil
+    }
+
+    /// `streak` is the one on Home. Nil once every shelf is open, or while the garden is frozen.
+    func shelfOffer(streak: Int) -> ShelfOffer? {
+        guard !isFrozen, let unlock = nextShelf else { return nil }
+        return ShelfOffer(shelf: shelves + 1, unlock: unlock, daysLeft: max(1, unlock.streak - streak), seeds: seeds)
     }
 
     var water: GardenWaterLevel {
@@ -153,6 +162,8 @@ struct Garden: Codable, Equatable {
         bestStreak = max(bestStreak, days.map(\.streak).max() ?? 0)
         if shelves > shelvesBefore {
             changes += (shelvesBefore + 1...shelves).map { .shelfOpened(shelf: $0, by: .streak) }
+            // On the very first settle every shelf is new, so none is marked.
+            if self.today != nil { newShelf = shelves }
         }
         if watersItself {
             changes += water(plants.keys.sorted(), from: .itself)
@@ -349,6 +360,10 @@ struct Garden: Codable, Equatable {
         return [.shelfOpened(shelf: shelves, by: .seeds(price))]
     }
 
+    mutating func shelfSeen() {
+        newShelf = nil
+    }
+
     /// Turning it on with water in the can pours it.
     @discardableResult
     mutating func setWatersItself(_ on: Bool) -> [GardenChange] {
@@ -436,19 +451,23 @@ extension Garden {
         balance = seeds
     }
 
+    /// Like the fills below, it clears the new-shelf mark, so a set-up wall shows no chip.
     mutating func debugOpen(shelves: Int) {
         shelvesBought = max(shelvesBought, min(shelves, GardenShelf.unlocks.count + 1) - 1)
+        newShelf = nil
     }
 
     /// Opens every shelf and fills every pot, alternating `kinds`, at every stage in turn.
     mutating func debugFillEveryPot(with kinds: [PlantKind], wateredOn day: DayStamp) {
         shelvesBought = GardenShelf.unlocks.count
         plants = [:]
+        newShelf = nil
         debugFill(pots: potCount, with: kinds, wateredOn: day)
     }
 
     /// Plants the first `count` pots of the open shelves, alternating `kinds`, at every stage in turn.
     mutating func debugFill(pots count: Int, with kinds: [PlantKind], wateredOn day: DayStamp) {
+        newShelf = nil
         for pot in 0..<min(count, potCount) {
             var plant = GardenPlant(kind: kinds[pot % kinds.count], plantedOn: day)
             for _ in 0..<pot % GardenPlant.Stage.allCases.count { _ = plant.water(on: day) }
