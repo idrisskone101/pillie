@@ -9,15 +9,26 @@ on track earns a seed (four on every seventh day in a row) and fills the can; wa
 poured soaks in overnight. Water lifts a dry plant one step, or grows a fresh one a stage. A
 missed day dries every plant above the soil one step; a break day changes nothing; four
 missed days in a row kill the wall, though seeds and bulbs still underground survive. A can
-bought for 10 seeds covers a missed day. A hidden or locked garden is frozen: days still
-pay seeds and nothing grows, dries or dies. `GardenDayWalk.swift` turns the streak walk into
-garden days. `GardenScene` runs the plants: each is a `PlantRig` (`Views/Garden/Plant/`), a
+bought for 10 seeds covers a missed day. A hidden garden, or one without Pillie Plus, is
+frozen: days still pay seeds and nothing grows, dries or dies. A freeze takes effect before the
+days are settled, so days lived frozen are never missed; a wake settles the days frozen first,
+then wakes and settles today again, and freezing never takes back what today already gave
+(`Garden.follow` and `Garden.setHidden`). `GardenDayWalk.swift` turns the streak walk into
+garden days.
+
+The garden settles from the pill log in `GardenFollower` (`Views/Garden/GardenFollower.swift`),
+which sits behind the tabs while the switch is on, so it keeps up with the Garden pane closed:
+on app open, return to the foreground, a pill logged (Home, the notification, shake to take),
+an undo, a day fixed in History, yesterday caught up late, the day rolling over, and Plus
+access changing. It waits for RevenueCat before it reads Plus as off. A Debug build logs each
+settle's cost under category `garden`: `garden settle: 412 days, 3.2 ms, 0 changes`. `GardenScene` runs the plants: each is a `PlantRig` (`Views/Garden/Plant/`), a
 tree of jointed chains with springs, drawn from the vector parts in
 `Resources/GardenParts.json`.
 
 The rules have Linux tests: `Pillie/scripts/garden-rules/run.sh` runs
-`PillieTests/GardenTests.swift`, one test per rule in the garden's edge-case table, with
-only a Swift toolchain. Run it after any change to the rule files.
+`PillieTests/GardenTests.swift`, one test per rule in the garden's edge-case table and one per
+debug state below, with only a Swift toolchain. Run it after any change to the rule files.
+`Pillie/scripts/garden-rules/bench.sh` times a settle over 1, 3 and 10 years of log.
 
 ## The switch
 
@@ -42,12 +53,48 @@ With it on the bar reads Home, History, Garden, Settings.
 
 ## Debug link
 
-`pillie://debug/garden?days=N&missed=M&water=poured` (`PillieApp.swift`, samples in
-`GardenDebugSamples.swift`) opens the Garden tab on a garden grown by the real rules:
-`days` on track with everything planted and watered as seeds allow, then `missed` days
-missed. Four or more missed days show a dead wall. With no missed days the can is full
-unless `water=poured`. The sample stops
-following the streak until the app relaunches. Open `/plus-home` first.
+`pillie://debug/garden?…` (`PillieApp.swift` hands the link to `GardenStore.open`; the query is
+read by `GardenDebugLink` in `GardenDebugSamples.swift`) turns the switch on and opens the
+Garden tab on a garden lived through the real rules, opened once a day, from a log pattern:
+
+- `log=TTTMMRRT`: one letter a day, T on track, M missed, R rest. The last letter is today.
+- Or the shorthand `days=N` (default 9), `missed=M`, `rest=K`: N days on track, M missed, then
+  K rest days, at least one after missed days. `days=0` alone is a first visit.
+- Every on-track day plants the first empty pot as seeds allow, and every day's water but
+  today's is poured. `water=poured` pours today's too.
+- Then `seeds=S` sets the seeds, `shelves=K` opens shelves (1 to 6), `full=1` opens six
+  shelves and plants all thirty pots (daisy and tomato in turn, every stage in turn),
+  `itself=1` waters itself, `hidden=1` hides it and `plus=off` settles it without Plus.
+
+A sample stops following the streak until the app relaunches. `switch=on` only turns the
+switch on: the real garden, following the real log. `switch=on&reset=1` also replaces the
+saved garden (`garden.v2`) with a new one that follows the log again, so a flow starts from a
+new garden. `switch=off` turns the switch off. Open `/plus-home` first.
+
+Each state, with what a flow can assert (the seed chip's label, pot labels by id, and the
+status row's words):
+
+| State | Link | Seed chip | Pots | Status |
+| --- | --- | --- | --- | --- |
+| A first visit | `pillie://debug/garden?days=0` | Seeds, 5 | Five, every one "Empty pot" | Can is empty |
+| A streak of nine days | `pillie://debug/garden?days=9` | Seeds, 2 | Ten. `#gardenPot0` "Daisy, In bloom", `#gardenPot2` "Daisy, Leaves", `#gardenPot3` "Empty pot" | Can is full |
+| Two missed days in a row | `pillie://debug/garden?days=12&missed=2` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Wilting", `#gardenPot3` "Daisy, Sprout, Wilting" | Can is empty |
+| A break week | `pillie://debug/garden?days=21&rest=7` | Seeds, 0 | Fifteen. `#gardenPot5` "Daisy, Bud", `#gardenPot6` "Daisy, Sprout" | Can is empty |
+| A break in the middle of missed days | `pillie://debug/garden?log=TTTTTTTTTTTTTTMMRRMR` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Dried out", three missed days, not dead | Can is empty |
+| The first day back, pill taken | `pillie://debug/garden?log=TTTTTTTTTMMT` | Seeds, 3 | `#gardenPot0` "Daisy, In bloom, Wilting" | Can is full |
+| A dead wall | `pillie://debug/garden?days=12&missed=4` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Dried out" (dead is drawn dried) | Can is empty |
+| 40 seeds | `pillie://debug/garden?seeds=40` | Seeds, 40 | As nine days | Can is full |
+| Four shelves open | `pillie://debug/garden?shelves=4` | Seeds, 2 | Twenty, up to `#gardenPot19` | Can is full |
+| A full wall of thirty | `pillie://debug/garden?full=1` | Seeds, 2 | `#gardenPot0` "Daisy, Seed", `#gardenPot1` "Tomato, Sprout", `#gardenPot4` "Daisy, In bloom", `#gardenPot29` "Tomato, Ripe" | Can is full |
+| Waters itself | `pillie://debug/garden?itself=1` | Seeds, 2 | `#gardenPot2` "Daisy, Bud" | All watered |
+| Hidden | `pillie://debug/garden?hidden=1` | Seeds, 2 | `#gardenPot2` "Daisy, Leaves" | All watered |
+| No Pillie Plus | `pillie://debug/garden?plus=off` | Seeds, 2 | `#gardenPot2` "Daisy, Leaves" | All watered |
+| The real garden | `pillie://debug/garden?switch=on` | The saved garden's | The saved garden's | Follows the log |
+| A new real garden | `pillie://debug/garden?switch=on&reset=1` | Seeds, 5, or 6 if today is logged | Every one "Empty pot", five unless the current streak opens more shelves | Follows today |
+
+A frozen garden reads "All watered" because no plant can take water. Hiding does not yet
+remove the tab or the Home card: that screen is a later ticket. `GardenTests` builds every
+state above from the same parser, so the table's values are proved on Linux.
 
 ## Not reachable on a simulator
 
