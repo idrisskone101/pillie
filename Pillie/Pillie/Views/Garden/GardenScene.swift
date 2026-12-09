@@ -28,9 +28,10 @@ final class GardenScene {
     /// The scene's top-left corner in the screen's space. It moves when the wall scrolls. A view
     /// that reads it is drawn again on every frame of a scroll.
     var origin: CGPoint = .zero
-    /// How far the wall is scrolled down from its top.
+    /// How far the wall is scrolled down from its top. The canvas draws the shelves by it.
     @ObservationIgnored private(set) var scrollOffset: CGFloat = 0
     @ObservationIgnored private var scrolledAt: CFTimeInterval = 0
+    @ObservationIgnored private var nearestStop: CGFloat = 0
     /// The shelves wholly on screen. A gust only crosses one of these.
     @ObservationIgnored var shelvesInView: Range<Int> = 0..<0
     /// The shelf she has stepped closer to, and how much larger it is drawn there. Its plants
@@ -316,11 +317,17 @@ final class GardenScene {
     /// The wall moved a moment ago, so a touch now is one that stops it.
     var isScrolling: Bool { CACurrentMediaTime() - scrolledAt < 0.15 }
 
+    /// A wall already moving that passes halfway to another stop has stepped a shelf. A jump from
+    /// rest, as when the wall first opens at its foot, is not a step.
     func scrolled(to offset: CGFloat) {
         guard abs(offset - scrollOffset) > 0.5 else { return }
+        let stop = layout.restingOffset(near: offset)
+        if stop != nearestStop, isScrolling { feedback.shelfStep() }
+        nearestStop = stop
         scrollOffset = offset
         scrolledAt = CACurrentMediaTime()
         gust = nil
+        frame &+= 1
     }
 
     // MARK: - Finger
