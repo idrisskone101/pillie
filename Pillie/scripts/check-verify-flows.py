@@ -49,6 +49,9 @@ def swift_ids():
             head = arg.split("\\(", 1)[0]
             (prefixes if "\\(" in arg else lits).add(head)
         lits.update(re.findall(r'systemName:\s*"([^"]+)"', text))
+        # A type that names its own ids, as `PillieTab.accessibilityIdentifier` does for each tab.
+        for body in re.findall(r'var accessibilityIdentifier: String \{(.*?)\n    \}', text, re.S):
+            lits.update(re.findall(r'"([^"\\]+)"', body))
         # Onboarding question cards are `<key>.<rawValue>` (OnboardingQuestion.cardIdentifier).
         if "OnboardingQuestion" in path.name:
             prefixes.update(f"{key}." for key in re.findall(r'\bkey:\s*"([A-Za-z]+)"', text))

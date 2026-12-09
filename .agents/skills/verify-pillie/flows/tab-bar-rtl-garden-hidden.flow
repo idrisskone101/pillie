@@ -1,0 +1,48 @@
+# tab-bar-rtl.flow with the garden switch on and the garden hidden (ENG-299): the bar keeps
+# the three tabs it has with the switch off, at the same places. The steps below the link
+# are tab-bar-rtl.flow's; keep the two in step. The last line turns the garden switch off.
+# Tab capsule in Arabic: SwiftUI mirrors the buttons (Today on the right), and
+# the UIKit capsule, pane slide, and edge swipe must follow the same order
+# (TabCapsuleLayout.swift slot(for:), TabCapsuleView.swift, TabPaneContainer.swift).
+# In every shot the coral pill sits behind the selected tab's icon, and that
+# icon is the dark one.
+launch -AppleLanguages "(ar)" -AppleLocale ar
+openurl "pillie://debug/plus-home?lang=ar"
+wait id developerMenuAvatarButton 15
+openurl pillie://debug/garden?hidden=1
+sleep 2  # the switch turning on builds the tabs again
+wait id developerMenuAvatarButton 15
+expect-not id tabBarGarden
+shot ar-today
+tap --label السجل
+gone id developerMenuAvatarButton 5
+sleep 1
+shot ar-history
+tap --label الإعدادات
+wait id settingsLanguageRow 10
+sleep 1
+shot ar-settings
+# Settings is the leftmost tab. A drag in from the right edge brings in the
+# tab on its right (History); the old left-to-right handler did nothing here.
+# Edge swipes need a slow drag that starts inside the 30 pt zone.
+swipe --start-x 385 --start-y 450 --end-x 150 --end-y 450 --duration 0.6
+gone id settingsLanguageRow 5
+sleep 1
+shot ar-swipe-from-right-edge
+swipe --start-x 17 --start-y 450 --end-x 250 --end-y 450 --duration 0.6
+wait id settingsLanguageRow 10
+sleep 1
+shot ar-swipe-from-left-edge
+# Feedback F7 in Arabic: Settings is the leftmost tab and Today the rightmost.
+# A finger moving right along the capsule from Settings lands on Today, and
+# one tab back to the left is History.
+swipe --start-x 135 --start-y 816 --end-x 267 --end-y 816 --duration 1.0
+wait id developerMenuAvatarButton 10
+sleep 1
+shot ar-dragged-right-to-today
+swipe --start-x 267 --start-y 816 --end-x 201 --end-y 816 --duration 0.8
+gone id developerMenuAvatarButton 10
+expect-not id settingsLanguageRow
+sleep 1
+shot ar-dragged-left-to-history
+openurl pillie://debug/garden?switch=off

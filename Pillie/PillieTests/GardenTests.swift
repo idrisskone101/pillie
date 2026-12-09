@@ -849,6 +849,29 @@ struct GardenTests {
         #expect(poured == [.watered(pots: [0], by: .poured), .grew(pot: 0, kind: .daisy, to: .budding)])
     }
 
+    @Test("Garden turned back on after three days on track: as it was left, three seeds saved")
+    func gardenTurnedBackOnAfterThreeDaysOnTrack() {
+        var garden = Self.daisy(after: "T")
+        let left = garden.plants
+        Self.hide(true, at: "T", &garden)
+        #expect(garden.seedsWhenHidden == 1)
+        Self.live("TTTT", &garden)
+        let shown = Self.hide(false, at: "TTTT", &garden)
+        #expect(shown == [.canFilled])
+        #expect(garden.plants == left)
+        #expect(garden.seeds == 4)
+        #expect(garden.seedsWhenHidden == nil)
+    }
+
+    @Test("Hidden twice: the seeds are counted from the first time")
+    func hiddenTwiceCountsFromTheFirstTime() {
+        var garden = Self.daisy(after: "T")
+        Self.hide(true, at: "T", &garden)
+        Self.live("TT", &garden)
+        Self.hide(true, at: "TT", &garden)
+        #expect(garden.seedsWhenHidden == 1)
+    }
+
     @Test("Garden hidden, then turned back on after four missed days")
     func gardenHiddenThenTurnedBackOnAfterFourMissedDays() {
         var garden = Self.daisy(after: Self.fortnight)
