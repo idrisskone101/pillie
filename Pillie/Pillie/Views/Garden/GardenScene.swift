@@ -495,7 +495,7 @@ final class GardenScene {
         let from = shears.blade
         shears.blade = blade
         shears.swipe = velocity.dx
-        let cut = cut(from: from, to: blade, swipe: velocity.dx)
+        let cut = cutAcross(from: from, to: blade, swipe: velocity.dx)
         if case .trimmed = cut {
             shears.snips += 1
             feedback.snip()
@@ -511,7 +511,7 @@ final class GardenScene {
 
     /// A resting plant is cut too: its rig still holds the pose its picture shows. Shelves out of
     /// sight are never cut.
-    private func cut(from a: CGPoint, to b: CGPoint, swipe: CGFloat) -> GardenCut? {
+    private func cutAcross(from a: CGPoint, to b: CGPoint, swipe: CGFloat) -> GardenCut? {
         guard a != b else { return nil }
         let open = openShelves
         let reached = pots
