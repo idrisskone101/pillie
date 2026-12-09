@@ -856,13 +856,11 @@ struct GardenTests {
         Self.hide(true, at: "T", &garden)
         #expect(garden.seedsWhenHidden == 1)
         Self.live("TTTT", &garden)
-        #expect(garden.seedsSavedWhileHidden == 3)
         let shown = Self.hide(false, at: "TTTT", &garden)
         #expect(shown == [.canFilled])
         #expect(garden.plants == left)
         #expect(garden.seeds == 4)
         #expect(garden.seedsWhenHidden == nil)
-        #expect(garden.seedsSavedWhileHidden == nil)
     }
 
     @Test("Hidden twice: the seeds are counted from the first time")
@@ -872,7 +870,6 @@ struct GardenTests {
         Self.live("TT", &garden)
         Self.hide(true, at: "TT", &garden)
         #expect(garden.seedsWhenHidden == 1)
-        #expect(garden.seedsSavedWhileHidden == 1)
     }
 
     @Test("Garden hidden, then turned back on after four missed days")

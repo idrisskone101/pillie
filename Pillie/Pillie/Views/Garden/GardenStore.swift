@@ -135,10 +135,10 @@ final class GardenStore {
 
     func setHidden(_ on: Bool, from store: PillStore) {
         let (days, today) = gardenDays(from: store)
-        // Read before the call: the follower keeps the hidden garden settled, and showing it clears the count.
-        let saved = on ? nil : garden.seedsSavedWhileHidden
+        let held = garden.seedsWhenHidden
         change { $0.setHidden(on, days: days, today: today) }
-        seedsSavedToast = saved
+        // Counted after showing, which first settles any day the hidden garden had not seen.
+        seedsSavedToast = on ? nil : held.map { max(0, garden.seeds - $0) }
     }
 
     /// What today is when it has nothing to take, for the hint row and the Home card. A debug

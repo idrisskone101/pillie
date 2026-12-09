@@ -397,11 +397,6 @@ struct Garden: Codable, Equatable {
         return changes
     }
 
-    /// Seeds earned since the garden was hidden. Nil while it shows.
-    var seedsSavedWhileHidden: Int? {
-        seedsWhenHidden.map { max(0, seeds - $0) }
-    }
-
     /// The store's way in. `hasPlus` false freezes the garden before the days are settled; when it
     /// comes back the days are first settled frozen, then the garden wakes and today is settled again.
     @discardableResult
