@@ -20,6 +20,12 @@ enum GardenHint: Equatable {
     case trouble(Trouble, hasCan: Bool)
     /// The pill waters the garden, so the tray has no can.
     case itself(Itself)
+    /// Cans cover every missed day behind today and every living plant is fresh. `hasCan` is
+    /// false when the pill waters the garden.
+    case covered(hasCan: Bool)
+    /// Cans are for sale for the open run of missed days: the row reads as `base` with its own
+    /// count of missed days, and Buy a can takes the place of Water all until the day ends.
+    indirect case onSale(GardenHint, missedDays: Int)
 
     enum NothingPlanted: Equatable {
         /// The first visit of a garden that began with a streak: the shelves it opened and its days.
@@ -60,12 +66,13 @@ enum GardenHint: Equatable {
     }
 
     enum Action: Equatable {
-        case waterAll, waterRest
+        case waterAll, waterRest, buyCan
 
         var key: String {
             switch self {
             case .waterAll: "garden.action.water_all"
             case .waterRest: "garden.action.water_rest"
+            case .buyCan: "garden.action.buy_can"
             }
         }
     }
@@ -79,6 +86,15 @@ enum GardenHint: Equatable {
     /// ring day. `rainShelf` is the shelf under Water all's rain, counted from the lowest as the
     /// pots are.
     init(_ garden: Garden, rest: Rest?, wear: Wear? = nil, canIsLifted: Bool = false, rainShelf: Int? = nil, pillTakenAt: Date? = nil) {
+        let base = GardenHint(base: garden, rest: rest, wear: wear, canIsLifted: canIsLifted, rainShelf: rainShelf, pillTakenAt: pillTakenAt)
+        if let offer = garden.canOffer, !canIsLifted, rainShelf == nil {
+            self = .onSale(base, missedDays: offer.missedDays)
+        } else {
+            self = base
+        }
+    }
+
+    private init(base garden: Garden, rest: Rest?, wear: Wear?, canIsLifted: Bool, rainShelf: Int?, pillTakenAt: Date?) {
         let hasCan = !garden.watersItself
         if hasCan, let rainShelf {
             self = .raining(shelf: garden.shelves - rainShelf, of: garden.shelves)
@@ -104,6 +120,8 @@ enum GardenHint: Equatable {
                 self = hasCan ? .resting(rest) : .itself(.resting(rest))
             } else if let driest = living.map(\.condition).max(), driest > .fresh {
                 self = .trouble(.dry(driest, missedDays: garden.missedDays), hasCan: hasCan)
+            } else if garden.isRunCovered {
+                self = .covered(hasCan: hasCan)
             } else {
                 self = hasCan ? .canEmpty : .itself(.notWatered)
             }
@@ -137,6 +155,8 @@ enum GardenHint: Equatable {
         case .trouble(.dead, _): "garden.status.no_water_helps"
         case .itself(.watered(let at)): at == nil ? "garden.status.watered" : "garden.status.watered_at"
         case .itself(.notWatered): "garden.status.not_watered"
+        case .covered: "garden.status.watered"
+        case .onSale(let base, _): base.statusKey
         }
     }
 
@@ -162,6 +182,17 @@ enum GardenHint: Equatable {
         case .trouble(.dead, _): "garden.hint.cut_at_soil"
         case .itself(.watered): "garden.hint.with_your_pill"
         case .itself(.notWatered): "garden.hint.pill_waters"
+        case .covered: "garden.hint.covered"
+        case .onSale(let base, _): base.keepsHintOnSale ? base.hintKey : "garden.hint.missed_days"
+        }
+    }
+
+    /// Trouble and a day of rest already say what matters more than the count of missed days,
+    /// so they keep their own words beside Buy a can.
+    var keepsHintOnSale: Bool {
+        switch self {
+        case .trouble, .resting, .itself(.resting): true
+        default: false
         }
     }
 
@@ -169,8 +200,14 @@ enum GardenHint: Equatable {
         switch self {
         case .canFull: .waterAll
         case .plantsToGo: .waterRest
+        case .onSale: .buyCan
         default: nil
         }
+    }
+
+    /// The water button Buy a can took the place of, kept for VoiceOver.
+    var actionSetAside: Action? {
+        if case .onSale(let base, _) = self { base.action } else { nil }
     }
 
     /// Nil when the garden waters itself and the can has left the tray.
@@ -180,16 +217,20 @@ enum GardenHint: Equatable {
         case .canFull, .holdOverPlant, .plantsToGo: .full
         case .raining: .pouring
         case .allWatered: .tomorrow
-        case .canEmpty, .trouble(_, hasCan: true): .empty
+        case .canEmpty, .trouble(_, hasCan: true), .covered(hasCan: true): .empty
         case .resting: .resting
-        case .trouble, .itself: nil
+        case .trouble, .itself, .covered: nil
+        case .onSale(let base, _): base.can
         }
     }
 
     /// Plants are drying or dead: the row's dot turns amber.
     var isWarning: Bool {
-        if case .trouble = self { return true }
-        return false
+        switch self {
+        case .trouble: true
+        case .onSale(let base, _): base.isWarning
+        default: false
+        }
     }
 }
 

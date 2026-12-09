@@ -169,6 +169,18 @@ final class GardenScene {
         wake()
     }
 
+    /// Sets each plant easing toward where `garden` has it, as a drink does. Called before the
+    /// garden is adopted, so a change no water made, a bought can, shows instead of jumping.
+    func ease(to garden: Garden) {
+        for (index, plant) in garden.plants {
+            guard let pot = pots[index], pot.rig.kind == plant.kind else { continue }
+            pot.rig.growthTarget = plant.growth
+            pot.rig.drynessTarget = plant.dryness
+            pot.still = nil
+        }
+        wake()
+    }
+
     /// Steps closer to a shelf, or back to the wall with nil.
     func look(at near: (shelf: Int, scale: CGFloat)?) {
         self.near = near

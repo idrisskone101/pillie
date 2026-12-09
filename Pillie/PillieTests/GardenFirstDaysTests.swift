@@ -208,9 +208,10 @@ struct GardenFirstDaysTests {
         Row(query: "days=9&rest=1", hint: .canEmpty, status: "garden.status.can_empty", detail: "garden.hint.pill_fills"),
         Row(query: "days=21&rest=3&break=3", hint: .resting(.breakDay(3, of: 7)), status: "garden.status.resting", detail: "garden.hint.break_day"),
         Row(query: "days=21&rest=1", rest: .day, hint: .resting(.day), status: "garden.status.resting", detail: "garden.hint.nothing_dries"),
-        Row(query: "days=12&missed=1", hint: .trouble(.dry(.thirsty, missedDays: 1), hasCan: true), status: "garden.condition.thirsty", detail: "garden.hint.missed_days"),
-        Row(query: "days=12&missed=3", hint: .trouble(.dry(.dried, missedDays: 3), hasCan: true), status: "garden.condition.dried", detail: "garden.hint.one_more"),
+        Row(query: "days=12&missed=1", hint: .onSale(.trouble(.dry(.thirsty, missedDays: 1), hasCan: true), missedDays: 1), status: "garden.condition.thirsty", detail: "garden.hint.missed_days"),
+        Row(query: "days=12&missed=3", hint: .onSale(.trouble(.dry(.dried, missedDays: 3), hasCan: true), missedDays: 3), status: "garden.condition.dried", detail: "garden.hint.one_more"),
         Row(query: "days=12&missed=4", hint: .trouble(.dead(plants: 4), hasCan: true), status: "garden.status.no_water_helps", detail: "garden.hint.cut_at_soil"),
+        Row(query: "days=12&missed=1&cans=1&seeds=3", hint: .covered(hasCan: true), status: "garden.status.watered", detail: "garden.hint.covered"),
         Row(query: "days=9&itself=1", hint: .itself(.watered(at: nil)), status: "garden.status.watered", detail: "garden.hint.with_your_pill"),
         Row(query: "days=9&rest=1&itself=1", hint: .itself(.notWatered), status: "garden.status.not_watered", detail: "garden.hint.pill_waters"),
         Row(query: "days=21&rest=3&break=3&itself=1", hint: .itself(.resting(.breakDay(3, of: 7))), status: "garden.status.resting", detail: "garden.hint.break_day"),
@@ -230,6 +231,7 @@ struct GardenFirstDaysTests {
             #expect(hint.hintKey == row.detail, "\(row.query)")
             #expect(hint.statusKey.hasPrefix("garden.") && hint.hintKey.hasPrefix("garden.hint."), "\(row.query)")
             shown.insert(Self.name(of: hint))
+            if case .onSale(let base, _) = hint { shown.insert(Self.name(of: base)) }
         }
         #expect(shown == Set(HintName.allCases))
     }
@@ -241,6 +243,7 @@ struct GardenFirstDaysTests {
         case headStart, canWaits, seeds, nothingPlantedResting
         case allWatered, canEmpty, restingBreakDay, restingDay, dry, dead
         case itselfWatered, itselfNotWatered, itselfBreakDay, itselfRestingDay
+        case covered, onSale
     }
 
     private static func name(of hint: GardenHint) -> HintName {
@@ -265,6 +268,8 @@ struct GardenFirstDaysTests {
         case .itself(.notWatered): .itselfNotWatered
         case .itself(.resting(.breakDay)): .itselfBreakDay
         case .itself(.resting(.day)): .itselfRestingDay
+        case .covered: .covered
+        case .onSale: .onSale
         }
     }
 }

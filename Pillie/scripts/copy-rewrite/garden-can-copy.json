@@ -1,0 +1,2117 @@
+{
+  "_comment": "ENG-293 garden copy: the watering can you can buy with seeds. Applied to Localizable.xcstrings by apply-garden-can-copy.py. Order of each locale's list follows `keys`. `garden.can.cans_for` is a substitution value (plural on the can count, plain on the seed price); see apply-garden-missed-copy.py's docstring for the shape.",
+  "keys": [
+    "garden.action.buy_can",
+    "garden.action.buy_can.a11y",
+    "garden.can.sheet.title",
+    "garden.can.sheet.title.short",
+    "garden.can.sheet.body.keeps_one",
+    "garden.can.sheet.body.keeps_two",
+    "garden.can.sheet.body.streak_ended",
+    "garden.can.sheet.body.last_day",
+    "garden.can.sheet.body.short",
+    "garden.can.sheet.free_way",
+    "garden.can.buy_for",
+    "garden.can.cans_for",
+    "garden.can.more_seeds",
+    "garden.can.toast.holds",
+    "garden.can.toast.covered",
+    "garden.hint.covered"
+  ],
+  "comments": {
+    "garden.action.buy_can": "Hint row button. Drawn with a seed icon and the price number after it [standard]",
+    "garden.action.buy_can.a11y": "VoiceOver label of the Buy a can button. %lld = the can's seed price (always 10 today) [standard]",
+    "garden.can.sheet.title": "Can sheet title [standard]",
+    "garden.can.sheet.title.short": "Can sheet title when seeds are fewer than the can price [standard]",
+    "garden.can.sheet.body.keeps_one": "Can sheet body: one missed day, a can would keep the streak, and the streak is above zero. %lld = the streak that would hold [standard]",
+    "garden.can.sheet.body.keeps_two": "Can sheet body: two uncovered missed days, both cans would keep the streak. %lld = the streak that would hold [standard]",
+    "garden.can.sheet.body.streak_ended": "Can sheet body: the streak cannot be kept; a can only keeps the plants alive [standard]",
+    "garden.can.sheet.body.last_day": "Can sheet body: three uncovered missed days, one more missed day kills the plants [standard]",
+    "garden.can.sheet.body.short": "Can sheet body when seeds are fewer than the can price. %1$lld = the can's seed price, %2$lld = the seeds she holds. No plural variations: write it so it reads right for any count [standard]",
+    "garden.can.sheet.free_way": "Second line of the not-enough-seeds sheet, shown only while today's pill is not yet taken [standard]",
+    "garden.can.buy_for": "Sheet button for the one can on offer, drawn after a seed icon. %lld = the can's seed price [standard]",
+    "garden.can.cans_for": "Sheet buttons when two cans are on offer. The can count is plural; the seed price after it is a plain number, drawn after a seed icon [standard]",
+    "garden.can.more_seeds": "Disabled sheet button: how many seeds are still missing [standard]",
+    "garden.can.toast.holds": "Toast after buying a can, when the streak is kept. %lld = the streak that now holds [standard]",
+    "garden.can.toast.covered": "Toast after buying a can, when the streak is not kept, or only one of two missed days was covered [standard]",
+    "garden.hint.covered": "Hint row, after 'Watered', once every missed day behind today is covered and the can is empty [standard]"
+  },
+  "locales": {
+    "en": [
+      "Buy a can",
+      {
+        "one": "Buy a can for %lld seed",
+        "other": "Buy a can for %lld seeds"
+      },
+      "Buy a watering can?",
+      "Not enough seeds",
+      {
+        "one": "You missed a day. A can waters the garden for it, and your %lld day holds.",
+        "other": "You missed a day. A can waters the garden for it, and your %lld days hold."
+      },
+      {
+        "one": "You missed 2 days. Each can waters the garden for one of them. Buy both and your %lld day holds.",
+        "other": "You missed 2 days. Each can waters the garden for one of them. Buy both and your %lld days hold."
+      },
+      "A can waters the garden for one missed day. Your streak has already ended, and a can does not bring it back.",
+      "A can waters the garden for one missed day, so the plants live through tomorrow. Your streak has already ended, and a can does not bring it back.",
+      "A can costs %1$lld seeds and you have %2$lld.",
+      "Today's pill fills the can for free and brings a seed.",
+      "Buy for %lld",
+      {
+        "_value": "%#@cans@ for %2$lld",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld can",
+              "other": "%lld cans"
+            }
+          }
+        }
+      },
+      {
+        "one": "%lld more seed",
+        "other": "%lld more seeds"
+      },
+      {
+        "one": "Your %lld day holds",
+        "other": "Your %lld days hold"
+      },
+      "A missed day is covered",
+      "What you missed is covered"
+    ],
+    "de": [
+      "Kanne kaufen",
+      {
+        "one": "Kanne für %lld Samen kaufen",
+        "other": "Kanne für %lld Samen kaufen"
+      },
+      "Gießkanne kaufen?",
+      "Nicht genug Samen",
+      {
+        "one": "Du hast einen Tag verpasst. Eine Kanne gießt den Garten dafür, und dein %lld Tag bleibt.",
+        "other": "Du hast einen Tag verpasst. Eine Kanne gießt den Garten dafür, und deine %lld Tage bleiben."
+      },
+      {
+        "one": "Du hast 2 Tage verpasst. Jede Kanne gießt den Garten für einen davon. Kauf beide, und dein %lld Tag bleibt.",
+        "other": "Du hast 2 Tage verpasst. Jede Kanne gießt den Garten für einen davon. Kauf beide, und deine %lld Tage bleiben."
+      },
+      "Eine Kanne gießt den Garten für einen verpassten Tag. Deine Serie ist schon zu Ende, und eine Kanne bringt sie nicht zurück.",
+      "Eine Kanne gießt den Garten für einen verpassten Tag, damit die Pflanzen morgen noch leben. Deine Serie ist schon zu Ende, und eine Kanne bringt sie nicht zurück.",
+      "Eine Kanne kostet %1$lld Samen, und du hast %2$lld.",
+      "Die Pille von heute füllt die Kanne kostenlos und bringt einen Samen.",
+      "Für %lld kaufen",
+      {
+        "_value": "%#@cans@ für %2$lld",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld Kanne",
+              "other": "%lld Kannen"
+            }
+          }
+        }
+      },
+      {
+        "one": "Noch %lld Samen",
+        "other": "Noch %lld Samen"
+      },
+      {
+        "one": "Dein %lld Tag bleibt",
+        "other": "Deine %lld Tage bleiben"
+      },
+      "Ein verpasster Tag ist gedeckt",
+      "Was du verpasst hast, ist gedeckt"
+    ],
+    "fr": [
+      "Acheter un arrosoir",
+      {
+        "one": "Acheter un arrosoir pour %lld graine",
+        "many": "Acheter un arrosoir pour %lld graines",
+        "other": "Acheter un arrosoir pour %lld graines"
+      },
+      "Acheter un arrosoir ?",
+      "Pas assez de graines",
+      {
+        "one": "Tu as manqué un jour. Un arrosoir arrose le jardin pour ce jour-là, et ton %lld jour tient.",
+        "many": "Tu as manqué un jour. Un arrosoir arrose le jardin pour ce jour-là, et tes %lld jours tiennent.",
+        "other": "Tu as manqué un jour. Un arrosoir arrose le jardin pour ce jour-là, et tes %lld jours tiennent."
+      },
+      {
+        "one": "Tu as manqué 2 jours. Chaque arrosoir arrose le jardin pour l'un d'eux. Achète les deux et ton %lld jour tient.",
+        "many": "Tu as manqué 2 jours. Chaque arrosoir arrose le jardin pour l'un d'eux. Achète les deux et tes %lld jours tiennent.",
+        "other": "Tu as manqué 2 jours. Chaque arrosoir arrose le jardin pour l'un d'eux. Achète les deux et tes %lld jours tiennent."
+      },
+      "Un arrosoir arrose le jardin pour un jour manqué. Ta série est déjà terminée, et un arrosoir ne la fait pas revenir.",
+      "Un arrosoir arrose le jardin pour un jour manqué, pour que les plantes passent demain. Ta série est déjà terminée, et un arrosoir ne la fait pas revenir.",
+      "Un arrosoir coûte %1$lld graines et tu en as %2$lld.",
+      "La pilule du jour remplit l'arrosoir gratuitement et apporte une graine.",
+      "Acheter pour %lld",
+      {
+        "_value": "%#@cans@ pour %2$lld",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld arrosoir",
+              "many": "%lld arrosoirs",
+              "other": "%lld arrosoirs"
+            }
+          }
+        }
+      },
+      {
+        "one": "%lld graine de plus",
+        "many": "%lld graines de plus",
+        "other": "%lld graines de plus"
+      },
+      {
+        "one": "Ton %lld jour tient",
+        "many": "Tes %lld jours tiennent",
+        "other": "Tes %lld jours tiennent"
+      },
+      "Un jour manqué est couvert",
+      "Ce que tu as manqué est couvert"
+    ],
+    "es": [
+      "Comprar una regadera",
+      {
+        "one": "Comprar una regadera por %lld semilla",
+        "many": "Comprar una regadera por %lld semillas",
+        "other": "Comprar una regadera por %lld semillas"
+      },
+      "¿Comprar una regadera?",
+      "No tienes suficientes semillas",
+      {
+        "one": "Te saltaste un día. Una regadera riega el jardín por ese día, y tu %lld día se mantiene.",
+        "many": "Te saltaste un día. Una regadera riega el jardín por ese día, y tus %lld días se mantienen.",
+        "other": "Te saltaste un día. Una regadera riega el jardín por ese día, y tus %lld días se mantienen."
+      },
+      {
+        "one": "Te saltaste 2 días. Cada regadera riega el jardín por uno de ellos. Compra las dos y tu %lld día se mantiene.",
+        "many": "Te saltaste 2 días. Cada regadera riega el jardín por uno de ellos. Compra las dos y tus %lld días se mantienen.",
+        "other": "Te saltaste 2 días. Cada regadera riega el jardín por uno de ellos. Compra las dos y tus %lld días se mantienen."
+      },
+      "Una regadera riega el jardín por un día perdido. Tu racha ya terminó, y una regadera no la trae de vuelta.",
+      "Una regadera riega el jardín por un día perdido, para que las plantas lleguen vivas a mañana. Tu racha ya terminó, y una regadera no la trae de vuelta.",
+      "Una regadera cuesta %1$lld semillas y tú tienes %2$lld.",
+      "La píldora de hoy llena la regadera gratis y trae una semilla.",
+      "Comprar por %lld",
+      {
+        "_value": "%#@cans@ por %2$lld",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld regadera",
+              "many": "%lld regaderas",
+              "other": "%lld regaderas"
+            }
+          }
+        }
+      },
+      {
+        "one": "%lld semilla más",
+        "many": "%lld semillas más",
+        "other": "%lld semillas más"
+      },
+      {
+        "one": "Tu %lld día se mantiene",
+        "many": "Tus %lld días se mantienen",
+        "other": "Tus %lld días se mantienen"
+      },
+      "Un día perdido está cubierto",
+      "Lo que perdiste está cubierto"
+    ],
+    "it": [
+      "Compra un annaffiatoio",
+      {
+        "one": "Compra un annaffiatoio per %lld seme",
+        "many": "Compra un annaffiatoio per %lld semi",
+        "other": "Compra un annaffiatoio per %lld semi"
+      },
+      "Comprare un annaffiatoio?",
+      "Semi non sufficienti",
+      {
+        "one": "Hai saltato un giorno. Un annaffiatoio annaffia il giardino per quel giorno, e il tuo %lld giorno resta.",
+        "many": "Hai saltato un giorno. Un annaffiatoio annaffia il giardino per quel giorno, e i tuoi %lld giorni restano.",
+        "other": "Hai saltato un giorno. Un annaffiatoio annaffia il giardino per quel giorno, e i tuoi %lld giorni restano."
+      },
+      {
+        "one": "Hai saltato 2 giorni. Ogni annaffiatoio annaffia il giardino per uno di loro. Comprali entrambi e il tuo %lld giorno resta.",
+        "many": "Hai saltato 2 giorni. Ogni annaffiatoio annaffia il giardino per uno di loro. Comprali entrambi e i tuoi %lld giorni restano.",
+        "other": "Hai saltato 2 giorni. Ogni annaffiatoio annaffia il giardino per uno di loro. Comprali entrambi e i tuoi %lld giorni restano."
+      },
+      "Un annaffiatoio annaffia il giardino per un giorno saltato. La tua serie è già finita, e un annaffiatoio non la fa tornare.",
+      "Un annaffiatoio annaffia il giardino per un giorno saltato, così le piante arrivano vive a domani. La tua serie è già finita, e un annaffiatoio non la fa tornare.",
+      "Un annaffiatoio costa %1$lld semi e tu ne hai %2$lld.",
+      "La pillola di oggi riempie l'annaffiatoio gratis e porta un seme.",
+      "Compra per %lld",
+      {
+        "_value": "%#@cans@ per %2$lld",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld annaffiatoio",
+              "many": "%lld annaffiatoi",
+              "other": "%lld annaffiatoi"
+            }
+          }
+        }
+      },
+      {
+        "one": "%lld seme in più",
+        "many": "%lld semi in più",
+        "other": "%lld semi in più"
+      },
+      {
+        "one": "Il tuo %lld giorno resta",
+        "many": "I tuoi %lld giorni restano",
+        "other": "I tuoi %lld giorni restano"
+      },
+      "Un giorno saltato è coperto",
+      "Quello che hai saltato è coperto"
+    ],
+    "pt-BR": [
+      "Comprar um regador",
+      {
+        "one": "Comprar um regador por %lld semente",
+        "many": "Comprar um regador por %lld sementes",
+        "other": "Comprar um regador por %lld sementes"
+      },
+      "Comprar um regador?",
+      "Sementes insuficientes",
+      {
+        "one": "Você perdeu um dia. Um regador rega o jardim por ele, e o seu %lld dia continua.",
+        "many": "Você perdeu um dia. Um regador rega o jardim por ele, e os seus %lld dias continuam.",
+        "other": "Você perdeu um dia. Um regador rega o jardim por ele, e os seus %lld dias continuam."
+      },
+      {
+        "one": "Você perdeu 2 dias. Cada regador rega o jardim por um deles. Compre os dois e o seu %lld dia continua.",
+        "many": "Você perdeu 2 dias. Cada regador rega o jardim por um deles. Compre os dois e os seus %lld dias continuam.",
+        "other": "Você perdeu 2 dias. Cada regador rega o jardim por um deles. Compre os dois e os seus %lld dias continuam."
+      },
+      "Um regador rega o jardim por um dia perdido. Sua sequência já terminou, e um regador não a traz de volta.",
+      "Um regador rega o jardim por um dia perdido, para as plantas continuarem vivas até amanhã. Sua sequência já terminou, e um regador não a traz de volta.",
+      "Um regador custa %1$lld sementes e você tem %2$lld.",
+      "A pílula de hoje enche o regador de graça e traz uma semente.",
+      "Comprar por %lld",
+      {
+        "_value": "%#@cans@ por %2$lld",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld regador",
+              "many": "%lld regadores",
+              "other": "%lld regadores"
+            }
+          }
+        }
+      },
+      {
+        "one": "Mais %lld semente",
+        "many": "Mais %lld sementes",
+        "other": "Mais %lld sementes"
+      },
+      {
+        "one": "Seu %lld dia continua",
+        "many": "Seus %lld dias continuam",
+        "other": "Seus %lld dias continuam"
+      },
+      "Um dia perdido está coberto",
+      "O que você perdeu está coberto"
+    ],
+    "pt-PT": [
+      "Comprar um regador",
+      {
+        "one": "Comprar um regador por %lld semente",
+        "many": "Comprar um regador por %lld sementes",
+        "other": "Comprar um regador por %lld sementes"
+      },
+      "Comprar um regador?",
+      "Sementes insuficientes",
+      {
+        "one": "Falhaste um dia. Um regador rega o jardim por ele, e o teu %lld dia continua.",
+        "many": "Falhaste um dia. Um regador rega o jardim por ele, e os teus %lld dias continuam.",
+        "other": "Falhaste um dia. Um regador rega o jardim por ele, e os teus %lld dias continuam."
+      },
+      {
+        "one": "Falhaste 2 dias. Cada regador rega o jardim por um deles. Compra os dois e o teu %lld dia continua.",
+        "many": "Falhaste 2 dias. Cada regador rega o jardim por um deles. Compra os dois e os teus %lld dias continuam.",
+        "other": "Falhaste 2 dias. Cada regador rega o jardim por um deles. Compra os dois e os teus %lld dias continuam."
+      },
+      "Um regador rega o jardim por um dia falhado. A tua sequência já terminou, e um regador não a traz de volta.",
+      "Um regador rega o jardim por um dia falhado, para as plantas continuarem vivas até amanhã. A tua sequência já terminou, e um regador não a traz de volta.",
+      "Um regador custa %1$lld sementes e tu tens %2$lld.",
+      "A pílula de hoje enche o regador de graça e traz uma semente.",
+      "Comprar por %lld",
+      {
+        "_value": "%#@cans@ por %2$lld",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld regador",
+              "many": "%lld regadores",
+              "other": "%lld regadores"
+            }
+          }
+        }
+      },
+      {
+        "one": "Mais %lld semente",
+        "many": "Mais %lld sementes",
+        "other": "Mais %lld sementes"
+      },
+      {
+        "one": "O teu %lld dia continua",
+        "many": "Os teus %lld dias continuam",
+        "other": "Os teus %lld dias continuam"
+      },
+      "Um dia falhado está coberto",
+      "O que falhaste está coberto"
+    ],
+    "ca": [
+      "Compra una regadora",
+      {
+        "one": "Compra una regadora per %lld llavor",
+        "many": "Compra una regadora per %lld llavors",
+        "other": "Compra una regadora per %lld llavors"
+      },
+      "Vols comprar una regadora?",
+      "No tens prou llavors",
+      {
+        "one": "Has saltat un dia. Una regadora rega el jardí per aquest dia, i el teu %lld dia es manté.",
+        "many": "Has saltat un dia. Una regadora rega el jardí per aquest dia, i els teus %lld dies es mantenen.",
+        "other": "Has saltat un dia. Una regadora rega el jardí per aquest dia, i els teus %lld dies es mantenen."
+      },
+      {
+        "one": "Has saltat 2 dies. Cada regadora rega el jardí per un d'ells. Compra'n les dues i el teu %lld dia es manté.",
+        "many": "Has saltat 2 dies. Cada regadora rega el jardí per un d'ells. Compra'n les dues i els teus %lld dies es mantenen.",
+        "other": "Has saltat 2 dies. Cada regadora rega el jardí per un d'ells. Compra'n les dues i els teus %lld dies es mantenen."
+      },
+      "Una regadora rega el jardí per un dia saltat. La teva ratxa ja s'ha acabat, i una regadora no la fa tornar.",
+      "Una regadora rega el jardí per un dia saltat, perquè les plantes arribin vives a demà. La teva ratxa ja s'ha acabat, i una regadora no la fa tornar.",
+      "Una regadora costa %1$lld llavors i tu en tens %2$lld.",
+      "La píndola d'avui omple la regadora gratis i porta una llavor.",
+      "Compra per %lld",
+      {
+        "_value": "%#@cans@ per %2$lld",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld regadora",
+              "many": "%lld regadores",
+              "other": "%lld regadores"
+            }
+          }
+        }
+      },
+      {
+        "one": "%lld llavor més",
+        "many": "%lld llavors més",
+        "other": "%lld llavors més"
+      },
+      {
+        "one": "El teu %lld dia es manté",
+        "many": "Els teus %lld dies es mantenen",
+        "other": "Els teus %lld dies es mantenen"
+      },
+      "Un dia saltat està cobert",
+      "El que has saltat està cobert"
+    ],
+    "nl": [
+      "Gieter kopen",
+      {
+        "one": "Gieter kopen voor %lld zaadje",
+        "other": "Gieter kopen voor %lld zaadjes"
+      },
+      "Een gieter kopen?",
+      "Niet genoeg zaadjes",
+      {
+        "one": "Je hebt een dag gemist. Een gieter geeft de tuin daarvoor water, en je %lld dag blijft staan.",
+        "other": "Je hebt een dag gemist. Een gieter geeft de tuin daarvoor water, en je %lld dagen blijven staan."
+      },
+      {
+        "one": "Je hebt 2 dagen gemist. Elke gieter geeft de tuin water voor een van die dagen. Koop ze beide en je %lld dag blijft staan.",
+        "other": "Je hebt 2 dagen gemist. Elke gieter geeft de tuin water voor een van die dagen. Koop ze beide en je %lld dagen blijven staan."
+      },
+      "Een gieter geeft de tuin water voor een gemiste dag. Je reeks is al voorbij, en een gieter brengt hem niet terug.",
+      "Een gieter geeft de tuin water voor een gemiste dag, zodat de planten morgen nog leven. Je reeks is al voorbij, en een gieter brengt hem niet terug.",
+      "Een gieter kost %1$lld zaadjes en jij hebt er %2$lld.",
+      "De pil van vandaag vult de gieter gratis en levert een zaadje op.",
+      "Kopen voor %lld",
+      {
+        "_value": "%#@cans@ voor %2$lld",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld gieter",
+              "other": "%lld gieters"
+            }
+          }
+        }
+      },
+      {
+        "one": "Nog %lld zaadje",
+        "other": "Nog %lld zaadjes"
+      },
+      {
+        "one": "Je %lld dag blijft staan",
+        "other": "Je %lld dagen blijven staan"
+      },
+      "Een gemiste dag is gedekt",
+      "Wat je gemist hebt, is gedekt"
+    ],
+    "da": [
+      "Køb en kande",
+      {
+        "one": "Køb en kande for %lld frø",
+        "other": "Køb en kande for %lld frø"
+      },
+      "Købe en vandkande?",
+      "Ikke nok frø",
+      {
+        "one": "Du missede en dag. En kande vander haven for den, og din %lld dag holder.",
+        "other": "Du missede en dag. En kande vander haven for den, og dine %lld dage holder."
+      },
+      {
+        "one": "Du missede 2 dage. Hver kande vander haven for en af dem. Køb begge, og din %lld dag holder.",
+        "other": "Du missede 2 dage. Hver kande vander haven for en af dem. Køb begge, og dine %lld dage holder."
+      },
+      "En kande vander haven for én misset dag. Din stime er allerede slut, og en kande bringer den ikke tilbage.",
+      "En kande vander haven for én misset dag, så planterne overlever til i morgen. Din stime er allerede slut, og en kande bringer den ikke tilbage.",
+      "En kande koster %1$lld frø, og du har %2$lld.",
+      "Dagens pille fylder kanden gratis og giver et frø.",
+      "Køb for %lld",
+      {
+        "_value": "%#@cans@ for %2$lld",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld kande",
+              "other": "%lld kander"
+            }
+          }
+        }
+      },
+      {
+        "one": "%lld frø mere",
+        "other": "%lld frø mere"
+      },
+      {
+        "one": "Din %lld dag holder",
+        "other": "Dine %lld dage holder"
+      },
+      "En misset dag er dækket",
+      "Det du missede er dækket"
+    ],
+    "sv": [
+      "Köp en kanna",
+      {
+        "one": "Köp en kanna för %lld frö",
+        "other": "Köp en kanna för %lld frön"
+      },
+      "Köpa en vattenkanna?",
+      "Inte nog med frön",
+      {
+        "one": "Du missade en dag. En kanna vattnar trädgården för den, och din %lld dag håller.",
+        "other": "Du missade en dag. En kanna vattnar trädgården för den, och dina %lld dagar håller."
+      },
+      {
+        "one": "Du missade 2 dagar. Varje kanna vattnar trädgården för en av dem. Köp båda, så håller din %lld dag.",
+        "other": "Du missade 2 dagar. Varje kanna vattnar trädgården för en av dem. Köp båda, så håller dina %lld dagar."
+      },
+      "En kanna vattnar trädgården för en missad dag. Din svit är redan slut, och en kanna tar inte tillbaka den.",
+      "En kanna vattnar trädgården för en missad dag, så växterna lever kvar till i morgon. Din svit är redan slut, och en kanna tar inte tillbaka den.",
+      "En kanna kostar %1$lld frön, och du har %2$lld.",
+      "Dagens piller fyller kannan gratis och ger ett frö.",
+      "Köp för %lld",
+      {
+        "_value": "%#@cans@ för %2$lld",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld kanna",
+              "other": "%lld kannor"
+            }
+          }
+        }
+      },
+      {
+        "one": "%lld frö till",
+        "other": "%lld frön till"
+      },
+      {
+        "one": "Din %lld dag håller",
+        "other": "Dina %lld dagar håller"
+      },
+      "En missad dag är täckt",
+      "Det du missade är täckt"
+    ],
+    "nb": [
+      "Kjøp en kanne",
+      {
+        "one": "Kjøp en kanne for %lld frø",
+        "other": "Kjøp en kanne for %lld frø"
+      },
+      "Kjøpe en vannkanne?",
+      "Ikke nok frø",
+      {
+        "one": "Du gikk glipp av en dag. En kanne vanner hagen for den, og din %lld dag holder.",
+        "other": "Du gikk glipp av en dag. En kanne vanner hagen for den, og dine %lld dager holder."
+      },
+      {
+        "one": "Du gikk glipp av 2 dager. Hver kanne vanner hagen for en av dem. Kjøp begge, og din %lld dag holder.",
+        "other": "Du gikk glipp av 2 dager. Hver kanne vanner hagen for en av dem. Kjøp begge, og dine %lld dager holder."
+      },
+      "En kanne vanner hagen for én glemt dag. Rekken din er allerede over, og en kanne bringer den ikke tilbake.",
+      "En kanne vanner hagen for én glemt dag, så plantene lever til i morgen. Rekken din er allerede over, og en kanne bringer den ikke tilbake.",
+      "En kanne koster %1$lld frø, og du har %2$lld.",
+      "Dagens pille fyller kannen gratis og gir et frø.",
+      "Kjøp for %lld",
+      {
+        "_value": "%#@cans@ for %2$lld",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld kanne",
+              "other": "%lld kanner"
+            }
+          }
+        }
+      },
+      {
+        "one": "%lld frø til",
+        "other": "%lld frø til"
+      },
+      {
+        "one": "Din %lld dag holder",
+        "other": "Dine %lld dager holder"
+      },
+      "En glemt dag er dekket",
+      "Det du gikk glipp av er dekket"
+    ],
+    "fi": [
+      "Osta kannu",
+      {
+        "one": "Osta kannu %lld siemenellä",
+        "other": "Osta kannu %lld siemenellä"
+      },
+      "Ostetaanko kastelukannu?",
+      "Siemenet ei riitä",
+      {
+        "one": "Jäit väliin yhden päivän. Kannu kastelee puutarhaa sen edestä, ja %lld päiväsi säilyy.",
+        "other": "Jäit väliin yhden päivän. Kannu kastelee puutarhaa sen edestä, ja %lld päiväsi säilyvät."
+      },
+      {
+        "one": "Jäit väliin 2 päivää. Kumpikin kannu kastelee puutarhaa yhden niistä edestä. Osta molemmat, ja %lld päiväsi säilyy.",
+        "other": "Jäit väliin 2 päivää. Kumpikin kannu kastelee puutarhaa yhden niistä edestä. Osta molemmat, ja %lld päiväsi säilyvät."
+      },
+      "Kannu kastelee puutarhaa yhden väliin jääneen päivän edestä. Putkesi on jo päättynyt, eikä kannu tuo sitä takaisin.",
+      "Kannu kastelee puutarhaa yhden väliin jääneen päivän edestä, jotta kasvit elävät huomiseen. Putkesi on jo päättynyt, eikä kannu tuo sitä takaisin.",
+      "Kannu maksaa %1$lld siementä, ja sinulla on %2$lld.",
+      "Tämän päivän pilleri täyttää kannun ilmaiseksi ja tuo siemenen.",
+      "Osta %lld:lla",
+      {
+        "_value": "%#@cans@ hintaan %2$lld",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld kannu",
+              "other": "%lld kannua"
+            }
+          }
+        }
+      },
+      {
+        "one": "Vielä %lld siemen",
+        "other": "Vielä %lld siementä"
+      },
+      {
+        "one": "%lld päiväsi säilyy",
+        "other": "%lld päiväsi säilyvät"
+      },
+      "Väliin jäänyt päivä on katettu",
+      "Se, minkä jätit väliin, on katettu"
+    ],
+    "pl": [
+      "Kup konewkę",
+      {
+        "one": "Kup konewkę za %lld nasiono",
+        "few": "Kup konewkę za %lld nasiona",
+        "many": "Kup konewkę za %lld nasion",
+        "other": "Kup konewkę za %lld nasiona"
+      },
+      "Kupić konewkę?",
+      "Za mało nasion",
+      {
+        "one": "Pominąłeś dzień. Konewka podleje za niego ogród, a twój %lld dzień się liczy.",
+        "few": "Pominąłeś dzień. Konewka podleje za niego ogród, a twoje %lld dni się liczą.",
+        "many": "Pominąłeś dzień. Konewka podleje za niego ogród, a twoich %lld dni się liczy.",
+        "other": "Pominąłeś dzień. Konewka podleje za niego ogród, a twoje %lld dni się liczą."
+      },
+      {
+        "one": "Pominąłeś 2 dni. Każda konewka podleje ogród za jeden z nich. Kup obie, a twój %lld dzień się liczy.",
+        "few": "Pominąłeś 2 dni. Każda konewka podleje ogród za jeden z nich. Kup obie, a twoje %lld dni się liczą.",
+        "many": "Pominąłeś 2 dni. Każda konewka podleje ogród za jeden z nich. Kup obie, a twoich %lld dni się liczy.",
+        "other": "Pominąłeś 2 dni. Każda konewka podleje ogród za jeden z nich. Kup obie, a twoje %lld dni się liczą."
+      },
+      "Konewka podleje ogród za jeden pominięty dzień. Twoja seria już się skończyła, a konewka jej nie przywróci.",
+      "Konewka podleje ogród za jeden pominięty dzień, dzięki czemu rośliny dożyją jutra. Twoja seria już się skończyła, a konewka jej nie przywróci.",
+      "Konewka kosztuje %1$lld nasion, a ty masz %2$lld.",
+      "Dzisiejsza tabletka napełni konewkę za darmo i da nasiono.",
+      "Kup za %lld",
+      {
+        "_value": "%#@cans@ za %2$lld",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld konewka",
+              "few": "%lld konewki",
+              "many": "%lld konewek",
+              "other": "%lld konewki"
+            }
+          }
+        }
+      },
+      {
+        "one": "Jeszcze %lld nasiono",
+        "few": "Jeszcze %lld nasiona",
+        "many": "Jeszcze %lld nasion",
+        "other": "Jeszcze %lld nasiona"
+      },
+      {
+        "one": "Twój %lld dzień się liczy",
+        "few": "Twoje %lld dni się liczą",
+        "many": "Twoich %lld dni się liczy",
+        "other": "Twoje %lld dni się liczą"
+      },
+      "Pominięty dzień jest pokryty",
+      "To, co pominąłeś, jest pokryte"
+    ],
+    "cs": [
+      "Koupit konev",
+      {
+        "one": "Koupit konev za %lld semínko",
+        "few": "Koupit konev za %lld semínka",
+        "many": "Koupit konev za %lld semínka",
+        "other": "Koupit konev za %lld semínek"
+      },
+      "Koupit konev?",
+      "Nemáš dost semínek",
+      {
+        "one": "Vynechal jsi den. Konev za něj zalije zahradu, a tvůj %lld den se počítá.",
+        "few": "Vynechal jsi den. Konev za něj zalije zahradu, a tvé %lld dny se počítají.",
+        "many": "Vynechal jsi den. Konev za něj zalije zahradu, a tvých %lld dní se počítá.",
+        "other": "Vynechal jsi den. Konev za něj zalije zahradu, a tvých %lld dní se počítá."
+      },
+      {
+        "one": "Vynechal jsi 2 dny. Každá konev zalije zahradu za jeden z nich. Kup obě, a tvůj %lld den se počítá.",
+        "few": "Vynechal jsi 2 dny. Každá konev zalije zahradu za jeden z nich. Kup obě, a tvé %lld dny se počítají.",
+        "many": "Vynechal jsi 2 dny. Každá konev zalije zahradu za jeden z nich. Kup obě, a tvých %lld dní se počítá.",
+        "other": "Vynechal jsi 2 dny. Každá konev zalije zahradu za jeden z nich. Kup obě, a tvých %lld dní se počítá."
+      },
+      "Konev zalije zahradu za jeden vynechaný den. Tvoje série už skončila, a konev ji nevrátí.",
+      "Konev zalije zahradu za jeden vynechaný den, aby rostliny přežily do zítřka. Tvoje série už skončila, a konev ji nevrátí.",
+      "Konev stojí %1$lld semínek a ty máš %2$lld.",
+      "Dnešní pilulka naplní konev zdarma a přinese semínko.",
+      "Koupit za %lld",
+      {
+        "_value": "%#@cans@ za %2$lld",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld konev",
+              "few": "%lld konve",
+              "many": "%lld konve",
+              "other": "%lld konví"
+            }
+          }
+        }
+      },
+      {
+        "one": "Ještě %lld semínko",
+        "few": "Ještě %lld semínka",
+        "many": "Ještě %lld semínka",
+        "other": "Ještě %lld semínek"
+      },
+      {
+        "one": "Tvůj %lld den se počítá",
+        "few": "Tvé %lld dny se počítají",
+        "many": "Tvých %lld dní se počítá",
+        "other": "Tvých %lld dní se počítá"
+      },
+      "Vynechaný den je pokrytý",
+      "To, co jsi vynechal, je pokryté"
+    ],
+    "sk": [
+      "Kúpiť krhlu",
+      {
+        "one": "Kúpiť krhlu za %lld semienko",
+        "few": "Kúpiť krhlu za %lld semienka",
+        "many": "Kúpiť krhlu za %lld semienka",
+        "other": "Kúpiť krhlu za %lld semienok"
+      },
+      "Kúpiť krhlu?",
+      "Nemáš dosť semienok",
+      {
+        "one": "Vynechal si deň. Krhla za neho poleje záhradu, a tvoj %lld deň sa počíta.",
+        "few": "Vynechal si deň. Krhla za neho poleje záhradu, a tvoje %lld dni sa počítajú.",
+        "many": "Vynechal si deň. Krhla za neho poleje záhradu, a tvojich %lld dní sa počíta.",
+        "other": "Vynechal si deň. Krhla za neho poleje záhradu, a tvojich %lld dní sa počíta."
+      },
+      {
+        "one": "Vynechal si 2 dni. Každá krhla poleje záhradu za jeden z nich. Kúp obe, a tvoj %lld deň sa počíta.",
+        "few": "Vynechal si 2 dni. Každá krhla poleje záhradu za jeden z nich. Kúp obe, a tvoje %lld dni sa počítajú.",
+        "many": "Vynechal si 2 dni. Každá krhla poleje záhradu za jeden z nich. Kúp obe, a tvojich %lld dní sa počíta.",
+        "other": "Vynechal si 2 dni. Každá krhla poleje záhradu za jeden z nich. Kúp obe, a tvojich %lld dní sa počíta."
+      },
+      "Krhla poleje záhradu za jeden vynechaný deň. Tvoja séria už skončila, a krhla ju nevráti.",
+      "Krhla poleje záhradu za jeden vynechaný deň, aby rastliny prežili do zajtra. Tvoja séria už skončila, a krhla ju nevráti.",
+      "Krhla stojí %1$lld semienok a ty máš %2$lld.",
+      "Dnešná tabletka naplní krhlu zadarmo a prinesie semienko.",
+      "Kúpiť za %lld",
+      {
+        "_value": "%#@cans@ za %2$lld",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld krhla",
+              "few": "%lld krhly",
+              "many": "%lld krhly",
+              "other": "%lld krhieľ"
+            }
+          }
+        }
+      },
+      {
+        "one": "Ešte %lld semienko",
+        "few": "Ešte %lld semienka",
+        "many": "Ešte %lld semienka",
+        "other": "Ešte %lld semienok"
+      },
+      {
+        "one": "Tvoj %lld deň sa počíta",
+        "few": "Tvoje %lld dni sa počítajú",
+        "many": "Tvojich %lld dní sa počíta",
+        "other": "Tvojich %lld dní sa počíta"
+      },
+      "Vynechaný deň je pokrytý",
+      "To, čo si vynechal, je pokryté"
+    ],
+    "hr": [
+      "Kupi kanticu",
+      {
+        "one": "Kupi kanticu za %lld sjemenku",
+        "few": "Kupi kanticu za %lld sjemenke",
+        "other": "Kupi kanticu za %lld sjemenki"
+      },
+      "Kupiti kanticu za zalijevanje?",
+      "Nema dovoljno sjemenki",
+      {
+        "one": "Propustio si dan. Kantica zalijeva vrt za njega, i tvoj %lld dan ostaje.",
+        "few": "Propustio si dan. Kantica zalijeva vrt za njega, i tvoja %lld dana ostaju.",
+        "other": "Propustio si dan. Kantica zalijeva vrt za njega, i tvojih %lld dana ostaje."
+      },
+      {
+        "one": "Propustio si 2 dana. Svaka kantica zalijeva vrt za jedan od njih. Kupi obje, i tvoj %lld dan ostaje.",
+        "few": "Propustio si 2 dana. Svaka kantica zalijeva vrt za jedan od njih. Kupi obje, i tvoja %lld dana ostaju.",
+        "other": "Propustio si 2 dana. Svaka kantica zalijeva vrt za jedan od njih. Kupi obje, i tvojih %lld dana ostaje."
+      },
+      "Kantica zalijeva vrt za jedan propušteni dan. Tvoj niz je već završio, i kantica ga ne vraća.",
+      "Kantica zalijeva vrt za jedan propušteni dan, tako da biljke dožive sutra. Tvoj niz je već završio, i kantica ga ne vraća.",
+      "Kantica košta %1$lld sjemenki, a ti imaš %2$lld.",
+      "Današnja pilula puni kanticu besplatno i donosi sjemenku.",
+      "Kupi za %lld",
+      {
+        "_value": "%#@cans@ za %2$lld",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld kantica",
+              "few": "%lld kantice",
+              "other": "%lld kantica"
+            }
+          }
+        }
+      },
+      {
+        "one": "Još %lld sjemenka",
+        "few": "Još %lld sjemenke",
+        "other": "Još %lld sjemenki"
+      },
+      {
+        "one": "Tvoj %lld dan ostaje",
+        "few": "Tvoja %lld dana ostaju",
+        "other": "Tvojih %lld dana ostaje"
+      },
+      "Propušteni dan je pokriven",
+      "Ono što si propustio je pokriveno"
+    ],
+    "sl": [
+      "Kupi zalivalko",
+      {
+        "one": "Kupi zalivalko za %lld seme",
+        "two": "Kupi zalivalko za %lld semeni",
+        "few": "Kupi zalivalko za %lld semena",
+        "other": "Kupi zalivalko za %lld semen"
+      },
+      "Kupiš zalivalko?",
+      "Ni dovolj semen",
+      {
+        "one": "Zamudil si dan. Zalivalka zanj zalije vrt, in tvoj %lld dan ostane.",
+        "two": "Zamudil si dan. Zalivalka zanj zalije vrt, in tvoja %lld dneva ostaneta.",
+        "few": "Zamudil si dan. Zalivalka zanj zalije vrt, in tvoji %lld dnevi ostanejo.",
+        "other": "Zamudil si dan. Zalivalka zanj zalije vrt, in tvojih %lld dni ostane."
+      },
+      {
+        "one": "Zamudil si 2 dneva. Vsaka zalivalka zalije vrt za enega od njih. Kupi obe, in tvoj %lld dan ostane.",
+        "two": "Zamudil si 2 dneva. Vsaka zalivalka zalije vrt za enega od njih. Kupi obe, in tvoja %lld dneva ostaneta.",
+        "few": "Zamudil si 2 dneva. Vsaka zalivalka zalije vrt za enega od njih. Kupi obe, in tvoji %lld dnevi ostanejo.",
+        "other": "Zamudil si 2 dneva. Vsaka zalivalka zalije vrt za enega od njih. Kupi obe, in tvojih %lld dni ostane."
+      },
+      "Zalivalka zalije vrt za en zamujen dan. Tvoj niz je že končan, in zalivalka ga ne povrne.",
+      "Zalivalka zalije vrt za en zamujen dan, da rastline dočakajo jutri. Tvoj niz je že končan, in zalivalka ga ne povrne.",
+      "Zalivalka stane %1$lld semen, in ti jih imaš %2$lld.",
+      "Današnja tableta brezplačno napolni zalivalko in prinese seme.",
+      "Kupi za %lld",
+      {
+        "_value": "%#@cans@ za %2$lld",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld zalivalka",
+              "two": "%lld zalivalki",
+              "few": "%lld zalivalke",
+              "other": "%lld zalivalk"
+            }
+          }
+        }
+      },
+      {
+        "one": "Še %lld seme",
+        "two": "Še %lld semeni",
+        "few": "Še %lld semena",
+        "other": "Še %lld semen"
+      },
+      {
+        "one": "Tvoj %lld dan ostane",
+        "two": "Tvoja %lld dneva ostaneta",
+        "few": "Tvoji %lld dnevi ostanejo",
+        "other": "Tvojih %lld dni ostane"
+      },
+      "Zamujen dan je pokrit",
+      "Kar si zamudil, je pokrito"
+    ],
+    "hu": [
+      "Öntözőkanna vétele",
+      {
+        "one": "Öntözőkanna vétele %lld magért",
+        "other": "Öntözőkanna vétele %lld magért"
+      },
+      "Megveszed az öntözőkannát?",
+      "Nincs elég mag",
+      {
+        "one": "Kihagytál egy napot. Egy kanna meglocsolja érte a kertet, és a %lld napod megmarad.",
+        "other": "Kihagytál egy napot. Egy kanna meglocsolja érte a kertet, és a %lld napod megmarad."
+      },
+      {
+        "one": "Kihagytál 2 napot. Minden kanna meglocsolja a kertet az egyikért. Vedd meg mindkettőt, és a %lld napod megmarad.",
+        "other": "Kihagytál 2 napot. Minden kanna meglocsolja a kertet az egyikért. Vedd meg mindkettőt, és a %lld napod megmarad."
+      },
+      "Egy kanna meglocsolja a kertet egy kihagyott napért. A sorozatod már lejárt, és egy kanna nem hozza vissza.",
+      "Egy kanna meglocsolja a kertet egy kihagyott napért, hogy a növények megéljék a holnapot. A sorozatod már lejárt, és egy kanna nem hozza vissza.",
+      "Egy kanna %1$lld magba kerül, neked pedig %2$lld van.",
+      "A mai tabletta ingyen megtölti a kannát, és hoz egy magot.",
+      "Vétel %lld-ért",
+      {
+        "_value": "%#@cans@ %2$lld-ért",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld kanna",
+              "other": "%lld kanna"
+            }
+          }
+        }
+      },
+      {
+        "one": "Még %lld mag",
+        "other": "Még %lld mag"
+      },
+      {
+        "one": "A %lld napod megmarad",
+        "other": "A %lld napod megmarad"
+      },
+      "Egy kihagyott nap fedezve van",
+      "Amit kihagytál, fedezve van"
+    ],
+    "ro": [
+      "Cumpără o stropitoare",
+      {
+        "one": "Cumpără o stropitoare pentru %lld sămânță",
+        "few": "Cumpără o stropitoare pentru %lld semințe",
+        "other": "Cumpără o stropitoare pentru %lld de semințe"
+      },
+      "Cumperi o stropitoare?",
+      "Nu ai semințe suficiente",
+      {
+        "one": "Ai ratat o zi. O stropitoare udă grădina pentru ea, iar ziua ta care ține rămâne %lld.",
+        "few": "Ai ratat o zi. O stropitoare udă grădina pentru ea, iar cele %lld zile ale tale care țin rămân.",
+        "other": "Ai ratat o zi. O stropitoare udă grădina pentru ea, iar cele %lld de zile ale tale care țin rămân."
+      },
+      {
+        "one": "Ai ratat 2 zile. Fiecare stropitoare udă grădina pentru una dintre ele. Cumpără-le pe amândouă, și ziua ta care ține rămâne %lld.",
+        "few": "Ai ratat 2 zile. Fiecare stropitoare udă grădina pentru una dintre ele. Cumpără-le pe amândouă, și cele %lld zile ale tale care țin rămân.",
+        "other": "Ai ratat 2 zile. Fiecare stropitoare udă grădina pentru una dintre ele. Cumpără-le pe amândouă, și cele %lld de zile ale tale care țin rămân."
+      },
+      "O stropitoare udă grădina pentru o zi ratată. Seria ta s-a terminat deja, și o stropitoare nu o aduce înapoi.",
+      "O stropitoare udă grădina pentru o zi ratată, ca plantele să trăiască până mâine. Seria ta s-a terminat deja, și o stropitoare nu o aduce înapoi.",
+      "O stropitoare costă %1$lld semințe, și tu ai %2$lld.",
+      "Pastila de azi umple gratis stropitoarea și aduce o sămânță.",
+      "Cumpără cu %lld",
+      {
+        "_value": "%#@cans@ pentru %2$lld",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld stropitoare",
+              "few": "%lld stropitori",
+              "other": "%lld de stropitori"
+            }
+          }
+        }
+      },
+      {
+        "one": "Încă %lld sămânță",
+        "few": "Încă %lld semințe",
+        "other": "Încă %lld de semințe"
+      },
+      {
+        "one": "Ziua ta care ține rămâne %lld",
+        "few": "Cele %lld zile ale tale care țin rămân",
+        "other": "Cele %lld de zile ale tale care țin rămân"
+      },
+      "O zi ratată este acoperită",
+      "Ce ai ratat este acoperit"
+    ],
+    "el": [
+      "Αγόρασε ένα ποτιστήρι",
+      {
+        "one": "Αγόρασε ένα ποτιστήρι για %lld σπόρο",
+        "other": "Αγόρασε ένα ποτιστήρι για %lld σπόρους"
+      },
+      "Αγορά ποτιστηριού;",
+      "Δεν έχεις αρκετούς σπόρους",
+      {
+        "one": "Έχασες μία μέρα. Ένα ποτιστήρι ποτίζει τον κήπο γι' αυτήν, και η %lld μέρα σου κρατά.",
+        "other": "Έχασες μία μέρα. Ένα ποτιστήρι ποτίζει τον κήπο γι' αυτήν, και οι %lld μέρες σου κρατούν."
+      },
+      {
+        "one": "Έχασες 2 μέρες. Κάθε ποτιστήρι ποτίζει τον κήπο για μία από αυτές. Αγόρασέ τα και οι δύο, και η %lld μέρα σου κρατά.",
+        "other": "Έχασες 2 μέρες. Κάθε ποτιστήρι ποτίζει τον κήπο για μία από αυτές. Αγόρασέ τα και οι δύο, και οι %lld μέρες σου κρατούν."
+      },
+      "Ένα ποτιστήρι ποτίζει τον κήπο για μία χαμένη μέρα. Το σερί σου έχει ήδη τελειώσει, και ένα ποτιστήρι δεν το φέρνει πίσω.",
+      "Ένα ποτιστήρι ποτίζει τον κήπο για μία χαμένη μέρα, ώστε τα φυτά να ζήσουν ως αύριο. Το σερί σου έχει ήδη τελειώσει, και ένα ποτιστήρι δεν το φέρνει πίσω.",
+      "Ένα ποτιστήρι κοστίζει %1$lld σπόρους και εσύ έχεις %2$lld.",
+      "Το σημερινό χάπι γεμίζει δωρεάν το ποτιστήρι και φέρνει έναν σπόρο.",
+      "Αγορά για %lld",
+      {
+        "_value": "%#@cans@ για %2$lld",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld ποτιστήρι",
+              "other": "%lld ποτιστήρια"
+            }
+          }
+        }
+      },
+      {
+        "one": "Ακόμη %lld σπόρος",
+        "other": "Ακόμη %lld σπόροι"
+      },
+      {
+        "one": "Η %lld μέρα σου κρατά",
+        "other": "Οι %lld μέρες σου κρατούν"
+      },
+      "Μία χαμένη μέρα καλύφθηκε",
+      "Ό,τι έχασες καλύφθηκε"
+    ],
+    "tr": [
+      "Kova satın al",
+      {
+        "one": "%lld tohuma kova satın al",
+        "other": "%lld tohuma kova satın al"
+      },
+      "Sulama kovası satın alınsın mı?",
+      "Tohum yetersiz",
+      {
+        "one": "Bir günü kaçırdın. Bir kova o gün için bahçeyi sular ve %lld günün kalıcı olur.",
+        "other": "Bir günü kaçırdın. Bir kova o gün için bahçeyi sular ve %lld günün kalıcı olur."
+      },
+      {
+        "one": "2 günü kaçırdın. Her kova bunlardan biri için bahçeyi sular. İkisini de al ve %lld günün kalıcı olur.",
+        "other": "2 günü kaçırdın. Her kova bunlardan biri için bahçeyi sular. İkisini de al ve %lld günün kalıcı olur."
+      },
+      "Bir kova, kaçırılan bir gün için bahçeyi sular. Serin zaten bitti, bir kova onu geri getirmez.",
+      "Bir kova, kaçırılan bir gün için bahçeyi sular, böylece bitkiler yarına kadar yaşar. Serin zaten bitti, bir kova onu geri getirmez.",
+      "Bir kova %1$lld tohuma mal olur, senin ise %2$lld tohumun var.",
+      "Bugünkü hap kovayı ücretsiz doldurur ve bir tohum getirir.",
+      "%lld karşılığında satın al",
+      {
+        "_value": "%#@cans@: %2$lld",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld kova",
+              "other": "%lld kova"
+            }
+          }
+        }
+      },
+      {
+        "one": "%lld tohum daha",
+        "other": "%lld tohum daha"
+      },
+      {
+        "one": "%lld günün kalıcı oldu",
+        "other": "%lld günün kalıcı oldu"
+      },
+      "Kaçırılan bir gün karşılandı",
+      "Kaçırdığın şey karşılandı"
+    ],
+    "ru": [
+      "Купить лейку",
+      {
+        "one": "Купить лейку за %lld семечко",
+        "few": "Купить лейку за %lld семечка",
+        "many": "Купить лейку за %lld семечек",
+        "other": "Купить лейку за %lld семечка"
+      },
+      "Купить лейку?",
+      "Не хватает семечек",
+      {
+        "one": "Ты пропустил день. Лейка полит сад за этот день, и твой %lld день держится.",
+        "few": "Ты пропустил день. Лейка полит сад за этот день, и твои %lld дня держатся.",
+        "many": "Ты пропустил день. Лейка полит сад за этот день, и твои %lld дней держатся.",
+        "other": "Ты пропустил день. Лейка полит сад за этот день, и твои %lld дня держатся."
+      },
+      {
+        "one": "Ты пропустил 2 дня. Каждая лейка полит сад за один из них. Купи обе, и твой %lld день держится.",
+        "few": "Ты пропустил 2 дня. Каждая лейка полит сад за один из них. Купи обе, и твои %lld дня держатся.",
+        "many": "Ты пропустил 2 дня. Каждая лейка полит сад за один из них. Купи обе, и твои %lld дней держатся.",
+        "other": "Ты пропустил 2 дня. Каждая лейка полит сад за один из них. Купи обе, и твои %lld дня держатся."
+      },
+      "Лейка полит сад за один пропущенный день. Твоя серия уже закончилась, и лейка её не вернёт.",
+      "Лейка полит сад за один пропущенный день, чтобы растения дожили до завтра. Твоя серия уже закончилась, и лейка её не вернёт.",
+      "Лейка стоит %1$lld семечек, а у тебя %2$lld.",
+      "Сегодняшняя таблетка бесплатно наполнит лейку и принесёт семечко.",
+      "Купить за %lld",
+      {
+        "_value": "%#@cans@ за %2$lld",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld лейка",
+              "few": "%lld лейки",
+              "many": "%lld леек",
+              "other": "%lld лейки"
+            }
+          }
+        }
+      },
+      {
+        "one": "Ещё %lld семечко",
+        "few": "Ещё %lld семечка",
+        "many": "Ещё %lld семечек",
+        "other": "Ещё %lld семечка"
+      },
+      {
+        "one": "Твой %lld день держится",
+        "few": "Твои %lld дня держатся",
+        "many": "Твои %lld дней держатся",
+        "other": "Твои %lld дня держатся"
+      },
+      "Пропущенный день покрыт",
+      "То, что ты пропустил, покрыто"
+    ],
+    "uk": [
+      "Купити лійку",
+      {
+        "one": "Купити лійку за %lld насінину",
+        "few": "Купити лійку за %lld насінини",
+        "many": "Купити лійку за %lld насінин",
+        "other": "Купити лійку за %lld насінини"
+      },
+      "Купити лійку?",
+      "Не вистачає насіння",
+      {
+        "one": "Ти пропустив день. Лійка поливає сад за нього, і твій %lld день тримається.",
+        "few": "Ти пропустив день. Лійка поливає сад за нього, і твої %lld дні тримаються.",
+        "many": "Ти пропустив день. Лійка поливає сад за нього, і твої %lld днів тримається.",
+        "other": "Ти пропустив день. Лійка поливає сад за нього, і твої %lld дня тримається."
+      },
+      {
+        "one": "Ти пропустив 2 дні. Кожна лійка поливає сад за один із них. Купи обидві, і твій %lld день тримається.",
+        "few": "Ти пропустив 2 дні. Кожна лійка поливає сад за один із них. Купи обидві, і твої %lld дні тримаються.",
+        "many": "Ти пропустив 2 дні. Кожна лійка поливає сад за один із них. Купи обидві, і твої %lld днів тримається.",
+        "other": "Ти пропустив 2 дні. Кожна лійка поливає сад за один із них. Купи обидві, і твої %lld дня тримається."
+      },
+      "Лійка поливає сад за один пропущений день. Твоя серія вже закінчилась, і лійка її не повертає.",
+      "Лійка поливає сад за один пропущений день, щоб рослини дожили до завтра. Твоя серія вже закінчилась, і лійка її не повертає.",
+      "Лійка коштує %1$lld насінин, а в тебе %2$lld.",
+      "Сьогоднішня пігулка безкоштовно наповнить лійку і принесе насінину.",
+      "Купити за %lld",
+      {
+        "_value": "%#@cans@ за %2$lld",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld лійка",
+              "few": "%lld лійки",
+              "many": "%lld лійок",
+              "other": "%lld лійки"
+            }
+          }
+        }
+      },
+      {
+        "one": "Ще %lld насінина",
+        "few": "Ще %lld насінини",
+        "many": "Ще %lld насінин",
+        "other": "Ще %lld насінини"
+      },
+      {
+        "one": "Твій %lld день тримається",
+        "few": "Твої %lld дні тримаються",
+        "many": "Твої %lld днів тримається",
+        "other": "Твої %lld дня тримається"
+      },
+      "Пропущений день покрито",
+      "Те, що ти пропустив, покрито"
+    ],
+    "ar": [
+      "شراء إبريق",
+      {
+        "zero": "شراء إبريق بـ %lld بذرة",
+        "one": "شراء إبريق ببذرة واحدة",
+        "two": "شراء إبريق ببذرتين",
+        "few": "شراء إبريق بـ %lld بذور",
+        "many": "شراء إبريق بـ %lld بذرة",
+        "other": "شراء إبريق بـ %lld بذرة"
+      },
+      "شراء إبريق سقي؟",
+      "لا توجد بذور كافية",
+      {
+        "zero": "فاتك يوم. يسقي الإبريق الحديقة عنه، ولا يوم من أيامك يبقى.",
+        "one": "فاتك يوم. يسقي الإبريق الحديقة عنه، ويبقى يومك.",
+        "two": "فاتك يوم. يسقي الإبريق الحديقة عنه، ويبقى يوماك.",
+        "few": "فاتك يوم. يسقي الإبريق الحديقة عنه، وتبقى أيامك الـ%lld.",
+        "many": "فاتك يوم. يسقي الإبريق الحديقة عنه، وتبقى أيامك الـ%lld.",
+        "other": "فاتك يوم. يسقي الإبريق الحديقة عنه، وتبقى أيامك الـ%lld."
+      },
+      {
+        "zero": "فاتك يومان. يسقي كل إبريق الحديقة عن أحدهما. اشترِ الإبريقين ولا يوم من أيامك يبقى.",
+        "one": "فاتك يومان. يسقي كل إبريق الحديقة عن أحدهما. اشترِ الإبريقين ويبقى يومك.",
+        "two": "فاتك يومان. يسقي كل إبريق الحديقة عن أحدهما. اشترِ الإبريقين ويبقى يوماك.",
+        "few": "فاتك يومان. يسقي كل إبريق الحديقة عن أحدهما. اشترِ الإبريقين وتبقى أيامك الـ%lld.",
+        "many": "فاتك يومان. يسقي كل إبريق الحديقة عن أحدهما. اشترِ الإبريقين وتبقى أيامك الـ%lld.",
+        "other": "فاتك يومان. يسقي كل إبريق الحديقة عن أحدهما. اشترِ الإبريقين وتبقى أيامك الـ%lld."
+      },
+      "يسقي الإبريق الحديقة عن يوم فائت واحد. انتهت سلسلتك فعلًا، ولا يعيدها الإبريق.",
+      "يسقي الإبريق الحديقة عن يوم فائت واحد، لتعيش النباتات إلى الغد. انتهت سلسلتك فعلًا، ولا يعيدها الإبريق.",
+      "يكلّف الإبريق %1$lld بذرة، ولديك %2$lld.",
+      "تملأ حبة اليوم الإبريق مجانًا وتجلب بذرة.",
+      "شراء بـ %lld",
+      {
+        "_value": "%#@cans@ مقابل %2$lld",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "zero": "%lld إبريق",
+              "one": "إبريق واحد",
+              "two": "إبريقان",
+              "few": "%lld أباريق",
+              "many": "%lld إبريقًا",
+              "other": "%lld إبريق"
+            }
+          }
+        }
+      },
+      {
+        "zero": "لا بذور أخرى",
+        "one": "بذرة واحدة أخرى",
+        "two": "بذرتان أخريان",
+        "few": "%lld بذور أخرى",
+        "many": "%lld بذرة أخرى",
+        "other": "%lld بذرة أخرى"
+      },
+      {
+        "zero": "لا يوم من أيامك يبقى",
+        "one": "يومك يبقى",
+        "two": "يوماك يبقيان",
+        "few": "أيامك الـ%lld تبقى",
+        "many": "أيامك الـ%lld تبقى",
+        "other": "أيامك الـ%lld تبقى"
+      },
+      "يوم فائت مغطّى",
+      "ما فاتك مغطّى"
+    ],
+    "ur": [
+      "فوارہ خریدیں",
+      {
+        "one": "%lld بیج میں فوارہ خریدیں",
+        "other": "%lld بیج میں فوارہ خریدیں"
+      },
+      "پانی کا فوارہ خریدیں؟",
+      "بیج کافی نہیں ہیں",
+      {
+        "one": "آپ ایک دن سے چھوٹ گئے۔ فوارہ اس دن کے لیے باغ کو پانی دیتا ہے، اور آپ کا %lld دن برقرار رہتا ہے۔",
+        "other": "آپ ایک دن سے چھوٹ گئے۔ فوارہ اس دن کے لیے باغ کو پانی دیتا ہے، اور آپ کے %lld دن برقرار رہتے ہیں۔"
+      },
+      {
+        "one": "آپ 2 دن سے چھوٹ گئے۔ ہر فوارہ ان میں سے ایک دن کے لیے باغ کو پانی دیتا ہے۔ دونوں خریدیں اور آپ کا %lld دن برقرار رہتا ہے۔",
+        "other": "آپ 2 دن سے چھوٹ گئے۔ ہر فوارہ ان میں سے ایک دن کے لیے باغ کو پانی دیتا ہے۔ دونوں خریدیں اور آپ کے %lld دن برقرار رہتے ہیں۔"
+      },
+      "ایک چھوٹے دن کے لیے فوارہ باغ کو پانی دیتا ہے۔ آپ کا سلسلہ پہلے ہی ختم ہو چکا ہے، اور فوارہ اسے واپس نہیں لاتا۔",
+      "ایک چھوٹے دن کے لیے فوارہ باغ کو پانی دیتا ہے، تاکہ پودے کل تک زندہ رہیں۔ آپ کا سلسلہ پہلے ہی ختم ہو چکا ہے، اور فوارہ اسے واپس نہیں لاتا۔",
+      "فوارے کی قیمت %1$lld بیج ہے اور آپ کے پاس %2$lld ہیں۔",
+      "آج کی گولی فوارے کو مفت بھرتی ہے اور ایک بیج لاتی ہے۔",
+      "%lld میں خریدیں",
+      {
+        "_value": "%2$lld کے بدلے %#@cans@",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld فوارہ",
+              "other": "%lld فوارہ"
+            }
+          }
+        }
+      },
+      {
+        "one": "%lld بیج اور چاہیے",
+        "other": "%lld بیج اور چاہئیں"
+      },
+      {
+        "one": "آپ کا %lld دن برقرار ہے",
+        "other": "آپ کے %lld دن برقرار ہیں"
+      },
+      "ایک چھوٹا دن پورا ہو گیا",
+      "جو آپ سے چھوٹ گیا وہ پورا ہو گیا"
+    ],
+    "hi": [
+      "झारी खरीदें",
+      {
+        "one": "%lld बीज में झारी खरीदें",
+        "other": "%lld बीज में झारी खरीदें"
+      },
+      "पानी की झारी खरीदें?",
+      "बीज काफी नहीं हैं",
+      {
+        "one": "आपसे एक दिन छूट गया। झारी उस दिन के लिए बगीचे को सींचती है, और आपका %lld दिन बना रहता है।",
+        "other": "आपसे एक दिन छूट गया। झारी उस दिन के लिए बगीचे को सींचती है, और आपके %lld दिन बने रहते हैं।"
+      },
+      {
+        "one": "आपसे 2 दिन छूट गए। हर झारी उनमें से एक दिन के लिए बगीचे को सींचती है। दोनों खरीदें और आपका %lld दिन बना रहता है।",
+        "other": "आपसे 2 दिन छूट गए। हर झारी उनमें से एक दिन के लिए बगीचे को सींचती है। दोनों खरीदें और आपके %lld दिन बने रहते हैं।"
+      },
+      "झारी एक छूटे दिन के लिए बगीचे को सींचती है। आपका सिलसिला पहले ही खत्म हो गया है, और झारी उसे वापस नहीं लाती।",
+      "झारी एक छूटे दिन के लिए बगीचे को सींचती है, ताकि पौधे कल तक जिंदा रहें। आपका सिलसिला पहले ही खत्म हो गया है, और झारी उसे वापस नहीं लाती।",
+      "झारी की कीमत %1$lld बीज है और आपके पास %2$lld हैं।",
+      "आज की गोली झारी को मुफ़्त भरती है और एक बीज लाती है।",
+      "%lld में खरीदें",
+      {
+        "_value": "%2$lld के बदले %#@cans@",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld झारी",
+              "other": "%lld झारी"
+            }
+          }
+        }
+      },
+      {
+        "one": "%lld और बीज चाहिए",
+        "other": "%lld और बीज चाहिए"
+      },
+      {
+        "one": "आपका %lld दिन बना रहता है",
+        "other": "आपके %lld दिन बने रहते हैं"
+      },
+      "एक छूटा दिन पूरा हो गया",
+      "जो आपसे छूटा वह पूरा हो गया"
+    ],
+    "mr": [
+      "झारी विकत घ्या",
+      {
+        "one": "%lld बियांमध्ये झारी विकत घ्या",
+        "other": "%lld बियांमध्ये झारी विकत घ्या"
+      },
+      "पाण्याची झारी विकत घ्यायची?",
+      "पुरेसे बी नाहीत",
+      {
+        "one": "तुमचा एक दिवस राहून गेला. झारी त्या दिवसासाठी बाग भिजवते, आणि तुमचा %lld दिवस टिकतो.",
+        "other": "तुमचा एक दिवस राहून गेला. झारी त्या दिवसासाठी बाग भिजवते, आणि तुमचे %lld दिवस टिकतात."
+      },
+      {
+        "one": "तुमचे 2 दिवस राहून गेले. प्रत्येक झारी त्यातील एका दिवसासाठी बाग भिजवते. दोन्ही विकत घ्या आणि तुमचा %lld दिवस टिकतो.",
+        "other": "तुमचे 2 दिवस राहून गेले. प्रत्येक झारी त्यातील एका दिवसासाठी बाग भिजवते. दोन्ही विकत घ्या आणि तुमचे %lld दिवस टिकतात."
+      },
+      "झारी एका राहून गेलेल्या दिवसासाठी बाग भिजवते. तुमची सलग मालिका आधीच संपली आहे, आणि झारी ती परत आणत नाही.",
+      "झारी एका राहून गेलेल्या दिवसासाठी बाग भिजवते, जेणेकरून रोपं उद्यापर्यंत जिवंत राहतील. तुमची सलग मालिका आधीच संपली आहे, आणि झारी ती परत आणत नाही.",
+      "झारीची किंमत %1$lld बिया आहे आणि तुमच्याकडे %2$lld आहेत.",
+      "आजची गोळी झारी मोफत भरते आणि एक बी आणते.",
+      "%lld मध्ये विकत घ्या",
+      {
+        "_value": "%2$lld च्या बदल्यात %#@cans@",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld झारी",
+              "other": "%lld झारी"
+            }
+          }
+        }
+      },
+      {
+        "one": "आणखी %lld बी हवे",
+        "other": "आणखी %lld बिया हव्यात"
+      },
+      {
+        "one": "तुमचा %lld दिवस टिकतो",
+        "other": "तुमचे %lld दिवस टिकतात"
+      },
+      "एक राहून गेलेला दिवस भरून निघाला",
+      "जे राहून गेले ते भरून निघाले"
+    ],
+    "gu": [
+      "ઝારી ખરીદો",
+      {
+        "one": "%lld બીજમાં ઝારી ખરીદો",
+        "other": "%lld બીજમાં ઝારી ખરીદો"
+      },
+      "પાણીની ઝારી ખરીદવી છે?",
+      "પૂરતાં બીજ નથી",
+      {
+        "one": "તમારો એક દિવસ ચૂકાયો. ઝારી તે દિવસ માટે બગીચાને પાણી આપે છે, અને તમારો %lld દિવસ ટકી રહે છે.",
+        "other": "તમારો એક દિવસ ચૂકાયો. ઝારી તે દિવસ માટે બગીચાને પાણી આપે છે, અને તમારા %lld દિવસ ટકી રહે છે."
+      },
+      {
+        "one": "તમારા 2 દિવસ ચૂકાયા. દરેક ઝારી તેમાંથી એક દિવસ માટે બગીચાને પાણી આપે છે. બંને ખરીદો અને તમારો %lld દિવસ ટકી રહે છે.",
+        "other": "તમારા 2 દિવસ ચૂકાયા. દરેક ઝારી તેમાંથી એક દિવસ માટે બગીચાને પાણી આપે છે. બંને ખરીદો અને તમારા %lld દિવસ ટકી રહે છે."
+      },
+      "ઝારી એક ચૂકાયેલા દિવસ માટે બગીચાને પાણી આપે છે. તમારી સ્ટ્રીક પહેલેથી પૂરી થઈ ગઈ છે, અને ઝારી તેને પાછી નથી લાવતી.",
+      "ઝારી એક ચૂકાયેલા દિવસ માટે બગીચાને પાણી આપે છે, જેથી છોડ આવતી કાલ સુધી જીવતા રહે. તમારી સ્ટ્રીક પહેલેથી પૂરી થઈ ગઈ છે, અને ઝારી તેને પાછી નથી લાવતી.",
+      "ઝારીની કિંમત %1$lld બીજ છે અને તમારી પાસે %2$lld છે.",
+      "આજની ગોળી ઝારીને મફતમાં ભરે છે અને એક બીજ લાવે છે.",
+      "%lld માં ખરીદો",
+      {
+        "_value": "%2$lld ના બદલામાં %#@cans@",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld ઝારી",
+              "other": "%lld ઝારી"
+            }
+          }
+        }
+      },
+      {
+        "one": "વધુ %lld બીજ જોઈએ",
+        "other": "વધુ %lld બીજ જોઈએ"
+      },
+      {
+        "one": "તમારો %lld દિવસ ટકી રહે છે",
+        "other": "તમારા %lld દિવસ ટકી રહે છે"
+      },
+      "એક ચૂકાયેલો દિવસ પૂરો થયો",
+      "તમે જે ચૂક્યા તે પૂરું થયું"
+    ],
+    "pa": [
+      "ਫੁਹਾਰਾ ਖਰੀਦੋ",
+      {
+        "one": "%lld ਬੀਜ ਵਿੱਚ ਫੁਹਾਰਾ ਖਰੀਦੋ",
+        "other": "%lld ਬੀਜ ਵਿੱਚ ਫੁਹਾਰਾ ਖਰੀਦੋ"
+      },
+      "ਪਾਣੀ ਵਾਲਾ ਫੁਹਾਰਾ ਖਰੀਦਣਾ ਹੈ?",
+      "ਲੋੜੀਂਦੇ ਬੀਜ ਨਹੀਂ ਹਨ",
+      {
+        "one": "ਤੁਹਾਡਾ ਇੱਕ ਦਿਨ ਖੁੰਝ ਗਿਆ। ਫੁਹਾਰਾ ਉਸ ਦਿਨ ਲਈ ਬਾਗ਼ ਨੂੰ ਪਾਣੀ ਦਿੰਦਾ ਹੈ, ਅਤੇ ਤੁਹਾਡਾ %lld ਦਿਨ ਬਣਿਆ ਰਹਿੰਦਾ ਹੈ।",
+        "other": "ਤੁਹਾਡਾ ਇੱਕ ਦਿਨ ਖੁੰਝ ਗਿਆ। ਫੁਹਾਰਾ ਉਸ ਦਿਨ ਲਈ ਬਾਗ਼ ਨੂੰ ਪਾਣੀ ਦਿੰਦਾ ਹੈ, ਅਤੇ ਤੁਹਾਡੇ %lld ਦਿਨ ਬਣੇ ਰਹਿੰਦੇ ਹਨ।"
+      },
+      {
+        "one": "ਤੁਹਾਡੇ 2 ਦਿਨ ਖੁੰਝ ਗਏ। ਹਰ ਫੁਹਾਰਾ ਇਹਨਾਂ ਵਿੱਚੋਂ ਇੱਕ ਦਿਨ ਲਈ ਬਾਗ਼ ਨੂੰ ਪਾਣੀ ਦਿੰਦਾ ਹੈ। ਦੋਵੇਂ ਖਰੀਦੋ ਅਤੇ ਤੁਹਾਡਾ %lld ਦਿਨ ਬਣਿਆ ਰਹਿੰਦਾ ਹੈ।",
+        "other": "ਤੁਹਾਡੇ 2 ਦਿਨ ਖੁੰਝ ਗਏ। ਹਰ ਫੁਹਾਰਾ ਇਹਨਾਂ ਵਿੱਚੋਂ ਇੱਕ ਦਿਨ ਲਈ ਬਾਗ਼ ਨੂੰ ਪਾਣੀ ਦਿੰਦਾ ਹੈ। ਦੋਵੇਂ ਖਰੀਦੋ ਅਤੇ ਤੁਹਾਡੇ %lld ਦਿਨ ਬਣੇ ਰਹਿੰਦੇ ਹਨ।"
+      },
+      "ਫੁਹਾਰਾ ਇੱਕ ਖੁੰਝੇ ਦਿਨ ਲਈ ਬਾਗ਼ ਨੂੰ ਪਾਣੀ ਦਿੰਦਾ ਹੈ। ਤੁਹਾਡੀ ਸਟ੍ਰੀਕ ਪਹਿਲਾਂ ਹੀ ਖ਼ਤਮ ਹੋ ਗਈ ਹੈ, ਅਤੇ ਫੁਹਾਰਾ ਇਸਨੂੰ ਵਾਪਸ ਨਹੀਂ ਲਿਆਉਂਦਾ।",
+      "ਫੁਹਾਰਾ ਇੱਕ ਖੁੰਝੇ ਦਿਨ ਲਈ ਬਾਗ਼ ਨੂੰ ਪਾਣੀ ਦਿੰਦਾ ਹੈ, ਤਾਂ ਜੋ ਬੂਟੇ ਕੱਲ੍ਹ ਤੱਕ ਜ਼ਿੰਦਾ ਰਹਿਣ। ਤੁਹਾਡੀ ਸਟ੍ਰੀਕ ਪਹਿਲਾਂ ਹੀ ਖ਼ਤਮ ਹੋ ਗਈ ਹੈ, ਅਤੇ ਫੁਹਾਰਾ ਇਸਨੂੰ ਵਾਪਸ ਨਹੀਂ ਲਿਆਉਂਦਾ।",
+      "ਫੁਹਾਰੇ ਦੀ ਕੀਮਤ %1$lld ਬੀਜ ਹੈ ਅਤੇ ਤੁਹਾਡੇ ਕੋਲ %2$lld ਹਨ।",
+      "ਅੱਜ ਦੀ ਗੋਲੀ ਫੁਹਾਰੇ ਨੂੰ ਮੁਫ਼ਤ ਭਰਦੀ ਹੈ ਅਤੇ ਇੱਕ ਬੀਜ ਲਿਆਉਂਦੀ ਹੈ।",
+      "%lld ਵਿੱਚ ਖਰੀਦੋ",
+      {
+        "_value": "%2$lld ਦੇ ਬਦਲੇ %#@cans@",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld ਫੁਹਾਰਾ",
+              "other": "%lld ਫੁਹਾਰਾ"
+            }
+          }
+        }
+      },
+      {
+        "one": "%lld ਹੋਰ ਬੀਜ ਚਾਹੀਦਾ",
+        "other": "%lld ਹੋਰ ਬੀਜ ਚਾਹੀਦੇ"
+      },
+      {
+        "one": "ਤੁਹਾਡਾ %lld ਦਿਨ ਬਣਿਆ ਰਹਿੰਦਾ ਹੈ",
+        "other": "ਤੁਹਾਡੇ %lld ਦਿਨ ਬਣੇ ਰਹਿੰਦੇ ਹਨ"
+      },
+      "ਇੱਕ ਖੁੰਝਿਆ ਦਿਨ ਪੂਰਾ ਹੋ ਗਿਆ",
+      "ਜੋ ਤੁਸੀਂ ਖੁੰਝੇ ਉਹ ਪੂਰਾ ਹੋ ਗਿਆ"
+    ],
+    "bn": [
+      "ঝারি কিনুন",
+      {
+        "one": "%lld টি বীজে ঝারি কিনুন",
+        "other": "%lld টি বীজে ঝারি কিনুন"
+      },
+      "জলের ঝারি কিনবেন?",
+      "যথেষ্ট বীজ নেই",
+      {
+        "one": "আপনার একটি দিন বাদ পড়েছে। ঝারি সেই দিনের জন্য বাগানে জল দেয়, এবং আপনার %lld দিন টিকে থাকে।",
+        "other": "আপনার একটি দিন বাদ পড়েছে। ঝারি সেই দিনের জন্য বাগানে জল দেয়, এবং আপনার %lld দিন টিকে থাকে।"
+      },
+      {
+        "one": "আপনার 2 দিন বাদ পড়েছে। প্রতিটি ঝারি তার একটি দিনের জন্য বাগানে জল দেয়। দুটিই কিনুন এবং আপনার %lld দিন টিকে থাকে।",
+        "other": "আপনার 2 দিন বাদ পড়েছে। প্রতিটি ঝারি তার একটি দিনের জন্য বাগানে জল দেয়। দুটিই কিনুন এবং আপনার %lld দিন টিকে থাকে।"
+      },
+      "ঝারি একটি বাদ পড়া দিনের জন্য বাগানে জল দেয়। আপনার স্ট্রিক আগেই শেষ হয়ে গেছে, এবং ঝারি তা ফিরিয়ে আনে না।",
+      "ঝারি একটি বাদ পড়া দিনের জন্য বাগানে জল দেয়, যাতে গাছগুলো আগামীকাল পর্যন্ত টিকে থাকে। আপনার স্ট্রিক আগেই শেষ হয়ে গেছে, এবং ঝারি তা ফিরিয়ে আনে না।",
+      "ঝারির দাম %1$lld বীজ এবং আপনার কাছে %2$lld আছে।",
+      "আজকের পিলে ঝারি ফ্রিতে ভরে এবং একটি বীজ আনে।",
+      "%lld-তে কিনুন",
+      {
+        "_value": "%2$lld-এর বদলে %#@cans@",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld ঝারি",
+              "other": "%lld ঝারি"
+            }
+          }
+        }
+      },
+      {
+        "one": "আরও %lld টি বীজ লাগবে",
+        "other": "আরও %lld টি বীজ লাগবে"
+      },
+      {
+        "one": "আপনার %lld দিন টিকে থাকে",
+        "other": "আপনার %lld দিন টিকে থাকে"
+      },
+      "একটি বাদ পড়া দিন পুষিয়ে দেওয়া হয়েছে",
+      "আপনি যা মিস করেছেন তা পুষিয়ে দেওয়া হয়েছে"
+    ],
+    "or": [
+      "ଝାରି କିଣନ୍ତୁ",
+      {
+        "one": "%lld ଟି ମଞ୍ଜିରେ ଝାରି କିଣନ୍ତୁ",
+        "other": "%lld ଟି ମଞ୍ଜିରେ ଝାରି କିଣନ୍ତୁ"
+      },
+      "ପାଣି ଝାରି କିଣିବେ?",
+      "ଯଥେଷ୍ଟ ମଞ୍ଜି ନାହିଁ",
+      {
+        "one": "ଆପଣଙ୍କର ଗୋଟିଏ ଦିନ ଛାଡ଼ି ଯାଇଛି। ଝାରି ସେହି ଦିନ ପାଇଁ ବଗିଚାକୁ ପାଣି ଦିଏ, ଏବଂ ଆପଣଙ୍କ %lld ଦିନ ରହିଯାଏ।",
+        "other": "ଆପଣଙ୍କର ଗୋଟିଏ ଦିନ ଛାଡ଼ି ଯାଇଛି। ଝାରି ସେହି ଦିନ ପାଇଁ ବଗିଚାକୁ ପାଣି ଦିଏ, ଏବଂ ଆପଣଙ୍କ %lld ଦିନ ରହିଯାଏ।"
+      },
+      {
+        "one": "ଆପଣଙ୍କର 2 ଦିନ ଛାଡ଼ି ଯାଇଛି। ପ୍ରତ୍ୟେକ ଝାରି ସେଥିରୁ ଗୋଟିଏ ଦିନ ପାଇଁ ବଗିଚାକୁ ପାଣି ଦିଏ। ଦୁଇଟି ହିଁ କିଣନ୍ତୁ ଏବଂ ଆପଣଙ୍କ %lld ଦିନ ରହିଯାଏ।",
+        "other": "ଆପଣଙ୍କର 2 ଦିନ ଛାଡ଼ି ଯାଇଛି। ପ୍ରତ୍ୟେକ ଝାରି ସେଥିରୁ ଗୋଟିଏ ଦିନ ପାଇଁ ବଗିଚାକୁ ପାଣି ଦିଏ। ଦୁଇଟି ହିଁ କିଣନ୍ତୁ ଏବଂ ଆପଣଙ୍କ %lld ଦିନ ରହିଯାଏ।"
+      },
+      "ଝାରି ଗୋଟିଏ ଛାଡ଼ି ଯାଇଥିବା ଦିନ ପାଇଁ ବଗିଚାକୁ ପାଣି ଦିଏ। ଆପଣଙ୍କ ଧାରା ପୂର୍ବରୁ ସମାପ୍ତ ହୋଇଗଲା, ଏବଂ ଝାରି ଏହାକୁ ଫେରାଇ ଆଣେ ନାହିଁ।",
+      "ଝାରି ଗୋଟିଏ ଛାଡ଼ି ଯାଇଥିବା ଦିନ ପାଇଁ ବଗିଚାକୁ ପାଣି ଦିଏ, ଯାହାଫଳରେ ଗଛଗୁଡ଼ିକ ଆସନ୍ତାକାଲି ପର୍ଯ୍ୟନ୍ତ ବାଞ୍ଚନ୍ତି। ଆପଣଙ୍କ ଧାରା ପୂର୍ବରୁ ସମାପ୍ତ ହୋଇଗଲା, ଏବଂ ଝାରି ଏହାକୁ ଫେରାଇ ଆଣେ ନାହିଁ।",
+      "ଝାରିର ମୂଲ୍ୟ %1$lld ମଞ୍ଜି ଏବଂ ଆପଣଙ୍କ ପାଖରେ %2$lld ଅଛି।",
+      "ଆଜିର ବଟିକା ଝାରିକୁ ମାଗଣାରେ ଭରିଦିଏ ଏବଂ ଗୋଟିଏ ମଞ୍ଜି ଆଣିଦିଏ।",
+      "%lld ରେ କିଣନ୍ତୁ",
+      {
+        "_value": "%2$lld ବଦଳରେ %#@cans@",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld ଝାରି",
+              "other": "%lld ଝାରି"
+            }
+          }
+        }
+      },
+      {
+        "one": "ଆଉ %lld ଟି ମଞ୍ଜି ଲୋଡ଼ା",
+        "other": "ଆଉ %lld ଟି ମଞ୍ଜି ଲୋଡ଼ା"
+      },
+      {
+        "one": "ଆପଣଙ୍କ %lld ଦିନ ରହିଯାଏ",
+        "other": "ଆପଣଙ୍କ %lld ଦିନ ରହିଯାଏ"
+      },
+      "ଗୋଟିଏ ଛାଡ଼ି ଯାଇଥିବା ଦିନ ପୁରଣ ହେଲା",
+      "ଆପଣ ଛାଡ଼ିଥିବା ଦିନ ପୁରଣ ହେଲା"
+    ],
+    "ta": [
+      "நீர்க்குடம் வாங்கு",
+      {
+        "one": "%lld விதைக்கு நீர்க்குடம் வாங்கு",
+        "other": "%lld விதைகளுக்கு நீர்க்குடம் வாங்கு"
+      },
+      "நீர்க்குடம் வாங்கவா?",
+      "விதைகள் போதுமானதாக இல்லை",
+      {
+        "one": "நீங்கள் ஒரு நாளைத் தவறவிட்டீர்கள். நீர்க்குடம் அந்த நாளுக்கு தோட்டத்தை நீர் ஊற்றும், மற்றும் உங்கள் %lld நாள் நிலைக்கும்.",
+        "other": "நீங்கள் ஒரு நாளைத் தவறவிட்டீர்கள். நீர்க்குடம் அந்த நாளுக்கு தோட்டத்தை நீர் ஊற்றும், மற்றும் உங்கள் %lld நாட்கள் நிலைக்கும்."
+      },
+      {
+        "one": "நீங்கள் 2 நாட்களைத் தவறவிட்டீர்கள். ஒவ்வொரு நீர்க்குடமும் அவற்றில் ஒரு நாளுக்கு தோட்டத்தை நீர் ஊற்றும். இரண்டையும் வாங்கினால் உங்கள் %lld நாள் நிலைக்கும்.",
+        "other": "நீங்கள் 2 நாட்களைத் தவறவிட்டீர்கள். ஒவ்வொரு நீர்க்குடமும் அவற்றில் ஒரு நாளுக்கு தோட்டத்தை நீர் ஊற்றும். இரண்டையும் வாங்கினால் உங்கள் %lld நாட்கள் நிலைக்கும்."
+      },
+      "நீர்க்குடம் ஒரு தவறிய நாளுக்கு தோட்டத்தை நீர் ஊற்றும். உங்கள் தொடர்ச்சி ஏற்கெனவே முடிந்துவிட்டது, நீர்க்குடம் அதைத் திரும்பக் கொண்டுவராது.",
+      "நீர்க்குடம் ஒரு தவறிய நாளுக்கு தோட்டத்தை நீர் ஊற்றும், அதனால் செடிகள் நாளை வரை வாழும். உங்கள் தொடர்ச்சி ஏற்கெனவே முடிந்துவிட்டது, நீர்க்குடம் அதைத் திரும்பக் கொண்டுவராது.",
+      "நீர்க்குடத்தின் விலை %1$lld விதைகள், உங்களிடம் %2$lld உள்ளன.",
+      "இன்றைய மாத்திரை நீர்க்குடத்தை இலவசமாக நிரப்பி ஒரு விதையைத் தரும்.",
+      "%lldக்கு வாங்கு",
+      {
+        "_value": "%2$lldக்கு %#@cans@",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld நீர்க்குடம்",
+              "other": "%lld நீர்க்குடங்கள்"
+            }
+          }
+        }
+      },
+      {
+        "one": "இன்னும் %lld விதை தேவை",
+        "other": "இன்னும் %lld விதைகள் தேவை"
+      },
+      {
+        "one": "உங்கள் %lld நாள் நிலைக்கிறது",
+        "other": "உங்கள் %lld நாட்கள் நிலைக்கின்றன"
+      },
+      "தவறிய நாள் ஈடுசெய்யப்பட்டது",
+      "நீங்கள் தவறியது ஈடுசெய்யப்பட்டது"
+    ],
+    "te": [
+      "నీటి డబ్బా కొనండి",
+      {
+        "one": "%lld విత్తనానికి నీటి డబ్బా కొనండి",
+        "other": "%lld విత్తనాలకు నీటి డబ్బా కొనండి"
+      },
+      "నీటి డబ్బా కొనాలా?",
+      "విత్తనాలు సరిపోవు",
+      {
+        "one": "మీరు ఒక రోజు మిస్ అయ్యారు. ఆ రోజు కోసం డబ్బా తోటకు నీరు పోస్తుంది, మరియు మీ %lld రోజు నిలుస్తుంది.",
+        "other": "మీరు ఒక రోజు మిస్ అయ్యారు. ఆ రోజు కోసం డబ్బా తోటకు నీరు పోస్తుంది, మరియు మీ %lld రోజులు నిలుస్తాయి."
+      },
+      {
+        "one": "మీరు 2 రోజులు మిస్ అయ్యారు. ప్రతి డబ్బా వాటిలో ఒక రోజు కోసం తోటకు నీరు పోస్తుంది. రెండూ కొంటే మీ %lld రోజు నిలుస్తుంది.",
+        "other": "మీరు 2 రోజులు మిస్ అయ్యారు. ప్రతి డబ్బా వాటిలో ఒక రోజు కోసం తోటకు నీరు పోస్తుంది. రెండూ కొంటే మీ %lld రోజులు నిలుస్తాయి."
+      },
+      "ఒక మిస్ అయిన రోజు కోసం డబ్బా తోటకు నీరు పోస్తుంది. మీ స్ట్రీక్ ఇప్పటికే ముగిసింది, డబ్బా దానిని తిరిగి తీసుకురాదు.",
+      "ఒక మిస్ అయిన రోజు కోసం డబ్బా తోటకు నీరు పోస్తుంది, తద్వారా మొక్కలు రేపటి వరకు జీవిస్తాయి. మీ స్ట్రీక్ ఇప్పటికే ముగిసింది, డబ్బా దానిని తిరిగి తీసుకురాదు.",
+      "డబ్బా ధర %1$lld విత్తనాలు, మీ వద్ద %2$lld ఉన్నాయి.",
+      "ఈరోజు మాత్ర డబ్బాను ఉచితంగా నింపి ఒక విత్తనాన్ని తెస్తుంది.",
+      "%lldకి కొనండి",
+      {
+        "_value": "%2$lldకి %#@cans@",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld నీటి డబ్బా",
+              "other": "%lld నీటి డబ్బాలు"
+            }
+          }
+        }
+      },
+      {
+        "one": "ఇంకా %lld విత్తనం కావాలి",
+        "other": "ఇంకా %lld విత్తనాలు కావాలి"
+      },
+      {
+        "one": "మీ %lld రోజు నిలుస్తుంది",
+        "other": "మీ %lld రోజులు నిలుస్తాయి"
+      },
+      "ఒక మిస్ అయిన రోజు భర్తీ అయింది",
+      "మీరు మిస్ అయినది భర్తీ అయింది"
+    ],
+    "kn": [
+      "ನೀರಿನ ಡಬ್ಬಿ ಖರೀದಿಸಿ",
+      {
+        "one": "%lld ಬೀಜಕ್ಕೆ ಡಬ್ಬಿ ಖರೀದಿಸಿ",
+        "other": "%lld ಬೀಜಗಳಿಗೆ ಡಬ್ಬಿ ಖರೀದಿಸಿ"
+      },
+      "ನೀರಿನ ಡಬ್ಬಿ ಖರೀದಿಸುವುದೇ?",
+      "ಸಾಕಷ್ಟು ಬೀಜಗಳಿಲ್ಲ",
+      {
+        "one": "ನಿಮ್ಮ ಒಂದು ದಿನ ತಪ್ಪಿಹೋಗಿದೆ. ಆ ದಿನಕ್ಕಾಗಿ ಡಬ್ಬಿ ತೋಟಕ್ಕೆ ನೀರು ಹಾಕುತ್ತದೆ, ಮತ್ತು ನಿಮ್ಮ %lld ದಿನ ಉಳಿಯುತ್ತದೆ.",
+        "other": "ನಿಮ್ಮ ಒಂದು ದಿನ ತಪ್ಪಿಹೋಗಿದೆ. ಆ ದಿನಕ್ಕಾಗಿ ಡಬ್ಬಿ ತೋಟಕ್ಕೆ ನೀರು ಹಾಕುತ್ತದೆ, ಮತ್ತು ನಿಮ್ಮ %lld ದಿನಗಳು ಉಳಿಯುತ್ತವೆ."
+      },
+      {
+        "one": "ನಿಮ್ಮ 2 ದಿನಗಳು ತಪ್ಪಿಹೋಗಿವೆ. ಪ್ರತಿ ಡಬ್ಬಿ ಅವುಗಳಲ್ಲಿ ಒಂದು ದಿನಕ್ಕೆ ತೋಟಕ್ಕೆ ನೀರು ಹಾಕುತ್ತದೆ. ಎರಡನ್ನೂ ಖರೀದಿಸಿದರೆ ನಿಮ್ಮ %lld ದಿನ ಉಳಿಯುತ್ತದೆ.",
+        "other": "ನಿಮ್ಮ 2 ದಿನಗಳು ತಪ್ಪಿಹೋಗಿವೆ. ಪ್ರತಿ ಡಬ್ಬಿ ಅವುಗಳಲ್ಲಿ ಒಂದು ದಿನಕ್ಕೆ ತೋಟಕ್ಕೆ ನೀರು ಹಾಕುತ್ತದೆ. ಎರಡನ್ನೂ ಖರೀದಿಸಿದರೆ ನಿಮ್ಮ %lld ದಿನಗಳು ಉಳಿಯುತ್ತವೆ."
+      },
+      "ಡಬ್ಬಿ ಒಂದು ತಪ್ಪಿದ ದಿನಕ್ಕೆ ತೋಟಕ್ಕೆ ನೀರು ಹಾಕುತ್ತದೆ. ನಿಮ್ಮ ಸರಣಿ ಈಗಾಗಲೇ ಮುಗಿದಿದೆ, ಮತ್ತು ಡಬ್ಬಿ ಅದನ್ನು ಹಿಂತಿರುಗಿಸುವುದಿಲ್ಲ.",
+      "ಡಬ್ಬಿ ಒಂದು ತಪ್ಪಿದ ದಿನಕ್ಕೆ ತೋಟಕ್ಕೆ ನೀರು ಹಾಕುತ್ತದೆ, ಇದರಿಂದ ಸಸಿಗಳು ನಾಳೆಯವರೆಗೆ ಬದುಕುತ್ತವೆ. ನಿಮ್ಮ ಸರಣಿ ಈಗಾಗಲೇ ಮುಗಿದಿದೆ, ಮತ್ತು ಡಬ್ಬಿ ಅದನ್ನು ಹಿಂತಿರುಗಿಸುವುದಿಲ್ಲ.",
+      "ಡಬ್ಬಿಯ ಬೆಲೆ %1$lld ಬೀಜಗಳು, ಮತ್ತು ನಿಮ್ಮಲ್ಲಿ %2$lld ಇವೆ.",
+      "ಇಂದಿನ ಮಾತ್ರೆ ಡಬ್ಬಿಯನ್ನು ಉಚಿತವಾಗಿ ತುಂಬಿಸಿ ಒಂದು ಬೀಜವನ್ನು ತರುತ್ತದೆ.",
+      "%lldಕ್ಕೆ ಖರೀದಿಸಿ",
+      {
+        "_value": "%2$lldಕ್ಕೆ %#@cans@",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld ಡಬ್ಬಿ",
+              "other": "%lld ಡಬ್ಬಿಗಳು"
+            }
+          }
+        }
+      },
+      {
+        "one": "ಇನ್ನೂ %lld ಬೀಜ ಬೇಕು",
+        "other": "ಇನ್ನೂ %lld ಬೀಜಗಳು ಬೇಕು"
+      },
+      {
+        "one": "ನಿಮ್ಮ %lld ದಿನ ಉಳಿಯುತ್ತದೆ",
+        "other": "ನಿಮ್ಮ %lld ದಿನಗಳು ಉಳಿಯುತ್ತವೆ"
+      },
+      "ತಪ್ಪಿದ ದಿನ ಸರಿದೂಗಿಸಲಾಗಿದೆ",
+      "ನೀವು ತಪ್ಪಿಸಿದ್ದು ಸರಿದೂಗಿಸಲಾಗಿದೆ"
+    ],
+    "ml": [
+      "നനയ്ക്കുന്ന പാത്രം വാങ്ങുക",
+      {
+        "one": "%lld വിത്തിന് പാത്രം വാങ്ങുക",
+        "other": "%lld വിത്തുകൾക്ക് പാത്രം വാങ്ങുക"
+      },
+      "നനയ്ക്കുന്ന പാത്രം വാങ്ങണോ?",
+      "മതിയായ വിത്തുകൾ ഇല്ല",
+      {
+        "one": "നിങ്ങളുടെ ഒരു ദിവസം വിട്ടുപോയി. പാത്രം ആ ദിവസത്തിന് തോട്ടം നനയ്ക്കും, നിങ്ങളുടെ %lld ദിവസം നിലനിൽക്കും.",
+        "other": "നിങ്ങളുടെ ഒരു ദിവസം വിട്ടുപോയി. പാത്രം ആ ദിവസത്തിന് തോട്ടം നനയ്ക്കും, നിങ്ങളുടെ %lld ദിവസങ്ങൾ നിലനിൽക്കും."
+      },
+      {
+        "one": "നിങ്ങളുടെ 2 ദിവസം വിട്ടുപോയി. ഓരോ പാത്രവും അവയിലൊരു ദിവസത്തിന് തോട്ടം നനയ്ക്കും. രണ്ടും വാങ്ങിയാൽ നിങ്ങളുടെ %lld ദിവസം നിലനിൽക്കും.",
+        "other": "നിങ്ങളുടെ 2 ദിവസം വിട്ടുപോയി. ഓരോ പാത്രവും അവയിലൊരു ദിവസത്തിന് തോട്ടം നനയ്ക്കും. രണ്ടും വാങ്ങിയാൽ നിങ്ങളുടെ %lld ദിവസങ്ങൾ നിലനിൽക്കും."
+      },
+      "പാത്രം ഒരു വിട്ടുപോയ ദിവസത്തിന് തോട്ടം നനയ്ക്കും. നിങ്ങളുടെ സ്ട്രീക്ക് ഇതിനകം അവസാനിച്ചു, പാത്രം അത് തിരികെ കൊണ്ടുവരില്ല.",
+      "പാത്രം ഒരു വിട്ടുപോയ ദിവസത്തിന് തോട്ടം നനയ്ക്കും, അതിനാൽ ചെടികൾ നാളെ വരെ ജീവിക്കും. നിങ്ങളുടെ സ്ട്രീക്ക് ഇതിനകം അവസാനിച്ചു, പാത്രം അത് തിരികെ കൊണ്ടുവരില്ല.",
+      "പാത്രത്തിന്റെ വില %1$lld വിത്തുകൾ, നിങ്ങളുടെ പക്കൽ %2$lld ഉണ്ട്.",
+      "ഇന്നത്തെ ഗുളിക പാത്രം സൗജന്യമായി നിറയ്ക്കുകയും ഒരു വിത്ത് നൽകുകയും ചെയ്യും.",
+      "%lldക്ക് വാങ്ങുക",
+      {
+        "_value": "%2$lldക്ക് %#@cans@",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "%lld നനയ്ക്കുന്ന പാത്രം",
+              "other": "%lld നനയ്ക്കുന്ന പാത്രം"
+            }
+          }
+        }
+      },
+      {
+        "one": "%lld വിത്തുകൾ കൂടി വേണം",
+        "other": "%lld വിത്തുകൾ കൂടി വേണം"
+      },
+      {
+        "one": "നിങ്ങളുടെ %lld ദിവസം നിലനിൽക്കുന്നു",
+        "other": "നിങ്ങളുടെ %lld ദിവസങ്ങൾ നിലനിൽക്കുന്നു"
+      },
+      "വിട്ടുപോയ ദിവസം നികത്തി",
+      "നിങ്ങൾ വിട്ടുപോയത് നികത്തി"
+    ],
+    "id": [
+      "Beli penyiram",
+      {
+        "other": "Beli penyiram dengan %lld benih"
+      },
+      "Beli penyiram tanaman?",
+      "Benih tidak cukup",
+      {
+        "other": "Kamu melewatkan satu hari. Penyiram menyirami kebun untuk hari itu, dan %lld harimu bertahan."
+      },
+      {
+        "other": "Kamu melewatkan 2 hari. Setiap penyiram menyirami kebun untuk salah satunya. Beli keduanya dan %lld harimu bertahan."
+      },
+      "Penyiram menyirami kebun untuk satu hari yang terlewat. Rentetanmu sudah berakhir, dan penyiram tidak mengembalikannya.",
+      "Penyiram menyirami kebun untuk satu hari yang terlewat, agar tanaman tetap hidup sampai besok. Rentetanmu sudah berakhir, dan penyiram tidak mengembalikannya.",
+      "Penyiram berharga %1$lld benih dan kamu punya %2$lld.",
+      "Pil hari ini mengisi penyiram secara gratis dan membawa satu benih.",
+      "Beli dengan %lld",
+      {
+        "_value": "%#@cans@ seharga %2$lld",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "other": "%lld penyiram"
+            }
+          }
+        }
+      },
+      {
+        "other": "%lld benih lagi"
+      },
+      {
+        "other": "%lld harimu bertahan"
+      },
+      "Satu hari yang terlewat sudah tertutup",
+      "Yang kamu lewatkan sudah tertutup"
+    ],
+    "ms": [
+      "Beli penyiram",
+      {
+        "other": "Beli penyiram dengan %lld benih"
+      },
+      "Beli penyiram pokok?",
+      "Benih tidak cukup",
+      {
+        "other": "Anda terlepas satu hari. Penyiram menyiram taman untuk hari itu, dan %lld hari anda kekal."
+      },
+      {
+        "other": "Anda terlepas 2 hari. Setiap penyiram menyiram taman untuk salah satu daripadanya. Beli kedua-duanya dan %lld hari anda kekal."
+      },
+      "Penyiram menyiram taman untuk satu hari yang terlepas. Rentetan anda sudah tamat, dan penyiram tidak mengembalikannya.",
+      "Penyiram menyiram taman untuk satu hari yang terlepas, supaya pokok hidup sampai esok. Rentetan anda sudah tamat, dan penyiram tidak mengembalikannya.",
+      "Penyiram berharga %1$lld benih dan anda ada %2$lld.",
+      "Pil hari ini mengisi penyiram secara percuma dan membawa satu benih.",
+      "Beli dengan %lld",
+      {
+        "_value": "%#@cans@ dengan harga %2$lld",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "other": "%lld penyiram"
+            }
+          }
+        }
+      },
+      {
+        "other": "%lld benih lagi"
+      },
+      {
+        "other": "%lld hari anda kekal"
+      },
+      "Satu hari yang terlepas sudah ditampung",
+      "Yang anda terlepas sudah ditampung"
+    ],
+    "vi": [
+      "Mua bình tưới",
+      {
+        "other": "Mua bình tưới với %lld hạt giống"
+      },
+      "Mua bình tưới?",
+      "Không đủ hạt giống",
+      {
+        "other": "Bạn đã bỏ lỡ một ngày. Bình tưới sẽ tưới vườn cho ngày đó, và %lld ngày của bạn được giữ."
+      },
+      {
+        "other": "Bạn đã bỏ lỡ 2 ngày. Mỗi bình tưới sẽ tưới vườn cho một trong hai ngày đó. Mua cả hai và %lld ngày của bạn được giữ."
+      },
+      "Bình tưới sẽ tưới vườn cho một ngày bị bỏ lỡ. Chuỗi ngày của bạn đã kết thúc, và bình tưới không đưa nó trở lại.",
+      "Bình tưới sẽ tưới vườn cho một ngày bị bỏ lỡ, để cây sống được đến ngày mai. Chuỗi ngày của bạn đã kết thúc, và bình tưới không đưa nó trở lại.",
+      "Một bình tưới có giá %1$lld hạt giống và bạn có %2$lld.",
+      "Viên thuốc hôm nay làm đầy bình tưới miễn phí và mang lại một hạt giống.",
+      "Mua với %lld",
+      {
+        "_value": "%#@cans@ với giá %2$lld",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "other": "%lld bình tưới"
+            }
+          }
+        }
+      },
+      {
+        "other": "Cần thêm %lld hạt giống"
+      },
+      {
+        "other": "%lld ngày của bạn được giữ"
+      },
+      "Một ngày bị bỏ lỡ đã được bù",
+      "Những gì bạn bỏ lỡ đã được bù"
+    ],
+    "th": [
+      "ซื้อบัวรดน้ำ",
+      {
+        "other": "ซื้อบัวรดน้ำด้วย %lld เมล็ด"
+      },
+      "ซื้อบัวรดน้ำไหม",
+      "เมล็ดไม่พอ",
+      {
+        "other": "คุณพลาดไปหนึ่งวัน บัวรดน้ำจะรดน้ำสวนแทนวันนั้น และ %lld วันของคุณยังคงอยู่"
+      },
+      {
+        "other": "คุณพลาดไป 2 วัน บัวรดน้ำแต่ละใบจะรดน้ำสวนแทนหนึ่งในวันเหล่านั้น ซื้อทั้งสองใบแล้ว %lld วันของคุณยังคงอยู่"
+      },
+      "บัวรดน้ำจะรดน้ำสวนแทนวันที่พลาดไปหนึ่งวัน สตรีคของคุณจบไปแล้ว และบัวรดน้ำไม่ได้นำมันกลับมา",
+      "บัวรดน้ำจะรดน้ำสวนแทนวันที่พลาดไปหนึ่งวัน เพื่อให้ต้นไม้มีชีวิตอยู่ถึงวันพรุ่งนี้ สตรีคของคุณจบไปแล้ว และบัวรดน้ำไม่ได้นำมันกลับมา",
+      "บัวรดน้ำราคา %1$lld เมล็ด และคุณมี %2$lld",
+      "ยาวันนี้เติมบัวรดน้ำให้ฟรีและนำเมล็ดมาให้หนึ่งเมล็ด",
+      "ซื้อด้วย %lld",
+      {
+        "_value": "%#@cans@ ราคา %2$lld",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "other": "บัวรดน้ำ %lld ใบ"
+            }
+          }
+        }
+      },
+      {
+        "other": "ต้องการอีก %lld เมล็ด"
+      },
+      {
+        "other": "%lld วันของคุณยังคงอยู่"
+      },
+      "วันที่พลาดไปหนึ่งวันได้รับการชดเชยแล้ว",
+      "สิ่งที่คุณพลาดได้รับการชดเชยแล้ว"
+    ],
+    "ja": [
+      "じょうろを買う",
+      {
+        "other": "種%lld個でじょうろを買う"
+      },
+      "じょうろを買いますか？",
+      "種が足りません",
+      {
+        "other": "1日お休みしました。じょうろがその日の分を庭にあげて、%lld日が残ります。"
+      },
+      {
+        "other": "2日お休みしました。それぞれのじょうろが1日分を庭にあげます。両方買うと%lld日が残ります。"
+      },
+      "じょうろはお休みした1日分を庭にあげます。連続記録はすでに終わっていて、じょうろでは元に戻りません。",
+      "じょうろはお休みした1日分を庭にあげるので、植物は明日まで生きられます。連続記録はすでに終わっていて、じょうろでは元に戻りません。",
+      "じょうろは種%1$lld個で、あなたは%2$lld個持っています。",
+      "今日のピルでじょうろが無料で満たされ、種が1つ届きます。",
+      "%lldで買う",
+      {
+        "_value": "%2$lldで%#@cans@",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "other": "じょうろ%lld個"
+            }
+          }
+        }
+      },
+      {
+        "other": "あと種%lld個"
+      },
+      {
+        "other": "%lld日が残ります"
+      },
+      "お休みした1日分を補いました",
+      "お休みした分を補いました"
+    ],
+    "ko": [
+      "물뿌리개 구매",
+      {
+        "other": "씨앗 %lld개로 물뿌리개 구매"
+      },
+      "물뿌리개를 구매할까요?",
+      "씨앗이 부족해요",
+      {
+        "other": "하루를 놓쳤어요. 물뿌리개가 그날 몫으로 정원에 물을 주고, %lld일이 유지돼요."
+      },
+      {
+        "other": "2일을 놓쳤어요. 물뿌리개마다 그중 하루 몫으로 정원에 물을 줘요. 둘 다 사면 %lld일이 유지돼요."
+      },
+      "물뿌리개는 놓친 하루 몫으로 정원에 물을 줘요. 연속 기록은 이미 끝났고, 물뿌리개로도 되돌릴 수 없어요.",
+      "물뿌리개는 놓친 하루 몫으로 정원에 물을 줘서 식물이 내일까지 살아요. 연속 기록은 이미 끝났고, 물뿌리개로도 되돌릴 수 없어요.",
+      "물뿌리개는 씨앗 %1$lld개이고, 지금 %2$lld개 있어요.",
+      "오늘 약을 먹으면 물뿌리개가 무료로 차고 씨앗 1개가 생겨요.",
+      "%lld개로 구매",
+      {
+        "_value": "%2$lld개에 %#@cans@",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "other": "물뿌리개 %lld개"
+            }
+          }
+        }
+      },
+      {
+        "other": "씨앗 %lld개 더 필요해요"
+      },
+      {
+        "other": "%lld일이 유지돼요"
+      },
+      "놓친 하루가 채워졌어요",
+      "놓친 만큼 채워졌어요"
+    ],
+    "zh-Hans": [
+      "购买水壶",
+      {
+        "other": "用 %lld 颗种子购买水壶"
+      },
+      "购买浇水壶？",
+      "种子不够",
+      {
+        "other": "你漏了一天。水壶会为那一天浇灌花园，你的 %lld 天会保住。"
+      },
+      {
+        "other": "你漏了 2 天。每个水壶都会为其中一天浇灌花园。两个都买，你的 %lld 天会保住。"
+      },
+      "水壶会为漏掉的一天浇灌花园。你的连续打卡已经中断，水壶无法把它找回来。",
+      "水壶会为漏掉的一天浇灌花园，让植物活到明天。你的连续打卡已经中断，水壶无法把它找回来。",
+      "一个水壶要 %1$lld 颗种子，你现在有 %2$lld 颗。",
+      "今天服药后水壶会免费装满，还会带来一颗种子。",
+      "用 %lld 购买",
+      {
+        "_value": "%2$lld 换%#@cans@",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "other": "%lld 个水壶"
+            }
+          }
+        }
+      },
+      {
+        "other": "还差 %lld 颗种子"
+      },
+      {
+        "other": "你的 %lld 天保住了"
+      },
+      "漏掉的一天已经补上",
+      "你漏掉的已经补上"
+    ],
+    "zh-Hant": [
+      "購買水壺",
+      {
+        "other": "用 %lld 顆種子購買水壺"
+      },
+      "購買澆水壺？",
+      "種子不夠",
+      {
+        "other": "你漏了一天。水壺會為那一天澆灌花園，你的 %lld 天會保住。"
+      },
+      {
+        "other": "你漏了 2 天。每個水壺都會為其中一天澆灌花園。兩個都買，你的 %lld 天會保住。"
+      },
+      "水壺會為漏掉的一天澆灌花園。你的連續打卡已經中斷，水壺無法把它找回來。",
+      "水壺會為漏掉的一天澆灌花園，讓植物活到明天。你的連續打卡已經中斷，水壺無法把它找回來。",
+      "一個水壺要 %1$lld 顆種子，你現在有 %2$lld 顆。",
+      "今天服藥後水壺會免費裝滿，還會帶來一顆種子。",
+      "用 %lld 購買",
+      {
+        "_value": "%2$lld 換%#@cans@",
+        "_substitutions": {
+          "cans": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "other": "%lld 個水壺"
+            }
+          }
+        }
+      },
+      {
+        "other": "還差 %lld 顆種子"
+      },
+      {
+        "other": "你的 %lld 天保住了"
+      },
+      "漏掉的一天已經補上",
+      "你漏掉的已經補上"
+    ]
+  }
+}

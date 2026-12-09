@@ -29,8 +29,8 @@ struct GardenDebugSample: Equatable {
     var streak = 0
     /// Today's water is already on the plants. Every earlier day's was poured.
     var poured = false
-    /// Cans bought on the first day back from missed days. Nothing is planted before then, so
-    /// the seeds are there to pay for them.
+    /// Cans bought on the first day after missed days that is not missed, as many as are on
+    /// offer, with the seeds they cost added first.
     var cans = 0
     var seeds: Int?
     var shelves: Int?
@@ -105,10 +105,13 @@ struct GardenDebugSample: Equatable {
         var cansToBuy = cans
         for end in days.indices {
             garden.settle(Array(days[...end]), today: days[end].day)
-            if days[end].kind == .onTrack {
-                while cansToBuy > 0, !garden.buyCan().isEmpty { cansToBuy -= 1 }
+            if cansToBuy > 0, days[end].kind != .missed, let offer = garden.canOffer {
+                let count = min(cansToBuy, offer.missedDays)
+                garden.debugSet(seeds: garden.seeds + count * Garden.canPrice)
+                garden.buyCans(count)
+                cansToBuy = 0
             }
-            if days[end].kind == .onTrack, cansToBuy == 0, !isBare {
+            if days[end].kind == .onTrack, !isBare {
                 let wanted: PlantKind = onTrackDays % 3 == 1 ? .tomato : .daisy
                 if let pot = (0..<garden.potCount).first(where: { garden.plants[$0] == nil }), garden.plant(wanted, in: pot).isEmpty {
                     garden.plant(.daisy, in: pot)
