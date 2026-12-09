@@ -88,17 +88,24 @@ struct Garden: Codable, Equatable {
     /// frozen days pause it.
     var missedDays: Int {
         guard let today else { return 0 }
-        return currentRun(before: today).count { !coveredDays.contains($0) }
+        return currentRun(before: today).count { !$0.frozen && !coveredDays.contains($0.day) }
     }
 
     /// Nil when there is nothing to buy: no missed day behind today, every one covered, or the
-    /// wall already dead, which a can never undoes.
+    /// wall already dead, which a can never undoes. A missed day lived frozen dried nothing, so
+    /// no can covers it.
     var canOffer: CanOffer? {
         guard !isFrozen, let today else { return nil }
+        let open = currentRun(before: today).filter { !$0.frozen && !coveredDays.contains($0.day) }.map(\.day).sorted()
+        guard !open.isEmpty, open.count < Self.fatalRun else { return nil }
+        return CanOffer(days: open)
+    }
+
+    /// Cans covered every missed day behind today, and none was lived frozen, which no can covers.
+    var isRunCovered: Bool {
+        guard !isFrozen, let today else { return false }
         let run = currentRun(before: today)
-        let open = run.filter { !coveredDays.contains($0) }
-        guard let oldest = open.min(), open.count < Self.fatalRun else { return nil }
-        return CanOffer(day: oldest, missedDays: open.count, keepsStreak: run.count <= 2 && open.count == 1)
+        return !run.isEmpty && run.allSatisfy { !$0.frozen && coveredDays.contains($0.day) }
     }
 
     func canAfford(_ kind: PlantKind) -> Bool { seeds >= kind.row.price }
@@ -288,13 +295,13 @@ struct Garden: Codable, Equatable {
         return fatal
     }
 
-    /// The missed days behind today since the last day on track, newest first. Breaks and frozen
-    /// days pause it, so it survives the first day back.
-    private func currentRun(before today: DayStamp) -> [DayStamp] {
-        var run: [DayStamp] = []
+    /// The missed days behind today since the last day on track, newest first, with whether each
+    /// was lived frozen. Breaks pause it, so it survives the first day back.
+    private func currentRun(before today: DayStamp) -> [(day: DayStamp, frozen: Bool)] {
+        var run: [(day: DayStamp, frozen: Bool)] = []
         for (day, applied) in ledger.sorted(by: { $0.key > $1.key }) where day < today {
             if applied.kind == .onTrack { break }
-            if applied.kind == .missed, !applied.frozen { run.append(day) }
+            if applied.kind == .missed { run.append((day, applied.frozen)) }
         }
         return run
     }
@@ -334,8 +341,17 @@ struct Garden: Codable, Equatable {
         balance -= Self.canPrice
         coveredDays.insert(offer.day)
         let lifted = step(plantsBy: nil) { $0.recover() }
-        return [.canBought(covering: offer.day, keepsStreak: offer.keepsStreak)]
+        return [.canBought(covering: offer.day)]
             + (lifted > 0 ? [.recovered(plants: lifted, by: .boughtCan)] : [])
+    }
+
+    /// Buys `count` cans at once, or none when the open days or the seeds fall short.
+    @discardableResult
+    mutating func buyCans(_ count: Int) -> [GardenChange] {
+        guard let offer = canOffer, (1...offer.missedDays).contains(count), seeds >= count * Self.canPrice else { return [] }
+        var changes: [GardenChange] = []
+        for _ in 0..<count { changes += buyCan() }
+        return changes
     }
 
     @discardableResult

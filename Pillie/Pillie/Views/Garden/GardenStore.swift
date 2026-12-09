@@ -100,9 +100,9 @@ final class GardenStore {
         return drinking.reduce(into: [:]) { plants, pot in plants[pot] = garden.plants[pot] }
     }
 
-    @discardableResult
-    func buyCan() -> Bool {
-        !change { $0.buyCan() }.isEmpty
+    /// One purchase, saved once however many cans it holds.
+    func buyCans(_ count: Int) -> [GardenChange] {
+        change { $0.buyCans(count) }
     }
 
     @discardableResult

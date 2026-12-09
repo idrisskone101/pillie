@@ -47,7 +47,8 @@ struct HomeGardenRow: Equatable {
         switch hint {
         case .canFull, .holdOverPlant, .plantsToGo, .raining: .water
         case .canEmpty, .resting, .itself(.notWatered), .itself(.resting): nil
-        case .nothingToWater, .allWatered, .trouble, .itself(.watered): .open
+        // Cans are bought in the Garden tab, so a row with cans on sale offers the way in.
+        case .nothingToWater, .allWatered, .trouble, .itself(.watered), .covered, .onSale: .open
         }
     }
 }

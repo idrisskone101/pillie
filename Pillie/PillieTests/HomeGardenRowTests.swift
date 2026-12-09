@@ -51,7 +51,7 @@ struct HomeGardenRowTests {
     @Test("Missed days: the warning row and Open")
     func missedDays() throws {
         let row = try Self.row("days=12&missed=2")
-        #expect(row.hint == .trouble(.dry(.wilting, missedDays: 2), hasCan: true))
+        #expect(row.hint == .onSale(.trouble(.dry(.wilting, missedDays: 2), hasCan: true), missedDays: 2))
         #expect(row.hint.isWarning)
         #expect(row.picture == .can(hasWater: false))
         #expect(row.button == .open)
