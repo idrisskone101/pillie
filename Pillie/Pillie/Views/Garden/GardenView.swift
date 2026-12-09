@@ -146,6 +146,15 @@ struct GardenView: View {
             guard takenPot != nil, (try? await Task.sleep(for: .seconds(2))) != nil else { return }
             takenPot = nil
         }
+        .onChange(of: gardenStore.isShowing ? gardenStore.seedsSavedToast : nil, initial: true) { _, saved in
+            guard let saved else { return }
+            gardenStore.seedsSavedToast = nil
+            toast = GardenToast.Message(
+                saved > 0
+                    ? GardenCopy.formatted("garden.toast.seeds_saved", locale: locale, arguments: saved)
+                    : GardenCopy.text("garden.toast.as_left", locale: locale)
+            )
+        }
         .onChange(of: gardenStore.debugPlanting, initial: true) { _, next in
             guard let next else { return }
             gardenStore.debugPlanting = nil

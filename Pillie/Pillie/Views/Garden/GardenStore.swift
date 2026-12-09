@@ -22,6 +22,9 @@ final class GardenStore {
     /// Where planting starts on a debug sample. The Garden screen takes it and sets it back to nil.
     /// Only a Debug build's link sets it.
     var debugPlanting: GardenPlanting?
+    /// Seeds earned while the garden was hidden, for the line the Garden screen shows the next time
+    /// it is on screen after being shown again. The screen takes it and sets it back to nil.
+    var seedsSavedToast: Int?
 
     @ObservationIgnored private let defaults: UserDefaults
 
@@ -132,7 +135,10 @@ final class GardenStore {
 
     func setHidden(_ on: Bool, from store: PillStore) {
         let (days, today) = gardenDays(from: store)
+        // Read before the call: the follower keeps the hidden garden settled, and showing it clears the count.
+        let saved = on ? nil : garden.seedsSavedWhileHidden
         change { $0.setHidden(on, days: days, today: today) }
+        seedsSavedToast = saved
     }
 
     /// What today is when it has nothing to take, for the hint row and the Home card. A debug
