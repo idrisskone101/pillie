@@ -1,0 +1,54 @@
+# ADR 0008, 2026-12-08: the early gift offer on day 0. It comes up before
+# What's New, Later closes it for good, and the Home row reopens it.
+
+launch
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+openurl pillie://debug/whats-new?version=3.0&seen=clear
+openurl pillie://debug/early-gift?day=0&lang=en
+launch
+wait id earlyGift 20
+expect text "Thank you for being here from the start."
+expect text "a little gift, for being early"
+expect id earlyGiftTicket
+expect text "Pillie Plus Lifetime"
+expect text "Everything in Pillie Plus, for life"
+expect text "No subscription, nothing to cancel"
+expect text "Apple will ask you to confirm. No charge."
+expect id earlyGiftClaim
+expect-not id earlyGiftRestore
+expect-not id whatsNewClose
+sleep 1
+shot offer-day-0
+
+tap --id earlyGiftLater
+gone id earlyGift
+wait id whatsNewClose 10
+note What is New waits for the gift screen to close
+tap --id whatsNewClose
+gone id whatsNewClose
+wait id homeEarlyGiftStrip 10
+expect text "Your gift is waiting"
+expect text "Lifetime Pillie Plus, free"
+shot home-row
+
+launch
+wait text Today 15
+sleep 2
+expect-not id earlyGift
+note the offer stays closed after a relaunch
+
+tap --id homeEarlyGiftOpen
+wait id earlyGift 10
+expect id earlyGiftLater
+shot reopened-from-home
+tap --id earlyGiftLater
+gone id earlyGift
+
+openurl pillie://debug/early-gift?day=27&lang=en
+wait id earlyGift 15
+tap --id earlyGiftLater
+gone id earlyGift
+wait id homeEarlyGiftStrip 10
+shot home-row-day-27
+openurl pillie://debug/trial-clear

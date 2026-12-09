@@ -1,0 +1,35 @@
+# ADR 0008, 2026-12-08: day 31, the gift screen is the wall. No Later, no
+# way past it but claiming or Restore purchases, and a relaunch brings it
+# back.
+
+launch
+openurl pillie://debug/early-gift?day=31&lang=en
+launch
+wait id earlyGift 20
+expect text "Thank you for being here from the start."
+expect id earlyGiftClaim
+expect id earlyGiftRestore
+expect-not id earlyGiftLater
+sleep 1
+shot wall-day-31
+launch
+wait id earlyGift 20
+expect-not id earlyGiftLater
+note the wall comes back after a relaunch
+
+# No trial grant at all: an install that was entitled when the trial
+# announcement ran and lapsed later.
+openurl pillie://debug/early-gift?day=31&grant=0&lang=en
+launch
+wait id earlyGift 20
+expect id earlyGiftRestore
+expect-not id earlyGiftLater
+shot wall-no-grant
+
+# Day 30 is still the last waiting day.
+openurl pillie://debug/early-gift?day=30&lang=en
+launch
+wait id earlyGift 20
+expect id earlyGiftLater
+shot offer-day-30
+openurl pillie://debug/trial-clear

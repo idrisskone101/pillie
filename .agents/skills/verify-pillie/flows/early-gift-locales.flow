@@ -1,0 +1,31 @@
+# ADR 0008, 2026-12-08: the gift screen and the thank-you in German and
+# Japanese.
+
+launch
+openurl pillie://debug/plus-home?lang=de
+sleep 3
+openurl pillie://debug/early-gift?day=0&claimed=1&lang=de
+wait id earlyGift 15
+expect text "Danke, dass du von Anfang an dabei bist."
+expect text "Geschenk einlösen"
+expect text "Pillie Plus Lifetime"
+sleep 1
+shot offer-de
+wait id earlyGiftThanks 15
+expect text "Pillie Plus gehört dir für immer."
+shot thanks-de
+tap --id earlyGiftThanksDone
+gone id earlyGiftThanks
+
+openurl pillie://debug/early-gift?day=0&claimed=1&lang=ja
+wait id earlyGift 15
+expect text "はじめから使ってくれて、ありがとう。"
+expect text "贈りものを受け取る"
+sleep 1
+shot offer-ja
+wait id earlyGiftThanks 15
+expect text "Pillie Plusは、ずっとあなたのものです。"
+shot thanks-ja
+tap --id earlyGiftThanksDone
+gone id earlyGiftThanks
+openurl pillie://debug/trial-clear?lang=en

@@ -96,6 +96,20 @@ CTA, a reassurance line, and Restore · Terms · Privacy. The board is a
   keeps the board it opened on, so Plus turning on does not drop the screen.
   `Services/Paywall/PaywallSuccess.swift`, `Views/Paywall/PaywallSuccessSheet.swift`,
   `Views/Paywall/PaywallPhoneMockup.swift`.
+- `early-gift` (ADR 0008, 2026-12-08) — not a paywall board. A pre-cutover
+  install with no Plus and no trial, when the RevenueCat offering metadata
+  has `early_gift_code`, is gifted lifetime Pillie Plus. The gift screen
+  (`#earlyGift`): coral gradient, a gift tile, a ticket card
+  (`#earlyGiftTicket`), three rows, "Claim my gift" (`#earlyGiftClaim`) and
+  Later (`#earlyGiftLater`). It shows once over Home before What's New, and
+  the Home strip slot row (`#homeEarlyGiftStrip`, Open `#homeEarlyGiftOpen`)
+  reopens it for 30 days. From day 31 it replaces the root without Later,
+  with Restore purchases (`#earlyGiftRestore`). Claim opens Apple's offer
+  code redemption, so never tap it on the simulator: `claimed=1` on the
+  debug link turns Plus on instead, and the thank-you (`#earlyGiftThanks`,
+  done `#earlyGiftThanksDone`) follows. `#earlyGiftTypedCode` shows the code
+  only when the redemption URL did not open. `Services/EarlyGift/*.swift`,
+  `Views/EarlyGift/*.swift`, `Views/Home/EarlyGiftStrip.swift`.
 - `paywall-commerce-access-verification` — a transient full-screen loading
   gate (`#commerceAccessVerification`) shown (a) at the app root right after
   onboarding, before `MainTabView`, while RevenueCat resolves, and (b) inside
@@ -127,6 +141,16 @@ CTA, a reassurance line, and Restore · Terms · Privacy. The board is a
   the Today indicator and `TrialStatusSheet` three days in ("5 days left",
   "Day 3"), and the hard trial-end wall, with no "14 days" on any of them. The
   wall is the honest paywall board, which names no length.
+- `flows/early-gift-offer.flow` — day 0: the gift screen before What's New,
+  Later, the Home row, no return after a relaunch, Open reopens it, day 27.
+- `flows/early-gift-thanks.flow` — `claimed=1` on day 10 and on the day-31
+  wall: the thank-you once, then Home without the gift row.
+- `flows/early-gift-required.flow` — day 31 with and without a trial grant:
+  no Later, Restore purchases, back after a relaunch; day 30 still waits.
+- `flows/early-gift-off.flow` — `code=0` (no metadata): no gift on day 0 or
+  day 31.
+- `flows/early-gift-locales.flow` — the gift screen and the thank-you in
+  German and Japanese.
 - `flows/paywall-restore.flow` — every restore outcome without RevenueCat,
   through `pillie://debug/restore-outcome?result=error|none|restored|clear`.
   On the hard trial-end board: error alert, then Try again into the
@@ -205,7 +229,8 @@ CTA, a reassurance line, and Restore · Terms · Privacy. The board is a
 
 ## Gotchas
 
-- **Never tap** `paywall.action.upgrade` ("Get Pillie Plus"), a recurrence
+- **Never tap** `#earlyGiftClaim` (it opens Apple's offer code redemption),
+  `paywall.action.upgrade` ("Get Pillie Plus"), a recurrence
   toggle's underlying purchase button, `#commerceAccessRestoreButton`, or a
   `PlusUpsellSheet`'s "Restore" — the scheme's `Configuration.storekit` has
   real sandbox products, and a completed purchase/restore flips
