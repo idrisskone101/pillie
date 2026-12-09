@@ -8,6 +8,10 @@ final class GardenWater {
         var velocity: Vec2
         var radius: Double
         var life: Double
+        /// The one shelf whose plants, pots and board it meets. It falls in front of every other.
+        var shelf: Int
+        /// What it carries to the soil. A splash shares out what the drop it came from carried.
+        var water: Double
         /// A drop that already bounced or rolled off a leaf no longer hits the plant, only soil and shelf.
         var spent: Bool
         var done = false
@@ -22,38 +26,46 @@ final class GardenWater {
         var tint: Tint
     }
 
+    /// A planted pot the water can reach.
+    struct Plant {
+        let rig: PlantRig
+        let at: RigPlacement
+        let shelf: Int
+    }
+
     private(set) var drops: [Drop] = []
     private(set) var specks: [Speck] = []
     private var random: RigRandom
-    private var lastPatter = 0.0
 
     init(seed: Int64 = 3) {
         random = RigRandom(seed: seed)
     }
 
-    func emit(at position: Vec2, velocity: Vec2, radius: Double) {
-        drops.append(Drop(position: position, velocity: velocity, radius: radius, life: 2, spent: false))
+    func emit(at position: Vec2, velocity: Vec2, radius: Double, shelf: Int) {
+        drops.append(Drop(position: position, velocity: velocity, radius: radius, life: 2, shelf: shelf, water: radius, spent: false))
     }
 
     /// One frame. Call after the rigs stepped and before they pose, as the prototype does.
-    /// `shelves` is the y of each plank's top: a drop that reaches one bursts there.
+    /// `shelves` is the y of each plank's top, lowest shelf first: a drop that falls through its own bursts there.
     @discardableResult
-    func step(dt: Double, time: Double, plants: [(rig: PlantRig, at: RigPlacement)], shelves: [Double]) -> WaterEvents {
+    func step(dt: Double, plants: [Plant], shelves: [Double]) -> WaterEvents {
         var events = WaterEvents()
         for plant in plants {
             for shed in plant.rig.takeShedDrops() {
+                let radius = shed.radius * plant.at.scale
                 drops.append(Drop(position: plant.at.scenePoint(shed.position), velocity: shed.velocity * plant.at.scale,
-                                  radius: shed.radius * plant.at.scale, life: 2, spent: true))
+                                  radius: radius, life: 2, shelf: plant.shelf, water: radius, spent: true))
             }
         }
         var i = 0
         // Splashes append to `drops` while this runs and are stepped in the same frame.
         while i < drops.count {
             var d = drops[i]
+            let from = d.position
             d.velocity.y += rigGravity * dt
             d.position = d.position + d.velocity * dt
             d.life -= dt
-            if !d.done { land(&d, time: time, plants: plants, shelves: shelves, events: &events) }
+            if !d.done { land(&d, from: from, plants: plants, shelves: shelves, events: &events) }
             drops[i] = d
             i += 1
         }
@@ -67,21 +79,22 @@ final class GardenWater {
         return events
     }
 
-    private func land(_ d: inout Drop, time: Double, plants: [(rig: PlantRig, at: RigPlacement)], shelves: [Double], events: inout WaterEvents) {
-        for (rig, at) in plants {
+    /// `from` is where the drop was a frame ago. Soil and board are lines it falls through, so a
+    /// fast drop cannot skip them and a drop under a board is never taken for one on it.
+    private func land(_ d: inout Drop, from: Vec2, plants: [Plant], shelves: [Double], events: inout WaterEvents) {
+        for plant in plants where plant.shelf == d.shelf {
+            let rig = plant.rig, at = plant.at
             if abs(d.position.x - at.soil.x) > at.potWidth * 1.4 { continue }
             if !d.spent,
                let hit = rig.hit(position: at.rigPoint(d.position), velocity: d.velocity / at.scale, radius: d.radius / at.scale,
                                  random: &random) {
-                splash(d, count: hit.splashes, normal: hit.normal)
+                splash(d, count: hit.splashes, normal: hit.normal, scale: at.scale)
+                events.landings.append(WaterEvents.Landing(on: .plant, radius: d.radius))
                 finish(&d)
-                if hit.patter { patter(time, &events) }
                 return
             }
-            if d.position.y > at.soil.y - 2 && d.position.y < at.shelfY + 3 + Self.shelfReach
-                && abs(d.position.x - at.soil.x) < at.potWidth * 0.36 {
-                finish(&d)
-                rig.soak(radius: d.radius)
+            if from.y <= at.soil.y && d.position.y > at.soil.y && abs(d.position.x - at.soil.x) < at.potWidth * Self.soilReach {
+                rig.soak(d.water)
                 if d.radius > 1.6 {
                     for _ in 0..<2 {
                         let vx = (random.next() - 0.5) * 90, vy = -60 - random.next() * 70
@@ -90,22 +103,26 @@ final class GardenWater {
                                             radius: r, life: 0.32, tint: tint))
                     }
                 }
-                patter(time, &events)
+                if !d.spent { events.landings.append(WaterEvents.Landing(on: .soil, radius: d.radius)) }
+                finish(&d)
                 return
             }
         }
-        guard let shelf = shelves.first(where: { d.position.y > $0 && d.position.y < $0 + Self.shelfReach }) else { return }
-        finish(&d)
-        specks.append(Speck(position: Vec2(x: d.position.x, y: shelf + 2), velocity: Vec2(x: (random.next() - 0.5) * 80, y: -60),
+        guard shelves.indices.contains(d.shelf), from.y <= shelves[d.shelf], d.position.y > shelves[d.shelf] else { return }
+        specks.append(Speck(position: Vec2(x: d.position.x, y: shelves[d.shelf] + 2), velocity: Vec2(x: (random.next() - 0.5) * 80, y: -60),
                             radius: 1.2, life: 0.25, tint: .shelf))
+        if !d.spent { events.landings.append(WaterEvents.Landing(on: .shelf, radius: d.radius)) }
+        finish(&d)
     }
 
-    private func splash(_ d: Drop, count: Int, normal n: Vec2) {
+    /// The splash speeds are the prototype's, which drew the plant at full size, so they shrink
+    /// with the plant. At shelf size a full-size splash flew a pot's width off the leaf it hit.
+    private func splash(_ d: Drop, count: Int, normal n: Vec2, scale: Double) {
         for _ in 0..<count {
-            let sp = 70 + random.next() * 110, a = (random.next() - 0.5) * 1.9
+            let sp = (70 + random.next() * 110) * scale, a = (random.next() - 0.5) * 1.9
             let v = Vec2(x: (n.x * cos(a) - n.y * sin(a)) * sp + d.velocity.x * 0.15, y: (n.x * sin(a) + n.y * cos(a)) * sp)
             drops.append(Drop(position: Vec2(x: d.position.x, y: d.position.y - 1), velocity: v,
-                              radius: min(1.5, d.radius * 0.5), life: 1.3, spent: true))
+                              radius: min(1.5, d.radius * 0.5), life: 1.3, shelf: d.shelf, water: d.water / Double(count), spent: true))
         }
     }
 
@@ -114,18 +131,17 @@ final class GardenWater {
         d.life = 0
     }
 
-    private func patter(_ time: Double, _ events: inout WaterEvents) {
-        guard time - lastPatter > 0.07 else { return }
-        lastPatter = time
-        events.patters += 1
-    }
-
-    /// How far under a plank's top a drop still counts as landing on it or soaking into a pot standing on it.
-    /// The fastest drop falls less in a frame. Without it a pot would drink water falling past it to a lower shelf.
-    static let shelfReach = 40.0
+    /// Half the soil's width, as a share of the pot's (`GardenShelfPainter.drawSoil`).
+    static let soilReach = 0.368
 }
 
 struct WaterEvents: Equatable, Sendable {
-    /// Drops that pattered on a leaf, petal or soil, throttled to one every 0.07 s, for a haptic tick each.
-    var patters = 0
+    /// Where one drop from the can or the rain came down. Splashes off a leaf are not counted again.
+    struct Landing: Equatable, Sendable {
+        enum Surface: Sendable { case plant, soil, shelf }
+        let on: Surface
+        let radius: Double
+    }
+
+    var landings: [Landing] = []
 }

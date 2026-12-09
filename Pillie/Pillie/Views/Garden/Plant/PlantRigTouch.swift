@@ -85,7 +85,6 @@ extension PlantRig {
     struct DropHit {
         var splashes: Int
         var normal: Vec2
-        var patter: Bool
     }
 
     /// Tests a live drop against the last display list. Leaves get knocked and may keep a bead, petals lift, fruit swing.
@@ -109,10 +108,10 @@ extension PlantRig {
             if c.beads.count < 3 && random.next() < 0.6 {
                 let r = 1.5 + random.next() * 0.9, off = (random.next() - 0.5) * half * it.scale * 0.5
                 c.beads.append(RigChain.Bead(u: near.u, v: 0, m: lm * 0.3, r: r, off: off, age: 0))
-                return DropHit(splashes: 1, normal: Vec2(x: 0, y: -1), patter: true)
+                return DropHit(splashes: 1, normal: Vec2(x: 0, y: -1))
             }
             let count = 2 + (random.next() < 0.4 ? 1 : 0)
-            return DropHit(splashes: count, normal: Vec2(x: -cos(it.spine[2]), y: -abs(sin(it.spine[2])) - 0.3), patter: true)
+            return DropHit(splashes: count, normal: Vec2(x: -cos(it.spine[2]), y: -abs(sin(it.spine[2])) - 0.3))
         case .rigid(let it):
             switch it.owner {
             case .petal(let index, _):
@@ -135,14 +134,14 @@ extension PlantRig {
                 }
                 let m = h.chain.payloadMass
                 impulse(h.chain, h.chain.len, v.x * m * 0.03, v.y * m * 0.04)
-                return DropHit(splashes: 2, normal: Vec2(x: dx > 0 ? 0.6 : -0.6, y: -0.8), patter: true)
+                return DropHit(splashes: 2, normal: Vec2(x: dx > 0 ? 0.6 : -0.6, y: -0.8))
             case .fruitBody(let index):
                 let f = fruits[index], dx = d.x - f.cx, dy = d.y - f.cy
                 guard dx * dx + dy * dy < f.hr * f.hr else { return nil }
                 f.pv += (dx > 0 ? 1 : -1) * 1.4
                 impulse(f.branch, f.branch.len, 0, v.y * f.branch.payloadMass * 0.03)
                 let hl = (dx * dx + dy * dy).squareRoot(), l = hl > 0 ? hl : 1
-                return DropHit(splashes: 2, normal: Vec2(x: dx / l, y: dy / l - 0.4), patter: false)
+                return DropHit(splashes: 2, normal: Vec2(x: dx / l, y: dy / l - 0.4))
             case .plain, .head, .fruitCap:
                 return nil
             }
@@ -151,10 +150,11 @@ extension PlantRig {
         }
     }
 
-    /// A drop soaked into this pot's soil.
-    func soak(radius: Double) {
+    /// A drop soaked into this pot's soil, carrying `amount` of water. A drop from the can carries
+    /// about 2, so half a second of the can's stream fills the pot.
+    func soak(_ amount: Double) {
         wet = min(1, wet + 0.05)
-        water += radius * 0.012
+        water += amount * 0.016
     }
 
     /// Beads that rolled off a leaf tip since the last call, in rig space.

@@ -125,10 +125,14 @@ struct Garden: Codable, Equatable {
 
     var hasEmptyPot: Bool { (0..<potCount).contains { plants[$0] == nil } }
 
-    func canWater(_ pot: Int) -> Bool {
-        guard !isFrozen, let can, let plant = plants[pot], !plant.isDead else { return false }
-        return plant.watered?.day != can
+    /// Where a living plant stands with the water in the can. Nil with an empty can, an empty pot
+    /// or a dead plant: there is nothing to pour and nothing to say.
+    func thirst(of pot: Int) -> GardenThirst? {
+        guard !isFrozen, let can, let plant = plants[pot], !plant.isDead else { return nil }
+        return plant.watered?.day == can ? .watered : .waiting
     }
+
+    func canWater(_ pot: Int) -> Bool { thirst(of: pot) == .waiting }
 
     var potsToWater: [Int] { plants.keys.filter(canWater).sorted() }
 
