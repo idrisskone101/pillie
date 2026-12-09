@@ -29,17 +29,16 @@ struct GardenShelfSheet: View {
                     .padding(.top, 6)
                 primaryButton
                     .padding(.top, 20)
-                Button { dismiss() } label: {
-                    Text(GardenCopy.text(canOpen ? "garden.shelf.wait" : "global.action.close", locale: locale))
-                        .font(.pillie(15, weight: .bold))
-                        .foregroundStyle(PillieTheme.textMuted)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: PillieTheme.quietButtonHeight)
-                        .contentShape(Rectangle())
+                Group {
+                    if canOpen {
+                        dismissButton("garden.shelf.wait")
+                            .accessibilityIdentifier("gardenShelfWait")
+                    } else {
+                        dismissButton("global.action.close")
+                            .accessibilityIdentifier("gardenShelfClose")
+                    }
                 }
-                .buttonStyle(.plain)
                 .padding(.top, 4)
-                .accessibilityIdentifier(canOpen ? "gardenShelfWait" : "gardenShelfClose")
             }
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
@@ -60,6 +59,18 @@ struct GardenShelfSheet: View {
         canOpen
             ? GardenCopy.formatted("garden.shelf.sheet.title", locale: locale, arguments: offer.shelf)
             : GardenCopy.formatted("garden.shelf.sheet.title_short", locale: locale, arguments: offer.shelf)
+    }
+
+    private func dismissButton(_ key: String) -> some View {
+        Button { dismiss() } label: {
+            Text(GardenCopy.text(key, locale: locale))
+                .font(.pillie(15, weight: .bold))
+                .foregroundStyle(PillieTheme.textMuted)
+                .frame(maxWidth: .infinity)
+                .frame(height: PillieTheme.quietButtonHeight)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 
     @ViewBuilder
