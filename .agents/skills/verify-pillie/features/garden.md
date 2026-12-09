@@ -49,6 +49,24 @@ missed. Four or more missed days show a dead wall. With no missed days the can i
 unless `water=poured`. The sample stops
 following the streak until the app relaunches. Open `/plus-home` first.
 
+Add `cans=N&back=B` to also buy `N` cans on the first day back from the missed run, then
+settle `B - 1` more on-track days before today: the lead-in holds back enough seeds to
+afford them. The real streak elsewhere in the app (Home, History) bridges past whichever
+calendar day the can covers, because `PillieTabBar`'s `MainTabs` mirrors the sample's
+`coveredDays` into `PillStore.canCoveredDays` the same way it would from a bought-in-app
+can (ENG-281). Pick `missed`, `cans` and `back` so the covered day lands on a day the real
+pill log also missed, to see the bridge on a real pack (see `garden-covered-day.flow`).
+
+## A watering can keeps the streak (ENG-281)
+
+A run of one or two missed days, every one covered by a bought can, neither adds to the
+streak nor ends it (`StreakWalk.bridged(_:covered:)`); three or more never bridge, however
+many are covered. The covered day still reads as missed everywhere but the streak: the
+pill log, `scheduleSnapshot`, reminders, pack position and blocking never change, and the
+garden itself still dries and counts the day as missed (`GardenDayWalk.swift`). History's
+day card for a covered missed day adds a sage line, "A watering can covered this day."
+(`history.day.can_covered`), under the same correction buttons any missed day gets.
+
 ## Not reachable on a simulator
 
 - Haptics.
@@ -61,3 +79,6 @@ following the streak until the app relaunches. Open `/plus-home` first.
   a packet dragged onto an empty pot, a garden two days missed, and German.
 - `garden-switch.flow`: the switch off (three tabs), on (four tabs, Garden third, the Garden
   tab open), Settings and History from the four-tab bar, and off again.
+- `garden-covered-day.flow`: a can covering Nov 10 on the real board (ENG-281), History's
+  covered-day line on the 10th and its absence on the still-uncovered 4th, and Home's
+  streak bridging past it.

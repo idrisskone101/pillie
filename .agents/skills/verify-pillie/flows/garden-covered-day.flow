@@ -1,0 +1,25 @@
+# A watering can keeps the streak (ENG-281): a covered missed day shows its line in
+# History, an uncovered missed day does not, and Home's streak bridges past it. Seeded
+# from the board: November 2026, pill 1 on the 1st, pills 4 and 10 missed, today the 17th.
+launch
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl pillie://debug/history-state?state=board&lang=en
+wait text Today 15
+openurl pillie://debug/garden?days=5&missed=1&cans=1&back=6
+wait id gardenCan 10
+sleep 1
+tap --label History
+wait id historyMonthTitle 10
+wait text "November 2026" 10
+tap --id historyEditableDay.2026-11.10
+wait text "A watering can covered this day." 10
+shot covered-day-history
+tap --id historyEditableDay.2026-11.4
+wait text "Pill 4 is still in the pack" 10
+expect-not text "A watering can covered this day."
+shot uncovered-day-history
+tap --label Today
+wait label "Your streak, 11" 10
+shot home-kept-streak
+openurl pillie://debug/plus-home?lang=en
+openurl pillie://debug/garden?switch=off
