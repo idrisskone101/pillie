@@ -138,8 +138,9 @@ struct BlockingRehearsalContentTests {
         #expect(content.bannerTitle == PillieLocalization.string("notification.reminder.pill.title", locale: english))
         #expect(content.bannerBody == PillieLocalization.string("notification.reminder.pill.body", locale: english))
         #expect(content.bannerTime == "now")
-        #expect(content.pauseCardTitle == "Paused until you check in")
-        #expect(content.pauseCardBody == "Check in on Pillie and this app opens again.")
+        #expect(content.pauseCardTitle == "Quick pause ✨")
+        #expect(content.pauseCardBody == "Check in, then scroll away.")
+        #expect(content.pauseCardWaiting == "\(content.featuredAppName) will be right here.")
         #expect(content.openPillie == "Open Pillie")
     }
 

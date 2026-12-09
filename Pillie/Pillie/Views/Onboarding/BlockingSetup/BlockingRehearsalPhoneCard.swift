@@ -440,6 +440,13 @@ struct BlockingRehearsalPhoneCard: View {
 
     // MARK: - The pause card
 
+    /// The colours of the real Screen Time shield, from `PillieShieldConfigurationExtension`.
+    private enum PauseCardGlass {
+        static let tint = PillieTheme.dark.opacity(0.35)
+        static let title = Color(hex: "FDFCF8")
+        static let body = Color(hex: "FDFCF8").opacity(0.78)
+    }
+
     private var pauseCard: some View {
         VStack(spacing: 14) {
             HStack(spacing: 10) {
@@ -452,17 +459,20 @@ struct BlockingRehearsalPhoneCard: View {
             }
             .accessibilityHidden(true)
 
-            VStack(spacing: 4) {
+            VStack(spacing: 8) {
                 Text(content.pauseCardTitle)
                     .font(.pillie(22, weight: .bold))
-                    .foregroundStyle(PillieTheme.textPrimary)
+                    .foregroundStyle(PauseCardGlass.title)
                     .lineLimit(2)
                     .minimumScaleFactor(0.75)
-                Text(content.pauseCardBody)
-                    .font(.pillie(15, weight: .regular))
-                    .foregroundStyle(PillieTheme.textMuted)
-                    .lineLimit(3)
-                    .minimumScaleFactor(0.85)
+                Group {
+                    Text(content.pauseCardBody)
+                    Text(content.pauseCardWaiting)
+                }
+                .font(.pillie(15, weight: .regular))
+                .foregroundStyle(PauseCardGlass.body)
+                .lineLimit(2)
+                .minimumScaleFactor(0.85)
             }
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity)
@@ -474,12 +484,12 @@ struct BlockingRehearsalPhoneCard: View {
             } label: {
                 Text(content.openPillie)
                     .font(.pillie(17, weight: .bold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(.black)
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
                     .frame(maxWidth: .infinity)
                     .frame(height: 52)
-                    .background(PillieTheme.dark, in: Capsule())
+                    .background(.white, in: Capsule())
             }
             .buttonStyle(.plain)
             .disabled(isLeaving)
@@ -491,7 +501,12 @@ struct BlockingRehearsalPhoneCard: View {
         .padding(.top, 24)
         .padding(.horizontal, 20)
         .padding(.bottom, 20)
-        .background(.white, in: RoundedRectangle(cornerRadius: PillieTheme.cardRadius, style: .continuous))
+        .background {
+            let shape = RoundedRectangle(cornerRadius: PillieTheme.cardRadius, style: .continuous)
+            shape.fill(.thinMaterial)
+                .environment(\.colorScheme, .dark)
+                .overlay(shape.fill(PauseCardGlass.tint))
+        }
         .shadow(color: PillieTheme.textPrimary.opacity(0.14), radius: 20, y: 18)
         .modifier(NudgeEffect(nudges: CGFloat(nudges)))
         .animation(.linear(duration: 0.25), value: nudges)
