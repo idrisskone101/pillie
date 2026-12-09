@@ -604,6 +604,8 @@ struct PillieApp: App {
                 days: number("days") ?? 9,
                 missed: number("missed") ?? 0,
                 poured: query?.first(where: { $0.name == "water" })?.value == "poured",
+                cans: number("cans") ?? 0,
+                back: number("back") ?? 0,
                 today: DayStamp(store.today)
             )
             Garden.pendingSample = sample
