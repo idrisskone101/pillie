@@ -648,12 +648,12 @@ final class SubscriptionManager: NSObject {
         #endif
         hasResolvedHardPaywallConfiguration = true
         #if DEBUG
-        if let override = UserDefaults.standard.string(forKey: Self.debugEarlyGiftCodeKey) {
-            earlyGiftCode = EarlyGiftCode(override)
-            return offerings
-        }
-        #endif
+        // The Test Store shares the live offering's metadata. Debug builds take
+        // the code only from `/early-gift`, so QA scenarios start without a gift.
+        earlyGiftCode = EarlyGiftCode(UserDefaults.standard.string(forKey: Self.debugEarlyGiftCodeKey))
+        #else
         earlyGiftCode = EarlyGiftCode(offeringMetadata: offerings.current?.metadata ?? [:])
+        #endif
         return offerings
     }
 
@@ -723,9 +723,8 @@ final class SubscriptionManager: NSObject {
     #if DEBUG
     private(set) var debugTrialEndEvaluationDate: Date?
     private var debugHardPaywallEnabledOverride: Bool?
-    /// Simulator QA (`/early-gift`): the Test Store offering has no
-    /// `early_gift_code`, so this code stands in for it across relaunches.
-    /// Nil goes back to the offering.
+    /// Simulator QA (`/early-gift`): the only source of the code in a Debug
+    /// build, kept across relaunches. Nil is no code.
     private static let debugEarlyGiftCodeKey = "debugEarlyGiftCode"
 
     /// Simulator QA (`/early-gift`): a grandfathered install whose gift was
