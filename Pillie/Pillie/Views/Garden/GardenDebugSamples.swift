@@ -38,6 +38,13 @@ struct GardenDebugSample: Equatable {
     var watersItself = false
     var isHidden = false
     var hasPlus = true
+    /// Today is this day of a seven-day break. A sample does not follow the pill log, so without
+    /// it today has a pill to take.
+    var breakDay: Int?
+
+    var rest: GardenHint.Rest? {
+        breakDay.map { .breakDay($0, of: 7) }
+    }
 
     /// `log=TMR` spells the days out. Without it, `days` on track (9 by default), then `missed`
     /// missed, then `rest` rest days, at least one after missed days so today is not missed.
@@ -60,6 +67,7 @@ struct GardenDebugSample: Equatable {
         watersItself = value("itself") == "1"
         isHidden = value("hidden") == "1"
         hasPlus = value("plus") != "off"
+        breakDay = number("break").flatMap { (1...7).contains($0) ? $0 : nil }
     }
 
     /// An empty log is a first visit: a new garden settled today as a rest day.

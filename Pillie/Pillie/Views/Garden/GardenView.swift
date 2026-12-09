@@ -55,11 +55,18 @@ struct GardenView: View {
     private var hint: GardenHint {
         GardenHint(
             garden,
-            isBreakDay: store.scheduleSnapshot(for: store.today)?.countsTowardAdherence == false,
+            rest: rest,
             canIsLifted: scene.can != nil,
             rainShelf: scene.rainingShelf,
             pillTakenAt: store.takenAt(on: store.today)
         )
+    }
+
+    private var rest: GardenHint.Rest? {
+        #if DEBUG
+        if let sample = gardenStore.sample { return sample.rest }
+        #endif
+        return GardenHint.Rest(store.scheduleSnapshot(for: store.today))
     }
 
     /// The shelves scroll inside the wall and rest on whole shelves, lowest shelves first. The
@@ -160,6 +167,22 @@ struct GardenView: View {
 
     private func vector(_ velocity: CGSize) -> CGVector {
         CGVector(dx: velocity.width, dy: velocity.height)
+    }
+}
+
+private extension GardenHint.Rest {
+    /// Nil on a day with something to take. Only a pill pack numbers its break days: a patch or
+    /// ring week off starts on the hormone-active day it comes off, so its count would be one off.
+    init?(_ snapshot: PillScheduleSnapshot?) {
+        guard let snapshot, !snapshot.countsTowardAdherence else { return nil }
+        let pack = snapshot.pack
+        let day = snapshot.cycleDayIndex - pack.activeDays + 1
+        let days = pack.cycleLength - pack.activeDays
+        if snapshot.isBreak, pack.method == .pill, days > 0, (1...days).contains(day) {
+            self = .breakDay(day, of: days)
+        } else {
+            self = .day
+        }
     }
 }
 

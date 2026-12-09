@@ -41,22 +41,32 @@ struct GardenTray<CanDrag: Gesture>: View {
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
     }
 
+    /// One line when it fits, else the status over the hint. Never cut short: other languages run longer.
     private var hintRow: some View {
         let line = GardenCopy.line(hint, locale: locale)
+        let status = Text(line.status)
+            .font(.pillie(14, weight: .bold))
+            .foregroundStyle(PillieTheme.textPrimary)
+        let detail = Text(line.hint)
+            .font(.pillie(14, weight: .medium))
+            .foregroundStyle(PillieTheme.textMuted)
         return HStack(spacing: 8) {
-            HStack(spacing: 7) {
-                Circle()
-                    .fill(PillieTheme.verifiedGreen)
-                    .frame(width: 8, height: 8)
-                Text(line.status)
-                    .font(.pillie(14, weight: .bold))
-                    .foregroundStyle(PillieTheme.textPrimary)
-                    .layoutPriority(1)
-                Text(line.hint)
-                    .font(.pillie(14, weight: .medium))
-                    .foregroundStyle(PillieTheme.textMuted)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 7) {
+                    dot
+                    status
+                    detail
+                }
+                .lineLimit(1)
+                HStack(alignment: .top, spacing: 7) {
+                    dot.padding(.top, 5)
+                    VStack(alignment: .leading, spacing: 1) {
+                        status
+                        detail
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
+                }
             }
-            .lineLimit(1)
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("gardenStatus")
             Spacer(minLength: 0)
@@ -65,6 +75,13 @@ struct GardenTray<CanDrag: Gesture>: View {
             }
         }
         .frame(minHeight: 28)
+    }
+
+    /// `.warn i`: amber while plants dry or lie dead.
+    private var dot: some View {
+        Circle()
+            .fill(hint.isWarning ? Color(hex: "D08A56") : PillieTheme.verifiedGreen)
+            .frame(width: 8, height: 8)
     }
 
     /// `.hbtn`: Water all, or Water the rest. A button, so VoiceOver waters without a drag.

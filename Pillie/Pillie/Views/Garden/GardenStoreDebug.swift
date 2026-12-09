@@ -3,7 +3,7 @@ import Foundation
 
 extension GardenStore {
     enum DebugRequest {
-        case show(Garden)
+        case show(GardenDebugSample, today: DayStamp)
         case startOver
     }
 
@@ -22,7 +22,7 @@ extension GardenStore {
         case .on(startOver: true):
             pendingDebug = .startOver
         case .sample(let sample):
-            pendingDebug = .show(sample.garden(today: today))
+            pendingDebug = .show(sample, today: today)
         }
         GardenSwitch.isOn = true
         NotificationCenter.default.post(name: .pillieDebugGarden, object: nil)

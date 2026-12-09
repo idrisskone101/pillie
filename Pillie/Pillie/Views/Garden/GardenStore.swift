@@ -9,9 +9,12 @@ final class GardenStore {
     private(set) var garden: Garden
     /// The Garden pane is on screen. Panes stay alive off screen, so the scene's clock needs telling.
     var isShowing = false
+    #if DEBUG
+    /// The debug sample on show. It does not follow the pill log.
+    private(set) var sample: GardenDebugSample?
+    #endif
 
     @ObservationIgnored private let defaults: UserDefaults
-    @ObservationIgnored private var followsStreak = true
 
     private static let storageKey = "garden.v2"
     #if DEBUG
@@ -21,6 +24,14 @@ final class GardenStore {
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         garden = Self.savedGarden(defaults: defaults) ?? Garden()
+    }
+
+    private var followsStreak: Bool {
+        #if DEBUG
+        sample == nil
+        #else
+        true
+        #endif
     }
 
     /// Missed days a bought watering can covered, read the same way `init` reads the whole
@@ -93,11 +104,11 @@ final class GardenStore {
     /// A sample stops following the streak until relaunch. Starting over follows it again.
     func take(_ request: DebugRequest) {
         switch request {
-        case .show(let sample):
-            followsStreak = false
-            garden = sample
+        case .show(let sample, let today):
+            self.sample = sample
+            garden = sample.garden(today: today)
         case .startOver:
-            followsStreak = true
+            sample = nil
             garden = Garden()
         }
         save()

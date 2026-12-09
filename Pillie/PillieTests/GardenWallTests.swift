@@ -19,7 +19,7 @@ struct GardenWallTests {
 
     @Test("A new garden before today's pill: the can is empty")
     func newGarden() {
-        let hint = GardenHint(Garden(), isBreakDay: false)
+        let hint = GardenHint(Garden(), rest: nil)
         #expect(hint == .canEmpty)
         #expect(hint.statusKey == "garden.status.can_empty")
         #expect(hint.hintKey == "garden.hint.pill_fills")
@@ -27,12 +27,12 @@ struct GardenWallTests {
 
     @Test("An empty can on a break day rests")
     func breakDay() {
-        #expect(GardenHint(Garden(), isBreakDay: true) == .resting)
+        #expect(GardenHint(Garden(), rest: .day) == .resting(.day))
     }
 
     @Test("A full can and nothing planted points at the seeds")
     func fullCanNothingPlanted() {
-        let hint = GardenHint(Self.gardenAfterOnePill(), isBreakDay: false)
+        let hint = GardenHint(Self.gardenAfterOnePill(), rest: nil)
         #expect(hint == .nothingToWater)
         #expect(hint.hintKey == "garden.hint.plant_first")
     }
@@ -41,7 +41,7 @@ struct GardenWallTests {
     func fullCanWithPlant() {
         var garden = Self.gardenAfterOnePill()
         garden.plant(.daisy, in: 0)
-        let hint = GardenHint(garden, isBreakDay: true)
+        let hint = GardenHint(garden, rest: .day)
         #expect(hint == .canFull)
         #expect(hint.statusKey == "garden.status.can_full")
         #expect(hint.hintKey == "garden.hint.drag_to_pour")
@@ -52,7 +52,7 @@ struct GardenWallTests {
         var garden = Self.gardenAfterOnePill()
         garden.plant(.daisy, in: 0)
         garden.pourAll()
-        let hint = GardenHint(garden, isBreakDay: false)
+        let hint = GardenHint(garden, rest: nil)
         #expect(hint == .allWatered)
         #expect(hint.hintKey == "garden.hint.fills_tomorrow")
     }
