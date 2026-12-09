@@ -10,8 +10,11 @@ struct GardenView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.displayScale) private var displayScale
     @Environment(\.locale) private var locale
+    @Environment(\.tabCapsule) private var tabCapsule
 
     @State private var scene = GardenScene()
+    @State private var closer = GardenCloser()
+    @State private var screen = CGSize.zero
     @State private var layout = GardenLayout.empty
     /// Changes only when a shelf comes wholly into view or leaves it, so a scroll redraws the
     /// wall a few times, not every frame.
@@ -29,18 +32,17 @@ struct GardenView: View {
                 .padding(.top, PillieTheme.tabRootTopPadding)
                 .padding(.bottom, 10)
             wall
-            GardenTray(
-                water: garden.water,
-                hint: GardenHint(garden, isBreakDay: isBreakDay),
-                canIsLifted: scene.can != nil,
-                canDrag: canDrag,
-                onCanTap: waterEveryPlant
-            )
-            .padding(.horizontal, 14)
-            .padding(.top, 10)
-            .padding(.bottom, 14)
+            tray()
+                .padding(.horizontal, 14)
+                .padding(.top, 10)
+                .padding(.bottom, 14)
         }
         .padding(.bottom, TabCapsuleLayout.barHeight)
+        .opacity(closer.showsWall ? 1 : 0)
+        .allowsHitTesting(!closer.isNear)
+        .accessibilityHidden(closer.isNear)
+        .overlay { GardenCloserView(closer: closer, scene: scene, garden: garden) { tray(isUpClose: true) } }
+        .onGeometryChange(for: CGSize.self) { $0.size } action: { screen = $0 }
         .coordinateSpace(.named(Self.space))
         .overlay(alignment: .topLeading) { floatingCan }
         .background(PillieTheme.bg.ignoresSafeArea())
@@ -50,12 +52,27 @@ struct GardenView: View {
         }
         .onChange(of: garden, initial: true) { scene.adopt(garden, layout: layout) }
         .onChange(of: layout) {
+            closer.reset(on: scene)
             scene.adopt(garden, layout: layout)
             showShelves()
         }
+        .onChange(of: reduceMotion, initial: true) { closer.reducesMotion = reduceMotion }
+        .onChange(of: gardenStore.isShowing) { closer.reset(on: scene) }
         .onAppear {
+            closer.onCover = { [tabCapsule] in tabCapsule?.setCovered($0, fades: true) }
             scene.onSoaked = { pot in gardenStore.water(pot) ? gardenStore.garden.plants[pot] : nil }
         }
+    }
+
+    private func tray(isUpClose: Bool = false) -> some View {
+        GardenTray(
+            water: garden.water,
+            hint: GardenHint(garden, isBreakDay: isBreakDay),
+            canIsLifted: scene.can != nil,
+            isUpClose: isUpClose,
+            canDrag: canDrag,
+            onCanTap: waterEveryPlant
+        )
     }
 
     private var isBreakDay: Bool {
@@ -67,13 +84,18 @@ struct GardenView: View {
     private var wall: some View {
         GeometryReader { area in
             ScrollView(.vertical, showsIndicators: false) {
-                GardenSceneView(scene: scene, garden: garden, layout: layout, shelvesInView: shelvesInView, onPlant: plant)
+                GardenSceneView(scene: scene, garden: garden, layout: layout, shelvesInView: shelvesInView, shelfAway: closer.shelfAway, onPlant: plant)
                     .onGeometryChange(for: CGPoint.self) { $0.frame(in: .named(Self.space)).origin } action: { scene.origin = $0 }
                     .onGeometryChange(for: CGFloat.self) { -$0.frame(in: .scrollView).minY } action: {
                         scene.scrolled(to: $0)
                         showShelves()
                     }
                     .modifier(GardenFingerTouch(onMove: { scene.touch(at: $0, velocity: $1) }, onLift: { scene.liftFinger() }))
+                    .modifier(GardenShelfPress(
+                        onDown: { closer.pressDown(at: $0, on: scene, screen: screen) },
+                        onCancel: { closer.cancelPress(on: scene) },
+                        onTap: { closer.release(on: scene) }
+                    ))
             }
             .defaultScrollAnchor(.bottom)
             .scrollBounceBehavior(.basedOnSize)
@@ -125,11 +147,14 @@ struct GardenView: View {
     private var canDrag: some Gesture {
         DragGesture(minimumDistance: 6, coordinateSpace: .named(Self.space))
             .onChanged { drag in
+                let camera = closer.camera(wallOrigin: scene.origin)
                 if scene.can == nil {
-                    scene.liftCan(at: scenePoint(drag.location), hasWater: garden.water == .full)
+                    let width = closer.closeUp?.canWidth ?? layout.canWidth
+                    scene.liftCan(at: camera.scene(drag.location), hasWater: garden.water == .full, width: width)
                     if garden.water != .full { scene.feedback.refused() }
                 }
-                scene.moveCan(to: scenePoint(drag.location), velocity: vector(drag.velocity))
+                let velocity = CGVector(dx: drag.velocity.width / camera.scale, dy: drag.velocity.height / camera.scale)
+                scene.moveCan(to: camera.scene(drag.location), velocity: velocity)
             }
             .onEnded { _ in scene.dropCan() }
     }
@@ -137,11 +162,12 @@ struct GardenView: View {
     @ViewBuilder
     private var floatingCan: some View {
         if let can = scene.can {
+            let camera = closer.camera(wallOrigin: scene.origin)
             Image("GardenCan")
                 .resizable()
-                .frame(width: can.size.width, height: can.size.height)
+                .frame(width: can.size.width * camera.scale, height: can.size.height * camera.scale)
                 .rotationEffect(.radians(can.tilt))
-                .position(x: can.center.x + scene.origin.x, y: can.center.y + scene.origin.y)
+                .position(camera.screen(can.center))
                 .allowsHitTesting(false)
                 .accessibilityHidden(true)
         }
@@ -163,13 +189,6 @@ struct GardenView: View {
         scene.feedback.planted()
     }
 
-    private func scenePoint(_ point: CGPoint) -> CGPoint {
-        CGPoint(x: point.x - scene.origin.x, y: point.y - scene.origin.y)
-    }
-
-    private func vector(_ velocity: CGSize) -> CGVector {
-        CGVector(dx: velocity.width, dy: velocity.height)
-    }
 }
 
 /// Brings a scroll to rest on whole shelves (the board's `scroll-snap-align: end`).
@@ -198,10 +217,18 @@ private struct GardenHeader: View {
                 .allowsTightening(true)
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: 0)
-            seedChip
+            GardenSeedChip(seeds: seeds)
         }
     }
-    private var seedChip: some View {
+}
+
+/// The seeds she holds, in a white chip (`.chip`).
+struct GardenSeedChip: View {
+    let seeds: Int
+
+    @Environment(\.locale) private var locale
+
+    var body: some View {
         HStack(spacing: 6) {
             Image("GardenSeed")
                 .resizable()

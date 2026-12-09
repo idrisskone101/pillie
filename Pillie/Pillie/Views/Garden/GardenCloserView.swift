@@ -1,0 +1,287 @@
+import SwiftUI
+import UIKit
+
+/// One shelf up close, over the Garden tab: the travelling shelf, and around it the shelf's name,
+/// a label under each pot, the dots and the tools. The wall stays where it was underneath.
+struct GardenCloserView<Tray: View>: View {
+    let closer: GardenCloser
+    let scene: GardenScene
+    let garden: Garden
+    @ViewBuilder let tray: Tray
+
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        if let closeUp = closer.closeUp {
+            ZStack {
+                GardenCloserShelf(
+                    scene: scene, closeUp: closeUp, column: closer.column, wallOrigin: scene.origin,
+                    drawsWater: closer.isNear, travel: closer.travel, press: closer.press, slide: closer.slide
+                )
+                .opacity(closer.shelfOpacity)
+                .accessibilityHidden(true)
+                Color.clear
+                    .contentShape(Rectangle())
+                    .modifier(GardenFingerTouch(
+                        onMove: { closer.touch(at: $0, velocity: $1, on: scene) },
+                        onLift: { closer.lift(on: scene) }
+                    ))
+                    .simultaneousGesture(
+                        MagnifyGesture()
+                            .onChanged { closer.pinch($0.magnification) }
+                            .onEnded { closer.endPinch($0.magnification, on: scene) }
+                    )
+                    .accessibilityHidden(true)
+                labels(of: closeUp)
+                chrome(of: closeUp)
+            }
+            .environment(\.layoutDirection, .leftToRight)
+            .allowsHitTesting(closer.isNear)
+            .accessibilityHidden(!closer.isNear)
+            .accessibilityAction(.escape) { closer.stepBack(on: scene) }
+        }
+    }
+
+    private func chrome(of closeUp: GardenCloseUp) -> some View {
+        VStack(spacing: 0) {
+            header(of: closeUp)
+                .modifier(arrival(0))
+            Spacer(minLength: 0)
+            dots(of: closeUp)
+                .frame(height: GardenCloseUp.dotsHeight)
+                .modifier(arrival(2))
+            tray
+                .frame(height: GardenCloseUp.trayHeight)
+                .modifier(arrival(3))
+        }
+        .padding(.bottom, GardenCloseUp.bottomInset)
+    }
+
+    private func header(of closeUp: GardenCloseUp) -> some View {
+        HStack(spacing: 12) {
+            Button {
+                closer.stepBack(on: scene)
+            } label: {
+                PillieIcon(.chevronLeft, size: 16)
+                    .foregroundStyle(PillieTheme.textPrimary)
+                    .frame(width: 36, height: 36)
+                    .background(Circle().fill(PillieTheme.cardWhite).shadow(color: .black.opacity(0.05), radius: 5, y: 4))
+                    .overlay(Circle().strokeBorder(PillieTheme.listLine, lineWidth: 1))
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(PillieLocalization.string("global.action.back", locale: locale))
+            .accessibilityIdentifier("gardenCloserBack")
+            VStack(alignment: .leading, spacing: 0) {
+                Text(GardenCopy.formatted("garden.closer.title", locale: locale, arguments: closeUp.shelf + 1))
+                    .font(.pillie(26, weight: .extraBold))
+                    .pillieTracking(26 * -0.02)
+                    .foregroundStyle(PillieTheme.textPrimary)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("gardenCloserTitle")
+                Text(GardenCopy.text(scene.can == nil ? "garden.closer.swipe" : "garden.closer.hold_can", locale: locale))
+                    .font(.pillie(14, weight: .medium))
+                    .foregroundStyle(PillieTheme.textMuted)
+            }
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            Spacer(minLength: 0)
+            GardenSeedChip(seeds: garden.seeds)
+        }
+        .padding(.leading, 16)
+        .padding(.trailing, PillieTheme.screenHorizontalPadding)
+        .padding(.top, 6)
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
+    }
+
+    /// A white pill under each planted pot: its name, then its stage, or how dry it is.
+    private func labels(of closeUp: GardenCloseUp) -> some View {
+        ForEach(0..<Garden.potsPerShelf, id: \.self) { column in
+            if let plant = garden.plants[closeUp.pot(column: column)] {
+                let state = GardenCopy.state(of: plant, locale: locale)
+                HStack(spacing: 5) {
+                    Text(GardenCopy.name(of: plant.kind, locale: locale))
+                        .font(.pillie(12.5, weight: .bold))
+                        .foregroundStyle(PillieTheme.textPrimary)
+                    Text(state.word)
+                        .font(.pillie(12, weight: .semibold))
+                        .foregroundStyle(state.isDry ? Color(hex: "B4553F") : PillieTheme.textMuted)
+                }
+                .lineLimit(1)
+                .padding(.horizontal, 10)
+                .frame(height: GardenCloseUp.labelHeight)
+                .background(Capsule().fill(PillieTheme.cardWhite).shadow(color: .black.opacity(0.05), radius: 3, y: 2))
+                .overlay(Capsule().strokeBorder(PillieTheme.listLine, lineWidth: 1))
+                .fixedSize()
+                .dynamicTypeSize(...DynamicTypeSize.large)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(GardenCopy.pot(plant, locale: locale))
+                .accessibilityIdentifier("gardenCloserLabel\(column)")
+                .modifier(arrival(1))
+                .position(closeUp.labelCenter(column: column, slide: closer.slide))
+                .allowsHitTesting(false)
+            }
+        }
+    }
+
+    /// One dot a pot, the wide one for the pot in the middle (`.cdots`).
+    private func dots(of closeUp: GardenCloseUp) -> some View {
+        HStack(spacing: 6) {
+            ForEach(0..<Garden.potsPerShelf, id: \.self) { column in
+                Capsule()
+                    .fill(PillieTheme.textPrimary.opacity(column == closer.column ? 1 : 0.18))
+                    .frame(width: column == closer.column ? 18 : 7, height: 7)
+            }
+        }
+        .animation(PillieMotion.animation(for: .quick, accessibilityReduceMotion: closer.calmMotion), value: closer.column)
+        .accessibilityElement()
+        .accessibilityLabel(GardenCopy.pot(garden.plants[closeUp.pot(column: closer.column)], locale: locale))
+        .accessibilityIdentifier("gardenCloserDots")
+        .accessibilityValue(Text(verbatim: "\(closer.column + 1)/\(Garden.potsPerShelf)"))
+    }
+
+    private func arrival(_ order: Int) -> GardenArrival {
+        GardenArrival(isShown: closer.showsChrome, order: order, isCalm: closer.calmMotion)
+    }
+}
+
+/// What is new up close fades in and rises 10 points on Entrance, 50 ms after the piece before
+/// it, starting 160 ms after the shelf sets off. On the way back it fades first, in 120 ms.
+private struct GardenArrival: ViewModifier {
+    let isShown: Bool
+    let order: Int
+    let isCalm: Bool
+
+    func body(content: Content) -> some View {
+        content
+            .opacity(isShown ? 1 : 0)
+            .offset(y: isShown || isCalm ? 0 : 10)
+            .animation(animation, value: isShown)
+    }
+
+    private var animation: Animation {
+        if isCalm { return PillieMotion.animation(for: .standard, accessibilityReduceMotion: true) }
+        return isShown
+            ? PillieMotion.animation(for: .entrance).delay(0.16 + 0.05 * Double(order))
+            : .easeIn(duration: 0.12)
+    }
+}
+
+/// The shelf on its way between the wall and up close, drawn afresh at every size so it is sharp
+/// the whole way. Its place and size come from the three numbers SwiftUI animates.
+private struct GardenCloserShelf: View, Animatable {
+    let scene: GardenScene
+    let closeUp: GardenCloseUp
+    let column: Int
+    let wallOrigin: CGPoint
+    let drawsWater: Bool
+    var travel: CGFloat
+    var press: CGFloat
+    var slide: CGFloat
+
+    var animatableData: AnimatablePair<CGFloat, AnimatablePair<CGFloat, CGFloat>> {
+        get { AnimatablePair(travel, AnimatablePair(press, slide)) }
+        set {
+            travel = newValue.first
+            press = newValue.second.first
+            slide = newValue.second.second
+        }
+    }
+
+    var body: some View {
+        let camera = closeUp.camera(travel: travel, press: press, slide: slide, column: column, wallOrigin: wallOrigin)
+        Canvas { context, _ in
+            _ = scene.frame
+            context.translateBy(x: camera.offset.x, y: camera.offset.y)
+            context.scaleBy(x: camera.scale, y: camera.scale)
+            GardenSceneView.draw(closeUp.shelf, of: scene, picture: nil, in: &context)
+            if drawsWater { PlantPainter.draw(scene.water, in: &context) }
+        }
+    }
+}
+
+/// A finger landing on the wall, and whether it lifts where it landed. It recognizes alongside
+/// the wall's scroll and the brushing finger. Points are in the space of the view it is on.
+struct GardenShelfPress: ViewModifier {
+    let onDown: (CGPoint) -> Void
+    let onCancel: () -> Void
+    let onTap: () -> Void
+
+    /// Past this the finger is scrolling or brushing.
+    fileprivate static let slop: CGFloat = 10
+
+    @State private var isDown = false
+
+    func body(content: Content) -> some View {
+        if #available(iOS 18.0, *) {
+            content.gesture(GardenPressRecognizer(onDown: onDown, onCancel: onCancel, onTap: onTap))
+        } else {
+            content.simultaneousGesture(
+                DragGesture(minimumDistance: 0)
+                    .onChanged { drag in
+                        if !isDown, drag.translation == .zero {
+                            isDown = true
+                            onDown(drag.startLocation)
+                        } else if isDown, hypot(drag.translation.width, drag.translation.height) > Self.slop {
+                            isDown = false
+                            onCancel()
+                        }
+                    }
+                    .onEnded { _ in
+                        if isDown { onTap() }
+                        isDown = false
+                    }
+            )
+        }
+    }
+}
+
+@available(iOS 18.0, *)
+private struct GardenPressRecognizer: UIGestureRecognizerRepresentable {
+    let onDown: (CGPoint) -> Void
+    let onCancel: () -> Void
+    let onTap: () -> Void
+
+    func makeCoordinator(converter: CoordinateSpaceConverter) -> Coordinator { Coordinator() }
+
+    func makeUIGestureRecognizer(context: Context) -> UILongPressGestureRecognizer {
+        let press = UILongPressGestureRecognizer()
+        press.minimumPressDuration = 0
+        press.delegate = context.coordinator
+        press.cancelsTouchesInView = false
+        return press
+    }
+
+    func handleUIGestureRecognizerAction(_ recognizer: UILongPressGestureRecognizer, context: Context) {
+        let coordinator = context.coordinator
+        let point = recognizer.location(in: recognizer.view)
+        switch recognizer.state {
+        case .began:
+            coordinator.start = point
+            onDown(context.converter.localLocation)
+        case .changed:
+            guard let start = coordinator.start, hypot(point.x - start.x, point.y - start.y) > GardenShelfPress.slop else { return }
+            coordinator.start = nil
+            onCancel()
+        case .ended:
+            if coordinator.start != nil { onTap() }
+            coordinator.start = nil
+        case .cancelled, .failed:
+            if coordinator.start != nil { onCancel() }
+            coordinator.start = nil
+        default:
+            break
+        }
+    }
+
+    @MainActor
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        /// Where the finger landed, until it moves off.
+        var start: CGPoint?
+
+        func gestureRecognizer(_ recognizer: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool {
+            true
+        }
+    }
+}

@@ -141,16 +141,22 @@ enum TabSelectionGesture {
 /// The pane container starts the capsule's movement through this in the same
 /// turn as the slide, so the pill does not wait on a later SwiftUI pass.
 @MainActor
+@Observable
 final class TabCapsuleControl {
-    weak var view: TabCapsuleView?
+    @ObservationIgnored weak var view: TabCapsuleView?
+    /// A screen of the pane itself is over the bar, which lets touches through to it.
+    private(set) var isOutOfReach = false
 
     func select(_ tab: PillieTab, animated: Bool) {
         view?.select(index: tab.position, animated: animated)
     }
 
     /// A screen grows over the capsule, or shrinks back off it (ENG-266).
-    func setCovered(_ covered: Bool) {
-        view?.setCovered(covered)
+    /// `fades` is for a screen inside a pane, which the capsule floats over: the capsule
+    /// fades with calm motion too, and its tabs stop taking touches.
+    func setCovered(_ covered: Bool, fades: Bool = false) {
+        view?.setCovered(covered, fades: fades)
+        if fades { isOutOfReach = covered }
     }
 }
 
@@ -238,6 +244,8 @@ private struct MainTabs: View {
                 calmMotion: crossfadesTabs,
                 capsule: tabCapsule
             )
+            .allowsHitTesting(!tabCapsule.isOutOfReach)
+            .accessibilityHidden(tabCapsule.isOutOfReach)
         }
         .background(PillieTheme.bg.ignoresSafeArea())
         .background { if let garden { GardenFollower(garden: garden) } }

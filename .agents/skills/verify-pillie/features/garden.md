@@ -54,6 +54,31 @@ shelf is clipped to the board's scene box, top shelf first, so a tall plant stan
 the board above and stops at the top of its box. `GardenHint` picks the one hint line from the
 garden's state; `PillieTests/GardenWallTests.swift` proves it and the layout on Linux.
 
+## Stepping closer (ENG-290)
+
+A tap on a shelf brings it forward at a little over twice the size, with the tapped pot in the
+middle (board section 7). `GardenCloseUp` (pure, `PillieTests/GardenCloseUpTests.swift` on
+Linux) is the geometry: the close shelf's place, where it rests when slid, and the camera
+between the wall and up close. `GardenCloser` is the state and the timing, from
+`docs/design/MOTION.md`: touch down dips the shelf 3 percent, release grows it about the tapped
+pot on Surface open while the wall and the tab capsule fade, then the shelf's name, the pot
+labels, the dots and the tools fade in and rise. The arrow, a pinch or VoiceOver's escape goes
+back: labels first, then the shelf shrinks home on Surface close and the wall fades back.
+With Reduce Motion the two views cross-fade and nothing travels. `GardenCloserView` draws the
+travelling shelf afresh at every size, so it is sharp the whole way, and the scene keeps the
+resting plants' pictures that much sharper (`GardenScene.look(at:)`).
+
+Up close a drag that starts on the pots or the board slides the shelf point for point and
+settles on the nearest pot (a flick goes one pot on). A drag that starts above the soil pushes
+the plants, and a quick flick there also goes one pot on. The can pours the same way, and a
+tap on it still waters every plant.
+
+- Up close: `#gardenCloserTitle` ("Shelf 2"), `#gardenCloserBack`, a label under each planted
+  pot `#gardenCloserLabel0` to `4` ("Tomato, Sprout"), and `#gardenCloserDots`, whose value is
+  the pot in the middle ("3/5"). The tray's `#gardenCan`, `#gardenShears` and `#gardenSeeds`
+  are there. The wall's elements and the tab bar are hidden from the outline.
+- `rm=1` on the debug link steps closer as with Reduce Motion until a link without it.
+
 ## What a flow can reach
 
 - The tab: `#tabBarGarden`. The header chip is `#gardenSeedChip`, the hint row
@@ -161,6 +186,9 @@ is the catalog key `garden.plant.<kind>`.
 
 - `garden.flow`: the tab on day 9 with a full can, a tap on the can growing every plant,
   a garden two days missed, and German.
+- `garden-closer.flow`: steps closer to the second shelf from a tap on its middle pot, slides
+  to the last pot, steps back, then does the same step with `rm=1`. `01-record.mp4` and
+  `02-record.mp4` hold the moves.
 - `garden-wall.flow`: the wall beside board section 5. An empty first shelf with the next
   shelf outlined (`days=0`), a half-planted wall of four shelves with the lock chip pinned
   (`shelves=4&planted=10`), and a full wall of thirty with its shelf pins, scrolled up

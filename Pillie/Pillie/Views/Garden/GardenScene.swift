@@ -19,13 +19,17 @@ final class GardenScene {
     @ObservationIgnored private(set) var pots: [Int: Pot] = [:]
     /// One open shelf with its pots, drawn once per layout. Every open shelf looks the same.
     @ObservationIgnored private(set) var shelfPicture: Pot.Still?
-    /// The scene's top-left corner in the screen's space. It moves when the wall scrolls.
-    @ObservationIgnored var origin: CGPoint = .zero
+    /// The scene's top-left corner in the screen's space. It moves when the wall scrolls. A view
+    /// that reads it is drawn again on every frame of a scroll.
+    var origin: CGPoint = .zero
     /// How far the wall is scrolled down from its top.
     @ObservationIgnored private(set) var scrollOffset: CGFloat = 0
     @ObservationIgnored private var scrolledAt: CFTimeInterval = 0
     /// The shelves wholly on screen. A gust only crosses one of these.
     @ObservationIgnored var shelvesInView: Range<Int> = 0..<0
+    /// The shelf she has stepped closer to, and how much larger it is drawn there. Its plants
+    /// rest as pictures that much sharper, and the wind keeps to it.
+    @ObservationIgnored private(set) var near: (shelf: Int, scale: CGFloat)?
     let water = GardenWater()
     /// A pot has soaked up enough water for one watering. The owner answers with the plant as it now stands.
     @ObservationIgnored var onSoaked: (Int) -> GardenPlant? = { _ in nil }
@@ -51,6 +55,8 @@ final class GardenScene {
         struct Still {
             let image: Image
             let frame: CGRect
+            /// How much larger than the wall this picture can be shown and stay sharp.
+            var detail: CGFloat = 1
         }
 
         init(rig: PlantRig, placement: RigPlacement) {
@@ -158,6 +164,18 @@ final class GardenScene {
         wake()
     }
 
+    /// Steps closer to a shelf, or back to the wall with nil.
+    func look(at near: (shelf: Int, scale: CGFloat)?) {
+        self.near = near
+        gust = nil
+        wake()
+    }
+
+    private func detail(of pot: Int) -> CGFloat {
+        guard let near, near.shelf == pot / Garden.potsPerShelf else { return 1 }
+        return near.scale
+    }
+
     // MARK: - Clock
 
     func start() {
@@ -189,27 +207,35 @@ final class GardenScene {
         time += dt
         pour(dt)
         blow()
-        var awake: [Pot] = []
+        var awake: [(index: Int, pot: Pot)] = []
+        var isSharpening = false
         for (index, pot) in pots {
             let wind = gust.map { $0.shelf == index / Garden.potsPerShelf ? $0.strength(at: pot.placement.soil.x, width: Double(layout.width), time: time) : 0 } ?? 0
             let tip = fingertip(over: pot)
             let rained = isRainedOn(pot)
-            if pot.still != nil, tip == nil, !rained, wind < 0.02 { continue }
+            if let still = pot.still, tip == nil, !rained, wind < 0.02 {
+                // One picture a frame, so stepping closer never draws five plants in one frame.
+                if still.detail != detail(of: index), !isSharpening {
+                    isSharpening = true
+                    pot.still = picture(of: pot, detail: detail(of: index))
+                }
+                continue
+            }
             pot.still = nil
             if pot.rig.step(dt: dt, time: time, wind: wind, finger: tip, floor: pot.placement.floor) { feedback.brush() }
             soak(index, pot, dt: dt)
             pot.calmFor = pot.rig.isCalm && tip == nil && !rained && wind < 0.02 ? pot.calmFor + dt : 0
-            awake.append(pot)
+            awake.append((index, pot))
         }
         let shelves = (0..<layout.shelves).map { Double(layout.surfaceY(shelf: $0)) + 3 }
         let events = water.step(dt: dt, time: time, plants: pots.values.map { ($0.rig, $0.placement) }, shelves: shelves)
         if events.patters > 0 { feedback.patter() }
-        for pot in awake {
+        for (index, pot) in awake {
             pot.rig.pose()
-            if pot.calmFor > 0.4, pot.rig.loose.isEmpty { pot.still = picture(of: pot) }
+            if pot.calmFor > 0.4, pot.rig.loose.isEmpty { pot.still = picture(of: pot, detail: detail(of: index)) }
         }
         frame &+= 1
-        if awake.allSatisfy({ $0.still != nil }), water.drops.isEmpty, water.specks.isEmpty, finger == nil, can == nil, gust == nil { rest() }
+        if awake.allSatisfy({ $0.pot.still != nil }), !isSharpening, water.drops.isEmpty, water.specks.isEmpty, finger == nil, can == nil, gust == nil { rest() }
     }
 
     /// Stops the clock until the next gust is due.
@@ -235,7 +261,8 @@ final class GardenScene {
             nextGust = time + 1
             return
         }
-        let shelves = Set(pots.keys.map { $0 / Garden.potsPerShelf }).filter { shelvesInView.contains($0) }
+        let open = near.map { $0.shelf..<$0.shelf + 1 } ?? shelvesInView
+        let shelves = Set(pots.keys.map { $0 / Garden.potsPerShelf }).filter { open.contains($0) }
         guard let shelf = shelves.randomElement(using: &random) else {
             nextGust = time + .random(in: 5...9, using: &random)
             return
@@ -292,8 +319,9 @@ final class GardenScene {
 
     // MARK: - Water
 
-    func liftCan(at point: CGPoint, hasWater: Bool) {
-        can = PouringCan(point: point, hasWater: hasWater, width: layout.canWidth)
+    /// `width` is the can's in the scene. Up close the scene is drawn larger, and the can with it.
+    func liftCan(at point: CGPoint, hasWater: Bool, width: CGFloat) {
+        can = PouringCan(point: point, hasWater: hasWater, width: width)
         feedback.prepare()
         feedback.lift()
         wake()
@@ -368,7 +396,7 @@ final class GardenScene {
     /// The reach of the tallest, widest plant around its soil point, in rig units.
     private static let plantBox = CGRect(x: -190, y: -300, width: 380, height: 340)
 
-    private func picture(of pot: Pot) -> Pot.Still? {
+    private func picture(of pot: Pot, detail: CGFloat) -> Pot.Still? {
         let scale = pot.placement.scale
         let box = Self.plantBox.applying(CGAffineTransform(scaleX: scale, y: scale))
         var local = pot.placement
@@ -378,15 +406,16 @@ final class GardenScene {
             content: Canvas { context, _ in PlantPainter.draw(rig, at: local, in: &context) }
                 .frame(width: box.width, height: box.height)
         )
-        renderer.scale = displayScale
+        renderer.scale = displayScale * detail
         guard let image = renderer.cgImage else {
             Self.log.error("No picture of the resting plant in a pot at x \(pot.placement.soil.x)")
             pot.calmFor = -5
             return nil
         }
         return Pot.Still(
-            image: Image(decorative: image, scale: displayScale),
-            frame: box.offsetBy(dx: pot.placement.soil.x, dy: pot.placement.soil.y)
+            image: Image(decorative: image, scale: displayScale * detail),
+            frame: box.offsetBy(dx: pot.placement.soil.x, dy: pot.placement.soil.y),
+            detail: detail
         )
     }
 

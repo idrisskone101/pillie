@@ -38,6 +38,8 @@ struct GardenDebugSample: Equatable {
     var watersItself = false
     var isHidden = false
     var hasPlus = true
+    /// Step closer to a shelf as with Reduce Motion: a fade, and nothing travels.
+    var calmMotion = false
 
     /// `log=TMR` spells the days out. Without it, `days` on track (9 by default), then `missed`
     /// missed, then `rest` rest days, at least one after missed days so today is not missed.
@@ -60,6 +62,7 @@ struct GardenDebugSample: Equatable {
         watersItself = value("itself") == "1"
         isHidden = value("hidden") == "1"
         hasPlus = value("plus") != "off"
+        calmMotion = value("rm") == "1"
     }
 
     /// An empty log is a first visit: a new garden settled today as a rest day.

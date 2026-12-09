@@ -196,8 +196,13 @@ final class TabCapsuleView: UIView {
     /// The shake screen grows over the capsule: it fades and drops 12 pt in 160 ms,
     /// and comes back the same way from 200 to 400 ms of the way back (ENG-251).
     /// With calm motion the screen cross-fades over it, so it stays put.
-    func setCovered(_ covered: Bool) {
-        guard !style.calmMotion else { return }
+    /// A cover that fills the screen hides the capsule itself, so with calm motion the capsule
+    /// stays put under it. `fades` is for a cover the capsule floats over: it fades without moving.
+    func setCovered(_ covered: Bool, fades: Bool = false) {
+        guard !style.calmMotion else {
+            if fades { UIView.animate(withDuration: 0.16) { self.alpha = covered ? 0 : 1 } }
+            return
+        }
         UIView.animate(
             withDuration: covered ? ShakeMotion.capsuleOut : ShakeMotion.capsuleIn,
             delay: covered ? 0 : ShakeMotion.capsuleInDelay,
