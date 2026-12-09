@@ -57,8 +57,9 @@ wait label "Tomato, Ripe" 10
 shot full-wall
 
 openurl pillie://debug/garden?itself=1
-wait text "All watered" 10
+wait text "Watered" 10
 wait label "Daisy, Bud" 10
+expect-not id gardenCan
 shot waters-itself
 
 openurl pillie://debug/garden?hidden=1

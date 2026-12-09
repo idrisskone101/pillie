@@ -54,9 +54,14 @@ final class GardenStore {
         !change { $0.plant(kind, in: pot) }.isEmpty
     }
 
-    @discardableResult
-    func water(_ pot: Int) -> Bool {
-        !change { $0.pour(pot) }.isEmpty
+    /// Pours on the pots that can take it, and answers each plant that drank, as it now stands.
+    func water(_ pots: [Int]) -> [Int: GardenPlant] {
+        let drinking = pots.filter(garden.canWater)
+        guard !drinking.isEmpty else { return [:] }
+        change { garden in
+            for pot in drinking { garden.pour(pot) }
+        }
+        return drinking.reduce(into: [:]) { plants, pot in plants[pot] = garden.plants[pot] }
     }
 
     @discardableResult

@@ -1,14 +1,13 @@
 import SwiftUI
 
-/// The white card under the wall (`.atray`): the hint row, then the can, the shears and Seeds.
-/// What the shears and Seeds do comes with ENG-291 and ENG-289. The can's drag comes from the
-/// screen, which knows where the shelves are.
+/// The white card under the wall (`.atray`): the hint row with its button, then the can, the
+/// shears and Seeds. A garden that waters itself has no can. What the shears and Seeds do comes
+/// with ENG-291 and ENG-289. The can's drag comes from the screen, which knows where the shelves are.
 struct GardenTray<CanDrag: Gesture>: View {
-    let water: GardenWaterLevel
     let hint: GardenHint
     let canIsLifted: Bool
     let canDrag: CanDrag
-    let onCanTap: () -> Void
+    let onWaterAll: () -> Void
 
     @Environment(\.locale) private var locale
 
@@ -18,19 +17,17 @@ struct GardenTray<CanDrag: Gesture>: View {
                 .padding(.horizontal, 2)
                 .padding(.bottom, 8)
             HStack(alignment: .bottom, spacing: 0) {
-                can
-                Spacer(minLength: 0)
-                let shears = GardenCopy.text("garden.tool.shears", locale: locale)
-                GardenTool(label: shears) {
-                    Image("GardenShears").resizable().scaledToFit().frame(width: 32)
+                if let can = hint.can {
+                    canTool(can)
+                    Spacer(minLength: 0)
+                    shears
+                    Spacer(minLength: 0)
+                    seeds
+                } else {
+                    // Half the row each spaces the two around, as `.atools.two` does.
+                    shears.frame(maxWidth: .infinity)
+                    seeds.frame(maxWidth: .infinity)
                 }
-                .accessibilityLabel(shears)
-                .accessibilityIdentifier("gardenShears")
-                Spacer(minLength: 0)
-                let seeds = GardenCopy.text("garden.seeds.title", locale: locale)
-                GardenTool(label: seeds) { GardenSeedFan() }
-                    .accessibilityLabel(seeds)
-                    .accessibilityIdentifier("gardenSeeds")
             }
             .frame(height: 92)
         }
@@ -45,43 +42,80 @@ struct GardenTray<CanDrag: Gesture>: View {
     }
 
     private var hintRow: some View {
-        HStack(spacing: 7) {
-            Circle()
-                .fill(PillieTheme.verifiedGreen)
-                .frame(width: 8, height: 8)
-            Text(GardenCopy.text(hint.statusKey, locale: locale))
-                .font(.pillie(14, weight: .bold))
-                .foregroundStyle(PillieTheme.textPrimary)
-                .layoutPriority(1)
-            Text(GardenCopy.text(hint.hintKey, locale: locale))
-                .font(.pillie(14, weight: .medium))
-                .foregroundStyle(PillieTheme.textMuted)
+        let line = GardenCopy.line(hint, locale: locale)
+        return HStack(spacing: 8) {
+            HStack(spacing: 7) {
+                Circle()
+                    .fill(PillieTheme.verifiedGreen)
+                    .frame(width: 8, height: 8)
+                Text(line.status)
+                    .font(.pillie(14, weight: .bold))
+                    .foregroundStyle(PillieTheme.textPrimary)
+                    .layoutPriority(1)
+                Text(line.hint)
+                    .font(.pillie(14, weight: .medium))
+                    .foregroundStyle(PillieTheme.textMuted)
+            }
+            .lineLimit(1)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("gardenStatus")
             Spacer(minLength: 0)
+            if let action = hint.action {
+                waterButton(action)
+            }
         }
-        .lineLimit(1)
         .frame(minHeight: 28)
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("gardenStatus")
     }
 
-    private var can: some View {
-        let isFull = water == .full
-        return GardenTool(label: GardenCopy.canLabel(water, locale: locale)) {
+    /// `.hbtn`: Water all, or Water the rest. A button, so VoiceOver waters without a drag.
+    private func waterButton(_ action: GardenHint.Action) -> some View {
+        Button(action: onWaterAll) {
+            Text(GardenCopy.text(action.key, locale: locale))
+                .font(.pillie(13, weight: .bold))
+                .foregroundStyle(.white)
+                .lineLimit(1)
+                .padding(.horizontal, 12)
+                .frame(height: 28)
+                .background(Capsule().fill(PillieTheme.textPrimary))
+        }
+        .buttonStyle(.plain)
+        .fixedSize()
+        .layoutPriority(2)
+        .accessibilityIdentifier("gardenWaterAll")
+    }
+
+    private func canTool(_ can: GardenHint.Can) -> some View {
+        let label = GardenCopy.canLabel(can, locale: locale)
+        let hasWater = can == .full || can == .pouring
+        return GardenTool(label: label) {
             Image("GardenCan")
                 .resizable()
                 .scaledToFit()
                 .frame(width: 78)
-                .saturation(isFull ? 1 : 0.25)
-                .opacity(canIsLifted ? 0.18 : isFull ? 1 : 0.5)
+                .saturation(hasWater ? 1 : 0.25)
+                .opacity(canIsLifted || can == .pouring ? 0.18 : hasWater ? 1 : 0.5)
         }
         .contentShape(Rectangle())
-        .onTapGesture(perform: onCanTap)
         .gesture(canDrag)
-        .accessibilityLabel(GardenCopy.text("garden.can.water_all", locale: locale))
-        .accessibilityValue(GardenCopy.text(hint.statusKey, locale: locale))
-        .accessibilityAddTraits(.isButton)
-        .accessibilityAction(.default, onCanTap)
+        .accessibilityLabel(GardenCopy.text("garden.can.name", locale: locale))
+        .accessibilityValue(label)
         .accessibilityIdentifier("gardenCan")
+    }
+
+    private var shears: some View {
+        let label = GardenCopy.text("garden.tool.shears", locale: locale)
+        return GardenTool(label: label) {
+            Image("GardenShears").resizable().scaledToFit().frame(width: 32)
+        }
+        .accessibilityLabel(label)
+        .accessibilityIdentifier("gardenShears")
+    }
+
+    private var seeds: some View {
+        let label = GardenCopy.text("garden.seeds.title", locale: locale)
+        return GardenTool(label: label) { GardenSeedFan() }
+            .accessibilityLabel(label)
+            .accessibilityIdentifier("gardenSeeds")
     }
 }
 
