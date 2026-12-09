@@ -73,7 +73,7 @@ struct GardenView: View {
                         scene.scrollOffset = $0
                         showShelves()
                     }
-                    .simultaneousGesture(fingerDrag)
+                    .gesture(GardenFingerPan(onMove: { scene.touch(at: $0, velocity: $1) }, onLift: { scene.liftFinger() }))
             }
             .defaultScrollAnchor(.bottom)
             .scrollBounceBehavior(.basedOnSize)
@@ -118,14 +118,6 @@ struct GardenView: View {
             GardenWallChip(icon: .chevronDown, text: GardenCopy.shelvesBelow(below, locale: locale))
                 .accessibilityIdentifier("gardenShelvesBelow")
         }
-    }
-
-    // MARK: - Finger on the plants
-
-    private var fingerDrag: some Gesture {
-        DragGesture(minimumDistance: 0, coordinateSpace: .named(Self.space))
-            .onChanged { scene.touch(at: scenePoint($0.location), velocity: vector($0.velocity)) }
-            .onEnded { _ in scene.liftFinger() }
     }
 
     // MARK: - The can
