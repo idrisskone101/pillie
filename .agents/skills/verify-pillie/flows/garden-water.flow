@@ -25,8 +25,9 @@ expect label "Water the rest"
 sleep 1
 shot poured-by-hand
 
-# The next shelf up, finger on the face of the pot.
-drag gardenCan gardenPot6 0 20 4
+# The next shelf up, finger on the face of the pot. Pot 5 sits over pot 0, which has drunk:
+# a can carried up past a thirsty pot on the lowest shelf waters that one too on the way.
+drag gardenCan gardenPot5 0 20 4
 wait text "8 plants to go" 10
 sleep 3
 shot poured-second-shelf
@@ -37,13 +38,20 @@ wait id gardenCloserTitle 10
 wait text "Shelf 2" 10
 sleep 2
 shot closer-before
-drag gardenCan gardenCloserLabel2 0 -70 4
+# In points, because two elements carry the id `gardenCan` up close (the wall's tray stays in
+# the outline). The can stands at 80,778 up close and the middle pot's face is at 201,600.
+touch -x 80 -y 778 --down
+touch -x 120 -y 720 --down
+touch -x 160 -y 660 --down
+touch -x 201 -y 600 --down
+sleep 3
+touch -x 201 -y 600 --up
 wait text "7 plants to go" 10
 sleep 1
 shot closer-poured
 tap --id gardenCloserBack
-wait text "Drag it to pour" 10
 gone id gardenCloserTitle 10
+wait text "7 plants to go" 10
 sleep 2
 shot wall-three-watered
 
