@@ -8,6 +8,15 @@ nothing. `GardenScene` runs the plants: each is a `PlantRig` (`Views/Garden/Plan
 tree of jointed chains with springs, drawn from the vector parts in
 `Resources/GardenParts.json`.
 
+## The switch
+
+The whole garden sits behind `GardenSwitch` (`Views/Garden/GardenSwitch.swift`). Off means
+three tabs and no garden code runs. A Release build has it off until ENG-303. In a Debug
+build the debug link below turns it on, `pillie://debug/garden?switch=off` turns it off, and
+the developer menu has a "Garden tab" switch (`#developerGardenSwitch`). It is kept in
+UserDefaults, so it stays as the last flow left it: end a garden flow with `switch=off`.
+With it on the bar reads Home, History, Garden, Settings.
+
 ## What a flow can reach
 
 - The tab: `#tabBarGarden`. The header chip is `#gardenSeedChip`, the status row

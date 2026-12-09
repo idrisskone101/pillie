@@ -112,7 +112,7 @@ struct GardenSceneView: View {
             .accessibilityActions {
                 if plant == nil {
                     ForEach(packets.filter { garden.canPlant($0, in: pot) }, id: \.self) { species in
-                        Button(PillieLocalization.formatted("garden.action.plant", locale: locale, arguments: GardenCopy.name(of: species, locale: locale))) {
+                        Button(GardenCopy.formatted("garden.action.plant", locale: locale, arguments: GardenCopy.name(of: species, locale: locale))) {
                             onPlant(species, pot)
                         }
                     }
@@ -138,7 +138,7 @@ private struct GardenNextShelf: View {
             HStack(spacing: 8) {
                 HStack(spacing: 6) {
                     PillieIcon(.lock, size: 14)
-                    Text(PillieLocalization.formatted("garden.shelf.opens", locale: locale, arguments: Int64(unlock.streak)))
+                    Text(GardenCopy.formatted("garden.shelf.opens", locale: locale, arguments: Int64(unlock.streak)))
                         .font(.pillie(13, weight: .semibold))
                 }
                 .foregroundStyle(PillieTheme.textMuted)
@@ -151,7 +151,7 @@ private struct GardenNextShelf: View {
                 if let seeds = unlock.seeds, canOpen {
                     Button(action: onOpen) {
                         HStack(spacing: 5) {
-                            Text(PillieLocalization.string("garden.shelf.open_now", locale: locale))
+                            Text(GardenCopy.text("garden.shelf.open_now", locale: locale))
                             Image("GardenSeed")
                                 .resizable()
                                 .scaledToFit()
@@ -165,7 +165,7 @@ private struct GardenNextShelf: View {
                         .background(Capsule().fill(PillieTheme.textPrimary))
                     }
                     .buttonStyle(.plain)
-                    .accessibilityLabel(Text(verbatim: "\(PillieLocalization.string("garden.shelf.open_now", locale: locale)), \(PillieLocalization.string("garden.seeds.title", locale: locale)), \(seeds.formatted(.number.locale(locale)))"))
+                    .accessibilityLabel(Text(verbatim: "\(GardenCopy.text("garden.shelf.open_now", locale: locale)), \(GardenCopy.text("garden.seeds.title", locale: locale)), \(seeds.formatted(.number.locale(locale)))"))
                     .accessibilityIdentifier("gardenOpenShelfButton")
                 }
             }

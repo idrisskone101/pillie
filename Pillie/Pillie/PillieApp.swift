@@ -595,14 +595,24 @@ struct PillieApp: App {
         case "/garden":
             let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems
             let number = { (name: String) in query?.first(where: { $0.name == name })?.value.flatMap(Int.init) }
+            guard query?.first(where: { $0.name == "switch" })?.value != "off" else {
+                GardenSwitch.isOn = false
+                return
+            }
+            let wasOn = GardenSwitch.isOn
+            GardenSwitch.isOn = true
             let sample = Garden.sample(
                 days: number("days") ?? 9,
                 missed: number("missed") ?? 0,
                 poured: query?.first(where: { $0.name == "water" })?.value == "poured",
                 today: DayStamp(store.today)
             )
-            NotificationCenter.default.post(name: .pillieDebugGarden, object: sample)
-            NotificationCenter.default.post(name: .pillieOpenTab, object: PillieTab.garden)
+            Task { @MainActor in
+                // Turning the switch on builds the tabs again. The new Garden pane has to be listening.
+                if !wasOn { try? await Task.sleep(for: .milliseconds(400)) }
+                NotificationCenter.default.post(name: .pillieDebugGarden, object: sample)
+                NotificationCenter.default.post(name: .pillieOpenTab, object: PillieTab.garden)
+            }
         case "/posthog-smoke":
             ProductAnalyticsTelemetry.live.appLaunched(source: .home)
             ProductAnalyticsTelemetry.live.onboardingStarted(step: .welcome)

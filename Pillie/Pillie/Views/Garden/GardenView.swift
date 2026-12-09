@@ -225,7 +225,7 @@ private struct GardenHeader: View {
                 .accessibilityHidden(streak <= 0)
 
             HStack(spacing: 12) {
-                Text(PillieLocalization.string("garden.navigation.title", locale: locale))
+                Text(GardenCopy.text("garden.navigation.title", locale: locale))
                     .font(.pillie(42, weight: .extraBold))
                     .pillieTracking(42 * -0.02)
                     .foregroundStyle(PillieTheme.textPrimary)
@@ -262,7 +262,7 @@ private struct GardenHeader: View {
         .fixedSize()
         .animation(PillieMotion.animation(for: .standard), value: seeds)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(verbatim: "\(PillieLocalization.string("garden.seeds.title", locale: locale)), \(seeds.formatted(.number.locale(locale)))"))
+        .accessibilityLabel(Text(verbatim: "\(GardenCopy.text("garden.seeds.title", locale: locale)), \(seeds.formatted(.number.locale(locale)))"))
         .accessibilityIdentifier("gardenSeedChip")
     }
 }

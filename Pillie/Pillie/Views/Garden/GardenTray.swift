@@ -41,7 +41,7 @@ struct GardenTray<CanDrag: Gesture, PacketDrag: Gesture>: View {
                 .frame(width: 88, height: 60)
                 .saturation(isFull ? 1 : 0.35)
                 .opacity(canIsLifted ? 0.18 : isFull ? 1 : 0.7)
-            Text(PillieLocalization.string(isFull ? "garden.can.label.full" : "garden.can.label.empty", locale: locale))
+            Text(GardenCopy.text(isFull ? "garden.can.label.full" : "garden.can.label.empty", locale: locale))
                 .font(.pillie(12, weight: .semibold))
                 .foregroundStyle(PillieTheme.textMuted)
         }
@@ -49,7 +49,7 @@ struct GardenTray<CanDrag: Gesture, PacketDrag: Gesture>: View {
         .onTapGesture(perform: onCanTap)
         .gesture(canDrag)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(PillieLocalization.string("garden.can.water_all", locale: locale))
+        .accessibilityLabel(GardenCopy.text("garden.can.water_all", locale: locale))
         .accessibilityValue(GardenCopy.status(garden.water, locale: locale))
         .accessibilityAddTraits(.isButton)
         .accessibilityAction(.default, onCanTap)
@@ -74,7 +74,7 @@ struct GardenTray<CanDrag: Gesture, PacketDrag: Gesture>: View {
         .contentShape(Rectangle())
         .gesture(packetDrag(species))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(verbatim: "\(GardenCopy.name(of: species, locale: locale)), \(PillieLocalization.string("garden.seeds.title", locale: locale)), \(species.seedCost.formatted(.number.locale(locale)))"))
+        .accessibilityLabel(Text(verbatim: "\(GardenCopy.name(of: species, locale: locale)), \(GardenCopy.text("garden.seeds.title", locale: locale)), \(species.seedCost.formatted(.number.locale(locale)))"))
         .accessibilityIdentifier("gardenPacket.\(species.rawValue)")
     }
 }

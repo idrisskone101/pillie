@@ -23,7 +23,7 @@ struct PillieTabBar: View {
 
     var body: some View {
         HStack(spacing: TabCapsuleLayout.tabGap) {
-            ForEach(PillieTab.allCases, id: \.rawValue) { tab in
+            ForEach(PillieTab.shown, id: \.rawValue) { tab in
                 Button {
                     onSelect(tab, .tap)
                 } label: {
@@ -88,9 +88,16 @@ struct PillieTabBar: View {
 
 enum PillieTab: Int, CaseIterable {
     case home
-    case garden
     case history
+    case garden
     case settings
+
+    /// The tabs on the bar, in order. The capsule and the panes count positions in this.
+    static var shown: [PillieTab] {
+        GardenSwitch.isOn ? allCases : allCases.filter { $0 != .garden }
+    }
+
+    var position: Int { Self.shown.firstIndex(of: self) ?? 0 }
 
     func label(locale: Locale = PillieLocalization.appLocale) -> String {
         switch self {
@@ -108,7 +115,7 @@ enum PillieTab: Int, CaseIterable {
     var glyph: PillieIcon.Glyph {
         switch self {
         case .home: .house
-        case .garden: .sprout
+        case .garden: .pottedPlant
         case .history: .calendar
         case .settings: .sliders
         }
@@ -138,7 +145,7 @@ final class TabCapsuleControl {
     weak var view: TabCapsuleView?
 
     func select(_ tab: PillieTab, animated: Bool) {
-        view?.select(index: tab.rawValue, animated: animated)
+        view?.select(index: tab.position, animated: animated)
     }
 
     /// A screen grows over the capsule, or shrinks back off it (ENG-266).
@@ -155,10 +162,10 @@ private struct TabCapsule: UIViewRepresentable {
     func makeUIView(context: Context) -> TabCapsuleView {
         let view = TabCapsuleView(
             style: style(in: context),
-            glyphs: PillieTab.allCases.map(\.glyph)
+            glyphs: PillieTab.shown.map(\.glyph)
         )
         control.view = view
-        view.select(index: selectedTab.rawValue, animated: false)
+        view.select(index: selectedTab.position, animated: false)
         return view
     }
 
@@ -170,7 +177,7 @@ private struct TabCapsule: UIViewRepresentable {
     private func style(in context: Context) -> TabCapsuleView.Style {
         TabCapsuleView.Style(
             layout: TabCapsuleLayout(
-                tabCount: PillieTab.allCases.count,
+                tabCount: PillieTab.shown.count,
                 isRightToLeft: context.environment.layoutDirection == .rightToLeft
             ),
             reduceTransparency: context.environment.accessibilityReduceTransparency,
@@ -179,10 +186,26 @@ private struct TabCapsule: UIViewRepresentable {
     }
 }
 
+/// The tab bar and its panes. Turning the garden on or off in a Debug build changes the
+/// tabs, so the whole screen is built again.
 struct MainTabView: View {
+    #if DEBUG
+    @AppStorage(GardenSwitch.storageKey) private var gardenIsOn = false
+    #endif
+
+    var body: some View {
+        #if DEBUG
+        MainTabs().id(gardenIsOn)
+        #else
+        MainTabs()
+        #endif
+    }
+}
+
+private struct MainTabs: View {
     @State private var selectedTab: PillieTab = .home
     @State private var tabCapsule = TabCapsuleControl()
-    @State private var garden = GardenStore()
+    @State private var garden = GardenSwitch.isOn ? GardenStore() : nil
     @AppStorage(HistoryDiscoveryAnnouncement.storageKey) private var historyDiscoveryDismissed = false
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
     @Environment(PillStore.self) private var store
@@ -218,9 +241,9 @@ struct MainTabView: View {
         }
         .background(PillieTheme.bg.ignoresSafeArea())
         .ignoresSafeArea(.container, edges: .bottom)
-        .onChange(of: selectedTab, initial: true) { garden.isShowing = selectedTab == .garden }
+        .onChange(of: selectedTab, initial: true) { garden?.isShowing = selectedTab == .garden }
         .onReceive(NotificationCenter.default.publisher(for: .pillieOpenTab)) { note in
-            guard let tab = note.object as? PillieTab else { return }
+            guard let tab = note.object as? PillieTab, PillieTab.shown.contains(tab) else { return }
             switchTab(to: tab)
         }
         #if DEBUG || PILLIE_FRAME_PROBE
@@ -324,7 +347,7 @@ struct MainTabView: View {
     // MARK: - Edge Swipe
 
     private func navigateTab(by offset: Int) {
-        let allTabs = PillieTab.allCases
+        let allTabs = PillieTab.shown
         guard let idx = allTabs.firstIndex(of: selectedTab) else { return }
         let newIndex = idx + offset
         guard allTabs.indices.contains(newIndex) else { return }

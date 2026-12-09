@@ -1,5 +1,6 @@
 # The Garden tab: a garden nine days in with a full can, the can watering every
 # plant, a packet dragged onto an empty pot, a garden two days missed, and German.
+# The link turns the garden switch on. The last line turns it off again for the next flow.
 launch
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
@@ -24,3 +25,4 @@ wait id gardenCan 10
 sleep 2
 shot german
 openurl pillie://debug/plus-home?lang=en
+openurl pillie://debug/garden?switch=off

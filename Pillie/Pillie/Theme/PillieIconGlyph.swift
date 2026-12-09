@@ -49,6 +49,7 @@ extension PillieIcon {
         case pill
         case play
         case plus
+        case pottedPlant = "potted-plant"
         case refresh
         case ring
         case sealCheck = "seal-check"
@@ -58,7 +59,6 @@ extension PillieIcon {
         case shield
         case sliders
         case sparkle
-        case sprout
         case star
         case sun
         case swap
@@ -71,7 +71,7 @@ extension PillieIcon {
         /// Has a silhouette layer, so the four fill tones paint a body under the line.
         var hasFill: Bool {
             switch self {
-            case .alarm, .bellOff, .bell, .bulb, .calendar, .camera, .chat, .checkCircle, .clock, .compass, .cycleCircle, .flag, .flame, .globe, .grid, .handset, .headphones, .heart, .house, .info, .lockOpen, .lock, .mail, .map, .moon, .music, .note, .patch, .pauseCircle, .pause, .pencil, .phoneShake, .photo, .pill, .play, .ring, .sealCheck, .shieldAlert, .shieldCheck, .shieldOff, .shield, .sliders, .sparkle, .sprout, .star, .sun, .xCircle: true
+            case .alarm, .bellOff, .bell, .bulb, .calendar, .camera, .chat, .checkCircle, .clock, .compass, .cycleCircle, .flag, .flame, .globe, .grid, .handset, .headphones, .heart, .house, .info, .lockOpen, .lock, .mail, .map, .moon, .music, .note, .patch, .pauseCircle, .pause, .pencil, .phoneShake, .photo, .pill, .play, .pottedPlant, .ring, .sealCheck, .shieldAlert, .shieldCheck, .shieldOff, .shield, .sliders, .sparkle, .star, .sun, .xCircle: true
             default: false
             }
         }

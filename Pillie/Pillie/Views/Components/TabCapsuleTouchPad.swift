@@ -25,7 +25,7 @@ struct TabCapsuleTouch: UIViewRepresentable {
 
     private func layout(in context: Context) -> TabCapsuleLayout {
         TabCapsuleLayout(
-            tabCount: PillieTab.allCases.count,
+            tabCount: PillieTab.shown.count,
             isRightToLeft: context.environment.layoutDirection == .rightToLeft
         )
     }
@@ -59,7 +59,7 @@ final class TabCapsuleTouchPad: UIView {
     }
 
     @objc private func tapped(_ tap: UITapGestureRecognizer) {
-        guard let tab = PillieTab(rawValue: layout.nearestTab(toX: tap.location(in: self).x)) else { return }
+        let tab = PillieTab.shown[layout.nearestTab(toX: tap.location(in: self).x)]
         onSelect(tab, .tap)
     }
 
@@ -71,9 +71,8 @@ final class TabCapsuleTouchPad: UIView {
         case .changed:
             tick(capsule.view?.moveHold(to: x))
         case .ended:
-            guard let index = capsule.view?.endHold(velocity: pan.velocity(in: self).x),
-                  let tab = PillieTab(rawValue: index) else { return }
-            onSelect(tab, .drag)
+            guard let index = capsule.view?.endHold(velocity: pan.velocity(in: self).x) else { return }
+            onSelect(PillieTab.shown[index], .drag)
         case .cancelled, .failed:
             capsule.view?.cancelHold()
         default:
