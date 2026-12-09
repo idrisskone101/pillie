@@ -1,0 +1,521 @@
+{
+  "_comment": "Garden Settings copy (waters-itself / show-the-garden switches) and the Garden-wall seeds-saved toast. Applied with apply-garden-missed-copy.py garden-settings-copy.json. Order of each locale's list follows `keys`. `garden.toast.seeds_saved` is plural: its entry is an object of CLDR categories.",
+  "keys": [
+    "settings.garden.waters_itself.title",
+    "settings.garden.waters_itself.body",
+    "settings.garden.show.title",
+    "settings.garden.show.body",
+    "garden.toast.seeds_saved",
+    "garden.toast.as_left"
+  ],
+  "comments": {
+    "settings.garden.waters_itself.title": "Settings switch title: the garden waters itself [standard]",
+    "settings.garden.waters_itself.body": "Detail under the 'Waters itself' switch in Settings: your pill waters the garden when you take it [standard]",
+    "settings.garden.show.title": "Settings switch title: show or hide the garden [standard]",
+    "settings.garden.show.body": "Detail under the 'Show the garden' switch in Settings: off hides the garden from Home and the tabs, but seeds keep adding up while it's hidden [standard]",
+    "garden.toast.seeds_saved": "Toast on the Garden wall when a hidden garden is shown again: the seeds earned while it was hidden. %lld = seeds saved [standard]",
+    "garden.toast.as_left": "Toast on the Garden wall when a hidden garden is shown again at the same moment it was hidden, so no seeds were earned [standard]"
+  },
+  "locales": {
+    "en": [
+      "Waters itself",
+      "Your pill waters the garden when you take it.",
+      "Show the garden",
+      "Off hides it from Home and the tabs. Seeds keep adding up.",
+      {
+        "one": "Just as you left it. %lld seed was saved.",
+        "other": "Just as you left it. %lld seeds were saved."
+      },
+      "Just as you left it."
+    ],
+    "de": [
+      "Gießt sich selbst",
+      "Deine Pille gießt den Garten, wenn du sie nimmst.",
+      "Garten anzeigen",
+      "Aus blendet ihn aus „Heute“ und den Tabs aus. Du sammelst trotzdem weiter Samen.",
+      {
+        "one": "Genau wie du ihn gelassen hast. %lld Samen wurde gespeichert.",
+        "other": "Genau wie du ihn gelassen hast. %lld Samen wurden gespeichert."
+      },
+      "Genau wie du ihn gelassen hast."
+    ],
+    "fr": [
+      "S’arrose seul",
+      "Ta pilule arrose le jardin quand tu la prends.",
+      "Afficher le jardin",
+      "Désactivé, il disparaît d’Aujourd’hui et des onglets. Les graines continuent de s’accumuler.",
+      {
+        "one": "Comme tu l’as laissé. %lld graine gardée.",
+        "many": "Comme tu l’as laissé. %lld graines gardées.",
+        "other": "Comme tu l’as laissé. %lld graines gardées."
+      },
+      "Comme tu l’as laissé."
+    ],
+    "es": [
+      "Se riega solo",
+      "Tu píldora riega el jardín cuando la tomas.",
+      "Mostrar el jardín",
+      "Desactivado, se oculta en Hoy y en las pestañas. Las semillas siguen sumando.",
+      {
+        "one": "Tal como lo dejaste. Se guardó %lld semilla.",
+        "many": "Tal como lo dejaste. Se guardaron %lld semillas.",
+        "other": "Tal como lo dejaste. Se guardaron %lld semillas."
+      },
+      "Tal como lo dejaste."
+    ],
+    "it": [
+      "Si annaffia da solo",
+      "La tua pillola annaffia il giardino quando la prendi.",
+      "Mostra il giardino",
+      "Se disattivato, si nasconde da Oggi e dalle schede. I semi continuano ad accumularsi.",
+      {
+        "one": "Come l’hai lasciato. %lld seme salvato.",
+        "many": "Come l’hai lasciato. %lld semi salvati.",
+        "other": "Come l’hai lasciato. %lld semi salvati."
+      },
+      "Come l’hai lasciato."
+    ],
+    "pt-BR": [
+      "Se rega sozinho",
+      "Sua pílula rega o jardim quando você a toma.",
+      "Mostrar o jardim",
+      "Desativado, ele fica escondido da tela Hoje e das abas. As sementes continuam se acumulando.",
+      {
+        "one": "Exatamente como você deixou. %lld semente foi guardada.",
+        "many": "Exatamente como você deixou. %lld sementes foram guardadas.",
+        "other": "Exatamente como você deixou. %lld sementes foram guardadas."
+      },
+      "Exatamente como você deixou."
+    ],
+    "pt-PT": [
+      "Rega-se a si próprio",
+      "A tua pílula rega o jardim quando a tomas.",
+      "Mostrar o jardim",
+      "Desativado, fica escondido do Hoje e dos separadores. As sementes continuam a acumular-se.",
+      {
+        "one": "Tal como o deixaste. Foi guardada %lld semente.",
+        "many": "Tal como o deixaste. Foram guardadas %lld sementes.",
+        "other": "Tal como o deixaste. Foram guardadas %lld sementes."
+      },
+      "Tal como o deixaste."
+    ],
+    "ca": [
+      "Es rega sol",
+      "La teva píndola rega el jardí quan la prens.",
+      "Mostra el jardí",
+      "Si està desactivat, s’amaga d’Avui i de les pestanyes. Les llavors continuen acumulant-se.",
+      {
+        "one": "Tal com el vas deixar. S’ha guardat %lld llavor.",
+        "many": "Tal com el vas deixar. S’han guardat %lld llavors.",
+        "other": "Tal com el vas deixar. S’han guardat %lld llavors."
+      },
+      "Tal com el vas deixar."
+    ],
+    "nl": [
+      "Begiet zichzelf",
+      "Je pil begiet de tuin als je hem inneemt.",
+      "Tuin tonen",
+      "Uit verbergt hem van Vandaag en de tabbladen. Zaadjes blijven zich opstapelen.",
+      {
+        "one": "Precies zoals je hem achterliet. %lld zaadje bewaard.",
+        "other": "Precies zoals je hem achterliet. %lld zaadjes bewaard."
+      },
+      "Precies zoals je hem achterliet."
+    ],
+    "da": [
+      "Vander sig selv",
+      "Din pille vander haven, når du tager den.",
+      "Vis haven",
+      "Slået fra skjuler den fra I dag og fanebladene. Frøene bliver stadig ved med at samle sig op.",
+      {
+        "one": "Lige som du efterlod den. %lld frø blev gemt.",
+        "other": "Lige som du efterlod den. %lld frø blev gemt."
+      },
+      "Lige som du efterlod den."
+    ],
+    "sv": [
+      "Vattnar sig själv",
+      "Ditt piller vattnar trädgården när du tar det.",
+      "Visa trädgården",
+      "Avstängd döljer den från Idag och flikarna. Fröna fortsätter att samlas.",
+      {
+        "one": "Precis som du lämnade den. %lld frö sparades.",
+        "other": "Precis som du lämnade den. %lld frön sparades."
+      },
+      "Precis som du lämnade den."
+    ],
+    "nb": [
+      "Vanner seg selv",
+      "Pillen din vanner hagen når du tar den.",
+      "Vis hagen",
+      "Av skjuler den fra I dag og fanene. Frøene fortsetter å samle seg.",
+      {
+        "one": "Akkurat som du lot den være. %lld frø ble lagret.",
+        "other": "Akkurat som du lot den være. %lld frø ble lagret."
+      },
+      "Akkurat som du lot den være."
+    ],
+    "fi": [
+      "Kastelee itsensä",
+      "Pillerisi kastelee puutarhan, kun otat sen.",
+      "Näytä puutarha",
+      "Pois piilottaa sen Tänään-näkymästä ja välilehdiltä. Siemenet kertyvät silti.",
+      {
+        "one": "Juuri niin kuin jätit sen. %lld siemen tallennettiin.",
+        "other": "Juuri niin kuin jätit sen. %lld siementä tallennettiin."
+      },
+      "Juuri niin kuin jätit sen."
+    ],
+    "pl": [
+      "Podlewa się sam",
+      "Twoja tabletka podlewa ogród, kiedy ją zażywasz.",
+      "Pokaż ogród",
+      "Wyłączone chowa go z Dziś i zakładek. Ziarna nadal się zbierają.",
+      {
+        "one": "Tak jak go zostawiłaś. Zapisano %lld ziarno.",
+        "few": "Tak jak go zostawiłaś. Zapisano %lld ziarna.",
+        "many": "Tak jak go zostawiłaś. Zapisano %lld ziaren.",
+        "other": "Tak jak go zostawiłaś. Zapisano %lld ziarna."
+      },
+      "Tak jak go zostawiłaś."
+    ],
+    "cs": [
+      "Zalévá se sama",
+      "Tvoje pilulka zalévá zahradu, když si ji vezmeš.",
+      "Zobrazit zahradu",
+      "Vypnuto ji skryje z Dnes i záložek. Semínka se dál sbírají.",
+      {
+        "one": "Přesně tak, jak jsi ji zanechala. Zůstalo uloženo %lld semínko.",
+        "few": "Přesně tak, jak jsi ji zanechala. Zůstala uložena %lld semínka.",
+        "many": "Přesně tak, jak jsi ji zanechala. Zůstalo uloženo %lld semínek.",
+        "other": "Přesně tak, jak jsi ji zanechala. Zůstalo uloženo %lld semínek."
+      },
+      "Přesně tak, jak jsi ji zanechala."
+    ],
+    "sk": [
+      "Zalieva sa sama",
+      "Tvoja tabletka zalieva záhradu, keď ju užiješ.",
+      "Zobraziť záhradu",
+      "Vypnuté ju skryje z Dnes aj záložiek. Semienka sa stále zbierajú.",
+      {
+        "one": "Presne tak, ako si ju zanechala. Zostalo uložené %lld semienko.",
+        "few": "Presne tak, ako si ju zanechala. Zostali uložené %lld semienka.",
+        "many": "Presne tak, ako si ju zanechala. Zostalo uložených %lld semienok.",
+        "other": "Presne tak, ako si ju zanechala. Zostalo uložených %lld semienok."
+      },
+      "Presne tak, ako si ju zanechala."
+    ],
+    "hr": [
+      "Zalijeva se sam",
+      "Tvoja pilula zalijeva vrt kad je uzmeš.",
+      "Prikaži vrt",
+      "Isključeno ga skriva s Danas i kartica. Sjemenke se i dalje skupljaju.",
+      {
+        "one": "Baš kako si ga ostavila. Spremljena je %lld sjemenka.",
+        "few": "Baš kako si ga ostavila. Spremljene su %lld sjemenke.",
+        "other": "Baš kako si ga ostavila. Spremljeno je %lld sjemenki."
+      },
+      "Baš kako si ga ostavila."
+    ],
+    "sl": [
+      "Zaliva se sam",
+      "Tvoja tableta zaliva vrt, ko jo vzameš.",
+      "Prikaži vrt",
+      "Izklopljeno ga skrije iz Danes in zavihkov. Semena se še naprej nabirajo.",
+      {
+        "one": "Prav tako, kot si ga pustila. Shranjeno je %lld seme.",
+        "two": "Prav tako, kot si ga pustila. Shranjeni sta %lld semeni.",
+        "few": "Prav tako, kot si ga pustila. Shranjena so %lld semena.",
+        "other": "Prav tako, kot si ga pustila. Shranjenih je %lld semen."
+      },
+      "Prav tako, kot si ga pustila."
+    ],
+    "hu": [
+      "Magától locsol",
+      "A tablettád megöntözi a kertet, amikor beveszed.",
+      "Kert megjelenítése",
+      "Kikapcsolva elrejti a Ma nézetből és a fülekről. A magok tovább gyűlnek.",
+      {
+        "one": "Pont úgy, ahogy hagytad. %lld mag elmentve.",
+        "other": "Pont úgy, ahogy hagytad. %lld mag elmentve."
+      },
+      "Pont úgy, ahogy hagytad."
+    ],
+    "ro": [
+      "Se udă singură",
+      "Pastila ta udă grădina atunci când o iei.",
+      "Arată grădina",
+      "Dezactivat o ascunde din Azi și din file. Semințele continuă să se adune.",
+      {
+        "one": "Exact cum ai lăsat-o. S-a salvat %lld sămânță.",
+        "few": "Exact cum ai lăsat-o. S-au salvat %lld semințe.",
+        "other": "Exact cum ai lăsat-o. S-au salvat %lld de semințe."
+      },
+      "Exact cum ai lăsat-o."
+    ],
+    "el": [
+      "Ποτίζεται μόνος του",
+      "Το χάπι σου ποτίζει τον κήπο όταν το παίρνεις.",
+      "Εμφάνιση κήπου",
+      "Απενεργοποιημένο τον κρύβει από το Σήμερα και τις καρτέλες. Οι σπόροι συνεχίζουν να συσσωρεύονται.",
+      {
+        "one": "Ακριβώς όπως τον άφησες. Αποθηκεύτηκε %lld σπόρος.",
+        "other": "Ακριβώς όπως τον άφησες. Αποθηκεύτηκαν %lld σπόροι."
+      },
+      "Ακριβώς όπως τον άφησες."
+    ],
+    "tr": [
+      "Kendini sular",
+      "Hapını aldığında bahçeyi sular.",
+      "Bahçeyi göster",
+      "Kapalıyken Bugün ve sekmelerden gizlenir. Tohumlar birikmeye devam eder.",
+      {
+        "one": "Tam bıraktığın gibi. %lld tohum kaydedildi.",
+        "other": "Tam bıraktığın gibi. %lld tohum kaydedildi."
+      },
+      "Tam bıraktığın gibi."
+    ],
+    "ru": [
+      "Поливается сам",
+      "Твоя таблетка поливает сад, когда ты её принимаешь.",
+      "Показывать сад",
+      "Выключено скрывает его из Сегодня и вкладок. Семена продолжают копиться.",
+      {
+        "one": "Точно как ты его оставила. Сохранено %lld семя.",
+        "few": "Точно как ты его оставила. Сохранено %lld семени.",
+        "many": "Точно как ты его оставила. Сохранено %lld семян.",
+        "other": "Точно как ты его оставила. Сохранено %lld семени."
+      },
+      "Точно как ты его оставила."
+    ],
+    "uk": [
+      "Поливається сам",
+      "Твоя пігулка поливає сад, коли ти її приймаєш.",
+      "Показати сад",
+      "Вимкнено приховує його із Сьогодні та вкладок. Насіння продовжує накопичуватися.",
+      {
+        "one": "Так само, як ти його залишила. Збережено %lld насінину.",
+        "few": "Так само, як ти його залишила. Збережено %lld насінини.",
+        "many": "Так само, як ти його залишила. Збережено %lld насінин.",
+        "other": "Так само, як ти його залишила. Збережено %lld насінини."
+      },
+      "Так само, як ти його залишила."
+    ],
+    "ar": [
+      "تسقي نفسها",
+      "حبتك تسقي الحديقة عندما تأخذينها.",
+      "إظهار الحديقة",
+      "عند الإيقاف، تُخفى عن اليوم وعلامات التبويب. تستمر البذور بالتزايد.",
+      {
+        "zero": "تمامًا كما تركتها. لم تُحفظ أي بذور.",
+        "one": "تمامًا كما تركتها. تم حفظ بذرة واحدة.",
+        "two": "تمامًا كما تركتها. تم حفظ بذرتين.",
+        "few": "تمامًا كما تركتها. تم حفظ %lld بذور.",
+        "many": "تمامًا كما تركتها. تم حفظ %lld بذرةً.",
+        "other": "تمامًا كما تركتها. تم حفظ %lld بذرة."
+      },
+      "تمامًا كما تركتها."
+    ],
+    "ur": [
+      "خود بخود پانی دیتا ہے",
+      "آپ کی گولی باغ کو پانی دیتی ہے جب آپ اسے لیتی ہیں۔",
+      "باغ دکھائیں",
+      "آف کرنے سے یہ آج اور ٹیبز سے چھپ جاتا ہے۔ بیج جمع ہوتے رہتے ہیں۔",
+      {
+        "one": "جیسے آپ نے چھوڑا تھا، ویسے ہی ہے۔ %lld بیج محفوظ ہوا۔",
+        "other": "جیسے آپ نے چھوڑا تھا، ویسے ہی ہے۔ %lld بیج محفوظ ہوئے۔"
+      },
+      "جیسے آپ نے چھوڑا تھا، ویسے ہی ہے۔"
+    ],
+    "hi": [
+      "खुद पानी देता है",
+      "आपकी गोली बगीचे को पानी देती है जब आप इसे लेती हैं।",
+      "बगीचा दिखाएं",
+      "बंद करने पर यह आज और टैब्स से छिप जाता है। बीज जुड़ते रहते हैं।",
+      {
+        "one": "जैसे आपने छोड़ा था, वैसे ही है। %lld बीज सेव हुआ।",
+        "other": "जैसे आपने छोड़ा था, वैसे ही है। %lld बीज सेव हुए।"
+      },
+      "जैसे आपने छोड़ा था, वैसे ही है।"
+    ],
+    "mr": [
+      "स्वतः पाणी घालते",
+      "तुमची गोळी बागेला पाणी घालते, जेव्हा तुम्ही ती घेता.",
+      "बाग दाखवा",
+      "बंद केल्यास ते आज आणि टॅबमधून लपते. बिया साठत राहतात.",
+      {
+        "one": "तुम्ही सोडले तसेच आहे. %lld बी साठवले गेले.",
+        "other": "तुम्ही सोडले तसेच आहे. %lld बिया साठवल्या गेल्या."
+      },
+      "तुम्ही सोडले तसेच आहे."
+    ],
+    "gu": [
+      "પોતે પાણી આપે છે",
+      "તમારી ગોળી બગીચાને પાણી આપે છે જ્યારે તમે તે લો છો.",
+      "બગીચો બતાવો",
+      "બંધ કરવાથી તે આજે અને ટૅબ્સમાંથી છુપાઈ જાય છે. બીજ ઉમેરાતા રહે છે.",
+      {
+        "one": "તમે છોડ્યું હતું તેવું જ છે. %lld બીજ સચવાયું.",
+        "other": "તમે છોડ્યું હતું તેવું જ છે. %lld બીજ સચવાયા."
+      },
+      "તમે છોડ્યું હતું તેવું જ છે."
+    ],
+    "pa": [
+      "ਆਪੇ ਪਾਣੀ ਦਿੰਦਾ ਹੈ",
+      "ਤੁਹਾਡੀ ਗੋਲੀ ਬਗੀਚੇ ਨੂੰ ਪਾਣੀ ਦਿੰਦੀ ਹੈ ਜਦੋਂ ਤੁਸੀਂ ਇਹ ਲੈਂਦੇ ਹੋ।",
+      "ਬਗੀਚਾ ਦਿਖਾਓ",
+      "ਬੰਦ ਕਰਨ ਨਾਲ ਇਹ ਅੱਜ ਅਤੇ ਟੈਬਾਂ ਤੋਂ ਲੁਕ ਜਾਂਦਾ ਹੈ। ਬੀਜ ਜੁੜਦੇ ਰਹਿੰਦੇ ਹਨ।",
+      {
+        "one": "ਜਿਵੇਂ ਤੁਸੀਂ ਛੱਡਿਆ ਸੀ, ਉਵੇਂ ਹੀ ਹੈ। %lld ਬੀਜ ਸੁਰੱਖਿਤ ਹੋਇਆ।",
+        "other": "ਜਿਵੇਂ ਤੁਸੀਂ ਛੱਡਿਆ ਸੀ, ਉਵੇਂ ਹੀ ਹੈ। %lld ਬੀਜ ਸੁਰੱਖਿਤ ਹੋਏ।"
+      },
+      "ਜਿਵੇਂ ਤੁਸੀਂ ਛੱਡਿਆ ਸੀ, ਉਵੇਂ ਹੀ ਹੈ।"
+    ],
+    "bn": [
+      "নিজেই জল দেয়",
+      "আপনার পিল বাগানে জল দেয় যখন আপনি এটা খান।",
+      "বাগান দেখান",
+      "বন্ধ করলে এটি আজ ও ট্যাব থেকে লুকিয়ে যায়। বীজ জমতে থাকে।",
+      {
+        "one": "আপনি যেমন রেখে গিয়েছিলেন, তেমনই আছে। %lld বীজ জমা হয়েছে।",
+        "other": "আপনি যেমন রেখে গিয়েছিলেন, তেমনই আছে। %lld বীজ জমা হয়েছে।"
+      },
+      "আপনি যেমন রেখে গিয়েছিলেন, তেমনই আছে।"
+    ],
+    "or": [
+      "ଏହା ଆପେ ପାଣି ଦିଏ",
+      "ଆପଣଙ୍କ ବଟିକା ବଗିଚାକୁ ପାଣି ଦିଏ ଯେତେବେଳେ ଆପଣ ଏହାକୁ ଖାଆନ୍ତି।",
+      "ବଗିଚା ଦେଖାଅ",
+      "ବନ୍ଦ କଲେ ଏହା ଆଜି ଓ ଟାବ୍‌ଗୁଡ଼ିକରୁ ଛପିଯାଏ। ମଞ୍ଜି ବଢ଼ିଚାଲେ।",
+      {
+        "one": "ଆପଣ ଛାଡ଼ିଥିବା ଭଳି ଅଛି। %lld ମଞ୍ଜି ସଞ୍ଚିତ ହେଲା।",
+        "other": "ଆପଣ ଛାଡ଼ିଥିବା ଭଳି ଅଛି। %lld ମଞ୍ଜି ସଞ୍ଚିତ ହେଲା।"
+      },
+      "ଆପଣ ଛାଡ଼ିଥିବା ଭଳି ଅଛି।"
+    ],
+    "ta": [
+      "தானாகவே நீர் ஊற்றும்",
+      "நீங்கள் எடுக்கும்போது உங்கள் மாத்திரை தோட்டத்திற்கு நீர் ஊற்றும்.",
+      "தோட்டத்தைக் காட்டு",
+      "அணைத்தால் இது இன்று மற்றும் தாவல்களில் இருந்து மறைகிறது. விதைகள் தொடர்ந்து சேரும்.",
+      {
+        "one": "நீங்கள் விட்டுச் சென்றது போலவே உள்ளது. %lld விதை சேமிக்கப்பட்டது.",
+        "other": "நீங்கள் விட்டுச் சென்றது போலவே உள்ளது. %lld விதைகள் சேமிக்கப்பட்டன."
+      },
+      "நீங்கள் விட்டுச் சென்றது போலவே உள்ளது."
+    ],
+    "te": [
+      "తనంతట తానే నీరు పోస్తుంది",
+      "మీరు తీసుకున్నప్పుడు మీ మాత్ర తోటకు నీరు పోస్తుంది.",
+      "తోటను చూపించు",
+      "ఆఫ్ చేస్తే ఇది ఈరోజు మరియు ట్యాబ్‌ల నుండి దాక్కుంటుంది. విత్తనాలు పెరుగుతూనే ఉంటాయి.",
+      {
+        "one": "మీరు వదిలిన విధంగానే ఉంది. %lld విత్తనం సేవ్ అయింది.",
+        "other": "మీరు వదిలిన విధంగానే ఉంది. %lld విత్తనాలు సేవ్ అయ్యాయి."
+      },
+      "మీరు వదిలిన విధంగానే ఉంది."
+    ],
+    "kn": [
+      "ತಾನಾಗಿಯೇ ನೀರು ಹಾಕುತ್ತದೆ",
+      "ನೀವು ತೆಗೆದುಕೊಂಡಾಗ ನಿಮ್ಮ ಮಾತ್ರೆ ತೋಟಕ್ಕೆ ನೀರು ಹಾಕುತ್ತದೆ.",
+      "ತೋಟ ತೋರಿಸು",
+      "ಆಫ್ ಮಾಡಿದರೆ ಇದು ಇಂದು ಮತ್ತು ಟ್ಯಾಬ್‌ಗಳಿಂದ ಮರೆಯಾಗುತ್ತದೆ. ಬೀಜಗಳು ಸೇರುತ್ತಲೇ ಇರುತ್ತವೆ.",
+      {
+        "one": "ನೀವು ಬಿಟ್ಟಂತೆಯೇ ಇದೆ. %lld ಬೀಜ ಉಳಿಸಲಾಗಿದೆ.",
+        "other": "ನೀವು ಬಿಟ್ಟಂತೆಯೇ ಇದೆ. %lld ಬೀಜಗಳು ಉಳಿಸಲಾಗಿವೆ."
+      },
+      "ನೀವು ಬಿಟ್ಟಂತೆಯೇ ಇದೆ."
+    ],
+    "ml": [
+      "സ്വയം നനയ്ക്കുന്നു",
+      "നിങ്ങൾ കഴിക്കുമ്പോൾ നിങ്ങളുടെ ഗുളിക പൂന്തോട്ടത്തെ നനയ്ക്കുന്നു.",
+      "പൂന്തോട്ടം കാണിക്കുക",
+      "ഓഫ് ചെയ്താൽ ഇത് ഇന്ന് എന്നതിൽ നിന്നും ടാബുകളിൽ നിന്നും മറയും. വിത്തുകൾ കൂടിക്കൊണ്ടിരിക്കും.",
+      {
+        "one": "നിങ്ങൾ വിട്ടതുപോലെ തന്നെയുണ്ട്. %lld വിത്ത് സംരക്ഷിച്ചു.",
+        "other": "നിങ്ങൾ വിട്ടതുപോലെ തന്നെയുണ്ട്. %lld വിത്തുകൾ സംരക്ഷിച്ചു."
+      },
+      "നിങ്ങൾ വിട്ടതുപോലെ തന്നെയുണ്ട്."
+    ],
+    "id": [
+      "Menyiram sendiri",
+      "Pilmu menyiram taman saat kamu meminumnya.",
+      "Tampilkan taman",
+      "Nonaktif menyembunyikannya dari Hari Ini dan tab. Benih tetap bertambah.",
+      {
+        "other": "Persis seperti saat kamu meninggalkannya. %lld benih disimpan."
+      },
+      "Persis seperti saat kamu meninggalkannya."
+    ],
+    "ms": [
+      "Menyiram sendiri",
+      "Pil anda menyiram taman apabila anda meminumnya.",
+      "Tunjukkan taman",
+      "Dimatikan menyembunyikannya daripada Hari Ini dan tab. Benih terus bertambah.",
+      {
+        "other": "Sama seperti anda tinggalkan. %lld benih disimpan."
+      },
+      "Sama seperti anda tinggalkan."
+    ],
+    "vi": [
+      "Tự tưới nước",
+      "Viên thuốc của bạn tưới khu vườn khi bạn uống nó.",
+      "Hiện khu vườn",
+      "Tắt sẽ ẩn nó khỏi Hôm nay và các thẻ. Hạt giống vẫn tiếp tục tích lũy.",
+      {
+        "other": "Đúng như khi bạn để lại. Đã lưu %lld hạt giống."
+      },
+      "Đúng như khi bạn để lại."
+    ],
+    "th": [
+      "รดน้ำให้ตัวเอง",
+      "ยาของคุณรดน้ำให้สวนตอนที่คุณกินมัน",
+      "แสดงสวน",
+      "ปิดจะซ่อนไว้จากวันนี้และแท็บ เมล็ดยังสะสมต่อไป",
+      {
+        "other": "เหมือนตอนที่คุณทิ้งไว้ทุกอย่าง บันทึกเมล็ดไว้ %lld เมล็ด"
+      },
+      "เหมือนตอนที่คุณทิ้งไว้ทุกอย่าง"
+    ],
+    "ja": [
+      "自分で水やりします",
+      "ピルを飲むと、ガーデンに水やりされます。",
+      "ガーデンを表示",
+      "オフにすると今日とタブから隠れます。タネは引き続き増えます。",
+      {
+        "other": "離れたときのままです。タネを%lld個保存しました。"
+      },
+      "離れたときのままです。"
+    ],
+    "ko": [
+      "스스로 물을 줘요",
+      "약을 먹으면 정원에 물을 줘요.",
+      "정원 보기",
+      "끄면 오늘과 탭에서 숨겨져요. 씨앗은 계속 쌓여요.",
+      {
+        "other": "두고 간 그대로예요. 씨앗 %lld개를 모았어요."
+      },
+      "두고 간 그대로예요."
+    ],
+    "zh-Hans": [
+      "自动浇水",
+      "服药后会给花园浇水。",
+      "显示花园",
+      "关闭后，它会从「今天」和标签页中隐藏。种子仍会持续增加。",
+      {
+        "other": "和你离开时一样。保存了 %lld 颗种子。"
+      },
+      "和你离开时一样。"
+    ],
+    "zh-Hant": [
+      "自動澆水",
+      "服藥後會幫花園澆水。",
+      "顯示花園",
+      "關閉後，它會從「今天」和標籤中隱藏。種子仍會持續累積。",
+      {
+        "other": "和你離開時一樣。儲存了 %lld 顆種子。"
+      },
+      "和你離開時一樣。"
+    ]
+  }
+}
