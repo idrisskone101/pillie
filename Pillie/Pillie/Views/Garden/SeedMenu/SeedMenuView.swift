@@ -9,12 +9,13 @@ struct SeedMenuView: View {
 
     @Environment(\.locale) private var locale
     @State private var picked: PlantKind?
-    @State private var height: CGFloat = 640
+    @State private var gridHeight: CGFloat = 0
     @State private var gridContentHeight: CGFloat = 0
 
     private static let catalog = SeedCatalog(plants: PlantRecipe.drawn)
-    /// `.pwin`'s most.
-    private static let gridHeight: CGFloat = 338
+    /// The sheet's share of the screen. The grid takes what the header and footer leave, close
+    /// to four rows on a phone, with the garden's title still showing above.
+    private static let detent = PresentationDetent.fraction(0.78)
 
     private var current: PlantKind? { picked ?? Self.catalog.opening(for: garden) }
     private var group: PlantGroup? { current?.row.group }
@@ -37,12 +38,11 @@ struct SeedMenuView: View {
         }
         .padding(.horizontal, 16)
         .padding(.top, 12)
-        .padding(.bottom, 28)
-        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
+        .padding(.bottom, 12)
         .frame(maxHeight: .infinity, alignment: .top)
         .background(PillieTheme.cardWhite.ignoresSafeArea())
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
-        .presentationDetents([.height(height)])
+        .presentationDetents([Self.detent])
         .presentationDragIndicator(.hidden)
         .presentationBackground(PillieTheme.cardWhite)
         .presentationCornerRadius(36)
@@ -122,8 +122,8 @@ struct SeedMenuView: View {
         .padding(.horizontal, 2)
     }
 
-    /// Three across, rows as tall as their tallest tile, scrolling inside `.pwin` with a fade at
-    /// the foot when more is below.
+    /// Three across, rows as tall as their tallest tile, scrolling with a fade at the foot when
+    /// more is below.
     private var grid: some View {
         let plants = group.map(Self.catalog.plants(in:)) ?? []
         let rows = stride(from: 0, to: plants.count, by: 3).map { Array(plants[$0..<min($0 + 3, plants.count)]) }
@@ -146,10 +146,11 @@ struct SeedMenuView: View {
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { gridContentHeight = $0 }
         }
         .id(group)
-        .frame(height: Self.gridHeight)
+        .frame(maxHeight: .infinity)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { gridHeight = $0 }
         .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         .overlay(alignment: .bottom) {
-            if gridContentHeight > Self.gridHeight {
+            if gridContentHeight > gridHeight {
                 LinearGradient(colors: [PillieTheme.cardWhite.opacity(0), PillieTheme.cardWhite], startPoint: .top, endPoint: .bottom)
                     .frame(height: 30)
                     .allowsHitTesting(false)

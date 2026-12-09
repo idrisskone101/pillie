@@ -10,7 +10,7 @@
   ],
   "comments": {
     "settings.garden.waters_itself.title": "Settings switch title: the garden waters itself [standard]",
-    "settings.garden.waters_itself.body": "Detail under the 'Waters itself' switch in Settings: your pill waters the garden when you take it [standard]",
+    "settings.garden.waters_itself.body": "Detail under the 'Waters itself' switch in Settings: a check-in waters the garden for her. Never say the pill waters it [standard]",
     "settings.garden.show.title": "Settings switch title: show or hide the garden [standard]",
     "settings.garden.show.body": "Detail under the 'Show the garden' switch in Settings: off hides the garden from Home and the tabs, but seeds keep adding up while it's hidden [standard]",
     "garden.toast.seeds_saved": "Toast on the Garden wall when a hidden garden is shown again: the seeds earned while it was hidden. %lld = seeds saved [standard]",
@@ -19,7 +19,7 @@
   "locales": {
     "en": [
       "Waters itself",
-      "Your pill waters the garden when you take it.",
+      "A check-in waters the garden for you.",
       "Show the garden",
       "Off hides it from Home and the tabs. Seeds keep adding up.",
       {
@@ -30,7 +30,7 @@
     ],
     "de": [
       "Gießt sich selbst",
-      "Deine Pille gießt den Garten, wenn du sie nimmst.",
+      "Ein Häkchen gießt den Garten für dich.",
       "Garten anzeigen",
       "Aus blendet ihn aus „Heute“ und den Tabs aus. Du sammelst trotzdem weiter Samen.",
       {
@@ -41,7 +41,7 @@
     ],
     "fr": [
       "S’arrose seul",
-      "Ta pilule arrose le jardin quand tu la prends.",
+      "Une validation arrose le jardin pour toi.",
       "Afficher le jardin",
       "Désactivé, il disparaît d’Aujourd’hui et des onglets. Les graines continuent de s’accumuler.",
       {
@@ -53,7 +53,7 @@
     ],
     "es": [
       "Se riega solo",
-      "Tu píldora riega el jardín cuando la tomas.",
+      "Al marcar lo de hoy, el jardín se riega solo.",
       "Mostrar el jardín",
       "Desactivado, se oculta en Hoy y en las pestañas. Las semillas siguen sumando.",
       {
@@ -65,7 +65,7 @@
     ],
     "it": [
       "Si annaffia da solo",
-      "La tua pillola annaffia il giardino quando la prendi.",
+      "Una conferma annaffia il giardino per te.",
       "Mostra il giardino",
       "Se disattivato, si nasconde da Oggi e dalle schede. I semi continuano ad accumularsi.",
       {
@@ -77,7 +77,7 @@
     ],
     "pt-BR": [
       "Se rega sozinho",
-      "Sua pílula rega o jardim quando você a toma.",
+      "Um registro rega o jardim por você.",
       "Mostrar o jardim",
       "Desativado, ele fica escondido da tela Hoje e das abas. As sementes continuam se acumulando.",
       {
@@ -89,7 +89,7 @@
     ],
     "pt-PT": [
       "Rega-se a si próprio",
-      "A tua pílula rega o jardim quando a tomas.",
+      "Um registo rega o jardim por ti.",
       "Mostrar o jardim",
       "Desativado, fica escondido do Hoje e dos separadores. As sementes continuam a acumular-se.",
       {
@@ -101,7 +101,7 @@
     ],
     "ca": [
       "Es rega sol",
-      "La teva píndola rega el jardí quan la prens.",
+      "Una confirmació rega el jardí per tu.",
       "Mostra el jardí",
       "Si està desactivat, s’amaga d’Avui i de les pestanyes. Les llavors continuen acumulant-se.",
       {
@@ -113,7 +113,7 @@
     ],
     "nl": [
       "Begiet zichzelf",
-      "Je pil begiet de tuin als je hem inneemt.",
+      "Een vinkje begiet de tuin voor je.",
       "Tuin tonen",
       "Uit verbergt hem van Vandaag en de tabbladen. Zaadjes blijven zich opstapelen.",
       {
@@ -124,7 +124,7 @@
     ],
     "da": [
       "Vander sig selv",
-      "Din pille vander haven, når du tager den.",
+      "Et kryds vander haven for dig.",
       "Vis haven",
       "Slået fra skjuler den fra I dag og fanebladene. Frøene bliver stadig ved med at samle sig op.",
       {
@@ -135,7 +135,7 @@
     ],
     "sv": [
       "Vattnar sig själv",
-      "Ditt piller vattnar trädgården när du tar det.",
+      "En bock vattnar trädgården åt dig.",
       "Visa trädgården",
       "Avstängd döljer den från Idag och flikarna. Fröna fortsätter att samlas.",
       {
@@ -146,7 +146,7 @@
     ],
     "nb": [
       "Vanner seg selv",
-      "Pillen din vanner hagen når du tar den.",
+      "En avkrysning vanner hagen for deg.",
       "Vis hagen",
       "Av skjuler den fra I dag og fanene. Frøene fortsetter å samle seg.",
       {
@@ -157,7 +157,7 @@
     ],
     "fi": [
       "Kastelee itsensä",
-      "Pillerisi kastelee puutarhan, kun otat sen.",
+      "Kuittaus kastelee puutarhan puolestasi.",
       "Näytä puutarha",
       "Pois piilottaa sen Tänään-näkymästä ja välilehdiltä. Siemenet kertyvät silti.",
       {
@@ -168,7 +168,7 @@
     ],
     "pl": [
       "Podlewa się sam",
-      "Twoja tabletka podlewa ogród, kiedy ją zażywasz.",
+      "Odhaczenie podlewa ogród za ciebie.",
       "Pokaż ogród",
       "Wyłączone chowa go z Dziś i zakładek. Ziarna nadal się zbierają.",
       {
@@ -181,7 +181,7 @@
     ],
     "cs": [
       "Zalévá se sama",
-      "Tvoje pilulka zalévá zahradu, když si ji vezmeš.",
+      "Odškrtnutí zalije zahradu za tebe.",
       "Zobrazit zahradu",
       "Vypnuto ji skryje z Dnes i záložek. Semínka se dál sbírají.",
       {
@@ -194,7 +194,7 @@
     ],
     "sk": [
       "Zalieva sa sama",
-      "Tvoja tabletka zalieva záhradu, keď ju užiješ.",
+      "Odškrtnutie zaleje záhradu za teba.",
       "Zobraziť záhradu",
       "Vypnuté ju skryje z Dnes aj záložiek. Semienka sa stále zbierajú.",
       {
@@ -207,7 +207,7 @@
     ],
     "hr": [
       "Zalijeva se sam",
-      "Tvoja pilula zalijeva vrt kad je uzmeš.",
+      "Javljanje zalijeva vrt umjesto tebe.",
       "Prikaži vrt",
       "Isključeno ga skriva s Danas i kartica. Sjemenke se i dalje skupljaju.",
       {
@@ -219,7 +219,7 @@
     ],
     "sl": [
       "Zaliva se sam",
-      "Tvoja tableta zaliva vrt, ko jo vzameš.",
+      "Kljukica zalije vrt namesto tebe.",
       "Prikaži vrt",
       "Izklopljeno ga skrije iz Danes in zavihkov. Semena se še naprej nabirajo.",
       {
@@ -232,7 +232,7 @@
     ],
     "hu": [
       "Magától locsol",
-      "A tablettád megöntözi a kertet, amikor beveszed.",
+      "Egy kipipálás megöntözi helyetted a kertet.",
       "Kert megjelenítése",
       "Kikapcsolva elrejti a Ma nézetből és a fülekről. A magok tovább gyűlnek.",
       {
@@ -243,7 +243,7 @@
     ],
     "ro": [
       "Se udă singură",
-      "Pastila ta udă grădina atunci când o iei.",
+      "O bifare udă grădina pentru tine.",
       "Arată grădina",
       "Dezactivat o ascunde din Azi și din file. Semințele continuă să se adune.",
       {
@@ -255,7 +255,7 @@
     ],
     "el": [
       "Ποτίζεται μόνος του",
-      "Το χάπι σου ποτίζει τον κήπο όταν το παίρνεις.",
+      "Μια σημείωση ποτίζει τον κήπο για σένα.",
       "Εμφάνιση κήπου",
       "Απενεργοποιημένο τον κρύβει από το Σήμερα και τις καρτέλες. Οι σπόροι συνεχίζουν να συσσωρεύονται.",
       {
@@ -266,7 +266,7 @@
     ],
     "tr": [
       "Kendini sular",
-      "Hapını aldığında bahçeyi sular.",
+      "İşaretleme bahçeyi senin yerine sular.",
       "Bahçeyi göster",
       "Kapalıyken Bugün ve sekmelerden gizlenir. Tohumlar birikmeye devam eder.",
       {
@@ -277,7 +277,7 @@
     ],
     "ru": [
       "Поливается сам",
-      "Твоя таблетка поливает сад, когда ты её принимаешь.",
+      "Отметка поливает сад за тебя.",
       "Показывать сад",
       "Выключено скрывает его из Сегодня и вкладок. Семена продолжают копиться.",
       {
@@ -290,7 +290,7 @@
     ],
     "uk": [
       "Поливається сам",
-      "Твоя пігулка поливає сад, коли ти її приймаєш.",
+      "Відмітка поливає сад за тебе.",
       "Показати сад",
       "Вимкнено приховує його із Сьогодні та вкладок. Насіння продовжує накопичуватися.",
       {
@@ -303,7 +303,7 @@
     ],
     "ar": [
       "تسقي نفسها",
-      "حبتك تسقي الحديقة عندما تأخذينها.",
+      "التسجيل يسقي الحديقة نيابةً عنكِ.",
       "إظهار الحديقة",
       "عند الإيقاف، تُخفى عن اليوم وعلامات التبويب. تستمر البذور بالتزايد.",
       {
@@ -318,7 +318,7 @@
     ],
     "ur": [
       "خود بخود پانی دیتا ہے",
-      "آپ کی گولی باغ کو پانی دیتی ہے جب آپ اسے لیتی ہیں۔",
+      "ایک اندراج آپ کے لیے باغ کو پانی دے دیتا ہے۔",
       "باغ دکھائیں",
       "آف کرنے سے یہ آج اور ٹیبز سے چھپ جاتا ہے۔ بیج جمع ہوتے رہتے ہیں۔",
       {
@@ -329,7 +329,7 @@
     ],
     "hi": [
       "खुद पानी देता है",
-      "आपकी गोली बगीचे को पानी देती है जब आप इसे लेती हैं।",
+      "एक एंट्री आपके लिए बगीचे को पानी दे देती है।",
       "बगीचा दिखाएं",
       "बंद करने पर यह आज और टैब्स से छिप जाता है। बीज जुड़ते रहते हैं।",
       {
@@ -340,7 +340,7 @@
     ],
     "mr": [
       "स्वतः पाणी घालते",
-      "तुमची गोळी बागेला पाणी घालते, जेव्हा तुम्ही ती घेता.",
+      "एक नोंद तुमच्यासाठी बागेला पाणी घालते.",
       "बाग दाखवा",
       "बंद केल्यास ते आज आणि टॅबमधून लपते. बिया साठत राहतात.",
       {
@@ -351,7 +351,7 @@
     ],
     "gu": [
       "પોતે પાણી આપે છે",
-      "તમારી ગોળી બગીચાને પાણી આપે છે જ્યારે તમે તે લો છો.",
+      "એક નોંધથી તમારા બગીચાને પાણી મળી જાય છે.",
       "બગીચો બતાવો",
       "બંધ કરવાથી તે આજે અને ટૅબ્સમાંથી છુપાઈ જાય છે. બીજ ઉમેરાતા રહે છે.",
       {
@@ -362,7 +362,7 @@
     ],
     "pa": [
       "ਆਪੇ ਪਾਣੀ ਦਿੰਦਾ ਹੈ",
-      "ਤੁਹਾਡੀ ਗੋਲੀ ਬਗੀਚੇ ਨੂੰ ਪਾਣੀ ਦਿੰਦੀ ਹੈ ਜਦੋਂ ਤੁਸੀਂ ਇਹ ਲੈਂਦੇ ਹੋ।",
+      "ਦਰਜ ਕਰਨ ਨਾਲ ਤੁਹਾਡੇ ਬਗੀਚੇ ਨੂੰ ਪਾਣੀ ਮਿਲ ਜਾਂਦਾ ਹੈ।",
       "ਬਗੀਚਾ ਦਿਖਾਓ",
       "ਬੰਦ ਕਰਨ ਨਾਲ ਇਹ ਅੱਜ ਅਤੇ ਟੈਬਾਂ ਤੋਂ ਲੁਕ ਜਾਂਦਾ ਹੈ। ਬੀਜ ਜੁੜਦੇ ਰਹਿੰਦੇ ਹਨ।",
       {
@@ -373,7 +373,7 @@
     ],
     "bn": [
       "নিজেই জল দেয়",
-      "আপনার পিল বাগানে জল দেয় যখন আপনি এটা খান।",
+      "টিক দিলেই আপনার বাগানে জল দেওয়া হয়ে যায়।",
       "বাগান দেখান",
       "বন্ধ করলে এটি আজ ও ট্যাব থেকে লুকিয়ে যায়। বীজ জমতে থাকে।",
       {
@@ -384,7 +384,7 @@
     ],
     "or": [
       "ଏହା ଆପେ ପାଣି ଦିଏ",
-      "ଆପଣଙ୍କ ବଟିକା ବଗିଚାକୁ ପାଣି ଦିଏ ଯେତେବେଳେ ଆପଣ ଏହାକୁ ଖାଆନ୍ତି।",
+      "ଗୋଟିଏ ଦର୍ଜ ଆପଣଙ୍କ ପାଇଁ ବଗିଚାକୁ ପାଣି ଦିଏ।",
       "ବଗିଚା ଦେଖାଅ",
       "ବନ୍ଦ କଲେ ଏହା ଆଜି ଓ ଟାବ୍‌ଗୁଡ଼ିକରୁ ଛପିଯାଏ। ମଞ୍ଜି ବଢ଼ିଚାଲେ।",
       {
@@ -395,7 +395,7 @@
     ],
     "ta": [
       "தானாகவே நீர் ஊற்றும்",
-      "நீங்கள் எடுக்கும்போது உங்கள் மாத்திரை தோட்டத்திற்கு நீர் ஊற்றும்.",
+      "ஒரு பதிவு உங்களுக்காக தோட்டத்திற்கு நீர் ஊற்றும்.",
       "தோட்டத்தைக் காட்டு",
       "அணைத்தால் இது இன்று மற்றும் தாவல்களில் இருந்து மறைகிறது. விதைகள் தொடர்ந்து சேரும்.",
       {
@@ -406,7 +406,7 @@
     ],
     "te": [
       "తనంతట తానే నీరు పోస్తుంది",
-      "మీరు తీసుకున్నప్పుడు మీ మాత్ర తోటకు నీరు పోస్తుంది.",
+      "ఒక నమోదు మీ కోసం తోటకు నీరు పోస్తుంది.",
       "తోటను చూపించు",
       "ఆఫ్ చేస్తే ఇది ఈరోజు మరియు ట్యాబ్‌ల నుండి దాక్కుంటుంది. విత్తనాలు పెరుగుతూనే ఉంటాయి.",
       {
@@ -417,7 +417,7 @@
     ],
     "kn": [
       "ತಾನಾಗಿಯೇ ನೀರು ಹಾಕುತ್ತದೆ",
-      "ನೀವು ತೆಗೆದುಕೊಂಡಾಗ ನಿಮ್ಮ ಮಾತ್ರೆ ತೋಟಕ್ಕೆ ನೀರು ಹಾಕುತ್ತದೆ.",
+      "ಒಂದು ದಾಖಲು ನಿಮಗಾಗಿ ತೋಟಕ್ಕೆ ನೀರು ಹಾಕುತ್ತದೆ.",
       "ತೋಟ ತೋರಿಸು",
       "ಆಫ್ ಮಾಡಿದರೆ ಇದು ಇಂದು ಮತ್ತು ಟ್ಯಾಬ್‌ಗಳಿಂದ ಮರೆಯಾಗುತ್ತದೆ. ಬೀಜಗಳು ಸೇರುತ್ತಲೇ ಇರುತ್ತವೆ.",
       {
@@ -428,7 +428,7 @@
     ],
     "ml": [
       "സ്വയം നനയ്ക്കുന്നു",
-      "നിങ്ങൾ കഴിക്കുമ്പോൾ നിങ്ങളുടെ ഗുളിക പൂന്തോട്ടത്തെ നനയ്ക്കുന്നു.",
+      "ഒരു രേഖപ്പെടുത്തൽ നിങ്ങൾക്കായി പൂന്തോട്ടം നനയ്ക്കും.",
       "പൂന്തോട്ടം കാണിക്കുക",
       "ഓഫ് ചെയ്താൽ ഇത് ഇന്ന് എന്നതിൽ നിന്നും ടാബുകളിൽ നിന്നും മറയും. വിത്തുകൾ കൂടിക്കൊണ്ടിരിക്കും.",
       {
@@ -439,7 +439,7 @@
     ],
     "id": [
       "Menyiram sendiri",
-      "Pilmu menyiram taman saat kamu meminumnya.",
+      "Check-in menyiram taman untukmu.",
       "Tampilkan taman",
       "Nonaktif menyembunyikannya dari Hari Ini dan tab. Benih tetap bertambah.",
       {
@@ -449,7 +449,7 @@
     ],
     "ms": [
       "Menyiram sendiri",
-      "Pil anda menyiram taman apabila anda meminumnya.",
+      "Pengesahan menyiram taman untuk anda.",
       "Tunjukkan taman",
       "Dimatikan menyembunyikannya daripada Hari Ini dan tab. Benih terus bertambah.",
       {
@@ -459,7 +459,7 @@
     ],
     "vi": [
       "Tự tưới nước",
-      "Viên thuốc của bạn tưới khu vườn khi bạn uống nó.",
+      "Chỉ cần điểm danh, khu vườn sẽ được tưới giúp bạn.",
       "Hiện khu vườn",
       "Tắt sẽ ẩn nó khỏi Hôm nay và các thẻ. Hạt giống vẫn tiếp tục tích lũy.",
       {
@@ -469,7 +469,7 @@
     ],
     "th": [
       "รดน้ำให้ตัวเอง",
-      "ยาของคุณรดน้ำให้สวนตอนที่คุณกินมัน",
+      "เช็กอินแล้วสวนจะได้รับการรดน้ำให้เอง",
       "แสดงสวน",
       "ปิดจะซ่อนไว้จากวันนี้และแท็บ เมล็ดยังสะสมต่อไป",
       {
@@ -479,7 +479,7 @@
     ],
     "ja": [
       "自分で水やりします",
-      "ピルを飲むと、ガーデンに水やりされます。",
+      "記録すると、ガーデンに水やりされます。",
       "ガーデンを表示",
       "オフにすると今日とタブから隠れます。タネは引き続き増えます。",
       {
@@ -489,7 +489,7 @@
     ],
     "ko": [
       "스스로 물을 줘요",
-      "약을 먹으면 정원에 물을 줘요.",
+      "체크하면 정원에 물을 줘요.",
       "정원 보기",
       "끄면 오늘과 탭에서 숨겨져요. 씨앗은 계속 쌓여요.",
       {
@@ -499,7 +499,7 @@
     ],
     "zh-Hans": [
       "自动浇水",
-      "服药后会给花园浇水。",
+      "打卡后会自动给花园浇水。",
       "显示花园",
       "关闭后，它会从「今天」和标签页中隐藏。种子仍会持续增加。",
       {
@@ -509,7 +509,7 @@
     ],
     "zh-Hant": [
       "自動澆水",
-      "服藥後會幫花園澆水。",
+      "打卡後會自動幫花園澆水。",
       "顯示花園",
       "關閉後，它會從「今天」和標籤中隱藏。種子仍會持續累積。",
       {

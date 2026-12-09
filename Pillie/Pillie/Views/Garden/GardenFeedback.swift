@@ -4,11 +4,13 @@ import UIKit
 /// The garden's touch language, by the prototype's names (`HAP` in the engine): a tick when a
 /// finger meets a leaf, a tap for every drop that lands, and when a plant drinks a soft knock as it
 /// perks up, a medium one as it grows, and the success beat as a bloom opens. The shears snip
-/// with a rigid knock.
+/// with a rigid knock. Stepping back from a shelf is a soft tap as it sets off and a light one
+/// as it settles on the wall.
 @MainActor
 final class GardenFeedback {
     private let selection = UISelectionFeedbackGenerator()
     private let soft = UIImpactFeedbackGenerator(style: .soft)
+    private let light = UIImpactFeedbackGenerator(style: .light)
     private let medium = UIImpactFeedbackGenerator(style: .medium)
     private let rigid = UIImpactFeedbackGenerator(style: .rigid)
     private let notification = UINotificationFeedbackGenerator()
@@ -41,6 +43,17 @@ final class GardenFeedback {
 
     func lift() {
         soft.impactOccurred()
+    }
+
+    /// The shelf sets off home. Readies the tap for its landing, a third of a second on.
+    func stepsBack() {
+        soft.impactOccurred()
+        light.prepare()
+    }
+
+    /// The shelf is seated on the wall again.
+    func seated() {
+        light.impactOccurred()
     }
 
     /// One tap for each drop that landed this frame, spread over the frame so two never land as
