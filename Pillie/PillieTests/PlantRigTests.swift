@@ -116,17 +116,17 @@ struct PlantRigTests {
 
     @Test func wateringFeedsThePotAndBeadsALeaf() throws {
         let result = try water(soil: Vec2(x: 0, y: 0), shelfY: 60)
-        expectNear(result.water, 0.8164, 1e-3)
-        expectNear(result.wet, 0.916, 1e-3)
-        #expect(result.beads == 1)
-        #expect(result.patters == 17)
+        expectNear(result.water, 1.1236, 1e-3)
+        expectNear(result.wet, 0.914, 1e-3)
+        #expect(result.beads == 2)
+        #expect(result.patters == 60)
     }
 
     @Test func wateringLandsTheSameWhereverThePotStands() throws {
         let result = try water(soil: Vec2(x: 200, y: 300), shelfY: 360)
-        expectNear(result.water, 0.8164, 1e-3)
-        #expect(result.beads == 1)
-        #expect(result.patters == 17)
+        expectNear(result.water, 1.1236, 1e-3)
+        #expect(result.beads == 2)
+        #expect(result.patters == 60)
     }
 
     @Test func placementMapsSceneToRigSpace() {
@@ -219,10 +219,10 @@ struct PlantRigTests {
             clock += dt
             if f < 60 {
                 water.emit(at: Vec2(x: soil.x - 70 + 140 * Double(f) / 59, y: soil.y - 260), velocity: Vec2(x: 6, y: 90),
-                           radius: 2.4)
+                           radius: 2.4, shelf: 0)
             }
             rig.step(dt: dt, time: clock, wind: 0, floor: at.floor)
-            patters += water.step(dt: dt, time: clock, plants: [(rig, at)], shelves: [shelfY + 3]).patters
+            patters += water.step(dt: dt, plants: [GardenWater.Plant(rig: rig, at: at, shelf: 0)], shelves: [shelfY + 3]).landings.count
             rig.pose()
         }
         return (rig.water, rig.wet, rig.chains.reduce(0) { $0 + $1.beads.count }, patters)

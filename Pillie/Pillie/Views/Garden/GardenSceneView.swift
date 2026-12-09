@@ -79,6 +79,9 @@ struct GardenSceneView: View {
                 PlantPainter.draw(living.rig, at: living.placement, in: &row)
             }
         }
+        for index in pots {
+            scene.waterMark(of: index)?.draw(on: layout.potFrame(index), calm: scene.isCalm, in: &row)
+        }
     }
 
     private func potElement(_ pot: Int) -> some View {

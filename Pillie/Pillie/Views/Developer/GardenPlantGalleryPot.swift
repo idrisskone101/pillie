@@ -96,11 +96,11 @@ final class GardenPlantGalleryPot {
             let reach = placement.potWidth * 0.5
             water.emit(
                 at: Vec2(x: placement.soil.x + .random(in: -reach...reach), y: 4),
-                velocity: Vec2(x: .random(in: -6...6), y: 90 * potWidth / 86), radius: 2.4
+                velocity: Vec2(x: .random(in: -6...6), y: 90 * potWidth / 86), radius: 2.4, shelf: 0
             )
         }
         rig.step(dt: dt, time: time, wind: 0, finger: finger, floor: placement.floor)
-        water.step(dt: dt, time: time, plants: [(rig, placement)], shelves: [placement.shelfY + 3])
+        water.step(dt: dt, plants: [GardenWater.Plant(rig: rig, at: placement, shelf: 0)], shelves: [placement.shelfY + 3])
         if rig.water >= 1 {
             rig.water = 0
             rig.regrow()

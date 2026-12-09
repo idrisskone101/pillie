@@ -66,9 +66,14 @@ const fmt = w => Object.entries(w).map(([g, v]) =>
 const rounding = measure(js32, js64, () => ({ pos: Infinity, ang: Infinity, scale: Infinity }));
 const unsteady = measure(js32, js64, g => bounds[g]).failed;
 for (const name of rounding.failed) unsteady.delete(name);
-const logic = measure(js64, swift, () => bounds.exact);
-const shipped = measure(js32, swift, g => bounds[g], unsteady);
+// The app's water left the prototype's on purpose after the first phone test: a drop lands on the
+// soil and the board as lines it falls through, a splash keeps its drop's water, and every drop is
+// counted. `scripts/garden-pour/run.sh` checks the water now.
+const departed = new Set(Object.keys(js32).filter(name => name.startsWith('water ')));
+const logic = measure(js64, swift, () => bounds.exact, departed);
+const shipped = measure(js32, swift, g => bounds[g], new Set([...unsteady, ...departed]));
 console.log(`engine float32 vs float64 (yardstick):\n  ${fmt(rounding.worst)}${rounding.failures.length ? `\n  exact-field differences: ${rounding.failures.length}` : ''}`);
+console.log(`  not compared, the app's water is its own: ${departed.size} water cases`);
 for (const name of unsteady) console.log(`  engine float32 and float64 disagree past the bound, judged by float64 only: ${name}`);
 console.log(`swift vs engine float64 (logic parity, bound 1e-3 pt / 1e-4 rad):\n  ${fmt(logic.worst)}`);
 console.log(`swift vs engine float32 (bound 0.75 pt / 0.02 rad):\n  ${fmt(shipped.worst)}`);

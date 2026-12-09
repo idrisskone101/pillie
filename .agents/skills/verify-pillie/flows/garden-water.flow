@@ -1,4 +1,5 @@
-# Watering (ENG-288) beside board section 6: the can poured by hand over one pot, Water the
+# Watering (ENG-288) beside board section 6: the can poured by hand over a pot on the lowest
+# shelf, on the next shelf and up close, each pot's drop turning to a tick, Water the
 # rest raining down four shelves, an empty can dragged anyway, and a garden that waters
 # itself with no can in the tray. The last line turns the garden switch off.
 launch
@@ -15,14 +16,44 @@ expect label "Water all"
 sleep 2
 shot can-full
 
-# The rose hangs about 37 pt left of the finger and 54 pt above it, so the finger ends right
-# of and under pot 0 to pour onto its soil.
-drag gardenCan gardenPot0 37 40 4
+# The water comes down on the finger. Pot 0 is on the lowest shelf with a planted shelf above
+# it: the finger goes straight to the pot, and the shelf above takes none of the water.
+drag gardenCan gardenPot0 0 0 4
 wait label "Daisy, Sprout" 10
-expect text "plants to go"
+wait text "9 plants to go" 10
 expect label "Water the rest"
 sleep 1
 shot poured-by-hand
+
+# The next shelf up, finger on the face of the pot. Pot 5 sits over pot 0, which has drunk:
+# a can carried up past a thirsty pot on the lowest shelf waters that one too on the way.
+drag gardenCan gardenPot5 0 20 4
+wait text "8 plants to go" 10
+sleep 3
+shot poured-second-shelf
+
+# Up close, on the pot in the middle of the same shelf.
+tap --id gardenPot7
+wait id gardenCloserTitle 10
+wait text "Shelf 2" 10
+sleep 2
+shot closer-before
+# In points, because two elements carry the id `gardenCan` up close (the wall's tray stays in
+# the outline). The can stands at 80,778 up close and the middle pot's face is at 201,600.
+touch -x 80 -y 778 --down
+touch -x 120 -y 720 --down
+touch -x 160 -y 660 --down
+touch -x 201 -y 600 --down
+sleep 3
+touch -x 201 -y 600 --up
+wait text "7 plants to go" 10
+sleep 1
+shot closer-poured
+tap --id gardenCloserBack
+gone id gardenCloserTitle 10
+wait text "7 plants to go" 10
+sleep 2
+shot wall-three-watered
 
 tap --id gardenWaterAll
 wait text "of 4" 3

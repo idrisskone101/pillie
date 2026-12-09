@@ -191,5 +191,40 @@ struct GardenWateringTests {
         #expect(garden.plants[2]?.stage == .sprout)
         #expect(garden.plants[9]?.stage == .sprout)
     }
+
+    // MARK: - The mark on each pot
+
+    @Test("With water in the can a plant waits for it until it is poured, then has had it")
+    func thirstFollowsTheCan() {
+        var garden = Self.garden(plants: 2)
+        #expect(garden.thirst(of: 0) == .waiting)
+        #expect(garden.thirst(of: 1) == .waiting)
+        garden.pour(0)
+        #expect(garden.thirst(of: 0) == .watered)
+        #expect(garden.thirst(of: 1) == .waiting)
+    }
+
+    @Test("An empty pot and an empty can have no mark")
+    func nothingToMark() {
+        #expect(Self.garden(plants: 2).thirst(of: 2) == nil)
+        var garden = Garden()
+        garden.debugSet(seeds: 100)
+        #expect(garden.thirst(of: 0) == nil)
+    }
+
+    // MARK: - Which shelf a held can pours on
+
+    @Test("A finger on a pot, on its plant or just under its board pours on that shelf, whatever hangs above")
+    func canAimsAtTheShelfUnderTheFinger() {
+        let layout = GardenLayout(width: 390, shelves: 4, hasLockedShelf: false, viewport: 600)
+        for shelf in 0..<4 {
+            let soil = layout.soilPoint(shelf * Garden.potsPerShelf + 2).y
+            #expect(layout.shelf(pouredOnAt: soil) == shelf)
+            #expect(layout.shelf(pouredOnAt: soil - 40) == shelf)
+            #expect(layout.shelf(pouredOnAt: layout.surfaceY(shelf: shelf) + 20) == shelf)
+        }
+        #expect(layout.shelf(pouredOnAt: -50) == 3)
+        #expect(layout.shelf(pouredOnAt: layout.height + 50) == 0)
+    }
 }
 #endif
