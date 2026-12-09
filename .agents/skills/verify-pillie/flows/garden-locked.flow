@@ -1,0 +1,43 @@
+# The Garden tab with no Pillie Plus (ENG-304): the locked screen, its own wall still and
+# dimmed behind it, the upsell sheet, and Plus coming back.
+launch
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+
+openurl "pillie://debug/garden?days=9&plus=off"
+wait id gardenLockedButton 10
+wait id gardenLockedLine 10
+expect-not id gardenCan
+expect-not id gardenShears
+expect-not id gardenSeeds
+expect label "Seeds, 2"
+shot locked-wall
+
+# The wall behind the card is a picture only: a tap on a pot does nothing.
+tap -x 100 -y 420
+expect id gardenLockedButton
+
+tap --id gardenLockedButton
+wait text Garden 10
+wait text "Not now" 10
+shot plus-sheet
+tap --label "Not now"
+
+tap --label Today
+wait text Today 10
+gesture scroll-down
+expect-not id homeGardenCard
+shot home-no-garden
+
+openurl pillie://debug/garden?days=9
+wait id gardenCan 10
+expect label "Daisy, In bloom"
+expect label "Seeds, 2"
+shot open-again
+
+openurl "pillie://debug/garden?days=0&plus=off"
+wait id gardenLockedButton 10
+expect-not id gardenPot5
+shot locked-never-planted
+
+openurl pillie://debug/garden?switch=off

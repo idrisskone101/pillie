@@ -28,6 +28,11 @@ final class GardenStore {
     /// it is on screen after being shown again. The screen takes it and sets it back to nil.
     var seedsSavedToast: Int?
 
+    /// What the tab shows. The one place this is worked out for the app.
+    var access: GardenAccess {
+        GardenAccess(switchIsOn: GardenSwitch.isOn, isHidden: garden.isHidden, hasPlus: !garden.isLocked)
+    }
+
     @ObservationIgnored private let defaults: UserDefaults
 
     private static let storageKey = "garden.v2"

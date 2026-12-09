@@ -65690,6 +65690,544 @@
           }
         }
       }
+    },
+    "paywall.feature.garden.compact": {
+      "comment": "Compact feature title for the garden on chips, the Plus list and the Plus sheet [paywall]",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garden"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giardino"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jardin"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jardín"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jardim"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuin"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trädgård"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Have"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hage"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puutarha"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jardim"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jardí"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ogród"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zahrada"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сад"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сад"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ガーデン"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "정원"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taman"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grădină"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Záhrada"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สวน"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "花园"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बगीचा"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vrt"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kert"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bahçe"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "தோட்டம்"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taman"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحديقة"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khu vườn"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "বাগান"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "باغ"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vrt"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Κήπος"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "తోట"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "花園"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "બગીચો"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ತೋಟ"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "പൂന്തോട്ടം"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बाग"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ବଗିଚା"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਬਗੀਚਾ"
+          }
+        }
+      }
+    },
+    "paywall.upsell.garden.body": {
+      "comment": "Garden plus-gate body",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your watering can fills each day you stay on track. With Plus you plant seeds and watch them grow."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo annaffiatoio si riempie ogni giorno in cui resti in regola. Con Plus pianti i semi e li guardi crescere."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Gießkanne füllt sich an jedem Tag, an dem du dranbleibst. Mit Plus pflanzt du Samen und siehst ihnen beim Wachsen zu."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton arrosoir se remplit chaque jour où tu tiens le rythme. Avec Plus, tu plantes des graines et tu les regardes pousser."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu regadera se llena cada día que sigues al día. Con Plus plantas semillas y las ves crecer."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu regador enche a cada dia que você fica em dia. Com o Plus, você planta sementes e vê elas crescerem."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je gieter vult zich elke dag dat je op schema blijft. Met Plus plant je zaadjes en zie je ze groeien."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din vattenkanna fylls varje dag du håller rutinen. Med Plus planterar du frön och ser dem växa."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din vandkande fyldes hver dag, du holder rytmen. Med Plus planter du frø og ser dem vokse."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vannkannen din fylles hver dag du holder rutinen. Med Plus planter du frø og ser dem vokse."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kastelukannusi täyttyy jokaisena päivänä, jona pysyt rytmissä. Plussalla istutat siemeniä ja näet niiden kasvavan."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O teu regador enche em cada dia em que te manténs em dia. Com o Plus, plantas sementes e vês-nas crescer."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La teva regadora s'omple cada dia que segueixes al dia. Amb Plus plantes llavors i les veus créixer."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twoja konewka napełnia się każdego dnia, w którym trzymasz rytm. Z Plus sadzisz nasiona i patrzysz, jak rosną."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoje konev se naplní každý den, kdy držíš rytmus. S Plus sázíš semínka a díváš se, jak rostou."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Твоя лейка наполняется каждый день, когда ты не сбиваешься с графика. С Plus ты сажаешь семена и смотришь, как они растут."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Твоя лійка наповнюється кожного дня, коли ти тримаєш графік. З Plus ти садиш насіння і дивишся, як воно росте."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "続けられた日ごとに、じょうろに水がたまります。Plusなら、種をまいて育つ様子を見守れます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "꾸준히 챙긴 날마다 물뿌리개가 채워져요. Plus가 있으면 씨앗을 심고 자라는 모습을 볼 수 있어요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penyiram anda terisi setiap hari anda kekal mengikut jadual. Dengan Plus, anda menanam benih dan melihatnya tumbuh."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stropitoarea ta se umple în fiecare zi în care ții ritmul. Cu Plus plantezi semințe și le vezi cum cresc."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoja krhla sa naplní každý deň, keď držíš rytmus. S Plus sadíš semienka a pozeráš sa, ako rastú."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บัวรดน้ำของคุณจะเต็มทุกวันที่คุณทำได้ตามแผน เมื่อมี Plus คุณจะปลูกเมล็ดและดูมันเติบโตได้"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每坚持一天，你的浇水壶就会装满。有了 Plus，你可以播下种子，看着它们长大。"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जिस दिन आप नियम पर बने रहते हैं, उस दिन आपका पानी का डिब्बा भर जाता है। Plus के साथ आप बीज लगाते हैं और उन्हें बढ़ते देखते हैं।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoja kanta za zalijevanje puni se svaki dan kad držiš ritam. Uz Plus sadiš sjemenke i gledaš kako rastu."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A locsolókannád minden nap megtelik, amikor tartod a ritmust. A Plusszal magokat ültetsz, és nézed, ahogy nőnek."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzenini koruduğun her gün sulama kabın dolar. Plus ile tohum eker ve büyümelerini izlersin."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "நீங்கள் தவறாமல் தொடரும் ஒவ்வொரு நாளும் உங்கள் தண்ணீர் குவளை நிரம்பும். Plus உடன் நீங்கள் விதைகளை நட்டு, அவை வளர்வதைப் பார்க்கலாம்."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penyiram tanamanmu terisi setiap hari kamu tetap sesuai jadwal. Dengan Plus, kamu menanam benih dan melihatnya tumbuh."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمتلئ إبريق الريّ في كل يوم تلتزمين فيه بموعدك. مع Plus تزرعين البذور وتشاهدينها تنمو."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bình tưới của bạn đầy lên mỗi ngày bạn giữ đúng lịch. Với Plus, bạn gieo hạt và ngắm chúng lớn lên."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "যেদিন তুমি নিয়ম ধরে রাখো, সেদিন তোমার জলের ঝারি ভরে ওঠে। Plus থাকলে তুমি বীজ লাগাও আর সেগুলোকে বড় হতে দেখো।"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جس دن آپ پابندی برقرار رکھتی ہیں، اس دن آپ کا پانی کا فوارہ بھر جاتا ہے۔ Plus کے ساتھ آپ بیج لگاتی ہیں اور انہیں بڑھتے دیکھتی ہیں۔"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoja zalivalka se napolni vsak dan, ko držiš ritem. S Plus sadiš semena in gledaš, kako rastejo."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το ποτιστήρι σου γεμίζει κάθε μέρα που κρατάς τον ρυθμό σου. Με το Plus φυτεύεις σπόρους και τους βλέπεις να μεγαλώνουν."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీరు క్రమం తప్పకుండా కొనసాగించే ప్రతి రోజూ మీ నీళ్ల డబ్బా నిండుతుంది. Plus తో మీరు విత్తనాలు నాటి, అవి పెరగడం చూస్తారు."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每堅持一天，你的澆水壺就會裝滿。有了 Plus，你可以播下種子，看著它們長大。"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમે નિયમિત રહો તે દરેક દિવસે તમારો પાણીનો ઝારો ભરાય છે. Plus સાથે તમે બીજ વાવો છો અને તેમને ઊગતાં જુઓ છો."
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನೀವು ತಪ್ಪದೆ ಮುಂದುವರಿಸುವ ಪ್ರತಿ ದಿನ ನಿಮ್ಮ ನೀರಿನ ಕ್ಯಾನ್ ತುಂಬುತ್ತದೆ. Plus ಜೊತೆ ನೀವು ಬೀಜಗಳನ್ನು ನೆಟ್ಟು, ಅವು ಬೆಳೆಯುವುದನ್ನು ನೋಡುತ್ತೀರಿ."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നിങ്ങൾ മുടങ്ങാതെ തുടരുന്ന ഓരോ ദിവസവും നിങ്ങളുടെ നനപ്പാത്രം നിറയും. Plus ഉണ്ടെങ്കിൽ നിങ്ങൾക്ക് വിത്തുകൾ നട്ട് അവ വളരുന്നത് കാണാം."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुम्ही नियम पाळता त्या प्रत्येक दिवशी तुमची झारी भरते. Plus सोबत तुम्ही बिया लावता आणि त्या वाढताना पाहता."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆପଣ ନିୟମିତ ରହୁଥିବା ପ୍ରତିଦିନ ଆପଣଙ୍କ ପାଣି ଝରା ଭରିଯାଏ। Plus ସହିତ ଆପଣ ମଞ୍ଜି ଲଗାନ୍ତି ଓ ସେଗୁଡ଼ିକୁ ବଢ଼ିବାର ଦେଖନ୍ତି।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਜਿਸ ਦਿਨ ਤੁਸੀਂ ਨਿਯਮ ਬਣਾਈ ਰੱਖਦੇ ਹੋ, ਉਸ ਦਿਨ ਤੁਹਾਡਾ ਪਾਣੀ ਦਾ ਫੁਹਾਰਾ ਭਰ ਜਾਂਦਾ ਹੈ। Plus ਨਾਲ ਤੁਸੀਂ ਬੀਜ ਲਗਾਉਂਦੇ ਹੋ ਅਤੇ ਉਨ੍ਹਾਂ ਨੂੰ ਵਧਦੇ ਦੇਖਦੇ ਹੋ।"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

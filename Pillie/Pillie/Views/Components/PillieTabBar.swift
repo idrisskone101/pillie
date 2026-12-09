@@ -217,9 +217,9 @@ private struct MainTabs: View {
     @Environment(\.modelContext) private var modelContext
     private let performanceTier = PerformanceTier.current
 
-    /// The garden's tab shows while the switch is on and the garden is not hidden. A locked garden keeps it.
+    /// The garden's tab shows unless the garden is off. A locked garden keeps it.
     private var tabs: [PillieTab] {
-        garden?.garden.isHidden == false ? PillieTab.allCases : PillieTab.allCases.filter { $0 != .garden }
+        (garden?.access ?? .off) == .off ? PillieTab.allCases.filter { $0 != .garden } : PillieTab.allCases
     }
 
     var body: some View {
@@ -357,7 +357,7 @@ private struct MainTabs: View {
     private func paneContent(for tab: PillieTab) -> some View {
         switch tab {
         case .home: HomeView()
-        case .garden: GardenView()
+        case .garden: GardenTab()
         case .history: HistoryView()
         case .settings: SettingsView()
         }

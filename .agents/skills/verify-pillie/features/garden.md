@@ -220,15 +220,32 @@ status row's words):
 | A full wall of thirty | `pillie://debug/garden?full=1` | Seeds, 2 | `#gardenPot0` "Daisy, Seed", `#gardenPot1` "Tomato, Sprout", `#gardenPot4` "Daisy, In bloom", `#gardenPot29` "Tomato, Ripe" | Can is full |
 | Waters itself | `pillie://debug/garden?itself=1` | Seeds, 2 | `#gardenPot2` "Daisy, Bud" | Watered, or Watered at the time today's pill was taken. No `#gardenCan` |
 | Hidden | `pillie://debug/garden?hidden=1` | No Garden tab and no Home card: the link leaves the tab on show as it is | | |
-| No Pillie Plus | `pillie://debug/garden?plus=off` | Seeds, 2 | `#gardenPot2` "Daisy, Leaves" | All watered |
+| No Pillie Plus | `pillie://debug/garden?plus=off` | Seeds, 2 | Not reachable: `GardenLockedView` replaces the wall and tray (below) | n/a |
 | The real garden | `pillie://debug/garden?switch=on` | The saved garden's | The saved garden's | Follows the log |
 | A new real garden | `pillie://debug/garden?switch=on&reset=1` | Seeds, 5, or 6 if today is logged | Every one "Empty pot", five unless the current streak opens more shelves | You have 5 seeds, or Nothing to water once today is logged, or the shelves a streak opened (`garden-first.flow`) |
 
-A frozen garden reads "All watered" because no plant can take water. A hidden garden has no
+With no Pillie Plus the tab shows its own locked screen (below). A hidden garden has no
 tab and no Home card (ENG-299); `MainTabs` works the tabs out from the garden store, and a link
 or the Home card never selects a tab that is not shown. Settings turns it back on
 (`features/settings.md`), and the wall's toast says what was saved. `GardenTests`, `GardenMissedTests` and
 `GardenFirstDaysTests` build every state above from the same parser, so the table's values are proved on Linux.
+
+## Locked (no Pillie Plus)
+
+Every garden surface reads `GardenStore.access` (`GardenAccess`, from `GardenSwitch.isOn`,
+`garden.isHidden` and `!garden.isLocked`): `.off` and `.open` show `GardenView`, `.locked` shows
+`GardenLockedView` (`Views/Garden/GardenLockedView.swift`). The locked screen keeps the real
+header (`#gardenSeedChip`) over her own wall exactly as she left it, dimmed and still, with no
+can, shears, Seeds, or pot actions reachable. Under it, one line, `#gardenLockedLine`
+("Your garden is paused until you have Pillie Plus."), and one button, `#gardenLockedButton`
+("Get Pillie Plus"), which opens `PlusUpsellSheet(content: .garden)`.
+
+- `pillie://debug/garden?days=9&plus=off`: `#gardenLockedButton`, `#gardenLockedLine`, Seeds, 2.
+  No `#gardenCan`, `#gardenShears`, `#gardenSeeds`, or pot id.
+- `pillie://debug/garden?days=0&plus=off`: the same locked screen over a first shelf of five
+  empty pots, none of them reachable either.
+- Plus back (`pillie://debug/garden?days=9`, no `plus=off`): `GardenView` again, the wall as it
+  was.
 
 ## The seed menu (ENG-289)
 
@@ -505,3 +522,5 @@ names such a case and judges it by the float64 run only (green bean and coriande
   (`rm=1`): Water all with no rain, plants cross-fading, and the fade up close.
 - `garden-large-text.flow`: the Garden tab, the seed menu, the sheets and the Home card at the
   largest text size. Text on the wall itself (chips, labels up close) stays capped.
+- `garden-locked.flow`: the locked screen with no Pillie Plus, a tap on the dimmed wall doing
+  nothing, the upsell sheet, Plus coming back, and a locked garden never planted.

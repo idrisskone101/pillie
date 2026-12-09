@@ -20,7 +20,7 @@ struct HomeGardenCard: View {
     }
 
     var body: some View {
-        if !garden.isFrozen {
+        if gardenStore.access == .open {
             card.padding(.top, 16)
         }
     }

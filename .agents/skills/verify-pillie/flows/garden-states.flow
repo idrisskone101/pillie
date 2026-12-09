@@ -73,7 +73,7 @@ expect-not id homeGardenCard
 shot hidden
 
 openurl pillie://debug/garden?plus=off
-wait text "All watered" 10
+wait id gardenLockedButton 10
 shot no-plus
 
 openurl pillie://debug/garden?switch=off

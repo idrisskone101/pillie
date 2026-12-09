@@ -192,7 +192,7 @@ struct PaywallPlusIncludes: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        let perks = PilliePlusPerks.commerceKeys.map {
+        let perks = PilliePlusPerks.commerceKeys().map {
             PillieLocalization.string($0, table: "Commerce", locale: locale)
         }
         VStack(alignment: .leading, spacing: 10) {
