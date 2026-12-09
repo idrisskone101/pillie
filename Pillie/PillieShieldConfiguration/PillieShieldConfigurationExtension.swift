@@ -12,11 +12,11 @@ import UIKit
 
 final class PillieShieldConfigurationExtension: ShieldConfigurationDataSource {
     private enum Palette {
-        static let glassTint       = UIColor(red: 41/255,  green: 37/255,  blue: 36/255,  alpha: 0.35) // #292524
-        static let title           = UIColor(red: 253/255, green: 252/255, blue: 248/255, alpha: 1)    // #FDFCF8
-        static let subtitle        = UIColor(red: 253/255, green: 252/255, blue: 248/255, alpha: 0.78) // #FDFCF8
-        static let buttonBackground = UIColor(red: 253/255, green: 252/255, blue: 248/255, alpha: 1)    // #FDFCF8
-        static let buttonLabel      = UIColor(red: 41/255,  green: 37/255,  blue: 36/255,  alpha: 1)    // #292524
+        static let glassTint = UIColor(red: 41/255, green: 37/255, blue: 36/255, alpha: 0.35) // #292524
+        static let title = UIColor(red: 253/255, green: 252/255, blue: 248/255, alpha: 1) // #FDFCF8
+        static let subtitle = UIColor(red: 253/255, green: 252/255, blue: 248/255, alpha: 0.78) // #FDFCF8
+        static let buttonBackground = UIColor(red: 41/255, green: 37/255, blue: 36/255, alpha: 1) // #292524
+        static let buttonLabel = UIColor(red: 255/255, green: 183/255, blue: 178/255, alpha: 1) // #FFB7B2
     }
 
     private let defaults = AppGroupConstants.sharedDefaults
@@ -75,7 +75,7 @@ final class PillieShieldConfigurationExtension: ShieldConfigurationDataSource {
                 color: Palette.subtitle
             ),
             primaryButtonLabel: ShieldConfiguration.Label(
-                text: localized("shield.primary_action"),
+                text: "\(localized("shield.primary_action")) ✨",
                 color: Palette.buttonLabel
             ),
             primaryButtonBackgroundColor: Palette.buttonBackground
