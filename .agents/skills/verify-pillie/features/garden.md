@@ -47,3 +47,5 @@ following the streak until the app relaunches. Open `/plus-home` first.
 
 - `garden.flow`: the tab on day 9 with a full can, a tap on the can growing every plant,
   a packet dragged onto an empty pot, a garden two days missed, and German.
+- `garden-switch.flow`: the switch off (three tabs), on (four tabs, Garden third, the Garden
+  tab open), Settings and History from the four-tab bar, and off again.
