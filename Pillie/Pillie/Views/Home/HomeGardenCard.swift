@@ -28,7 +28,8 @@ struct HomeGardenCard: View {
     private var card: some View {
         let row = HomeGardenRow(garden, rest: gardenStore.rest(from: store), pillTakenAt: store.takenAt(on: store.today))
         return Button {
-            NotificationCenter.default.post(name: .pillieOpenTab, object: PillieTab.garden)
+            gardenStore.saw(.homeCardTapped(row.button == .water ? .pour : .open))
+            NotificationCenter.default.post(name: .pillieOpenTab, object: PillieTab.garden, userInfo: [GardenEvent.OpenSource.userInfoKey: GardenEvent.OpenSource.homeCard])
         } label: {
             VStack(spacing: 0) {
                 header

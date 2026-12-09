@@ -209,6 +209,15 @@ struct DayStamp: Codable, Comparable, Hashable {
         let parts = DateComponents(year: value / 10_000, month: value / 100 % 100, day: value % 100 + days)
         return calendar.date(from: parts).map { DayStamp($0, calendar: calendar) } ?? self
     }
+
+    /// Whole days from this day to `other`, negative when `other` is earlier.
+    func days(to other: DayStamp, calendar: Calendar = .current) -> Int {
+        func date(_ stamp: DayStamp) -> Date? {
+            calendar.date(from: DateComponents(year: stamp.value / 10_000, month: stamp.value / 100 % 100, day: stamp.value % 100))
+        }
+        guard let from = date(self), let to = date(other) else { return 0 }
+        return calendar.dateComponents([.day], from: from, to: to).day ?? 0
+    }
 }
 
 private extension RawRepresentable where RawValue == Int, Self: CaseIterable {

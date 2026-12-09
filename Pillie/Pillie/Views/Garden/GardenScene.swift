@@ -39,7 +39,7 @@ final class GardenScene {
     let water = GardenWater()
     /// Pots that took a watering: one that soaked up enough, or a shelf the rain has passed. The
     /// owner waters those that can still take it and answers with each plant that drank, as it now stands.
-    @ObservationIgnored var onWatered: ([Int]) -> [Int: GardenPlant] = { _ in [:] }
+    @ObservationIgnored var onWatered: ([Int], GardenPour) -> [Int: GardenPlant] = { _, _ in [:] }
 
     @ObservationIgnored private var displayScale: CGFloat = 3
     @ObservationIgnored private var calmMotion = false
@@ -378,7 +378,7 @@ final class GardenScene {
         feedback.rainStarts()
         let next = GardenRain(shelves: layout.shelves)
         guard !calmMotion, link != nil else {
-            waterPots(next.remaining.flatMap(Self.potIndices(on:)))
+            waterPots(next.remaining.flatMap(Self.potIndices(on:)), by: .rain)
             wake()
             return
         }
@@ -393,7 +393,7 @@ final class GardenScene {
         let finished = rain.advance(by: dt)
         self.rain = rain.shelf == nil ? nil : rain
         if rainingShelf != rain.shelf { rainingShelf = rain.shelf }
-        waterPots(finished.flatMap(Self.potIndices(on:)))
+        waterPots(finished.flatMap(Self.potIndices(on:)), by: .rain)
         if let shelf = rain.shelf { rainDrops(on: shelf) }
     }
 
@@ -402,7 +402,7 @@ final class GardenScene {
         guard let rain else { return }
         self.rain = nil
         rainingShelf = nil
-        waterPots(rain.remaining.flatMap(Self.potIndices(on:)))
+        waterPots(rain.remaining.flatMap(Self.potIndices(on:)), by: .rain)
     }
 
     private func rainDrops(on shelf: Int) {
@@ -455,13 +455,13 @@ final class GardenScene {
         pot.rig.water = 0
         pot.soakCooldown = 1.1
         pot.rig.regrow()
-        if let drink = waterPots([index]).first { feedback.drank(drink) }
+        if let drink = waterPots([index], by: .can).first { feedback.drank(drink) }
     }
 
     /// Hands pots to the owner to water, and sets each plant that drank growing toward where it
     /// now stands, so it never jumps.
     @discardableResult
-    private func waterPots(_ indices: [Int]) -> [GardenFeedback.Drink] {
+    private func waterPots(_ indices: [Int], by pour: GardenPour) -> [GardenFeedback.Drink] {
         guard !indices.isEmpty else { return [] }
         var drinks: [GardenFeedback.Drink] = []
         for index in indices {
@@ -469,7 +469,7 @@ final class GardenScene {
             pot.rig.regrow()
             pot.still = nil
         }
-        for (index, plant) in onWatered(indices) {
+        for (index, plant) in onWatered(indices, pour) {
             guard let pot = pots[index] else { continue }
             if let drink = Self.drink(from: pot.rig, to: plant) { drinks.append(drink) }
             pot.rig.growthTarget = plant.growth
@@ -621,11 +621,17 @@ final class GardenScene {
             return try PlantParts.bundled()
         } catch {
             Self.log.error("Garden parts did not open: \(String(describing: error), privacy: .public)")
+            // Every adopt asks again, and the shipped file stays broken for the whole launch.
+            if !Self.reportedPartsFailure {
+                Self.reportedPartsFailure = true
+                ProductAnalyticsTelemetry.live.trackError(.garden, error: error, context: ["operation": "parts"])
+            }
             return nil
         }
     }
 
     private static let log = Logger(subsystem: "com.idrisskone.pillie", category: "garden")
+    private static var reportedPartsFailure = false
 }
 
 private final class DisplayLinkTarget: NSObject {

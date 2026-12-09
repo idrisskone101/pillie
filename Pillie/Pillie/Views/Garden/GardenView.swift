@@ -95,11 +95,13 @@ struct GardenView: View {
         }
         .onChange(of: reduceMotion, initial: true) { closer.reducesMotion = reduceMotion }
         .onChange(of: gardenStore.isShowing) { closer.reset(on: scene) }
+        .onChange(of: closer.isNear) { if closer.isNear, let closeUp = closer.closeUp { gardenStore.saw(.shelfZoomed(shelf: closeUp.shelf + 1)) } }
         .onChange(of: garden.shelves) { closer.reset(on: scene) }
         .onAppear {
             closer.onCover = { [tabCapsule] in tabCapsule?.setCovered($0, fades: true) }
-            scene.onWatered = { pots in gardenStore.water(pots) }
+            scene.onWatered = { pots, pour in gardenStore.water(pots, by: pour) }
         }
+        .onChange(of: shelfOffer) { if let offer = shelfOffer { gardenStore.saw(.shelfOffer(offer)) } }
         .sheet(item: $shelfOffer, onDismiss: revealOpenedShelf) { offer in
             GardenShelfSheet(offer: offer, onOpen: openShelf)
         }
@@ -123,6 +125,7 @@ struct GardenView: View {
         .onChange(of: garden.canOffer) { _, offer in
             if let canSale, canSale.offer != offer { self.canSale = nil }
         }
+        .onChange(of: planting == .choosing) { if planting == .choosing { gardenStore.saw(.seedMenu) } }
         .sheet(isPresented: menuIsOpen) {
             SeedMenuView(garden: garden, onPlant: { planting = .carrying($0) })
         }
@@ -352,8 +355,9 @@ struct GardenView: View {
                 guard scene.shears != nil else { return }
                 let velocity = CGVector(dx: drag.velocity.width / camera.scale, dy: drag.velocity.height / camera.scale)
                 switch scene.moveShears(to: blade, velocity: velocity) {
-                case .trimmed:
+                case .trimmed(let pot):
                     say("garden.shears.cut")
+                    gardenStore.trimmed(pot)
                 case .atSoil(let pot):
                     cutAtSoil(pot)
                 case nil:

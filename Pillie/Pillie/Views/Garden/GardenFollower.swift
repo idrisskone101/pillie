@@ -22,6 +22,7 @@ struct GardenFollower: View {
     var body: some View {
         Color.clear
             .onChange(of: key, initial: true) { settle() }
+            .onChange(of: scenePhase) { if scenePhase == .background { garden.appLeft() } }
     }
 
     private var key: Key {

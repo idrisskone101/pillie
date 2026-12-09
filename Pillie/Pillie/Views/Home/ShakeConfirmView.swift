@@ -351,7 +351,7 @@ struct ShakeConfirmView: View {
     private func dismissed() {
         onDismiss()
         if opensGarden {
-            NotificationCenter.default.post(name: .pillieOpenTab, object: PillieTab.garden)
+            NotificationCenter.default.post(name: .pillieOpenTab, object: PillieTab.garden, userInfo: [GardenEvent.OpenSource.userInfoKey: GardenEvent.OpenSource.seedRow])
         }
     }
 
