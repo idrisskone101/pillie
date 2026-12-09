@@ -49,6 +49,8 @@ Flow steps (one per line):
   perf-launch N             N cold launches, ms from `simctl launch` to first settled ax tree
   frames WORKLOAD           Pillie/scripts/measure-frames.sh WORKLOAD (idle|tabs|calendar|week|fold|all|homescroll|gardenscroll|shake)
   note TEXT                 record a note in the report
+  drag FROM_ID TO_ID [DX DY [S]]   press on one element, move over S seconds (default 1) to
+                            another's center moved by DX, DY points, and lift
   tap … / swipe … / gesture … / touch … / type … / button … / key … / sleep N
                             axe batch steps, same syntax as `axe batch --step`
 
@@ -282,13 +284,23 @@ print(json.dumps(out))
 PY
 }
 
+# A slow swipe between two elements found by id, for drags that carry something (the garden's can).
+drag_between() {
+  local from to
+  dump "$OUT/.probe.json" || { echo "no ax tree"; return 1; }
+  from="$("$OUTLINE" "$OUT/.probe.json" --center id "$1")" || { echo "no on-screen element with id '$1'"; return 1; }
+  to="$("$OUTLINE" "$OUT/.probe.json" --center id "$2")" || { echo "no on-screen element with id '$2'"; return 1; }
+  local x=$(( ${to% *} + ${3:-0} )) y=$(( ${to#* } + ${4:-0} ))
+  axe swipe --udid "$UDID" --start-x "${from% *}" --start-y "${from#* }" --end-x "$x" --end-y "$y" --duration "${5:-1}"
+}
+
 run_pseudo() {
   local verb="$1" need=0
   shift
   # set -u would kill the runner on a missing $1 before any report is written.
   case "$verb" in
     shot|appearance|statusbar|openurl|push|record|log|expect|expect-not) need=1 ;;
-    privacy) need=2 ;;
+    privacy|drag) need=2 ;;
   esac
   (( $# >= need )) || { echo "$verb needs $need argument(s), got $#"; return 2; }
   case "$verb" in
@@ -378,6 +390,7 @@ run_pseudo() {
       cat "$OUT/frames.json"
       ;;
     note) : ;;
+    drag) drag_between "$@" ;;
     *) echo "unknown step: $verb"; return 2 ;;
   esac
 }
