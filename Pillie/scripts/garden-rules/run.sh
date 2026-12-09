@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Runs the garden's rule tests on Linux: GardenTypes.swift, Garden.swift and PlantKind.swift with
-# PillieTests/GardenTests.swift, linked in from the app. Needs only a Swift toolchain.
+# Runs the garden's rule tests on Linux: GardenTypes.swift, Garden.swift, PlantKind.swift and
+# GardenDebugSamples.swift with PillieTests/GardenTests.swift, linked in from the app. Needs only a
+# Swift toolchain. StreakWalk.swift and GardenDayWalk.swift stay out: StreakVerdict is built from
+# PillScheduleSnapshot, which needs the app.
 # Usage: scripts/garden-rules/run.sh [swift test arguments]
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"

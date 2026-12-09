@@ -25,14 +25,6 @@ struct GardenView: View {
         var target: Int?
     }
 
-    /// What settling reads from the pill store. When any of it changes, the garden catches up.
-    private struct StreakKey: Equatable {
-        let today: Date
-        let streak: Int
-        let isShowing: Bool
-        let isActive: Bool
-    }
-
     private var garden: Garden { gardenStore.garden }
     private var isRunning: Bool { gardenStore.isShowing && scenePhase == .active }
 
@@ -62,9 +54,6 @@ struct GardenView: View {
         .overlay(alignment: .topLeading) { floatingCan }
         .overlay(alignment: .topLeading) { floatingPacket }
         .background(PillieTheme.bg.ignoresSafeArea())
-        .onChange(of: StreakKey(today: store.today, streak: store.currentStreak, isShowing: gardenStore.isShowing, isActive: scenePhase == .active), initial: true) {
-            gardenStore.settle(from: store)
-        }
         .onChange(of: isRunning, initial: true) {
             scene.configure(displayScale: displayScale, calmMotion: reduceMotion)
             if isRunning { scene.start() } else { scene.stop() }

@@ -1,40 +1,108 @@
 #if DEBUG
 import Foundation
 
-extension Garden {
-    /// A garden grown by the real rules: `days` on track with everything planted and watered as
-    /// seeds allow, then `missed` days missed. With no missed days the last check-in is today's,
-    /// and `poured` says whether its water has gone on the plants yet.
-    static func sample(days: Int, missed: Int = 0, poured: Bool = false, today: DayStamp) -> Garden {
-        var garden = Garden()
-        let firstDay = today.advanced(by: missed > 0 ? -(days + missed) : 1 - days)
-        for index in 0..<days {
-            let day = firstDay.advanced(by: index)
-            garden.settle([GardenDay(day: day, kind: .onTrack, streak: index + 1)], today: day)
-            let wanted: PlantKind = index % 3 == 1 ? .tomato : .daisy
-            if let pot = (0..<garden.potCount).first(where: { garden.plants[$0] == nil }) {
-                if garden.plant(wanted, in: pot).isEmpty { garden.plant(.daisy, in: pot) }
-            }
-            guard index < days - 1 || poured || missed > 0 else { continue }
-            garden.pourAll()
+/// What `pillie://debug/garden` asks for, read from the link's query. Pure, so the Linux rule
+/// tests build every debug state from the same parser the link uses.
+enum GardenDebugLink: Equatable {
+    case off
+    /// The real garden, following the real log. `startOver` drops the saved garden first.
+    case on(startOver: Bool)
+    case sample(GardenDebugSample)
+
+    init(_ url: URL) {
+        let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+        let value = { (name: String) in query.last(where: { $0.name == name })?.value }
+        switch value("switch") {
+        case "off": self = .off
+        case "on": self = .on(startOver: value("reset") == "1")
+        default: self = .sample(GardenDebugSample(value))
         }
-        guard missed > 0 else { return garden }
-        let missedDays = (0..<missed).map {
-            GardenDay(day: today.advanced(by: $0 - missed), kind: .missed, streak: 0)
-        }
-        garden.settle(missedDays + [GardenDay(day: today, kind: .rest, streak: 0)], today: today)
-        return garden
     }
 }
 
-extension Garden {
-    /// The sample a debug link asked for. The tabs take it when they hear `pillieDebugGarden`,
-    /// or when they are built if the link also turned the garden on.
-    @MainActor static var pendingSample: Garden?
+/// A garden lived through the real rules from a log, opened once a day, then a few adjustments.
+struct GardenDebugSample: Equatable {
+    /// Oldest first. The last day is today.
+    var log: [GardenDay.Kind]
+    /// Today's water is already on the plants. Every earlier day's was poured.
+    var poured = false
+    var seeds: Int?
+    var shelves: Int?
+    /// Every shelf open and every pot planted, at every stage in turn.
+    var fillsEveryPot = false
+    var watersItself = false
+    var isHidden = false
+    var hasPlus = true
+
+    /// `log=TMR` spells the days out. Without it, `days` on track (9 by default), then `missed`
+    /// missed, then `rest` rest days, at least one after missed days so today is not missed.
+    init(_ value: (String) -> String?) {
+        func number(_ name: String) -> Int? { value(name).flatMap(Int.init).map { max($0, 0) } }
+        if let letters = value("log") {
+            log = letters.compactMap(GardenDay.Kind.init(letter:))
+        } else {
+            let missed = number("missed") ?? 0
+            log = Array(repeating: .onTrack, count: number("days") ?? 9)
+                + Array(repeating: .missed, count: missed)
+                + Array(repeating: .rest, count: max(number("rest") ?? 0, missed > 0 ? 1 : 0))
+        }
+        poured = value("water") == "poured"
+        seeds = number("seeds")
+        shelves = number("shelves")
+        fillsEveryPot = value("full") == "1"
+        watersItself = value("itself") == "1"
+        isHidden = value("hidden") == "1"
+        hasPlus = value("plus") != "off"
+    }
+
+    /// An empty log is a first visit: a new garden settled today as a rest day.
+    func garden(today: DayStamp) -> Garden {
+        let days = Self.days(log.isEmpty ? [.rest] : log, today: today)
+        var garden = Garden()
+        var onTrackDays = 0
+        for end in days.indices {
+            garden.settle(Array(days[...end]), today: days[end].day)
+            if days[end].kind == .onTrack {
+                let wanted: PlantKind = onTrackDays % 3 == 1 ? .tomato : .daisy
+                if let pot = (0..<garden.potCount).first(where: { garden.plants[$0] == nil }), garden.plant(wanted, in: pot).isEmpty {
+                    garden.plant(.daisy, in: pot)
+                }
+                onTrackDays += 1
+            }
+            if end < days.count - 1 || poured { garden.pourAll() }
+        }
+        if let shelves { garden.debugOpen(shelves: shelves) }
+        // Only these two can be drawn yet.
+        if fillsEveryPot { garden.debugFillEveryPot(with: [.daisy, .tomato], wateredOn: days[0].day.advanced(by: -1)) }
+        if let seeds { garden.debugSet(seeds: seeds) }
+        if watersItself { garden.setWatersItself(true) }
+        if isHidden { garden.setHidden(true, days: days, today: today) }
+        if !hasPlus { garden.follow(days, today: today, hasPlus: false) }
+        return garden
+    }
+
+    /// The streak counts the way the app's does: a rest day neither adds to it nor ends it.
+    private static func days(_ log: [GardenDay.Kind], today: DayStamp) -> [GardenDay] {
+        var run = 0
+        return log.enumerated().map { index, kind in
+            switch kind {
+            case .onTrack: run += 1
+            case .missed: run = 0
+            case .rest: break
+            }
+            return GardenDay(day: today.advanced(by: index + 1 - log.count), kind: kind, streak: run)
+        }
+    }
 }
 
-extension Notification.Name {
-    /// `Garden.pendingSample` is waiting. The tabs show it and stop following the streak.
-    static let pillieDebugGarden = Notification.Name("pillieDebugGarden")
+private extension GardenDay.Kind {
+    init?(letter: Character) {
+        switch letter {
+        case "T": self = .onTrack
+        case "M": self = .missed
+        case "R": self = .rest
+        default: return nil
+        }
+    }
 }
 #endif

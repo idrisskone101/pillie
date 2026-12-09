@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import os
 
 /// The saved garden. Views read `garden` and change it through here, so every change is kept.
 @MainActor
@@ -13,6 +14,9 @@ final class GardenStore {
     @ObservationIgnored private var followsStreak = true
 
     private static let storageKey = "garden.v2"
+    #if DEBUG
+    private static let logger = Logger(subsystem: "com.idrisskone.pillie", category: "garden")
+    #endif
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -21,11 +25,19 @@ final class GardenStore {
     }
 
     /// Works the garden out again from every day it has seen, so a day fixed in History reaches it.
-    func settle(from store: PillStore) {
-        guard followsStreak else { return }
-        let today = DayStamp(store.today)
-        let days = store.gardenDays(after: garden.firstDay.map { $0.advanced(by: -1) })
-        change { $0.settle(days, today: today) }
+    @discardableResult
+    func settle(from store: PillStore, hasPlus: Bool) -> [GardenChange] {
+        guard followsStreak else { return [] }
+        #if DEBUG
+        let start = ContinuousClock.now
+        #endif
+        let (days, today) = gardenDays(from: store)
+        let changes = change { $0.follow(days, today: today, hasPlus: hasPlus) }
+        #if DEBUG
+        let milliseconds = (ContinuousClock.now - start) / .milliseconds(1)
+        Self.logger.notice("garden settle: \(days.count) days, \(milliseconds, format: .fixed(precision: 1)) ms, \(changes.count) changes")
+        #endif
+        return changes
     }
 
     @discardableResult
@@ -43,11 +55,42 @@ final class GardenStore {
         !change { $0.buyNextShelf() }.isEmpty
     }
 
+    @discardableResult
+    func buyCan() -> Bool {
+        !change { $0.buyCan() }.isEmpty
+    }
+
+    @discardableResult
+    func remove(_ pot: Int) -> Bool {
+        !change { $0.remove(pot) }.isEmpty
+    }
+
+    func setWatersItself(_ on: Bool) {
+        change { $0.setWatersItself(on) }
+    }
+
+    func setHidden(_ on: Bool, from store: PillStore) {
+        let (days, today) = gardenDays(from: store)
+        change { $0.setHidden(on, days: days, today: today) }
+    }
+
+    /// The log from the garden's first day. A debug sample settles against none of it.
+    private func gardenDays(from store: PillStore) -> (days: [GardenDay], today: DayStamp) {
+        guard followsStreak else { return ([], garden.today ?? DayStamp(store.today)) }
+        return (store.gardenDays(after: garden.firstDay.map { $0.advanced(by: -1) }), DayStamp(store.today))
+    }
+
     #if DEBUG
-    /// Shows a made-up garden and stops following the streak, for QA states.
-    func showForDebug(_ sample: Garden) {
-        followsStreak = false
-        garden = sample
+    /// A sample stops following the streak until relaunch. Starting over follows it again.
+    func take(_ request: DebugRequest) {
+        switch request {
+        case .show(let sample):
+            followsStreak = false
+            garden = sample
+        case .startOver:
+            followsStreak = true
+            garden = Garden()
+        }
         save()
     }
     #endif
