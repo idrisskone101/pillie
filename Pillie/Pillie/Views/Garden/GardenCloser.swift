@@ -138,6 +138,7 @@ final class GardenCloser {
         isPinching = false
         scene.liftFinger()
         scene.dropCan()
+        scene.dropShears()
         onCover(false)
         showsChrome = false
         if calmMotion {
