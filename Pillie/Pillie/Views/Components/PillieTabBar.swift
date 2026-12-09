@@ -268,7 +268,7 @@ private struct MainTabs: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: .pillieOpenTab)) { note in
             guard let tab = note.object as? PillieTab, tabs.contains(tab) else { return }
-            switchTab(to: tab)
+            switchTab(to: tab, from: note.userInfo?[GardenEvent.OpenSource.userInfoKey] as? GardenEvent.OpenSource ?? .tab)
         }
         #if DEBUG
         .onAppear(perform: showPendingGarden)
@@ -374,7 +374,7 @@ private struct MainTabs: View {
         performanceTier == .constrained ? 0.16 : 0.25
     }
 
-    private func switchTab(to target: PillieTab, ticks: Bool = true) {
+    private func switchTab(to target: PillieTab, ticks: Bool = true, from source: GardenEvent.OpenSource = .tab) {
         guard target != selectedTab else { return }
         #if DEBUG || PILLIE_FRAME_PROBE
         TabSwitchFrameProbe.shared.beginTransition(
@@ -386,6 +386,7 @@ private struct MainTabs: View {
         selectedTab = target
         if ticks { InteractionFeedback.live.perform(.tabChange) }
         ProductAnalyticsTelemetry.live.mainTabSelected(target.analyticsTab)
+        if target == .garden { garden?.saw(.tab(source)) }
     }
 
     // MARK: - Edge Swipe
@@ -397,6 +398,11 @@ private struct MainTabs: View {
         guard allTabs.indices.contains(newIndex) else { return }
         switchTab(to: allTabs[newIndex])
     }
+}
+
+extension GardenEvent.OpenSource {
+    /// Rides `pillieOpenTab` when something other than the tab bar opens the garden.
+    static let userInfoKey = "gardenOpenSource"
 }
 
 private extension PillieTab {

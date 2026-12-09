@@ -28,7 +28,8 @@ struct HomeGardenCard: View {
     private var card: some View {
         let row = HomeGardenRow(garden, rest: gardenStore.rest(from: store), pillTakenAt: store.takenAt(on: store.today))
         return Button {
-            NotificationCenter.default.post(name: .pillieOpenTab, object: PillieTab.garden)
+            gardenStore.saw(.homeCardTapped(row.button == .water ? .pour : .open))
+            NotificationCenter.default.post(name: .pillieOpenTab, object: PillieTab.garden, userInfo: [GardenEvent.OpenSource.userInfoKey: GardenEvent.OpenSource.homeCard])
         } label: {
             VStack(spacing: 0) {
                 header
@@ -49,6 +50,7 @@ struct HomeGardenCard: View {
         .buttonStyle(.plain)
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
         .accessibilityIdentifier("homeGardenCard")
+        .onAppear { gardenStore.saw(.homeCard) }
         // The Garden tab changes the garden pot by pot. The picture catches up when she leaves it.
         .task(id: gardenStore.isShowing ? nil : subject) {
             guard !gardenStore.isShowing, picture?.subject != subject else { return }
