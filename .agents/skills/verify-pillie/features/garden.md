@@ -196,6 +196,11 @@ A plant is one file in `Views/Garden/Plant/Recipes/` and one line in its batch's
 `Pillie/scripts/garden-rig/cases.json` and `run.sh` proves it against the prototype. Its name
 is the catalog key `garden.plant.<kind>`.
 
+`Pillie/scripts/garden-rig/check-plants.sh iris:Iris.swift` proves a few plants on their own in a
+private copy, which is quicker while a recipe is being written (about 12 s a plant). A dead plant
+can swing for so long that the prototype's own float32 and float64 runs part ways. `compare.mjs`
+names such a case and judges it by the float64 run only (green bean and coriander have one or two).
+
 ## Not reachable on a simulator
 
 - Haptics.
