@@ -20,8 +20,6 @@ struct ContentView: View {
   @State private var showUpdateTrialBlockerSetup = false
   @State private var whatsNew: WhatsNewPresentation?
   @State private var legacySunsetNotice: LegacySunsetNoticeContent?
-  @State private var legacySunsetWantsPlans = false
-  @State private var showLegacySunsetPlans = false
   @State private var legacySunsetRetryScheduled = false
   @State private var whatsNewCheckScheduled = false
   @Environment(\.scenePhase) private var scenePhase
@@ -453,23 +451,11 @@ struct ContentView: View {
 	              // save activates blocking exactly like any Plus user's.
 	              BlockedAppsEditor(surface: .updateTrial)
 	            }
-	            .fullScreenCover(
-	              item: $legacySunsetNotice,
-	              onDismiss: {
-	                // The plans open only once the notice has fully gone.
-	                if legacySunsetWantsPlans {
-	                  legacySunsetWantsPlans = false
-	                  showLegacySunsetPlans = true
-	                } else {
-	                  scheduleWhatsNewCheck()
-	                }
-	              }
-	            ) { content in
+	            .fullScreenCover(item: $legacySunsetNotice, onDismiss: scheduleWhatsNewCheck) { content in
 	              LegacySunsetNoticeView(
 	                content: content,
 	                onSeeOptions: {
 	                  ProductAnalyticsTelemetry.live.legacySunsetNoticeOptionsTapped()
-	                  legacySunsetWantsPlans = true
 	                  legacySunsetNotice = nil
 	                },
 	                onNotNow: {
@@ -479,17 +465,7 @@ struct ContentView: View {
 	              )
 	              .onAppear { ProductAnalyticsTelemetry.live.legacySunsetNoticeViewed() }
 	            }
-	            .fullScreenCover(isPresented: $showLegacySunsetPlans) {
-	              HonestPaywallHost(
-	                entry: .legacySunset,
-	                surface: .legacySunset,
-	                onDismiss: { showLegacySunsetPlans = false }
-	              )
-	            }
 	            .whatsNewPanel($whatsNew)
-	            .onChange(of: showLegacySunsetPlans) { _, showing in
-	              if !showing { scheduleWhatsNewCheck() }
-	            }
 	          }
 	        }
         }
@@ -643,7 +619,6 @@ struct ContentView: View {
     showUpdateTrialAnnouncement
       || showUpdateTrialBlockerSetup
       || legacySunsetNotice != nil
-      || showLegacySunsetPlans
       || legacySunsetNoticeIsDue
       || rootCommerceGate == .verifyingAccess
       || trialEndPaywallIsDue
@@ -686,7 +661,7 @@ struct ContentView: View {
 
   private var legacySunsetNoticeIsDue: Bool {
     LegacySunsetNoticeContent.isDue(
-      offer: subscriptionManager.legacySunsetOffer,
+      sunset: subscriptionManager.activeLegacySunset,
       hasPlusAccess: subscriptionManager.hasPlusAccess,
       alreadyShown: UserDefaults.standard.bool(forKey: LegacySunsetNoticeContent.shownStorageKey),
       calendar: .current,
@@ -720,8 +695,8 @@ struct ContentView: View {
       retryLegacySunsetNoticeSoon()
       return
     }
-    guard let offer = manager.legacySunsetOffer,
-          let content = LegacySunsetNoticeContent.make(offer: offer, calendar: .current, now: Date())
+    guard let sunset = manager.activeLegacySunset,
+          let content = LegacySunsetNoticeContent.make(sunset: sunset, calendar: .current, now: Date())
     else { return }
     UserDefaults.standard.set(true, forKey: LegacySunsetNoticeContent.shownStorageKey)
     // Same one-tick deferral as Home's covers: a write from inside an

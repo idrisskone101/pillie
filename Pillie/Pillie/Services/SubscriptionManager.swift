@@ -137,21 +137,6 @@ final class SubscriptionManager: NSObject {
     /// (Keychain-backed, never restarted).
     private(set) var legacySunset: LegacySunset?
 
-    /// The StoreKit price of the `early_user` offering's lifetime package, or
-    /// nil when that offering or package does not exist. Kept across launches
-    /// so reminders planned before the offerings refresh name the same price.
-    private(set) var legacySunsetEarlyLifetimePrice: String? = UserDefaults.standard.string(
-        forKey: SubscriptionManager.earlyLifetimePriceStorageKey
-    ) {
-        didSet {
-            guard oldValue != legacySunsetEarlyLifetimePrice else { return }
-            UserDefaults.standard.set(legacySunsetEarlyLifetimePrice, forKey: Self.earlyLifetimePriceStorageKey)
-            if activeLegacySunset != nil { onEntitlementChange?(hasPlusAccess) }
-        }
-    }
-
-    private static let earlyLifetimePriceStorageKey = "legacySunsetEarlyLifetimePrice"
-
     /// The terms this user's trial ends on. Only legacy (grandfathered) terms
     /// keep daily reminders free; an unknown cohort reads as hard paywall so no
     /// surface promises free reminders the app won't keep. Stored, not computed:
@@ -170,10 +155,6 @@ final class SubscriptionManager: NSObject {
     var activeLegacySunset: LegacySunset? {
         guard hardPaywallEnabled, resolvedTermsCohort == .preCutover else { return nil }
         return legacySunset
-    }
-
-    var legacySunsetOffer: LegacySunsetOffer? {
-        activeLegacySunset.map { LegacySunsetOffer(sunset: $0, earlyLifetimePrice: legacySunsetEarlyLifetimePrice) }
     }
 
     func legacySunsetPhase(now: Date = Date(), calendar: Calendar = .current) -> LegacySunset.Phase? {
@@ -253,10 +234,6 @@ final class SubscriptionManager: NSObject {
     static let monthlyProductID = "com.idrisskone.pillie.plus.monthly"
     static let annualProductID = "com.idrisskone.pillie.plus.annual"
     static let lifetimeProductID = "com.idrisskone.pillie.plus.lifetime"
-    /// The thank-you lifetime for grandfathered installs (ADR 0008 sunset).
-    /// Sold only from the `early_user` offering, mapped to `pillie_plus`.
-    static let earlyLifetimeProductID = "com.idrisskone.pillie.plus.lifetime.early"
-    static let earlyUserOfferingID = "early_user"
     /// Retired extend annual (ENG-172). The app no longer sells it. RevenueCat
     /// still attaches it to `pillie_plus`. Entitlement and restore read that
     /// entitlement, and the day-5 reminder stays only while this product is
@@ -645,13 +622,6 @@ final class SubscriptionManager: NSObject {
         hardPaywallEnabled = configuration.isEnabled
         #endif
         hasResolvedHardPaywallConfiguration = true
-        legacySunsetEarlyLifetimePrice = PaywallPurchaseBridge.earlyLifetimePackage(in: offerings)?
-            .storeProduct.localizedPriceString
-        #if DEBUG
-        if let debugEarlyLifetimePrice {
-            legacySunsetEarlyLifetimePrice = debugEarlyLifetimePrice
-        }
-        #endif
         return offerings
     }
 
@@ -704,21 +674,10 @@ final class SubscriptionManager: NSObject {
     #if DEBUG
     private(set) var debugTrialEndEvaluationDate: Date?
     private var debugHardPaywallEnabledOverride: Bool?
-    /// Simulator QA: the Test Store has no `early_user` offering, so this
-    /// price stands in for its lifetime package, across relaunches. Nil shows
-    /// no early price.
-    var debugEarlyLifetimePrice: String? {
-        UserDefaults.standard.string(forKey: Self.debugEarlyLifetimePriceKey)
-    }
-
-    private static let debugEarlyLifetimePriceKey = "debugLegacySunsetEarlyLifetimePrice"
-
     /// Simulator QA (`/legacy-sunset`): a grandfathered install whose sunset
     /// started at `start`. Nil removes it; the next start check records a
     /// fresh one for an install that still qualifies.
-    func debugSetLegacySunset(start: Date?, earlyLifetimePrice: String? = nil) {
-        UserDefaults.standard.set(earlyLifetimePrice, forKey: Self.debugEarlyLifetimePriceKey)
-        legacySunsetEarlyLifetimePrice = earlyLifetimePrice
+    func debugSetLegacySunset(start: Date?) {
         if let start {
             trialGrantStore.saveLegacySunsetStart(start)
             trialGrantStore.saveTermsCohort(.preCutover)

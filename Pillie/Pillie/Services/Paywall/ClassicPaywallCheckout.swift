@@ -20,7 +20,6 @@ struct ClassicPaywallStackTile: Equatable {
     let primaryLine: String
     let trailingPrice: String?
     let savingsBadge: ClassicPaywallSavingsBadge?
-    var tag: String? = nil
     let isSelected: Bool
     let accessibilityLabel: String
 }

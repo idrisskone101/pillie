@@ -167,9 +167,6 @@ struct ReminderSchedulePlanner {
         /// A grandfathered install's sunset while it governs (ADR 0008): its
         /// access end replaces the long-past trial expiry.
         var legacySunset: LegacySunset? = nil
-        /// Whether the `early_user` offering sells the thank-you lifetime, so
-        /// the sunset notices may name the early price.
-        var legacySunsetEarlyPrice = false
 
         var clock: ReminderClock {
             ReminderClock(
@@ -254,7 +251,6 @@ struct ReminderSchedulePlanner {
         let fireDate: Date
         let lastFreeDay: Date
         let method: ContraceptiveMethod
-        let mentionsEarlyPrice: Bool
     }
 
     enum Intent: Hashable {
@@ -460,8 +456,7 @@ struct ReminderSchedulePlanner {
                 kind: kind,
                 fireDate: fireDate,
                 lastFreeDay: lastFreeDay,
-                method: input.pack.method,
-                mentionsEarlyPrice: input.legacySunsetEarlyPrice
+                method: input.pack.method
             )
         }
     }
@@ -523,8 +518,7 @@ struct ReminderSchedulePlanner {
                 reminderMinute: input.reminderMinute,
                 cohort: input.trialCohort,
                 context: context,
-                calendar: input.calendar,
-                ending: legacySunsetAccessEnd(input) == nil ? .trialEnded : .freeRemindersEnded
+                calendar: input.calendar
             )
         )
     }

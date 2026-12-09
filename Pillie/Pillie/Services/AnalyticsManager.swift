@@ -807,7 +807,6 @@ enum AnalyticsPaywallSurface: String, CaseIterable {
   case plusUpsell = "plus_upsell"
   /// The onboarding access-verification screen's Restore button (ENG-74).
   case onboardingVerification = "onboarding_verification"
-  case legacySunset = "legacy_sunset"
 }
 
 /// What opened the blocked-apps editor after onboarding. Sent as `surface`,

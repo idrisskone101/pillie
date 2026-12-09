@@ -88,9 +88,6 @@ struct LegacySunsetNoticeView: View {
         VStack(alignment: .leading, spacing: 8) {
             row(content.freeRow, fill: PillieTheme.sage)
             row(content.thenRow, fill: PillieTheme.lavender)
-            if let earlyPriceRow = content.earlyPriceRow {
-                row(earlyPriceRow, fill: PillieTheme.coralLight)
-            }
         }
     }
 
@@ -151,7 +148,7 @@ struct LegacySunsetNoticeView: View {
 #Preview {
     LegacySunsetNoticeView(
         content: LegacySunsetNoticeContent.make(
-            offer: LegacySunsetOffer(sunset: LegacySunset(startedAt: Date()), earlyLifetimePrice: "$34.99"),
+            sunset: LegacySunset(startedAt: Date()),
             calendar: .current,
             now: Date()
         )!,

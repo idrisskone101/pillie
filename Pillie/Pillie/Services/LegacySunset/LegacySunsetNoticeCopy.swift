@@ -15,7 +15,7 @@ enum LegacySunsetNoticeCopy {
         calendar: Calendar = .current,
         locale: Locale = PillieLocalization.appLocale
     ) -> String {
-        let key = bodyKey(kind: notice.kind, method: notice.method, mentionsEarlyPrice: notice.mentionsEarlyPrice)
+        let key = bodyKey(kind: notice.kind, method: notice.method)
         guard notice.kind == .threeDaysLeft else {
             return PillieLocalization.string(key, table: table, locale: locale)
         }
@@ -25,10 +25,9 @@ enum LegacySunsetNoticeCopy {
 
     static func bodyKey(
         kind: ReminderSchedulePlanner.LegacySunsetNoticeIntent.Kind,
-        method: ContraceptiveMethod,
-        mentionsEarlyPrice: Bool
+        method: ContraceptiveMethod
     ) -> String {
-        let price = mentionsEarlyPrice ? "" : ".no_early_price"
+        let price = ".no_early_price"
         switch kind {
         case .threeDaysLeft: return "\(prefix).three_days\(price).body"
         case .lastDay: return "\(prefix).last_day.body"

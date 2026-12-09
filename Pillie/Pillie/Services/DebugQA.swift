@@ -348,11 +348,10 @@ enum DebugQA {
         NotificationCenter.default.post(name: .pillieDebugQADidApply, object: nil)
     }
 
-    /// `pillie://debug/legacy-sunset?day=0|4|7|8&lifetime=1|0&grant=1|0`: an
-    /// onboarded, non-paying pre-cutover install on that day of its sunset.
-    /// `lifetime=1` shows the early lifetime row at the fixture price;
-    /// `grant=0` drops the old trial grant, the lapsed-entitlement edge case.
-    static func applyLegacySunset(day: Int, showsEarlyLifetime: Bool, keepsTrialGrant: Bool, store: PillStore) {
+    /// `pillie://debug/legacy-sunset?day=0|4|7|8&grant=1|0`: an onboarded,
+    /// non-paying pre-cutover install on that day of its sunset. `grant=0`
+    /// drops the old trial grant, the lapsed-entitlement edge case.
+    static func applyLegacySunset(day: Int, keepsTrialGrant: Bool, store: PillStore) {
         completeOnboarding()
         persistInstallCohort(.preCutover)
         store.replacePack(with: .marketingScreenshot())
@@ -368,10 +367,7 @@ enum DebugQA {
             termsCohort: .preCutover
         )
         manager.updateActiveDaySchedule(pack: store.activePack)
-        manager.debugSetLegacySunset(
-            start: calendar.date(byAdding: .day, value: -day, to: PillieClock.now),
-            earlyLifetimePrice: showsEarlyLifetime ? "$34.99" : nil
-        )
+        manager.debugSetLegacySunset(start: calendar.date(byAdding: .day, value: -day, to: PillieClock.now))
         reconcile(store: store)
         NotificationCenter.default.post(name: .pillieDebugQADidApply, object: nil)
     }

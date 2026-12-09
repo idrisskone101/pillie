@@ -1015,7 +1015,6 @@ struct PillieApp: App {
             func value(_ name: String) -> String? { query.first { $0.name == name }?.value }
             DebugQA.applyLegacySunset(
                 day: value("day").flatMap(Int.init) ?? 0,
-                showsEarlyLifetime: value("lifetime") != "0",
                 keepsTrialGrant: value("grant") != "0",
                 store: store
             )

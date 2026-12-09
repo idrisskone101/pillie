@@ -430,8 +430,7 @@ final class NotificationManager {
                 trialSchedule: SubscriptionManager.shared.plusAccessState.schedule,
                 trialLivedDays: SubscriptionManager.shared.plusAccessState.trialLivedDays,
                 trialLength: SubscriptionManager.shared.trialLength,
-                legacySunset: SubscriptionManager.shared.activeLegacySunset,
-                legacySunsetEarlyPrice: SubscriptionManager.shared.legacySunsetEarlyLifetimePrice != nil
+                legacySunset: SubscriptionManager.shared.activeLegacySunset
             )
         )
 
@@ -481,12 +480,9 @@ final class NotificationManager {
     /// grant and no entitlement, so nobody else pays for the dose-history walk.
     private func winbackContext(store: PillStore) -> WinbackContext? {
         let subscription = SubscriptionManager.shared
-        // A grandfathered install's win-backs follow its sunset, with or
-        // without a trial behind it (ADR 0008).
-        let sunsetStart = subscription.activeLegacySunset?.startedAt
-        guard subscription.trialEndTerms == .hardPaywall || sunsetStart != nil,
+        guard subscription.trialEndTerms == .hardPaywall,
               !subscription.hasEntitlement,
-              let grantDate = subscription.trialGrantDate ?? sunsetStart
+              let grantDate = subscription.trialGrantDate
         else { return nil }
         return WinbackContext(
             daysLogged: store.doseRecord(from: grantDate, to: store.today).taken,
@@ -534,8 +530,7 @@ final class NotificationManager {
 
         let components = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: notice.fireDate)
         let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
-        let id = "\(legacySunsetPrefix)\(notice.kind.rawValue)_\(notice.method.rawValue)_"
-            + "\(notice.mentionsEarlyPrice ? "early" : "plain")_\(Int(notice.fireDate.timeIntervalSince1970))"
+        let id = "\(legacySunsetPrefix)\(notice.kind.rawValue)_\(notice.method.rawValue)_\(Int(notice.fireDate.timeIntervalSince1970))"
         return UNNotificationRequest(identifier: id, content: content, trigger: trigger)
     }
 

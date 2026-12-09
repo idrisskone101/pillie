@@ -39,7 +39,6 @@ struct HomeView: View {
     @State private var blockingPaywallSurface: AnalyticsPaywallSurface = .homeBlockingCard
     @State private var showTrialStatusSheet = false
     @State private var showTrialKeepPlusPaywall = false
-    @State private var showLegacySunsetPlans = false
     @State private var showPlusSetup = false
     @State private var trialEndPaywallPresentation = TrialEndPaywallPresentationState()
     #if DEBUG
@@ -432,14 +431,6 @@ struct HomeView: View {
                         .padding(.top, 14)
                         .modifier(FadeInUp(appeared: appeared, delay: 0.05))
                         .transition(ctaStateTransition)
-                    } else if let sunset = legacySunsetContent {
-                        TrialIndicatorBadge(label: sunset.chipLabel) {
-                            showLegacySunsetPlans = true
-                        }
-                        .accessibilityIdentifier("legacySunsetChip")
-                        .padding(.top, 14)
-                        .modifier(FadeInUp(appeared: appeared, delay: 0.05))
-                        .transition(ctaStateTransition)
                     }
 
                     VStack(alignment: .leading, spacing: 0) {
@@ -586,13 +577,6 @@ struct HomeView: View {
                 .presentationBackground(PillieTheme.bg)
                 .presentationCornerRadius(PillieTheme.cardRadius)
         }
-        .fullScreenCover(isPresented: $showLegacySunsetPlans) {
-            HonestPaywallHost(
-                entry: .legacySunset,
-                surface: .legacySunset,
-                onDismiss: { showLegacySunsetPlans = false }
-            )
-        }
         .fullScreenCover(isPresented: $showTrialKeepPlusPaywall) {
             HonestPaywallHost(
                 entry: .trialStatus,
@@ -721,7 +705,7 @@ struct HomeView: View {
     private func handleStripAction(_ action: HomeStrip.Action) {
         switch action {
         case .openLegacySunsetPlans:
-            showLegacySunsetPlans = true
+            break
         case .openPlusSetup:
             showPlusSetup = true
         case .protectionOffPrimary:

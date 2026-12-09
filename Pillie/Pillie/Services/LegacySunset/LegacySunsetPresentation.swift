@@ -8,13 +8,6 @@
 
 import Foundation
 
-/// What the sunset's paywalls need beyond the clock: the sunset and the
-/// thank-you lifetime price, nil when the `early_user` offering has none.
-struct LegacySunsetOffer: Equatable {
-    let sunset: LegacySunset
-    let earlyLifetimePrice: String?
-}
-
 struct LegacySunsetNoticeContent: Equatable {
     static let shownStorageKey = "legacySunsetNoticeShown"
 
@@ -26,20 +19,18 @@ struct LegacySunsetNoticeContent: Equatable {
     let body: String
     let freeRow: String
     let thenRow: String
-    /// Nil hides the row: no thank-you price is on sale.
-    let earlyPriceRow: String?
     let promise: String
     let primaryAction: String
     let secondaryAction: String
 
     /// Nil once the 7 days are over: the wall speaks then.
     static func make(
-        offer: LegacySunsetOffer,
+        sunset: LegacySunset,
         calendar: Calendar,
         now: Date,
         locale: Locale = PillieLocalization.appLocale
     ) -> LegacySunsetNoticeContent? {
-        guard case .free(let daysLeft) = offer.sunset.phase(calendar: calendar, now: now) else { return nil }
+        guard case .free(let daysLeft) = sunset.phase(calendar: calendar, now: now) else { return nil }
         let days = max(daysLeft, 1)
         func commerce(_ key: String, _ arguments: CVarArg...) -> String {
             String(
@@ -49,7 +40,7 @@ struct LegacySunsetNoticeContent: Equatable {
             )
         }
         let lastFreeDay = LegacySunsetDates.string(
-            offer.sunset.lastFreeDay(calendar: calendar),
+            sunset.lastFreeDay(calendar: calendar),
             .weekdayMonthDay,
             calendar: calendar,
             locale: locale
@@ -62,7 +53,6 @@ struct LegacySunsetNoticeContent: Equatable {
             body: commerce("legacy_sunset.notice.body", lastFreeDay),
             freeRow: commerce("legacy_sunset.notice.row.free_days", Int64(days)),
             thenRow: commerce("legacy_sunset.notice.row.then_plus"),
-            earlyPriceRow: offer.earlyLifetimePrice.map { commerce("legacy_sunset.notice.row.early_price", $0) },
             promise: commerce("legacy_sunset.notice.promise"),
             primaryAction: commerce("legacy_sunset.notice.see_options"),
             secondaryAction: commerce("legacy_sunset.notice.not_now")
@@ -70,9 +60,9 @@ struct LegacySunsetNoticeContent: Equatable {
     }
 
     /// Once, on the first Home pass of the 7 days. Closing it does not pause them.
-    static func isDue(offer: LegacySunsetOffer?, hasPlusAccess: Bool, alreadyShown: Bool, calendar: Calendar, now: Date) -> Bool {
-        guard let offer, !hasPlusAccess, !alreadyShown else { return false }
-        if case .free = offer.sunset.phase(calendar: calendar, now: now) { return true }
+    static func isDue(sunset: LegacySunset?, hasPlusAccess: Bool, alreadyShown: Bool, calendar: Calendar, now: Date) -> Bool {
+        guard let sunset, !hasPlusAccess, !alreadyShown else { return false }
+        if case .free = sunset.phase(calendar: calendar, now: now) { return true }
         return false
     }
 }

@@ -431,7 +431,7 @@ struct ProductAnalyticsTelemetry {
   ) {
     analytics.track(
       .paywallViewed,
-      source: trialEndSource(terms: terms, termsCohort: termsCohort),
+      source: .trialEnd,
       surface: .trialEnd,
       trialTermsCohort: termsCohort ?? TrialTermsCohort(terms: terms),
       trialEndCohort: cohort,
@@ -559,7 +559,7 @@ struct ProductAnalyticsTelemetry {
   ) {
     analytics.track(
       .restoreStarted,
-      source: trialEndSource(terms: terms, termsCohort: termsCohort),
+      source: .trialEnd,
       surface: .trialEnd,
       restoreOutcome: nil,
       trialTermsCohort: termsCohort ?? TrialTermsCohort(terms: terms),
@@ -576,7 +576,7 @@ struct ProductAnalyticsTelemetry {
   ) {
     analytics.track(
       outcome.analyticsEvent,
-      source: trialEndSource(terms: terms, termsCohort: termsCohort),
+      source: .trialEnd,
       surface: .trialEnd,
       restoreOutcome: outcome,
       trialTermsCohort: termsCohort ?? TrialTermsCohort(terms: terms),
@@ -607,7 +607,7 @@ struct ProductAnalyticsTelemetry {
   ) {
     analytics.track(
       event,
-      source: trialEndSource(terms: terms, termsCohort: termsCohort),
+      source: .trialEnd,
       surface: .trialEnd,
       plan: plan,
       result: result,
@@ -616,12 +616,6 @@ struct ProductAnalyticsTelemetry {
       winback: winback,
       isPlus: isPlus()
     )
-  }
-
-  /// A grandfathered install only meets the hard wall once its legacy
-  /// sunset has ended, so that wall reports `source: legacy_sunset`.
-  private func trialEndSource(terms: TrialEndAccessTerms, termsCohort: TrialTermsCohort?) -> AnalyticsSource {
-    terms == .hardPaywall && termsCohort == .preCutover ? .legacySunset : .trialEnd
   }
 
   private func winbackAttribution() -> AnalyticsWinback? {
@@ -839,8 +833,6 @@ struct ProductAnalyticsTelemetry {
       return .upsell
     case .onboardingVerification:
       return .onboarding
-    case .legacySunset:
-      return .legacySunset
     }
   }
 
