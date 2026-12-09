@@ -9,7 +9,9 @@
 # scrolled down and up at the largest standard text size, so the pill card's
 # Take button rides above the tab capsule (ENG-263). And shake (not in all): the
 # Home card grows into the shake screen, back on Cancel, and back with the sage
-# wash after a check-in (ENG-266). It needs a pill due on Home.
+# wash after a check-in (ENG-266). It needs a pill due on Home. And gardenscroll (not in
+# all): the full garden wall of thirty scrolled up and down (ENG-287). It leaves the garden
+# switch on, so open pillie://debug/garden?switch=off after it.
 # Writes /tmp/pillie_frames.json (override with PILLIE_FRAME_JSON).
 
 set -euo pipefail
@@ -32,13 +34,13 @@ usage() {
 }
 
 case "$WORKLOAD" in
-  tabs|calendar|week|fold|idle|all|homescroll|shake) ;;
+  tabs|calendar|week|fold|idle|all|homescroll|gardenscroll|shake) ;;
   -h|--help)
     usage
     exit 0
     ;;
   *)
-    echo "Unknown workload: $WORKLOAD (tabs|calendar|week|fold|idle|all|homescroll|shake)" >&2
+    echo "Unknown workload: $WORKLOAD (tabs|calendar|week|fold|idle|all|homescroll|gardenscroll|shake)" >&2
     usage >&2
     exit 2
     ;;
@@ -120,6 +122,8 @@ elif [[ "$WORKLOAD" == "fold" ]]; then
   names=(fold)
 elif [[ "$WORKLOAD" == "homescroll" ]]; then
   names=(homescroll)
+elif [[ "$WORKLOAD" == "gardenscroll" ]]; then
+  names=(gardenscroll)
 elif [[ "$WORKLOAD" == "shake" ]]; then
   names=(shake)
 else
@@ -145,6 +149,9 @@ for name in "${names[@]}"; do
       ;;
     homescroll)
       run_one homescroll 30 -PillieHomeScrollLoop 1 -UIPreferredContentSizeCategoryName UICTContentSizeCategoryXXXL
+      ;;
+    gardenscroll)
+      run_one gardenscroll 30 -PillieGardenScrollLoop 1 -pillieDebugGardenOn 1
       ;;
     shake)
       run_one shake 45 -PillieShakeLoop 1

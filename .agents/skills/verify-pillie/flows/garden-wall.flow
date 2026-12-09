@@ -55,5 +55,9 @@ wait id gardenShelvesBelow 10
 sleep 1
 shot full-wall-scrolled-up
 
+# Frames while the wall of thirty scrolls up and down, in frames.json.
+frames gardenscroll
+launch
+
 openurl pillie://debug/plus-home?lang=en
 openurl pillie://debug/garden?switch=off
