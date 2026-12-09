@@ -73,7 +73,7 @@ struct GardenView: View {
                         scene.scrollOffset = $0
                         showShelves()
                     }
-                    .gesture(GardenFingerPan(onMove: { scene.touch(at: $0, velocity: $1) }, onLift: { scene.liftFinger() }))
+                    .modifier(GardenFingerTouch(onMove: { scene.touch(at: $0, velocity: $1) }, onLift: { scene.liftFinger() }))
             }
             .defaultScrollAnchor(.bottom)
             .scrollBounceBehavior(.basedOnSize)
