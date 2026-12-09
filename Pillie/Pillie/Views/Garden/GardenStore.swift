@@ -9,6 +9,9 @@ final class GardenStore {
     private(set) var garden: Garden
     /// The Garden pane is on screen. Panes stay alive off screen, so the scene's clock needs telling.
     var isShowing = false
+    /// "The garden dried out" shows once, the first time the pane shows a dead plant. Kept beside
+    /// the garden, not in it, so saved gardens still decode.
+    private(set) var hasSeenDriedOutNote: Bool
     #if DEBUG
     /// The debug sample on show. It does not follow the pill log.
     private(set) var sample: GardenDebugSample?
@@ -17,6 +20,7 @@ final class GardenStore {
     @ObservationIgnored private let defaults: UserDefaults
 
     private static let storageKey = "garden.v2"
+    private static let driedOutNoteKey = "garden.driedOutNoteSeen"
     #if DEBUG
     private static let logger = Logger(subsystem: "com.idrisskone.pillie", category: "garden")
     #endif
@@ -24,6 +28,21 @@ final class GardenStore {
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         garden = Self.savedGarden(defaults: defaults) ?? Garden()
+        hasSeenDriedOutNote = defaults.bool(forKey: Self.driedOutNoteKey)
+    }
+
+    var owesDriedOutNote: Bool {
+        isShowing && !hasSeenDriedOutNote && !garden.isFrozen && garden.plants.values.contains(where: \.isDead)
+    }
+
+    /// Set as the note is shown, so a note closed by quitting the app still counts as seen.
+    func markDriedOutNoteSeen() {
+        setDriedOutNoteSeen(true)
+    }
+
+    private func setDriedOutNoteSeen(_ seen: Bool) {
+        hasSeenDriedOutNote = seen
+        defaults.set(seen, forKey: Self.driedOutNoteKey)
     }
 
     private var followsStreak: Bool {
@@ -85,6 +104,13 @@ final class GardenStore {
         !change { $0.remove(pot) }.isEmpty
     }
 
+    /// Empties every pot with a dead plant. Living plants and seeds in the soil stay.
+    func clearDeadPots() {
+        change { garden in
+            for (pot, plant) in garden.plants where plant.isDead { garden.remove(pot) }
+        }
+    }
+
     func setWatersItself(_ on: Bool) {
         change { $0.setWatersItself(on) }
     }
@@ -107,9 +133,11 @@ final class GardenStore {
         case .show(let sample, let today):
             self.sample = sample
             garden = sample.garden(today: today)
+            if let owesNote = sample.owesDriedOutNote { setDriedOutNoteSeen(!owesNote) }
         case .startOver:
             sample = nil
             garden = Garden()
+            setDriedOutNoteSeen(false)
         }
         save()
     }

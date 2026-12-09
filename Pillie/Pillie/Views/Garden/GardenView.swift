@@ -16,6 +16,7 @@ struct GardenView: View {
     /// Changes only when a shelf comes wholly into view or leaves it, so a scroll redraws the
     /// wall a few times, not every frame.
     @State private var shelvesInView: Range<Int> = 0..<0
+    @State private var showsDriedOutNote = false
 
     private static let space = "garden"
 
@@ -49,6 +50,17 @@ struct GardenView: View {
         }
         .onAppear {
             scene.onWatered = { pots in gardenStore.water(pots) }
+        }
+        .onChange(of: gardenStore.owesDriedOutNote, initial: true) { _, owed in
+            guard owed else { return }
+            gardenStore.markDriedOutNoteSeen()
+            showsDriedOutNote = true
+        }
+        .sheet(isPresented: $showsDriedOutNote) {
+            GardenDriedOutNote {
+                gardenStore.clearDeadPots()
+                showsDriedOutNote = false
+            }
         }
     }
 

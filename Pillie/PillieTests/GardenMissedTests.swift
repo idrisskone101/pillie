@@ -169,9 +169,13 @@ struct GardenMissedTests {
 
     // MARK: - Debug link
 
-    @Test("Debug link: break")
-    func debugLinkBreak() throws {
-        #expect(try Self.link("days=12&missed=4").rest == nil)
+    @Test("Debug link: note and break")
+    func debugLinkNoteAndBreak() throws {
+        let owed = try Self.link("days=12&missed=4&note=1")
+        #expect(owed.owesDriedOutNote == true)
+        #expect(owed.rest == nil)
+        #expect(try Self.link("days=12&missed=4&note=0").owesDriedOutNote == false)
+        #expect(try Self.link("days=12&missed=4").owesDriedOutNote == nil)
         #expect(try Self.link("days=21&rest=3&break=3").rest == .breakDay(3, of: 7))
         #expect(try Self.link("break=0").rest == nil)
         #expect(try Self.link("break=8").rest == nil)
