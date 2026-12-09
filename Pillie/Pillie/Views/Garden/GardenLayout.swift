@@ -1,4 +1,7 @@
 import Foundation
+#if canImport(CoreGraphics)
+import CoreGraphics
+#endif
 
 /// Where the shelves, pots and plants sit, from the board "The garden wall" (`phA`, `wrow` and the
 /// wall scene in `plants-r5/board/`). The board draws a shelf row 390 wide and 112 tall and shows
