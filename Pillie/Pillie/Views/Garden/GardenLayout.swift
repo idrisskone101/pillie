@@ -97,7 +97,7 @@ struct GardenLayout: Equatable {
         height - CGFloat(shelf + 1) * rowHeight
     }
 
-    private var rowX: CGFloat { (width - rowWidth) / 2 }
+    var rowX: CGFloat { (width - rowWidth) / 2 }
 
     var lockRowFrame: CGRect {
         CGRect(x: 0, y: rowTop(shelves - 1) - lockRowHeight, width: width, height: lockRowHeight)

@@ -8,6 +8,8 @@ struct GardenSceneView: View {
     let layout: GardenLayout
     /// The shelves wholly on screen. The board hides a shelf that is only partly in view.
     let shelvesInView: Range<Int>
+    /// The shelf she is stepping closer to, drawn over the wall on its way and left out here.
+    var shelfAway: Int?
     let onPlant: (PlantKind, Int) -> Void
 
     /// What VoiceOver can plant until the seed menu (ENG-289) offers every plant.
@@ -38,29 +40,36 @@ struct GardenSceneView: View {
 
     /// Top shelf first, so a tall plant on a lower shelf stands in front of the board above it.
     private func draw(in context: inout GraphicsContext) {
-        for shelf in shelvesInView.reversed() {
-            var row = context
-            row.clip(to: Path(layout.sceneBox(shelf: shelf)))
-            if let picture = scene.shelfPicture {
-                row.draw(picture.image, in: picture.frame.offsetBy(dx: 0, dy: layout.rowTop(shelf) - layout.rowTop(0)))
-            } else {
-                GardenShelfPainter.drawRow(shelf, of: layout, in: &row)
-            }
-            let pots = (0..<Garden.potsPerShelf).map { shelf * Garden.potsPerShelf + $0 }
-            for index in pots {
-                guard let rig = scene.pots[index]?.rig else { continue }
-                GardenShelfPainter.drawSoil(of: layout.potFrame(index), dryness: rig.dryness, wet: rig.wet, in: &row)
-            }
-            for index in pots {
-                guard let living = scene.pots[index] else { continue }
-                if let still = living.still {
-                    row.draw(still.image, in: still.frame)
-                } else {
-                    PlantPainter.draw(living.rig, at: living.placement, in: &row)
-                }
-            }
+        for shelf in shelvesInView.reversed() where shelf != shelfAway {
+            Self.draw(shelf, of: scene, picture: scene.shelfPicture, in: &context)
         }
         PlantPainter.draw(scene.water, in: &context)
+    }
+
+    /// One shelf with its soil and plants. `picture` is the scene's picture of a bare shelf at
+    /// wall size. Without it the board and pots are drawn afresh, sharp at any size.
+    static func draw(_ shelf: Int, of scene: GardenScene, picture: GardenScene.Pot.Still?, in context: inout GraphicsContext) {
+        let layout = scene.layout
+        var row = context
+        row.clip(to: Path(layout.sceneBox(shelf: shelf)))
+        if let picture {
+            row.draw(picture.image, in: picture.frame.offsetBy(dx: 0, dy: layout.rowTop(shelf) - layout.rowTop(0)))
+        } else {
+            GardenShelfPainter.drawRow(shelf, of: layout, in: &row)
+        }
+        let pots = (0..<Garden.potsPerShelf).map { shelf * Garden.potsPerShelf + $0 }
+        for index in pots {
+            guard let rig = scene.pots[index]?.rig else { continue }
+            GardenShelfPainter.drawSoil(of: layout.potFrame(index), dryness: rig.dryness, wet: rig.wet, in: &row)
+        }
+        for index in pots {
+            guard let living = scene.pots[index] else { continue }
+            if let still = living.still {
+                row.draw(still.image, in: still.frame)
+            } else {
+                PlantPainter.draw(living.rig, at: living.placement, in: &row)
+            }
+        }
     }
 
     private func potElement(_ pot: Int) -> some View {

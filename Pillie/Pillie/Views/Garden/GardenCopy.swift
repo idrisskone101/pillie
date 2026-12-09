@@ -16,16 +16,6 @@ enum GardenCopy {
 
     private static let english = [
         "garden.pot.empty": "Empty pot",
-        "garden.stage.seed": "Seed",
-        "garden.stage.sprout": "Sprout",
-        "garden.stage.leaves": "Leaves",
-        "garden.stage.bud": "Bud",
-        "garden.stage.bloom": "In bloom",
-        "garden.stage.growing": "Growing",
-        "garden.stage.ripe": "Ripe",
-        "garden.condition.thirsty": "Thirsty",
-        "garden.condition.wilting": "Wilting",
-        "garden.condition.dried": "Dried out",
         "garden.action.plant": "Plant %@",
     ]
 
@@ -39,6 +29,12 @@ enum GardenCopy {
         guard let plant else { return GardenCopy.text("garden.pot.empty", locale: locale) }
         let words = [name(of: plant.kind, locale: locale), stage(of: plant, locale: locale), condition(of: plant, locale: locale)].compactMap { $0 }
         return words.joined(separator: ", ")
+    }
+
+    /// The word after a plant's name on its label up close: how dry it is, or its stage while it is fresh.
+    static func state(of plant: GardenPlant, locale: Locale) -> (word: String, isDry: Bool) {
+        if let dry = condition(of: plant, locale: locale) { return (dry, true) }
+        return (stage(of: plant, locale: locale), false)
     }
 
     /// "Full", "Pouring" while Water all rains, "Tomorrow" once every plant has had today's water, or "Empty".
