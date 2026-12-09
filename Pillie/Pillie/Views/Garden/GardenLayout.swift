@@ -62,7 +62,8 @@ struct GardenLayout: Equatable {
     var unit: CGFloat {
         let byWidth = width / Self.boardPhoneWidth * Self.shownScale
         let byHeight = viewport / (CGFloat(Self.shelvesInView) * Self.pitch)
-        return min(max(byWidth * 0.85, min(byWidth, byHeight)), viewport / Self.pitch)
+        let fitted = max(byWidth * 0.85, min(byWidth, byHeight))
+        return viewport > 0 ? min(fitted, viewport / Self.pitch) : fitted
     }
 
     var rowHeight: CGFloat { Self.pitch * unit }

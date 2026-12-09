@@ -496,3 +496,12 @@ names such a case and judges it by the float64 run only (green bean and coriande
 - `garden-plant.flow`: the seed menu on each tab, a daffodil carried (rings) and planted for 10
   of 13 seeds, then not enough seeds, no seeds, every pot full, a packet dropped on a taken pot
   and cancelled, and the menu in German and in Arabic.
+- `garden-access.flow`: the garden with no drag (ENG-300, board section 18). Each pot is one
+  VoiceOver element whose actions come from `GardenPotAction.offered`: Water, Trim, Remove
+  plant, Plant here (the seed menu, then straight into that pot), and Step closer on the wall.
+  The simulator tools cannot press a custom action, so
+  `pillie://debug/garden-action?pot=N&do=water|trim|remove|plant_here|plant|step_closer` runs
+  the same `GardenView.perform`, and only when the pot offers the action. Then Reduce Motion
+  (`rm=1`): Water all with no rain, plants cross-fading, and the fade up close.
+- `garden-large-text.flow`: the Garden tab, the seed menu, the sheets and the Home card at the
+  largest text size. Text on the wall itself (chips, labels up close) stays capped.
