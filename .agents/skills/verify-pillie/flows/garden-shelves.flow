@@ -1,0 +1,70 @@
+# Shelves beside board section 16 (ENG-294): the outline tapped with 16 seeds opens the sheet
+# that sells shelf 2, and buying it brings five more pots and no new-shelf chip; with 3 seeds
+# the same sheet says 12 are missing; a seventh day in a row opens shelf 2 with the chip; four
+# shelves after a streak that ended pin the lock chip, which opens the short sheet; five
+# shelves show what the sixth needs. The last line turns the garden switch off.
+launch
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+
+openurl "pillie://debug/garden?days=3&seeds=16"
+wait label "Seeds, 16" 15
+expect-not id gardenPot5
+tap --id gardenLockRow
+wait id gardenShelfOpen 10
+expect text "Open shelf 2 now?"
+expect text "Open for 15"
+expect id gardenShelfWait
+sleep 1
+shot shelf-sheet
+tap --id gardenShelfOpen
+gone id gardenShelfOpen 10
+wait id gardenPot9 10
+expect label "Seeds, 1"
+expect-not id gardenNewShelf
+sleep 2
+shot shelf-bought
+
+openurl "pillie://debug/garden?days=3&seeds=3"
+wait label "Seeds, 3" 10
+tap --id gardenLockRow
+wait id gardenShelfMissing 10
+expect text "Shelf 2"
+expect text "12 more seeds"
+expect id gardenShelfClose
+sleep 1
+shot shelf-sheet-short
+tap --id gardenShelfClose
+gone id gardenShelfMissing 10
+expect-not id gardenPot5
+
+openurl pillie://debug/garden?days=7
+wait id gardenPot9 10
+expect id gardenNewShelf
+expect text "New shelf"
+expect text "Opens at 14 days in a row, or 25 seeds"
+sleep 2
+shot new-shelf
+
+openurl "pillie://debug/garden?shelves=4&days=0&seeds=14"
+wait id gardenPot19 10
+expect text "Shelf 5 opens at 60 days, or 60 seeds"
+expect-not id gardenNewShelf
+tap --id gardenLockChip
+wait id gardenShelfMissing 10
+expect text "Shelf 5"
+expect text "46 more seeds"
+sleep 1
+shot pinned-shelf-sheet
+tap --id gardenShelfClose
+gone id gardenShelfMissing 10
+
+openurl "pillie://debug/garden?shelves=5&seeds=31"
+wait id gardenPot24 10
+expect text "Opens at 100 days in a row, or 85 seeds"
+expect-not id gardenNewShelf
+gesture scroll-up
+sleep 2
+shot sixth-shelf
+
+openurl pillie://debug/garden?switch=off
