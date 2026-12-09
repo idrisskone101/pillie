@@ -475,6 +475,10 @@ class PillStore {
         }
     }
 
+    /// Missed days a bought watering can covered, mirrored from the saved garden. Only the
+    /// streak reads this: it bridges them, and nothing else about the day changes.
+    var canCoveredDays: Set<DayStamp> = []
+
     var currentStreak: Int {
         streak(from: today, countingFirstAsTaken: false)
     }
@@ -525,13 +529,14 @@ class PillStore {
         )
     }
 
-    /// Every calendar day from `currentDay` back to where the routine began, each with its verdict.
+    /// Every calendar day from `currentDay` back to where the routine began, each with its
+    /// verdict, with any bridgeable run of missed days a watering can covered read as such.
     private func streakWalk(from currentDay: Date, countingFirstAsTaken: Bool) -> some Sequence<StreakWalkDay> {
         let calendar = Calendar.current
         let routine = activePack?.method
         let start = calendar.startOfDay(for: currentDay)
         let resetCutoff = streakResetDate.map { calendar.startOfDay(for: $0) }
-        return sequence(first: start) { calendar.date(byAdding: .day, value: -1, to: $0) }
+        let walk = sequence(first: start) { calendar.date(byAdding: .day, value: -1, to: $0) }
             .lazy
             .map { self.scheduleSnapshot(for: $0) }
             .prefix { routine != nil && $0?.pack.method == routine }
@@ -547,6 +552,7 @@ class PillStore {
                     isBeforeReset: resetCutoff.map { snapshot.date < $0 } ?? false
                 )
             }
+        return StreakWalk.bridged(walk, covered: canCoveredDays, calendar: calendar)
     }
 
     /// Checked in after the day it was due had ended. A check-in after the reminder on
@@ -1699,6 +1705,9 @@ class PillStore {
             defaults.removeObject(forKey: Self.streakResetDateKey)
         }
         self.streakCarry = (defaults.data(forKey: Self.streakCarryKey)).flatMap { try? JSONDecoder().decode(StreakCarry.self, from: $0) }
+        // So the first streak read here (StreakChangeReport, notification scheduling)
+        // already bridges what the saved garden covered.
+        self.canCoveredDays = GardenSwitch.isOn ? GardenStore.savedCoveredDays(defaults: defaults) : []
 
         if let rawPainPoints = defaults.stringArray(forKey: Self.painPointsKey) {
             self.painPoints = Set(rawPainPoints.compactMap { PainPoint(rawValue: $0) })

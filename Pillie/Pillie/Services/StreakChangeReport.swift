@@ -17,6 +17,8 @@ enum StreakChangeReport {
         case missed
         case packChange = "pack_change"
         case undone
+        /// A watering can covered a missed day, bridging the streak with no check-in.
+        case wateringCan = "watering_can"
     }
 
     struct Change: Equatable {

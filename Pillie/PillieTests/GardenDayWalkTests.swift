@@ -48,6 +48,23 @@ struct GardenDayWalkTests {
         #expect(days == [Self.day(3, .onTrack, streak: 7)])
     }
 
+    @Test func aBridgedDayStaysMissedAndTheRunCarriesOnPastIt() {
+        let walk = Self.walk([(5, .counts), (4, .covered), (3, .counts), (2, .counts), (1, .counts)])
+        let days = GardenDay.days(
+            from: walk,
+            carried: 0,
+            after: DayStamp(Self.date(1), calendar: Self.calendar),
+            today: DayStamp(Self.date(5), calendar: Self.calendar),
+            calendar: Self.calendar
+        )
+        #expect(days == [
+            Self.day(2, .onTrack, streak: 2),
+            Self.day(3, .onTrack, streak: 3),
+            Self.day(4, .missed, streak: 3),
+            Self.day(5, .onTrack, streak: 4),
+        ])
+    }
+
     @Test func aDayFromBeforeTrackingRestsAndEndsTheRun() {
         let walk = Self.walk([(3, .counts), (2, .unrecorded), (1, .counts)])
         let days = GardenDay.days(

@@ -5839,6 +5839,16 @@
       "en": "Up to 30 seconds. They'll hear it when it's time.",
       "de": "Bis zu 30 Sekunden. Er spielt, wenn es so weit ist.",
       "it": "Fino a 30 secondi. Suonerà al momento giusto."
+    },
+    {
+      "issue": "ENG-281",
+      "table": "Localizable",
+      "key": "history.day.can_covered",
+      "create": true,
+      "comment": "History day card, garden (ENG-281): one line under a missed day that a bought watering can covered. The day stays missed; the can kept the streak or saved the plants. [standard]",
+      "en": "A watering can covered this day.",
+      "de": "Eine Gießkanne hat diesen Tag gedeckt.",
+      "it": "Un annaffiatoio ha coperto questo giorno."
     }
   ]
 }

@@ -64,6 +64,10 @@ Garden tab on a garden lived through the real rules, opened once a day, from a l
   K rest days, at least one after missed days. `days=0` alone is a first visit.
 - Every on-track day plants the first empty pot as seeds allow, and every day's water but
   today's is poured. `water=poured` pours today's too.
+- `cans=N` buys N watering cans on the first day back from missed days. Nothing is planted
+  before that day, so the seeds are there. `MainTabs` mirrors the sample's covered days into
+  `PillStore.canCoveredDays`, so Home and History bridge the real streak when the covered day
+  is one the real pill log also missed (`garden-covered-day.flow`).
 - Then `seeds=S` sets the seeds, `shelves=K` opens shelves (1 to 6), `full=1` opens six
   shelves and plants all thirty pots (daisy and tomato in turn, every stage in turn),
   `itself=1` waters itself, `hidden=1` hides it and `plus=off` settles it without Plus.
@@ -97,6 +101,15 @@ status row's words):
 A frozen garden reads "All watered" because no plant can take water. Hiding does not yet
 remove the tab or the Home card: that screen is a later ticket. `GardenTests` builds every
 state above from the same parser, so the table's values are proved on Linux.
+
+## A watering can keeps the streak (ENG-281)
+
+A run of one or two missed days, every one covered by a bought can, neither adds to the
+streak nor ends it (`StreakWalk.bridged(_:covered:)`). Three or more never bridge. The covered
+day still reads as missed everywhere but the streak: the pill log, `scheduleSnapshot`,
+reminders, pack position and blocking do not change, and the garden still counts the day as
+missed. History's day card for a covered missed day adds one sage line, "A watering can
+covered this day." (`history.day.can_covered`), above the same buttons any missed day gets.
 
 ## Plant gallery
 
@@ -143,4 +156,6 @@ names such a case and judges it by the float64 run only (green bean and coriande
 - `garden-follows-log.flow`: the real garden with the Garden pane closed. A pill logged on
   Home, undone and logged again reads the same seeds; a missed day corrected in History pays
   its seed; a pill logged from the notification fills the can.
+- `garden-covered-day.flow`: a can covering Nov 10 on the History board (ENG-281). The line
+  shows on the 10th and not on the uncovered 4th, and Home's streak reads 11.
 - `garden-states.flow`: every link in the table above opens the state it names.
