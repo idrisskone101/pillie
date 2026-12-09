@@ -141,6 +141,20 @@ final class GardenStore {
         seedsSavedToast = on ? nil : held.map { max(0, garden.seeds - $0) }
     }
 
+    /// What today's pill does for the garden, for the pill taken screen, which opens before the
+    /// log. Nil for a late log, a frozen garden, or a pill that pays no seed. Nothing is kept.
+    func pillRow(after log: PillStore.TodayLog?, from store: PillStore) -> GardenPillRow? {
+        guard case .due = log else { return nil }
+        #if DEBUG
+        if let sample {
+            let today = DayStamp(store.today)
+            return garden.pillRow(settling: [GardenDay(day: today, kind: .onTrack, streak: sample.streakTakingToday)], today: today)
+        }
+        #endif
+        let (days, today) = gardenDays(from: store, takingToday: true)
+        return garden.pillRow(settling: days, today: today)
+    }
+
     /// What today is when it has nothing to take, for the hint row and the Home card. A debug
     /// sample does not follow the pack, so it brings its own.
     func rest(from store: PillStore) -> GardenHint.Rest? {
@@ -151,9 +165,9 @@ final class GardenStore {
     }
 
     /// The log from the garden's first day. A debug sample settles against none of it.
-    private func gardenDays(from store: PillStore) -> (days: [GardenDay], today: DayStamp) {
+    private func gardenDays(from store: PillStore, takingToday: Bool = false) -> (days: [GardenDay], today: DayStamp) {
         guard followsStreak else { return ([], garden.today ?? DayStamp(store.today)) }
-        return (store.gardenDays(after: garden.firstDay.map { $0.advanced(by: -1) }), DayStamp(store.today))
+        return (store.gardenDays(after: garden.firstDay.map { $0.advanced(by: -1) }, takingToday: takingToday), DayStamp(store.today))
     }
 
     #if DEBUG
