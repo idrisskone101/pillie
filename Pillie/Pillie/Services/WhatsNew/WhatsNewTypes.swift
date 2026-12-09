@@ -37,6 +37,7 @@ struct WhatsNewFeature: Equatable, Identifiable {
     enum Destination: Equatable {
         case history
         case settings
+        case garden
     }
 
     let id: String

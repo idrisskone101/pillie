@@ -32,6 +32,7 @@ enum GardenEvent: Equatable {
         case tab
         case homeCard = "home_card"
         case seedRow = "seed_row"
+        case whatsNew = "whats_new"
 
         /// Rides `pillieOpenTab` when something other than the tab bar opens the garden.
         static let userInfoKey = "gardenOpenSource"

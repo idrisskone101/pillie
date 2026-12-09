@@ -33,7 +33,8 @@ not touch the seen version.
 
 ## Flows
 
-- `whats-new.flow`: every layout, a tile that opens History, the Plus tag and
+- `whats-new.flow`: every layout, the garden tile opening the Garden tab
+  (`garden_opened` with `source: whats_new`), a tile that opens History, the Plus tag and
   upsell for a free user, and German.
 - `whats-new-launch.flow`: the panel on a real launch once, not on the next
   launch, the Settings row reopening with Done, the row hidden on a 2.2.3 build, and

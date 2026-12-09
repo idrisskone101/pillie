@@ -82,10 +82,17 @@ private struct WhatsNewPanelPresenter: ViewModifier {
             WhatsNewSeenVersion.markSeen(WhatsNewSeenVersion.current())
         }
         guard let route else { return }
-        let tab: PillieTab = switch route {
-        case .history: .history
-        case .settings: .settings
+        switch route {
+        case .history:
+            NotificationCenter.default.post(name: .pillieOpenTab, object: PillieTab.history)
+        case .settings:
+            NotificationCenter.default.post(name: .pillieOpenTab, object: PillieTab.settings)
+        case .garden:
+            NotificationCenter.default.post(
+                name: .pillieOpenTab,
+                object: PillieTab.garden,
+                userInfo: [GardenEvent.OpenSource.userInfoKey: GardenEvent.OpenSource.whatsNew]
+            )
         }
-        NotificationCenter.default.post(name: .pillieOpenTab, object: tab)
     }
 }

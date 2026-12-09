@@ -35,11 +35,11 @@ debug state below, with only a Swift toolchain. Run it after any change to the r
 
 ## The switch
 
-The whole garden sits behind `GardenSwitch` (`Views/Garden/GardenSwitch.swift`). Off means
-three tabs and no garden code runs. A Release build has it off until ENG-303. In a Debug
-build the debug link below turns it on, `pillie://debug/garden?switch=off` turns it off, and
-the developer menu has a "Garden tab" switch (`#developerGardenSwitch`). It is kept in
-UserDefaults, so it stays as the last flow left it: end a garden flow with `switch=off`.
+The whole garden sits behind `GardenSwitch` (`Views/Garden/GardenSwitch.swift`), and the
+switch is on (ENG-303): a Release build always has the garden. Off means three tabs and no
+garden code runs, and only a Debug build can get there: `pillie://debug/garden?switch=off`,
+or the developer menu's "Garden tab" switch (`#developerGardenSwitch`). It is kept in
+UserDefaults, so a flow that turns it off ends with `pillie://debug/garden?switch=on`.
 With it on the bar reads Home, History, Garden, Settings.
 
 ## The wall
