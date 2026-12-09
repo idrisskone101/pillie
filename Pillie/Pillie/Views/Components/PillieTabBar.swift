@@ -242,6 +242,12 @@ private struct MainTabs: View {
         .background(PillieTheme.bg.ignoresSafeArea())
         .ignoresSafeArea(.container, edges: .bottom)
         .onChange(of: selectedTab, initial: true) { garden?.isShowing = selectedTab == .garden }
+        .onChange(of: garden?.garden.coveredDays, initial: true) { old, new in
+            store.canCoveredDays = new ?? []
+            if (new?.count ?? 0) > (old?.count ?? 0) {
+                StreakChangeReport.record(store, reason: .wateringCan)
+            }
+        }
         .onReceive(NotificationCenter.default.publisher(for: .pillieOpenTab)) { note in
             guard let tab = note.object as? PillieTab, PillieTab.shown.contains(tab) else { return }
             switchTab(to: tab)
