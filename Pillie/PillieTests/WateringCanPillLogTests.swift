@@ -70,8 +70,10 @@ final class WateringCanPillLogTests: XCTestCase {
             .sorted { $0.date < $1.date }
             .map { CodableDay(date: $0.date, status: $0.status, actionType: $0.actionType, takenAt: $0.takenAt) }
         let snapshot = store.scheduleSnapshot(for: missedDay)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .sortedKeys
         return LogSnapshot(
-            days: try JSONEncoder().encode(encodableDays),
+            days: try encoder.encode(encodableDays),
             snapshotStatus: snapshot?.status,
             snapshotActionType: snapshot?.actionType
         )
