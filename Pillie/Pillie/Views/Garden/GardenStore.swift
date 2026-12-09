@@ -19,6 +19,9 @@ final class GardenStore {
     /// The debug sample on show. It does not follow the pill log.
     private(set) var sample: GardenDebugSample?
     #endif
+    /// Where planting starts on a debug sample. The Garden screen takes it and sets it back to nil.
+    /// Only a Debug build's link sets it.
+    var debugPlanting: GardenPlanting?
 
     @ObservationIgnored private let defaults: UserDefaults
 
@@ -146,10 +149,12 @@ final class GardenStore {
             self.sample = sample
             garden = sample.garden(today: today)
             if let owesNote = sample.owesDriedOutNote { setDriedOutNoteSeen(!owesNote) }
+            debugPlanting = sample.planting
         case .startOver:
             sample = nil
             garden = Garden()
             setDriedOutNoteSeen(false)
+            debugPlanting = .idle
         }
         save()
     }

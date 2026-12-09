@@ -38,6 +38,8 @@ struct GardenDebugSample: Equatable {
     var watersItself = false
     var isHidden = false
     var hasPlus = true
+    /// `menu=1` opens the seed menu over the garden, `carry=<kind>` opens it carrying that plant.
+    var planting = GardenPlanting.idle
     /// Today is this day of a seven-day break. A sample does not follow the pill log, so without
     /// it today has a pill to take.
     var breakDay: Int?
@@ -71,6 +73,11 @@ struct GardenDebugSample: Equatable {
         watersItself = value("itself") == "1"
         isHidden = value("hidden") == "1"
         hasPlus = value("plus") != "off"
+        if let kind = value("carry").flatMap(PlantKind.init(rawValue:)) {
+            planting = .carrying(kind)
+        } else if value("menu") == "1" {
+            planting = .choosing
+        }
         breakDay = number("break").flatMap { (1...7).contains($0) ? $0 : nil }
         owesDriedOutNote = value("note").map { $0 == "1" }
         calmMotion = value("rm") == "1"

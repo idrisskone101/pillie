@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Runs the garden's rule tests on Linux: GardenTypes.swift, Garden.swift, PlantKind.swift,
 # GardenDebugSamples.swift, GardenHint.swift, GardenCanPitch.swift, GardenLayout.swift, GardenRain.swift,
-# GardenCloseUp.swift, GardenShears.swift, StreakWalk.swift and GardenDayWalk.swift with
-# PillieTests/GardenTests.swift, GardenWallTests.swift, GardenWateringTests.swift,
-# GardenCloseUpTests.swift, GardenShearsTests.swift, GardenMissedTests.swift and GardenCanTests.swift,
-# linked in from the app. Needs only a Swift toolchain. StreakVerdict's init from a
-# PillScheduleSnapshot lives in StreakVerdict+Snapshot.swift, which needs the app, so it stays out.
+# GardenCloseUp.swift, GardenShears.swift, SeedMenu/SeedMenuTypes.swift, StreakWalk.swift and
+# GardenDayWalk.swift with PillieTests/GardenTests.swift, GardenWallTests.swift, GardenWateringTests.swift,
+# GardenCloseUpTests.swift, GardenShearsTests.swift, GardenMissedTests.swift, GardenSeedMenuTests.swift
+# and GardenCanTests.swift, linked in from the app. Needs only a Swift toolchain. StreakVerdict's init
+# from a PillScheduleSnapshot lives in StreakVerdict+Snapshot.swift, which needs the app, so it stays out.
 # Usage: scripts/garden-rules/run.sh [swift test arguments]
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
