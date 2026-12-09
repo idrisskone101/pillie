@@ -91,6 +91,8 @@ struct Garden: Codable, Equatable {
         today != nil && !isFrozen && (0..<potCount).contains(pot) && plants[pot] == nil && canAfford(kind)
     }
 
+    var hasEmptyPot: Bool { (0..<potCount).contains { plants[$0] == nil } }
+
     func canWater(_ pot: Int) -> Bool {
         guard !isFrozen, let can, let plant = plants[pot], !plant.isDead else { return false }
         return plant.watered?.day != can

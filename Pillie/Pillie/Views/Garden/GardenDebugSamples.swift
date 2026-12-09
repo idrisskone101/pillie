@@ -38,6 +38,8 @@ struct GardenDebugSample: Equatable {
     var watersItself = false
     var isHidden = false
     var hasPlus = true
+    /// `menu=1` opens the seed menu over the garden, `carry=<kind>` opens it carrying that plant.
+    var planting = GardenPlanting.idle
 
     /// `log=TMR` spells the days out. Without it, `days` on track (9 by default), then `missed`
     /// missed, then `rest` rest days, at least one after missed days so today is not missed.
@@ -60,6 +62,11 @@ struct GardenDebugSample: Equatable {
         watersItself = value("itself") == "1"
         isHidden = value("hidden") == "1"
         hasPlus = value("plus") != "off"
+        if let kind = value("carry").flatMap(PlantKind.init(rawValue:)) {
+            planting = .carrying(kind)
+        } else if value("menu") == "1" {
+            planting = .choosing
+        }
     }
 
     /// An empty log is a first visit: a new garden settled today as a rest day.

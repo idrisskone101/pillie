@@ -9,6 +9,9 @@ final class GardenStore {
     private(set) var garden: Garden
     /// The Garden pane is on screen. Panes stay alive off screen, so the scene's clock needs telling.
     var isShowing = false
+    /// Where planting starts on a debug sample. The Garden screen takes it and sets it back to nil.
+    /// Only a Debug build's link sets it.
+    var debugPlanting: GardenPlanting?
 
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private var followsStreak = true
@@ -88,12 +91,14 @@ final class GardenStore {
     /// A sample stops following the streak until relaunch. Starting over follows it again.
     func take(_ request: DebugRequest) {
         switch request {
-        case .show(let sample):
+        case .show(let sample, let planting):
             followsStreak = false
             garden = sample
+            debugPlanting = planting
         case .startOver:
             followsStreak = true
             garden = Garden()
+            debugPlanting = .idle
         }
         save()
     }
