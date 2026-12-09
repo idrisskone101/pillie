@@ -12,7 +12,8 @@ sleep 3
 openurl "pillie://debug/garden?shelves=4&planted=10"
 wait id gardenPot19 10
 wait label "Daisy, Seed" 10
-drag gardenCan gardenPot0 37 40 4
+# Water lands where the finger points, so the drag ends on the pot itself.
+drag gardenCan gardenPot0 0 0 4
 wait label "Daisy, Sprout" 10
 # A can poured in part is reported when the app leaves.
 button home
