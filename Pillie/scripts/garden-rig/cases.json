@@ -1,7 +1,9 @@
 {
   "species": [
     "daisy", "tulip", "daffodil", "sunflower", "poppy", "rose", "lavender", "bluebell", "marigold", "zinnia", "cosmos", "pansy",
-    "tomato", "strawberry", "chili", "carrot", "radish", "lettuce", "onion", "pea", "basil", "mint", "rosemary", "chives"
+    "tomato", "strawberry", "chili", "carrot", "radish", "lettuce", "onion", "pea", "basil", "mint", "rosemary", "chives",
+    "crocus", "hyacinth", "snowdrop", "lily", "dahlia", "peony", "foxglove", "geranium", "cornflower", "nasturtium", "sweetpea", "hydrangea",
+    "cucumber", "eggplant", "bellpepper", "pumpkin", "beetroot", "garlic", "corn", "blueberry", "parsley", "thyme", "sage", "dill"
   ],
   "settle": {
     "growth": [0, 0.6, 1, 2, 3, 3.5, 4],
@@ -30,7 +32,12 @@
       "pea": [{ "name": "pod", "fruit": 0, "at": 0.5 }, { "name": "stem", "chain": 0, "at": 0.5 }],
       "onion": [{ "name": "leaf", "leaf": 1, "at": 0.5 }],
       "pansy": [{ "name": "stem", "chain": 0, "at": 0.5 }],
-      "rosemary": [{ "name": "branch", "chain": 0, "at": 0.3 }]
+      "rosemary": [{ "name": "branch", "chain": 0, "at": 0.3 }],
+      "geranium": [{ "name": "leafstalk", "chain": 3, "at": 0.5 }, { "name": "umbel", "chain": 27, "at": 0.5 }],
+      "dill": [{ "name": "ray", "chain": 2, "at": 0.5 }],
+      "garlic": [{ "name": "scape", "chain": 8, "at": 0.5 }],
+      "pumpkin": [{ "name": "pumpkin", "fruit": 0, "at": 0.5 }],
+      "hydrangea": [{ "name": "stem", "chain": 0, "at": 0.6 }]
     }
   }
 }
