@@ -515,3 +515,55 @@ names such a case and judges it by the float64 run only (green bean and coriande
   and cancelled, and the menu in German and in Arabic.
 - `garden-locked.flow`: the locked screen with no Pillie Plus, a tap on the dimmed wall doing
   nothing, the upsell sheet, Plus coming back, and a locked garden never planted.
+
+## Analytics (ENG-301)
+
+The garden's 17 events, its two settings on `settings_change_saved`, and three person
+properties (`garden_state`, `garden_plants_alive`, `garden_shelves_open`, also on
+`app_launched`) are listed with every property in the plan,
+`flower-garden/swift-port-kit/analytics.md`. `GardenStore`'s one funnel (`change`) hands every
+change and every look to `GardenReport` (`Services/GardenReport.swift`), which sends each event
+once and remembers what it sent under `garden.report.v1`. A debug link replaces that memory
+with a baseline of the sample, so each link starts with today's once-a-day looks unsent.
+`PillieTests/GardenReportTests.swift` proves the rules on Linux (`scripts/garden-rules/run.sh`);
+`PillieTests/GardenAnalyticsTests.swift` proves every name and property through the client.
+
+A Debug build has no PostHog token, so each capture is logged instead, one line per event,
+properties sorted, person properties after them as `$set.key=value`:
+
+```bash
+UDID=$(make -s udid)
+xcrun simctl spawn "$UDID" log stream --level debug \
+  --predicate 'subsystem == "com.idrisskone.pillie" AND category == "analytics"' | grep 'garden\|settings_change_saved\|app_launched'
+```
+
+```
+Pillie analytics capture: garden_watered is_plus=true method=water_all plants_grew=3 plants_watered=5 surface=garden
+Pillie analytics capture: settings_change_saved enabled=true is_plus=true setting=garden_hidden source=settings $set.garden_state=hidden
+```
+
+A walk that sends each event the simulator can reach once:
+
+| Do | Sends |
+| --- | --- |
+| `pillie://debug/garden?days=9` (the link opens the tab from Home) | `garden_opened source=tab` |
+| `#gardenWaterAll` | `garden_watered method=water_all`, and `garden_plant_grown` for a bud that blooms |
+| Drag `#gardenCan` onto one pot of `pillie://debug/garden?shelves=4&planted=10`, then send the app home | `garden_watered method=pour plants_watered=1` on leaving |
+| Tap a shelf | `garden_shelf_zoomed shelf=1` |
+| `#gardenShears`: a swipe through leaves, then a cut at the soil and `#gardenRemoveConfirm` | `garden_plant_cut action=trim`, then `action=remove` |
+| `#gardenLockChip` | `garden_shelf_offer_viewed` |
+| `pillie://debug/garden?days=3&seeds=16`, `#gardenLockRow`, `#gardenShelfOpen` | `garden_shelf_unlocked method=seeds price=15` |
+| `pillie://debug/garden?menu=1`, `#seedTile.daisy`, `#seedMenuPlant`, an empty pot | `garden_seed_menu_opened`, `garden_plant_planted` |
+| `pillie://debug/garden?days=12&missed=2&seeds=22`, `#gardenBuyCan`, `#gardenCanBuy` | `garden_can_offer_viewed surface=garden missed_days=2`, `garden_can_bought cans=2`, `garden_condition_changed reason=can` |
+| `#tabBarHome` with that garden | `home_garden_card_viewed`, `garden_can_offer_viewed surface=home` |
+| `#homeGardenCard` | `home_garden_card_tapped`, `garden_opened source=home_card` |
+| `pillie://debug/garden?log=TTTMMR`, then take today's pill with shake and tap `#shakeGardenRow` | `garden_can_offer_viewed surface=seed_row`, `garden_opened source=seed_row` |
+| `pillie://debug/garden?days=12&missed=4&note=1`, the note's button | `garden_plant_cut action=clear_dead`, one per dead plant |
+| `pillie://debug/garden?days=9&plus=off`, `#gardenLockedButton` | `garden_locked_viewed had_plus=true`, `plus_upsell_viewed surface=garden` |
+| Settings, `#settingsGardenWatersItselfToggle` on, then `#settingsGardenShowToggle` off | `settings_change_saved setting=garden_waters_itself`, `setting=garden_hidden`, with `$set.garden_state` |
+| `pillie://debug/garden?switch=on&reset=1`, then relaunch | `garden_seeds_changed reason=start` on the first settle; `app_launched` with `$set.garden_state` |
+
+A sample does not follow the pill log, so the events a settle sends (`reason=day`, `soaked_in`,
+`garden_condition_changed reason=missed_day`, `garden_wall_died`, `reason=corrected`) need the real
+garden (`switch=on`) and the real log, or a day fixed in History. `GardenReportTests` proves each.
+With `switch=off` no garden line appears at all.

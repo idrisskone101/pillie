@@ -1654,11 +1654,11 @@ final class AnalyticsManager: AnalyticsTracking {
     #if DEBUG
       // Debug builds ship without a PostHog token, so the PII-free event mirror
       // is the simulator verification surface. Person properties read `$set.key=value`.
-      let personProperties = payload.personProperties.map { "$set.\($0.key)=\($0.value.postHogValue)" }
+      let sent = properties.map { "\($0.key)=\($0.value.postHogValue)" }.sorted()
+      let setProperties = payload.personProperties.map { "$set.\($0.key)=\($0.value.postHogValue)" }.sorted()
+      let line = (sent + setProperties).joined(separator: " ")
       Logger(subsystem: "com.idrisskone.pillie", category: "analytics")
-        .debug(
-          "Pillie analytics capture: \(event.rawValue, privacy: .public) \((properties.map { "\($0.key)=\($0.value.postHogValue)" }.sorted() + personProperties.sorted()).joined(separator: " "), privacy: .public)"
-        )
+        .debug("Pillie analytics capture: \(event.rawValue, privacy: .public) \(line, privacy: .public)")
     #endif
 
     guard isConfigured, isAnalyticsEnabled else { return }
