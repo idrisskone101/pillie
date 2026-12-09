@@ -59,7 +59,8 @@ garden's state; `PillieTests/GardenWallTests.swift` proves it and the layout on 
 - The tab: `#tabBarGarden`. The header chip is `#gardenSeedChip`, the hint row
   `#gardenStatus` ("Can is full, Drag it to pour").
 - Pots are `#gardenPot0` upward, the first shelf (the lowest) first, five to a shelf.
-  A pot's label is its plant, stage and condition ("Daisy, Bud, Thirsty"), or "Empty pot".
+  A pot's label is its plant, stage and condition ("Daisy, Bud, Thirsty", "Daisy, In bloom,
+  Dead"), or "Empty pot".
   Its actions plant a seed with VoiceOver.
 - The next shelf's chip is `#gardenLockChip`: "Opens at 7 days in a row, or 15 seeds" over
   the outline above the top shelf, or "Shelf 5 opens at 60 days, or 60 seeds" pinned at the
@@ -69,7 +70,7 @@ garden's state; `PillieTests/GardenWallTests.swift` proves it and the layout on 
 - The hint row's button is `#gardenWaterAll`: "Water all" while nothing is poured, "Water
   the rest" once some plants drank. It shows only when the can has water for a planted pot.
 - The tray: the can is `#gardenCan`, labelled "Watering can", its value "Full", "Pouring",
-  "Tomorrow" or "Empty". A drag pours; a tap does nothing. A garden that waters itself has no
+  "Tomorrow", "Empty" or "Resting". A drag pours; a tap does nothing. A garden that waters itself has no
   can. `#gardenShears` and `#gardenSeeds` are there and do nothing yet (ENG-291, ENG-289).
 
 ## Debug link
@@ -91,11 +92,16 @@ Garden tab on a garden lived through the real rules, opened once a day, from a l
   shelves and plants all thirty pots (daisy and tomato in turn, every stage in turn),
   `planted=N` plants the first N pots of the open shelves the same way,
   `itself=1` waters itself, `hidden=1` hides it and `plus=off` settles it without Plus.
+- `break=N` (1 to 7) makes today break day N of 7 in the hint row. A sample does not follow
+  the pill log, so the hint row takes today from the sample: without `break` today has a pill
+  to take, whatever the real pack says.
+- `note=1` forgets that "The garden dried out" was seen, so a sample with a dead plant shows it
+  again. `note=0` marks it seen. Without `note` the flag is left as it is.
 
 A sample stops following the streak until the app relaunches. `switch=on` only turns the
 switch on: the real garden, following the real log. `switch=on&reset=1` also replaces the
-saved garden (`garden.v2`) with a new one that follows the log again, so a flow starts from a
-new garden. `switch=off` turns the switch off. Open `/plus-home` first.
+saved garden (`garden.v2`) with a new one that follows the log again and forgets the note
+(`garden.driedOutNoteSeen`), so a flow starts from a new garden. `switch=off` turns the switch off. Open `/plus-home` first.
 
 Each state, with what a flow can assert (the seed chip's label, pot labels by id, and the
 status row's words):
@@ -104,11 +110,16 @@ status row's words):
 | --- | --- | --- | --- | --- |
 | A first visit | `pillie://debug/garden?days=0` | Seeds, 5 | Five, every one "Empty pot" | Can is empty |
 | A streak of nine days | `pillie://debug/garden?days=9` | Seeds, 2 | Ten. `#gardenPot0` "Daisy, In bloom", `#gardenPot2` "Daisy, Leaves", `#gardenPot3` "Empty pot" | Can is full |
-| Two missed days in a row | `pillie://debug/garden?days=12&missed=2` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Wilting", `#gardenPot3` "Daisy, Sprout, Wilting" | Can is empty |
-| A break week | `pillie://debug/garden?days=21&rest=7` | Seeds, 0 | Fifteen. `#gardenPot5` "Daisy, Bud", `#gardenPot6` "Daisy, Sprout" | Can is empty |
-| A break in the middle of missed days | `pillie://debug/garden?log=TTTTTTTTTTTTTTMMRRMR` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Dried out", three missed days, not dead | Can is empty |
+| One missed day | `pillie://debug/garden?days=12&missed=1` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Thirsty" | Thirsty, 1 missed day |
+| Two missed days in a row | `pillie://debug/garden?days=12&missed=2` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Wilting", `#gardenPot3` "Daisy, Sprout, Wilting" | Wilting, 2 missed days |
+| Three missed days in a row | `pillie://debug/garden?days=12&missed=3` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Dried out" | Dried out, One more and they die |
+| A break week | `pillie://debug/garden?days=21&rest=7` | Seeds, 0 | Fifteen. `#gardenPot5` "Daisy, Bud", `#gardenPot6` "Daisy, Sprout" | Can is empty (no `break`, so today has a pill to take) |
+| Day 3 of a break week | `pillie://debug/garden?days=21&rest=3&break=3` | Seeds, 0 | As a break week | Resting, Break day 3 of 7. Nothing dries. The can reads Resting |
+| A break after missed days | `pillie://debug/garden?log=TTTTTTTTTTTTTTMMRR&break=2` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Wilting" | Resting, Break day 2 of 7 |
+| A break in the middle of missed days | `pillie://debug/garden?log=TTTTTTTTTTTTTTMMRRMR` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Dried out", three missed days, not dead | Dried out, One more and they die |
 | The first day back, pill taken | `pillie://debug/garden?log=TTTTTTTTTMMT` | Seeds, 3 | `#gardenPot0` "Daisy, In bloom, Wilting" | Can is full |
-| A dead wall | `pillie://debug/garden?days=12&missed=4` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Dried out" (dead is drawn dried) | Can is empty |
+| A dead wall | `pillie://debug/garden?days=12&missed=4&note=0` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Dead" | Water no longer helps, Cut them at the soil and replant |
+| A dead wall, the note owed | `pillie://debug/garden?days=12&missed=4&note=1` | Seeds, 0 | As a dead wall | The sheet `#gardenDriedOutNote` over it |
 | 40 seeds | `pillie://debug/garden?seeds=40` | Seeds, 40 | As nine days | Can is full |
 | Four shelves open | `pillie://debug/garden?shelves=4` | Seeds, 2 | Twenty, up to `#gardenPot19` | Can is full |
 | A half-planted wall of four shelves | `pillie://debug/garden?shelves=4&planted=10` | Seeds, 2 | Twenty. `#gardenPot0` "Daisy, Seed", `#gardenPot1` "Tomato, Sprout", `#gardenPot4` "Daisy, In bloom", `#gardenPot10` "Empty pot" | Can is full |
@@ -120,8 +131,8 @@ status row's words):
 | A new real garden | `pillie://debug/garden?switch=on&reset=1` | Seeds, 5, or 6 if today is logged | Every one "Empty pot", five unless the current streak opens more shelves | Follows today |
 
 A frozen garden reads "All watered" because no plant can take water. Hiding does not yet
-remove the tab or the Home card: that screen is a later ticket. `GardenTests` builds every
-state above from the same parser, so the table's values are proved on Linux.
+remove the tab or the Home card: that screen is a later ticket. `GardenTests` and `GardenMissedTests` build
+every state above from the same parser, so the table's values are proved on Linux.
 
 ## A watering can keeps the streak (ENG-281)
 
@@ -145,9 +156,38 @@ reads "Watering" and "Shelf 2 of 4", the can reads "Pouring", and it cannot be l
 
 `GardenHint` picks the hint row from the garden and what the screen is doing: a full can
 ("Drag it to pour", Water all), the can lifted ("Hold it over a plant"), some plants poured
-("6 plants to go", Water the rest), rain, all watered, an empty can, a break day, and a garden
+("6 plants to go", Water the rest), rain, all watered, an empty can, missed days, a dead
+wall, a break day, and a garden
 that waters itself ("Watered at 8:02 AM" and "with your pill", or not watered yet before
 the pill). `PillieTests/GardenWateringTests.swift` proves every case and the rain's timing on Linux.
+
+## Missed days (ENG-292)
+
+The rules for drying and dying are unchanged. What changed is what the Garden tab says and
+shows. `Garden.missedDays` counts the missed days behind today since the last day on track
+that no can covered; breaks and frozen days pause it. `GardenHint` reads it:
+
+- An empty can with a living plant drier than fresh: the driest plant's word ("Thirsty",
+  "Wilting", "Dried out") and "1 missed day", "2 missed days" or "One more and they die". On
+  the first day back before the pill the count is 0 and the hint is "Today's pill fills it"
+  ("Today's pill waters it" for a garden that waters itself). The hint row's dot is amber
+  (`#D08A56`) instead of green.
+- A dead plant, and either no living plant or an empty can: "Water no longer helps" and "Cut
+  them at the soil and replant", amber. Survivors that drank today read "All watered".
+- A day with nothing to take wins over dry plants: "Resting" and "Break day 3 of 7. Nothing
+  dries." on a pill break, or "Nothing dries today" on a skipped day or a patch or ring day
+  off. The can reads "Resting". `GardenView` reads today from `scheduleSnapshot`; only a pill
+  pack numbers its break days.
+- The status and the hint share one line when they fit, else the hint goes under the status.
+  Neither is cut short.
+- A dead plant is drawn dead (rig dryness 4) and its pot reads "Dead".
+- "The garden dried out" (`GardenDriedOutNote`, `#gardenDriedOutNote`) shows once, the first
+  time the pane shows a dead plant in a garden that is not frozen. `GardenStore` keeps the
+  seen flag in UserDefaults (`garden.driedOutNoteSeen`) and sets it as the sheet opens.
+  `#gardenDriedOutClear` ("Clear the pots") empties every pot with a dead plant;
+  `#gardenDriedOutLater` ("Not now") and a swipe down close it.
+
+`PillieTests/GardenMissedTests.swift` proves each case on Linux.
 
 ## Plant gallery
 
@@ -200,4 +240,9 @@ is the catalog key `garden.plant.<kind>`.
   its seed; a pill logged from the notification fills the can.
 - `garden-covered-day.flow`: a can covering Nov 10 on the History board (ENG-281). The line
   shows on the 10th and not on the uncovered 4th, and Home's streak reads 11.
-- `garden-states.flow`: every link in the table above opens the state it names.
+- `garden-states.flow`: every link in the table above opens the state it names, but for the
+  missed-day rows `garden-missed.flow` covers.
+- `garden-missed.flow`: missed days beside board sections 10, 11, 17 and 18. One, two and
+  three missed days; the dead wall with "The garden dried out", shown once and not again after
+  the same link or a relaunch; Clear the pots; day 3 of a break week; a break after two missed
+  days.
