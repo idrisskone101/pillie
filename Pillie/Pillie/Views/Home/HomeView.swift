@@ -470,6 +470,13 @@ struct HomeView: View {
                             .modifier(FadeInUp(appeared: appeared, delay: 0.2))
                             .transition(.opacity)
                         }
+
+                        // Under the pack, which keeps its size: the page grows and scrolls.
+                        if let gardenStore {
+                            HomeGardenCard(gardenStore: gardenStore)
+                                .modifier(FadeInUp(appeared: appeared, delay: 0.25))
+                                .transition(.opacity)
+                        }
                     }
                     .padding(.top, strip == nil ? 18 : 8)
                     .animation(slotChange, value: strip)

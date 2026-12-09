@@ -128,14 +128,15 @@ final class GardenScene {
     }
 
     /// Takes the garden as it stands. A plant whose stage changed while nobody watched is shown
-    /// already there: the garden never replays what was missed.
-    func adopt(_ garden: Garden, layout: GardenLayout) {
+    /// already there: the garden never replays what was missed. `only` keeps it to some shelves,
+    /// for a picture of part of the wall that draws its boards afresh.
+    func adopt(_ garden: Garden, layout: GardenLayout, only shelves: Range<Int>? = nil) {
         let moved = layout != self.layout
         self.layout = layout
         guard layout.width > 0, let parts = loadedParts() else { return }
-        if moved || shelfPicture == nil { shelfPicture = pictureOfShelf() }
+        if shelves == nil, moved || shelfPicture == nil { shelfPicture = pictureOfShelf() }
         for pot in pots.keys where garden.plants[pot] == nil { pots[pot] = nil }
-        for (index, plant) in garden.plants {
+        for (index, plant) in garden.plants where shelves?.contains(index / Garden.potsPerShelf) ?? true {
             guard PlantRecipe.all[plant.kind] != nil else { continue }
             let placement = placement(for: index)
             if let pot = pots[index], pot.rig.kind == plant.kind {

@@ -149,6 +149,15 @@ final class GardenStore {
         return garden.pillRow(settling: days, today: today)
     }
 
+    /// What today is when it has nothing to take, for the hint row and the Home card. A debug
+    /// sample does not follow the pack, so it brings its own.
+    func rest(from store: PillStore) -> GardenHint.Rest? {
+        #if DEBUG
+        if let sample { return sample.rest }
+        #endif
+        return GardenHint.Rest(store.scheduleSnapshot(for: store.today))
+    }
+
     /// The log from the garden's first day. A debug sample settles against none of it.
     private func gardenDays(from store: PillStore, takingToday: Bool = false) -> (days: [GardenDay], today: DayStamp) {
         guard followsStreak else { return ([], garden.today ?? DayStamp(store.today)) }
@@ -196,4 +205,20 @@ extension GardenPlant {
     var growth: Double { Double(stage.rawValue) }
     /// The rig's dryness, 0 fresh to 4 dead.
     var dryness: Double { Double(condition.rawValue) }
+}
+
+private extension GardenHint.Rest {
+    /// Nil on a day with something to take. Only a pill pack numbers its break days: a patch or
+    /// ring week off starts on the hormone-active day it comes off, so its count would be one off.
+    init?(_ snapshot: PillScheduleSnapshot?) {
+        guard let snapshot, !snapshot.countsTowardAdherence else { return nil }
+        let pack = snapshot.pack
+        let day = snapshot.cycleDayIndex - pack.activeDays + 1
+        let days = pack.cycleLength - pack.activeDays
+        if snapshot.isBreak, pack.method == .pill, days > 0, (1...days).contains(day) {
+            self = .breakDay(day, of: days)
+        } else {
+            self = .day
+        }
+    }
 }
