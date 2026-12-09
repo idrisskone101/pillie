@@ -25,8 +25,11 @@ expect text "3/5"
 expect id gardenCan
 expect id gardenShears
 expect id gardenSeeds
-expect-not label Settings
-expect-not id gardenStatus
+# The tab bar is out of reach up close: a tap where Today sits changes nothing.
+# (The ax dump still lists views SwiftUI hides, so absence cannot be asserted.)
+tap -x 100 -y 816
+sleep 1
+expect text "Shelf 2"
 sleep 2
 shot closer
 
