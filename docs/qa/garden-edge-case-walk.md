@@ -43,8 +43,8 @@ Two things to know before reading the rows:
 | # | Case | Result | How it was proven | Screenshot | Board |
 |---|---|---|---|---|---|
 | 15 | One missed day | Pass | Flows `garden-missed` and `garden-can`: "Thirsty, 1 missed day", empty can, "Buy a can 10", and the sheet "Buy for 10". | `15-01-one-missed-day.jpg`, `15b-02-sheet-one-day.jpg` | 10 |
-| 16 | Two missed days | Pass | Flow `garden-missed`: "Wilting, 2 missed days". Sheet with one can and two cans: extra run, see screenshot. Test "Two missed days: two cans for 20 keep the streak, or one can for 10". | `16-02-two-missed-days.jpg`, `16c-two-missed-two-cans-sheet.jpg` | 15 |
-| 17 | Three missed days | Pass | Flow `garden-missed`: "Dried out, One more and they die", "Buy a can 10" still offered. Sheet says the streak has ended. Test "Three missed days: the streak has ended, and a can is the plants' last day". | `17-03-three-missed-days.jpg`, `17c-three-missed-sheet.jpg` | 15 |
+| 16 | Two missed days | Pass | Flow `garden-missed`: "Wilting, 2 missed days". The two-can choice is proven by test only: "Two missed days: two cans for 20 keep the streak, or one can for 10". The debug sample gardens begin after their streak, so their sheet says the streak has already ended and there is no screenshot of the two-can sheet. | `16-02-two-missed-days.jpg`, `16b-06-sheet-two-days-streak-ended.jpg` | 15 |
+| 17 | Three missed days | Pass | Flow `garden-missed`: "Dried out, One more and they die", "Buy a can 10" still offered. Sheet says the streak has ended. Test "Three missed days: the streak has ended, and a can is the plants' last day". | `17-03-three-missed-days.jpg`, `17d-three-missed-wall.jpg`, `17c-three-missed-sheet.jpg` | 15 |
 | 18 | Four missed days | Pass | Flow `garden-missed`: every planted pot reads "Dead", hint "Water no longer helps, Cut them at the soil and replant". | `18-05-dead-wall.jpg` | 11 |
 | 19 | Seeds and bulbs still underground | Pass | Test "Seeds and bulbs still underground". No sample garden holds an unsprouted seed on a dead wall, so there is no screenshot. | none | 11 |
 | 20 | Not enough seeds for a can | Pass | Flow `garden-can`: "Not enough seeds", "A can costs 10 seeds and you have 6. Today's check-in fills the can for free and brings a seed.", button "4 more seeds" disabled. | `20-07-sheet-short.jpg` | 15 |
@@ -52,7 +52,7 @@ Two things to know before reading the rows:
 | 22 | No missed day | Pass | Flow `garden`: a nine day garden has no `gardenBuyCan`. Test "No missed day: nothing to buy". | `22-01-day-nine-can-full.jpg` | 15 |
 | 23 | A break week in the middle of missed days | Pass | Flow `garden-missed`: "Resting, Break day 2 of 7. Nothing dries." with the can still for sale. Test "A break inside missed days keeps the plants as they were". | `23-09-break-after-missed-days.jpg` | 18 |
 | 24 | Coming back after a long time | Pass | Flow `garden-missed`: the dead wall opens with "The garden dried out" once, and a second visit does not show it again. | `17b-04-dried-out-note.jpg`, `24-06-not-shown-again.jpg` | 17 |
-| 25 | Waters itself, then a missed day | Pass | Extra run: no can in the tray, the plants are dry and "Buy a can" sits in the hint row. Test "Watering itself: missed days read the same, with no can and the pill watering it". | `25-waters-itself-missed.jpg` | 15 |
+| 25 | Waters itself, then a missed day | Pass | Extra run (`pillie://debug/garden?days=12&missed=2&itself=1&seeds=13`): no can in the tray, the plants are dry and "Buy a can" sits in the hint row. Test "Watering itself: missed days read the same, with no can and the pill watering it". | `25-waters-itself-missed.jpg` | 15 |
 
 ## Seeds
 
@@ -74,7 +74,7 @@ Two things to know before reading the rows:
 | 34 | Locked shelf tapped | Pass | Flow `garden-shelves`: "Open shelf 2 now? It opens by itself in 7 days, at 7 days in a row. Or open it today for 15 seeds." | `34-01-shelf-sheet.jpg` | 16 |
 | 35 | Not enough seeds for the shelf | Pass | Flow `garden-shelves`: "Opening it today costs 15 seeds and you have 3.", button "12 more seeds". | `35-03-shelf-sheet-short.jpg` | 16 |
 | 36 | Shelf opened by the streak | Pass, with note 1 | Flow `garden-pill-row`: label "4 seeds earned, A new shelf is open" in the outline, not painted. Flow `garden-shelves`: the new shelf carries the "New shelf" mark once. | `36-03-shelf-opened.jpg`, `36b-04-new-shelf.jpg` | 16 |
-| 37 | Streak ends | Pass | Tests "Streak ends" and "Streak ends: the shelves stay, the next needs a new streak or seeds". Extra run: after four missed days the shelves the streak opened are still open. | `37-streak-ended-shelves-open.jpg` | 16 |
+| 37 | Streak ends | Pass | Tests "Streak ends" and "Streak ends: the shelves stay, the next needs a new streak or seeds". Extra run (`pillie://debug/garden?days=16&missed=4`): on the dead wall the three shelves the streak opened are still open, and the next reads "Opens at 30 days in a row, or 40 seeds". | `37-streak-ended-shelves-open.jpg` | 16 |
 | 38 | The sixth shelf | Pass | Flow `garden-shelves`: "Opens at 100 days in a row, or 85 seeds". Test "The sixth shelf". | `38-06-sixth-shelf.jpg` | 16 |
 | 39 | All six shelves full | Pass | Flows `garden-wall` and `garden-plant`: thirty pots, and the menu says "Thirty pots is the whole wall. Clear a pot to plant something new." | `39-03-full-wall.jpg`, `28-09-every-pot-full.jpg` | 14 |
 
