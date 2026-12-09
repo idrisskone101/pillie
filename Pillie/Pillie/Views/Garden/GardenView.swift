@@ -143,11 +143,17 @@ struct GardenView: View {
         .overlay(alignment: .top) {
             LinearGradient(stops: [.init(color: PillieTheme.bg, location: 0.1), .init(color: PillieTheme.bg.opacity(0), location: 1)], startPoint: .top, endPoint: .bottom)
                 .frame(height: 38)
+                .opacity(lockRowIsAtTop ? 0 : 1)
                 .allowsHitTesting(false)
                 .accessibilityHidden(true)
         }
         .overlay(alignment: .top) { topPin }
         .overlay(alignment: .bottom) { bottomPin.padding(.bottom, 8) }
+    }
+
+    /// The next shelf's outline sits where the fade is once a wall that scrolls is at its top.
+    private var lockRowIsAtTop: Bool {
+        layout.scrolls && layout.lockPlace == .row && shelvesInView.upperBound == layout.shelves
     }
 
     private func showShelves() {
