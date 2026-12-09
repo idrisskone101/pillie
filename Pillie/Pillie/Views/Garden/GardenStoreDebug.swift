@@ -23,6 +23,7 @@ extension GardenStore {
             pendingDebug = .startOver
         case .sample(let sample):
             pendingDebug = .show(sample, today: today)
+            GardenCloser.debugCalmMotion = sample.calmMotion
         }
         GardenSwitch.isOn = true
         NotificationCenter.default.post(name: .pillieDebugGarden, object: nil)

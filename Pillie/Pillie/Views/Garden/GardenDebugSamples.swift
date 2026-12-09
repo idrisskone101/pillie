@@ -47,6 +47,8 @@ struct GardenDebugSample: Equatable {
     var rest: GardenHint.Rest? {
         breakDay.map { .breakDay($0, of: 7) }
     }
+    /// Step closer to a shelf as with Reduce Motion: a fade, and nothing travels.
+    var calmMotion = false
 
     /// `log=TMR` spells the days out. Without it, `days` on track (9 by default), then `missed`
     /// missed, then `rest` rest days, at least one after missed days so today is not missed.
@@ -71,6 +73,7 @@ struct GardenDebugSample: Equatable {
         hasPlus = value("plus") != "off"
         breakDay = number("break").flatMap { (1...7).contains($0) ? $0 : nil }
         owesDriedOutNote = value("note").map { $0 == "1" }
+        calmMotion = value("rm") == "1"
     }
 
     /// An empty log is a first visit: a new garden settled today as a rest day.

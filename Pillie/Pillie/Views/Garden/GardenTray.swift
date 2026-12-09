@@ -3,9 +3,11 @@ import SwiftUI
 /// The white card under the wall (`.atray`): the hint row with its button, then the can, the
 /// shears and Seeds. A garden that waters itself has no can. What the shears and Seeds do comes
 /// with ENG-291 and ENG-289. The can's drag comes from the screen, which knows where the shelves are.
+/// Up close the same tools stand larger, with no card or hint under the shelf (`.tray.big`).
 struct GardenTray<CanDrag: Gesture>: View {
     let hint: GardenHint
     let canIsLifted: Bool
+    var isUpClose = false
     let canDrag: CanDrag
     let onWaterAll: () -> Void
 
@@ -13,9 +15,11 @@ struct GardenTray<CanDrag: Gesture>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            hintRow
-                .padding(.horizontal, 2)
-                .padding(.bottom, 8)
+            if !isUpClose {
+                hintRow
+                    .padding(.horizontal, 2)
+                    .padding(.bottom, 8)
+            }
             HStack(alignment: .bottom, spacing: 0) {
                 if let can = hint.can {
                     canTool(can)
@@ -30,16 +34,21 @@ struct GardenTray<CanDrag: Gesture>: View {
                 }
             }
             .frame(height: 92)
+            .padding(.horizontal, isUpClose ? 24 : 0)
         }
-        .padding(12)
+        .padding(isUpClose ? 0 : 12)
         .background {
-            RoundedRectangle(cornerRadius: 26, style: .continuous)
-                .fill(PillieTheme.cardWhite)
-                .shadow(color: .black.opacity(0.05), radius: 5, y: 4)
+            if !isUpClose {
+                RoundedRectangle(cornerRadius: 26, style: .continuous)
+                    .fill(PillieTheme.cardWhite)
+                    .shadow(color: .black.opacity(0.05), radius: 5, y: 4)
+                    .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).strokeBorder(PillieTheme.listLine, lineWidth: 1))
+            }
         }
-        .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).strokeBorder(PillieTheme.listLine, lineWidth: 1))
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
     }
+
+    private var toolWidth: CGFloat { isUpClose ? 112 : 104 }
 
     /// One line when it fits, else the status over the hint. Never cut short: other languages run longer.
     private var hintRow: some View {
@@ -104,11 +113,11 @@ struct GardenTray<CanDrag: Gesture>: View {
     private func canTool(_ can: GardenHint.Can) -> some View {
         let label = GardenCopy.canLabel(can, locale: locale)
         let hasWater = can == .full || can == .pouring
-        return GardenTool(label: label) {
+        return GardenTool(label: label, width: toolWidth) {
             Image("GardenCan")
                 .resizable()
                 .scaledToFit()
-                .frame(width: 78)
+                .frame(width: isUpClose ? 100 : 78)
                 .saturation(hasWater ? 1 : 0.25)
                 .opacity(canIsLifted || can == .pouring ? 0.18 : hasWater ? 1 : 0.5)
         }
@@ -121,8 +130,8 @@ struct GardenTray<CanDrag: Gesture>: View {
 
     private var shears: some View {
         let label = GardenCopy.text("garden.tool.shears", locale: locale)
-        return GardenTool(label: label) {
-            Image("GardenShears").resizable().scaledToFit().frame(width: 32)
+        return GardenTool(label: label, width: toolWidth) {
+            Image("GardenShears").resizable().scaledToFit().frame(width: isUpClose ? 42 : 32)
         }
         .accessibilityLabel(label)
         .accessibilityIdentifier("gardenShears")
@@ -130,7 +139,7 @@ struct GardenTray<CanDrag: Gesture>: View {
 
     private var seeds: some View {
         let label = GardenCopy.text("garden.seeds.title", locale: locale)
-        return GardenTool(label: label) { GardenSeedFan() }
+        return GardenTool(label: label, width: toolWidth) { GardenSeedFan().scaleEffect(isUpClose ? 1.28 : 1, anchor: .bottom) }
             .accessibilityLabel(label)
             .accessibilityIdentifier("gardenSeeds")
     }
@@ -139,6 +148,7 @@ struct GardenTray<CanDrag: Gesture>: View {
 /// One place in the tray (`.tool`): a picture standing 16 pt up, its name under it.
 private struct GardenTool<Picture: View>: View {
     let label: String
+    let width: CGFloat
     @ViewBuilder let picture: Picture
 
     var body: some View {
@@ -154,7 +164,7 @@ private struct GardenTool<Picture: View>: View {
                 .minimumScaleFactor(0.8)
                 .offset(y: 2)
         }
-        .frame(width: 104, height: 92)
+        .frame(width: width, height: 92)
         .accessibilityElement(children: .ignore)
     }
 }
