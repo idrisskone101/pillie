@@ -27,7 +27,7 @@ enum WhatsNewDebugFixtures {
                         labelKey: "whats_new.v3.garden.label",
                         titleKey: "Two more plots to plant",
                         bodyKey: "Your tray grew. Fill the new plots with anything you have unlocked.",
-                        art: .gardenTray,
+                        art: .gardenShelves,
                         tint: .sage
                     ),
                 ],

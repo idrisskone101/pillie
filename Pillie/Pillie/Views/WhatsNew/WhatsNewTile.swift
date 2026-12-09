@@ -141,7 +141,7 @@ struct WhatsNewTile: View {
     @ViewBuilder
     private var stackedArt: some View {
         switch feature.art {
-        case .gardenTray: WhatsNewGardenTray(width: min(width - 36, 260), rows: 2)
+        case .gardenShelves: WhatsNewGardenShelves(width: min(width - 36, 260), rows: 2)
         case .packBlisters: WhatsNewBlisters(width: 102, rows: 2)
         case .soundWave, .icon: WhatsNewArt(art: feature.art, width: width - 36, maxRows: 1)
         }

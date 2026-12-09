@@ -1,7 +1,7 @@
 # The garden follows the pill log with the Garden pane closed: a pill logged on Home, undone and
 # logged again pays one seed; a missed day corrected in History pays its seed; a pill logged
 # from the notification fills the can. The clock is pinned so the days are known. The last
-# lines unpin it and turn the garden switch off for the next flow.
+# line unpins it.
 launch
 openurl pillie://debug/fixed-now?at=2026-09-15T15:00:00Z
 openurl "pillie://debug/pill-pack?active=21&break=7&day=10&lang=en"
@@ -65,4 +65,3 @@ shot logged-from-the-notification
 log stop
 
 openurl pillie://debug/fixed-now?at=off
-openurl pillie://debug/garden?switch=off

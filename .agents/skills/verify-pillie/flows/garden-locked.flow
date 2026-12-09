@@ -39,5 +39,3 @@ openurl "pillie://debug/garden?days=0&plus=off"
 wait id gardenLockedButton 10
 expect-not id gardenPot5
 shot locked-never-planted
-
-openurl pillie://debug/garden?switch=off

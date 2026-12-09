@@ -1,17 +1,32 @@
-# The garden switch (ENG-279). Off: three tabs and no Garden tab. On: Home, History,
-# Garden, Settings with the seedling in a pot, the Garden tab opens, and the tabs on
-# either side of it still open their own screens. Ends with the switch off.
+# The garden switch (ENG-279, on since ENG-303). The default, with no link: Home, History, Garden,
+# Settings, the seedling in a pot third. A Debug build can turn it off: three tabs and no Garden
+# tab. On again: the Garden tab opens, and the tabs on either side of it still open their own
+# screens. Ends with the switch on, as every build ships. It starts from a fresh install, so
+# no earlier run's stored switch is read.
+fresh
 launch
+wait text "Get started" 15
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
+wait id tabBarGarden 10
+expect label Garden
+shot default-four-tabs
+
 openurl pillie://debug/garden?switch=off
+gone id tabBarGarden 10
 wait label Settings 10
 expect-not label Garden
 shot switch-off-three-tabs
 
-openurl pillie://debug/garden?days=9
-wait id gardenCan 10
-expect label Garden
+tap --label Settings
+wait id settingsLanguageRow 10
+expect-not id settingsGardenShowToggle
+shot switch-off-settings
+
+openurl pillie://debug/garden?switch=on
+wait id tabBarGarden 10
+tap --id tabBarGarden
+wait id gardenSeedChip 10
 sleep 2
 shot switch-on-garden-open
 
@@ -21,10 +36,6 @@ sleep 1
 shot four-tabs-settings
 
 tap --label History
+wait id historyMonthTitle 10
 sleep 1
 shot four-tabs-history
-
-openurl pillie://debug/garden?switch=off
-gone label Garden 10
-wait label Settings 10
-shot switch-off-again

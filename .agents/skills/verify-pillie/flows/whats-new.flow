@@ -1,6 +1,8 @@
 # The What's New panel (Views/WhatsNew) in every layout, from debug links that
-# put a release up over Home without touching the seen version. Then a tile
-# that opens History, a Plus-only tile for someone without Plus, and German.
+# put a release up over Home without touching the seen version. The garden
+# tile opens the Garden tab. Then a tile that opens History, a Plus-only tile
+# for someone without Plus, and German. Last, the garden tile with the garden
+# hidden (the panel closes and Home stays) and without Plus (the locked garden).
 launch
 openurl pillie://debug/whats-new?version=off&seen=clear
 openurl pillie://debug/plus-home?lang=en
@@ -10,8 +12,17 @@ openurl pillie://debug/whats-new?release=launch
 wait id whatsNewTile.garden 10
 sleep 1
 shot full-launch
-tap --id whatsNewClose
+# The garden tile closes the panel and opens the Garden tab. `app.log` holds
+# "garden_opened ... source=whats_new".
+log start
+tap --id whatsNewTile.garden
 gone id whatsNewClose
+wait id gardenSeedChip 10
+sleep 1
+shot garden-tile-opens-garden
+log stop
+tap --label Today
+wait id developerMenuAvatarButton 10
 
 openurl pillie://debug/whats-new?release=two
 wait id whatsNewTile.new-look 10
@@ -84,3 +95,32 @@ shot full-launch-de
 tap --id whatsNewClose
 gone id whatsNewClose
 openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+
+# A hidden garden has no tab to open: the panel closes and Home stays.
+tap --label Today
+wait id developerMenuAvatarButton 10
+openurl pillie://debug/garden?hidden=1
+gone id tabBarGarden 10
+openurl pillie://debug/whats-new?release=launch
+wait id whatsNewTile.garden 10
+sleep 1
+tap --id whatsNewTile.garden
+gone id whatsNewClose
+wait id developerMenuAvatarButton 10
+expect-not id gardenSeedChip
+expect-not id tabBarGarden
+shot garden-tile-hidden-garden
+
+# Without Pillie Plus the tile opens the locked garden.
+openurl "pillie://debug/garden?days=9&plus=off"
+wait id gardenLockedButton 10
+tap --label Today
+wait id developerMenuAvatarButton 10
+openurl pillie://debug/whats-new?release=launch
+wait id whatsNewTile.garden 10
+sleep 1
+tap --id whatsNewTile.garden
+gone id whatsNewClose
+wait id gardenLockedButton 10
+shot garden-tile-locked-garden

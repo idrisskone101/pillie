@@ -143,5 +143,5 @@ wait id shakeWeekRow 10
 shot switch-off
 wait text "Taken today" 15
 
-openurl pillie://debug/garden?switch=off
+openurl pillie://debug/garden?switch=on
 openurl pillie://debug/fixed-now?at=off

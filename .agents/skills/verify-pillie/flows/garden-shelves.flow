@@ -2,7 +2,7 @@
 # that sells shelf 2, and buying it brings five more pots and no new-shelf chip; with 3 seeds
 # the same sheet says 12 are missing; a seventh day in a row opens shelf 2 with the chip; four
 # shelves after a streak that ended pin the lock chip, which opens the short sheet; five
-# shelves show what the sixth needs. The last line turns the garden switch off.
+# shelves show what the sixth needs.
 launch
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
@@ -66,5 +66,3 @@ expect-not id gardenNewShelf
 gesture scroll-up
 sleep 2
 shot sixth-shelf
-
-openurl pillie://debug/garden?switch=off

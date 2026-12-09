@@ -2,8 +2,7 @@
 # a VoiceOver action, so `pillie://debug/garden-action?pot=N&do=…` runs the same code a pot's
 # action runs, and only when the pot offers it. It plants in an empty pot from the seed menu,
 # waters, trims and removes a plant, and steps closer. The outlines hold each pot's label. Then
-# Reduce Motion (`rm=1`): Water all with no rain, and the fade up close. The last line turns the
-# garden switch off.
+# Reduce Motion (`rm=1`): Water all with no rain, and the fade up close.
 launch
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
@@ -73,5 +72,3 @@ wait id gardenCloserTitle 10
 sleep 1
 record stop
 shot reduce-motion-up-close
-
-openurl pillie://debug/garden?switch=off

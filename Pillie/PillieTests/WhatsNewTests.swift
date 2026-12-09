@@ -100,6 +100,7 @@ struct WhatsNewLayoutTests {
         let entry = WhatsNewCatalog.releases.first { $0.version == AppVersion("3.0") }
         #expect(entry?.features.map(\.id) == ["garden", "new-look", "sounds"])
         #expect(entry?.notes.count == 3)
+        #expect(entry?.features.first?.destination == .garden)
     }
 }
 

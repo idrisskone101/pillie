@@ -195,7 +195,7 @@ private struct TabCapsule: UIViewRepresentable {
 /// tabs, so the whole screen is built again.
 struct MainTabView: View {
     #if DEBUG
-    @AppStorage(GardenSwitch.storageKey) private var gardenIsOn = false
+    @AppStorage(GardenSwitch.storageKey) private var gardenIsOn = true
     #endif
 
     var body: some View {

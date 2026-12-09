@@ -2,8 +2,7 @@
 # daisy goes in, today's check-in fills the can and Water all brings it up. Then the samples: a
 # garden that starts with an 86-day streak, a full can with nothing planted, a first visit on a
 # break day, a worn patch day and ring day, and the patch line on a real patch pack. The clock
-# is pinned so the day is known. The last lines unpin it and turn the garden switch off for the
-# next flow.
+# is pinned so the day is known. The last line unpins it.
 launch
 openurl pillie://debug/fixed-now?at=2026-09-15T15:00:00Z
 openurl "pillie://debug/pill-pack?active=21&break=7&day=10&lang=en"
@@ -112,4 +111,3 @@ sleep 1
 shot real-patch-day
 
 openurl pillie://debug/fixed-now?at=off
-openurl pillie://debug/garden?switch=off

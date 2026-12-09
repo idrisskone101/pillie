@@ -3,7 +3,7 @@
 # runs on a new real garden, because hiding settles from the pill log: off leaves three tabs, no
 # Home card and the Settings pane where it was; a pill taken while hidden pays its seed; on
 # brings the tab and the card back, and the Garden wall says what was saved. The clock is pinned
-# so today has a pill to take. The last lines unpin it and turn the garden switch off.
+# so today has a pill to take. The last line unpins it.
 launch
 openurl pillie://debug/fixed-now?at=2026-09-15T15:00:00Z
 openurl "pillie://debug/pill-pack?active=21&break=7&day=10&lang=en"
@@ -90,4 +90,3 @@ expect label "Seeds, 6"
 shot shown-toast
 
 openurl pillie://debug/fixed-now?at=off
-openurl pillie://debug/garden?switch=off

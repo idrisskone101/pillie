@@ -65,6 +65,11 @@ struct GardenAnalyticsTests {
         #expect(event?.personProperties == [:])
     }
 
+    @Test func gardenOpenedFromWhatsNewSaysSo() {
+        let event = sent(.opened(source: .whatsNew, wall: Self.wall))
+        #expect(event?.properties["source"] == .string("whats_new"))
+    }
+
     @Test func homeGardenCardViewed() {
         let event = sent(.homeCardViewed(Self.wall))
         #expect(event?.name == "home_garden_card_viewed")

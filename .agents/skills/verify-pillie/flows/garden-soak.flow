@@ -1,0 +1,38 @@
+# Water never poured soaks in overnight (board section 3): on the real garden a daisy is planted
+# and the day's check-in fills the can, and nobody pours it. The next day the daisy has come up
+# a stage and the can waits for that day's check-in. The clock is pinned so the days are known.
+# The last line unpins it.
+launch
+openurl pillie://debug/fixed-now?at=2026-09-15T15:00:00Z
+openurl "pillie://debug/pill-pack?active=21&break=7&day=10&lang=en"
+wait id homeTakeButton 15
+openurl "pillie://debug/garden?switch=on&reset=1"
+wait label "Seeds, 5" 15
+tap --id gardenSeeds
+wait id seedTile.daisy 10
+tap --id seedTile.daisy
+wait text "Plant for 5" 10
+tap --id seedMenuPlant
+gone id seedMenu 10
+tap --id gardenPot2
+wait label "Daisy, Seed" 10
+
+tap --label Today
+tap --id homeTakeButton
+wait text "Shake to check in" 10
+tap --id shakeTapToConfirmFallback
+wait id homeUndoButton 15
+tap --label Garden
+wait text "Can is full" 10
+expect label "Daisy, Seed"
+sleep 1
+shot can-full-not-poured
+
+openurl pillie://debug/fixed-now?at=2026-09-16T15:00:00Z
+wait label "Daisy, Sprout" 15
+wait text "Can is empty" 10
+expect label "Seeds, 1"
+sleep 1
+shot soaked-in-overnight
+
+openurl pillie://debug/fixed-now?at=off

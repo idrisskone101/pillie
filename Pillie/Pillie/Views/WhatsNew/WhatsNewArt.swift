@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// A tile's picture at a given width. Where the tile is short, the tray and
+/// A tile's picture at a given width. Where the tile is short, the shelves and
 /// the blisters drop rows (`ViewThatFits`) so the words never lose space.
 struct WhatsNewArt: View {
     let art: WhatsNewFeature.Art
@@ -15,10 +15,10 @@ struct WhatsNewArt: View {
 
     var body: some View {
         switch art {
-        case .gardenTray:
+        case .gardenShelves:
             ViewThatFits(in: .vertical) {
                 ForEach((1...max(1, maxRows)).reversed(), id: \.self) { rows in
-                    WhatsNewGardenTray(width: width, rows: rows)
+                    WhatsNewGardenShelves(width: width, rows: rows)
                 }
                 Color.clear.frame(height: 0)
             }
@@ -40,101 +40,6 @@ struct WhatsNewArt: View {
         case .icon(let glyph):
             WhatsNewIconBadge(glyph: glyph, side: 44)
         }
-    }
-}
-
-/// A wooden seed tray of square bloom plots, two or four across, ending on an
-/// empty "+" plot. The blooms are sample art (`WhatsNew/WhatsNewGardenSample*`).
-struct WhatsNewGardenTray: View {
-    let width: CGFloat
-    let rows: Int
-
-    private static let gap: CGFloat = 3
-    private static let inset: CGFloat = 8
-    private static let blooms = (1...8).map { "WhatsNewGardenSample\($0)" }
-
-    private var columns: Int { width > 260 ? 4 : 2 }
-
-    private var plot: CGSize {
-        let side = ((width - Self.inset * 2 - Self.gap * CGFloat(columns - 1)) / CGFloat(columns)).rounded(.down)
-        return CGSize(width: side, height: (side * 1.08).rounded(.down))
-    }
-
-    var body: some View {
-        VStack(spacing: Self.gap) {
-            ForEach(0..<rows, id: \.self) { row in
-                HStack(spacing: Self.gap) {
-                    ForEach(0..<columns, id: \.self) { column in
-                        let index = row * columns + column
-                        if index == rows * columns - 1 {
-                            emptyPlot
-                        } else {
-                            bloom(Self.blooms[index % Self.blooms.count])
-                        }
-                    }
-                }
-            }
-        }
-        .padding(Self.inset)
-        .frame(width: width)
-        .background {
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .fill(LinearGradient(
-                    stops: [
-                        .init(color: Color(hex: "F1E3CC"), location: 0),
-                        .init(color: Color(hex: "E6D0AE"), location: 0.55),
-                        .init(color: Color(hex: "D9BD95"), location: 1),
-                    ],
-                    startPoint: UnitPoint(x: 0.33, y: 0),
-                    endPoint: UnitPoint(x: 0.67, y: 1)
-                ))
-                .shadow(color: PillieTheme.textPrimary.opacity(0.1), radius: 9, y: 8)
-        }
-        .accessibilityHidden(true)
-    }
-
-    private func bloom(_ name: String) -> some View {
-        Image(name)
-            .resizable()
-            .scaledToFill()
-            .frame(width: plot.width, height: plot.height)
-            .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
-            // The sample's white ground drops out on the wood.
-            .blendMode(.multiply)
-            .overlay(plotShade(opacity: 0.35))
-    }
-
-    private var emptyPlot: some View {
-        RoundedRectangle(cornerRadius: 5, style: .continuous)
-            .fill(Color(hex: "D2B48A").opacity(0.4))
-            .frame(width: plot.width, height: plot.height)
-            .overlay(plotShade(opacity: 0.25))
-            .overlay {
-                Circle()
-                    .fill(PillieTheme.bg)
-                    .frame(width: 30, height: 30)
-                    .shadow(color: PillieTheme.textPrimary.opacity(0.15), radius: 3, y: 2)
-                    .overlay { WhatsNewPlusMark().stroke(PillieTheme.textPrimary, style: StrokeStyle(lineWidth: 1.5, lineCap: .round)).frame(width: 8, height: 8) }
-            }
-    }
-
-    /// The sunken edge of a plot: an inner shadow multiplied onto the soil.
-    private func plotShade(opacity: Double) -> some View {
-        RoundedRectangle(cornerRadius: 5, style: .continuous)
-            .fill(Color.white.shadow(.inner(color: Color(hex: "3C230F").opacity(opacity), radius: 2.5, y: 2)))
-            .blendMode(.multiply)
-            .allowsHitTesting(false)
-    }
-}
-
-private struct WhatsNewPlusMark: Shape {
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-        path.move(to: CGPoint(x: rect.midX, y: rect.minY))
-        path.addLine(to: CGPoint(x: rect.midX, y: rect.maxY))
-        path.move(to: CGPoint(x: rect.minX, y: rect.midY))
-        path.addLine(to: CGPoint(x: rect.maxX, y: rect.midY))
-        return path
     }
 }
 

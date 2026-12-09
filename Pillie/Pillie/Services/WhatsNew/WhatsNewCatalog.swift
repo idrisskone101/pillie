@@ -19,8 +19,9 @@ enum WhatsNewCatalog {
                     labelKey: "whats_new.v3.garden.label",
                     titleKey: "whats_new.v3.garden.title",
                     bodyKey: "whats_new.v3.garden.body",
-                    art: .gardenTray,
-                    tint: .sage
+                    art: .gardenShelves,
+                    tint: .sage,
+                    destination: .garden
                 ),
                 WhatsNewFeature(
                     id: "new-look",

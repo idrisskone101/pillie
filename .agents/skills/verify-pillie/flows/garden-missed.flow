@@ -1,7 +1,6 @@
 # Missed days, the resting garden and the dead wall (ENG-292) beside board sections 10, 11, 17
 # and 18: one, two and three missed days, the dead wall with "The garden dried out" shown once
-# and never again, Clear the pots, a break week, and a break after missed days. The last line
-# turns the garden switch off.
+# and never again, Clear the pots, a break week, and a break after missed days.
 launch
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
@@ -76,4 +75,3 @@ sleep 2
 shot break-after-missed-days
 
 openurl pillie://debug/plus-home?lang=en
-openurl pillie://debug/garden?switch=off

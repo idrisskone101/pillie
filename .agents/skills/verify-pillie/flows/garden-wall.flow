@@ -1,7 +1,7 @@
 # The garden wall (ENG-287) beside board section 5: an empty first shelf with the next
 # shelf outlined above it, a half-planted wall of four shelves with the lock chip pinned at
 # the top, and a full wall of thirty that opens on the lowest four, then scrolled up. Each
-# state checks the hint row and the tray. The last line turns the garden switch off.
+# state checks the hint row and the tray.
 launch
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
@@ -60,4 +60,3 @@ frames gardenscroll
 launch
 
 openurl pillie://debug/plus-home?lang=en
-openurl pillie://debug/garden?switch=off

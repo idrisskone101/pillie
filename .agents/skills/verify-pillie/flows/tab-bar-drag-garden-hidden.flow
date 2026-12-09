@@ -1,6 +1,6 @@
-# tab-bar-drag.flow with the garden switch on and the garden hidden (ENG-299): the bar keeps
-# the three tabs it has with the switch off, at the same places. The steps below the link
-# are tab-bar-drag.flow's; keep the two in step. The last line turns the garden switch off.
+# tab-bar-drag.flow with the garden hidden (ENG-299): the bar has three
+# tabs, where a Debug build with the garden switch off has them. The steps below the link
+# are tab-bar-drag.flow's; keep the two in step.
 # Feedback F7: a finger that moves along the tab capsule carries the pill, like
 # the system tab bar, and the nearest tab is selected when it lifts. A tap still
 # selects. Coordinates are the iPhone 17 Pro's: the capsule's tabs sit at
@@ -11,7 +11,7 @@ launch
 openurl "pillie://debug/plus-home?lang=en"
 wait id developerMenuAvatarButton 15
 openurl pillie://debug/garden?hidden=1
-sleep 2  # the switch turning on builds the tabs again
+sleep 2  # hiding the garden builds the tabs again
 wait id developerMenuAvatarButton 15
 expect-not id tabBarGarden
 sleep 1
@@ -56,4 +56,3 @@ expect-not id settingsLanguageRow
 sleep 1
 log stop
 shot dragged-from-another-tab-to-history
-openurl pillie://debug/garden?switch=off

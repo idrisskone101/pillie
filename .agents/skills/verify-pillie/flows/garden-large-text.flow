@@ -1,6 +1,6 @@
 # Larger text (ENG-300): the garden at the largest text size. The hint wraps over its button,
 # the tool names take two lines, the seed menu goes two across at full height, and the sheets
-# scroll. Text drawn on the wall itself stays small. The last line turns the garden switch off.
+# scroll. Text drawn on the wall itself stays small.
 launch -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityXXXL
 openurl pillie://debug/plus-home?lang=en
 wait id tabBarToday 15
@@ -66,5 +66,3 @@ shot home-card
 gesture scroll-down
 sleep 1
 shot home-card-end
-
-openurl pillie://debug/garden?switch=off

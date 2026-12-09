@@ -10,8 +10,7 @@
 # Take button rides above the tab capsule (ENG-263). And shake (not in all): the
 # Home card grows into the shake screen, back on Cancel, and back with the sage
 # wash after a check-in (ENG-266). It needs a pill due on Home. And gardenscroll (not in
-# all): the full garden wall of thirty scrolled up and down (ENG-287). It leaves the garden
-# switch on, so open pillie://debug/garden?switch=off after it.
+# all): the full garden wall of thirty scrolled up and down (ENG-287).
 # Writes /tmp/pillie_frames.json (override with PILLIE_FRAME_JSON).
 
 set -euo pipefail

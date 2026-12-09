@@ -4,7 +4,7 @@ import SwiftUI
 struct DeveloperMenuView: View {
     @Environment(PillStore.self) private var store
     @Environment(\.dismiss) private var dismiss
-    @AppStorage(GardenSwitch.storageKey) private var gardenIsOn = false
+    @AppStorage(GardenSwitch.storageKey) private var gardenIsOn = true
 
     var body: some View {
         NavigationStack {
