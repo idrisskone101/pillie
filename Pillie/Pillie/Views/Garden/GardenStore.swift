@@ -124,6 +124,6 @@ final class GardenStore {
 extension GardenPlant {
     /// The rig's growth, 0 planted to 4 grown.
     var growth: Double { Double(stage.rawValue) }
-    /// The rig's dryness, 0 fresh to 3 dried. A dead plant is drawn dried.
-    var dryness: Double { Double(min(condition.rawValue, GardenPlant.Condition.dried.rawValue)) }
+    /// The rig's dryness, 0 fresh to 4 dead.
+    var dryness: Double { Double(condition.rawValue) }
 }
