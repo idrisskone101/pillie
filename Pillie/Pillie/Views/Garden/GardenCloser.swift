@@ -84,7 +84,6 @@ final class GardenCloser {
         slide = closeUp.stop(column: column)
         travel = 0
         shelfOpacity = calmMotion ? 0 : 1
-        scene.look(at: (shelf, closeUp.scale))
         scene.feedback.prepare()
         guard !calmMotion else { return }
         withAnimation(PillieMotion.animation(for: .commitSpring)) { press = 1 }
@@ -106,6 +105,7 @@ final class GardenCloser {
         guard case .pressed(let closeUp) = phase else { return }
         phase = .near(closeUp)
         onCover(true)
+        scene.look(at: (closeUp.shelf, closeUp.scale))
         scene.feedback.lift()
         if calmMotion {
             withoutAnimation {

@@ -58,6 +58,7 @@ struct GardenView: View {
         }
         .onChange(of: reduceMotion, initial: true) { closer.reducesMotion = reduceMotion }
         .onChange(of: gardenStore.isShowing) { closer.reset(on: scene) }
+        .onChange(of: garden.shelves) { closer.reset(on: scene) }
         .onAppear {
             closer.onCover = { [tabCapsule] in tabCapsule?.setCovered($0, fades: true) }
             scene.onSoaked = { pot in gardenStore.water(pot) ? gardenStore.garden.plants[pot] : nil }
