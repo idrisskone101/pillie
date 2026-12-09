@@ -9,11 +9,18 @@ final class GardenStore {
     private(set) var garden: Garden
     /// The Garden pane is on screen. Panes stay alive off screen, so the scene's clock needs telling.
     var isShowing = false
+    /// "The garden dried out" shows once, the first time the pane shows a dead plant. Kept beside
+    /// the garden, not in it, so saved gardens still decode.
+    private(set) var hasSeenDriedOutNote: Bool
+    #if DEBUG
+    /// The debug sample on show. It does not follow the pill log.
+    private(set) var sample: GardenDebugSample?
+    #endif
 
     @ObservationIgnored private let defaults: UserDefaults
-    @ObservationIgnored private var followsStreak = true
 
     private static let storageKey = "garden.v2"
+    private static let driedOutNoteKey = "garden.driedOutNoteSeen"
     #if DEBUG
     private static let logger = Logger(subsystem: "com.idrisskone.pillie", category: "garden")
     #endif
@@ -21,6 +28,29 @@ final class GardenStore {
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         garden = Self.savedGarden(defaults: defaults) ?? Garden()
+        hasSeenDriedOutNote = defaults.bool(forKey: Self.driedOutNoteKey)
+    }
+
+    var owesDriedOutNote: Bool {
+        isShowing && !hasSeenDriedOutNote && !garden.isFrozen && garden.plants.values.contains(where: \.isDead)
+    }
+
+    /// Set as the note is shown, so a note closed by quitting the app still counts as seen.
+    func markDriedOutNoteSeen() {
+        setDriedOutNoteSeen(true)
+    }
+
+    private func setDriedOutNoteSeen(_ seen: Bool) {
+        hasSeenDriedOutNote = seen
+        defaults.set(seen, forKey: Self.driedOutNoteKey)
+    }
+
+    private var followsStreak: Bool {
+        #if DEBUG
+        sample == nil
+        #else
+        true
+        #endif
     }
 
     /// Missed days a bought watering can covered, read the same way `init` reads the whole
@@ -74,6 +104,13 @@ final class GardenStore {
         !change { $0.remove(pot) }.isEmpty
     }
 
+    /// Empties every pot with a dead plant. Living plants and seeds in the soil stay.
+    func clearDeadPots() {
+        change { garden in
+            for (pot, plant) in garden.plants where plant.isDead { garden.remove(pot) }
+        }
+    }
+
     func setWatersItself(_ on: Bool) {
         change { $0.setWatersItself(on) }
     }
@@ -93,12 +130,14 @@ final class GardenStore {
     /// A sample stops following the streak until relaunch. Starting over follows it again.
     func take(_ request: DebugRequest) {
         switch request {
-        case .show(let sample):
-            followsStreak = false
-            garden = sample
+        case .show(let sample, let today):
+            self.sample = sample
+            garden = sample.garden(today: today)
+            if let owesNote = sample.owesDriedOutNote { setDriedOutNoteSeen(!owesNote) }
         case .startOver:
-            followsStreak = true
+            sample = nil
             garden = Garden()
+            setDriedOutNoteSeen(false)
         }
         save()
     }
@@ -124,6 +163,6 @@ final class GardenStore {
 extension GardenPlant {
     /// The rig's growth, 0 planted to 4 grown.
     var growth: Double { Double(stage.rawValue) }
-    /// The rig's dryness, 0 fresh to 3 dried. A dead plant is drawn dried.
-    var dryness: Double { Double(min(condition.rawValue, GardenPlant.Condition.dried.rawValue)) }
+    /// The rig's dryness, 0 fresh to 4 dead.
+    var dryness: Double { Double(condition.rawValue) }
 }

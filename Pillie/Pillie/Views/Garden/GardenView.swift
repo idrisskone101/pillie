@@ -19,6 +19,7 @@ struct GardenView: View {
     /// Changes only when a shelf comes wholly into view or leaves it, so a scroll redraws the
     /// wall a few times, not every frame.
     @State private var shelvesInView: Range<Int> = 0..<0
+    @State private var showsDriedOutNote = false
     @State private var toast: GardenToast.Message?
     /// The living plant the shears reached the soil of, while the sheet asks.
     @State private var removing: GardenRemoveSheet.Pot?
@@ -88,6 +89,17 @@ struct GardenView: View {
             closer.onCover = { [tabCapsule] in tabCapsule?.setCovered($0, fades: true) }
             scene.onWatered = { pots in gardenStore.water(pots) }
         }
+        .onChange(of: gardenStore.owesDriedOutNote, initial: true) { _, owed in
+            guard owed else { return }
+            gardenStore.markDriedOutNoteSeen()
+            showsDriedOutNote = true
+        }
+        .sheet(isPresented: $showsDriedOutNote) {
+            GardenDriedOutNote {
+                gardenStore.clearDeadPots()
+                showsDriedOutNote = false
+            }
+        }
     }
 
     private func tray(isUpClose: Bool = false) -> some View {
@@ -100,11 +112,18 @@ struct GardenView: View {
     private var hint: GardenHint {
         GardenHint(
             garden,
-            isBreakDay: store.scheduleSnapshot(for: store.today)?.countsTowardAdherence == false,
+            rest: rest,
             canIsLifted: scene.can != nil,
             rainShelf: scene.rainingShelf,
             pillTakenAt: store.takenAt(on: store.today)
         )
+    }
+
+    private var rest: GardenHint.Rest? {
+        #if DEBUG
+        if let sample = gardenStore.sample { return sample.rest }
+        #endif
+        return GardenHint.Rest(store.scheduleSnapshot(for: store.today))
     }
 
     /// The shelves scroll inside the wall and rest on whole shelves, lowest shelves first. The
@@ -292,6 +311,22 @@ struct GardenView: View {
         scene.feedback.planted()
     }
 
+}
+
+private extension GardenHint.Rest {
+    /// Nil on a day with something to take. Only a pill pack numbers its break days: a patch or
+    /// ring week off starts on the hormone-active day it comes off, so its count would be one off.
+    init?(_ snapshot: PillScheduleSnapshot?) {
+        guard let snapshot, !snapshot.countsTowardAdherence else { return nil }
+        let pack = snapshot.pack
+        let day = snapshot.cycleDayIndex - pack.activeDays + 1
+        let days = pack.cycleLength - pack.activeDays
+        if snapshot.isBreak, pack.method == .pill, days > 0, (1...days).contains(day) {
+            self = .breakDay(day, of: days)
+        } else {
+            self = .day
+        }
+    }
 }
 
 /// Brings a scroll to rest on whole shelves (the board's `scroll-snap-align: end`).

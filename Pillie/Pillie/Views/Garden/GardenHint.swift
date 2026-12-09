@@ -14,15 +14,31 @@ enum GardenHint: Equatable {
     case nothingToWater
     case allWatered
     case canEmpty
-    case resting
+    case resting(Rest)
+    /// Plants are dry or dead. `hasCan` is false when the pill waters the garden.
+    case trouble(Trouble, hasCan: Bool)
     /// The pill waters the garden, so the tray has no can.
     case itself(Itself)
+
+    /// Today has nothing to take.
+    enum Rest: Equatable {
+        /// Day `day` of a break `of` days long, counted from 1.
+        case breakDay(Int, of: Int)
+        /// A skipped day, or another day with nothing to take.
+        case day
+    }
+
+    enum Trouble: Equatable {
+        /// The driest living plant, and the open run of missed days behind today.
+        case dry(GardenPlant.Condition, missedDays: Int)
+        case dead(plants: Int)
+    }
 
     enum Itself: Equatable {
         /// `at` is when today's pill was taken, when the screen knows it.
         case watered(at: Date?)
         case notWatered
-        case resting
+        case resting(Rest)
     }
 
     enum Action: Equatable {
@@ -38,21 +54,36 @@ enum GardenHint: Equatable {
 
     /// What the can in the tray reads.
     enum Can: Equatable {
-        case full, pouring, tomorrow, empty
+        case full, pouring, tomorrow, empty, resting
     }
 
-    /// `rainShelf` is the shelf under Water all's rain, counted from the lowest as the pots are.
-    init(_ garden: Garden, isBreakDay: Bool, canIsLifted: Bool = false, rainShelf: Int? = nil, pillTakenAt: Date? = nil) {
-        if garden.watersItself {
-            self = .itself(garden.water != .empty ? .watered(at: pillTakenAt) : isBreakDay ? .resting : .notWatered)
-            return
-        }
-        if let rainShelf {
+    /// `rest` is nil on a day with a pill to take. `rainShelf` is the shelf under Water all's
+    /// rain, counted from the lowest as the pots are.
+    init(_ garden: Garden, rest: Rest?, canIsLifted: Bool = false, rainShelf: Int? = nil, pillTakenAt: Date? = nil) {
+        let hasCan = !garden.watersItself
+        if hasCan, let rainShelf {
             self = .raining(shelf: garden.shelves - rainShelf, of: garden.shelves)
             return
         }
-        switch garden.water {
-        case .full:
+        let living = garden.plants.values.filter { !$0.isDead }
+        let dead = garden.plants.count - living.count
+        // A can filled over a wall with no living plant reads as poured, so the dead win here.
+        if dead > 0, living.isEmpty || garden.water == .empty {
+            self = .trouble(.dead(plants: dead), hasCan: hasCan)
+            return
+        }
+        switch (garden.water, hasCan) {
+        case (.empty, _):
+            if let rest {
+                self = hasCan ? .resting(rest) : .itself(.resting(rest))
+            } else if let driest = living.map(\.condition).max(), driest > .fresh {
+                self = .trouble(.dry(driest, missedDays: garden.missedDays), hasCan: hasCan)
+            } else {
+                self = hasCan ? .canEmpty : .itself(.notWatered)
+            }
+        case (_, false):
+            self = .itself(.watered(at: pillTakenAt))
+        case (.full, true):
             if garden.plants.isEmpty {
                 self = .nothingToWater
             } else if canIsLifted {
@@ -62,8 +93,8 @@ enum GardenHint: Equatable {
             } else {
                 self = .canFull
             }
-        case .poured: self = .allWatered
-        case .empty: self = isBreakDay ? .resting : .canEmpty
+        case (.poured, true):
+            self = .allWatered
         }
     }
 
@@ -75,6 +106,8 @@ enum GardenHint: Equatable {
         case .allWatered: "garden.status.all_watered"
         case .canEmpty: "garden.status.can_empty"
         case .resting, .itself(.resting): "garden.status.resting"
+        case .trouble(.dry(let condition, _), _): condition.key ?? "garden.condition.dried"
+        case .trouble(.dead, _): "garden.status.no_water_helps"
         case .itself(.watered(let at)): at == nil ? "garden.status.watered" : "garden.status.watered_at"
         case .itself(.notWatered): "garden.status.not_watered"
         }
@@ -89,7 +122,12 @@ enum GardenHint: Equatable {
         case .nothingToWater: "garden.hint.plant_first"
         case .allWatered: "garden.hint.fills_tomorrow"
         case .canEmpty: "garden.hint.pill_fills"
-        case .resting, .itself(.resting): "garden.hint.nothing_dries"
+        case .resting(.breakDay), .itself(.resting(.breakDay)): "garden.hint.break_day"
+        case .resting(.day), .itself(.resting(.day)): "garden.hint.nothing_dries"
+        case .trouble(.dry(_, missedDays: 0), let hasCan): hasCan ? "garden.hint.pill_fills" : "garden.hint.pill_waters"
+        case .trouble(.dry(_, missedDays: 1...2), _): "garden.hint.missed_days"
+        case .trouble(.dry, _): "garden.hint.one_more"
+        case .trouble(.dead, _): "garden.hint.cut_at_soil"
         case .itself(.watered): "garden.hint.with_your_pill"
         case .itself(.notWatered): "garden.hint.pill_waters"
         }
@@ -109,8 +147,28 @@ enum GardenHint: Equatable {
         case .canFull, .holdOverPlant, .plantsToGo, .nothingToWater: .full
         case .raining: .pouring
         case .allWatered: .tomorrow
-        case .canEmpty, .resting: .empty
-        case .itself: nil
+        case .canEmpty, .trouble(_, hasCan: true): .empty
+        case .resting: .resting
+        case .trouble, .itself: nil
+        }
+    }
+
+    /// Plants are drying or dead: the row's dot turns amber.
+    var isWarning: Bool {
+        if case .trouble = self { return true }
+        return false
+    }
+}
+
+extension GardenPlant.Condition {
+    /// The word a pot's label and the hint row use. Nil for a fresh plant, which says nothing.
+    var key: String? {
+        switch self {
+        case .fresh: nil
+        case .thirsty: "garden.condition.thirsty"
+        case .wilting: "garden.condition.wilting"
+        case .dried: "garden.condition.dried"
+        case .dead: "garden.condition.dead"
         }
     }
 }

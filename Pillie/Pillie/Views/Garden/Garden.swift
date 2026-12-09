@@ -75,6 +75,13 @@ struct Garden: Codable, Equatable {
         return plants.keys.contains(where: canWater) ? .full : .poured
     }
 
+    /// Missed days behind today since the last day on track that no can has covered. Breaks and
+    /// frozen days pause it.
+    var missedDays: Int {
+        guard let today else { return 0 }
+        return currentRun(before: today).count { !coveredDays.contains($0) }
+    }
+
     /// Nil when there is nothing to buy: no missed day behind today, every one covered, or the
     /// wall already dead, which a can never undoes.
     var canOffer: CanOffer? {

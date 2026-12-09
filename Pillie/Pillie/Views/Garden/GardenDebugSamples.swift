@@ -38,6 +38,15 @@ struct GardenDebugSample: Equatable {
     var watersItself = false
     var isHidden = false
     var hasPlus = true
+    /// Today is this day of a seven-day break. A sample does not follow the pill log, so without
+    /// it today has a pill to take.
+    var breakDay: Int?
+    /// True owes "The garden dried out" again, false marks it seen, nil leaves it as it is.
+    var owesDriedOutNote: Bool?
+
+    var rest: GardenHint.Rest? {
+        breakDay.map { .breakDay($0, of: 7) }
+    }
     /// Step closer to a shelf as with Reduce Motion: a fade, and nothing travels.
     var calmMotion = false
 
@@ -62,6 +71,8 @@ struct GardenDebugSample: Equatable {
         watersItself = value("itself") == "1"
         isHidden = value("hidden") == "1"
         hasPlus = value("plus") != "off"
+        breakDay = number("break").flatMap { (1...7).contains($0) ? $0 : nil }
+        owesDriedOutNote = value("note").map { $0 == "1" }
         calmMotion = value("rm") == "1"
     }
 

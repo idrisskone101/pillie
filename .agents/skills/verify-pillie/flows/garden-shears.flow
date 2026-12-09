@@ -91,7 +91,7 @@ wait label "Empty pot" 5
 sleep 1
 shot pot-cleared-on-the-wall
 
-openurl "pillie://debug/garden?days=12&missed=4"
+openurl "pillie://debug/garden?days=12&missed=4&note=0"
 wait id gardenPot3 10
 sleep 2
 shot dead-wall
