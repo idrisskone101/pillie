@@ -18,6 +18,8 @@ final class GardenStore {
     #if DEBUG
     /// The debug sample on show. It does not follow the pill log.
     private(set) var sample: GardenDebugSample?
+    /// A pot action a debug link asked for. The Garden screen takes it and sets it back to nil.
+    var debugAction: GardenPotActionLink?
     #endif
     /// Where planting starts on a debug sample. The Garden screen takes it and sets it back to nil.
     /// Only a Debug build's link sets it.
@@ -184,6 +186,9 @@ final class GardenStore {
             garden = Garden()
             setDriedOutNoteSeen(false)
             debugPlanting = .idle
+        case .act(let link):
+            debugAction = link
+            return
         }
         save()
     }

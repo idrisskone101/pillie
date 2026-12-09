@@ -389,6 +389,45 @@ final class GardenScene {
         wake()
     }
 
+    /// VoiceOver's Water on one pot: it drinks as if the can had soaked it, with the same feedback.
+    func water(_ pot: Int) {
+        guard rain == nil, can == nil, shears == nil else { return }
+        if let drink = waterPots([pot]).first { feedback.drank(drink) }
+        wake()
+    }
+
+    /// VoiceOver's Trim: one cut, as a stroke of the shears would make, through the highest leaf
+    /// that can still be cut, else a stalk. False when there was nothing to cut.
+    func trim(_ pot: Int) -> Bool {
+        guard rain == nil, can == nil, shears == nil, let living = pots[pot] else { return false }
+        let rig = living.rig
+        guard Self.trimPoints(of: rig).contains(where: { rig.cut(near: $0, reach: 2) }) else { return false }
+        living.still = nil
+        feedback.prepareSnip()
+        feedback.snip()
+        wake()
+        return true
+    }
+
+    /// The middle of every leaf, highest first, then the middle of every stalk.
+    private static func trimPoints(of rig: PlantRig) -> [Vec2] {
+        func middle(_ samples: [Double]) -> Vec2? {
+            let count = samples.count / 3
+            guard count > 1 else { return nil }
+            return Vec2(x: samples[count / 2 * 3], y: samples[count / 2 * 3 + 1])
+        }
+        var leaves: [Vec2] = []
+        var stalks: [Vec2] = []
+        for item in rig.items {
+            switch item {
+            case .leaf(let leaf): middle(leaf.spine).map { leaves.append($0) }
+            case .tube(let tube): middle(tube.samples).map { stalks.append($0) }
+            case .rigid, .cup: break
+            }
+        }
+        return leaves.sorted { $0.y < $1.y } + stalks.sorted { $0.y < $1.y }
+    }
+
     /// Every plant on a shelf whose turn ended drinks, whatever the drops did.
     private func fall(_ dt: TimeInterval) {
         guard var rain else { return }

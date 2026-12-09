@@ -125,7 +125,7 @@ struct GardenSeedMenuTests {
 
     @Test("Debug link: the seed menu and a carried packet")
     func debugLinkPlanting() throws {
-        #expect(try Self.sample("seeds=13&menu=1").planting == .choosing)
+        #expect(try Self.sample("seeds=13&menu=1").planting == .choosing(for: nil))
         #expect(try Self.sample("seeds=13&carry=daffodil").planting == .carrying(.daffodil))
         #expect(try Self.sample("carry=daffodil&menu=1").planting == .carrying(.daffodil))
         #expect(try Self.sample("carry=weed").planting == .idle)

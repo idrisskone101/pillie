@@ -210,8 +210,19 @@ struct GardenTray<CanDrag: Gesture, ShearsDrag: Gesture, PacketDrag: Gesture>: V
         .accessibilityLabel(GardenCopy.text("garden.can.name", locale: locale))
         .accessibilityValue(label)
         .accessibilityIdentifier("gardenCan")
+        .accessibilityActions {
+            if let water = waterAction {
+                Button(GardenCopy.text(water.key, locale: locale), action: onWaterAll)
+            }
+        }
     }
 
+    /// Water all or Water the rest, whether the hint row shows it or Buy a can has taken its place.
+    private var waterAction: GardenHint.Action? {
+        hint.action == .buyCan ? hint.actionSetAside : hint.action
+    }
+
+    /// Drag only. VoiceOver trims and removes from each plant's own actions instead.
     private var shears: some View {
         let label = GardenCopy.text("garden.tool.shears", locale: locale)
         return GardenTool(label: label, width: toolWidth) {
@@ -222,6 +233,7 @@ struct GardenTray<CanDrag: Gesture, ShearsDrag: Gesture, PacketDrag: Gesture>: V
         .gesture(shearsDrag)
         .accessibilityLabel(label)
         .accessibilityIdentifier("gardenShears")
+        .accessibilityHidden(true)
     }
 }
 

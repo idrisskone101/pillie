@@ -2,7 +2,8 @@ import SwiftUI
 
 /// The wall, drawn once per simulated frame: boards, pots, plants and the water in the air. Over the
 /// drawing sit the things a finger or VoiceOver can find: each pot, and the next shelf. While she
-/// carries a seed packet the pots take a tap, and the empty ones ring.
+/// carries a seed packet the pots take a tap, and the empty ones ring. VoiceOver finds on each pot
+/// what can be done to it without a drag, and a double tap steps closer, or plants the packet.
 struct GardenSceneView: View {
     let scene: GardenScene
     let garden: Garden
@@ -12,9 +13,7 @@ struct GardenSceneView: View {
     /// The shelf she is stepping closer to, drawn over the wall on its way and left out here.
     var shelfAway: Int?
     let marks: SeedPotMarks
-    let onPotTap: (Int) -> Void
-    /// Cuts a plant at the soil, as the shears do.
-    let onRemove: (Int) -> Void
+    let perform: (GardenPotAction, Int) -> Void
     let onShelfTap: () -> Void
 
     @Environment(\.locale) private var locale
@@ -86,17 +85,24 @@ struct GardenSceneView: View {
         let plant = garden.plants[pot]
         let reach = plant == nil ? 0 : layout.rowHeight * 0.45
         let offered = plant == nil ? marks.carrying : nil
+        let actions = GardenPotAction.offered(for: pot, in: garden, carrying: marks.carrying, isUpClose: false)
+        let activation: GardenPotAction? = marks.carrying.map(GardenPotAction.plant) ?? (actions.contains(.stepCloser) ? .stepCloser : nil)
         return Color.clear
             .frame(width: frame.width, height: frame.height + reach)
             .contentShape(Rectangle())
-            .onTapGesture { onPotTap(pot) }
+            .onTapGesture {
+                if let kind = marks.carrying { perform(.plant(kind), pot) }
+            }
             .accessibilityElement()
             .accessibilityLabel(offered.map { GardenCopy.plantAction($0, locale: locale) } ?? GardenCopy.pot(plant, locale: locale))
-            .accessibilityAddTraits(offered == nil ? [] : .isButton)
+            .accessibilityAddTraits(activation == nil ? [] : .isButton)
             .accessibilityIdentifier("gardenPot\(pot)")
+            .accessibilityAction {
+                if let activation { perform(activation, pot) }
+            }
             .accessibilityActions {
-                if plant != nil {
-                    Button(GardenCopy.text("garden.action.remove", locale: locale)) { onRemove(pot) }
+                ForEach(actions, id: \.self) { action in
+                    Button(GardenCopy.action(action, locale: locale)) { perform(action, pot) }
                 }
             }
             .allowsHitTesting(marks.carrying != nil)

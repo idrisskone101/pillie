@@ -40,6 +40,14 @@ struct GardenCloseUpTests {
         #expect(closeUp.labelCenter(column: 2, slide: 234) == CGPoint(x: 195, y: 623))
     }
 
+    @Test("VoiceOver finds an empty pot up close over its label's place, above the board's edge")
+    func emptyPotFrame() {
+        let pot = Self.closeUp.potFrame(column: 2, slide: 234)
+        #expect(Self.near(pot.midX, 195))
+        #expect(pot.maxY <= 604)
+        #expect(pot.width > 40)
+    }
+
     @Test("A tap picks the nearest pot of the shelf")
     func tappedPot() {
         #expect(Self.closeUp.column(atSceneX: 0) == 0)

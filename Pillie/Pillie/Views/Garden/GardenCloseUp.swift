@@ -110,6 +110,14 @@ struct GardenCloseUp: Equatable {
         ))
     }
 
+    /// Where a pot stands on screen up close.
+    func potFrame(column: Int, slide: CGFloat) -> CGRect {
+        let near = camera(slide: slide)
+        let frame = layout.potFrame(pot(column: column))
+        let origin = near.screen(frame.origin)
+        return CGRect(x: origin.x, y: origin.y, width: frame.width * near.scale, height: frame.height * near.scale)
+    }
+
     /// The middle of a pot's label, under the board.
     func labelCenter(column: Int, slide: CGFloat) -> CGPoint {
         let x = camera(slide: slide).screen(CGPoint(x: layout.potCenterX(column: column), y: 0)).x

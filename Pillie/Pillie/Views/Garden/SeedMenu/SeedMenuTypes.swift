@@ -26,8 +26,9 @@ enum SeedOffer: Equatable {
 /// "Planted" line can never be on screen together.
 enum GardenPlanting: Equatable {
     case idle
-    /// The seed menu is open.
-    case choosing
+    /// The seed menu is open. Opened for a pot, by VoiceOver's Plant here, what she picks goes
+    /// straight into it.
+    case choosing(for: Int?)
     /// The packet waits in the tray, or is under her finger.
     case carrying(PlantKind)
     /// Just planted: the tray says so and the pot shows what it cost.
@@ -35,6 +36,10 @@ enum GardenPlanting: Equatable {
 
     var carried: PlantKind? {
         if case .carrying(let kind) = self { kind } else { nil }
+    }
+
+    var isChoosing: Bool {
+        if case .choosing = self { true } else { false }
     }
 }
 

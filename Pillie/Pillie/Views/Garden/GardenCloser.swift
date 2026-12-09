@@ -81,8 +81,21 @@ final class GardenCloser {
               let shelf = scene.shelvesInView.first(where: { (layout.rowTop($0)..<layout.rowTop($0) + layout.rowHeight).contains(point.y) })
         else { return }
         let closeUp = GardenCloseUp(layout: layout, shelf: shelf, screen: screen)
+        begin(closeUp, column: closeUp.column(atSceneX: point.x), on: scene)
+    }
+
+    /// VoiceOver's Step closer: up close to the pot's shelf with the pot in the middle, the way a
+    /// tap on it goes.
+    func stepCloser(to pot: Int, on scene: GardenScene, screen: CGSize) {
+        guard phase == .wall, screen.width > 0, scene.layout.potCount > pot else { return }
+        let closeUp = GardenCloseUp(layout: scene.layout, shelf: pot / Garden.potsPerShelf, screen: screen)
+        begin(closeUp, column: pot % Garden.potsPerShelf, on: scene)
+        release(on: scene)
+    }
+
+    private func begin(_ closeUp: GardenCloseUp, column: Int, on scene: GardenScene) {
         phase = .pressed(closeUp)
-        column = closeUp.column(atSceneX: point.x)
+        self.column = column
         slide = closeUp.stop(column: column)
         travel = 0
         shelfOpacity = calmMotion ? 0 : 1

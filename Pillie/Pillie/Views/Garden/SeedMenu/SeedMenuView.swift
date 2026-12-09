@@ -216,6 +216,7 @@ private struct SeedMenuFooter: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 18)
+                        .accessibilityHidden(true)
                     Text(GardenCopy.formatted("garden.seeds.plant_for", locale: locale, arguments: kind.row.price))
                 }
                 .modifier(SeedMenuButtonFace(isOn: true))

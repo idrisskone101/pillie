@@ -48,6 +48,7 @@ struct HomeGardenCard: View {
         }
         .buttonStyle(.plain)
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
+        .accessibilityLabel(GardenCopy.homeCard(row, seeds: garden.seeds, locale: locale))
         .accessibilityIdentifier("homeGardenCard")
         // The Garden tab changes the garden pot by pot. The picture catches up when she leaves it.
         .task(id: gardenStore.isShowing ? nil : subject) {
@@ -74,7 +75,6 @@ struct HomeGardenCard: View {
                 Text(garden.seeds, format: .number.locale(locale))
                     .font(.pillie(16, weight: .bold))
                     .foregroundStyle(PillieTheme.textPrimary)
-                    .accessibilityLabel(GardenCopy.formatted("garden.count.seeds", locale: locale, arguments: garden.seeds))
             }
             .padding(.vertical, 5)
             .padding(.leading, 8)

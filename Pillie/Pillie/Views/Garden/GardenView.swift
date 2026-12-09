@@ -64,7 +64,7 @@ struct GardenView: View {
         .opacity(closer.showsWall ? 1 : 0)
         .allowsHitTesting(!closer.isNear)
         .accessibilityHidden(closer.isNear)
-        .overlay { GardenCloserView(closer: closer, scene: scene, garden: garden, onRemove: cutAtSoil) { tray(isUpClose: true) } }
+        .overlay { GardenCloserView(closer: closer, scene: scene, garden: garden, perform: perform) { tray(isUpClose: true) } }
         .onGeometryChange(for: CGSize.self) { $0.size } action: { screen = $0 }
         .coordinateSpace(.named(Self.space))
         .overlay(alignment: .topLeading) { floatingCan }
@@ -124,7 +124,7 @@ struct GardenView: View {
             if let canSale, canSale.offer != offer { self.canSale = nil }
         }
         .sheet(isPresented: menuIsOpen) {
-            SeedMenuView(garden: garden, onPlant: { planting = .carrying($0) })
+            SeedMenuView(garden: garden, onPlant: choose)
         }
         .onChange(of: planting.carried) { _, kind in
             if kind != nil, closer.isNear { closer.stepBack(on: scene) }
@@ -162,6 +162,15 @@ struct GardenView: View {
             takenPot = nil
             planting = next
         }
+        #if DEBUG
+        .onChange(of: gardenStore.debugAction, initial: true) { _, link in
+            guard let link else { return }
+            gardenStore.debugAction = nil
+            guard link.pot < garden.potCount else { return }
+            let offered = GardenPotAction.offered(for: link.pot, in: garden, carrying: planting.carried, isUpClose: closer.isNear)
+            if let action = link.action(in: offered) { perform(action, on: link.pot) }
+        }
+        #endif
     }
 
     private func tray(isUpClose: Bool = false) -> some View {
@@ -177,7 +186,7 @@ struct GardenView: View {
                 planting: planting,
                 packetIsLifted: packetAt != nil,
                 packetDrag: packetDrag,
-                open: { planting = .choosing },
+                open: { planting = .choosing(for: nil) },
                 cancel: endCarry
             )
         )
@@ -206,7 +215,7 @@ struct GardenView: View {
     private var wall: some View {
         GeometryReader { area in
             ScrollView(.vertical, showsIndicators: false) {
-                GardenSceneView(scene: scene, garden: garden, layout: layout, shelvesInView: shelvesInView, shelfAway: closer.shelfAway, marks: potMarks, onPotTap: tapPot, onRemove: cutAtSoil, onShelfTap: offerShelf)
+                GardenSceneView(scene: scene, garden: garden, layout: layout, shelvesInView: shelvesInView, shelfAway: closer.shelfAway, marks: potMarks, perform: perform, onShelfTap: offerShelf)
                     .overlay(alignment: .topLeading) { GardenShelfMarks(layout: layout, newShelf: garden.newShelf, openingShelf: openingShelf) }
                     .onGeometryChange(for: CGPoint.self) { $0.frame(in: .named(Self.space)).origin } action: { scene.origin = $0 }
                     .onGeometryChange(for: CGFloat.self) { -$0.frame(in: .scrollView).minY } action: {
@@ -456,9 +465,9 @@ struct GardenView: View {
     /// The menu is up only while she chooses. Closing it any way but Plant chooses nothing.
     private var menuIsOpen: Binding<Bool> {
         Binding(
-            get: { planting == .choosing },
+            get: { planting.isChoosing },
             set: { isOpen in
-                if !isOpen, planting == .choosing { planting = .idle }
+                if !isOpen, planting.isChoosing { planting = .idle }
             }
         )
     }
@@ -483,8 +492,8 @@ struct GardenView: View {
             .onChanged { packetAt = $0.location }
             .onEnded { drag in
                 packetAt = nil
-                guard let pot = layout.pot(at: scenePoint(drag.location), in: shelvesInView) else { return }
-                tapPot(pot)
+                guard let pot = layout.pot(at: scenePoint(drag.location), in: shelvesInView), let kind = planting.carried else { return }
+                plant(kind, in: pot)
             }
     }
 
@@ -501,10 +510,20 @@ struct GardenView: View {
         }
     }
 
+    /// Plant in the menu: she carries the packet to a pot, or it goes straight into the pot she
+    /// opened the menu for.
+    private func choose(_ kind: PlantKind) {
+        guard case .choosing(let pot?) = planting else {
+            planting = .carrying(kind)
+            return
+        }
+        plant(kind, in: pot)
+        if planting.isChoosing { planting = .idle }
+    }
+
     /// A packet dropped or a pot tapped while she carries one. Only an empty pot takes it, and only
     /// `Garden.plant` spends seeds, so anything else leaves her carrying with nothing spent.
-    private func tapPot(_ pot: Int) {
-        guard let kind = planting.carried else { return }
+    private func plant(_ kind: PlantKind, in pot: Int) {
         guard garden.plants[pot] == nil else {
             takenPot = pot
             scene.feedback.refused()
@@ -517,6 +536,28 @@ struct GardenView: View {
         scene.feedback.planted()
         takenPot = nil
         planting = .planted(pot: pot, price: kind.row.price)
+    }
+
+    // MARK: - Without a drag
+
+    /// A pot's action from VoiceOver, on the wall or up close. Each goes the way the drag or tap
+    /// it stands for goes.
+    private func perform(_ action: GardenPotAction, on pot: Int) {
+        switch action {
+        case .plant(let kind):
+            plant(kind, in: pot)
+        case .plantHere:
+            planting = .choosing(for: pot)
+        case .water:
+            endPlantedLine()
+            scene.water(pot)
+        case .trim:
+            if scene.trim(pot) { say("garden.shears.cut") }
+        case .remove:
+            cutAtSoil(pot)
+        case .stepCloser:
+            closer.stepCloser(to: pot, on: scene, screen: screen)
+        }
     }
 
     private func endCarry() {

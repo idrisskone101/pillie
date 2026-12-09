@@ -85,7 +85,7 @@ struct GardenDebugSample: Equatable {
         if let kind = value("carry").flatMap(PlantKind.init(rawValue:)) {
             planting = .carrying(kind)
         } else if value("menu") == "1" {
-            planting = .choosing
+            planting = .choosing(for: nil)
         }
         breakDay = number("break").flatMap { (1...7).contains($0) ? $0 : nil }
         if let day = number("patch"), (1...7).contains(day) {
