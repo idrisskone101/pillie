@@ -61,7 +61,7 @@ struct GardenView: View {
                 .padding(.bottom, 14)
         }
         .padding(.bottom, TabCapsuleLayout.barHeight)
-        .opacity(closer.showsWall ? 1 : 0)
+        .opacity(closer.wallOpacity)
         .allowsHitTesting(!closer.isNear)
         .accessibilityHidden(closer.isNear)
         .overlay { GardenCloserView(closer: closer, scene: scene, garden: garden, onRemove: cutAtSoil) { tray(isUpClose: true) } }
@@ -192,6 +192,7 @@ struct GardenView: View {
             rest: gardenStore.rest(from: store),
             wear: wear,
             canIsLifted: scene.can != nil,
+            shearsAreLifted: scene.shears != nil && !closer.isNear,
             rainShelf: scene.rainingShelf,
             pillTakenAt: store.takenAt(on: store.today)
         )

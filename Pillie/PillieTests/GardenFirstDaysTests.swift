@@ -65,7 +65,7 @@ struct GardenFirstDaysTests {
         #expect(hint.hintKey == "garden.hint.seeds_wait")
     }
 
-    @Test("Too few seeds for a daisy and nothing planted: Today's pill fills it, as before")
+    @Test("Too few seeds for a daisy and nothing planted: Today’s check-in fills it, as before")
     func fewSeeds() throws {
         #expect(try Self.hint("days=0&seeds=4") == .canEmpty)
         #expect(try Self.hint("days=0&seeds=4&break=3") == .resting(.breakDay(3, of: 7)))
@@ -186,6 +186,7 @@ struct GardenFirstDaysTests {
         /// Today's rest when the link cannot say it: a plain day with nothing to take.
         var rest: GardenHint.Rest?
         var canIsLifted = false
+        var shearsAreLifted = false
         var rainShelf: Int?
         var pourFirstPot = false
         let hint: GardenHint
@@ -216,6 +217,7 @@ struct GardenFirstDaysTests {
         Row(query: "days=9&rest=1&itself=1", hint: .itself(.notWatered), status: "garden.status.not_watered", detail: "garden.hint.pill_waters"),
         Row(query: "days=21&rest=3&break=3&itself=1", hint: .itself(.resting(.breakDay(3, of: 7))), status: "garden.status.resting", detail: "garden.hint.break_day"),
         Row(query: "days=21&rest=1&itself=1", rest: .day, hint: .itself(.resting(.day)), status: "garden.status.resting", detail: "garden.hint.nothing_dries"),
+        Row(query: "days=9", shearsAreLifted: true, hint: .shears(.canFull(worn: nil), hasDeadPlant: false), status: "garden.tool.shears", detail: "garden.shears.hint"),
     ]
 
     @Test("Every hint the garden can show comes from a garden, one at a time, with its own words")
@@ -225,11 +227,11 @@ struct GardenFirstDaysTests {
             let sample = try Self.link(row.query)
             var garden = sample.garden(today: Self.today)
             if row.pourFirstPot { garden.pour(0) }
-            let hint = GardenHint(garden, rest: row.rest ?? sample.rest, wear: sample.wear, canIsLifted: row.canIsLifted, rainShelf: row.rainShelf)
+            let hint = GardenHint(garden, rest: row.rest ?? sample.rest, wear: sample.wear, canIsLifted: row.canIsLifted, shearsAreLifted: row.shearsAreLifted, rainShelf: row.rainShelf)
             #expect(hint == row.hint, "\(row.query)")
             #expect(hint.statusKey == row.status, "\(row.query)")
             #expect(hint.hintKey == row.detail, "\(row.query)")
-            #expect(hint.statusKey.hasPrefix("garden.") && hint.hintKey.hasPrefix("garden.hint."), "\(row.query)")
+            #expect(hint.statusKey.hasPrefix("garden.") && (hint.hintKey.hasPrefix("garden.hint.") || hint.hintKey.hasPrefix("garden.shears.")), "\(row.query)")
             shown.insert(Self.name(of: hint))
             if case .onSale(let base, _) = hint { shown.insert(Self.name(of: base)) }
         }
@@ -243,7 +245,7 @@ struct GardenFirstDaysTests {
         case headStart, canWaits, seeds, nothingPlantedResting
         case allWatered, canEmpty, restingBreakDay, restingDay, dry, dead
         case itselfWatered, itselfNotWatered, itselfBreakDay, itselfRestingDay
-        case covered, onSale
+        case covered, onSale, shears
     }
 
     private static func name(of hint: GardenHint) -> HintName {
@@ -270,6 +272,7 @@ struct GardenFirstDaysTests {
         case .itself(.resting(.day)): .itselfRestingDay
         case .covered: .covered
         case .onSale: .onSale
+        case .shears: .shears
         }
     }
 }

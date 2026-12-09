@@ -155,6 +155,11 @@ struct ShelfOffer: Equatable, Identifiable {
     var missing: Int { max(0, unlock.seeds - seeds) }
 }
 
+/// One plant and the water in the can: still waiting for it, or had it.
+enum GardenThirst: Equatable {
+    case waiting, watered
+}
+
 enum GardenWaterLevel: Equatable {
     /// No check-in has filled the can since it was last poured out.
     case empty

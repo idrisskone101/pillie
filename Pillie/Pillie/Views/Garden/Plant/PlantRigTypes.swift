@@ -256,12 +256,12 @@ final class RigChain {
         var a1: Double
     }
 
-    /// How a chain bounces. Defaults are the prototype's for a bare chain.
+    /// How a chain bounces. Defaults are engine.js's for a bare chain, damped past the prototype's (see engine.js addChain).
     struct Spring {
         var n = 3
         /// Natural frequency in Hz.
         var f = 1.6
-        var zeta = 0.2
+        var zeta = 0.5
         var lim = 1.5
         var soft = 0.85
         var kmul = 1.0

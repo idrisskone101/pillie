@@ -103,7 +103,7 @@ more sideways than up that crosses a pot's soil line just above or below the soi
 the soil (`GardenShears.cutsAtSoil`, `PillieTests/GardenShearsTests.swift` on Linux): a dead
 plant clears at once, a living one, or a seed not up yet, asks first in a sheet. The rest of
 that drag cuts nothing. A cut never gives seeds back. Up close, with the shears in hand, the
-line under the shelf's name reads "Swipe a leaf or a stem to cut it", or "Cut at the soil to
+line under the shelf's name reads "Cut at the soil to remove a plant", or "Cut at the soil to
 clear the pot" when a plant on that shelf is dead. VoiceOver removes a plant with the
 "Remove plant" action on `#gardenPotN` or a close-up label.
 
@@ -395,7 +395,7 @@ reads "Watering" and "Shelf 2 of 4", the can reads "Pouring", and it cannot be l
 ("Drag it to pour", Water all), the can lifted ("Hold it over a plant"), some plants poured
 ("6 plants to go", Water the rest), rain, all watered, an empty can, missed days, a dead
 wall, a break day, and a garden
-that waters itself ("Watered at 8:02 AM" and "with your pill", or not watered yet before
+that waters itself ("Watered at 8:02 AM" and "with your check-in", or not watered yet before
 the pill). `PillieTests/GardenWateringTests.swift` proves every case and the rain's timing on Linux.
 
 ## Missed days (ENG-292)
@@ -406,8 +406,8 @@ that no can covered; breaks and frozen days pause it. `GardenHint` reads it:
 
 - An empty can with a living plant drier than fresh: the driest plant's word ("Thirsty",
   "Wilting", "Dried out") and "1 missed day", "2 missed days" or "One more and they die". On
-  the first day back before the pill the count is 0 and the hint is "Today's pill fills it"
-  ("Today's pill waters it" for a garden that waters itself). The hint row's dot is amber
+  the first day back before the pill the count is 0 and the hint is "Today’s check-in fills it"
+  ("Today’s check-in waters it" for a garden that waters itself). The hint row's dot is amber
   (`#D08A56`) instead of green.
 - A dead plant, and either no living plant or an empty can: "Water no longer helps" and "Cut
   them at the soil and replant", amber. Survivors that drank today read "All watered".
@@ -466,8 +466,10 @@ names such a case and judges it by the float64 run only (green bean and coriande
 - `garden-closer.flow`: steps closer to the second shelf from a tap on its middle pot, slides
   to the last pot, steps back, then does the same step with `rm=1`. `01-record.mp4` and
   `02-record.mp4` hold the moves.
-- `garden-water.flow`: watering beside board section 6. The can dragged over `#gardenPot0`
-  with the `drag` step grows it a stage and offers Water the rest; Water the rest rains down
+- `garden-water.flow`: watering beside board section 6. The can dragged straight onto
+  `#gardenPot0` with the `drag` step grows it a stage and offers Water the rest, a pot on the
+  next shelf and one up close drink the same way, and the shots show the drop on each pot
+  still waiting and the tick on each that drank; Water the rest rains down
   four shelves to "All watered"; an empty can dragged anyway changes nothing; a garden that
   waters itself has no can.
 - `garden-wall.flow`: the wall beside board section 5. An empty first shelf with the next
@@ -488,7 +490,7 @@ names such a case and judges it by the float64 run only (green bean and coriande
 - `garden-states.flow`: every link in the table above opens the state it names, but for the
   missed-day rows `garden-missed.flow` covers and the first-days rows `garden-first.flow` covers.
 - `garden-first.flow`: the first days beside board section 13 (ENG-295). A new real garden
-  reads "You have 5 seeds"; a daisy planted from Seeds into `#gardenPot2`; today's pill fills
+  reads "You have 5 seeds"; a daisy planted from Seeds into `#gardenPot2`; today's check-in fills
   the can and Water all brings up a sprout. Then an 86-day head start (`days=0&streak=86`), a
   full can with nothing planted (`days=1&bare=1`), a first visit on a break day
   (`days=0&break=3`), and a worn patch day and ring day (`days=9&patch=3`, `days=9&ring=10`).

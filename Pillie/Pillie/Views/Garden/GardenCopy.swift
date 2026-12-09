@@ -49,7 +49,7 @@ enum GardenCopy {
         return GardenCopy.text(key, locale: locale)
     }
 
-    /// The hint row's two halves: "Can is full" and "6 plants to go", or "Watered at 8:02 AM" and "with your pill".
+    /// The hint row's two halves: "Can is full" and "6 plants to go", or "Watered at 8:02 AM" and "with your check-in".
     static func line(_ hint: GardenHint, locale: Locale) -> (status: String, hint: String) {
         if case .onSale(let base, let missedDays) = hint {
             let own = line(base, locale: locale)

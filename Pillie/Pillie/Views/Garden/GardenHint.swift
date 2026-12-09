@@ -26,6 +26,9 @@ enum GardenHint: Equatable {
     /// Cans are for sale for the open run of missed days: the row reads as `base` with its own
     /// count of missed days, and Buy a can takes the place of Water all until the day ends.
     indirect case onSale(GardenHint, missedDays: Int)
+    /// The shears are up: how to clear a pot. `base` is the row as it would read, which still says
+    /// what the can reads.
+    indirect case shears(GardenHint, hasDeadPlant: Bool)
 
     enum NothingPlanted: Equatable {
         /// The first visit of a garden that began with a streak: the shelves it opened and its days.
@@ -85,9 +88,11 @@ enum GardenHint: Equatable {
     /// `rest` is nil on a day with a pill to take, and `wear` nil unless today is a worn patch or
     /// ring day. `rainShelf` is the shelf under Water all's rain, counted from the lowest as the
     /// pots are.
-    init(_ garden: Garden, rest: Rest?, wear: Wear? = nil, canIsLifted: Bool = false, rainShelf: Int? = nil, pillTakenAt: Date? = nil) {
+    init(_ garden: Garden, rest: Rest?, wear: Wear? = nil, canIsLifted: Bool = false, shearsAreLifted: Bool = false, rainShelf: Int? = nil, pillTakenAt: Date? = nil) {
         let base = GardenHint(base: garden, rest: rest, wear: wear, canIsLifted: canIsLifted, rainShelf: rainShelf, pillTakenAt: pillTakenAt)
-        if let offer = garden.canOffer, !canIsLifted, rainShelf == nil {
+        if shearsAreLifted {
+            self = .shears(base, hasDeadPlant: garden.plants.values.contains(where: \.isDead))
+        } else if let offer = garden.canOffer, !canIsLifted, rainShelf == nil {
             self = .onSale(base, missedDays: offer.missedDays)
         } else {
             self = base
@@ -157,6 +162,7 @@ enum GardenHint: Equatable {
         case .itself(.notWatered): "garden.status.not_watered"
         case .covered: "garden.status.watered"
         case .onSale(let base, _): base.statusKey
+        case .shears: "garden.tool.shears"
         }
     }
 
@@ -184,7 +190,13 @@ enum GardenHint: Equatable {
         case .itself(.notWatered): "garden.hint.pill_waters"
         case .covered: "garden.hint.covered"
         case .onSale(let base, _): base.keepsHintOnSale ? base.hintKey : "garden.hint.missed_days"
+        case .shears(_, let hasDeadPlant): Self.shearsKey(hasDeadPlant: hasDeadPlant)
         }
+    }
+
+    /// The line while the shears are up, on the wall and up close.
+    static func shearsKey(hasDeadPlant: Bool) -> String {
+        hasDeadPlant ? "garden.shears.hint_dead" : "garden.shears.hint"
     }
 
     /// Trouble and a day of rest already say what matters more than the count of missed days,
@@ -220,7 +232,7 @@ enum GardenHint: Equatable {
         case .canEmpty, .trouble(_, hasCan: true), .covered(hasCan: true): .empty
         case .resting: .resting
         case .trouble, .itself, .covered: nil
-        case .onSale(let base, _): base.can
+        case .onSale(let base, _), .shears(let base, _): base.can
         }
     }
 
@@ -228,7 +240,7 @@ enum GardenHint: Equatable {
     var isWarning: Bool {
         switch self {
         case .trouble: true
-        case .onSale(let base, _): base.isWarning
+        case .onSale(let base, _), .shears(let base, _): base.isWarning
         default: false
         }
     }
