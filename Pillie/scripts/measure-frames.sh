@@ -151,7 +151,7 @@ for name in "${names[@]}"; do
       run_one homescroll 30 -PillieHomeScrollLoop 1 -UIPreferredContentSizeCategoryName UICTContentSizeCategoryXXXL
       ;;
     gardenscroll)
-      run_one gardenscroll 30 -PillieGardenScrollLoop 1 -pillieDebugGardenOn 1
+      run_one gardenscroll 45 -PillieGardenScrollLoop 1 -pillieDebugGardenOn 1
       ;;
     shake)
       run_one shake 45 -PillieShakeLoop 1

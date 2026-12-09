@@ -300,7 +300,7 @@ private struct MainTabs: View {
             #if DEBUG
             if TabSwitchFrameProbe.isGardenScrollLoopRequested, let wall = URL(string: "pillie://debug/garden?full=1") {
                 GardenStore.open(GardenDebugLink(wall), today: DayStamp(store.today))
-                await TabSwitchFrameProbe.shared.runScrollLoop("garden")
+                await TabSwitchFrameProbe.shared.runScrollLoop("garden", settle: .seconds(12))
                 return
             }
             #endif

@@ -293,11 +293,12 @@ final class TabSwitchFrameProbe: NSObject {
         emitSummary()
     }
 
-    /// Scrolls the selected tab's page to its end and back, `name` being the tab.
-    func runScrollLoop(_ name: String, rounds: Int = 3) async {
+    /// Scrolls the selected tab's page to its end and back, `name` being the tab. `settle` is how
+    /// long the page gets to come to rest first.
+    func runScrollLoop(_ name: String, settle: Duration = .seconds(3), rounds: Int = 3) async {
         results.removeAll()
         layoutSamples.removeAll()
-        try? await Task.sleep(for: .seconds(3))
+        try? await Task.sleep(for: settle)
         guard let scrollView = Self.visibleScrollView() else {
             emit("PILLIE_FRAMES \(name) scroll view not found")
             emitSummary()
