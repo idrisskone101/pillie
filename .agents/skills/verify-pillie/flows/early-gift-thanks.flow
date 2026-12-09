@@ -1,0 +1,43 @@
+# ADR 0008, 2026-12-08: claiming the gift. Offer codes cannot be redeemed on
+# the simulator, so claimed=1 turns Plus on 8 seconds in, as Apple would.
+# The thank-you shows once, and Home loses the gift row.
+
+launch
+openurl pillie://debug/trial-clear
+launch
+openurl pillie://debug/whats-new?version=off&seen=99.0
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+openurl pillie://debug/early-gift?day=10&claimed=1&lang=en
+wait id earlyGift 15
+shot offer-before-claim
+wait id earlyGiftThanks 15
+expect text "all yours, for good"
+expect text "Pillie Plus is yours for life."
+expect text "Pillie Plus · Lifetime · Early member"
+sleep 1
+shot thanks
+tap --id earlyGiftThanksDone
+gone id earlyGiftThanks
+wait text Today 10
+expect-not id homeEarlyGiftStrip
+shot home-after-claim
+launch
+wait text Today 15
+sleep 2
+expect-not id earlyGiftThanks
+note the thank-you shows once
+
+openurl pillie://debug/early-gift?day=31&lang=en
+launch
+wait id earlyGift 20
+expect-not id earlyGiftLater
+# A relaunch drops the delayed claim, so claim on the wall in this session.
+openurl pillie://debug/early-gift?day=31&claimed=1&lang=en
+wait id earlyGiftThanks 15
+shot thanks-from-wall
+tap --id earlyGiftThanksDone
+gone id earlyGiftThanks
+wait text Today 10
+shot home-after-wall-claim
+openurl pillie://debug/trial-clear

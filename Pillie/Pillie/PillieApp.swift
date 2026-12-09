@@ -762,9 +762,9 @@ struct PillieApp: App {
             UserDefaults.standard.removeObject(forKey: TrialExpiryWarningDelivery.sentDaysStorageKey)
             UserDefaults.standard.removeObject(forKey: TrialEndPaywallAutoPresentation.shownStorageKey)
             WinbackStorage.clear()
-            UserDefaults.standard.removeObject(forKey: LegacySunsetNoticeContent.shownStorageKey)
+            UserDefaults.standard.removeObject(forKey: EarlyGiftContent.offerShownStorageKey)
             SubscriptionManager.shared.debugOverrideTrialGrantDate(nil)
-            SubscriptionManager.shared.debugSetLegacySunset(start: nil)
+            SubscriptionManager.shared.debugSetEarlyGift(start: nil, code: nil)
             reconcileScreenTimeState()
         case "/fixed-now":
             // QA control: pin the dose clock. `at` is unix seconds or ISO 8601;
@@ -1035,12 +1035,13 @@ struct PillieApp: App {
             }
             DebugQA.applyRoutineDay(method.contraceptiveMethod, cycleDay: day, store: store)
             reconcileScreenTimeState()
-        case "/legacy-sunset":
+        case "/early-gift":
             let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
             func value(_ name: String) -> String? { query.first { $0.name == name }?.value }
-            DebugQA.applyLegacySunset(
+            DebugQA.applyEarlyGift(
                 day: value("day").flatMap(Int.init) ?? 0,
-                showsEarlyLifetime: value("lifetime") != "0",
+                hasCode: value("code") != "0",
+                claims: value("claimed") == "1",
                 keepsTrialGrant: value("grant") != "0",
                 store: store
             )

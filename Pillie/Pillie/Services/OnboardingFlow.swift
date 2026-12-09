@@ -16,16 +16,17 @@ enum OnboardingCompletionRoute: Equatable {
         hardPaywallEnabled: Bool,
         entitlementResolved: Bool,
         configurationResolved: Bool,
-        legacySunset: LegacySunset.Phase? = nil,
+        earlyGift: EarlyGift.Phase? = nil,
         calendar: Calendar,
         now: Date
     ) -> OnboardingCompletionRoute {
         if state.hasEntitlement || state.trialActive(calendar: calendar, now: now) {
             return .complete
         }
-        let sunsetEnded = termsCohort == .preCutover && legacySunset == .ended
-        guard state.trialGrantDate != nil || sunsetEnded else { return .complete }
-        guard termsCohort == .postCutover || sunsetEnded else { return .complete }
+        // A required gift walls a grandfathered install with or without a grant.
+        let giftRequired = termsCohort == .preCutover && earlyGift == .required
+        guard state.trialGrantDate != nil || giftRequired else { return .complete }
+        guard termsCohort == .postCutover || giftRequired else { return .complete }
         if configurationResolved, !hardPaywallEnabled {
             return .complete
         }
@@ -35,7 +36,7 @@ enum OnboardingCompletionRoute: Equatable {
         return HardPaywallPolicy.terms(
             for: termsCohort,
             hardPaywallEnabled: hardPaywallEnabled,
-            legacySunset: legacySunset
+            earlyGift: earlyGift
         ) == .hardPaywall ? .hardPaywall : .complete
     }
 }
@@ -50,7 +51,7 @@ enum RootCommerceGate: Equatable {
         hardPaywallEnabled: Bool,
         entitlementResolved: Bool,
         configurationResolved: Bool,
-        legacySunset: LegacySunset.Phase? = nil,
+        earlyGift: EarlyGift.Phase? = nil,
         calendar: Calendar,
         now: Date
     ) -> RootCommerceGate {
@@ -60,7 +61,7 @@ enum RootCommerceGate: Equatable {
             hardPaywallEnabled: hardPaywallEnabled,
             entitlementResolved: entitlementResolved,
             configurationResolved: configurationResolved,
-            legacySunset: legacySunset,
+            earlyGift: earlyGift,
             calendar: calendar,
             now: now
         ) {

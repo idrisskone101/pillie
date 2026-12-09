@@ -32,9 +32,7 @@ struct HonestPaywallHost: View {
                 .onAppear {
                     guard opened == nil else { return }
                     opened = presentation
-                    if presentation.board.joinsDesignExperiment {
-                        PaywallDesignEnrollment.expose(presentation.design)
-                    }
+                    PaywallDesignEnrollment.expose(presentation.design)
                 }
             } else {
                 Color.clear
@@ -56,7 +54,7 @@ struct HonestPaywallHost: View {
             locale: locale,
             hardPaywallEnabled: subscriptionManager.hardPaywallEnabled,
             termsCohort: subscriptionManager.trialTermsCohort,
-            legacySunset: subscriptionManager.legacySunsetOffer
+            earlyGift: subscriptionManager.earlyGiftPhase()
         ).map { OpenedPaywall(board: $0, design: design) }
     }
 }
