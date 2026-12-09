@@ -173,8 +173,9 @@ private struct TabCapsule: UIViewRepresentable {
         return view
     }
 
+    // The control is not pointed at `view` here: when the tabs change, the bar being replaced
+    // still gets a last update after its replacement is made, and would take the control back.
     func updateUIView(_ view: TabCapsuleView, context: Context) {
-        control.view = view
         view.adopt(style(in: context))
     }
 
