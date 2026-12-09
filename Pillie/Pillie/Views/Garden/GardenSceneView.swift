@@ -20,7 +20,6 @@ struct GardenSceneView: View {
             _ = scene.frame
             draw(in: &context)
         }
-        .drawingGroup()
         .accessibilityHidden(true)
         .overlay(alignment: .topLeading) {
             ForEach(0..<layout.potCount, id: \.self) { pot in
