@@ -4,7 +4,7 @@
 # GardenCloseUp.swift, GardenShears.swift, GardenPillRow.swift, SeedMenu/SeedMenuTypes.swift, StreakWalk.swift and
 # GardenDayWalk.swift with PillieTests/GardenTests.swift, GardenWallTests.swift, GardenWateringTests.swift,
 # GardenCloseUpTests.swift, GardenShearsTests.swift, GardenMissedTests.swift, GardenSeedMenuTests.swift,
-# GardenCanTests.swift and GardenPillRowTests.swift, linked in from the app. Needs only a Swift toolchain. StreakVerdict's init
+# GardenCanTests.swift, GardenFirstDaysTests.swift and GardenPillRowTests.swift, linked in from the app. Needs only a Swift toolchain. StreakVerdict's init
 # from a PillScheduleSnapshot lives in StreakVerdict+Snapshot.swift, which needs the app, so it stays out.
 # Usage: scripts/garden-rules/run.sh [swift test arguments]
 set -euo pipefail

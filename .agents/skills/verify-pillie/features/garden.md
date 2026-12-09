@@ -54,6 +54,20 @@ shelf is clipped to the board's scene box, top shelf first, so a tall plant stan
 the board above and stops at the top of its box. `GardenHint` picks the one hint line from the
 garden's state; `PillieTests/GardenWallTests.swift` proves it and the layout on Linux.
 
+The hint row teaches the first days (ENG-295, board section 13), with no tutorial. With nothing
+planted it reads, first match wins: "5 shelves open, Your 86 days count" on the first visit of
+a garden that began with a streak that opened shelves (`Garden.headStart`: marked on the very first
+settle, read as the best streak so it counts the days since, and cleared with the new-shelf mark
+when the pane is left); "Nothing to water, Plant a
+seed first" while the can is full; "You have 5 seeds, A daisy costs 5. Tap Seeds." with seeds for
+a daisy; or "Resting, Seeds planted today wait for water" on a day with nothing to take. With
+fewer than 5 seeds, in a frozen garden, or while she holds an empty can, it reads as before
+("Can is empty", or a break day). On a worn patch or ring
+day a full can reads "Can is full, Patch on, day 3 of 7" or "Ring in, day 10 of 21" with Water
+all (`GardenHint.Wear`, from today's schedule: a patch counts its own week, a ring the 21 days).
+`PillieTests/GardenFirstDaysTests.swift` lists every hint the row can show, each built from a
+debug link, and fails when a hint has no row.
+
 ## Stepping closer (ENG-290)
 
 A tap on a shelf brings it forward at a little over twice the size, with the tapped pot in the
@@ -140,10 +154,13 @@ read by `GardenDebugLink` in `GardenDebugSamples.swift`) turns the switch on and
 Garden tab on a garden lived through the real rules, opened once a day, from a log pattern:
 
 - `log=TTTMMRRT`: one letter a day, T on track, M missed, R rest. The last letter is today.
+- `streak=N` is the run already going before the log's first day, so `days=0&streak=86` is a
+  garden that starts on an update with an 86-day streak and today's pill not taken: it opens
+  five shelves on its first settle and the hint row says so.
 - Or the shorthand `days=N` (default 9), `missed=M`, `rest=K`: N days on track, M missed, then
   K rest days, at least one after missed days. `days=0` alone is a first visit.
 - Every on-track day plants the first empty pot as seeds allow, and every day's water but
-  today's is poured. `water=poured` pours today's too.
+  today's is poured. `water=poured` pours today's too. `bare=1` plants nothing.
 - `cans=N` buys up to N watering cans, as many as are on offer, on the first day after missed
   days that is not missed, with the seeds they cost added first. `MainTabs` mirrors the sample's covered days into
   `PillStore.canCoveredDays`, so Home and History bridge the real streak when the covered day
@@ -160,6 +177,8 @@ Garden tab on a garden lived through the real rules, opened once a day, from a l
 - `break=N` (1 to 7) makes today break day N of 7 in the hint row. A sample does not follow
   the pill log, so the hint row takes today from the sample: without `break` today has a pill
   to take, whatever the real pack says.
+- `patch=D` (1 to 7) or `ring=D` (1 to 21) makes today worn day D of a patch's 7 or a ring's 21
+  in the hint row. Like `break`, it is read from the sample, not the real pack.
 - `note=1` forgets that "The garden dried out" was seen, so a sample with a dead plant shows it
   again. `note=0` marks it seen. Without `note` the flag is left as it is.
 
@@ -173,7 +192,12 @@ status row's words):
 
 | State | Link | Seed chip | Pots | Status |
 | --- | --- | --- | --- | --- |
-| A first visit | `pillie://debug/garden?days=0` | Seeds, 5 | Five, every one "Empty pot" | Can is empty |
+| A first visit | `pillie://debug/garden?days=0` | Seeds, 5 | Five, every one "Empty pot" | You have 5 seeds, A daisy costs 5. Tap Seeds. The can reads Empty |
+| Updating with an 86-day streak | `pillie://debug/garden?days=0&streak=86` | Seeds, 5 | Twenty-five, every one "Empty pot", no `#gardenNewShelf` | 5 shelves open, Your 86 days count |
+| A full can and nothing planted | `pillie://debug/garden?days=1&bare=1` | Seeds, 6 | Five, every one "Empty pot" | Nothing to water, Plant a seed first |
+| A first visit on a break day | `pillie://debug/garden?days=0&break=3` | Seeds, 5 | Five, every one "Empty pot" | Resting, Seeds planted today wait for water. The can reads Resting |
+| A worn patch day | `pillie://debug/garden?days=9&patch=3` | Seeds, 2 | As nine days | Can is full, Patch on, day 3 of 7, Water all |
+| A worn ring day | `pillie://debug/garden?days=9&ring=10` | Seeds, 2 | As nine days | Can is full, Ring in, day 10 of 21, Water all |
 | A streak of nine days | `pillie://debug/garden?days=9` | Seeds, 2 | Ten. `#gardenPot0` "Daisy, In bloom", `#gardenPot2` "Daisy, Leaves", `#gardenPot3` "Empty pot" | Can is full |
 | One missed day | `pillie://debug/garden?days=12&missed=1` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Thirsty" | Thirsty, 1 missed day |
 | Two missed days in a row | `pillie://debug/garden?days=12&missed=2` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Wilting", `#gardenPot3` "Daisy, Sprout, Wilting" | Wilting, 2 missed days |
@@ -191,18 +215,18 @@ status row's words):
 | The shelf sheet, enough seeds | `pillie://debug/garden?days=3&seeds=16` | Seeds, 16 | Five | Can is full |
 | The shelf sheet, short of seeds | `pillie://debug/garden?days=3&seeds=3` | Seeds, 3 | Five | Can is full |
 | A shelf the streak opened | `pillie://debug/garden?days=7` | Seeds, 0 | Ten, `#gardenNewShelf` over shelf 2 | Can is full |
-| Four shelves after a streak ended | `pillie://debug/garden?shelves=4&days=0&seeds=14` | Seeds, 14 | Twenty, every one "Empty pot", lock chip pinned | Can is empty |
+| Four shelves after a streak ended | `pillie://debug/garden?shelves=4&days=0&seeds=14` | Seeds, 14 | Twenty, every one "Empty pot", lock chip pinned | You have 14 seeds |
 | Five shelves open | `pillie://debug/garden?shelves=5&seeds=31` | Seeds, 31 | Twenty-five | Can is full |
 | A full wall of thirty | `pillie://debug/garden?full=1` | Seeds, 2 | `#gardenPot0` "Daisy, Seed", `#gardenPot1` "Tomato, Sprout", `#gardenPot4` "Daisy, In bloom", `#gardenPot29` "Tomato, Ripe" | Can is full |
 | Waters itself | `pillie://debug/garden?itself=1` | Seeds, 2 | `#gardenPot2` "Daisy, Bud" | Watered, or Watered at the time today's pill was taken. No `#gardenCan` |
 | Hidden | `pillie://debug/garden?hidden=1` | Seeds, 2 | `#gardenPot2` "Daisy, Leaves" | All watered |
 | No Pillie Plus | `pillie://debug/garden?plus=off` | Seeds, 2 | `#gardenPot2` "Daisy, Leaves" | All watered |
 | The real garden | `pillie://debug/garden?switch=on` | The saved garden's | The saved garden's | Follows the log |
-| A new real garden | `pillie://debug/garden?switch=on&reset=1` | Seeds, 5, or 6 if today is logged | Every one "Empty pot", five unless the current streak opens more shelves | Follows today |
+| A new real garden | `pillie://debug/garden?switch=on&reset=1` | Seeds, 5, or 6 if today is logged | Every one "Empty pot", five unless the current streak opens more shelves | You have 5 seeds, or Nothing to water once today is logged, or the shelves a streak opened (`garden-first.flow`) |
 
 A frozen garden reads "All watered" because no plant can take water. Hiding does not yet
-remove the tab or the Home card: that screen is a later ticket. `GardenTests` and `GardenMissedTests` build
-every state above from the same parser, so the table's values are proved on Linux.
+remove the tab or the Home card: that screen is a later ticket. `GardenTests`, `GardenMissedTests` and
+`GardenFirstDaysTests` build every state above from the same parser, so the table's values are proved on Linux.
 
 ## The seed menu (ENG-289)
 
@@ -443,7 +467,12 @@ names such a case and judges it by the float64 run only (green bean and coriande
 - `garden-covered-day.flow`: a can covering Nov 10 on the History board (ENG-281). The line
   shows on the 10th and not on the uncovered 4th, and Home's streak reads 11.
 - `garden-states.flow`: every link in the table above opens the state it names, but for the
-  missed-day rows `garden-missed.flow` covers.
+  missed-day rows `garden-missed.flow` covers and the first-days rows `garden-first.flow` covers.
+- `garden-first.flow`: the first days beside board section 13 (ENG-295). A new real garden
+  reads "You have 5 seeds"; a daisy planted from Seeds into `#gardenPot2`; today's pill fills
+  the can and Water all brings up a sprout. Then an 86-day head start (`days=0&streak=86`), a
+  full can with nothing planted (`days=1&bare=1`), a first visit on a break day
+  (`days=0&break=3`), and a worn patch day and ring day (`days=9&patch=3`, `days=9&ring=10`).
 - `garden-can.flow`: buying a can beside board section 15, on the History board's real log
   with a garden missed on November 10. Buy a can, the sheet, Buy for 10, then the plants a step
   fresher, Seeds 13 to 3, "Your 11 days hold", History's November 10 still missed with the

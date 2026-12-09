@@ -24,6 +24,9 @@ enum GardenDebugLink: Equatable {
 struct GardenDebugSample: Equatable {
     /// Oldest first. The last day is today.
     var log: [GardenDay.Kind]
+    /// The run already going before the log's first day, as for a garden that starts on an
+    /// update with a streak.
+    var streak = 0
     /// Today's water is already on the plants. Every earlier day's was poured.
     var poured = false
     /// Cans bought on the first day after missed days that is not missed, as many as are on
@@ -35,6 +38,8 @@ struct GardenDebugSample: Equatable {
     var fillsEveryPot = false
     /// The first pots of the open shelves planted, at every stage in turn.
     var planted: Int?
+    /// Days on track plant nothing.
+    var isBare = false
     var watersItself = false
     var isHidden = false
     var hasPlus = true
@@ -43,6 +48,8 @@ struct GardenDebugSample: Equatable {
     /// Today is this day of a seven-day break. A sample does not follow the pill log, so without
     /// it today has a pill to take.
     var breakDay: Int?
+    /// Today is this wearing day of a patch or ring.
+    var wear: GardenHint.Wear?
     /// True owes "The garden dried out" again, false marks it seen, nil leaves it as it is.
     var owesDriedOutNote: Bool?
 
@@ -65,6 +72,8 @@ struct GardenDebugSample: Equatable {
                 + Array(repeating: .rest, count: max(number("rest") ?? 0, missed > 0 ? 1 : 0))
         }
         poured = value("water") == "poured"
+        streak = number("streak") ?? 0
+        isBare = value("bare") == "1"
         cans = number("cans") ?? 0
         seeds = number("seeds")
         shelves = number("shelves")
@@ -79,13 +88,18 @@ struct GardenDebugSample: Equatable {
             planting = .choosing
         }
         breakDay = number("break").flatMap { (1...7).contains($0) ? $0 : nil }
+        if let day = number("patch"), (1...7).contains(day) {
+            wear = .patch(day: day, of: 7)
+        } else if let day = number("ring"), (1...21).contains(day) {
+            wear = .ring(day: day, of: 21)
+        }
         owesDriedOutNote = value("note").map { $0 == "1" }
         calmMotion = value("rm") == "1"
     }
 
     /// An empty log is a first visit: a new garden settled today as a rest day.
     func garden(today: DayStamp) -> Garden {
-        let days = Self.days(log.isEmpty ? [.rest] : log, today: today)
+        let days = Self.days(log.isEmpty ? [.rest] : log, carried: streak, today: today)
         var garden = Garden()
         var onTrackDays = 0
         var cansToBuy = cans
@@ -97,7 +111,7 @@ struct GardenDebugSample: Equatable {
                 garden.buyCans(count)
                 cansToBuy = 0
             }
-            if days[end].kind == .onTrack {
+            if days[end].kind == .onTrack, !isBare {
                 let wanted: PlantKind = onTrackDays % 3 == 1 ? .tomato : .daisy
                 if let pot = (0..<garden.potCount).first(where: { garden.plants[$0] == nil }), garden.plant(wanted, in: pot).isEmpty {
                     garden.plant(.daisy, in: pot)
@@ -120,19 +134,19 @@ struct GardenDebugSample: Equatable {
     /// The run a pill taken today ends on. Today is never missed while it is open, so the pill
     /// stands in for whatever its letter says.
     var streakTakingToday: Int {
-        Self.runs(log.dropLast() + [.onTrack]).last ?? 1
+        Self.runs(log.dropLast() + [.onTrack], carried: streak).last ?? 1
     }
 
-    private static func days(_ log: [GardenDay.Kind], today: DayStamp) -> [GardenDay] {
-        zip(log.indices, zip(log, runs(log))).map { index, day in
+    private static func days(_ log: [GardenDay.Kind], carried: Int, today: DayStamp) -> [GardenDay] {
+        zip(log.indices, zip(log, runs(log, carried: carried))).map { index, day in
             GardenDay(day: today.advanced(by: index + 1 - log.count), kind: day.0, streak: day.1)
         }
     }
 
     /// The run ending on each day, counted the way the app's streak is: a rest day neither adds
     /// to it nor ends it.
-    private static func runs(_ log: some Sequence<GardenDay.Kind>) -> [Int] {
-        var run = 0
+    private static func runs(_ log: some Sequence<GardenDay.Kind>, carried: Int) -> [Int] {
+        var run = carried
         return log.map { kind in
             switch kind {
             case .onTrack: run += 1

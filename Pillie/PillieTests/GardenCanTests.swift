@@ -62,7 +62,7 @@ struct GardenCanTests {
     @Test("Pill taken first after missed days: Buy a can replaces Water all, which VoiceOver keeps")
     func pillTakenFirst() throws {
         let hint = GardenHint(try Self.garden("log=TTTTTTTTTMMT"), rest: nil)
-        #expect(hint == .onSale(.canFull, missedDays: 2))
+        #expect(hint == .onSale(.canFull(worn: nil), missedDays: 2))
         #expect(hint.statusKey == "garden.status.can_full")
         #expect(hint.hintKey == "garden.hint.missed_days")
         #expect(hint.can == .full)
@@ -70,7 +70,7 @@ struct GardenCanTests {
         #expect(hint.action == .buyCan)
         #expect(hint.actionSetAside == .waterAll)
         let nextDay = GardenHint(try Self.garden("log=TTTTTTTTTMMTT"), rest: nil)
-        #expect(nextDay == .canFull)
+        #expect(nextDay == .canFull(worn: nil))
         #expect(nextDay.action == .waterAll)
     }
 
@@ -84,7 +84,7 @@ struct GardenCanTests {
     @Test("No missed day: nothing to buy")
     func noMissedDay() throws {
         let hint = GardenHint(try Self.garden("days=9&seeds=40"), rest: nil)
-        #expect(hint == .canFull)
+        #expect(hint == .canFull(worn: nil))
         #expect(hint.action == .waterAll)
     }
 
