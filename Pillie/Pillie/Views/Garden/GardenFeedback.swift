@@ -2,12 +2,14 @@ import UIKit
 
 /// The garden's touch language, by the prototype's names (`HAP` in the engine): a tick when a
 /// finger meets a leaf, a patter while water lands, and when a plant drinks a soft knock as it
-/// perks up, a medium one as it grows, and the success beat as a bloom opens.
+/// perks up, a medium one as it grows, and the success beat as a bloom opens. The shears snip
+/// with a rigid knock.
 @MainActor
 final class GardenFeedback {
     private let selection = UISelectionFeedbackGenerator()
     private let soft = UIImpactFeedbackGenerator(style: .soft)
     private let medium = UIImpactFeedbackGenerator(style: .medium)
+    private let rigid = UIImpactFeedbackGenerator(style: .rigid)
     private let notification = UINotificationFeedbackGenerator()
     private var lastBrush: TimeInterval = 0
 
@@ -49,6 +51,20 @@ final class GardenFeedback {
     }
 
     func planted() {
+        medium.impactOccurred()
+    }
+
+    func prepareSnip() {
+        rigid.prepare()
+        medium.prepare()
+    }
+
+    func snip() {
+        rigid.impactOccurred()
+    }
+
+    /// A pot cut clear at the soil.
+    func cleared() {
         medium.impactOccurred()
     }
 

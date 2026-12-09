@@ -14,6 +14,7 @@ final class GardenScene {
     /// Counts simulated frames. The canvas reads it, so each frame redraws.
     private(set) var frame = 0
     private(set) var can: PouringCan?
+    private(set) var shears: GardenShears?
     /// The shelf under Water all's rain, counted from the lowest. Changes once a shelf, not once a frame.
     private(set) var rainingShelf: Int?
 
@@ -55,6 +56,8 @@ final class GardenScene {
         var still: Still?
         var calmFor: TimeInterval = 0
         var soakCooldown: TimeInterval = 0
+        /// The plant's last water as the scene last saw it. A new one grows back what was cut.
+        var watered: GardenPlant.Watering?
 
         struct Still {
             let image: Image
@@ -140,14 +143,24 @@ final class GardenScene {
                     pot.placement = placement
                     pot.still = nil
                 }
-                guard pot.rig.growthTarget != plant.growth || pot.rig.drynessTarget != plant.dryness else { continue }
-                pot.rig.settle(growth: plant.growth, dryness: plant.dryness)
-                pot.still = nil
+                if plant.watered != pot.watered {
+                    pot.watered = plant.watered
+                    if plant.watered != nil {
+                        pot.rig.regrow()
+                        pot.still = nil
+                    }
+                }
+                if pot.rig.growthTarget != plant.growth || pot.rig.drynessTarget != plant.dryness {
+                    pot.rig.settle(growth: plant.growth, dryness: plant.dryness)
+                    pot.still = nil
+                }
             } else {
                 do {
                     let rig = try PlantRig(kind: plant.kind, parts: parts, growth: plant.growth, dryness: plant.dryness)
                     rig.crumbSeed = 117 + Double(index) * 31
-                    pots[index] = Pot(rig: rig, placement: placement)
+                    let pot = Pot(rig: rig, placement: placement)
+                    pot.watered = plant.watered
+                    pots[index] = pot
                 } catch {
                     Self.log.error("No rig for \(plant.kind.rawValue, privacy: .public): \(String(describing: error), privacy: .public)")
                 }
@@ -187,6 +200,7 @@ final class GardenScene {
         gustTimer = nil
         finger = nil
         can = nil
+        shears = nil
     }
 
     private func wake() {
@@ -255,13 +269,17 @@ final class GardenScene {
             nextGust = time + 1
             return
         }
-        let open = near.map { $0.shelf..<$0.shelf + 1 } ?? shelvesInView
-        let shelves = Set(pots.keys.map { $0 / Garden.potsPerShelf }).filter { open.contains($0) }
+        let shelves = Set(pots.keys.map { $0 / Garden.potsPerShelf }).filter { openShelves.contains($0) }
         guard let shelf = shelves.randomElement(using: &random) else {
             nextGust = time + .random(in: 5...9, using: &random)
             return
         }
         gust = Gust(shelf: shelf, start: time)
+    }
+
+    /// The shelves she can see whole: the one up close, or those wholly on the wall.
+    private var openShelves: Range<Int> {
+        near.map { $0.shelf..<$0.shelf + 1 } ?? shelvesInView
     }
 
     /// The wind drops while the wall scrolls and for a second after, so a scroll moves pictures
@@ -289,16 +307,20 @@ final class GardenScene {
     }
 
     private func fingertip(over pot: Pot) -> RigFinger? {
-        guard let finger else { return nil }
-        let soil = pot.placement.soil
+        guard let finger, reaches(finger.point, pot) else { return nil }
         let scale = pot.placement.scale
-        guard abs(Double(finger.point.x) - soil.x) < Double(layout.potSize.width) * 1.6,
-              abs(Double(finger.point.y) - soil.y) < Double(layout.rowHeight) * 1.2 else { return nil }
         return RigFinger(
             position: pot.placement.rigPoint(Vec2(x: Double(finger.point.x), y: Double(finger.point.y))),
             velocity: Vec2(x: Double(finger.velocity.dx) / scale, y: Double(finger.velocity.dy) / scale),
             radius: Self.fingerRadius / scale
         )
+    }
+
+    /// A point among the pot's leaves, or close enough to reach them.
+    private func reaches(_ point: CGPoint, _ pot: Pot) -> Bool {
+        let soil = pot.placement.soil
+        return abs(Double(point.x) - soil.x) < Double(layout.potSize.width) * 1.6
+            && abs(Double(point.y) - soil.y) < Double(layout.rowHeight) * 1.2
     }
 
     /// Water is falling in this pot's column, between the shelf above and its own.
@@ -318,6 +340,7 @@ final class GardenScene {
 
     /// `width` is the can's in the scene. Up close the scene is drawn larger, and the can with it.
     func liftCan(at point: CGPoint, hasWater: Bool, width: CGFloat) {
+        guard shears == nil else { return }
         can = PouringCan(point: point, hasWater: hasWater, width: width)
         feedback.prepare()
         feedback.lift()
@@ -336,7 +359,7 @@ final class GardenScene {
     /// Water all: rain passes down the open shelves, the top one first. With calm motion, or the
     /// clock stopped, every plant drinks at once.
     func startRain() {
-        guard rain == nil, can == nil else { return }
+        guard rain == nil, can == nil, shears == nil else { return }
         feedback.rainStarts()
         let next = GardenRain(shelves: layout.shelves)
         guard !calmMotion, link != nil else {
@@ -438,6 +461,11 @@ final class GardenScene {
     private func waterPots(_ indices: [Int]) -> [GardenFeedback.Drink] {
         guard !indices.isEmpty else { return [] }
         var drinks: [GardenFeedback.Drink] = []
+        for index in indices {
+            guard let pot = pots[index], pot.rig.hasCuts else { continue }
+            pot.rig.regrow()
+            pot.still = nil
+        }
         for (index, plant) in onWatered(indices) {
             guard let pot = pots[index] else { continue }
             if let drink = Self.drink(from: pot.rig, to: plant) { drinks.append(drink) }
@@ -452,6 +480,63 @@ final class GardenScene {
         if plant.dryness < rig.drynessTarget { return .perkedUp }
         guard plant.growth > rig.growthTarget else { return nil }
         return plant.stage == .grown ? .bloomed : .grew
+    }
+
+    // MARK: - Shears
+
+    /// One tool at a time: no shears while the can is up or rain is falling.
+    func liftShears(at blade: CGPoint) {
+        guard can == nil, rain == nil else { return }
+        shears = GardenShears(blade: blade, leash: GardenShears.leashOnScreen / (near?.scale ?? 1))
+        feedback.prepare()
+        feedback.prepareSnip()
+        feedback.lift()
+    }
+
+    /// Moves the blade, and cuts what it crossed on the way. A cut at the soil is only reported:
+    /// what it does to the pot is the owner's call.
+    func moveShears(to blade: CGPoint, velocity: CGVector) -> GardenCut? {
+        guard var shears else { return nil }
+        let from = shears.blade
+        shears.move(to: blade)
+        shears.swipe = velocity.dx
+        let cut = cutAcross(from: from, to: blade, swipe: velocity.dx, sweeps: shears.isSweeping)
+        if case .trimmed = cut {
+            shears.snips += 1
+            feedback.snip()
+            wake()
+        }
+        self.shears = shears
+        return cut
+    }
+
+    func dropShears() {
+        shears = nil
+    }
+
+    /// A resting plant is cut too: its rig still holds the pose its picture shows. Shelves out of
+    /// sight are never cut.
+    private func cutAcross(from a: CGPoint, to b: CGPoint, swipe: CGFloat, sweeps: Bool) -> GardenCut? {
+        guard a != b else { return nil }
+        let open = openShelves
+        let reached = pots
+            .filter { open.contains($0.key / Garden.potsPerShelf) && (reaches(a, $0.value) || reaches(b, $0.value)) }
+            .sorted { $0.key < $1.key }
+        for (index, pot) in reached where sweeps {
+            let soil = CGPoint(x: pot.placement.soil.x, y: pot.placement.soil.y)
+            if GardenShears.cutsAtSoil(from: a, to: b, soil: soil, plantScale: pot.placement.scale, potWidth: pot.placement.potWidth) {
+                return .atSoil(pot: index)
+            }
+        }
+        for (index, pot) in reached {
+            let placement = pot.placement
+            let from = placement.rigPoint(Vec2(x: Double(a.x), y: Double(a.y)))
+            let to = placement.rigPoint(Vec2(x: Double(b.x), y: Double(b.y)))
+            guard pot.rig.cut(from: from, to: to, swipe: Double(swipe) / placement.scale) else { continue }
+            pot.still = nil
+            return .trimmed(pot: index)
+        }
+        return nil
     }
 
     // MARK: - Pictures
