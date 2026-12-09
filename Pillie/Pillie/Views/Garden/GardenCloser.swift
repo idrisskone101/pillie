@@ -32,8 +32,8 @@ final class GardenCloser {
     private(set) var shelfOpacity: CGFloat = 1
     private(set) var isPinching = false
 
-    /// Reduce Motion is on.
-    @ObservationIgnored var reducesMotion = false
+    /// Reduce Motion is on. Watched, so the scene hears when `calmMotion` changes.
+    var reducesMotion = false
     #if DEBUG
     /// `pillie://debug/garden?rm=1` steps closer as with Reduce Motion, so a flow can show the fade.
     static var debugCalmMotion = false
@@ -84,8 +84,21 @@ final class GardenCloser {
               let shelf = scene.shelvesInView.first(where: { (layout.rowTop($0)..<layout.rowTop($0) + layout.rowHeight).contains(point.y) })
         else { return }
         let closeUp = GardenCloseUp(layout: layout, shelf: shelf, screen: screen)
+        begin(closeUp, column: closeUp.column(atSceneX: point.x), on: scene)
+    }
+
+    /// VoiceOver's Step closer: up close to the pot's shelf with the pot in the middle, the way a
+    /// tap on it goes.
+    func stepCloser(to pot: Int, on scene: GardenScene, screen: CGSize) {
+        guard phase == .wall, screen.width > 0, scene.layout.potCount > pot else { return }
+        let closeUp = GardenCloseUp(layout: scene.layout, shelf: pot / Garden.potsPerShelf, screen: screen)
+        begin(closeUp, column: pot % Garden.potsPerShelf, on: scene)
+        release(on: scene)
+    }
+
+    private func begin(_ closeUp: GardenCloseUp, column: Int, on scene: GardenScene) {
         phase = .pressed(closeUp)
-        column = closeUp.column(atSceneX: point.x)
+        self.column = column
         slide = closeUp.stop(column: column)
         travel = 0
         shelfOpacity = calmMotion ? 0 : 1
@@ -234,6 +247,13 @@ final class GardenCloser {
         }
         settle(on: target, of: closeUp, fingerVelocity: drag.slides ? drag.velocity : 0)
         if target != column { scene.feedback.brush() }
+        column = target
+    }
+
+    /// VoiceOver's swipe up or down on the dots: the next pot along comes to the middle.
+    func show(column target: Int) {
+        guard case .near(let closeUp) = phase, (0..<Garden.potsPerShelf).contains(target) else { return }
+        settle(on: target, of: closeUp, fingerVelocity: 0)
         column = target
     }
 

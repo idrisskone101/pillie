@@ -16,6 +16,7 @@ struct GardenTray<CanDrag: Gesture, ShearsDrag: Gesture, PacketDrag: Gesture>: V
     let seeds: GardenTraySeeds<PacketDrag>
 
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -37,7 +38,8 @@ struct GardenTray<CanDrag: Gesture, ShearsDrag: Gesture, PacketDrag: Gesture>: V
                     seedsTool.frame(maxWidth: .infinity)
                 }
             }
-            .frame(height: 92)
+            // Up close the tools sit in a fixed band under the shelf.
+            .dynamicTypeSize(...(isUpClose ? DynamicTypeSize.xLarge : .accessibility1))
             .padding(.horizontal, isUpClose ? 24 : 0)
         }
         .padding(isUpClose ? 0 : 12)
@@ -49,51 +51,68 @@ struct GardenTray<CanDrag: Gesture, ShearsDrag: Gesture, PacketDrag: Gesture>: V
                     .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).strokeBorder(PillieTheme.listLine, lineWidth: 1))
             }
         }
-        .dynamicTypeSize(...DynamicTypeSize.xLarge)
     }
 
     private var toolWidth: CGFloat { isUpClose ? 112 : 104 }
 
-    /// One line when it fits, else the status over the hint. Never cut short: other languages run longer.
+    /// One line when it fits, else the status over the hint. Never cut short: other languages run
+    /// longer. At accessibility sizes the button goes under the words.
+    @ViewBuilder
     private var hintRow: some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: 8) {
+                hintText
+                hintAction
+            }
+        } else {
+            HStack(spacing: 8) {
+                hintText
+                Spacer(minLength: 0)
+                hintAction
+            }
+            .frame(minHeight: 28)
+        }
+    }
+
+    private var hintText: some View {
         let status = Text(line.status)
             .font(.pillie(14, weight: .bold))
             .foregroundStyle(PillieTheme.textPrimary)
         let detail = Text(line.hint)
             .font(.pillie(14, weight: .medium))
             .foregroundStyle(PillieTheme.textMuted)
-        return HStack(spacing: 8) {
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 7) {
-                    dot
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: 7) {
+                dot
+                status
+                detail
+            }
+            .lineLimit(1)
+            HStack(alignment: .top, spacing: 7) {
+                dot.padding(.top, 5)
+                VStack(alignment: .leading, spacing: 1) {
                     status
                     detail
                 }
-                .lineLimit(1)
-                HStack(alignment: .top, spacing: 7) {
-                    dot.padding(.top, 5)
-                    VStack(alignment: .leading, spacing: 1) {
-                        status
-                        detail
-                    }
-                    .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-            .accessibilityElement(children: .combine)
-            .accessibilityActions {
-                if let water = hint.actionSetAside {
-                    Button(GardenCopy.text(water.key, locale: locale), action: onWaterAll)
-                }
-            }
-            .accessibilityIdentifier("gardenStatus")
-            Spacer(minLength: 0)
-            if seeds.planting.carried != nil {
-                cancelButton
-            } else if let action = hint.action {
-                hintButton(action)
+                .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .frame(minHeight: 28)
+        .accessibilityElement(children: .combine)
+        .accessibilityActions {
+            if let water = hint.actionSetAside {
+                Button(GardenCopy.text(water.key, locale: locale), action: onWaterAll)
+            }
+        }
+        .accessibilityIdentifier("gardenStatus")
+    }
+
+    @ViewBuilder
+    private var hintAction: some View {
+        if seeds.planting.carried != nil {
+            cancelButton
+        } else if let action = hint.action {
+            hintButton(action)
+        }
     }
 
     /// The bold word, then the muted line. While she plants they say so (`.ahint`).
@@ -114,13 +133,13 @@ struct GardenTray<CanDrag: Gesture, ShearsDrag: Gesture, PacketDrag: Gesture>: V
             Text(GardenCopy.text("global.action.cancel", locale: locale))
                 .font(.pillie(13, weight: .bold))
                 .foregroundStyle(.white)
-                .lineLimit(1)
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1)
                 .padding(.horizontal, 12)
-                .frame(height: 28)
+                .frame(minHeight: 28)
                 .background(Capsule().fill(PillieTheme.textPrimary))
         }
         .buttonStyle(.plain)
-        .fixedSize()
+        .fixedSize(horizontal: !dynamicTypeSize.isAccessibilitySize, vertical: true)
         .layoutPriority(2)
         .accessibilityIdentifier("gardenCancelCarry")
     }
@@ -131,7 +150,7 @@ struct GardenTray<CanDrag: Gesture, ShearsDrag: Gesture, PacketDrag: Gesture>: V
     private var seedsTool: some View {
         if let kind = seeds.planting.carried {
             let name = GardenCopy.name(of: kind, locale: locale)
-            GardenTool(label: name, width: toolWidth) {
+            GardenTool(label: name, width: toolWidth, isUpClose: isUpClose) {
                 SeedPacket(kind: kind, width: 40)
                     .frame(width: 54, height: 70, alignment: .bottom)
                     .scaleEffect(isUpClose ? 1.28 : 1, anchor: .bottom)
@@ -144,7 +163,7 @@ struct GardenTray<CanDrag: Gesture, ShearsDrag: Gesture, PacketDrag: Gesture>: V
         } else {
             let title = GardenCopy.text("garden.seeds.title", locale: locale)
             Button(action: seeds.open) {
-                GardenTool(label: title, width: toolWidth) { GardenSeedFan().scaleEffect(isUpClose ? 1.28 : 1, anchor: .bottom) }
+                GardenTool(label: title, width: toolWidth, isUpClose: isUpClose) { GardenSeedFan().scaleEffect(isUpClose ? 1.28 : 1, anchor: .bottom) }
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -184,20 +203,20 @@ struct GardenTray<CanDrag: Gesture, ShearsDrag: Gesture, PacketDrag: Gesture>: V
             HStack(spacing: 4) { label() }
                 .font(.pillie(13, weight: .bold))
                 .foregroundStyle(.white)
-                .lineLimit(1)
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1)
                 .padding(.horizontal, 12)
-                .frame(height: 28)
+                .frame(minHeight: 28)
                 .background(Capsule().fill(PillieTheme.textPrimary))
         }
         .buttonStyle(.plain)
-        .fixedSize()
+        .fixedSize(horizontal: !dynamicTypeSize.isAccessibilitySize, vertical: true)
         .layoutPriority(2)
     }
 
     private func canTool(_ can: GardenHint.Can) -> some View {
         let label = GardenCopy.canLabel(can, locale: locale)
         let hasWater = can == .full || can == .pouring
-        return GardenTool(label: label, width: toolWidth) {
+        return GardenTool(label: label, width: toolWidth, isUpClose: isUpClose) {
             Image("GardenCan")
                 .resizable()
                 .scaledToFit()
@@ -210,11 +229,22 @@ struct GardenTray<CanDrag: Gesture, ShearsDrag: Gesture, PacketDrag: Gesture>: V
         .accessibilityLabel(GardenCopy.text("garden.can.name", locale: locale))
         .accessibilityValue(label)
         .accessibilityIdentifier("gardenCan")
+        .accessibilityActions {
+            if let water = waterAction {
+                Button(GardenCopy.text(water.key, locale: locale), action: onWaterAll)
+            }
+        }
     }
 
+    /// Water all or Water the rest, whether the hint row shows it or Buy a can has taken its place.
+    private var waterAction: GardenHint.Action? {
+        hint.action == .buyCan ? hint.actionSetAside : hint.action
+    }
+
+    /// Drag only. VoiceOver trims and removes from each plant's own actions instead.
     private var shears: some View {
         let label = GardenCopy.text("garden.tool.shears", locale: locale)
-        return GardenTool(label: label, width: toolWidth) {
+        return GardenTool(label: label, width: toolWidth, isUpClose: isUpClose) {
             Image("GardenShears").resizable().scaledToFit().frame(width: isUpClose ? 42 : 32)
                 .opacity(shearsAreLifted ? 0.18 : 1)
         }
@@ -222,29 +252,40 @@ struct GardenTray<CanDrag: Gesture, ShearsDrag: Gesture, PacketDrag: Gesture>: V
         .gesture(shearsDrag)
         .accessibilityLabel(label)
         .accessibilityIdentifier("gardenShears")
+        .accessibilityHidden(true)
     }
 }
 
-/// One place in the tray (`.tool`): a picture standing 16 pt up, its name under it.
+/// One place in the tray (`.tool`): a picture standing 16 pt up, its name under it. On the wall,
+/// once text is larger than standard, the name may take two lines and the picture stands higher
+/// to make room. Up close the tools keep to the band under the shelf.
 private struct GardenTool<Picture: View>: View {
     let label: String
     let width: CGFloat
+    let isUpClose: Bool
     @ViewBuilder let picture: Picture
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @ScaledMetric var line: CGFloat = 16
+
+    private var isLarger: Bool { !isUpClose && dynamicTypeSize > .large }
+    private var labelRoom: CGFloat { isLarger ? line * 2 : 16 }
 
     var body: some View {
         ZStack(alignment: .bottom) {
             picture
-                .padding(.bottom, 16)
+                .padding(.bottom, labelRoom)
                 .frame(maxHeight: .infinity, alignment: .bottom)
                 .accessibilityHidden(true)
             Text(label)
                 .font(.pillie(12, weight: .semibold))
                 .foregroundStyle(PillieTheme.textMuted)
-                .lineLimit(1)
+                .lineLimit(isLarger ? 2 : 1)
                 .minimumScaleFactor(0.8)
+                .multilineTextAlignment(.center)
                 .offset(y: 2)
         }
-        .frame(width: width, height: 92)
+        .frame(width: width, height: 76 + labelRoom)
         .accessibilityElement(children: .ignore)
     }
 }

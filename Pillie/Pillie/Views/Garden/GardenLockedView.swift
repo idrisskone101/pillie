@@ -64,7 +64,7 @@ struct GardenLockedView: View {
     private var wall: some View {
         GeometryReader { area in
             let shelvesInView = layout.shelvesInView(atOffset: layout.maxOffset)
-            GardenSceneView(scene: scene, garden: garden, layout: layout, shelvesInView: shelvesInView, marks: SeedPotMarks(), onPotTap: { _ in }, onRemove: { _ in }, onShelfTap: {})
+            GardenSceneView(scene: scene, garden: garden, layout: layout, shelvesInView: shelvesInView, marks: SeedPotMarks(), perform: { _, _ in }, onShelfTap: {})
                 .frame(width: layout.width, height: layout.height)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
                 .clipped()

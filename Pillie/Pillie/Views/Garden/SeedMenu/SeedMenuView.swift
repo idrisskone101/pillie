@@ -2,12 +2,14 @@ import SwiftUI
 
 /// The seed menu (`.psheet`): every plant a batch has drawn, in three tabs with their prices. The
 /// footer says what the picked plant needs, and its button hands the packet to the tray. It opens
-/// whatever the garden's state, and says why when it cannot plant.
+/// whatever the garden's state, and says why when it cannot plant. At accessibility text sizes it
+/// opens full height, with two plants across.
 struct SeedMenuView: View {
     let garden: Garden
     let onPlant: (PlantKind) -> Void
 
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var picked: PlantKind?
     @State private var gridHeight: CGFloat = 0
     @State private var gridContentHeight: CGFloat = 0
@@ -19,6 +21,8 @@ struct SeedMenuView: View {
 
     private var current: PlantKind? { picked ?? Self.catalog.opening(for: garden) }
     private var group: PlantGroup? { current?.row.group }
+    private var isLarge: Bool { dynamicTypeSize.isAccessibilitySize }
+    private var across: Int { isLarge ? 2 : 3 }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -41,8 +45,9 @@ struct SeedMenuView: View {
         .padding(.bottom, 12)
         .frame(maxHeight: .infinity, alignment: .top)
         .background(PillieTheme.cardWhite.ignoresSafeArea())
-        .dynamicTypeSize(...DynamicTypeSize.xLarge)
-        .presentationDetents([Self.detent])
+        // Three across holds no more than this. The accessibility sizes get their own layout.
+        .dynamicTypeSize(isLarge ? DynamicTypeSize.xSmall...DynamicTypeSize.accessibility5 : DynamicTypeSize.xSmall...DynamicTypeSize.xLarge)
+        .presentationDetents([isLarge ? .large : Self.detent])
         .presentationDragIndicator(.hidden)
         .presentationBackground(PillieTheme.cardWhite)
         .presentationCornerRadius(36)
@@ -58,6 +63,7 @@ struct SeedMenuView: View {
                 .pillieTracking(28 * -0.02)
                 .foregroundStyle(PillieTheme.textPrimary)
                 .lineLimit(1)
+                .minimumScaleFactor(0.65)
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: 0)
             HStack(spacing: 6) {
@@ -86,8 +92,18 @@ struct SeedMenuView: View {
         .padding(.horizontal, 4)
     }
 
-    /// Flowers, Food and Herbs with how many plants each holds (`.ptabs`).
+    /// Flowers, Food and Herbs with how many plants each holds (`.ptabs`). They scroll sideways
+    /// when large text makes them wider than the sheet.
+    @ViewBuilder
     private var tabs: some View {
+        if isLarge {
+            ScrollView(.horizontal, showsIndicators: false) { tabRow }
+        } else {
+            tabRow
+        }
+    }
+
+    private var tabRow: some View {
         HStack(spacing: 6) {
             ForEach(Self.catalog.groups, id: \.self) { tab in
                 let isOn = tab == group
@@ -123,10 +139,11 @@ struct SeedMenuView: View {
     }
 
     /// Three across, rows as tall as their tallest tile, scrolling with a fade at the foot when
-    /// more is below.
+    /// more is below. At accessibility sizes two across.
     private var grid: some View {
         let plants = group.map(Self.catalog.plants(in:)) ?? []
-        let rows = stride(from: 0, to: plants.count, by: 3).map { Array(plants[$0..<min($0 + 3, plants.count)]) }
+        let across = across
+        let rows = stride(from: 0, to: plants.count, by: across).map { Array(plants[$0..<min($0 + across, plants.count)]) }
         return ScrollView(.vertical, showsIndicators: false) {
             LazyVStack(spacing: 8) {
                 ForEach(rows, id: \.self) { row in
@@ -136,7 +153,7 @@ struct SeedMenuView: View {
                                 picked = kind
                             }
                         }
-                        ForEach(row.count..<3, id: \.self) { _ in
+                        ForEach(row.count..<across, id: \.self) { _ in
                             Color.clear.frame(maxWidth: .infinity)
                         }
                     }
@@ -168,23 +185,38 @@ private struct SeedMenuFooter: View {
     let onPlant: (PlantKind) -> Void
 
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
+    /// At accessibility sizes the words stand over a button as wide as the sheet.
     var body: some View {
-        HStack(spacing: 12) {
-            VStack(alignment: .leading, spacing: 0) {
-                Text(title)
-                    .font(.pillie(16, weight: .bold))
-                    .foregroundStyle(PillieTheme.textPrimary)
-                    .accessibilityIdentifier("seedMenuTitle")
-                Text(line)
-                    .font(.pillie(14, weight: .medium))
-                    .foregroundStyle(PillieTheme.textMuted)
+        Group {
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: 12) {
+                    words
+                    button
+                }
+            } else {
+                HStack(spacing: 12) {
+                    words
+                    button
+                }
             }
-            .fixedSize(horizontal: false, vertical: true)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            button
         }
         .padding(.horizontal, 4)
+    }
+
+    private var words: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(title)
+                .font(.pillie(16, weight: .bold))
+                .foregroundStyle(PillieTheme.textPrimary)
+                .accessibilityIdentifier("seedMenuTitle")
+            Text(line)
+                .font(.pillie(14, weight: .medium))
+                .foregroundStyle(PillieTheme.textMuted)
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var title: String {
@@ -217,12 +249,13 @@ private struct SeedMenuFooter: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 18)
+                        .accessibilityHidden(true)
                     Text(GardenCopy.formatted("garden.seeds.plant_for", locale: locale, arguments: kind.row.price))
                 }
                 .modifier(SeedMenuButtonFace(isOn: true))
             }
             .buttonStyle(.plain)
-            .fixedSize()
+            .fixedSize(horizontal: !dynamicTypeSize.isAccessibilitySize, vertical: true)
             .accessibilityIdentifier("seedMenuPlant")
         case .short(_, let missing):
             greyed(GardenCopy.formatted("garden.seeds.more_needed", locale: locale, arguments: missing))
@@ -240,22 +273,29 @@ private struct SeedMenuFooter: View {
         }
         .buttonStyle(.plain)
         .disabled(true)
-        .fixedSize()
+        .fixedSize(horizontal: !dynamicTypeSize.isAccessibilitySize, vertical: true)
         .accessibilityIdentifier("seedMenuPlant")
     }
 }
 
-/// The footer button's capsule (`.btn`), dark when it plants and grey when it cannot.
+/// The footer button's capsule (`.btn`), dark when it plants and grey when it cannot. At
+/// accessibility sizes it fills the sheet's width and may take two lines.
 private struct SeedMenuButtonFace: ViewModifier {
     let isOn: Bool
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     func body(content: Content) -> some View {
-        content
+        let isLarge = dynamicTypeSize.isAccessibilitySize
+        return content
             .font(.pillie(16, weight: .bold))
             .foregroundStyle(isOn ? Color.white : Color(hex: "A8A29E"))
-            .lineLimit(1)
+            .lineLimit(isLarge ? 2 : 1)
+            .multilineTextAlignment(.center)
             .padding(.horizontal, 18)
-            .frame(height: 44)
+            .padding(.vertical, isLarge ? 8 : 0)
+            .frame(maxWidth: isLarge ? CGFloat.infinity : nil, minHeight: 44)
+            .frame(height: isLarge ? nil : 44)
             .background(isOn ? PillieTheme.textPrimary : Color(hex: "E7E5E4"), in: Capsule())
     }
 }

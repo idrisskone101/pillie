@@ -57,11 +57,13 @@ struct GardenLayout: Equatable {
     static let empty = GardenLayout(width: 0, shelves: 1, hasLockedShelf: false, viewport: 0)
 
     /// Board pixels to points. Sized by width as the board is, but smaller where that keeps four
-    /// whole shelves on screen, and never below 85 percent of the width's size.
+    /// whole shelves on screen, and never below 85 percent of the width's size, unless the wall is
+    /// shorter than one shelf, as under the largest text: then one whole shelf fills it.
     var unit: CGFloat {
         let byWidth = width / Self.boardPhoneWidth * Self.shownScale
         let byHeight = viewport / (CGFloat(Self.shelvesInView) * Self.pitch)
-        return max(byWidth * 0.85, min(byWidth, byHeight))
+        let fitted = max(byWidth * 0.85, min(byWidth, byHeight))
+        return viewport > 0 ? min(fitted, viewport / Self.pitch) : fitted
     }
 
     var rowHeight: CGFloat { Self.pitch * unit }

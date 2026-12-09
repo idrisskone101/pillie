@@ -1,0 +1,70 @@
+# Larger text (ENG-300): the garden at the largest text size. The hint wraps over its button,
+# the tool names take two lines, the seed menu goes two across at full height, and the sheets
+# scroll. Text drawn on the wall itself stays small. The last line turns the garden switch off.
+launch -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityXXXL
+openurl pillie://debug/plus-home?lang=en
+wait id tabBarToday 15
+
+openurl "pillie://debug/garden?shelves=4&planted=10&seeds=30"
+wait id gardenWaterAll 15
+sleep 2
+shot wall
+
+tap --id gardenSeeds
+wait id seedMenu 10
+sleep 2
+shot seed-menu
+tap --id seedMenuPlant
+gone id seedMenu 10
+wait id gardenCancelCarry 10
+sleep 1
+shot carrying
+tap --id gardenCancelCarry
+
+openurl "pillie://debug/garden-action?pot=7&do=step_closer"
+wait id gardenCloserTitle 10
+sleep 1
+shot up-close
+tap --id gardenCloserBack
+gone id gardenCloserTitle 10
+
+openurl "pillie://debug/garden-action?pot=6&do=remove"
+wait id gardenRemoveConfirm 10
+sleep 1
+shot remove-sheet
+tap --id gardenRemoveConfirm
+wait text "Pot cleared" 5
+shot toast
+
+openurl "pillie://debug/garden?log=TTTTTTTTTMMT"
+wait id gardenBuyCan 10
+sleep 2
+shot missed-days
+tap --id gardenBuyCan
+wait id gardenCanSheet 10
+sleep 1
+shot can-sheet
+tap --id gardenCanLater
+gone id gardenCanSheet 10
+
+openurl "pillie://debug/garden?days=12"
+wait id gardenWaterAll 10
+# The short wall pins the next shelf's chip over itself.
+tap --id gardenLockChip
+wait id gardenShelfClose 10
+sleep 1
+shot shelf-sheet
+tap --id gardenShelfClose
+
+tap --id tabBarToday
+wait id homeGardenCard 10
+sleep 1
+shot home-top
+gesture scroll-down
+sleep 1
+shot home-card
+gesture scroll-down
+sleep 1
+shot home-card-end
+
+openurl pillie://debug/garden?switch=off

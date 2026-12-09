@@ -21,7 +21,7 @@ wait text "Shelf 2" 10
 expect text "Swipe along the shelf"
 expect id gardenCloserBack
 expect id gardenCloserLabel2
-expect text "3/5"
+expect id gardenCloserDots
 expect id gardenCan
 expect id gardenShears
 expect id gardenSeeds
@@ -34,7 +34,7 @@ sleep 2
 shot closer
 
 swipe --start-x 330 --start-y 600 --end-x 60 --end-y 600 --duration 0.6
-wait text "5/5" 10
+wait id gardenCloserDots 10
 sleep 1
 shot closer-last-pot
 
@@ -53,7 +53,7 @@ sleep 2
 record start
 tap --id gardenPot7
 wait text "Shelf 2" 10
-expect text "3/5"
+expect id gardenCloserDots
 sleep 1
 shot reduce-motion-closer
 tap --id gardenCloserBack

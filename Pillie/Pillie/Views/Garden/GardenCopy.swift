@@ -148,6 +148,24 @@ enum GardenCopy {
         GardenCopy.formatted("garden.action.plant", locale: locale, arguments: name(of: kind, locale: locale))
     }
 
+    /// What VoiceOver calls a pot action.
+    static func action(_ action: GardenPotAction, locale: Locale) -> String {
+        switch action {
+        case .plant(let kind): plantAction(kind, locale: locale)
+        case .plantHere: text("garden.action.plant_here", locale: locale)
+        case .water: text("garden.home.water", locale: locale)
+        case .trim: text("garden.action.trim", locale: locale)
+        case .remove: text("garden.action.remove", locale: locale)
+        case .stepCloser: text("garden.action.step_closer", locale: locale)
+        }
+    }
+
+    /// The Home card as VoiceOver reads it: "Garden, Can is full, 6 plants to go, 13 seeds".
+    static func homeCard(_ row: HomeGardenRow, seeds: Int, locale: Locale) -> String {
+        let words = line(row.hint, locale: locale)
+        return [text("garden.navigation.title", locale: locale), words.status, words.hint, GardenCopy.seeds(seeds, locale: locale)].joined(separator: ", ")
+    }
+
     /// "Seeds, 13", the seed count chips' label.
     static func seedChip(_ count: Int, locale: Locale) -> String {
         "\(GardenCopy.text("garden.seeds.title", locale: locale)), \(count.formatted(.number.locale(locale)))"

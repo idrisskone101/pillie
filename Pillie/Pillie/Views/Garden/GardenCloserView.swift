@@ -7,11 +7,12 @@ struct GardenCloserView<Tray: View>: View {
     let closer: GardenCloser
     let scene: GardenScene
     let garden: Garden
-    /// VoiceOver's way to cut a plant at the soil, from its label's actions.
-    let onRemove: (Int) -> Void
+    /// What VoiceOver does to a pot from its actions, as on the wall.
+    let perform: (GardenPotAction, Int) -> Void
     @ViewBuilder let tray: Tray
 
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         if let closeUp = closer.closeUp {
@@ -83,6 +84,7 @@ struct GardenCloserView<Tray: View>: View {
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("gardenCloserTitle")
                 GardenCloserHint(scene: scene, hasDeadPlant: (0..<Garden.potsPerShelf).contains { garden.plants[closeUp.pot(column: $0)]?.isDead == true })
+                    .lineLimit(dynamicTypeSize > .large ? 2 : 1)
             }
             .lineLimit(1)
             .minimumScaleFactor(0.7)
@@ -92,13 +94,16 @@ struct GardenCloserView<Tray: View>: View {
         .padding(.leading, 16)
         .padding(.trailing, PillieTheme.screenHorizontalPadding)
         .padding(.top, 6)
-        .dynamicTypeSize(...DynamicTypeSize.xLarge)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
     }
 
-    /// A white pill under each planted pot: its name, then its stage, or how dry it is.
+    /// A white pill under each planted pot: its name, then its stage, or how dry it is. VoiceOver
+    /// finds every pot, an empty one where it stands, with what can be done to it.
     private func labels(of closeUp: GardenCloseUp) -> some View {
         ForEach(0..<Garden.potsPerShelf, id: \.self) { column in
-            if let plant = garden.plants[closeUp.pot(column: column)] {
+            let pot = closeUp.pot(column: column)
+            let actions = GardenPotAction.offered(for: pot, in: garden, carrying: nil, isUpClose: true)
+            if let plant = garden.plants[pot] {
                 let state = GardenCopy.state(of: plant, locale: locale)
                 HStack(spacing: 5) {
                     Text(GardenCopy.name(of: plant.kind, locale: locale))
@@ -118,11 +123,31 @@ struct GardenCloserView<Tray: View>: View {
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(GardenCopy.pot(plant, locale: locale))
                 .accessibilityIdentifier("gardenCloserLabel\(column)")
-                .accessibilityAction(named: GardenCopy.text("garden.action.remove", locale: locale)) { onRemove(closeUp.pot(column: column)) }
+                .accessibilityActions { potActions(actions, on: pot) }
                 .modifier(arrival(1))
                 .position(closeUp.labelCenter(column: column, slide: closer.slide))
                 .allowsHitTesting(false)
+            } else {
+                let frame = closeUp.potFrame(column: column, slide: closer.slide)
+                Color.clear
+                    .frame(width: frame.width, height: frame.height)
+                    .accessibilityElement()
+                    .accessibilityLabel(GardenCopy.pot(nil, locale: locale))
+                    .accessibilityAddTraits(actions.isEmpty ? [] : .isButton)
+                    .accessibilityIdentifier("gardenCloserPot\(column)")
+                    .accessibilityAction {
+                        if let first = actions.first { perform(first, pot) }
+                    }
+                    .accessibilityActions { potActions(actions, on: pot) }
+                    .position(x: frame.midX, y: frame.midY)
+                    .allowsHitTesting(false)
             }
+        }
+    }
+
+    private func potActions(_ actions: [GardenPotAction], on pot: Int) -> some View {
+        ForEach(actions, id: \.self) { action in
+            Button(GardenCopy.action(action, locale: locale)) { perform(action, pot) }
         }
     }
 
@@ -140,6 +165,9 @@ struct GardenCloserView<Tray: View>: View {
         .accessibilityLabel(GardenCopy.pot(garden.plants[closeUp.pot(column: closer.column)], locale: locale))
         .accessibilityIdentifier("gardenCloserDots")
         .accessibilityValue(Text(verbatim: "\(closer.column + 1)/\(Garden.potsPerShelf)"))
+        .accessibilityAdjustableAction { direction in
+            closer.show(column: closer.column + (direction == .increment ? 1 : -1))
+        }
     }
 
     private func arrival(_ order: Int) -> GardenArrival {

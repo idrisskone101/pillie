@@ -1,0 +1,77 @@
+# Access (ENG-300, board section 18): the garden with no drag. The simulator tools cannot press
+# a VoiceOver action, so `pillie://debug/garden-action?pot=N&do=…` runs the same code a pot's
+# action runs, and only when the pot offers it. It plants in an empty pot from the seed menu,
+# waters, trims and removes a plant, and steps closer. The outlines hold each pot's label. Then
+# Reduce Motion (`rm=1`): Water all with no rain, and the fade up close. The last line turns the
+# garden switch off.
+launch
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+
+openurl "pillie://debug/garden?shelves=4&planted=10&seeds=30"
+wait id gardenPot19 10
+wait text "Can is full" 10
+expect label "Empty pot"
+sleep 2
+shot wall
+
+openurl "pillie://debug/garden-action?pot=10&do=plant_here"
+wait id seedMenu 10
+wait id seedTile.daisy 10
+tap --id seedTile.daisy
+wait text "Plant for 5" 10
+tap --id seedMenuPlant
+gone id seedMenu 10
+wait text "Planted" 10
+expect label "Daisy, Seed"
+sleep 1
+shot planted-with-no-drag
+
+openurl "pillie://debug/garden-action?pot=1&do=water"
+sleep 3
+shot one-pot-watered
+
+# The link's own alert outlasts the 3 second toast, so the recording holds "Cut. It grows back
+# with the next watering." and the leaf falling from the daisy in bloom.
+record start
+openurl "pillie://debug/garden-action?pot=4&do=trim"
+sleep 1
+record stop
+shot trimmed
+
+openurl "pillie://debug/garden-action?pot=6&do=remove"
+wait id gardenRemoveConfirm 10
+shot remove-asks
+tap --id gardenRemoveConfirm
+wait text "Pot cleared" 5
+shot pot-cleared
+
+openurl "pillie://debug/garden-action?pot=7&do=step_closer"
+wait id gardenCloserTitle 10
+wait id gardenCloserDots 10
+expect id gardenCloserPot1
+sleep 1
+shot up-close
+
+openurl "pillie://debug/garden-action?pot=7&do=water"
+sleep 3
+shot watered-up-close
+tap --id gardenCloserBack
+gone id gardenCloserTitle 10
+
+openurl "pillie://debug/garden?shelves=4&planted=10&rm=1"
+wait id gardenWaterAll 10
+sleep 2
+shot reduce-motion-before
+record start
+tap --id gardenWaterAll
+wait text "All watered" 10
+sleep 1
+shot reduce-motion-watered
+openurl "pillie://debug/garden-action?pot=7&do=step_closer"
+wait id gardenCloserTitle 10
+sleep 1
+record stop
+shot reduce-motion-up-close
+
+openurl pillie://debug/garden?switch=off

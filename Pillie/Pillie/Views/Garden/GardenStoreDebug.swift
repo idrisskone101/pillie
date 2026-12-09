@@ -5,6 +5,7 @@ extension GardenStore {
     enum DebugRequest {
         case show(GardenDebugSample, today: DayStamp)
         case startOver
+        case act(GardenPotActionLink)
     }
 
     /// What a debug link asked of the garden. The tabs take it when they hear
@@ -26,6 +27,13 @@ extension GardenStore {
             GardenCloser.debugCalmMotion = sample.calmMotion
         }
         GardenSwitch.isOn = true
+        NotificationCenter.default.post(name: .pillieDebugGarden, object: nil)
+    }
+
+    /// `pillie://debug/garden-action`: the Garden screen does it as VoiceOver's action would.
+    static func act(_ url: URL) {
+        guard let link = GardenPotActionLink(url) else { return }
+        pendingDebug = .act(link)
         NotificationCenter.default.post(name: .pillieDebugGarden, object: nil)
     }
 }

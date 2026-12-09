@@ -601,6 +601,8 @@ struct PillieApp: App {
         switch url.path {
         case "/garden":
             GardenStore.open(GardenDebugLink(url), today: DayStamp(store.today))
+        case "/garden-action":
+            GardenStore.act(url)
         case "/posthog-smoke":
             ProductAnalyticsTelemetry.live.appLaunched(source: .home)
             ProductAnalyticsTelemetry.live.onboardingStarted(step: .welcome)
