@@ -5919,6 +5919,36 @@
       "en": "New shelf",
       "de": "Neues Regal",
       "it": "Nuova mensola"
+    },
+    {
+      "issue": "garden-plus",
+      "table": "Commerce",
+      "key": "paywall.feature.garden.compact",
+      "create": true,
+      "comment": "Compact feature title for the garden on chips, the Plus list and the Plus sheet [paywall]",
+      "en": "Garden",
+      "de": "Garten",
+      "it": "Giardino"
+    },
+    {
+      "issue": "garden-plus",
+      "table": "Commerce",
+      "key": "paywall.upsell.garden.body",
+      "create": true,
+      "comment": "Garden plus-gate body",
+      "en": "Your watering can fills each day you stay on track. With Plus you plant seeds and watch them grow.",
+      "de": "Deine Gießkanne füllt sich an jedem Tag, an dem du dranbleibst. Mit Plus pflanzt du Samen und siehst ihnen beim Wachsen zu.",
+      "it": "Il tuo annaffiatoio si riempie ogni giorno in cui resti in regola. Con Plus pianti i semi e li guardi crescere."
+    },
+    {
+      "issue": "garden-plus",
+      "table": "Localizable",
+      "key": "garden.locked.line",
+      "create": true,
+      "comment": "The one line on the Garden tab when the person has no Pillie Plus",
+      "en": "Your garden is paused until you have Pillie Plus.",
+      "de": "Dein Garten pausiert, bis du Pillie Plus hast.",
+      "it": "Il tuo giardino è in pausa finché non hai Pillie Plus."
     }
   ]
 }

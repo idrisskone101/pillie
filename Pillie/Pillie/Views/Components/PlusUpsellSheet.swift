@@ -43,6 +43,12 @@ struct PlusUpsellContent: Equatable {
         subtitleKey: "paywall.upsell.reminder_sound.body",
         paywallSurface: .plusUpsell
     )
+
+    static let garden = PlusUpsellContent(
+        localizedFeatureKey: "paywall.feature.garden.compact",
+        subtitleKey: "paywall.upsell.garden.body",
+        paywallSurface: .garden
+    )
 }
 
 struct PlusUpsellSheet: View {
@@ -119,7 +125,7 @@ struct PlusUpsellSheet: View {
             VStack(spacing: 12) {
                 Button {
                     let response = plusFeedback.openPaywallOrStartPurchase(accessibilityReduceMotion: accessibilityReduceMotion)
-                    telemetry.plusUpsellUpgradeTapped()
+                    telemetry.plusUpsellUpgradeTapped(surface: paywallSurface)
                     withAnimation(response.motionProfile.animation) {
                         showPaywall = true
                     }
@@ -135,7 +141,7 @@ struct PlusUpsellSheet: View {
 
                 Button {
                     let response = plusFeedback.dismissOrContinueFree(accessibilityReduceMotion: accessibilityReduceMotion)
-                    telemetry.plusUpsellDismissed()
+                    telemetry.plusUpsellDismissed(surface: paywallSurface)
                     withAnimation(response.motionProfile.animation) {
                         dismiss()
                     }
@@ -181,7 +187,7 @@ struct PlusUpsellSheet: View {
         .onAppear {
             guard !hasTrackedView else { return }
             hasTrackedView = true
-            telemetry.plusUpsellViewed()
+            telemetry.plusUpsellViewed(surface: paywallSurface)
         }
     }
 

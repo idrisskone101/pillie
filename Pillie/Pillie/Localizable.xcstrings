@@ -301217,6 +301217,275 @@
           }
         }
       }
+    },
+    "garden.locked.line": {
+      "comment": "The one line on the Garden tab when the person has no Pillie Plus",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your garden is paused until you have Pillie Plus."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo giardino è in pausa finché non hai Pillie Plus."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Garten pausiert, bis du Pillie Plus hast."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton jardin est en pause tant que tu n'as pas Pillie Plus."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu jardín está en pausa hasta que tengas Pillie Plus."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu jardim fica em pausa até você ter o Pillie Plus."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je tuin staat op pauze tot je Pillie Plus hebt."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din trädgård är pausad tills du har Pillie Plus."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din have er sat på pause, indtil du har Pillie Plus."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hagen din er satt på pause til du har Pillie Plus."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puutarhasi on tauolla, kunnes sinulla on Pillie Plus."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O teu jardim fica em pausa até teres o Pillie Plus."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El teu jardí està en pausa fins que tinguis Pillie Plus."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twój ogród jest wstrzymany, dopóki nie masz Pillie Plus."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoje zahrada má pauzu, dokud nemáš Pillie Plus."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Твой сад на паузе, пока у тебя нет Pillie Plus."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Твій сад на паузі, доки в тебе немає Pillie Plus."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plusに登録するまで、ガーデンはお休み中です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus를 이용하기 전까지 정원은 잠시 멈춰 있어요."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taman anda dijeda sehingga anda mempunyai Pillie Plus."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grădina ta e în pauză până când ai Pillie Plus."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoja záhrada má pauzu, kým nemáš Pillie Plus."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สวนของคุณหยุดพักไว้จนกว่าคุณจะมี Pillie Plus"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在你拥有 Pillie Plus 之前，花园会暂停。"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जब तक आपके पास Pillie Plus नहीं है, आपका बगीचा रुका रहेगा।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoj vrt je pauziran dok nemaš Pillie Plus."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A kerted szünetel, amíg nincs Pillie Plusod."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus'ın olana kadar bahçen duraklatıldı."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உங்களிடம் Pillie Plus வரும் வரை உங்கள் தோட்டம் இடைநிறுத்தத்தில் இருக்கும்."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamanmu dijeda sampai kamu punya Pillie Plus."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حديقتك متوقفة مؤقتًا إلى أن تحصلي على Pillie Plus."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khu vườn của bạn tạm dừng cho đến khi bạn có Pillie Plus."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "তোমার কাছে Pillie Plus না আসা পর্যন্ত তোমার বাগান থেমে থাকবে।"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جب تک آپ کے پاس Pillie Plus نہیں ہے، آپ کا باغ رکا رہے گا۔"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoj vrt je na premoru, dokler nimaš Pillie Plus."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ο κήπος σου είναι σε παύση μέχρι να έχεις το Pillie Plus."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీకు Pillie Plus వచ్చే వరకు మీ తోట నిలిచి ఉంటుంది."
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在你擁有 Pillie Plus 之前，花園會暫停。"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારી પાસે Pillie Plus ન આવે ત્યાં સુધી તમારો બગીચો થોભેલો રહેશે."
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನಿಮ್ಮ ಬಳಿ Pillie Plus ಬರುವವರೆಗೆ ನಿಮ್ಮ ತೋಟ ನಿಂತಿರುತ್ತದೆ."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നിങ്ങൾക്ക് Pillie Plus ലഭിക്കുന്നതുവരെ നിങ്ങളുടെ പൂന്തോട്ടം നിർത്തിവെച്ചിരിക്കും."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुमच्याकडे Pillie Plus येईपर्यंत तुमची बाग थांबलेली राहील."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆପଣଙ୍କ ପାଖରେ Pillie Plus ନ ଆସିବା ପର୍ଯ୍ୟନ୍ତ ଆପଣଙ୍କ ବଗିଚା ଅଟକି ରହିବ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਜਦੋਂ ਤੱਕ ਤੁਹਾਡੇ ਕੋਲ Pillie Plus ਨਹੀਂ ਹੈ, ਤੁਹਾਡਾ ਬਗੀਚਾ ਰੁਕਿਆ ਰਹੇਗਾ।"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
