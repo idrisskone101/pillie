@@ -71,6 +71,6 @@ expect-not id historyDayAction.unlogged
 shot break-day-past
 tap --id historyEditableDay.2026-11.10
 wait text "Pill 10 is still in the pack" 10
-tap --id historyDayAction.breakDay
-wait label "November 10, 2026: Break" 10
-shot missed-corrected-to-break
+# A missed dose can be changed to taken, never to a break (PR 444).
+expect-not id historyDayAction.breakDay
+shot missed-dose-has-no-break

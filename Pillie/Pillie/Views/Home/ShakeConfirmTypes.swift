@@ -120,6 +120,10 @@ struct ShakeWeek: Equatable {
                 case .missed:
                     mark = .missed
                     isRunOpen = false
+                case .covered:
+                    // A bridged miss draws like any other missed day, but it does not
+                    // close the run: the band still reaches past it.
+                    mark = .missed
                 case .unrecorded:
                     mark = .noRecord
                     isRunOpen = false

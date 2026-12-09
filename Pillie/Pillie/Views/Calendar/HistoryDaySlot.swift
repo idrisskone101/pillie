@@ -31,6 +31,8 @@ enum HistoryDaySlotContent: Equatable {
         enum Detail: Equatable {
             case streak(String)
             case late(String)
+            /// A watering can covered this missed day: the day is still missed everywhere else.
+            case canCovered(String)
         }
 
         let date: String
@@ -90,7 +92,7 @@ struct HistoryDaySlot: View, Equatable {
                             .foregroundStyle(PillieTheme.textPrimary)
                     }
                     switch day.detail {
-                    case .streak(let text):
+                    case .streak(let text), .canCovered(let text):
                         Text(text)
                             .font(.pillie(14, weight: .medium))
                             .foregroundStyle(PillieTheme.IconTone.sage.line)
