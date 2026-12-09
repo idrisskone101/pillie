@@ -74,7 +74,7 @@ struct RigBody {
         // The prototype draws an unused leaf phase here; skipping it would reshuffle every petal after it.
         _ = random.next()
         return add(RigChain(kind: .leaf(spec), id: chains.count, parent: parent,
-                            spring: .init(n: n, f: f, zeta: 0.24, lim: 1.7), z: z))
+                            spring: .init(n: n, f: f, zeta: 0.6, lim: 1.7), z: z))
     }
 
     /// A thin bare stalk off a stem, for a leaf of leaflets or a flower held out on its own.
@@ -84,7 +84,7 @@ struct RigBody {
                          colors: TubeColors = .green) -> RigChain {
         let spec = RigChain.Rachis(length: length, anchor: anchor, side: side, a0: a0, on: on)
         return add(RigChain(kind: .rachis(spec), id: chains.count, parent: stem,
-                            spring: .init(n: 3, f: f, zeta: 0.22, lim: 1.6), w0: w0, w1: w1, z: z, colors: colors))
+                            spring: .init(n: 3, f: f, zeta: 0.55, lim: 1.6), w0: w0, w1: w1, z: z, colors: colors))
     }
 
     /// A leaf made of leaflets: a thin stalk carrying each one on its own spring.
@@ -152,7 +152,7 @@ struct RigBody {
                         ripe: ClosedRange<Double>, a0: Double? = nil, a1: Double? = nil) {
         let spec = RigChain.Branch(distance: distance, side: side, out: out, green: green, a0: a0 ?? kit.a0, a1: a1 ?? kit.a1)
         let branch = add(RigChain(kind: .branch(spec), id: chains.count, parent: stem,
-                                  spring: .init(n: 2, f: 2.4, zeta: 0.22, lim: 1.4, soft: 0.6), w0: kit.w0, w1: kit.w1,
+                                  spring: .init(n: 2, f: 2.4, zeta: 0.55, lim: 1.4, soft: 0.6), w0: kit.w0, w1: kit.w1,
                                   colors: stem.colors))
         let bodyPart = part(body ?? kit.body)
         branch.fruit = fruits.count

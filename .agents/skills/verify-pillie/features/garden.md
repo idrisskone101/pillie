@@ -103,7 +103,7 @@ more sideways than up that crosses a pot's soil line just above or below the soi
 the soil (`GardenShears.cutsAtSoil`, `PillieTests/GardenShearsTests.swift` on Linux): a dead
 plant clears at once, a living one, or a seed not up yet, asks first in a sheet. The rest of
 that drag cuts nothing. A cut never gives seeds back. Up close, with the shears in hand, the
-line under the shelf's name reads "Swipe a leaf or a stem to cut it", or "Cut at the soil to
+line under the shelf's name reads "Cut at the soil to remove a plant", or "Cut at the soil to
 clear the pot" when a plant on that shelf is dead. VoiceOver removes a plant with the
 "Remove plant" action on `#gardenPotN` or a close-up label.
 
@@ -395,7 +395,7 @@ reads "Watering" and "Shelf 2 of 4", the can reads "Pouring", and it cannot be l
 ("Drag it to pour", Water all), the can lifted ("Hold it over a plant"), some plants poured
 ("6 plants to go", Water the rest), rain, all watered, an empty can, missed days, a dead
 wall, a break day, and a garden
-that waters itself ("Watered at 8:02 AM" and "with your pill", or not watered yet before
+that waters itself ("Watered at 8:02 AM" and "with your check-in", or not watered yet before
 the pill). `PillieTests/GardenWateringTests.swift` proves every case and the rain's timing on Linux.
 
 ## Missed days (ENG-292)
@@ -406,8 +406,8 @@ that no can covered; breaks and frozen days pause it. `GardenHint` reads it:
 
 - An empty can with a living plant drier than fresh: the driest plant's word ("Thirsty",
   "Wilting", "Dried out") and "1 missed day", "2 missed days" or "One more and they die". On
-  the first day back before the pill the count is 0 and the hint is "Today's pill fills it"
-  ("Today's pill waters it" for a garden that waters itself). The hint row's dot is amber
+  the first day back before the pill the count is 0 and the hint is "Today’s check-in fills it"
+  ("Today’s check-in waters it" for a garden that waters itself). The hint row's dot is amber
   (`#D08A56`) instead of green.
 - A dead plant, and either no living plant or an empty can: "Water no longer helps" and "Cut
   them at the soil and replant", amber. Survivors that drank today read "All watered".
@@ -466,8 +466,10 @@ names such a case and judges it by the float64 run only (green bean and coriande
 - `garden-closer.flow`: steps closer to the second shelf from a tap on its middle pot, slides
   to the last pot, steps back, then does the same step with `rm=1`. `01-record.mp4` and
   `02-record.mp4` hold the moves.
-- `garden-water.flow`: watering beside board section 6. The can dragged over `#gardenPot0`
-  with the `drag` step grows it a stage and offers Water the rest; Water the rest rains down
+- `garden-water.flow`: watering beside board section 6. The can dragged straight onto
+  `#gardenPot0` with the `drag` step grows it a stage and offers Water the rest, a pot on the
+  next shelf and one up close drink the same way, and the shots show the drop on each pot
+  still waiting and the tick on each that drank; Water the rest rains down
   four shelves to "All watered"; an empty can dragged anyway changes nothing; a garden that
   waters itself has no can.
 - `garden-wall.flow`: the wall beside board section 5. An empty first shelf with the next
@@ -488,7 +490,7 @@ names such a case and judges it by the float64 run only (green bean and coriande
 - `garden-states.flow`: every link in the table above opens the state it names, but for the
   missed-day rows `garden-missed.flow` covers and the first-days rows `garden-first.flow` covers.
 - `garden-first.flow`: the first days beside board section 13 (ENG-295). A new real garden
-  reads "You have 5 seeds"; a daisy planted from Seeds into `#gardenPot2`; today's pill fills
+  reads "You have 5 seeds"; a daisy planted from Seeds into `#gardenPot2`; today's check-in fills
   the can and Water all brings up a sprout. Then an 86-day head start (`days=0&streak=86`), a
   full can with nothing planted (`days=1&bare=1`), a first visit on a break day
   (`days=0&break=3`), and a worn patch day and ring day (`days=9&patch=3`, `days=9&ring=10`).
@@ -524,3 +526,59 @@ names such a case and judges it by the float64 run only (green bean and coriande
   largest text size. Text on the wall itself (chips, labels up close) stays capped.
 - `garden-locked.flow`: the locked screen with no Pillie Plus, a tap on the dimmed wall doing
   nothing, the upsell sheet, Plus coming back, and a locked garden never planted.
+
+## Analytics (ENG-301)
+
+The garden's 17 events, its two settings on `settings_change_saved`, and three person
+properties (`garden_state`, `garden_plants_alive`, `garden_shelves_open`, also on
+`app_launched`) are listed with every property in the plan,
+`flower-garden/swift-port-kit/analytics.md`. `GardenStore`'s one funnel (`change`) hands every
+change and every look to `GardenReport` (`Services/GardenReport.swift`), which sends each event
+once and remembers what it sent under `garden.report.v1`. A debug link replaces that memory
+with a baseline of the sample, so each link starts with today's once-a-day looks unsent.
+`PillieTests/GardenReportTests.swift` proves the rules on Linux (`scripts/garden-rules/run.sh`);
+`PillieTests/GardenAnalyticsTests.swift` proves every name and property through the client, and a
+real `GardenStore`'s batches through it. `MainTabs` reports Home on screen when Home is the
+selected tab in the foreground, again on a new day, never while another tab is showing.
+
+A Debug build has no PostHog token, so each capture is logged instead, one line per event,
+properties sorted, person properties after them as `$set.key=value`:
+
+```bash
+UDID=$(make -s udid)
+xcrun simctl spawn "$UDID" log stream --level debug \
+  --predicate 'subsystem == "com.idrisskone.pillie" AND category == "analytics"' | grep 'garden\|settings_change_saved\|app_launched'
+```
+
+```
+Pillie analytics capture: garden_watered is_plus=true method=water_all plants_grew=3 plants_watered=5 surface=garden
+Pillie analytics capture: settings_change_saved enabled=true is_plus=true setting=garden_hidden source=settings $set.garden_state=hidden
+```
+
+`flows/garden-analytics.flow` drives most of this walk with the log on and leaves the lines in
+`app.log`. A walk that sends each event the simulator can reach once:
+
+| Do | Sends |
+| --- | --- |
+| `pillie://debug/garden?days=9` (the link opens the tab from Home) | `garden_opened source=tab` |
+| `#gardenWaterAll` | `garden_watered method=water_all`, and `garden_plant_grown` for a bud that blooms |
+| Drag `#gardenCan` onto one pot of `pillie://debug/garden?shelves=4&planted=10`, then send the app home | `garden_watered method=pour plants_watered=1` on leaving |
+| Tap a shelf | `garden_shelf_zoomed shelf=1` |
+| `#gardenShears`: a swipe through leaves, then a cut at the soil and `#gardenRemoveConfirm` | `garden_plant_cut action=trim`, then `action=remove` |
+| `#gardenLockChip` | `garden_shelf_offer_viewed` |
+| `pillie://debug/garden?days=3&seeds=16`, `#gardenLockRow`, `#gardenShelfOpen` | `garden_shelf_unlocked method=seeds price=15` |
+| `pillie://debug/garden?menu=1`, `#seedTile.daisy`, `#seedMenuPlant`, an empty pot | `garden_seed_menu_opened`, `garden_plant_planted` |
+| `pillie://debug/garden?days=12&missed=2&seeds=22`, `#gardenBuyCan`, `#gardenCanBuy` | `garden_can_offer_viewed surface=garden missed_days=2`, `garden_can_bought cans=2`, `garden_condition_changed reason=can` |
+| `#tabBarHome` with that garden | `home_garden_card_viewed`, `garden_can_offer_viewed surface=home` |
+| Send the app home from the Garden tab and open it again | `garden_opened source=tab` |
+| `#homeGardenCard` | `home_garden_card_tapped`, `garden_opened source=home_card` |
+| `pillie://debug/garden?log=TTTMMR`, then take today's pill with shake and tap `#shakeGardenRow` | `garden_can_offer_viewed surface=seed_row`, `garden_opened source=seed_row` |
+| `pillie://debug/garden?days=12&missed=4&note=1`, the note's button | `garden_plant_cut action=clear_dead`, one per dead plant |
+| `pillie://debug/garden?days=9&plus=off`, `#gardenLockedButton` | `garden_locked_viewed had_plus=true`, `plus_upsell_viewed surface=garden` |
+| Settings, `#settingsGardenWatersItselfToggle` on, then `#settingsGardenShowToggle` off | `settings_change_saved setting=garden_waters_itself`, `setting=garden_hidden`, with `$set.garden_state` |
+| `pillie://debug/garden?switch=on&reset=1`, then relaunch | `garden_seeds_changed reason=start` on the first settle; `app_launched` with `$set.garden_state` |
+
+A sample does not follow the pill log, so the events a settle sends (`reason=day`, `soaked_in`,
+`garden_condition_changed reason=missed_day`, `garden_wall_died`, `reason=corrected`) need the real
+garden (`switch=on`) and the real log, or a day fixed in History. `GardenReportTests` proves each.
+With `switch=off` no garden line appears at all.

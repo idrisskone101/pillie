@@ -394,7 +394,7 @@ final class PlantRig {
             let last = h.chain.acc[h.chain.n - 1], a = last.isNaN ? 0 : last
             for j in h.petals.indices {
                 var p = h.petals[j]
-                p.v += (-260 * p.o - 9 * p.v - a * 0.04 * (1 + p.st)) * dt
+                p.v += (-260 * p.o - 16 * p.v - a * 0.04 * (1 + p.st)) * dt
                 p.o = clamp(p.o + p.v * dt, -0.6, 0.6)
                 p.lv += (-300 * p.lift - 12 * p.lv) * dt
                 p.lift = clamp(p.lift + p.lv * dt, -0.25, 0.5)
@@ -405,7 +405,7 @@ final class PlantRig {
             let c = f.branch, l = max(6, f.r * 1.1)
             let last = c.acc[c.n - 1]
             let throwAcc = c.bax + (last.isNaN ? 0 : last) * c.len * cos(c.ang[c.n - 1])
-            f.pv += (-(rigGravity / l) * sin(f.psi) * 0.5 - 3.2 * f.pv - throwAcc * cos(f.psi) / l * 0.22) * dt
+            f.pv += (-(rigGravity / l) * sin(f.psi) * 0.5 - 12 * f.pv - throwAcc * cos(f.psi) / l * 0.22) * dt
             f.pv = clamp(f.pv, -8, 8)
             f.psi = clamp(f.psi + f.pv * dt, -1.05, 1.05)
         }

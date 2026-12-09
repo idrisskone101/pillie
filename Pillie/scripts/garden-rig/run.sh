@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Proves the Swift plant rig matches the prototype engine: builds the pure-Swift rig with swift-dump,
+# Proves the Swift plant rig matches engine.js: builds the pure-Swift rig with swift-dump,
 # runs both, and compares. Needs swiftc (Linux toolchain is fine) and Node 22.
-# engine.js is the prototype's engine, a copy of swift-port-kit/engine/engine.js.
+# engine.js is the prototype's engine, copied from swift-port-kit/engine/engine.js, with the touch damping changed on
+# purpose (see the comment above addChain in engine.js); the kit's copy still has the old numbers.
 # Usage: scripts/garden-rig/run.sh [path/to/engine.js]
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"

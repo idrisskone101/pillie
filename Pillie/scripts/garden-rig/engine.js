@@ -103,19 +103,22 @@ function finish(pl){ const G=GROWS[pl.kind]||['seeds','round','soft']; pl.H=HABI
   for(const c of L){ c.age=hi>lo?1-(c.on[0]-lo)/(hi-lo):0; c.dropAt=pl.H.dropBase-c.age*pl.H.dropSpan+(hash(c.seed*1.3)-.5)*.2; }   // the oldest leaves yellow and fall first
   return pl; }
 function newPlant(kind,name){ return {H:HABIT.soft,kind,name,chains:[],heads:[],fruits:[],g:4,gT:4,dry:0,dryT:0,wet:0,water:0,cool:0,rise:0,items:[],x:0,y:0}; }
+// Departs from the prototype on purpose (owner feedback, Dec 9 2026: touched plants were too bouncy): chain damping
+// zeta .5 here, .6 on leaves and .55 on rachises and branches (were .2, .24, .22), petal damping 16 (was 9) and
+// hanging-fruit damping 12 (was 3.2) in physics(). The Swift rig carries the same numbers.
 function addChain(pl,o){
   const n=o.n||3, c=Object.assign({n,th:new Float32Array(n),om:new Float32Array(n),rest:new Float32Array(n),tx:new Float32Array(n),
     px:new Float32Array(n+1),py:new Float32Array(n+1),ang:new Float32Array(n),acc:new Float32Array(n),I:new Float32Array(n).fill(1),
     aM:new Float32Array(n),aSx:new Float32Array(n),aSy:new Float32Array(n),aS2:new Float32Array(n),
     sM:new Float32Array(n),sSx:new Float32Array(n),sSy:new Float32Array(n),sS2:new Float32Array(n),
-    children:[],payload:[],beads:[],len:0,seg:1,at:0,vis:false,cutAt:1e9,gone:false,re:1,zeta:.2,f:1.6,mpl:1,lim:1.5,soft:.85,kmul:1,drag:.6,kb:2.5e7,
+    children:[],payload:[],beads:[],len:0,seg:1,at:0,vis:false,cutAt:1e9,gone:false,re:1,zeta:.5,f:1.6,mpl:1,lim:1.5,soft:.85,kmul:1,drag:.6,kb:2.5e7,
     bax:0,bay:0,bvx:0,bvy:0,bx0:0,by0:0,first:true,pl,id:pl.chains.length,seed:pl.chains.length*7.3+1},o);
   c.w=c.f*TAU; pl.chains.push(c); if(c.parent) c.parent.children.push(c); return c;
 }
 function stem(pl,o){ return addChain(pl,Object.assign({kind:'stem',n:6,dx:0,kink:.07,lim:.55,arch:0,upd(c,g,dry){ const i=Math.min(3,Math.floor(g)),t=g-i;
     c.len=lerp(c.lenAt[i],c.lenAt[i+1],t*t*(3-2*t))*q*(1-.04*dry)*(c.parent?c.re:1); if(c.parent) c.at=c.dAt*q; c.rest[0]=c.lean; const hk=(c.lenAt[4]<20?0:1)*interp4([0,.3,.95,1.75,2.2],dry)*c.pl.H.hookK*(c.hook||((c.lean+c.curve)<0?-1:1)); let ws=0; for(let k=1;k<c.n;k++) ws+=k*k; for(let k=1;k<c.n;k++) c.rest[k]=c.curve/(c.n-1)+(hk+c.arch)*k*k/ws+(hash(k*3.7+c.seed)-.5)*c.kink; c.mpl=.05*c.w0*c.w0; return c.len>1.5; }},o)); }
 function leaf(pl,parent,o){ const P=PARTS[o.part];
-  return addChain(pl,Object.assign({kind:'leaf',parent,n:3,z:1,flip:o.side,f:3.3,zeta:.24,curl:.16,lim:1.7,ph:rnd()*TAU,upd(c,g,dry){
+  return addChain(pl,Object.assign({kind:'leaf',parent,n:3,z:1,flip:o.side,f:3.3,zeta:.6,curl:.16,lim:1.7,ph:rnd()*TAU,upd(c,g,dry){
     let amt=ramp(g,c.on[0],c.on[1]); if(c.off) amt*=1-ramp(g,c.off[0],c.off[1]); amt*=c.re; c.amt=amt;
     c.at=c.d==='tip'?parent.len:(c.frac!==undefined?c.frac*parent.len:c.d*q);
     c.sc=c.size*q*(.25+.75*amt); c.len=P.L*c.sc; c.mpl=.016*P.half*c.sc+.02;
@@ -123,7 +126,7 @@ function leaf(pl,parent,o){ const P=PARTS[o.part];
     const sg=c.pl.H.sag*interp4([0,.55,.85,1,1],dry); if(sg>0){ c.rest[0]+=c.side*sg*.6; for(let k=1;k<c.n;k++) c.rest[k]+=c.side*sg*.5/(c.n-1); }   // thin-leaved plants go flat as soon as they are thirsty
     if(c.flop){ const fl=ramp(g,c.flop[0],c.flop[1]); c.rest[0]+=c.side*c.flop[2]*fl; for(let k=1;k<c.n;k++) c.rest[k]+=c.side*c.flop[3]*fl/(c.n-1); }   // onion tops fall over when the bulb is ready
     return amt>.03; }},o)); }
-function rachis(pl,parent,o){ return addChain(pl,Object.assign({kind:'rachis',parent,n:3,f:2.2,zeta:.22,w0:3.1,w1:2.1,lim:1.6,upd(c,g,dry){
+function rachis(pl,parent,o){ return addChain(pl,Object.assign({kind:'rachis',parent,n:3,f:2.2,zeta:.55,w0:3.1,w1:2.1,lim:1.6,upd(c,g,dry){
     let amt=ramp(g,c.on[0],c.on[1])*c.re; c.amt=amt; c.at=c.d==='tip'?parent.len:c.d*q; c.len=c.L*q*(.2+.8*amt); c.mpl=.05*c.w0*c.w0;
     c.rest[0]=c.a0*(.55+.45*amt); const cu=c.side*(.22+(1-amt)*1.2)/(c.n-1); for(let k=1;k<c.n;k++) c.rest[k]=cu; return amt>.03; }},o)); }
 const LEAVES={                          // leaflets along a stalk: part, how far along, side (0 = the end one), angle, length in points
@@ -161,7 +164,7 @@ const FRUIT={                           // a body hanging under a cap. Unripe co
 };
 function addFruit(pl,st,o){
   const K=o.kit||FRUIT.tomato, a0=o.a0||K.a0||1.2, a1=o.a1||K.a1||.32;
-  const br=addChain(pl,{kind:'branch',parent:st,n:2,f:2.4,zeta:.22,w0:K.w0||3,w1:K.w1||2.5,lim:1.4,soft:.6,col:st.col,upd(c,g,dry){ const gA=ramp(g,o.green[0],o.green[1])*c.re; c.gA=gA; c.at=o.d*q; c.len=o.out*q*(.4+.6*gA); c.mpl=.05*c.w0*c.w0;
+  const br=addChain(pl,{kind:'branch',parent:st,n:2,f:2.4,zeta:.55,w0:K.w0||3,w1:K.w1||2.5,lim:1.4,soft:.6,col:st.col,upd(c,g,dry){ const gA=ramp(g,o.green[0],o.green[1])*c.re; c.gA=gA; c.at=o.d*q; c.len=o.out*q*(.4+.6*gA); c.mpl=.05*c.w0*c.w0;
       c.rest[0]=o.side*a0; c.rest[1]=o.side*a1; return gA>.03; }});
   const body=o.body||K.body, bs=o.len?o.len/PARTS[body].L:o.size*.27;
   const f=Object.assign({branch:br,kit:K,body,cap:K.cap,bs,psi:0,pv:0,gone:false,pay:{d:0,m:0},r:1,hr:1,x:0,y:0},o); br.payload.push(f.pay); br.fruit=f; pl.fruits.push(f); return f; }
@@ -1042,9 +1045,9 @@ function physics(pl,dt,time,quiet){
       if(b.u<=.03){ pl.water+=.01; return false; } return b.age<9; }); }
   }
   for(const h of pl.heads){ if(!h.vis) continue; const c=h.chain, a=c.acc[c.n-1]||0;
-    for(const p of h.petals){ p.v+=(-260*p.o-9*p.v-a*.04*(1+p.st))*dt; p.o=clamp(p.o+p.v*dt,-.6,.6); p.lv+=(-300*p.lift-12*p.lv)*dt; p.lift=clamp(p.lift+p.lv*dt,-.25,.5); } }
+    for(const p of h.petals){ p.v+=(-260*p.o-16*p.v-a*.04*(1+p.st))*dt; p.o=clamp(p.o+p.v*dt,-.6,.6); p.lv+=(-300*p.lift-12*p.lv)*dt; p.lift=clamp(p.lift+p.lv*dt,-.25,.5); } }
   for(const f of pl.fruits){ if(!f.vis) continue; const c=f.branch, l=Math.max(6,f.r*1.1);
-    f.pv+=(-(GRAV/l)*Math.sin(f.psi)*.5-3.2*f.pv-(c.bax+ (c.acc[c.n-1]||0)*c.len*Math.cos(c.ang[c.n-1]))*Math.cos(f.psi)/l*.22)*dt; f.pv=clamp(f.pv,-8,8); f.psi=clamp(f.psi+f.pv*dt,-1.05,1.05); }
+    f.pv+=(-(GRAV/l)*Math.sin(f.psi)*.5-12*f.pv-(c.bax+ (c.acc[c.n-1]||0)*c.len*Math.cos(c.ang[c.n-1]))*Math.cos(f.psi)/l*.22)*dt; f.pv=clamp(f.pv,-8,8); f.psi=clamp(f.psi+f.pv*dt,-1.05,1.05); }
 }
 function impulse(c,d,Jx,Jy){            // a knock at one point turns every joint between it and the root
   pointAt(c,d,_p); const X=_p[0], Y=_p[1]; let cc=c, dd=d, k=1;

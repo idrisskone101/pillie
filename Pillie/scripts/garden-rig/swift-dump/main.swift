@@ -180,10 +180,10 @@ do {
                 if f < s.emitFrames {
                     let u = Double(f) / Double(s.emitFrames - 1)
                     water.emit(at: Vec2(x: s.soil[0] + s.spread[0] + (s.spread[1] - s.spread[0]) * u, y: s.soil[1] + s.y),
-                               velocity: Vec2(x: s.velocity[0], y: s.velocity[1]), radius: s.radius)
+                               velocity: Vec2(x: s.velocity[0], y: s.velocity[1]), radius: s.radius, shelf: 0)
                 }
                 rig.step(dt: s.dt, time: clock, wind: 0)
-                patters += water.step(dt: s.dt, time: clock, plants: [(rig, at)], shelves: [at.shelfY + 3]).patters
+                patters += water.step(dt: s.dt, plants: [GardenWater.Plant(rig: rig, at: at, shelf: 0)], shelves: [at.shelfY + 3]).landings.count
                 rig.pose()
             }
             var d = dump(rig, items: rig.items)

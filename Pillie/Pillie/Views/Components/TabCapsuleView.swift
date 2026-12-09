@@ -197,15 +197,17 @@ final class TabCapsuleView: UIView {
     /// and comes back the same way from 200 to 400 ms of the way back (ENG-251).
     /// With calm motion the screen cross-fades over it, so it stays put.
     /// A cover that fills the screen hides the capsule itself, so with calm motion the capsule
-    /// stays put under it. `fades` is for a cover the capsule floats over: it fades without moving.
+    /// stays put under it. `fades` is for a cover the capsule floats over: it fades without moving,
+    /// and comes back as the cover goes home, over the length of Surface close, not after it.
     func setCovered(_ covered: Bool, fades: Bool = false) {
         guard !style.calmMotion else {
             if fades { UIView.animate(withDuration: 0.16) { self.alpha = covered ? 0 : 1 } }
             return
         }
+        let comesBack = fades ? PillieMotion.profile(for: .surfaceClose).duration : ShakeMotion.capsuleIn
         UIView.animate(
-            withDuration: covered ? ShakeMotion.capsuleOut : ShakeMotion.capsuleIn,
-            delay: covered ? 0 : ShakeMotion.capsuleInDelay,
+            withDuration: covered ? ShakeMotion.capsuleOut : comesBack,
+            delay: covered || fades ? 0 : ShakeMotion.capsuleInDelay,
             options: [covered ? .curveEaseIn : .curveEaseOut, .beginFromCurrentState]
         ) {
             self.alpha = covered ? 0 : 1

@@ -362,7 +362,7 @@ struct PillieApp: App {
             }
             // For returning users, RevenueCat configuration synchronously applies
             // cached entitlement state first, so `is_plus` is resolved at capture.
-            ProductAnalyticsTelemetry.live.appLaunched()
+            ProductAnalyticsTelemetry.live.appLaunched(garden: GardenStore.launchPerson())
         }
     }
 

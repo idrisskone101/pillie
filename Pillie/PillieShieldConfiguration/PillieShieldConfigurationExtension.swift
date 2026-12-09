@@ -12,18 +12,11 @@ import UIKit
 
 final class PillieShieldConfigurationExtension: ShieldConfigurationDataSource {
     private enum Palette {
-        static let glassTint       = UIColor(red: 41/255,  green: 37/255,  blue: 36/255,  alpha: 0.35) // #292524
-        static let title           = UIColor(red: 253/255, green: 252/255, blue: 248/255, alpha: 1)    // #FDFCF8
-        static let subtitle        = UIColor(red: 253/255, green: 252/255, blue: 248/255, alpha: 0.78) // #FDFCF8
-        static let buttonBackground = UIColor(red: 253/255, green: 252/255, blue: 248/255, alpha: 1)    // #FDFCF8
-        static let buttonLabel      = UIColor(red: 41/255,  green: 37/255,  blue: 36/255,  alpha: 1)    // #292524
-    }
-
-    private let defaults = AppGroupConstants.sharedDefaults
-
-    private var blockingReason: String {
-        defaults?.string(forKey: AppGroupKeys.blockingReason)
-            ?? localized("shield.blocking_reason")
+        static let glassTint = UIColor(red: 41/255, green: 37/255, blue: 36/255, alpha: 0.35) // #292524
+        static let title = UIColor(red: 253/255, green: 252/255, blue: 248/255, alpha: 1) // #FDFCF8
+        static let subtitle = UIColor(red: 253/255, green: 252/255, blue: 248/255, alpha: 0.78) // #FDFCF8
+        static let buttonBackground = UIColor.white
+        static let buttonLabel = UIColor.black
     }
 
     private nonisolated func localized(_ key: String) -> String {
@@ -31,22 +24,30 @@ final class PillieShieldConfigurationExtension: ShieldConfigurationDataSource {
     }
 
     override nonisolated func configuration(shielding application: Application) -> ShieldConfiguration {
-        makeShieldConfiguration()
+        makeShieldConfiguration(blocked: application.localizedDisplayName)
     }
 
     override nonisolated func configuration(shielding application: Application, in category: ActivityCategory) -> ShieldConfiguration {
-        makeShieldConfiguration()
+        makeShieldConfiguration(blocked: application.localizedDisplayName)
     }
 
     override nonisolated func configuration(shielding webDomain: WebDomain) -> ShieldConfiguration {
-        makeShieldConfiguration()
+        makeShieldConfiguration(blocked: webDomain.domain)
     }
 
     override nonisolated func configuration(shielding webDomain: WebDomain, in category: ActivityCategory) -> ShieldConfiguration {
-        makeShieldConfiguration()
+        makeShieldConfiguration(blocked: webDomain.domain)
     }
 
-    private nonisolated func makeShieldConfiguration() -> ShieldConfiguration {
+    /// "Instagram will be right here." when the system gives a name, else "This app will be right here."
+    private nonisolated func waitingLine(blocked name: String?) -> String {
+        guard let name = name?.trimmingCharacters(in: .whitespacesAndNewlines), !name.isEmpty else {
+            return localized("shield.secondary")
+        }
+        return String(format: localized("shield.secondary.named"), name)
+    }
+
+    private nonisolated func makeShieldConfiguration(blocked name: String?) -> ShieldConfiguration {
         // Rendering the shield IS the intercept — the aha moment behind
         // blocker_intervention_fired (#161). This extension has no network,
         // so the count accumulates in the App Group and the main app flushes
@@ -54,9 +55,7 @@ final class PillieShieldConfigurationExtension: ShieldConfigurationDataSource {
         // never recorded.
         BlockerInterventionSharedState().recordIntercept()
 
-        let reason = blockingReason.trimmingCharacters(in: .whitespacesAndNewlines)
-        let first = reason.isEmpty ? localized("shield.subtitle") : reason
-        let subtitleText = "\n\(first)\n\n\(localized("shield.secondary"))"
+        let subtitleText = "\n\(localized("shield.subtitle"))\n\n\(waitingLine(blocked: name))"
 
         return ShieldConfiguration(
             // The tint must stay translucent, since an opaque background color
@@ -67,7 +66,7 @@ final class PillieShieldConfigurationExtension: ShieldConfigurationDataSource {
             backgroundColor: Palette.glassTint,
             icon: UIImage(named: "ShieldIcon"),
             title: ShieldConfiguration.Label(
-                text: localized("shield.title"),
+                text: "\(localized("shield.title")) ✨",
                 color: Palette.title
             ),
             subtitle: ShieldConfiguration.Label(

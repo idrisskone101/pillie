@@ -83,6 +83,30 @@ struct GardenSceneView: View {
                 drawPlant(living, in: &row)
             }
         }
+        for index in pots {
+            scene.waterMark(of: index)?.draw(on: layout.potFrame(index), calm: scene.isCalm, in: &row)
+        }
+        guard scene.cutLines > 0 else { return }
+        for index in pots {
+            guard let placement = scene.pots[index]?.placement else { continue }
+            drawCutLine(at: placement, opacity: scene.cutLines, in: &row)
+        }
+    }
+
+    /// Where a sweep of the shears cuts the plant at the soil.
+    private static func drawCutLine(at placement: RigPlacement, opacity: CGFloat, in context: inout GraphicsContext) {
+        let width = CGFloat(placement.potWidth)
+        let line = GardenShears.cutLine(soil: CGPoint(x: placement.soil.x, y: placement.soil.y), plantScale: CGFloat(placement.scale), potWidth: width)
+        let path = Path { path in
+            path.move(to: line.from)
+            path.addLine(to: line.to)
+        }
+        // Thin dark dashes over a faint light edge, so they read over soil and leaves and stay quiet on the wall.
+        let dash = [width * 0.06, width * 0.07]
+        context.stroke(path, with: .color(PillieTheme.cardWhite.opacity(Double(opacity) * 0.6)),
+                       style: StrokeStyle(lineWidth: width * 0.05, lineCap: .round, dash: dash))
+        context.stroke(path, with: .color(PillieTheme.textPrimary.opacity(Double(opacity) * 0.6)),
+                       style: StrokeStyle(lineWidth: width * 0.022, lineCap: .round, dash: dash))
     }
 
     private static func drawPlant(_ living: GardenScene.Pot, in context: inout GraphicsContext) {

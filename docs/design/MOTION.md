@@ -42,7 +42,7 @@ Short fades of 80 to 200 ms with no curve named are linear.
 
 ## The patterns
 
-**A card grows into a screen.** The card's frame and corner radius animate to the full screen on Surface open. The one object that links both views travels on the same spring and cross-fades into its larger self while it is still small. The card's other content fades out in place in 120 ms and does not scale. The new screen's content fades in and rises 10 pt on Entrance, staggered 40 to 60 ms from top to bottom, starting at 160 ms. Chrome that does not belong to the new screen (the tab capsule) fades out underneath. Back: content fades out first, then the surface shrinks on Surface close.
+**A card grows into a screen.** The card's frame and corner radius animate to the full screen on Surface open. The one object that links both views travels on the same spring and cross-fades into its larger self while it is still small. The card's other content fades out in place in 120 ms and does not scale. The new screen's content fades in and rises 10 pt on Entrance, staggered 40 to 60 ms from top to bottom, starting at 160 ms. Chrome that does not belong to the new screen (the tab capsule) fades out underneath. Back: content fades out first, then the surface shrinks on Surface close. Stepping back from a garden shelf is one move: its content fades in 120 ms as the shelf starts to shrink, and the wall comes in on the shelf's own progress, under a pinch too, so it is whole as the shelf lands.
 
 **A wash.** A colour change that someone earned spreads as a circle from the thing they touched, clipped to the surface, on Entrance over 450 ms. Use it for the reward only, never for the way back.
 

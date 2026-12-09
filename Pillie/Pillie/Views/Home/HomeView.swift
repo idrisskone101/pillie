@@ -781,6 +781,7 @@ struct HomeView: View {
             shake = .covered
             shakeStreak = ShakeStreak(before: store.currentStreak, week: store.shakeWeek(after: shakeLog))
             shakeGarden = gardenStore?.pillRow(after: shakeLog, from: store)
+            if shakeGarden?.news == .canOnSale { gardenStore?.saw(.seedRowCanOffer) }
             // The card grows into the screen itself, so the cover arrives with no slide of its own.
             withoutAnimation { showShakeConfirm = true }
             tabCapsule?.setCovered(true)

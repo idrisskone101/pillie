@@ -213,8 +213,8 @@ navigation bar is hidden; the left-edge swipe still goes back.
 - `settings-garden` (ENG-299) - with the garden switch on, a Garden group
   sits between App blocking and More, also while the garden is locked
   without Plus, so anyone can hide the tab. "Waters itself"
-  (`#settingsGardenWatersItselfToggle`, "Your pill waters the garden when you
-  take it.") shows only while the garden is not frozen: on, the pill waters
+  (`#settingsGardenWatersItselfToggle`, "A check-in waters the garden for
+  you.") shows only while the garden is not frozen: on, a check-in waters
   the garden and the can leaves the tray and the Home card. "Show the garden"
   (`#settingsGardenShowToggle`, "Off hides it from Home and the tabs. Seeds
   keep adding up.") is on by default. Off freezes the garden

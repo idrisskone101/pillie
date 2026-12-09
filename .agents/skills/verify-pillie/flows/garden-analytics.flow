@@ -1,0 +1,133 @@
+# Garden analytics (ENG-301). Walks open, water, step closer, cut, remove, a shelf offer, a shelf
+# bought, plant, missed days, a can bought, the Home card, the locked garden and both settings,
+# with the app's log on. `app.log` then holds one `Pillie analytics capture:` line for each
+# event. The last line turns the garden switch off.
+launch
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+log start
+# Debug-level lines reach the stream a moment after it starts.
+sleep 3
+
+openurl "pillie://debug/garden?shelves=4&planted=10"
+wait id gardenPot19 10
+wait label "Daisy, Seed" 10
+# Water lands where the finger points, so the drag ends on the pot itself.
+drag gardenCan gardenPot0 0 0 4
+wait label "Daisy, Sprout" 10
+# A can poured in part is reported when the app leaves.
+button home
+sleep 3
+
+openurl "pillie://debug/garden?shelves=4&planted=10"
+wait id gardenPot19 10
+tap --id gardenWaterAll
+wait text "All watered" 40
+shot watered
+
+openurl "pillie://debug/garden?shelves=4&planted=20"
+wait id gardenPot19 10
+tap --id gardenPot7
+wait id gardenCloserTitle 10
+wait text "3/5" 10
+touch -x 201 -y 778 --down
+touch -x 240 -y 690 --down
+touch -x 280 -y 575 --down
+touch -x 250 -y 570 --down
+touch -x 225 -y 570 --down
+touch -x 185 -y 570 --down
+touch -x 185 -y 570 --up
+# The cut note is up for about two seconds, too short to wait on. The log line
+# `garden_plant_cut action=trim` is the proof.
+sleep 1
+tap --id gardenCloserBack
+gone id gardenCloserTitle 10
+tap --id gardenWaterAll
+wait text "All watered" 40
+# The plants keep moving after a watering, so the pot never holds still for a tap by id.
+sleep 3
+tap -x 201 -y 439
+wait id gardenCloserTitle 10
+wait text "3/5" 10
+touch -x 201 -y 778 --down
+touch -x 240 -y 690 --down
+touch -x 290 -y 605 --down
+touch -x 260 -y 605 --down
+touch -x 230 -y 605 --down
+touch -x 200 -y 605 --down
+touch -x 170 -y 605 --down
+touch -x 140 -y 605 --up
+wait text "Remove this plant?" 5
+tap --id gardenRemoveConfirm
+wait text "Pot cleared" 5
+tap --id gardenCloserBack
+gone id gardenCloserTitle 10
+
+openurl "pillie://debug/garden?shelves=4&days=0&seeds=14"
+wait id gardenPot19 10
+tap --id gardenLockChip
+wait id gardenShelfMissing 10
+tap --id gardenShelfClose
+gone id gardenShelfMissing 10
+
+openurl "pillie://debug/garden?days=3&seeds=16"
+wait label "Seeds, 16" 15
+tap --id gardenLockRow
+wait id gardenShelfOpen 10
+tap --id gardenShelfOpen
+gone id gardenShelfOpen 10
+wait id gardenPot9 10
+
+openurl "pillie://debug/garden?seeds=13&shelves=2&planted=3"
+wait label "Seeds, 13" 15
+tap --id gardenSeeds
+wait id seedTile.daffodil 10
+tap --id seedTile.daffodil
+tap --id seedMenuPlant
+gone id seedMenu 10
+tap --id gardenPot4
+wait label "Daffodil, Seed" 10
+
+openurl "pillie://debug/garden?days=12&missed=2&seeds=22"
+wait label "Daisy, In bloom, Wilting" 10
+tap --label Today
+wait text "2 missed days" 10
+# With missed days the card is taller than the space under the pack.
+gesture scroll-down
+tap --id homeGardenCard
+wait id gardenBuyCan 10
+tap --id gardenBuyCan
+wait id gardenCanSheet 10
+tap --id gardenCanBuy
+gone id gardenCanSheet 10
+shot can-bought
+
+# The locked garden is reported when its tab comes on screen, so come to it from Today.
+tap --label Today
+wait id homeGardenCard 10
+openurl "pillie://debug/garden?days=9&plus=off"
+wait id gardenLockedButton 10
+tap --id gardenLockedButton
+wait text "Not now" 10
+tap --label "Not now"
+
+openurl pillie://debug/garden?days=9
+wait id gardenCan 10
+tap --label Settings
+wait id settingsLanguageRow 10
+swipe --start-x 200 --start-y 650 --end-x 200 --end-y 250 --duration 0.6
+swipe --start-x 200 --start-y 650 --end-x 200 --end-y 250 --duration 0.6
+swipe --start-x 200 --start-y 650 --end-x 200 --end-y 250 --duration 0.6
+wait id settingsGardenWatersItselfToggle 10
+tap --id settingsGardenWatersItselfToggle
+tap --id settingsGardenShowToggle
+gone id tabBarGarden 10
+tap --id settingsGardenShowToggle
+wait id tabBarGarden 10
+sleep 2
+
+# The log stays on past the switch, to show that nothing of the garden is sent once it is off.
+openurl pillie://debug/plus-home?lang=en
+openurl pillie://debug/garden?switch=off
+sleep 3
+log stop

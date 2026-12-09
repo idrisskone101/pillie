@@ -28,7 +28,7 @@
     "garden.can.sheet.body.streak_ended": "Can sheet body: the streak cannot be kept; a can only keeps the plants alive [standard]",
     "garden.can.sheet.body.last_day": "Can sheet body: three uncovered missed days, one more missed day kills the plants [standard]",
     "garden.can.sheet.body.short": "Can sheet body when seeds are fewer than the can price. %1$lld = the can's seed price, %2$lld = the seeds she holds. No plural variations: write it so it reads right for any count [standard]",
-    "garden.can.sheet.free_way": "Second line of the not-enough-seeds sheet, shown only while today's pill is not yet taken [standard]",
+    "garden.can.sheet.free_way": "Second line of the not-enough-seeds sheet, shown only while today's check-in is not done yet. Never say the pill fills the can [standard]",
     "garden.can.buy_for": "Sheet button for the one can on offer, drawn after a seed icon. %lld = the can's seed price [standard]",
     "garden.can.cans_for": "Sheet buttons when two cans are on offer. The can count is plural; the seed price after it is a plain number, drawn after a seed icon [standard]",
     "garden.can.more_seeds": "Disabled sheet button: how many seeds are still missing [standard]",
@@ -56,7 +56,7 @@
       "A can waters the garden for one missed day. Your streak has already ended, and a can does not bring it back.",
       "A can waters the garden for one missed day, so the plants live through tomorrow. Your streak has already ended, and a can does not bring it back.",
       "A can costs %1$lld seeds and you have %2$lld.",
-      "Today's pill fills the can for free and brings a seed.",
+      "Today’s check-in fills the can for free and brings a seed.",
       "Buy for %lld",
       {
         "_value": "%#@cans@ for %2$lld",
@@ -101,7 +101,7 @@
       "Eine Kanne gießt den Garten für einen verpassten Tag. Deine Serie ist schon zu Ende, und eine Kanne bringt sie nicht zurück.",
       "Eine Kanne gießt den Garten für einen verpassten Tag, damit die Pflanzen morgen noch leben. Deine Serie ist schon zu Ende, und eine Kanne bringt sie nicht zurück.",
       "Eine Kanne kostet %1$lld Samen, und du hast %2$lld.",
-      "Die Pille von heute füllt die Kanne kostenlos und bringt einen Samen.",
+      "Das Häkchen von heute füllt die Kanne kostenlos und bringt einen Samen.",
       "Für %lld kaufen",
       {
         "_value": "%#@cans@ für %2$lld",
@@ -149,7 +149,7 @@
       "Un arrosoir arrose le jardin pour un jour manqué. Ta série est déjà terminée, et un arrosoir ne la fait pas revenir.",
       "Un arrosoir arrose le jardin pour un jour manqué, pour que les plantes passent demain. Ta série est déjà terminée, et un arrosoir ne la fait pas revenir.",
       "Un arrosoir coûte %1$lld graines et tu en as %2$lld.",
-      "La pilule du jour remplit l'arrosoir gratuitement et apporte une graine.",
+      "La validation du jour remplit l'arrosoir gratuitement et apporte une graine.",
       "Acheter pour %lld",
       {
         "_value": "%#@cans@ pour %2$lld",
@@ -200,7 +200,7 @@
       "Una regadera riega el jardín por un día perdido. Tu racha ya terminó, y una regadera no la trae de vuelta.",
       "Una regadera riega el jardín por un día perdido, para que las plantas lleguen vivas a mañana. Tu racha ya terminó, y una regadera no la trae de vuelta.",
       "Una regadera cuesta %1$lld semillas y tú tienes %2$lld.",
-      "La píldora de hoy llena la regadera gratis y trae una semilla.",
+      "Al marcar lo de hoy, la regadera se llena gratis y te llega una semilla.",
       "Comprar por %lld",
       {
         "_value": "%#@cans@ por %2$lld",
@@ -251,7 +251,7 @@
       "Un annaffiatoio annaffia il giardino per un giorno saltato. La tua serie è già finita, e un annaffiatoio non la fa tornare.",
       "Un annaffiatoio annaffia il giardino per un giorno saltato, così le piante arrivano vive a domani. La tua serie è già finita, e un annaffiatoio non la fa tornare.",
       "Un annaffiatoio costa %1$lld semi e tu ne hai %2$lld.",
-      "La pillola di oggi riempie l'annaffiatoio gratis e porta un seme.",
+      "La conferma di oggi riempie l'annaffiatoio gratis e porta un seme.",
       "Compra per %lld",
       {
         "_value": "%#@cans@ per %2$lld",
@@ -302,7 +302,7 @@
       "Um regador rega o jardim por um dia perdido. Sua sequência já terminou, e um regador não a traz de volta.",
       "Um regador rega o jardim por um dia perdido, para as plantas continuarem vivas até amanhã. Sua sequência já terminou, e um regador não a traz de volta.",
       "Um regador custa %1$lld sementes e você tem %2$lld.",
-      "A pílula de hoje enche o regador de graça e traz uma semente.",
+      "O registro de hoje enche o regador de graça e traz uma semente.",
       "Comprar por %lld",
       {
         "_value": "%#@cans@ por %2$lld",
@@ -353,7 +353,7 @@
       "Um regador rega o jardim por um dia falhado. A tua sequência já terminou, e um regador não a traz de volta.",
       "Um regador rega o jardim por um dia falhado, para as plantas continuarem vivas até amanhã. A tua sequência já terminou, e um regador não a traz de volta.",
       "Um regador custa %1$lld sementes e tu tens %2$lld.",
-      "A pílula de hoje enche o regador de graça e traz uma semente.",
+      "O registo de hoje enche o regador de graça e traz uma semente.",
       "Comprar por %lld",
       {
         "_value": "%#@cans@ por %2$lld",
@@ -404,7 +404,7 @@
       "Una regadora rega el jardí per un dia saltat. La teva ratxa ja s'ha acabat, i una regadora no la fa tornar.",
       "Una regadora rega el jardí per un dia saltat, perquè les plantes arribin vives a demà. La teva ratxa ja s'ha acabat, i una regadora no la fa tornar.",
       "Una regadora costa %1$lld llavors i tu en tens %2$lld.",
-      "La píndola d'avui omple la regadora gratis i porta una llavor.",
+      "La confirmació d'avui omple la regadora gratis i porta una llavor.",
       "Compra per %lld",
       {
         "_value": "%#@cans@ per %2$lld",
@@ -452,7 +452,7 @@
       "Een gieter geeft de tuin water voor een gemiste dag. Je reeks is al voorbij, en een gieter brengt hem niet terug.",
       "Een gieter geeft de tuin water voor een gemiste dag, zodat de planten morgen nog leven. Je reeks is al voorbij, en een gieter brengt hem niet terug.",
       "Een gieter kost %1$lld zaadjes en jij hebt er %2$lld.",
-      "De pil van vandaag vult de gieter gratis en levert een zaadje op.",
+      "Het vinkje van vandaag vult de gieter gratis en levert een zaadje op.",
       "Kopen voor %lld",
       {
         "_value": "%#@cans@ voor %2$lld",
@@ -497,7 +497,7 @@
       "En kande vander haven for én misset dag. Din stime er allerede slut, og en kande bringer den ikke tilbage.",
       "En kande vander haven for én misset dag, så planterne overlever til i morgen. Din stime er allerede slut, og en kande bringer den ikke tilbage.",
       "En kande koster %1$lld frø, og du har %2$lld.",
-      "Dagens pille fylder kanden gratis og giver et frø.",
+      "Dagens kryds fylder kanden gratis og giver et frø.",
       "Køb for %lld",
       {
         "_value": "%#@cans@ for %2$lld",
@@ -542,7 +542,7 @@
       "En kanna vattnar trädgården för en missad dag. Din svit är redan slut, och en kanna tar inte tillbaka den.",
       "En kanna vattnar trädgården för en missad dag, så växterna lever kvar till i morgon. Din svit är redan slut, och en kanna tar inte tillbaka den.",
       "En kanna kostar %1$lld frön, och du har %2$lld.",
-      "Dagens piller fyller kannan gratis och ger ett frö.",
+      "Dagens bock fyller kannan gratis och ger ett frö.",
       "Köp för %lld",
       {
         "_value": "%#@cans@ för %2$lld",
@@ -587,7 +587,7 @@
       "En kanne vanner hagen for én glemt dag. Rekken din er allerede over, og en kanne bringer den ikke tilbake.",
       "En kanne vanner hagen for én glemt dag, så plantene lever til i morgen. Rekken din er allerede over, og en kanne bringer den ikke tilbake.",
       "En kanne koster %1$lld frø, og du har %2$lld.",
-      "Dagens pille fyller kannen gratis og gir et frø.",
+      "Dagens avkrysning fyller kannen gratis og gir et frø.",
       "Kjøp for %lld",
       {
         "_value": "%#@cans@ for %2$lld",
@@ -632,7 +632,7 @@
       "Kannu kastelee puutarhaa yhden väliin jääneen päivän edestä. Putkesi on jo päättynyt, eikä kannu tuo sitä takaisin.",
       "Kannu kastelee puutarhaa yhden väliin jääneen päivän edestä, jotta kasvit elävät huomiseen. Putkesi on jo päättynyt, eikä kannu tuo sitä takaisin.",
       "Kannu maksaa %1$lld siementä, ja sinulla on %2$lld.",
-      "Tämän päivän pilleri täyttää kannun ilmaiseksi ja tuo siemenen.",
+      "Tämän päivän kuittaus täyttää kannun ilmaiseksi ja tuo siemenen.",
       "Osta %lld:lla",
       {
         "_value": "%#@cans@ hintaan %2$lld",
@@ -683,7 +683,7 @@
       "Konewka podleje ogród za jeden pominięty dzień. Twoja seria już się skończyła, a konewka jej nie przywróci.",
       "Konewka podleje ogród za jeden pominięty dzień, dzięki czemu rośliny dożyją jutra. Twoja seria już się skończyła, a konewka jej nie przywróci.",
       "Konewka kosztuje %1$lld nasion, a ty masz %2$lld.",
-      "Dzisiejsza tabletka napełni konewkę za darmo i da nasiono.",
+      "Dzisiejsze odhaczenie napełni konewkę za darmo i da nasiono.",
       "Kup za %lld",
       {
         "_value": "%#@cans@ za %2$lld",
@@ -740,7 +740,7 @@
       "Konev zalije zahradu za jeden vynechaný den. Tvoje série už skončila, a konev ji nevrátí.",
       "Konev zalije zahradu za jeden vynechaný den, aby rostliny přežily do zítřka. Tvoje série už skončila, a konev ji nevrátí.",
       "Konev stojí %1$lld semínek a ty máš %2$lld.",
-      "Dnešní pilulka naplní konev zdarma a přinese semínko.",
+      "Dnešní odškrtnutí naplní konev zdarma a přinese semínko.",
       "Koupit za %lld",
       {
         "_value": "%#@cans@ za %2$lld",
@@ -797,7 +797,7 @@
       "Krhla poleje záhradu za jeden vynechaný deň. Tvoja séria už skončila, a krhla ju nevráti.",
       "Krhla poleje záhradu za jeden vynechaný deň, aby rastliny prežili do zajtra. Tvoja séria už skončila, a krhla ju nevráti.",
       "Krhla stojí %1$lld semienok a ty máš %2$lld.",
-      "Dnešná tabletka naplní krhlu zadarmo a prinesie semienko.",
+      "Dnešné odškrtnutie naplní krhlu zadarmo a prinesie semienko.",
       "Kúpiť za %lld",
       {
         "_value": "%#@cans@ za %2$lld",
@@ -851,7 +851,7 @@
       "Kantica zalijeva vrt za jedan propušteni dan. Tvoj niz je već završio, i kantica ga ne vraća.",
       "Kantica zalijeva vrt za jedan propušteni dan, tako da biljke dožive sutra. Tvoj niz je već završio, i kantica ga ne vraća.",
       "Kantica košta %1$lld sjemenki, a ti imaš %2$lld.",
-      "Današnja pilula puni kanticu besplatno i donosi sjemenku.",
+      "Današnje javljanje puni kanticu besplatno i donosi sjemenku.",
       "Kupi za %lld",
       {
         "_value": "%#@cans@ za %2$lld",
@@ -905,7 +905,7 @@
       "Zalivalka zalije vrt za en zamujen dan. Tvoj niz je že končan, in zalivalka ga ne povrne.",
       "Zalivalka zalije vrt za en zamujen dan, da rastline dočakajo jutri. Tvoj niz je že končan, in zalivalka ga ne povrne.",
       "Zalivalka stane %1$lld semen, in ti jih imaš %2$lld.",
-      "Današnja tableta brezplačno napolni zalivalko in prinese seme.",
+      "Današnja kljukica brezplačno napolni zalivalko in prinese seme.",
       "Kupi za %lld",
       {
         "_value": "%#@cans@ za %2$lld",
@@ -956,7 +956,7 @@
       "Egy kanna meglocsolja a kertet egy kihagyott napért. A sorozatod már lejárt, és egy kanna nem hozza vissza.",
       "Egy kanna meglocsolja a kertet egy kihagyott napért, hogy a növények megéljék a holnapot. A sorozatod már lejárt, és egy kanna nem hozza vissza.",
       "Egy kanna %1$lld magba kerül, neked pedig %2$lld van.",
-      "A mai tabletta ingyen megtölti a kannát, és hoz egy magot.",
+      "A mai kipipálás ingyen megtölti a kannát, és hoz egy magot.",
       "Vétel %lld-ért",
       {
         "_value": "%#@cans@ %2$lld-ért",
@@ -1004,7 +1004,7 @@
       "O stropitoare udă grădina pentru o zi ratată. Seria ta s-a terminat deja, și o stropitoare nu o aduce înapoi.",
       "O stropitoare udă grădina pentru o zi ratată, ca plantele să trăiască până mâine. Seria ta s-a terminat deja, și o stropitoare nu o aduce înapoi.",
       "O stropitoare costă %1$lld semințe, și tu ai %2$lld.",
-      "Pastila de azi umple gratis stropitoarea și aduce o sămânță.",
+      "Bifarea de azi umple gratis stropitoarea și aduce o sămânță.",
       "Cumpără cu %lld",
       {
         "_value": "%#@cans@ pentru %2$lld",
@@ -1052,7 +1052,7 @@
       "Ένα ποτιστήρι ποτίζει τον κήπο για μία χαμένη μέρα. Το σερί σου έχει ήδη τελειώσει, και ένα ποτιστήρι δεν το φέρνει πίσω.",
       "Ένα ποτιστήρι ποτίζει τον κήπο για μία χαμένη μέρα, ώστε τα φυτά να ζήσουν ως αύριο. Το σερί σου έχει ήδη τελειώσει, και ένα ποτιστήρι δεν το φέρνει πίσω.",
       "Ένα ποτιστήρι κοστίζει %1$lld σπόρους και εσύ έχεις %2$lld.",
-      "Το σημερινό χάπι γεμίζει δωρεάν το ποτιστήρι και φέρνει έναν σπόρο.",
+      "Η σημερινή σημείωση γεμίζει δωρεάν το ποτιστήρι και φέρνει έναν σπόρο.",
       "Αγορά για %lld",
       {
         "_value": "%#@cans@ για %2$lld",
@@ -1097,7 +1097,7 @@
       "Bir kova, kaçırılan bir gün için bahçeyi sular. Serin zaten bitti, bir kova onu geri getirmez.",
       "Bir kova, kaçırılan bir gün için bahçeyi sular, böylece bitkiler yarına kadar yaşar. Serin zaten bitti, bir kova onu geri getirmez.",
       "Bir kova %1$lld tohuma mal olur, senin ise %2$lld tohumun var.",
-      "Bugünkü hap kovayı ücretsiz doldurur ve bir tohum getirir.",
+      "Bugünkü işaretleme kovayı ücretsiz doldurur ve bir tohum getirir.",
       "%lld karşılığında satın al",
       {
         "_value": "%#@cans@: %2$lld",
@@ -1148,7 +1148,7 @@
       "Лейка полит сад за один пропущенный день. Твоя серия уже закончилась, и лейка её не вернёт.",
       "Лейка полит сад за один пропущенный день, чтобы растения дожили до завтра. Твоя серия уже закончилась, и лейка её не вернёт.",
       "Лейка стоит %1$lld семечек, а у тебя %2$lld.",
-      "Сегодняшняя таблетка бесплатно наполнит лейку и принесёт семечко.",
+      "Сегодняшняя отметка бесплатно наполнит лейку и принесёт семечко.",
       "Купить за %lld",
       {
         "_value": "%#@cans@ за %2$lld",
@@ -1205,7 +1205,7 @@
       "Лійка поливає сад за один пропущений день. Твоя серія вже закінчилась, і лійка її не повертає.",
       "Лійка поливає сад за один пропущений день, щоб рослини дожили до завтра. Твоя серія вже закінчилась, і лійка її не повертає.",
       "Лійка коштує %1$lld насінин, а в тебе %2$lld.",
-      "Сьогоднішня пігулка безкоштовно наповнить лійку і принесе насінину.",
+      "Сьогоднішня відмітка безкоштовно наповнить лійку і принесе насінину.",
       "Купити за %lld",
       {
         "_value": "%#@cans@ за %2$lld",
@@ -1268,7 +1268,7 @@
       "يسقي الإبريق الحديقة عن يوم فائت واحد. انتهت سلسلتك فعلًا، ولا يعيدها الإبريق.",
       "يسقي الإبريق الحديقة عن يوم فائت واحد، لتعيش النباتات إلى الغد. انتهت سلسلتك فعلًا، ولا يعيدها الإبريق.",
       "يكلّف الإبريق %1$lld بذرة، ولديك %2$lld.",
-      "تملأ حبة اليوم الإبريق مجانًا وتجلب بذرة.",
+      "يملأ تسجيل اليوم الإبريق مجانًا ويجلب بذرة.",
       "شراء بـ %lld",
       {
         "_value": "%#@cans@ مقابل %2$lld",
@@ -1325,7 +1325,7 @@
       "ایک چھوٹے دن کے لیے فوارہ باغ کو پانی دیتا ہے۔ آپ کا سلسلہ پہلے ہی ختم ہو چکا ہے، اور فوارہ اسے واپس نہیں لاتا۔",
       "ایک چھوٹے دن کے لیے فوارہ باغ کو پانی دیتا ہے، تاکہ پودے کل تک زندہ رہیں۔ آپ کا سلسلہ پہلے ہی ختم ہو چکا ہے، اور فوارہ اسے واپس نہیں لاتا۔",
       "فوارے کی قیمت %1$lld بیج ہے اور آپ کے پاس %2$lld ہیں۔",
-      "آج کی گولی فوارے کو مفت بھرتی ہے اور ایک بیج لاتی ہے۔",
+      "آج کا اندراج فوارے کو مفت بھرتا ہے اور ایک بیج لاتا ہے۔",
       "%lld میں خریدیں",
       {
         "_value": "%2$lld کے بدلے %#@cans@",
@@ -1370,7 +1370,7 @@
       "झारी एक छूटे दिन के लिए बगीचे को सींचती है। आपका सिलसिला पहले ही खत्म हो गया है, और झारी उसे वापस नहीं लाती।",
       "झारी एक छूटे दिन के लिए बगीचे को सींचती है, ताकि पौधे कल तक जिंदा रहें। आपका सिलसिला पहले ही खत्म हो गया है, और झारी उसे वापस नहीं लाती।",
       "झारी की कीमत %1$lld बीज है और आपके पास %2$lld हैं।",
-      "आज की गोली झारी को मुफ़्त भरती है और एक बीज लाती है।",
+      "आज की एंट्री झारी को मुफ़्त भरती है और एक बीज लाती है।",
       "%lld में खरीदें",
       {
         "_value": "%2$lld के बदले %#@cans@",
@@ -1415,7 +1415,7 @@
       "झारी एका राहून गेलेल्या दिवसासाठी बाग भिजवते. तुमची सलग मालिका आधीच संपली आहे, आणि झारी ती परत आणत नाही.",
       "झारी एका राहून गेलेल्या दिवसासाठी बाग भिजवते, जेणेकरून रोपं उद्यापर्यंत जिवंत राहतील. तुमची सलग मालिका आधीच संपली आहे, आणि झारी ती परत आणत नाही.",
       "झारीची किंमत %1$lld बिया आहे आणि तुमच्याकडे %2$lld आहेत.",
-      "आजची गोळी झारी मोफत भरते आणि एक बी आणते.",
+      "आजची नोंद झारी मोफत भरते आणि एक बी आणते.",
       "%lld मध्ये विकत घ्या",
       {
         "_value": "%2$lld च्या बदल्यात %#@cans@",
@@ -1460,7 +1460,7 @@
       "ઝારી એક ચૂકાયેલા દિવસ માટે બગીચાને પાણી આપે છે. તમારી સ્ટ્રીક પહેલેથી પૂરી થઈ ગઈ છે, અને ઝારી તેને પાછી નથી લાવતી.",
       "ઝારી એક ચૂકાયેલા દિવસ માટે બગીચાને પાણી આપે છે, જેથી છોડ આવતી કાલ સુધી જીવતા રહે. તમારી સ્ટ્રીક પહેલેથી પૂરી થઈ ગઈ છે, અને ઝારી તેને પાછી નથી લાવતી.",
       "ઝારીની કિંમત %1$lld બીજ છે અને તમારી પાસે %2$lld છે.",
-      "આજની ગોળી ઝારીને મફતમાં ભરે છે અને એક બીજ લાવે છે.",
+      "આજની નોંધ ઝારીને મફતમાં ભરે છે અને એક બીજ લાવે છે.",
       "%lld માં ખરીદો",
       {
         "_value": "%2$lld ના બદલામાં %#@cans@",
@@ -1505,7 +1505,7 @@
       "ਫੁਹਾਰਾ ਇੱਕ ਖੁੰਝੇ ਦਿਨ ਲਈ ਬਾਗ਼ ਨੂੰ ਪਾਣੀ ਦਿੰਦਾ ਹੈ। ਤੁਹਾਡੀ ਸਟ੍ਰੀਕ ਪਹਿਲਾਂ ਹੀ ਖ਼ਤਮ ਹੋ ਗਈ ਹੈ, ਅਤੇ ਫੁਹਾਰਾ ਇਸਨੂੰ ਵਾਪਸ ਨਹੀਂ ਲਿਆਉਂਦਾ।",
       "ਫੁਹਾਰਾ ਇੱਕ ਖੁੰਝੇ ਦਿਨ ਲਈ ਬਾਗ਼ ਨੂੰ ਪਾਣੀ ਦਿੰਦਾ ਹੈ, ਤਾਂ ਜੋ ਬੂਟੇ ਕੱਲ੍ਹ ਤੱਕ ਜ਼ਿੰਦਾ ਰਹਿਣ। ਤੁਹਾਡੀ ਸਟ੍ਰੀਕ ਪਹਿਲਾਂ ਹੀ ਖ਼ਤਮ ਹੋ ਗਈ ਹੈ, ਅਤੇ ਫੁਹਾਰਾ ਇਸਨੂੰ ਵਾਪਸ ਨਹੀਂ ਲਿਆਉਂਦਾ।",
       "ਫੁਹਾਰੇ ਦੀ ਕੀਮਤ %1$lld ਬੀਜ ਹੈ ਅਤੇ ਤੁਹਾਡੇ ਕੋਲ %2$lld ਹਨ।",
-      "ਅੱਜ ਦੀ ਗੋਲੀ ਫੁਹਾਰੇ ਨੂੰ ਮੁਫ਼ਤ ਭਰਦੀ ਹੈ ਅਤੇ ਇੱਕ ਬੀਜ ਲਿਆਉਂਦੀ ਹੈ।",
+      "ਅੱਜ ਦਰਜ ਕਰਨ ਨਾਲ ਫੁਹਾਰਾ ਮੁਫ਼ਤ ਭਰਦਾ ਹੈ ਅਤੇ ਇੱਕ ਬੀਜ ਮਿਲਦਾ ਹੈ।",
       "%lld ਵਿੱਚ ਖਰੀਦੋ",
       {
         "_value": "%2$lld ਦੇ ਬਦਲੇ %#@cans@",
@@ -1550,7 +1550,7 @@
       "ঝারি একটি বাদ পড়া দিনের জন্য বাগানে জল দেয়। আপনার স্ট্রিক আগেই শেষ হয়ে গেছে, এবং ঝারি তা ফিরিয়ে আনে না।",
       "ঝারি একটি বাদ পড়া দিনের জন্য বাগানে জল দেয়, যাতে গাছগুলো আগামীকাল পর্যন্ত টিকে থাকে। আপনার স্ট্রিক আগেই শেষ হয়ে গেছে, এবং ঝারি তা ফিরিয়ে আনে না।",
       "ঝারির দাম %1$lld বীজ এবং আপনার কাছে %2$lld আছে।",
-      "আজকের পিলে ঝারি ফ্রিতে ভরে এবং একটি বীজ আনে।",
+      "আজকের টিকে ঝারি ফ্রিতে ভরে এবং একটি বীজ আনে।",
       "%lld-তে কিনুন",
       {
         "_value": "%2$lld-এর বদলে %#@cans@",
@@ -1595,7 +1595,7 @@
       "ଝାରି ଗୋଟିଏ ଛାଡ଼ି ଯାଇଥିବା ଦିନ ପାଇଁ ବଗିଚାକୁ ପାଣି ଦିଏ। ଆପଣଙ୍କ ଧାରା ପୂର୍ବରୁ ସମାପ୍ତ ହୋଇଗଲା, ଏବଂ ଝାରି ଏହାକୁ ଫେରାଇ ଆଣେ ନାହିଁ।",
       "ଝାରି ଗୋଟିଏ ଛାଡ଼ି ଯାଇଥିବା ଦିନ ପାଇଁ ବଗିଚାକୁ ପାଣି ଦିଏ, ଯାହାଫଳରେ ଗଛଗୁଡ଼ିକ ଆସନ୍ତାକାଲି ପର୍ଯ୍ୟନ୍ତ ବାଞ୍ଚନ୍ତି। ଆପଣଙ୍କ ଧାରା ପୂର୍ବରୁ ସମାପ୍ତ ହୋଇଗଲା, ଏବଂ ଝାରି ଏହାକୁ ଫେରାଇ ଆଣେ ନାହିଁ।",
       "ଝାରିର ମୂଲ୍ୟ %1$lld ମଞ୍ଜି ଏବଂ ଆପଣଙ୍କ ପାଖରେ %2$lld ଅଛି।",
-      "ଆଜିର ବଟିକା ଝାରିକୁ ମାଗଣାରେ ଭରିଦିଏ ଏବଂ ଗୋଟିଏ ମଞ୍ଜି ଆଣିଦିଏ।",
+      "ଆଜିର ଦର୍ଜ ଝାରିକୁ ମାଗଣାରେ ଭରିଦିଏ ଏବଂ ଗୋଟିଏ ମଞ୍ଜି ଆଣିଦିଏ।",
       "%lld ରେ କିଣନ୍ତୁ",
       {
         "_value": "%2$lld ବଦଳରେ %#@cans@",
@@ -1640,7 +1640,7 @@
       "நீர்க்குடம் ஒரு தவறிய நாளுக்கு தோட்டத்தை நீர் ஊற்றும். உங்கள் தொடர்ச்சி ஏற்கெனவே முடிந்துவிட்டது, நீர்க்குடம் அதைத் திரும்பக் கொண்டுவராது.",
       "நீர்க்குடம் ஒரு தவறிய நாளுக்கு தோட்டத்தை நீர் ஊற்றும், அதனால் செடிகள் நாளை வரை வாழும். உங்கள் தொடர்ச்சி ஏற்கெனவே முடிந்துவிட்டது, நீர்க்குடம் அதைத் திரும்பக் கொண்டுவராது.",
       "நீர்க்குடத்தின் விலை %1$lld விதைகள், உங்களிடம் %2$lld உள்ளன.",
-      "இன்றைய மாத்திரை நீர்க்குடத்தை இலவசமாக நிரப்பி ஒரு விதையைத் தரும்.",
+      "இன்றைய பதிவு நீர்க்குடத்தை இலவசமாக நிரப்பி ஒரு விதையைத் தரும்.",
       "%lldக்கு வாங்கு",
       {
         "_value": "%2$lldக்கு %#@cans@",
@@ -1685,7 +1685,7 @@
       "ఒక మిస్ అయిన రోజు కోసం డబ్బా తోటకు నీరు పోస్తుంది. మీ స్ట్రీక్ ఇప్పటికే ముగిసింది, డబ్బా దానిని తిరిగి తీసుకురాదు.",
       "ఒక మిస్ అయిన రోజు కోసం డబ్బా తోటకు నీరు పోస్తుంది, తద్వారా మొక్కలు రేపటి వరకు జీవిస్తాయి. మీ స్ట్రీక్ ఇప్పటికే ముగిసింది, డబ్బా దానిని తిరిగి తీసుకురాదు.",
       "డబ్బా ధర %1$lld విత్తనాలు, మీ వద్ద %2$lld ఉన్నాయి.",
-      "ఈరోజు మాత్ర డబ్బాను ఉచితంగా నింపి ఒక విత్తనాన్ని తెస్తుంది.",
+      "ఈరోజు నమోదు డబ్బాను ఉచితంగా నింపి ఒక విత్తనాన్ని తెస్తుంది.",
       "%lldకి కొనండి",
       {
         "_value": "%2$lldకి %#@cans@",
@@ -1730,7 +1730,7 @@
       "ಡಬ್ಬಿ ಒಂದು ತಪ್ಪಿದ ದಿನಕ್ಕೆ ತೋಟಕ್ಕೆ ನೀರು ಹಾಕುತ್ತದೆ. ನಿಮ್ಮ ಸರಣಿ ಈಗಾಗಲೇ ಮುಗಿದಿದೆ, ಮತ್ತು ಡಬ್ಬಿ ಅದನ್ನು ಹಿಂತಿರುಗಿಸುವುದಿಲ್ಲ.",
       "ಡಬ್ಬಿ ಒಂದು ತಪ್ಪಿದ ದಿನಕ್ಕೆ ತೋಟಕ್ಕೆ ನೀರು ಹಾಕುತ್ತದೆ, ಇದರಿಂದ ಸಸಿಗಳು ನಾಳೆಯವರೆಗೆ ಬದುಕುತ್ತವೆ. ನಿಮ್ಮ ಸರಣಿ ಈಗಾಗಲೇ ಮುಗಿದಿದೆ, ಮತ್ತು ಡಬ್ಬಿ ಅದನ್ನು ಹಿಂತಿರುಗಿಸುವುದಿಲ್ಲ.",
       "ಡಬ್ಬಿಯ ಬೆಲೆ %1$lld ಬೀಜಗಳು, ಮತ್ತು ನಿಮ್ಮಲ್ಲಿ %2$lld ಇವೆ.",
-      "ಇಂದಿನ ಮಾತ್ರೆ ಡಬ್ಬಿಯನ್ನು ಉಚಿತವಾಗಿ ತುಂಬಿಸಿ ಒಂದು ಬೀಜವನ್ನು ತರುತ್ತದೆ.",
+      "ಇಂದಿನ ದಾಖಲು ಡಬ್ಬಿಯನ್ನು ಉಚಿತವಾಗಿ ತುಂಬಿಸಿ ಒಂದು ಬೀಜವನ್ನು ತರುತ್ತದೆ.",
       "%lldಕ್ಕೆ ಖರೀದಿಸಿ",
       {
         "_value": "%2$lldಕ್ಕೆ %#@cans@",
@@ -1775,7 +1775,7 @@
       "പാത്രം ഒരു വിട്ടുപോയ ദിവസത്തിന് തോട്ടം നനയ്ക്കും. നിങ്ങളുടെ സ്ട്രീക്ക് ഇതിനകം അവസാനിച്ചു, പാത്രം അത് തിരികെ കൊണ്ടുവരില്ല.",
       "പാത്രം ഒരു വിട്ടുപോയ ദിവസത്തിന് തോട്ടം നനയ്ക്കും, അതിനാൽ ചെടികൾ നാളെ വരെ ജീവിക്കും. നിങ്ങളുടെ സ്ട്രീക്ക് ഇതിനകം അവസാനിച്ചു, പാത്രം അത് തിരികെ കൊണ്ടുവരില്ല.",
       "പാത്രത്തിന്റെ വില %1$lld വിത്തുകൾ, നിങ്ങളുടെ പക്കൽ %2$lld ഉണ്ട്.",
-      "ഇന്നത്തെ ഗുളിക പാത്രം സൗജന്യമായി നിറയ്ക്കുകയും ഒരു വിത്ത് നൽകുകയും ചെയ്യും.",
+      "ഇന്നത്തെ രേഖപ്പെടുത്തൽ പാത്രം സൗജന്യമായി നിറയ്ക്കുകയും ഒരു വിത്ത് നൽകുകയും ചെയ്യും.",
       "%lldക്ക് വാങ്ങുക",
       {
         "_value": "%2$lldക്ക് %#@cans@",
@@ -1817,7 +1817,7 @@
       "Penyiram menyirami kebun untuk satu hari yang terlewat. Rentetanmu sudah berakhir, dan penyiram tidak mengembalikannya.",
       "Penyiram menyirami kebun untuk satu hari yang terlewat, agar tanaman tetap hidup sampai besok. Rentetanmu sudah berakhir, dan penyiram tidak mengembalikannya.",
       "Penyiram berharga %1$lld benih dan kamu punya %2$lld.",
-      "Pil hari ini mengisi penyiram secara gratis dan membawa satu benih.",
+      "Check-in hari ini mengisi penyiram secara gratis dan membawa satu benih.",
       "Beli dengan %lld",
       {
         "_value": "%#@cans@ seharga %2$lld",
@@ -1856,7 +1856,7 @@
       "Penyiram menyiram taman untuk satu hari yang terlepas. Rentetan anda sudah tamat, dan penyiram tidak mengembalikannya.",
       "Penyiram menyiram taman untuk satu hari yang terlepas, supaya pokok hidup sampai esok. Rentetan anda sudah tamat, dan penyiram tidak mengembalikannya.",
       "Penyiram berharga %1$lld benih dan anda ada %2$lld.",
-      "Pil hari ini mengisi penyiram secara percuma dan membawa satu benih.",
+      "Pengesahan hari ini mengisi penyiram secara percuma dan membawa satu benih.",
       "Beli dengan %lld",
       {
         "_value": "%#@cans@ dengan harga %2$lld",
@@ -1895,7 +1895,7 @@
       "Bình tưới sẽ tưới vườn cho một ngày bị bỏ lỡ. Chuỗi ngày của bạn đã kết thúc, và bình tưới không đưa nó trở lại.",
       "Bình tưới sẽ tưới vườn cho một ngày bị bỏ lỡ, để cây sống được đến ngày mai. Chuỗi ngày của bạn đã kết thúc, và bình tưới không đưa nó trở lại.",
       "Một bình tưới có giá %1$lld hạt giống và bạn có %2$lld.",
-      "Viên thuốc hôm nay làm đầy bình tưới miễn phí và mang lại một hạt giống.",
+      "Điểm danh hôm nay làm đầy bình tưới miễn phí và mang lại một hạt giống.",
       "Mua với %lld",
       {
         "_value": "%#@cans@ với giá %2$lld",
@@ -1934,7 +1934,7 @@
       "บัวรดน้ำจะรดน้ำสวนแทนวันที่พลาดไปหนึ่งวัน สตรีคของคุณจบไปแล้ว และบัวรดน้ำไม่ได้นำมันกลับมา",
       "บัวรดน้ำจะรดน้ำสวนแทนวันที่พลาดไปหนึ่งวัน เพื่อให้ต้นไม้มีชีวิตอยู่ถึงวันพรุ่งนี้ สตรีคของคุณจบไปแล้ว และบัวรดน้ำไม่ได้นำมันกลับมา",
       "บัวรดน้ำราคา %1$lld เมล็ด และคุณมี %2$lld",
-      "ยาวันนี้เติมบัวรดน้ำให้ฟรีและนำเมล็ดมาให้หนึ่งเมล็ด",
+      "เช็กอินวันนี้เติมบัวรดน้ำให้ฟรีและได้เมล็ดหนึ่งเมล็ด",
       "ซื้อด้วย %lld",
       {
         "_value": "%#@cans@ ราคา %2$lld",
@@ -1973,7 +1973,7 @@
       "じょうろはお休みした1日分を庭にあげます。連続記録はすでに終わっていて、じょうろでは元に戻りません。",
       "じょうろはお休みした1日分を庭にあげるので、植物は明日まで生きられます。連続記録はすでに終わっていて、じょうろでは元に戻りません。",
       "じょうろは種%1$lld個で、あなたは%2$lld個持っています。",
-      "今日のピルでじょうろが無料で満たされ、種が1つ届きます。",
+      "今日の記録でじょうろが無料で満たされ、種が1つ届きます。",
       "%lldで買う",
       {
         "_value": "%2$lldで%#@cans@",
@@ -2012,7 +2012,7 @@
       "물뿌리개는 놓친 하루 몫으로 정원에 물을 줘요. 연속 기록은 이미 끝났고, 물뿌리개로도 되돌릴 수 없어요.",
       "물뿌리개는 놓친 하루 몫으로 정원에 물을 줘서 식물이 내일까지 살아요. 연속 기록은 이미 끝났고, 물뿌리개로도 되돌릴 수 없어요.",
       "물뿌리개는 씨앗 %1$lld개이고, 지금 %2$lld개 있어요.",
-      "오늘 약을 먹으면 물뿌리개가 무료로 차고 씨앗 1개가 생겨요.",
+      "오늘 체크하면 물뿌리개가 무료로 차고 씨앗 1개가 생겨요.",
       "%lld개로 구매",
       {
         "_value": "%2$lld개에 %#@cans@",
@@ -2051,7 +2051,7 @@
       "水壶会为漏掉的一天浇灌花园。你的连续打卡已经中断，水壶无法把它找回来。",
       "水壶会为漏掉的一天浇灌花园，让植物活到明天。你的连续打卡已经中断，水壶无法把它找回来。",
       "一个水壶要 %1$lld 颗种子，你现在有 %2$lld 颗。",
-      "今天服药后水壶会免费装满，还会带来一颗种子。",
+      "今天打卡后水壶会免费装满，还会带来一颗种子。",
       "用 %lld 购买",
       {
         "_value": "%2$lld 换%#@cans@",
@@ -2090,7 +2090,7 @@
       "水壺會為漏掉的一天澆灌花園。你的連續打卡已經中斷，水壺無法把它找回來。",
       "水壺會為漏掉的一天澆灌花園，讓植物活到明天。你的連續打卡已經中斷，水壺無法把它找回來。",
       "一個水壺要 %1$lld 顆種子，你現在有 %2$lld 顆。",
-      "今天服藥後水壺會免費裝滿，還會帶來一顆種子。",
+      "今天打卡後水壺會免費裝滿，還會帶來一顆種子。",
       "用 %lld 購買",
       {
         "_value": "%2$lld 換%#@cans@",

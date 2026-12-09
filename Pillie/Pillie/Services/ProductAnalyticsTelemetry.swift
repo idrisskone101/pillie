@@ -57,8 +57,16 @@ struct ProductAnalyticsTelemetry {
   // a guaranteed-fire event, not just the deep "how'd you hear" step that most installs
   // never reach. Attaching the persisted answer here `$set`s it on the person for every
   // user who has answered — including those who drop before completing onboarding (#140).
-  func appLaunched(source: AnalyticsSource? = nil) {
-    track(.appLaunched, source: source, acquisitionSource: acquisitionSource())
+  /// `garden` is the garden's person properties, nil with the garden switch off.
+  func appLaunched(source: AnalyticsSource? = nil, garden: GardenPersonState? = nil) {
+    analytics.track(
+      .appLaunched,
+      source: source,
+      acquisitionSource: acquisitionSource(),
+      garden: nil,
+      gardenPerson: garden,
+      isPlus: isPlus()
+    )
   }
 
   func appBecameActive() {
@@ -979,6 +987,19 @@ struct ProductAnalyticsTelemetry {
 
   func streakChanged(_ change: StreakChangeReport.Change) {
     analytics.track(.streakChanged, streakChange: change, isPlus: isPlus())
+  }
+
+  /// Sent only by `GardenStore`, which works out each event once (ENG-301). `person` rides it
+  /// as `$set`.
+  func garden(_ event: GardenEvent, person: GardenPersonState?) {
+    analytics.track(
+      event.analyticsEvent,
+      source: event.analyticsSource,
+      acquisitionSource: nil,
+      garden: event,
+      gardenPerson: person,
+      isPlus: isPlus()
+    )
   }
 
   func todayActionUndone() {

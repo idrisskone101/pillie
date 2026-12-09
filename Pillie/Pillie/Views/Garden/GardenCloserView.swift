@@ -183,7 +183,7 @@ private struct GardenCloserHint: View {
     @Environment(\.locale) private var locale
 
     private var key: String {
-        if scene.shears != nil { return hasDeadPlant ? "garden.shears.hint_dead" : "garden.shears.hint" }
+        if scene.shears != nil { return GardenHint.shearsKey(hasDeadPlant: hasDeadPlant) }
         return scene.can == nil ? "garden.closer.swipe" : "garden.closer.hold_can"
     }
 

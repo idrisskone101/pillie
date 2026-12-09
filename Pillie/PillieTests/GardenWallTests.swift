@@ -50,7 +50,7 @@ struct GardenWallTests {
         #expect(hint.hintKey == "garden.hint.drag_to_pour")
     }
 
-    @Test("Every plant watered: the can fills with tomorrow's pill")
+    @Test("Every plant watered: the can fills with tomorrow’s check-in")
     func allWatered() {
         var garden = Self.gardenAfterOnePill()
         garden.plant(.daisy, in: 0)
@@ -58,6 +58,19 @@ struct GardenWallTests {
         let hint = GardenHint(garden, rest: nil)
         #expect(hint == .allWatered)
         #expect(hint.hintKey == "garden.hint.fills_tomorrow")
+    }
+
+    @Test("With the shears up beside a living plant the row says to cut at the soil, and the can still reads full")
+    func shearsUp() {
+        var garden = Self.gardenAfterOnePill()
+        garden.plant(.daisy, in: 0)
+        let hint = GardenHint(garden, rest: nil, shearsAreLifted: true)
+        #expect(hint == .shears(.canFull(worn: nil), hasDeadPlant: false))
+        #expect(hint.statusKey == "garden.tool.shears")
+        #expect(hint.hintKey == "garden.shears.hint")
+        #expect(hint.can == .full)
+        #expect(hint.action == nil)
+        #expect(GardenHint(garden, rest: nil).action == .waterAll)
     }
 
     // MARK: - The wall
