@@ -934,6 +934,16 @@ struct GardenTests {
         #expect(garden.water == .full)
     }
 
+    @Test("Debug state: a half-planted wall of four shelves")
+    func debugStateAHalfPlantedWall() throws {
+        let garden = try Self.sample("shelves=4&planted=10")
+        #expect(garden.shelves == 4)
+        #expect(garden.plants.keys.sorted() == Array(0..<10))
+        #expect(Self.stages(garden).prefix(5) == [.planted, .sprout, .leaves, .budding, .grown])
+        #expect(garden.nextShelf == GardenShelf.Unlock(streak: 60, seeds: 60))
+        #expect(garden.water == .full)
+    }
+
     @Test("Debug state: waters itself")
     func debugStateWatersItself() throws {
         let garden = try Self.sample("itself=1")

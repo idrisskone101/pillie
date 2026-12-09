@@ -413,7 +413,12 @@ extension Garden {
     mutating func debugFillEveryPot(with kinds: [PlantKind], wateredOn day: DayStamp) {
         shelvesBought = GardenShelf.unlocks.count
         plants = [:]
-        for pot in 0..<potCount {
+        debugFill(pots: potCount, with: kinds, wateredOn: day)
+    }
+
+    /// Plants the first `count` pots of the open shelves, alternating `kinds`, at every stage in turn.
+    mutating func debugFill(pots count: Int, with kinds: [PlantKind], wateredOn day: DayStamp) {
+        for pot in 0..<min(count, potCount) {
             var plant = GardenPlant(kind: kinds[pot % kinds.count], plantedOn: day)
             for _ in 0..<pot % GardenPlant.Stage.allCases.count { _ = plant.water(on: day) }
             plants[pot] = plant
