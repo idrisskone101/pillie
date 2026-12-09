@@ -7,5 +7,7 @@ let package = Package(
     targets: [
         .target(name: "Pillie"),
         .testTarget(name: "PillieTests", dependencies: ["Pillie"]),
+        // The rule files again, linked in whole, so a release build times them without testability.
+        .executableTarget(name: "GardenBench"),
     ]
 )

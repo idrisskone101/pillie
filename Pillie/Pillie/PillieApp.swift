@@ -600,21 +600,7 @@ struct PillieApp: App {
 
         switch url.path {
         case "/garden":
-            let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems
-            let number = { (name: String) in query?.first(where: { $0.name == name })?.value.flatMap(Int.init) }
-            guard query?.first(where: { $0.name == "switch" })?.value != "off" else {
-                GardenSwitch.isOn = false
-                return
-            }
-            GardenSwitch.isOn = true
-            let sample = Garden.sample(
-                days: number("days") ?? 9,
-                missed: number("missed") ?? 0,
-                poured: query?.first(where: { $0.name == "water" })?.value == "poured",
-                today: DayStamp(store.today)
-            )
-            Garden.pendingSample = sample
-            NotificationCenter.default.post(name: .pillieDebugGarden, object: nil)
+            GardenStore.open(GardenDebugLink(url), today: DayStamp(store.today))
         case "/posthog-smoke":
             ProductAnalyticsTelemetry.live.appLaunched(source: .home)
             ProductAnalyticsTelemetry.live.onboardingStarted(step: .welcome)
