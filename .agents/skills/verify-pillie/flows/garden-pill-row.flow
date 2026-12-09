@@ -99,8 +99,10 @@ wait id shakeWeekRow 10
 shot hidden
 wait text "Taken today" 15
 
-# The row is a button: it checks in and opens the Garden tab. A selector tap waits for the row
-# to stop rising, which leaves it about a second before the ending confirms itself.
+# The row is a button: it checks in and opens the Garden tab. The ending confirms itself 2.3 s
+# after the week lands and a late tap does nothing, so the screen closes onto Today. A selector
+# tap waits for the row to stop rising and can land after that, so the tap goes to the row's
+# centre as soon as the row exists. Then the Garden pane is on screen and Today's is not.
 openurl pillie://debug/fixed-now?at=2026-09-22T15:00:00Z
 openurl "pillie://debug/garden?days=9&rest=1"
 wait id gardenSeedChip 15
@@ -109,9 +111,11 @@ tap --id homeTakeButton
 wait id shakeConfirmStage 10
 tap --id shakeTapToConfirmFallback
 wait id shakeGardenRow 10
-tap --id shakeGardenRow
+tap -x 201 -y 682
 gone id shakeConfirmStage 10
 wait id gardenSeedChip 15
+expect-not id homeGardenCard
+expect-not id homeUndoButton
 shot row-opens-garden
 tap --label Today
 wait text "Taken today" 10
