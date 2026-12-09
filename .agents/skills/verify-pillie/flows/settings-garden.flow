@@ -1,0 +1,93 @@
+# The Garden group in Settings (ENG-299, board sections 4 and 18). Waters itself runs on a
+# sample with plants and a full can: the can leaves the tray and the Home card. Show the garden
+# runs on a new real garden, because hiding settles from the pill log: off leaves three tabs, no
+# Home card and the Settings pane where it was; a pill taken while hidden pays its seed; on
+# brings the tab and the card back, and the Garden wall says what was saved. The clock is pinned
+# so today has a pill to take. The last lines unpin it and turn the garden switch off.
+launch
+openurl pillie://debug/fixed-now?at=2026-09-15T15:00:00Z
+openurl "pillie://debug/pill-pack?active=21&break=7&day=10&lang=en"
+wait id homeTakeButton 15
+
+openurl pillie://debug/garden?days=9
+wait id gardenCan 10
+tap --label Today
+wait text "plants to go" 10
+expect text "Water"
+shot home-card-with-the-can
+
+# The Garden group sits above More, near the foot of the page.
+tap --label Settings
+wait id settingsLanguageRow 10
+swipe --start-x 200 --start-y 650 --end-x 200 --end-y 250 --duration 0.6
+swipe --start-x 200 --start-y 650 --end-x 200 --end-y 250 --duration 0.6
+swipe --start-x 200 --start-y 650 --end-x 200 --end-y 250 --duration 0.6
+sleep 1
+wait id settingsGardenWatersItselfToggle 10
+expect id settingsGardenShowToggle
+expect text "Your pill waters the garden when you take it."
+expect text "Off hides it from Home and the tabs. Seeds keep adding up."
+shot garden-group
+
+tap --id settingsGardenWatersItselfToggle
+tap --id tabBarGarden
+wait text "Watered" 10
+expect-not id gardenCan
+shot waters-itself-no-can
+tap --label Today
+wait text "Watered" 10
+expect-not text "plants to go"
+shot waters-itself-home-card
+
+# Back to pouring: the can is in the tray again.
+tap --label Settings
+tap --id settingsGardenWatersItselfToggle
+tap --id tabBarGarden
+wait id gardenCan 10
+shot pouring-again
+
+openurl "pillie://debug/garden?switch=on&reset=1"
+wait label "Seeds, 5" 10
+tap --label Settings
+# A tap only lands on screen, so this one also proves the pane kept its place.
+tap --id settingsGardenShowToggle
+gone id tabBarGarden 10
+expect id tabBarToday
+expect id tabBarHistory
+expect id tabBarSettings
+expect-not id settingsGardenWatersItselfToggle
+expect id settingsGardenShowToggle
+sleep 1
+shot hidden-three-tabs
+
+tap --label Today
+wait id homeTakeButton 10
+expect-not id homeGardenCard
+shot hidden-no-card
+
+tap --id homeTakeButton
+wait text "Shake to check in" 10
+tap --id shakeTapToConfirmFallback
+wait id homeUndoButton 15
+expect-not id homeGardenCard
+shot hidden-pill-taken
+
+tap --label Settings
+tap --id settingsGardenShowToggle
+wait id tabBarGarden 10
+wait id settingsGardenWatersItselfToggle 10
+sleep 1
+shot shown-four-tabs
+
+tap --label Today
+wait id homeGardenCard 10
+shot shown-card-back
+
+tap --id tabBarGarden
+wait id gardenToast 5
+expect text "Just as you left it. 1 seed was saved."
+expect label "Seeds, 6"
+shot shown-toast
+
+openurl pillie://debug/fixed-now?at=off
+openurl pillie://debug/garden?switch=off

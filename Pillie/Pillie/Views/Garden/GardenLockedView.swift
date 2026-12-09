@@ -2,7 +2,7 @@ import SwiftData
 import SwiftUI
 
 /// The Garden tab's pane: the real wall normally, the locked screen with no Pillie Plus.
-/// `.off` (the switch off, or hidden) still shows `GardenView`; the hidden surface is ENG-299's.
+/// With the garden off there is no tab, so `.off` never draws.
 struct GardenTab: View {
     @Environment(GardenStore.self) private var gardenStore
 

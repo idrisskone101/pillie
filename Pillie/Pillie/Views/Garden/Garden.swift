@@ -38,6 +38,9 @@ struct Garden: Codable, Equatable {
     private var beganAhead: Bool?
     private(set) var watersItself = false
     private(set) var isHidden = false
+    /// The seeds held when the garden was hidden, so showing it again can say what was saved.
+    /// Nil while it shows. Optional so a garden saved without it still decodes.
+    private(set) var seedsWhenHidden: Int?
     /// No Pillie Plus.
     private(set) var isLocked = false
 
@@ -384,7 +387,14 @@ struct Garden: Codable, Equatable {
     /// Days lived hidden pay their seeds and do nothing to the plants, like days without Plus.
     @discardableResult
     mutating func setHidden(_ on: Bool, days: [GardenDay], today: DayStamp) -> [GardenChange] {
-        set(\.isHidden, on, days: days, today: today)
+        let wasHidden = isHidden
+        let changes = set(\.isHidden, on, days: days, today: today)
+        if !on {
+            seedsWhenHidden = nil
+        } else if !wasHidden {
+            seedsWhenHidden = seeds
+        }
+        return changes
     }
 
     /// The store's way in. `hasPlus` false freezes the garden before the days are settled; when it

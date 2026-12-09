@@ -14,6 +14,8 @@ struct SettingsView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
     @Environment(\.openURL) private var openURL
+    /// Nil while the garden switch is off.
+    @Environment(GardenStore.self) private var gardenStore: GardenStore?
     @State private var appeared = false
     @State private var hasAnimatedIn = false
     /// Pushed sub-screens. See `SettingsDestination.presentation`.
@@ -78,6 +80,8 @@ struct SettingsView: View {
                     .modifier(FadeInUp(appeared: appeared, delay: 0.15))
                 blockingSection
                     .modifier(FadeInUp(appeared: appeared, delay: 0.2))
+                gardenSection
+                    .modifier(FadeInUp(appeared: appeared, delay: 0.25))
                 moreSection
                     .modifier(FadeInUp(appeared: appeared, delay: 0.25))
                 #if DEBUG
@@ -285,6 +289,49 @@ struct SettingsView: View {
                     )
                     .accessibilityIdentifier("settingsAppBlockingRow")
                 }
+            }
+        }
+    }
+
+    /// Shown with the garden switch on, locked or not, so the tab can be hidden without Plus.
+    @ViewBuilder
+    private var gardenSection: some View {
+        if let gardenStore {
+            let garden = gardenStore.garden
+            section("garden.navigation.title") {
+                SettingsCard {
+                    // A frozen garden waters nothing, so the choice waits until it wakes.
+                    if !garden.isFrozen {
+                        SettingsToggleRow(
+                            glyph: .pill,
+                            tone: .sage,
+                            title: string("settings.garden.waters_itself.title"),
+                            detail: string("settings.garden.waters_itself.body"),
+                            isOn: Binding(
+                                get: { gardenStore.garden.watersItself },
+                                set: { gardenStore.setWatersItself($0) }
+                            )
+                        )
+                        .accessibilityIdentifier("settingsGardenWatersItselfToggle")
+                        .transition(.opacity)
+                        SettingsRowDivider()
+                    }
+                    SettingsToggleRow(
+                        glyph: .pottedPlant,
+                        tone: .sage,
+                        title: string("settings.garden.show.title"),
+                        detail: string("settings.garden.show.body"),
+                        isOn: Binding(
+                            get: { !gardenStore.garden.isHidden },
+                            set: { gardenStore.setHidden(!$0, from: store) }
+                        )
+                    )
+                    .accessibilityIdentifier("settingsGardenShowToggle")
+                }
+                .animation(
+                    PillieMotion.animation(for: .standard, accessibilityReduceMotion: accessibilityReduceMotion),
+                    value: garden.isFrozen
+                )
             }
         }
     }

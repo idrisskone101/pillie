@@ -219,14 +219,15 @@ status row's words):
 | Five shelves open | `pillie://debug/garden?shelves=5&seeds=31` | Seeds, 31 | Twenty-five | Can is full |
 | A full wall of thirty | `pillie://debug/garden?full=1` | Seeds, 2 | `#gardenPot0` "Daisy, Seed", `#gardenPot1` "Tomato, Sprout", `#gardenPot4` "Daisy, In bloom", `#gardenPot29` "Tomato, Ripe" | Can is full |
 | Waters itself | `pillie://debug/garden?itself=1` | Seeds, 2 | `#gardenPot2` "Daisy, Bud" | Watered, or Watered at the time today's pill was taken. No `#gardenCan` |
-| Hidden | `pillie://debug/garden?hidden=1` | Seeds, 2 | `#gardenPot2` "Daisy, Leaves" | All watered |
+| Hidden | `pillie://debug/garden?hidden=1` | No Garden tab and no Home card: the link leaves the tab on show as it is | | |
 | No Pillie Plus | `pillie://debug/garden?plus=off` | Seeds, 2 | Not reachable: `GardenLockedView` replaces the wall and tray (below) | n/a |
 | The real garden | `pillie://debug/garden?switch=on` | The saved garden's | The saved garden's | Follows the log |
 | A new real garden | `pillie://debug/garden?switch=on&reset=1` | Seeds, 5, or 6 if today is logged | Every one "Empty pot", five unless the current streak opens more shelves | You have 5 seeds, or Nothing to water once today is logged, or the shelves a streak opened (`garden-first.flow`) |
 
-A hidden garden reads "All watered" because no plant can take water; with no Pillie Plus the
-tab shows its own locked screen instead (below). Hiding does not yet
-remove the tab or the Home card: that screen is a later ticket. `GardenTests`, `GardenMissedTests` and
+With no Pillie Plus the tab shows its own locked screen (below). A hidden garden has no
+tab and no Home card (ENG-299); `MainTabs` works the tabs out from the garden store, and a link
+or the Home card never selects a tab that is not shown. Settings turns it back on
+(`features/settings.md`), and the wall's toast says what was saved. `GardenTests`, `GardenMissedTests` and
 `GardenFirstDaysTests` build every state above from the same parser, so the table's values are proved on Linux.
 
 ## Locked (no Pillie Plus)

@@ -12,26 +12,29 @@ import os
 /// each tab it crosses, and selects the nearest tab when it lifts.
 struct TabCapsuleTouch: UIViewRepresentable {
     var capsule: TabCapsuleControl
+    var tabs: [PillieTab]
     var onSelect: (PillieTab, TabSelectionGesture) -> Void
 
     func makeUIView(context: Context) -> TabCapsuleTouchPad {
-        TabCapsuleTouchPad(capsule: capsule, layout: layout(in: context), onSelect: onSelect)
+        TabCapsuleTouchPad(capsule: capsule, tabs: tabs, layout: layout(in: context), onSelect: onSelect)
     }
 
     func updateUIView(_ pad: TabCapsuleTouchPad, context: Context) {
+        pad.tabs = tabs
         pad.layout = layout(in: context)
         pad.onSelect = onSelect
     }
 
     private func layout(in context: Context) -> TabCapsuleLayout {
         TabCapsuleLayout(
-            tabCount: PillieTab.shown.count,
+            tabCount: tabs.count,
             isRightToLeft: context.environment.layoutDirection == .rightToLeft
         )
     }
 }
 
 final class TabCapsuleTouchPad: UIView {
+    var tabs: [PillieTab]
     var layout: TabCapsuleLayout
     var onSelect: (PillieTab, TabSelectionGesture) -> Void
     private let capsule: TabCapsuleControl
@@ -40,10 +43,12 @@ final class TabCapsuleTouchPad: UIView {
 
     init(
         capsule: TabCapsuleControl,
+        tabs: [PillieTab],
         layout: TabCapsuleLayout,
         onSelect: @escaping (PillieTab, TabSelectionGesture) -> Void
     ) {
         self.capsule = capsule
+        self.tabs = tabs
         self.layout = layout
         self.onSelect = onSelect
         super.init(frame: .zero)
@@ -82,8 +87,7 @@ final class TabCapsuleTouchPad: UIView {
     }
 
     private func tab(at position: Int) -> PillieTab? {
-        let shown = PillieTab.shown
-        return shown.indices.contains(position) ? shown[position] : nil
+        tabs.indices.contains(position) ? tabs[position] : nil
     }
 
     /// One light tick for each tab the pill crosses.

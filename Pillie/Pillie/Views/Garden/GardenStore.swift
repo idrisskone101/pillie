@@ -22,6 +22,9 @@ final class GardenStore {
     /// Where planting starts on a debug sample. The Garden screen takes it and sets it back to nil.
     /// Only a Debug build's link sets it.
     var debugPlanting: GardenPlanting?
+    /// Seeds earned while the garden was hidden, for the line the Garden screen shows the next time
+    /// it is on screen after being shown again. The screen takes it and sets it back to nil.
+    var seedsSavedToast: Int?
 
     /// What the tab shows. The one place this is worked out for the app.
     var access: GardenAccess {
@@ -137,7 +140,10 @@ final class GardenStore {
 
     func setHidden(_ on: Bool, from store: PillStore) {
         let (days, today) = gardenDays(from: store)
+        let held = garden.seedsWhenHidden
         change { $0.setHidden(on, days: days, today: today) }
+        // Counted after showing, which first settles any day the hidden garden had not seen.
+        seedsSavedToast = on ? nil : held.map { max(0, garden.seeds - $0) }
     }
 
     /// What today's pill does for the garden, for the pill taken screen, which opens before the

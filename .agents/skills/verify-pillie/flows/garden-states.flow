@@ -67,7 +67,9 @@ expect-not id gardenCan
 shot waters-itself
 
 openurl pillie://debug/garden?hidden=1
-wait text "All watered" 10
+gone id tabBarGarden 10
+wait id homeTakeButton 10
+expect-not id homeGardenCard
 shot hidden
 
 openurl pillie://debug/garden?plus=off

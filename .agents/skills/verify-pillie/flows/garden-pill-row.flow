@@ -90,7 +90,7 @@ wait text "Taken today" 15
 # second into the 2.3 s ending, past the row's 0.7 s delay, so the shot is the proof.
 openurl pillie://debug/fixed-now?at=2026-09-21T15:00:00Z
 openurl "pillie://debug/garden?days=9&rest=1&hidden=1"
-wait id gardenSeedChip 15
+gone id tabBarGarden 10
 tap --label Today
 tap --id homeTakeButton
 wait id shakeConfirmStage 10

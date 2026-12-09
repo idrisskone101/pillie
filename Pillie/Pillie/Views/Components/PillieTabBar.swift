@@ -12,6 +12,8 @@ import UIKit
 /// or a drag along the bar like the system tab bar. The buttons here are what
 /// VoiceOver and the flows find.
 struct PillieTabBar: View {
+    /// In order. A change of tabs builds the bar again (`MainTabs`).
+    let tabs: [PillieTab]
     let selectedTab: PillieTab
     let onSelect: (PillieTab, TabSelectionGesture) -> Void
     /// Tabs that show an unread pip on their icon. Owned by the caller so the
@@ -23,7 +25,7 @@ struct PillieTabBar: View {
 
     var body: some View {
         HStack(spacing: TabCapsuleLayout.tabGap) {
-            ForEach(PillieTab.shown, id: \.rawValue) { tab in
+            ForEach(tabs, id: \.rawValue) { tab in
                 Button {
                     onSelect(tab, .tap)
                 } label: {
@@ -54,7 +56,7 @@ struct PillieTabBar: View {
         // The pad covers the capsule and nothing else. Outside it, touches
         // reach the page underneath.
         .overlay {
-            TabCapsuleTouch(capsule: capsule, onSelect: onSelect)
+            TabCapsuleTouch(capsule: capsule, tabs: tabs, onSelect: onSelect)
                 .accessibilityHidden(true)
         }
         .padding(.top, TabCapsuleLayout.topInset)
@@ -62,6 +64,7 @@ struct PillieTabBar: View {
         .frame(maxWidth: .infinity)
         .background {
             TabCapsule(
+                tabs: tabs,
                 selectedTab: selectedTab,
                 calmMotion: calmMotion,
                 control: capsule
@@ -92,13 +95,6 @@ enum PillieTab: Int, CaseIterable {
     case history
     case garden
     case settings
-
-    /// The tabs on the bar, in order. The capsule and the panes count positions in this.
-    static var shown: [PillieTab] {
-        GardenSwitch.isOn ? allCases : allCases.filter { $0 != .garden }
-    }
-
-    var position: Int { Self.shown.firstIndex(of: self) ?? 0 }
 
     func label(locale: Locale = PillieLocalization.appLocale) -> String {
         switch self {
@@ -148,8 +144,8 @@ final class TabCapsuleControl {
     /// A screen of the pane itself is over the bar, which lets touches through to it.
     private(set) var isOutOfReach = false
 
-    func select(_ tab: PillieTab, animated: Bool) {
-        view?.select(index: tab.position, animated: animated)
+    func select(position: Int, animated: Bool) {
+        view?.select(index: position, animated: animated)
     }
 
     /// A screen grows over the capsule, or shrinks back off it (ENG-266).
@@ -162,6 +158,7 @@ final class TabCapsuleControl {
 }
 
 private struct TabCapsule: UIViewRepresentable {
+    var tabs: [PillieTab]
     var selectedTab: PillieTab
     var calmMotion: Bool
     var control: TabCapsuleControl
@@ -169,22 +166,23 @@ private struct TabCapsule: UIViewRepresentable {
     func makeUIView(context: Context) -> TabCapsuleView {
         let view = TabCapsuleView(
             style: style(in: context),
-            glyphs: PillieTab.shown.map(\.glyph)
+            glyphs: tabs.map(\.glyph)
         )
         control.view = view
-        view.select(index: selectedTab.position, animated: false)
+        view.select(index: tabs.firstIndex(of: selectedTab) ?? 0, animated: false)
         return view
     }
 
+    // The control is not pointed at `view` here: when the tabs change, the bar being replaced
+    // still gets a last update after its replacement is made, and would take the control back.
     func updateUIView(_ view: TabCapsuleView, context: Context) {
-        control.view = view
         view.adopt(style(in: context))
     }
 
     private func style(in context: Context) -> TabCapsuleView.Style {
         TabCapsuleView.Style(
             layout: TabCapsuleLayout(
-                tabCount: PillieTab.shown.count,
+                tabCount: tabs.count,
                 isRightToLeft: context.environment.layoutDirection == .rightToLeft
             ),
             reduceTransparency: context.environment.accessibilityReduceTransparency,
@@ -219,18 +217,24 @@ private struct MainTabs: View {
     @Environment(\.modelContext) private var modelContext
     private let performanceTier = PerformanceTier.current
 
+    /// The garden's tab shows unless the garden is off. A locked garden keeps it.
+    private var tabs: [PillieTab] {
+        (garden?.access ?? .off) == .off ? PillieTab.allCases.filter { $0 != .garden } : PillieTab.allCases
+    }
+
     var body: some View {
         ZStack(alignment: .bottom) {
             // Every pane stays alive inside a UIKit container so a tab switch
             // never rebuilds a screen, and the slide itself is a Core Animation
             // transform — committed once, interpolated off the main thread.
             TabPaneContainer(
+                tabs: tabs,
                 selectedTab: selectedTab,
                 crossfades: crossfadesTabs,
                 duration: tabTransitionDuration,
                 onEdgeSwipe: navigateTab(by:),
-                onTransitionStart: { tab, _, animated in
-                    tabCapsule.select(tab, animated: animated)
+                onTransitionStart: { [tabs] tab, _, animated in
+                    tabCapsule.select(position: tabs.firstIndex(of: tab) ?? 0, animated: animated)
                 },
                 makePane: pane(for:)
             )
@@ -239,12 +243,15 @@ private struct MainTabs: View {
             .ignoresSafeArea()
 
             PillieTabBar(
+                tabs: tabs,
                 selectedTab: selectedTab,
                 onSelect: { tab, gesture in switchTab(to: tab, ticks: gesture == .tap) },
                 badgedTabs: historyDiscoveryDismissed ? [] : [.history],
                 calmMotion: crossfadesTabs,
                 capsule: tabCapsule
             )
+            // The capsule takes its icons once, so a garden hidden or shown again builds a new bar.
+            .id(tabs)
             .allowsHitTesting(!tabCapsule.isOutOfReach)
             .accessibilityHidden(tabCapsule.isOutOfReach)
         }
@@ -252,6 +259,7 @@ private struct MainTabs: View {
         .background { if let garden { GardenFollower(garden: garden) } }
         .ignoresSafeArea(.container, edges: .bottom)
         .onChange(of: selectedTab, initial: true) { garden?.isShowing = selectedTab == .garden }
+        .onChange(of: tabs) { if !tabs.contains(selectedTab) { selectedTab = .home } }
         .onChange(of: garden?.garden.coveredDays, initial: true) { old, new in
             store.canCoveredDays = new ?? []
             if (new?.count ?? 0) > (old?.count ?? 0) {
@@ -259,7 +267,7 @@ private struct MainTabs: View {
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: .pillieOpenTab)) { note in
-            guard let tab = note.object as? PillieTab, PillieTab.shown.contains(tab) else { return }
+            guard let tab = note.object as? PillieTab, tabs.contains(tab) else { return }
             switchTab(to: tab)
         }
         #if DEBUG
@@ -325,7 +333,7 @@ private struct MainTabs: View {
         guard let garden, let request = GardenStore.pendingDebug else { return }
         GardenStore.pendingDebug = nil
         garden.take(request)
-        switchTab(to: .garden)
+        if tabs.contains(.garden) { switchTab(to: .garden) }
     }
     #endif
 
@@ -383,7 +391,7 @@ private struct MainTabs: View {
     // MARK: - Edge Swipe
 
     private func navigateTab(by offset: Int) {
-        let allTabs = PillieTab.shown
+        let allTabs = tabs
         guard !tabCapsule.isOutOfReach, let idx = allTabs.firstIndex(of: selectedTab) else { return }
         let newIndex = idx + offset
         guard allTabs.indices.contains(newIndex) else { return }

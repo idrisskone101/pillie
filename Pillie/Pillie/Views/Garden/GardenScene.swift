@@ -198,7 +198,11 @@ final class GardenScene {
 
     func start() {
         guard link == nil else { return }
-        let link = CADisplayLink(target: DisplayLinkTarget { [weak self] link in self?.tick(link) }, selector: #selector(DisplayLinkTarget.tick))
+        // A pane torn down while it shows (the garden hidden) never gets to call `stop`.
+        let link = CADisplayLink(target: DisplayLinkTarget { [weak self] link in
+            guard let self else { return link.invalidate() }
+            tick(link)
+        }, selector: #selector(DisplayLinkTarget.tick))
         // The prototype's push, drag and landing numbers are per 60 Hz frame, so the garden runs at 60.
         link.preferredFrameRateRange = CAFrameRateRange(minimum: 60, maximum: 60, preferred: 60)
         link.add(to: .main, forMode: .common)
