@@ -1,58 +1,21 @@
 import Foundation
 
-/// The plants, as tables of chains, heads and fruit. A new plant is a new recipe here.
+/// How each plant is built. A plant is one file in `Recipes/`, and its batch's table names it.
 enum PlantRecipe {
-    static func body(_ species: PlantSpecies, parts: PlantParts) -> RigBody {
-        switch species {
-        case .daisy: daisy(parts: parts)
-        case .tomato: tomato(parts: parts)
-        }
+    typealias Build = (PlantParts) -> RigBody
+
+    /// Every plant the rig can draw. Each batch keeps its own table in its own file, so two batches
+    /// can be written at the same time without touching the same lines.
+    static let all: [PlantKind: Build] = [firstBatch, secondBatch, thirdBatch].reduce(into: [:]) { all, batch in
+        all.merge(batch) { first, _ in first }
     }
 
-    static func daisy(parts: PlantParts) -> RigBody {
-        var b = RigBody(parts: parts, seed: 7, start: .seeds, habit: .soft)
-        let s0 = b.stem(lengths: [0, 26, 54, 150, 200], lean: -0.04, curve: 0.10, w0: 6.4, w1: 4.6, f: 1.45)
-        b.head(on: s0, size: 1, bud: 2.2...3.0, opening: 3.12...3.95, tilt: 0.06)
-        let s1 = b.stem(lengths: [0, 0, 0, 92, 150], lean: 0.40, curve: 0.22, w0: 5.4, w1: 4, f: 1.7, dx: 3)
-        b.head(on: s1, size: 0.8, bud: 2.55...3.2, opening: 3.3...3.98, tilt: 0.2)
-        let s2 = b.stem(lengths: [0, 0, 0, 64, 112], lean: -0.40, curve: -0.14, w0: 5.2, w1: 3.8, f: 1.85, dx: -3)
-        b.head(on: s2, size: 0.72, bud: 2.75...3.3, opening: 3.4...4.0, tilt: -0.22)
-        b.leaf(on: s0, "sprout", at: .tip, side: -1, a0: -0.80, size: 0.156, on: 0.3...1, off: 1.5...2.1)
-        b.leaf(on: s0, "sprout", at: .tip, side: 1, a0: 0.80, size: 0.156, on: 0.4...1, off: 1.5...2.1)
-        b.leaf(on: s0, "leafA", at: .distance(3), side: -1, a0: -1.02, size: 0.294, on: 1.05...2.0, z: -1)
-        b.leaf(on: s0, "leafB", at: .distance(3), side: 1, a0: 0.84, size: 0.288, on: 1.15...2.0, z: -1)
-        b.leaf(on: s0, "leafB", at: .distance(2), side: -1, a0: -1.34, size: 0.21, on: 1.7...2.7, z: -1)
-        b.leaf(on: s0, "leafA", at: .distance(2), side: 1, a0: 1.30, size: 0.216, on: 1.8...2.8, z: -1)
-        b.leaf(on: s0, "leafC", at: .distance(6), side: -1, a0: -0.42, size: 0.285, on: 1.4...2.3)
-        b.leaf(on: s0, "leafC", at: .distance(6), side: 1, a0: 0.50, size: 0.264, on: 1.5...2.4)
-        b.leaf(on: s0, "stemleaf", at: .distance(78), side: 1, a0: 0.62, size: 0.062, on: 2.5...3.2, n: 2, curl: 0.3)
-        b.leaf(on: s0, "stemleaf", at: .distance(112), side: -1, a0: -0.58, size: 0.054, on: 2.8...3.5, n: 2, curl: 0.3)
-        b.leaf(on: s1, "stemleaf", at: .distance(58), side: 1, a0: 0.6, size: 0.05, on: 3.0...3.6, n: 2, curl: 0.3)
-        return b
-    }
+    /// The plants the rig can draw, in the plant table's order.
+    static let drawn = PlantKind.allCases.filter { all[$0] != nil }
 
-    static func tomato(parts: PlantParts) -> RigBody {
-        var b = RigBody(parts: parts, seed: 10, start: .seeds, habit: .soft)
-        let st = b.stem(lengths: [0, 24, 104, 172, 208], lean: 0.03, curve: -0.10, w0: 8.4, w1: 5, f: 1.25,
-                        n: 7, kink: 0.16, hook: 0.6)
-        b.leaf(on: st, "sprout", at: .tip, side: -1, a0: -0.8, size: 0.15, on: 0.3...1, off: 1.4...2.0)
-        b.leaf(on: st, "sprout", at: .tip, side: 1, a0: 0.8, size: 0.15, on: 0.4...1, off: 1.4...2.0)
-        b.compound(on: st, at: .distance(34), side: -1, a0: -1.12, length: 44, on: 1.2...2.0, z: -1, size: 1.05)
-        b.compound(on: st, at: .distance(60), side: 1, a0: 1.05, length: 46, on: 1.4...2.2, z: -1, size: 1.08)
-        b.compound(on: st, at: .distance(98), side: -1, a0: -0.98, length: 40, on: 1.9...2.8, z: -1)
-        b.compound(on: st, at: .distance(130), side: 1, a0: 0.95, length: 38, on: 2.3...3.1, z: -1, size: 0.95)
-        b.compound(on: st, at: .distance(164), side: -1, a0: -0.85, length: 32, on: 2.8...3.5, z: 1, size: 0.85)
-        b.compound(on: st, at: .tip, side: 1, a0: 0.14, length: 34, on: 1.6...2.5, z: 1, size: 0.9)
-        b.leaf(on: st, "tflower", at: .distance(186), side: -1, a0: -0.75, size: 0.058, on: 2.4...3.0, off: 3.6...4.0, n: 2, curl: 0.2)
-        b.leaf(on: st, "tflower", at: .distance(196), side: 1, a0: 0.62, size: 0.052, on: 2.6...3.1, n: 2, curl: 0.2)
-        b.fruit(on: st, at: 84, side: 1, out: 42, size: 0.48, green: 2.5...3.3, ripe: 3.3...3.85)
-        b.fruit(on: st, at: 116, side: -1, out: 40, size: 0.52, green: 2.7...3.4, ripe: 3.4...3.92)
-        b.fruit(on: st, at: 148, side: 1, out: 30, size: 0.4, green: 2.9...3.6, ripe: 3.55...4.0)
-        b.fruit(on: st, at: 66, side: -1, out: 36, size: 0.46, green: 2.6...3.3, ripe: 3.35...3.9)
-        b.fruit(on: st, at: 102, side: 1, out: 26, size: 0.4, green: 2.8...3.45, ripe: 3.45...3.95)
-        b.fruit(on: st, at: 136, side: -1, out: 28, size: 0.42, green: 2.95...3.6, ripe: 3.6...4.0)
-        b.fruit(on: st, at: 172, side: 1, out: 22, size: 0.33, green: 3.1...3.7, ripe: 3.7...4.05)
-        return b
+    /// The plant table has this plant, and no batch has drawn it yet.
+    struct NotDrawn: Error, Equatable {
+        let kind: PlantKind
     }
 }
 
@@ -114,14 +77,23 @@ struct RigBody {
                             spring: .init(n: n, f: f, zeta: 0.24, lim: 1.7), z: z))
     }
 
+    /// A thin bare stalk off a stem, for a leaf of leaflets or a flower held out on its own.
+    @discardableResult
+    mutating func rachis(on stem: RigChain, at anchor: RigChain.Anchor, side: Double, a0: Double, length: Double,
+                         on: ClosedRange<Double>, z: Double = 1, w0: Double = 3.1, w1: Double = 2.1, f: Double = 2.2,
+                         colors: TubeColors = .green) -> RigChain {
+        let spec = RigChain.Rachis(length: length, anchor: anchor, side: side, a0: a0, on: on)
+        return add(RigChain(kind: .rachis(spec), id: chains.count, parent: stem,
+                            spring: .init(n: 3, f: f, zeta: 0.22, lim: 1.6), w0: w0, w1: w1, z: z, colors: colors))
+    }
+
     /// A leaf made of leaflets: a thin stalk carrying each one on its own spring.
     @discardableResult
     mutating func compound(on stem: RigChain, at anchor: RigChain.Anchor, side: Double, a0: Double, length: Double,
                            on: ClosedRange<Double>, z: Double = 1, size: Double = 1, kit: [Leaflet] = Leaflet.tomato,
                            w0: Double = 3.1, w1: Double = 2.1, f: Double = 2.2, colors: TubeColors = .green) -> RigChain {
-        let spec = RigChain.Rachis(length: length, anchor: anchor, side: side, a0: a0, on: on)
-        let rachis = add(RigChain(kind: .rachis(spec), id: chains.count, parent: stem,
-                                  spring: .init(n: 3, f: f, zeta: 0.22, lim: 1.6), w0: w0, w1: w1, z: z, colors: colors))
+        let rachis = rachis(on: stem, at: anchor, side: side, a0: a0, length: length, on: on, z: z, w0: w0, w1: w1, f: f,
+                            colors: colors)
         for leaflet in kit {
             let ends = leaflet.side == 0
             leaf(on: rachis, leaflet.part, at: .fraction(leaflet.frac), side: ends ? side : leaflet.side,
@@ -129,6 +101,16 @@ struct RigBody {
                  on: (on.lowerBound + 0.15 * leaflet.frac)...(on.upperBound + 0.1), z: z, n: 2, curl: 0.1, f: 3.4)
         }
         return rachis
+    }
+
+    /// A leaf each side of a stalk at the same height, the right one a moment later.
+    mutating func pair(on stem: RigChain, at distance: Double, _ left: String, _ right: String, length: Double,
+                       on: ClosedRange<Double>, angle: Double, curl: Double, z: Double = 1) {
+        for side in [-1.0, 1.0] {
+            let name = side < 0 ? left : right
+            leaf(on: stem, name, at: .distance(distance), side: side, a0: side * angle, size: size(name, length: length),
+                 on: (on.lowerBound + (side > 0 ? 0.08 : 0))...on.upperBound, z: z, curl: curl, f: 3)
+        }
     }
 
     mutating func head(on stem: RigChain, kit: HeadKit = .daisy, size: Double, bud: ClosedRange<Double>,

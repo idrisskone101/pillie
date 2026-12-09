@@ -14,8 +14,8 @@ swiftc="${SWIFTC:-$(command -v swiftc || echo /opt/swift/usr/bin/swiftc)}"
 out="${TMPDIR:-/tmp}/garden-rig"
 mkdir -p "$out"
 
-sources=()
-for f in "$plant"/*.swift; do
+sources=("$app/Views/Garden/PlantKind.swift")
+for f in "$plant"/*.swift "$plant"/Recipes/*.swift; do
   grep -q '^import SwiftUI' "$f" || sources+=("$f")
 done
 "$swiftc" -O -swift-version 5 -module-name GardenRig -o "$out/swift-dump" "${sources[@]}" "$here/swift-dump/main.swift"

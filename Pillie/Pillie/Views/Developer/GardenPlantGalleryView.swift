@@ -2,23 +2,26 @@
 import SwiftUI
 
 /// `pillie://debug/plants?plant=tomato&stage=4&dry=2`: any plant at any stage and condition, on a pot.
+/// `pillie://debug/plants?sheet=1` puts every plant on one screen instead, at that stage and condition.
 /// A finger bends it, the shears cut it, and Water rains on it, which also grows back what was cut.
 /// The strip under the pot is one row of the board "Every plant, every state": the five stages, then
 /// the four conditions a grown plant passes through.
 struct GardenPlantGalleryView: View {
     struct Route: Identifiable {
-        var species = PlantSpecies.daisy
+        var kind = PlantKind.daisy
         var stage = GardenPlantGalleryPot.stages.count - 1
         var dryness = 0
-        var id: String { "\(species.rawValue)-\(stage)-\(dryness)" }
+        var showsEveryPlant = false
+        var id: String { "\(kind.rawValue)-\(stage)-\(dryness)-\(showsEveryPlant)" }
 
         init() {}
 
         init(url: URL) {
             let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
             func value(_ name: String) -> String? { query.first { $0.name == name }?.value }
-            species = value("plant").flatMap(PlantSpecies.init(rawValue:)) ?? .daisy
+            kind = value("plant").flatMap(PlantKind.init(rawValue:)) ?? .daisy
             stage = value("stage").flatMap(Int.init).map { min(max($0, 0), GardenPlantGalleryPot.stages.count - 1) } ?? GardenPlantGalleryPot.stages.count - 1
+            showsEveryPlant = value("sheet") == "1"
             dryness = value("dry").flatMap(Int.init).map { min(max($0, 0), GardenPlantGalleryPot.conditions.count - 1) } ?? 0
         }
     }
@@ -28,9 +31,10 @@ struct GardenPlantGalleryView: View {
         case shears = "Shears"
     }
 
-    @State private var species: PlantSpecies
+    @State private var kind: PlantKind
     @State private var stage: Int
     @State private var dryness: Int
+    private let showsEveryPlant: Bool
     @State private var tool = Tool.finger
     @State private var resting = false
     @State private var pot = GardenPlantGalleryPot()
@@ -38,16 +42,33 @@ struct GardenPlantGalleryView: View {
     @Environment(\.dismiss) private var dismiss
 
     init(route: Route) {
-        _species = State(initialValue: route.species)
+        _kind = State(initialValue: route.kind)
         _stage = State(initialValue: route.stage)
         _dryness = State(initialValue: route.dryness)
+        showsEveryPlant = route.showsEveryPlant
     }
 
     var body: some View {
+        if showsEveryPlant {
+            GardenPlantGallerySheet(state: .init(stage: stage, dryness: dryness))
+        } else {
+            onePlant
+        }
+    }
+
+    private var onePlant: some View {
         VStack(spacing: 16) {
             VStack(spacing: 16) {
                 // The pot stays out of the scroll view, so a drag on it is always a finger on the plant.
-                picker("plantGallerySpecies", selection: $species, options: PlantSpecies.allCases) { $0.rawValue.capitalized }
+                Picker(selection: $kind) {
+                    ForEach(PlantRecipe.drawn, id: \.self) { kind in
+                        Text(verbatim: kind.rawValue.capitalized).tag(kind)
+                    }
+                } label: {
+                    Text(verbatim: "Plant")
+                }
+                .pickerStyle(.menu)
+                .accessibilityIdentifier("plantGalleryKind")
                 plant
             }
             .padding(.horizontal, PillieTheme.screenHorizontalPadding)
@@ -79,7 +100,7 @@ struct GardenPlantGalleryView: View {
                     Text(verbatim: "Every state")
                         .font(.pillie(14, weight: .semibold))
                         .foregroundStyle(PillieTheme.textMuted)
-                    GardenPlantGalleryStrip(species: species) { state in
+                    GardenPlantGalleryStrip(kind: kind) { state in
                         stage = state.stage
                         dryness = state.dryness
                     }
@@ -101,8 +122,8 @@ struct GardenPlantGalleryView: View {
                 }
             }
         }
-        .task(id: Route.key(species, stage, dryness)) {
-            pot.show(species, stage: stage, dryness: dryness)
+        .task(id: Route.key(kind, stage, dryness)) {
+            pot.show(kind, stage: stage, dryness: dryness)
             resting = false
         }
         .task {
@@ -141,7 +162,7 @@ struct GardenPlantGalleryView: View {
                 }
         )
         .accessibilityElement()
-        .accessibilityLabel(Text(verbatim: "\(species.rawValue), \(GardenPlantGalleryPot.stages[stage]), \(GardenPlantGalleryPot.conditions[dryness])"))
+        .accessibilityLabel(Text(verbatim: "\(kind.rawValue), \(GardenPlantGalleryPot.stages[stage]), \(GardenPlantGalleryPot.conditions[dryness])"))
         .accessibilityValue(Text(verbatim: resting ? "Resting" : "Moving"))
         .accessibilityIdentifier("plantGalleryPot")
     }
@@ -162,14 +183,14 @@ struct GardenPlantGalleryView: View {
 }
 
 private extension GardenPlantGalleryView.Route {
-    static func key(_ species: PlantSpecies, _ stage: Int, _ dryness: Int) -> String {
-        "\(species.rawValue)-\(stage)-\(dryness)"
+    static func key(_ kind: PlantKind, _ stage: Int, _ dryness: Int) -> String {
+        "\(kind.rawValue)-\(stage)-\(dryness)"
     }
 }
 
 /// The nine pots of one board row, stages over conditions. A tap puts that state on the big pot.
 private struct GardenPlantGalleryStrip: View {
-    let species: PlantSpecies
+    let kind: PlantKind
     let onPick: (GardenPlantGalleryPot.BoardState) -> Void
 
     var body: some View {
@@ -179,7 +200,7 @@ private struct GardenPlantGalleryStrip: View {
                     onPick(state)
                 } label: {
                     VStack(spacing: 4) {
-                        GardenPlantGalleryStill(species: species, state: state)
+                        GardenPlantGalleryStill(kind: kind, state: state)
                         Text(verbatim: state.name)
                             .font(.pillie(11, weight: .semibold))
                             .foregroundStyle(PillieTheme.textMuted)
@@ -194,17 +215,51 @@ private struct GardenPlantGalleryStrip: View {
     }
 }
 
-private struct GardenPlantGalleryStill: View {
-    let species: PlantSpecies
+/// Every plant the rig can draw, in one state, five across like a shelf: one screenshot to hold against the board.
+private struct GardenPlantGallerySheet: View {
     let state: GardenPlantGalleryPot.BoardState
-    @State private var pot = GardenPlantGalleryPot(size: GardenLayout.size)
+
+    var body: some View {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 5), spacing: 6) {
+            ForEach(PlantRecipe.drawn, id: \.self) { kind in
+                VStack(spacing: 2) {
+                    GardenPlantGalleryStill(kind: kind, state: state, height: 130, size: 0.6)
+                    Text(verbatim: kind.rawValue.capitalized)
+                        .font(.pillie(10, weight: .semibold))
+                        .foregroundStyle(PillieTheme.textMuted)
+                }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(verbatim: kind.rawValue))
+                .accessibilityIdentifier("plantGallerySheet.\(kind.rawValue)")
+            }
+        }
+        .padding(.horizontal, 4)
+        .frame(maxHeight: .infinity, alignment: .top)
+        .background(PillieTheme.bg.ignoresSafeArea())
+        .navigationTitle(Text(verbatim: "\(state.name), every plant"))
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+private struct GardenPlantGalleryStill: View {
+    let kind: PlantKind
+    let state: GardenPlantGalleryPot.BoardState
+    let height: CGFloat
+    @State private var pot: GardenPlantGalleryPot
+
+    init(kind: PlantKind, state: GardenPlantGalleryPot.BoardState, height: CGFloat = 150, size: CGFloat = GardenLayout.size) {
+        self.kind = kind
+        self.state = state
+        self.height = height
+        _pot = State(initialValue: GardenPlantGalleryPot(size: size))
+    }
 
     var body: some View {
         Canvas { context, size in
-            pot.show(species, stage: state.stage, dryness: state.dryness)
+            pot.show(kind, stage: state.stage, dryness: state.dryness)
             pot.draw(in: &context, size: size)
         }
-        .frame(height: 150)
+        .frame(height: height)
     }
 }
 #endif

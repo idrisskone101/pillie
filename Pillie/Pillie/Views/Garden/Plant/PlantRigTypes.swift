@@ -1,9 +1,5 @@
 import Foundation
 
-enum PlantSpecies: String, Codable, CaseIterable, Sendable {
-    case daisy, tomato
-}
-
 struct Vec2: Hashable, Sendable {
     var x: Double
     var y: Double

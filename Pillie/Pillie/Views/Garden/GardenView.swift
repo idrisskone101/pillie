@@ -20,7 +20,7 @@ struct GardenView: View {
     private static let space = "garden"
 
     private struct PacketDrag: Equatable {
-        let species: PlantSpecies
+        let kind: PlantKind
         var point: CGPoint
         var target: Int?
     }
@@ -42,7 +42,7 @@ struct GardenView: View {
             shelves
             GardenTray(
                 garden: garden,
-                liftedPacket: packet?.species,
+                liftedPacket: packet?.kind,
                 canIsLifted: scene.can != nil,
                 canDrag: canDrag,
                 onCanTap: waterEveryPlant,
@@ -77,7 +77,7 @@ struct GardenView: View {
                     garden: garden,
                     layout: layout,
                     packetTarget: packet?.target,
-                    packets: PlantSpecies.allCases,
+                    packets: GardenPacket.onTray,
                     onPlant: plant,
                     onOpenShelf: openShelf
                 )
@@ -139,10 +139,10 @@ struct GardenView: View {
 
     // MARK: - Seed packets
 
-    private func packetDrag(_ species: PlantSpecies) -> some Gesture {
+    private func packetDrag(_ kind: PlantKind) -> some Gesture {
         DragGesture(minimumDistance: 6, coordinateSpace: .named(Self.space))
             .onChanged { drag in
-                guard garden.canAfford(species.kind) else {
+                guard garden.canAfford(kind) else {
                     if packet == nil { scene.feedback.refused() }
                     packet = nil
                     return
@@ -150,12 +150,12 @@ struct GardenView: View {
                 if packet == nil { scene.feedback.lift() }
                 let seedPoint = scenePoint(CGPoint(x: drag.location.x, y: drag.location.y - 34))
                 let target = layout.nearestPot(to: seedPoint, within: layout.potSize.width * 0.9)
-                    .flatMap { garden.canPlant(species.kind, in: $0) ? $0 : nil }
+                    .flatMap { garden.canPlant(kind, in: $0) ? $0 : nil }
                 if let target, target != packet?.target { scene.feedback.brush() }
-                packet = PacketDrag(species: species, point: drag.location, target: target)
+                packet = PacketDrag(kind: kind, point: drag.location, target: target)
             }
             .onEnded { _ in
-                if let target = packet?.target { plant(species, target) }
+                if let target = packet?.target { plant(kind, target) }
                 withAnimation(PillieMotion.animation(for: .quick)) { packet = nil }
             }
     }
@@ -163,7 +163,7 @@ struct GardenView: View {
     @ViewBuilder
     private var floatingPacket: some View {
         if let packet {
-            GardenPacket(species: packet.species)
+            GardenPacket(kind: packet.kind)
                 .scaleEffect(1.15)
                 .position(x: packet.point.x, y: packet.point.y - 40)
                 .allowsHitTesting(false)
@@ -172,8 +172,8 @@ struct GardenView: View {
         }
     }
 
-    private func plant(_ species: PlantSpecies, _ pot: Int) {
-        guard gardenStore.plant(species.kind, in: pot) else { return }
+    private func plant(_ kind: PlantKind, _ pot: Int) {
+        guard gardenStore.plant(kind, in: pot) else { return }
         scene.feedback.planted()
     }
 
