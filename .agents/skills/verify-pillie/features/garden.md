@@ -544,7 +544,8 @@ Pillie analytics capture: garden_watered is_plus=true method=water_all plants_gr
 Pillie analytics capture: settings_change_saved enabled=true is_plus=true setting=garden_hidden source=settings $set.garden_state=hidden
 ```
 
-A walk that sends each event the simulator can reach once:
+`flows/garden-analytics.flow` drives most of this walk with the log on and leaves the lines in
+`app.log`. A walk that sends each event the simulator can reach once:
 
 | Do | Sends |
 | --- | --- |

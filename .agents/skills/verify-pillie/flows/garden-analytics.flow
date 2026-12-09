@@ -1,0 +1,116 @@
+# Garden analytics (ENG-301). Walks open, water, step closer, cut, remove, a shelf offer, a shelf
+# bought, plant, missed days, a can bought, the Home card, the locked garden and both settings,
+# with the app's log on. `app.log` then holds one `Pillie analytics capture:` line for each
+# event. The last line turns the garden switch off.
+launch
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+log start
+
+openurl "pillie://debug/garden?shelves=4&planted=10"
+wait id gardenPot19 10
+wait label "Daisy, Seed" 10
+drag gardenCan gardenPot0 37 40 4
+wait label "Daisy, Sprout" 10
+tap --id gardenWaterAll
+wait text "All watered" 40
+shot watered
+
+openurl "pillie://debug/garden?shelves=4&planted=20"
+wait id gardenPot19 10
+tap --id gardenPot7
+wait id gardenCloserTitle 10
+wait text "3/5" 10
+touch -x 201 -y 778 --down
+touch -x 240 -y 690 --down
+touch -x 280 -y 575 --down
+touch -x 250 -y 570 --down
+touch -x 225 -y 570 --down
+touch -x 185 -y 570 --down
+touch -x 185 -y 570 --up
+wait text "Cut. It grows back with the next watering." 3
+tap --id gardenCloserBack
+gone id gardenCloserTitle 10
+tap --id gardenWaterAll
+wait text "All watered" 40
+tap --id gardenPot7
+wait id gardenCloserTitle 10
+wait text "3/5" 10
+touch -x 201 -y 778 --down
+touch -x 240 -y 690 --down
+touch -x 290 -y 605 --down
+touch -x 260 -y 605 --down
+touch -x 230 -y 605 --down
+touch -x 200 -y 605 --down
+touch -x 170 -y 605 --down
+touch -x 140 -y 605 --up
+wait text "Remove this plant?" 5
+tap --id gardenRemoveConfirm
+wait text "Pot cleared" 5
+tap --id gardenCloserBack
+gone id gardenCloserTitle 10
+
+openurl "pillie://debug/garden?shelves=4&days=0&seeds=14"
+wait id gardenPot19 10
+tap --id gardenLockChip
+wait id gardenShelfMissing 10
+tap --id gardenShelfClose
+gone id gardenShelfMissing 10
+
+openurl "pillie://debug/garden?days=3&seeds=16"
+wait label "Seeds, 16" 15
+tap --id gardenLockRow
+wait id gardenShelfOpen 10
+tap --id gardenShelfOpen
+gone id gardenShelfOpen 10
+wait id gardenPot9 10
+
+openurl "pillie://debug/garden?seeds=13&shelves=2&planted=3"
+wait label "Seeds, 13" 15
+tap --id gardenSeeds
+wait id seedTile.daffodil 10
+tap --id seedTile.daffodil
+tap --id seedMenuPlant
+gone id seedMenu 10
+tap --id gardenPot4
+wait label "Daffodil, Seed" 10
+
+openurl "pillie://debug/garden?days=12&missed=2&seeds=22"
+wait label "Daisy, In bloom, Wilting" 10
+tap --label Today
+wait text "2 missed days" 10
+tap --id homeGardenCard
+wait id gardenBuyCan 10
+tap --id gardenBuyCan
+wait id gardenCanSheet 10
+tap --id gardenCanBuy
+gone id gardenCanSheet 10
+shot can-bought
+
+openurl "pillie://debug/garden?days=12&missed=4&note=1"
+wait label "Daisy, In bloom, Dead" 10
+
+openurl "pillie://debug/garden?days=9&plus=off"
+wait id gardenLockedButton 10
+tap --id gardenLockedButton
+wait text "Not now" 10
+tap --label "Not now"
+
+openurl pillie://debug/garden?days=9
+wait id gardenCan 10
+tap --label Settings
+wait id settingsLanguageRow 10
+swipe --start-x 200 --start-y 650 --end-x 200 --end-y 250 --duration 0.6
+swipe --start-x 200 --start-y 650 --end-x 200 --end-y 250 --duration 0.6
+swipe --start-x 200 --start-y 650 --end-x 200 --end-y 250 --duration 0.6
+wait id settingsGardenWatersItselfToggle 10
+tap --id settingsGardenWatersItselfToggle
+tap --id settingsGardenShowToggle
+gone id tabBarGarden 10
+tap --id settingsGardenShowToggle
+wait id tabBarGarden 10
+sleep 2
+log stop
+
+openurl pillie://debug/plus-home?lang=en
+openurl pillie://debug/garden?switch=off
