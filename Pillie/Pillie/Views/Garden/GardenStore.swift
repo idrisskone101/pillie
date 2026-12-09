@@ -16,8 +16,17 @@ final class GardenStore {
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
-        garden = defaults.data(forKey: Self.storageKey)
-            .flatMap { try? JSONDecoder().decode(Garden.self, from: $0) } ?? Garden()
+        garden = Self.savedGarden(defaults: defaults) ?? Garden()
+    }
+
+    /// Missed days a bought watering can covered, read the same way `init` reads the whole
+    /// garden, so `PillStore.init` agrees with it at launch.
+    nonisolated static func savedCoveredDays(defaults: UserDefaults = .standard) -> Set<DayStamp> {
+        savedGarden(defaults: defaults)?.coveredDays ?? []
+    }
+
+    private nonisolated static func savedGarden(defaults: UserDefaults) -> Garden? {
+        defaults.data(forKey: storageKey).flatMap { try? JSONDecoder().decode(Garden.self, from: $0) }
     }
 
     /// Works the garden out again from every day it has seen, so a day fixed in History reaches it.
