@@ -27,8 +27,8 @@ struct SeedPotTargets: View {
                         .padding(.horizontal, 11)
                         .padding(.vertical, 6)
                         .background(PillieTheme.textPrimary, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                        .accessibilityIdentifier("gardenPotTaken")
                 }
-                .accessibilityIdentifier("gardenPotTaken")
             }
             if let spent = marks.spent {
                 SeedPotCallout(top: above(spent.pot, by: 40), wallWidth: layout.width) {
