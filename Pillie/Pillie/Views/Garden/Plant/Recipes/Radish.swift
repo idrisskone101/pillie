@@ -1,7 +1,6 @@
 import Foundation
 
 extension PlantRecipe {
-    @Sendable
     static func radish(parts: PlantParts) -> RigBody {
         var b = RigBody(parts: parts, seed: 61, start: .seeds, sprout: .heart, habit: .tender)
         let cr = b.stem(lengths: [0, 20, 10, 9, 9], lean: 0, curve: 0, w0: 5.5, w1: 4.6, f: 2.6, n: 3, kink: 0,

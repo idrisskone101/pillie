@@ -21,7 +21,6 @@ extension Leaflet {
 }
 
 extension PlantRecipe {
-    @Sendable
     static func rose(parts: PlantParts) -> RigBody {
         var b = RigBody(parts: parts, seed: 19, start: .plug, sprout: .rose, habit: .woody)
         let g = TubeColors(body: "#7d9a40", light: "#a9bf66", shade: "#58742a")

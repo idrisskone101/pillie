@@ -9,7 +9,6 @@ extension HeadKit {
 }
 
 extension PlantRecipe {
-    @Sendable
     static func cosmos(parts: PlantParts) -> RigBody {
         var b = RigBody(parts: parts, seed: 52, start: .needle, sprout: .narrow, habit: .soft)
         let g = TubeColors(body: "#7ea552", light: "#b2cc86", shade: "#5a7f38")

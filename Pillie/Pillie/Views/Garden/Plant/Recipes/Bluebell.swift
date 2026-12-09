@@ -9,7 +9,6 @@ extension FruitKit {
 }
 
 extension PlantRecipe {
-    @Sendable
     static func bluebell(parts: PlantParts) -> RigBody {
         var b = RigBody(parts: parts, seed: 25, start: .bulb, sprout: .spear, habit: .bulb)
         let g = TubeColors(body: "#7a9c48", light: "#a8c274", shade: "#577a30")

@@ -12,7 +12,6 @@ extension HeadKit {
 }
 
 extension PlantRecipe {
-    @Sendable
     static func tulip(parts: PlantParts) -> RigBody {
         var b = RigBody(parts: parts, seed: 10, start: .bulb, sprout: .spear, habit: .bulb)
         let g = TubeColors(body: "#86a558", light: "#b4c98a", shade: "#63843c")

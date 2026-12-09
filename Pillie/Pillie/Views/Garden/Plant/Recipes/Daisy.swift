@@ -1,7 +1,6 @@
 import Foundation
 
 extension PlantRecipe {
-    @Sendable
     static func daisy(parts: PlantParts) -> RigBody {
         var b = RigBody(parts: parts, seed: 7, start: .seeds, sprout: .tiny, habit: .soft)
         let s0 = b.stem(lengths: [0, 26, 54, 150, 200], lean: -0.04, curve: 0.10, w0: 6.4, w1: 4.6, f: 1.45)

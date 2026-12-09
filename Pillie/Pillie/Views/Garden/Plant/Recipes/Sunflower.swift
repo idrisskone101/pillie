@@ -10,7 +10,6 @@ extension HeadKit {
 }
 
 extension PlantRecipe {
-    @Sendable
     static func sunflower(parts: PlantParts) -> RigBody {
         var b = RigBody(parts: parts, seed: 13, start: .sun, sprout: .oval, habit: .soft)
         let st = b.stem(lengths: [0, 26, 98, 176, 222], lean: -0.03, curve: 0.14, w0: 9.4, w1: 6.6, f: 1.15, n: 7, kink: 0.05)

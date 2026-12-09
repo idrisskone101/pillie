@@ -8,7 +8,6 @@ extension FruitKit {
 }
 
 extension PlantRecipe {
-    @Sendable
     static func chili(parts: PlantParts) -> RigBody {
         var b = RigBody(parts: parts, seed: 34, start: .seeds, sprout: .narrow, habit: .soft)
         let st = b.stem(lengths: [0, 24, 92, 156, 192], lean: -0.04, curve: 0.12, w0: 7.2, w1: 4.4, f: 1.3, n: 7, kink: 0.14)

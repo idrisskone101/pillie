@@ -12,7 +12,6 @@ extension HeadKit {
 }
 
 extension PlantRecipe {
-    @Sendable
     static func pansy(parts: PlantParts) -> RigBody {
         var b = RigBody(parts: parts, seed: 55, start: .seeds, sprout: .tiny, habit: .mound)
         let g = TubeColors(body: "#6f9a45", light: "#a6c47a", shade: "#4e7530")

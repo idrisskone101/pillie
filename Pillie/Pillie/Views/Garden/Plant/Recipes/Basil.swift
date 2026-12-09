@@ -1,7 +1,6 @@
 import Foundation
 
 extension PlantRecipe {
-    @Sendable
     static func basil(parts: PlantParts) -> RigBody {
         var b = RigBody(parts: parts, seed: 40, start: .seeds, sprout: .round, habit: .tender)
         let g = TubeColors(body: "#9bb83c", light: "#c7d66a", shade: "#77962a")

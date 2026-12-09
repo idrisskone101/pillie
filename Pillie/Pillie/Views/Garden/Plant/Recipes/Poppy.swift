@@ -9,7 +9,6 @@ extension HeadKit {
 }
 
 extension PlantRecipe {
-    @Sendable
     static func poppy(parts: PlantParts) -> RigBody {
         var b = RigBody(parts: parts, seed: 16, start: .seeds, sprout: .grass, habit: .soft)
         let g = TubeColors(body: "#8fa75a", light: "#bccb8c", shade: "#6c8540")

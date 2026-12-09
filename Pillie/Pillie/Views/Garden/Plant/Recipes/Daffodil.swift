@@ -9,7 +9,6 @@ extension HeadKit {
 }
 
 extension PlantRecipe {
-    @Sendable
     static func daffodil(parts: PlantParts) -> RigBody {
         var b = RigBody(parts: parts, seed: 43, start: .bulb, sprout: .spear, habit: .bulb)
         let g = TubeColors(body: "#7fa05a", light: "#aec58a", shade: "#5c7c3e")

@@ -1,7 +1,6 @@
 import Foundation
 
 extension PlantRecipe {
-    @Sendable
     static func mint(parts: PlantParts) -> RigBody {
         var b = RigBody(parts: parts, seed: 70, start: .plug, sprout: .none, habit: .tender)
         let g = TubeColors(body: "#7fae4a", light: "#b4d07c", shade: "#5b8832")

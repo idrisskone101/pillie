@@ -2,7 +2,7 @@ import Foundation
 
 /// How each plant is built. A plant is one file in `Recipes/`, and its batch's table names it.
 enum PlantRecipe {
-    typealias Build = @Sendable (PlantParts) -> RigBody
+    typealias Build = (PlantParts) -> RigBody
 
     /// Every plant the rig can draw. Each batch keeps its own table in its own file, so two batches
     /// can be written at the same time without touching the same lines.

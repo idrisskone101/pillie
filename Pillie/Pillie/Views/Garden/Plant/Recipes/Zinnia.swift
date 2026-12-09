@@ -9,7 +9,6 @@ extension HeadKit {
 }
 
 extension PlantRecipe {
-    @Sendable
     static func zinnia(parts: PlantParts) -> RigBody {
         var b = RigBody(parts: parts, seed: 49, start: .needle, sprout: .oval, habit: .soft)
         let g = TubeColors(body: "#7da33a", light: "#b3cc6c", shade: "#5a7d26")

@@ -1,7 +1,6 @@
 import Foundation
 
 extension PlantRecipe {
-    @Sendable
     static func onion(parts: PlantParts) -> RigBody {
         var b = RigBody(parts: parts, seed: 64, start: .set, sprout: .none, habit: .bulb)
         let g = TubeColors(body: "#6f9f6a", light: "#a5c79a", shade: "#4d7c50")

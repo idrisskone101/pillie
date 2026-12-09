@@ -1,7 +1,6 @@
 import Foundation
 
 extension PlantRecipe {
-    @Sendable
     static func chives(parts: PlantParts) -> RigBody {
         var b = RigBody(parts: parts, seed: 76, start: .seeds, sprout: .loop, habit: .bulb)
         let g = TubeColors(body: "#6c9a4c", light: "#a2c27c", shade: "#4c7634")

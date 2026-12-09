@@ -16,7 +16,6 @@ extension Leaflet {
 }
 
 extension PlantRecipe {
-    @Sendable
     static func carrot(parts: PlantParts) -> RigBody {
         var b = RigBody(parts: parts, seed: 37, start: .seeds, sprout: .grass, habit: .soft)
         let cr = b.stem(lengths: [0, 22, 12, 10, 10], lean: 0, curve: 0, w0: 6.5, w1: 5.5, f: 2.6, n: 3, kink: 0)

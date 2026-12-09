@@ -1,7 +1,6 @@
 import Foundation
 
 extension PlantRecipe {
-    @Sendable
     static func tomato(parts: PlantParts) -> RigBody {
         var b = RigBody(parts: parts, seed: 10, start: .seeds, sprout: .narrow, habit: .soft)
         let st = b.stem(lengths: [0, 24, 104, 172, 208], lean: 0.03, curve: -0.10, w0: 8.4, w1: 5, f: 1.25,

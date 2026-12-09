@@ -1,7 +1,6 @@
 import Foundation
 
 extension PlantRecipe {
-    @Sendable
     static func lavender(parts: PlantParts) -> RigBody {
         var b = RigBody(parts: parts, seed: 22, start: .plug, sprout: .lavender, habit: .woody)
         let g = TubeColors(body: "#9aab7c", light: "#c2cdaa", shade: "#75895c")
