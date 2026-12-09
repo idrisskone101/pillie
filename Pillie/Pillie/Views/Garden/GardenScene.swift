@@ -209,10 +209,6 @@ final class GardenScene {
             if pot.calmFor > 0.4, pot.rig.loose.isEmpty { pot.still = picture(of: pot) }
         }
         frame &+= 1
-        if frame % 30 == 0 {
-            let who = pots.filter { $0.value.still == nil }.map { "\($0.key):\($0.value.rig.kind.rawValue) g\($0.value.rig.growth) calm=\($0.value.rig.isCalm) for=\($0.value.calmFor) loose=\($0.value.rig.loose.count)" }.joined(separator: " | ")
-            os.Logger(subsystem: "com.idrisskone.pillie", category: "frames").notice("TEMPAWAKE n=\(awake.count) gust=\(self.gust != nil) drops=\(self.water.drops.count) specks=\(self.water.specks.count) finger=\(self.finger != nil) :: \(who, privacy: .public)")
-        }
         if awake.allSatisfy({ $0.still != nil }), water.drops.isEmpty, water.specks.isEmpty, finger == nil, can == nil, gust == nil { rest() }
     }
 
