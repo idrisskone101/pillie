@@ -24,6 +24,9 @@ shot plus-sheet
 tap --label "Not now"
 
 tap --label Today
+wait text Today 10
+gesture scroll-down
+expect-not id homeGardenCard
 shot home-no-garden
 
 openurl pillie://debug/garden?days=9
