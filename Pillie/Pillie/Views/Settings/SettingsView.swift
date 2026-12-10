@@ -14,6 +14,7 @@ struct SettingsView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
     @Environment(\.openURL) private var openURL
+    @Environment(\.openMissedDosePage) private var openMissedDosePage
     /// Nil while the garden switch is off.
     @Environment(GardenStore.self) private var gardenStore: GardenStore?
     @State private var appeared = false
@@ -366,6 +367,18 @@ struct SettingsView: View {
                     .accessibilityIdentifier("settingsWhatsNewRow")
                     SettingsRowDivider()
                 }
+                if MissedDoseSwitch.isOn {
+                    let entry = missedDoseEntryPoint
+                    SettingsNavigationRow(
+                        glyph: .info,
+                        title: string("missed_dose.settings.title"),
+                        subtitle: entry.subtitle
+                    ) {
+                        openMissedDosePage(entry.pageLabel, .sheet)
+                    }
+                    .accessibilityIdentifier("settingsMissedDoseRow")
+                    SettingsRowDivider()
+                }
                 SettingsNavigationRow(glyph: .bulb, title: string("settings.support.suggestion")) {
                     openMailOrFallback(OpenLine.mailURL(for: .suggestion, locale: locale))
                     ProductAnalyticsTelemetry.live.openLineSuggestionTapped()
@@ -380,6 +393,23 @@ struct SettingsView: View {
                 }
             }
         }
+    }
+
+    /// Board 3F: the row opens the page for the method in use, and its sub-line names the
+    /// country only where a source there has a page.
+    private var missedDoseEntryPoint: MissedDoseEntryPoint {
+        let method = store.pack.method
+        let country = MissedDoseCountry.current
+        return MissedDoseEntryPoint(
+            method: method,
+            sources: MissedDoseLinkTable.shipped.sources(
+                country: country,
+                task: MissedDoseEntryPoint.pageLabel(for: method).task,
+                language: locale.language.languageCode?.identifier
+            ),
+            country: country,
+            locale: locale
+        )
     }
 
     #if DEBUG

@@ -14,6 +14,10 @@ struct PackCard<Header: View, Footer: View>: View {
     let todayIndex: Int?
     let marks: [Int: PackTileMark]
     let onSelectDay: ((Int) -> Void)?
+    /// Hollow days a tap acts on, each with the hint VoiceOver reads (ENG-322). A day not here
+    /// stays inert. `onSelectDay` is the other way in and makes every tile a button.
+    var hollowTaps: [Int: String] = [:]
+    var onTapHollow: (Int) -> Void = { _ in }
     let logArrival: PackCardLogArrival
     let header: Header
     /// Under the pack. With `packCardFooterCeiling` set it rides up inside the card
@@ -44,6 +48,8 @@ struct PackCard<Header: View, Footer: View>: View {
         todayIndex: Int?,
         marks: [Int: PackTileMark] = [:],
         onSelectDay: ((Int) -> Void)? = nil,
+        hollowTaps: [Int: String] = [:],
+        onTapHollow: @escaping (Int) -> Void = { _ in },
         logArrival: PackCardLogArrival = .pops,
         @ViewBuilder header: () -> Header,
         @ViewBuilder footer: () -> Footer
@@ -53,6 +59,8 @@ struct PackCard<Header: View, Footer: View>: View {
         self.todayIndex = todayIndex
         self.marks = marks
         self.onSelectDay = onSelectDay
+        self.hollowTaps = hollowTaps
+        self.onTapHollow = onTapHollow
         self.logArrival = logArrival
         self.header = header()
         self.footer = footer()
@@ -283,8 +291,10 @@ struct PackCard<Header: View, Footer: View>: View {
             .frame(width: tileSide, height: tileSide)
             .modifier(ReportsSpot(spot: index == todayIndex ? todaySpot : nil))
         if let onSelectDay {
-            tileButton(face, day: day, state: state) { onSelectDay(index) }
+            tileButton(face, day: day, state: state, hint: nil) { onSelectDay(index) }
                 .accessibilityAddTraits(index == flagIndex ? .isSelected : [])
+        } else if let hint = hollowTaps[index] {
+            tileButton(face, day: day, state: state, hint: hint) { onTapHollow(index) }
         } else {
             face
                 .tileAccessibility(label: accessibilityLabel(for: day), value: accessibilityValue(for: day.kind, state: state))
@@ -295,12 +305,13 @@ struct PackCard<Header: View, Footer: View>: View {
     private static var minimumHitSide: CGFloat { 44 }
 
     private func tileButton(
-        _ face: some View, day: PackDay, state: PackTileState, action: @escaping () -> Void
+        _ face: some View, day: PackDay, state: PackTileState, hint: String?, action: @escaping () -> Void
     ) -> some View {
         Button(action: action) { face }
             .buttonStyle(PackTilePressStyle(reduceMotion: reduceMotion))
             .contentShape(Rectangle().inset(by: -max(0, (Self.minimumHitSide - tileSide) / 2)))
             .tileAccessibility(label: accessibilityLabel(for: day), value: accessibilityValue(for: day.kind, state: state))
+            .accessibilityHint(Text(verbatim: hint ?? ""))
             .accessibilityAddTraits(.isButton)
             .accessibilityAction { action() }
             .accessibilityIdentifier("packTile.\(day.pillNumber ?? day.number)")
@@ -630,6 +641,8 @@ extension PackCard where Footer == EmptyView {
         todayIndex: Int?,
         marks: [Int: PackTileMark] = [:],
         onSelectDay: ((Int) -> Void)? = nil,
+        hollowTaps: [Int: String] = [:],
+        onTapHollow: @escaping (Int) -> Void = { _ in },
         logArrival: PackCardLogArrival = .pops,
         @ViewBuilder header: () -> Header
     ) {
@@ -639,6 +652,8 @@ extension PackCard where Footer == EmptyView {
             todayIndex: todayIndex,
             marks: marks,
             onSelectDay: onSelectDay,
+            hollowTaps: hollowTaps,
+            onTapHollow: onTapHollow,
             logArrival: logArrival,
             header: header,
             footer: { EmptyView() }

@@ -6,6 +6,9 @@ import SwiftUI
 /// nothing to ask.
 struct HomePillQuestionNote: View {
     let question: PillQuestion
+    /// Called after the store work, so the card can clear a tapped-again pill and hold the
+    /// line the answer leaves (ENG-322). Only a pill run reports; a new pack has no run.
+    var onAnswer: (PillQuestionRun, MissedDoseNote.Answer) -> Void = { _, _ in }
 
     @Environment(PillStore.self) private var store
     @Environment(\.locale) private var locale
@@ -56,8 +59,9 @@ struct HomePillQuestionNote: View {
             InteractionFeedback.live.perform(.meaningfulCommit)
         case .no:
             store.answerPillQuestion(missed: run)
-            openMissedDosePage(label)
+            openMissedDosePage(label, .card)
         }
+        onAnswer(run, answer)
     }
 
     private func answer(_ answer: MissedDoseNote.Answer, dueDay: Date, label: MissedDosePageLabel) {
@@ -70,7 +74,7 @@ struct HomePillQuestionNote: View {
             InteractionFeedback.live.perform(.meaningfulCommit)
         case .no:
             store.answerNewPackQuestion(notStartedOn: dueDay)
-            openMissedDosePage(label)
+            openMissedDosePage(label, .card)
         }
     }
 }

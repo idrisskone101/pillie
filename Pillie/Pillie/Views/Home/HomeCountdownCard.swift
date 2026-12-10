@@ -92,9 +92,8 @@ struct HomeCountdownCard: View {
             lateLine: lateLine.map { line in
                 MissedDoseLine(
                     text: line.text(locale: locale),
-                    label: method == .patch ? .yourPatch : .yourRing,
-                    open: openMissedDosePage
-                )
+                    label: method == .patch ? .yourPatch : .yourRing
+                ) { openMissedDosePage($0, .card) }
             }
         ) {
             Menu {
@@ -109,7 +108,7 @@ struct HomeCountdownCard: View {
                 }
                 if MissedDoseSwitch.isOn {
                     Button {
-                        openMissedDosePage(method.missedDosePageLabel)
+                        openMissedDosePage(method.missedDosePageLabel, .card)
                     } label: {
                         Label {
                             Text(PillieLocalization.string(method.cameOffMenuKey, locale: locale))
@@ -202,7 +201,7 @@ struct HomeCountdownCard: View {
             }
         }
         if reply == .no {
-            openMissedDosePage(question.pageLabel)
+            openMissedDosePage(question.pageLabel, .card)
         }
     }
 

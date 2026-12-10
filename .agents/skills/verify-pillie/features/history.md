@@ -102,6 +102,16 @@ moves one week. A Today button in the card's header comes back to today.
 
 - `flows/history-calendar.flow` pins the clock, opens History, and swipes to
   the previous month and back. Proof is the month header text.
+- `flows/missed-dose-ways-in.flow` (ENG-322, board 3D, behind
+  `MissedDoseSwitch`) proves the day card's `#historyWhereToCheck` row on a
+  missed day: it opens the missed dose page named for that dose, and
+  correcting the day to taken drops the row, because the day stops reading
+  missed. `flows/missed-dose-after-answer-large-text.flow` shoots it at the
+  largest text size. **Gotcha:** on an open five-week month the extra row
+  pushes `historyDayAction.*` down onto the floating tab capsule (buttons at
+  y 792, capsule at y 792 on a 402x874 screen), so a tap lands on the capsule
+  and changes tab. The flow folds the month with `historyFoldGrabber` first.
+  This needs a layout call before ENG-323 turns the switch on.
 - `flows/history-correction.flow` seeds `developerScenario.missedRecentDays`,
   selects `historyEditableDay.<monthID>.<day>`, taps `historyDayAction.taken`,
   and proves the day's accessibility label changed from "...: Missed" to

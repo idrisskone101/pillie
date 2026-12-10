@@ -709,7 +709,7 @@ private struct CommittedMonth: Equatable {
         weekCount: 5,
         doneCount: 0,
         missedCount: 0,
-        slot: .today(.init(date: "", title: nil, detail: nil, mark: .pillTile("PackTileActive"), ring: .today, correction: nil)),
+        slot: .today(.init(date: "", title: nil, detail: nil, mark: .pillTile("PackTileActive"), ring: .today, correction: nil, whereToCheck: nil)),
         isCurrent: true,
         isBeforeStart: false
     )

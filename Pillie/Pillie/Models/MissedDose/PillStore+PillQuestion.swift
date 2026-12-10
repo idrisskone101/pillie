@@ -47,6 +47,55 @@ extension PillStore {
         }
     }
 
+    /// What a tap does on each hollow pill of the live pack (ENG-322, boards 3B and 3C), keyed
+    /// by the day's index in the pack, the index space `HomePackProgress.missedDays` and
+    /// `PackCardLayout` already use. A day missing from the map is inert.
+    ///
+    /// Only days the store reads as missed are in it, which is exactly the hollow set, so a
+    /// day corrected in History to taken falls out on its own. A day History made missed is
+    /// settled with no answer: the rules never asked about it, so neither does a tap.
+    var hollowPillTaps: [Int: HollowPillTap] {
+        guard MissedDoseSwitch.isOn, pack.method == .pill else { return [:] }
+        let calendar = Calendar.current
+        let today = self.today
+        let elapsed = pack.elapsedCycleDays(on: today)
+        let now = PillieClock.now
+        let clock = reminderClock
+        // The white note already asks about its whole run, so none of its days takes a tap.
+        let asked: Set<Date> = if case .pills(let run) = pillQuestion {
+            Set(pillQuestionDays(of: run, calendar: calendar))
+        } else {
+            []
+        }
+        var taps: [Int: HollowPillTap] = [:]
+        for index in 0..<min(elapsed, pack.regimen.totalDays) {
+            guard let day = calendar.date(byAdding: .day, value: index - elapsed, to: today),
+                  statusForDate(day) == .missed,
+                  !asked.contains(day),
+                  let entry = pillQuestionDay(on: day),
+                  let pill = entry.pill else { continue }
+            switch entry.standing {
+            case .settled where missedDoseAnswer(on: day) == .saidMissed:
+                taps[index] = .openPage(number: pill, day: day)
+            case .open:
+                guard let closes = clock.deadline(for: day), now >= closes else { continue }
+                taps[index] = .askAgain(PillQuestionRules.question(pill: pill, on: day, now: now, clock: clock))
+            default:
+                continue
+            }
+        }
+        return taps
+    }
+
+    /// True while every pill in the run still reads as one she said she missed (ENG-322). The
+    /// line that run leaves on the card makes that claim, so a day corrected in History takes
+    /// the line away rather than letting it say something the day no longer supports.
+    func saidMissed(_ run: PillQuestionRun, calendar: Calendar = .current) -> Bool {
+        pillQuestionDays(of: run, calendar: calendar).allSatisfy { day in
+            statusForDate(day) == .missed && missedDoseAnswer(on: day) == .saidMissed
+        }
+    }
+
     /// One entry per day from `pillQuestionLookback` days back to today.
     func pillQuestionLog(calendar: Calendar = .current) -> [PillQuestionDay] {
         let today = self.today

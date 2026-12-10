@@ -73,6 +73,9 @@ struct SettingsNavigationRow: View {
     var tone: PillieIcon.Tone = .coral
     let title: String
     var value: SettingsRowValue = .none
+    /// A second line under the title, always stacked (ENG-322, board 3F). A row has this or
+    /// a `value`, never both.
+    var subtitle: String?
     var trailing: CGFloat = 20
     let action: () -> Void
 
@@ -85,7 +88,9 @@ struct SettingsNavigationRow: View {
                 // Title and value share the line when both fit whole. Otherwise
                 // (long languages, large text) the value moves under the title and
                 // both wrap, so neither shrinks to an ellipsis.
-                if dynamicTypeSize.isAccessibilitySize {
+                if let subtitle {
+                    subtitled(subtitle)
+                } else if dynamicTypeSize.isAccessibilitySize {
                     stacked
                 } else {
                     ViewThatFits(in: .horizontal) {
@@ -111,6 +116,17 @@ struct SettingsNavigationRow: View {
         VStack(alignment: .leading, spacing: 4) {
             titleText.fixedSize(horizontal: false, vertical: true)
             valueText.fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func subtitled(_ subtitle: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            titleText.fixedSize(horizontal: false, vertical: true)
+            Text(subtitle)
+                .font(.pillie(15))
+                .foregroundStyle(PillieTheme.textMuted)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
