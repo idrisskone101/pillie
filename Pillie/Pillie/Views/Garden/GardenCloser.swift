@@ -272,7 +272,7 @@ final class GardenCloser {
         }
     }
 
-    /// The finger lifts. A slid shelf settles on the nearest pot, and a flick goes one pot on.
+    /// The finger lifts. A slid shelf settles on the nearest pot, and a flick goes one pot on, unless it ruffled the plants.
     func lift(on scene: GardenScene) {
         scene.liftFinger()
         if isPinching { restoreFromPinch() }
@@ -281,7 +281,7 @@ final class GardenCloser {
         var target = column
         if drag.slides {
             target = closeUp.landing(fromSlide: slide, velocity: drag.velocity)
-        } else if abs(drag.velocity) > GardenCloseUp.flick, abs(drag.x - drag.startX) > 40 {
+        } else if !scene.fingerMetPlant, abs(drag.velocity) > GardenCloseUp.flick, abs(drag.x - drag.startX) > 40 {
             target = min(max(column + (drag.velocity < 0 ? 1 : -1), 0), Garden.potsPerShelf - 1)
         }
         settle(on: target, of: closeUp, fingerVelocity: drag.slides ? drag.velocity : 0)

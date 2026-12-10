@@ -27,11 +27,36 @@ struct RigPlacement: Sendable {
     func scenePoint(_ rig: Vec2) -> Vec2 { rig * scale + soil }
 }
 
-/// A fingertip in rig space: a solid ball that whatever it meets bends out of the way of.
+/// A fingertip in rig space. One that lands on the plant holds the spot it landed on; one that
+/// lands in the air is a solid ball that whatever it meets bends out of the way of.
 struct RigFinger: Sendable {
     var position: Vec2
     var velocity: Vec2
     var radius: Double
+    /// The finger touched down this frame.
+    var landed = false
+}
+
+/// What a finger that is down is doing to a rig.
+enum RigHold {
+    /// It landed in the air, and brushes past as a solid ball.
+    case brushing
+    /// It landed on the plant and carries that spot with it.
+    case holding(RigGrip)
+    /// The plant could not follow and slipped out. The finger touches nothing until it lifts.
+    case letGo
+}
+
+/// A spot on the plant held by the finger.
+struct RigGrip {
+    let chain: Int
+    var distance: Double
+    /// Where along the chain the spot can slide under the finger. Nil for a head or fruit, which the finger holds whole.
+    let slide: ClosedRange<Double>?
+    /// The spot minus the finger, when it was taken.
+    let offset: Vec2
+    /// The finger at the end of the last frame.
+    var finger: Vec2
 }
 
 /// One entry of a rig's display list, in rig space, back to front.
