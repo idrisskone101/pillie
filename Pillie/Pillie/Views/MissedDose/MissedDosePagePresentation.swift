@@ -37,6 +37,12 @@ extension View {
     }
 }
 
+extension EnvironmentValues {
+    /// Opens the missed dose page over the whole app. The root sets it beside the presenter.
+    /// A Home card calls it from its "Where to check" line.
+    @Entry var openMissedDosePage: (MissedDosePageLabel) -> Void = { _ in }
+}
+
 private struct MissedDosePagePresenter: ViewModifier {
     @Binding var request: MissedDosePageRequest?
     @State private var shown: Shown?
