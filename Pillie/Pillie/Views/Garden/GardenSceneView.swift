@@ -19,7 +19,7 @@ struct GardenSceneView: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        GardenWallCanvas(scene: scene, shelfAway: shelfAway)
+        GardenWallCanvas(scene: scene, layout: layout, shelfAway: shelfAway)
         .overlay(alignment: .topLeading) {
             SeedPotTargets(marks: marks, garden: garden, layout: layout, shelvesInView: shelvesInView)
         }
@@ -139,13 +139,19 @@ struct GardenSceneView: View {
 /// redraws only the drawing, and not the thirty pots VoiceOver and a carried packet find over it.
 private struct GardenWallCanvas: View {
     let scene: GardenScene
+    let layout: GardenLayout
     let shelfAway: Int?
 
     var body: some View {
+        // Taller than the wall by the room a plant on the top row may grow into, so the wall
+        // decides where the top shelf's plants are cut, not the canvas.
         Canvas { context, _ in
             _ = scene.frame
+            context.translateBy(x: 0, y: layout.plantRoom)
             draw(in: &context)
         }
+        .frame(width: layout.width, height: layout.height + layout.plantRoom)
+        .padding(.top, -layout.plantRoom)
         .accessibilityHidden(true)
     }
 
