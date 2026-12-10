@@ -146,6 +146,32 @@ struct CycleTaskNoticeTests {
         #expect(CycleTask.newPatch.lateText(days: 1, locale: Self.english) == nil)
     }
 
+    @Test func `A new cycle question takes the card's action away, an in-cycle one does not`() {
+        let settled = Dictionary(uniqueKeysWithValues: [1, 8, 15, 22].map {
+            ($0, CycleTaskDay(reading: .taken))
+        })
+        let newPatch = notice(method: .patch, liveCycleDay: 30, days: settled)
+        #expect(newPatch.shown == .question(CycleTaskQuestion(
+            task: .newPatch,
+            dueDay: day(29),
+            dayWording: .weekday,
+            followUp: .startNew
+        )))
+        #expect(newPatch.hidesCardAction)
+
+        var missedTakeOff = settled
+        missedTakeOff[22] = CycleTaskDay(reading: .missed)
+        let inCycle = notice(method: .patch, liveCycleDay: 23, days: missedTakeOff)
+        #expect(inCycle.shown == .question(CycleTaskQuestion(
+            task: .patchOff,
+            dueDay: day(22),
+            dayWording: .weekday,
+            followUp: .lateLog
+        )))
+        #expect(!inCycle.hidesCardAction)
+        #expect(!CycleTaskNotice.silent.hidesCardAction)
+    }
+
     @Test func `A ring out logged late today reads its own row`() {
         let days = [
             1: CycleTaskDay(reading: .taken),
@@ -216,6 +242,18 @@ struct CycleTaskNoticeTests {
         #expect(CycleTaskDayWording.weekday.dayText(monday, calendar: Self.toronto, locale: Self.english)
             == "Monday")
         #expect(CycleTaskDayWording.date.dayText(monday, calendar: Self.toronto, locale: Self.english)
+            == "Oct 5")
+
+        // The card's own copy opens with the day in nine locales, so its weekday is the
+        // standalone name, capitalized. Italian writes a weekday lowercase mid-sentence.
+        let italian = Locale(identifier: "it_IT")
+        #expect(CycleTaskDayWording.weekday.dayText(monday, calendar: Self.toronto, locale: italian)
+            == "lunedì")
+        #expect(CycleTaskDayWording.weekday.cycleDayText(monday, calendar: Self.toronto, locale: italian)
+            == "Lunedì")
+        #expect(CycleTaskDayWording.weekday.cycleDayText(monday, calendar: Self.toronto, locale: Self.english)
+            == "Monday")
+        #expect(CycleTaskDayWording.date.cycleDayText(monday, calendar: Self.toronto, locale: Self.english)
             == "Oct 5")
         // The page says a day the same way, through the same decider.
         #expect(MissedDosePageLabel.dayText(monday, now: day(11), calendar: Self.toronto, locale: Self.english)

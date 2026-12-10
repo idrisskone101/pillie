@@ -21,6 +21,13 @@ struct CycleTaskNotice: Equatable {
 
     static let silent = CycleTaskNotice(shown: .nothing, askableCycleDays: [])
 
+    /// Board 5G: while a new patch or ring question is up the card offers nothing of its own.
+    /// Start new lives in the Cycle options menu, and the dish is not a button either.
+    var hidesCardAction: Bool {
+        guard case .question(let question) = shown else { return false }
+        return question.followUp == .startNew
+    }
+
     init(
         method: RoutineDialMethod,
         liveDay: Date,
@@ -154,7 +161,7 @@ extension CycleTaskQuestion {
         PillieLocalization.formatted(
             key,
             locale: locale,
-            arguments: dayWording.dayText(dueDay, calendar: calendar, locale: locale)
+            arguments: dayWording.cycleDayText(dueDay, calendar: calendar, locale: locale)
         )
     }
 }
@@ -163,7 +170,7 @@ extension CycleTask {
     /// "Patch 3 was due Monday" (board 5D). `now` decides whether the day is a weekday or a date.
     func dueText(dueDay: Date, now: Date, calendar: Calendar, locale: Locale) -> String {
         let wording = CycleTaskDayWording(dueDay: dueDay, now: now, calendar: calendar)
-        let day = wording.dayText(dueDay, calendar: calendar, locale: locale)
+        let day = wording.cycleDayText(dueDay, calendar: calendar, locale: locale)
         let group = copyGroup
         guard case .patchChange(let number) = group else {
             return PillieLocalization.formatted(group.dueKey(wording), locale: locale, arguments: day)
@@ -209,17 +216,40 @@ extension CycleTaskDayWording {
         self = (0...CycleTaskQuestionRules.weekdayReach).contains(back) ? .weekday : .date
     }
 
-    /// "Monday", or "Dec 2" from the seventh day back.
+    /// The day inside a sentence: "Monday", "lunedì", or "Dec 2" from the seventh day back.
     func dayText(_ date: Date, calendar: Calendar, locale: Locale) -> String {
+        switch self {
+        case .weekday: Self.text(date, format: "EEEE", calendar: calendar, locale: locale)
+        case .date: Self.localizedText(date, template: "MMMd", calendar: calendar, locale: locale)
+        }
+    }
+
+    /// The day as the cycle card's own copy needs it. Nine locales (pl, cs, sk, hr, sl, ru,
+    /// uk, fi, hu) cannot inflect a weekday that arrives in the nominative, so their
+    /// questions open with the day: a standalone name, capitalized, never mid-sentence case.
+    func cycleDayText(_ date: Date, calendar: Calendar, locale: Locale) -> String {
+        guard self == .weekday else { return dayText(date, calendar: calendar, locale: locale) }
+        return Self.text(date, format: "cccc", calendar: calendar, locale: locale).capitalized(with: locale)
+    }
+
+    private static func text(_ date: Date, format: String, calendar: Calendar, locale: Locale) -> String {
+        let formatter = formatter(calendar: calendar, locale: locale)
+        formatter.dateFormat = format
+        return formatter.string(from: date)
+    }
+
+    private static func localizedText(_ date: Date, template: String, calendar: Calendar, locale: Locale) -> String {
+        let formatter = formatter(calendar: calendar, locale: locale)
+        formatter.setLocalizedDateFormatFromTemplate(template)
+        return formatter.string(from: date)
+    }
+
+    private static func formatter(calendar: Calendar, locale: Locale) -> DateFormatter {
         let formatter = DateFormatter()
         formatter.locale = locale
         formatter.calendar = calendar
         formatter.timeZone = calendar.timeZone
-        switch self {
-        case .weekday: formatter.dateFormat = "EEEE"
-        case .date: formatter.setLocalizedDateFormatFromTemplate("MMMd")
-        }
-        return formatter.string(from: date)
+        return formatter
     }
 
     fileprivate var yesKey: String {

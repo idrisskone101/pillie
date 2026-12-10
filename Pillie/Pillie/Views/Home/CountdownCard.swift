@@ -21,6 +21,13 @@ struct CountdownCard<Menu: View>: View {
     var onTake: (HomeTakeAction) -> Void = { _ in }
     /// Opens the dose window explainer while today's task is late; nil hides the i.
     var onExplainLate: (() -> Void)?
+    /// The slot under the header: the white note or the quiet row (board 5, ENG-321).
+    var notice: AnyView?
+    /// Dashed cycle steps a tap asks that task's question about again.
+    var askableCycleDays: Set<Int> = []
+    var onAskCycleDay: (Int) -> Void = { _ in }
+    /// Board 5G: while the new cycle's question is up the card offers no action of its own.
+    var hidesAction = false
     @ViewBuilder let menu: Menu
 
     @Environment(\.locale) private var locale
@@ -40,7 +47,7 @@ struct CountdownCard<Menu: View>: View {
     var body: some View {
         let tone = progress.tone
         let actionLabel = progress.actionLabel(locale: locale)
-        let action: HomeTakeAction? = if let take, take != .undo, actionLabel != nil { take } else { nil }
+        let action: HomeTakeAction? = if let take, take != .undo, actionLabel != nil, !hidesAction { take } else { nil }
         VStack(alignment: .leading, spacing: 12) {
             CountdownHeader(
                 title: progress.title(locale: locale),
@@ -51,6 +58,10 @@ struct CountdownCard<Menu: View>: View {
                 onExplainLate: onExplainLate,
                 menu: menu
             )
+
+            if let notice {
+                notice
+            }
 
             HStack(spacing: 16) {
                 CountdownDial(
@@ -79,7 +90,9 @@ struct CountdownCard<Menu: View>: View {
                 steps: progress.milestones.map { milestone in
                     CycleStrip.Step(milestone: milestone, label: progress.label(milestone.label, locale: locale))
                 },
-                tone: tone
+                tone: tone,
+                askableCycleDays: askableCycleDays,
+                onAsk: onAskCycleDay
             )
 
             if let action, let actionLabel {
@@ -583,6 +596,8 @@ private struct CycleStrip: View {
 
     let steps: [Step]
     let tone: HomeCardTone
+    var askableCycleDays: Set<Int> = []
+    var onAsk: (Int) -> Void = { _ in }
 
     var body: some View {
         HStack(alignment: .top, spacing: 0) {
@@ -594,7 +609,13 @@ private struct CycleStrip: View {
                         Color.clear.frame(maxWidth: .infinity, maxHeight: 0)
                     }
                 }
-                CycleStep(step: step, labelColor: tone.stripLabel)
+                CycleStep(
+                    step: step,
+                    labelColor: tone.stripLabel,
+                    onAsk: askableCycleDays.contains(step.milestone.cycleDay)
+                        ? { onAsk(step.milestone.cycleDay) }
+                        : nil
+                )
             }
         }
         .padding(.top, 10)
@@ -614,6 +635,10 @@ private struct CycleStrip: View {
 private struct CycleStep: View {
     let step: CycleStrip.Step
     let labelColor: Color
+    /// Asks this task's question again; nil on a step a tap does nothing to (ENG-321).
+    var onAsk: (() -> Void)?
+
+    @Environment(\.locale) private var locale
 
     var body: some View {
         VStack(spacing: 4) {
@@ -629,10 +654,26 @@ private struct CycleStep: View {
         }
         .frame(width: 56)
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+        .contentShape(Rectangle())
+        .onTapGesture { onAsk?() }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: step.label))
-        .accessibilityValue(Text(verbatim: "\(step.milestone.mark)"))
+        .accessibilityValue(Text(verbatim: step.milestone.mark.value(locale: locale)))
+        .accessibilityHint(Text(verbatim: onAsk == nil
+            ? ""
+            : PillieLocalization.string("missed_dose.cycle.step.answer", locale: locale)))
+        .accessibilityAddTraits(onAsk == nil ? [] : .isButton)
         .accessibilityIdentifier("countdownMilestone.\(step.milestone.cycleDay)")
+    }
+}
+
+private extension HomeCountdownProgress.Mark {
+    /// VoiceOver reads a dashed step as "missed" (ENG-321); the rest keep their raw name.
+    func value(locale: Locale) -> String {
+        switch self {
+        case .overdue: PillieLocalization.string("missed_dose.cycle.step.missed", locale: locale)
+        case .done, .current, .late, .rest, .upcoming: "\(self)"
+        }
     }
 }
 

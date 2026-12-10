@@ -21,9 +21,15 @@ struct HomeCountdownCard: View {
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
     @Environment(\.locale) private var locale
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.openMissedDosePage) private var openMissedDosePage
     @State private var held: Held?
     @State private var showsNewCycleConfirmation = false
     @State private var explainer: DoseWindowExplainer?
+    /// A dashed cycle step she tapped, so that task's question is back in the slot (board 5H).
+    @State private var askedCycleDay: Int?
+    /// The day she last answered "Not" and when. `MissedDoseAnswer` keeps no time, and the row
+    /// is a reaction to what she just did, so it lives no longer than this run of the app.
+    @State private var answeredNot: (day: Date, at: Date)?
     private let homeFeedback = HomeActionInteractionFeedback()
 
     var body: some View {
@@ -56,6 +62,7 @@ struct HomeCountdownCard: View {
         } else {
             nil
         }
+        let notice = notice(cycleDay: cycleDay, today: today)
         CountdownCard(
             progress: progress,
             reminderTime: SettingsPresentation.time(
@@ -68,7 +75,13 @@ struct HomeCountdownCard: View {
             wash: wash,
             take: take,
             onTake: onTake,
-            onExplainLate: lateExplainer.map { built in { explainer = built } }
+            onExplainLate: lateExplainer.map { built in { explainer = built } },
+            notice: notice.shown == .nothing ? nil : AnyView(
+                CycleTaskNoticeRow(shown: notice.shown, answer: answer)
+            ),
+            askableCycleDays: notice.askableCycleDays,
+            onAskCycleDay: ask(cycleDay:),
+            hidesAction: notice.hidesCardAction
         ) {
             Menu {
                 Button {
@@ -78,6 +91,17 @@ struct HomeCountdownCard: View {
                         Text(PillieLocalization.string("today.pack.start_new.confirm", locale: locale))
                     } icon: {
                         Image("PillieIcons/refresh")
+                    }
+                }
+                if MissedDoseSwitch.isOn {
+                    Button {
+                        openMissedDosePage(method.missedDosePageLabel)
+                    } label: {
+                        Label {
+                            Text(PillieLocalization.string(method.cameOffMenuKey, locale: locale))
+                        } icon: {
+                            Image(method == .patch ? "PillieIcons/patch" : "PillieIcons/ring")
+                        }
                     }
                 }
             } label: {
@@ -112,6 +136,59 @@ struct HomeCountdownCard: View {
             Button(PillieLocalization.string("global.action.cancel", locale: locale), role: .cancel) {}
         } message: {
             Text(startNewConfirmation.body)
+        }
+    }
+
+    /// Board 5's slot, built from what the store knows about this cycle's task days. Silent
+    /// while the switch is off, so nothing of ENG-312's reaches Release.
+    private func notice(cycleDay: Int, today: Date) -> CycleTaskNotice {
+        guard MissedDoseSwitch.isOn, let pack = store.activePack else { return .silent }
+        let calendar = Calendar.current
+        var days: [Int: CycleTaskDay] = [:]
+        for day in CycleTaskQuestionRules.taskCycleDays(method: method) {
+            guard let date = calendar.date(byAdding: .day, value: day - cycleDay, to: today) else { continue }
+            days[day] = CycleTaskDay(
+                reading: .init(store.statusForDate(date)),
+                answer: store.missedDoseAnswer(on: date),
+                caughtUpAt: store.caughtUpAt(on: date),
+                answeredAt: answeredNot?.day == date ? answeredNot?.at : nil
+            )
+        }
+        return CycleTaskNotice(
+            method: method,
+            liveDay: today,
+            liveCycleDay: cycleDay,
+            // A cycle set up partway through starts the day she set it up; the anchor gives
+            // day 1 for a cycle from before `startedAt` existed.
+            knownFrom: pack.startedAt ?? calendar.date(byAdding: .day, value: 1 - cycleDay, to: today) ?? today,
+            days: days,
+            askedCycleDay: askedCycleDay,
+            now: PillieClock.now,
+            calendar: calendar
+        )
+    }
+
+    /// A tap on a dashed step. The slot changing because she tapped is a plain state change.
+    private func ask(cycleDay: Int) {
+        withAnimation(PillieMotion.animation(for: .standard, accessibilityReduceMotion: accessibilityReduceMotion)) {
+            askedCycleDay = cycleDay
+        }
+    }
+
+    private func answer(_ question: CycleTaskQuestion, _ reply: MissedDoseNote.Answer) {
+        withAnimation(PillieMotion.animation(for: .standard, accessibilityReduceMotion: accessibilityReduceMotion)) {
+            askedCycleDay = nil
+            switch reply {
+            case .yes:
+                answeredNot = nil
+                store.confirmCycleTaskDone(on: question.dueDay)
+            case .no:
+                answeredNot = (question.dueDay, PillieClock.now)
+                store.recordMissedDoseAnswer(.saidMissed, on: question.dueDay)
+            }
+        }
+        if reply == .no {
+            openMissedDosePage(question.pageLabel)
         }
     }
 

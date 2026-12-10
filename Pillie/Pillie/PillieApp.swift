@@ -258,9 +258,10 @@ struct PillieApp: App {
     @State private var store: PillStore
     @State private var languagePreference = AppLanguagePreference()
     @State private var showFirstInterventionConfirmation = false
+    /// The missed dose page, opened by a card through `openMissedDosePage` or by a debug link.
+    @State private var missedDosePageRequest: MissedDosePageRequest?
     #if DEBUG
     @State private var showsPackCardGallery = false
-    @State private var missedDosePageRequest: MissedDosePageRequest?
     /// `pillie://debug/pack-card?card=a2-late` shows that one card.
     @State private var packCardGalleryCard: String?
     @State private var iconGalleryRoute: PillieIconGalleryView.Route?
@@ -393,8 +394,10 @@ struct PillieApp: App {
                 .onReceive(NotificationCenter.default.publisher(for: .pillieOpenFriendRecorder)) { _ in
                     FriendRecorderPresenter.present(.intro, locale: languagePreference.locale)
                 }
-                #if DEBUG
+                // Nothing shows while the request is nil, so this sits outside Debug: the
+                // cards open the page in every build (ENG-321).
                 .missedDosePage($missedDosePageRequest)
+                #if DEBUG
                 .fullScreenCover(isPresented: $showsPackCardGallery) {
                     PackCardGalleryView(only: packCardGalleryCard)
                 }
