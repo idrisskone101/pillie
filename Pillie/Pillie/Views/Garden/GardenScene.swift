@@ -102,6 +102,8 @@ final class GardenScene {
         var velocity: CGVector
         /// Touched down since the last frame, so a plant under it takes hold of it.
         var landed: Bool
+        /// Moved since the last frame. A plant under a finger that rests settles back into a picture.
+        var moved = true
     }
 
     /// A breath of wind crossing one shelf.
@@ -255,8 +257,8 @@ final class GardenScene {
             let wind = gust.map { $0.shelf == index / Garden.potsPerShelf ? $0.strength(at: pot.placement.soil.x, width: Double(layout.width), time: time) : 0 } ?? 0
             let tip = fingertip(over: pot)
             let rained = isRainedOn(pot, shelf: index / Garden.potsPerShelf)
-            // A finger that holds nothing and brushes nothing leaves the plant a picture.
-            let felt = tip.map(pot.rig.feels) ?? false
+            // A finger that rests, or holds and brushes nothing, leaves the plant a picture.
+            let felt = finger?.moved == true && tip.map(pot.rig.feels) == true
             if let still = pot.still, !felt, !rained, wind < 0.02 {
                 // One picture a frame, so stepping closer never draws five plants in one frame.
                 if still.detail != detail(of: index), !isSharpening {
@@ -275,6 +277,7 @@ final class GardenScene {
             awake.append((index, pot))
         }
         finger?.landed = false
+        finger?.moved = false
         let shelves = (0..<layout.shelves).map { Double(layout.surfaceY(shelf: $0)) + 3 }
         let plants = pots.map { GardenWater.Plant(rig: $0.value.rig, at: $0.value.placement, shelf: $0.key / Garden.potsPerShelf) }
         feedback.patter(water.step(dt: dt, plants: plants, shelves: shelves).landings, over: dt)
@@ -353,8 +356,14 @@ final class GardenScene {
 
     func liftFinger() {
         finger = nil
-        // A plant left as a picture never stepped without the finger, so it lets go here.
-        for pot in pots.values { pot.rig.lift() }
+        // A plant left as a picture never steps without the finger, so it lets go here, and one it bent swings back.
+        var bent = false
+        for pot in pots.values where pot.rig.lift() {
+            pot.still = nil
+            pot.calmFor = 0
+            bent = true
+        }
+        if bent { wake() }
     }
 
     private func fingertip(over pot: Pot) -> RigFinger? {

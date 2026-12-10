@@ -143,10 +143,14 @@ final class PlantRig {
         return met
     }
 
-    /// The finger is up.
-    func lift() {
+    /// The finger is up. True when it was holding or pressing the plant, which now swings back.
+    @discardableResult
+    func lift() -> Bool {
+        var bent = !touching.isEmpty
+        if case .holding = hold { bent = true }
         touching.removeAll()
         hold = nil
+        return bent
     }
 
     /// Every joint, petal and fruit has stopped moving, no bead is rolling, nothing is falling or growing back,
