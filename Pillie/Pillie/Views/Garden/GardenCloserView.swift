@@ -241,12 +241,35 @@ private struct GardenCloserShelf: View, Animatable {
     var body: some View {
         let camera = closeUp.camera(travel: travel, press: press, slide: slide, column: column, wallOrigin: wallOrigin)
         let _ = closer.drawnSlide = slide
-        Canvas { context, _ in
+        // Asynchronous, as the wall is: drawn synchronously, moving plants held it to 30 fps (ENG-309).
+        Canvas(rendersAsynchronously: true) { context, _ in
             _ = scene.frame
+            let wall = context
             context.translateBy(x: camera.offset.x, y: camera.offset.y)
             context.scaleBy(x: camera.scale, y: camera.scale)
             GardenSceneView.draw(closeUp.shelf, of: scene, picture: nil, in: &context)
             if drawsWater { PlantPainter.draw(scene.water, in: &context) }
+            drawReachFromBelow(in: wall)
+        }
+    }
+}
+
+extension GardenCloserShelf {
+    /// On the wall a tall plant on the shelf below stands in front of this shelf's board. While
+    /// this shelf dips under a finger, or settles back, it is drawn over the wall, so the part of
+    /// that plant above its own row is drawn again here, over it, and fades as the shelf steps closer.
+    fileprivate func drawReachFromBelow(in context: GraphicsContext) {
+        let layout = scene.layout
+        let below = closeUp.shelf - 1
+        guard below >= 0, travel < 1 else { return }
+        let shown = layout.presence(of: below, atOffset: scene.scrollOffset) * (1 - travel)
+        guard shown > 0 else { return }
+        var reach = context
+        reach.translateBy(x: wallOrigin.x, y: wallOrigin.y)
+        reach.clip(to: Path(CGRect(x: 0, y: layout.rowTop(below) - layout.plantRoom, width: layout.width, height: layout.plantRoom)))
+        reach.opacity = shown
+        reach.drawLayer { layer in
+            GardenSceneView.draw(below, of: scene, picture: nil, in: &layer)
         }
     }
 }

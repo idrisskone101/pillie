@@ -40,6 +40,10 @@ struct GardenView: View {
     @GestureState private var holdsShears = false
 
     private static let space = "garden"
+    /// The tallest plants on the top shelf in view grow up past the wall into the gap under the
+    /// title, and fade out over its last few points. A shelf scrolling out fades by itself.
+    private static let headroom: CGFloat = 24
+    private static let headroomFade: CGFloat = 8
     /// The blades ride this far above the finger, so the finger does not hide them (`blade` in
     /// the prototype, up close). On the wall the shears are drawn smaller and ride closer.
     private static let bladeAboveFinger: (near: CGFloat, wall: CGFloat) = (62, 44)
@@ -50,10 +54,12 @@ struct GardenView: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            // In front of the wall, so a tall plant passing under the title in a scroll goes behind the seed chip.
             GardenHeader(seeds: garden.seeds)
                 .padding(.horizontal, PillieTheme.screenHorizontalPadding)
                 .padding(.top, PillieTheme.tabRootTopPadding)
-                .padding(.bottom, 10)
+                .padding(.bottom, 22)
+                .zIndex(1)
             wall
             tray()
                 .padding(.horizontal, 14)
@@ -238,6 +244,7 @@ struct GardenView: View {
                         onTap: { closer.release(on: scene) }
                     ))
             }
+            .scrollClipDisabled()
             .defaultScrollAnchor(.bottom)
             .scrollBounceBehavior(.basedOnSize)
             .scrollTargetBehavior(GardenShelfStops(layout: layout, scene: scene))
@@ -246,20 +253,16 @@ struct GardenView: View {
             }
         }
         .environment(\.layoutDirection, .leftToRight)
-        .overlay(alignment: .top) {
-            LinearGradient(stops: [.init(color: PillieTheme.bg, location: 0.1), .init(color: PillieTheme.bg.opacity(0), location: 1)], startPoint: .top, endPoint: .bottom)
-                .frame(height: 38)
-                .opacity(lockRowIsAtTop ? 0 : 1)
-                .allowsHitTesting(false)
-                .accessibilityHidden(true)
+        .mask {
+            VStack(spacing: 0) {
+                LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom)
+                    .frame(height: Self.headroomFade)
+                Rectangle()
+            }
+            .padding(.top, -Self.headroom)
         }
         .overlay(alignment: .top) { topPin }
-        .overlay(alignment: .bottom) { bottomPin.padding(.bottom, 8) }
-    }
-
-    /// The next shelf's outline sits where the fade is once a wall that scrolls is at its top.
-    private var lockRowIsAtTop: Bool {
-        layout.scrolls && layout.lockPlace == .row && shelvesInView.upperBound == layout.shelves
+        .overlay(alignment: .trailing) { shelfRail }
     }
 
     private func showShelves() {
@@ -270,25 +273,24 @@ struct GardenView: View {
 
     @ViewBuilder
     private var topPin: some View {
-        let above = layout.shelves - shelvesInView.upperBound
         if layout.lockPlace == .pin, let unlock = garden.nextShelf {
             Button(action: offerShelf) {
                 GardenWallChip(icon: .lock, text: GardenCopy.nextShelfOpens(garden.shelves + 1, unlock, locale: locale))
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("gardenLockChip")
-        } else if layout.scrolls, !shelvesInView.isEmpty, above > 0 {
-            GardenWallChip(icon: .chevronDown, upsideDown: true, text: GardenCopy.shelvesAbove(above, locale: locale))
-                .accessibilityIdentifier("gardenShelvesAbove")
         }
     }
 
+    /// One dot a shelf, top shelf at the top, in the margin beside the boards: the shelves in
+    /// view are dark, the ones out of view light. It covers nothing on the wall.
     @ViewBuilder
-    private var bottomPin: some View {
-        let below = shelvesInView.lowerBound
-        if layout.scrolls, !shelvesInView.isEmpty, below > 0 {
-            GardenWallChip(icon: .chevronDown, text: GardenCopy.shelvesBelow(below, locale: locale))
-                .accessibilityIdentifier("gardenShelvesBelow")
+    private var shelfRail: some View {
+        if layout.scrolls, !shelvesInView.isEmpty {
+            let gutter = layout.rowX + GardenLayout.margin * layout.unit
+            GardenShelfRail(shelves: layout.shelves, inView: shelvesInView)
+                .padding(.trailing, max(2, (gutter - GardenShelfRail.dot) / 2))
+                .animation(PillieMotion.animation(for: .quick, accessibilityReduceMotion: reduceMotion), value: shelvesInView)
         }
     }
 
@@ -612,6 +614,11 @@ private struct GardenShelfStops: ScrollTargetBehavior {
     let scene: GardenScene
 
     func updateTarget(_ target: inout ScrollTarget, context: TargetContext) {
+        // A wall that grew or shrank asks with no speed: it goes where the scroll view puts it.
+        guard context.velocity.dy != 0 else {
+            target.rect.origin.y = layout.restingOffset(near: target.rect.minY)
+            return
+        }
         let current = MainActor.assumeIsolated { scene.scrollOffset }
         target.rect.origin.y = layout.restingOffset(near: target.rect.minY, from: current)
     }
@@ -680,4 +687,46 @@ struct GardenSeedChip: View {
         .environment(PillStore.previewStore())
         .environment(GardenStore())
         .modelContainer(PillStore.previewContainer)
+}
+
+/// Where the shelves in view sit among all the shelves. VoiceOver reads how many are above and
+/// below, as the chips used to say.
+private struct GardenShelfRail: View {
+    static let dot: CGFloat = 5
+    let shelves: Int
+    let inView: Range<Int>
+
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        let above = shelves - inView.upperBound
+        let below = inView.lowerBound
+        VStack(spacing: 6) {
+            dots(above, shown: false)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(GardenCopy.shelvesAbove(above, locale: locale))
+                .accessibilityIdentifier("gardenShelvesAbove")
+                .accessibilityHidden(above == 0)
+            dots(inView.count, shown: true)
+                .accessibilityHidden(true)
+            dots(below, shown: false)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(GardenCopy.shelvesBelow(below, locale: locale))
+                .accessibilityIdentifier("gardenShelvesBelow")
+                .accessibilityHidden(below == 0)
+        }
+    }
+
+    @ViewBuilder
+    private func dots(_ count: Int, shown: Bool) -> some View {
+        if count > 0 {
+            VStack(spacing: 6) {
+                ForEach(0..<count, id: \.self) { _ in
+                    Circle()
+                        .fill(PillieTheme.textPrimary.opacity(shown ? 0.4 : 0.14))
+                        .frame(width: Self.dot, height: Self.dot)
+                }
+            }
+        }
+    }
 }

@@ -75,6 +75,7 @@ struct ReminderSoundSheet: View {
         .coordinateSpace(.named(Self.coordinateSpace))
         .interactiveDismissDisabled(isAddingWork || incoming == .preparing)
         .task {
+            player.warmUp()
             await openPendingDraft()
         }
         .onReceive(NotificationCenter.default.publisher(for: .pillieIncomingSoundFile)) { _ in
