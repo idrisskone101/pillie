@@ -122,6 +122,12 @@ final class SubscriptionManager: NSObject {
     /// otherwise a paying subscriber would be misread as free.
     private(set) var hasResolvedEntitlement = false
 
+    /// The App Store storefront's country, ISO 3166-1 alpha-3 ("CAN"), as RevenueCat already
+    /// reads it for purchases. Nil before RevenueCat is configured (hosted tests, no Apple account).
+    var storefrontCountryCode: String? {
+        Purchases.isConfigured ? Purchases.shared.storeFrontCountryCode : nil
+    }
+
     /// Issue #257's remotely controlled cutover gate from the current RevenueCat
     /// offering metadata. The ratified hard-paywall default is enabled unless the
     /// dashboard explicitly sets `hard_paywall_enabled` to false. The flag can
