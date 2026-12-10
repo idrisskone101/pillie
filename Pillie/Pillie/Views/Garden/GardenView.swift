@@ -58,7 +58,7 @@ struct GardenView: View {
             GardenHeader(seeds: garden.seeds)
                 .padding(.horizontal, PillieTheme.screenHorizontalPadding)
                 .padding(.top, PillieTheme.tabRootTopPadding)
-                .padding(.bottom, 10)
+                .padding(.bottom, 22)
                 .zIndex(1)
             wall
             tray()
@@ -262,7 +262,7 @@ struct GardenView: View {
             .padding(.top, -Self.headroom)
         }
         .overlay(alignment: .top) { topPin }
-        .overlay(alignment: .bottom) { bottomPin.padding(.bottom, 8) }
+        .overlay(alignment: .trailing) { shelfRail }
     }
 
     private func showShelves() {
@@ -273,25 +273,24 @@ struct GardenView: View {
 
     @ViewBuilder
     private var topPin: some View {
-        let above = layout.shelves - shelvesInView.upperBound
         if layout.lockPlace == .pin, let unlock = garden.nextShelf {
             Button(action: offerShelf) {
                 GardenWallChip(icon: .lock, text: GardenCopy.nextShelfOpens(garden.shelves + 1, unlock, locale: locale))
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("gardenLockChip")
-        } else if layout.scrolls, !shelvesInView.isEmpty, above > 0 {
-            GardenWallChip(icon: .chevronDown, upsideDown: true, text: GardenCopy.shelvesAbove(above, locale: locale))
-                .accessibilityIdentifier("gardenShelvesAbove")
         }
     }
 
+    /// One dot a shelf, top shelf at the top, in the margin beside the boards: the shelves in
+    /// view are dark, the ones out of view light. It covers nothing on the wall.
     @ViewBuilder
-    private var bottomPin: some View {
-        let below = shelvesInView.lowerBound
-        if layout.scrolls, !shelvesInView.isEmpty, below > 0 {
-            GardenWallChip(icon: .chevronDown, text: GardenCopy.shelvesBelow(below, locale: locale))
-                .accessibilityIdentifier("gardenShelvesBelow")
+    private var shelfRail: some View {
+        if layout.scrolls, !shelvesInView.isEmpty {
+            let gutter = layout.rowX + GardenLayout.margin * layout.unit
+            GardenShelfRail(shelves: layout.shelves, inView: shelvesInView)
+                .padding(.trailing, max(2, (gutter - GardenShelfRail.dot) / 2))
+                .animation(PillieMotion.animation(for: .quick, accessibilityReduceMotion: reduceMotion), value: shelvesInView)
         }
     }
 
@@ -688,4 +687,46 @@ struct GardenSeedChip: View {
         .environment(PillStore.previewStore())
         .environment(GardenStore())
         .modelContainer(PillStore.previewContainer)
+}
+
+/// Where the shelves in view sit among all the shelves. VoiceOver reads how many are above and
+/// below, as the chips used to say.
+private struct GardenShelfRail: View {
+    static let dot: CGFloat = 5
+    let shelves: Int
+    let inView: Range<Int>
+
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        let above = shelves - inView.upperBound
+        let below = inView.lowerBound
+        VStack(spacing: 6) {
+            dots(above, shown: false)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(GardenCopy.shelvesAbove(above, locale: locale))
+                .accessibilityIdentifier("gardenShelvesAbove")
+                .accessibilityHidden(above == 0)
+            dots(inView.count, shown: true)
+                .accessibilityHidden(true)
+            dots(below, shown: false)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(GardenCopy.shelvesBelow(below, locale: locale))
+                .accessibilityIdentifier("gardenShelvesBelow")
+                .accessibilityHidden(below == 0)
+        }
+    }
+
+    @ViewBuilder
+    private func dots(_ count: Int, shown: Bool) -> some View {
+        if count > 0 {
+            VStack(spacing: 6) {
+                ForEach(0..<count, id: \.self) { _ in
+                    Circle()
+                        .fill(PillieTheme.textPrimary.opacity(shown ? 0.4 : 0.14))
+                        .frame(width: Self.dot, height: Self.dot)
+                }
+            }
+        }
+    }
 }
