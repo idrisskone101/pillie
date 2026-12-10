@@ -18,7 +18,7 @@ Two things to know before reading the rows:
 
 | # | Case | Result | How it was proven | Screenshot | Board |
 |---|---|---|---|---|---|
-| 1 | First visit, nothing planted | Pass | Flow `garden-first`: one shelf, five "Empty pot", "Seeds, 5", hint "You have 5 seeds, A daisy costs 5. Tap Seeds." Also seen on a real fresh install in Release (see the report). | `01-01-first-visit.jpg` | 13 |
+| 1 | First visit, nothing planted | Pass | Flow `garden-first`: one shelf, five "Empty pot", "Seeds, 5", hint "You have 5 seeds, A daisy costs 5. Tap Seeds." A fresh install in Release, walked through onboarding, opens on the same shelf with 6 seeds and a full can, because onboarding logs today's pill and that pays one seed (`docs/qa/garden-on-release/02-release-garden-first-visit.jpg`). | `01-01-first-visit.jpg` | 13 |
 | 2 | A full can and nothing planted | Pass | Flow `garden-first`: "Nothing to water, Plant a seed first", can reads Full. Pill screen: outline label "1 seed earned, You have 6. A daisy costs 5." in `garden-pill-row` (shot too early to show it, see note 1). | `02-05-full-can-empty-pots.jpg`, `02b-06-nothing-planted.jpg` | 13 |
 | 3 | Updating with a streak already running | Pass | Flow `garden-first` with an 86-day streak: 25 pots, "5 shelves open, Your 86 days count", "Seeds, 5". | `03-04-head-start.jpg` | 13 |
 | 4 | Patch or ring instead of the pill | Pass | Flow `garden-first`: "Can is full, Patch on, day 3 of 7" and "Ring in, day 10 of 21" with nothing logged, on a sample and on a real patch schedule. The four missed changes rule: test "Patch and ring: a missed change is one missed day, and the days after it rest". | `04-07-patch-day.jpg`, `04b-08-ring-day.jpg`, `04c-10-real-patch-day.jpg` | 13 |
@@ -100,7 +100,21 @@ Two things to know before reading the rows:
 | 50 | VoiceOver | Pass | Flow `garden-access`: each pot is one element; plant, water, trim and remove all run from pot actions with no drag, and "Water all" is a button. | `50-02-planted-with-no-drag.jpg`, `50b-03-one-pot-watered.jpg` | 18 |
 | 51 | Reduce Motion | Pass | Flows `garden-access` and `garden-closer` with Reduce Motion on: watering and stepping closer end in the same states. Still frames cannot show the fade itself, so the motion needs a look on a phone. | `51-12-reduce-motion-watered.jpg`, `51b-07-reduce-motion-closer.jpg` | 7 |
 | 52 | Larger text | Pass | Flow `garden-large-text` at the largest accessibility size: hint and buttons wrap, tray labels stay readable, sheets scroll. | `52-01-wall.jpg`, `52b-03-carrying.jpg`, `52c-08-can-sheet.jpg` | not drawn yet |
-| 53 | New phone or reinstall | Pass | Rule only. Test "New phone or reinstall". A fresh install in Release started at one shelf and 5 seeds. | none | rule only |
+| 53 | New phone or reinstall | Pass | Rule only. Test "New phone or reinstall". A fresh install in Release started at one shelf, five empty pots and 6 seeds (5, plus one for the pill logged in onboarding). | none | rule only |
 | 54 | Clock changes and travel | Pass | Rule only. Tests "Clock changes and travel" and "Clock changes and travel: set back a day, then forward again". | none | rule only |
 | 55 | Dark mode | Pass | Rule only. The app is light only; nothing to drive. | none | rule only |
 | 56 | Notifications | Pass | Rule only. The garden schedules none: no garden code calls the notification scheduler (checked by search, see the report). | none | rule only |
+
+## Release build on the simulator
+
+A Release build of this branch, fresh install, walked through onboarding by taps (Release has no debug links). Screenshots in `docs/qa/garden-on-release/`.
+
+| Check | Result | Screenshot |
+|---|---|---|
+| Four tabs: Today, History, Garden, Settings | Pass | `01-release-home-on-trial.jpg`, `03-release-history.jpg`, `04-release-settings.jpg` |
+| Fresh install on trial: one shelf, five empty pots | Pass. Seeds read 6, not 5: the pill logged in onboarding pays one, and the can is full for the same reason. | `02-release-garden-first-visit.jpg` |
+| Plus state, trial | Reached in Release ("14 days left", garden open). | `05-release-trial-sheet.jpg` |
+| Plus state, paid | Debug only (`pillie://debug/plus-home`); every garden flow runs in it. A Release simulator build cannot finish a purchase. Test "An entitlement alone opens the garden". | walk rows above |
+| Plus state, no Plus | Debug only (`garden?plus=off` and `trial-clear`, flow `garden-locked`). Release would need the trial to run out. Test "Neither an entitlement nor an active trial locks the garden". | `../garden-edge-case-walk/49-01-locked-wall.jpg` |
+| Paywall lists Garden under "Included in Plus" | Release showed the classic paywall with real prices and Garden in the list. Which paywall shows is set by the `paywall-design` flag, so the S3 one was checked in Debug, and it lists Garden too. | `06-release-paywall.jpg`, `debug-paywall-s3.jpg`, `debug-paywall-classic.jpg` |
+| Purchase success lists Garden | Debug only (flow `paywall-success`): "Back on now" lists Garden. | `debug-purchase-success.jpg` |
