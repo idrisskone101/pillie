@@ -330,11 +330,11 @@ final class GardenScene {
     /// The wall moved a moment ago, so a touch now is one that stops it.
     var isScrolling: Bool { CACurrentMediaTime() - scrolledAt < 0.15 }
 
-    /// A wall already moving that passes halfway to another stop has stepped a shelf. A jump from
-    /// rest, as when the wall first opens at its foot, is not a step.
+    /// A wall already moving that passes halfway to another stop has brought another shelf into
+    /// view. A jump from rest, as when the wall first opens at its foot, is not a step.
     func scrolled(to offset: CGFloat) {
         guard abs(offset - scrollOffset) > 0.5 else { return }
-        let stop = layout.restingOffset(near: offset)
+        let stop = layout.nearestStop(to: offset)
         if stop != nearestStop, isScrolling { feedback.shelfStep() }
         nearestStop = stop
         scrollOffset = offset

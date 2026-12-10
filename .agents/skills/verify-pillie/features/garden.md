@@ -76,8 +76,9 @@ it ends with `pillie://debug/garden?switch=on` (`garden-switch.flow`, `garden-pi
 `GardenLayout` is every frame on the wall, from board section 5 (`plants-r5/board/app.js`
 `phA`, `wrow`, and the wall scene in `gen.py`): on a 390 pt phone a shelf row is 105 pt and a
 pot 43 pt, scaled with the width, and a little smaller where that keeps four whole shelves on
-screen. Past four the wall scrolls, opens on the lowest shelves, rests on whole shelves
-(`restingOffset`) and hides a shelf that is only partly in view. `GardenShelfPainter` draws the
+screen. Past four the wall scrolls freely and opens on the lowest shelves. It ticks as each
+shelf comes into view (`GardenLayout.stops`) and fades a shelf that is only partly in view
+(`presence`). `GardenShelfPainter` draws the
 board, pots and shadows with the prototype's `drawShelf`, `glow` and `drawPot` numbers. Each
 shelf is clipped to the board's scene box, top shelf first, so a tall plant stands in front of
 the board above and stops at the top of its box. `GardenHint` picks the one hint line from the
