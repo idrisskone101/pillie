@@ -1,4 +1,3 @@
-import os
 import SwiftUI
 
 /// The wall, drawn once per simulated frame: boards, pots, plants and the water in the air. Over the
@@ -149,8 +148,6 @@ private struct GardenWallCanvas: View {
         // Drawn synchronously, a gust over the moving plants held the wall to 30 fps (ENG-309).
         Canvas(rendersAsynchronously: true) { context, _ in
             _ = scene.frame
-            // PROBE (ENG-309, to be removed): which thread runs the renderer.
-            if scene.frame % 120 == 1 { print("PILLIE_CANVAS_THREAD main=\(Thread.isMainThread) frame=\(scene.frame)"); Logger(subsystem: "com.idrisskone.pillie", category: "frames").notice("PILLIE_CANVAS_THREAD main=\(Thread.isMainThread, privacy: .public)") }
             context.translateBy(x: 0, y: layout.plantRoom)
             draw(in: &context)
         }
