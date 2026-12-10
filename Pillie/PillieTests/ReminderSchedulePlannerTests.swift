@@ -199,6 +199,7 @@ final class ReminderSchedulePlannerTests: XCTestCase {
             let fixture = try InMemoryStoreFactory.makeStore(
                 now: now,
                 method: method,
+                regimen: .twentyOneOnly,
                 startDate: start,
                 ringInsertionDate: method == .ring ? start : nil
             )
