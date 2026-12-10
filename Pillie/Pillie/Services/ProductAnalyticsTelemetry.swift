@@ -606,6 +606,62 @@ struct ProductAnalyticsTelemetry {
       .continueFreeSelected, cohort: cohort, terms: terms, termsCohort: termsCohort)
   }
 
+  // The one-time extend offer (ENG-172), split by what raised it.
+
+  func trialEndExtendOfferShown(
+    trigger: TrialEndExtendTrigger,
+    offering: String,
+    cohort: TrialEndPaywallCohort,
+    terms: TrialEndAccessTerms,
+    termsCohort: TrialTermsCohort? = nil
+  ) {
+    trackTrialEndExtend(
+      .trialEndExtendOfferShown, trigger: trigger, offering: offering, cohort: cohort, terms: terms,
+      termsCohort: termsCohort)
+  }
+
+  func trialEndExtendOfferAccepted(
+    trigger: TrialEndExtendTrigger,
+    offering: String,
+    cohort: TrialEndPaywallCohort,
+    terms: TrialEndAccessTerms,
+    termsCohort: TrialTermsCohort? = nil
+  ) {
+    trackTrialEndExtend(
+      .trialEndExtendOfferAccepted, trigger: trigger, offering: offering, cohort: cohort, terms: terms,
+      termsCohort: termsCohort)
+  }
+
+  func trialEndExtendOfferDismissed(
+    trigger: TrialEndExtendTrigger,
+    offering: String,
+    cohort: TrialEndPaywallCohort,
+    terms: TrialEndAccessTerms,
+    termsCohort: TrialTermsCohort? = nil
+  ) {
+    trackTrialEndExtend(
+      .trialEndExtendOfferDismissed, trigger: trigger, offering: offering, cohort: cohort, terms: terms,
+      termsCohort: termsCohort)
+  }
+
+  private func trackTrialEndExtend(
+    _ event: AnalyticsEvent,
+    trigger: TrialEndExtendTrigger,
+    offering: String,
+    cohort: TrialEndPaywallCohort,
+    terms: TrialEndAccessTerms,
+    termsCohort: TrialTermsCohort?
+  ) {
+    analytics.track(
+      event,
+      extendSource: trigger,
+      extendOffering: offering,
+      trialTermsCohort: termsCohort ?? TrialTermsCohort(terms: terms),
+      trialEndCohort: cohort,
+      isPlus: isPlus()
+    )
+  }
+
   private func trackTrialEndPaywall(
     _ event: AnalyticsEvent,
     plan: AnalyticsPlan? = nil,

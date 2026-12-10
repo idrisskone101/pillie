@@ -86,7 +86,7 @@ CTA, a reassurance line, and Restore · Terms · Privacy. The board is a
   `Services/Paywall/PaywallCheckoutBuilder.swift`,
   `Views/Paywall/HonestPaywallView.swift`.
 - `paywall-success` (ENG-172, Paper S2c) — every honest-paywall purchase and
-  restore ends on one screen: the plans drop, the
+  restore, the extend offer included, ends on one screen: the plans drop, the
   phone's shield flips to "Plus is on" with a check badge and one `.success`
   haptic, then a sheet rises with the title ("…on again." after a trial or a
   restore), the plan chip, the four Plus perks, the next reminder (left out
@@ -168,15 +168,28 @@ CTA, a reassurance line, and Restore · Terms · Privacy. The board is a
   the same links show the two-fade path.
 - `flows/paywall-trial-end-link.flow` opens the hard and the closable trial-end
   walls from Home through `/trial-end-paywall`, with no developer menu.
-- `flows/paywall-no-extend-offer.flow` — the hard trial-end wall stays on the
-  regular plans (`#paywallTile.monthly` and `#paywallTile.annual`). An empty
-  restore (`/restore-outcome?result=none`) shows "No subscription found" and,
-  after OK, the same plans.
+- `flows/paywall-extend-offer.flow` (ENG-172, ENG-325) — the trial-end wall
+  offers 7 more days free once per device (Keychain), after a cancelled Apple
+  sheet or an empty restore. The card reads the custom `extend` package from
+  `offerings.current` only, so each price-test arm sells its own plan.
+  `pillie://debug/trial-end-extend?arm=default|v2` serves that arm's fixture
+  offering (annual.extend at $29.99, annual.extend.v2 at $39.99) through the
+  same lookup, and `/purchase-outcome?result=cancelled|trial` ends the purchase
+  without StoreKit, logging `Pillie QA purchase product=… offering=…` to
+  `app.log`. Shots: each arm's cancel card and its accepted success screen,
+  Not now and the plans-only relaunch (declined is final), the classic design's
+  card, the restore card with its chip, the notifications-off card ("Last day
+  to cancel"), and de, fi and ru for truncation.
+- `flows/paywall-no-extend-offer.flow` (ENG-325) — `arm=none` reads the real
+  Test Store offerings: the current one has no `extend` package, so a
+  cancelled sheet, a forced `trigger=cancel` and an empty restore all stay on
+  the plans. The old `trial_end_extend` offering still sells annual.extend; the
+  card must never reach it.
 - `flows/paywall-winback-open.flow` (ENG-173, ENG-175) — taps on the win-back
-  pushes, simulated with `pillie://debug/winback-open?slot=N`. The plain
-  trial-end wall is already up. Slots 4 and 1 leave that wall in place.
-  Slot 3 is retired, so `slot=3` is refused. `app.log` carries
-  `winback_notification_opened` and `paywall_viewed source=winback`.
+  pushes, simulated with `pillie://debug/winback-open?slot=N`. After Not now
+  on the extend card, slots 4 and 1 open the plain trial-end wall and never
+  raise the card again. Slot 3 is retired, so `slot=3` is refused. `app.log`
+  carries `winback_notification_opened` and `paywall_viewed source=winback`.
 - `flows/paywall-lifetime-tile.flow` — on the hard trial-end board: three
   tiles with Year selected; a tap on "Cancel anytime" with a restore outcome
   armed raises no alert and logs no `restore_started`; the Lifetime tile

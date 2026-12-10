@@ -1,0 +1,148 @@
+# ENG-172 / ENG-325: the trial-end wall offers 7 more days free once, after a
+# cancelled Apple sheet or an empty restore. Each price-test arm sells its own
+# `extend` package from offerings.current: `arm=default` is annual.extend at
+# $29.99, `arm=v2` annual.extend.v2 at $39.99. /purchase-outcome ends the
+# purchase without StoreKit and logs the product and offering it was asked for
+# ("Pillie QA purchase" in app.log). `clear=1` resets the once-per-device
+# Keychain phase. Never tap a purchase CTA without /purchase-outcome armed.
+launch
+openurl pillie://debug/trial-clear?lang=en
+launch
+wait text Today 15
+openurl pillie://debug/honest-paywall?design=control
+log start
+
+# Control arm: a real cancel of the Apple sheet raises the card at $29.99.
+openurl pillie://debug/purchase-outcome?result=cancelled
+openurl pillie://debug/trial-end-extend?arm=default&trigger=none&notifications=on&clear=1&lang=en
+wait id paywallPurchaseButton 20
+sleep 2
+tap --id paywallPurchaseButton
+wait id extendOfferTitle 10
+wait text "Renews every year until you cancel." 5
+expect text "$29.99 a year"
+expect text "Charged after your 7 free days."
+expect text "We remind you"
+expect text "Start my free week"
+sleep 1
+shot control-cancel
+
+# Accepting buys this arm's extend product and ends on the success screen.
+openurl pillie://debug/purchase-outcome?result=trial
+tap --id extendOfferStartButton
+wait id paywallSuccessTitle 15
+sleep 1.5
+shot control-accepted
+
+# Price test arm: the same cancel raises the card at $39.99.
+openurl pillie://debug/trial-clear?lang=en
+launch
+wait text Today 15
+openurl pillie://debug/purchase-outcome?result=cancelled
+openurl pillie://debug/trial-end-extend?arm=v2&trigger=none&notifications=on&clear=1&lang=en
+wait id paywallPurchaseButton 20
+sleep 2
+tap --id paywallPurchaseButton
+wait id extendOfferTitle 10
+expect text "$39.99 a year"
+expect-not text "$29.99 a year"
+sleep 1
+shot v2-cancel
+
+openurl pillie://debug/purchase-outcome?result=trial
+tap --id extendOfferStartButton
+wait id paywallSuccessTitle 15
+sleep 1.5
+shot v2-accepted
+
+# Not now is final: a second cancel after a relaunch shows only the plans.
+openurl pillie://debug/trial-clear?lang=en
+launch
+wait text Today 15
+openurl pillie://debug/trial-end-extend?arm=v2&trigger=cancel&notifications=on&clear=1&lang=en
+wait id extendOfferTitle 20
+tap --id extendOfferNotNowButton
+wait text "Get your reminders and app blocking back." 10
+sleep 1
+shot not-now-plans
+
+openurl pillie://debug/trial-clear?lang=en
+launch
+wait text Today 15
+openurl pillie://debug/purchase-outcome?result=cancelled
+openurl pillie://debug/trial-end-extend?arm=v2&trigger=none&notifications=on&lang=en
+wait id paywallPurchaseButton 20
+sleep 2
+tap --id paywallPurchaseButton
+sleep 4
+expect-not id extendOfferTitle
+expect text "Get your reminders and app blocking back."
+shot declined-stays-declined
+
+# The classic paywall design raises the same card.
+openurl pillie://debug/honest-paywall?design=classic
+openurl pillie://debug/trial-clear?lang=en
+launch
+wait text Today 15
+openurl pillie://debug/purchase-outcome?result=cancelled
+openurl pillie://debug/trial-end-extend?arm=default&trigger=none&notifications=on&clear=1&lang=en
+wait id paywallPurchaseButton 20
+sleep 2
+tap --id paywallPurchaseButton
+wait id extendOfferTitle 10
+expect text "$29.99 a year"
+sleep 1
+shot classic-cancel
+openurl pillie://debug/honest-paywall?design=control
+
+# The restore path, and the last-day row when notifications are off.
+openurl pillie://debug/trial-clear?lang=en
+launch
+wait text Today 15
+openurl pillie://debug/trial-end-extend?arm=default&trigger=restore&notifications=on&clear=1&lang=en
+wait id extendOfferRestoreNote 20
+expect text "We remind you"
+sleep 1
+shot restore
+
+openurl pillie://debug/trial-clear?lang=en
+launch
+wait text Today 15
+openurl pillie://debug/trial-end-extend?arm=v2&trigger=cancel&notifications=off&clear=1&lang=en
+wait text "Last day to cancel" 20
+expect-not text "We remind you"
+sleep 1
+shot notifications-off
+
+# Long locales, for truncation.
+openurl pillie://debug/trial-clear?lang=en
+launch
+wait text Today 15
+openurl pillie://debug/trial-end-extend?arm=v2&trigger=restore&notifications=on&clear=1&lang=de
+wait text "Gratiswoche starten" 20
+expect text "$39.99 pro Jahr"
+expect text "Abbuchung nach deinen 7 Gratistagen."
+sleep 1
+shot de
+
+openurl pillie://debug/trial-clear?lang=en
+launch
+wait text Today 15
+openurl pillie://debug/trial-end-extend?arm=v2&trigger=restore&notifications=off&clear=1&lang=fi
+wait text "Aloita ilmainen viikko" 20
+sleep 1
+shot fi
+
+openurl pillie://debug/trial-clear?lang=en
+launch
+wait text Today 15
+openurl pillie://debug/trial-end-extend?arm=v2&trigger=restore&notifications=off&clear=1&lang=ru
+wait text "Начать бесплатную неделю" 20
+sleep 1
+shot ru
+log stop
+
+openurl pillie://debug/purchase-outcome?result=clear
+openurl pillie://debug/trial-end-extend?arm=none&trigger=none&clear=1&lang=en
+openurl pillie://debug/honest-paywall?design=none
+openurl pillie://debug/trial-clear?lang=en

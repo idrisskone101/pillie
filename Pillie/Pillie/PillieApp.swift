@@ -961,6 +961,40 @@ struct PillieApp: App {
             if query("subscriber") == "1" {
                 SubscriptionManager.shared.setPlusForTesting(true)
             }
+        case "/trial-end-extend":
+            // QA shortcut (ENG-172): the hard Trial-End Paywall rises straight
+            // into the one-time extend offer, as after `trigger=cancel` (Apple
+            // sheet cancelled) or `trigger=restore` (restore found nothing).
+            // `notifications=off` shows the last-day row; `clear=1` resets
+            // the offer to unseen. `arm=default|v2` serves that price-test
+            // arm's `extend` package; `arm=none` goes back to the Test Store
+            // offering, which has none, so no card (ENG-325). The arm sticks
+            // across launches until `arm=none`.
+            let queryItems = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems
+            func query(_ name: String) -> String? {
+                queryItems?.first(where: { $0.name == name })?.value
+            }
+            if query("clear") == "1" {
+                KeychainTrialEndExtendOfferStore().clear()
+            }
+            if let arm = query("arm") {
+                if TrialEndExtendDebugArm(rawValue: arm) != nil {
+                    UserDefaults.standard.set(arm, forKey: HonestPaywallScreen.debugExtendArmKey)
+                } else {
+                    UserDefaults.standard.removeObject(forKey: HonestPaywallScreen.debugExtendArmKey)
+                }
+            }
+            switch query("notifications") {
+            case "on": NotificationPermission.shared.debugRemindersAllowedOverride = true
+            case "off": NotificationPermission.shared.debugRemindersAllowedOverride = false
+            default: NotificationPermission.shared.debugRemindersAllowedOverride = nil
+            }
+            // `trigger=none` raises nothing, so the real cancel or restore
+            // path raises the card.
+            if let trigger = query("trigger"), trigger == "cancel" || trigger == "restore" {
+                UserDefaults.standard.set(trigger, forKey: HonestPaywallScreen.debugExtendTriggerKey)
+            }
+            DebugQA.apply(.trialExpiredNewUserReminder, store: store)
         case "/winback-open":
             // QA control (ENG-173): the simulator cannot tap a banner, so run
             // the win-back tap for `slot=1|2|4`. `variant` defaults to the
@@ -1000,6 +1034,21 @@ struct PillieApp: App {
             default:
                 os.Logger(subsystem: "com.idrisskone.pillie", category: "qa")
                     .error("Pillie QA restore-outcome ignored unreadable result=\(result ?? "nil", privacy: .public)")
+            }
+        case "/purchase-outcome":
+            // QA fault injection (ENG-325): `purchase(_:)` ends this way
+            // without RevenueCat and logs the product it was asked for.
+            // `cancelled` is Apple's sheet closed, `trial` a free-trial purchase
+            // that turns Plus on, `clear` goes back to RevenueCat.
+            let result = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?.first(where: { $0.name == "result" })?.value
+            switch result {
+            case "cancelled":
+                SubscriptionManager.shared.debugPurchaseOutcome = .cancelled
+            case "trial":
+                SubscriptionManager.shared.debugPurchaseOutcome = .trial
+            default:
+                SubscriptionManager.shared.debugPurchaseOutcome = nil
             }
         case "/paywall-lifetime":
             // QA (ENG-155): show a Lifetime tile at this price; `clear` removes it.

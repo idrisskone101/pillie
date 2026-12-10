@@ -1,21 +1,33 @@
-# The trial-end wall no longer raises the 7-more-days extend card.
-# An empty restore stays on the regular plans and shows the usual alert.
-# plus-home first: a fresh simulator launch is still onboarding.
+# ENG-325: an offering with no `extend` package shows no extend card. arm=none
+# reads the real RevenueCat Test Store offerings: the current one (`default`)
+# has no `extend` package, while the old `trial_end_extend` offering still sells
+# annual.extend. The card must not reach across offerings for it, so a
+# cancelled sheet, a forced trigger and an empty restore all stay on the plans.
 launch
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
-openurl pillie://debug/trial-end-paywall?lang=en
+log start
+openurl pillie://debug/purchase-outcome?result=cancelled
+openurl pillie://debug/trial-end-extend?arm=none&trigger=none&notifications=on&clear=1&lang=en
 wait text "Get your reminders and app blocking back." 20
 expect text "Your setup is saved."
 expect id paywallRestoreButton
 expect id paywallTile.annual
 expect id paywallTile.monthly
+sleep 3
 shot plans
+
+tap --id paywallPurchaseButton
+sleep 4
+expect-not id extendOfferTitle
+expect id paywallTile.annual
+shot cancelled-no-card
 
 openurl pillie://debug/restore-outcome?result=none
 gesture scroll-down
 tap --label "Restore purchases"
 wait text "No subscription found" 10
+expect-not id extendOfferTitle
 expect id paywallTile.annual
 shot restore-empty
 tap --label OK
@@ -23,5 +35,15 @@ gone text "No subscription found"
 expect text "Get your reminders and app blocking back."
 expect id paywallRestoreButton
 shot plans-after-restore
+
+launch
+wait text Today 15
+openurl pillie://debug/trial-end-extend?arm=none&trigger=cancel&notifications=on&clear=1&lang=en
+wait text "Get your reminders and app blocking back." 20
+sleep 4
+expect-not id extendOfferTitle
+shot forced-trigger-no-card
+log stop
+openurl pillie://debug/purchase-outcome?result=clear
 openurl pillie://debug/restore-outcome?result=clear
 openurl pillie://debug/trial-clear
