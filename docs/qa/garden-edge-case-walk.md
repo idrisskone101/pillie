@@ -11,8 +11,8 @@ How to read it:
 
 Two things to know before reading the rows:
 
-1. The seed row on the pill taken screen is in the accessibility outline with the right words in every case, yet it is not painted in most screenshots (rows 6, 7 and 36). A tap on it also does not open the Garden tab (`garden-pill-row.flow` fails at that step). Another thread is fixing that row, so it is marked here and left alone.
-2. `garden-shears.flow` failed its first step (the drag cut up close) in the first run. See row 40.
+1. The seed row on the pill taken screen is in the accessibility outline with the right words in every case, yet it is not painted in most screenshots (rows 6, 7 and 36). The tap on it was fixed in the flow by #490 and `garden-pill-row.flow` passes since. The paint is another thread's screen, so it is marked here and left alone.
+2. `garden-shears.flow` fails its first step (the drag cut up close), on this branch and on redesign before it. See row 40.
 
 ## Starting out
 
@@ -82,7 +82,7 @@ Two things to know before reading the rows:
 
 | # | Case | Result | How it was proven | Screenshot | Board |
 |---|---|---|---|---|---|
-| 40 | Leaf or stem cut | Pass by pot action, drag not proven | Flow `garden-access`: Trim from the pot action cuts the plant ("It grows back with the next watering"). The finger drag in `garden-shears.flow` did not cut in two runs (the wait for "Cut. It grows back with the next watering." timed out), so the drag itself is not proven here. Sweep rules: the tests in `GardenShearsTests`. | `40-05-trimmed.jpg` | 7 |
+| 40 | Leaf or stem cut | Pass by pot action, drag not proven | Flow `garden-access`: Trim from the pot action cuts the plant ("It grows back with the next watering"). The finger drag in `garden-shears.flow` did not cut in three runs (the wait for "Cut. It grows back with the next watering." timed out), and it fails the same way on redesign before this work (204c13fd), so the flow is out of date, most likely since the shears change in #482. The drag itself is not proven here. Sweep rules: the tests in `GardenShearsTests`. | `40-05-trimmed.jpg` | 7 |
 | 41 | Bloom or fruit picked | Not built | Picking and the vase are ENG-296, which is not in the app. | none | 17 |
 | 42 | Living plant removed | Pass | Flow `garden-access`: "Remove this plant? It is cut at the soil and the pot is free. The seeds it cost do not come back.", then "Pot cleared" with the seed count unchanged. | `42-06-remove-asks.jpg`, `42b-07-pot-cleared.jpg` | 17 |
 | 43 | Dead plant | Pass | Flow `garden-missed`: "Clear the pots" empties the dead pots with no question and no seeds back. Test "A dead plant can only be removed". The shears sweep on a dead plant is later in `garden-shears.flow` and was not reached. | `43-07-pots-cleared.jpg` | 11 |
