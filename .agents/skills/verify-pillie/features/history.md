@@ -107,11 +107,9 @@ moves one week. A Today button in the card's header comes back to today.
   missed day: it opens the missed dose page named for that dose, and
   correcting the day to taken drops the row, because the day stops reading
   missed. `flows/missed-dose-after-answer-large-text.flow` shoots it at the
-  largest text size. **Gotcha:** on an open five-week month the extra row
-  pushes `historyDayAction.*` down onto the floating tab capsule (buttons at
-  y 792, capsule at y 792 on a 402x874 screen), so a tap lands on the capsule
-  and changes tab. The flow folds the month with `historyFoldGrabber` first.
-  This needs a layout call before ENG-323 turns the switch on.
+  largest text size. Picking a missed day folds an open month to its week
+  (Idriss, Dec 10 2026: the row gets room), so the row and
+  `historyDayAction.*` clear the floating tab capsule.
 - `flows/history-correction.flow` seeds `developerScenario.missedRecentDays`,
   selects `historyEditableDay.<monthID>.<day>`, taps `historyDayAction.taken`,
   and proves the day's accessibility label changed from "...: Missed" to

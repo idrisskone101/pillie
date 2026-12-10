@@ -404,6 +404,11 @@ struct HistoryMonthSlideHost: View {
             }
             selectedDay = content
         }
+        // A missed day's card carries "Where to check" (ENG-322). On an open month that pushes
+        // its answers under the tab capsule, so the month folds to its week to give the card room.
+        if content?.whereToCheck != nil, !fold.isFolded, !fold.isSettling {
+            fold.toggle(reduceMotion: foldsWithoutMotion)
+        }
     }
 
     // MARK: - The shown week

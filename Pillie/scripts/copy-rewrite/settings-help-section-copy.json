@@ -1,0 +1,143 @@
+{
+  "_comment": "ENG-322 Settings HELP group header (board 3F). Applied by apply-garden-missed-copy.py.",
+  "keys": [
+    "settings.section.help"
+  ],
+  "comments": {
+    "settings.section.help": "Settings section header that holds Missed or late dose?, Share an idea and Report a problem. Shown uppercased."
+  },
+  "locales": {
+    "ar": [
+      "المساعدة"
+    ],
+    "bn": [
+      "সাহায্য"
+    ],
+    "ca": [
+      "Ajuda"
+    ],
+    "cs": [
+      "Nápověda"
+    ],
+    "da": [
+      "Hjælp"
+    ],
+    "de": [
+      "Hilfe"
+    ],
+    "el": [
+      "Βοήθεια"
+    ],
+    "en": [
+      "Help"
+    ],
+    "es": [
+      "Ayuda"
+    ],
+    "fi": [
+      "Ohje"
+    ],
+    "fr": [
+      "Aide"
+    ],
+    "gu": [
+      "મદદ"
+    ],
+    "hi": [
+      "मदद"
+    ],
+    "hr": [
+      "Pomoć"
+    ],
+    "hu": [
+      "Súgó"
+    ],
+    "id": [
+      "Bantuan"
+    ],
+    "it": [
+      "Aiuto"
+    ],
+    "ja": [
+      "ヘルプ"
+    ],
+    "kn": [
+      "ಸಹಾಯ"
+    ],
+    "ko": [
+      "도움말"
+    ],
+    "ml": [
+      "സഹായം"
+    ],
+    "mr": [
+      "मदत"
+    ],
+    "ms": [
+      "Bantuan"
+    ],
+    "nb": [
+      "Hjelp"
+    ],
+    "nl": [
+      "Hulp"
+    ],
+    "or": [
+      "ସାହାଯ୍ୟ"
+    ],
+    "pa": [
+      "ਮਦਦ"
+    ],
+    "pl": [
+      "Pomoc"
+    ],
+    "pt-BR": [
+      "Ajuda"
+    ],
+    "pt-PT": [
+      "Ajuda"
+    ],
+    "ro": [
+      "Ajutor"
+    ],
+    "ru": [
+      "Помощь"
+    ],
+    "sk": [
+      "Pomoc"
+    ],
+    "sl": [
+      "Pomoč"
+    ],
+    "sv": [
+      "Hjälp"
+    ],
+    "ta": [
+      "உதவி"
+    ],
+    "te": [
+      "సహాయం"
+    ],
+    "th": [
+      "ความช่วยเหลือ"
+    ],
+    "tr": [
+      "Yardım"
+    ],
+    "uk": [
+      "Допомога"
+    ],
+    "ur": [
+      "مدد"
+    ],
+    "vi": [
+      "Trợ giúp"
+    ],
+    "zh-Hans": [
+      "帮助"
+    ],
+    "zh-Hant": [
+      "幫助"
+    ]
+  }
+}

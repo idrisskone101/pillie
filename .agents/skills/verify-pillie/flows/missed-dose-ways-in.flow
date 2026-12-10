@@ -67,9 +67,8 @@ shot 3d-history-page
 tap --id missedDoseClose
 wait id historyWhereToCheck 10
 
-# On an open month the row leaves the three correction buttons under the tab capsule, so
-# fold the month to reach them. See the note in features/history.md.
-tap --id historyFoldGrabber
+# Picking a missed day folds the month to its week, so the row and the correction buttons
+# clear the tab capsule. See the note in features/history.md.
 sleep 1
 shot 3d-history-row-folded
 
