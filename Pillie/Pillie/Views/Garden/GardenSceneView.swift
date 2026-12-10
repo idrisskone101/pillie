@@ -19,11 +19,7 @@ struct GardenSceneView: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        Canvas { context, _ in
-            _ = scene.frame
-            draw(in: &context)
-        }
-        .accessibilityHidden(true)
+        GardenWallCanvas(scene: scene, shelfAway: shelfAway)
         .overlay(alignment: .topLeading) {
             SeedPotTargets(marks: marks, garden: garden, layout: layout, shelvesInView: shelvesInView)
         }
@@ -44,25 +40,6 @@ struct GardenSceneView: View {
             }
         }
         .frame(width: layout.width, height: layout.height)
-    }
-
-    /// Top shelf first, so a tall plant on a lower shelf stands in front of the board above it.
-    /// A shelf on its way in or out is drawn as one faded picture, so its pots do not show through its leaves.
-    private func draw(in context: inout GraphicsContext) {
-        for shelf in (0..<scene.layout.shelves).reversed() where shelf != shelfAway {
-            let presence = scene.layout.presence(of: shelf, atOffset: scene.scrollOffset)
-            guard presence > 0 else { continue }
-            guard presence < 1 else {
-                Self.draw(shelf, of: scene, picture: scene.shelfPicture, in: &context)
-                continue
-            }
-            var faded = context
-            faded.opacity = presence
-            faded.drawLayer { layer in
-                Self.draw(shelf, of: scene, picture: scene.shelfPicture, in: &layer)
-            }
-        }
-        PlantPainter.draw(scene.water, in: &context)
     }
 
     /// One shelf with its soil and plants. `picture` is the scene's picture of a bare shelf at
@@ -155,6 +132,40 @@ struct GardenSceneView: View {
             }
             .allowsHitTesting(marks.carrying != nil)
             .offset(x: frame.minX, y: frame.minY - reach)
+    }
+}
+
+/// The wall itself, drawn again on every simulated frame. It is its own view so that a frame
+/// redraws only the drawing, and not the thirty pots VoiceOver and a carried packet find over it.
+private struct GardenWallCanvas: View {
+    let scene: GardenScene
+    let shelfAway: Int?
+
+    var body: some View {
+        Canvas { context, _ in
+            _ = scene.frame
+            draw(in: &context)
+        }
+        .accessibilityHidden(true)
+    }
+
+    /// Top shelf first, so a tall plant on a lower shelf stands in front of the board above it.
+    /// A shelf on its way in or out is drawn as one faded picture, so its pots do not show through its leaves.
+    private func draw(in context: inout GraphicsContext) {
+        for shelf in (0..<scene.layout.shelves).reversed() where shelf != shelfAway {
+            let presence = scene.layout.presence(of: shelf, atOffset: scene.scrollOffset)
+            guard presence > 0 else { continue }
+            guard presence < 1 else {
+                GardenSceneView.draw(shelf, of: scene, picture: scene.shelfPicture, in: &context)
+                continue
+            }
+            var faded = context
+            faded.opacity = presence
+            faded.drawLayer { layer in
+                GardenSceneView.draw(shelf, of: scene, picture: scene.shelfPicture, in: &layer)
+            }
+        }
+        PlantPainter.draw(scene.water, in: &context)
     }
 }
 
