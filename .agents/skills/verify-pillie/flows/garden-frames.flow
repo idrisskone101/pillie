@@ -1,0 +1,36 @@
+# Frames on the garden wall of thirty: gusts at rest, the wall scrolled shelf by shelf, a finger
+# brushed through a shelf, a step closer and back, and Water all. The frame watch writes a line a
+# second to app.log; `Pillie/scripts/frame-watch.py` sums it.
+launch -PillieFrameWatch 1
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+openurl pillie://debug/garden?full=1
+wait id gardenPot29 10
+sleep 3
+
+log start
+# Gusts cross the shelves every 5 to 9 seconds.
+sleep 20
+gesture scroll-up
+sleep 2
+gesture scroll-up
+sleep 2
+gesture scroll-down
+sleep 2
+gesture scroll-down
+sleep 2
+swipe --start-x 30 --start-y 560 --end-x 370 --end-y 560 --duration 0.8
+swipe --start-x 370 --start-y 540 --end-x 30 --end-y 540 --duration 0.8
+sleep 4
+tap --id gardenPot17
+wait id gardenCloserBack 10
+sleep 3
+swipe --start-x 330 --start-y 600 --end-x 60 --end-y 600 --duration 0.6
+sleep 2
+tap --id gardenCloserBack
+gone id gardenCloserBack 10
+sleep 2
+tap --id gardenCan
+sleep 8
+log stop
+shot after

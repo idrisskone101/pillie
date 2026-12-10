@@ -9,13 +9,18 @@ import os
 
 /// Plays one sound at a time in the Reminder sound sheet. The session is
 /// `.ambient`, so the silent switch mutes it and music keeps playing under it.
+///
+/// Starting a sound waits on the audio server, about 150 ms the first time in a launch, so the
+/// sound starts on a queue of its own: the row shows it playing at once and the tap never waits.
 @Observable
 final class ReminderSoundPreviewPlayer {
     private(set) var playing: ReminderSoundChoice?
     private(set) var playingFile: URL?
 
-    @ObservationIgnored private var player: AVAudioPlayer?
+    @ObservationIgnored private let output = PreviewOutput()
     @ObservationIgnored private var finish: Task<Void, Never>?
+    /// Counts starts and stops, so a sound that started late or ended is not mistaken for the current one.
+    @ObservationIgnored private var generation = 0
 
     func toggle(_ choice: ReminderSoundChoice) {
         if playing == choice {
@@ -29,51 +34,97 @@ final class ReminderSoundPreviewPlayer {
     func play(_ choice: ReminderSoundChoice) {
         stop()
         guard let url = ReminderSoundFile.previewURL(for: choice) else { return }
-        guard start(url, label: choice.storageValue) else { return }
+        start(url, label: choice.storageValue)
         playing = choice
     }
 
     /// A rendered draft on the trim screen.
     func playFile(_ url: URL) {
         stop()
-        guard start(url, label: url.lastPathComponent) else { return }
+        start(url, label: url.lastPathComponent)
         playingFile = url
     }
 
-    private func start(_ url: URL, label: String) -> Bool {
-        do {
-            try AVAudioSession.sharedInstance().setCategory(.ambient)
-            try AVAudioSession.sharedInstance().setActive(true)
-            let player = try AVAudioPlayer(contentsOf: url)
-            guard player.play() else {
-                os_log(.error, "Pillie reminder sound preview did not start: %{public}@", label)
-                return false
+    /// Readies the audio stack while the sheet opens, so the first tap plays as quickly as the rest.
+    func warmUp() {
+        guard let url = ReminderSoundFile.previewURL(for: .preset(.softChime)) else { return }
+        output.warmUp(with: url)
+    }
+
+    func stop() {
+        generation += 1
+        finish?.cancel()
+        finish = nil
+        output.stop()
+        playing = nil
+        playingFile = nil
+    }
+
+    private func start(_ url: URL, label: String) {
+        generation += 1
+        let started = generation
+        output.play(url, label: label) { duration in
+            Task { @MainActor [weak self] in
+                guard let self, self.generation == started else { return }
+                guard let duration else { return self.stop() }
+                self.finish = Task { [weak self] in
+                    guard (try? await Task.sleep(for: .seconds(duration + 0.1))) != nil else { return }
+                    guard let self, self.generation == started else { return }
+                    self.stop()
+                }
             }
-            self.player = player
-            let duration = player.duration
-            finish = Task { [weak self] in
-                guard (try? await Task.sleep(for: .seconds(duration + 0.1))) != nil else { return }
-                guard let self, self.player === player else { return }
-                self.stop()
+        }
+    }
+}
+
+/// The audio itself. Everything here runs in order on one queue, which alone touches the player.
+private nonisolated final class PreviewOutput: @unchecked Sendable {
+    private let queue = DispatchQueue(label: "com.idrisskone.pillie.sound-preview", qos: .userInitiated)
+    private var player: AVAudioPlayer?
+
+    /// Loads the audio stack by preparing `url` once, without playing it.
+    func warmUp(with url: URL) {
+        queue.async {
+            do {
+                try AVAudioSession.sharedInstance().setCategory(.ambient)
+                _ = try AVAudioPlayer(contentsOf: url).prepareToPlay()
+            } catch {
+                os_log(.error, "Pillie reminder sound warm-up failed: %{public}@", error.localizedDescription)
             }
-            return true
-        } catch {
-            os_log(
-                .error,
-                "Pillie reminder sound preview failed: %{public}@ %{public}@",
-                label,
-                error.localizedDescription
-            )
-            return false
+        }
+    }
+
+    /// `started` gets the sound's length, or nil when it did not start.
+    func play(_ url: URL, label: String, started: @escaping @Sendable (TimeInterval?) -> Void) {
+        queue.async { [self] in
+            player?.stop()
+            player = nil
+            do {
+                try AVAudioSession.sharedInstance().setCategory(.ambient)
+                try AVAudioSession.sharedInstance().setActive(true)
+                let player = try AVAudioPlayer(contentsOf: url)
+                guard player.play() else {
+                    os_log(.error, "Pillie reminder sound preview did not start: %{public}@", label)
+                    return started(nil)
+                }
+                self.player = player
+                started(player.duration)
+            } catch {
+                os_log(
+                    .error,
+                    "Pillie reminder sound preview failed: %{public}@ %{public}@",
+                    label,
+                    error.localizedDescription
+                )
+                started(nil)
+            }
         }
     }
 
     func stop() {
-        finish?.cancel()
-        finish = nil
-        player?.stop()
-        player = nil
-        playing = nil
-        playingFile = nil
+        queue.async { [self] in
+            player?.stop()
+            player = nil
+        }
     }
 }
