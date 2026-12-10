@@ -19,6 +19,7 @@ enum DoseStanding: Hashable, Sendable {
         now: Date,
         reminderHour: Int,
         reminderMinute: Int,
+        grace: LateGrace = .off,
         calendar: Calendar = .current
     ) -> DoseStanding? {
         resolve(
@@ -29,11 +30,13 @@ enum DoseStanding: Hashable, Sendable {
             now: now,
             reminder: DoseWindow.reminder(for: day, hour: reminderHour, minute: reminderMinute, calendar: calendar),
             deadline: DoseWindow.deadline(for: day, hour: reminderHour, minute: reminderMinute, calendar: calendar),
+            grace: grace,
             calendar: calendar
         )
     }
 
-    /// `reminder` opens `day`'s window and `deadline` closes it.
+    /// `reminder` opens `day`'s window and `deadline` closes it. `grace` holds off `late`
+    /// for a while after the reminder, so a dose taken soon after it never reads as late.
     static func resolve(
         action: PillDay.ActionType?,
         status: PillDay.Status,
@@ -42,6 +45,7 @@ enum DoseStanding: Hashable, Sendable {
         now: Date,
         reminder: Date?,
         deadline: Date?,
+        grace: LateGrace = .off,
         calendar: Calendar = .current
     ) -> DoseStanding? {
         guard action?.enforcesAdherence == true else { return nil }
@@ -57,7 +61,7 @@ enum DoseStanding: Hashable, Sendable {
             if startedAfterReminder(packStartedAt: packStartedAt, day: day, reminder: reminder, calendar: calendar) {
                 return .upcoming
             }
-            return now < reminder ? .upcoming : .late(until: deadline)
+            return now < reminder.addingTimeInterval(grace.interval) ? .upcoming : .late(until: deadline)
         }
     }
 

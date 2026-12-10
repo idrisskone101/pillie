@@ -21,6 +21,7 @@ struct HomeCountdownCard: View {
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
     @Environment(\.locale) private var locale
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.openMissedDosePage) private var openMissedDosePage
     @State private var held: Held?
     @State private var showsNewCycleConfirmation = false
     @State private var explainer: DoseWindowExplainer?
@@ -33,11 +34,12 @@ struct HomeCountdownCard: View {
         let today = store.today
         let cycleDay = store.pack.elapsedCycleDays(on: today) + 1
         let live = held ?? Held(taken: store.isTodayTaken, misses: misses(before: cycleDay, today: today))
+        let standing = store.doseStanding(on: today)
         let progress = HomeCountdownProgress(
             method: method,
             cycleDay: cycleDay,
             isTodayTaken: live.taken,
-            standing: store.doseStanding(on: today),
+            standing: standing,
             misses: live.misses,
             reminderHour: store.reminderHour,
             reminderMinute: store.reminderMinute,
@@ -56,6 +58,12 @@ struct HomeCountdownCard: View {
         } else {
             nil
         }
+        let lateLine = MissedDoseLateLine.resolve(
+            standing: standing,
+            checkIn: store.checkIn(on: today),
+            grace: .current,
+            now: PillieClock.now
+        )
         CountdownCard(
             progress: progress,
             reminderTime: SettingsPresentation.time(
@@ -68,7 +76,14 @@ struct HomeCountdownCard: View {
             wash: wash,
             take: take,
             onTake: onTake,
-            onExplainLate: lateExplainer.map { built in { explainer = built } }
+            onExplainLate: lateExplainer.map { built in { explainer = built } },
+            lateLine: lateLine.map { line in
+                MissedDoseLine(
+                    text: line.text(locale: locale),
+                    label: method == .patch ? .yourPatch : .yourRing,
+                    open: openMissedDosePage
+                )
+            }
         ) {
             Menu {
                 Button {

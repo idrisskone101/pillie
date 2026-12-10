@@ -19,6 +19,7 @@ struct HomePackCard: View {
     @Environment(\.locale) private var locale
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.openMissedDosePage) private var openMissedDosePage
     @State private var showsNewPackConfirmation = false
     @State private var showsPackSheet = false
     @State private var pickedPack: PackChoice?
@@ -43,6 +44,13 @@ struct HomePackCard: View {
             locale: locale
         )
         let takeInHeader = dynamicTypeSize.isAccessibilitySize
+        // New pack day draws the next pack, and its own line is ENG-320's.
+        let lateLine = take == .startPackAndTake ? nil : MissedDoseLateLine.resolve(
+            standing: store.doseStanding(on: today),
+            checkIn: store.checkIn(on: today),
+            grace: .current,
+            now: PillieClock.now
+        )
         PackCard(
             regimen: progress.regimen,
             dayOneWeekday: progress.dayOneWeekday,
@@ -55,18 +63,23 @@ struct HomePackCard: View {
                 let question = store.pillQuestion
                 let shown = progress.asking(about: question)
                 VStack(alignment: .leading, spacing: 16) {
-                    HomePackHeader(
-                        title: shown.title(locale: locale),
-                        line: shown.line(
-                            dueTag: dueTag,
-                            reminderTime: reminderTime,
-                            takenTime: store.takenAt(on: today).map(takenTime),
-                            locale: locale
-                        ),
-                        onExplainLate: lateExplainer(shown, pack: pack).map { built in { explainer = built } },
-                        onChangeType: { showsPackSheet = true },
-                        onStartNew: { showsNewPackConfirmation = true }
-                    )
+                    VStack(alignment: .leading, spacing: 10) {
+                        HomePackHeader(
+                            title: shown.title(locale: locale),
+                            line: shown.line(
+                                dueTag: dueTag,
+                                reminderTime: reminderTime,
+                                takenTime: store.takenAt(on: today).map(takenTime),
+                                locale: locale
+                            ),
+                            onExplainLate: lateExplainer(shown, pack: pack).map { built in { explainer = built } },
+                            onChangeType: { showsPackSheet = true },
+                            onStartNew: { showsNewPackConfirmation = true }
+                        )
+                        if let lateLine {
+                            MissedDoseLine(text: lateLine.text(locale: locale), label: .yourPill, open: openMissedDosePage)
+                        }
+                    }
                     HomePillQuestionNote(question: question)
                     if takeInHeader, let take, take != .undo {
                         HomeTakeFooter(action: take, label: takeLabel(take, progress: progress, reminderTime: reminderTime), onTake: onTake)
