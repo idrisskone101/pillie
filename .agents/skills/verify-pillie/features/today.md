@@ -83,6 +83,19 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   `#countdownMilestone.<cycle day>`. On new pack day one tap starts the new
   cycle and logs patch 1 or the new ring. The "…" glass menu
   (`#homeCountdownOptions`) has Start new.
+  With `pillie://debug/missed-dose?switch=on` (ENG-321, board 5) one slot under
+  the header asks about a task that was due and has no check-in: the white
+  `#missedDoseNote` ("Did you change your patch on Monday?", "Yes, on Monday" /
+  "Not on Monday"). "Yes" marks the task on its own day; "Not" writes the answer
+  and opens the missed dose page on that task ("Patch 3 · due Monday"). After
+  "Not", and after a late log, the slot holds a quiet `#missedDoseLine` until
+  midnight ("Patch 3 was due Monday" / "Changed 1 day late", both with "Where to
+  check"). A missed task past its catch-up window and still unanswered keeps its
+  dashed step, which becomes a button (value "Missed") that asks its question
+  again, naming the date once the due day is more than six days back. On the new
+  cycle's question the card offers nothing of its own: no `#homeTakeButton` and
+  no `#homeCountdownDial`. Start new stays in the menu, which also gains "Patch
+  came off?" / "Ring came out?", opening the page as "Your patch" / "Your ring".
 - `today-mark-taken` is the real user path: tap the card's button, then
   Shake to Confirm (or its tap-to-confirm fallback), which marks today
   taken. Undo on the taken card undoes it.
@@ -318,6 +331,24 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   restores Overdue, day 17 shows "Was due Sep 28" and logs again, and the History
   day card for the missed day says "Checked in 2 days late" (in `#historyDaySlot`)
   while the day stays "Missed".
+- `flows/today-cycle-question-patch.flow` — board 5 on the patch card, with the
+  ENG-312 switch on: the note asks about Monday's unlogged change beside the
+  "Was due yesterday" tag (5A); "Yes, on Monday" turns the card sage and counts
+  to take-off (5B); "Not on Monday" opens the page on "Patch 3 · due Monday"
+  (5C) and leaves "Patch 3 was due Monday · Where to check" on the overdue card
+  (5D); a change logged late through the real button and Shake fallback reads
+  "Changed 1 day late" (5E); a change left missed past its window keeps a dashed
+  step that is a Button with the value "Missed", and tapping it asks again
+  naming the date, "Did you change your patch on Sep 28?" (5H); Cycle options
+  carries "Patch came off?" under Start new and opens the page as "Your patch"
+  (5I). Last shot: the note at the largest Dynamic Type.
+- `flows/today-cycle-question-ring.flow` — the same for the ring: the take-out
+  question (5F), "Not" three days late opening "Ring out · due Monday" and
+  leaving "Your ring was due out Monday" with day 29 still on the strip, the new
+  ring's question on cycle day 30 with no `#homeTakeButton` and no
+  `#homeCountdownDial` (5G), "Ring came out?" in the menu under Start new (5I),
+  and "Yes, on Sunday" starting the cycle on its due day, so today is day 2
+  ("20 days / until it comes out").
 - `pillie://debug/countdown-card` opens a gallery of the 14 board states
   built from fixed `HomeCountdownProgress` values; `?card=<id>` shows one.
 - `flows/today-long-pack.flow` — onboarding picks a Custom 88 + 3 pack, then

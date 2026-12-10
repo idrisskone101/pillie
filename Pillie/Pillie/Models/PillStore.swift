@@ -1264,8 +1264,16 @@ class PillStore {
               let snapshot = scheduleSnapshot(for: day),
               snapshot.dueAction?.type.enforcesAdherence == true,
               let status = snapshot.status, status != .breakDay,
-              status != .noData || snapshot.pack.nextPackDueDay() == day else { return nil }
+              status != .noData
+                || isNewCycleDueDay(day, in: snapshot.pack)
+                || snapshot.pack.nextPackDueDay() == day else { return nil }
         return snapshot
+    }
+
+    /// The day after the active cycle's last. Nothing was genuinely due on it, so the schedule
+    /// reads `.noData`, but the new patch or ring was due on it and her answer belongs there.
+    private func isNewCycleDueDay(_ day: Date, in pack: PillPack) -> Bool {
+        pack.id == activePack?.id && pack.elapsedCycleDays(on: day, calendar: .current) == pack.cycleLength
     }
 
     func isOnLiveDay(_ instant: Date) -> Bool {

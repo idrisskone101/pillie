@@ -1,0 +1,2161 @@
+{
+  "_comment": "ENG-321 patch and ring questions on the Home cycle card: the white note's question and its two answers, the quiet row that names what was due, the row that names a late log, the two menu rows and the cycle step's accessibility. Applied to Localizable.xcstrings by apply-garden-missed-copy.py (pass this filename). Order of each locale's list follows `keys`. The four late keys are plural.",
+  "keys": [
+    "missed_dose.cycle.question.patch_change.weekday",
+    "missed_dose.cycle.question.patch_change.date",
+    "missed_dose.cycle.question.patch_off.weekday",
+    "missed_dose.cycle.question.patch_off.date",
+    "missed_dose.cycle.question.new_patch.weekday",
+    "missed_dose.cycle.question.new_patch.date",
+    "missed_dose.cycle.question.ring_out.weekday",
+    "missed_dose.cycle.question.ring_out.date",
+    "missed_dose.cycle.question.new_ring.weekday",
+    "missed_dose.cycle.question.new_ring.date",
+    "missed_dose.cycle.yes.weekday",
+    "missed_dose.cycle.yes.date",
+    "missed_dose.cycle.no.weekday",
+    "missed_dose.cycle.no.date",
+    "missed_dose.cycle.due.patch_change.weekday",
+    "missed_dose.cycle.due.patch_change.date",
+    "missed_dose.cycle.due.patch_off.weekday",
+    "missed_dose.cycle.due.patch_off.date",
+    "missed_dose.cycle.due.new_patch.weekday",
+    "missed_dose.cycle.due.new_patch.date",
+    "missed_dose.cycle.due.ring_out.weekday",
+    "missed_dose.cycle.due.ring_out.date",
+    "missed_dose.cycle.due.new_ring.weekday",
+    "missed_dose.cycle.due.new_ring.date",
+    "missed_dose.cycle.late.patch_change",
+    "missed_dose.cycle.late.patch_off",
+    "missed_dose.cycle.late.ring_out",
+    "missed_dose.cycle.late.new_ring",
+    "missed_dose.menu.patch_came_off",
+    "missed_dose.menu.ring_came_out",
+    "missed_dose.cycle.step.missed",
+    "missed_dose.cycle.step.answer"
+  ],
+  "comments": {
+    "missed_dose.cycle.question.patch_change.weekday": "Question in the white note inside the Home patch card, when the weekly patch change has no check-in. %@ = a weekday name ('Monday'), already localized. Calm and warm, never blaming, never medical advice [standard]",
+    "missed_dose.cycle.question.patch_change.date": "Same question as missed_dose.cycle.question.patch_change.weekday, for a day outside this week. %@ = a short date ('Dec 2'), already localized. Separate key so each language can use its own preposition and case for a date [standard]",
+    "missed_dose.cycle.question.patch_off.weekday": "Question in the white note inside the Home patch card, when taking the patch off for the patch-free week has no check-in. %@ = a weekday name ('Monday'), already localized [standard]",
+    "missed_dose.cycle.question.patch_off.date": "Same question as missed_dose.cycle.question.patch_off.weekday, for a day outside this week. %@ = a short date ('Dec 2'), already localized [standard]",
+    "missed_dose.cycle.question.new_patch.weekday": "Question in the white note inside the Home patch card, when starting the first patch after the patch-free week has no check-in. %@ = a weekday name ('Monday'), already localized [standard]",
+    "missed_dose.cycle.question.new_patch.date": "Same question as missed_dose.cycle.question.new_patch.weekday, for a day outside this week. %@ = a short date ('Dec 2'), already localized [standard]",
+    "missed_dose.cycle.question.ring_out.weekday": "Question in the white note inside the Home ring card, when taking the ring out after three weeks has no check-in. %@ = a weekday name ('Monday'), already localized [standard]",
+    "missed_dose.cycle.question.ring_out.date": "Same question as missed_dose.cycle.question.ring_out.weekday, for a day outside this week. %@ = a short date ('Dec 2'), already localized [standard]",
+    "missed_dose.cycle.question.new_ring.weekday": "Question in the white note inside the Home ring card, when putting the new ring in after the ring-free week has no check-in. %@ = a weekday name ('Monday'), already localized [standard]",
+    "missed_dose.cycle.question.new_ring.date": "Same question as missed_dose.cycle.question.new_ring.weekday, for a day outside this week. %@ = a short date ('Dec 2'), already localized [standard]",
+    "missed_dose.cycle.yes.weekday": "Yes button in the white note, beside the No button, about 139 pt wide at 15 pt, so keep it short. %@ = a weekday name ('Monday'), already localized. It names the day on purpose, so someone who was a day late is not nudged into yes [standard]",
+    "missed_dose.cycle.yes.date": "Same Yes button as missed_dose.cycle.yes.weekday, for a day outside this week. %@ = a short date ('Dec 2'), already localized [standard]",
+    "missed_dose.cycle.no.weekday": "No button in the white note, beside the Yes button, about 139 pt wide at 15 pt, so keep it short. It says the task did not happen on that day, without blame. %@ = a weekday name ('Monday'), already localized [standard]",
+    "missed_dose.cycle.no.date": "Same No button as missed_dose.cycle.no.weekday, for a day outside this week. %@ = a short date ('Dec 2'), already localized [standard]",
+    "missed_dose.cycle.due.patch_change.weekday": "Quiet row that replaces the white note after she answers No, with a chevron to the missed dose page. The row's own text gets about 160 pt at 14 pt, so a few words. %1$lld = the patch number in the cycle (3), %2$@ = a weekday name ('Monday'), already localized [standard]",
+    "missed_dose.cycle.due.patch_change.date": "Same row as missed_dose.cycle.due.patch_change.weekday, for a day outside this week. %1$lld = the patch number in the cycle (3), %2$@ = a short date ('Dec 2'), already localized [standard]",
+    "missed_dose.cycle.due.patch_off.weekday": "Quiet row after she answers No about taking the patch off. It says the patch was due to come off that day. %@ = a weekday name ('Monday'), already localized [standard]",
+    "missed_dose.cycle.due.patch_off.date": "Same row as missed_dose.cycle.due.patch_off.weekday, for a day outside this week. %@ = a short date ('Dec 2'), already localized [standard]",
+    "missed_dose.cycle.due.new_patch.weekday": "Quiet row after she answers No about the first patch of the new cycle. It says the new patch was due that day. %@ = a weekday name ('Monday'), already localized [standard]",
+    "missed_dose.cycle.due.new_patch.date": "Same row as missed_dose.cycle.due.new_patch.weekday, for a day outside this week. %@ = a short date ('Dec 2'), already localized [standard]",
+    "missed_dose.cycle.due.ring_out.weekday": "Quiet row after she answers No about taking the ring out. It says the ring was due out that day. %@ = a weekday name ('Monday'), already localized [standard]",
+    "missed_dose.cycle.due.ring_out.date": "Same row as missed_dose.cycle.due.ring_out.weekday, for a day outside this week. %@ = a short date ('Dec 2'), already localized [standard]",
+    "missed_dose.cycle.due.new_ring.weekday": "Quiet row after she answers No about the new ring. It says the new ring was due that day. %@ = a weekday name ('Monday'), already localized [standard]",
+    "missed_dose.cycle.due.new_ring.date": "Same row as missed_dose.cycle.due.new_ring.weekday, for a day outside this week. %@ = a short date ('Dec 2'), already localized [standard]",
+    "missed_dose.cycle.late.patch_change": "Quiet row in the Home patch card after she logs the patch change late. %lld = how many days late, 1 or more. About 160 pt at 14 pt, so a few words [standard]",
+    "missed_dose.cycle.late.patch_off": "Quiet row in the Home patch card after she logs taking the patch off late. %lld = how many days late, 1 or more [standard]",
+    "missed_dose.cycle.late.ring_out": "Quiet row in the Home ring card after she logs taking the ring out late. %lld = how many days late, 1 or more [standard]",
+    "missed_dose.cycle.late.new_ring": "Quiet row in the Home ring card after she logs putting the new ring in late. %lld = how many days late, 1 or more [standard]",
+    "missed_dose.menu.patch_came_off": "Row in the Home patch card's more menu. Pillie cannot detect a patch coming off on its own, so this row is the only way to tell it. Keep the questioning form the language uses [standard]",
+    "missed_dose.menu.ring_came_out": "Row in the Home ring card's more menu. Pillie cannot detect a ring coming out on its own, so this row is the only way to tell it. Keep the questioning form the language uses [standard]",
+    "missed_dose.cycle.step.missed": "Accessibility value of a dashed cycle step with no check-in. VoiceOver reads it as 'Patch 2, missed, button'. One or two words, no blame [standard]",
+    "missed_dose.cycle.step.answer": "Accessibility hint of a dashed cycle step. A bare verb, so VoiceOver reads 'double tap to answer' [standard]"
+  },
+  "locales": {
+    "ar": [
+      "هل غيّرتِ اللصقة يوم %@؟",
+      "هل غيّرتِ اللصقة في %@؟",
+      "هل أزلتِ اللصقة يوم %@؟",
+      "هل أزلتِ اللصقة في %@؟",
+      "هل وضعتِ اللصقة الجديدة يوم %@؟",
+      "هل وضعتِ اللصقة الجديدة في %@؟",
+      "هل أزلتِ الحلقة يوم %@؟",
+      "هل أزلتِ الحلقة في %@؟",
+      "هل أدخلتِ الحلقة الجديدة يوم %@؟",
+      "هل أدخلتِ الحلقة الجديدة في %@؟",
+      "نعم، يوم %@",
+      "نعم، في %@",
+      "ليس يوم %@",
+      "ليس في %@",
+      "اللصقة %1$lld، الموعد %2$@",
+      "اللصقة %1$lld، الموعد %2$@",
+      "إزالة اللصقة، الموعد %@",
+      "إزالة اللصقة، الموعد %@",
+      "لصقة جديدة، الموعد %@",
+      "لصقة جديدة، الموعد %@",
+      "إزالة الحلقة، الموعد %@",
+      "إزالة الحلقة، الموعد %@",
+      "حلقة جديدة، الموعد %@",
+      "حلقة جديدة، الموعد %@",
+      {
+        "zero": "تم التغيير متأخرًا %lld يوم",
+        "one": "تم التغيير متأخرًا %lld يوم",
+        "two": "تم التغيير متأخرًا %lld يومين",
+        "few": "تم التغيير متأخرًا %lld أيام",
+        "many": "تم التغيير متأخرًا %lld يومًا",
+        "other": "تم التغيير متأخرًا %lld يوم"
+      },
+      {
+        "zero": "تمت إزالة اللصقة متأخرًا %lld يوم",
+        "one": "تمت إزالة اللصقة متأخرًا %lld يوم",
+        "two": "تمت إزالة اللصقة متأخرًا %lld يومين",
+        "few": "تمت إزالة اللصقة متأخرًا %lld أيام",
+        "many": "تمت إزالة اللصقة متأخرًا %lld يومًا",
+        "other": "تمت إزالة اللصقة متأخرًا %lld يوم"
+      },
+      {
+        "zero": "تمت إزالة الحلقة متأخرًا %lld يوم",
+        "one": "تمت إزالة الحلقة متأخرًا %lld يوم",
+        "two": "تمت إزالة الحلقة متأخرًا %lld يومين",
+        "few": "تمت إزالة الحلقة متأخرًا %lld أيام",
+        "many": "تمت إزالة الحلقة متأخرًا %lld يومًا",
+        "other": "تمت إزالة الحلقة متأخرًا %lld يوم"
+      },
+      {
+        "zero": "تم إدخال الحلقة متأخرًا %lld يوم",
+        "one": "تم إدخال الحلقة متأخرًا %lld يوم",
+        "two": "تم إدخال الحلقة متأخرًا %lld يومين",
+        "few": "تم إدخال الحلقة متأخرًا %lld أيام",
+        "many": "تم إدخال الحلقة متأخرًا %lld يومًا",
+        "other": "تم إدخال الحلقة متأخرًا %lld يوم"
+      },
+      "هل سقطت اللصقة؟",
+      "هل خرجت الحلقة؟",
+      "فائتة",
+      "أجيبي"
+    ],
+    "bn": [
+      "আপনি কি %@ প্যাচ বদলেছেন?",
+      "আপনি কি %@ প্যাচ বদলেছেন?",
+      "আপনি কি %@ প্যাচ তুলে ফেলেছেন?",
+      "আপনি কি %@ প্যাচ তুলে ফেলেছেন?",
+      "আপনি কি %@ নতুন প্যাচ লাগিয়েছেন?",
+      "আপনি কি %@ নতুন প্যাচ লাগিয়েছেন?",
+      "আপনি কি %@ রিং বের করেছেন?",
+      "আপনি কি %@ রিং বের করেছেন?",
+      "আপনি কি %@ নতুন রিং লাগিয়েছেন?",
+      "আপনি কি %@ নতুন রিং লাগিয়েছেন?",
+      "হ্যাঁ, %@",
+      "হ্যাঁ, %@",
+      "%@ নয়",
+      "%@ নয়",
+      "প্যাচ %1$lld, নির্ধারিত %2$@",
+      "প্যাচ %1$lld, নির্ধারিত %2$@",
+      "প্যাচ তোলা, নির্ধারিত %@",
+      "প্যাচ তোলা, নির্ধারিত %@",
+      "নতুন প্যাচ, নির্ধারিত %@",
+      "নতুন প্যাচ, নির্ধারিত %@",
+      "রিং বের করা, নির্ধারিত %@",
+      "রিং বের করা, নির্ধারিত %@",
+      "নতুন রিং, নির্ধারিত %@",
+      "নতুন রিং, নির্ধারিত %@",
+      {
+        "one": "%lld দিন দেরিতে বদলানো হয়েছে",
+        "other": "%lld দিন দেরিতে বদলানো হয়েছে"
+      },
+      {
+        "one": "প্যাচ %lld দিন দেরিতে তোলা হয়েছে",
+        "other": "প্যাচ %lld দিন দেরিতে তোলা হয়েছে"
+      },
+      {
+        "one": "রিং %lld দিন দেরিতে বের করা হয়েছে",
+        "other": "রিং %lld দিন দেরিতে বের করা হয়েছে"
+      },
+      {
+        "one": "রিং %lld দিন দেরিতে লাগানো হয়েছে",
+        "other": "রিং %lld দিন দেরিতে লাগানো হয়েছে"
+      },
+      "প্যাচ খুলে গেছে?",
+      "রিং বেরিয়ে গেছে?",
+      "মিস হয়েছে",
+      "উত্তর দিন"
+    ],
+    "ca": [
+      "Et vas canviar el pegat el %@?",
+      "Et vas canviar el pegat el %@?",
+      "Et vas treure el pegat el %@?",
+      "Et vas treure el pegat el %@?",
+      "Et vas posar el pegat nou el %@?",
+      "Et vas posar el pegat nou el %@?",
+      "Et vas treure l’anell el %@?",
+      "Et vas treure l’anell el %@?",
+      "Et vas posar l’anell nou el %@?",
+      "Et vas posar l’anell nou el %@?",
+      "Sí, el %@",
+      "Sí, el %@",
+      "No el %@",
+      "No el %@",
+      "El pegat %1$lld tocava el %2$@",
+      "El pegat %1$lld tocava el %2$@",
+      "Treure el pegat tocava el %@",
+      "Treure el pegat tocava el %@",
+      "El pegat nou tocava el %@",
+      "El pegat nou tocava el %@",
+      "Treure l’anell tocava el %@",
+      "Treure l’anell tocava el %@",
+      "L’anell nou tocava el %@",
+      "L’anell nou tocava el %@",
+      {
+        "one": "Canviat amb %lld dia de retard",
+        "many": "Canviat amb %lld dies de retard",
+        "other": "Canviat amb %lld dies de retard"
+      },
+      {
+        "one": "Pegat tret amb %lld dia de retard",
+        "many": "Pegat tret amb %lld dies de retard",
+        "other": "Pegat tret amb %lld dies de retard"
+      },
+      {
+        "one": "Anell tret amb %lld dia de retard",
+        "many": "Anell tret amb %lld dies de retard",
+        "other": "Anell tret amb %lld dies de retard"
+      },
+      {
+        "one": "Anell posat amb %lld dia de retard",
+        "many": "Anell posat amb %lld dies de retard",
+        "other": "Anell posat amb %lld dies de retard"
+      },
+      "Se t’ha desenganxat el pegat?",
+      "T’ha sortit l’anell?",
+      "Omès",
+      "Respondre"
+    ],
+    "cs": [
+      "%@: vyměnila jsi náplast?",
+      "Vyměnila jsi náplast %@?",
+      "%@: sundala jsi náplast?",
+      "Sundala jsi náplast %@?",
+      "%@: nalepila jsi novou náplast?",
+      "Nalepila jsi novou náplast %@?",
+      "%@: vyjmula jsi kroužek?",
+      "Vyjmula jsi kroužek %@?",
+      "%@: zavedla jsi nový kroužek?",
+      "Zavedla jsi nový kroužek %@?",
+      "Ano, %@",
+      "Ano, %@",
+      "Ne %@",
+      "Ne %@",
+      "Náplast %1$lld, termín %2$@",
+      "Náplast %1$lld, termín %2$@",
+      "Sundat náplast, termín %@",
+      "Sundat náplast, termín %@",
+      "Nová náplast, termín %@",
+      "Nová náplast, termín %@",
+      "Vyjmout kroužek, termín %@",
+      "Vyjmout kroužek, termín %@",
+      "Nový kroužek, termín %@",
+      "Nový kroužek, termín %@",
+      {
+        "one": "Vyměněno o %lld den později",
+        "few": "Vyměněno o %lld dny později",
+        "many": "Vyměněno o %lld dne později",
+        "other": "Vyměněno o %lld dní později"
+      },
+      {
+        "one": "Náplast sundána o %lld den později",
+        "few": "Náplast sundána o %lld dny později",
+        "many": "Náplast sundána o %lld dne později",
+        "other": "Náplast sundána o %lld dní později"
+      },
+      {
+        "one": "Kroužek vyjmut o %lld den později",
+        "few": "Kroužek vyjmut o %lld dny později",
+        "many": "Kroužek vyjmut o %lld dne později",
+        "other": "Kroužek vyjmut o %lld dní později"
+      },
+      {
+        "one": "Kroužek zaveden o %lld den později",
+        "few": "Kroužek zaveden o %lld dny později",
+        "many": "Kroužek zaveden o %lld dne později",
+        "other": "Kroužek zaveden o %lld dní později"
+      },
+      "Odlepila se náplast?",
+      "Vypadl kroužek?",
+      "Vynecháno",
+      "Odpovědět"
+    ],
+    "da": [
+      "Skiftede du dit plaster %@?",
+      "Skiftede du dit plaster den %@?",
+      "Tog du dit plaster af %@?",
+      "Tog du dit plaster af den %@?",
+      "Satte du dit nye plaster på %@?",
+      "Satte du dit nye plaster på den %@?",
+      "Tog du din ring ud %@?",
+      "Tog du din ring ud den %@?",
+      "Satte du din nye ring ind %@?",
+      "Satte du din nye ring ind den %@?",
+      "Ja, %@",
+      "Ja, den %@",
+      "Ikke %@",
+      "Ikke den %@",
+      "Plaster %1$lld var planlagt %2$@",
+      "Plaster %1$lld var planlagt den %2$@",
+      "Plasteret skulle af %@",
+      "Plasteret skulle af den %@",
+      "Nyt plaster var planlagt %@",
+      "Nyt plaster var planlagt den %@",
+      "Ringen skulle ud %@",
+      "Ringen skulle ud den %@",
+      "Ny ring var planlagt %@",
+      "Ny ring var planlagt den %@",
+      {
+        "one": "Skiftet %lld dag for sent",
+        "other": "Skiftet %lld dage for sent"
+      },
+      {
+        "one": "Plasteret af %lld dag for sent",
+        "other": "Plasteret af %lld dage for sent"
+      },
+      {
+        "one": "Ringen ud %lld dag for sent",
+        "other": "Ringen ud %lld dage for sent"
+      },
+      {
+        "one": "Ringen ind %lld dag for sent",
+        "other": "Ringen ind %lld dage for sent"
+      },
+      "Faldt plasteret af?",
+      "Faldt ringen ud?",
+      "Ikke registreret",
+      "Svar"
+    ],
+    "de": [
+      "Hast du dein Pflaster am %@ gewechselt?",
+      "Hast du dein Pflaster am %@ gewechselt?",
+      "Hast du dein Pflaster am %@ abgenommen?",
+      "Hast du dein Pflaster am %@ abgenommen?",
+      "Hast du dein neues Pflaster am %@ aufgeklebt?",
+      "Hast du dein neues Pflaster am %@ aufgeklebt?",
+      "Hast du deinen Ring am %@ rausgenommen?",
+      "Hast du deinen Ring am %@ rausgenommen?",
+      "Hast du deinen neuen Ring am %@ eingesetzt?",
+      "Hast du deinen neuen Ring am %@ eingesetzt?",
+      "Ja, am %@",
+      "Ja, am %@",
+      "Nicht am %@",
+      "Nicht am %@",
+      "Pflaster %1$lld war am %2$@ fällig",
+      "Pflaster %1$lld war am %2$@ fällig",
+      "Pflaster sollte am %@ ab",
+      "Pflaster sollte am %@ ab",
+      "Neues Pflaster war am %@ fällig",
+      "Neues Pflaster war am %@ fällig",
+      "Ring sollte am %@ raus",
+      "Ring sollte am %@ raus",
+      "Neuer Ring war am %@ fällig",
+      "Neuer Ring war am %@ fällig",
+      {
+        "one": "%lld Tag zu spät gewechselt",
+        "other": "%lld Tage zu spät gewechselt"
+      },
+      {
+        "one": "Pflaster %lld Tag zu spät ab",
+        "other": "Pflaster %lld Tage zu spät ab"
+      },
+      {
+        "one": "Ring %lld Tag zu spät raus",
+        "other": "Ring %lld Tage zu spät raus"
+      },
+      {
+        "one": "Ring %lld Tag zu spät rein",
+        "other": "Ring %lld Tage zu spät rein"
+      },
+      "Pflaster abgefallen?",
+      "Ring rausgefallen?",
+      "Verpasst",
+      "Antworten"
+    ],
+    "el": [
+      "Άλλαξες το αυτοκόλλητο %@;",
+      "Άλλαξες το αυτοκόλλητο στις %@;",
+      "Έβγαλες το αυτοκόλλητο %@;",
+      "Έβγαλες το αυτοκόλλητο στις %@;",
+      "Έβαλες το νέο αυτοκόλλητο %@;",
+      "Έβαλες το νέο αυτοκόλλητο στις %@;",
+      "Έβγαλες τον δακτύλιο %@;",
+      "Έβγαλες τον δακτύλιο στις %@;",
+      "Έβαλες τον νέο δακτύλιο %@;",
+      "Έβαλες τον νέο δακτύλιο στις %@;",
+      "Ναι, %@",
+      "Ναι, στις %@",
+      "Όχι %@",
+      "Όχι στις %@",
+      "Αυτοκόλλητο %1$lld, για %2$@",
+      "Αυτοκόλλητο %1$lld, για %2$@",
+      "Αφαίρεση αυτοκόλλητου, για %@",
+      "Αφαίρεση αυτοκόλλητου, για %@",
+      "Νέο αυτοκόλλητο, για %@",
+      "Νέο αυτοκόλλητο, για %@",
+      "Αφαίρεση δακτυλίου, για %@",
+      "Αφαίρεση δακτυλίου, για %@",
+      "Νέος δακτύλιος, για %@",
+      "Νέος δακτύλιος, για %@",
+      {
+        "one": "Αλλαγή με %lld ημέρα καθυστέρηση",
+        "other": "Αλλαγή με %lld ημέρες καθυστέρηση"
+      },
+      {
+        "one": "Αφαιρέθηκε με %lld ημέρα καθυστέρηση",
+        "other": "Αφαιρέθηκε με %lld ημέρες καθυστέρηση"
+      },
+      {
+        "one": "Βγήκε με %lld ημέρα καθυστέρηση",
+        "other": "Βγήκε με %lld ημέρες καθυστέρηση"
+      },
+      {
+        "one": "Μπήκε με %lld ημέρα καθυστέρηση",
+        "other": "Μπήκε με %lld ημέρες καθυστέρηση"
+      },
+      "Ξεκόλλησε το αυτοκόλλητο;",
+      "Βγήκε ο δακτύλιος;",
+      "Παραλείφθηκε",
+      "Απάντησε"
+    ],
+    "en": [
+      "Did you change your patch on %@?",
+      "Did you change your patch on %@?",
+      "Did you take your patch off on %@?",
+      "Did you take your patch off on %@?",
+      "Did you start your new patch on %@?",
+      "Did you start your new patch on %@?",
+      "Did you take your ring out on %@?",
+      "Did you take your ring out on %@?",
+      "Did you put your new ring in on %@?",
+      "Did you put your new ring in on %@?",
+      "Yes, on %@",
+      "Yes, on %@",
+      "Not on %@",
+      "Not on %@",
+      "Patch %1$lld was due %2$@",
+      "Patch %1$lld was due %2$@",
+      "Your patch was due off %@",
+      "Your patch was due off %@",
+      "Your new patch was due %@",
+      "Your new patch was due %@",
+      "Your ring was due out %@",
+      "Your ring was due out %@",
+      "Your new ring was due %@",
+      "Your new ring was due %@",
+      {
+        "one": "Changed %lld day late",
+        "other": "Changed %lld days late"
+      },
+      {
+        "one": "Patch off %lld day late",
+        "other": "Patch off %lld days late"
+      },
+      {
+        "one": "Ring out %lld day late",
+        "other": "Ring out %lld days late"
+      },
+      {
+        "one": "Ring in %lld day late",
+        "other": "Ring in %lld days late"
+      },
+      "Patch came off?",
+      "Ring came out?",
+      "Missed",
+      "Answer"
+    ],
+    "es": [
+      "¿Te cambiaste el parche el %@?",
+      "¿Te cambiaste el parche el %@?",
+      "¿Te quitaste el parche el %@?",
+      "¿Te quitaste el parche el %@?",
+      "¿Te pusiste el parche nuevo el %@?",
+      "¿Te pusiste el parche nuevo el %@?",
+      "¿Te quitaste el anillo el %@?",
+      "¿Te quitaste el anillo el %@?",
+      "¿Te pusiste el anillo nuevo el %@?",
+      "¿Te pusiste el anillo nuevo el %@?",
+      "Sí, el %@",
+      "Sí, el %@",
+      "No el %@",
+      "No el %@",
+      "El parche %1$lld tocaba el %2$@",
+      "El parche %1$lld tocaba el %2$@",
+      "Quitar el parche tocaba el %@",
+      "Quitar el parche tocaba el %@",
+      "El parche nuevo tocaba el %@",
+      "El parche nuevo tocaba el %@",
+      "Quitar el anillo tocaba el %@",
+      "Quitar el anillo tocaba el %@",
+      "El anillo nuevo tocaba el %@",
+      "El anillo nuevo tocaba el %@",
+      {
+        "one": "Cambiado con %lld día de retraso",
+        "many": "Cambiado con %lld días de retraso",
+        "other": "Cambiado con %lld días de retraso"
+      },
+      {
+        "one": "Parche quitado con %lld día de retraso",
+        "many": "Parche quitado con %lld días de retraso",
+        "other": "Parche quitado con %lld días de retraso"
+      },
+      {
+        "one": "Anillo quitado con %lld día de retraso",
+        "many": "Anillo quitado con %lld días de retraso",
+        "other": "Anillo quitado con %lld días de retraso"
+      },
+      {
+        "one": "Anillo puesto con %lld día de retraso",
+        "many": "Anillo puesto con %lld días de retraso",
+        "other": "Anillo puesto con %lld días de retraso"
+      },
+      "¿Se te despegó el parche?",
+      "¿Se te salió el anillo?",
+      "Omitido",
+      "Responder"
+    ],
+    "fi": [
+      "%@: vaihdoitko laastarin?",
+      "Vaihdoitko laastarin %@?",
+      "%@: poistitko laastarin?",
+      "Poistitko laastarin %@?",
+      "%@: kiinnititkö uuden laastarin?",
+      "Kiinnititkö uuden laastarin %@?",
+      "%@: poistitko renkaan?",
+      "Poistitko renkaan %@?",
+      "%@: asetitko uuden renkaan?",
+      "Asetitko uuden renkaan %@?",
+      "Kyllä, %@",
+      "Kyllä, %@",
+      "Ei %@",
+      "Ei %@",
+      "Laastari %1$lld, ajankohta %2$@",
+      "Laastari %1$lld, ajankohta %2$@",
+      "Laastarin poisto, ajankohta %@",
+      "Laastarin poisto, ajankohta %@",
+      "Uusi laastari, ajankohta %@",
+      "Uusi laastari, ajankohta %@",
+      "Renkaan poisto, ajankohta %@",
+      "Renkaan poisto, ajankohta %@",
+      "Uusi rengas, ajankohta %@",
+      "Uusi rengas, ajankohta %@",
+      {
+        "one": "Vaihdettu %lld päivä myöhässä",
+        "other": "Vaihdettu %lld päivää myöhässä"
+      },
+      {
+        "one": "Laastari poistettu %lld päivä myöhässä",
+        "other": "Laastari poistettu %lld päivää myöhässä"
+      },
+      {
+        "one": "Rengas poistettu %lld päivä myöhässä",
+        "other": "Rengas poistettu %lld päivää myöhässä"
+      },
+      {
+        "one": "Rengas asetettu %lld päivä myöhässä",
+        "other": "Rengas asetettu %lld päivää myöhässä"
+      },
+      "Irtosiko laastari?",
+      "Tuliko rengas ulos?",
+      "Väliin jäänyt",
+      "Vastaa"
+    ],
+    "fr": [
+      "Tu as changé ton patch %@ ?",
+      "Tu as changé ton patch le %@ ?",
+      "Tu as retiré ton patch %@ ?",
+      "Tu as retiré ton patch le %@ ?",
+      "Tu as posé ton nouveau patch %@ ?",
+      "Tu as posé ton nouveau patch le %@ ?",
+      "Tu as retiré ton anneau %@ ?",
+      "Tu as retiré ton anneau le %@ ?",
+      "Tu as mis ton nouvel anneau %@ ?",
+      "Tu as mis ton nouvel anneau le %@ ?",
+      "Oui, %@",
+      "Oui, le %@",
+      "Pas %@",
+      "Pas le %@",
+      "Patch %1$lld prévu %2$@",
+      "Patch %1$lld prévu le %2$@",
+      "Retrait du patch prévu %@",
+      "Retrait du patch prévu le %@",
+      "Nouveau patch prévu %@",
+      "Nouveau patch prévu le %@",
+      "Retrait de l’anneau prévu %@",
+      "Retrait de l’anneau prévu le %@",
+      "Nouvel anneau prévu %@",
+      "Nouvel anneau prévu le %@",
+      {
+        "one": "Changé avec %lld jour de retard",
+        "many": "Changé avec %lld jours de retard",
+        "other": "Changé avec %lld jours de retard"
+      },
+      {
+        "one": "Patch retiré avec %lld jour de retard",
+        "many": "Patch retiré avec %lld jours de retard",
+        "other": "Patch retiré avec %lld jours de retard"
+      },
+      {
+        "one": "Anneau retiré avec %lld jour de retard",
+        "many": "Anneau retiré avec %lld jours de retard",
+        "other": "Anneau retiré avec %lld jours de retard"
+      },
+      {
+        "one": "Anneau mis avec %lld jour de retard",
+        "many": "Anneau mis avec %lld jours de retard",
+        "other": "Anneau mis avec %lld jours de retard"
+      },
+      "Patch décollé ?",
+      "Anneau sorti ?",
+      "Manqué",
+      "Répondre"
+    ],
+    "gu": [
+      "શું તમે %@ પેચ બદલ્યો હતો?",
+      "શું તમે %@ પેચ બદલ્યો હતો?",
+      "શું તમે %@ પેચ કાઢ્યો હતો?",
+      "શું તમે %@ પેચ કાઢ્યો હતો?",
+      "શું તમે %@ નવો પેચ લગાવ્યો હતો?",
+      "શું તમે %@ નવો પેચ લગાવ્યો હતો?",
+      "શું તમે %@ રિંગ કાઢી હતી?",
+      "શું તમે %@ રિંગ કાઢી હતી?",
+      "શું તમે %@ નવી રિંગ મૂકી હતી?",
+      "શું તમે %@ નવી રિંગ મૂકી હતી?",
+      "હા, %@",
+      "હા, %@",
+      "%@ નહીં",
+      "%@ નહીં",
+      "પેચ %1$lld, %2$@ નિર્ધારિત",
+      "પેચ %1$lld, %2$@ નિર્ધારિત",
+      "પેચ કાઢવું, %@ નિર્ધારિત",
+      "પેચ કાઢવું, %@ નિર્ધારિત",
+      "નવો પેચ, %@ નિર્ધારિત",
+      "નવો પેચ, %@ નિર્ધારિત",
+      "રિંગ કાઢવી, %@ નિર્ધારિત",
+      "રિંગ કાઢવી, %@ નિર્ધારિત",
+      "નવી રિંગ, %@ નિર્ધારિત",
+      "નવી રિંગ, %@ નિર્ધારિત",
+      {
+        "one": "%lld દિવસ મોડેથી બદલ્યો",
+        "other": "%lld દિવસ મોડેથી બદલ્યો"
+      },
+      {
+        "one": "પેચ %lld દિવસ મોડેથી કાઢ્યો",
+        "other": "પેચ %lld દિવસ મોડેથી કાઢ્યો"
+      },
+      {
+        "one": "રિંગ %lld દિવસ મોડેથી કાઢી",
+        "other": "રિંગ %lld દિવસ મોડેથી કાઢી"
+      },
+      {
+        "one": "રિંગ %lld દિવસ મોડેથી મૂકી",
+        "other": "રિંગ %lld દિવસ મોડેથી મૂકી"
+      },
+      "પેચ નીકળી ગયો?",
+      "રિંગ બહાર આવી ગઈ?",
+      "ચૂકી ગયું",
+      "જવાબ આપો"
+    ],
+    "hi": [
+      "क्या आपने %@ को पैच बदला था?",
+      "क्या आपने %@ को पैच बदला था?",
+      "क्या आपने %@ को पैच हटाया था?",
+      "क्या आपने %@ को पैच हटाया था?",
+      "क्या आपने %@ को नया पैच लगाया था?",
+      "क्या आपने %@ को नया पैच लगाया था?",
+      "क्या आपने %@ को रिंग निकाली थी?",
+      "क्या आपने %@ को रिंग निकाली थी?",
+      "क्या आपने %@ को नई रिंग लगाई थी?",
+      "क्या आपने %@ को नई रिंग लगाई थी?",
+      "हाँ, %@ को",
+      "हाँ, %@ को",
+      "%@ को नहीं",
+      "%@ को नहीं",
+      "पैच %1$lld, %2$@ को नियत",
+      "पैच %1$lld, %2$@ को नियत",
+      "पैच हटाना, %@ को नियत",
+      "पैच हटाना, %@ को नियत",
+      "नया पैच, %@ को नियत",
+      "नया पैच, %@ को नियत",
+      "रिंग निकालना, %@ को नियत",
+      "रिंग निकालना, %@ को नियत",
+      "नई रिंग, %@ को नियत",
+      "नई रिंग, %@ को नियत",
+      {
+        "one": "%lld दिन देर से बदला",
+        "other": "%lld दिन देर से बदला"
+      },
+      {
+        "one": "पैच %lld दिन देर से हटाया",
+        "other": "पैच %lld दिन देर से हटाया"
+      },
+      {
+        "one": "रिंग %lld दिन देर से निकाली",
+        "other": "रिंग %lld दिन देर से निकाली"
+      },
+      {
+        "one": "रिंग %lld दिन देर से लगाई",
+        "other": "रिंग %lld दिन देर से लगाई"
+      },
+      "पैच निकल गया?",
+      "रिंग बाहर आ गई?",
+      "छूट गया",
+      "जवाब दें"
+    ],
+    "hr": [
+      "%@: jesi li zamijenila flaster?",
+      "Jesi li zamijenila flaster %@?",
+      "%@: jesi li skinula flaster?",
+      "Jesi li skinula flaster %@?",
+      "%@: jesi li nalijepila novi flaster?",
+      "Jesi li nalijepila novi flaster %@?",
+      "%@: jesi li izvadila prsten?",
+      "Jesi li izvadila prsten %@?",
+      "%@: jesi li umetnula novi prsten?",
+      "Jesi li umetnula novi prsten %@?",
+      "Da, %@",
+      "Da, %@",
+      "Ne %@",
+      "Ne %@",
+      "Flaster %1$lld, rok %2$@",
+      "Flaster %1$lld, rok %2$@",
+      "Skidanje flastera, rok %@",
+      "Skidanje flastera, rok %@",
+      "Novi flaster, rok %@",
+      "Novi flaster, rok %@",
+      "Vađenje prstena, rok %@",
+      "Vađenje prstena, rok %@",
+      "Novi prsten, rok %@",
+      "Novi prsten, rok %@",
+      {
+        "one": "Zamijenjeno %lld dan kasnije",
+        "few": "Zamijenjeno %lld dana kasnije",
+        "other": "Zamijenjeno %lld dana kasnije"
+      },
+      {
+        "one": "Flaster skinut %lld dan kasnije",
+        "few": "Flaster skinut %lld dana kasnije",
+        "other": "Flaster skinut %lld dana kasnije"
+      },
+      {
+        "one": "Prsten izvađen %lld dan kasnije",
+        "few": "Prsten izvađen %lld dana kasnije",
+        "other": "Prsten izvađen %lld dana kasnije"
+      },
+      {
+        "one": "Prsten umetnut %lld dan kasnije",
+        "few": "Prsten umetnut %lld dana kasnije",
+        "other": "Prsten umetnut %lld dana kasnije"
+      },
+      "Je li se flaster odlijepio?",
+      "Je li prsten ispao?",
+      "Propušteno",
+      "Odgovori"
+    ],
+    "hu": [
+      "%@: lecserélted a tapaszt?",
+      "%@: lecserélted a tapaszt?",
+      "%@: levetted a tapaszt?",
+      "%@: levetted a tapaszt?",
+      "%@: felhelyezted az új tapaszt?",
+      "%@: felhelyezted az új tapaszt?",
+      "%@: kivetted a gyűrűt?",
+      "%@: kivetted a gyűrűt?",
+      "%@: behelyezted az új gyűrűt?",
+      "%@: behelyezted az új gyűrűt?",
+      "Igen, %@",
+      "Igen, %@",
+      "Nem %@",
+      "Nem %@",
+      "%1$lld. tapasz, esedékes: %2$@",
+      "%1$lld. tapasz, esedékes: %2$@",
+      "Tapasz levétele, esedékes: %@",
+      "Tapasz levétele, esedékes: %@",
+      "Új tapasz, esedékes: %@",
+      "Új tapasz, esedékes: %@",
+      "Gyűrű kivétele, esedékes: %@",
+      "Gyűrű kivétele, esedékes: %@",
+      "Új gyűrű, esedékes: %@",
+      "Új gyűrű, esedékes: %@",
+      {
+        "one": "Lecserélve %lld nap késéssel",
+        "other": "Lecserélve %lld nap késéssel"
+      },
+      {
+        "one": "Tapasz levéve %lld nap késéssel",
+        "other": "Tapasz levéve %lld nap késéssel"
+      },
+      {
+        "one": "Gyűrű kivéve %lld nap késéssel",
+        "other": "Gyűrű kivéve %lld nap késéssel"
+      },
+      {
+        "one": "Gyűrű behelyezve %lld nap késéssel",
+        "other": "Gyűrű behelyezve %lld nap késéssel"
+      },
+      "Levált a tapasz?",
+      "Kiesett a gyűrű?",
+      "Kihagyva",
+      "Válasz"
+    ],
+    "id": [
+      "Kamu mengganti koyo pada %@?",
+      "Kamu mengganti koyo pada %@?",
+      "Kamu melepas koyo pada %@?",
+      "Kamu melepas koyo pada %@?",
+      "Kamu memasang koyo baru pada %@?",
+      "Kamu memasang koyo baru pada %@?",
+      "Kamu melepas cincin pada %@?",
+      "Kamu melepas cincin pada %@?",
+      "Kamu memasang cincin baru pada %@?",
+      "Kamu memasang cincin baru pada %@?",
+      "Ya, pada %@",
+      "Ya, pada %@",
+      "Bukan %@",
+      "Bukan %@",
+      "Koyo %1$lld, jadwal %2$@",
+      "Koyo %1$lld, jadwal %2$@",
+      "Koyo dilepas, jadwal %@",
+      "Koyo dilepas, jadwal %@",
+      "Koyo baru, jadwal %@",
+      "Koyo baru, jadwal %@",
+      "Cincin dilepas, jadwal %@",
+      "Cincin dilepas, jadwal %@",
+      "Cincin baru, jadwal %@",
+      "Cincin baru, jadwal %@",
+      {
+        "other": "Diganti terlambat %lld hari"
+      },
+      {
+        "other": "Koyo dilepas terlambat %lld hari"
+      },
+      {
+        "other": "Cincin dilepas terlambat %lld hari"
+      },
+      {
+        "other": "Cincin dipasang terlambat %lld hari"
+      },
+      "Koyo terlepas?",
+      "Cincin keluar?",
+      "Terlewat",
+      "Jawab"
+    ],
+    "it": [
+      "Hai cambiato il cerotto %@?",
+      "Hai cambiato il cerotto il %@?",
+      "Hai tolto il cerotto %@?",
+      "Hai tolto il cerotto il %@?",
+      "Hai messo il cerotto nuovo %@?",
+      "Hai messo il cerotto nuovo il %@?",
+      "Hai tolto l’anello %@?",
+      "Hai tolto l’anello il %@?",
+      "Hai inserito l’anello nuovo %@?",
+      "Hai inserito l’anello nuovo il %@?",
+      "Sì, %@",
+      "Sì, il %@",
+      "Non %@",
+      "Non il %@",
+      "Il cerotto %1$lld andava messo %2$@",
+      "Il cerotto %1$lld andava messo il %2$@",
+      "Il cerotto andava tolto %@",
+      "Il cerotto andava tolto il %@",
+      "Il cerotto nuovo andava messo %@",
+      "Il cerotto nuovo andava messo il %@",
+      "L’anello andava tolto %@",
+      "L’anello andava tolto il %@",
+      "L’anello nuovo andava messo %@",
+      "L’anello nuovo andava messo il %@",
+      {
+        "one": "Cambiato con %lld giorno di ritardo",
+        "many": "Cambiato con %lld giorni di ritardo",
+        "other": "Cambiato con %lld giorni di ritardo"
+      },
+      {
+        "one": "Cerotto tolto con %lld giorno di ritardo",
+        "many": "Cerotto tolto con %lld giorni di ritardo",
+        "other": "Cerotto tolto con %lld giorni di ritardo"
+      },
+      {
+        "one": "Anello tolto con %lld giorno di ritardo",
+        "many": "Anello tolto con %lld giorni di ritardo",
+        "other": "Anello tolto con %lld giorni di ritardo"
+      },
+      {
+        "one": "Anello messo con %lld giorno di ritardo",
+        "many": "Anello messo con %lld giorni di ritardo",
+        "other": "Anello messo con %lld giorni di ritardo"
+      },
+      "Il cerotto si è staccato?",
+      "L’anello è uscito?",
+      "Mancato",
+      "Rispondere"
+    ],
+    "ja": [
+      "%@にパッチを貼り替えましたか？",
+      "%@にパッチを貼り替えましたか？",
+      "%@にパッチをはがしましたか？",
+      "%@にパッチをはがしましたか？",
+      "%@に新しいパッチを貼りましたか？",
+      "%@に新しいパッチを貼りましたか？",
+      "%@にリングを外しましたか？",
+      "%@にリングを外しましたか？",
+      "%@に新しいリングを入れましたか？",
+      "%@に新しいリングを入れましたか？",
+      "はい、%@に",
+      "はい、%@に",
+      "%@ではありません",
+      "%@ではありません",
+      "パッチ%1$lldは%2$@に貼る予定でした",
+      "パッチ%1$lldは%2$@に貼る予定でした",
+      "パッチは%@にはがす予定でした",
+      "パッチは%@にはがす予定でした",
+      "新しいパッチは%@に貼る予定でした",
+      "新しいパッチは%@に貼る予定でした",
+      "リングは%@に外す予定でした",
+      "リングは%@に外す予定でした",
+      "新しいリングは%@に入れる予定でした",
+      "新しいリングは%@に入れる予定でした",
+      {
+        "other": "%lld日遅れで貼り替えました"
+      },
+      {
+        "other": "%lld日遅れでパッチをはがしました"
+      },
+      {
+        "other": "%lld日遅れでリングを外しました"
+      },
+      {
+        "other": "%lld日遅れでリングを入れました"
+      },
+      "パッチがはがれましたか？",
+      "リングが出てしまいましたか？",
+      "未実施",
+      "回答する"
+    ],
+    "kn": [
+      "ನೀವು %@ ಪ್ಯಾಚ್ ಬದಲಿಸಿದ್ದೀರಾ?",
+      "ನೀವು %@ ಪ್ಯಾಚ್ ಬದಲಿಸಿದ್ದೀರಾ?",
+      "ನೀವು %@ ಪ್ಯಾಚ್ ತೆಗೆದಿದ್ದೀರಾ?",
+      "ನೀವು %@ ಪ್ಯಾಚ್ ತೆಗೆದಿದ್ದೀರಾ?",
+      "ನೀವು %@ ಹೊಸ ಪ್ಯಾಚ್ ಅಂಟಿಸಿದ್ದೀರಾ?",
+      "ನೀವು %@ ಹೊಸ ಪ್ಯಾಚ್ ಅಂಟಿಸಿದ್ದೀರಾ?",
+      "ನೀವು %@ ರಿಂಗ್ ತೆಗೆದಿದ್ದೀರಾ?",
+      "ನೀವು %@ ರಿಂಗ್ ತೆಗೆದಿದ್ದೀರಾ?",
+      "ನೀವು %@ ಹೊಸ ರಿಂಗ್ ಅಳವಡಿಸಿದ್ದೀರಾ?",
+      "ನೀವು %@ ಹೊಸ ರಿಂಗ್ ಅಳವಡಿಸಿದ್ದೀರಾ?",
+      "ಹೌದು, %@",
+      "ಹೌದು, %@",
+      "%@ ಅಲ್ಲ",
+      "%@ ಅಲ್ಲ",
+      "ಪ್ಯಾಚ್ %1$lld, %2$@ ನಿಗದಿ",
+      "ಪ್ಯಾಚ್ %1$lld, %2$@ ನಿಗದಿ",
+      "ಪ್ಯಾಚ್ ತೆಗೆಯುವುದು, %@ ನಿಗದಿ",
+      "ಪ್ಯಾಚ್ ತೆಗೆಯುವುದು, %@ ನಿಗದಿ",
+      "ಹೊಸ ಪ್ಯಾಚ್, %@ ನಿಗದಿ",
+      "ಹೊಸ ಪ್ಯಾಚ್, %@ ನಿಗದಿ",
+      "ರಿಂಗ್ ತೆಗೆಯುವುದು, %@ ನಿಗದಿ",
+      "ರಿಂಗ್ ತೆಗೆಯುವುದು, %@ ನಿಗದಿ",
+      "ಹೊಸ ರಿಂಗ್, %@ ನಿಗದಿ",
+      "ಹೊಸ ರಿಂಗ್, %@ ನಿಗದಿ",
+      {
+        "one": "%lld ದಿನ ತಡವಾಗಿ ಬದಲಿಸಲಾಗಿದೆ",
+        "other": "%lld ದಿನ ತಡವಾಗಿ ಬದಲಿಸಲಾಗಿದೆ"
+      },
+      {
+        "one": "ಪ್ಯಾಚ್ %lld ದಿನ ತಡವಾಗಿ ತೆಗೆಯಲಾಗಿದೆ",
+        "other": "ಪ್ಯಾಚ್ %lld ದಿನ ತಡವಾಗಿ ತೆಗೆಯಲಾಗಿದೆ"
+      },
+      {
+        "one": "ರಿಂಗ್ %lld ದಿನ ತಡವಾಗಿ ತೆಗೆಯಲಾಗಿದೆ",
+        "other": "ರಿಂಗ್ %lld ದಿನ ತಡವಾಗಿ ತೆಗೆಯಲಾಗಿದೆ"
+      },
+      {
+        "one": "ರಿಂಗ್ %lld ದಿನ ತಡವಾಗಿ ಅಳವಡಿಸಲಾಗಿದೆ",
+        "other": "ರಿಂಗ್ %lld ದಿನ ತಡವಾಗಿ ಅಳವಡಿಸಲಾಗಿದೆ"
+      },
+      "ಪ್ಯಾಚ್ ಕಳಚಿಕೊಂಡಿದೆಯೇ?",
+      "ರಿಂಗ್ ಹೊರಬಂದಿದೆಯೇ?",
+      "ತಪ್ಪಿಹೋಗಿದೆ",
+      "ಉತ್ತರಿಸಿ"
+    ],
+    "ko": [
+      "%@에 패치를 교체했어요?",
+      "%@에 패치를 교체했어요?",
+      "%@에 패치를 뗐어요?",
+      "%@에 패치를 뗐어요?",
+      "%@에 새 패치를 붙였어요?",
+      "%@에 새 패치를 붙였어요?",
+      "%@에 링을 뺐어요?",
+      "%@에 링을 뺐어요?",
+      "%@에 새 링을 넣었어요?",
+      "%@에 새 링을 넣었어요?",
+      "네, %@에",
+      "네, %@에",
+      "%@은 아니에요",
+      "%@은 아니에요",
+      "패치 %1$lld, %2$@ 예정",
+      "패치 %1$lld, %2$@ 예정",
+      "패치 떼기, %@ 예정",
+      "패치 떼기, %@ 예정",
+      "새 패치, %@ 예정",
+      "새 패치, %@ 예정",
+      "링 빼기, %@ 예정",
+      "링 빼기, %@ 예정",
+      "새 링, %@ 예정",
+      "새 링, %@ 예정",
+      {
+        "other": "%lld일 늦게 교체함"
+      },
+      {
+        "other": "패치 %lld일 늦게 뗌"
+      },
+      {
+        "other": "링 %lld일 늦게 뺌"
+      },
+      {
+        "other": "링 %lld일 늦게 넣음"
+      },
+      "패치가 떨어졌어요?",
+      "링이 빠졌어요?",
+      "놓침",
+      "답하기"
+    ],
+    "ml": [
+      "നിങ്ങൾ %@ പാച്ച് മാറ്റിയോ?",
+      "നിങ്ങൾ %@ പാച്ച് മാറ്റിയോ?",
+      "നിങ്ങൾ %@ പാച്ച് നീക്കിയോ?",
+      "നിങ്ങൾ %@ പാച്ച് നീക്കിയോ?",
+      "നിങ്ങൾ %@ പുതിയ പാച്ച് ഒട്ടിച്ചോ?",
+      "നിങ്ങൾ %@ പുതിയ പാച്ച് ഒട്ടിച്ചോ?",
+      "നിങ്ങൾ %@ റിംഗ് നീക്കിയോ?",
+      "നിങ്ങൾ %@ റിംഗ് നീക്കിയോ?",
+      "നിങ്ങൾ %@ പുതിയ റിംഗ് ഇട്ടോ?",
+      "നിങ്ങൾ %@ പുതിയ റിംഗ് ഇട്ടോ?",
+      "അതെ, %@",
+      "അതെ, %@",
+      "%@ അല്ല",
+      "%@ അല്ല",
+      "പാച്ച് %1$lld, %2$@ നിശ്ചയിച്ചത്",
+      "പാച്ച് %1$lld, %2$@ നിശ്ചയിച്ചത്",
+      "പാച്ച് നീക്കൽ, %@ നിശ്ചയിച്ചത്",
+      "പാച്ച് നീക്കൽ, %@ നിശ്ചയിച്ചത്",
+      "പുതിയ പാച്ച്, %@ നിശ്ചയിച്ചത്",
+      "പുതിയ പാച്ച്, %@ നിശ്ചയിച്ചത്",
+      "റിംഗ് നീക്കൽ, %@ നിശ്ചയിച്ചത്",
+      "റിംഗ് നീക്കൽ, %@ നിശ്ചയിച്ചത്",
+      "പുതിയ റിംഗ്, %@ നിശ്ചയിച്ചത്",
+      "പുതിയ റിംഗ്, %@ നിശ്ചയിച്ചത്",
+      {
+        "one": "%lld ദിവസം വൈകി മാറ്റി",
+        "other": "%lld ദിവസം വൈകി മാറ്റി"
+      },
+      {
+        "one": "പാച്ച് %lld ദിവസം വൈകി നീക്കി",
+        "other": "പാച്ച് %lld ദിവസം വൈകി നീക്കി"
+      },
+      {
+        "one": "റിംഗ് %lld ദിവസം വൈകി നീക്കി",
+        "other": "റിംഗ് %lld ദിവസം വൈകി നീക്കി"
+      },
+      {
+        "one": "റിംഗ് %lld ദിവസം വൈകി ഇട്ടു",
+        "other": "റിംഗ് %lld ദിവസം വൈകി ഇട്ടു"
+      },
+      "പാച്ച് ഇളകിപ്പോയോ?",
+      "റിംഗ് പുറത്തുവന്നോ?",
+      "വിട്ടുപോയി",
+      "മറുപടി നൽകുക"
+    ],
+    "mr": [
+      "तुम्ही %@ पॅच बदलला होता का?",
+      "तुम्ही %@ पॅच बदलला होता का?",
+      "तुम्ही %@ पॅच काढला होता का?",
+      "तुम्ही %@ पॅच काढला होता का?",
+      "तुम्ही %@ नवीन पॅच लावला होता का?",
+      "तुम्ही %@ नवीन पॅच लावला होता का?",
+      "तुम्ही %@ रिंग काढली होती का?",
+      "तुम्ही %@ रिंग काढली होती का?",
+      "तुम्ही %@ नवीन रिंग घातली होती का?",
+      "तुम्ही %@ नवीन रिंग घातली होती का?",
+      "हो, %@",
+      "हो, %@",
+      "%@ नाही",
+      "%@ नाही",
+      "पॅच %1$lld, %2$@ ठरलेले",
+      "पॅच %1$lld, %2$@ ठरलेले",
+      "पॅच काढणे, %@ ठरलेले",
+      "पॅच काढणे, %@ ठरलेले",
+      "नवीन पॅच, %@ ठरलेले",
+      "नवीन पॅच, %@ ठरलेले",
+      "रिंग काढणे, %@ ठरलेले",
+      "रिंग काढणे, %@ ठरलेले",
+      "नवीन रिंग, %@ ठरलेले",
+      "नवीन रिंग, %@ ठरलेले",
+      {
+        "one": "%lld दिवस उशिरा बदलला",
+        "other": "%lld दिवस उशिरा बदलला"
+      },
+      {
+        "one": "पॅच %lld दिवस उशिरा काढला",
+        "other": "पॅच %lld दिवस उशिरा काढला"
+      },
+      {
+        "one": "रिंग %lld दिवस उशिरा काढली",
+        "other": "रिंग %lld दिवस उशिरा काढली"
+      },
+      {
+        "one": "रिंग %lld दिवस उशिरा घातली",
+        "other": "रिंग %lld दिवस उशिरा घातली"
+      },
+      "पॅच निघाला का?",
+      "रिंग बाहेर आली का?",
+      "राहून गेले",
+      "उत्तर द्या"
+    ],
+    "ms": [
+      "Kamu tukar tampalan pada %@?",
+      "Kamu tukar tampalan pada %@?",
+      "Kamu tanggalkan tampalan pada %@?",
+      "Kamu tanggalkan tampalan pada %@?",
+      "Kamu lekatkan tampalan baharu pada %@?",
+      "Kamu lekatkan tampalan baharu pada %@?",
+      "Kamu keluarkan cincin pada %@?",
+      "Kamu keluarkan cincin pada %@?",
+      "Kamu masukkan cincin baharu pada %@?",
+      "Kamu masukkan cincin baharu pada %@?",
+      "Ya, pada %@",
+      "Ya, pada %@",
+      "Bukan %@",
+      "Bukan %@",
+      "Tampalan %1$lld, jadual %2$@",
+      "Tampalan %1$lld, jadual %2$@",
+      "Tanggalkan tampalan, jadual %@",
+      "Tanggalkan tampalan, jadual %@",
+      "Tampalan baharu, jadual %@",
+      "Tampalan baharu, jadual %@",
+      "Keluarkan cincin, jadual %@",
+      "Keluarkan cincin, jadual %@",
+      "Cincin baharu, jadual %@",
+      "Cincin baharu, jadual %@",
+      {
+        "other": "Ditukar lewat %lld hari"
+      },
+      {
+        "other": "Tampalan ditanggalkan lewat %lld hari"
+      },
+      {
+        "other": "Cincin dikeluarkan lewat %lld hari"
+      },
+      {
+        "other": "Cincin dimasukkan lewat %lld hari"
+      },
+      "Tampalan tertanggal?",
+      "Cincin terkeluar?",
+      "Terlepas",
+      "Jawab"
+    ],
+    "nb": [
+      "Byttet du plasteret %@?",
+      "Byttet du plasteret den %@?",
+      "Tok du av plasteret %@?",
+      "Tok du av plasteret den %@?",
+      "Satte du på det nye plasteret %@?",
+      "Satte du på det nye plasteret den %@?",
+      "Tok du ut ringen %@?",
+      "Tok du ut ringen den %@?",
+      "Satte du inn den nye ringen %@?",
+      "Satte du inn den nye ringen den %@?",
+      "Ja, %@",
+      "Ja, den %@",
+      "Ikke %@",
+      "Ikke den %@",
+      "Plaster %1$lld var planlagt %2$@",
+      "Plaster %1$lld var planlagt den %2$@",
+      "Plasteret skulle av %@",
+      "Plasteret skulle av den %@",
+      "Nytt plaster var planlagt %@",
+      "Nytt plaster var planlagt den %@",
+      "Ringen skulle ut %@",
+      "Ringen skulle ut den %@",
+      "Ny ring var planlagt %@",
+      "Ny ring var planlagt den %@",
+      {
+        "one": "Byttet %lld dag for sent",
+        "other": "Byttet %lld dager for sent"
+      },
+      {
+        "one": "Plasteret av %lld dag for sent",
+        "other": "Plasteret av %lld dager for sent"
+      },
+      {
+        "one": "Ringen ut %lld dag for sent",
+        "other": "Ringen ut %lld dager for sent"
+      },
+      {
+        "one": "Ringen inn %lld dag for sent",
+        "other": "Ringen inn %lld dager for sent"
+      },
+      "Løsnet plasteret?",
+      "Kom ringen ut?",
+      "Ikke registrert",
+      "Svar"
+    ],
+    "nl": [
+      "Heb je je pleister op %@ verwisseld?",
+      "Heb je je pleister op %@ verwisseld?",
+      "Heb je je pleister op %@ eraf gehaald?",
+      "Heb je je pleister op %@ eraf gehaald?",
+      "Heb je je nieuwe pleister op %@ opgeplakt?",
+      "Heb je je nieuwe pleister op %@ opgeplakt?",
+      "Heb je je ring op %@ eruit gehaald?",
+      "Heb je je ring op %@ eruit gehaald?",
+      "Heb je je nieuwe ring op %@ ingebracht?",
+      "Heb je je nieuwe ring op %@ ingebracht?",
+      "Ja, op %@",
+      "Ja, op %@",
+      "Niet op %@",
+      "Niet op %@",
+      "Pleister %1$lld gepland op %2$@",
+      "Pleister %1$lld gepland op %2$@",
+      "Pleister eraf gepland op %@",
+      "Pleister eraf gepland op %@",
+      "Nieuwe pleister gepland op %@",
+      "Nieuwe pleister gepland op %@",
+      "Ring eruit gepland op %@",
+      "Ring eruit gepland op %@",
+      "Nieuwe ring gepland op %@",
+      "Nieuwe ring gepland op %@",
+      {
+        "one": "%lld dag te laat verwisseld",
+        "other": "%lld dagen te laat verwisseld"
+      },
+      {
+        "one": "Pleister %lld dag te laat eraf",
+        "other": "Pleister %lld dagen te laat eraf"
+      },
+      {
+        "one": "Ring %lld dag te laat eruit",
+        "other": "Ring %lld dagen te laat eruit"
+      },
+      {
+        "one": "Ring %lld dag te laat erin",
+        "other": "Ring %lld dagen te laat erin"
+      },
+      "Pleister losgeraakt?",
+      "Ring eruit gekomen?",
+      "Gemist",
+      "Antwoorden"
+    ],
+    "or": [
+      "ଆପଣ %@ ପ୍ୟାଚ୍ ବଦଳାଇଥିଲେ କି?",
+      "ଆପଣ %@ ପ୍ୟାଚ୍ ବଦଳାଇଥିଲେ କି?",
+      "ଆପଣ %@ ପ୍ୟାଚ୍ କାଢ଼ିଥିଲେ କି?",
+      "ଆପଣ %@ ପ୍ୟାଚ୍ କାଢ଼ିଥିଲେ କି?",
+      "ଆପଣ %@ ନୂଆ ପ୍ୟାଚ୍ ଲଗାଇଥିଲେ କି?",
+      "ଆପଣ %@ ନୂଆ ପ୍ୟାଚ୍ ଲଗାଇଥିଲେ କି?",
+      "ଆପଣ %@ ରିଙ୍ଗ କାଢ଼ିଥିଲେ କି?",
+      "ଆପଣ %@ ରିଙ୍ଗ କାଢ଼ିଥିଲେ କି?",
+      "ଆପଣ %@ ନୂଆ ରିଙ୍ଗ ଲଗାଇଥିଲେ କି?",
+      "ଆପଣ %@ ନୂଆ ରିଙ୍ଗ ଲଗାଇଥିଲେ କି?",
+      "ହଁ, %@",
+      "ହଁ, %@",
+      "%@ ନୁହେଁ",
+      "%@ ନୁହେଁ",
+      "ପ୍ୟାଚ୍ %1$lld, %2$@ ନିର୍ଧାରିତ",
+      "ପ୍ୟାଚ୍ %1$lld, %2$@ ନିର୍ଧାରିତ",
+      "ପ୍ୟାଚ୍ କାଢ଼ିବା, %@ ନିର୍ଧାରିତ",
+      "ପ୍ୟାଚ୍ କାଢ଼ିବା, %@ ନିର୍ଧାରିତ",
+      "ନୂଆ ପ୍ୟାଚ୍, %@ ନିର୍ଧାରିତ",
+      "ନୂଆ ପ୍ୟାଚ୍, %@ ନିର୍ଧାରିତ",
+      "ରିଙ୍ଗ କାଢ଼ିବା, %@ ନିର୍ଧାରିତ",
+      "ରିଙ୍ଗ କାଢ଼ିବା, %@ ନିର୍ଧାରିତ",
+      "ନୂଆ ରିଙ୍ଗ, %@ ନିର୍ଧାରିତ",
+      "ନୂଆ ରିଙ୍ଗ, %@ ନିର୍ଧାରିତ",
+      {
+        "one": "%lld ଦିନ ବିଳମ୍ବରେ ବଦଳାଗଲା",
+        "other": "%lld ଦିନ ବିଳମ୍ବରେ ବଦଳାଗଲା"
+      },
+      {
+        "one": "ପ୍ୟାଚ୍ %lld ଦିନ ବିଳମ୍ବରେ କଢ଼ାଗଲା",
+        "other": "ପ୍ୟାଚ୍ %lld ଦିନ ବିଳମ୍ବରେ କଢ଼ାଗଲା"
+      },
+      {
+        "one": "ରିଙ୍ଗ %lld ଦିନ ବିଳମ୍ବରେ କଢ଼ାଗଲା",
+        "other": "ରିଙ୍ଗ %lld ଦିନ ବିଳମ୍ବରେ କଢ଼ାଗଲା"
+      },
+      {
+        "one": "ରିଙ୍ଗ %lld ଦିନ ବିଳମ୍ବରେ ଲଗାଗଲା",
+        "other": "ରିଙ୍ଗ %lld ଦିନ ବିଳମ୍ବରେ ଲଗାଗଲା"
+      },
+      "ପ୍ୟାଚ୍ ଖସିଯାଇଛି କି?",
+      "ରିଙ୍ଗ ବାହାରି ଆସିଛି କି?",
+      "ଛାଡ଼ି ଯାଇଛି",
+      "ଉତ୍ତର ଦିଅନ୍ତୁ"
+    ],
+    "pa": [
+      "ਕੀ ਤੁਸੀਂ %@ ਪੈਚ ਬਦਲਿਆ ਸੀ?",
+      "ਕੀ ਤੁਸੀਂ %@ ਪੈਚ ਬਦਲਿਆ ਸੀ?",
+      "ਕੀ ਤੁਸੀਂ %@ ਪੈਚ ਉਤਾਰਿਆ ਸੀ?",
+      "ਕੀ ਤੁਸੀਂ %@ ਪੈਚ ਉਤਾਰਿਆ ਸੀ?",
+      "ਕੀ ਤੁਸੀਂ %@ ਨਵਾਂ ਪੈਚ ਲਾਇਆ ਸੀ?",
+      "ਕੀ ਤੁਸੀਂ %@ ਨਵਾਂ ਪੈਚ ਲਾਇਆ ਸੀ?",
+      "ਕੀ ਤੁਸੀਂ %@ ਰਿੰਗ ਕੱਢੀ ਸੀ?",
+      "ਕੀ ਤੁਸੀਂ %@ ਰਿੰਗ ਕੱਢੀ ਸੀ?",
+      "ਕੀ ਤੁਸੀਂ %@ ਨਵੀਂ ਰਿੰਗ ਪਾਈ ਸੀ?",
+      "ਕੀ ਤੁਸੀਂ %@ ਨਵੀਂ ਰਿੰਗ ਪਾਈ ਸੀ?",
+      "ਹਾਂ, %@",
+      "ਹਾਂ, %@",
+      "%@ ਨਹੀਂ",
+      "%@ ਨਹੀਂ",
+      "ਪੈਚ %1$lld, %2$@ ਤੈਅ",
+      "ਪੈਚ %1$lld, %2$@ ਤੈਅ",
+      "ਪੈਚ ਉਤਾਰਨਾ, %@ ਤੈਅ",
+      "ਪੈਚ ਉਤਾਰਨਾ, %@ ਤੈਅ",
+      "ਨਵਾਂ ਪੈਚ, %@ ਤੈਅ",
+      "ਨਵਾਂ ਪੈਚ, %@ ਤੈਅ",
+      "ਰਿੰਗ ਕੱਢਣੀ, %@ ਤੈਅ",
+      "ਰਿੰਗ ਕੱਢਣੀ, %@ ਤੈਅ",
+      "ਨਵੀਂ ਰਿੰਗ, %@ ਤੈਅ",
+      "ਨਵੀਂ ਰਿੰਗ, %@ ਤੈਅ",
+      {
+        "one": "%lld ਦਿਨ ਦੇਰੀ ਨਾਲ ਬਦਲਿਆ",
+        "other": "%lld ਦਿਨ ਦੇਰੀ ਨਾਲ ਬਦਲਿਆ"
+      },
+      {
+        "one": "ਪੈਚ %lld ਦਿਨ ਦੇਰੀ ਨਾਲ ਉਤਾਰਿਆ",
+        "other": "ਪੈਚ %lld ਦਿਨ ਦੇਰੀ ਨਾਲ ਉਤਾਰਿਆ"
+      },
+      {
+        "one": "ਰਿੰਗ %lld ਦਿਨ ਦੇਰੀ ਨਾਲ ਕੱਢੀ",
+        "other": "ਰਿੰਗ %lld ਦਿਨ ਦੇਰੀ ਨਾਲ ਕੱਢੀ"
+      },
+      {
+        "one": "ਰਿੰਗ %lld ਦਿਨ ਦੇਰੀ ਨਾਲ ਪਾਈ",
+        "other": "ਰਿੰਗ %lld ਦਿਨ ਦੇਰੀ ਨਾਲ ਪਾਈ"
+      },
+      "ਪੈਚ ਲਹਿ ਗਿਆ?",
+      "ਰਿੰਗ ਬਾਹਰ ਆ ਗਈ?",
+      "ਖੁੰਝ ਗਿਆ",
+      "ਜਵਾਬ ਦਿਓ"
+    ],
+    "pl": [
+      "%@: zmieniłaś plaster?",
+      "Zmieniłaś plaster %@?",
+      "%@: zdjęłaś plaster?",
+      "Zdjęłaś plaster %@?",
+      "%@: przykleiłaś nowy plaster?",
+      "Przykleiłaś nowy plaster %@?",
+      "%@: wyjęłaś krążek?",
+      "Wyjęłaś krążek %@?",
+      "%@: założyłaś nowy krążek?",
+      "Założyłaś nowy krążek %@?",
+      "Tak, %@",
+      "Tak, %@",
+      "Nie %@",
+      "Nie %@",
+      "Plaster %1$lld, termin %2$@",
+      "Plaster %1$lld, termin %2$@",
+      "Zdjęcie plastra, termin %@",
+      "Zdjęcie plastra, termin %@",
+      "Nowy plaster, termin %@",
+      "Nowy plaster, termin %@",
+      "Wyjęcie krążka, termin %@",
+      "Wyjęcie krążka, termin %@",
+      "Nowy krążek, termin %@",
+      "Nowy krążek, termin %@",
+      {
+        "one": "Zmienione %lld dzień za późno",
+        "few": "Zmienione %lld dni za późno",
+        "many": "Zmienione %lld dni za późno",
+        "other": "Zmienione %lld dnia za późno"
+      },
+      {
+        "one": "Plaster zdjęty %lld dzień za późno",
+        "few": "Plaster zdjęty %lld dni za późno",
+        "many": "Plaster zdjęty %lld dni za późno",
+        "other": "Plaster zdjęty %lld dnia za późno"
+      },
+      {
+        "one": "Krążek wyjęty %lld dzień za późno",
+        "few": "Krążek wyjęty %lld dni za późno",
+        "many": "Krążek wyjęty %lld dni za późno",
+        "other": "Krążek wyjęty %lld dnia za późno"
+      },
+      {
+        "one": "Krążek założony %lld dzień za późno",
+        "few": "Krążek założony %lld dni za późno",
+        "many": "Krążek założony %lld dni za późno",
+        "other": "Krążek założony %lld dnia za późno"
+      },
+      "Plaster się odkleił?",
+      "Krążek wypadł?",
+      "Pominięto",
+      "Odpowiedz"
+    ],
+    "pt-BR": [
+      "Você trocou o adesivo %@?",
+      "Você trocou o adesivo em %@?",
+      "Você removeu o adesivo %@?",
+      "Você removeu o adesivo em %@?",
+      "Você colocou o adesivo novo %@?",
+      "Você colocou o adesivo novo em %@?",
+      "Você removeu o anel %@?",
+      "Você removeu o anel em %@?",
+      "Você colocou o anel novo %@?",
+      "Você colocou o anel novo em %@?",
+      "Sim, %@",
+      "Sim, em %@",
+      "Não foi %@",
+      "Não foi em %@",
+      "Adesivo %1$lld previsto %2$@",
+      "Adesivo %1$lld previsto em %2$@",
+      "Adesivo devia sair %@",
+      "Adesivo devia sair em %@",
+      "Adesivo novo previsto %@",
+      "Adesivo novo previsto em %@",
+      "Anel devia sair %@",
+      "Anel devia sair em %@",
+      "Anel novo previsto %@",
+      "Anel novo previsto em %@",
+      {
+        "one": "Trocado com %lld dia de atraso",
+        "many": "Trocado com %lld dias de atraso",
+        "other": "Trocado com %lld dias de atraso"
+      },
+      {
+        "one": "Adesivo retirado com %lld dia de atraso",
+        "many": "Adesivo retirado com %lld dias de atraso",
+        "other": "Adesivo retirado com %lld dias de atraso"
+      },
+      {
+        "one": "Anel retirado com %lld dia de atraso",
+        "many": "Anel retirado com %lld dias de atraso",
+        "other": "Anel retirado com %lld dias de atraso"
+      },
+      {
+        "one": "Anel colocado com %lld dia de atraso",
+        "many": "Anel colocado com %lld dias de atraso",
+        "other": "Anel colocado com %lld dias de atraso"
+      },
+      "O adesivo descolou?",
+      "O anel saiu?",
+      "Não feito",
+      "Responder"
+    ],
+    "pt-PT": [
+      "Trocaste o adesivo %@?",
+      "Trocaste o adesivo em %@?",
+      "Retiraste o adesivo %@?",
+      "Retiraste o adesivo em %@?",
+      "Colocaste o adesivo novo %@?",
+      "Colocaste o adesivo novo em %@?",
+      "Retiraste o anel %@?",
+      "Retiraste o anel em %@?",
+      "Colocaste o anel novo %@?",
+      "Colocaste o anel novo em %@?",
+      "Sim, %@",
+      "Sim, em %@",
+      "Não foi %@",
+      "Não foi em %@",
+      "Adesivo %1$lld previsto %2$@",
+      "Adesivo %1$lld previsto em %2$@",
+      "Adesivo devia sair %@",
+      "Adesivo devia sair em %@",
+      "Adesivo novo previsto %@",
+      "Adesivo novo previsto em %@",
+      "Anel devia sair %@",
+      "Anel devia sair em %@",
+      "Anel novo previsto %@",
+      "Anel novo previsto em %@",
+      {
+        "one": "Trocado com %lld dia de atraso",
+        "many": "Trocado com %lld dias de atraso",
+        "other": "Trocado com %lld dias de atraso"
+      },
+      {
+        "one": "Adesivo retirado com %lld dia de atraso",
+        "many": "Adesivo retirado com %lld dias de atraso",
+        "other": "Adesivo retirado com %lld dias de atraso"
+      },
+      {
+        "one": "Anel retirado com %lld dia de atraso",
+        "many": "Anel retirado com %lld dias de atraso",
+        "other": "Anel retirado com %lld dias de atraso"
+      },
+      {
+        "one": "Anel colocado com %lld dia de atraso",
+        "many": "Anel colocado com %lld dias de atraso",
+        "other": "Anel colocado com %lld dias de atraso"
+      },
+      "O adesivo descolou-se?",
+      "O anel saiu?",
+      "Não feito",
+      "Responder"
+    ],
+    "ro": [
+      "Ai schimbat plasturele %@?",
+      "Ai schimbat plasturele pe %@?",
+      "Ți-ai scos plasturele %@?",
+      "Ți-ai scos plasturele pe %@?",
+      "Ți-ai pus plasturele nou %@?",
+      "Ți-ai pus plasturele nou pe %@?",
+      "Ți-ai scos inelul %@?",
+      "Ți-ai scos inelul pe %@?",
+      "Ți-ai pus inelul nou %@?",
+      "Ți-ai pus inelul nou pe %@?",
+      "Da, %@",
+      "Da, pe %@",
+      "Nu %@",
+      "Nu pe %@",
+      "Plasturele %1$lld era programat %2$@",
+      "Plasturele %1$lld era programat pe %2$@",
+      "Plasturele trebuia scos %@",
+      "Plasturele trebuia scos pe %@",
+      "Plasturele nou era programat %@",
+      "Plasturele nou era programat pe %@",
+      "Inelul trebuia scos %@",
+      "Inelul trebuia scos pe %@",
+      "Inelul nou era programat %@",
+      "Inelul nou era programat pe %@",
+      {
+        "one": "Schimbat cu %lld zi întârziere",
+        "few": "Schimbat cu %lld zile întârziere",
+        "other": "Schimbat cu %lld de zile întârziere"
+      },
+      {
+        "one": "Plasture scos cu %lld zi întârziere",
+        "few": "Plasture scos cu %lld zile întârziere",
+        "other": "Plasture scos cu %lld de zile întârziere"
+      },
+      {
+        "one": "Inel scos cu %lld zi întârziere",
+        "few": "Inel scos cu %lld zile întârziere",
+        "other": "Inel scos cu %lld de zile întârziere"
+      },
+      {
+        "one": "Inel pus cu %lld zi întârziere",
+        "few": "Inel pus cu %lld zile întârziere",
+        "other": "Inel pus cu %lld de zile întârziere"
+      },
+      "S-a dezlipit plasturele?",
+      "A ieșit inelul?",
+      "Omis",
+      "Răspunde"
+    ],
+    "ru": [
+      "%@: ты сменила пластырь?",
+      "Ты сменила пластырь %@?",
+      "%@: ты сняла пластырь?",
+      "Ты сняла пластырь %@?",
+      "%@: ты наклеила новый пластырь?",
+      "Ты наклеила новый пластырь %@?",
+      "%@: ты извлекла кольцо?",
+      "Ты извлекла кольцо %@?",
+      "%@: ты ввела новое кольцо?",
+      "Ты ввела новое кольцо %@?",
+      "Да, %@",
+      "Да, %@",
+      "Не %@",
+      "Не %@",
+      "Пластырь %1$lld, срок %2$@",
+      "Пластырь %1$lld, срок %2$@",
+      "Снять пластырь, срок %@",
+      "Снять пластырь, срок %@",
+      "Новый пластырь, срок %@",
+      "Новый пластырь, срок %@",
+      "Извлечь кольцо, срок %@",
+      "Извлечь кольцо, срок %@",
+      "Новое кольцо, срок %@",
+      "Новое кольцо, срок %@",
+      {
+        "one": "Смена с опозданием на %lld день",
+        "few": "Смена с опозданием на %lld дня",
+        "many": "Смена с опозданием на %lld дней",
+        "other": "Смена с опозданием на %lld дня"
+      },
+      {
+        "one": "Пластырь снят с опозданием на %lld день",
+        "few": "Пластырь снят с опозданием на %lld дня",
+        "many": "Пластырь снят с опозданием на %lld дней",
+        "other": "Пластырь снят с опозданием на %lld дня"
+      },
+      {
+        "one": "Кольцо извлечено с опозданием на %lld день",
+        "few": "Кольцо извлечено с опозданием на %lld дня",
+        "many": "Кольцо извлечено с опозданием на %lld дней",
+        "other": "Кольцо извлечено с опозданием на %lld дня"
+      },
+      {
+        "one": "Кольцо введено с опозданием на %lld день",
+        "few": "Кольцо введено с опозданием на %lld дня",
+        "many": "Кольцо введено с опозданием на %lld дней",
+        "other": "Кольцо введено с опозданием на %lld дня"
+      },
+      "Пластырь отклеился?",
+      "Кольцо выпало?",
+      "Пропущено",
+      "Ответить"
+    ],
+    "sk": [
+      "%@: vymenila si náplasť?",
+      "Vymenila si náplasť %@?",
+      "%@: odlepila si náplasť?",
+      "Odlepila si náplasť %@?",
+      "%@: nalepila si novú náplasť?",
+      "Nalepila si novú náplasť %@?",
+      "%@: vybrala si krúžok?",
+      "Vybrala si krúžok %@?",
+      "%@: zaviedla si nový krúžok?",
+      "Zaviedla si nový krúžok %@?",
+      "Áno, %@",
+      "Áno, %@",
+      "Nie %@",
+      "Nie %@",
+      "Náplasť %1$lld, termín %2$@",
+      "Náplasť %1$lld, termín %2$@",
+      "Odlepiť náplasť, termín %@",
+      "Odlepiť náplasť, termín %@",
+      "Nová náplasť, termín %@",
+      "Nová náplasť, termín %@",
+      "Vybrať krúžok, termín %@",
+      "Vybrať krúžok, termín %@",
+      "Nový krúžok, termín %@",
+      "Nový krúžok, termín %@",
+      {
+        "one": "Vymenené o %lld deň neskôr",
+        "few": "Vymenené o %lld dni neskôr",
+        "many": "Vymenené o %lld dňa neskôr",
+        "other": "Vymenené o %lld dní neskôr"
+      },
+      {
+        "one": "Náplasť odlepená o %lld deň neskôr",
+        "few": "Náplasť odlepená o %lld dni neskôr",
+        "many": "Náplasť odlepená o %lld dňa neskôr",
+        "other": "Náplasť odlepená o %lld dní neskôr"
+      },
+      {
+        "one": "Krúžok vybratý o %lld deň neskôr",
+        "few": "Krúžok vybratý o %lld dni neskôr",
+        "many": "Krúžok vybratý o %lld dňa neskôr",
+        "other": "Krúžok vybratý o %lld dní neskôr"
+      },
+      {
+        "one": "Krúžok zavedený o %lld deň neskôr",
+        "few": "Krúžok zavedený o %lld dni neskôr",
+        "many": "Krúžok zavedený o %lld dňa neskôr",
+        "other": "Krúžok zavedený o %lld dní neskôr"
+      },
+      "Odlepila sa náplasť?",
+      "Vypadol krúžok?",
+      "Vynechané",
+      "Odpovedať"
+    ],
+    "sl": [
+      "%@: si zamenjala obliž?",
+      "Si zamenjala obliž %@?",
+      "%@: si odstranila obliž?",
+      "Si odstranila obliž %@?",
+      "%@: si nalepila nov obliž?",
+      "Si nalepila nov obliž %@?",
+      "%@: si odstranila obroček?",
+      "Si odstranila obroček %@?",
+      "%@: si vstavila nov obroček?",
+      "Si vstavila nov obroček %@?",
+      "Ja, %@",
+      "Ja, %@",
+      "Ne %@",
+      "Ne %@",
+      "Obliž %1$lld, rok %2$@",
+      "Obliž %1$lld, rok %2$@",
+      "Odstranitev obliža, rok %@",
+      "Odstranitev obliža, rok %@",
+      "Nov obliž, rok %@",
+      "Nov obliž, rok %@",
+      "Odstranitev obročka, rok %@",
+      "Odstranitev obročka, rok %@",
+      "Nov obroček, rok %@",
+      "Nov obroček, rok %@",
+      {
+        "one": "Zamenjano %lld dan pozneje",
+        "two": "Zamenjano %lld dneva pozneje",
+        "few": "Zamenjano %lld dni pozneje",
+        "other": "Zamenjano %lld dni pozneje"
+      },
+      {
+        "one": "Obliž odstranjen %lld dan pozneje",
+        "two": "Obliž odstranjen %lld dneva pozneje",
+        "few": "Obliž odstranjen %lld dni pozneje",
+        "other": "Obliž odstranjen %lld dni pozneje"
+      },
+      {
+        "one": "Obroček odstranjen %lld dan pozneje",
+        "two": "Obroček odstranjen %lld dneva pozneje",
+        "few": "Obroček odstranjen %lld dni pozneje",
+        "other": "Obroček odstranjen %lld dni pozneje"
+      },
+      {
+        "one": "Obroček vstavljen %lld dan pozneje",
+        "two": "Obroček vstavljen %lld dneva pozneje",
+        "few": "Obroček vstavljen %lld dni pozneje",
+        "other": "Obroček vstavljen %lld dni pozneje"
+      },
+      "Se je obliž odlepil?",
+      "Je obroček izpadel?",
+      "Izpuščeno",
+      "Odgovori"
+    ],
+    "sv": [
+      "Bytte du plåstret %@?",
+      "Bytte du plåstret den %@?",
+      "Tog du av plåstret %@?",
+      "Tog du av plåstret den %@?",
+      "Satte du på det nya plåstret %@?",
+      "Satte du på det nya plåstret den %@?",
+      "Tog du ut ringen %@?",
+      "Tog du ut ringen den %@?",
+      "Satte du in den nya ringen %@?",
+      "Satte du in den nya ringen den %@?",
+      "Ja, %@",
+      "Ja, den %@",
+      "Inte %@",
+      "Inte den %@",
+      "Plåster %1$lld var planerat %2$@",
+      "Plåster %1$lld var planerat den %2$@",
+      "Plåstret skulle av %@",
+      "Plåstret skulle av den %@",
+      "Nytt plåster var planerat %@",
+      "Nytt plåster var planerat den %@",
+      "Ringen skulle ut %@",
+      "Ringen skulle ut den %@",
+      "Ny ring var planerad %@",
+      "Ny ring var planerad den %@",
+      {
+        "one": "Bytt %lld dag för sent",
+        "other": "Bytt %lld dagar för sent"
+      },
+      {
+        "one": "Plåstret av %lld dag för sent",
+        "other": "Plåstret av %lld dagar för sent"
+      },
+      {
+        "one": "Ringen ut %lld dag för sent",
+        "other": "Ringen ut %lld dagar för sent"
+      },
+      {
+        "one": "Ringen in %lld dag för sent",
+        "other": "Ringen in %lld dagar för sent"
+      },
+      "Lossnade plåstret?",
+      "Kom ringen ut?",
+      "Missat",
+      "Svara"
+    ],
+    "ta": [
+      "நீங்கள் %@ பேட்ச் மாற்றினீர்களா?",
+      "நீங்கள் %@ பேட்ச் மாற்றினீர்களா?",
+      "நீங்கள் %@ பேட்சை அகற்றினீர்களா?",
+      "நீங்கள் %@ பேட்சை அகற்றினீர்களா?",
+      "நீங்கள் %@ புதிய பேட்ச் ஒட்டினீர்களா?",
+      "நீங்கள் %@ புதிய பேட்ச் ஒட்டினீர்களா?",
+      "நீங்கள் %@ ரிங்கை அகற்றினீர்களா?",
+      "நீங்கள் %@ ரிங்கை அகற்றினீர்களா?",
+      "நீங்கள் %@ புதிய ரிங்கைச் செருகினீர்களா?",
+      "நீங்கள் %@ புதிய ரிங்கைச் செருகினீர்களா?",
+      "ஆம், %@",
+      "ஆம், %@",
+      "%@ இல்லை",
+      "%@ இல்லை",
+      "பேட்ச் %1$lld, %2$@ திட்டமிட்டது",
+      "பேட்ச் %1$lld, %2$@ திட்டமிட்டது",
+      "பேட்ச் அகற்றுதல், %@ திட்டமிட்டது",
+      "பேட்ச் அகற்றுதல், %@ திட்டமிட்டது",
+      "புதிய பேட்ச், %@ திட்டமிட்டது",
+      "புதிய பேட்ச், %@ திட்டமிட்டது",
+      "ரிங் அகற்றுதல், %@ திட்டமிட்டது",
+      "ரிங் அகற்றுதல், %@ திட்டமிட்டது",
+      "புதிய ரிங், %@ திட்டமிட்டது",
+      "புதிய ரிங், %@ திட்டமிட்டது",
+      {
+        "one": "%lld நாள் தாமதமாக மாற்றப்பட்டது",
+        "other": "%lld நாட்கள் தாமதமாக மாற்றப்பட்டது"
+      },
+      {
+        "one": "பேட்ச் %lld நாள் தாமதமாக அகற்றப்பட்டது",
+        "other": "பேட்ச் %lld நாட்கள் தாமதமாக அகற்றப்பட்டது"
+      },
+      {
+        "one": "ரிங் %lld நாள் தாமதமாக அகற்றப்பட்டது",
+        "other": "ரிங் %lld நாட்கள் தாமதமாக அகற்றப்பட்டது"
+      },
+      {
+        "one": "ரிங் %lld நாள் தாமதமாகச் செருகப்பட்டது",
+        "other": "ரிங் %lld நாட்கள் தாமதமாகச் செருகப்பட்டது"
+      },
+      "பேட்ச் விலகிவிட்டதா?",
+      "ரிங் வெளியே வந்துவிட்டதா?",
+      "தவறியது",
+      "பதிலளிக்கவும்"
+    ],
+    "te": [
+      "మీరు %@ ప్యాచ్ మార్చారా?",
+      "మీరు %@ ప్యాచ్ మార్చారా?",
+      "మీరు %@ ప్యాచ్ తీసివేశారా?",
+      "మీరు %@ ప్యాచ్ తీసివేశారా?",
+      "మీరు %@ కొత్త ప్యాచ్ అతికించారా?",
+      "మీరు %@ కొత్త ప్యాచ్ అతికించారా?",
+      "మీరు %@ రింగ్ తీసివేశారా?",
+      "మీరు %@ రింగ్ తీసివేశారా?",
+      "మీరు %@ కొత్త రింగ్ అమర్చారా?",
+      "మీరు %@ కొత్త రింగ్ అమర్చారా?",
+      "అవును, %@",
+      "అవును, %@",
+      "%@ కాదు",
+      "%@ కాదు",
+      "ప్యాచ్ %1$lld, గడువు %2$@",
+      "ప్యాచ్ %1$lld, గడువు %2$@",
+      "ప్యాచ్ తీసివేయడం, గడువు %@",
+      "ప్యాచ్ తీసివేయడం, గడువు %@",
+      "కొత్త ప్యాచ్, గడువు %@",
+      "కొత్త ప్యాచ్, గడువు %@",
+      "రింగ్ తీసివేయడం, గడువు %@",
+      "రింగ్ తీసివేయడం, గడువు %@",
+      "కొత్త రింగ్, గడువు %@",
+      "కొత్త రింగ్, గడువు %@",
+      {
+        "one": "%lld రోజు ఆలస్యంగా మార్చారు",
+        "other": "%lld రోజులు ఆలస్యంగా మార్చారు"
+      },
+      {
+        "one": "ప్యాచ్ %lld రోజు ఆలస్యంగా తీసివేశారు",
+        "other": "ప్యాచ్ %lld రోజులు ఆలస్యంగా తీసివేశారు"
+      },
+      {
+        "one": "రింగ్ %lld రోజు ఆలస్యంగా తీసివేశారు",
+        "other": "రింగ్ %lld రోజులు ఆలస్యంగా తీసివేశారు"
+      },
+      {
+        "one": "రింగ్ %lld రోజు ఆలస్యంగా అమర్చారు",
+        "other": "రింగ్ %lld రోజులు ఆలస్యంగా అమర్చారు"
+      },
+      "ప్యాచ్ ఊడిపోయిందా?",
+      "రింగ్ బయటకు వచ్చిందా?",
+      "మిస్ అయింది",
+      "సమాధానం ఇవ్వండి"
+    ],
+    "th": [
+      "คุณเปลี่ยนแผ่นแปะเมื่อ%@ หรือเปล่า",
+      "คุณเปลี่ยนแผ่นแปะเมื่อ %@ หรือเปล่า",
+      "คุณแกะแผ่นแปะออกเมื่อ%@ หรือเปล่า",
+      "คุณแกะแผ่นแปะออกเมื่อ %@ หรือเปล่า",
+      "คุณแปะแผ่นใหม่เมื่อ%@ หรือเปล่า",
+      "คุณแปะแผ่นใหม่เมื่อ %@ หรือเปล่า",
+      "คุณถอดวงแหวนออกเมื่อ%@ หรือเปล่า",
+      "คุณถอดวงแหวนออกเมื่อ %@ หรือเปล่า",
+      "คุณใส่วงแหวนอันใหม่เมื่อ%@ หรือเปล่า",
+      "คุณใส่วงแหวนอันใหม่เมื่อ %@ หรือเปล่า",
+      "ใช่ เมื่อ%@",
+      "ใช่ เมื่อ %@",
+      "ไม่ใช่%@",
+      "ไม่ใช่ %@",
+      "แผ่นที่ %1$lld กำหนด %2$@",
+      "แผ่นที่ %1$lld กำหนด %2$@",
+      "แกะแผ่นแปะออก กำหนด %@",
+      "แกะแผ่นแปะออก กำหนด %@",
+      "แผ่นแปะใหม่ กำหนด %@",
+      "แผ่นแปะใหม่ กำหนด %@",
+      "ถอดวงแหวน กำหนด %@",
+      "ถอดวงแหวน กำหนด %@",
+      "วงแหวนอันใหม่ กำหนด %@",
+      "วงแหวนอันใหม่ กำหนด %@",
+      {
+        "other": "เปลี่ยนช้า %lld วัน"
+      },
+      {
+        "other": "แกะแผ่นแปะช้า %lld วัน"
+      },
+      {
+        "other": "ถอดวงแหวนช้า %lld วัน"
+      },
+      {
+        "other": "ใส่วงแหวนช้า %lld วัน"
+      },
+      "แผ่นแปะหลุดไหม",
+      "วงแหวนหลุดออกไหม",
+      "พลาด",
+      "ตอบ"
+    ],
+    "tr": [
+      "Bandı %@ günü değiştirdin mi?",
+      "Bandı %@ tarihinde değiştirdin mi?",
+      "Bandı %@ günü çıkardın mı?",
+      "Bandı %@ tarihinde çıkardın mı?",
+      "Yeni bandı %@ günü yapıştırdın mı?",
+      "Yeni bandı %@ tarihinde yapıştırdın mı?",
+      "Halkayı %@ günü çıkardın mı?",
+      "Halkayı %@ tarihinde çıkardın mı?",
+      "Yeni halkayı %@ günü yerleştirdin mi?",
+      "Yeni halkayı %@ tarihinde yerleştirdin mi?",
+      "Evet, %@ günü",
+      "Evet, %@ tarihinde",
+      "%@ günü değil",
+      "%@ tarihinde değil",
+      "%1$lld. bant, zamanı %2$@",
+      "%1$lld. bant, zamanı %2$@",
+      "Bant çıkarma, zamanı %@",
+      "Bant çıkarma, zamanı %@",
+      "Yeni bant, zamanı %@",
+      "Yeni bant, zamanı %@",
+      "Halka çıkarma, zamanı %@",
+      "Halka çıkarma, zamanı %@",
+      "Yeni halka, zamanı %@",
+      "Yeni halka, zamanı %@",
+      {
+        "one": "%lld gün geç değiştirildi",
+        "other": "%lld gün geç değiştirildi"
+      },
+      {
+        "one": "Bant %lld gün geç çıkarıldı",
+        "other": "Bant %lld gün geç çıkarıldı"
+      },
+      {
+        "one": "Halka %lld gün geç çıkarıldı",
+        "other": "Halka %lld gün geç çıkarıldı"
+      },
+      {
+        "one": "Halka %lld gün geç yerleştirildi",
+        "other": "Halka %lld gün geç yerleştirildi"
+      },
+      "Bant düştü mü?",
+      "Halka çıktı mı?",
+      "Kaçırıldı",
+      "Yanıtla"
+    ],
+    "uk": [
+      "%@: ти змінила пластир?",
+      "Ти змінила пластир %@?",
+      "%@: ти зняла пластир?",
+      "Ти зняла пластир %@?",
+      "%@: ти наклеїла новий пластир?",
+      "Ти наклеїла новий пластир %@?",
+      "%@: ти вийняла кільце?",
+      "Ти вийняла кільце %@?",
+      "%@: ти ввела нове кільце?",
+      "Ти ввела нове кільце %@?",
+      "Так, %@",
+      "Так, %@",
+      "Не %@",
+      "Не %@",
+      "Пластир %1$lld, термін %2$@",
+      "Пластир %1$lld, термін %2$@",
+      "Зняти пластир, термін %@",
+      "Зняти пластир, термін %@",
+      "Новий пластир, термін %@",
+      "Новий пластир, термін %@",
+      "Вийняти кільце, термін %@",
+      "Вийняти кільце, термін %@",
+      "Нове кільце, термін %@",
+      "Нове кільце, термін %@",
+      {
+        "one": "Зміна із запізненням на %lld день",
+        "few": "Зміна із запізненням на %lld дні",
+        "many": "Зміна із запізненням на %lld днів",
+        "other": "Зміна із запізненням на %lld дня"
+      },
+      {
+        "one": "Пластир знято із запізненням на %lld день",
+        "few": "Пластир знято із запізненням на %lld дні",
+        "many": "Пластир знято із запізненням на %lld днів",
+        "other": "Пластир знято із запізненням на %lld дня"
+      },
+      {
+        "one": "Кільце вийнято із запізненням на %lld день",
+        "few": "Кільце вийнято із запізненням на %lld дні",
+        "many": "Кільце вийнято із запізненням на %lld днів",
+        "other": "Кільце вийнято із запізненням на %lld дня"
+      },
+      {
+        "one": "Кільце введено із запізненням на %lld день",
+        "few": "Кільце введено із запізненням на %lld дні",
+        "many": "Кільце введено із запізненням на %lld днів",
+        "other": "Кільце введено із запізненням на %lld дня"
+      },
+      "Пластир відклеївся?",
+      "Кільце випало?",
+      "Пропущено",
+      "Відповісти"
+    ],
+    "ur": [
+      "کیا آپ نے %@ کو پیچ بدلا تھا؟",
+      "کیا آپ نے %@ کو پیچ بدلا تھا؟",
+      "کیا آپ نے %@ کو پیچ اتارا تھا؟",
+      "کیا آپ نے %@ کو پیچ اتارا تھا؟",
+      "کیا آپ نے %@ کو نیا پیچ لگایا تھا؟",
+      "کیا آپ نے %@ کو نیا پیچ لگایا تھا؟",
+      "کیا آپ نے %@ کو رِنگ نکالی تھی؟",
+      "کیا آپ نے %@ کو رِنگ نکالی تھی؟",
+      "کیا آپ نے %@ کو نئی رِنگ لگائی تھی؟",
+      "کیا آپ نے %@ کو نئی رِنگ لگائی تھی؟",
+      "ہاں، %@ کو",
+      "ہاں، %@ کو",
+      "%@ کو نہیں",
+      "%@ کو نہیں",
+      "پیچ %1$lld، %2$@ کو مقرر",
+      "پیچ %1$lld، %2$@ کو مقرر",
+      "پیچ اتارنا، %@ کو مقرر",
+      "پیچ اتارنا، %@ کو مقرر",
+      "نیا پیچ، %@ کو مقرر",
+      "نیا پیچ، %@ کو مقرر",
+      "رِنگ نکالنا، %@ کو مقرر",
+      "رِنگ نکالنا، %@ کو مقرر",
+      "نئی رِنگ، %@ کو مقرر",
+      "نئی رِنگ، %@ کو مقرر",
+      {
+        "one": "%lld دن دیر سے بدلا",
+        "other": "%lld دن دیر سے بدلا"
+      },
+      {
+        "one": "پیچ %lld دن دیر سے اتارا",
+        "other": "پیچ %lld دن دیر سے اتارا"
+      },
+      {
+        "one": "رِنگ %lld دن دیر سے نکالی",
+        "other": "رِنگ %lld دن دیر سے نکالی"
+      },
+      {
+        "one": "رِنگ %lld دن دیر سے لگائی",
+        "other": "رِنگ %lld دن دیر سے لگائی"
+      },
+      "پیچ اتر گیا؟",
+      "رِنگ باہر آ گئی؟",
+      "چھوٹ گیا",
+      "جواب دیں"
+    ],
+    "vi": [
+      "Bạn có thay miếng dán vào %@ không?",
+      "Bạn có thay miếng dán vào %@ không?",
+      "Bạn có gỡ miếng dán vào %@ không?",
+      "Bạn có gỡ miếng dán vào %@ không?",
+      "Bạn có dán miếng mới vào %@ không?",
+      "Bạn có dán miếng mới vào %@ không?",
+      "Bạn có tháo vòng vào %@ không?",
+      "Bạn có tháo vòng vào %@ không?",
+      "Bạn có đặt vòng mới vào %@ không?",
+      "Bạn có đặt vòng mới vào %@ không?",
+      "Có, vào %@",
+      "Có, vào %@",
+      "Không phải %@",
+      "Không phải %@",
+      "Miếng %1$lld, dự kiến %2$@",
+      "Miếng %1$lld, dự kiến %2$@",
+      "Gỡ miếng dán, dự kiến %@",
+      "Gỡ miếng dán, dự kiến %@",
+      "Miếng dán mới, dự kiến %@",
+      "Miếng dán mới, dự kiến %@",
+      "Tháo vòng, dự kiến %@",
+      "Tháo vòng, dự kiến %@",
+      "Vòng mới, dự kiến %@",
+      "Vòng mới, dự kiến %@",
+      {
+        "other": "Thay trễ %lld ngày"
+      },
+      {
+        "other": "Gỡ miếng dán trễ %lld ngày"
+      },
+      {
+        "other": "Tháo vòng trễ %lld ngày"
+      },
+      {
+        "other": "Đặt vòng trễ %lld ngày"
+      },
+      "Miếng dán bị bong?",
+      "Vòng bị tuột ra?",
+      "Bỏ lỡ",
+      "Trả lời"
+    ],
+    "zh-Hans": [
+      "你在%@换了贴片吗？",
+      "你在%@换了贴片吗？",
+      "你在%@取下贴片了吗？",
+      "你在%@取下贴片了吗？",
+      "你在%@贴上新贴片了吗？",
+      "你在%@贴上新贴片了吗？",
+      "你在%@取出阴道环了吗？",
+      "你在%@取出阴道环了吗？",
+      "你在%@放入新阴道环了吗？",
+      "你在%@放入新阴道环了吗？",
+      "是的，%@",
+      "是的，%@",
+      "不是%@",
+      "不是%@",
+      "贴片 %1$lld 原定 %2$@",
+      "贴片 %1$lld 原定 %2$@",
+      "取下贴片原定 %@",
+      "取下贴片原定 %@",
+      "新贴片原定 %@",
+      "新贴片原定 %@",
+      "取出阴道环原定 %@",
+      "取出阴道环原定 %@",
+      "新阴道环原定 %@",
+      "新阴道环原定 %@",
+      {
+        "other": "晚 %lld 天更换"
+      },
+      {
+        "other": "晚 %lld 天取下贴片"
+      },
+      {
+        "other": "晚 %lld 天取出阴道环"
+      },
+      {
+        "other": "晚 %lld 天放入阴道环"
+      },
+      "贴片脱落了吗？",
+      "阴道环脱出了吗？",
+      "错过",
+      "回答"
+    ],
+    "zh-Hant": [
+      "你在%@換了貼片嗎？",
+      "你在%@換了貼片嗎？",
+      "你在%@取下貼片了嗎？",
+      "你在%@取下貼片了嗎？",
+      "你在%@貼上新貼片了嗎？",
+      "你在%@貼上新貼片了嗎？",
+      "你在%@取出陰道環了嗎？",
+      "你在%@取出陰道環了嗎？",
+      "你在%@放入新陰道環了嗎？",
+      "你在%@放入新陰道環了嗎？",
+      "是的，%@",
+      "是的，%@",
+      "不是%@",
+      "不是%@",
+      "貼片 %1$lld 原定 %2$@",
+      "貼片 %1$lld 原定 %2$@",
+      "取下貼片原定 %@",
+      "取下貼片原定 %@",
+      "新貼片原定 %@",
+      "新貼片原定 %@",
+      "取出陰道環原定 %@",
+      "取出陰道環原定 %@",
+      "新陰道環原定 %@",
+      "新陰道環原定 %@",
+      {
+        "other": "晚 %lld 天更換"
+      },
+      {
+        "other": "晚 %lld 天取下貼片"
+      },
+      {
+        "other": "晚 %lld 天取出陰道環"
+      },
+      {
+        "other": "晚 %lld 天放入陰道環"
+      },
+      "貼片脫落了嗎？",
+      "陰道環脫出了嗎？",
+      "錯過",
+      "回答"
+    ]
+  }
+}

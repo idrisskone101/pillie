@@ -69,17 +69,10 @@ enum MissedDosePageLabel: Hashable, Sendable {
     }
 
     /// The weekday within the last six days ("Tuesday"), then the date ("Dec 2").
+    /// `CycleTaskDayWording` owns both the rule and the format, so the page and the card say
+    /// a day the same way.
     static func dayText(_ date: Date, now: Date, calendar: Calendar, locale: Locale) -> String {
-        let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: date), to: calendar.startOfDay(for: now)).day ?? 0
-        let formatter = DateFormatter()
-        formatter.locale = locale
-        formatter.calendar = calendar
-        formatter.timeZone = calendar.timeZone
-        if (0...6).contains(days) {
-            formatter.dateFormat = "EEEE"
-        } else {
-            formatter.setLocalizedDateFormatFromTemplate("MMMd")
-        }
-        return formatter.string(from: date)
+        CycleTaskDayWording(dueDay: date, now: now, calendar: calendar)
+            .dayText(date, calendar: calendar, locale: locale)
     }
 }

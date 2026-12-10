@@ -1,0 +1,133 @@
+# Today: the patch card's cycle-task question (ENG-321, Paper board 5).
+#
+# Board 5 asks a patch or ring task the day after it was due, in one slot under
+# the card's header, and leaves a quiet row there once she has answered or
+# logged late. Everything here waits on the ENG-312 switch
+# (MissedDoseSwitch.swift), so `pillie://debug/missed-dose?switch=on` comes
+# before the seed: the seed's protocol bump is what re-renders Home with it.
+#
+# /routine-day seeds patch day 15 on the pinned day, so day 15 is Monday
+# 28 Sep 2026 and /fixed-now then moves the live day on. 16:00Z is 12:00 EDT,
+# past the 08:00 reminder, so the day is always a settled one.
+fresh
+launch
+wait text "Get started" 15
+openurl "pillie://debug/plus-home?lang=en"
+openurl pillie://debug/missed-dose?switch=on
+openurl pillie://debug/fixed-now?at=2026-09-28T16:00:00Z
+openurl "pillie://debug/routine-day?method=patch&day=15&lang=en"
+tap --id homeBlockingStatusCardDismiss
+gone id homeBlockingStatusCard 10
+wait text "Change to patch 3" 10
+
+# 5A: the day after an unlogged change. The note asks beside the header's own
+# "Was due yesterday" tag, and the late-log button keeps its place.
+openurl pillie://debug/fixed-now?at=2026-09-29T16:00:00Z
+wait text "Did you change your patch on Monday?" 10
+expect id missedDoseNote
+expect text "Yes, on Monday"
+expect text "Not on Monday"
+expect text "Was due yesterday"
+expect text "Change to patch 3"
+expect id homeTakeButton
+shot 5a-patch-asks-about-monday
+
+# 5B: "Yes, on Monday" marks the change on its own day. The card turns sage and
+# counts the 6 days to take-off, instead of staying overdue.
+tap --id missedDoseNoteYes
+wait text "until you take it off" 15
+expect text "6 days"
+expect-not id missedDoseNote
+shot 5b-patch-yes-on-monday
+
+# The first check-in earns a streak, which brings the review ask into Home's
+# slot. Clear it so the rest of the run shoots the card alone.
+wait id homeReviewPromptCard 15
+tap --id homeReviewPromptCardDismiss
+gone id homeReviewPromptCard 10
+
+# 5C: the same question on a fresh seed. "Not on Monday" opens the missed dose
+# page on this task, named and dated.
+openurl pillie://debug/fixed-now?at=2026-09-28T16:00:00Z
+openurl "pillie://debug/routine-day?method=patch&day=15&lang=en"
+wait text "Change to patch 3" 10
+openurl pillie://debug/fixed-now?at=2026-09-29T16:00:00Z
+wait text "Not on Monday" 10
+tap --id missedDoseNoteNo
+wait id missedDoseClose 15
+expect text "Patch 3"
+expect text "due Monday"
+shot 5c-patch-not-on-monday-opens-page
+
+# 5D: back on Home the card is still overdue, the slot now reads what was due,
+# and the late-log button has not moved.
+tap --id missedDoseClose
+gone id missedDoseClose 10
+wait text "Patch 3 was due Monday" 10
+expect id missedDoseLine
+expect text "Where to check"
+expect text "Overdue"
+expect text "Change to patch 3"
+shot 5d-patch-was-due-monday-row
+
+# 5E: a fresh missed change, logged late through the real path. The card turns
+# sage and the slot says how late it was.
+openurl pillie://debug/fixed-now?at=2026-09-28T16:00:00Z
+openurl "pillie://debug/routine-day?method=patch&day=15&lang=en"
+wait text "Change to patch 3" 10
+openurl pillie://debug/fixed-now?at=2026-09-29T16:00:00Z
+wait id missedDoseNote 10
+tap --id homeTakeButton
+wait id shakeTapToConfirmFallback 15
+tap --id shakeTapToConfirmFallback
+wait text "Changed 1 day late" 20
+expect id missedDoseLine
+expect-not id missedDoseNote
+shot 5e-patch-changed-1-day-late-row
+
+# 5H: a change left missed past its catch-up window keeps its dashed step. The
+# card has stopped asking about it on its own, and a tap on the step asks again,
+# naming the date now the due day is more than six days back.
+openurl pillie://debug/fixed-now?at=2026-09-28T16:00:00Z
+openurl "pillie://debug/routine-day?method=patch&day=15&lang=en"
+wait text "Change to patch 3" 10
+openurl pillie://debug/fixed-now?at=2026-10-06T16:00:00Z
+wait text "Did you take your patch off on Monday?" 15
+shot 5h-patch-dashed-step-is-a-button
+# The strip sits under the floating tab capsule, which takes the tap first.
+gesture scroll-down
+tap --id countdownMilestone.15
+wait text "Did you change your patch on Sep 28?" 10
+expect text "Yes, on Sep 28"
+shot 5h-patch-tap-dashed-step-asks-again
+tap --id missedDoseNoteYes
+wait text "Did you take your patch off on Monday?" 15
+shot 5h-patch-answered-the-tapped-step
+
+# 5I: Cycle options carries the method's own row under Start new, and it opens
+# the page with no task or date attached.
+gesture scroll-up
+tap --id homeCountdownOptions
+wait text "Patch came off?" 10
+expect text "Start new"
+shot 5i-patch-cycle-options-row
+tap --label "Patch came off?"
+wait id missedDoseClose 15
+expect text "Your patch"
+shot 5i-patch-came-off-opens-page
+tap --id missedDoseClose
+gone id missedDoseClose 10
+
+# The note at the largest Dynamic Type: its buttons stack and the card still
+# fits. /fixed-now is in-memory, so the relaunch needs it pinned again.
+launch -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityXXXL
+openurl pillie://debug/fixed-now?at=2026-09-28T16:00:00Z
+openurl "pillie://debug/routine-day?method=patch&day=15&lang=en"
+openurl pillie://debug/fixed-now?at=2026-09-29T16:00:00Z
+wait id missedDoseNote 15
+tap --id homeBlockingStatusCardDismiss
+gone id homeBlockingStatusCard 10
+gesture scroll-down
+wait id missedDoseNoteYes 10
+shot 5a-patch-note-at-largest-text
+openurl pillie://debug/fixed-now?at=off

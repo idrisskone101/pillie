@@ -1,0 +1,78 @@
+# Today: the ring card's cycle-task question (ENG-321, Paper board 5).
+#
+# The ring's two tasks are its day 1 and its take-out day, and its new ring
+# falls on the day after the cycle's last, where board 5G takes the card's own
+# action away. Same seeding rules as today-cycle-question-patch.flow: the
+# ENG-312 switch first, then /fixed-now, then /routine-day.
+fresh
+launch
+wait text "Get started" 15
+openurl "pillie://debug/plus-home?lang=en"
+openurl pillie://debug/missed-dose?switch=on
+openurl pillie://debug/fixed-now?at=2026-09-28T16:00:00Z
+openurl "pillie://debug/routine-day?method=ring&day=22&lang=en"
+tap --id homeBlockingStatusCardDismiss
+gone id homeBlockingStatusCard 10
+wait text "Remove ring" 10
+
+# 5F: the day after an unlogged take-out. The ring asks in its own words and
+# keeps its late-log button.
+openurl pillie://debug/fixed-now?at=2026-09-29T16:00:00Z
+wait text "Did you take your ring out on Monday?" 10
+expect id missedDoseNote
+expect text "Yes, on Monday"
+expect text "Not on Monday"
+expect text "Remove ring"
+shot 5f-ring-asks-about-monday
+
+# "Not" three days late still names the weekday, and opens the page on the
+# take-out task. The cycle does not move: the new ring is still due on day 29.
+openurl pillie://debug/fixed-now?at=2026-10-01T16:00:00Z
+wait text "Not on Monday" 10
+tap --id missedDoseNoteNo
+wait id missedDoseClose 15
+expect text "Ring out"
+expect text "due Monday"
+shot 5f-ring-not-on-monday-opens-page
+tap --id missedDoseClose
+gone id missedDoseClose 10
+wait text "Your ring was due out Monday" 10
+expect id countdownMilestone.29
+shot 5f-ring-was-due-out-monday-row
+
+# 5G: the new ring, due the day after the cycle's last. The card asks and
+# offers nothing of its own: no take button, no tappable dish. Start new stays
+# in Cycle options. /routine-day cannot seed past day 28, so day 28 is seeded
+# on Saturday 3 Oct and the clock moves two days on.
+openurl pillie://debug/fixed-now?at=2026-10-03T16:00:00Z
+openurl "pillie://debug/routine-day?method=ring&day=28&lang=en"
+wait text "until it goes back in" 15
+openurl pillie://debug/fixed-now?at=2026-10-05T16:00:00Z
+wait text "Did you put your new ring in on Sunday?" 15
+expect text "Yes, on Sunday"
+expect-not id homeTakeButton
+expect-not id homeCountdownDial
+shot 5g-ring-new-cycle-question-has-no-action
+
+# 5I, and board 5G's "Start new is still in the menu": the ring's own row sits
+# under it and opens the page with no task or date attached.
+tap --id homeCountdownOptions
+wait text "Ring came out?" 10
+expect text "Start new"
+shot 5i-ring-cycle-options-row
+tap --label "Ring came out?"
+wait id missedDoseClose 15
+expect text "Your ring"
+shot 5i-ring-came-out-opens-page
+tap --id missedDoseClose
+gone id missedDoseClose 10
+
+# "Yes, on Sunday" starts the cycle on the day it was due, so today is day 2 of
+# the new cycle: 20 days to the next take-out, not 21.
+wait text "Did you put your new ring in on Sunday?" 15
+tap --id missedDoseNoteYes
+wait text "until it comes out" 15
+expect text "20 days"
+expect-not id missedDoseNote
+shot 5g-ring-yes-starts-the-cycle-on-its-due-day
+openurl pillie://debug/fixed-now?at=off
