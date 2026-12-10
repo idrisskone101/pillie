@@ -113,7 +113,7 @@ resting plants' pictures that much sharper (`GardenScene.look(at:)`).
 
 Up close a drag that starts on the pots or the board slides the shelf point for point and
 settles on the nearest pot (a flick goes one pot on). A drag that starts above the soil pushes
-the plants, and a quick flick there also goes one pot on. The can pours the same way, and a
+the plants, and a quick flick there that touches no plant also goes one pot on. The can pours the same way, and a
 tap on it still waters every plant.
 
 - Up close: `#gardenCloserTitle` ("Shelf 2"), `#gardenCloserBack`, a label under each planted
@@ -495,6 +495,10 @@ names such a case and judges it by the float64 run only (green bean and coriande
 - `garden-closer.flow`: steps closer to the second shelf from a tap on its middle pot, slides
   to the last pot, steps back, then does the same step with `rm=1`. `01-record.mp4` and
   `02-record.mp4` hold the moves.
+- `garden-finger.flow`: the finger up close on the tomato of shelf 2 (ENG-308). A press on a
+  leaf holds it where it is, a slow drag pulls the leaf with the finger and it springs back once,
+  a fast drag that lands in the air brushes through the leaves. `01-record.mp4` holds the moves;
+  the shots are after each lift. Rig numbers for the same touches: `Pillie/scripts/garden-rig/touch.sh`.
 - `garden-water.flow`: watering beside board section 6. The can dragged straight onto
   `#gardenPot0` with the `drag` step grows it a stage and offers Water the rest, a pot on the
   next shelf and one up close drink the same way, and the shots show the drop on each pot

@@ -36,6 +36,8 @@ final class PlantRig {
     private(set) var rise = 0.0
     var random: RigRandom
     var touching: Set<Int> = []
+    /// Nil while no finger is down.
+    private(set) var hold: RigHold?
     var shed: [ShedDrop] = []
     var sinceCut = 1.0
     /// Scatters the crumbs of soil around the stem. Give each pot its own so no two look alike.
@@ -95,8 +97,8 @@ final class PlantRig {
     }
 
     /// One frame: ease growth and dryness, then four physics substeps. `wind` scales the prototype's breeze
-    /// (0 is still air). `floor` is where loose pieces land. Returns true when the finger met something it
-    /// was not already touching.
+    /// (0 is still air). `floor` is where loose pieces land. Returns true when the finger took hold of the
+    /// plant, slipped off it, or brushed something it was not already touching.
     @discardableResult
     func step(dt: Double, time: Double, wind: Double, finger: RigFinger? = nil, floor: Double = 63) -> Bool {
         growth += (growthTarget - growth) * (1 - exp(-dt * 2.2))
@@ -106,18 +108,49 @@ final class PlantRig {
         for c in chains where c.re < 1 { c.re = min(1, c.re + dt * 1.3) }
         update(dt: dt)
         var met = false
+        if let finger, hold == nil {
+            hold = finger.landed ? grab(finger) : .brushing
+            if case .holding = hold { met = true }
+        }
         let before = chains.map(\.th)
-        for _ in 0..<4 {
+        var gap = 0.0
+        for k in 0..<4 {
             physics(dt: dt / 4, time: time, wind: wind, quiet: false)
-            if let finger, push(finger) { met = true }
+            if let finger {
+                switch hold {
+                case .brushing: if push(finger) { met = true }
+                case .holding(var grip):
+                    gap = max(gap, carry(&grip, to: finger, at: Double(k + 1) / 4))
+                    hold = .holding(grip)
+                case .letGo, nil: break
+                }
+            }
             stepLoose(dt: dt / 4, floor: floor)
         }
-        if finger == nil { touching.removeAll() }
+        if case .holding(var grip) = hold, let finger {
+            grip.finger = finger.position
+            // The spot has left the fingertip's pad: the plant met a limit it cannot bend past, or the finger ran off a tip.
+            // A quarter of the pad lets go before a stretched stem stores enough to whip back hard.
+            let slipped = gap > finger.radius * 0.25
+            hold = slipped ? .letGo : .holding(grip)
+            if slipped { met = true }
+        }
+        if finger == nil { lift() }
         for (c, was) in zip(chains, before) {
             c.swing = (0..<c.n).reduce(0) { max($0, abs(c.th[$1] - was[$1])) } / dt
         }
         fk()
         return met
+    }
+
+    /// The finger is up. True when it was holding or pressing the plant, which now swings back.
+    @discardableResult
+    func lift() -> Bool {
+        var bent = !touching.isEmpty
+        if case .holding = hold { bent = true }
+        touching.removeAll()
+        hold = nil
+        return bent
     }
 
     /// Every joint, petal and fruit has stopped moving, no bead is rolling, nothing is falling or growing back,

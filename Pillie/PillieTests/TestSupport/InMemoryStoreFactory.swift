@@ -148,6 +148,7 @@ enum InMemoryStoreFactory {
             "pillie_streak_carry",
             "pillie_stored_days_time_zone",
             "pillie_reminder_time_change",
+            "pillie_time_zone_move",
             "pillie_pain_points",
             "personalGoal",
             "missFrequency",

@@ -30,6 +30,11 @@ not exist in a release build.
   `sageLine`, `foreground`, ...) shows one tone's grid alone
   (`#icon-grid-<case>`). `Views/Developer/PillieIconGalleryView.swift`.
 
+- `developer-missed-dose-switch` — the "Missed dose notice" toggle
+  (`#developerMissedDoseSwitch`) for `MissedDoseSwitch` (ENG-313), off by
+  default and off in Release. `pillie://debug/missed-dose?switch=on|off` sets
+  the same switch. `Models/MissedDose/MissedDoseSwitch.swift`.
+
 ## How to get to it (user POV)
 
 - Settings tab > DEVELOPER section > "Jump to a QA state" row (debug builds
@@ -49,6 +54,9 @@ not exist in a release build.
   floating CTA switched to "Start new"
   (`today.pack.start_new.confirm`, `TodayActionState.swift:9,42-43`), i.e.
   the scenario actually changed Home, not just that a sheet closed.
+- `flows/missed-dose-switch.flow` — a fresh install's Home with the missed
+  dose switch off, the toggle off in the menu, then the debug link turning it
+  on and off with the toggle following.
 - `flows/icon-gallery.flow` — the icon gallery: board groups, the
   right-to-left card, every tone grid one by one, and the board groups again
   at accessibility large text. Run it with `SCALE=100%` and then

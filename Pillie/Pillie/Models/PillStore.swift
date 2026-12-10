@@ -314,6 +314,7 @@ class PillStore {
     private static let streakCarryKey = "pillie_streak_carry"
     private static let storedDaysTimeZoneKey = "pillie_stored_days_time_zone"
     private static let reminderTimeChangeKey = "pillie_reminder_time_change"
+    private static let timeZoneMoveKey = "pillie_time_zone_move"
     private static let painPointsKey = "pillie_pain_points"
     private static let personalGoalKey = "personalGoal"
     private static let missFrequencyKey = "missFrequency"
@@ -948,13 +949,15 @@ class PillStore {
         let isToday = Calendar.current.isDate(day, inSameDayAs: liveDay)
         let wasTodayTaken = isTodayTaken
         defer { noteTodayTakenChange(from: wasTodayTaken) }
+        let checkIn = makeCheckIn(on: day)
 
         upsertDayRecord(
             in: targetPack,
             day: day,
             status: .taken,
             actionType: due.type,
-            takenAt: isToday ? PillieClock.now : nil
+            takenAt: isToday ? checkIn.at : nil,
+            checkIn: checkIn
         )
 
         pinRingInsertionAnchorIfNeeded(for: targetPack)
@@ -973,7 +976,8 @@ class PillStore {
                     in: newPack,
                     day: newDay,
                     status: .taken,
-                    actionType: .ringReinsert
+                    actionType: .ringReinsert,
+                    checkIn: checkIn
                 )
             }
         }
@@ -1020,6 +1024,12 @@ class PillStore {
             status: status,
             actionType: due.type
         )
+        // Taken contradicts "Missed it". Missed leaves either answer, and a break day reads none.
+        if outcome == .taken,
+           let record = dayRecord(forPackID: targetPack.id, epochDay: epochDay(for: day)),
+           record.missedDoseAnswer == .saidMissed {
+            record.missedDoseAnswer = .none
+        }
         if outcome == .taken {
             pinRingInsertionAnchorIfNeeded(for: targetPack)
         }
@@ -1149,6 +1159,54 @@ class PillStore {
         return dayRecord(forPackID: snapshot.pack.id, epochDay: epochDay(for: day))?.takenAt
     }
 
+    // MARK: - Missed dose answers
+
+    /// What she answered about `date`'s dose. `.none` on a day that cannot hold an answer.
+    func missedDoseAnswer(on date: Date) -> MissedDoseAnswer {
+        guard let snapshot = answerableSnapshot(on: date) else { return .none }
+        return dayRecord(forPackID: snapshot.pack.id, epochDay: epochDay(for: snapshot.date))?.missedDoseAnswer ?? .none
+    }
+
+    /// Saves her answer on the day's record. Refused for a sugar pill, a break, a day before
+    /// install, a day with nothing due and a day still ahead.
+    @discardableResult
+    func recordMissedDoseAnswer(_ answer: MissedDoseAnswer, on date: Date) -> Bool {
+        guard let snapshot = answerableSnapshot(on: date), let due = snapshot.dueAction else { return false }
+        let day = snapshot.date
+        let dayEpoch = epochDay(for: day)
+        if let record = existingDayRecord(in: snapshot.pack, day: day, epochDay: dayEpoch) {
+            record.missedDoseAnswer = answer
+        } else {
+            guard answer != .none else { return true }
+            // `.upcoming` pins nothing: the schedule still decides the day's status.
+            let record = PillDay(date: day, status: .upcoming, actionType: due.type, pack: snapshot.pack)
+            record.missedDoseAnswer = answer
+            modelContext.insert(record)
+            index(dayRecord: record, forPackID: snapshot.pack.id, epochDay: dayEpoch)
+        }
+        noteDayRecordChange(packID: snapshot.pack.id, epochDay: dayEpoch)
+        return true
+    }
+
+    /// How late `date`'s check-in came. Nil when unknown: no check-in, a History correction,
+    /// or a day from before ENG-313. Unknown is never on time and never late.
+    func checkInLateness(on date: Date) -> CheckInLateness? {
+        let day = startOfDaySafe(date)
+        guard let snapshot = scheduleSnapshot(for: day) else { return nil }
+        return dayRecord(forPackID: snapshot.pack.id, epochDay: epochDay(for: day))?.checkIn?.lateness
+    }
+
+    /// A hormone dose day up to today, on or after install, that is not a break.
+    private func answerableSnapshot(on date: Date) -> PillScheduleSnapshot? {
+        let day = startOfDaySafe(date)
+        guard day <= today,
+              appActivatedDate.map({ day >= startOfDaySafe($0, fallback: day) }) ?? true,
+              let snapshot = scheduleSnapshot(for: day),
+              snapshot.dueAction?.type.enforcesAdherence == true,
+              let status = snapshot.status, status != .noData, status != .breakDay else { return nil }
+        return snapshot
+    }
+
     func isOnLiveDay(_ instant: Date) -> Bool {
         reminderClock.liveDay(at: instant) == today
     }
@@ -1156,7 +1214,15 @@ class PillStore {
     /// Logs the missed task late. The day keeps `.missed`, written explicitly, so streak and adherence still count the miss.
     func logCatchUp() {
         guard let action = openCatchUp else { return }
-        upsertDayRecord(in: pack, day: action.date, status: .missed, actionType: action.type, caughtUpAt: PillieClock.now)
+        let checkIn = makeCheckIn(on: action.date)
+        upsertDayRecord(
+            in: pack,
+            day: action.date,
+            status: .missed,
+            actionType: action.type,
+            caughtUpAt: checkIn.at,
+            checkIn: checkIn
+        )
         protocolChangeVersion &+= 1
     }
 
@@ -1315,6 +1381,7 @@ class PillStore {
             activePack.startDate = startDate
             activePack.startedAt = PillieClock.now
             activePack.firstLiveDay = anchor
+            activePack.scheduledStartDay = nil
             activePack.ringInsertionDate = nil
             activePack.cycleDayAnchorIndex = PillPack.normalizedCycleDayAnchorIndex(
                 cycleDayAnchorIndex,
@@ -1587,6 +1654,7 @@ class PillStore {
             startedAt: PillieClock.now,
             firstLiveDay: startDay
         )
+        newPack.scheduledStartDay = currentPack.nextPackDueDay()
         modelContext.insert(newPack)
 
         // The new pack owns every day from startDay, so check-ins already logged
@@ -1622,6 +1690,9 @@ class PillStore {
         }
 
         let storedDaysTimeZone = defaults.string(forKey: Self.storedDaysTimeZoneKey)
+        if let storedDaysTimeZone, storedDaysTimeZone != Calendar.current.timeZone.identifier {
+            Self.saveTimeZoneMove(from: storedDaysTimeZone, defaults: defaults)
+        }
         Self.moveStoredDays(context: modelContext, packs: resolvedPacks, writtenIn: storedDaysTimeZone)
         Self.sanitizePersistedDataIfNeeded(context: modelContext, packs: resolvedPacks)
         resolvedPacks = Self.fetchPacks(context: modelContext)
@@ -1782,6 +1853,7 @@ class PillStore {
         lastKnownTimeZone = timeZone
         let movedTimeZone = previousTimeZone.map { $0.identifier != timeZone.identifier } ?? false
         if movedTimeZone, let previousTimeZone {
+            Self.saveTimeZoneMove(from: previousTimeZone.identifier)
             moveStoredDays(writtenIn: previousTimeZone.identifier)
         }
         let wallClockDay = Calendar.current.startOfDay(for: PillieClock.now)
@@ -1815,6 +1887,7 @@ class PillStore {
             pack.startDate = move(pack.startDate)
             pack.ringInsertionDate = pack.ringInsertionDate.map(move)
             pack.firstLiveDay = pack.firstLiveDay.map(move)
+            pack.scheduledStartDay = pack.scheduledStartDay.map(move)
         }
         for day in (try? context.fetch(FetchDescriptor<PillDay>())) ?? [] {
             day.date = move(day.date)
@@ -1824,6 +1897,20 @@ class PillStore {
 
     private func handleReminderTimeChange() {
         refreshDayContext(force: true)
+    }
+
+    /// Only the last move is kept: it is all a check-in needs to find the reminder that rang.
+    private static func saveTimeZoneMove(from identifier: String, defaults: UserDefaults = .standard) {
+        let move = TimeZoneMove(fromIdentifier: identifier, at: PillieClock.now)
+        guard let data = try? JSONEncoder().encode(move) else { return }
+        defaults.set(data, forKey: timeZoneMoveKey)
+    }
+
+    /// A check-in for `day` now, measured from the reminder the day really used.
+    private func makeCheckIn(on day: Date) -> DoseCheckIn {
+        let move = UserDefaults.standard.data(forKey: Self.timeZoneMoveKey)
+            .flatMap { try? JSONDecoder().decode(TimeZoneMove.self, from: $0) }
+        return DoseCheckIn.make(day: day, at: PillieClock.now, clock: reminderClock, move: move)
     }
 
     private func scheduleDoseWindowRefresh(after liveDay: Date) {
@@ -2121,14 +2208,16 @@ class PillStore {
             })
     }
 
-    /// Every write sets `caughtUpAt` and `takenAt`, so a log or a History correction clears an earlier catch-up or check-in time.
+    /// Every write sets `caughtUpAt`, `takenAt` and `checkIn`, so a log or a History correction
+    /// clears an earlier catch-up or check-in time. The missed dose answer stays.
     private func upsertDayRecord(
         in pack: PillPack,
         day: Date,
         status: PillDay.Status,
         actionType: PillDay.ActionType,
         caughtUpAt: Date? = nil,
-        takenAt: Date? = nil
+        takenAt: Date? = nil,
+        checkIn: DoseCheckIn? = nil
     ) {
         let dayEpoch = epochDay(for: day)
         if let existing = existingDayRecord(in: pack, day: day, epochDay: dayEpoch) {
@@ -2137,6 +2226,7 @@ class PillStore {
             existing.actionType = actionType
             existing.caughtUpAt = caughtUpAt
             existing.takenAt = takenAt
+            existing.checkIn = checkIn
             index(dayRecord: existing, forPackID: pack.id, epochDay: dayEpoch)
         } else {
             let newDay = PillDay(
@@ -2147,6 +2237,7 @@ class PillStore {
             )
             newDay.caughtUpAt = caughtUpAt
             newDay.takenAt = takenAt
+            newDay.checkIn = checkIn
             modelContext.insert(newDay)
             index(dayRecord: newDay, forPackID: pack.id, epochDay: dayEpoch)
         }

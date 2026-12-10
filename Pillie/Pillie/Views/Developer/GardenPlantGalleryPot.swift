@@ -62,7 +62,8 @@ final class GardenPlantGalleryPot {
         finger = RigFinger(
             position: placement.rigPoint(Vec2(x: point.x, y: point.y)),
             velocity: Vec2(x: velocity.dx / placement.scale, y: velocity.dy / placement.scale),
-            radius: 15
+            radius: 15,
+            landed: finger == nil || finger?.landed == true
         )
     }
 
@@ -100,6 +101,7 @@ final class GardenPlantGalleryPot {
             )
         }
         rig.step(dt: dt, time: time, wind: 0, finger: finger, floor: placement.floor)
+        finger?.landed = false
         water.step(dt: dt, plants: [GardenWater.Plant(rig: rig, at: placement, shelf: 0)], shelves: [placement.shelfY + 3])
         if rig.water >= 1 {
             rig.water = 0

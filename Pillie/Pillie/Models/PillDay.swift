@@ -18,6 +18,14 @@ final class PillDay: Identifiable {
     /// When the day's dose was checked in on that day, for "Pill 8 taken at 8:02 AM" in History.
     /// Nil for days logged before ENG-268, logged on a later day, or corrected from History.
     var takenAt: Date?
+    /// `MissedDoseAnswer`, raw. Nil reads `.none`, so every day from before ENG-313 reads unasked.
+    var missedDoseAnswerRaw: String?
+    /// When this day was checked in, on any day, read through `checkIn`. Nil before ENG-313.
+    var checkedInAt: Date?
+    /// The reminder this day's check-in answered, saved with it.
+    var reminderAt: Date?
+    /// The time zone changed between this day's reminder and its check-in.
+    var timeZoneChanged: Bool = false
 
     enum Status: String, Codable, Hashable {
         case taken

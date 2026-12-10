@@ -32,6 +32,9 @@ final class PillPack {
     /// The day the user named as today's pill when setting this pack up. Before the
     /// reminder that day is ahead of the live day, which already holds the previous pill.
     var firstLiveDay: Date?
+    /// The day this pack was due to start, the day after the pack before it ended, read
+    /// through `dueDay`. Nil on first packs and packs from before ENG-313.
+    var scheduledStartDay: Date?
 
     @Relationship(deleteRule: .cascade, inverse: \PillDay.pack)
     var days: [PillDay] = []
@@ -209,6 +212,16 @@ final class PillPack {
 
     func packDay(on date: Date, calendar: Calendar = .current) -> PackDay {
         regimen.day(atIndex: cycleDayIndex(on: date, calendar: calendar))
+    }
+
+    /// The day this pack was due to start. A pack that started after it started late.
+    var dueDay: Date { scheduledStartDay ?? startDate }
+
+    /// The day after this pack's last cycle day, when the next pack is due.
+    func nextPackDueDay(calendar: Calendar = .current) -> Date {
+        let anchor = resolvedCycleAnchor()
+        let start = calendar.startOfDay(for: Self.validatedDate(anchor.date, fallback: Date()))
+        return calendar.date(byAdding: .day, value: cycleLength - anchor.dayIndex, to: start) ?? start
     }
 
     init(
