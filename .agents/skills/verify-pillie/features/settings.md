@@ -356,6 +356,11 @@ navigation bar is hidden; the left-edge swipe still goes back.
   notifications, dumps the pending reminders to `app.log`, picks Deutsch in
   the Language row, and dumps again. Every pending reminder keeps its
   identifier and comes back with German words.
+- `flows/notifications-new-ring.flow` — grants notifications, seeds a ring
+  on day 25 and dumps the pending reminders, then moves the clock to day 30
+  with the new ring never logged and dumps again. Both dumps hold the day 29
+  new ring reminder (first one only) and one "Insert your ring" nudge a day
+  for the next three days, and no removal reminder or break notice after.
 - `flows/notifications-winback.flow` (ENG-173) — grants notifications,
   starts a hard-paywall trial at day 13 with reminders only, and dumps the
   pending requests: day 10 and day 13 trial notices, no day 15 notice, and the

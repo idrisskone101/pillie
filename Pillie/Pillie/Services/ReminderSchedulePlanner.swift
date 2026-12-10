@@ -82,12 +82,41 @@ struct ReminderSchedulePlanner {
         }
     }
 
-    /// Days since the pack ran out, or nil while it is still running. The ring
-    /// starts its next cycle by itself when the reinsert is logged.
+    /// Days since the pack ran out, or nil while it is still running. The
+    /// ring's day 29 still belongs to its cycle: logging the new ring there
+    /// starts the next cycle, so it runs out a day later (`PillStore.isRefillDue`).
     static func daysPastPackEnd(_ day: Date, pack: PillPack, calendar: Calendar) -> Int? {
-        guard pack.method != .ring else { return nil }
-        let past = pack.elapsedCycleDays(on: day, calendar: calendar) - max(1, pack.cycleLength)
+        let past = pack.elapsedCycleDays(on: day, calendar: calendar) - newPackDueIndex(pack)
         return past >= 0 ? past : nil
+    }
+
+    private static func newPackDueIndex(_ pack: PillPack) -> Int {
+        max(1, pack.cycleLength) + (pack.method == .ring ? 1 : 0)
+    }
+
+    /// One action for each day the nudge fires once the pack ran out. Past its
+    /// end the engine's schedule wraps into a cycle nobody started, where a
+    /// patch or ring has nothing due for weeks, so the nudge days come from here.
+    private static func newPackActions(
+        from scheduleDay: Date,
+        pack: PillPack,
+        nudge: NewPackNudge,
+        calendar: Calendar
+    ) -> [DoseScheduleAction] {
+        let today = calendar.startOfDay(for: scheduleDay)
+        let pastToday = pack.elapsedCycleDays(on: today, calendar: calendar) - newPackDueIndex(pack)
+        let type: PillDay.ActionType = switch pack.method {
+        case .pill: .pillActive
+        case .patch: .patchChange
+        case .ring: .ringInsert
+        }
+        return (0..<nudge.cadence.forDays)
+            .filter { $0 >= pastToday && nudge.fires(daysPastPackEnd: $0) }
+            .compactMap { past in
+                calendar.date(byAdding: .day, value: past - pastToday, to: today).map { day in
+                    DoseScheduleAction(date: day, type: type, method: pack.method, cycleDay: 1, cycleLength: pack.cycleLength)
+                }
+            }
     }
 
     struct SnoozeOverride {
@@ -309,14 +338,19 @@ struct ReminderSchedulePlanner {
             return Array(auxiliary.prefix(Self.maxPendingReminders))
         }
 
-        let dueActions = input.candidateDueActions.filter { action in
+        let packActions = input.candidateDueActions.filter { action in
+            Self.daysPastPackEnd(action.date, pack: input.pack, calendar: input.calendar) == nil
+        }
+        let newPackActions = Self.newPackActions(
+            from: input.scheduleDay,
+            pack: input.pack,
+            nudge: input.newPackNudge,
+            calendar: input.calendar
+        )
+        let dueActions = (packActions + newPackActions).filter { action in
             // Break and passive days are never reminder-bearing, even if a
             // stale or malformed candidate bypasses DoseScheduleEngine's scan.
             guard action.type.requiresUserAction else { return false }
-            if let past = Self.daysPastPackEnd(action.date, pack: input.pack, calendar: input.calendar),
-               !input.newPackNudge.fires(daysPastPackEnd: past) {
-                return false
-            }
             let key = epochDay(for: action.date, calendar: input.calendar)
             return input.statusByEpochDay[key] != .taken
         }
@@ -662,6 +696,8 @@ struct ReminderSchedulePlanner {
         var cursor = today
         var transitionDay: Date?
         for _ in 0..<scanLimit {
+            // Past the pack's end the schedule wraps into a cycle nobody started.
+            guard Self.daysPastPackEnd(cursor, pack: input.pack, calendar: calendar) == nil else { break }
             let currentIsBreak = isSilentBreakDay(cursor, pack: input.pack, calendar: calendar)
             if currentIsBreak && !previousIsBreak {
                 transitionDay = cursor
