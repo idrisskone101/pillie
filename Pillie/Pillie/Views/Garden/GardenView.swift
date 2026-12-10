@@ -40,6 +40,10 @@ struct GardenView: View {
     @GestureState private var holdsShears = false
 
     private static let space = "garden"
+    /// The tallest plants on the top shelf in view grow up past the wall into the gap under the
+    /// title, and fade out over its last few points. A shelf scrolling out fades by itself.
+    private static let headroom: CGFloat = 24
+    private static let headroomFade: CGFloat = 8
     /// The blades ride this far above the finger, so the finger does not hide them (`blade` in
     /// the prototype, up close). On the wall the shears are drawn smaller and ride closer.
     private static let bladeAboveFinger: (near: CGFloat, wall: CGFloat) = (62, 44)
@@ -50,10 +54,12 @@ struct GardenView: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            // In front of the wall, so a tall plant passing under the title in a scroll goes behind the seed chip.
             GardenHeader(seeds: garden.seeds)
                 .padding(.horizontal, PillieTheme.screenHorizontalPadding)
                 .padding(.top, PillieTheme.tabRootTopPadding)
                 .padding(.bottom, 10)
+                .zIndex(1)
             wall
             tray()
                 .padding(.horizontal, 14)
@@ -238,6 +244,7 @@ struct GardenView: View {
                         onTap: { closer.release(on: scene) }
                     ))
             }
+            .scrollClipDisabled()
             .defaultScrollAnchor(.bottom)
             .scrollBounceBehavior(.basedOnSize)
             .scrollTargetBehavior(GardenShelfStops(layout: layout, scene: scene))
@@ -246,20 +253,16 @@ struct GardenView: View {
             }
         }
         .environment(\.layoutDirection, .leftToRight)
-        .overlay(alignment: .top) {
-            LinearGradient(stops: [.init(color: PillieTheme.bg, location: 0.1), .init(color: PillieTheme.bg.opacity(0), location: 1)], startPoint: .top, endPoint: .bottom)
-                .frame(height: 38)
-                .opacity(lockRowIsAtTop ? 0 : 1)
-                .allowsHitTesting(false)
-                .accessibilityHidden(true)
+        .mask {
+            VStack(spacing: 0) {
+                LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom)
+                    .frame(height: Self.headroomFade)
+                Rectangle()
+            }
+            .padding(.top, -Self.headroom)
         }
         .overlay(alignment: .top) { topPin }
         .overlay(alignment: .bottom) { bottomPin.padding(.bottom, 8) }
-    }
-
-    /// The next shelf's outline sits where the fade is once a wall that scrolls is at its top.
-    private var lockRowIsAtTop: Bool {
-        layout.scrolls && layout.lockPlace == .row && shelvesInView.upperBound == layout.shelves
     }
 
     private func showShelves() {
@@ -612,6 +615,11 @@ private struct GardenShelfStops: ScrollTargetBehavior {
     let scene: GardenScene
 
     func updateTarget(_ target: inout ScrollTarget, context: TargetContext) {
+        // A wall that grew or shrank asks with no speed: it goes where the scroll view puts it.
+        guard context.velocity.dy != 0 else {
+            target.rect.origin.y = layout.restingOffset(near: target.rect.minY)
+            return
+        }
         let current = MainActor.assumeIsolated { scene.scrollOffset }
         target.rect.origin.y = layout.restingOffset(near: target.rect.minY, from: current)
     }
