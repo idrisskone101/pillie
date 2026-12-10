@@ -10,7 +10,41 @@ extension PillStore {
     /// or on a patch or ring routine.
     var pillQuestion: PillQuestion {
         guard MissedDoseSwitch.isOn, pack.method == .pill else { return .none }
-        return PillQuestionRules.question(log: pillQuestionLog(), now: PillieClock.now, clock: reminderClock)
+        return PillQuestionRules.question(
+            log: pillQuestionLog(),
+            lateStart: newPackLateStart,
+            now: PillieClock.now,
+            clock: reminderClock
+        )
+    }
+
+    /// The day a new pack was due, while the card is asking whether it was started (ENG-320).
+    /// Home's take button waits for the answer, so the pack starts on the day she names, and
+    /// the card draws its day one on the due day (board 4E).
+    var newPackQuestionDueDay: Date? {
+        if case .newPack(let dueDay) = pillQuestion { return dueDay }
+        return nil
+    }
+
+    var asksAboutNewPack: Bool { newPackQuestionDueDay != nil }
+
+    /// The day a new pack was due when she answered that she did not start it then (board 4H).
+    /// The card's line points back at the page until the pack starts.
+    var newPackDueDayNotStarted: Date? {
+        newPackDueDay.flatMap { missedDoseAnswer(on: $0) == .saidMissed ? $0 : nil }
+    }
+
+    /// The day the next pack was due, once that day has come and no pack was started on it.
+    private var newPackDueDay: Date? {
+        guard MissedDoseSwitch.isOn, pack.method == .pill, isRefillDue else { return nil }
+        let dueDay = pack.nextPackDueDay()
+        return dueDay <= today ? dueDay : nil
+    }
+
+    private var newPackLateStart: PillQuestionLateStart? {
+        newPackDueDay.map {
+            PillQuestionLateStart(dueDay: $0, isAnswered: missedDoseAnswer(on: $0) != .none)
+        }
     }
 
     /// One entry per day from `pillQuestionLookback` days back to today.
@@ -62,6 +96,27 @@ extension PillStore {
         for day in pillQuestionDays(of: run) {
             recordMissedDoseAnswer(.saidMissed, on: day)
         }
+    }
+
+    /// "Yes, on Sunday" (board 4F): the pack starts on the day it was due, so every day from
+    /// that day to yesterday reads taken and today is the pill that follows. Each day takes
+    /// the History correction path, as "Took it" does, so the streak and the garden count
+    /// them and no check-in time is invented.
+    func answerNewPackQuestion(startedOn dueDay: Date, calendar: Calendar = .current) {
+        let days = calendar.dateComponents([.day], from: dueDay, to: today).day ?? 0
+        guard days > 0 else { return }
+        startNewPack(on: dueDay)
+        for passed in 0..<days {
+            guard let day = calendar.date(byAdding: .day, value: passed, to: dueDay) else { continue }
+            correctPastDay(on: day, to: .taken)
+            recordMissedDoseAnswer(.saidTaken, on: day)
+        }
+    }
+
+    /// "Not on Sunday" (board 4G): the due day is kept and answered, and the pack starts on
+    /// the day pill 1 is checked in. The card opens the page, not this.
+    func answerNewPackQuestion(notStartedOn dueDay: Date) {
+        recordMissedDoseAnswer(.saidMissed, on: dueDay)
     }
 
     /// The days the run's pills were due: the newest is `run.day`, the rest one day apart.

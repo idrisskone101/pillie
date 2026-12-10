@@ -19,10 +19,11 @@ enum PillQuestionRules {
 
     /// The question to show at `now`, or `.none`.
     ///
-    /// `log` holds one entry per day, in any order; `lateStart` is the active pack when it
-    /// started after the day it was due. A late pack start comes first, so Home shows it
-    /// instead of a pill question. Among pill questions the newest run comes first: answer it
-    /// and the next call returns the one before it.
+    /// `log` holds one entry per day, in any order; `lateStart` is a new pack whose due day
+    /// passed with no pack started on it. A late pack start comes first, so Home shows it
+    /// instead of a pill question, and it waits for the answer with no time limit (board 4E).
+    /// Among pill questions the newest run comes first: answer it and the next call returns
+    /// the one before it.
     static func question(
         log: [PillQuestionDay],
         lateStart: PillQuestionLateStart? = nil,
@@ -30,7 +31,9 @@ enum PillQuestionRules {
         clock: ReminderClock
     ) -> PillQuestion {
         let days = log.sorted { $0.day < $1.day }
+        // The due day is asked about once its own window closes, as a missed pill is.
         if let lateStart, !lateStart.isAnswered,
+           let closes = clock.deadline(for: lateStart.dueDay), now >= closes,
            lasts(past: lateStart.dueDay, in: days, now: now, clock: clock) {
             return .newPack(dueDay: lateStart.dueDay)
         }
@@ -170,8 +173,9 @@ struct PillQuestionDay: Equatable, Sendable {
     let standing: Standing
 }
 
-/// The active pack when it started after the day it was due. Nil on a first pack, a pack that
-/// started on time, and a pack from before ENG-313.
+/// A new pack whose due day has passed with no pack started on it (ENG-320). `isAnswered`
+/// holds the answer she gave on the due day, either way. Nil while a pack is running, and on
+/// a pack from before ENG-313, which stored no due day.
 struct PillQuestionLateStart: Equatable, Sendable {
     let dueDay: Date
     let isAnswered: Bool

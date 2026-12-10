@@ -253,6 +253,8 @@ private struct CountdownHeader<Menu: View>: View {
         case .due: PillieLocalization.formatted("home.countdown.chip.due", locale: locale, arguments: time)
         case .dueToday: PillieLocalization.string("home.pack.tag.due_today", locale: locale)
         case .firstReminder: "\(PillieLocalization.string("today.first_reminder.card", locale: locale)) \(time)"
+        // A new pack that was due belongs to the pill card (ENG-320); the words travel anyway.
+        case .wasDue(let day): day
         }
     }
 }
