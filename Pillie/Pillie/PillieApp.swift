@@ -258,9 +258,11 @@ struct PillieApp: App {
     @State private var store: PillStore
     @State private var languagePreference = AppLanguagePreference()
     @State private var showFirstInterventionConfirmation = false
+    /// The missed dose page covers the whole app, so it opens from here. Cards ask for it
+    /// through `\.openMissedDosePage`.
+    @State private var missedDosePageRequest: MissedDosePageRequest?
     #if DEBUG
     @State private var showsPackCardGallery = false
-    @State private var missedDosePageRequest: MissedDosePageRequest?
     /// `pillie://debug/pack-card?card=a2-late` shows that one card.
     @State private var packCardGalleryCard: String?
     @State private var iconGalleryRoute: PillieIconGalleryView.Route?
@@ -393,8 +395,11 @@ struct PillieApp: App {
                 .onReceive(NotificationCenter.default.publisher(for: .pillieOpenFriendRecorder)) { _ in
                     FriendRecorderPresenter.present(.intro, locale: languagePreference.locale)
                 }
-                #if DEBUG
                 .missedDosePage($missedDosePageRequest)
+                .environment(\.openMissedDosePage) { label in
+                    missedDosePageRequest = MissedDosePageRequest(label: label)
+                }
+                #if DEBUG
                 .fullScreenCover(isPresented: $showsPackCardGallery) {
                     PackCardGalleryView(only: packCardGalleryCard)
                 }
@@ -776,7 +781,7 @@ struct PillieApp: App {
                     .error("Pillie QA fixed-now ignored unreadable at=\(raw ?? "nil", privacy: .public)")
                 return
             }
-            store.refreshDayContextIfNeeded()
+            store.debugClockDidMove()
         case "/notification-complete":
             // QA control: run the reminder's Complete action for today while Home is open.
             NotificationManager.shared.completeReminder(store: store, dueDate: store.today)

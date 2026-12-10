@@ -21,6 +21,8 @@ struct CountdownCard<Menu: View>: View {
     var onTake: (HomeTakeAction) -> Void = { _ in }
     /// Opens the dose window explainer while today's task is late; nil hides the i.
     var onExplainLate: (() -> Void)?
+    /// The quiet line under the header after a late task (ENG-319). Home builds it.
+    var lateLine: MissedDoseLine?
     @ViewBuilder let menu: Menu
 
     @Environment(\.locale) private var locale
@@ -51,6 +53,10 @@ struct CountdownCard<Menu: View>: View {
                 onExplainLate: onExplainLate,
                 menu: menu
             )
+
+            if let lateLine {
+                lateLine
+            }
 
             HStack(spacing: 16) {
                 CountdownDial(
