@@ -135,6 +135,20 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   `pillie://debug/missed-dose/pill?log=TTTTTTTMM` (`T` checked in, `M`
   nothing logged, one letter per day from pill 1; `kind=none` for a week with
   no pills).
+- `today-new-pack-late` (ENG-320, behind `MissedDoseSwitch`, off until
+  ENG-323): once the due day's window closes with no pack started, the pill
+  card draws the next pack, replaces the due time with "Was due yesterday"
+  (then the weekday, then the date) and asks "Did you start your new pack on
+  Sunday?" in `#missedDoseNote`, with no take button until she answers.
+  `#missedDoseNoteYes` ("Yes, on Sunday") starts the pack on its due day and
+  takes every day from it to yesterday, as a History fix does, so the streak
+  and the garden count them. `#missedDoseNoteNo` ("Not on Sunday") keeps the
+  due day, opens the page named "New pack · due Sunday", and leaves the line
+  `#missedDoseLine` ("New pack was due Sunday") on the card until pill 1 is
+  checked in, which starts the pack that day. Debug link
+  `pillie://debug/missed-dose/new-pack?late=1&active=21&break=7&answer=not`
+  (`late` is how many days ago the pack was due, `answer=not` answers it
+  already). Pin the clock with `/fixed-now` first, past the reminder hour.
 - `today-late-three-hours` (ENG-319, behind `MissedDoseSwitch`, off until
   ENG-323): a dose reads on time for three hours after its reminder
   (`LateGrace.threeHours`). Until then the card keeps its colour and its due
@@ -238,6 +252,14 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   old "not checked in yesterday" line with the switch off.
 - `flows/missed-dose-pill-question-large-text.flow` — the note at the largest
   text size with its answers stacked.
+- `flows/missed-dose-new-pack-late.flow` — board 4E and 4F: Monday 2 Nov 2026
+  08:05 with the pack due Sunday, the question with no take button, then
+  "Yes, on Sunday" leaving pill 2 for today, the streak chip and History.
+- `flows/missed-dose-new-pack-not-started.flow` — board 4G and 4H: "Not on
+  Sunday" opening "New pack · due Sunday", the line it leaves on the card and
+  reopens the page from, then "Take pill 1" starting the pack today.
+- `flows/missed-dose-new-pack-large-text.flow` — the question and the line at
+  the largest text size.
 - `flows/today-late-missed.flow` — pins the clock to midday, then
   `/trial-eve-of-break` leaves pill 21 untaken past its reminder: the tile is
   late, the "Late" tag shows and the line reads "Still time until 8:00 AM

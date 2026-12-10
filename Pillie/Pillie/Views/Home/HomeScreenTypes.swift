@@ -86,6 +86,9 @@ enum HomeDueTag: Equatable {
     case dueToday
     /// Until the first reminder goes out: the bell and "First reminder 8:00 AM".
     case firstReminder
+    /// A new pack was due and the card is asking about it (ENG-320, board 4E): "Was due
+    /// yesterday" stands in for the time. `NewPackNoteContent` writes the words.
+    case wasDue(String)
 
     static func resolve(awaitsFirstReminder: Bool, startedAfterReminder: Bool) -> HomeDueTag {
         if awaitsFirstReminder { return .firstReminder }

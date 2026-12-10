@@ -1,0 +1,26 @@
+# ENG-320: the new pack question (board 4E) and the line it leaves behind (4H) at the largest
+# text size: the answers stack, the tag wraps and nothing is cut. Ends with the switch and the
+# pinned clock off.
+fresh
+launch -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityXXXL
+wait text "Get started" 15
+openurl pillie://debug/plus-home?lang=en
+openurl pillie://debug/trial-grant?lang=en
+
+openurl pillie://debug/fixed-now?at=2026-11-02T13:05:00Z
+openurl "pillie://debug/missed-dose/new-pack?late=1"
+wait id missedDoseNote 10
+sleep 1
+shot question-top
+gesture scroll-down
+sleep 1
+shot question-answers
+
+# The line after "Not on Sunday", at the same size.
+openurl "pillie://debug/missed-dose/new-pack?late=1&answer=not"
+wait id missedDoseLine 10
+sleep 1
+shot line-top
+
+openurl pillie://debug/missed-dose?switch=off
+openurl pillie://debug/fixed-now?at=off

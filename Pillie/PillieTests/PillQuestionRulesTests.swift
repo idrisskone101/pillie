@@ -391,6 +391,16 @@ struct PillQuestionRulesTests {
         )
     }
 
+    @Test func aNewPackIsAskedAboutOnceItsOwnWindowCloses() {
+        let fixture = Fixture(zone: "America/Toronto")
+        let due = fixture.day("2026-10-29")
+        let lateStart = PillQuestionLateStart(dueDay: due, isAnswered: false)
+
+        #expect(fixture.question([], at: fixture.at("2026-10-29", 12), lateStart: lateStart) == .none)
+        #expect(fixture.question([], at: fixture.at("2026-10-30", 7, 59), lateStart: lateStart) == .none)
+        #expect(fixture.question([], at: fixture.at("2026-10-30", 8), lateStart: lateStart) == .newPack(dueDay: due))
+    }
+
     @Test func aNewPackQuestionLastsUntilTheEndOfItsFirstCheckInDay() {
         let fixture = Fixture(zone: "America/Toronto")
         let due = fixture.day("2026-10-29")
