@@ -335,7 +335,10 @@ final class GardenScene {
     func scrolled(to offset: CGFloat) {
         guard abs(offset - scrollOffset) > 0.5 else { return }
         let stop = layout.nearestStop(to: offset)
-        if stop != nearestStop, isScrolling { feedback.shelfStep() }
+        if stop != nearestStop, isScrolling {
+            feedback.shelfStep()
+            Self.log.debug("shelf tick at \(stop, privacy: .public)")
+        }
         nearestStop = stop
         scrollOffset = offset
         scrolledAt = CACurrentMediaTime()

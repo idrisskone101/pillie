@@ -1,0 +1,23 @@
+# The garden wall scrolls freely (ENG-324). A slow drag of half a shelf leaves the wall where
+# the finger let go, between two shelves, with the shelf at each edge half faded. A flick
+# glides on past several shelves, and app.log holds one "shelf tick" line for each shelf
+# that came into view on the way.
+launch
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+
+openurl pillie://debug/garden?full=1
+wait id gardenPot29 10
+wait id gardenShelvesAbove 10
+sleep 2
+shot full-wall
+
+log start
+swipe --start-x 200 --start-y 300 --end-x 200 --end-y 375 --duration 1.5
+sleep 2
+shot slow-drag-rests-between-shelves
+
+swipe --start-x 200 --start-y 300 --end-x 200 --end-y 560 --duration 0.15
+sleep 3
+shot flick-glides-to-top
+log stop

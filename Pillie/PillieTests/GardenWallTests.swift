@@ -95,6 +95,15 @@ struct GardenWallTests {
         #expect(six.shelvesInView(atOffset: 0) == 2..<6)
     }
 
+    @Test("A wall left between two stops takes touches on every shelf at least half shown")
+    func restsBetweenStops() {
+        let six = GardenLayout(width: 390, shelves: 6, hasLockedShelf: false, viewport: 480)
+        #expect(six.stops == [0, 105, 210])
+        #expect(six.shelvesInView(atOffset: 120) == 1..<5)
+        #expect(six.shelvesInView(atOffset: 190) == 0..<4)
+        #expect(six.shelvesInView(atOffset: 157.5) == 0..<5)
+    }
+
     @Test("Under the largest text a wall shorter than a shelf still shows one whole shelf")
     func shortWall() {
         let short = GardenLayout(width: 402, shelves: 3, hasLockedShelf: false, viewport: 70)

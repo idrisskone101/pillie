@@ -153,12 +153,20 @@ struct GardenLayout: Equatable {
         return CGRect(x: rowX, y: top, width: rowWidth, height: Self.sceneHeight * unit)
     }
 
-    /// The shelves wholly in view when the wall is scrolled `offset` down from its top. The
-    /// board hides a shelf that is only partly in view.
+    /// The shelves she can touch when the wall is scrolled `offset` down from its top: those
+    /// at least half shown. The wall can rest between stops, so a shelf faded only a little
+    /// still takes a tap or a seed.
     func shelvesInView(atOffset offset: CGFloat) -> Range<Int> {
-        let shown = (0..<shelves).filter {
-            rowTop($0) - offset >= -Self.slack && rowTop($0) + rowHeight - offset <= viewport + Self.slack
-        }
+        range { presence(of: $0, atOffset: offset) >= 0.5 }
+    }
+
+    /// The shelves wholly in view at `offset`. The board hides a shelf that is only partly in view.
+    private func wholeShelves(atOffset offset: CGFloat) -> Range<Int> {
+        range { rowTop($0) - offset >= -Self.slack && rowTop($0) + rowHeight - offset <= viewport + Self.slack }
+    }
+
+    private func range(of included: (Int) -> Bool) -> Range<Int> {
+        let shown = (0..<shelves).filter(included)
         guard let lowest = shown.first, let highest = shown.last else { return 0..<0 }
         return lowest..<(highest + 1)
     }
@@ -180,7 +188,7 @@ struct GardenLayout: Equatable {
     /// a shelf that arrives or leaves fades as it slides. Past either end the shelves show as they do at that end.
     func presence(of shelf: Int, atOffset offset: CGFloat) -> CGFloat {
         let stops = stops
-        func shows(at stop: CGFloat) -> CGFloat { shelvesInView(atOffset: stop).contains(shelf) ? 1 : 0 }
+        func shows(at stop: CGFloat) -> CGFloat { wholeShelves(atOffset: stop).contains(shelf) ? 1 : 0 }
         guard let next = stops.firstIndex(where: { $0 >= offset }) else { return shows(at: maxOffset) }
         guard next > 0 else { return shows(at: 0) }
         let share = (offset - stops[next - 1]) / (stops[next] - stops[next - 1])
