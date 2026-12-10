@@ -23,7 +23,7 @@ func target(_ rig: PlantRig) -> (chain: RigChain, d: Double) {
 
 func point(_ rig: PlantRig, _ c: RigChain, _ d: Double) -> Vec2 { let p = rig.pointAt(c, d); return Vec2(x: p.x, y: p.y) }
 
-struct Measure { var follow = 0.0, gain = 0.0, kick = 0.0, swings = 0, settle = 0.0, grip = "" }
+struct Measure { var follow = 0.0, gain = 0.0, kick = 0.0, swings = 0, settle = 0.0, grip = "", slipAt = 0.0 }
 
 func run(_ kind: PlantKind, _ script: (Vec2, Vec2, PlantRig) -> [Sample?]) throws -> Measure {
     let rig = try PlantRig(kind: kind, parts: parts, growth: 4, dryness: 0)
@@ -59,11 +59,14 @@ func run(_ kind: PlantKind, _ script: (Vec2, Vec2, PlantRig) -> [Sample?]) throw
                 let p = point(rig, rig.chains[g.chain], g.distance), want = g.finger + g.offset
                 r.follow = hypot(p.x - want.x, p.y - want.y)
                 r.grip = "held"
-            case .letGo?: r.grip = "slip"
+            case .letGo?: r.grip = String(format: "slip after %.0f", r.slipAt)
             case .brushing?, nil: r.grip = "brush"
             }
         }
+        let wasHolding: Bool
+        if case .holding? = rig.hold { wasHolding = true } else { wasHolding = false }
         rig.step(dt: dt, time: clock, wind: 0, finger: finger)
+        if wasHolding, case .letGo? = rig.hold { r.slipAt = travel }
         rig.pose()
         series.append(zip(tips(rig), rest).map { now, was in now.flatMap { n in was.map { n - $0 } } ?? .zero })
     }

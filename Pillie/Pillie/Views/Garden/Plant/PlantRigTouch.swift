@@ -51,45 +51,54 @@ extension PlantRig {
         return best.map(RigHold.holding) ?? .brushing
     }
 
-    /// One substep of a held spot following the finger, `share` of the way through the frame. Along a leaf or stalk
-    /// the spot slides under the finger; across it the spot is carried, by a point constraint on the speeds of every
-    /// joint between it and the root, each giving by its inertia, so the plant bends where it is light and barely
-    /// where it carries weight. Returns how far the spot is from where the finger carries it.
-    func carry(_ grip: inout RigGrip, to finger: RigFinger, at share: Double, dt: Double) -> Double {
+    /// The finger holds the plant, or is close enough to brush it.
+    func feels(_ finger: RigFinger) -> Bool {
+        switch hold {
+        case .holding: true
+        case .letGo: false
+        case .brushing, nil: if case .holding = grab(finger) { true } else { false }
+        }
+    }
+
+    /// One substep of a held spot following the finger, `share` of the way through the frame. Along a leaf or stalk the
+    /// spot slides under the finger; across it the joints between the spot and the root turn to put it under the finger,
+    /// each by the inverse of its inertia, so a light leaf gives first and a heavy stem last. The finger damps what it
+    /// holds, so a let-go plant swings back from where it was bent and is not thrown. Returns how far the spot still is
+    /// from the finger once the joints have turned: more than a whisker means the plant cannot reach.
+    func carry(_ grip: inout RigGrip, to finger: RigFinger, at share: Double) -> Double {
         fk()
-        let h = dt / 4, held = chains[grip.chain]
+        let held = chains[grip.chain]
         let target = grip.finger + (finger.position - grip.finger) * share + grip.offset
-        var speed = (finger.position - grip.finger) / dt
         if let slide = grip.slide {
             let q = pointAt(held, grip.distance), t = Vec2(x: sin(q.a), y: -cos(q.a))
             grip.distance = clamp(grip.distance + (target.x - q.x) * t.x + (target.y - q.y) * t.y, slide.lowerBound, slide.upperBound)
-            speed = speed - t * (speed.x * t.x + speed.y * t.y)
         }
         let p = pointAt(held, grip.distance), gap = target - Vec2(x: p.x, y: p.y)
         var joints: [(chain: RigChain, i: Int, j: Vec2)] = []
-        var v = Vec2.zero, kxx = 0.0, kxy = 0.0, kyy = 0.0
+        var kxx = 0.0, kxy = 0.0, kyy = 0.0
         var cc: RigChain? = held, dd = grip.distance
         while let c = cc {
             for i in 0..<min(c.n, rigIndex(dd / c.seg, upper: c.n) + 1) {
                 let j = Vec2(x: c.py[i] - p.y, y: p.x - c.px[i]), w = 1 / c.inertia[i]
                 joints.append((c, i, j))
-                v = v + j * c.om[i]
                 kxx += j.x * j.x * w; kxy += j.x * j.y * w; kyy += j.y * j.y * w
             }
             dd = c.at
             cc = c.parent
         }
-        // Closes a quarter of the gap each substep: firm under the finger without ringing.
-        let want = speed + gap * (0.25 / h) - v
-        // Damps the directions the joints can barely move the spot in, so a plant at full stretch stalls and slips
-        // instead of folding a leaf in half to keep up.
-        let eps = (kxx + kyy) * 0.2 + 1e-12
+        // Just enough to keep the solve finite where no joint can move the spot; more holds the stem still.
+        let eps = (kxx + kyy) * 0.002 + 1e-12
         let a = kxx + eps, b = kxy, d = kyy + eps, det = a * d - b * b
-        let lx = (d * want.x - b * want.y) / det, ly = (a * want.y - b * want.x) / det
+        // Most of the gap each substep: under the finger within a frame, without overshooting the linear guess.
+        let gx = gap.x * 0.8, gy = gap.y * 0.8
+        let lx = (d * gx - b * gy) / det, ly = (a * gy - b * gx) / det
         for (c, i, j) in joints {
-            c.om[i] = clamp(c.om[i] + (j.x * lx + j.y * ly) / c.inertia[i], -40, 40)
+            c.th[i] = clamp(c.th[i] + (j.x * lx + j.y * ly) / c.inertia[i], c.rest[i] - c.spring.lim, c.rest[i] + c.spring.lim)
+            c.om[i] *= 0.5
         }
-        return hypot(gap.x, gap.y)
+        fk()
+        let now = pointAt(held, grip.distance)
+        return hypot(target.x - now.x, target.y - now.y)
     }
 
     /// The fingertip is a solid ball, and whatever it meets has to bend out of its way.

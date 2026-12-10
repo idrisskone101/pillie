@@ -45,6 +45,8 @@ final class GardenScene {
     @ObservationIgnored private var displayScale: CGFloat = 3
     @ObservationIgnored private var calmMotion = false
     @ObservationIgnored private var finger: Finger?
+    /// This touch has held or brushed a plant, so it is not a flick along the shelf.
+    @ObservationIgnored private(set) var fingerMetPlant = false
     @ObservationIgnored private var gust: Gust?
     @ObservationIgnored private var rain: GardenRain?
     @ObservationIgnored private var nextGust: TimeInterval = 2.5
@@ -253,7 +255,9 @@ final class GardenScene {
             let wind = gust.map { $0.shelf == index / Garden.potsPerShelf ? $0.strength(at: pot.placement.soil.x, width: Double(layout.width), time: time) : 0 } ?? 0
             let tip = fingertip(over: pot)
             let rained = isRainedOn(pot, shelf: index / Garden.potsPerShelf)
-            if let still = pot.still, tip == nil, !rained, wind < 0.02 {
+            // A finger that holds nothing and brushes nothing leaves the plant a picture.
+            let felt = tip.map(pot.rig.feels) ?? false
+            if let still = pot.still, !felt, !rained, wind < 0.02 {
                 // One picture a frame, so stepping closer never draws five plants in one frame.
                 if still.detail != detail(of: index), !isSharpening {
                     isSharpening = true
@@ -262,9 +266,12 @@ final class GardenScene {
                 continue
             }
             pot.still = nil
-            if pot.rig.step(dt: dt, time: time, wind: wind, finger: tip, floor: pot.placement.floor) { feedback.brush() }
+            if pot.rig.step(dt: dt, time: time, wind: wind, finger: tip, floor: pot.placement.floor) {
+                feedback.brush()
+                if tip != nil { fingerMetPlant = true }
+            }
             soak(index, pot, dt: dt)
-            pot.calmFor = pot.rig.isCalm && tip == nil && !rained && wind < 0.02 ? pot.calmFor + dt : 0
+            pot.calmFor = pot.rig.isCalm && !felt && !rained && wind < 0.02 ? pot.calmFor + dt : 0
             awake.append((index, pot))
         }
         finger?.landed = false
@@ -276,7 +283,7 @@ final class GardenScene {
             if pot.calmFor > 0.4, pot.rig.loose.isEmpty { pot.still = picture(of: pot, detail: detail(of: index)) }
         }
         frame &+= 1
-        if awake.allSatisfy({ $0.pot.still != nil }), !isSharpening, !isFading, water.drops.isEmpty, water.specks.isEmpty, finger == nil, can == nil, gust == nil, rain == nil, time >= marksMoveUntil, cutLines == cutLinesTarget { rest() }
+        if awake.allSatisfy({ $0.pot.still != nil }), !isSharpening, !isFading, water.drops.isEmpty, water.specks.isEmpty, can == nil, gust == nil, rain == nil, time >= marksMoveUntil, cutLines == cutLinesTarget { rest() }
     }
 
     /// Stops the clock until the next gust is due.
@@ -336,13 +343,18 @@ final class GardenScene {
     // MARK: - Finger
 
     func touch(at point: CGPoint, velocity: CGVector) {
-        if finger == nil { feedback.prepare() }
+        if finger == nil {
+            feedback.prepare()
+            fingerMetPlant = false
+        }
         finger = Finger(point: point, velocity: velocity, landed: finger?.landed ?? true)
         wake()
     }
 
     func liftFinger() {
         finger = nil
+        // A plant left as a picture never stepped without the finger, so it lets go here.
+        for pot in pots.values { pot.rig.lift() }
     }
 
     private func fingertip(over pot: Pot) -> RigFinger? {

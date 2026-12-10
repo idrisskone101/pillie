@@ -120,7 +120,7 @@ final class PlantRig {
                 switch hold {
                 case .brushing: if push(finger) { met = true }
                 case .holding(var grip):
-                    gap = carry(&grip, to: finger, at: Double(k + 1) / 4, dt: dt)
+                    gap = max(gap, carry(&grip, to: finger, at: Double(k + 1) / 4))
                     hold = .holding(grip)
                 case .letGo, nil: break
                 }
@@ -130,19 +130,23 @@ final class PlantRig {
         if case .holding(var grip) = hold, let finger {
             grip.finger = finger.position
             // The spot has left the fingertip's pad: the plant met a limit it cannot bend past, or the finger ran off a tip.
-            let slipped = gap > finger.radius * 0.75
+            // A quarter of the pad lets go before a stretched stem stores enough to whip back hard.
+            let slipped = gap > finger.radius * 0.25
             hold = slipped ? .letGo : .holding(grip)
             if slipped { met = true }
         }
-        if finger == nil {
-            touching.removeAll()
-            hold = nil
-        }
+        if finger == nil { lift() }
         for (c, was) in zip(chains, before) {
             c.swing = (0..<c.n).reduce(0) { max($0, abs(c.th[$1] - was[$1])) } / dt
         }
         fk()
         return met
+    }
+
+    /// The finger is up.
+    func lift() {
+        touching.removeAll()
+        hold = nil
     }
 
     /// Every joint, petal and fruit has stopped moving, no bead is rolling, nothing is falling or growing back,

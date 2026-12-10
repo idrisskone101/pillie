@@ -113,7 +113,7 @@ resting plants' pictures that much sharper (`GardenScene.look(at:)`).
 
 Up close a drag that starts on the pots or the board slides the shelf point for point and
 settles on the nearest pot (a flick goes one pot on). A drag that starts above the soil pushes
-the plants, and a quick flick there also goes one pot on. The can pours the same way, and a
+the plants, and a quick flick there that touches no plant also goes one pot on. The can pours the same way, and a
 tap on it still waters every plant.
 
 - Up close: `#gardenCloserTitle` ("Shelf 2"), `#gardenCloserBack`, a label under each planted

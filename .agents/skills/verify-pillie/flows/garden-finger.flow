@@ -3,8 +3,9 @@
 # the finger, and a finger that lands in the air brushes through the leaves. The recording holds
 # the moves; the shots are taken after each lift, once the plant has settled.
 #
-# Points on the 402 pt simulator. The leaf the press and the pull land on is 236,612, out to the
-# right of the stem; the brush crosses the plant at y 560 from the left edge.
+# Points on the 402 pt simulator. The leaf the press and the pull land on is 226,512, out to the
+# right of the stem; the brush crosses the plant at y 520 from the left edge and, having met the
+# plant, leaves the shelf on the same pot.
 launch
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
@@ -20,67 +21,67 @@ sleep 2
 shot before
 
 record start
-touch -x 236 -y 612 --down
+touch -x 226 -y 512 --down
 sleep 0.8
-touch -x 236 -y 612 --up
+touch -x 226 -y 512 --up
 sleep 1.5
 shot after-press
 expect text "Shelf 2"
 
-touch -x 236 -y 612 --down
+touch -x 226 -y 512 --down
 sleep 0.2
-touch -x 242 -y 608 --down
+touch -x 232 -y 508 --down
 sleep 0.04
-touch -x 249 -y 603 --down
+touch -x 239 -y 503 --down
 sleep 0.04
-touch -x 255 -y 599 --down
+touch -x 245 -y 499 --down
 sleep 0.04
-touch -x 261 -y 595 --down
+touch -x 251 -y 495 --down
 sleep 0.04
-touch -x 268 -y 590 --down
+touch -x 258 -y 490 --down
 sleep 0.04
-touch -x 274 -y 586 --down
+touch -x 264 -y 486 --down
 sleep 0.04
-touch -x 280 -y 582 --down
+touch -x 270 -y 482 --down
 sleep 0.04
-touch -x 287 -y 577 --down
+touch -x 277 -y 477 --down
 sleep 0.04
-touch -x 293 -y 573 --down
+touch -x 283 -y 473 --down
 sleep 0.04
-touch -x 299 -y 569 --down
+touch -x 289 -y 469 --down
 sleep 0.04
-touch -x 306 -y 564 --down
+touch -x 296 -y 464 --down
 sleep 0.04
-touch -x 312 -y 560 --down
+touch -x 302 -y 460 --down
 sleep 0.04
 sleep 0.8
-touch -x 312 -y 560 --up
+touch -x 302 -y 460 --up
 sleep 2
 shot after-pull
 expect text "Shelf 2"
 
-touch -x 30 -y 560 --down
-touch -x 65 -y 560 --down
+touch -x 30 -y 520 --down
+touch -x 65 -y 520 --down
 sleep 0.016
-touch -x 100 -y 560 --down
+touch -x 100 -y 520 --down
 sleep 0.016
-touch -x 135 -y 560 --down
+touch -x 135 -y 520 --down
 sleep 0.016
-touch -x 170 -y 560 --down
+touch -x 170 -y 520 --down
 sleep 0.016
-touch -x 205 -y 560 --down
+touch -x 205 -y 520 --down
 sleep 0.016
-touch -x 240 -y 560 --down
+touch -x 240 -y 520 --down
 sleep 0.016
-touch -x 275 -y 560 --down
+touch -x 275 -y 520 --down
 sleep 0.016
-touch -x 310 -y 560 --down
+touch -x 310 -y 520 --down
 sleep 0.016
-touch -x 345 -y 560 --down
+touch -x 345 -y 520 --down
 sleep 0.016
-touch -x 380 -y 560 --down
+touch -x 380 -y 520 --down
 sleep 0.016
-touch -x 380 -y 560 --up
+touch -x 380 -y 520 --up
 sleep 2
 record stop
 shot after-brush
