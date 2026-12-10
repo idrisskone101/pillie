@@ -284,6 +284,7 @@ private struct MainTabs: View {
         #endif
         #if DEBUG || PILLIE_FRAME_PROBE
         .task {
+            TabSwitchFrameProbe.shared.startWatch()
             if TabSwitchFrameProbe.isLoopRequested {
                 await TabSwitchFrameProbe.shared.runLoop { switchTab(to: $0) }
                 return
