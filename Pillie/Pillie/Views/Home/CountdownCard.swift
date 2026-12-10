@@ -368,7 +368,9 @@ private struct CountdownDial: View {
                 dish(136)
                     .modifier(ReportsSpot(spot: spot, photo: photo.assetName))
                     .padding(12)
-                if !holdsRing { badge }
+                // The hand invites a tap, so it goes when the dish is not a button:
+                // board 5G's card offers nothing of its own (ENG-321).
+                if !holdsRing, onTap != nil || dial == .logged { badge }
             }
         }
         .frame(width: Self.size, height: Self.size, alignment: .topLeading)
