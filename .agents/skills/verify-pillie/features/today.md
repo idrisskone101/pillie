@@ -115,6 +115,16 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   `#plusSetupStep_<name>`, buttons `#plusSetupSkip` / `#plusSetupPrimary`,
   and Done `#plusSetupDone`. While the trial runs, the strip replaces the
   "You haven't set up app blocking yet" card.
+- `today-missed-dose-page` (ENG-315, behind `MissedDoseSwitch`, off until
+  ENG-323): "It happens. Here's where to check." Names what was missed, then
+  one white ticket with a row per public source for the country and method
+  (`#missedDoseSource.<url>`, opens Safari), "Ask a pharmacist", the leaflet
+  where there is no link, and the country helpline (`#missedDoseHelpline`,
+  AU/NZ). `#missedDoseClose` closes it. Debug link
+  `pillie://debug/missed-dose/page?country=CA&label=pill&n=17&ago=1`
+  (`label` pill, pills, new_pack, patch, patch_off, new_patch, ring_out,
+  new_ring, your_pill, your_patch, your_ring; `country=none` for no country).
+  Its "Where to check" line (`#missedDoseLine`) is placed by later tickets.
 
 ## How to get to it (user POV)
 
@@ -196,6 +206,11 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   and late cards in Arabic, then real Home on a late pill with
   `picks=4,2` ("4 apps and 2 categories / stay paused until you check in")
   and `picks=1` ("stays paused").
+- `flows/missed-dose-page.flow` — the missed dose page for Canada, the US
+  (two links), the UK ring, Australia (helpline), an Australian patch with
+  no link, no country, and French in Canada; then Close.
+- `flows/missed-dose-page-large-text.flow` — the same page at the largest
+  text size, scrolled to its fine print.
 - `flows/today-late-missed.flow` — pins the clock to midday, then
   `/trial-eve-of-break` leaves pill 21 untaken past its reminder: the tile is
   late, the "Late" tag shows and the line reads "Still time until 8:00 AM

@@ -260,6 +260,7 @@ struct PillieApp: App {
     @State private var showFirstInterventionConfirmation = false
     #if DEBUG
     @State private var showsPackCardGallery = false
+    @State private var missedDosePageRequest: MissedDosePageRequest?
     /// `pillie://debug/pack-card?card=a2-late` shows that one card.
     @State private var packCardGalleryCard: String?
     @State private var iconGalleryRoute: PillieIconGalleryView.Route?
@@ -393,6 +394,7 @@ struct PillieApp: App {
                     FriendRecorderPresenter.present(.intro, locale: languagePreference.locale)
                 }
                 #if DEBUG
+                .missedDosePage($missedDosePageRequest)
                 .fullScreenCover(isPresented: $showsPackCardGallery) {
                     PackCardGalleryView(only: packCardGalleryCard)
                 }
@@ -605,6 +607,8 @@ struct PillieApp: App {
             GardenStore.act(url)
         case "/missed-dose":
             MissedDoseSwitch.open(url)
+        case "/missed-dose/page":
+            missedDosePageRequest = MissedDosePageDebugLink.request(url, now: PillieClock.now, calendar: .current)
         case "/posthog-smoke":
             ProductAnalyticsTelemetry.live.appLaunched(source: .home)
             ProductAnalyticsTelemetry.live.onboardingStarted(step: .welcome)

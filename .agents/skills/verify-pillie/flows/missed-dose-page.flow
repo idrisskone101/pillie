@@ -1,0 +1,51 @@
+# The missed dose page (ENG-315), opened by its debug link for each page it can show:
+# Canada (one source), the US (two), the UK ring, Australia (helpline), a patch with no
+# link, no country at all, and French in Canada. Each shot waits for a string only that
+# page has. Close returns to Home. The link turns MissedDoseSwitch on, so the flow turns it
+# off again at the end.
+launch
+openurl pillie://debug/plus-home?lang=en
+wait id tabBarToday 15
+
+openurl "pillie://debug/missed-dose/page?country=CA&label=pill&n=17&ago=1&lang=en"
+wait id missedDoseClose 10
+wait text "Stay on Schedule" 10
+sleep 1
+shot canada-pill
+
+openurl "pillie://debug/missed-dose/page?country=US&label=pills&first=16&last=17&lang=en"
+wait text "Mini pill (progestin only)" 10
+sleep 1
+shot us-pills
+
+openurl "pillie://debug/missed-dose/page?country=GB&label=ring_out&ago=2&lang=en"
+wait text "Vaginal ring" 10
+sleep 1
+shot uk-ring
+
+openurl "pillie://debug/missed-dose/page?country=AU&label=pill&n=5&lang=en"
+wait text "Call 1800 022 222" 10
+sleep 1
+shot australia-pill
+
+openurl "pillie://debug/missed-dose/page?country=AU&label=patch&n=2&lang=en"
+wait text "The leaflet in your pack" 10
+sleep 1
+shot australia-patch-no-link
+
+openurl "pillie://debug/missed-dose/page?country=none&label=new_pack&ago=3&lang=en"
+wait text "They can tell you which pill you take" 10
+sleep 1
+shot no-country
+
+openurl "pillie://debug/missed-dose/page?country=CA&label=new_ring&ago=1&lang=fr"
+wait text "SOGC" 10
+sleep 1
+shot canada-french
+
+tap --id missedDoseClose
+gone id missedDoseClose 10
+shot closed
+
+openurl pillie://debug/missed-dose?switch=off
+sleep 1
