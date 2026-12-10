@@ -17,9 +17,9 @@ wait id developerMissedDoseSwitch 10
 shot developer-menu-switch-off
 
 openurl pillie://debug/missed-dose?switch=on
-sleep 1
+sleep 2
 shot developer-menu-switch-on
 
 openurl pillie://debug/missed-dose?switch=off
-sleep 1
+sleep 2
 shot developer-menu-switch-off-again
