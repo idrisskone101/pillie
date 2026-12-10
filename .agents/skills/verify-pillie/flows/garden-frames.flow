@@ -22,7 +22,7 @@ sleep 2
 swipe --start-x 30 --start-y 560 --end-x 370 --end-y 560 --duration 0.8
 swipe --start-x 370 --start-y 540 --end-x 30 --end-y 540 --duration 0.8
 sleep 4
-tap --id gardenPot7
+tap --id gardenPot17
 wait id gardenCloserBack 10
 sleep 3
 swipe --start-x 330 --start-y 600 --end-x 60 --end-y 600 --duration 0.6
