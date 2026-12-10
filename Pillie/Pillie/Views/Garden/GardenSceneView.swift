@@ -194,16 +194,14 @@ private struct GardenLockRow: View {
     }
 }
 
-/// A white chip on the wall: the lock chip and the pins that say how many shelves are out of view.
+/// A white chip on the wall: the lock chip.
 struct GardenWallChip: View {
     let icon: PillieIcon.Glyph
-    var upsideDown = false
     let text: String
 
     var body: some View {
         HStack(spacing: 6) {
             PillieIcon(icon, size: 13)
-                .rotationEffect(.degrees(upsideDown ? 180 : 0))
             Text(text)
                 .font(.pillie(13, weight: .bold))
                 .lineLimit(1)

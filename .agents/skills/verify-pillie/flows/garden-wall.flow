@@ -40,7 +40,7 @@ shot half-planted-wall
 openurl pillie://debug/garden?full=1
 wait id gardenPot29 10
 wait id gardenShelvesAbove 10
-expect text "2 more shelves above"
+expect label "2 more shelves above"
 expect-not id gardenShelvesBelow
 expect-not id gardenLockChip
 expect label "Tomato, Ripe"
