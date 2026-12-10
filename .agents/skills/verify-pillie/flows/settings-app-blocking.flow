@@ -115,6 +115,10 @@ openurl "pillie://debug/blocking-picks?picks=0&lang=ja"
 tap --label 設定
 wait id settingsLanguageRow
 gesture scroll-down
+# Settings is still scrolled from the steps above, so this lands on the bottom of the list, where
+# the Garden group has pushed this row under the top edge. Come back up to it.
+swipe --start-x 200 --start-y 400 --end-x 200 --end-y 560 --duration 0.6
+sleep 1
 wait id settingsAppBlockingRow
 shot ja-settings-row
 tap --id settingsAppBlockingRow
