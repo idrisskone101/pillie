@@ -7,6 +7,8 @@ struct GardenCloserView<Tray: View>: View {
     let closer: GardenCloser
     let scene: GardenScene
     let garden: Garden
+    /// The wall's window. A shelf dipping under a finger, or settling back, stays inside it.
+    let wallClip: CGRect
     /// What VoiceOver does to a pot from its actions, as on the wall.
     let perform: (GardenPotAction, Int) -> Void
     @ViewBuilder let tray: Tray
@@ -18,7 +20,7 @@ struct GardenCloserView<Tray: View>: View {
         if let closeUp = closer.closeUp {
             ZStack {
                 GardenCloserShelf(
-                    closer: closer, scene: scene, closeUp: closeUp, column: closer.column, wallOrigin: scene.origin,
+                    closer: closer, scene: scene, closeUp: closeUp, column: closer.column, wallOrigin: scene.origin, wallClip: wallClip,
                     drawsWater: closer.isNear, travel: closer.travel, press: closer.press, slide: closer.slide
                 )
                 .opacity(closer.shelfOpacity)
@@ -224,6 +226,7 @@ private struct GardenCloserShelf: View, Animatable {
     let closeUp: GardenCloseUp
     let column: Int
     let wallOrigin: CGPoint
+    let wallClip: CGRect
     let drawsWater: Bool
     var travel: CGFloat
     var press: CGFloat
@@ -243,6 +246,9 @@ private struct GardenCloserShelf: View, Animatable {
         let _ = closer.drawnSlide = slide
         Canvas { context, _ in
             _ = scene.frame
+            // On the wall, as under a finger or a scroll that took over from one, the shelf is
+            // part of the wall and never crosses the tray. Once it travels, it is free.
+            if travel == 0, !wallClip.isNull { context.clip(to: Path(wallClip)) }
             let wall = context
             context.translateBy(x: camera.offset.x, y: camera.offset.y)
             context.scaleBy(x: camera.scale, y: camera.scale)

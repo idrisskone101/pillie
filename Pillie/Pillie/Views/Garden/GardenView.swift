@@ -16,6 +16,8 @@ struct GardenView: View {
     @State private var closer = GardenCloser()
     @State private var screen = CGSize.zero
     @State private var layout = GardenLayout.empty
+    /// What the wall shows, with the room above it, in the Garden tab's space.
+    @State private var wallClip = CGRect.null
     /// Changes only when a shelf comes wholly into view or leaves it, so a scroll lays the wall
     /// out a few times, not every frame. The canvas alone is drawn every frame of a scroll.
     @State private var shelvesInView: Range<Int> = 0..<0
@@ -70,7 +72,7 @@ struct GardenView: View {
         .opacity(closer.wallOpacity)
         .allowsHitTesting(!closer.isNear)
         .accessibilityHidden(closer.isNear)
-        .overlay { GardenCloserView(closer: closer, scene: scene, garden: garden, perform: perform) { tray(isUpClose: true) } }
+        .overlay { GardenCloserView(closer: closer, scene: scene, garden: garden, wallClip: wallClip, perform: perform) { tray(isUpClose: true) } }
         .onGeometryChange(for: CGSize.self) { $0.size } action: { screen = $0 }
         .coordinateSpace(.named(Self.space))
         .overlay(alignment: .topLeading) { floatingCan }
@@ -260,6 +262,9 @@ struct GardenView: View {
                 Rectangle()
             }
             .padding(.top, -Self.headroom)
+        }
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.space)) } action: { frame in
+            wallClip = CGRect(x: frame.minX, y: frame.minY - Self.headroom, width: frame.width, height: frame.height + Self.headroom)
         }
         .overlay(alignment: .top) { topPin }
         .overlay(alignment: .trailing) { shelfRail }
