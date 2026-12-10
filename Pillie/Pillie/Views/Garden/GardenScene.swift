@@ -98,6 +98,8 @@ final class GardenScene {
     private struct Finger {
         var point: CGPoint
         var velocity: CGVector
+        /// Touched down since the last frame, so a plant under it takes hold of it.
+        var landed: Bool
     }
 
     /// A breath of wind crossing one shelf.
@@ -265,6 +267,7 @@ final class GardenScene {
             pot.calmFor = pot.rig.isCalm && tip == nil && !rained && wind < 0.02 ? pot.calmFor + dt : 0
             awake.append((index, pot))
         }
+        finger?.landed = false
         let shelves = (0..<layout.shelves).map { Double(layout.surfaceY(shelf: $0)) + 3 }
         let plants = pots.map { GardenWater.Plant(rig: $0.value.rig, at: $0.value.placement, shelf: $0.key / Garden.potsPerShelf) }
         feedback.patter(water.step(dt: dt, plants: plants, shelves: shelves).landings, over: dt)
@@ -334,7 +337,7 @@ final class GardenScene {
 
     func touch(at point: CGPoint, velocity: CGVector) {
         if finger == nil { feedback.prepare() }
-        finger = Finger(point: point, velocity: velocity)
+        finger = Finger(point: point, velocity: velocity, landed: finger?.landed ?? true)
         wake()
     }
 
@@ -348,7 +351,8 @@ final class GardenScene {
         return RigFinger(
             position: pot.placement.rigPoint(Vec2(x: Double(finger.point.x), y: Double(finger.point.y))),
             velocity: Vec2(x: Double(finger.velocity.dx) / scale, y: Double(finger.velocity.dy) / scale),
-            radius: Self.fingerRadius / scale
+            radius: Self.fingerRadius / scale,
+            landed: finger.landed
         )
     }
 

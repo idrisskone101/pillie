@@ -1,0 +1,92 @@
+# Plants follow the finger (ENG-308), up close on the middle pot of shelf 2 (a tomato). The
+# finger reaches the plant where it lands: a press on a leaf holds it still, a drag pulls it with
+# the finger, and a finger that lands in the air brushes through the leaves. The recording holds
+# the moves; the shots are taken after each lift, once the plant has settled.
+#
+# Points on the 402 pt simulator. The leaf the press and the pull land on is 236,612, out to the
+# right of the stem; the brush crosses the plant at y 560 from the left edge.
+launch
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+
+openurl "pillie://debug/garden?shelves=4&planted=20"
+wait id gardenPot19 10
+wait label "Tomato, Sprout" 10
+sleep 2
+tap --id gardenPot7
+wait id gardenCloserTitle 10
+wait id gardenCloserDots 10
+sleep 2
+shot before
+
+record start
+touch -x 236 -y 612 --down
+sleep 0.8
+touch -x 236 -y 612 --up
+sleep 1.5
+shot after-press
+expect text "Shelf 2"
+
+touch -x 236 -y 612 --down
+sleep 0.2
+touch -x 242 -y 608 --down
+sleep 0.04
+touch -x 249 -y 603 --down
+sleep 0.04
+touch -x 255 -y 599 --down
+sleep 0.04
+touch -x 261 -y 595 --down
+sleep 0.04
+touch -x 268 -y 590 --down
+sleep 0.04
+touch -x 274 -y 586 --down
+sleep 0.04
+touch -x 280 -y 582 --down
+sleep 0.04
+touch -x 287 -y 577 --down
+sleep 0.04
+touch -x 293 -y 573 --down
+sleep 0.04
+touch -x 299 -y 569 --down
+sleep 0.04
+touch -x 306 -y 564 --down
+sleep 0.04
+touch -x 312 -y 560 --down
+sleep 0.04
+sleep 0.8
+touch -x 312 -y 560 --up
+sleep 2
+shot after-pull
+expect text "Shelf 2"
+
+touch -x 30 -y 560 --down
+touch -x 65 -y 560 --down
+sleep 0.016
+touch -x 100 -y 560 --down
+sleep 0.016
+touch -x 135 -y 560 --down
+sleep 0.016
+touch -x 170 -y 560 --down
+sleep 0.016
+touch -x 205 -y 560 --down
+sleep 0.016
+touch -x 240 -y 560 --down
+sleep 0.016
+touch -x 275 -y 560 --down
+sleep 0.016
+touch -x 310 -y 560 --down
+sleep 0.016
+touch -x 345 -y 560 --down
+sleep 0.016
+touch -x 380 -y 560 --down
+sleep 0.016
+touch -x 380 -y 560 --up
+sleep 2
+record stop
+shot after-brush
+expect text "Shelf 2"
+expect id gardenCloserDots
+
+tap --id gardenCloserBack
+gone id gardenCloserTitle 10
+wait id gardenStatus 10
