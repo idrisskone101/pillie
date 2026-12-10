@@ -11,7 +11,7 @@ How to read it:
 
 Two things to know before reading the rows:
 
-1. The seed row on the pill taken screen is in the accessibility outline with the right words in every case, yet it is not painted in most screenshots (rows 6, 7 and 36). The tap on it was fixed in the flow by #490 and `garden-pill-row.flow` passes since. The paint is another thread's screen, so it is marked here and left alone.
+1. The seed row on the pill taken screen is in the accessibility outline with the right words in every case, but most screenshots (rows 6, 7 and 36) were taken as the label appeared, before the row had faded in, so the picture does not show it. Row 21b does show it. The words are checked by the flow; the look of the row is not proven by these pictures.
 2. `garden-shears.flow` fails its first step (the drag cut up close), on this branch and on redesign before it. See row 40.
 
 ## Starting out
@@ -19,7 +19,7 @@ Two things to know before reading the rows:
 | # | Case | Result | How it was proven | Screenshot | Board |
 |---|---|---|---|---|---|
 | 1 | First visit, nothing planted | Pass | Flow `garden-first`: one shelf, five "Empty pot", "Seeds, 5", hint "You have 5 seeds, A daisy costs 5. Tap Seeds." Also seen on a real fresh install in Release (see the report). | `01-01-first-visit.jpg` | 13 |
-| 2 | A full can and nothing planted | Pass | Flow `garden-first`: "Nothing to water, Plant a seed first", can reads Full. Pill screen: outline label "1 seed earned, You have 6. A daisy costs 5." in `garden-pill-row` (row not painted, see note 1). | `02-05-full-can-empty-pots.jpg`, `02b-06-nothing-planted.jpg` | 13 |
+| 2 | A full can and nothing planted | Pass | Flow `garden-first`: "Nothing to water, Plant a seed first", can reads Full. Pill screen: outline label "1 seed earned, You have 6. A daisy costs 5." in `garden-pill-row` (shot too early to show it, see note 1). | `02-05-full-can-empty-pots.jpg`, `02b-06-nothing-planted.jpg` | 13 |
 | 3 | Updating with a streak already running | Pass | Flow `garden-first` with an 86-day streak: 25 pots, "5 shelves open, Your 86 days count", "Seeds, 5". | `03-04-head-start.jpg` | 13 |
 | 4 | Patch or ring instead of the pill | Pass | Flow `garden-first`: "Can is full, Patch on, day 3 of 7" and "Ring in, day 10 of 21" with nothing logged, on a sample and on a real patch schedule. The four missed changes rule: test "Patch and ring: a missed change is one missed day, and the days after it rest". | `04-07-patch-day.jpg`, `04b-08-ring-day.jpg`, `04c-10-real-patch-day.jpg` | 13 |
 | 5 | First visit during a break week | Pass | Flow `garden-first`: "Resting, Seeds planted today wait for water", can reads Resting. | `05-06-first-visit-on-a-break.jpg` | 10 |
@@ -28,8 +28,8 @@ Two things to know before reading the rows:
 
 | # | Case | Result | How it was proven | Screenshot | Board |
 |---|---|---|---|---|---|
-| 6 | Pill taken | Pass, with note 1 | Flow `garden-follows-log`: after the real Take pill the seed chip goes up by one and the can reads Full. Pill screen label "1 seed earned, The watering can is full" is in the outline, not painted. | `06-02-pill-logged.jpg`, `06b-01-ordinary-day.jpg` | 1 |
-| 7 | Every seventh day in a row | Pass, with note 1 | Flow `garden-pill-row`: label "4 seeds earned, A week in a row. The can is full." in the outline, not painted. Test "Every seventh day: four seeds, a week in a row". | `07-02-seventh-day.jpg` | 2 |
+| 6 | Pill taken | Pass, with note 1 | Flow `garden-follows-log`: after the real Take pill the seed chip goes up by one and the can reads Full. Pill screen label "1 seed earned, The watering can is full" is in the outline; the shot is too early to show it. | `06-02-pill-logged.jpg`, `06b-01-ordinary-day.jpg` | 1 |
+| 7 | Every seventh day in a row | Pass, with note 1 | Flow `garden-pill-row`: label "4 seeds earned, A week in a row. The can is full." in the outline; the shot is too early to show it. Test "Every seventh day: four seeds, a week in a row". | `07-02-seventh-day.jpg` | 2 |
 | 8 | Water never poured, or half poured | Pass | New flow `garden-soak`: a daisy planted, check-in done, can left full. The next day the pot reads "Daisy, Sprout" and the can is empty again. | `08-01-can-full-not-poured.jpg`, `08b-02-soaked-in-overnight.jpg` | 3 |
 | 9 | Pill logged from the notification | Pass | Rule only. Tests "Pill logged from the notification" and "Pill logged from the notification while the app was closed". The flow `garden-follows-log` also logs through the notification path and finds the can full. | `09-07-logged-from-the-notification.jpg` | rule only |
 | 10 | Empty can dragged anyway | Pass | Flow `garden-water`: the can is dragged with no water, nothing pours, hint "Can is empty, Today's check-in fills it". | `10-09-empty-can-dragged.jpg` | 15 |
@@ -73,7 +73,7 @@ Two things to know before reading the rows:
 |---|---|---|---|---|---|
 | 34 | Locked shelf tapped | Pass | Flow `garden-shelves`: "Open shelf 2 now? It opens by itself in 7 days, at 7 days in a row. Or open it today for 15 seeds." | `34-01-shelf-sheet.jpg` | 16 |
 | 35 | Not enough seeds for the shelf | Pass | Flow `garden-shelves`: "Opening it today costs 15 seeds and you have 3.", button "12 more seeds". | `35-03-shelf-sheet-short.jpg` | 16 |
-| 36 | Shelf opened by the streak | Pass, with note 1 | Flow `garden-pill-row`: label "4 seeds earned, A new shelf is open" in the outline, not painted. Flow `garden-shelves`: the new shelf carries the "New shelf" mark once. | `36-03-shelf-opened.jpg`, `36b-04-new-shelf.jpg` | 16 |
+| 36 | Shelf opened by the streak | Pass, with note 1 | Flow `garden-pill-row`: label "4 seeds earned, A new shelf is open" in the outline; the shot is too early to show it. Flow `garden-shelves`: the new shelf carries the "New shelf" mark once. | `36-03-shelf-opened.jpg`, `36b-04-new-shelf.jpg` | 16 |
 | 37 | Streak ends | Pass | Tests "Streak ends" and "Streak ends: the shelves stay, the next needs a new streak or seeds". Extra run (`pillie://debug/garden?days=16&missed=4`): on the dead wall the three shelves the streak opened are still open, and the next reads "Opens at 30 days in a row, or 40 seeds". | `37-streak-ended-shelves-open.jpg` | 16 |
 | 38 | The sixth shelf | Pass | Flow `garden-shelves`: "Opens at 100 days in a row, or 85 seeds". Test "The sixth shelf". | `38-06-sixth-shelf.jpg` | 16 |
 | 39 | All six shelves full | Pass | Flows `garden-wall` and `garden-plant`: thirty pots, and the menu says "Thirty pots is the whole wall. Clear a pot to plant something new." | `39-03-full-wall.jpg`, `28-09-every-pot-full.jpg` | 14 |
