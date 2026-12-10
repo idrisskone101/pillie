@@ -124,7 +124,18 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   `pillie://debug/missed-dose/page?country=CA&label=pill&n=17&ago=1`
   (`label` pill, pills, new_pack, patch, patch_off, new_patch, ring_out,
   new_ring, your_pill, your_patch, your_ring; `country=none` for no country).
-  Its "Where to check" line (`#missedDoseLine`) is placed by later tickets.
+  Any screen opens it through `\.openMissedDosePage`; the root presents it.
+- `today-late-three-hours` (ENG-319, behind `MissedDoseSwitch`, off until
+  ENG-323): a dose reads on time for three hours after its reminder
+  (`LateGrace.threeHours`). Until then the card keeps its colour and its due
+  tag, with no Late tag. At three hours the amber card, the Late tag and the
+  white line "Over 3 hours late" arrive together, on the card's own 400 ms
+  drift. A check-in that late turns the card sage and keeps the line as
+  "Checked in 3 hours late" until midnight, whole hours rounded down. Both
+  lines are `#missedDoseLine` and open the page as "Your pill", "Your patch"
+  or "Your ring". No line on a day the time zone changed, or when the
+  check-in came from before ENG-313. Every pill, patch and ring task follows
+  the rule. With the switch off, late starts at the reminder as it does today.
 
 ## How to get to it (user POV)
 
@@ -217,6 +228,12 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   tomorrow". One live day later (`/fixed-now`) pill 21 is missed ("Pill 21
   not checked in yesterday"). Tapping its tile `#packTile.21` does nothing:
   a missed day stays missed on Home (ENG-257); History corrects it.
+- `flows/today-late-three-hours.flow` — pill 18 of 28 with `MissedDoseSwitch`
+  on and the clock pinned one hour, then 2 h 59, then 3 h past an 8:00 AM
+  reminder: coral with "Due 8:00 AM" twice, then amber with the Late tag and
+  "Over 3 hours late". The line opens the page as "Your pill". A check-in at
+  3 h turns the card sage and keeps "Checked in 3 hours late"; past midnight
+  the line is gone. Ends with the switch and the clock off.
 - `flows/today-blocking-card-return.flow` — on a Plus patch routine, the X
   hides the blocking card, a late change one live day on (`/fixed-now`)
   brings it back, and after a second X a missed change and a later late
