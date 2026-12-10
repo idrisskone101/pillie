@@ -1,0 +1,28 @@
+# A scroll on the garden wall never presses a shelf (ENG-311). The app logs "shelf N pressed"
+# when a shelf dips under a finger and "press cancelled" when that finger moves off, so
+# app.log holds no "pressed" line from the scrolls, then one from a held finger, which steps
+# closer.
+launch
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+
+openurl pillie://debug/garden?full=1
+wait id gardenPot29 10
+wait id gardenShelvesAbove 10
+sleep 2
+shot full-wall
+
+log start
+swipe --start-x 200 --start-y 420 --end-x 200 --end-y 700 --duration 0.4
+sleep 2
+wait id gardenShelvesBelow 10
+swipe --start-x 200 --start-y 700 --end-x 200 --end-y 420 --duration 0.4
+sleep 2
+expect-not id gardenCloserTitle
+shot after-scrolls
+
+touch -x 200 -y 600 --down --up --delay 0.6
+wait id gardenCloserTitle 10
+sleep 1
+log stop
+shot held-finger-steps-closer

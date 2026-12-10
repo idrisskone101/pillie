@@ -1,4 +1,5 @@
 import Observation
+import os
 import SwiftUI
 
 /// Stepping closer to a shelf and back (board section 7, timings from `docs/design/MOTION.md`).
@@ -103,6 +104,7 @@ final class GardenCloser {
         travel = 0
         shelfOpacity = calmMotion ? 0 : 1
         scene.feedback.prepare()
+        Self.log.debug("shelf \(closeUp.shelf) pressed")
         guard !calmMotion else { return }
         withAnimation(PillieMotion.animation(for: .commitSpring)) { press = 1 }
     }
@@ -110,6 +112,7 @@ final class GardenCloser {
     /// The finger moved off: it is a scroll or a brush through the leaves, not a tap.
     func cancelPress(on scene: GardenScene) {
         guard case .pressed(let closeUp) = phase else { return }
+        Self.log.debug("shelf \(closeUp.shelf) press cancelled")
         phase = .leaving(closeUp)
         withAnimation(PillieMotion.animation(for: .commitSpring, accessibilityReduceMotion: calmMotion)) {
             press = 0
@@ -312,6 +315,8 @@ final class GardenCloser {
         column = closeUp.column(atSlide: slide)
         settle(on: column, of: closeUp, fingerVelocity: 0)
     }
+
+    private static let log = Logger(subsystem: "com.idrisskone.pillie", category: "garden")
 }
 
 private func withoutAnimation(_ change: () -> Void) {
