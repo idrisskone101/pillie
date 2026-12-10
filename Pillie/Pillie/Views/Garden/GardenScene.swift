@@ -247,20 +247,15 @@ final class GardenScene {
         fadeCutLines(dt)
         var awake: [(index: Int, pot: Pot)] = []
         var isSharpening = false
-        // A picture costs a few milliseconds, so a frame takes one: plants that settle together
-        // after a gust go to rest over the next frames, drawn as they are until then.
-        var picturesLeft = 1
         for (index, pot) in pots {
             let wind = gust.map { $0.shelf == index / Garden.potsPerShelf ? $0.strength(at: pot.placement.soil.x, width: Double(layout.width), time: time) : 0 } ?? 0
             let tip = fingertip(over: pot)
             let rained = isRainedOn(pot, shelf: index / Garden.potsPerShelf)
             if let still = pot.still, tip == nil, !rained, wind < 0.02 {
-                if still.detail != detail(of: index) {
+                // One picture a frame, so stepping closer never draws five plants in one frame.
+                if still.detail != detail(of: index), !isSharpening {
                     isSharpening = true
-                    if picturesLeft > 0 {
-                        picturesLeft -= 1
-                        pot.still = picture(of: pot, detail: detail(of: index))
-                    }
+                    pot.still = picture(of: pot, detail: detail(of: index))
                 }
                 continue
             }
@@ -275,10 +270,7 @@ final class GardenScene {
         feedback.patter(water.step(dt: dt, plants: plants, shelves: shelves).landings, over: dt)
         for (index, pot) in awake {
             pot.rig.pose()
-            if pot.calmFor > 0.4, pot.rig.loose.isEmpty, picturesLeft > 0 {
-                picturesLeft -= 1
-                pot.still = picture(of: pot, detail: detail(of: index))
-            }
+            if pot.calmFor > 0.4, pot.rig.loose.isEmpty { pot.still = picture(of: pot, detail: detail(of: index)) }
         }
         frame &+= 1
         if awake.allSatisfy({ $0.pot.still != nil }), !isSharpening, !isFading, water.drops.isEmpty, water.specks.isEmpty, finger == nil, can == nil, gust == nil, rain == nil, time >= marksMoveUntil, cutLines == cutLinesTarget { rest() }
