@@ -271,6 +271,9 @@ navigation bar is hidden; the left-edge swipe still goes back.
   "iPhone default", the sheet opens on First reminder, Kalimba is picked,
   Follow-ups shows "Same as first reminder" naming Kalimba, Shuffle on reads
   "1 in the mix", and after the close button the row reads "Shuffle".
+- `flows/settings-reminder-sound-frames.flow` - frames in the sheet with the frame watch
+  on: the list scrolled, three sounds tapped, the tabs switched, the coral card grown into
+  Add your own sound. Read it with `Pillie/scripts/frame-watch.py <flow folder>`.
 - `flows/settings-reminder-sound-add.flow` - `/sound-draft?preset=sad_trombone`
   opens "Pick the best part"; Chipmunk and Save land the sound as
   `#reminderSoundCustom_0` ("Sound file", "from a file"), Follow-ups lists it,

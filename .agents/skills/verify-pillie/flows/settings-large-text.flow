@@ -6,7 +6,7 @@
 launch -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
-tap -x 267 -y 816  # the Settings tab, in any language
+tap -x 300 -y 816  # the Settings tab of four, in any language
 wait id settingsReminderRuler 10
 shot settings-ax-top
 swipe --start-x 200 --start-y 650 --end-x 200 --end-y 250 --duration 0.6

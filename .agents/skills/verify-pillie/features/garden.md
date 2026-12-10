@@ -509,6 +509,10 @@ names such a case and judges it by the float64 run only (green bean and coriande
   shelf outlined (`days=0`), a half-planted wall of four shelves with the lock chip pinned
   (`shelves=4&planted=10`), and a full wall of thirty with its shelf pins, scrolled up
   (`full=1`).
+- `garden-frames.flow`: frames on the wall of thirty with the frame watch on: gusts at rest,
+  scrolling, a finger brushed through a shelf, a step closer and back, Water all. Read it with
+  `Pillie/scripts/frame-watch.py <flow folder>`. Measure an optimized build
+  (`PILLIE_OPTIMIZE=1 make qa`), and compare against the base branch the same way.
 - `plant-gallery.flow`: daisy and tomato at every stage and condition, a finger dragged
   across a grown daisy, a leaf cut with the shears, and water growing it back. Then the sheet
   of every drawn plant in six states, and sunflower, rose, bluebell, strawberry and pea at

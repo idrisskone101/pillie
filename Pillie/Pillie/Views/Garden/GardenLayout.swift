@@ -71,6 +71,8 @@ struct GardenLayout: Equatable {
     var potSize: CGSize { CGSize(width: Self.potWidth * unit, height: Self.potWidth * unit * Pot.aspect) }
     var plantScale: CGFloat { Self.plantScale * unit }
     var canWidth: CGFloat { Self.canWidth * unit }
+    /// How far a grown plant may reach above the top of its row (`sceneBox`).
+    var plantRoom: CGFloat { (Self.sceneHeight - Self.below - Self.pitch) * unit }
     var potCount: Int { shelves * Garden.potsPerShelf }
     var lockRowHeight: CGFloat { Self.lockRowHeight * unit / Self.shownScale }
 

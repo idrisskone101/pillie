@@ -19,11 +19,7 @@ struct GardenSceneView: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        Canvas { context, _ in
-            _ = scene.frame
-            draw(in: &context)
-        }
-        .accessibilityHidden(true)
+        GardenWallCanvas(scene: scene, layout: layout, shelfAway: shelfAway)
         .overlay(alignment: .topLeading) {
             SeedPotTargets(marks: marks, garden: garden, layout: layout, shelvesInView: shelvesInView)
         }
@@ -44,25 +40,6 @@ struct GardenSceneView: View {
             }
         }
         .frame(width: layout.width, height: layout.height)
-    }
-
-    /// Top shelf first, so a tall plant on a lower shelf stands in front of the board above it.
-    /// A shelf on its way in or out is drawn as one faded picture, so its pots do not show through its leaves.
-    private func draw(in context: inout GraphicsContext) {
-        for shelf in (0..<scene.layout.shelves).reversed() where shelf != shelfAway {
-            let presence = scene.layout.presence(of: shelf, atOffset: scene.scrollOffset)
-            guard presence > 0 else { continue }
-            guard presence < 1 else {
-                Self.draw(shelf, of: scene, picture: scene.shelfPicture, in: &context)
-                continue
-            }
-            var faded = context
-            faded.opacity = presence
-            faded.drawLayer { layer in
-                Self.draw(shelf, of: scene, picture: scene.shelfPicture, in: &layer)
-            }
-        }
-        PlantPainter.draw(scene.water, in: &context)
     }
 
     /// One shelf with its soil and plants. `picture` is the scene's picture of a bare shelf at
@@ -158,6 +135,47 @@ struct GardenSceneView: View {
     }
 }
 
+/// The wall itself, drawn again on every simulated frame. It is its own view so that a frame
+/// redraws only the drawing, and not the thirty pots VoiceOver and a carried packet find over it.
+private struct GardenWallCanvas: View {
+    let scene: GardenScene
+    let layout: GardenLayout
+    let shelfAway: Int?
+
+    var body: some View {
+        // Taller than the wall by the room a plant on the top row may grow into, so the wall
+        // decides where the top shelf's plants are cut, not the canvas.
+        // Drawn synchronously, a gust over the moving plants held the wall to 30 fps (ENG-309).
+        Canvas(rendersAsynchronously: true) { context, _ in
+            _ = scene.frame
+            context.translateBy(x: 0, y: layout.plantRoom)
+            draw(in: &context)
+        }
+        .frame(width: layout.width, height: layout.height + layout.plantRoom)
+        .padding(.top, -layout.plantRoom)
+        .accessibilityHidden(true)
+    }
+
+    /// Top shelf first, so a tall plant on a lower shelf stands in front of the board above it.
+    /// A shelf on its way in or out is drawn as one faded picture, so its pots do not show through its leaves.
+    private func draw(in context: inout GraphicsContext) {
+        for shelf in (0..<scene.layout.shelves).reversed() where shelf != shelfAway {
+            let presence = scene.layout.presence(of: shelf, atOffset: scene.scrollOffset)
+            guard presence > 0 else { continue }
+            guard presence < 1 else {
+                GardenSceneView.draw(shelf, of: scene, picture: scene.shelfPicture, in: &context)
+                continue
+            }
+            var faded = context
+            faded.opacity = presence
+            faded.drawLayer { layer in
+                GardenSceneView.draw(shelf, of: scene, picture: scene.shelfPicture, in: &layer)
+            }
+        }
+        PlantPainter.draw(scene.water, in: &context)
+    }
+}
+
 /// The shelf not opened yet: a dashed outline where it will hang, and what opens it (`.lockrow`).
 /// The whole row is a button for the shelf's sheet.
 private struct GardenLockRow: View {
@@ -189,16 +207,14 @@ private struct GardenLockRow: View {
     }
 }
 
-/// A white chip on the wall: the lock chip and the pins that say how many shelves are out of view.
+/// A white chip on the wall: the lock chip.
 struct GardenWallChip: View {
     let icon: PillieIcon.Glyph
-    var upsideDown = false
     let text: String
 
     var body: some View {
         HStack(spacing: 6) {
             PillieIcon(icon, size: 13)
-                .rotationEffect(.degrees(upsideDown ? 180 : 0))
             Text(text)
                 .font(.pillie(13, weight: .bold))
                 .lineLimit(1)

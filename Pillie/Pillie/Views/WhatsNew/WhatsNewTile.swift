@@ -169,7 +169,9 @@ struct WhatsNewTile: View {
                 .pillieTracking(-titleSize * 0.01)
                 .paperLineHeight(titleLeading, fontSize: titleSize)
                 .foregroundStyle(PillieTheme.textPrimary)
-                .lineLimit(3)
+                // Four lines: a tile that opens somewhere gives its arrow the title's top-right
+                // corner, and long titles (German) need the extra line there.
+                .lineLimit(4)
                 .minimumScaleFactor(0.88)
                 .fixedSize(horizontal: false, vertical: true)
             if let bodySize, showsBody, let bodyKey = feature.bodyKey {

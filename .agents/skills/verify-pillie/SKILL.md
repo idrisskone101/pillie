@@ -67,6 +67,8 @@ Check `app_sha` in `report.json` against the commit you meant to prove. Flows ru
 - `perf-launch.json`: 5 warm relaunches, ms from `simctl launch` until the accessibility tree is non-empty. It is a regression signal, not a cold-start number.
 - `frames.json`: the app's own frame probes (`Pillie/Pillie/Developer/TabSwitchFrameProbe.swift`) for idle, tab switching, calendar paging, and the History fold (by tap and by a scripted finger), with dropped frames and the worst gap. Its `sha` field is the checkout, not the build; trust `app_sha`.
 
+- The frame watch: launch with `-PillieFrameWatch 1` and the app logs every second's frames and drops from launch on. Drive any screen in a flow between `log start` and `log stop`, then run `Pillie/scripts/frame-watch.py <flow folder>`. `garden-frames.flow` and `settings-reminder-sound-frames.flow` work this way. For numbers closer to a Release build, build with `PILLIE_OPTIMIZE=1 make qa` (Swift `-O`, debug links kept).
+
 Compare against the same flow on `main` before you claim a perf change. `Pillie/PERF_CHECKLIST.md` holds the Instruments gates that need a real device or Xcode.
 
 Other tools in a flow: `statusbar clean`, `record start` / `record stop` (MP4), `log start` / `log stop` (app OSLog to `app.log`), `privacy grant notifications`, `push file.apns`. `appearance dark` only changes system UI; the app forces light mode (`PillieApp.swift` `.preferredColorScheme(.light)`).
