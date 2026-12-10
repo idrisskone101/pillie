@@ -431,8 +431,6 @@ final class HistoryMonthPagerViewController: UIViewController {
         }
         turnLink?.invalidate()
         let link = CADisplayLink(target: self, selector: #selector(followStrip))
-        // A default link runs at 60 on ProMotion, so the turn would lag the strip it follows.
-        link.preferredFrameRateRange = CAFrameRateRange(minimum: 80, maximum: 120, preferred: 120)
         link.add(to: .main, forMode: .common)
         turnLink = link
     }
