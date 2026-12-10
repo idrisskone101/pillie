@@ -23,7 +23,7 @@ func target(_ rig: PlantRig) -> (chain: RigChain, d: Double) {
 
 func point(_ rig: PlantRig, _ c: RigChain, _ d: Double) -> Vec2 { let p = rig.pointAt(c, d); return Vec2(x: p.x, y: p.y) }
 
-struct Measure { var follow = 0.0, gain = 0.0, kick = 0.0, swings = 0, settle = 0.0 }
+struct Measure { var follow = 0.0, gain = 0.0, kick = 0.0, swings = 0, settle = 0.0, grip = "" }
 
 func run(_ kind: PlantKind, _ script: (Vec2, Vec2, PlantRig) -> [Sample?]) throws -> Measure {
     let rig = try PlantRig(kind: kind, parts: parts, growth: 4, dryness: 0)
@@ -41,10 +41,11 @@ func run(_ kind: PlantKind, _ script: (Vec2, Vec2, PlantRig) -> [Sample?]) throw
         var finger: RigFinger?
         if let s {
             if landed == nil { landed = s.at }
+            let first = !delivered
             if !delivered, let l = landed, hypot(s.at.x - l.x, s.at.y - l.y) >= slop { delivered = true }
             if delivered {
                 let v = previous.map { (s.at - $0) / dt } ?? .zero
-                finger = RigFinger(position: s.at, velocity: v, radius: radius)
+                finger = RigFinger(position: s.at, velocity: v, radius: radius, landed: first)
                 travel = max(travel, hypot(s.at.x - at.x, s.at.y - at.y))
                 grabbed = s.at
             }
@@ -52,6 +53,15 @@ func run(_ kind: PlantKind, _ script: (Vec2, Vec2, PlantRig) -> [Sample?]) throw
         } else if lift < 0, landed != nil {
             lift = f
             if let g = grabbed { r.follow = hypot(point(rig, c, d).x - g.x, point(rig, c, d).y - g.y) }
+            switch rig.hold {
+            case .holding(let g)?:
+                // Held: the gap between the held spot and where the finger carries it.
+                let p = point(rig, rig.chains[g.chain], g.distance), want = g.finger + g.offset
+                r.follow = hypot(p.x - want.x, p.y - want.y)
+                r.grip = "held"
+            case .letGo?: r.grip = "slip"
+            case .brushing?, nil: r.grip = "brush"
+            }
         }
         rig.step(dt: dt, time: clock, wind: 0, finger: finger)
         rig.pose()
@@ -114,16 +124,17 @@ let scripts: [(String, (Vec2, Vec2, PlantRig) -> [Sample?])] = [
 
 func f1(_ v: Double) -> String { String(format: "%6.1f", v) }
 print("finger radius \(Int(radius)) rig units, slop \(Int(slop))")
-print("follow: gap between the touched point and the finger at lift (0 = it moved with the finger)")
+print("follow: at lift, the gap between a held spot and the finger, else between the landed-on point and the finger")
+print("grip: held, slip (the plant could not follow and the finger let go), or brush (landed in the air)")
 print("gain: furthest any tip moved while touched / finger travel. kick: fastest tip after lift, rig/s")
 print("swings: swings past rest after lift. settle: s until the most moved tip rests")
 for (name, script) in scripts {
     print("\n\(name)")
-    print("  plant        follow   gain   kick  swings settle")
+    print("  plant        follow   gain   kick  swings settle  grip")
     var sums = (0.0, 0.0, 0.0, 0.0, 0.0)
     for kind in kinds {
         let r = try run(kind, script)
-        print("  \(kind.rawValue.padding(toLength: 11, withPad: " ", startingAt: 0)) \(f1(r.follow)) \(f1(r.gain)) \(f1(r.kick))   \(r.swings)   \(String(format: "%5.2f", r.settle))")
+        print("  \(kind.rawValue.padding(toLength: 11, withPad: " ", startingAt: 0)) \(f1(r.follow)) \(f1(r.gain)) \(f1(r.kick))   \(r.swings)   \(String(format: "%5.2f", r.settle))  \(r.grip)")
         sums.0 += r.follow; sums.1 += r.gain; sums.2 += r.kick; sums.3 += Double(r.swings); sums.4 += r.settle
     }
     let n = Double(kinds.count)
