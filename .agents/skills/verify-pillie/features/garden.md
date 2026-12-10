@@ -495,6 +495,9 @@ names such a case and judges it by the float64 run only (green bean and coriande
 - `garden-closer.flow`: steps closer to the second shelf from a tap on its middle pot, slides
   to the last pot, steps back, then does the same step with `rm=1`. `01-record.mp4` and
   `02-record.mp4` hold the moves.
+- `garden-scroll-press.flow`: two scrolls on the wall of thirty with the app log on. A scroll
+  never dips a shelf, so `app.log` has no "shelf N pressed" line from them; a finger held still
+  dips its shelf and steps closer (ENG-311).
 - `garden-finger.flow`: the finger up close on the tomato of shelf 2 (ENG-308). A press on a
   leaf holds it where it is, a slow drag pulls the leaf with the finger and it springs back once,
   a fast drag that lands in the air brushes through the leaves. `01-record.mp4` holds the moves;

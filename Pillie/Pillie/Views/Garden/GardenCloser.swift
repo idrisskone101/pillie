@@ -1,4 +1,5 @@
 import Observation
+import os
 import SwiftUI
 
 /// Stepping closer to a shelf and back (board section 7, timings from `docs/design/MOTION.md`).
@@ -44,8 +45,20 @@ final class GardenCloser {
     /// Fades the tab capsule out from under the close view, and back.
     @ObservationIgnored var onCover: (Bool) -> Void = { _ in }
     @ObservationIgnored private var drag: Drag?
+    @ObservationIgnored private var landing: Landing?
     /// Where the shelf is drawn this frame, which trails `slide` while it settles.
     @ObservationIgnored var drawnSlide: CGFloat = 0
+
+    /// A finger down on a shelf that has not yet held still long enough to press it.
+    private struct Landing {
+        let closeUp: GardenCloseUp
+        let column: Int
+        let wait: Task<Void, Never>
+    }
+
+    /// How long a finger rests on a shelf before it dips, as long as a scroll view waits before
+    /// it highlights what is under a finger. One that moves first is scrolling and never dips it.
+    private static let pressDelay = Duration.milliseconds(150)
 
     private struct Drag {
         let slides: Bool
@@ -77,14 +90,30 @@ final class GardenCloser {
 
     // MARK: - In
 
-    /// A finger lands on the wall at a scene point. The shelf under it dips.
+    /// A finger lands on the wall at a scene point. The shelf under it dips once the finger has
+    /// held still for `pressDelay`.
     func pressDown(at point: CGPoint, on scene: GardenScene, screen: CGSize) {
+        _ = dropLanding()
         let layout = scene.layout
         guard phase == .wall, screen.width > 0, !scene.isScrolling,
               let shelf = scene.shelvesInView.first(where: { (layout.rowTop($0)..<layout.rowTop($0) + layout.rowHeight).contains(point.y) })
         else { return }
         let closeUp = GardenCloseUp(layout: layout, shelf: shelf, screen: screen)
-        begin(closeUp, column: closeUp.column(atSceneX: point.x), on: scene)
+        let wait = Task { [weak self] in
+            try? await Task.sleep(for: Self.pressDelay)
+            guard !Task.isCancelled, let self, let landing, phase == .wall else { return }
+            self.landing = nil
+            begin(landing.closeUp, column: landing.column, on: scene)
+            dip(landing.closeUp)
+        }
+        landing = Landing(closeUp: closeUp, column: closeUp.column(atSceneX: point.x), wait: wait)
+    }
+
+    /// Forgets a finger that has not pressed its shelf yet, and hands it back.
+    private func dropLanding() -> Landing? {
+        defer { landing = nil }
+        landing?.wait.cancel()
+        return landing
     }
 
     /// VoiceOver's Step closer: up close to the pot's shelf with the pot in the middle, the way a
@@ -103,13 +132,19 @@ final class GardenCloser {
         travel = 0
         shelfOpacity = calmMotion ? 0 : 1
         scene.feedback.prepare()
+    }
+
+    private func dip(_ closeUp: GardenCloseUp) {
+        Self.log.debug("shelf \(closeUp.shelf) pressed")
         guard !calmMotion else { return }
         withAnimation(PillieMotion.animation(for: .commitSpring)) { press = 1 }
     }
 
     /// The finger moved off: it is a scroll or a brush through the leaves, not a tap.
     func cancelPress(on scene: GardenScene) {
+        _ = dropLanding()
         guard case .pressed(let closeUp) = phase else { return }
+        Self.log.debug("shelf \(closeUp.shelf) press cancelled")
         phase = .leaving(closeUp)
         withAnimation(PillieMotion.animation(for: .commitSpring, accessibilityReduceMotion: calmMotion)) {
             press = 0
@@ -118,8 +153,11 @@ final class GardenCloser {
         }
     }
 
-    /// The finger lifted where it landed: step closer.
+    /// The finger lifted where it landed: step closer. A quick tap steps closer without the dip.
     func release(on scene: GardenScene) {
+        if let landing = dropLanding() {
+            begin(landing.closeUp, column: landing.column, on: scene)
+        }
         guard case .pressed(let closeUp) = phase else { return }
         phase = .near(closeUp)
         onCover(true)
@@ -197,6 +235,7 @@ final class GardenCloser {
 
     /// The garden or the screen changed under the close view: back to the wall at once.
     func reset(on scene: GardenScene) {
+        _ = dropLanding()
         guard let closeUp else { return }
         if isNear { onCover(false) }
         showsChrome = false
@@ -312,6 +351,8 @@ final class GardenCloser {
         column = closeUp.column(atSlide: slide)
         settle(on: column, of: closeUp, fingerVelocity: 0)
     }
+
+    private static let log = Logger(subsystem: "com.idrisskone.pillie", category: "garden")
 }
 
 private func withoutAnimation(_ change: () -> Void) {
