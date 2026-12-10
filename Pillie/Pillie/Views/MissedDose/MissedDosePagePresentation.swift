@@ -38,8 +38,8 @@ extension View {
 }
 
 extension EnvironmentValues {
-    /// Opens the missed dose page from anywhere under `missedDosePage(_:)`. The overlay is
-    /// bounded by the view it modifies, so a card inside Home cannot host it itself.
+    /// Opens the missed dose page over the whole app. The root sets it beside the presenter.
+    /// A Home card calls it from its "Where to check" line.
     @Entry var openMissedDosePage: (MissedDosePageLabel) -> Void = { _ in }
 }
 
@@ -55,7 +55,6 @@ private struct MissedDosePagePresenter: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .environment(\.openMissedDosePage, { request = MissedDosePageRequest(label: $0) })
             .overlay {
                 if let shown {
                     MissedDosePage(content: shown.content) { request = nil }

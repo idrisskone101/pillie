@@ -523,7 +523,8 @@ class PillStore {
             from: streakWalk(from: today, countingFirstAsTaken: takingToday),
             carried: activePack == nil ? 0 : streakCarry?.days ?? 0,
             after: day,
-            today: DayStamp(today)
+            today: DayStamp(today),
+            saidMissed: { MissedDoseSwitch.isOn && self.missedDoseAnswer(on: $0) == .saidMissed }
         )
     }
 
@@ -1114,7 +1115,8 @@ class PillStore {
             packStartedAt: snapshot.pack.startedAt,
             now: PillieClock.now,
             reminder: reminderClock.reminder(on: snapshot.date),
-            deadline: reminderClock.deadline(for: snapshot.date)
+            deadline: reminderClock.deadline(for: snapshot.date),
+            grace: LateGrace.current
         )
     }
 
@@ -1188,13 +1190,46 @@ class PillStore {
         return true
     }
 
+    /// `date`'s check-in and the reminder it answered. Nil with no check-in, after a
+    /// History correction, and on a day from before ENG-313.
+    func checkIn(on date: Date) -> DoseCheckIn? {
+        let day = startOfDaySafe(date)
+        guard let snapshot = scheduleSnapshot(for: day) else { return nil }
+        return dayRecord(forPackID: snapshot.pack.id, epochDay: epochDay(for: day))?.checkIn
+    }
+
     /// How late `date`'s check-in came. Nil when unknown: no check-in, a History correction,
     /// or a day from before ENG-313. Unknown is never on time and never late.
     func checkInLateness(on date: Date) -> CheckInLateness? {
-        let day = startOfDaySafe(date)
-        guard let snapshot = scheduleSnapshot(for: day) else { return nil }
-        return dayRecord(forPackID: snapshot.pack.id, epochDay: epochDay(for: day))?.checkIn?.lateness
+        checkIn(on: date)?.lateness
     }
+
+    /// When `date`'s dose was checked in, on its own day or later. Nil for a day never checked
+    /// in and for one only fixed in History, setup or a cycle-day edit, which leave no time.
+    func checkedInAt(on date: Date) -> Date? {
+        let day = startOfDaySafe(date)
+        guard let snapshot = scheduleSnapshot(for: day),
+              let record = dayRecord(forPackID: snapshot.pack.id, epochDay: epochDay(for: day)) else { return nil }
+        return record.checkIn?.at ?? record.takenAt
+    }
+
+    /// Whether anything was written for `date`. A pill day with no check-in reads missed from
+    /// the schedule with no record; a missed record is a History correction.
+    func hasDayRecord(on date: Date) -> Bool {
+        let day = startOfDaySafe(date)
+        guard let snapshot = scheduleSnapshot(for: day) else { return false }
+        return dayRecord(forPackID: snapshot.pack.id, epochDay: epochDay(for: day)) != nil
+    }
+
+    #if DEBUG
+    /// QA only: forget what `date` holds, as if nothing had been logged that day.
+    func forgetDayForTesting(_ date: Date) {
+        let day = startOfDaySafe(date)
+        guard let snapshot = scheduleSnapshot(for: day) else { return }
+        deleteDayRecord(in: snapshot.pack, day: day)
+        noteDayRecordChange(packID: snapshot.pack.id, epochDay: epochDay(for: day))
+    }
+    #endif
 
     /// "Yes, on Monday" on a patch or ring task she never checked in (`CycleTaskQuestionRules`).
     /// The task is done on the day it was due, so the wear days after it stop reading as
@@ -1944,14 +1979,41 @@ class PillStore {
     private func scheduleDoseWindowRefresh(after liveDay: Date) {
         doseWindowTimer?.invalidate()
         doseWindowTimer = nil
-        guard let deadline = reminderClock.deadline(for: liveDay) else { return }
+        let now = PillieClock.now
+        guard let next = doseWindowMoments(on: liveDay).first(where: { $0 > now }) else { return }
         doseWindowTimer = Timer.scheduledTimer(
-            withTimeInterval: max(0, deadline.timeIntervalSince(PillieClock.now)),
+            withTimeInterval: next.timeIntervalSince(now),
             repeats: false
         ) { [weak self] _ in
-            self?.refreshDayContext(force: false)
+            guard let self else { return }
+            refreshDayContext(force: false)
+            // The grace ends inside the day, so the day itself did not change and
+            // refreshDayContext stopped early. The cards still have to redraw (ENG-319).
+            guard liveDoseDay == liveDay else { return }
+            protocolChangeVersion &+= 1
+            scheduleDoseWindowRefresh(after: liveDay)
         }
     }
+
+    /// The moments `liveDay`'s card changes on its own. The dose goes late, then its
+    /// window closes.
+    private func doseWindowMoments(on liveDay: Date) -> [Date] {
+        let grace = LateGrace.current
+        let late = grace.hours > 0
+            ? reminderClock.reminder(on: liveDay)?.addingTimeInterval(grace.interval)
+            : nil
+        return [late, reminderClock.deadline(for: liveDay)].compactMap { $0 }.sorted()
+    }
+
+    #if DEBUG
+    /// A pinned QA clock jumps where the window timer cannot fire. Nothing about the day
+    /// need have changed, so the cards are told to redraw and the timer takes its new moment.
+    func debugClockDidMove() {
+        refreshDayContext(force: false)
+        protocolChangeVersion &+= 1
+        scheduleDoseWindowRefresh(after: liveDoseDay)
+    }
+    #endif
 
     private func isDoseWindowOpen(for day: Date) -> Bool {
         reminderClock.isOpen(day: day, now: PillieClock.now)

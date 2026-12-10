@@ -22,12 +22,16 @@ struct CountdownCard<Menu: View>: View {
     /// Opens the dose window explainer while today's task is late; nil hides the i.
     var onExplainLate: (() -> Void)?
     /// The slot under the header: the white note or the quiet row (board 5, ENG-321).
+    /// It outranks `lateLine`, which is about today, because a task from a past day that
+    /// has no check-in is the older question.
     var notice: AnyView?
     /// Dashed cycle steps a tap asks that task's question about again.
     var askableCycleDays: Set<Int> = []
     var onAskCycleDay: (Int) -> Void = { _ in }
     /// Board 5G: while the new cycle's question is up the card offers no action of its own.
     var hidesAction = false
+    /// The quiet line under the header after a late task (ENG-319). Home builds it.
+    var lateLine: MissedDoseLine?
     @ViewBuilder let menu: Menu
 
     @Environment(\.locale) private var locale
@@ -59,8 +63,11 @@ struct CountdownCard<Menu: View>: View {
                 menu: menu
             )
 
+            // One slot, never two lines: board 5 draws the note or the row alone.
             if let notice {
                 notice
+            } else if let lateLine {
+                lateLine
             }
 
             HStack(spacing: 16) {

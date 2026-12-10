@@ -39,11 +39,12 @@ struct HomeCountdownCard: View {
         let today = store.today
         let cycleDay = store.pack.elapsedCycleDays(on: today) + 1
         let live = held ?? Held(taken: store.isTodayTaken, misses: misses(before: cycleDay, today: today))
+        let standing = store.doseStanding(on: today)
         let progress = HomeCountdownProgress(
             method: method,
             cycleDay: cycleDay,
             isTodayTaken: live.taken,
-            standing: store.doseStanding(on: today),
+            standing: standing,
             misses: live.misses,
             reminderHour: store.reminderHour,
             reminderMinute: store.reminderMinute,
@@ -63,6 +64,12 @@ struct HomeCountdownCard: View {
             nil
         }
         let notice = notice(cycleDay: cycleDay, today: today)
+        let lateLine = MissedDoseLateLine.resolve(
+            standing: standing,
+            checkIn: store.checkIn(on: today),
+            grace: .current,
+            now: PillieClock.now
+        )
         CountdownCard(
             progress: progress,
             reminderTime: SettingsPresentation.time(
@@ -81,7 +88,14 @@ struct HomeCountdownCard: View {
             ),
             askableCycleDays: notice.askableCycleDays,
             onAskCycleDay: ask(cycleDay:),
-            hidesAction: notice.hidesCardAction
+            hidesAction: notice.hidesCardAction,
+            lateLine: lateLine.map { line in
+                MissedDoseLine(
+                    text: line.text(locale: locale),
+                    label: method == .patch ? .yourPatch : .yourRing,
+                    open: openMissedDosePage
+                )
+            }
         ) {
             Menu {
                 Button {

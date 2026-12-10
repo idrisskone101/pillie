@@ -19,6 +19,7 @@ struct HomePackCard: View {
     @Environment(\.locale) private var locale
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.openMissedDosePage) private var openMissedDosePage
     @State private var showsNewPackConfirmation = false
     @State private var showsPackSheet = false
     @State private var pickedPack: PackChoice?
@@ -37,30 +38,19 @@ struct HomePackCard: View {
         let progress = take == .startPackAndTake
             ? HomePackProgress(regimen: pack.regimen, elapsedDays: 0, isTodayTaken: false, today: today, now: PillieClock.now, calendar: .current)
             : HomePackProgress.live(store: store, isTodayTaken: heldTaken ?? store.isTodayTaken, now: PillieClock.now)
-        let elapsedDays = progress.elapsedDays
         let reminderTime = SettingsPresentation.time(
             hour: store.reminderHour,
             minute: store.reminderMinute,
             locale: locale
         )
-        let line = progress.line(
-            dueTag: dueTag,
-            reminderTime: reminderTime,
-            takenTime: store.takenAt(on: today).map(takenTime),
-            locale: locale
-        )
         let takeInHeader = dynamicTypeSize.isAccessibilitySize
-        let lateExplainer: DoseWindowExplainer? = if case .late = progress.status {
-            DoseWindowExplainer(
-                subject: .pill(number: pack.regimen.day(atIndex: elapsedDays).number),
-                day: today,
-                reminderHour: store.reminderHour,
-                reminderMinute: store.reminderMinute,
-                calendar: .current
-            )
-        } else {
-            nil
-        }
+        // New pack day draws the next pack, and its own line is ENG-320's.
+        let lateLine = take == .startPackAndTake ? nil : MissedDoseLateLine.resolve(
+            standing: store.doseStanding(on: today),
+            checkIn: store.checkIn(on: today),
+            grace: .current,
+            now: PillieClock.now
+        )
         PackCard(
             regimen: progress.regimen,
             dayOneWeekday: progress.dayOneWeekday,
@@ -68,16 +58,32 @@ struct HomePackCard: View {
             marks: progress.marks,
             logArrival: logArrival
         ) {
-            VStack(alignment: .leading, spacing: 16) {
-                HomePackHeader(
-                    title: progress.title(locale: locale),
-                    line: line,
-                    onExplainLate: lateExplainer.map { built in { explainer = built } },
-                    onChangeType: { showsPackSheet = true },
-                    onStartNew: { showsNewPackConfirmation = true }
-                )
-                if takeInHeader, let take, take != .undo {
-                    HomeTakeFooter(action: take, label: takeLabel(take, progress: progress, reminderTime: reminderTime), onTake: onTake)
+            // A question opens when a dose's window closes, so the header looks again each minute.
+            TimelineView(.everyMinute) { _ in
+                let question = store.pillQuestion
+                let shown = progress.asking(about: question)
+                VStack(alignment: .leading, spacing: 16) {
+                    VStack(alignment: .leading, spacing: 10) {
+                        HomePackHeader(
+                            title: shown.title(locale: locale),
+                            line: shown.line(
+                                dueTag: dueTag,
+                                reminderTime: reminderTime,
+                                takenTime: store.takenAt(on: today).map(takenTime),
+                                locale: locale
+                            ),
+                            onExplainLate: lateExplainer(shown, pack: pack).map { built in { explainer = built } },
+                            onChangeType: { showsPackSheet = true },
+                            onStartNew: { showsNewPackConfirmation = true }
+                        )
+                        if let lateLine {
+                            MissedDoseLine(text: lateLine.text(locale: locale), label: .yourPill, open: openMissedDosePage)
+                        }
+                    }
+                    HomePillQuestionNote(question: question)
+                    if takeInHeader, let take, take != .undo {
+                        HomeTakeFooter(action: take, label: takeLabel(take, progress: progress, reminderTime: reminderTime), onTake: onTake)
+                    }
                 }
             }
         } footer: {
@@ -114,6 +120,17 @@ struct HomePackCard: View {
         } message: {
             Text(resetConfirmation.body)
         }
+    }
+
+    private func lateExplainer(_ progress: HomePackProgress, pack: PillPack) -> DoseWindowExplainer? {
+        guard case .late = progress.status else { return nil }
+        return DoseWindowExplainer(
+            subject: .pill(number: pack.regimen.day(atIndex: progress.elapsedDays).number),
+            day: store.today,
+            reminderHour: store.reminderHour,
+            reminderMinute: store.reminderMinute,
+            calendar: .current
+        )
     }
 
     private func takenTime(_ date: Date) -> String {

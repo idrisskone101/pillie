@@ -258,7 +258,8 @@ struct PillieApp: App {
     @State private var store: PillStore
     @State private var languagePreference = AppLanguagePreference()
     @State private var showFirstInterventionConfirmation = false
-    /// The missed dose page, opened by a card through `openMissedDosePage` or by a debug link.
+    /// The missed dose page covers the whole app, so it opens from here. Cards ask for it
+    /// through `\.openMissedDosePage`.
     @State private var missedDosePageRequest: MissedDosePageRequest?
     #if DEBUG
     @State private var showsPackCardGallery = false
@@ -394,9 +395,10 @@ struct PillieApp: App {
                 .onReceive(NotificationCenter.default.publisher(for: .pillieOpenFriendRecorder)) { _ in
                     FriendRecorderPresenter.present(.intro, locale: languagePreference.locale)
                 }
-                // Nothing shows while the request is nil, so this sits outside Debug: the
-                // cards open the page in every build (ENG-321).
                 .missedDosePage($missedDosePageRequest)
+                .environment(\.openMissedDosePage) { label in
+                    missedDosePageRequest = MissedDosePageRequest(label: label)
+                }
                 #if DEBUG
                 .fullScreenCover(isPresented: $showsPackCardGallery) {
                     PackCardGalleryView(only: packCardGalleryCard)
@@ -610,6 +612,9 @@ struct PillieApp: App {
             GardenStore.act(url)
         case "/missed-dose":
             MissedDoseSwitch.open(url)
+        case "/missed-dose/pill":
+            PillQuestionDebugLink.apply(url, store: store)
+            reconcileScreenTimeState()
         case "/missed-dose/page":
             missedDosePageRequest = MissedDosePageDebugLink.request(url, now: PillieClock.now, calendar: .current)
         case "/posthog-smoke":
@@ -779,7 +784,7 @@ struct PillieApp: App {
                     .error("Pillie QA fixed-now ignored unreadable at=\(raw ?? "nil", privacy: .public)")
                 return
             }
-            store.refreshDayContextIfNeeded()
+            store.debugClockDidMove()
         case "/notification-complete":
             // QA control: run the reminder's Complete action for today while Home is open.
             NotificationManager.shared.completeReminder(store: store, dueDate: store.today)

@@ -138,6 +138,27 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   (`label` pill, pills, new_pack, patch, patch_off, new_patch, ring_out,
   new_ring, your_pill, your_patch, your_ring; `country=none` for no country).
   Its "Where to check" line (`#missedDoseLine`) is placed by later tickets.
+  Any screen opens it through `\.openMissedDosePage`; the root presents it.
+- `today-missed-dose-pill-question` (ENG-318, behind `MissedDoseSwitch`): the
+  white note `#missedDoseNote` under the pill card's header asks about the
+  newest pills with no check-in ("Did you take pill 9 yesterday?", "pills 8
+  and 9", "pills 5 to 9"). `#missedDoseNoteYes` fills them as a History fix
+  would; `#missedDoseNoteNo` keeps them missed, counts the day for the garden
+  and opens the missed dose page. Debug link
+  `pillie://debug/missed-dose/pill?log=TTTTTTTMM` (`T` checked in, `M`
+  nothing logged, one letter per day from pill 1; `kind=none` for a week with
+  no pills).
+- `today-late-three-hours` (ENG-319, behind `MissedDoseSwitch`, off until
+  ENG-323): a dose reads on time for three hours after its reminder
+  (`LateGrace.threeHours`). Until then the card keeps its colour and its due
+  tag, with no Late tag. At three hours the amber card, the Late tag and the
+  white line "Over 3 hours late" arrive together, on the card's own 400 ms
+  drift. A check-in that late turns the card sage and keeps the line as
+  "Checked in 3 hours late" until midnight, whole hours rounded down. Both
+  lines are `#missedDoseLine` and open the page as "Your pill", "Your patch"
+  or "Your ring". No line on a day the time zone changed, or when the
+  check-in came from before ENG-313. Every pill, patch and ring task follows
+  the rule. With the switch off, late starts at the reminder as it does today.
 
 ## How to get to it (user POV)
 
@@ -224,12 +245,24 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   no link, no country, and French in Canada; then Close.
 - `flows/missed-dose-page-large-text.flow` — the same page at the largest
   text size, scrolled to its fine print.
+- `flows/missed-dose-pill-question.flow` — board 1: one pill, two, a range,
+  "Took them all" then History, "Missed a pill" opening the page for pills 8
+  and 9, the lavender card after pill 21, more than seven in a row, and the
+  old "not checked in yesterday" line with the switch off.
+- `flows/missed-dose-pill-question-large-text.flow` — the note at the largest
+  text size with its answers stacked.
 - `flows/today-late-missed.flow` — pins the clock to midday, then
   `/trial-eve-of-break` leaves pill 21 untaken past its reminder: the tile is
   late, the "Late" tag shows and the line reads "Still time until 8:00 AM
   tomorrow". One live day later (`/fixed-now`) pill 21 is missed ("Pill 21
   not checked in yesterday"). Tapping its tile `#packTile.21` does nothing:
   a missed day stays missed on Home (ENG-257); History corrects it.
+- `flows/today-late-three-hours.flow` — pill 18 of 28 with `MissedDoseSwitch`
+  on and the clock pinned one hour, then 2 h 59, then 3 h past an 8:00 AM
+  reminder: coral with "Due 8:00 AM" twice, then amber with the Late tag and
+  "Over 3 hours late". The line opens the page as "Your pill". A check-in at
+  3 h turns the card sage and keeps "Checked in 3 hours late"; past midnight
+  the line is gone. Ends with the switch and the clock off.
 - `flows/today-blocking-card-return.flow` — on a Plus patch routine, the X
   hides the blocking card, a late change one live day on (`/fixed-now`)
   brings it back, and after a second X a missed change and a later late

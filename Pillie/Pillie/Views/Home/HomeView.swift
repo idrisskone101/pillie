@@ -413,6 +413,8 @@ struct HomeView: View {
 
     var body: some View {
         let _ = store.protocolChangeVersion
+        // A past day changed (the pill question's answer, a History fix): the streak moves.
+        let _ = store.dayRecordsRevision
         let state = screenState
         // One thing travels: a strip that became due under the shake screen waits for the card to land.
         let strip = shake.isActive ? stripAtShake : state.strip

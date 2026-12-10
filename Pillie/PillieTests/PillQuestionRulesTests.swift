@@ -205,13 +205,27 @@ struct PillQuestionRulesTests {
         #expect(fixture.question(answered, at: now) == fixture.run(20...21, "2026-10-21", .weekday))
     }
 
-    @Test func eightMissedInARowAsksAboutTheNewestSeven() {
+    /// Board 1F: seven in a row is still one question; an eighth stops the asking.
+    @Test func sevenMissedInARowAsksAndEightStopsAsking() {
         let fixture = Fixture(zone: "America/Toronto")
         #expect(PillQuestionRules.maxPills == 7)
 
-        let log = (1...8).map { fixture.pill(String(format: "2026-10-%02d", $0), $0) }
+        let seven = (1...7).map { fixture.pill(String(format: "2026-10-%02d", $0), $0) }
+        #expect(fixture.question(seven, at: fixture.at("2026-10-12", 12)) == fixture.run(1...7, "2026-10-07", .weekday))
 
-        #expect(fixture.question(log, at: fixture.at("2026-10-12", 12)) == fixture.run(2...8, "2026-10-08", .weekday))
+        let eight = (1...8).map { fixture.pill(String(format: "2026-10-%02d", $0), $0) }
+        #expect(fixture.question(eight, at: fixture.at("2026-10-12", 12)) == .none)
+    }
+
+    /// The next check-in starts the count again.
+    @Test func aCheckInAfterALongGapStartsTheCountAgain() {
+        let fixture = Fixture(zone: "America/Toronto")
+        let gap = (1...8).map { fixture.pill(String(format: "2026-10-%02d", $0), $0) }
+        let log = gap + [
+            fixture.pill("2026-10-09", 9, .checkedIn),
+            fixture.pill("2026-10-10", 10),
+        ]
+        #expect(fixture.question(log, at: fixture.at("2026-10-11", 12)) == fixture.run(10...10, "2026-10-10", .yesterday))
     }
 
     // MARK: - Lasting
