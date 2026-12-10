@@ -145,7 +145,8 @@ private struct GardenWallCanvas: View {
     var body: some View {
         // Taller than the wall by the room a plant on the top row may grow into, so the wall
         // decides where the top shelf's plants are cut, not the canvas.
-        Canvas { context, _ in
+        // Drawn synchronously, a gust over the moving plants held the wall to 30 fps (ENG-309).
+        Canvas(rendersAsynchronously: true) { context, _ in
             _ = scene.frame
             context.translateBy(x: 0, y: layout.plantRoom)
             draw(in: &context)

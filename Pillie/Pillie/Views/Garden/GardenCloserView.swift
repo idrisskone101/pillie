@@ -241,7 +241,8 @@ private struct GardenCloserShelf: View, Animatable {
     var body: some View {
         let camera = closeUp.camera(travel: travel, press: press, slide: slide, column: column, wallOrigin: wallOrigin)
         let _ = closer.drawnSlide = slide
-        Canvas { context, _ in
+        // Asynchronous, as the wall is: drawn synchronously, moving plants held it to 30 fps (ENG-309).
+        Canvas(rendersAsynchronously: true) { context, _ in
             _ = scene.frame
             let wall = context
             context.translateBy(x: camera.offset.x, y: camera.offset.y)
