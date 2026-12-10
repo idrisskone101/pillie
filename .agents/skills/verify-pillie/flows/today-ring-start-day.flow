@@ -4,6 +4,8 @@
 # the card's button logs it, and logging it starts the streak at 1.
 fresh
 defaults onboardingStep -int 10
+# A stored onboarding step reads as an existing install, which is shown the version 3 panel.
+defaults whatsNewLastSeenVersion -string 3.0
 defaults pillie_contraceptive_method -string ring
 launch
 openurl pillie://debug/fixed-now?at=2026-09-28T16:00:00Z

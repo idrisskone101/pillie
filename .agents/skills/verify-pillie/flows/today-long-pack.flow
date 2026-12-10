@@ -3,6 +3,8 @@
 # The keypad's Done key has no accessibility element, so it is tapped by point.
 fresh
 defaults onboardingStep -int 10
+# A stored onboarding step reads as an existing install, which is shown the version 3 panel.
+defaults whatsNewLastSeenVersion -string 3.0
 launch
 wait id todayPillChangeButton 15
 tap --id todayPillChangeButton
