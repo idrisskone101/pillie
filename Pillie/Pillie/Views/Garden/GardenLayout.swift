@@ -174,15 +174,6 @@ struct GardenLayout: Equatable {
         stops.min { abs($0 - proposed) < abs($1 - proposed) } ?? 0
     }
 
-    /// Where a swipe let go at `current` comes to rest: the stop nearest `proposed`, and no
-    /// further than the stops either side of `current`, so a flick never runs past a shelf.
-    func restingOffset(near proposed: CGFloat, from current: CGFloat) -> CGFloat {
-        let stops = stops
-        let before = stops.last { $0 <= current - Self.slack } ?? 0
-        let after = stops.first { $0 >= current + Self.slack } ?? maxOffset
-        return min(max(restingOffset(near: proposed), before), after)
-    }
-
     /// How much of a shelf shows at `offset`, from 0 to 1. At a stop a shelf wholly in view shows
     /// and any other is hidden, as on the board. Between two stops it is the share of the way, so
     /// a shelf that arrives or leaves fades as it slides. Past either end the wall stays as it rests there.

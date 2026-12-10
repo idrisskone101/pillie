@@ -118,18 +118,15 @@ struct GardenWallTests {
         #expect(six.shelvesInView(atOffset: 105) == 1..<5)
     }
 
-    @Test("A flick carries the wall no further than the next shelf from where the finger let go")
-    func oneShelfASwipe() {
+    @Test("A flick glides past as many shelves as it carries and settles on the nearest one")
+    func flickGlides() {
         let six = GardenLayout(width: 390, shelves: 6, hasLockedShelf: false, viewport: 480)
         #expect(six.stops == [0, 105, 210])
-        #expect(six.restingOffset(near: -400, from: 210) == 105)
-        #expect(six.restingOffset(near: -400, from: 190) == 105)
-        #expect(six.restingOffset(near: -400, from: 100) == 0)
-        #expect(six.restingOffset(near: 900, from: 20) == 105)
-        #expect(six.restingOffset(near: 200, from: 195) == 210)
-        #expect(six.restingOffset(near: 900, from: 240) == 210)
+        #expect(six.restingOffset(near: -400) == 0)
+        #expect(six.restingOffset(near: 900) == 210)
+        #expect(six.restingOffset(near: 140) == 105)
         let four = GardenLayout(width: 402, shelves: 4, hasLockedShelf: false, viewport: 430)
-        #expect(four.restingOffset(near: 300, from: 0) == 0)
+        #expect(four.restingOffset(near: 300) == 0)
     }
 
     @Test("A shelf fades in as it slides into view, and the wall keeps its shelves past either end")
