@@ -29,7 +29,7 @@ shot 5f-ring-asks-about-monday
 # take-out task. The cycle does not move: the new ring is still due on day 29.
 openurl pillie://debug/fixed-now?at=2026-10-01T16:00:00Z
 wait text "Not on Monday" 10
-tap --label "Not on Monday"
+tap --id missedDoseNoteNo
 wait id missedDoseClose 15
 expect text "Ring out"
 expect text "due Monday"
@@ -70,7 +70,7 @@ gone id missedDoseClose 10
 # "Yes, on Sunday" starts the cycle on the day it was due, so today is day 2 of
 # the new cycle: 20 days to the next take-out, not 21.
 wait text "Did you put your new ring in on Sunday?" 15
-tap --label "Yes, on Sunday"
+tap --id missedDoseNoteYes
 wait text "until it comes out" 15
 expect text "20 days"
 expect-not id missedDoseNote

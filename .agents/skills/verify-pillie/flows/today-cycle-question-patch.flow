@@ -34,7 +34,7 @@ shot 5a-patch-asks-about-monday
 
 # 5B: "Yes, on Monday" marks the change on its own day. The card turns sage and
 # counts the 6 days to take-off, instead of staying overdue.
-tap --label "Yes, on Monday"
+tap --id missedDoseNoteYes
 wait text "until you take it off" 15
 expect text "6 days"
 expect-not id missedDoseNote
@@ -53,7 +53,7 @@ openurl "pillie://debug/routine-day?method=patch&day=15&lang=en"
 wait text "Change to patch 3" 10
 openurl pillie://debug/fixed-now?at=2026-09-29T16:00:00Z
 wait text "Not on Monday" 10
-tap --label "Not on Monday"
+tap --id missedDoseNoteNo
 wait id missedDoseClose 15
 expect text "Patch 3"
 expect text "due Monday"
@@ -100,7 +100,7 @@ tap --id countdownMilestone.15
 wait text "Did you change your patch on Sep 28?" 10
 expect text "Yes, on Sep 28"
 shot 5h-patch-tap-dashed-step-asks-again
-tap --label "Yes, on Sep 28"
+tap --id missedDoseNoteYes
 wait text "Did you take your patch off on Monday?" 15
 shot 5h-patch-answered-the-tapped-step
 
@@ -128,6 +128,6 @@ wait id missedDoseNote 15
 tap --id homeBlockingStatusCardDismiss
 gone id homeBlockingStatusCard 10
 gesture scroll-down
-wait text "Yes, on Monday" 10
+wait id missedDoseNoteYes 10
 shot 5a-patch-note-at-largest-text
 openurl pillie://debug/fixed-now?at=off
