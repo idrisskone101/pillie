@@ -1,7 +1,10 @@
-# The garden wall scrolls freely (ENG-324). A slow drag of half a shelf leaves the wall where
-# the finger let go, between two shelves, with the shelf at each edge half faded. A flick
-# glides on past several shelves, and app.log holds one "shelf tick" line for each shelf
-# that came into view on the way.
+# The garden wall scrolls freely (ENG-324). A quick drag carries the wall past several shelves,
+# and app.log holds one "shelf tick" line for each shelf that came into view on the way: two
+# from the foot of the wall of thirty to its top, two back. The drags move in 5 px steps: a
+# coarser synthetic swipe jumps past the first halfway mark in its very first event, which
+# counts as a jump from rest and skips that tick. A slow drag of about half a shelf leaves
+# the wall where the finger let go, between two shelves, with the shelf at each edge partly
+# faded, and the shelf more than half shown still steps closer on a tap.
 launch
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
@@ -13,11 +16,20 @@ sleep 2
 shot full-wall
 
 log start
+swipe --start-x 200 --start-y 300 --end-x 200 --end-y 560 --duration 0.6 --delta 5
+sleep 3
+wait id gardenShelvesBelow 10
+shot drag-glides-to-top
+swipe --start-x 200 --start-y 560 --end-x 200 --end-y 300 --duration 0.6 --delta 5
+sleep 3
+wait id gardenShelvesAbove 10
+shot drag-glides-to-foot
+
 swipe --start-x 200 --start-y 300 --end-x 200 --end-y 375 --duration 1.5
 sleep 2
 shot slow-drag-rests-between-shelves
-
-swipe --start-x 200 --start-y 300 --end-x 200 --end-y 560 --duration 0.15
-sleep 3
-shot flick-glides-to-top
+tap -x 200 -y 235
+wait id gardenCloserTitle 10
+sleep 1
 log stop
+shot half-shown-shelf-steps-closer
