@@ -31,8 +31,7 @@ struct ReminderSoundSheet: View {
     @State private var testSentAt: Date?
     @State private var addFlow: ReminderSoundAddFlow?
     @State private var opensOnDraft = false
-    @State private var addCardFrame: CGRect?
-    @State private var rowFrames: [UUID: CGRect] = [:]
+    @State private var frames = ReminderSoundFrames()
     @State private var renaming: CustomSound?
     @State private var renameText = ""
     @State private var deleting: CustomSound?
@@ -59,8 +58,7 @@ struct ReminderSoundSheet: View {
                     flow: $addFlow,
                     store: store,
                     player: player,
-                    addCardFrame: addCardFrame,
-                    rowFrames: rowFrames,
+                    frames: frames,
                     opensOnDraft: opensOnDraft,
                     onLanded: { landedSound = $0 }
                 )
@@ -364,7 +362,7 @@ struct ReminderSoundSheet: View {
         .onGeometryChange(for: CGRect.self) {
             $0.frame(in: .named(Self.coordinateSpace))
         } action: { frame in
-            addCardFrame = frame
+            frames.addCard = frame
         }
     }
 
@@ -387,7 +385,7 @@ struct ReminderSoundSheet: View {
                     .onGeometryChange(for: CGRect.self) {
                         $0.frame(in: .named(Self.coordinateSpace))
                     } action: { frame in
-                        rowFrames[sound.id] = frame
+                        frames.rows[sound.id] = frame
                     }
                     .contextMenu {
                         Button(string("reminder_sound.custom.rename")) { startRename(sound) }
@@ -463,7 +461,7 @@ struct ReminderSoundSheet: View {
             try withAnimation(PillieMotion.animation(for: .standard, accessibilityReduceMotion: accessibilityReduceMotion)) {
                 try library.delete(sound.id)
             }
-            rowFrames[sound.id] = nil
+            frames.rows[sound.id] = nil
         } catch {
             Self.logger.error("Pillie custom sound delete failed \(sound.id.uuidString, privacy: .public): \(error.localizedDescription, privacy: .public)")
         }

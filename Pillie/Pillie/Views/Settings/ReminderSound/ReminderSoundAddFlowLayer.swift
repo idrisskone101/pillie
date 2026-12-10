@@ -15,10 +15,8 @@ struct ReminderSoundAddFlowLayer: View {
     @Binding var flow: ReminderSoundAddFlow?
     let store: PillStore
     let player: ReminderSoundPreviewPlayer
-    /// The picker's coral card, in the sheet's coordinate space.
-    let addCardFrame: CGRect?
-    /// Your sounds rows, in the sheet's coordinate space.
-    let rowFrames: [UUID: CGRect]
+    /// The coral card, the Your sounds rows and the Add screen's tiles, in the sheet's coordinate space.
+    let frames: ReminderSoundFrames
     /// Whether the flow opened straight on a draft (a shared file, or the debug link).
     let opensOnDraft: Bool
     /// The white screen has landed on the new row: its check can pop.
@@ -28,7 +26,6 @@ struct ReminderSoundAddFlowLayer: View {
     @Environment(\.locale) private var locale
 
     @State private var motion = Motion()
-    @State private var tileFrames: [ReminderSoundAddTile: CGRect] = [:]
 
     private let settingsFeedback = SettingsInteractionFeedback()
     private static let logger = Logger(subsystem: "com.idrisskone.pillie", category: "reminder-sound")
@@ -55,7 +52,7 @@ struct ReminderSoundAddFlowLayer: View {
         ZStack {
             if motion.addPresent {
                 ReminderSoundSurface(
-                    origin: addCardFrame,
+                    origin: frames.addCard,
                     originRadius: 24,
                     progress: motion.addGrown ? 1 : 0,
                     fill: PillieTheme.coral
@@ -65,7 +62,7 @@ struct ReminderSoundAddFlowLayer: View {
                         onBack: closeAdd,
                         onOpen: { tile in openDetail(tile == .friend ? .friend : .record, from: tile) },
                         onDraft: { draft, tile in openDetail(.trim(draft), from: tile) },
-                        onTileFrame: { tile, frame in tileFrames[tile] = frame }
+                        onTileFrame: { tile, frame in frames.tiles[tile] = frame }
                     )
                 }
                 .opacity(motion.addVisible ? 1 : 0)
@@ -121,9 +118,9 @@ struct ReminderSoundAddFlowLayer: View {
     /// The tile it grew from, or the new row it lands on. Nil: it fades.
     private var detailOrigin: CGRect? {
         if let landing = motion.landing {
-            return rowFrames[landing]
+            return frames.rows[landing]
         }
-        return flow?.origin.flatMap { tileFrames[$0] }
+        return flow?.origin.flatMap { frames.tiles[$0] }
     }
 
     private var isCalm: Bool { accessibilityReduceMotion || PerformanceTier.current == .constrained }
@@ -136,7 +133,7 @@ struct ReminderSoundAddFlowLayer: View {
             motion.addShown = true
             return
         }
-        if isCalm || addCardFrame == nil {
+        if isCalm || frames.addCard == nil {
             motion.addGrown = true
             motion.addVisible = false
             motion.addShown = true
@@ -151,7 +148,7 @@ struct ReminderSoundAddFlowLayer: View {
 
     private func closeAdd() {
         settingsFeedback.chooseOption(accessibilityReduceMotion: accessibilityReduceMotion)
-        if isCalm || addCardFrame == nil {
+        if isCalm || frames.addCard == nil {
             withAnimation(PillieMotion.animation(for: .surfaceClose, accessibilityReduceMotion: true)) {
                 motion.addVisible = false
             } completion: {
