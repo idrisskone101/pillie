@@ -1196,6 +1196,27 @@ class PillStore {
         return dayRecord(forPackID: snapshot.pack.id, epochDay: epochDay(for: day))?.checkIn?.lateness
     }
 
+    /// "Yes, on Monday" on a patch or ring task she never checked in (`CycleTaskQuestionRules`).
+    /// The task is done on the day it was due, so the wear days after it stop reading as
+    /// lapsed and count for the streak again, and a new patch or ring begins its cycle there
+    /// instead of on the day she answered. Refused for a day ahead and for a method with no
+    /// cycle tasks. Called by the Home ticket, not from here.
+    @discardableResult
+    func confirmCycleTaskDone(on dueDay: Date) -> Bool {
+        let day = startOfDaySafe(dueDay)
+        guard day <= today, let live = activePack, RoutineDialMethod(live.method) != nil,
+              DoseScheduleEngine.dueAction(on: day, pack: live)?.type.enforcesAdherence == true else { return false }
+        // Past this pack's end the schedule only wraps as a prediction: the day she names is
+        // the next cycle's first, so that cycle starts on it before the task is logged.
+        if live.elapsedCycleDays(on: day) >= live.cycleLength {
+            startNewPack(on: day)
+        }
+        markActionAsTaken(on: day)
+        guard statusForDate(day) == .taken else { return false }
+        recordMissedDoseAnswer(.saidTaken, on: day)
+        return true
+    }
+
     /// A hormone dose day up to today, on or after install, that is not a break.
     private func answerableSnapshot(on date: Date) -> PillScheduleSnapshot? {
         let day = startOfDaySafe(date)
