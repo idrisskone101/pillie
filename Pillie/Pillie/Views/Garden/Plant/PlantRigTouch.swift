@@ -22,6 +22,85 @@ extension PlantRig {
         if let parent = c.parent, k > 0.1 { shove(parent, c.at, nx, ny, pen, k * 0.3) }
     }
 
+    /// The spot closest to a finger that lands on the plant, reached as `push` reaches it. Brushing when it landed in the air.
+    func grab(_ finger: RigFinger) -> RigHold {
+        let fr = finger.radius, f = finger.position
+        var best: RigGrip?, bd = Double.infinity
+        func consider(_ c: RigChain, _ d: Double, _ at: Vec2, _ reach: Double, slide: ClosedRange<Double>?) {
+            let dist = hypot(at.x - f.x, at.y - f.y)
+            guard dist < reach, dist < bd else { return }
+            let p = pointAt(c, d)
+            bd = dist
+            best = RigGrip(chain: c.id, distance: d, slide: slide, offset: Vec2(x: p.x, y: p.y) - f, finger: f)
+        }
+        for c in chains where c.vis {
+            let rad: Double
+            if case .leaf(let l) = c.kind { rad = fr + l.part.half * c.sc * 0.38 } else { rad = fr + c.w0 * 0.5 }
+            let shown = c.shown
+            for k in stride(from: 1, through: c.n * 2, by: 1) {
+                let d = Double(k) * c.seg * 0.5
+                if d > shown { break }
+                let p = pointAt(c, d)
+                consider(c, d, Vec2(x: p.x, y: p.y), rad, slide: 0...shown)
+            }
+        }
+        for h in heads where h.vis {
+            consider(h.chain, h.chain.len, Vec2(x: h.x, y: h.y), fr + h.catchRadius * 0.45, slide: nil)
+        }
+        for f in fruits where f.vis { consider(f.branch, f.branch.len, Vec2(x: f.cx, y: f.cy), fr + f.hr, slide: nil) }
+        return best.map(RigHold.holding) ?? .brushing
+    }
+
+    /// The finger holds the plant, or is close enough to brush it.
+    func feels(_ finger: RigFinger) -> Bool {
+        switch hold {
+        case .holding: true
+        case .letGo: false
+        case .brushing, nil: if case .holding = grab(finger) { true } else { false }
+        }
+    }
+
+    /// One substep of a held spot following the finger, `share` of the way through the frame. Along a leaf or stalk the
+    /// spot slides under the finger; across it the joints between the spot and the root turn to put it under the finger,
+    /// each by the inverse of its inertia, so a light leaf gives first and a heavy stem last. The finger damps what it
+    /// holds, so a let-go plant swings back from where it was bent and is not thrown. Returns how far the spot still is
+    /// from the finger once the joints have turned: more than a whisker means the plant cannot reach.
+    func carry(_ grip: inout RigGrip, to finger: RigFinger, at share: Double) -> Double {
+        fk()
+        let held = chains[grip.chain]
+        let target = grip.finger + (finger.position - grip.finger) * share + grip.offset
+        if let slide = grip.slide {
+            let q = pointAt(held, grip.distance), t = Vec2(x: sin(q.a), y: -cos(q.a))
+            grip.distance = clamp(grip.distance + (target.x - q.x) * t.x + (target.y - q.y) * t.y, slide.lowerBound, slide.upperBound)
+        }
+        let p = pointAt(held, grip.distance), gap = target - Vec2(x: p.x, y: p.y)
+        var joints: [(chain: RigChain, i: Int, j: Vec2)] = []
+        var kxx = 0.0, kxy = 0.0, kyy = 0.0
+        var cc: RigChain? = held, dd = grip.distance
+        while let c = cc {
+            for i in 0..<min(c.n, rigIndex(dd / c.seg, upper: c.n) + 1) {
+                let j = Vec2(x: c.py[i] - p.y, y: p.x - c.px[i]), w = 1 / c.inertia[i]
+                joints.append((c, i, j))
+                kxx += j.x * j.x * w; kxy += j.x * j.y * w; kyy += j.y * j.y * w
+            }
+            dd = c.at
+            cc = c.parent
+        }
+        // Just enough to keep the solve finite where no joint can move the spot; more holds the stem still.
+        let eps = (kxx + kyy) * 0.002 + 1e-12
+        let a = kxx + eps, b = kxy, d = kyy + eps, det = a * d - b * b
+        // Most of the gap each substep: under the finger within a frame, without overshooting the linear guess.
+        let gx = gap.x * 0.8, gy = gap.y * 0.8
+        let lx = (d * gx - b * gy) / det, ly = (a * gy - b * gx) / det
+        for (c, i, j) in joints {
+            c.th[i] = clamp(c.th[i] + (j.x * lx + j.y * ly) / c.inertia[i], c.rest[i] - c.spring.lim, c.rest[i] + c.spring.lim)
+            c.om[i] *= 0.5
+        }
+        fk()
+        let now = pointAt(held, grip.distance)
+        return hypot(target.x - now.x, target.y - now.y)
+    }
+
     /// The fingertip is a solid ball, and whatever it meets has to bend out of its way.
     func push(_ finger: RigFinger) -> Bool {
         let fr = finger.radius, fx = finger.position.x, fy = finger.position.y
