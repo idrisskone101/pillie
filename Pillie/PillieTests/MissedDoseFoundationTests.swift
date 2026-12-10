@@ -193,6 +193,31 @@ struct MissedDoseFoundationTests {
         }
     }
 
+    // MARK: - The new cycle's due day
+
+    /// ENG-321: "Not" on a new patch or new ring question writes its answer on the day after
+    /// the cycle's last, which the schedule reads as `.noData` because nothing was genuinely
+    /// due there. Only that one day opens; the wrapped predictions past it stay shut.
+    @Test func theNewCycleDueDayHoldsAnAnswerAndTheWrappedDaysPastItDoNot() throws {
+        for method in [ContraceptiveMethod.patch, .ring] {
+            try inZone("America/Toronto") {
+                // 1 Oct is cycle day 1, so the new patch or ring was due 29 Oct. 19 Nov is the
+                // same cycle wrapped round again: a prediction, never a day of hers.
+                let store = try fixture(method: method, start: "2026-10-01", now: "2026-11-25").store
+                #expect(store.statusForDate(day("2026-10-29")) == .noData)
+
+                #expect(store.recordMissedDoseAnswer(.saidMissed, on: day("2026-10-29")))
+
+                #expect(store.missedDoseAnswer(on: day("2026-10-29")) == .saidMissed)
+                // The answer's record is `.upcoming`, which pins nothing: History is unchanged.
+                #expect(store.statusForDate(day("2026-10-29")) == .noData)
+                #expect(!store.recordMissedDoseAnswer(.saidMissed, on: day("2026-10-30")))
+                #expect(!store.recordMissedDoseAnswer(.saidMissed, on: day("2026-11-19")))
+                #expect(store.missedDoseAnswer(on: day("2026-11-19")) == .none)
+            }
+        }
+    }
+
     // MARK: - Lateness
 
     @Test func aCheckInAtTwoHoursFiftyNineStoresTwoInToronto() throws {

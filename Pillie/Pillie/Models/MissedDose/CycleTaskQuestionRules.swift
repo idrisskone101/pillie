@@ -37,14 +37,20 @@ enum CycleTaskQuestionRules {
     /// The question to show today, or nil when the card shows no question.
     static func question(_ input: Input) -> CycleTaskQuestion? {
         guard let cycleDay = askingCycleDay(input),
-              let task = task(onCycleDay: cycleDay, method: input.method),
+              openRun(endingOn: cycleDay, input: input) <= unansweredLimit else { return nil }
+        return question(onCycleDay: cycleDay, input)
+    }
+
+    /// One task day's question, with no rule about whether today asks it. A tap on a dashed step
+    /// (ENG-321) asks a task the card stopped asking about.
+    static func question(onCycleDay cycleDay: Int, _ input: Input) -> CycleTaskQuestion? {
+        guard let task = task(onCycleDay: cycleDay, method: input.method),
               let dueDay = input.dueDay(onCycleDay: cycleDay),
               let daysBack = input.daysBack(to: dueDay),
               // The task asks the day after it was due, never on the day itself.
               daysBack >= 1,
               input.isKnown(dueDay),
-              input.record(onCycleDay: cycleDay).isOpen,
-              openRun(endingOn: cycleDay, input: input) <= unansweredLimit else { return nil }
+              input.record(onCycleDay: cycleDay).isOpen else { return nil }
         return CycleTaskQuestion(
             task: task,
             dueDay: dueDay,
@@ -84,7 +90,9 @@ enum CycleTaskQuestionRules {
         RoutineDialDay.taskDays(method: method) + [newCycleDay]
     }
 
-    private static func task(onCycleDay cycleDay: Int, method: RoutineDialMethod) -> CycleTask? {
+    /// The task a cycle day carries, whatever its record says. The rows name a task for a day
+    /// whose record is closed, so this is not private.
+    static func task(onCycleDay cycleDay: Int, method: RoutineDialMethod) -> CycleTask? {
         guard cycleDay != newCycleDay else { return method == .patch ? .newPatch : .newRing }
         guard (1...RoutineDialDay.cycleLength).contains(cycleDay) else { return nil }
         let day = RoutineDialDay.day(cycleDay, method: method)
