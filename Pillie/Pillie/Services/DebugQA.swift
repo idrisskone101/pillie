@@ -387,6 +387,21 @@ enum DebugQA {
     }
 
     static func applyPillPack(_ regimen: PackRegimen, cycleDay: Int, store: PillStore) {
+        applyPillPack(regimen, startingOn: store.anchorDay(for: nil), cycleDay: cycleDay, store: store)
+    }
+
+    /// A pack that started on a past day. `cycleDay` cannot reach a pack whose last day has
+    /// gone by, which is where the new pack question lives (ENG-320).
+    static func applyPillPack(_ regimen: PackRegimen, startingOn startDay: Date, store: PillStore) {
+        applyPillPack(regimen, startingOn: startDay, cycleDay: 1, store: store)
+    }
+
+    private static func applyPillPack(
+        _ regimen: PackRegimen,
+        startingOn startDay: Date,
+        cycleDay: Int,
+        store: PillStore
+    ) {
         completeOnboarding()
         SubscriptionManager.shared.setPlusForTesting(true)
         let choice = PackChoice(regimen)
@@ -395,7 +410,7 @@ enum DebugQA {
             regimen: choice.preset,
             customRegimen: choice.preset == .custom ? choice.regimen : nil,
             cycleDay: 1,
-            anchorDay: store.anchorDay(for: nil)
+            anchorDay: startDay
         )
         if cycleDay > 1 { store.updateCycleDay(cycleDay) }
         reconcile(store: store)

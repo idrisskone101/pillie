@@ -1253,6 +1253,10 @@ class PillStore {
     }
 
     /// A hormone dose day up to today, on or after install, that is not a break.
+    ///
+    /// The day the next pack was due is answerable too (ENG-320). It sits past this pack's
+    /// end, where the schedule only wraps as a prediction and the status reads `.noData`, so
+    /// without this it could hold no answer about a pack that was never started.
     private func answerableSnapshot(on date: Date) -> PillScheduleSnapshot? {
         let day = startOfDaySafe(date)
         guard day <= today,
@@ -1260,7 +1264,9 @@ class PillStore {
               let snapshot = scheduleSnapshot(for: day),
               snapshot.dueAction?.type.enforcesAdherence == true,
               let status = snapshot.status, status != .breakDay,
-              status != .noData || isNewCycleDueDay(day, in: snapshot.pack) else { return nil }
+              status != .noData
+                || isNewCycleDueDay(day, in: snapshot.pack)
+                || snapshot.pack.nextPackDueDay() == day else { return nil }
         return snapshot
     }
 
@@ -1686,7 +1692,9 @@ class PillStore {
         return firstCheckIn
     }
 
-    private func startNewPack(on startDay: Date) {
+    /// Starts the next pack on `startDay`, which may be a past day: the new pack keeps the day
+    /// it was due, so a pack started late reads late (ENG-313).
+    func startNewPack(on startDay: Date) {
         guard let currentPack = activePack else { return }
         insertNewPack(startingOn: startDay, after: currentPack)
 

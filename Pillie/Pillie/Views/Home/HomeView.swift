@@ -361,7 +361,9 @@ struct HomeView: View {
         let isLate = if case .late = store.doseStanding(on: today) { true } else { false }
         let card = HomeCard(method: store.pack.method)
         let actionState = todayActionState
-        let take = HomeTakeAction(actionState)
+        // The new pack question owns the card until she answers it, so the pack starts on the
+        // day she names rather than on today (ENG-320, board 4E).
+        let take = store.asksAboutNewPack ? nil : HomeTakeAction(actionState)
         return HomeScreenState(
             streak: store.currentStreak,
             strip: HomeStrip.first(

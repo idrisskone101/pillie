@@ -615,6 +615,9 @@ struct PillieApp: App {
         case "/missed-dose/pill":
             PillQuestionDebugLink.apply(url, store: store)
             reconcileScreenTimeState()
+        case "/missed-dose/new-pack":
+            NewPackQuestionDebugLink.apply(url, store: store)
+            reconcileScreenTimeState()
         case "/missed-dose/page":
             missedDosePageRequest = MissedDosePageDebugLink.request(url, now: PillieClock.now, calendar: .current)
         case "/posthog-smoke":

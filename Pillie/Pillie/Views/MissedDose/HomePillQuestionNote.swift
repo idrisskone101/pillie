@@ -1,8 +1,9 @@
 import SwiftUI
 
-/// Board 1: the pill card's white note under the header. Asks about the newest run of pills
-/// with no check-in (`PillStore.pillQuestion`) and acts on the answer. Shows nothing for
-/// `.none` (the switch off, a patch or ring routine, nothing to ask) or a new pack question.
+/// Boards 1 and 4: the pill card's white note under the header. Asks about the newest run of
+/// pills with no check-in, or about a new pack that was due (`PillStore.pillQuestion`), and
+/// acts on the answer. Shows nothing for `.none`: the switch off, a patch or ring routine, or
+/// nothing to ask.
 struct HomePillQuestionNote: View {
     let question: PillQuestion
 
@@ -14,7 +15,8 @@ struct HomePillQuestionNote: View {
 
     var body: some View {
         Group {
-            if case .pills(let run) = question {
+            switch question {
+            case .pills(let run):
                 let content = PillQuestionNoteContent(run: run, now: PillieClock.now, calendar: .current, locale: locale)
                 MissedDoseNote(tint: tint, doses: content.doses, question: content.question, yes: content.yes, no: content.no) { answer in
                     self.answer(answer, run: run, label: content.pageLabel)
@@ -22,6 +24,15 @@ struct HomePillQuestionNote: View {
                 // A new run is a new note, so its buttons answer again.
                 .id(run)
                 .transition(.opacity)
+            case .newPack(let dueDay):
+                let content = NewPackNoteContent(dueDay: dueDay, now: PillieClock.now, calendar: .current, locale: locale)
+                // One dashed pill: the question is about pill 1 (4E).
+                MissedDoseNote(tint: tint, doses: 1, question: content.question, yes: content.yes, no: content.no) { answer in
+                    self.answer(answer, dueDay: dueDay, label: content.pageLabel)
+                }
+                .transition(.opacity)
+            case .none:
+                EmptyView()
             }
         }
         .animation(PillieMotion.animation(for: .standard, accessibilityReduceMotion: reduceMotion), value: question)
@@ -45,6 +56,20 @@ struct HomePillQuestionNote: View {
             InteractionFeedback.live.perform(.meaningfulCommit)
         case .no:
             store.answerPillQuestion(missed: run)
+            openMissedDosePage(label)
+        }
+    }
+
+    private func answer(_ answer: MissedDoseNote.Answer, dueDay: Date, label: MissedDosePageLabel) {
+        switch answer {
+        case .yes:
+            // The pack moves back to its due day and the card closes up on the Commit spring (4F).
+            withAnimation(PillieMotion.animation(for: .commitSpring, accessibilityReduceMotion: reduceMotion)) {
+                store.answerNewPackQuestion(startedOn: dueDay)
+            }
+            InteractionFeedback.live.perform(.meaningfulCommit)
+        case .no:
+            store.answerNewPackQuestion(notStartedOn: dueDay)
             openMissedDosePage(label)
         }
     }

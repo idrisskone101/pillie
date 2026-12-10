@@ -35,8 +35,14 @@ struct HomePackCard: View {
         let pack = store.pack
         let today = store.today
         // New pack day: the card already shows the next pack, and its button starts it (ENG-256).
-        let progress = take == .startPackAndTake
-            ? HomePackProgress(regimen: pack.regimen, elapsedDays: 0, isTodayTaken: false, today: today, now: PillieClock.now, calendar: .current)
+        // While the question asks whether that pack was started, the button is away and the
+        // card keeps drawing it (ENG-320, 4E).
+        // A pack that was due keeps its day one on the due day, so the ring sits where the
+        // pack should have started.
+        let dayOne = store.newPackQuestionDueDay ?? today
+        let showsNextPack = take == .startPackAndTake || store.asksAboutNewPack
+        let progress = showsNextPack
+            ? HomePackProgress(regimen: pack.regimen, elapsedDays: 0, isTodayTaken: false, today: dayOne, now: PillieClock.now, calendar: .current)
             : HomePackProgress.live(store: store, isTodayTaken: heldTaken ?? store.isTodayTaken, now: PillieClock.now)
         let reminderTime = SettingsPresentation.time(
             hour: store.reminderHour,
@@ -44,8 +50,8 @@ struct HomePackCard: View {
             locale: locale
         )
         let takeInHeader = dynamicTypeSize.isAccessibilitySize
-        // New pack day draws the next pack, and its own line is ENG-320's.
-        let lateLine = take == .startPackAndTake ? nil : MissedDoseLateLine.resolve(
+        // The next pack's own line is the new pack line below.
+        let lateLine = showsNextPack ? nil : MissedDoseLateLine.resolve(
             standing: store.doseStanding(on: today),
             checkIn: store.checkIn(on: today),
             grace: .current,
@@ -67,7 +73,7 @@ struct HomePackCard: View {
                         HomePackHeader(
                             title: shown.title(locale: locale),
                             line: shown.line(
-                                dueTag: dueTag,
+                                dueTag: newPackTag(question) ?? dueTag,
                                 reminderTime: reminderTime,
                                 takenTime: store.takenAt(on: today).map(takenTime),
                                 locale: locale
@@ -78,6 +84,14 @@ struct HomePackCard: View {
                         )
                         if let lateLine {
                             MissedDoseLine(text: lateLine.text(locale: locale), label: .yourPill, open: openMissedDosePage)
+                        } else if let dueDay = store.newPackDueDayNotStarted {
+                            MissedDoseLine(
+                                text: NewPackNoteContent.lineText(
+                                    dueDay: dueDay, now: PillieClock.now, calendar: .current, locale: locale
+                                ),
+                                label: .newPack(due: dueDay),
+                                open: openMissedDosePage
+                            )
                         }
                     }
                     HomePillQuestionNote(question: question)
@@ -120,6 +134,13 @@ struct HomePackCard: View {
         } message: {
             Text(resetConfirmation.body)
         }
+    }
+
+    /// The new pack question puts the day the pack was due where the due time sits (4E).
+    private func newPackTag(_ question: PillQuestion) -> HomeDueTag? {
+        guard case .newPack(let dueDay) = question else { return nil }
+        let content = NewPackNoteContent(dueDay: dueDay, now: PillieClock.now, calendar: .current, locale: locale)
+        return .wasDue(content.dueTag)
     }
 
     private func lateExplainer(_ progress: HomePackProgress, pack: PillPack) -> DoseWindowExplainer? {
@@ -376,6 +397,8 @@ private struct HomeDueTagView: View {
             Text(PillieLocalization.string("home.pack.tag.due_today", locale: locale))
         case .firstReminder:
             Text("\(PillieLocalization.string("today.first_reminder.card", locale: locale)) \(unbrokenTime)")
+        case .wasDue(let day):
+            Text(day)
         }
     }
 }

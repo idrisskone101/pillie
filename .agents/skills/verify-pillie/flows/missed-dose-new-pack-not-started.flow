@@ -1,0 +1,60 @@
+# ENG-320: "Not on Sunday" on a new pack that was due. Board 4, bottom half (4G and 4H) on
+# Paper page Pa16. Monday 2 Nov 2026, 08:05 AM, and the pack was due Sunday 1 Nov: the answer
+# opens the page named for the due day (4G), and back on Home the line points at that page while
+# "Take pill 1" starts the pack today (4H). Ends with the switch and the pinned clock off.
+fresh
+launch
+wait text "Get started" 15
+openurl pillie://debug/plus-home?lang=en
+openurl pillie://debug/trial-grant?lang=en
+
+openurl pillie://debug/fixed-now?at=2026-11-02T13:05:00Z
+openurl "pillie://debug/missed-dose/new-pack?late=1"
+wait id missedDoseNote 10
+expect label "Not on Sunday"
+sleep 1
+shot before-not
+
+# 4G: the page is named for the day the pack was due, and the hero is the pack.
+tap --id missedDoseNoteNo
+wait id missedDoseClose 10
+wait text "New pack · due Sunday" 10
+sleep 1
+shot 4g-page
+
+# 4H: the line stays on the card, and the button starts the pack today.
+tap --id missedDoseClose
+gone id missedDoseClose 10
+wait id missedDoseLine 10
+expect text "New pack was due Sunday"
+expect text "Pill 1 of 28"
+expect label "Take pill 1"
+expect-not id missedDoseNote
+sleep 1
+shot 4h-line
+
+# The line opens the same page again.
+tap --id missedDoseLine
+wait id missedDoseClose 10
+wait text "New pack · due Sunday" 10
+tap --id missedDoseClose
+wait id missedDoseLine 10
+
+# Checking in pill 1 starts the pack on today, Monday.
+tap --id homeTakeButton
+wait id shakeTapToConfirmFallback 15
+tap --id shakeTapToConfirmFallback
+gone id missedDoseLine 15
+# The shake cover holds the screen until the pop is over (ENG-150).
+wait text "Taken today at 8:05 AM" 15
+expect text "Pill 1 of 28"
+sleep 2
+shot 4h-after-take
+wait id homeStreakChip 10
+tap --id tabBarHistory
+wait id historyDaySlot 15
+sleep 1
+shot 4h-history
+
+openurl pillie://debug/missed-dose?switch=off
+openurl pillie://debug/fixed-now?at=off
