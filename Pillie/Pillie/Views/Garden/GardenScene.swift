@@ -280,8 +280,7 @@ final class GardenScene {
                 pot.still = picture(of: pot, detail: detail(of: index))
             }
         }
-        // PROBE (ENG-309, removed before merge)
-        if UserDefaults.standard.string(forKey: "PillieGardenCut") != "redraw" { frame &+= 1 }
+        frame &+= 1
         if awake.allSatisfy({ $0.pot.still != nil }), !isSharpening, !isFading, water.drops.isEmpty, water.specks.isEmpty, finger == nil, can == nil, gust == nil, rain == nil, time >= marksMoveUntil, cutLines == cutLinesTarget { rest() }
     }
 
