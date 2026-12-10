@@ -19,6 +19,8 @@ wait id missedDoseClose 10
 tap --id missedDoseClose
 wait id missedDoseLine 10
 expect text "Pill 9 missed yesterday"
+# The scroll that reached the answers left the line above the fold; bring it back.
+gesture scroll-up
 sleep 1
 shot 3a-line
 gesture scroll-down
