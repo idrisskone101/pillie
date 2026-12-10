@@ -100,6 +100,8 @@ struct GardenSceneView: View {
     private static func drawPlant(_ living: GardenScene.Pot, in context: inout GraphicsContext) {
         if let still = living.still {
             context.draw(still.image, in: still.frame)
+        } else if UserDefaults.standard.string(forKey: "PillieGardenCut") == "draw" {
+            return
         } else {
             PlantPainter.draw(living.rig, at: living.placement, in: &context)
         }
@@ -145,14 +147,26 @@ private struct GardenWallCanvas: View {
     var body: some View {
         // Taller than the wall by the room a plant on the top row may grow into, so the wall
         // decides where the top shelf's plants are cut, not the canvas.
-        Canvas { context, _ in
+        canvas
+        .frame(width: layout.width, height: layout.height + layout.plantRoom)
+        .padding(.top, -layout.plantRoom)
+        .accessibilityHidden(true)
+    }
+
+    // PROBE (ENG-309, removed before merge): `-PillieGardenCut async|group|draw|redraw`.
+    @ViewBuilder
+    private var canvas: some View {
+        let cut = UserDefaults.standard.string(forKey: "PillieGardenCut")
+        let render: (inout GraphicsContext, CGSize) -> Void = { context, _ in
             _ = scene.frame
             context.translateBy(x: 0, y: layout.plantRoom)
             draw(in: &context)
         }
-        .frame(width: layout.width, height: layout.height + layout.plantRoom)
-        .padding(.top, -layout.plantRoom)
-        .accessibilityHidden(true)
+        switch cut {
+        case "async": Canvas(rendersAsynchronously: true, renderer: render)
+        case "group": Canvas(renderer: render).drawingGroup()
+        default: Canvas(renderer: render)
+        }
     }
 
     /// Top shelf first, so a tall plant on a lower shelf stands in front of the board above it.
