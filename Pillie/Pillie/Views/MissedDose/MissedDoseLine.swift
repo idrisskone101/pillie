@@ -1,15 +1,21 @@
 import SwiftUI
 
 /// The white row a card shows after an answer or a late check-in: what happened, and "Where
-/// to check", which opens the missed dose page with `label`. Later tickets place it.
+/// to check", which opens the missed dose page with `label`. At accessibility text sizes the
+/// two stack, so neither breaks mid-word.
 struct MissedDoseLine: View {
     let text: String
     let label: MissedDosePageLabel
     let open: (MissedDosePageLabel) -> Void
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+            : AnyLayout(HStackLayout(spacing: 8))
         Button { open(label) } label: {
-            HStack(spacing: 8) {
+            layout {
                 Text(text)
                     .font(.pillie(14, weight: .semibold))
                     .foregroundStyle(PillieTheme.textPrimary)

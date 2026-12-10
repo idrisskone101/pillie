@@ -1,0 +1,465 @@
+{
+  "_comment": "ENG-322 after-the-answer copy: the five quiet white lines that stand under the pill pack header once she has answered that a pill was missed, the pack menu row, and the Settings row with its country sub-line. Applied to Localizable.xcstrings by apply-garden-missed-copy.py (pass this filename). Order of each locale's list follows `keys`. No key is plural. Nine locales (cs, fi, hr, hu, pl, ru, sk, sl, uk) front the day with a colon in the .weekday and .date lines, following the shape missed_dose.question.pill.weekday and missed_dose.cycle.question.* already use there.",
+  "keys": [
+    "missed_dose.line.pill_missed.yesterday",
+    "missed_dose.line.pill_missed.weekday",
+    "missed_dose.line.pill_missed.date",
+    "missed_dose.line.pills_two_missed",
+    "missed_dose.line.pills_range_missed",
+    "missed_dose.menu.missed_or_late_pill",
+    "missed_dose.settings.title",
+    "missed_dose.settings.where_to_check_in"
+  ],
+  "comments": {
+    "missed_dose.line.pill_missed.yesterday": "Quiet white row under the pill pack header for the rest of the day after she answers that one pill was missed, due yesterday. Sits beside the 'Where to check' link, so keep it short. %lld = pill number in the pack. Neutral, no blame, no instruction [health]",
+    "missed_dose.line.pill_missed.weekday": "Same row, the pill was due 2 to 6 days ago. %1$lld = pill number. %2$@ = weekday name (Tuesday), already in the app language. Use the preposition your language uses before a weekday [health]",
+    "missed_dose.line.pill_missed.date": "Same row, the pill was due 7 or more days ago. %1$lld = pill number. %2$@ = a short date (December 2), already in the app language. Use the preposition your language uses before a date [health]",
+    "missed_dose.line.pills_two_missed": "Same row when the question covered two pills in a row. %1$lld = first pill number, %2$lld = second. No day is named [health]",
+    "missed_dose.line.pills_range_missed": "Same row when the question covered three to seven pills in a row. %1$lld = first pill number, %2$lld = last. No day is named [health]",
+    "missed_dose.menu.missed_or_late_pill": "Row in the pill pack's more menu, under a divider after 'Start new'. Opens the page about what to do after a missed or late pill. Keep the questioning form the language uses [health]",
+    "missed_dose.settings.title": "Settings row that opens the same page, worded for whichever method she uses, so it says dose and not pill. Keep the questioning form the language uses [health]",
+    "missed_dose.settings.where_to_check_in": "Sub-line under that Settings row. %@ = a country name in the app language (Canada), read from the App Store storefront or the phone's region. Its job is to make a wrong country easy to spot, so keep the country name prominent [standard]"
+  },
+  "locales": {
+    "ar": [
+      "الحبة %lld فائتة أمس",
+      "الحبة %1$lld فائتة يوم %2$@",
+      "الحبة %1$lld فائتة في %2$@",
+      "الحبتان %1$lld و%2$lld فائتتان",
+      "الحبوب من %1$lld إلى %2$lld فائتة",
+      "حبة فائتة أو متأخرة؟",
+      "جرعة فائتة أو متأخرة؟",
+      "أين تتحقّقين في %@"
+    ],
+    "bn": [
+      "পিল %lld গতকাল মিস হয়েছে",
+      "পিল %1$lld %2$@ মিস হয়েছে",
+      "পিল %1$lld %2$@ তারিখে মিস হয়েছে",
+      "পিল %1$lld আর %2$lld মিস হয়েছে",
+      "পিল %1$lld থেকে %2$lld মিস হয়েছে",
+      "পিল মিস বা দেরি হয়েছে?",
+      "ডোজ মিস বা দেরি হয়েছে?",
+      "%@-এর জন্য কোথায় দেখবেন"
+    ],
+    "ca": [
+      "Píndola %lld omesa ahir",
+      "Píndola %1$lld omesa %2$@",
+      "Píndola %1$lld omesa el %2$@",
+      "Píndoles %1$lld i %2$lld omeses",
+      "Píndoles %1$lld a %2$lld omeses",
+      "Píndola omesa o tard?",
+      "Dosi omesa o tard?",
+      "On consultar, per a %@"
+    ],
+    "cs": [
+      "Pilulka %lld vynechána včera",
+      "%2$@: pilulka %1$lld vynechána",
+      "%2$@: pilulka %1$lld vynechána",
+      "Pilulky %1$lld a %2$lld vynechány",
+      "Pilulky %1$lld až %2$lld vynechány",
+      "Vynechaná nebo pozdní pilulka?",
+      "Vynechaná nebo pozdní dávka?",
+      "Kde zjistit: %@"
+    ],
+    "da": [
+      "P-pille %lld ikke taget i går",
+      "P-pille %1$lld ikke taget %2$@",
+      "P-pille %1$lld ikke taget den %2$@",
+      "P-pille %1$lld og %2$lld ikke taget",
+      "P-pille %1$lld til %2$lld ikke taget",
+      "Glemt eller sen p-pille?",
+      "Glemt eller sen dosis?",
+      "Hvor du tjekker, for %@"
+    ],
+    "de": [
+      "Pille %lld gestern verpasst",
+      "Pille %1$lld am %2$@ verpasst",
+      "Pille %1$lld am %2$@ verpasst",
+      "Pillen %1$lld und %2$lld verpasst",
+      "Pillen %1$lld bis %2$lld verpasst",
+      "Pille verpasst oder zu spät?",
+      "Dosis verpasst oder zu spät?",
+      "Wo nachsehen, für %@"
+    ],
+    "el": [
+      "Το χάπι %lld ξεχάστηκε χθες",
+      "Το χάπι %1$lld ξεχάστηκε %2$@",
+      "Το χάπι %1$lld ξεχάστηκε στις %2$@",
+      "Τα χάπια %1$lld και %2$lld ξεχάστηκαν",
+      "Τα χάπια %1$lld έως %2$lld ξεχάστηκαν",
+      "Ξεχασμένο ή αργοπορημένο χάπι;",
+      "Ξεχασμένη ή αργοπορημένη δόση;",
+      "Πού να δεις: %@"
+    ],
+    "en": [
+      "Pill %lld missed yesterday",
+      "Pill %1$lld missed on %2$@",
+      "Pill %1$lld missed on %2$@",
+      "Pills %1$lld and %2$lld missed",
+      "Pills %1$lld to %2$lld missed",
+      "Missed or late pill?",
+      "Missed or late dose?",
+      "Where to check, for %@"
+    ],
+    "es": [
+      "Píldora %lld olvidada ayer",
+      "Píldora %1$lld olvidada el %2$@",
+      "Píldora %1$lld olvidada el %2$@",
+      "Píldoras %1$lld y %2$lld olvidadas",
+      "Píldoras %1$lld a %2$lld olvidadas",
+      "¿Píldora olvidada o tarde?",
+      "¿Dosis olvidada o tarde?",
+      "Dónde consultar, para %@"
+    ],
+    "fi": [
+      "Pilleri %lld jäi eilen väliin",
+      "%2$@: pilleri %1$lld jäi väliin",
+      "%2$@: pilleri %1$lld jäi väliin",
+      "Pillerit %1$lld ja %2$lld jäivät väliin",
+      "Pillerit %1$lld–%2$lld jäivät väliin",
+      "Väliin jäänyt tai myöhässä otettu pilleri?",
+      "Väliin jäänyt tai myöhässä otettu annos?",
+      "Mistä tarkistaa: %@"
+    ],
+    "fr": [
+      "Pilule %lld oubliée hier",
+      "Pilule %1$lld oubliée %2$@",
+      "Pilule %1$lld oubliée le %2$@",
+      "Pilules %1$lld et %2$lld oubliées",
+      "Pilules %1$lld à %2$lld oubliées",
+      "Pilule oubliée ou en retard ?",
+      "Dose oubliée ou en retard ?",
+      "Où vérifier, pour %@"
+    ],
+    "gu": [
+      "ગોળી %lld ગઈકાલે ચૂકી ગઈ",
+      "ગોળી %1$lld %2$@ના રોજ ચૂકી ગઈ",
+      "ગોળી %1$lld %2$@ના રોજ ચૂકી ગઈ",
+      "ગોળી %1$lld અને %2$lld ચૂકી ગઈ",
+      "ગોળી %1$lld થી %2$lld ચૂકી ગઈ",
+      "ગોળી ચૂકી કે મોડી?",
+      "માત્રા ચૂકી કે મોડી?",
+      "%@ માટે ક્યાં જોવું"
+    ],
+    "hi": [
+      "गोली %lld कल छूट गई",
+      "गोली %1$lld %2$@ को छूट गई",
+      "गोली %1$lld %2$@ को छूट गई",
+      "गोली %1$lld और %2$lld छूट गईं",
+      "गोली %1$lld से %2$lld छूट गईं",
+      "गोली छूटी या देर से ली?",
+      "खुराक छूटी या देर से ली?",
+      "%@ के लिए कहाँ देखें"
+    ],
+    "hr": [
+      "Pilula %lld propuštena jučer",
+      "%2$@: pilula %1$lld propuštena",
+      "%2$@: pilula %1$lld propuštena",
+      "Pilule %1$lld i %2$lld propuštene",
+      "Pilule %1$lld do %2$lld propuštene",
+      "Propuštena ili zakašnjela pilula?",
+      "Propuštena ili zakašnjela doza?",
+      "Gdje provjeriti: %@"
+    ],
+    "hu": [
+      "A %lld. tabletta tegnap kimaradt",
+      "%2$@: a %1$lld. tabletta kimaradt",
+      "%2$@: a %1$lld. tabletta kimaradt",
+      "A %1$lld. és %2$lld. tabletta kimaradt",
+      "A %1$lld–%2$lld. tabletta kimaradt",
+      "Kimaradt vagy késő tabletta?",
+      "Kimaradt vagy késő adag?",
+      "Hol nézd meg: %@"
+    ],
+    "id": [
+      "Pil %lld terlewat kemarin",
+      "Pil %1$lld terlewat %2$@",
+      "Pil %1$lld terlewat tanggal %2$@",
+      "Pil %1$lld dan %2$lld terlewat",
+      "Pil %1$lld sampai %2$lld terlewat",
+      "Pil terlewat atau terlambat?",
+      "Dosis terlewat atau terlambat?",
+      "Cek di mana, untuk %@"
+    ],
+    "it": [
+      "Pillola %lld dimenticata ieri",
+      "Pillola %1$lld dimenticata %2$@",
+      "Pillola %1$lld dimenticata il %2$@",
+      "Pillole %1$lld e %2$lld dimenticate",
+      "Pillole da %1$lld a %2$lld dimenticate",
+      "Pillola dimenticata o in ritardo?",
+      "Dose dimenticata o in ritardo?",
+      "Dove controllare, per %@"
+    ],
+    "ja": [
+      "%lld錠目を昨日飲んでいません",
+      "%2$@の%1$lld錠目を飲んでいません",
+      "%2$@の%1$lld錠目を飲んでいません",
+      "%1$lld錠目と%2$lld錠目を飲んでいません",
+      "%1$lld〜%2$lld錠目を飲んでいません",
+      "ピルの飲み忘れ・飲み遅れ？",
+      "お薬の忘れ・遅れ？",
+      "%@で確認する場所"
+    ],
+    "kn": [
+      "ಮಾತ್ರೆ %lld ನಿನ್ನೆ ತಪ್ಪಿಹೋಗಿದೆ",
+      "ಮಾತ್ರೆ %1$lld %2$@ ತಪ್ಪಿಹೋಗಿದೆ",
+      "ಮಾತ್ರೆ %1$lld %2$@ ರಂದು ತಪ್ಪಿಹೋಗಿದೆ",
+      "%1$lld ಮತ್ತು %2$lldನೇ ಮಾತ್ರೆಗಳು ತಪ್ಪಿಹೋಗಿವೆ",
+      "%1$lld ರಿಂದ %2$lldನೇ ಮಾತ್ರೆಗಳು ತಪ್ಪಿಹೋಗಿವೆ",
+      "ಮಾತ್ರೆ ತಪ್ಪಿತೇ ಅಥವಾ ತಡವಾಯಿತೇ?",
+      "ಡೋಸ್ ತಪ್ಪಿತೇ ಅಥವಾ ತಡವಾಯಿತೇ?",
+      "%@ಗಾಗಿ ಎಲ್ಲಿ ನೋಡಬೇಕು"
+    ],
+    "ko": [
+      "어제 %lld번째 알약을 놓쳤어요",
+      "%2$@에 %1$lld번째 알약을 놓쳤어요",
+      "%2$@에 %1$lld번째 알약을 놓쳤어요",
+      "%1$lld번째와 %2$lld번째 알약을 놓쳤어요",
+      "%1$lld~%2$lld번째 알약을 놓쳤어요",
+      "피임약을 놓쳤거나 늦었어요?",
+      "복용을 놓쳤거나 늦었어요?",
+      "%@ 기준 확인할 곳"
+    ],
+    "ml": [
+      "ഗുളിക %lld ഇന്നലെ വിട്ടുപോയി",
+      "ഗുളിക %1$lld %2$@ വിട്ടുപോയി",
+      "ഗുളിക %1$lld %2$@-ന് വിട്ടുപോയി",
+      "ഗുളിക %1$lld ഉം %2$lld ഉം വിട്ടുപോയി",
+      "%1$lld മുതൽ %2$lld വരെയുള്ള ഗുളികകൾ വിട്ടുപോയി",
+      "ഗുളിക വിട്ടുപോയോ വൈകിയോ?",
+      "ഡോസ് വിട്ടുപോയോ വൈകിയോ?",
+      "%@-ൽ എവിടെ നോക്കണം"
+    ],
+    "mr": [
+      "गोळी %lld काल राहून गेली",
+      "गोळी %1$lld %2$@ ला राहून गेली",
+      "गोळी %1$lld %2$@ रोजी राहून गेली",
+      "गोळ्या %1$lld आणि %2$lld राहून गेल्या",
+      "गोळ्या %1$lld ते %2$lld राहून गेल्या",
+      "गोळी राहून गेली की उशीर झाला?",
+      "डोस राहून गेला की उशीर झाला?",
+      "%@ साठी कुठे पाहावे"
+    ],
+    "ms": [
+      "Pil %lld terlepas semalam",
+      "Pil %1$lld terlepas pada %2$@",
+      "Pil %1$lld terlepas pada %2$@",
+      "Pil %1$lld dan %2$lld terlepas",
+      "Pil %1$lld hingga %2$lld terlepas",
+      "Pil terlepas atau lewat?",
+      "Dos terlepas atau lewat?",
+      "Periksa di mana, untuk %@"
+    ],
+    "nb": [
+      "P-pille %lld ikke tatt i går",
+      "P-pille %1$lld ikke tatt %2$@",
+      "P-pille %1$lld ikke tatt den %2$@",
+      "P-pille %1$lld og %2$lld ikke tatt",
+      "P-pille %1$lld til %2$lld ikke tatt",
+      "Glemt eller sen p-pille?",
+      "Glemt eller sen dose?",
+      "Hvor du sjekker, for %@"
+    ],
+    "nl": [
+      "Pil %lld gisteren gemist",
+      "Pil %1$lld gemist op %2$@",
+      "Pil %1$lld gemist op %2$@",
+      "Pil %1$lld en %2$lld gemist",
+      "Pil %1$lld tot en met %2$lld gemist",
+      "Pil gemist of te laat?",
+      "Dosis gemist of te laat?",
+      "Waar kijken, voor %@"
+    ],
+    "or": [
+      "ପିଲ୍ %lld ଗତକାଲି ଛାଡ଼ି ଯାଇଛି",
+      "ପିଲ୍ %1$lld %2$@ ଦିନ ଛାଡ଼ି ଯାଇଛି",
+      "ପିଲ୍ %1$lld %2$@ ରେ ଛାଡ଼ି ଯାଇଛି",
+      "ପିଲ୍ %1$lld ଏବଂ %2$lld ଛାଡ଼ି ଯାଇଛି",
+      "ପିଲ୍ %1$lld ରୁ %2$lld ଛାଡ଼ି ଯାଇଛି",
+      "ପିଲ୍ ଛାଡ଼ି ଗଲା କି ବିଳମ୍ବ ହେଲା?",
+      "ଡୋଜ୍ ଛାଡ଼ି ଗଲା କି ବିଳମ୍ବ ହେଲା?",
+      "%@ ପାଇଁ କେଉଁଠି ଦେଖିବେ"
+    ],
+    "pa": [
+      "ਗੋਲੀ %lld ਕੱਲ੍ਹ ਖੁੰਝ ਗਈ",
+      "ਗੋਲੀ %1$lld %2$@ ਨੂੰ ਖੁੰਝ ਗਈ",
+      "ਗੋਲੀ %1$lld %2$@ ਨੂੰ ਖੁੰਝ ਗਈ",
+      "ਗੋਲੀਆਂ %1$lld ਅਤੇ %2$lld ਖੁੰਝ ਗਈਆਂ",
+      "ਗੋਲੀਆਂ %1$lld ਤੋਂ %2$lld ਖੁੰਝ ਗਈਆਂ",
+      "ਗੋਲੀ ਖੁੰਝੀ ਜਾਂ ਦੇਰੀ ਹੋਈ?",
+      "ਖ਼ੁਰਾਕ ਖੁੰਝੀ ਜਾਂ ਦੇਰੀ ਹੋਈ?",
+      "%@ ਲਈ ਕਿੱਥੇ ਦੇਖਣਾ"
+    ],
+    "pl": [
+      "Tabletka %lld pominięta wczoraj",
+      "%2$@: tabletka %1$lld pominięta",
+      "%2$@: tabletka %1$lld pominięta",
+      "Tabletki %1$lld i %2$lld pominięte",
+      "Tabletki od %1$lld do %2$lld pominięte",
+      "Pominięta lub spóźniona tabletka?",
+      "Pominięta lub spóźniona dawka?",
+      "Gdzie sprawdzić: %@"
+    ],
+    "pt-BR": [
+      "Pílula %lld esquecida ontem",
+      "Pílula %1$lld esquecida %2$@",
+      "Pílula %1$lld esquecida no dia %2$@",
+      "Pílulas %1$lld e %2$lld esquecidas",
+      "Pílulas %1$lld a %2$lld esquecidas",
+      "Pílula esquecida ou atrasada?",
+      "Dose esquecida ou atrasada?",
+      "Onde consultar, para %@"
+    ],
+    "pt-PT": [
+      "Pílula %lld esquecida ontem",
+      "Pílula %1$lld esquecida %2$@",
+      "Pílula %1$lld esquecida a %2$@",
+      "Pílulas %1$lld e %2$lld esquecidas",
+      "Pílulas %1$lld a %2$lld esquecidas",
+      "Pílula esquecida ou atrasada?",
+      "Dose esquecida ou atrasada?",
+      "Onde consultar, para %@"
+    ],
+    "ro": [
+      "Pilula %lld uitată ieri",
+      "Pilula %1$lld uitată %2$@",
+      "Pilula %1$lld uitată pe %2$@",
+      "Pilulele %1$lld și %2$lld uitate",
+      "Pilulele %1$lld până la %2$lld uitate",
+      "Pilulă uitată sau întârziată?",
+      "Doză uitată sau întârziată?",
+      "Unde verifici, pentru %@"
+    ],
+    "ru": [
+      "Таблетка %lld пропущена вчера",
+      "%2$@: таблетка %1$lld пропущена",
+      "%2$@: таблетка %1$lld пропущена",
+      "Таблетки %1$lld и %2$lld пропущены",
+      "Таблетки с %1$lld по %2$lld пропущены",
+      "Пропущенная или опоздавшая таблетка?",
+      "Пропущенная или опоздавшая доза?",
+      "Где проверить: %@"
+    ],
+    "sk": [
+      "Tabletka %lld vynechaná včera",
+      "%2$@: tabletka %1$lld vynechaná",
+      "%2$@: tabletka %1$lld vynechaná",
+      "Tabletky %1$lld a %2$lld vynechané",
+      "Tabletky %1$lld až %2$lld vynechané",
+      "Vynechaná alebo neskorá tabletka?",
+      "Vynechaná alebo neskorá dávka?",
+      "Kde zistiť: %@"
+    ],
+    "sl": [
+      "Tabletka %lld izpuščena včeraj",
+      "%2$@: tabletka %1$lld izpuščena",
+      "%2$@: tabletka %1$lld izpuščena",
+      "Tableti %1$lld in %2$lld izpuščeni",
+      "Tablete %1$lld do %2$lld izpuščene",
+      "Izpuščena ali pozna tabletka?",
+      "Izpuščen ali pozen odmerek?",
+      "Kje preveriti: %@"
+    ],
+    "sv": [
+      "P-piller %lld missat i går",
+      "P-piller %1$lld missat på %2$@",
+      "P-piller %1$lld missat den %2$@",
+      "P-piller %1$lld och %2$lld missade",
+      "P-piller %1$lld till %2$lld missade",
+      "Glömt eller sent p-piller?",
+      "Glömd eller sen dos?",
+      "Var du kollar, för %@"
+    ],
+    "ta": [
+      "மாத்திரை %lld நேற்று தவறியது",
+      "மாத்திரை %1$lld %2$@ அன்று தவறியது",
+      "மாத்திரை %1$lld %2$@ அன்று தவறியது",
+      "மாத்திரை %1$lld மற்றும் %2$lld தவறியது",
+      "மாத்திரை %1$lld முதல் %2$lld வரை தவறியது",
+      "மாத்திரை தவறியதா அல்லது தாமதமா?",
+      "டோஸ் தவறியதா அல்லது தாமதமா?",
+      "%@-க்கு எங்கே பார்க்க"
+    ],
+    "te": [
+      "మాత్ర %lld నిన్న మిస్ అయింది",
+      "మాత్ర %1$lld %2$@ మిస్ అయింది",
+      "మాత్ర %1$lld %2$@న మిస్ అయింది",
+      "%1$lld మరియు %2$lld మాత్రలు మిస్ అయ్యాయి",
+      "%1$lld నుండి %2$lld మాత్రలు మిస్ అయ్యాయి",
+      "మాత్ర మిస్ అయిందా లేదా ఆలస్యమైందా?",
+      "డోస్ మిస్ అయిందా లేదా ఆలస్యమైందా?",
+      "%@ కోసం ఎక్కడ చూడాలి"
+    ],
+    "th": [
+      "ยาคุมเม็ดที่ %lld ไม่ได้กินเมื่อวาน",
+      "ยาคุมเม็ดที่ %1$lld ไม่ได้กินเมื่อ%2$@",
+      "ยาคุมเม็ดที่ %1$lld ไม่ได้กินเมื่อวันที่ %2$@",
+      "ยาคุมเม็ดที่ %1$lld และ %2$lld ไม่ได้กิน",
+      "ยาคุมเม็ดที่ %1$lld ถึง %2$lld ไม่ได้กิน",
+      "ลืมกินหรือกินสายไหม",
+      "ลืมใช้หรือใช้สายไหม",
+      "ดูที่ไหน สำหรับ%@"
+    ],
+    "tr": [
+      "%lld. hap dün kaçırıldı",
+      "%1$lld. hap %2$@ günü kaçırıldı",
+      "%1$lld. hap %2$@ tarihinde kaçırıldı",
+      "%1$lld. ve %2$lld. hap kaçırıldı",
+      "%1$lld–%2$lld. haplar kaçırıldı",
+      "Kaçan ya da geciken hap?",
+      "Kaçan ya da geciken doz?",
+      "%@ için nereye bakmalı"
+    ],
+    "uk": [
+      "Таблетка %lld пропущена вчора",
+      "%2$@: таблетка %1$lld пропущена",
+      "%2$@: таблетка %1$lld пропущена",
+      "Таблетки %1$lld і %2$lld пропущені",
+      "Таблетки від %1$lld до %2$lld пропущені",
+      "Пропущена чи запізніла таблетка?",
+      "Пропущена чи запізніла доза?",
+      "Де перевірити: %@"
+    ],
+    "ur": [
+      "گولی %lld کل چھوٹ گئی",
+      "گولی %1$lld %2$@ کو چھوٹ گئی",
+      "گولی %1$lld %2$@ کو چھوٹ گئی",
+      "گولیاں %1$lld اور %2$lld چھوٹ گئیں",
+      "گولیاں %1$lld تا %2$lld چھوٹ گئیں",
+      "گولی چھوٹ گئی یا دیر ہو گئی؟",
+      "خوراک چھوٹ گئی یا دیر ہو گئی؟",
+      "%@ کے لیے کہاں دیکھیں"
+    ],
+    "vi": [
+      "Viên %lld bỏ lỡ hôm qua",
+      "Viên %1$lld bỏ lỡ vào %2$@",
+      "Viên %1$lld bỏ lỡ vào ngày %2$@",
+      "Viên %1$lld và %2$lld bỏ lỡ",
+      "Viên %1$lld đến %2$lld bỏ lỡ",
+      "Viên thuốc bị bỏ lỡ hoặc muộn?",
+      "Liều bị bỏ lỡ hoặc muộn?",
+      "Xem ở đâu, cho %@"
+    ],
+    "zh-Hans": [
+      "昨天第 %lld 片漏服了",
+      "%2$@的第 %1$lld 片漏服了",
+      "%2$@的第 %1$lld 片漏服了",
+      "第 %1$lld 片和第 %2$lld 片漏服了",
+      "第 %1$lld 至 %2$lld 片漏服了",
+      "漏服或吃晚了？",
+      "漏用或用晚了？",
+      "去哪里查，%@"
+    ],
+    "zh-Hant": [
+      "昨天第 %lld 顆漏服了",
+      "%2$@的第 %1$lld 顆漏服了",
+      "%2$@的第 %1$lld 顆漏服了",
+      "第 %1$lld 顆和第 %2$lld 顆漏服了",
+      "第 %1$lld 至 %2$lld 顆漏服了",
+      "漏服或吃晚了？",
+      "漏用或用晚了？",
+      "去哪裡查，%@"
+    ]
+  }
+}

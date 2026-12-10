@@ -262,8 +262,40 @@ struct HistoryMonthSource {
             detail: detail,
             mark: mark(for: facts, snapshot: snapshot),
             ring: ring(for: facts),
-            correction: HistoryEditableDay(snapshot: snapshot, relation: relation)
+            correction: HistoryEditableDay(snapshot: snapshot, relation: relation),
+            whereToCheck: whereToCheck(for: facts, snapshot: snapshot)
         )
+    }
+
+    /// Board 3D: any missed day reaches the page. Moving the day to taken drops the row with
+    /// no store change of its own, because the day stops reading missed.
+    private func whereToCheck(
+        for facts: HistoryDayFacts,
+        snapshot: PillScheduleSnapshot
+    ) -> HistoryDaySlotContent.Day.WhereToCheck? {
+        guard MissedDoseSwitch.isOn, case .missed = facts.outcome else { return nil }
+        let label = pageLabel(for: facts, snapshot: snapshot)
+        let sources = MissedDoseLinkTable.shipped.sources(
+            country: MissedDoseCountry.current,
+            task: label.task,
+            language: locale.language.languageCode?.identifier
+        )
+        return HistoryDaySlotContent.Day.WhereToCheck(
+            label: label,
+            source: sources.links.first.map { "\($0.publisher.name) · \($0.title)" }
+        )
+    }
+
+    /// A pill day names its pill; a patch or ring day names the task its cycle day carries,
+    /// and falls back to the method itself on a day no task owns.
+    private func pageLabel(for facts: HistoryDayFacts, snapshot: PillScheduleSnapshot) -> MissedDosePageLabel {
+        guard let method = RoutineDialMethod(facts.method) else {
+            return .pill(number: facts.number, day: snapshot.date)
+        }
+        guard let task = CycleTaskQuestionRules.task(onCycleDay: facts.number, method: method) else {
+            return method.missedDosePageLabel
+        }
+        return task.pageLabel(due: snapshot.date)
     }
 
     /// What happened on a day, or nil for a day no schedule owns.
@@ -359,7 +391,8 @@ struct HistoryMonthSource {
                 ? .pillTile("PackTileActive")
                 : Self.dish(store.pack.method, offWeek: store.scheduleSnapshot(for: store.today)?.isBreak ?? false),
             ring: .today,
-            correction: nil
+            correction: nil,
+            whereToCheck: nil
         )
     }
 

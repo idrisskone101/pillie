@@ -35,6 +35,14 @@ enum HistoryDaySlotContent: Equatable {
             case canCovered(String)
         }
 
+        /// The row that opens the missed dose page (board 3D). Nil with the switch off and on
+        /// every day the calendar does not read as missed.
+        struct WhereToCheck: Equatable {
+            let label: MissedDosePageLabel
+            /// "SOGC · Stay on Schedule", or nil where no source has a page.
+            let source: String?
+        }
+
         let date: String
         let title: String?
         let detail: Detail?
@@ -42,6 +50,7 @@ enum HistoryDaySlotContent: Equatable {
         let ring: Ring
         /// The day's correction choices. Nil for today and for a day that cannot be corrected.
         let correction: HistoryEditableDay?
+        let whereToCheck: WhereToCheck?
     }
 }
 
@@ -50,6 +59,7 @@ struct HistoryDaySlot: View, Equatable {
     var onCorrect: (DayCorrectionOutcome, HistoryEditableDay) -> Void = { _, _ in }
 
     @Environment(\.locale) private var locale
+    @Environment(\.openMissedDosePage) private var openMissedDosePage
 
     static func == (lhs: HistoryDaySlot, rhs: HistoryDaySlot) -> Bool {
         lhs.content == rhs.content
@@ -110,11 +120,47 @@ struct HistoryDaySlot: View, Equatable {
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("historyDaySlot")
 
+            if let whereToCheck = day.whereToCheck {
+                whereToCheckRow(whereToCheck)
+            }
+
             if let correction = day.correction {
                 HistoryDayCorrectionButtons(day: correction, onCorrect: onCorrect)
             }
         }
         .padding(padding)
+    }
+
+    /// Board 3D: between the day and its three answers, the way to the missed dose page.
+    private func whereToCheckRow(_ whereToCheck: HistoryDaySlotContent.Day.WhereToCheck) -> some View {
+        Button {
+            openMissedDosePage(whereToCheck.label, .card)
+        } label: {
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(PillieLocalization.string("missed_dose.line.where_to_check", locale: locale))
+                        .font(.pillie(15, weight: .semibold))
+                        .foregroundStyle(PillieTheme.textPrimary)
+                    if let source = whereToCheck.source {
+                        Text(verbatim: source)
+                            .font(.pillie(13))
+                            .foregroundStyle(PillieTheme.textMuted)
+                    }
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                PillieIcon(.chevronRight, tone: .ink, size: 16)
+            }
+            .padding(.vertical, 12)
+            .padding(.leading, 16)
+            .padding(.trailing, 14)
+            .background(PillieTheme.coralLight, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier("historyWhereToCheck")
     }
 
     private func edgeCard(month: String, title: String, body: String?, bodyColor: Color) -> some View {

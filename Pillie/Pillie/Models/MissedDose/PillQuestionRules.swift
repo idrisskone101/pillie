@@ -50,6 +50,17 @@ enum PillQuestionRules {
         )
     }
 
+    /// The one-pill question a tap on a hollow pill brings back (ENG-322, board 3C). The tap
+    /// is its reason, so nothing here decides whether today would ask it: the caller has
+    /// already found the day open with its window closed.
+    static func question(pill: Int, on day: Date, now: Date, clock: ReminderClock) -> PillQuestionRun {
+        PillQuestionRun(
+            pills: pill...pill,
+            day: day,
+            wording: wording(from: day, to: clock.liveDay(at: now), calendar: clock.calendar)
+        )
+    }
+
     /// The doses the newest question covers: gap doses in a row, in one pack, with
     /// consecutive pill numbers. Nil when more than `maxPills` are in a row.
     private static func run(

@@ -29,9 +29,10 @@ struct HomePackProgress: Hashable, Sendable {
     let lateEndsTomorrow: Bool?
     /// Calendar weekday (1 = Sunday) of the pack's day 1.
     let dayOneWeekday: Int
-    /// The white note asks about the pills with no check-in (ENG-318), so the header leaves
-    /// out its "not checked in yesterday" line.
-    var asksAboutMissedPills = false
+    /// Something in the card already covers the pills with no check-in: the white note while
+    /// it asks (ENG-318), or the line left after "Missed it" (ENG-322). Either way the header
+    /// leaves out its own "not checked in yesterday" line.
+    var coversMissedPills = false
 
     init(
         regimen: PackRegimen,
@@ -54,11 +55,11 @@ struct HomePackProgress: Hashable, Sendable {
         dayOneWeekday = calendar.component(.weekday, from: dayOne)
     }
 
-    /// This progress with the header's line given over to the white note while it asks.
-    func asking(about question: PillQuestion) -> HomePackProgress {
-        var asking = self
-        if case .pills = question { asking.asksAboutMissedPills = true }
-        return asking
+    /// This progress with the header's line given over to whatever covers the missed pills.
+    func covering(missedPills: Bool) -> HomePackProgress {
+        var covering = self
+        covering.coversMissedPills = missedPills
+        return covering
     }
 
     var isFinished: Bool { elapsedDays >= regimen.totalDays }
@@ -80,7 +81,7 @@ struct HomePackProgress: Hashable, Sendable {
     }
 
     var status: Status {
-        if !isTodayTaken, !asksAboutMissedPills, let missedYesterday { return .missedYesterday(pillNumber: missedYesterday) }
+        if !isTodayTaken, !coversMissedPills, let missedYesterday { return .missedYesterday(pillNumber: missedYesterday) }
         if isFinished { return .finished }
         let day = regimen.day(atIndex: elapsedDays)
         if isTodayTaken { return .taken }

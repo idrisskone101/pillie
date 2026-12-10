@@ -1,0 +1,137 @@
+# ENG-322, board 3 on Paper page Pa16: the ways in that wait for no question. 3E the pack
+# menu's "Missed or late pill?"; 3F the Settings row with its country sub-line; 3G the page as
+# "Your pill", arriving from below; 3D History's "Where to check" row on a missed day, and the
+# correction to taken that clears it. Then the Settings row on a patch and a ring routine.
+# Seeded from the ENG-260 board month: November 2026, today the 17th, pills 4 and 10 missed.
+# Ends with the switch and the pinned clock off.
+fresh
+launch
+wait text "Get started" 15
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl "pillie://debug/history-state?state=board&lang=en"
+openurl pillie://debug/plus-home?lang=en
+openurl pillie://debug/trial-grant?lang=en
+openurl pillie://debug/missed-dose?switch=on
+wait text Today 15
+
+# 3E: the pack menu holds the row under a divider, after Start new.
+tap --id homePackOptions
+wait id homePackWhereToCheck 10
+expect label "Missed or late pill?"
+sleep 1
+shot 3e-pack-menu
+
+# 3G: the page opens from below as "Your pill", with no dose named.
+tap --id homePackWhereToCheck
+wait id missedDoseClose 10
+expect text "Your pill"
+sleep 1
+shot 3g-page-from-menu
+tap --id missedDoseClose
+gone id missedDoseClose 10
+
+# 3F: Settings, above "Share an idea", with the country in the sub-line.
+tap --label Settings
+wait id settingsMissedDoseRow 15
+# More sits at the bottom of Settings.
+gesture scroll-down
+gesture scroll-down
+gesture scroll-down
+expect label "Missed or late dose?"
+expect text "Missed or late dose?"
+expect text "Where to check"
+sleep 1
+shot 3f-settings-row
+tap --id settingsMissedDoseRow
+wait id missedDoseClose 10
+expect text "Your pill"
+sleep 1
+shot 3f-page-from-settings
+tap --id missedDoseClose
+gone id missedDoseClose 10
+
+# 3D: a missed day in History offers the page, named for that pill.
+tap --label History
+wait id historyMonthTitle 15
+tap --id historyEditableDay.2026-11.10
+wait text "Pill 10 is still in the pack" 10
+wait id historyWhereToCheck 10
+expect text "Where to check"
+sleep 1
+shot 3d-history-row
+tap --id historyWhereToCheck
+wait id missedDoseClose 10
+expect text "Pill 10"
+sleep 1
+shot 3d-history-page
+tap --id missedDoseClose
+wait id historyWhereToCheck 10
+
+# Picking a missed day folds the month to its week, so the row and the correction buttons
+# clear the tab capsule. See the note in features/history.md.
+sleep 1
+shot 3d-history-row-folded
+
+# Correcting the day to taken drops the row, because the day no longer reads missed.
+tap --id historyDayAction.taken
+wait text "Pill 10 taken" 10
+gone id historyWhereToCheck 10
+sleep 1
+shot 3d-after-correction
+
+# The Settings row on a patch routine: the page names the patch, not a pill. The patch and
+# ring card's own menu row is ENG-321's ("Patch came off?"), not this one.
+openurl "pillie://debug/routine-day?method=patch&day=9&lang=en"
+wait text Today 15
+tap --label Settings
+wait id settingsMissedDoseRow 15
+gesture scroll-down
+gesture scroll-down
+gesture scroll-down
+tap --id settingsMissedDoseRow
+wait id missedDoseClose 10
+expect text "Your patch"
+sleep 1
+shot 3f-patch-settings-page
+tap --id missedDoseClose
+gone id missedDoseClose 10
+
+# And on a ring routine.
+openurl "pillie://debug/routine-day?method=ring&day=9&lang=en"
+wait text Today 15
+tap --label Settings
+wait id settingsMissedDoseRow 15
+gesture scroll-down
+gesture scroll-down
+gesture scroll-down
+tap --id settingsMissedDoseRow
+wait id missedDoseClose 10
+expect text "Your ring"
+sleep 1
+shot 3f-ring-settings-page
+tap --id missedDoseClose
+gone id missedDoseClose 10
+
+# With the switch off both rows are gone. Back on a pill pack, so Home draws the pack card
+# and its menu. Let the store save before the relaunch.
+openurl "pillie://debug/pill-pack?active=21&break=7&day=10&lang=en"
+wait text Today 15
+sleep 3
+openurl pillie://debug/missed-dose?switch=off
+launch
+wait text Today 15
+tap --label Settings
+wait id settingsReminderRuler 15
+gesture scroll-down
+gesture scroll-down
+gesture scroll-down
+gone id settingsMissedDoseRow 10
+shot switch-off-settings
+tap --label Today
+wait id homePackOptions 10
+tap --id homePackOptions
+sleep 1
+expect-not id homePackWhereToCheck
+shot switch-off-menu
+
+openurl pillie://debug/fixed-now?at=off
