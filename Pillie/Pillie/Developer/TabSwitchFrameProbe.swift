@@ -60,6 +60,12 @@ final class TabSwitchFrameProbe: NSObject {
         UserDefaults.standard.bool(forKey: "PillieFrameMonitor")
     }
 
+    /// Counts every frame from launch on, a line a second, so a flow can drive any screen and read
+    /// what dropped in its `app.log` (`Pillie/scripts/frame-watch.py`).
+    static var isWatchRequested: Bool {
+        UserDefaults.standard.bool(forKey: "PillieFrameWatch")
+    }
+
     private struct Result {
         let label: String
         let frames: Int
@@ -79,6 +85,8 @@ final class TabSwitchFrameProbe: NSObject {
     private var results: [Result] = []
     private var layoutSamples: [String: [Double]] = [:]
     private var monitorGeneration = 0
+    private var watchLink: CADisplayLink?
+    private var watch = Watch()
     private static let settleTail: TimeInterval = 0.1
 
     func beginTransition(label: String, duration: TimeInterval) {
@@ -114,6 +122,41 @@ final class TabSwitchFrameProbe: NSObject {
             guard generation == monitorGeneration else { return }
             beginTransition(label: "idle:\(label)", duration: settle)
         }
+    }
+
+    private struct Watch {
+        var start: CFTimeInterval = 0
+        var last: CFTimeInterval = 0
+        var frames = 0
+        var dropped = 0
+        var worstGapMs = 0.0
+    }
+
+    func startWatch() {
+        guard Self.isWatchRequested, watchLink == nil else { return }
+        let link = CADisplayLink(target: self, selector: #selector(watchTick(_:)))
+        link.preferredFrameRateRange = CAFrameRateRange(minimum: 80, maximum: 120, preferred: 120)
+        link.add(to: .main, forMode: .common)
+        watchLink = link
+    }
+
+    @objc private func watchTick(_ link: CADisplayLink) {
+        defer { watch.last = link.timestamp }
+        guard watch.last > 0 else {
+            watch.start = link.timestamp
+            return
+        }
+        let gap = link.timestamp - watch.last
+        let expected = max(link.targetTimestamp - link.timestamp, 1.0 / 120.0)
+        watch.frames += 1
+        if gap > expected * 1.5 {
+            watch.dropped += max(Int((gap / expected).rounded()) - 1, 1)
+            emit("PILLIE_WATCH_GAP gap=\(String(format: "%.1f", gap * 1000))ms hz=\(Int((1 / expected).rounded()))")
+        }
+        watch.worstGapMs = max(watch.worstGapMs, gap * 1000)
+        guard link.timestamp - watch.start >= 1 else { return }
+        emit("PILLIE_WATCH frames=\(watch.frames) dropped=\(watch.dropped) worst=\(String(format: "%.1f", watch.worstGapMs))ms hz=\(Int((1 / expected).rounded()))")
+        watch = Watch(start: link.timestamp)
     }
 
     func recordLayout(name: String, key: String, value: Double) {
