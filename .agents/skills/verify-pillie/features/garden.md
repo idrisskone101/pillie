@@ -76,8 +76,10 @@ it ends with `pillie://debug/garden?switch=on` (`garden-switch.flow`, `garden-pi
 `GardenLayout` is every frame on the wall, from board section 5 (`plants-r5/board/app.js`
 `phA`, `wrow`, and the wall scene in `gen.py`): on a 390 pt phone a shelf row is 105 pt and a
 pot 43 pt, scaled with the width, and a little smaller where that keeps four whole shelves on
-screen. Past four the wall scrolls, opens on the lowest shelves, rests on whole shelves
-(`restingOffset`) and hides a shelf that is only partly in view. `GardenShelfPainter` draws the
+screen. Past four the wall scrolls freely and opens on the lowest shelves. It ticks as each
+shelf comes into view (`GardenLayout.stops`) and fades a shelf that is only partly in view
+(`presence`). A shelf at least half shown takes taps and seeds, so a wall left between two
+shelves still works on both edges. The app logs "shelf tick at N" for each tick. `GardenShelfPainter` draws the
 board, pots and shadows with the prototype's `drawShelf`, `glow` and `drawPot` numbers. Each
 shelf is clipped to the board's scene box, top shelf first, so a tall plant stands in front of
 the board above and stops at the top of its box. `GardenHint` picks the one hint line from the
@@ -498,6 +500,9 @@ names such a case and judges it by the float64 run only (green bean and coriande
 - `garden-scroll-press.flow`: two scrolls on the wall of thirty with the app log on. A scroll
   never dips a shelf, so `app.log` has no "shelf N pressed" line from them; a finger held still
   dips its shelf and steps closer (ENG-311).
+- `garden-free-scroll.flow`: the wall of thirty scrolls freely (ENG-324). Two quick drags,
+  top and back, log two "shelf tick" lines each; a slow drag of half a shelf leaves the wall
+  between shelves, and a tap on the top shelf, a little faded, steps closer to shelf 5.
 - `garden-finger.flow`: the finger up close on the tomato of shelf 2 (ENG-308). A press on a
   leaf holds it where it is, a slow drag pulls the leaf with the finger and it springs back once,
   a fast drag that lands in the air brushes through the leaves. `01-record.mp4` holds the moves;

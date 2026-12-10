@@ -95,41 +95,37 @@ struct GardenWallTests {
         #expect(six.shelvesInView(atOffset: 0) == 2..<6)
     }
 
+    @Test("A wall left between two stops takes touches on every shelf at least half shown")
+    func restsBetweenStops() {
+        let six = GardenLayout(width: 390, shelves: 6, hasLockedShelf: false, viewport: 480)
+        #expect(six.stops == [0, 105, 210])
+        #expect(six.shelvesInView(atOffset: 120) == 1..<5)
+        #expect(six.shelvesInView(atOffset: 190) == 0..<4)
+        #expect(six.shelvesInView(atOffset: 157.5) == 0..<5)
+    }
+
     @Test("Under the largest text a wall shorter than a shelf still shows one whole shelf")
     func shortWall() {
         let short = GardenLayout(width: 402, shelves: 3, hasLockedShelf: false, viewport: 70)
         #expect(short.rowHeight == 70)
         #expect(short.shelvesInView(atOffset: short.maxOffset) == 0..<1)
-        #expect(short.shelvesInView(atOffset: short.restingOffset(near: 0)) == 2..<3)
+        #expect(short.shelvesInView(atOffset: short.nearestStop(to: 0)) == 2..<3)
         let room = GardenLayout(width: 402, shelves: 3, hasLockedShelf: false, viewport: 120)
         #expect(room.shelvesInView(atOffset: room.maxOffset) == 0..<1)
         #expect(room.rowHeight > 90)
     }
 
-    @Test("The wall rests on whole shelves")
-    func restsOnWholeShelves() {
+    @Test("Each stop lines whole shelves up with the bottom edge")
+    func stopsLineUpWholeShelves() {
         let six = GardenLayout(width: 390, shelves: 6, hasLockedShelf: false, viewport: 480)
         #expect(six.rowHeight == 105)
         #expect(six.height == 690)
         #expect(six.maxOffset == 210)
-        #expect(six.restingOffset(near: 150) == 105)
-        #expect(six.restingOffset(near: 190) == 210)
-        #expect(six.restingOffset(near: 20) == 0)
-        #expect(six.shelvesInView(atOffset: 105) == 1..<5)
-    }
-
-    @Test("A flick carries the wall no further than the next shelf from where the finger let go")
-    func oneShelfASwipe() {
-        let six = GardenLayout(width: 390, shelves: 6, hasLockedShelf: false, viewport: 480)
         #expect(six.stops == [0, 105, 210])
-        #expect(six.restingOffset(near: -400, from: 210) == 105)
-        #expect(six.restingOffset(near: -400, from: 190) == 105)
-        #expect(six.restingOffset(near: -400, from: 100) == 0)
-        #expect(six.restingOffset(near: 900, from: 20) == 105)
-        #expect(six.restingOffset(near: 200, from: 195) == 210)
-        #expect(six.restingOffset(near: 900, from: 240) == 210)
-        let four = GardenLayout(width: 402, shelves: 4, hasLockedShelf: false, viewport: 430)
-        #expect(four.restingOffset(near: 300, from: 0) == 0)
+        #expect(six.nearestStop(to: 150) == 105)
+        #expect(six.nearestStop(to: 190) == 210)
+        #expect(six.nearestStop(to: 20) == 0)
+        #expect(six.shelvesInView(atOffset: 105) == 1..<5)
     }
 
     @Test("A shelf fades in as it slides into view, and the wall keeps its shelves past either end")

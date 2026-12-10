@@ -88,8 +88,8 @@ struct GardenLayout: Equatable {
 
     var scrolls: Bool { stackHeight > viewport + 0.5 }
 
-    /// The whole wall. When it scrolls, the room left over above it (the board's `.apad`) lets it
-    /// rest on whole shelves at the top as well as the bottom.
+    /// The whole wall. When it scrolls, the room left over above it (the board's `.apad`) lines
+    /// whole shelves up with the bottom edge at the top as well as the foot.
     var height: CGFloat {
         guard scrolls, rowHeight > 0 else { return viewport }
         return stackHeight + viewport.truncatingRemainder(dividingBy: rowHeight)
@@ -153,42 +153,42 @@ struct GardenLayout: Equatable {
         return CGRect(x: rowX, y: top, width: rowWidth, height: Self.sceneHeight * unit)
     }
 
-    /// The shelves wholly in view when the wall is scrolled `offset` down from its top. The
-    /// board hides a shelf that is only partly in view.
+    /// The shelves she can touch when the wall is scrolled `offset` down from its top: those
+    /// at least half shown. The wall can rest between stops, so a shelf faded only a little
+    /// still takes a tap or a seed.
     func shelvesInView(atOffset offset: CGFloat) -> Range<Int> {
-        let shown = (0..<shelves).filter {
-            rowTop($0) - offset >= -Self.slack && rowTop($0) + rowHeight - offset <= viewport + Self.slack
-        }
+        range { presence(of: $0, atOffset: offset) >= 0.5 }
+    }
+
+    /// The shelves wholly in view at `offset`. The board hides a shelf that is only partly in view.
+    private func wholeShelves(atOffset offset: CGFloat) -> Range<Int> {
+        range { rowTop($0) - offset >= -Self.slack && rowTop($0) + rowHeight - offset <= viewport + Self.slack }
+    }
+
+    private func range(of included: (Int) -> Bool) -> Range<Int> {
+        let shown = (0..<shelves).filter(included)
         guard let lowest = shown.first, let highest = shown.last else { return 0..<0 }
         return lowest..<(highest + 1)
     }
 
-    /// The offsets the wall rests at, top first: the very top, then each offset at which the
-    /// lowest shelf in view sits on the bottom edge.
+    /// The offsets at which whole shelves line up with the bottom edge, top first: the very top,
+    /// then each offset at which the lowest shelf in view sits on the bottom edge. The wall scrolls
+    /// freely past them. They mark where it ticks and how far a shelf has faded.
     var stops: [CGFloat] {
         guard scrolls, rowHeight > 0 else { return [0] }
         return [0] + stride(from: maxOffset, to: 0.5, by: -rowHeight).reversed()
     }
 
-    func restingOffset(near proposed: CGFloat) -> CGFloat {
-        stops.min { abs($0 - proposed) < abs($1 - proposed) } ?? 0
-    }
-
-    /// Where a swipe let go at `current` comes to rest: the stop nearest `proposed`, and no
-    /// further than the stops either side of `current`, so a flick never runs past a shelf.
-    func restingOffset(near proposed: CGFloat, from current: CGFloat) -> CGFloat {
-        let stops = stops
-        let before = stops.last { $0 <= current - Self.slack } ?? 0
-        let after = stops.first { $0 >= current + Self.slack } ?? maxOffset
-        return min(max(restingOffset(near: proposed), before), after)
+    func nearestStop(to offset: CGFloat) -> CGFloat {
+        stops.min { abs($0 - offset) < abs($1 - offset) } ?? 0
     }
 
     /// How much of a shelf shows at `offset`, from 0 to 1. At a stop a shelf wholly in view shows
     /// and any other is hidden, as on the board. Between two stops it is the share of the way, so
-    /// a shelf that arrives or leaves fades as it slides. Past either end the wall stays as it rests there.
+    /// a shelf that arrives or leaves fades as it slides. Past either end the shelves show as they do at that end.
     func presence(of shelf: Int, atOffset offset: CGFloat) -> CGFloat {
         let stops = stops
-        func shows(at stop: CGFloat) -> CGFloat { shelvesInView(atOffset: stop).contains(shelf) ? 1 : 0 }
+        func shows(at stop: CGFloat) -> CGFloat { wholeShelves(atOffset: stop).contains(shelf) ? 1 : 0 }
         guard let next = stops.firstIndex(where: { $0 >= offset }) else { return shows(at: maxOffset) }
         guard next > 0 else { return shows(at: 0) }
         let share = (offset - stops[next - 1]) / (stops[next] - stops[next - 1])

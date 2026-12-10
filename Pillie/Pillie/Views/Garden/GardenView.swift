@@ -223,7 +223,7 @@ struct GardenView: View {
         return GardenHint.Wear(store.scheduleSnapshot(for: store.today))
     }
 
-    /// The shelves scroll inside the wall one at a time and rest on whole shelves, lowest shelves first. The
+    /// The shelves scroll freely inside the wall, lowest shelves first. The
     /// wall is a picture, so it reads left to right in every language.
     private var wall: some View {
         GeometryReader { area in
@@ -249,7 +249,6 @@ struct GardenView: View {
             .scrollClipDisabled()
             .defaultScrollAnchor(.bottom)
             .scrollBounceBehavior(.basedOnSize)
-            .scrollTargetBehavior(GardenShelfStops(layout: layout, scene: scene))
             .onChange(of: GardenLayout(width: area.size.width, shelves: garden.shelves, hasLockedShelf: garden.nextShelf != nil, viewport: area.size.height), initial: true) { _, next in
                 layout = next
             }
@@ -609,23 +608,6 @@ private extension GardenHint.Wear {
         case .ring: self = .ring(day: index + 1, of: snapshot.pack.activeDays)
         case .pill: return nil
         }
-    }
-}
-
-/// Brings a scroll to rest on whole shelves (the board's `scroll-snap-align: end`), one shelf on
-/// from where the finger let go.
-private struct GardenShelfStops: ScrollTargetBehavior {
-    let layout: GardenLayout
-    let scene: GardenScene
-
-    func updateTarget(_ target: inout ScrollTarget, context: TargetContext) {
-        // A wall that grew or shrank asks with no speed: it goes where the scroll view puts it.
-        guard context.velocity.dy != 0 else {
-            target.rect.origin.y = layout.restingOffset(near: target.rect.minY)
-            return
-        }
-        let current = MainActor.assumeIsolated { scene.scrollOffset }
-        target.rect.origin.y = layout.restingOffset(near: target.rect.minY, from: current)
     }
 }
 
