@@ -3,7 +3,6 @@
 //  Pillie
 //
 
-import Observation
 import SwiftUI
 
 /// The two halves of the Reminder sound sheet.
@@ -32,16 +31,6 @@ enum ReminderSoundTab: CaseIterable, Hashable {
         case .followUps: "FollowUps"
         }
     }
-}
-
-/// Where the surfaces of Add your own sound grow from and land, in the sheet's coordinate space.
-/// They change on every frame of a scroll. Only the add flow reads them, so a scroll never runs
-/// the picker's body again.
-@Observable
-final class ReminderSoundFrames {
-    var addCard: CGRect?
-    var rows: [UUID: CGRect] = [:]
-    var tiles: [ReminderSoundAddTile: CGRect] = [:]
 }
 
 /// What the picker changes when a row is tapped. Each returns the new value,
