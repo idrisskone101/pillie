@@ -33,6 +33,7 @@ struct MissedDoseNote: View {
                 Text(PillieLocalization.string("missed_dose.note.eyebrow", locale: locale))
                     .font(.pillie(11, weight: .bold))
                     .tracking(0.88)
+                    .textCase(.uppercase)
                     .foregroundStyle(tint.eyebrow)
             }
             Text(question)
@@ -61,14 +62,16 @@ struct MissedDoseNote: View {
     }
 
     private var yesButton: some View {
-        button(yes, id: "missedDoseNoteYes") { answer(.yes) }
+        button(yes) { answer(.yes) }
+            .accessibilityIdentifier("missedDoseNoteYes")
     }
 
     private var noButton: some View {
-        button(no, id: "missedDoseNoteNo") { answer(.no) }
+        button(no) { answer(.no) }
+            .accessibilityIdentifier("missedDoseNoteNo")
     }
 
-    private func button(_ title: String, id: String, action: @escaping () -> Void) -> some View {
+    private func button(_ title: String, action: @escaping () -> Void) -> some View {
         Button {
             guard !isAnswered else { return }
             isAnswered = true
@@ -85,7 +88,6 @@ struct MissedDoseNote: View {
                 .contentShape(Capsule())
         }
         .buttonStyle(.plain)
-        .accessibilityIdentifier(id)
     }
 }
 

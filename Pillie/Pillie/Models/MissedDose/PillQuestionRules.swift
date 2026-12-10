@@ -12,8 +12,9 @@ import Foundation
 /// wording so every locale's copy stays in the catalog (ENG-318), and nothing here reaches a
 /// notification, a widget or the shield.
 enum PillQuestionRules {
-    /// A question covers at most seven doses in a row. Anything older in the same run is a
-    /// hollow pill only.
+    /// A question covers at most seven doses in a row. After more than seven in a row with no
+    /// check-in, the pack stops asking (board 1F): the pills stay hollow and the next
+    /// check-in starts the count again.
     static let maxPills = 7
 
     /// The question to show at `now`, or `.none`.
@@ -47,7 +48,7 @@ enum PillQuestionRules {
     }
 
     /// The doses the newest question covers: gap doses in a row, in one pack, with
-    /// consecutive pill numbers, capped at `maxPills` from the newest.
+    /// consecutive pill numbers. Nil when more than `maxPills` are in a row.
     private static func run(
         in days: [PillQuestionDay],
         now: Date,
@@ -61,7 +62,7 @@ enum PillQuestionRules {
         }
         guard let newest else { return nil }
         var oldest = newest
-        while oldest.index > days.startIndex, newest.pill - oldest.pill + 1 < maxPills {
+        while oldest.index > days.startIndex {
             let previous = days[oldest.index - 1]
             guard let pill = gapPill(previous, now: now, clock: clock),
                   previous.packID == days[oldest.index].packID,
@@ -69,6 +70,7 @@ enum PillQuestionRules {
                 break
             }
             oldest = (oldest.index - 1, pill)
+            if newest.pill - oldest.pill + 1 > maxPills { return nil }
         }
         return (oldest.pill...newest.pill, days[newest.index].day)
     }
@@ -128,7 +130,7 @@ enum PillQuestion: Equatable, Sendable {
 /// The doses one question covers. One to `PillQuestionRules.maxPills` pills in a row: the
 /// count picks the wording, so one pill reads "pill 17", two "pills 16 and 17", and three or
 /// more "pills 14 to 17".
-struct PillQuestionRun: Equatable, Sendable {
+struct PillQuestionRun: Hashable, Sendable {
     let pills: ClosedRange<Int>
     /// The day the newest pill in the run was due.
     let day: Date
