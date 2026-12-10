@@ -8,35 +8,47 @@ struct MissedDoseLinkTable: Codable, Equatable, Sendable {
     /// A remote file replaces the shipped table only when its version is newer.
     let version: Int
     let entries: [Entry]
+    /// A public helpline shows on every page for its country, with or without a link.
+    let helplines: [Helpline]
 
     struct Entry: Codable, Equatable, Sendable {
         /// ISO 3166-1 alpha-2, as `MissedDoseCountry` resolves it.
         let country: String
         let task: MissedDoseTask
-        let source: String
+        let publisher: MissedDosePublisher
+        /// The page's name as the source publishes it. Shown as is, in every app language.
+        let title: String
         let url: URL
         let frenchURL: URL?
-        let helpline: MissedDoseHelpline?
-        /// Off means the no-link page, as if the row were missing.
+        /// Off means the row is missing.
         let on: Bool
     }
 
-    /// The source for `task` in `country`, or the no-link page. A mini pill with no row of its
-    /// own shares the pill's. French opens the French URL where there is one.
-    func source(country: String?, task: MissedDoseTask, language: String?) -> MissedDoseSource {
-        guard let country,
-              let entry = entry(country: country, task: task) ?? (task == .miniPill ? entry(country: country, task: .pill) : nil),
-              entry.on else { return .noLink }
-        let french = language.map { $0 == "fr" || $0.hasPrefix("fr-") || $0.hasPrefix("fr_") } ?? false
-        return .link(MissedDoseLink(
-            source: entry.source,
-            url: french ? entry.frenchURL ?? entry.url : entry.url,
-            helpline: entry.helpline
-        ))
+    struct Helpline: Codable, Equatable, Sendable {
+        let country: String
+        let name: String
+        /// As the source prints it.
+        let number: String
     }
 
-    private func entry(country: String, task: MissedDoseTask) -> Entry? {
-        entries.first { $0.country == country.uppercased() && $0.task == task }
+    /// What the page shows for `task` in `country`. Pillie can't tell a combined pill from a
+    /// mini pill, so a pill page lists both where the source splits them, and the leaflet in
+    /// the pack settles which. French opens the French URL where there is one.
+    func sources(country: String?, task: MissedDoseTask, language: String?) -> MissedDoseSources {
+        guard let country = country?.uppercased() else { return MissedDoseSources(links: [], helpline: nil) }
+        let french = language.map { $0 == "fr" || $0.hasPrefix("fr-") || $0.hasPrefix("fr_") } ?? false
+        var links: [MissedDoseLink] = []
+        for rowTask in task.rowTasks {
+            guard let entry = entries.first(where: { $0.country == country && $0.task == rowTask && $0.on }) else { continue }
+            let link = MissedDoseLink(
+                publisher: entry.publisher,
+                title: entry.title,
+                url: french ? entry.frenchURL ?? entry.url : entry.url
+            )
+            if !links.contains(where: { $0.url == link.url }) { links.append(link) }
+        }
+        let helpline = helplines.first { $0.country == country }.map { MissedDoseHelpline(name: $0.name, number: $0.number) }
+        return MissedDoseSources(links: links, helpline: helpline)
     }
 }
 
@@ -50,9 +62,57 @@ enum MissedDoseTask: String, Codable, CaseIterable, Sendable {
     case patch
     case ring
     case newPack
+
+    /// The rows a page for this task lists, in order.
+    fileprivate var rowTasks: [MissedDoseTask] {
+        switch self {
+        case .pill: [.pill, .miniPill]
+        case .newPack: [.newPack, .miniPill]
+        case .miniPill: [.miniPill, .pill]
+        case .patch: [.patch]
+        case .ring: [.ring]
+        }
+    }
 }
 
-struct MissedDoseHelpline: Codable, Equatable, Sendable {
+/// Who publishes a source. The page's copy (who they are, the fine print) is keyed by it, so a
+/// remote file can only name publishers the app has words for.
+enum MissedDosePublisher: String, Codable, CaseIterable, Sendable {
+    case sogc, cdc, nhs, healthdirect, healthify
+
+    /// As the publisher writes its own name, in every language.
+    var name: String {
+        switch self {
+        case .sogc: "SOGC"
+        case .cdc: "CDC"
+        case .nhs: "NHS"
+        case .healthdirect: "healthdirect"
+        case .healthify: "Healthify"
+        }
+    }
+}
+
+struct MissedDoseSources: Equatable, Sendable {
+    /// Empty means the page with no link: the leaflet and pharmacist rows only.
+    let links: [MissedDoseLink]
+    let helpline: MissedDoseHelpline?
+
+    var publisher: MissedDosePublisher? { links.first?.publisher }
+}
+
+struct MissedDoseLink: Equatable, Sendable {
+    let publisher: MissedDosePublisher
+    let title: String
+    let url: URL
+
+    /// "sexandu.ca", for the small line over the title.
+    var domain: String {
+        let host = url.host() ?? ""
+        return host.hasPrefix("www.") ? String(host.dropFirst(4)) : host
+    }
+}
+
+struct MissedDoseHelpline: Equatable, Sendable {
     let name: String
     /// As the source prints it, for the row. Dial `dialable`.
     let number: String
@@ -60,39 +120,12 @@ struct MissedDoseHelpline: Codable, Equatable, Sendable {
     var dialable: URL? { URL(string: "tel:" + number.filter(\.isNumber)) }
 }
 
-enum MissedDoseSource: Equatable, Sendable {
-    case link(MissedDoseLink)
-    /// The leaflet and pharmacist rows only.
-    case noLink
-}
-
-struct MissedDoseLink: Equatable, Sendable {
-    let source: String
-    let url: URL
-    let helpline: MissedDoseHelpline?
-}
-
 // MARK: - Remote replacement
-
-private extension MissedDoseLinkTable.Entry {
-    func isAllowed(countries: Set<String>, hosts: Set<String>) -> Bool {
-        guard countries.contains(country) else { return false }
-        let urls = [url] + [frenchURL].compactMap { $0 }
-        guard urls.allSatisfy({ Self.isAllowed($0, hosts: hosts) }) else { return false }
-        guard let helpline else { return true }
-        return !helpline.number.isEmpty && helpline.number.allSatisfy { $0.isNumber || $0 == " " }
-    }
-
-    static func isAllowed(_ url: URL, hosts: Set<String>) -> Bool {
-        guard url.scheme == "https", url.user() == nil, url.port == nil, let host = url.host() else { return false }
-        return hosts.contains(host)
-    }
-}
 
 extension MissedDoseLinkTable {
     /// The table a remote file stands for, or nil to keep `base`. A file that fails its
-    /// signature or to parse, is not newer, names an unknown field, task or country, or holds
-    /// a URL that is not https on a host `base` already uses, is ignored whole.
+    /// signature or to parse, is not newer, names an unknown field, task, publisher or country,
+    /// or holds a URL that is not https on a host `base` already uses, is ignored whole.
     static func replacement(
         data: Data,
         signature: Data,
@@ -105,8 +138,9 @@ extension MissedDoseLinkTable {
               table.version > base.version else { return nil }
         let countries = Set(base.entries.map(\.country))
         let hosts = base.allowedHosts
-        let valid = table.entries.allSatisfy { $0.isAllowed(countries: countries, hosts: hosts) }
-        return valid ? table : nil
+        let entriesValid = table.entries.allSatisfy { $0.isAllowed(countries: countries, hosts: hosts) }
+        let helplinesValid = table.helplines.allSatisfy { $0.isAllowed(countries: countries) }
+        return entriesValid && helplinesValid ? table : nil
     }
 
     var allowedHosts: Set<String> {
@@ -118,22 +152,44 @@ extension MissedDoseLinkTable {
     static let remotePublicKey: Curve25519.Signing.PublicKey? = nil
 }
 
+private extension MissedDoseLinkTable.Entry {
+    func isAllowed(countries: Set<String>, hosts: Set<String>) -> Bool {
+        guard countries.contains(country), RemoteShape.isShortText(title) else { return false }
+        let urls = [url] + [frenchURL].compactMap { $0 }
+        return urls.allSatisfy { Self.isAllowed($0, hosts: hosts) }
+    }
+
+    static func isAllowed(_ url: URL, hosts: Set<String>) -> Bool {
+        guard url.scheme == "https", url.user() == nil, url.port == nil, let host = url.host() else { return false }
+        return hosts.contains(host)
+    }
+}
+
+private extension MissedDoseLinkTable.Helpline {
+    func isAllowed(countries: Set<String>) -> Bool {
+        countries.contains(country) && RemoteShape.isShortText(name)
+            && number.contains(where: \.isNumber) && number.allSatisfy { $0.isNumber || $0 == " " }
+    }
+}
+
 /// The exact field names a table file may hold. `JSONDecoder` ignores extra keys, so they are
 /// checked here.
 private enum RemoteShape {
-    static let tableKeys: Set<String> = ["version", "entries"]
-    static let entryKeys: Set<String> = ["country", "task", "source", "url", "frenchURL", "helpline", "on"]
-    static let helplineKeys: Set<String> = ["name", "number"]
+    static let tableKeys: Set<String> = ["version", "entries", "helplines"]
+    static let entryKeys: Set<String> = ["country", "task", "publisher", "title", "url", "frenchURL", "on"]
+    static let helplineKeys: Set<String> = ["country", "name", "number"]
 
     static func isExact(_ data: Data) -> Bool {
         guard let table = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               Set(table.keys).isSubset(of: tableKeys),
-              let entries = table["entries"] as? [[String: Any]] else { return false }
-        return entries.allSatisfy { entry in
-            guard Set(entry.keys).isSubset(of: entryKeys) else { return false }
-            guard let helpline = entry["helpline"] else { return true }
-            if helpline is NSNull { return true }
-            return (helpline as? [String: Any]).map { Set($0.keys).isSubset(of: helplineKeys) } ?? false
-        }
+              let entries = table["entries"] as? [[String: Any]],
+              let helplines = table["helplines"] as? [[String: Any]] else { return false }
+        return entries.allSatisfy { Set($0.keys).isSubset(of: entryKeys) }
+            && helplines.allSatisfy { Set($0.keys).isSubset(of: helplineKeys) }
+    }
+
+    /// A name shown on the page: present, one line, not a paragraph.
+    static func isShortText(_ text: String) -> Bool {
+        !text.isEmpty && text.count <= 60 && !text.contains(where: \.isNewline)
     }
 }
