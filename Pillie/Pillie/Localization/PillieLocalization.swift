@@ -47,7 +47,28 @@ enum PillieLocalization {
         return "Localizable"
     }
 
+    /// Finding a language's folder takes string and path work, and a view drawn on every frame
+    /// asks for its copy on every frame, so each language's bundle is found once.
+    private static let bundles = BundleCache()
+
+    private nonisolated final class BundleCache: @unchecked Sendable {
+        private let lock = NSLock()
+        private var byLocale: [String: Bundle] = [:]
+
+        subscript(identifier: String) -> Bundle? {
+            get { lock.withLock { byLocale[identifier] } }
+            set { lock.withLock { byLocale[identifier] = newValue } }
+        }
+    }
+
     private static func localizedBundle(for locale: Locale) -> Bundle {
+        if let bundle = bundles[locale.identifier] { return bundle }
+        let bundle = findBundle(for: locale)
+        bundles[locale.identifier] = bundle
+        return bundle
+    }
+
+    private static func findBundle(for locale: Locale) -> Bundle {
         let appBundle = Bundle(for: BundleToken.self)
         for identifier in bundleCandidates(for: locale) {
             if let path = appBundle.path(forResource: identifier, ofType: "lproj"),
