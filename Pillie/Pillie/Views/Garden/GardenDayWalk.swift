@@ -3,20 +3,24 @@ import Foundation
 extension GardenDay {
     /// The days after `after` from a streak walk, oldest first. `walk` is newest first from
     /// today. With no `after`, only today comes back: a new garden starts counting now.
+    /// `saidMissed` days are missed doses she answered "Missed it" about (ENG-318): the
+    /// streak still ends there, but the garden reads the answer as the day's check-in, so an
+    /// honest answer never costs a plant.
     static func days(
         from walk: some Sequence<StreakWalkDay>,
         carried: Int,
         after: DayStamp?,
         today: DayStamp,
+        saidMissed: (Date) -> Bool = { _ in false },
         calendar: Calendar = .current
     ) -> [GardenDay] {
         let cutoff = after ?? today.advanced(by: -1, calendar: calendar)
-        var newestFirst: [(day: DayStamp, verdict: StreakVerdict)] = []
+        var newestFirst: [(day: DayStamp, date: Date, verdict: StreakVerdict)] = []
         var run = carried
         for step in walk {
             if step.isBeforeReset { break }
             let day = DayStamp(step.date, calendar: calendar)
-            newestFirst.append((day, step.verdict))
+            newestFirst.append((day, step.date, step.verdict))
             if day <= cutoff, step.verdict.endsRun {
                 run = 0
                 break
@@ -30,7 +34,8 @@ extension GardenDay {
             case .missed, .unrecorded: run = 0
             }
             if step.day > cutoff {
-                days.append(GardenDay(day: step.day, kind: Kind(step.verdict), streak: run))
+                let answered = step.verdict == .missed && saidMissed(step.date)
+                days.append(GardenDay(day: step.day, kind: answered ? .onTrack : Kind(step.verdict), streak: run))
             }
         }
         return days

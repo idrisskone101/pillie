@@ -110,5 +110,23 @@ struct GardenDayWalkTests {
             Self.day(5, .rest, streak: 0),
         ])
     }
+
+    @Test func `A missed day she answered "Missed it" about is the garden's check-in but still ends the run`() {
+        let walk = Self.walk([(5, .counts), (4, .missed), (3, .counts), (2, .counts), (1, .counts)])
+        let days = GardenDay.days(
+            from: walk,
+            carried: 0,
+            after: DayStamp(Self.date(1), calendar: Self.calendar),
+            today: DayStamp(Self.date(5), calendar: Self.calendar),
+            saidMissed: { Self.calendar.isDate($0, inSameDayAs: Self.date(4)) },
+            calendar: Self.calendar
+        )
+        #expect(days == [
+            Self.day(2, .onTrack, streak: 2),
+            Self.day(3, .onTrack, streak: 3),
+            Self.day(4, .onTrack, streak: 0),
+            Self.day(5, .onTrack, streak: 1),
+        ])
+    }
 }
 #endif

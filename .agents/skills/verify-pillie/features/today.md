@@ -124,7 +124,17 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   `pillie://debug/missed-dose/page?country=CA&label=pill&n=17&ago=1`
   (`label` pill, pills, new_pack, patch, patch_off, new_patch, ring_out,
   new_ring, your_pill, your_patch, your_ring; `country=none` for no country).
+  Its "Where to check" line (`#missedDoseLine`) is placed by later tickets.
   Any screen opens it through `\.openMissedDosePage`; the root presents it.
+- `today-missed-dose-pill-question` (ENG-318, behind `MissedDoseSwitch`): the
+  white note `#missedDoseNote` under the pill card's header asks about the
+  newest pills with no check-in ("Did you take pill 9 yesterday?", "pills 8
+  and 9", "pills 5 to 9"). `#missedDoseNoteYes` fills them as a History fix
+  would; `#missedDoseNoteNo` keeps them missed, counts the day for the garden
+  and opens the missed dose page. Debug link
+  `pillie://debug/missed-dose/pill?log=TTTTTTTMM` (`T` checked in, `M`
+  nothing logged, one letter per day from pill 1; `kind=none` for a week with
+  no pills).
 - `today-late-three-hours` (ENG-319, behind `MissedDoseSwitch`, off until
   ENG-323): a dose reads on time for three hours after its reminder
   (`LateGrace.threeHours`). Until then the card keeps its colour and its due
@@ -222,6 +232,12 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   no link, no country, and French in Canada; then Close.
 - `flows/missed-dose-page-large-text.flow` — the same page at the largest
   text size, scrolled to its fine print.
+- `flows/missed-dose-pill-question.flow` — board 1: one pill, two, a range,
+  "Took them all" then History, "Missed a pill" opening the page for pills 8
+  and 9, the lavender card after pill 21, more than seven in a row, and the
+  old "not checked in yesterday" line with the switch off.
+- `flows/missed-dose-pill-question-large-text.flow` — the note at the largest
+  text size with its answers stacked.
 - `flows/today-late-missed.flow` — pins the clock to midday, then
   `/trial-eve-of-break` leaves pill 21 untaken past its reminder: the tile is
   late, the "Late" tag shows and the line reads "Still time until 8:00 AM

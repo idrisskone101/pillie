@@ -523,7 +523,8 @@ class PillStore {
             from: streakWalk(from: today, countingFirstAsTaken: takingToday),
             carried: activePack == nil ? 0 : streakCarry?.days ?? 0,
             after: day,
-            today: DayStamp(today)
+            today: DayStamp(today),
+            saidMissed: { MissedDoseSwitch.isOn && self.missedDoseAnswer(on: $0) == .saidMissed }
         )
     }
 
@@ -1202,6 +1203,33 @@ class PillStore {
     func checkInLateness(on date: Date) -> CheckInLateness? {
         checkIn(on: date)?.lateness
     }
+
+    /// When `date`'s dose was checked in, on its own day or later. Nil for a day never checked
+    /// in and for one only fixed in History, setup or a cycle-day edit, which leave no time.
+    func checkedInAt(on date: Date) -> Date? {
+        let day = startOfDaySafe(date)
+        guard let snapshot = scheduleSnapshot(for: day),
+              let record = dayRecord(forPackID: snapshot.pack.id, epochDay: epochDay(for: day)) else { return nil }
+        return record.checkIn?.at ?? record.takenAt
+    }
+
+    /// Whether anything was written for `date`. A pill day with no check-in reads missed from
+    /// the schedule with no record; a missed record is a History correction.
+    func hasDayRecord(on date: Date) -> Bool {
+        let day = startOfDaySafe(date)
+        guard let snapshot = scheduleSnapshot(for: day) else { return false }
+        return dayRecord(forPackID: snapshot.pack.id, epochDay: epochDay(for: day)) != nil
+    }
+
+    #if DEBUG
+    /// QA only: forget what `date` holds, as if nothing had been logged that day.
+    func forgetDayForTesting(_ date: Date) {
+        let day = startOfDaySafe(date)
+        guard let snapshot = scheduleSnapshot(for: day) else { return }
+        deleteDayRecord(in: snapshot.pack, day: day)
+        noteDayRecordChange(packID: snapshot.pack.id, epochDay: epochDay(for: day))
+    }
+    #endif
 
     /// "Yes, on Monday" on a patch or ring task she never checked in (`CycleTaskQuestionRules`).
     /// The task is done on the day it was due, so the wear days after it stop reading as
