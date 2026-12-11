@@ -9,18 +9,19 @@
 #
 # No beat plays itself; onboarding-walkthrough proves each one waits.
 #
-# Pass 2 walks the refusal through the sample garden: the ask's "Continue", then
-# "Show me", its time-lapse and "Start my garden". The simulator approves Screen Time on its
-# own, so screen-time-refused forces Apple's "Don't Allow". app.log must hold
-# blocking_rehearsal_stage_viewed with step=rehearsal_garden,
-# screen_time_permission_requested and _completed twice,
-# blocking_rehearsal_ask_again, blocking_rehearsal_reminders_only with
-# step=rehearsal_refused, and blocker_setup_skipped. "Use reminders only" then
+# Pass 2 walks the refusal. The simulator approves Screen Time on its own, so
+# screen-time-refused forces Apple's "Don't Allow". "Use reminders only" opens the
+# sample garden first: "Show me", its time-lapse and "Start my garden". app.log must
+# hold screen_time_permission_requested and _completed twice,
+# blocking_rehearsal_ask_again, blocking_rehearsal_stage_viewed with
+# step=rehearsal_garden, then blocking_rehearsal_reminders_only with
+# step=rehearsal_refused, and blocker_setup_skipped. "Start my garden" then
 # asks where she found Pillie; "Not now" skips it and finishes onboarding on
 # Today, with no ready screen.
 #
-# Pass 3 leaves from the ask once Screen Time is allowed: app.log must hold
-# blocking_rehearsal_reminders_only with step=rehearsal_ask.
+# Pass 3 leaves from the ask once Screen Time is allowed, with the garden already
+# seen (garden=seen): app.log must hold blocking_rehearsal_reminders_only with
+# step=rehearsal_ask.
 fresh
 launch
 sleep 6  # the splash fades and Welcome settles before the first deep link
@@ -51,21 +52,20 @@ sleep 1
 shot by-hand-ask
 
 openurl "pillie://debug/screen-time-refused?reason=cancelled&lang=en"
-# The ask's button opens the sample garden first; Apple's line waits on the grown wall.
-expect-not text "Apple asks for Screen Time access first"
+wait text "Apple asks for Screen Time access first" 10
 expect-not id blockingRehearsalRemindersOnly
-tap --id blockingRehearsalPrimary
-wait text "Show me" 10
-tap --id blockingRehearsalPrimary
-wait text "Start my garden" 10
-expect text "Apple asks for Screen Time access first"
-sleep 0.5
 tap --id blockingRehearsalPrimary
 wait id blockingRehearsalPromptPreview 15
 shot refused
 tap --id blockingRehearsalPrimary
 wait id blockingRehearsalPromptPreview 15
+# Reminders only goes through the sample garden; the choice is reported as she leaves it.
 tap --id blockingRehearsalRemindersOnly
+wait text "Show me" 10
+tap --id blockingRehearsalPrimary
+wait text "Start my garden" 10
+sleep 0.5
+tap --id blockingRehearsalPrimary
 wait text "Where did you find Pillie?" 15
 shot reminders-only-last-question
 tap --id protectionPlanSecondaryCTA
@@ -74,7 +74,7 @@ expect-not id protectionPlanReadyStartButton
 shot reminders-only-home
 
 openurl "pillie://debug/screen-time-refused?reason=none&lang=en"
-openurl "pillie://debug/plus-app-blocking-setup?stage=ask&terms=hard&lang=en"
+openurl "pillie://debug/plus-app-blocking-setup?stage=ask&garden=seen&terms=hard&lang=en"
 wait id blockingRehearsalRemindersOnly 15
 expect-not text "Apple asks for Screen Time access first"
 shot ask-after-allow

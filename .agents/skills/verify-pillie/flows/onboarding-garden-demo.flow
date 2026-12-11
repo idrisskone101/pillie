@@ -1,12 +1,18 @@
-# The sample garden (GardenDemoView) between the blocking step's ask and Apple's
-# Screen Time prompt. The ask's button reads "Continue" while the garden is still
-# to come. It opens the seed: her one shelf, where her practice check-in planted
-# the first pot, which sprouts. "Show me" plays 60 days of check-ins in about
-# five seconds, the title counting the days and the shelves opening on their
-# streak days, then the grown wall carries the trial line, Apple's line and
-# "Start my garden". A second pass taps Skip mid-play. "Start my garden" asks
-# Apple; screen-time-refused forces "Don't Allow", so it lands on the refused
-# screen. app.log holds blocking_rehearsal_stage_viewed with step=rehearsal_garden.
+# The sample garden (GardenDemoView) in front of the blocking step's two ways out.
+# Her picks' "Continue" opens it once Screen Time is allowed: the seed, her one
+# shelf with a seed in the first pot. "Show me" plays 60 days of check-ins in
+# about five seconds, the title counting the days and the shelves opening on
+# their streak days, then the grown wall carries the trial line and "Start my
+# garden", which saves the picks and goes on to the last question. Back returns
+# to the picks. A second pass taps Skip mid-play. "Use reminders only" on the
+# refused screen goes through the garden too, and Back returns to that refusal.
+# app.log holds blocking_rehearsal_stage_viewed with step=rehearsal_garden, and
+# blocking_rehearsal_reminders_only with step=rehearsal_refused only after the
+# second "Start my garden".
+#
+# The handover is recorded: the header and, from picks, the dark button stay put
+# while Continue turns into Show me, and the words, wall and note fade up over
+# the picks as they fade out.
 #
 # axe lists every crossfaded title and footnote whatever SwiftUI's
 # accessibilityHidden says (features/history.md), and all three screens' words
@@ -15,18 +21,20 @@
 launch
 log start
 
-openurl "pillie://debug/plus-app-blocking-setup?stage=ask&access=notAsked&terms=hard&lang=en"
-wait id blockingRehearsalCheckedInPill 15
+openurl "pillie://debug/plus-app-blocking-setup?selected=2&terms=hard&lang=en"
+wait id blockingRehearsalChangePicks 15
 expect text Continue
-expect-not text "Apple asks for Screen Time access first"
-shot ask-garden-pending
-tap --id blockingRehearsalPrimary
+sleep 1
+shot picks
 
-wait text "That check-in planted a seed." 10
+record start
+tap --id blockingRehearsalPrimary
+wait text "Show me" 10
 expect id gardenDemoWall
-expect text "Show me"
+expect text "You planted a seed."
 expect text "Sample garden"
 sleep 1.5
+record stop
 shot seed
 
 # It plays by itself. The recording holds the days counting and the shelves arriving.
@@ -39,20 +47,20 @@ wait text "Start my garden" 10
 expect text "60 days of check-ins."
 expect text "Yours starts today, with one shelf and 5 seeds."
 expect text "Part of Pillie Plus, free for your next 14 days."
-expect text "Apple asks for Screen Time access first"
+expect-not text "Apple asks for Screen Time access first"
 sleep 1
 record stop
 shot grown
 
-# Back from the garden is the ask, and its button opens the seed again.
+# Back from the garden is her picks, whose Continue opens the seed again.
 tap --label Back
-wait id blockingRehearsalCheckedInPill 10
-expect text Continue
-openurl "pillie://debug/screen-time-refused?reason=cancelled&lang=en"
+wait id blockingRehearsalChangePicks 10
+sleep 0.5
+shot picks-after-back
 tap --id blockingRehearsalPrimary
 wait text "Show me" 10
 
-# Skip jumps to the grown wall mid-play.
+# Skip jumps to the grown wall mid-play, and "Start my garden" goes on.
 tap --id blockingRehearsalPrimary
 wait text Skip 5
 sleep 1
@@ -61,9 +69,8 @@ wait text "Start my garden" 5
 sleep 1
 shot skipped
 tap --id blockingRehearsalPrimary
-wait id blockingRehearsalPromptPreview 15
-shot refused-after-garden
-openurl "pillie://debug/screen-time-refused?reason=none&lang=en"
+wait text "Where did you find Pillie?" 15
+shot after-garden
 
 # German, on the seed and grown.
 openurl "pillie://debug/plus-app-blocking-setup?stage=garden&terms=hard&lang=de"
@@ -74,6 +81,27 @@ openurl "pillie://debug/plus-app-blocking-setup?stage=garden&garden=grown&terms=
 wait text "Meinen Garten starten" 10
 sleep 1
 shot grown-de
+
+# Reminders only after a refusal: the garden first, Back to the same refusal, then out.
+openurl "pillie://debug/plus-app-blocking-setup?stage=refused&reason=cancelled&terms=hard&lang=en"
+wait id blockingRehearsalPromptPreview 15
+tap --id blockingRehearsalRemindersOnly
+wait text "Show me" 10
+sleep 1
+shot seed-after-refused
+tap --label Back
+wait id blockingRehearsalPromptPreview 10
+tap --id blockingRehearsalRemindersOnly
+wait text "Show me" 10
+tap --id blockingRehearsalPrimary
+wait text Skip 5
+tap --id blockingRehearsalPrimary
+wait text "Start my garden" 5
+sleep 0.5
+tap --id blockingRehearsalPrimary
+wait text "Where did you find Pillie?" 15
+shot reminders-only-after-garden
+openurl "pillie://debug/screen-time-refused?reason=none&lang=en"
 
 sleep 1
 log stop

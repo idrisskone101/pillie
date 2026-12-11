@@ -36,10 +36,8 @@ shot a3-shake
 # A4, the ask, as a first-time user sees it. The simulator always reports Screen
 # Time as allowed, so access=notAsked draws it as before Apple's prompt: the
 # Apple line, one button, no way to skip. The trial line shows because the
-# trial is what unlocks setup. garden=seen draws the ask after the sample
-# garden; onboarding-garden-demo shoots the ask before it, whose "Continue"
-# leaves the Apple line for the grown wall.
-openurl "pillie://debug/plus-app-blocking-setup?stage=ask&access=notAsked&garden=seen&terms=hard&lang=en"
+# trial is what unlocks setup.
+openurl "pillie://debug/plus-app-blocking-setup?stage=ask&access=notAsked&terms=hard&lang=en"
 wait id blockingRehearsalCheckedInPill 15
 expect id appBlockingTrialLine
 expect id blockingRehearsalPrimary
@@ -82,7 +80,7 @@ shot a7-refused-conflict
 openurl "pillie://debug/screen-time-refused?reason=none&lang=en"
 
 # A paid entitlement unlocks setup without a trial, so the trial line stays off.
-openurl "pillie://debug/plus-app-blocking-setup?stage=ask&access=notAsked&garden=seen&lang=en"
+openurl "pillie://debug/plus-app-blocking-setup?stage=ask&access=notAsked&lang=en"
 wait id blockingRehearsalCheckedInPill 15
 expect-not id appBlockingTrialLine
 shot a4-ask-subscriber

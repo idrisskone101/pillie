@@ -44,7 +44,7 @@ tap --id riskWindow.rightAfterAlarm
 wait id protectionPlanPrimaryCTA 15
 tap --id protectionPlanPrimaryCTA
 wait id blockingRehearsalBanner 15
-openurl "pillie://debug/plus-app-blocking-setup?selected=3&lang=en"
+openurl "pillie://debug/plus-app-blocking-setup?selected=3&garden=seen&lang=en"
 wait id blockingRehearsalChangePicks 15
 tap --id blockingRehearsalPrimary
 wait text "Where did you find Pillie?"
