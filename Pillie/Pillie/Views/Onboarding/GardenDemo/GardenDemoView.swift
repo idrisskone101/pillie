@@ -186,6 +186,7 @@ struct GardenDemoView: View {
         VStack(spacing: 12) {
             GeometryReader { area in
                 wall
+                    .offset(y: herShelfLift(in: area.size.height) * (1 - upperShelves))
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
                     .onChange(of: Self.wallLayout(for: area.size), initial: true) { _, next in layout = next }
             }
@@ -194,6 +195,13 @@ struct GardenDemoView: View {
         .opacity(closer.wallOpacity)
         .allowsHitTesting(!closer.isNear)
         .accessibilityHidden(closer.isNear)
+    }
+
+    /// How far her shelf rises once the shelves above it have faded, so it sits in the middle of
+    /// the stage and not at its foot.
+    private func herShelfLift(in height: CGFloat) -> CGFloat {
+        let shelfMiddle = height - layout.height + layout.rowTop(0) + layout.rowHeight / 2
+        return min(0, height / 2 - shelfMiddle)
     }
 
     /// Four whole shelves that never scroll: narrower than the screen where the height is short.
@@ -308,27 +316,8 @@ struct GardenDemoView: View {
 
     // MARK: - The hint and the label
 
-    @ViewBuilder
     private var ring: some View {
-        ZStack {
-            if let ring = demo.ring, let frame = ringFrame(ring) {
-                GardenDemoRing(
-                    isShelf: ring == .shelf,
-                    growth: ring == .shelf ? GardenDemoTiming.shelfRingGrowth : GardenDemoTiming.ringGrowth,
-                    isCalm: reduceMotion
-                )
-                .frame(width: frame.width, height: frame.height)
-                .position(x: frame.midX, y: frame.midY)
-                .id(ring)
-                .transition(reduceMotion ? AnyTransition.opacity : AnyTransition.asymmetric(
-                    insertion: .identity,
-                    removal: .scale(scale: 0.2, anchor: closingAnchor(in: frame)).combined(with: .opacity)
-                ))
-            }
-        }
-        .animation(PillieMotion.animation(for: .quick, accessibilityReduceMotion: reduceMotion), value: demo.ring)
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
+        GardenDemoRingLayer(scene: scene, ring: demo.ring, isCalm: reduceMotion, frame: ringFrame, closingAnchor: closingAnchor)
     }
 
     /// In this view's space: round the sunflower's flower at its size, or round one shelf.
@@ -406,6 +395,7 @@ struct GardenDemoView: View {
         demo = GardenDemoState(opensOnYours: opensOnYours, hints: !voiceOver)
         shown = opensOnYours ? GardenDemoSample.yours : GardenDemoSample.garden
         upperShelves = opensOnYours ? CGFloat(GardenDemoTiming.upperShelvesAtRest) : 1
+        guard layout != .empty else { return }
         scene.adopt(shown, layout: layout)
     }
 
@@ -538,6 +528,41 @@ private struct GardenDemoWall: View, Animatable {
         let local = min(max((Double(arrival) * GardenDemoTiming.wallSettles - order * GardenDemoTiming.shelfStagger) / duration, 0), 1)
         let eased = Self.entrance.value(at: local)
         return (eased * rest, GardenDemoTiming.shelfRise * CGFloat(1 - eased))
+    }
+}
+
+/// The hint's ring, placed again on every simulated frame so it stays on the bloom as the plant
+/// leans. Its own view, so only it redraws with the scene while a ring shows.
+private struct GardenDemoRingLayer: View {
+    let scene: GardenScene
+    let ring: GardenDemoState.Ring?
+    let isCalm: Bool
+    let frame: (GardenDemoState.Ring) -> CGRect?
+    let closingAnchor: (CGRect) -> UnitPoint
+
+    var body: some View {
+        ZStack {
+            if let ring {
+                let _ = scene.frame
+                if let place = frame(ring) {
+                    GardenDemoRing(
+                        isShelf: ring == .shelf,
+                        growth: ring == .shelf ? GardenDemoTiming.shelfRingGrowth : GardenDemoTiming.ringGrowth,
+                        isCalm: isCalm
+                    )
+                    .frame(width: place.width, height: place.height)
+                    .position(x: place.midX, y: place.midY)
+                    .id(ring)
+                    .transition(isCalm ? AnyTransition.opacity : AnyTransition.asymmetric(
+                        insertion: .identity,
+                        removal: .scale(scale: 0.2, anchor: closingAnchor(place)).combined(with: .opacity)
+                    ))
+                }
+            }
+        }
+        .animation(PillieMotion.animation(for: .quick, accessibilityReduceMotion: isCalm), value: ring)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }
 
