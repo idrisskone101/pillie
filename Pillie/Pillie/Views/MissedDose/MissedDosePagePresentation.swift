@@ -202,7 +202,7 @@ private struct MissedDosePagePresenter: ViewModifier {
         if isCalm || shown.origin?.spot.frame == nil {
             withAnimation(PillieMotion.animation(for: .standard, accessibilityReduceMotion: true)) {
                 motion.visible = false
-            } completion: finish
+            } completion: { finish() }
             return
         }
         motion.contentShown = false
@@ -210,7 +210,7 @@ private struct MissedDosePagePresenter: ViewModifier {
             motion.grown = false
         } completion: {
             guard self.shown?.id == id else { return }
-            withAnimation(GrowingSurfaceMotion.contentOut) { motion.visible = false } completion: finish
+            withAnimation(GrowingSurfaceMotion.contentOut) { motion.visible = false } completion: { finish() }
         }
     }
 }
