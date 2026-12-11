@@ -58,7 +58,7 @@ struct GardenDemoView: View {
                 copy(isCompact: isCompact)
                     .modifier(FadeInUp(appeared: appeared, delay: PillieTheme.stagger2))
                     .padding(.horizontal, 24)
-                    .padding(.top, isCompact ? 16 : 34)
+                    .padding(.top, isCompact ? 12 : 20)
 
                 stage
                     .modifier(FadeInUp(appeared: appeared, delay: PillieTheme.stagger2))
@@ -117,11 +117,12 @@ struct GardenDemoView: View {
                 ForEach(Screen.allCases, id: \.self) { screen in
                     VStack(alignment: .leading, spacing: 10) {
                         title(of: screen)
-                            .font(.pillie(isCompact ? 32 : 38, weight: .extraBold))
-                            .pillieTracking(isCompact ? -0.96 : -1.14)
+                            // One line in English, so the wall gets the room a second line would take.
+                            .font(.pillie(isCompact ? 24 : 26, weight: .extraBold))
+                            .pillieTracking(isCompact ? -0.72 : -0.78)
                             .foregroundStyle(PillieTheme.textPrimary)
-                            .lineLimit(3)
-                            .minimumScaleFactor(0.6)
+                            .lineLimit(2)
+                            .minimumScaleFactor(0.8)
                             .fixedSize(horizontal: false, vertical: true)
                             .accessibilityAddTraits(.isHeader)
                         Text(words(of: screen))
@@ -147,10 +148,10 @@ struct GardenDemoView: View {
         case .seed:
             Text(GardenDemoCopyKey.seedTitle.string(locale: locale))
         case .playing:
+            // The day changes twelve times a second, so the digits snap: a digit transition never
+            // settles at that pace and the number reads blurred.
             Text(GardenDemoCopyKey.day.formatted(day, locale: locale))
                 .monospacedDigit()
-                .contentTransition(.numericText(value: Double(day)))
-                .animation(PillieMotion.animation(for: .quick, accessibilityReduceMotion: reduceMotion), value: day)
         case .grown:
             Text(chrome.title)
                 .accessibilityFocused($grownTitleFocused)
