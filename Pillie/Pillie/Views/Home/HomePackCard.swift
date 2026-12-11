@@ -339,7 +339,9 @@ struct HomePackHeader: View {
                     // The board draws a question mark in a circle; the set has none, so the
                     // row takes the i, as the patch and ring menu takes its method's icon.
                     Button {
-                        openMissedDosePage(.yourPill)
+                        DispatchQueue.main.asyncAfter(deadline: .now() + GrowingSurfaceMotion.afterMenuCloses) {
+                            openMissedDosePage(.yourPill)
+                        }
                     } label: {
                         Label {
                             Text(PillieLocalization.string("missed_dose.menu.missed_or_late_pill", locale: locale))
@@ -368,7 +370,7 @@ extension HomePackHeader {
         // The tag and the chip are one view, so going late morphs one into the other.
         if let pill = pillFace {
             HStack(spacing: 8) {
-                HomeHeaderPill(face: pill, tagIdentifier: "homePackDueTag")
+                HomeHeaderPill(face: pill, card: .pack)
                     .fixedSize(horizontal: false, vertical: true)
                     .onAppear(perform: firstReminderShown)
                 if case .chip = line, let onExplainLate {

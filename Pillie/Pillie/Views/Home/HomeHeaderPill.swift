@@ -12,9 +12,13 @@ struct HomeHeaderPill: View {
         case chip(MissedDoseChip)
     }
 
+    /// Which card's header it sits in, for the tag's identifier.
+    enum Card {
+        case pack, countdown
+    }
+
     let face: Face
-    /// The tag's identifier. The chip is always `missedDoseChip`.
-    let tagIdentifier: String
+    let card: Card
     /// Where the corners stop when the tag wraps at a large text size.
     var maxRadius: CGFloat = 28
 
@@ -50,13 +54,22 @@ struct HomeHeaderPill: View {
         .accessibilityHint(chip == nil ? "" : PillieLocalization.string("missed_dose.chip.get_help", locale: locale))
         .accessibilityAddTraits(chip == nil ? [] : .isButton)
         .accessibilityRemoveTraits(chip == nil ? .isButton : [])
-        .accessibilityIdentifier(chip == nil ? tagIdentifier : "missedDoseChip")
+        .accessibilityIdentifier(accessibilityIdentifier)
     }
 
     private var accessibilityText: String {
         switch face {
         case .tag(_, let text, _): text
         case .chip(let chip): chip.accessibilityLabel(now: PillieClock.now, calendar: .current, locale: locale)
+        }
+    }
+
+    /// The card's own tag id, or the chip's, which is the same on every card.
+    var accessibilityIdentifier: String {
+        guard chip == nil else { return "missedDoseChip" }
+        return switch card {
+        case .pack: "homePackDueTag"
+        case .countdown: "homeCountdownTag"
         }
     }
 

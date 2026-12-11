@@ -87,6 +87,10 @@ enum GrowingSurfaceMotion {
     static let rise: CGFloat = 10
     /// After landing on the new row the surface fades out where it stopped.
     static let landedFade: Animation = .linear(duration: 0.16)
+    /// A row in a card's menu grows the card only once UIKit's menu has faded away, so
+    /// the two never move at once (missed dose openings board, row 2). Read off the
+    /// simulator recording of the pack menu: the menu is gone 0.3 s after the tap.
+    static let afterMenuCloses: Double = 0.3
 }
 
 /// A screen's content arriving on Entrance, one element after another from

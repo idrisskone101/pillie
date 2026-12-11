@@ -105,7 +105,9 @@ struct HomeCountdownCard: View {
                 }
                 if MissedDoseSwitch.isOn {
                     Button {
-                        openMissedDosePage(method.missedDosePageLabel)
+                        DispatchQueue.main.asyncAfter(deadline: .now() + GrowingSurfaceMotion.afterMenuCloses) {
+                            openMissedDosePage(method.missedDosePageLabel)
+                        }
                     } label: {
                         Label {
                             Text(PillieLocalization.string(method.cameOffMenuKey, locale: locale))

@@ -96,10 +96,27 @@ extension PillStore {
         }
     }
 
-    /// One entry per day from `pillQuestionLookback` days back to today.
+    /// One entry per day from `pillQuestionLookback` days back to today. Home reads it many
+    /// times an update (the question, the new pack day, the hollow pills, each card), so it
+    /// is kept until a snapshot, a day record, the day or the calendar changes. The key reads
+    /// the observed values, so a view that reads the log still redraws when they move.
     func pillQuestionLog(calendar: Calendar = .current) -> [PillQuestionDay] {
-        let today = self.today
-        return (0...Self.pillQuestionLookback).compactMap { back in
+        let key = PillQuestionLogKey(
+            generation: snapshotGeneration,
+            dayRecords: dayRecordsRevision,
+            protocolChange: protocolChangeVersion,
+            today: today,
+            appActivated: appActivatedDate,
+            calendar: calendar
+        )
+        if let memo = pillQuestionLogMemo, memo.key == key { return memo.log }
+        let log = buildPillQuestionLog(today: key.today, calendar: calendar)
+        pillQuestionLogMemo = (key, log)
+        return log
+    }
+
+    private func buildPillQuestionLog(today: Date, calendar: Calendar) -> [PillQuestionDay] {
+        (0...Self.pillQuestionLookback).compactMap { back in
             guard let day = calendar.date(byAdding: .day, value: -back, to: today) else { return nil }
             return pillQuestionDay(on: day)
         }
@@ -172,4 +189,14 @@ extension PillStore {
     private func pillQuestionDays(of run: PillQuestionRun, calendar: Calendar = .current) -> [Date] {
         (0..<run.pills.count).compactMap { calendar.date(byAdding: .day, value: -$0, to: run.day) }
     }
+}
+
+/// What the pill question's log was built from. Any change rebuilds it.
+struct PillQuestionLogKey: Equatable {
+    let generation: Int
+    let dayRecords: Int
+    let protocolChange: Int
+    let today: Date
+    let appActivated: Date?
+    let calendar: Calendar
 }

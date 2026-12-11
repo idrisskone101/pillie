@@ -217,7 +217,7 @@ private struct CountdownHeader<Menu: View>: View {
     private var line: some View {
         HStack(spacing: isLogged ? 14 : 8) {
             if let face = pillFace {
-                HomeHeaderPill(face: face, tagIdentifier: "homeCountdownTag", maxRadius: 16)
+                HomeHeaderPill(face: face, card: .countdown, maxRadius: 16)
                     .fixedSize(horizontal: false, vertical: true)
                     .onAppear(perform: firstReminderShown)
             } else if case .logged(let text) = tag {

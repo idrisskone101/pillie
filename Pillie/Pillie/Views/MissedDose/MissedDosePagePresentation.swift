@@ -59,8 +59,8 @@ struct MissedDoseChipTraveler {
 /// Opens the missed dose page over the whole app. `\.openMissedDosePage` holds one.
 /// `growsMissedDosePage` gives everything inside a card the frame to grow from; a row that
 /// reads the environment itself passes its own `from`.
-struct OpenMissedDosePage {
-    fileprivate var present: (MissedDosePageRequest) -> Void = { _ in }
+struct OpenMissedDosePage: Equatable {
+    fileprivate var opener: MissedDosePageOpener?
     fileprivate var origin: MissedDosePageOrigin?
 
     func callAsFunction(
@@ -69,8 +69,24 @@ struct OpenMissedDosePage {
         chip: MissedDoseChipTraveler? = nil,
         onCovered: (() -> Void)? = nil
     ) {
-        present(MissedDosePageRequest(label: label, origin: origin ?? self.origin, chip: chip, onCovered: onCovered))
+        opener?.request?.wrappedValue = MissedDosePageRequest(
+            label: label, origin: origin ?? self.origin, chip: chip, onCovered: onCovered
+        )
     }
+
+    /// Equal while it opens the same presenter from the same card, so a presenter redrawing
+    /// on every frame of its own motion does not redraw every view that can open it.
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.opener === rhs.opener
+            && lhs.origin?.spot === rhs.origin?.spot
+            && lhs.origin?.cornerRadius == rhs.origin?.cornerRadius
+            && lhs.origin?.fill == rhs.origin?.fill
+    }
+}
+
+/// The presenter's own way to set its request, one instance for its lifetime.
+private final class MissedDosePageOpener {
+    var request: Binding<MissedDosePageRequest?>?
 }
 
 extension EnvironmentValues {
@@ -114,6 +130,7 @@ private struct MissedDosePagePresenter: ViewModifier {
     @State private var shown: Shown?
     @State private var motion = Motion()
     @State private var labelSpot = ScreenSpot()
+    @State private var opener = MissedDosePageOpener()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private struct Shown {
@@ -136,8 +153,9 @@ private struct MissedDosePagePresenter: ViewModifier {
     }
 
     func body(content: Content) -> some View {
+        let _ = (opener.request = $request)
         content
-            .environment(\.openMissedDosePage, OpenMissedDosePage(present: { request = $0 }))
+            .environment(\.openMissedDosePage, OpenMissedDosePage(opener: opener))
             .overlay {
                 if let shown {
                     GeometryReader { proxy in
