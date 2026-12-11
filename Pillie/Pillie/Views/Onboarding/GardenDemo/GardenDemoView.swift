@@ -149,8 +149,8 @@ struct GardenDemoView: View {
         case .playing:
             Text(GardenDemoCopyKey.day.formatted(day, locale: locale))
                 .monospacedDigit()
-                .contentTransition(.numericText(value: Double(day)))
-                .animation(PillieMotion.animation(for: .quick, accessibilityReduceMotion: reduceMotion), value: day)
+                // A day lasts 83 ms, shorter than any digit transition: the digits change in place.
+                .contentTransition(.identity)
         case .grown:
             Text(chrome.title)
                 .accessibilityFocused($grownTitleFocused)
@@ -204,7 +204,7 @@ struct GardenDemoView: View {
                     )
             }
         }
-        .frame(width: layout.width, height: layout.height)
+        .frame(width: layout.width, height: layout.height, alignment: .topLeading)
         .opacity(wallFade)
         .environment(\.layoutDirection, .leftToRight)
         .allowsHitTesting(false)
@@ -316,8 +316,8 @@ struct GardenDemoView: View {
         }
     }
 
-    /// Back on the seed with only her first pot planted. The sprout comes up, and while she
-    /// reads, the rigs of the plants still to come are built one at a time so the time-lapse
+    /// Back on the seed with only her first pot planted. The seed comes up into its first leaves,
+    /// and while she reads, the rigs of the plants still to come are built one at a time so the time-lapse
     /// builds none.
     private func open() {
         growing?.cancel()
@@ -334,8 +334,8 @@ struct GardenDemoView: View {
         guard !opensGrown else { return }
         growing = Task { @MainActor in
             guard (try? await Task.sleep(for: .seconds(GardenDemoTiming.sproutDelay))) != nil else { return }
-            show(GardenDemoSample.garden(on: 1))
-            for planting in GardenDemoSample.plantings.sorted(by: { $0.day < $1.day }) where planting.day > 1 {
+            show(wall(on: 1))
+            for planting in GardenDemoSample.plantings.sorted(by: { $0.day < $1.day }) where planting.day > GardenDemoSample.firstLeaves {
                 guard (try? await Task.sleep(for: .seconds(GardenDemoTiming.buildSpacing))) != nil else { return }
                 if let plant = GardenDemoSample.garden(on: planting.day).plants[planting.pot] {
                     scene.prepare(plant, in: planting.pot)
@@ -390,7 +390,7 @@ struct GardenDemoView: View {
     /// Opens the shelves the streak has reached by `next`, with one soft tick, and grows the wall
     /// to that day when anything on it changed.
     private func show(day next: Int) {
-        guard next != day || shown != GardenDemoSample.garden(on: next) else { return }
+        guard next != day || shown != wall(on: next) else { return }
         day = next
         let open = GardenDemoSample.shelvesOpen(on: next)
         if open > openShelves {
@@ -398,7 +398,12 @@ struct GardenDemoView: View {
             openShelves = open
             InteractionFeedback.live.perform(.choice)
         }
-        show(GardenDemoSample.garden(on: next))
+        show(wall(on: next))
+    }
+
+    /// The sample on `day`, once her seed is up: it never goes back under its first leaves.
+    private func wall(on day: Int) -> Garden {
+        GardenDemoSample.garden(on: max(day, GardenDemoSample.firstLeaves))
     }
 
     /// Eased first, so a plant grows into its next stage instead of jumping, as on the Garden tab.
@@ -419,16 +424,18 @@ private struct GardenDemoShelf: View {
     let isOpen: Bool
 
     var body: some View {
-        // Taller than the wall by the room a plant on the top row may grow into.
+        // As big as the shelf's own box, which reaches above its row by the room a plant may grow
+        // into: four canvases the size of the wall cost four walls a frame.
+        let box = layout.sceneBox(shelf: shelf)
         Canvas(rendersAsynchronously: true) { context, _ in
             // Before the frame is read, so a shelf not yet open is not drawn again on every frame.
             guard isOpen else { return }
             _ = scene.frame
-            context.translateBy(x: 0, y: layout.plantRoom)
+            context.translateBy(x: 0, y: -box.minY)
             GardenSceneView.draw(shelf, of: scene, picture: scene.shelfPicture, in: &context)
         }
-        .frame(width: layout.width, height: layout.height + layout.plantRoom)
-        .padding(.top, -layout.plantRoom)
+        .frame(width: layout.width, height: box.height)
+        .offset(y: box.minY)
         .accessibilityHidden(true)
     }
 }

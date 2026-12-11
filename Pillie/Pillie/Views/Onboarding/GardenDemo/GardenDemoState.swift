@@ -8,7 +8,7 @@ import CoreGraphics
 enum GardenDemoTiming {
     /// Day 1 to day 60.
     static let playLength = 5.0
-    /// Once the seed screen is up, the sprout comes up in her first pot after this long.
+    /// Once the seed screen is up, her seed comes up in her first pot after this long.
     static let sproutDelay = 0.5
     /// While the seed screen sits, the later plants are built one at a time, this far apart.
     static let buildSpacing = 0.05

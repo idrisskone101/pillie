@@ -15,26 +15,31 @@ enum GardenDemoSample {
     /// The wall is sized for this many shelves from the first screen, so nothing moves when they open.
     static let shelves = 4
 
-    /// Bottom shelf first. The upper shelves open later, so they are younger and emptier.
+    /// The day the wall rests on while she reads the seed screen, and never goes back under: her
+    /// seed is up and in its first leaves, tall enough to see on a wall this small.
+    static let firstLeaves = 2
+
+    /// Bottom shelf first. A plant goes in every few days, so only a few grow at once, and the
+    /// last is in by day 42, so the wall has stopped growing when the count reaches 60.
     static let plantings: [Planting] = [
         Planting(pot: 0, kind: .daffodil, day: 0),
-        Planting(pot: 1, kind: .sunflower, day: 41),
-        Planting(pot: 2, kind: .rose, day: 12),
+        Planting(pot: 1, kind: .sunflower, day: 20),
+        Planting(pot: 2, kind: .rose, day: 6),
         Planting(pot: 3, kind: .daisy, day: 3),
-        Planting(pot: 4, kind: .geranium, day: 18),
-        Planting(pot: 5, kind: .tulip, day: 24),
-        Planting(pot: 6, kind: .pea, day: 33),
-        Planting(pot: 7, kind: .basil, day: 29),
-        Planting(pot: 8, kind: .poppy, day: 38),
-        Planting(pot: 9, kind: .strawberry, day: 44),
-        Planting(pot: 10, kind: .lavender, day: 57),
-        Planting(pot: 11, kind: .corn, day: 57),
-        Planting(pot: 12, kind: .radish, day: 58),
-        Planting(pot: 13, kind: .chili, day: 57),
-        Planting(pot: 14, kind: .dill, day: 58),
-        Planting(pot: 16, kind: .mint, day: 59),
-        Planting(pot: 17, kind: .carrot, day: 59),
-        Planting(pot: 18, kind: .chamomile, day: 58),
+        Planting(pot: 4, kind: .geranium, day: 10),
+        Planting(pot: 5, kind: .tulip, day: 8),
+        Planting(pot: 6, kind: .pea, day: 17),
+        Planting(pot: 7, kind: .basil, day: 13),
+        Planting(pot: 8, kind: .poppy, day: 23),
+        Planting(pot: 9, kind: .strawberry, day: 27),
+        Planting(pot: 10, kind: .lavender, day: 15),
+        Planting(pot: 11, kind: .corn, day: 19),
+        Planting(pot: 12, kind: .radish, day: 29),
+        Planting(pot: 13, kind: .chili, day: 25),
+        Planting(pot: 14, kind: .dill, day: 34),
+        Planting(pot: 16, kind: .mint, day: 32),
+        Planting(pot: 17, kind: .carrot, day: 42),
+        Planting(pot: 18, kind: .chamomile, day: 37),
     ]
 
     static var plantCount: Int { plantings.count }

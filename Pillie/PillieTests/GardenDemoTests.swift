@@ -68,28 +68,38 @@ struct GardenDemoTests {
         #expect(GardenDemoSample.shelvesOpen(on: 60) == 4)
     }
 
-    @Test func `On day 24 three shelves are open and five plants are in`() {
+    @Test func `On day 24 three shelves are open and eleven plants are in`() {
         let garden = GardenDemoSample.garden(on: 24)
         #expect(garden.shelves == 3)
-        #expect(Set(garden.plants.keys) == [0, 2, 3, 4, 5])
+        #expect(Set(garden.plants.keys) == [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11])
         #expect(garden.plants[0]?.stage == .grown)
         #expect(garden.plants[4]?.stage == .grown)
-        #expect(garden.plants[5]?.kind == .tulip)
-        #expect(garden.plants[5]?.stage == .planted)
-        #expect(garden.plants[1] == nil)
+        #expect(garden.plants[8]?.kind == .poppy)
+        #expect(garden.plants[8]?.stage == .sprout)
+        #expect(garden.plants[13] == nil)
     }
 
-    @Test func `Day 60 is the grown wall: 18 plants on four shelves, the top ones youngest`() {
+    @Test func `Day 60 is the grown wall: 18 grown plants on four shelves`() {
         let garden = GardenDemoSample.garden(on: 60)
         #expect(garden == GardenDemoSample.grown)
         #expect(garden.shelves == 4)
         #expect(garden.plants.count == 18)
         #expect(GardenDemoSample.plantCount == 18)
         #expect(garden.plants[1]?.kind == .sunflower)
-        #expect(garden.plants[1]?.stage == .grown)
-        #expect(garden.plants[16]?.stage == .sprout)
-        #expect(garden.plants[18]?.stage == .leaves)
+        #expect(garden.plants.values.allSatisfy { $0.stage == .grown })
         #expect(garden.plants[15] == nil)
+        #expect(garden.plants[19] == nil)
+    }
+
+    @Test func `The wall is done growing by day 46, so it is still when the count ends`() {
+        #expect(GardenDemoSample.garden(on: 45) != GardenDemoSample.grown)
+        #expect(GardenDemoSample.garden(on: 46) == GardenDemoSample.grown)
+    }
+
+    @Test func `The seed screen's rest day shows her seed alone, in its first leaves`() {
+        let garden = GardenDemoSample.garden(on: GardenDemoSample.firstLeaves)
+        #expect(garden.plants.count == 1)
+        #expect(garden.plants[0]?.stage == .leaves)
     }
 
     @Test func `No planting goes in before its shelf opens`() {
