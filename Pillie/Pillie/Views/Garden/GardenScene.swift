@@ -102,6 +102,8 @@ final class GardenScene {
         var landed: Bool
         /// Moved since the last frame. A plant under a finger that rests settles back into a picture.
         var moved = true
+        /// A push the app gives, not her finger: it bends the plant and ticks nothing.
+        var quiet = false
     }
 
     /// A breath of wind crossing one shelf.
@@ -266,7 +268,7 @@ final class GardenScene {
                 continue
             }
             pot.still = nil
-            if pot.rig.step(dt: dt, time: time, wind: wind, finger: tip, floor: pot.placement.floor) {
+            if pot.rig.step(dt: dt, time: time, wind: wind, finger: tip, floor: pot.placement.floor), finger?.quiet != true {
                 feedback.brush()
             }
             soak(index, pot, dt: dt)
@@ -345,10 +347,17 @@ final class GardenScene {
 
     // MARK: - Finger
 
-    func touch(at point: CGPoint, velocity: CGVector) {
-        if finger == nil { feedback.prepare() }
-        finger = Finger(point: point, velocity: velocity, landed: finger?.landed ?? true)
+    func touch(at point: CGPoint, velocity: CGVector, quiet: Bool = false) {
+        if finger == nil, !quiet { feedback.prepare() }
+        finger = Finger(point: point, velocity: velocity, landed: finger?.landed ?? true, quiet: quiet)
         wake()
+    }
+
+    /// The first open flower on a pot's plant, in the scene: its middle and its radius.
+    func bloom(of pot: Int) -> (center: CGPoint, radius: CGFloat)? {
+        guard let living = pots[pot], let head = living.rig.heads.first(where: { $0.vis && !$0.gone }) else { return nil }
+        let center = living.placement.scenePoint(Vec2(x: head.x, y: head.y))
+        return (CGPoint(x: center.x, y: center.y), CGFloat(head.radius * living.placement.scale))
     }
 
     func liftFinger() {
