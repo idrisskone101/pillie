@@ -298,6 +298,10 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   its country sub-line, the page as "Your pill" from both, History's
   `#historyWhereToCheck` on a missed day and the correction to taken that
   clears it, then the menu and Settings rows on a patch and a ring routine.
+- `flows/missed-dose-page-frames.flow` — frames and an MP4 for the three ways
+  into the missed dose page (pack menu, the card's "Missed it", Settings),
+  each opened and closed under the frame watch. Sum with
+  `Pillie/scripts/frame-watch.py`.
 - `flows/missed-dose-after-answer-large-text.flow` — the line, a tapped
   hollow pill, the Settings row and the History row at the largest text size.
 - `flows/missed-dose-new-pack-late.flow` — board 4E and 4F: Monday 2 Nov 2026
