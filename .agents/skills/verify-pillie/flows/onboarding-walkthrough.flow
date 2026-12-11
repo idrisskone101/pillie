@@ -139,18 +139,19 @@ expect text Continue
 sleep 1
 shot rehearsal-ask
 
-# The ask's "Continue" opens the sample garden, and "Show me mine" rewinds it to
-# her one empty shelf. onboarding-garden-demo touches, steps closer and goes on
-# to Apple's prompt.
+# The ask's "Continue" opens the sample garden on the seed, and "Show me" plays
+# 60 days of check-ins to the grown wall. onboarding-garden-demo skips it and
+# goes on to Apple's prompt.
 tap --id blockingRehearsalPrimary
-wait id gardenDemoWall 10
-expect id gardenDemoChip
+wait text "That check-in planted a seed." 10
+expect id gardenDemoWall
+expect text "Show me"
 sleep 2
 shot rehearsal-garden
 tap --id blockingRehearsalPrimary
-wait text "Yours starts today." 10
+wait text "Start my garden" 10
 sleep 1
-shot rehearsal-garden-yours
+shot rehearsal-garden-grown
 
 # The picks: sample tiles stand in for a FamilyControls selection, then the
 # screen's real "Continue".

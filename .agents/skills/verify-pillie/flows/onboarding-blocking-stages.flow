@@ -38,7 +38,7 @@ shot a3-shake
 # Apple line, one button, no way to skip. The trial line shows because the
 # trial is what unlocks setup. garden=seen draws the ask after the sample
 # garden; onboarding-garden-demo shoots the ask before it, whose "Continue"
-# leaves the Apple line for her shelf.
+# leaves the Apple line for the grown wall.
 openurl "pillie://debug/plus-app-blocking-setup?stage=ask&access=notAsked&garden=seen&terms=hard&lang=en"
 wait id blockingRehearsalCheckedInPill 15
 expect id appBlockingTrialLine

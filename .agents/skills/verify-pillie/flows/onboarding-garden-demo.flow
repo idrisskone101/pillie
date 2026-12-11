@@ -1,16 +1,17 @@
 # The sample garden (GardenDemoView) between the blocking step's ask and Apple's
 # Screen Time prompt. The ask's button reads "Continue" while the garden is still
-# to come and opens the wall: 60 days of check-ins, a sample that is never saved.
-# A finger among the sunflower's leaves names it, a tap on a shelf steps closer as
-# on the Garden tab, Back returns to the wall, and "Show me mine" rewinds to her
-# one empty shelf, with the trial line and Apple's line. "Start my garden" asks
+# to come. It opens the seed: her one shelf, where her practice check-in planted
+# the first pot, which sprouts. "Show me" plays 60 days of check-ins in about
+# five seconds, the title counting the days and the shelves opening on their
+# streak days, then the grown wall carries the trial line, Apple's line and
+# "Start my garden". A second pass taps Skip mid-play. "Start my garden" asks
 # Apple; screen-time-refused forces "Don't Allow", so it lands on the refused
 # screen. app.log holds blocking_rehearsal_stage_viewed with step=rehearsal_garden.
 #
-# The wall is one picture to VoiceOver, so the plant and the shelf are reached by
-# points on the 402 pt simulator: the sunflower is the second pot of the bottom
-# shelf, and 201,490 is the middle pot of the second shelf. Check them against
-# the `wall` shot after a layout change.
+# axe lists every crossfaded title and footnote whatever SwiftUI's
+# accessibilityHidden says (features/history.md), and all three screens' words
+# are laid out at once. So the steps wait on the primary button's title, which
+# is the only thing that really changes: "Show me", then "Skip", then "Start my garden".
 launch
 log start
 
@@ -21,85 +22,58 @@ expect-not text "Apple asks for Screen Time access first"
 shot ask-garden-pending
 tap --id blockingRehearsalPrimary
 
-# The wall arrives top shelf first. About three seconds after it settles the
-# sunflower leans and a coral ring opens on its flower; the recording holds it.
-wait id gardenDemoWall 10
-expect id gardenDemoChip
-expect text "Sample garden"
-expect text "60 days of check-ins."
-expect text "Show me mine"
-record start
-sleep 1.5
-shot wall
-sleep 3
-
-touch -x 141 -y 545 --down
-sleep 0.1
-touch -x 150 -y 540 --down
-sleep 0.1
-touch -x 160 -y 535 --down
-wait id gardenDemoPlantLabel 5
-expect text "Sunflower · day 41"
-shot plant-label
-touch -x 160 -y 535 --up
-
-# Touched but still on the wall: one shelf rings once and the chip says how to step closer.
-wait text "Tap a shelf to step closer" 5
-sleep 0.2
-shot shelf-ask
-record stop
-
-tap -x 201 -y 490
-wait text "Flowers, food and herbs." 10
-expect text "72 kinds to grow."
-expect text "Show me mine"
-sleep 1.5
-shot near
-# axe lists every crossfaded title and footnote whatever SwiftUI's accessibilityHidden
-# says (features/history.md), so the steps wait on what leaves the tree: the closer
-# view's labels, and the primary button's title.
-tap --label Back
-gone id gardenCloserDots 10
+wait text "That check-in planted a seed." 10
 expect id gardenDemoWall
-sleep 1
-shot wall-back
+expect text "Show me"
+expect text "Sample garden"
+sleep 1.5
+shot seed
 
-# Show me mine: the plants step back, top shelf first, and her shelf is left.
+# It plays by itself. The recording holds the days counting and the shelves arriving.
 record start
 tap --id blockingRehearsalPrimary
+wait text Skip 5
+sleep 2
+shot playing
 wait text "Start my garden" 10
-expect text "Yours starts today."
-expect text "One shelf, five pots, 5 seeds to spend."
+expect text "60 days of check-ins."
+expect text "Yours starts today, with one shelf and 5 seeds."
 expect text "Part of Pillie Plus, free for your next 14 days."
 expect text "Apple asks for Screen Time access first"
 sleep 1
 record stop
-shot yours
+shot grown
 
-# Back from the garden is the ask, and its button opens the garden again.
+# Back from the garden is the ask, and its button opens the seed again.
 tap --label Back
 wait id blockingRehearsalCheckedInPill 10
 expect text Continue
 openurl "pillie://debug/screen-time-refused?reason=cancelled&lang=en"
 tap --id blockingRehearsalPrimary
-wait id gardenDemoWall 10
+wait text "Show me" 10
+
+# Skip jumps to the grown wall mid-play.
 tap --id blockingRehearsalPrimary
-wait text "Start my garden" 10
-sleep 0.5
+wait text Skip 5
+sleep 1
+tap --id blockingRehearsalPrimary
+wait text "Start my garden" 5
+sleep 1
+shot skipped
 tap --id blockingRehearsalPrimary
 wait id blockingRehearsalPromptPreview 15
 shot refused-after-garden
 openurl "pillie://debug/screen-time-refused?reason=none&lang=en"
 
-# German, on the wall and on her shelf.
+# German, on the seed and grown.
 openurl "pillie://debug/plus-app-blocking-setup?stage=garden&terms=hard&lang=de"
-wait id gardenDemoWall 10
+wait text "Zeig es mir" 10
 sleep 2
-shot wall-de
-openurl "pillie://debug/plus-app-blocking-setup?stage=garden&garden=yours&terms=hard&lang=de"
+shot seed-de
+openurl "pillie://debug/plus-app-blocking-setup?stage=garden&garden=grown&terms=hard&lang=de"
 wait text "Meinen Garten starten" 10
 sleep 1
-shot yours-de
+shot grown-de
 
 sleep 1
 log stop
