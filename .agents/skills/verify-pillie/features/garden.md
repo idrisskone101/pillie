@@ -113,10 +113,14 @@ With Reduce Motion the two views cross-fade and nothing travels. `GardenCloserVi
 travelling shelf afresh at every size, so it is sharp the whole way, and the scene keeps the
 resting plants' pictures that much sharper (`GardenScene.look(at:)`).
 
-Up close a drag that starts on the pots or the board slides the shelf point for point and
-settles on the nearest pot (a flick goes one pot on). A drag that starts above the soil pushes
-the plants, and a quick flick there that touches no plant also goes one pot on. The can pours the same way, and a
-tap on it still waters every plant.
+Up close a finger that lands on a plant takes hold of it and pulls it. Anywhere else, in the
+air, on the pots or on the board, a drag slides the shelf point for point, giving less and less
+past either end, and the plants still feel the finger as it moves up and down through them. On
+release the shelf settles on the nearest pot without passing it; a flick faster than 500 pt a
+second goes at least one pot on, further as a fast scroll would glide. The speed on release is the
+finger's over its last tenth of a second, so a finger that stops before it lifts is not a flick
+(`GardenFingerSpeed`). The wind drops while the shelf slides, as it does while the wall scrolls.
+The can pours the same way, and a tap on it still waters every plant.
 
 - Up close: `#gardenCloserTitle` ("Shelf 2"), `#gardenCloserBack`, a label under each planted
   pot `#gardenCloserLabel0` to `4` ("Tomato, Sprout"), and `#gardenCloserDots`, whose value is
@@ -509,7 +513,8 @@ names such a case and judges it by the float64 run only (green bean and coriande
   between shelves, and a tap on the top shelf, a little faded, steps closer to shelf 5.
 - `garden-finger.flow`: the finger up close on the tomato of shelf 2 (ENG-308). A press on a
   leaf holds it where it is, a slow drag pulls the leaf with the finger and it springs back once,
-  a fast drag that lands in the air brushes through the leaves. `01-record.mp4` holds the moves;
+  a finger that lands in the air above the plant and moves straight down brushes through the
+  leaves and leaves the shelf where it was. `01-record.mp4` holds the moves;
   the shots are after each lift. Rig numbers for the same touches: `Pillie/scripts/garden-rig/touch.sh`.
 - `garden-water.flow`: watering beside board section 6. The can dragged straight onto
   `#gardenPot0` with the `drag` step grows it a stage and offers Water the rest, a pot on the

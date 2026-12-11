@@ -236,7 +236,7 @@ struct GardenView: View {
                         closer.cancelPress(on: scene)
                         showShelves()
                     }
-                    .modifier(GardenFingerTouch(onMove: { scene.touch(at: $0, velocity: $1) }, onLift: { scene.liftFinger() }))
+                    .modifier(GardenFingerTouch(onMove: { scene.touch(at: $0, velocity: $1) }, onLift: { _ in scene.liftFinger() }))
                     .modifier(GardenShelfPress(
                         onDown: {
                             guard planting.carried == nil else { return }

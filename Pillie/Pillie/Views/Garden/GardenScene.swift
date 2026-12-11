@@ -45,8 +45,6 @@ final class GardenScene {
     @ObservationIgnored private var displayScale: CGFloat = 3
     @ObservationIgnored private var calmMotion = false
     @ObservationIgnored private var finger: Finger?
-    /// This touch has held or brushed a plant, so it is not a flick along the shelf.
-    @ObservationIgnored private(set) var fingerMetPlant = false
     @ObservationIgnored private var gust: Gust?
     @ObservationIgnored private var rain: GardenRain?
     @ObservationIgnored private var nextGust: TimeInterval = 2.5
@@ -270,7 +268,6 @@ final class GardenScene {
             pot.still = nil
             if pot.rig.step(dt: dt, time: time, wind: wind, finger: tip, floor: pot.placement.floor) {
                 feedback.brush()
-                if tip != nil { fingerMetPlant = true }
             }
             soak(index, pot, dt: dt)
             pot.calmFor = pot.rig.isCalm && !felt && !rained && wind < 0.02 ? pot.calmFor + dt : 0
@@ -349,10 +346,7 @@ final class GardenScene {
     // MARK: - Finger
 
     func touch(at point: CGPoint, velocity: CGVector) {
-        if finger == nil {
-            feedback.prepare()
-            fingerMetPlant = false
-        }
+        if finger == nil { feedback.prepare() }
         finger = Finger(point: point, velocity: velocity, landed: finger?.landed ?? true)
         wake()
     }
@@ -369,8 +363,27 @@ final class GardenScene {
         if bent { wake() }
     }
 
+    /// A finger landing on this point would take hold of a plant, not brush past one.
+    func takesHold(at point: CGPoint) -> Bool {
+        let landing = Finger(point: point, velocity: .zero, landed: true)
+        return pots.values.contains { pot in
+            guard let tip = fingertip(landing, over: pot), case .holding = pot.rig.grab(tip) else { return false }
+            return true
+        }
+    }
+
+    /// The shelf up close slid under a finger: the wind drops, as it does while the wall scrolls.
+    func slid() {
+        scrolledAt = CACurrentMediaTime()
+        gust = nil
+    }
+
     private func fingertip(over pot: Pot) -> RigFinger? {
-        guard let finger, reaches(finger.point, pot) else { return nil }
+        finger.flatMap { fingertip($0, over: pot) }
+    }
+
+    private func fingertip(_ finger: Finger, over pot: Pot) -> RigFinger? {
+        guard reaches(finger.point, pot) else { return nil }
         let scale = pot.placement.scale
         return RigFinger(
             position: pot.placement.rigPoint(Vec2(x: Double(finger.point.x), y: Double(finger.point.y))),

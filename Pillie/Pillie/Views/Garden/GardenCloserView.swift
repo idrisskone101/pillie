@@ -29,7 +29,7 @@ struct GardenCloserView<Tray: View>: View {
                     .contentShape(Rectangle())
                     .modifier(GardenFingerTouch(
                         onMove: { closer.touch(at: $0, velocity: $1, on: scene) },
-                        onLift: { closer.lift(on: scene) }
+                        onLift: { closer.lift(velocity: $0, on: scene) }
                     ))
                     .simultaneousGesture(
                         MagnifyGesture()
