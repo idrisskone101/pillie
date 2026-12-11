@@ -135,8 +135,22 @@ tap --id blockingRehearsalTapInstead
 wait id blockingRehearsalCheckedInPill 15
 expect id appBlockingTrialLine
 expect id blockingRehearsalRemindersOnly
+expect text Continue
 sleep 1
 shot rehearsal-ask
+
+# The ask's "Continue" opens the sample garden, and "Show me mine" rewinds it to
+# her one empty shelf. onboarding-garden-demo touches, steps closer and goes on
+# to Apple's prompt.
+tap --id blockingRehearsalPrimary
+wait id gardenDemoWall 10
+expect id gardenDemoChip
+sleep 2
+shot rehearsal-garden
+tap --id blockingRehearsalPrimary
+wait text "Yours starts today." 10
+sleep 1
+shot rehearsal-garden-yours
 
 # The picks: sample tiles stand in for a FamilyControls selection, then the
 # screen's real "Continue".

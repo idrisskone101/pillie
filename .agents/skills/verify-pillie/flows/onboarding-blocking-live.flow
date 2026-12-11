@@ -9,8 +9,10 @@
 #
 # No beat plays itself; onboarding-walkthrough proves each one waits.
 #
-# Pass 2 walks the refusal. The simulator approves Screen Time on its own, so
-# screen-time-refused forces Apple's "Don't Allow". app.log must hold
+# Pass 2 walks the refusal through the sample garden: the ask's "Continue", then
+# "Show me mine" and "Start my garden". The simulator approves Screen Time on its
+# own, so screen-time-refused forces Apple's "Don't Allow". app.log must hold
+# blocking_rehearsal_stage_viewed with step=rehearsal_garden,
 # screen_time_permission_requested and _completed twice,
 # blocking_rehearsal_ask_again, blocking_rehearsal_reminders_only with
 # step=rehearsal_refused, and blocker_setup_skipped. "Use reminders only" then
@@ -49,8 +51,15 @@ sleep 1
 shot by-hand-ask
 
 openurl "pillie://debug/screen-time-refused?reason=cancelled&lang=en"
-wait text "Apple asks for Screen Time access first" 10
+# The ask's button opens the sample garden first; Apple's line waits on her shelf.
+expect-not text "Apple asks for Screen Time access first"
 expect-not id blockingRehearsalRemindersOnly
+tap --id blockingRehearsalPrimary
+wait id gardenDemoWall 10
+tap --id blockingRehearsalPrimary
+wait text "Apple asks for Screen Time access first" 10
+wait text "Start my garden" 10
+sleep 0.5
 tap --id blockingRehearsalPrimary
 wait id blockingRehearsalPromptPreview 15
 shot refused
