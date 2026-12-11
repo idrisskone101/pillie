@@ -181,7 +181,7 @@ struct BlockingRehearsalState: Equatable {
             switch exit {
             case .picks: return enter(.picks(requesting: false))
             case .remindersOnly(let refusal?): return enter(.refused(refusal, requesting: false))
-            case .remindersOnly(nil): return enter(.ask(requesting: false))
+            case .remindersOnly(.none): return enter(.ask(requesting: false))
             }
 
         case .gardenFinished:
