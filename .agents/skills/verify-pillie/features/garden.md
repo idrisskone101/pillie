@@ -497,6 +497,10 @@ names such a case and judges it by the float64 run only (green bean and coriande
 - `garden-closer.flow`: steps closer to the second shelf from a tap on its middle pot, slides
   to the last pot, steps back, then does the same step with `rm=1`. `01-record.mp4` and
   `02-record.mp4` hold the moves.
+- `garden-closer-slide.flow`: sliding along shelf 2 up close with the frame watch on. A drag
+  along the board that stops before it lifts rests on the pot it is nearest, the same drag in
+  the air above the plants slides the shelf too, a flick in the air goes one pot on, then
+  swipes back and forth for the frame watch. Read it with `Pillie/scripts/frame-watch.py`.
 - `garden-scroll-press.flow`: two scrolls on the wall of thirty with the app log on. A scroll
   never dips a shelf, so `app.log` has no "shelf N pressed" line from them; a finger held still
   dips its shelf and steps closer (ENG-311).
