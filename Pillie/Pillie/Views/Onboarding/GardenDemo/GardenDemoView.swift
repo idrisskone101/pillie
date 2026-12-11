@@ -77,8 +77,9 @@ struct GardenDemoView: View {
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .onAppear {
             open()
-            // A turn after the first frame, so the entrance has a hidden frame to animate from.
+            // Set on the first frame, the entrance has nothing to animate from. One frame later it plays.
             Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(50))
                 entered = true
                 guard !reduceMotion,
                       (try? await Task.sleep(for: .seconds(GardenDemoTiming.haloBreathFrom))) != nil

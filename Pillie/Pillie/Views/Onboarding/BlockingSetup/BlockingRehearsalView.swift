@@ -178,6 +178,8 @@ struct BlockingRehearsalView: View {
             }
         }
         .animation(coverAnimation, value: coverIsUp)
+        // Drives the handover's removal fade: a transition does not run outside an animation.
+        .animation(.linear(duration: GardenDemoTiming.handoverFade), value: state.stage == .garden)
         .familyActivityPicker(
             isPresented: $showPicker,
             selection: Bindable(blockingManager).activitySelection
