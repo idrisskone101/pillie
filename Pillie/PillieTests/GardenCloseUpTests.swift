@@ -84,6 +84,18 @@ struct GardenCloseUpTests {
         #expect(Self.near(end.offset.y, near.offset.y))
     }
 
+    @Test("A slide only moves the shelf sideways, by as much as it has come forward, so it can be drawn once and moved")
+    func slideIsAMove() {
+        let origin = CGPoint(x: 0, y: 120)
+        for travel in [0, 0.4, 1] as [CGFloat] {
+            let resting = Self.closeUp.camera(travel: travel, press: 0.5, slide: 0, column: 2, wallOrigin: origin)
+            let slid = Self.closeUp.camera(travel: travel, press: 0.5, slide: 300, column: 2, wallOrigin: origin)
+            #expect(Self.near(slid.scale, resting.scale))
+            #expect(Self.near(slid.offset.y, resting.offset.y))
+            #expect(Self.near(slid.offset.x, resting.offset.x - 300 * travel))
+        }
+    }
+
     @Test("A pressed shelf dips 3 percent about the pot under the finger")
     func dip() {
         let origin = CGPoint(x: 0, y: 120)

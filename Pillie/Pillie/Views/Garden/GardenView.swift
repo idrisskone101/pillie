@@ -228,7 +228,7 @@ struct GardenView: View {
     private var wall: some View {
         GeometryReader { area in
             ScrollView(.vertical, showsIndicators: false) {
-                GardenSceneView(scene: scene, garden: garden, layout: layout, shelvesInView: shelvesInView, shelfAway: closer.shelfAway, marks: potMarks, perform: perform, onShelfTap: offerShelf)
+                GardenSceneView(scene: scene, garden: garden, layout: layout, shelvesInView: shelvesInView, shelfAway: closer.shelfAway, isCovered: closer.coversWall, marks: potMarks, perform: perform, onShelfTap: offerShelf)
                     .overlay(alignment: .topLeading) { GardenShelfMarks(layout: layout, newShelf: garden.newShelf, openingShelf: openingShelf) }
                     .onGeometryChange(for: CGPoint.self) { $0.frame(in: .named(Self.space)).origin } action: { scene.origin = $0 }
                     .onGeometryChange(for: CGFloat.self) { -$0.frame(in: .scrollView).minY } action: {

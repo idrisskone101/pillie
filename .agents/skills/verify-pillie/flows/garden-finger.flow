@@ -1,11 +1,12 @@
 # Plants follow the finger (ENG-308), up close on the middle pot of shelf 2 (a tomato). The
-# finger reaches the plant where it lands: a press on a leaf holds it still, a drag pulls it with
-# the finger, and a finger that lands in the air brushes through the leaves. The recording holds
-# the moves; the shots are taken after each lift, once the plant has settled.
+# finger reaches the plant where it lands: a press on a leaf holds it still, and a drag pulls it with
+# the finger. The recording holds the moves; the shots are taken after each lift, once the plant
+# has settled.
 #
 # Points on the 402 pt simulator. The leaf the press and the pull land on is 226,512, out to the
-# right of the stem; the brush lands in the air above the plant at 190,370 and sweeps down through
-# it. A finger in the air slides the shelf, but this one moves straight down, so the shelf stays.
+# right of the stem. Last, a finger lands in the air above the plant at 190,370 and moves straight
+# down through it: a finger in the air slides the shelf, and this one moves no way sideways, so
+# the shelf stays on the same pot.
 launch
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15

@@ -5,8 +5,8 @@
 # 1. A slow drag along the board, 60 pt to the left, that stops for half a second before it lifts.
 #    A finger that stopped is not a flick: the shelf stays on the middle pot.
 # 2. The same drag high in the empty air above the plants. It slides the shelf the same way.
-# 3. A flick across the air goes one pot on, to the right.
-# 4. Back and forth along the board, for the frame watch.
+# 3. A flick to the left across the air brings the next pot on the right to the middle.
+# 4. Back and forth along the board, slow and quick, for the frame watch.
 launch -PillieFrameWatch 1
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
@@ -67,11 +67,7 @@ sleep 1.2
 swipe --start-x 300 --start-y 600 --end-x 200 --end-y 600 --duration 0.12
 sleep 1.2
 swipe --start-x 200 --start-y 600 --end-x 300 --end-y 600 --duration 0.12
-sleep 1.2
-swipe --start-x 330 --start-y 300 --end-x 80 --end-y 300 --duration 0.8
-sleep 1.2
-swipe --start-x 80 --start-y 300 --end-x 330 --end-y 300 --duration 0.8
-sleep 2
+sleep 3
 log stop
 shot after
 

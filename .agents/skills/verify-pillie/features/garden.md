@@ -115,11 +115,14 @@ resting plants' pictures that much sharper (`GardenScene.look(at:)`).
 
 Up close a finger that lands on a plant takes hold of it and pulls it. Anywhere else, in the
 air, on the pots or on the board, a drag slides the shelf point for point, giving less and less
-past either end, and the plants still feel the finger as it moves up and down through them. On
+past either end. On
 release the shelf settles on the nearest pot without passing it; a flick faster than 500 pt a
 second goes at least one pot on, further as a fast scroll would glide. The speed on release is the
 finger's over its last tenth of a second, so a finger that stops before it lifts is not a flick
 (`GardenFingerSpeed`). The wind drops while the shelf slides, as it does while the wall scrolls.
+The close shelf is drawn once, as wide as the whole shelf, and a slide only moves the drawing
+and the labels (`GardenSlideFollower`); once the wall has faded out under it, the wall stops
+drawing.
 The can pours the same way, and a tap on it still waters every plant.
 
 - Up close: `#gardenCloserTitle` ("Shelf 2"), `#gardenCloserBack`, a label under each planted
@@ -513,8 +516,8 @@ names such a case and judges it by the float64 run only (green bean and coriande
   between shelves, and a tap on the top shelf, a little faded, steps closer to shelf 5.
 - `garden-finger.flow`: the finger up close on the tomato of shelf 2 (ENG-308). A press on a
   leaf holds it where it is, a slow drag pulls the leaf with the finger and it springs back once,
-  a finger that lands in the air above the plant and moves straight down brushes through the
-  leaves and leaves the shelf where it was. `01-record.mp4` holds the moves;
+  a finger that lands in the air above the plant and moves straight down leaves the shelf where
+  it was. `01-record.mp4` holds the moves;
   the shots are after each lift. Rig numbers for the same touches: `Pillie/scripts/garden-rig/touch.sh`.
 - `garden-water.flow`: watering beside board section 6. The can dragged straight onto
   `#gardenPot0` with the `drag` step grows it a stage and offers Water the rest, a pot on the
