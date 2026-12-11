@@ -6,8 +6,9 @@ openurl pillie://debug/trial-grant?lang=en
 openurl pillie://debug/fixed-now?at=2026-09-28T16:00:00Z
 
 openurl pillie://debug/trial-eve-of-break?lang=en
-wait text "Still time until 8:00 AM tomorrow" 10
-expect id homePackLateTag
+# Four hours past the reminder: the ink chip under the title, the i beside it.
+wait id missedDoseChip 10
+expect label "Over 3 hours late"
 expect id homePackLateInfo
 expect text "Pill 21 of 28"
 shot late

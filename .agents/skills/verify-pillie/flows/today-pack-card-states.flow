@@ -58,7 +58,7 @@ tap --label Done
 
 openurl pillie://debug/fixed-now?at=2026-09-28T16:00:00Z
 openurl "pillie://debug/trial-eve-of-break?lang=en&picks=4,2"
-wait text "Still time until" 10
+wait id missedDoseChip 10
 wait text "4 apps and 2 categories" 10
 expect text "stay paused until you check in"
 shot home-blocking-line

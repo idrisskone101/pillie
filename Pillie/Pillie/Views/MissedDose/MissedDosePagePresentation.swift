@@ -131,6 +131,8 @@ private struct MissedDosePagePresenter: ViewModifier {
         var closing = false
         /// The chip is on its way, so the page's own label waits for it.
         var chipTravelling = false
+        /// The content has faded out on the way back; the surface shrinks as a plain shape.
+        var contentGone = false
     }
 
     func body(content: Content) -> some View {
@@ -143,8 +145,9 @@ private struct MissedDosePagePresenter: ViewModifier {
                             origin: originFrame(of: shown, in: proxy),
                             originRadius: shown.origin?.cornerRadius ?? 0,
                             progress: motion.grown ? 1 : 0,
-                            fill: motion.grown ? MissedDosePageStyle.background : shown.origin?.fill ?? MissedDosePageStyle.background,
-                            topBleed: GrowingSurfaceShape.bleed
+                            fill: motion.grown ? pageFill(of: shown) : shown.origin?.fill ?? pageFill(of: shown),
+                            topBleed: GrowingSurfaceShape.bleed,
+                            contentPresent: !motion.contentGone
                         ) {
                             MissedDosePage(
                                 content: shown.content,
@@ -174,7 +177,6 @@ private struct MissedDosePagePresenter: ViewModifier {
                     }
                     .id(shown.id)
                     .zIndex(1)
-                    .onAppear { DispatchQueue.main.async { grow() } }
                 }
             }
             .onChange(of: request, initial: true) { _, new in
@@ -186,7 +188,19 @@ private struct MissedDosePagePresenter: ViewModifier {
                 shown?.onCovered?()
                 shown = Shown(id: new.id, content: new.content(), origin: new.origin, chip: new.chip, onCovered: new.onCovered)
                 motion = Motion()
+                // The next turn of the run loop: the page is built by then, so the first
+                // frame of the movement only draws. Not onAppear, which a page replacing
+                // another under a new id does not always get.
+                DispatchQueue.main.async { grow() }
             }
+    }
+
+    /// The page's own pink, or the amber card's colour when a late chip opened it.
+    private func pageFill(of shown: Shown) -> Color {
+        guard shown.chip?.chip.pageKeepsCardFill == true, let fill = shown.origin?.fill else {
+            return MissedDosePageStyle.background
+        }
+        return fill
     }
 
     private var isCalm: Bool { reduceMotion || PerformanceTier.current == .constrained }
@@ -267,6 +281,13 @@ private struct MissedDosePagePresenter: ViewModifier {
         motion.contentShown = false
         // The label leaves as the chip again, on the surface's way back.
         motion.chipTravelling = chipTravels(shown)
+        // Once the content is out, the page leaves the tree, so the shrink redraws one shape.
+        DispatchQueue.main.asyncAfter(deadline: .now() + GrowingSurfaceMotion.contentOutDuration) {
+            guard self.shown?.id == id else { return }
+            var quiet = Transaction()
+            quiet.disablesAnimations = true
+            withTransaction(quiet) { motion.contentGone = true }
+        }
         withAnimation(PillieMotion.animation(for: .surfaceClose).delay(GrowingSurfaceMotion.contentOutDuration)) {
             motion.grown = false
         } completion: {

@@ -88,9 +88,9 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   `#missedDoseNote` ("Did you change your patch on Monday?", "Yes, on Monday" /
   "Not on Monday"). "Yes" marks the task on its own day; "Not" writes the answer
   and opens the missed dose page on that task ("Patch 3 · due Monday"). After
-  "Not", and after a late log, the slot holds a quiet `#missedDoseChip` until
-  midnight ("Patch 3 was due Monday" / "Changed 1 day late", both with "Where to
-  check"). A missed task past its catch-up window and still unanswered keeps its
+  "Not", and after a late log, the slot holds the ink chip `#missedDoseChip`
+  until midnight ("Patch 3 missed · Get help" / "1 day late · Get help", the
+  second beside Undo). A missed task past its catch-up window and still unanswered keeps its
   dashed step, which becomes a button (value "Missed") that asks its question
   again, naming the date once the due day is more than six days back. On the new
   cycle's question the card offers nothing of its own: no `#homeTakeButton` and
@@ -142,7 +142,7 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   `pillie://debug/missed-dose/page?country=CA&label=pill&n=17&ago=1`
   (`label` pill, pills, new_pack, patch, patch_off, new_patch, ring_out,
   new_ring, your_pill, your_patch, your_ring; `country=none` for no country).
-  Its "Where to check" line (`#missedDoseChip`) is placed by later tickets.
+  The cards reach it through the ink chip `#missedDoseChip` (below).
   Any screen opens it through `\.openMissedDosePage`; the root presents it.
 - `today-missed-dose-pill-question` (ENG-318, behind `MissedDoseSwitch`): the
   white note `#missedDoseNote` under the pill card's header asks about the
@@ -154,10 +154,11 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   nothing logged, `X` nothing logged and answered "Missed it", one letter per
   day from pill 1; `kind=none` for a week with no pills).
 - `today-missed-dose-after-answer` (ENG-322, behind `MissedDoseSwitch`, on
-  since ENG-323): after "Missed it" the pill card's one line slot holds
-  `#missedDoseChip` "Pill 9 missed yesterday" (then "on Wednesday", then "on
-  Sep 30"; "Pills 8 and 9 missed", "Pills 14 to 17 missed") with "Where to
-  check" reopening the page. It leaves at midnight and never comes back the
+  since ENG-323): after "Missed it" the pill card's one line slot holds the
+  ink chip `#missedDoseChip` "Pill 9 missed · Get help" ("Pills 8 and 9
+  missed", "Pills 14 to 17 missed"), a dashed hollow ring before the words; one
+  tap reopens the page. VoiceOver keeps the full sentence ("Pill 9 missed
+  yesterday", then the weekday, then the date) with "Get help" as the hint. It leaves at midnight and never comes back the
   next day. That slot is `PillCardLine`: today's late line (ENG-319) first,
   then this one, then a new pack that was never started (ENG-320); while this
   one shows, the header drops its own "Pill N not checked in yesterday". From
@@ -179,7 +180,8 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   takes every day from it to yesterday, as a History fix does, so the streak
   and the garden count them. `#missedDoseNoteNo` ("Not on Sunday") keeps the
   due day, opens the page named "New pack · due Sunday", and leaves the line
-  `#missedDoseChip` ("New pack was due Sunday") on the card until pill 1 is
+  `#missedDoseChip` ("Pack due Sunday · Get help", the date past six days) on
+  the card until pill 1 is
   checked in, which starts the pack that day. Debug link
   `pillie://debug/missed-dose/new-pack?late=1&active=21&break=7&answer=not`
   (`late` is how many days ago the pack was due, `answer=not` answers it
@@ -187,12 +189,15 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
 - `today-late-three-hours` (ENG-319, behind `MissedDoseSwitch`, on since
   ENG-323): a dose reads on time for three hours after its reminder
   (`LateGrace.threeHours`). Until then the card keeps its colour and its due
-  tag, with no Late tag. At three hours the amber card, the Late tag and the
-  white line "Over 3 hours late" arrive together, on the card's own 400 ms
-  drift. A check-in that late turns the card sage and keeps the line as
-  "Checked in 3 hours late" until midnight, whole hours rounded down. Both
-  lines are `#missedDoseChip` and open the page as "Your pill", "Your patch"
-  or "Your ring". No line on a day the time zone changed, or when the
+  tag, with no Late tag. At three hours the amber card and the ink chip
+  `#missedDoseChip` "3 h late · Get help" arrive together on Drift, 400 ms: the
+  white due tag fills with ink and its words swap, with the info button
+  `#homePackLateInfo` beside it. The hours count up with the clock. A check-in
+  that late turns the card sage and the chip to "Taken 3 h late" until
+  midnight, whole hours rounded down. One tap on the chip opens the page as
+  "Your pill", "Your patch" or "Your ring"; while late the page keeps the
+  card's amber, and the chip travels into the page's label. VoiceOver reads
+  "Over 3 hours late" / "Checked in 3 hours late". No line on a day the time zone changed, or when the
   check-in came from before ENG-313. Every pill, patch and ring task follows
   the rule. With the switch off, late starts at the reminder as it does today.
 

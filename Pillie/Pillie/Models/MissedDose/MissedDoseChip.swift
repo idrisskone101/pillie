@@ -71,6 +71,12 @@ enum MissedDoseChip: Equatable, Sendable {
         }
     }
 
+    /// A dose that is still late opens a page in the card's own amber (Paper "Openings ·
+    /// storyboards", row 4); everything else turns the page's pink.
+    var pageKeepsCardFill: Bool {
+        if case .late = self { true } else { false }
+    }
+
     var pageLabel: MissedDosePageLabel {
         switch self {
         case .late(_, let dose), .takenLate(_, let dose):

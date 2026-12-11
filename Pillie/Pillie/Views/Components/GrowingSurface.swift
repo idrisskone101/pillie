@@ -19,15 +19,25 @@ struct GrowingSurface<Content: View>: View {
     let fill: Color
     /// How far the full screen reaches above the container, for a container under the status bar.
     var topBleed: CGFloat = 0
+    /// False once the screen's content has faded out on the way back: the shrink is then the
+    /// fill alone, one shape that only changes its frame and corner, never a clipped screen.
+    var contentPresent = true
     @ViewBuilder let content: Content
 
     var body: some View {
         let shape = GrowingSurfaceShape(progress: progress, origin: origin, originRadius: originRadius, topBleed: topBleed)
-        content
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-            .background(fill.ignoresSafeArea())
-            .clipShape(shape)
-            .contentShape(shape)
+        if contentPresent {
+            content
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                .background(fill.ignoresSafeArea())
+                .clipShape(shape)
+                .contentShape(shape)
+        } else {
+            shape
+                .fill(fill)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .contentShape(shape)
+        }
     }
 }
 
