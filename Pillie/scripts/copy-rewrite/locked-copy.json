@@ -6185,7 +6185,7 @@
       "table": "Localizable",
       "key": "onboarding.garden_demo.yours.cta",
       "create": true,
-      "comment": "Garden demo button on the grown garden: goes on to Apple's Screen Time prompt [standard]",
+      "comment": "Garden demo button on the grown garden: starts her garden and goes on with onboarding [standard]",
       "en": "Start my garden",
       "de": "Meinen Garten starten",
       "it": "Inizia il mio giardino"
@@ -6195,10 +6195,10 @@
       "table": "Localizable",
       "key": "onboarding.garden_demo.seed.title",
       "create": true,
-      "comment": "Garden demo title right after her practice check-in: that check-in planted a seed in her first pot [standard]",
-      "en": "That check-in planted a seed.",
-      "de": "Dieses Häkchen hat einen Samen gepflanzt.",
-      "it": "Quella conferma ha piantato un seme."
+      "comment": "Garden demo title, one line: her check-ins plant seeds, and this one planted the first in her first pot. Short in every language [standard]",
+      "en": "You planted a seed.",
+      "de": "Du hast einen Samen gepflanzt.",
+      "it": "Hai piantato un seme."
     },
     {
       "issue": "garden-demo",

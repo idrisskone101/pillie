@@ -1,5 +1,5 @@
 {
-  "_comment": "Garden demo inside the app-blocking rehearsal: her practice check-in plants a seed, the sample garden grows 60 days in a few seconds, then hers starts. Applied by apply-garden-demo-copy.py. Values follow the keys order; a dict is plural categories.",
+  "_comment": "Garden demo at the end of the app-blocking step, after her picks or her choice of reminders only: she planted a seed, the sample garden grows 60 days in a few seconds, then hers starts. Applied by apply-garden-demo-copy.py. Values follow the keys order; a dict is plural categories.",
   "keys": [
     "onboarding.garden_demo.eyebrow",
     "onboarding.garden_demo.wall.title",
@@ -19,8 +19,8 @@
     "onboarding.garden_demo.wall.title": "Garden demo title once the sample garden has grown; %lld is how many days of check-ins grew it (60) [standard]",
     "onboarding.garden_demo.chip.sample": "Small note above the button under the sample garden, so she knows it is not hers [standard]",
     "onboarding.garden_demo.plants": "VoiceOver count of plants in the sample garden; %lld is the count [standard]",
-    "onboarding.garden_demo.yours.cta": "Garden demo button on the grown garden: goes on to Apple's Screen Time prompt [standard]",
-    "onboarding.garden_demo.seed.title": "Garden demo title right after her practice check-in: that check-in planted a seed in her first pot [standard]",
+    "onboarding.garden_demo.yours.cta": "Garden demo button on the grown garden: starts her garden and goes on with onboarding [standard]",
+    "onboarding.garden_demo.seed.title": "Garden demo title, one line: her check-ins plant seeds, and this one planted the first in her first pot. Short in every language [standard]",
     "onboarding.garden_demo.seed.body": "Garden demo line under the seed title; %lld is how many days of check-ins the sample shows (60) [standard]",
     "onboarding.garden_demo.show_me": "Garden demo button that plays the sample garden growing [standard]",
     "onboarding.garden_demo.day": "Garden demo title counting the days while the sample garden grows; %lld is the day (1 to 60) [standard]",
@@ -41,7 +41,7 @@
         "other": "%lld plants"
       },
       "Start my garden",
-      "That check-in planted a seed.",
+      "You planted a seed.",
       {
         "one": "See what %lld day of check-ins grows.",
         "other": "See what %lld days of check-ins grow."
@@ -75,7 +75,7 @@
         "other": "%lld نبتة"
       },
       "ابدئي حديقتي",
-      "ذلك التسجيل زرع بذرة.",
+      "لقد زرعتِ بذرة.",
       {
         "few": "شاهدي ما ينمو مع %lld أيام من التسجيلات.",
         "many": "شاهدي ما ينمو مع %lld يومًا من التسجيلات.",
@@ -103,7 +103,7 @@
       "নমুনা বাগান",
       "%lld টি গাছ",
       "আমার বাগান শুরু করুন",
-      "ওই টিকে একটি বীজ বোনা হলো।",
+      "আপনি একটি বীজ বুনলেন।",
       "দেখুন %lld দিনের টিকে কী বেড়ে ওঠে।",
       "দেখান",
       "দিন %lld।",
@@ -125,7 +125,7 @@
         "other": "%lld plantes"
       },
       "Començar el meu jardí",
-      "Aquesta confirmació ha plantat una llavor.",
+      "Has plantat una llavor.",
       {
         "many": "Mira què fan créixer %lld dies de confirmacions.",
         "one": "Mira què fa créixer %lld dia de confirmacions.",
@@ -157,7 +157,7 @@
         "other": "%lld rostlin"
       },
       "Založit moji zahradu",
-      "Tohle odškrtnutí zasadilo semínko.",
+      "Zasadila jsi semínko.",
       {
         "few": "Podívej, co vyroste za %lld dny odškrtnutí.",
         "many": "Podívej, co vyroste za %lld dne odškrtnutí.",
@@ -187,7 +187,7 @@
         "other": "%lld planter"
       },
       "Start min have",
-      "Det kryds plantede et frø.",
+      "Du har plantet et frø.",
       {
         "one": "Se, hvad %lld dag med kryds får til at gro.",
         "other": "Se, hvad %lld dage med kryds får til at gro."
@@ -210,7 +210,7 @@
         "other": "%lld Pflanzen"
       },
       "Meinen Garten starten",
-      "Dieses Häkchen hat einen Samen gepflanzt.",
+      "Du hast einen Samen gepflanzt.",
       {
         "one": "Sieh, was aus %lld Tag voller Häkchen wächst.",
         "other": "Sieh, was aus %lld Tagen voller Häkchen wächst."
@@ -233,7 +233,7 @@
         "other": "%lld φυτά"
       },
       "Ξεκίνα τον κήπο μου",
-      "Αυτή η σημείωση φύτεψε έναν σπόρο.",
+      "Φύτεψες έναν σπόρο.",
       {
         "one": "Δες τι μεγαλώνει σε %lld μέρα σημειώσεων.",
         "other": "Δες τι μεγαλώνει σε %lld μέρες σημειώσεων."
@@ -261,7 +261,7 @@
         "other": "%lld plantas"
       },
       "Empezar mi jardín",
-      "Al marcar, plantaste una semilla.",
+      "Plantaste una semilla.",
       {
         "many": "Mira lo que crece con %lld días marcados.",
         "one": "Mira lo que crece con %lld día marcado.",
@@ -289,7 +289,7 @@
         "other": "%lld kasvia"
       },
       "Aloita puutarhani",
-      "Tuo kuittaus istutti siemenen.",
+      "Istutit siemenen.",
       "Katso, mitä %lld päivän kuittaukset kasvattavat.",
       "Näytä",
       "Päivä %lld.",
@@ -314,7 +314,7 @@
         "other": "%lld plantes"
       },
       "Commencer mon jardin",
-      "Cette validation a planté une graine.",
+      "Tu as planté une graine.",
       {
         "many": "Découvre ce que font pousser %lld jours de validations.",
         "one": "Découvre ce que fait pousser %lld jour de validations.",
@@ -336,7 +336,7 @@
       "નમૂનાનો બગીચો",
       "%lld છોડ",
       "મારો બગીચો શરૂ કરો",
-      "એ નોંધથી એક બીજ વવાયું.",
+      "તમે એક બીજ વાવ્યું.",
       "જુઓ %lld દિવસની નોંધથી શું ઊગે છે.",
       "મને બતાવો",
       "દિવસ %lld.",
@@ -356,7 +356,7 @@
         "other": "%lld पौधे"
       },
       "मेरा बगीचा शुरू करें",
-      "उस एंट्री से एक बीज बोया गया।",
+      "आपने एक बीज बोया।",
       {
         "one": "देखें %lld दिन की एंट्री से क्या उगता है।",
         "other": "देखें %lld दिनों की एंट्री से क्या उगता है।"
@@ -384,7 +384,7 @@
         "other": "%lld biljaka"
       },
       "Započni moj vrt",
-      "To javljanje posadilo je sjemenku.",
+      "Posadila si sjemenku.",
       {
         "few": "Pogledaj što izraste za %lld dana javljanja.",
         "one": "Pogledaj što izraste za %lld dan javljanja.",
@@ -406,7 +406,7 @@
       "Mintakert",
       "%lld növény",
       "Elkezdem a kertem",
-      "Ez a kipipálás elültetett egy magot.",
+      "Elültettél egy magot.",
       "Nézd meg, mi nő ki %lld napnyi kipipálásból.",
       "Mutasd",
       "%lld. nap.",
@@ -420,7 +420,7 @@
       "Contoh taman",
       "%lld tanaman",
       "Mulai tamanku",
-      "Check-in itu menanam satu benih.",
+      "Kamu menanam satu benih.",
       "Lihat apa yang tumbuh dari %lld hari check-in.",
       "Tunjukkan",
       "Hari ke-%lld.",
@@ -442,7 +442,7 @@
         "other": "%lld piante"
       },
       "Inizia il mio giardino",
-      "Quella conferma ha piantato un seme.",
+      "Hai piantato un seme.",
       {
         "many": "Guarda cosa fanno crescere %lld giorni di conferme.",
         "one": "Guarda cosa fa crescere %lld giorno di conferme.",
@@ -464,7 +464,7 @@
       "サンプルのガーデン",
       "%lld株",
       "ガーデンを始める",
-      "いまの記録で、種がひとつまかれました。",
+      "種をひとつまきました。",
       "%lld日分の記録で何が育つか見てみましょう。",
       "見てみる",
       "%lld日目。",
@@ -484,7 +484,7 @@
         "other": "%lld ಗಿಡಗಳು"
       },
       "ನನ್ನ ತೋಟ ಶುರು ಮಾಡಿ",
-      "ಆ ದಾಖಲಿನಿಂದ ಒಂದು ಬೀಜ ನೆಟ್ಟಾಯಿತು.",
+      "ನೀವು ಒಂದು ಬೀಜ ನೆಟ್ಟಿರಿ.",
       {
         "one": "%lld ದಿನದ ದಾಖಲುಗಳಿಂದ ಏನು ಬೆಳೆಯುತ್ತದೆ ನೋಡಿ.",
         "other": "%lld ದಿನಗಳ ದಾಖಲುಗಳಿಂದ ಏನು ಬೆಳೆಯುತ್ತದೆ ನೋಡಿ."
@@ -504,7 +504,7 @@
       "샘플 정원",
       "식물 %lld개",
       "내 정원 시작하기",
-      "방금 체크로 씨앗 하나를 심었어요.",
+      "씨앗 하나를 심었어요.",
       "%lld일 동안 체크하면 무엇이 자라는지 보세요.",
       "보여 주세요",
       "%lld일째.",
@@ -521,7 +521,7 @@
         "other": "%lld ചെടികൾ"
       },
       "എന്റെ പൂന്തോട്ടം തുടങ്ങൂ",
-      "ആ രേഖപ്പെടുത്തൽ ഒരു വിത്ത് നട്ടു.",
+      "നിങ്ങൾ ഒരു വിത്ത് നട്ടു.",
       "%lld ദിവസത്തെ രേഖപ്പെടുത്തലുകൾ എന്തു വളർത്തുമെന്ന് കാണൂ.",
       "കാണിക്കൂ",
       "ദിവസം %lld.",
@@ -544,7 +544,7 @@
         "other": "%lld रोपं"
       },
       "माझी बाग सुरू करा",
-      "त्या नोंदीने एक बी पेरले.",
+      "तुम्ही एक बी पेरले.",
       {
         "one": "%lld दिवसाच्या नोंदींनी काय वाढते ते पाहा.",
         "other": "%lld दिवसांच्या नोंदींनी काय वाढते ते पाहा."
@@ -561,7 +561,7 @@
       "Contoh taman",
       "%lld pokok",
       "Mulakan taman saya",
-      "Pengesahan itu menanam sebiji benih.",
+      "Anda telah menanam sebiji benih.",
       "Lihat apa yang tumbuh daripada %lld hari pengesahan.",
       "Tunjukkan",
       "Hari ke-%lld.",
@@ -581,7 +581,7 @@
         "other": "%lld planter"
       },
       "Start hagen min",
-      "Den avkrysningen plantet et frø.",
+      "Du har plantet et frø.",
       {
         "one": "Se hva %lld dag med avkrysninger får til å gro.",
         "other": "Se hva %lld dager med avkrysninger får til å gro."
@@ -604,7 +604,7 @@
         "other": "%lld planten"
       },
       "Start mijn tuin",
-      "Dat vinkje plantte een zaadje.",
+      "Je hebt een zaadje geplant.",
       {
         "one": "Kijk wat %lld dag vol vinkjes laat groeien.",
         "other": "Kijk wat %lld dagen vol vinkjes laten groeien."
@@ -624,7 +624,7 @@
       "ନମୁନା ବଗିଚା",
       "%lld ଟି ଗଛ",
       "ମୋ ବଗିଚା ଆରମ୍ଭ କରନ୍ତୁ",
-      "ସେହି ଦର୍ଜରେ ଗୋଟିଏ ମଞ୍ଜି ଲାଗିଲା।",
+      "ଆପଣ ଗୋଟିଏ ମଞ୍ଜି ବୁଣିଲେ।",
       "ଦେଖନ୍ତୁ %lld ଦିନର ଦର୍ଜରେ କଣ ବଢ଼େ।",
       "ମୋତେ ଦେଖାନ୍ତୁ",
       "ଦିନ %lld।",
@@ -644,7 +644,7 @@
         "other": "%lld ਬੂਟੇ"
       },
       "ਮੇਰਾ ਬਗੀਚਾ ਸ਼ੁਰੂ ਕਰੋ",
-      "ਉਸ ਦਰਜ ਨਾਲ ਇੱਕ ਬੀਜ ਬੀਜਿਆ ਗਿਆ।",
+      "ਤੁਸੀਂ ਇੱਕ ਬੀਜ ਬੀਜਿਆ।",
       "ਦੇਖੋ %lld ਦਿਨ ਦਰਜ ਕਰਨ ਨਾਲ ਕੀ ਉੱਗਦਾ ਹੈ।",
       "ਮੈਨੂੰ ਦਿਖਾਓ",
       "ਦਿਨ %lld।",
@@ -668,7 +668,7 @@
         "other": "%lld rośliny"
       },
       "Zacznij mój ogród",
-      "To odhaczenie zasadziło nasionko.",
+      "Zasadziłaś nasionko.",
       {
         "few": "Zobacz, co wyrośnie z %lld dni odhaczeń.",
         "many": "Zobacz, co wyrośnie z %lld dni odhaczeń.",
@@ -700,7 +700,7 @@
         "other": "%lld plantas"
       },
       "Começar meu jardim",
-      "Esse registro plantou uma semente.",
+      "Você plantou uma semente.",
       {
         "many": "Veja o que %lld dias de registros fazem crescer.",
         "one": "Veja o que %lld dia de registros faz crescer.",
@@ -730,7 +730,7 @@
         "other": "%lld plantas"
       },
       "Começar o meu jardim",
-      "Esse registo plantou uma semente.",
+      "Plantaste uma semente.",
       {
         "many": "Vê o que %lld dias de registos fazem crescer.",
         "one": "Vê o que %lld dia de registos faz crescer.",
@@ -760,7 +760,7 @@
         "other": "%lld de plante"
       },
       "Pornește grădina mea",
-      "Bifarea aceea a plantat o sămânță.",
+      "Ai plantat o sămânță.",
       {
         "few": "Vezi ce crește din %lld zile de bifări.",
         "one": "Vezi ce crește din %lld zi de bifări.",
@@ -792,7 +792,7 @@
         "other": "%lld растения"
       },
       "Начать мой сад",
-      "Эта отметка посадила семечко.",
+      "Ты посадила семечко.",
       {
         "few": "Посмотри, что вырастет за %lld дня отметок.",
         "many": "Посмотри, что вырастет за %lld дней отметок.",
@@ -826,7 +826,7 @@
         "other": "%lld rastlín"
       },
       "Založiť moju záhradu",
-      "Toto odškrtnutie zasadilo semienko.",
+      "Zasadila si semienko.",
       {
         "few": "Pozri, čo vyrastie za %lld dni odškrtnutí.",
         "many": "Pozri, čo vyrastie za %lld dňa odškrtnutí.",
@@ -860,7 +860,7 @@
         "other": "%lld rastlin"
       },
       "Začni moj vrt",
-      "Ta kljukica je posadila seme.",
+      "Posadila si seme.",
       {
         "few": "Poglej, kaj zraste v %lld dneh kljukic.",
         "one": "Poglej, kaj zraste v %lld dnevu kljukic.",
@@ -890,7 +890,7 @@
         "other": "%lld växter"
       },
       "Starta min trädgård",
-      "Den bocken planterade ett frö.",
+      "Du har planterat ett frö.",
       {
         "one": "Se vad %lld dag med bockar får att växa.",
         "other": "Se vad %lld dagar med bockar får att växa."
@@ -916,7 +916,7 @@
         "other": "%lld செடிகள்"
       },
       "என் தோட்டத்தைத் தொடங்கு",
-      "அந்தப் பதிவு ஒரு விதையை நட்டது.",
+      "நீங்கள் ஒரு விதையை நட்டீர்கள்.",
       {
         "one": "%lld நாளின் பதிவுகள் என்ன வளர்க்கும் என்று பாருங்கள்.",
         "other": "%lld நாட்களின் பதிவுகள் என்ன வளர்க்கும் என்று பாருங்கள்."
@@ -942,7 +942,7 @@
         "other": "%lld మొక్కలు"
       },
       "నా తోట మొదలుపెట్టు",
-      "ఆ నమోదుతో ఒక విత్తనం నాటబడింది.",
+      "మీరు ఒక విత్తనం నాటారు.",
       {
         "one": "%lld రోజు నమోదులతో ఏం పెరుగుతుందో చూడండి.",
         "other": "%lld రోజుల నమోదులతో ఏం పెరుగుతుందో చూడండి."
@@ -962,7 +962,7 @@
       "สวนตัวอย่าง",
       "ต้นไม้ %lld ต้น",
       "เริ่มสวนของฉัน",
-      "เช็กอินนั้นปลูกเมล็ดไปหนึ่งเมล็ดแล้ว",
+      "คุณปลูกเมล็ดไปหนึ่งเมล็ดแล้ว",
       "มาดูว่าเช็กอิน %lld วันจะปลูกอะไรได้บ้าง",
       "ดูเลย",
       "วันที่ %lld",
@@ -976,7 +976,7 @@
       "Örnek bahçe",
       "%lld bitki",
       "Bahçemi başlat",
-      "O işaretleme bir tohum ekti.",
+      "Bir tohum ektin.",
       "%lld günlük işaretlemenin neler büyüttüğünü gör.",
       "Göster",
       "%lld. gün.",
@@ -1000,7 +1000,7 @@
         "other": "%lld рослини"
       },
       "Почати мій сад",
-      "Ця відмітка посадила насінину.",
+      "Ти посадила насінину.",
       {
         "few": "Подивися, що виросте за %lld дні відміток.",
         "many": "Подивися, що виросте за %lld днів відміток.",
@@ -1027,7 +1027,7 @@
         "other": "%lld پودے"
       },
       "میرا باغ شروع کریں",
-      "اس اندراج سے ایک بیج بویا گیا۔",
+      "آپ نے ایک بیج بویا۔",
       "دیکھیں %lld دن کے اندراج سے کیا اگتا ہے۔",
       "مجھے دکھائیں",
       "دن %lld۔",
@@ -1041,7 +1041,7 @@
       "Khu vườn mẫu",
       "%lld cây",
       "Bắt đầu khu vườn của mình",
-      "Lần điểm danh đó đã gieo một hạt giống.",
+      "Bạn đã gieo một hạt giống.",
       "Xem %lld ngày điểm danh làm mọc lên những gì.",
       "Cho tôi xem",
       "Ngày %lld.",
@@ -1055,7 +1055,7 @@
       "示例花园",
       "%lld 株植物",
       "开始我的花园",
-      "这次打卡种下了一颗种子。",
+      "你种下了一颗种子。",
       "看看 %lld 天的打卡能长出什么。",
       "看看",
       "第 %lld 天。",
@@ -1069,7 +1069,7 @@
       "示範花園",
       "%lld 株植物",
       "開始我的花園",
-      "這次打卡種下了一顆種子。",
+      "你種下了一顆種子。",
       "看看 %lld 天的打卡能長出什麼。",
       "看看",
       "第 %lld 天。",

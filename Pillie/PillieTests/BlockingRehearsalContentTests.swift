@@ -264,7 +264,7 @@ struct BlockingRehearsalContentTests {
     }
 
     @Test func `The garden demo's words read with their numbers in English`() {
-        #expect(GardenDemoCopyKey.seedTitle.string(locale: english) == "That check-in planted a seed.")
+        #expect(GardenDemoCopyKey.seedTitle.string(locale: english) == "You planted a seed.")
         #expect(GardenDemoCopyKey.seedBody.formatted(60, locale: english) == "See what 60 days of check-ins grow.")
         #expect(GardenDemoCopyKey.day.formatted(24, locale: english) == "Day 24.")
         #expect(GardenDemoCopyKey.grownTitle.formatted(60, locale: english) == "60 days of check-ins.")

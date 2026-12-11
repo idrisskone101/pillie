@@ -340844,7 +340844,7 @@
       }
     },
     "onboarding.garden_demo.yours.cta": {
-      "comment": "Garden demo button on the grown garden: goes on to Apple's Screen Time prompt [standard]",
+      "comment": "Garden demo button on the grown garden: starts her garden and goes on with onboarding [standard]",
       "localizations": {
         "ar": {
           "stringUnit": {
@@ -341113,270 +341113,270 @@
       }
     },
     "onboarding.garden_demo.seed.title": {
-      "comment": "Garden demo title right after her practice check-in: that check-in planted a seed in her first pot [standard]",
+      "comment": "Garden demo title, one line: her check-ins plant seeds, and this one planted the first in her first pot. Short in every language [standard]",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "ذلك التسجيل زرع بذرة."
+            "value": "لقد زرعتِ بذرة."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ওই টিকে একটি বীজ বোনা হলো।"
+            "value": "আপনি একটি বীজ বুনলেন।"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aquesta confirmació ha plantat una llavor."
+            "value": "Has plantat una llavor."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tohle odškrtnutí zasadilo semínko."
+            "value": "Zasadila jsi semínko."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Det kryds plantede et frø."
+            "value": "Du har plantet et frø."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dieses Häkchen hat einen Samen gepflanzt."
+            "value": "Du hast einen Samen gepflanzt."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Αυτή η σημείωση φύτεψε έναν σπόρο."
+            "value": "Φύτεψες έναν σπόρο."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "That check-in planted a seed."
+            "value": "You planted a seed."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Al marcar, plantaste una semilla."
+            "value": "Plantaste una semilla."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tuo kuittaus istutti siemenen."
+            "value": "Istutit siemenen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cette validation a planté une graine."
+            "value": "Tu as planté une graine."
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "એ નોંધથી એક બીજ વવાયું."
+            "value": "તમે એક બીજ વાવ્યું."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "उस एंट्री से एक बीज बोया गया।"
+            "value": "आपने एक बीज बोया।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "To javljanje posadilo je sjemenku."
+            "value": "Posadila si sjemenku."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ez a kipipálás elültetett egy magot."
+            "value": "Elültettél egy magot."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check-in itu menanam satu benih."
+            "value": "Kamu menanam satu benih."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quella conferma ha piantato un seme."
+            "value": "Hai piantato un seme."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "いまの記録で、種がひとつまかれました。"
+            "value": "種をひとつまきました。"
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ಆ ದಾಖಲಿನಿಂದ ಒಂದು ಬೀಜ ನೆಟ್ಟಾಯಿತು."
+            "value": "ನೀವು ಒಂದು ಬೀಜ ನೆಟ್ಟಿರಿ."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "방금 체크로 씨앗 하나를 심었어요."
+            "value": "씨앗 하나를 심었어요."
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "ആ രേഖപ്പെടുത്തൽ ഒരു വിത്ത് നട്ടു."
+            "value": "നിങ്ങൾ ഒരു വിത്ത് നട്ടു."
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "त्या नोंदीने एक बी पेरले."
+            "value": "तुम्ही एक बी पेरले."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pengesahan itu menanam sebiji benih."
+            "value": "Anda telah menanam sebiji benih."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Den avkrysningen plantet et frø."
+            "value": "Du har plantet et frø."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dat vinkje plantte een zaadje."
+            "value": "Je hebt een zaadje geplant."
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "ସେହି ଦର୍ଜରେ ଗୋଟିଏ ମଞ୍ଜି ଲାଗିଲା।"
+            "value": "ଆପଣ ଗୋଟିଏ ମଞ୍ଜି ବୁଣିଲେ।"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਉਸ ਦਰਜ ਨਾਲ ਇੱਕ ਬੀਜ ਬੀਜਿਆ ਗਿਆ।"
+            "value": "ਤੁਸੀਂ ਇੱਕ ਬੀਜ ਬੀਜਿਆ।"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "To odhaczenie zasadziło nasionko."
+            "value": "Zasadziłaś nasionko."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esse registro plantou uma semente."
+            "value": "Você plantou uma semente."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esse registo plantou uma semente."
+            "value": "Plantaste uma semente."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bifarea aceea a plantat o sămânță."
+            "value": "Ai plantat o sămânță."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Эта отметка посадила семечко."
+            "value": "Ты посадила семечко."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toto odškrtnutie zasadilo semienko."
+            "value": "Zasadila si semienko."
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ta kljukica je posadila seme."
+            "value": "Posadila si seme."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Den bocken planterade ett frö."
+            "value": "Du har planterat ett frö."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "அந்தப் பதிவு ஒரு விதையை நட்டது."
+            "value": "நீங்கள் ஒரு விதையை நட்டீர்கள்."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ఆ నమోదుతో ఒక విత్తనం నాటబడింది."
+            "value": "మీరు ఒక విత్తనం నాటారు."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เช็กอินนั้นปลูกเมล็ดไปหนึ่งเมล็ดแล้ว"
+            "value": "คุณปลูกเมล็ดไปหนึ่งเมล็ดแล้ว"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "O işaretleme bir tohum ekti."
+            "value": "Bir tohum ektin."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ця відмітка посадила насінину."
+            "value": "Ти посадила насінину."
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "اس اندراج سے ایک بیج بویا گیا۔"
+            "value": "آپ نے ایک بیج بویا۔"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lần điểm danh đó đã gieo một hạt giống."
+            "value": "Bạn đã gieo một hạt giống."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这次打卡种下了一颗种子。"
+            "value": "你种下了一颗种子。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "這次打卡種下了一顆種子。"
+            "value": "你種下了一顆種子。"
           }
         }
       }
