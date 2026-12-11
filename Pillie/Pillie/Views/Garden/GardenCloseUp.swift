@@ -77,14 +77,43 @@ struct GardenCloseUp: Equatable {
     }
 
     /// Where a slide let go at `slide` comes to rest. `velocity` is the finger's, so a flick to
-    /// the left goes to the next pot on the right.
+    /// the left goes on to the right. A flick goes at least one pot on, and as far as the shelf
+    /// would glide at the finger's speed, as a scroll view's fast deceleration carries it.
     func landing(fromSlide slide: CGFloat, velocity: CGFloat) -> Int {
         guard abs(velocity) > Self.flick else { return column(atSlide: slide) }
         let columns = 0..<Garden.potsPerShelf
+        let glided = column(atSlide: slide - velocity * Self.glide)
         if velocity < 0 {
-            return columns.first { stop(column: $0) > slide + 1 } ?? Garden.potsPerShelf - 1
+            let next = columns.first { stop(column: $0) > slide + 1 } ?? Garden.potsPerShelf - 1
+            return max(next, glided)
         }
-        return columns.last { stop(column: $0) < slide - 1 } ?? 0
+        let next = columns.last { stop(column: $0) < slide - 1 } ?? 0
+        return min(next, glided)
+    }
+
+    /// Seconds of the finger's speed a flick glides on: UIScrollView's fast deceleration rate,
+    /// 0.99 a millisecond, carries a scroll `v × 0.99 / (1 − 0.99) / 1000` points.
+    static let glide: CGFloat = 0.099
+
+    /// How far the shelf is slid under a finger that dragged it `dragged`. Past either end it
+    /// gives less and less, as a scroll view's edge does, and settles back on release.
+    func slide(dragged: CGFloat) -> CGFloat {
+        let width = max(screen.width, 1)
+        func give(_ over: CGFloat) -> CGFloat { (1 - 1 / (over * 0.55 / width + 1)) * width }
+        if dragged < 0 { return -give(-dragged) }
+        if dragged > maxSlide { return maxSlide + give(dragged - maxSlide) }
+        return dragged
+    }
+
+    /// The spring that settles a let-go shelf: Surface close (`docs/design/MOTION.md`), starting
+    /// from the finger's speed. The shelf fills the screen, so it settles without a visible bounce:
+    /// the start is no faster than lands on the pot without passing it.
+    static func settle(fingerVelocity: CGFloat, distance: CGFloat) -> (stiffness: Double, damping: Double, initialVelocity: Double) {
+        let response = 0.42, dampingRatio = 0.9
+        let stiffness = pow(2 * .pi / response, 2)
+        let calm = stiffness.squareRoot()
+        let toward = distance == 0 ? 0 : Double(-fingerVelocity / distance)
+        return (stiffness, 2 * dampingRatio * calm, min(max(toward, -calm), calm))
     }
 
     /// The shelf up close, slid `slide` to the left.
@@ -122,11 +151,5 @@ struct GardenCloseUp: Equatable {
     func labelCenter(column: Int, slide: CGFloat) -> CGPoint {
         let x = camera(slide: slide).screen(CGPoint(x: layout.potCenterX(column: column), y: 0)).x
         return CGPoint(x: x, y: floor + Self.labelGap + Self.labelHeight / 2)
-    }
-
-    /// A touch that starts on the pots or the board slides the shelf. One that starts above the
-    /// soil is on the plants.
-    func slides(fromScreenY y: CGFloat, slide: CGFloat) -> Bool {
-        y >= camera(slide: slide).screen(layout.soilPoint(pot(column: 0))).y
     }
 }

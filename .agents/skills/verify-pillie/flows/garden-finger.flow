@@ -1,11 +1,12 @@
 # Plants follow the finger (ENG-308), up close on the middle pot of shelf 2 (a tomato). The
-# finger reaches the plant where it lands: a press on a leaf holds it still, a drag pulls it with
-# the finger, and a finger that lands in the air brushes through the leaves. The recording holds
-# the moves; the shots are taken after each lift, once the plant has settled.
+# finger reaches the plant where it lands: a press on a leaf holds it still, and a drag pulls it with
+# the finger. The recording holds the moves; the shots are taken after each lift, once the plant
+# has settled.
 #
 # Points on the 402 pt simulator. The leaf the press and the pull land on is 226,512, out to the
-# right of the stem; the brush crosses the plant at y 520 from the left edge and, having met the
-# plant, leaves the shelf on the same pot.
+# right of the stem. Last, a finger lands in the air above the plant at 190,370 and moves straight
+# down through it: a finger in the air slides the shelf, and this one moves no way sideways, so
+# the shelf stays on the same pot.
 launch
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
@@ -60,28 +61,28 @@ sleep 2
 shot after-pull
 expect text "Shelf 2"
 
-touch -x 30 -y 520 --down
-touch -x 65 -y 520 --down
+touch -x 190 -y 370 --down
 sleep 0.016
-touch -x 100 -y 520 --down
+touch -x 190 -y 390 --down
 sleep 0.016
-touch -x 135 -y 520 --down
+touch -x 190 -y 410 --down
 sleep 0.016
-touch -x 170 -y 520 --down
+touch -x 190 -y 430 --down
 sleep 0.016
-touch -x 205 -y 520 --down
+touch -x 190 -y 450 --down
 sleep 0.016
-touch -x 240 -y 520 --down
+touch -x 190 -y 470 --down
 sleep 0.016
-touch -x 275 -y 520 --down
+touch -x 190 -y 490 --down
 sleep 0.016
-touch -x 310 -y 520 --down
+touch -x 190 -y 510 --down
 sleep 0.016
-touch -x 345 -y 520 --down
+touch -x 190 -y 530 --down
 sleep 0.016
-touch -x 380 -y 520 --down
+touch -x 190 -y 550 --down
 sleep 0.016
-touch -x 380 -y 520 --up
+touch -x 190 -y 570 --down
+touch -x 190 -y 570 --up
 sleep 2
 record stop
 shot after-brush
