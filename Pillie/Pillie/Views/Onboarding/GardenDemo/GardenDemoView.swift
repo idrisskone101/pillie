@@ -68,6 +68,8 @@ struct GardenDemoView: View {
         .onGeometryChange(for: CGSize.self) { $0.size } action: { screen = $0 }
         .coordinateSpace(.named(Self.space))
         .onAppear(perform: open)
+        // A debug link can reseed the garden while it is up.
+        .onChange(of: opensOnYours) { open() }
         .onDisappear(perform: close)
         .onChange(of: appeared, initial: true) { arrive() }
         .onChange(of: isRunning, initial: true) {

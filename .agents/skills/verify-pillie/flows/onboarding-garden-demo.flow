@@ -55,19 +55,23 @@ expect text "72 kinds to grow."
 expect text "Show me mine"
 sleep 1.5
 shot near
+# axe lists every crossfaded title and footnote whatever SwiftUI's accessibilityHidden
+# says (features/history.md), so the steps wait on what leaves the tree: the closer
+# view's labels, and the primary button's title.
 tap --label Back
-gone text "Flowers, food and herbs." 10
-wait text "60 days of check-ins." 10
+gone id gardenCloserDots 10
+expect id gardenDemoWall
+sleep 1
+shot wall-back
 
 # Show me mine: the plants step back, top shelf first, and her shelf is left.
 record start
 tap --id blockingRehearsalPrimary
-wait text "Yours starts today." 10
+wait text "Start my garden" 10
+expect text "Yours starts today."
 expect text "One shelf, five pots, 5 seeds to spend."
 expect text "Part of Pillie Plus, free for your next 14 days."
 expect text "Apple asks for Screen Time access first"
-expect text "Start my garden"
-expect-not id gardenDemoChip
 sleep 1
 record stop
 shot yours
