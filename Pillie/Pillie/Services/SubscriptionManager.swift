@@ -4,6 +4,7 @@
 //
 
 import Foundation
+import OSLog
 import RevenueCat
 
 enum SubscriptionPurchaseError: Error, Equatable, LocalizedError {
@@ -265,11 +266,14 @@ final class SubscriptionManager: NSObject {
     static let monthlyProductID = "com.idrisskone.pillie.plus.monthly"
     static let annualProductID = "com.idrisskone.pillie.plus.annual"
     static let lifetimeProductID = "com.idrisskone.pillie.plus.lifetime"
-    /// Retired extend annual (ENG-172). The app no longer sells it. RevenueCat
-    /// still attaches it to `pillie_plus`. Entitlement and restore read that
-    /// entitlement, and the day-5 reminder stays only while this product is
-    /// the active free week.
-    static let extendAnnualProductID = "com.idrisskone.pillie.plus.annual.extend"
+    /// The annual plans with a one-week free intro offer that the trial-end
+    /// extend card sells (ENG-172, ENG-325): one per `price_test_v2` arm. The
+    /// card buys whichever the current offering's `extend` package carries, and
+    /// the renewal reminder stays only while one of these is the active free week.
+    static let extendAnnualProductIDs: Set<String> = [
+        "com.idrisskone.pillie.plus.annual.extend",
+        "com.idrisskone.pillie.plus.annual.extend.v2",
+    ]
     private var isConfigured = false
 
     /// False until `configure()` runs. Test hosts and pre-configure UI must not
@@ -539,6 +543,11 @@ final class SubscriptionManager: NSObject {
 
     @discardableResult
     func purchase(_ package: Package) async throws -> PurchaseOutcome {
+        #if DEBUG
+        if let debugPurchaseOutcome {
+            return try debugPurchase(package, outcome: debugPurchaseOutcome)
+        }
+        #endif
         try requireConfiguredPurchases()
         isLoading = true
         defer { isLoading = false }
@@ -627,12 +636,21 @@ final class SubscriptionManager: NSObject {
     }
 
     /// Shared restore result funnel. RevenueCat maps every Plus product to
-    /// `pillie_plus`, including the retired extend annual
-    /// (`extendAnnualProductID`). The client restores that entitlement and
-    /// does not branch on product id or duration.
+    /// `pillie_plus`, the extend annuals included (`extendAnnualProductIDs`).
+    /// The client restores that entitlement and does not branch on product id
+    /// or duration.
     func applyRestoreResult(isPlusEntitlementActive: Bool) -> RestoreOutcome {
         setEntitlement(isPlusEntitlementActive)
         return isPlusEntitlementActive ? .restored : .noActivePurchase
+    }
+
+    // MARK: - Intro Eligibility
+
+    /// `.unknown` before `configure()`: reading `Purchases.shared` first traps.
+    func extendOfferEligibility(for product: StoreProduct) async -> TrialEndExtendEligibility {
+        guard isConfigured else { return .unknown }
+        let status = await Purchases.shared.checkTrialOrIntroDiscountEligibility(product: product)
+        return TrialEndExtendEligibility(status)
     }
 
     // MARK: - Fetch Offerings
@@ -759,6 +777,34 @@ final class SubscriptionManager: NSObject {
     /// RevenueCat, so every restore outcome is reachable from a deep link.
     @ObservationIgnored
     var debugRestoreOutcome: RestoreOutcome?
+
+    /// Simulator QA fault injection (ENG-325): `purchase(_:)` ends this way
+    /// without RevenueCat, and logs the product it was asked to buy, so a flow
+    /// can prove which plan a button buys without a Test Store purchase.
+    @ObservationIgnored
+    var debugPurchaseOutcome: DebugPurchaseOutcome?
+
+    enum DebugPurchaseOutcome {
+        /// As if the person closed Apple's purchase sheet.
+        case cancelled
+        /// A free-trial purchase that turns Plus on.
+        case trial
+    }
+
+    private func debugPurchase(_ package: Package, outcome: DebugPurchaseOutcome) throws -> PurchaseOutcome {
+        let product = package.storeProduct.productIdentifier
+        let offering = package.presentedOfferingContext.offeringIdentifier
+        os.Logger(subsystem: "com.idrisskone.pillie", category: "qa").notice(
+            "Pillie QA purchase product=\(product, privacy: .public) offering=\(offering, privacy: .public) result=\(String(describing: outcome), privacy: .public)"
+        )
+        switch outcome {
+        case .cancelled:
+            throw SubscriptionPurchaseError.userCancelled
+        case .trial:
+            setPlusForTesting(true)
+            return PurchaseOutcome(isTrial: true, isSandbox: true)
+        }
+    }
 
     func setPlusForTesting(_ isPlus: Bool) {
         debugEntitlementOverride = isPlus

@@ -325,6 +325,17 @@ protocol AnalyticsTracking {
     isPlus: Bool?
   )
 
+  /// The Trial-End extend offer card (ENG-172). Always `source: trial_end`;
+  /// `extendOffering` is the RevenueCat offering that served the card (ENG-325).
+  func track(
+    _ event: AnalyticsEvent,
+    extendSource: TrialEndExtendTrigger,
+    extendOffering: String,
+    trialTermsCohort: TrialTermsCohort,
+    trialEndCohort: TrialEndPaywallCohort,
+    isPlus: Bool?
+  )
+
   /// The win-back pushes (ENG-173), the wall they open, and the trial-end
   /// conversions they are attributed to.
   func track(
@@ -535,6 +546,24 @@ extension AnalyticsTracking {
       surface: surface,
       plan: plan,
       result: result,
+      isPlus: isPlus
+    )
+  }
+
+  func track(
+    _ event: AnalyticsEvent,
+    extendSource: TrialEndExtendTrigger,
+    extendOffering: String,
+    trialTermsCohort: TrialTermsCohort,
+    trialEndCohort: TrialEndPaywallCohort,
+    isPlus: Bool?
+  ) {
+    track(
+      event,
+      source: .trialEnd,
+      surface: .trialEnd,
+      trialTermsCohort: trialTermsCohort,
+      trialEndCohort: trialEndCohort,
       isPlus: isPlus
     )
   }
@@ -756,6 +785,12 @@ enum AnalyticsEvent: String, CaseIterable {
   /// A restore that could not finish; carries `error_category`.
   case restoreFailed = "restore_failed"
   case continueFreeSelected = "continue_free_selected"
+  /// The one-time extend offer on the Trial-End Paywall (ENG-172). Each
+  /// carries `extend_source: sheet_cancel | restore_empty` and the
+  /// `offering_id` that served it (ENG-325).
+  case trialEndExtendOfferShown = "trial_end_extend_offer_shown"
+  case trialEndExtendOfferAccepted = "trial_end_extend_offer_accepted"
+  case trialEndExtendOfferDismissed = "trial_end_extend_offer_dismissed"
   /// A win-back push (ENG-173) was handed to iOS. Carries `slot: 1 | 2 | 4`;
   /// recorded at most once per slot per install.
   case winbackNotificationScheduled = "winback_notification_scheduled"
@@ -1026,6 +1061,8 @@ struct AnalyticsPayload {
   let todayAnswer: TodayPillPick.Answer?
   let reminderPassed: Bool?
   let streakChange: StreakChangeReport.Change?
+  let extendSource: TrialEndExtendTrigger?
+  let extendOffering: String?
   let winback: AnalyticsWinback?
   let garden: GardenEvent?
   let gardenPerson: GardenPersonState?
@@ -1064,6 +1101,8 @@ struct AnalyticsPayload {
     todayAnswer: TodayPillPick.Answer? = nil,
     reminderPassed: Bool? = nil,
     streakChange: StreakChangeReport.Change? = nil,
+    extendSource: TrialEndExtendTrigger? = nil,
+    extendOffering: String? = nil,
     winback: AnalyticsWinback? = nil,
     garden: GardenEvent? = nil,
     gardenPerson: GardenPersonState? = nil
@@ -1101,6 +1140,8 @@ struct AnalyticsPayload {
     self.todayAnswer = todayAnswer
     self.reminderPassed = reminderPassed
     self.streakChange = streakChange
+    self.extendSource = extendSource
+    self.extendOffering = extendOffering
     self.winback = winback
     self.garden = garden
     self.gardenPerson = gardenPerson
@@ -1190,6 +1231,12 @@ struct AnalyticsPayload {
       properties["from"] = .int(streakChange.from)
       properties["to"] = .int(streakChange.to)
       properties["reason"] = .string(streakChange.reason.rawValue)
+    }
+    if let extendSource {
+      properties["extend_source"] = .string(extendSource.rawValue)
+    }
+    if let extendOffering {
+      properties["offering_id"] = .string(extendOffering)
     }
     switch winback {
     case .push(let slot, let variant):
@@ -1462,6 +1509,27 @@ final class AnalyticsManager: AnalyticsTracking {
     )
 
     capture(event, payload: payload, source: source)
+  }
+
+  func track(
+    _ event: AnalyticsEvent,
+    extendSource: TrialEndExtendTrigger,
+    extendOffering: String,
+    trialTermsCohort: TrialTermsCohort,
+    trialEndCohort: TrialEndPaywallCohort,
+    isPlus: Bool?
+  ) {
+    let payload = AnalyticsPayload(
+      source: .trialEnd,
+      isPlus: isPlus,
+      trialEndCohort: trialEndCohort,
+      trialTermsCohort: trialTermsCohort,
+      paywallSurface: .trialEnd,
+      extendSource: extendSource,
+      extendOffering: extendOffering
+    )
+
+    capture(event, payload: payload, source: .trialEnd)
   }
 
   func track(
