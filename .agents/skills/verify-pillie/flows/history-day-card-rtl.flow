@@ -19,6 +19,9 @@ shot missed-corrected-to-taken
 tap --id historyDayAction.unlogged
 sleep 1
 shot taken-corrected-back-to-missed
+# Picking a missed day folds the month (ENG-322): open it again to reach another week.
+tap --id historyFoldGrabber
+sleep 1
 tap --id historyDay.2026-11.19
 gone id historyDayAction.taken 10
 shot day-ahead

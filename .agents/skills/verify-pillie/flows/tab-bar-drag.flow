@@ -37,7 +37,7 @@ shot dragged-past-the-end-to-today
 # Taps still select.
 tap --label Settings
 wait id settingsLanguageRow 10
-tap --label Today
+tap --id tabBarToday
 wait id developerMenuAvatarButton 10
 sleep 1
 shot tapped-back

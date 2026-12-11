@@ -44,9 +44,9 @@ wait text "Pill 1 of 28" 10
 expect text "Due 8:00 AM"
 shot before-first-reminder
 
-# The first reminder closes pill 1's window unlogged.
+# The first reminder closes pill 1's window unlogged, and the card asks about it (ENG-318).
 openurl pillie://debug/fixed-now?at=2026-09-29T13:00:00Z
-wait text "Pill 1 not checked in yesterday" 10
+wait text "Did you take pill 1 yesterday?" 10
 expect text "Pill 2 of 28"
 shot missed-at-first-reminder
 

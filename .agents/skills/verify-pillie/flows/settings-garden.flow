@@ -11,7 +11,7 @@ wait id homeTakeButton 15
 
 openurl pillie://debug/garden?days=9
 wait id gardenCan 10
-tap --label Today
+tap --id tabBarToday
 wait text "plants to go" 10
 expect text "Water"
 shot home-card-with-the-can
@@ -19,7 +19,8 @@ shot home-card-with-the-can
 # The Garden group sits above More, near the foot of the page.
 tap --label Settings
 wait id settingsLanguageRow 10
-swipe --start-x 200 --start-y 650 --end-x 200 --end-y 250 --duration 0.6
+# Two swipes: with the missed dose notice on, the HELP group makes the page longer, and a
+# third swipe would carry the Garden group up under the large title.
 swipe --start-x 200 --start-y 650 --end-x 200 --end-y 250 --duration 0.6
 swipe --start-x 200 --start-y 650 --end-x 200 --end-y 250 --duration 0.6
 sleep 1
@@ -34,7 +35,7 @@ tap --id tabBarGarden
 wait text "Watered" 10
 expect-not id gardenCan
 shot waters-itself-no-can
-tap --label Today
+tap --id tabBarToday
 wait text "Watered" 10
 expect-not text "plants to go"
 shot waters-itself-home-card
@@ -60,7 +61,7 @@ expect id settingsGardenShowToggle
 sleep 1
 shot hidden-three-tabs
 
-tap --label Today
+tap --id tabBarToday
 wait id homeTakeButton 10
 expect-not id homeGardenCard
 shot hidden-no-card
@@ -79,7 +80,7 @@ wait id settingsGardenWatersItselfToggle 10
 sleep 1
 shot shown-four-tabs
 
-tap --label Today
+tap --id tabBarToday
 wait id homeGardenCard 10
 shot shown-card-back
 

@@ -1,7 +1,7 @@
 # The pill question in the pack card (ENG-318) beside board 1: one pill (1A), two in a row
 # (1B), a range (1C), "Took it" filling both pills with the streak and History after (1D),
 # "Missed it" opening the page and leaving the streak alone, the last pill before a week off
-# on the lavender card (1E) and more than seven in a row (1F). Ends with the switch off.
+# on the lavender card (1E) and more than seven in a row (1F). Ends with the switch back on, as it ships.
 launch
 openurl pillie://debug/plus-home?lang=en
 wait id tabBarToday 15
@@ -83,3 +83,5 @@ wait id tabBarToday 15
 gone id missedDoseNote 10
 expect text "Pill 9 not checked in yesterday"
 shot switch-off
+# The switch ships on (ENG-323): leave it on for the next flow.
+openurl pillie://debug/missed-dose?switch=on

@@ -1,7 +1,7 @@
 # ENG-322 at the largest text size: the line under the pill card header (3A), a hollow pill
 # tapped to bring its question back (3C), Settings' row with its sub-line (3F) and History's
 # "Where to check" row (3D). Nothing is cut and the pack keeps its size.
-# Ends with the switch off.
+# Ends with the switch back on, as it ships.
 launch -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityXXXL
 openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
 openurl "pillie://debug/history-state?state=board&lang=en"
@@ -73,3 +73,5 @@ shot 3d-history-scrolled
 sleep 3
 openurl pillie://debug/missed-dose?switch=off
 openurl pillie://debug/fixed-now?at=off
+# The switch ships on (ENG-323): leave it on for the next flow.
+openurl pillie://debug/missed-dose?switch=on

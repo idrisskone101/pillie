@@ -53,18 +53,19 @@ wait text "In today" 15
 expect text "until it comes out"
 shot ring-logged
 
-# Day 30 without a reinsert: the engine asks for a new cycle, and one tap starts it with the ring in.
+# Day 30 without a reinsert: the card asks whether the new ring went in on its day (ENG-321,
+# board 5G), in place of the take button. "Yes" logs it on that day.
 openurl pillie://debug/fixed-now?at=2026-09-28T16:00:00Z
 openurl "pillie://debug/routine-day?method=ring&day=28&lang=en"
 wait text "until it goes back in" 10
 openurl pillie://debug/fixed-now?at=2026-09-30T16:00:00Z
 wait text "New ring" 10
-expect text "Insert a new ring"
+wait text "Did you put your new ring in on Tuesday?" 10
+expect-not id homeTakeButton
 shot new-cycle-due
-tap --id homeTakeButton
-wait id shakeTapToConfirmFallback 10
-tap --id shakeTapToConfirmFallback
-wait text "In today" 15
+tap --id missedDoseNoteYes
+gone id missedDoseNote 10
+sleep 1
 shot new-cycle-inserted
 
 # The day after an unlogged insertion reads overdue.

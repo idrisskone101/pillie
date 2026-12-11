@@ -14,7 +14,7 @@ wait text "You have 5 seeds" 10
 expect text "A daisy costs 5. Tap Seeds."
 shot new-garden
 
-tap --label Today
+tap --id tabBarToday
 tap --id homeTakeButton
 wait text "Shake to check in" 10
 tap --id shakeTapToConfirmFallback
@@ -24,7 +24,7 @@ wait label "Seeds, 6" 10
 wait text "Nothing to water" 10
 shot pill-logged
 
-tap --label Today
+tap --id tabBarToday
 tap --id homeUndoButton
 wait text "Take pill" 10
 tap --label Garden
@@ -32,7 +32,7 @@ wait label "Seeds, 5" 10
 wait text "You have 5 seeds" 10
 shot pill-undone
 
-tap --label Today
+tap --id tabBarToday
 tap --id homeTakeButton
 wait text "Shake to check in" 10
 tap --id shakeTapToConfirmFallback

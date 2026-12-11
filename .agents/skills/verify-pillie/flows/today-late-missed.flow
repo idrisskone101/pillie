@@ -13,7 +13,8 @@ expect text "Pill 21 of 28"
 shot late
 
 openurl pillie://debug/fixed-now?at=2026-09-29T16:00:00Z
-wait text "Pill 21 not checked in yesterday" 10
+# With the missed dose notice on, the card asks about the dose (ENG-318).
+wait text "Did you take pill 21 yesterday?" 10
 expect text "Sugar pill 1 of 7"
 expect-not id homePackLateTag
 shot missed
@@ -22,6 +23,6 @@ shot missed
 tap --id packTile.21
 sleep 1
 expect-not id historyDayAction.taken
-expect text "Pill 21 not checked in yesterday"
+expect text "Did you take pill 21 yesterday?"
 shot missed-tile-tapped
 openurl pillie://debug/fixed-now?at=off

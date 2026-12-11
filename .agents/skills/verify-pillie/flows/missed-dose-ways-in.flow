@@ -3,7 +3,7 @@
 # "Your pill", arriving from below; 3D History's "Where to check" row on a missed day, and the
 # correction to taken that clears it. Then the Settings row on a patch and a ring routine.
 # Seeded from the ENG-260 board month: November 2026, today the 17th, pills 4 and 10 missed.
-# Ends with the switch and the pinned clock off.
+# Ends with the switch back on, as it ships, and the pinned clock off.
 fresh
 launch
 wait text "Get started" 15
@@ -127,7 +127,7 @@ gesture scroll-down
 gesture scroll-down
 gone id settingsMissedDoseRow 10
 shot switch-off-settings
-tap --label Today
+tap --id tabBarToday
 wait id homePackOptions 10
 tap --id homePackOptions
 sleep 1
@@ -135,3 +135,5 @@ expect-not id homePackWhereToCheck
 shot switch-off-menu
 
 openurl pillie://debug/fixed-now?at=off
+# The switch ships on (ENG-323): leave it on for the next flow.
+openurl pillie://debug/missed-dose?switch=on
