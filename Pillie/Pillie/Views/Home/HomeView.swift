@@ -19,6 +19,7 @@ struct HomeView: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.tabCapsule) private var tabCapsule
+    @Environment(\.openMissedDosePage) private var openMissedDosePage
     @State private var appeared = false
     @State private var hasAnimatedIn = false
     @State private var showShakeConfirm = false
@@ -33,6 +34,8 @@ struct HomeView: View {
     /// card: a card on its way out still lays out, and must not write over the card that replaced it.
     @State private var pillSpot = ScreenSpot()
     @State private var dishSpot = ScreenSpot()
+    /// Every numbered pill on the pack card, for the missed dose page to grow out of.
+    @State private var pillSpots = PillSpots()
     /// The streak and the week the shake screen ends on, read before the log.
     @State private var shakeStreak: ShakeStreak?
     /// What the pill does for the garden, also read before the log.
@@ -456,6 +459,8 @@ struct HomeView: View {
                             .environment(\.packCardSurface, cardSurface(state))
                             .environment(\.packCardFooterCeiling, takeButtonCeiling(state))
                             .environment(\.packCardTodaySpot, travellerSpot(on: state.card))
+                            .environment(\.packCardPillSpots, pillSpots)
+                            .environment(\.openMissedDosePage, missedDosePageOpener(surface: cardSurface(state)))
                             .onGeometryChange(for: CGRect.self) {
                                 $0.frame(in: .global)
                             } action: { frame in
@@ -830,6 +835,31 @@ struct HomeView: View {
             photo: spot.photo,
             fill: tone == .late ? PillieTheme.lateAmber : PillieTheme.coral
         )
+    }
+
+    // MARK: - Missed dose page
+
+    /// Opens the missed dose page growing out of this card, with the pill it names carried
+    /// up to its drawing (How C moves).
+    private func missedDosePageOpener(
+        surface: PackCardSurface
+    ) -> (MissedDosePageLabel, MissedDosePageRequest.Entrance) -> Void {
+        { [openMissedDosePage] label, entrance in
+            guard case .grow(.none) = entrance else { return openMissedDosePage(label, entrance) }
+            openMissedDosePage(label, .grow(.init { missedDoseOrigin(for: label, fill: surface.fill) }))
+        }
+    }
+
+    private func missedDoseOrigin(for label: MissedDosePageLabel, fill: Color) -> MissedDosePageOrigin? {
+        guard let card = cardSpot.frame, card.width > 0, card.height > 0 else { return nil }
+        let pill: CGRect? = switch label {
+        case .pill(let number, _): pillSpots.frames[number]
+        case .pills(_, let last): pillSpots.frames[last]
+        case .yourPill: pillSpot.frame
+        case .newPack: nil
+        case .patch, .patchOff, .newPatch, .ringOut, .newRing, .yourPatch, .yourRing: dishSpot.frame
+        }
+        return MissedDosePageOrigin(card: card, pill: pill, fill: fill)
     }
 
     /// The shake screen cross-fades instead of growing: Reduce Motion, a constrained device, or no card frame.
