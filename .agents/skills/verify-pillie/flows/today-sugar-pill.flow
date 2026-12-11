@@ -17,7 +17,7 @@ tap --label History
 wait id historyMonthTitle 10  # History since ENG-260
 expect label "September 28, 2026: Today"
 shot history-sugar-due
-tap --label Today
+tap --id tabBarToday
 wait text "Take sugar pill 7" 10
 tap --id homeTakeButton
 wait text "Shake to check in" 10
@@ -37,7 +37,7 @@ tap --label History
 wait id historyMonthTitle 10  # History since ENG-260
 expect label "September 28, 2026: Done"
 shot history
-tap --label Today
+tap --id tabBarToday
 tap --id homePackOptions
 wait id homePackChangeType 5
 tap --id homePackChangeType

@@ -49,3 +49,5 @@ shot closed
 
 openurl pillie://debug/missed-dose?switch=off
 sleep 1
+# The switch ships on (ENG-323): leave it on for the next flow.
+openurl pillie://debug/missed-dose?switch=on

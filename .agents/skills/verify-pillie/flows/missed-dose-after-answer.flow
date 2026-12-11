@@ -1,7 +1,7 @@
 # ENG-322, board 3 on Paper page Pa16: what Pillie holds on to after "Missed it".
 # 3A the line for the rest of the day and the page it reopens; 3B the next day, with the line
 # gone and the hollow pill opening the page; 3C a hollow pill the question let go, tapped to
-# bring the question back, then "Took it" filling it. Ends with the switch off.
+# bring the question back, then "Took it" filling it. Ends with the switch back on, as it ships.
 launch
 openurl pillie://debug/plus-home?lang=en
 wait id tabBarToday 15
@@ -93,3 +93,5 @@ wait id tabBarToday 15
 expect-not text "missed yesterday"
 expect-not id missedDoseNote
 shot switch-off
+# The switch ships on (ENG-323): leave it on for the next flow.
+openurl pillie://debug/missed-dose?switch=on

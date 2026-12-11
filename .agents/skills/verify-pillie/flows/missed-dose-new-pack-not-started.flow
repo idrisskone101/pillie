@@ -1,7 +1,7 @@
 # ENG-320: "Not on Sunday" on a new pack that was due. Board 4, bottom half (4G and 4H) on
 # Paper page Pa16. Monday 2 Nov 2026, 08:05 AM, and the pack was due Sunday 1 Nov: the answer
 # opens the page named for the due day (4G), and back on Home the line points at that page while
-# "Take pill 1" starts the pack today (4H). Ends with the switch and the pinned clock off.
+# "Take pill 1" starts the pack today (4H). Ends with the switch back on, as it ships, and the pinned clock off.
 fresh
 launch
 wait text "Get started" 15
@@ -58,3 +58,5 @@ shot 4h-history
 
 openurl pillie://debug/missed-dose?switch=off
 openurl pillie://debug/fixed-now?at=off
+# The switch ships on (ENG-323): leave it on for the next flow.
+openurl pillie://debug/missed-dose?switch=on

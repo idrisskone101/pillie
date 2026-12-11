@@ -40,7 +40,7 @@ tap --id historyEditableDay.2026-11.10
 wait text "A watering can covered this day." 10
 expect text "Pill 10 is still in the pack"
 shot history-still-missed
-tap --label Today
+tap --id tabBarToday
 wait label "Your streak, 11" 10
 shot home-kept-streak
 

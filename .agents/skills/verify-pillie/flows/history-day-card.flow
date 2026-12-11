@@ -27,6 +27,9 @@ tap --id historyDayAction.unlogged
 wait text "Pill 10 is still in the pack" 10
 wait label "November 10, 2026: Missed" 10
 shot taken-corrected-back-to-missed
+# Picking a missed day folds the month (ENG-322): open it again to reach another week.
+tap --id historyFoldGrabber
+sleep 1
 tap --id historyDay.2026-11.19
 wait text "Pill 19 is due at" 10
 expect-not id historyDayAction.taken
@@ -40,6 +43,9 @@ wait text "Pill 17 is due at" 10
 shot deselected-back-to-today
 tap --id historyEditableDay.2026-11.4
 wait text "Pill 4 is still in the pack" 10
+# Picking a missed day folds the month (ENG-322): open it again to reach another week.
+tap --id historyFoldGrabber
+sleep 1
 tap --id historyDay.2026-11.17
 wait text "Pill 17 is due at" 10
 shot today-tap-goes-back

@@ -9,7 +9,7 @@ wait id homeTakeButton 15
 
 openurl "pillie://debug/garden?days=12&rest=1"
 wait id gardenCan 15
-tap --label Today
+tap --id tabBarToday
 wait id homeGardenCard 10
 expect id homeTakeButton
 expect text "Can is empty"
@@ -22,7 +22,7 @@ shot before-the-pill-scrolled
 
 openurl "pillie://debug/garden?days=12"
 wait id gardenWaterAll 10
-tap --label Today
+tap --id tabBarToday
 wait text "Can is full" 10
 expect text "plants to go"
 expect text "Water"
@@ -32,7 +32,7 @@ shot can-full
 
 openurl "pillie://debug/garden?days=12&water=poured"
 wait text "All watered" 10
-tap --label Today
+tap --id tabBarToday
 wait text "The can fills with tomorrow’s check-in" 10
 expect text "Open"
 gesture scroll-down
@@ -41,7 +41,7 @@ shot all-watered
 
 openurl "pillie://debug/garden?days=12&missed=2&note=0"
 wait label "Daisy, In bloom, Wilting" 10
-tap --label Today
+tap --id tabBarToday
 wait text "2 missed days" 10
 expect text "Wilting"
 gesture scroll-down
@@ -50,7 +50,7 @@ shot missed-days
 
 openurl "pillie://debug/garden?days=12&rest=1&break=3"
 wait text "Break day 3 of 7" 10
-tap --label Today
+tap --id tabBarToday
 wait text "Resting" 10
 expect text "Break day 3 of 7. Nothing dries."
 gesture scroll-down
@@ -59,7 +59,7 @@ shot resting
 
 openurl "pillie://debug/garden?days=12&missed=4&note=0"
 wait label "Daisy, In bloom, Dead" 10
-tap --label Today
+tap --id tabBarToday
 wait text "Water no longer helps" 10
 expect text "Cut them at the soil and replant"
 gesture scroll-down
@@ -68,7 +68,7 @@ shot dead-wall
 
 openurl "pillie://debug/garden?log="
 wait label "Empty pot" 10
-tap --label Today
+tap --id tabBarToday
 wait text "You have 5 seeds" 10
 expect text "Open"
 gesture scroll-down
@@ -77,7 +77,7 @@ shot nothing-planted
 
 openurl "pillie://debug/garden?days=12&itself=1"
 wait text "with your check-in" 10
-tap --label Today
+tap --id tabBarToday
 wait text "Watered" 10
 expect text "with your check-in"
 expect text "Open"
@@ -92,7 +92,7 @@ shot card-opens-the-garden
 
 openurl "pillie://debug/garden?days=12&hidden=1"
 sleep 2
-tap --label Today
+tap --id tabBarToday
 wait id homeTakeButton 10
 expect-not id homeGardenCard
 shot hidden-no-card
@@ -100,7 +100,7 @@ shot hidden-no-card
 # The pack with the card and without it, both at the top of the page.
 openurl "pillie://debug/garden?days=12"
 wait id gardenWaterAll 10
-tap --label Today
+tap --id tabBarToday
 wait id homeGardenCard 10
 sleep 1
 shot pack-with-card

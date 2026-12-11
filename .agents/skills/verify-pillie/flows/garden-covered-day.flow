@@ -14,11 +14,14 @@ wait text "November 2026" 10
 tap --id historyEditableDay.2026-11.10
 wait text "A watering can covered this day." 10
 shot covered-day-history
+# Picking a missed day folds the month (ENG-322): open it again to reach another week.
+tap --id historyFoldGrabber
+sleep 1
 tap --id historyEditableDay.2026-11.4
 wait text "Pill 4 is still in the pack" 10
 expect-not text "A watering can covered this day."
 shot uncovered-day-history
-tap --label Today
+tap --id tabBarToday
 wait label "Your streak, 11" 10
 shot home-kept-streak
 openurl pillie://debug/plus-home?lang=en
