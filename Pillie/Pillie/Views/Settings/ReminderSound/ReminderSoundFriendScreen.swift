@@ -25,28 +25,28 @@ struct ReminderSoundFriendScreen: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             ReminderSoundSubHeader(title: string("reminder_sound.friend.title"), onBack: onBack)
-                .reminderSoundEntrance(shown, order: 0)
+                .surfaceEntrance(shown, order: 0)
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 12) {
                     heading
-                        .reminderSoundEntrance(shown, order: 1)
+                        .surfaceEntrance(shown, order: 1)
                     preview
-                        .reminderSoundEntrance(shown, order: 2)
+                        .surfaceEntrance(shown, order: 2)
                     stepList
-                        .reminderSoundEntrance(shown, order: 3)
+                        .surfaceEntrance(shown, order: 3)
                     Text(string("reminder_sound.friend.android"))
                         .font(.pillie(14))
                         .foregroundStyle(PillieTheme.textMuted)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.horizontal, 4)
-                        .reminderSoundEntrance(shown, order: 4)
+                        .surfaceEntrance(shown, order: 4)
                 }
                 .padding(.bottom, 12)
             }
             .scrollBounceBehavior(.basedOnSize)
             send
                 .padding(.bottom, 28)
-                .reminderSoundEntrance(shown, order: 5)
+                .surfaceEntrance(shown, order: 5)
         }
         .padding(.horizontal, PillieTheme.screenHorizontalPadding)
         .padding(.top, 10)

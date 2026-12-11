@@ -354,7 +354,7 @@ struct ReminderSoundSheet: View {
             .padding(.vertical, 14)
             // Faded while open: the coral surface stands in for it.
             .opacity(addFlow == nil ? 1 : 0)
-            .animation(ReminderSoundSurfaceMotion.contentOut, value: addFlow == nil)
+            .animation(GrowingSurfaceMotion.contentOut, value: addFlow == nil)
             .background(PillieTheme.coral, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
             .contentShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         }

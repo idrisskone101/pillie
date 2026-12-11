@@ -34,6 +34,6 @@ struct CycleTaskNoticeRow: View {
     }
 
     private func line(_ text: String, _ task: CycleTask, _ dueDay: Date) -> some View {
-        MissedDoseLine(text: text, label: task.pageLabel(due: dueDay)) { openPage($0, .card) }
+        MissedDoseLine(text: text, label: task.pageLabel(due: dueDay)) { openPage($0) }
     }
 }

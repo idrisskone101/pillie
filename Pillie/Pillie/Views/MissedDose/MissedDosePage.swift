@@ -5,6 +5,9 @@ import SwiftUI
 /// Pillie gives no steps of its own. Links open in Safari. Nothing here is counted.
 struct MissedDosePage: View {
     let content: MissedDosePageContent
+    /// False while the surface is still growing or on its way back: everything waits, then
+    /// rises in from the top (`surfaceEntrance`).
+    let shown: Bool
     let close: () -> Void
 
     @Environment(\.openURL) private var openURL
@@ -23,8 +26,7 @@ struct MissedDosePage: View {
             }
             .scrollBounceBehavior(.basedOnSize)
         }
-        .background(MissedDosePageStyle.background.ignoresSafeArea())
-        .overlay(alignment: .topTrailing) { closeButton }
+        .overlay(alignment: .topTrailing) { closeButton.surfaceEntrance(shown, order: 0) }
         // Covers Home, so VoiceOver reads the page alone.
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isModal)
@@ -38,9 +40,11 @@ struct MissedDosePage: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.trailing, 56)
                 .accessibilitySortPriority(4)
+                .surfaceEntrance(shown, order: 0)
             MissedDoseHero(hero: content.hero)
                 .padding(.top, 21)
                 .accessibilityHidden(true)
+                .surfaceEntrance(shown, order: 1)
             VStack(alignment: .leading, spacing: 12) {
                 Text(content.headline)
                     .font(.pillie(40, weight: .extraBold))
@@ -59,6 +63,7 @@ struct MissedDosePage: View {
             }
             .fixedSize(horizontal: false, vertical: true)
             .padding(.top, 24)
+            .surfaceEntrance(shown, order: 2)
         }
         .padding(.horizontal, 24)
     }
@@ -75,6 +80,7 @@ struct MissedDosePage: View {
         }
         .padding(.horizontal, 16)
         .accessibilitySortPriority(1)
+        .surfaceEntrance(shown, order: 3)
     }
 
     private var ticket: some View {

@@ -105,11 +105,11 @@ struct HomePackCard: View {
                         switch line {
                         case .late(let late):
                             MissedDoseLine(text: late.text(locale: locale), label: .yourPill) {
-                                openMissedDosePage($0, .card)
+                                openMissedDosePage($0)
                             }
                         case .missed(let missed):
                             MissedDoseLine(text: missed.text, label: missed.pageLabel) {
-                                openMissedDosePage($0, .card)
+                                openMissedDosePage($0)
                             }
                         case .newPackNotStarted(let dueDay):
                             MissedDoseLine(
@@ -117,7 +117,7 @@ struct HomePackCard: View {
                                     dueDay: dueDay, now: PillieClock.now, calendar: .current, locale: locale
                                 ),
                                 label: .newPack(due: dueDay)
-                            ) { openMissedDosePage($0, .card) }
+                            ) { openMissedDosePage($0) }
                         case nil:
                             EmptyView()
                         }
@@ -200,7 +200,7 @@ struct HomePackCard: View {
     private func tapHollow(_ tap: HollowPillTap) {
         switch tap {
         case .openPage(let number, let day):
-            openMissedDosePage(.pill(number: number, day: day), .card)
+            openMissedDosePage(.pill(number: number, day: day))
         case .askAgain(let run):
             // The slot changing because she tapped is a plain state change.
             withAnimation(PillieMotion.animation(for: .standard, accessibilityReduceMotion: accessibilityReduceMotion)) {
@@ -355,7 +355,7 @@ struct HomePackHeader: View {
                     // The board draws a question mark in a circle; the set has none, so the
                     // row takes the i, as the patch and ring menu takes its method's icon.
                     Button {
-                        openMissedDosePage(.yourPill, .sheet)
+                        openMissedDosePage(.yourPill)
                     } label: {
                         Label {
                             Text(PillieLocalization.string("missed_dose.menu.missed_or_late_pill", locale: locale))

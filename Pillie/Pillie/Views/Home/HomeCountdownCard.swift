@@ -93,7 +93,7 @@ struct HomeCountdownCard: View {
                 MissedDoseLine(
                     text: line.text(locale: locale),
                     label: method == .patch ? .yourPatch : .yourRing
-                ) { openMissedDosePage($0, .card) }
+                ) { openMissedDosePage($0) }
             }
         ) {
             Menu {
@@ -108,7 +108,7 @@ struct HomeCountdownCard: View {
                 }
                 if MissedDoseSwitch.isOn {
                     Button {
-                        openMissedDosePage(method.missedDosePageLabel, .card)
+                        openMissedDosePage(method.missedDosePageLabel)
                     } label: {
                         Label {
                             Text(PillieLocalization.string(method.cameOffMenuKey, locale: locale))
@@ -189,19 +189,20 @@ struct HomeCountdownCard: View {
     }
 
     private func answer(_ question: CycleTaskQuestion, _ reply: MissedDoseNote.Answer) {
-        withAnimation(PillieMotion.animation(for: .standard, accessibilityReduceMotion: accessibilityReduceMotion)) {
-            askedCycleDay = nil
-            switch reply {
-            case .yes:
+        switch reply {
+        case .yes:
+            withAnimation(PillieMotion.animation(for: .standard, accessibilityReduceMotion: accessibilityReduceMotion)) {
+                askedCycleDay = nil
                 answeredNot = nil
                 store.confirmCycleTaskDone(on: question.dueDay)
-            case .no:
+            }
+        case .no:
+            // The page grows first; the answer lands once it covers Home, out of sight.
+            openMissedDosePage(question.pageLabel) {
+                askedCycleDay = nil
                 answeredNot = (question.dueDay, PillieClock.now)
                 store.recordMissedDoseAnswer(.saidMissed, on: question.dueDay)
             }
-        }
-        if reply == .no {
-            openMissedDosePage(question.pageLabel, .card)
         }
     }
 

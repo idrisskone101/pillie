@@ -41,13 +41,13 @@ struct ReminderSoundAddScreen: View {
                 .frame(width: 36, height: 5)
                 .frame(maxWidth: .infinity)
                 .accessibilityHidden(true)
-                .reminderSoundEntrance(shown, order: 0)
+                .surfaceEntrance(shown, order: 0)
             HStack {
                 SettingsGlassButton(kind: .back) { back() }
                 Spacer(minLength: 0)
             }
             .padding(.top, 8)
-            .reminderSoundEntrance(shown, order: 0)
+            .surfaceEntrance(shown, order: 0)
             VStack(alignment: .leading, spacing: 6) {
                 Text(string("reminder_sound.add.title"))
                     .font(.pillieExtraBold(34))
@@ -62,7 +62,7 @@ struct ReminderSoundAddScreen: View {
             .padding(.horizontal, 4)
             .padding(.top, 14)
             .padding(.bottom, 10)
-            .reminderSoundEntrance(shown, order: 1)
+            .surfaceEntrance(shown, order: 1)
             LazyVGrid(columns: columns, spacing: 12) {
                 ForEach(Array(ReminderSoundAddTile.allCases.enumerated()), id: \.element) { index, tile in
                     self.tile(tile)
@@ -71,7 +71,7 @@ struct ReminderSoundAddScreen: View {
                         } action: { frame in
                             onTileFrame(tile, frame)
                         }
-                        .reminderSoundEntrance(shown, order: 2 + index / 2)
+                        .surfaceEntrance(shown, order: 2 + index / 2)
                 }
             }
             if let importError {
