@@ -103,9 +103,9 @@ struct BlockingRehearsalView: View {
         #endif
     }
 
-    private var opensGardenOnYours: Bool {
+    private var opensGardenGrown: Bool {
         #if DEBUG
-        BlockingRehearsalDebugSeed(link: debugSeedLink)?.opensOnYours ?? false
+        BlockingRehearsalDebugSeed(link: debugSeedLink)?.opensGrown ?? false
         #else
         false
         #endif
@@ -135,7 +135,7 @@ struct BlockingRehearsalView: View {
                         chrome: chrome(for: .garden, in: content),
                         isRequesting: state.isRequesting,
                         appeared: appeared,
-                        opensOnYours: opensGardenOnYours,
+                        opensGrown: opensGardenGrown,
                         onBack: { send(.gardenBackTapped) },
                         onFinish: { send(.gardenFinished) }
                     )

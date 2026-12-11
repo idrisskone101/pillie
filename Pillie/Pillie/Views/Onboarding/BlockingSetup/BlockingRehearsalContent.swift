@@ -58,8 +58,7 @@ struct BlockingRehearsalContent: Equatable {
 
     let trialLine: String
 
-    /// The sample garden's last screen, her own shelf, which goes on to Apple's prompt.
-    let gardenHeader: String
+    /// The sample garden's last screen, grown, which goes on to Apple's prompt.
     let gardenTitle: String
     let gardenBody: String
     let gardenCTA: String
@@ -113,7 +112,7 @@ struct BlockingRehearsalContent: Equatable {
             )
         case .garden:
             return BlockingRehearsalChrome(
-                layout: .page, header: gardenHeader, eyebrow: nil,
+                layout: .page, header: setupHeader, eyebrow: nil,
                 title: gardenTitle, body: gardenBody,
                 footnotes: (hasEntitlement ? [] : [.trial(gardenTrialLine)]) + apple,
                 primary: .init(title: gardenCTA, event: .gardenFinished, showsArrow: false),
@@ -201,10 +200,9 @@ struct BlockingRehearsalContent: Equatable {
             retryCTA: PillieLocalization.string("global.action.retry", locale: locale),
             remindersOnly: BlockingRehearsalCopyKey.refusedRemindersOnly.string(locale: locale),
             trialLine: trialLine(locale: locale, trialClock: trialClock, now: now),
-            gardenHeader: GardenDemoCopyKey.yoursHeader.string(locale: locale),
-            gardenTitle: GardenDemoCopyKey.yoursTitle.string(locale: locale),
-            gardenBody: GardenDemoCopyKey.yoursBody.formatted(Garden.starterSeeds, locale: locale),
-            gardenCTA: GardenDemoCopyKey.yoursCTA.string(locale: locale),
+            gardenTitle: GardenDemoCopyKey.grownTitle.formatted(GardenDemoSample.days, locale: locale),
+            gardenBody: GardenDemoCopyKey.grownBody.formatted(Garden.starterSeeds, locale: locale),
+            gardenCTA: GardenDemoCopyKey.grownCTA.string(locale: locale),
             gardenTrialLine: trialLine(
                 "onboarding.garden_demo.trial_line", locale: locale, trialClock: trialClock, now: now
             )

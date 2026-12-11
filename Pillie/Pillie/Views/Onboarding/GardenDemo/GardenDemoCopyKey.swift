@@ -4,19 +4,17 @@ import Foundation
 /// in every catalog. The trial line lives in Commerce with the other trial copy.
 enum GardenDemoCopyKey: String, CaseIterable {
     case eyebrow = "onboarding.garden_demo.eyebrow"
-    case wallTitle = "onboarding.garden_demo.wall.title"
-    case wallBody = "onboarding.garden_demo.wall.body"
-    case sampleChip = "onboarding.garden_demo.chip.sample"
-    case shelfChip = "onboarding.garden_demo.chip.shelf"
+    case seedTitle = "onboarding.garden_demo.seed.title"
+    case seedBody = "onboarding.garden_demo.seed.body"
+    case showMe = "onboarding.garden_demo.show_me"
+    case day = "onboarding.garden_demo.day"
+    case playingBody = "onboarding.garden_demo.playing.body"
+    case skip = "onboarding.garden_demo.skip"
+    case grownTitle = "onboarding.garden_demo.wall.title"
+    case grownBody = "onboarding.garden_demo.grown.body"
+    case sampleNote = "onboarding.garden_demo.chip.sample"
     case plants = "onboarding.garden_demo.plants"
-    case showMine = "onboarding.garden_demo.show_mine"
-    case nearTitle = "onboarding.garden_demo.near.title"
-    case nearBody = "onboarding.garden_demo.near.body"
-    case plantLabel = "onboarding.garden_demo.plant_label"
-    case yoursHeader = "onboarding.garden_demo.yours.header"
-    case yoursTitle = "onboarding.garden_demo.yours.title"
-    case yoursBody = "onboarding.garden_demo.yours.body"
-    case yoursCTA = "onboarding.garden_demo.yours.cta"
+    case grownCTA = "onboarding.garden_demo.yours.cta"
 
     func string(locale: Locale) -> String {
         PillieLocalization.string(rawValue, locale: locale)

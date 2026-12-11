@@ -23,6 +23,8 @@ final class GardenScene {
 
     @ObservationIgnored private(set) var layout = GardenLayout.empty
     @ObservationIgnored private(set) var pots: [Int: Pot] = [:]
+    /// Rigs built ahead by `prepare` for plants a later `adopt` brings, so that adopt builds nothing.
+    @ObservationIgnored private var ready: [Int: PlantRig] = [:]
     /// One open shelf with its pots, drawn once per layout. Every open shelf looks the same.
     @ObservationIgnored private(set) var shelfPicture: Pot.Still?
     /// The scene's top-left corner in the screen's space. It moves when the wall scrolls. A view
@@ -102,8 +104,6 @@ final class GardenScene {
         var landed: Bool
         /// Moved since the last frame. A plant under a finger that rests settles back into a picture.
         var moved = true
-        /// A push the app gives, not her finger: it bends the plant and ticks nothing.
-        var quiet = false
     }
 
     /// A breath of wind crossing one shelf.
@@ -165,7 +165,11 @@ final class GardenScene {
                 }
             } else {
                 do {
-                    let rig = try PlantRig(kind: plant.kind, parts: parts, growth: plant.growth, dryness: plant.dryness)
+                    let built = ready.removeValue(forKey: index).flatMap { $0.kind == plant.kind ? $0 : nil }
+                    let rig = try built ?? PlantRig(kind: plant.kind, parts: parts, growth: plant.growth, dryness: plant.dryness)
+                    if rig.growthTarget != plant.growth || rig.drynessTarget != plant.dryness {
+                        rig.settle(growth: plant.growth, dryness: plant.dryness)
+                    }
                     rig.crumbSeed = 117 + Double(index) * 31
                     let pot = Pot(rig: rig, placement: placement)
                     pot.watered = plant.watered
@@ -177,6 +181,17 @@ final class GardenScene {
             }
         }
         wake()
+    }
+
+    /// Builds now the rig a later `adopt` will want for `plant` in `pot`, at the plant's stage then,
+    /// so a screen that knows what is coming spends the building while it is idle.
+    func prepare(_ plant: GardenPlant, in pot: Int) {
+        guard pots[pot] == nil, ready[pot]?.kind != plant.kind, PlantRecipe.all[plant.kind] != nil, let parts = loadedParts() else { return }
+        do {
+            ready[pot] = try PlantRig(kind: plant.kind, parts: parts, growth: plant.growth, dryness: plant.dryness)
+        } catch {
+            Self.log.error("No rig for \(plant.kind.rawValue, privacy: .public): \(String(describing: error), privacy: .public)")
+        }
     }
 
     /// Sets each plant easing toward where `garden` has it, as a drink does. Called before the
@@ -268,7 +283,7 @@ final class GardenScene {
                 continue
             }
             pot.still = nil
-            if pot.rig.step(dt: dt, time: time, wind: wind, finger: tip, floor: pot.placement.floor), finger?.quiet != true {
+            if pot.rig.step(dt: dt, time: time, wind: wind, finger: tip, floor: pot.placement.floor) {
                 feedback.brush()
             }
             soak(index, pot, dt: dt)
@@ -347,17 +362,10 @@ final class GardenScene {
 
     // MARK: - Finger
 
-    func touch(at point: CGPoint, velocity: CGVector, quiet: Bool = false) {
-        if finger == nil, !quiet { feedback.prepare() }
-        finger = Finger(point: point, velocity: velocity, landed: finger?.landed ?? true, quiet: quiet)
+    func touch(at point: CGPoint, velocity: CGVector) {
+        if finger == nil { feedback.prepare() }
+        finger = Finger(point: point, velocity: velocity, landed: finger?.landed ?? true)
         wake()
-    }
-
-    /// The first open flower on a pot's plant, in the scene: its middle and its radius.
-    func bloom(of pot: Int) -> (center: CGPoint, radius: CGFloat)? {
-        guard let living = pots[pot], let head = living.rig.heads.first(where: { $0.vis && !$0.gone }) else { return nil }
-        let center = living.placement.scenePoint(Vec2(x: head.x, y: head.y))
-        return (CGPoint(x: center.x, y: center.y), CGFloat(head.radius * living.placement.scale))
     }
 
     func liftFinger() {

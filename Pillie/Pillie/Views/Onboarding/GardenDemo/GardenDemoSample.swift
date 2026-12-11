@@ -1,28 +1,23 @@
 import Foundation
-#if canImport(CoreGraphics)
-import CoreGraphics
-#endif
 
-/// The garden 60 days of check-ins grow, shown once in onboarding. It is a fixed picture: the
-/// same every time, never saved, and never her garden.
+/// The garden 60 days of check-ins grow, played once in onboarding. It is a fixed picture: the
+/// same every time, never saved, and never her garden. Day 0 is her practice check-in, which
+/// plants the seed in her first pot.
 enum GardenDemoSample {
     struct Planting: Equatable {
         let pot: Int
         let kind: PlantKind
-        /// The check-in day it went in, 1 to `days`.
+        /// The check-in day it went in, 0 to `days`.
         let day: Int
     }
 
     static let days = 60
+    /// The wall is sized for this many shelves from the first screen, so nothing moves when they open.
     static let shelves = 4
-    /// In thumb reach on the bottom shelf. The first-touch hint rings its flower.
-    static let sunflowerPot = 1
-    /// The shelf the step-closer hint rings.
-    static let shelfAsked = 1
 
-    /// Bottom shelf first. The upper shelves went in later, so they are younger and emptier.
+    /// Bottom shelf first. The upper shelves open later, so they are younger and emptier.
     static let plantings: [Planting] = [
-        Planting(pot: 0, kind: .daffodil, day: 6),
+        Planting(pot: 0, kind: .daffodil, day: 0),
         Planting(pot: 1, kind: .sunflower, day: 41),
         Planting(pot: 2, kind: .rose, day: 12),
         Planting(pot: 3, kind: .daisy, day: 3),
@@ -43,46 +38,33 @@ enum GardenDemoSample {
     ]
 
     static var plantCount: Int { plantings.count }
-    /// What the seed menu offers, for "72 kinds to grow".
-    static var kindCount: Int { PlantKind.allCases.count }
 
     /// The wall on day 60.
-    static var garden: Garden { growing { stage(of: $0) } }
-    /// Hers: the same wall with nothing planted. Only its bottom shelf is open to her.
-    static var yours: Garden { Garden(showing: shelves, plants: [:]) }
+    static var grown: Garden { garden(on: days) }
 
-    /// One stage a day of water after the day it went in, until it is grown.
-    static func stage(of planting: Planting) -> Int {
-        min(max(days - planting.day, 0), GardenPlant.Stage.grown.rawValue)
-    }
-
-    static func planting(in pot: Int) -> Planting? {
-        plantings.first { $0.pot == pot }
-    }
-
-    /// Each planting at the stage `stage` gives it, or left out for nil.
-    static func growing(stage: (Planting) -> Int?) -> Garden {
+    /// The wall after `day` days of check-ins in a row: the shelves the streak has opened, and each
+    /// planting a stage further for every day since it went in, until it is grown. Nothing shows
+    /// before the day it was planted.
+    static func garden(on day: Int) -> Garden {
         var plants: [Int: GardenPlant] = [:]
         for planting in plantings {
-            guard let waterings = stage(planting) else { continue }
-            let day = dayOne.advanced(by: planting.day - 1, calendar: calendar)
-            var plant = GardenPlant(kind: planting.kind, plantedOn: day)
-            for _ in 0..<max(waterings, 0) { _ = plant.water(on: day) }
+            guard let waterings = stage(of: planting, on: day) else { continue }
+            let planted = dayOne.advanced(by: planting.day - 1, calendar: calendar)
+            var plant = GardenPlant(kind: planting.kind, plantedOn: planted)
+            for _ in 0..<waterings { _ = plant.water(on: planted) }
             plants[planting.pot] = plant
         }
-        return Garden(showing: shelves, plants: plants)
+        return Garden(showing: shelvesOpen(on: day), plants: plants)
     }
 
-    /// The planted pot a finger at `point`, in the scene, is among the leaves of.
-    static func pot(at point: CGPoint, in layout: GardenLayout, garden: Garden) -> Int? {
-        let reach = layout.potSize.width * 0.9
-        let height = layout.rowHeight * 0.95
-        let touched = garden.plants.keys.filter { pot in
-            let soil = layout.soilPoint(pot)
-            let frame = layout.potFrame(pot)
-            return abs(point.x - soil.x) < reach && point.y > soil.y - height && point.y < frame.maxY
-        }
-        return touched.min { abs(point.x - layout.soilPoint($0).x) < abs(point.x - layout.soilPoint($1).x) }
+    static func stage(of planting: Planting, on day: Int) -> Int? {
+        guard day >= planting.day else { return nil }
+        return min(day - planting.day, GardenPlant.Stage.grown.rawValue)
+    }
+
+    /// The garden's own rule: a shelf opens on the day the streak reaches its unlock.
+    static func shelvesOpen(on day: Int) -> Int {
+        min(1 + GardenShelf.unlocks.filter { $0.streak <= day }.count, shelves)
     }
 
     private static let calendar: Calendar = {

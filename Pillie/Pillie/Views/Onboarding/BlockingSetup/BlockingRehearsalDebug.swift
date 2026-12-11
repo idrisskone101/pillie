@@ -11,7 +11,7 @@
 //        &featured=tiktok|instagram|youtube|messages
 //        &access=notAsked             draw the stage as before Apple's prompt (the simulator is always allowed)
 //        &terms=hard&expired=1        the locked screen
-//        &garden=yours                the sample garden on her own shelf (implies stage=garden)
+//        &garden=grown                the sample garden already grown, its last screen (implies stage=garden)
 //        &garden=seen                 the ask as after the garden, Apple line and all
 //
 //  A seeded stage draws the garden as still to come, whatever was saved, unless
@@ -36,8 +36,8 @@ struct BlockingRehearsalDebugSeed: Equatable {
     let accessNotAsked: Bool
     let stubSelectionCount: Int
     let gardenSeen: Bool
-    /// The garden opens on her own shelf instead of the sample wall.
-    let opensOnYours: Bool
+    /// The garden opens grown, on its last screen, instead of on the seed.
+    let opensGrown: Bool
 
     init?(link: String) {
         guard let components = URLComponents(string: link) else { return nil }
@@ -46,11 +46,11 @@ struct BlockingRehearsalDebugSeed: Equatable {
         }
 
         let selected = value("selected").flatMap(Int.init).map { max($0, 0) } ?? 0
-        opensOnYours = value("garden") == "yours"
+        opensGrown = value("garden") == "grown"
         gardenSeen = value("garden") == "seen"
         if let stage = value("stage").flatMap(BlockingRehearsalStage.init(rawValue:)) {
             self.stage = stage
-        } else if opensOnYours {
+        } else if opensGrown {
             stage = .garden
         } else if selected > 0 {
             stage = .picks

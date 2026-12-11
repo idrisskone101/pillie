@@ -137,15 +137,15 @@ struct BlockingRehearsalGardenTests {
         return (state, effects)
     }
 
-    @Test func `The debug link opens the garden, on the wall or on her shelf`() throws {
+    @Test func `The debug link opens the garden, on the seed or grown`() throws {
         let (wall, effects) = try seeded("stage=garden")
         #expect(effects == [.report(.viewed(.garden))])
         #expect(wall.stage == .garden)
-        #expect(BlockingRehearsalDebugSeed(link: "pillie://debug/plus-app-blocking-setup?stage=garden")?.opensOnYours == false)
+        #expect(BlockingRehearsalDebugSeed(link: "pillie://debug/plus-app-blocking-setup?stage=garden")?.opensGrown == false)
 
-        let yours = try #require(BlockingRehearsalDebugSeed(link: "pillie://debug/plus-app-blocking-setup?garden=yours"))
-        #expect(yours.stage == .garden)
-        #expect(yours.opensOnYours)
+        let grown = try #require(BlockingRehearsalDebugSeed(link: "pillie://debug/plus-app-blocking-setup?garden=grown"))
+        #expect(grown.stage == .garden)
+        #expect(grown.opensGrown)
     }
 
     @Test func `A seeded ask draws the garden as still to come unless the link says it was seen`() throws {

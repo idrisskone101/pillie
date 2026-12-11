@@ -4,174 +4,98 @@ import Testing
 @testable import Pillie
 
 struct GardenDemoTests {
-    private func fire(_ state: inout GardenDemoState) -> [GardenDemoEffect] {
-        guard let timer = state.timer else { return [] }
-        return state.handle(.timerFired(timer))
-    }
+    // MARK: The screens
 
-    // MARK: The hint
-
-    @Test func `The sunflower first asks once the wall has settled and paused`() {
+    @Test func `Show me plays the garden, and it ends grown`() {
         var state = GardenDemoState()
-        #expect(state.phase == .wall)
-        #expect(state.timer == .ask(1))
-        #expect(GardenDemoTimer.ask(1).duration(calm: false) == 0.5 + 0.15 + 2.5)
-        #expect(state.ring == nil)
-
-        #expect(fire(&state) == [.lean])
-        #expect(state.ring == .bloom(ask: 1))
-        #expect(state.timer == .askEnds(1))
-        #expect(GardenDemoTimer.askEnds(1).duration(calm: false) == 1.4)
+        #expect(state.phase == .seed)
+        #expect(state.handle(.showMeTapped(calm: false)) == [.play])
+        #expect(state.phase == .playing)
+        #expect(state.handle(.playFinished) == [])
+        #expect(state.phase == .grown)
     }
 
-    @Test func `It asks three times, four seconds apart, then rests`() {
+    @Test func `Skip jumps to the grown wall`() {
         var state = GardenDemoState()
-        var leans = 0
-        for _ in 0..<20 {
-            leans += fire(&state).filter { $0 == .lean }.count
-        }
-        #expect(leans == 3)
-        #expect(state.hint == .resting)
-        #expect(state.timer == nil)
-        #expect(state.ring == nil)
-        #expect(GardenDemoTimer.ask(2).duration(calm: false) == 4.0)
+        _ = state.handle(.showMeTapped(calm: false))
+        #expect(state.handle(.skipTapped) == [.jumpToEnd])
+        #expect(state.phase == .grown)
+        #expect(state.handle(.playFinished) == [])
     }
 
-    @Test func `Touching a plant while the ring shows closes it and ends the asking`() {
+    @Test func `Under Reduce Motion Show me cross-fades straight to the grown wall in 160 ms`() {
         var state = GardenDemoState()
-        _ = fire(&state)
-        #expect(state.handle(.plantTouched) == [.closeRing])
-        #expect(state.hint == .touched)
-        #expect(state.ring == nil)
-        #expect(state.handle(.plantTouched) == [])
+        #expect(state.handle(.showMeTapped(calm: true)) == [.crossFadeToEnd])
+        #expect(state.phase == .grown)
+        #expect(GardenDemoTiming.calmCrossFade == 0.16)
     }
 
-    @Test func `Touched but still on the wall, one shelf rings once and the chip says to tap it`() {
-        var state = GardenDemoState()
-        _ = state.handle(.plantTouched)
-        #expect(state.chip == .sample)
-        #expect(state.timer == .shelfAsk)
-        #expect(GardenDemoTimer.shelfAsk.duration(calm: false) == 1.5)
+    @Test func `An event on the wrong screen changes nothing`() {
+        var seed = GardenDemoState()
+        #expect(seed.handle(.skipTapped) == [])
+        #expect(seed.handle(.playFinished) == [])
+        #expect(seed.phase == .seed)
 
-        _ = fire(&state)
-        #expect(state.ring == .shelf)
-        #expect(state.chip == .shelf)
-        #expect(GardenDemoTimer.shelfRingEnds.duration(calm: false) == 0.4)
-
-        _ = fire(&state)
-        #expect(state.ring == nil)
-        #expect(state.chip == .shelf)
-        #expect(state.timer == nil)
+        var grown = GardenDemoState(opensGrown: true)
+        #expect(grown.phase == .grown)
+        #expect(grown.handle(.showMeTapped(calm: false)) == [])
+        #expect(grown.handle(.skipTapped) == [])
+        #expect(grown.phase == .grown)
     }
 
-    @Test func `With the shelf hint off, a touch ends the hints and the chip stays`() {
-        var state = GardenDemoState(asksForAShelf: false)
-        _ = state.handle(.plantTouched)
-        #expect(state.timer == nil)
-        #expect(state.ring == nil)
-        #expect(state.chip == .sample)
+    // MARK: The sample, day by day
+
+    @Test func `Her check-in plants a seed in the first pot, and it sprouts on day 1`() {
+        let dayZero = GardenDemoSample.garden(on: 0)
+        #expect(dayZero.shelves == 1)
+        #expect(dayZero.plants.count == 1)
+        #expect(dayZero.plants[0]?.kind == .daffodil)
+        #expect(dayZero.plants[0]?.stage == .planted)
+
+        let dayOne = GardenDemoSample.garden(on: 1)
+        #expect(dayOne.shelves == 1)
+        #expect(dayOne.plants.count == 1)
+        #expect(dayOne.plants[0]?.stage == .sprout)
     }
 
-    @Test func `Stepping closer ends every hint, and stepping back keeps them ended`() {
-        var state = GardenDemoState()
-        _ = fire(&state)
-        _ = state.handle(.steppedCloser)
-        #expect(state.phase == .near)
-        #expect(state.ring == nil)
-        #expect(state.timer == nil)
-
-        _ = state.handle(.steppedBack)
-        #expect(state.phase == .wall)
-        #expect(state.hint == .done)
-        #expect(state.timer == nil)
-        #expect(state.chip == .sample)
+    @Test func `Shelves open on the streak days of the garden's own rules`() {
+        #expect(GardenDemoSample.shelvesOpen(on: 6) == 1)
+        #expect(GardenDemoSample.shelvesOpen(on: 7) == 2)
+        #expect(GardenDemoSample.shelvesOpen(on: 13) == 2)
+        #expect(GardenDemoSample.shelvesOpen(on: 14) == 3)
+        #expect(GardenDemoSample.shelvesOpen(on: 29) == 3)
+        #expect(GardenDemoSample.shelvesOpen(on: 30) == 4)
+        #expect(GardenDemoSample.shelvesOpen(on: 60) == 4)
     }
 
-    @Test func `Under VoiceOver nothing asks`() {
-        let state = GardenDemoState(hints: false)
-        #expect(state.hint == .done)
-        #expect(state.timer == nil)
-        #expect(state.ring == nil)
+    @Test func `On day 24 three shelves are open and five plants are in`() {
+        let garden = GardenDemoSample.garden(on: 24)
+        #expect(garden.shelves == 3)
+        #expect(Set(garden.plants.keys) == [0, 2, 3, 4, 5])
+        #expect(garden.plants[0]?.stage == .grown)
+        #expect(garden.plants[4]?.stage == .grown)
+        #expect(garden.plants[5]?.kind == .tulip)
+        #expect(garden.plants[5]?.stage == .planted)
+        #expect(garden.plants[1] == nil)
     }
 
-    // MARK: Show me mine
-
-    @Test func `Show me mine rewinds, from the wall or up close, and lands on her shelf`() {
-        for closer in [false, true] {
-            var state = GardenDemoState()
-            if closer { _ = state.handle(.steppedCloser) }
-            #expect(state.handle(.showMineTapped) == [.rewind])
-            #expect(state.phase == .rewinding)
-            #expect(state.takesTouch == false)
-            #expect(state.timer == .rewound)
-
-            _ = fire(&state)
-            #expect(state.phase == .yours)
-            #expect(state.chip == nil)
-            #expect(state.timer == nil)
-            #expect(state.handle(.showMineTapped) == [])
-        }
-    }
-
-    @Test func `A finger during the rewind changes nothing`() {
-        var state = GardenDemoState()
-        _ = state.handle(.showMineTapped)
-        #expect(state.handle(.plantTouched) == [])
-        #expect(state.handle(.steppedCloser) == [])
-        #expect(state.phase == .rewinding)
-    }
-
-    @Test func `A stale timer does nothing`() {
-        var state = GardenDemoState()
-        #expect(state.handle(.timerFired(.rewound)) == [])
-        #expect(state.handle(.timerFired(.ask(2))) == [])
-        #expect(state.phase == .wall)
-        #expect(state.hint == .waiting(asked: 0))
-    }
-
-    @Test func `The debug link can open straight on her shelf`() {
-        let state = GardenDemoState(opensOnYours: true)
-        #expect(state.phase == .yours)
-        #expect(state.timer == nil)
-        #expect(state.chip == nil)
-    }
-
-    // MARK: The sample
-
-    @Test func `The sample is 60 days of check-ins on four shelves, the sunflower grown on the bottom one`() {
-        let garden = GardenDemoSample.garden
+    @Test func `Day 60 is the grown wall: 18 plants on four shelves, the top ones youngest`() {
+        let garden = GardenDemoSample.garden(on: 60)
+        #expect(garden == GardenDemoSample.grown)
         #expect(garden.shelves == 4)
         #expect(garden.plants.count == 18)
-        #expect(GardenDemoSample.kindCount == 72)
+        #expect(GardenDemoSample.plantCount == 18)
         #expect(garden.plants[1]?.kind == .sunflower)
         #expect(garden.plants[1]?.stage == .grown)
         #expect(garden.plants[16]?.stage == .sprout)
+        #expect(garden.plants[18]?.stage == .leaves)
         #expect(garden.plants[15] == nil)
-        #expect(garden.plants.keys.filter { $0 < 10 }.allSatisfy { garden.plants[$0]?.stage == .grown })
     }
 
-    @Test func `Her shelf is the same wall with nothing planted`() {
-        let yours = GardenDemoSample.yours
-        #expect(yours.shelves == 4)
-        #expect(yours.plants.isEmpty)
-    }
-
-    @Test func `The rewind starts on the top shelf and leaves every pot empty`() {
-        let start = GardenDemoRewind.garden(at: 0)
-        #expect(start.plants[16]?.stage == .planted)
-        #expect(start.plants[18]?.stage == .sprout)
-        #expect(start.plants[1]?.stage == .grown)
-
-        let topEmptied = GardenDemoRewind.garden(at: 0.72)
-        #expect(topEmptied.plants.keys.filter { $0 >= 15 }.isEmpty)
-        #expect(topEmptied.plants[1]?.stage == .sprout)
-
-        #expect(GardenDemoRewind.garden(at: 2).plants.isEmpty)
-    }
-
-    @Test func `The upper shelves fade once the second shelf has emptied, and the rewind ends after`() {
-        #expect(abs(GardenDemoRewind.upperShelvesFade - 1.2) < 0.000_001)
-        #expect(abs(GardenDemoRewind.total(calm: false) - 1.6) < 0.000_001)
-        #expect(GardenDemoRewind.total(calm: true) == 0.16)
+    @Test func `No planting goes in before its shelf opens`() {
+        for planting in GardenDemoSample.plantings {
+            let shelf = planting.pot / Garden.potsPerShelf
+            #expect(GardenDemoSample.shelvesOpen(on: planting.day) > shelf, "pot \(planting.pot) on day \(planting.day)")
+        }
     }
 }

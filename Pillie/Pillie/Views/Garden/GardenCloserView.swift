@@ -11,8 +11,6 @@ struct GardenCloserView<Tray: View>: View {
     let wallClip: CGRect
     /// What VoiceOver does to a pot from its actions, as on the wall.
     let perform: (GardenPotAction, Int) -> Void
-    /// The shelf's name, the back button and the seeds. The onboarding sample keeps its own words over the shelf.
-    var showsHeader = true
     @ViewBuilder let tray: Tray
 
     @Environment(\.locale) private var locale
@@ -61,10 +59,8 @@ struct GardenCloserView<Tray: View>: View {
 
     private func chrome(of closeUp: GardenCloseUp) -> some View {
         VStack(spacing: 0) {
-            if showsHeader {
-                header(of: closeUp)
-                    .modifier(arrival(0))
-            }
+            header(of: closeUp)
+                .modifier(arrival(0))
             Spacer(minLength: 0)
             dots(of: closeUp)
                 .frame(height: GardenCloseUp.dotsHeight)
