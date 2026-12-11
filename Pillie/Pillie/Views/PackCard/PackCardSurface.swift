@@ -91,6 +91,34 @@ final class ScreenSpot {
     var photo: String?
 }
 
+/// Where each pill of the pack shows on screen, by pill number, in global points. A plain box
+/// like `ScreenSpot`. The missed dose page grows out of the pill it names.
+@MainActor
+final class PillSpots {
+    var frames: [Int: CGRect] = [:]
+}
+
+/// Writes a pill's global frame under its number, and takes it away when the tile leaves
+/// (another page of the pack). Nil spots or a pill with no number reports nothing.
+struct ReportsPillSpot: ViewModifier {
+    let spots: PillSpots?
+    let number: Int?
+
+    func body(content: Content) -> some View {
+        if let spots, let number {
+            content
+                .onGeometryChange(for: CGRect.self) {
+                    $0.frame(in: .global)
+                } action: { frame in
+                    spots.frames[number] = frame
+                }
+                .onDisappear { spots.frames[number] = nil }
+        } else {
+            content
+        }
+    }
+}
+
 /// Writes its global frame into the spot on layout. Nil reports nothing.
 struct ReportsSpot: ViewModifier {
     let spot: ScreenSpot?
@@ -154,6 +182,8 @@ enum PackCardLogArrival: Equatable {
 extension EnvironmentValues {
     /// Where today's blister is on screen, for a screen that grows out of it (ENG-266).
     @Entry var packCardTodaySpot: ScreenSpot?
+    /// Where each numbered pill is on screen, for the missed dose page to grow out of.
+    @Entry var packCardPillSpots: PillSpots?
     @Entry var packCardSurface: PackCardSurface = .white
     /// Global y the pack card's footer may not pass at standard text sizes: 10 above
     /// the tab capsule. Nil leaves the footer under the pack (ENG-253).

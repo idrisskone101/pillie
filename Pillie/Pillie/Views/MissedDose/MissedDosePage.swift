@@ -5,7 +5,22 @@ import SwiftUI
 /// Pillie gives no steps of its own. Links open in Safari. Nothing here is counted.
 struct MissedDosePage: View {
     let content: MissedDosePageContent
+    /// How far the page has arrived when it grows out of a Home card. Nil: it is simply
+    /// there, on its own background.
+    var arrival: Arrival?
+    /// Where the drawing sits, for the pill that travels to it.
+    var heroSpot: ScreenSpot?
     let close: () -> Void
+
+    /// The words arrive after the surface starts to grow and leave before it shrinks
+    /// (How C moves): each fades in and rises 10 pt on Entrance, top to bottom, and fades
+    /// out where it stands.
+    struct Arrival: Equatable {
+        enum Phase { case waiting, entered, leaving }
+        var phase: Phase
+        /// The travelling pill draws the drawing, so the page's own stays hidden.
+        var heroCarried: Bool
+    }
 
     @Environment(\.openURL) private var openURL
 
@@ -23,8 +38,13 @@ struct MissedDosePage: View {
             }
             .scrollBounceBehavior(.basedOnSize)
         }
-        .background(MissedDosePageStyle.background.ignoresSafeArea())
-        .overlay(alignment: .topTrailing) { closeButton }
+        .background {
+            // Growing from a card, the card's surface is the background.
+            if arrival == nil { MissedDosePageStyle.background.ignoresSafeArea() }
+        }
+        .overlay(alignment: .topTrailing) {
+            closeButton.modifier(PageEntrance(arrival: arrival, delay: 0.16, rises: false))
+        }
         // Covers Home, so VoiceOver reads the page alone.
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isModal)
@@ -38,7 +58,12 @@ struct MissedDosePage: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.trailing, 56)
                 .accessibilitySortPriority(4)
+                .modifier(PageEntrance(arrival: arrival, delay: 0.18))
             MissedDoseHero(hero: content.hero)
+                .modifier(ReportsSpot(spot: heroSpot))
+                .opacity(arrival?.heroCarried == true ? 0 : 1)
+                // Fades only: the pill lands on this frame, so it never moves.
+                .modifier(PageEntrance(arrival: arrival, delay: 0.18, rises: false))
                 .padding(.top, 21)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 12) {
@@ -51,11 +76,13 @@ struct MissedDosePage: View {
                     .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilitySortPriority(3)
+                    .modifier(PageEntrance(arrival: arrival, delay: 0.22))
                 Text(content.intro)
                     .font(.pillie(17))
                     .lineSpacing(3)
                     .foregroundStyle(MissedDosePageStyle.ink.opacity(0.82))
                     .accessibilitySortPriority(2)
+                    .modifier(PageEntrance(arrival: arrival, delay: 0.28))
             }
             .fixedSize(horizontal: false, vertical: true)
             .padding(.top, 24)
@@ -66,12 +93,14 @@ struct MissedDosePage: View {
     private var bottom: some View {
         VStack(spacing: 10) {
             ticket
+                .modifier(PageEntrance(arrival: arrival, delay: 0.34))
             Text(content.finePrint)
                 .font(.pillie(12))
                 .foregroundStyle(MissedDosePageStyle.ink.opacity(0.72))
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, 12)
+                .modifier(PageEntrance(arrival: arrival, delay: 0.40))
         }
         .padding(.horizontal, 16)
         .accessibilitySortPriority(1)
@@ -201,6 +230,34 @@ struct MissedDosePage: View {
         .padding(.trailing, 20)
         .accessibilityLabel(Text(PillieLocalization.string("global.action.close")))
         .accessibilityIdentifier("missedDoseClose")
+    }
+}
+
+/// One part of the page arriving on its delay from the start of the grow, or leaving in
+/// place in 100 ms. Nil arrival leaves it alone.
+private struct PageEntrance: ViewModifier {
+    let arrival: MissedDosePage.Arrival?
+    let delay: Double
+    var rises = true
+
+    func body(content: Content) -> some View {
+        if let phase = arrival?.phase {
+            content
+                .opacity(phase == .entered ? 1 : 0)
+                // Only on the way in: leaving never moves it.
+                .offset(y: rises && phase == .waiting ? 10 : 0)
+                .animation(animation(for: phase), value: phase)
+        } else {
+            content
+        }
+    }
+
+    private func animation(for phase: MissedDosePage.Arrival.Phase) -> Animation? {
+        switch phase {
+        case .waiting: nil
+        case .entered: PillieMotion.animation(for: .entrance).delay(delay)
+        case .leaving: .linear(duration: 0.1)
+        }
     }
 }
 

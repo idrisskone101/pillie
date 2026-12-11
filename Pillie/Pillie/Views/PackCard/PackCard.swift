@@ -30,6 +30,7 @@ struct PackCard<Header: View, Footer: View>: View {
     @Environment(\.packCardSurface) private var surface
     @Environment(\.packCardFooterCeiling) private var footerCeiling
     @Environment(\.packCardTodaySpot) private var todaySpot
+    @Environment(\.packCardPillSpots) private var pillSpots
 
     /// What the tiles show right now. nil until the first render settles on the inputs.
     @State private var displayed: [PackTileState]?
@@ -290,6 +291,7 @@ struct PackCard<Header: View, Footer: View>: View {
             .scaleEffect(tileScale)
             .frame(width: tileSide, height: tileSide)
             .modifier(ReportsSpot(spot: index == todayIndex ? todaySpot : nil))
+            .modifier(ReportsPillSpot(spots: pillSpots, number: day.pillNumber))
         if let onSelectDay {
             tileButton(face, day: day, state: state, hint: nil) { onSelectDay(index) }
                 .accessibilityAddTraits(index == flagIndex ? .isSelected : [])
