@@ -18,8 +18,10 @@ tap --id blockingRehearsalPrimary
 wait text "Show me" 10
 sleep 3
 tap --id blockingRehearsalPrimary
-wait text "Start my garden" 10
-sleep 1
+# Sleeps through the time-lapse: a `wait` reads the accessibility tree several times a
+# second, and each read holds the main thread long enough to show up as dropped frames.
+sleep 6
+wait text "Start my garden" 5
 log stop
 record stop
 shot grown
