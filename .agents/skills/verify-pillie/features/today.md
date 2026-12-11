@@ -88,7 +88,7 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   `#missedDoseNote` ("Did you change your patch on Monday?", "Yes, on Monday" /
   "Not on Monday"). "Yes" marks the task on its own day; "Not" writes the answer
   and opens the missed dose page on that task ("Patch 3 · due Monday"). After
-  "Not", and after a late log, the slot holds a quiet `#missedDoseLine` until
+  "Not", and after a late log, the slot holds a quiet `#missedDoseChip` until
   midnight ("Patch 3 was due Monday" / "Changed 1 day late", both with "Where to
   check"). A missed task past its catch-up window and still unanswered keeps its
   dashed step, which becomes a button (value "Missed") that asks its question
@@ -142,7 +142,7 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   `pillie://debug/missed-dose/page?country=CA&label=pill&n=17&ago=1`
   (`label` pill, pills, new_pack, patch, patch_off, new_patch, ring_out,
   new_ring, your_pill, your_patch, your_ring; `country=none` for no country).
-  Its "Where to check" line (`#missedDoseLine`) is placed by later tickets.
+  Its "Where to check" line (`#missedDoseChip`) is placed by later tickets.
   Any screen opens it through `\.openMissedDosePage`; the root presents it.
 - `today-missed-dose-pill-question` (ENG-318, behind `MissedDoseSwitch`): the
   white note `#missedDoseNote` under the pill card's header asks about the
@@ -155,7 +155,7 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   day from pill 1; `kind=none` for a week with no pills).
 - `today-missed-dose-after-answer` (ENG-322, behind `MissedDoseSwitch`, on
   since ENG-323): after "Missed it" the pill card's one line slot holds
-  `#missedDoseLine` "Pill 9 missed yesterday" (then "on Wednesday", then "on
+  `#missedDoseChip` "Pill 9 missed yesterday" (then "on Wednesday", then "on
   Sep 30"; "Pills 8 and 9 missed", "Pills 14 to 17 missed") with "Where to
   check" reopening the page. It leaves at midnight and never comes back the
   next day. That slot is `PillCardLine`: today's late line (ENG-319) first,
@@ -179,7 +179,7 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   takes every day from it to yesterday, as a History fix does, so the streak
   and the garden count them. `#missedDoseNoteNo` ("Not on Sunday") keeps the
   due day, opens the page named "New pack · due Sunday", and leaves the line
-  `#missedDoseLine` ("New pack was due Sunday") on the card until pill 1 is
+  `#missedDoseChip` ("New pack was due Sunday") on the card until pill 1 is
   checked in, which starts the pack that day. Debug link
   `pillie://debug/missed-dose/new-pack?late=1&active=21&break=7&answer=not`
   (`late` is how many days ago the pack was due, `answer=not` answers it
@@ -191,7 +191,7 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   white line "Over 3 hours late" arrive together, on the card's own 400 ms
   drift. A check-in that late turns the card sage and keeps the line as
   "Checked in 3 hours late" until midnight, whole hours rounded down. Both
-  lines are `#missedDoseLine` and open the page as "Your pill", "Your patch"
+  lines are `#missedDoseChip` and open the page as "Your pill", "Your patch"
   or "Your ring". No line on a day the time zone changed, or when the
   check-in came from before ENG-313. Every pill, patch and ring task follows
   the rule. With the switch off, late starts at the reminder as it does today.

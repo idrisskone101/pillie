@@ -18,7 +18,7 @@ openurl pillie://debug/trial-eve-of-break?lang=en
 wait text "Pill 21 of 28" 10
 expect id homePackDueTag
 expect-not id homePackLateTag
-expect-not id missedDoseLine
+expect-not id missedDoseChip
 shot one-hour
 
 # 10:59 AM, one minute short of three hours. Nothing reads late (4B).
@@ -27,7 +27,7 @@ sleep 1
 expect text "Pill 21 of 28"
 expect id homePackDueTag
 expect-not id homePackLateTag
-expect-not id missedDoseLine
+expect-not id missedDoseChip
 shot two-hours-fifty-nine
 
 # 11:00 AM. The amber card, its Late tag and the line arrive together (4A).
@@ -39,7 +39,7 @@ expect-not id homePackDueTag
 shot three-hours
 
 # The line opens the page, named "Your pill".
-tap --id missedDoseLine
+tap --id missedDoseChip
 wait id missedDoseClose 10
 wait text "Your pill" 10
 shot page
@@ -57,7 +57,7 @@ shot checked-in
 # 00:01, past midnight. The line is gone and pill 21's window is still open.
 openurl pillie://debug/fixed-now?at=2026-09-29T04:01:00Z
 sleep 1
-expect-not id missedDoseLine
+expect-not id missedDoseChip
 expect text "Pill 21 of 28"
 shot after-midnight
 

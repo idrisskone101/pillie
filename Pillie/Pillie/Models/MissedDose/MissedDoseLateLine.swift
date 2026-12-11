@@ -4,8 +4,8 @@ import Foundation
 /// nothing and opens no page by itself. It points at where to check and nothing else.
 enum MissedDoseLateLine: Equatable, Sendable {
     /// Past the grace with no check-in. Rides the amber card until the check-in or the
-    /// end of the window.
-    case stillLate
+    /// end of the window. Whole hours since the reminder, rounded down, so the chip counts up.
+    case stillLate(hours: Int)
     /// Checked in that late. Rides the sage card until midnight. Whole hours, rounded down.
     case checkedIn(hours: Int)
 
@@ -14,6 +14,7 @@ enum MissedDoseLateLine: Equatable, Sendable {
     static func resolve(
         standing: DoseStanding?,
         checkIn: DoseCheckIn?,
+        reminder: Date?,
         grace: LateGrace,
         now: Date,
         calendar: Calendar = .current
@@ -27,11 +28,13 @@ enum MissedDoseLateLine: Equatable, Sendable {
             return .checkedIn(hours: lateness.hours)
         }
         guard case .late = standing else { return nil }
-        return .stillLate
+        let hours = reminder.map { CheckInLateness.hours(from: $0, to: now) } ?? grace.hours
+        return .stillLate(hours: max(grace.hours, hours))
     }
 
     func text(locale: Locale) -> String {
         switch self {
+        // The sentence VoiceOver reads names the grace, not the count.
         case .stillLate:
             PillieLocalization.string("missed_dose.line.over_hours", locale: locale)
         case .checkedIn(let hours):

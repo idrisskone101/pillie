@@ -67,9 +67,11 @@ struct HomeCountdownCard: View {
         let lateLine = MissedDoseLateLine.resolve(
             standing: standing,
             checkIn: store.checkIn(on: today),
+            reminder: store.reminderClock.reminder(on: today),
             grace: .current,
             now: PillieClock.now
         )
+        let question: CycleTaskQuestion? = if case .question(let question) = notice.shown { question } else { nil }
         CountdownCard(
             progress: progress,
             reminderTime: SettingsPresentation.time(
@@ -83,18 +85,13 @@ struct HomeCountdownCard: View {
             take: take,
             onTake: onTake,
             onExplainLate: lateExplainer.map { built in { explainer = built } },
-            notice: notice.shown == .nothing ? nil : AnyView(
-                CycleTaskNoticeRow(shown: notice.shown, answer: answer)
-            ),
+            notice: question.map { question in
+                AnyView(CycleTaskQuestionNote(question: question, answer: answer))
+            },
             askableCycleDays: notice.askableCycleDays,
             onAskCycleDay: ask(cycleDay:),
             hidesAction: notice.hidesCardAction,
-            lateLine: lateLine.map { line in
-                MissedDoseLine(
-                    text: line.text(locale: locale),
-                    label: method == .patch ? .yourPatch : .yourRing
-                ) { openMissedDosePage($0) }
-            }
+            chip: MissedDoseChip.cycle(notice.shown, late: lateLine, method: method)
         ) {
             Menu {
                 Button {

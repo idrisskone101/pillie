@@ -8,6 +8,10 @@ struct MissedDosePage: View {
     /// False while the surface is still growing or on its way back: everything waits, then
     /// rises in from the top (`surfaceEntrance`).
     let shown: Bool
+    /// The tapped chip is standing in for the label, on its way in or out.
+    var labelHandedOff = false
+    /// Where the label sits, for the chip to land on.
+    var labelSpot: ScreenSpot?
     let close: () -> Void
 
     @Environment(\.openURL) private var openURL
@@ -34,13 +38,11 @@ struct MissedDosePage: View {
 
     private var top: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(content.label)
-                .font(.pillie(14, weight: .semibold))
-                .foregroundStyle(MissedDosePageStyle.ink.opacity(0.72))
-                .fixedSize(horizontal: false, vertical: true)
+            MissedDosePageLabelText(text: content.label)
+                .modifier(ReportsSpot(spot: labelSpot))
                 .padding(.trailing, 56)
                 .accessibilitySortPriority(4)
-                .surfaceEntrance(shown, order: 0)
+                .modifier(LabelEntrance(shown: shown, handedOff: labelHandedOff))
             MissedDoseHero(hero: content.hero)
                 .padding(.top, 21)
                 .accessibilityHidden(true)
@@ -233,4 +235,30 @@ enum MissedDosePageStyle {
     static let divider = Color(hex: "F1EEE8")
     static let shadow = Color(hex: "96463C")
     static let pillCoral = Color(hex: "F28B82")
+}
+
+/// The small label at the top of the page. The chip that travels in turns into this.
+struct MissedDosePageLabelText: View {
+    let text: String
+
+    var body: some View {
+        Text(text)
+            .font(.pillie(14, weight: .semibold))
+            .foregroundStyle(MissedDosePageStyle.ink.opacity(0.72))
+            .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+/// The label rises in with the rest of the top (`surfaceEntrance`, order 0), unless the chip is
+/// carrying it: then it waits hidden in its place and appears the moment the chip lands.
+private struct LabelEntrance: ViewModifier {
+    let shown: Bool
+    let handedOff: Bool
+
+    func body(content: Content) -> some View {
+        content
+            .surfaceEntrance(shown || handedOff, order: 0)
+            .transaction { if handedOff { $0.disablesAnimations = true } }
+            .opacity(handedOff ? 0 : 1)
+    }
 }

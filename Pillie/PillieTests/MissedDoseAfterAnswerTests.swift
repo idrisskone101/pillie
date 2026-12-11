@@ -82,9 +82,9 @@ struct PillCardLineTests {
 
     @Test func `A late dose today beats both the others`() {
         let line = PillCardLine.resolve(
-            late: .stillLate, missed: Self.missed, newPackDueDayNotStarted: Self.due
+            late: .stillLate(hours: 3), missed: Self.missed, newPackDueDayNotStarted: Self.due
         )
-        #expect(line == .late(.stillLate))
+        #expect(line == .late(.stillLate(hours: 3)))
         #expect(line?.coversMissedPills == false)
     }
 

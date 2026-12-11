@@ -8,6 +8,8 @@ struct MissedDosePageRequest: Identifiable, Equatable {
     var country: CountryChoice = .live
     /// What the page grows out of. Nil: it fades in where it stands.
     var origin: MissedDosePageOrigin?
+    /// The ink chip that was tapped. It travels on the surface's spring and becomes the label.
+    var chip: MissedDoseChipTraveler?
     /// Runs once the page covers the screen and its content has landed, or as it starts to
     /// close if that comes first. An answer's store write waits for it, so Home relayouts out
     /// of sight and never on a frame where the page is moving.
@@ -46,6 +48,14 @@ struct MissedDosePageOrigin {
     let fill: Color
 }
 
+/// The chip that opened the page (Paper "The ink chip · how it moves", row 4). Its spot is
+/// read on the way in and again on the way back, like the card's.
+struct MissedDoseChipTraveler {
+    let spot: ScreenSpot
+    let chip: MissedDoseChip
+    let text: String
+}
+
 /// Opens the missed dose page over the whole app. `\.openMissedDosePage` holds one.
 /// `growsMissedDosePage` gives everything inside a card the frame to grow from; a row that
 /// reads the environment itself passes its own `from`.
@@ -56,9 +66,10 @@ struct OpenMissedDosePage {
     func callAsFunction(
         _ label: MissedDosePageLabel,
         from origin: MissedDosePageOrigin? = nil,
+        chip: MissedDoseChipTraveler? = nil,
         onCovered: (() -> Void)? = nil
     ) {
-        present(MissedDosePageRequest(label: label, origin: origin ?? self.origin, onCovered: onCovered))
+        present(MissedDosePageRequest(label: label, origin: origin ?? self.origin, chip: chip, onCovered: onCovered))
     }
 }
 
@@ -102,12 +113,14 @@ private struct MissedDosePagePresenter: ViewModifier {
     @Binding var request: MissedDosePageRequest?
     @State private var shown: Shown?
     @State private var motion = Motion()
+    @State private var labelSpot = ScreenSpot()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private struct Shown {
         let id: UUID
         let content: MissedDosePageContent
         let origin: MissedDosePageOrigin?
+        let chip: MissedDoseChipTraveler?
         var onCovered: (() -> Void)?
     }
 
@@ -116,6 +129,8 @@ private struct MissedDosePagePresenter: ViewModifier {
         var visible = false
         var contentShown = false
         var closing = false
+        /// The chip is on its way, so the page's own label waits for it.
+        var chipTravelling = false
     }
 
     func body(content: Content) -> some View {
@@ -131,7 +146,29 @@ private struct MissedDosePagePresenter: ViewModifier {
                             fill: motion.grown ? MissedDosePageStyle.background : shown.origin?.fill ?? MissedDosePageStyle.background,
                             topBleed: GrowingSurfaceShape.bleed
                         ) {
-                            MissedDosePage(content: shown.content, shown: motion.contentShown, close: close)
+                            MissedDosePage(
+                                content: shown.content,
+                                shown: motion.contentShown,
+                                labelHandedOff: motion.chipTravelling,
+                                labelSpot: labelSpot,
+                                close: close
+                            )
+                        }
+                        .overlay(alignment: .topLeading) {
+                            // Always there while the page is up, so its progress follows the
+                            // surface from the first frame; it shows only while it travels.
+                            if let chip = shown.chip, chipTravels(shown),
+                               let from = frame(of: chip.spot, in: proxy), let to = frame(of: labelSpot, in: proxy) {
+                                MissedDoseChipTravel(
+                                    progress: motion.grown ? 1 : 0,
+                                    from: from.origin,
+                                    to: to.origin,
+                                    chip: chip.chip,
+                                    label: shown.content.label
+                                )
+                                .opacity(motion.chipTravelling ? 1 : 0)
+                                .allowsHitTesting(false)
+                            }
                         }
                         .opacity(motion.visible ? 1 : 0)
                     }
@@ -147,7 +184,7 @@ private struct MissedDosePagePresenter: ViewModifier {
                 }
                 guard new.id != shown?.id else { return }
                 shown?.onCovered?()
-                shown = Shown(id: new.id, content: new.content(), origin: new.origin, onCovered: new.onCovered)
+                shown = Shown(id: new.id, content: new.content(), origin: new.origin, chip: new.chip, onCovered: new.onCovered)
                 motion = Motion()
             }
     }
@@ -156,9 +193,19 @@ private struct MissedDosePagePresenter: ViewModifier {
 
     /// The origin's frame in the overlay's space. Nil while calm, so the page stays full size.
     private func originFrame(of shown: Shown, in proxy: GeometryProxy) -> CGRect? {
-        guard !isCalm, let frame = shown.origin?.spot.frame, frame.width > 0, frame.height > 0 else { return nil }
+        guard !isCalm, let spot = shown.origin?.spot else { return nil }
+        return frame(of: spot, in: proxy)
+    }
+
+    private func frame(of spot: ScreenSpot, in proxy: GeometryProxy) -> CGRect? {
+        guard let frame = spot.frame, frame.width > 0, frame.height > 0 else { return nil }
         let overlay = proxy.frame(in: .global).origin
         return frame.offsetBy(dx: -overlay.x, dy: -overlay.y)
+    }
+
+    /// The chip travels only with a surface to travel with, and only when both ends are known.
+    private func chipTravels(_ shown: Shown) -> Bool {
+        !isCalm && shown.origin?.spot.frame != nil && shown.chip?.spot.frame != nil
     }
 
     private func grow() {
@@ -173,8 +220,20 @@ private struct MissedDosePagePresenter: ViewModifier {
             }
             return
         }
+        guard chipTravels(shown), !motion.chipTravelling else { return surface(shown) }
+        // The chip goes on first, where it stands, so it rides the spring from its own frame.
+        motion.chipTravelling = true
+        DispatchQueue.main.async { surface(shown) }
+    }
+
+    private func surface(_ shown: Shown) {
+        guard self.shown?.id == shown.id, !motion.closing else { return }
         withAnimation(GrowingSurfaceMotion.contentOut) { motion.visible = true }
-        withAnimation(PillieMotion.animation(for: .surfaceOpen)) { motion.grown = true }
+        withAnimation(PillieMotion.animation(for: .surfaceOpen)) { motion.grown = true } completion: {
+            // The chip has become the label: the page's own takes its place, pixel for pixel.
+            guard self.shown?.id == shown.id, !motion.closing else { return }
+            motion.chipTravelling = false
+        }
         motion.contentShown = true
         DispatchQueue.main.asyncAfter(deadline: .now() + Self.landed) { cover(shown.id) }
     }
@@ -206,11 +265,49 @@ private struct MissedDosePagePresenter: ViewModifier {
             return
         }
         motion.contentShown = false
+        // The label leaves as the chip again, on the surface's way back.
+        motion.chipTravelling = chipTravels(shown)
         withAnimation(PillieMotion.animation(for: .surfaceClose).delay(GrowingSurfaceMotion.contentOutDuration)) {
             motion.grown = false
         } completion: {
             guard self.shown?.id == id else { return }
             withAnimation(GrowingSurfaceMotion.contentOut) { motion.visible = false } completion: { finish() }
         }
+    }
+}
+
+
+/// The chip on its way between the card and the page (MOTION.md, "A card grows into a
+/// screen"): it rides the surface's own progress and cross-fades into the label while it is
+/// still small, so it lands as the label and leaves as the chip.
+private struct MissedDoseChipTravel: View, Animatable {
+    var progress: CGFloat
+    let from: CGPoint
+    let to: CGPoint
+    let chip: MissedDoseChip
+    let label: String
+
+    @Environment(\.locale) private var locale
+
+    var animatableData: CGFloat {
+        get { progress }
+        set { progress = newValue }
+    }
+
+    var body: some View {
+        // The label is in by 70% of the way; the chip is gone by then.
+        let label = min(1, max(0, (progress - 0.3) / 0.4))
+        ZStack(alignment: .topLeading) {
+            HomeHeaderPillFace(face: .chip(chip), locale: locale)
+                .fixedSize()
+                .opacity(1 - label)
+            MissedDosePageLabelText(text: self.label)
+                .fixedSize()
+                .opacity(label)
+        }
+        .offset(
+            x: from.x + (to.x - from.x) * progress,
+            y: from.y + (to.y - from.y) * progress
+        )
     }
 }

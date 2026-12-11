@@ -56,13 +56,6 @@ struct HomePackCard: View {
             locale: locale
         )
         let takeInHeader = dynamicTypeSize.isAccessibilitySize
-        // The next pack's own line is the new pack line below.
-        let lateLine = showsNextPack ? nil : MissedDoseLateLine.resolve(
-            standing: store.doseStanding(on: today),
-            checkIn: store.checkIn(on: today),
-            grace: .current,
-            now: PillieClock.now
-        )
         // The hollow look and what its tiles do are read together, so a tile is a button
         // exactly when it is drawn hollow (board 3B).
         let hollowTaps = showsNextPack ? [:] : store.hollowPillTaps
@@ -80,48 +73,35 @@ struct HomePackCard: View {
             TimelineView(.everyMinute) { _ in
                 let question = askedRun.map(PillQuestion.pills) ?? store.pillQuestion
                 let asksAboutPills = if case .pills = question { true } else { false }
-                // The line leaves at midnight on its own, because this reads the clock
-                // again each minute.
+                // The chip counts the hours and leaves at midnight on its own, because this
+                // reads the clock again each minute. The next pack has no late dose of its own.
+                let lateLine = showsNextPack ? nil : MissedDoseLateLine.resolve(
+                    standing: store.doseStanding(on: today),
+                    checkIn: store.checkIn(on: today),
+                    reminder: store.reminderClock.reminder(on: today),
+                    grace: .current,
+                    now: PillieClock.now
+                )
                 let line = PillCardLine.resolve(
                     late: lateLine,
                     missed: missedLine,
                     newPackDueDayNotStarted: store.newPackDueDayNotStarted
                 )
+                let chip = MissedDoseChip.pill(line)
                 let shown = progress.covering(missedPills: asksAboutPills || line?.coversMissedPills == true)
                 VStack(alignment: .leading, spacing: 16) {
-                    VStack(alignment: .leading, spacing: 10) {
-                        HomePackHeader(
-                            title: shown.title(locale: locale),
-                            line: shown.line(
-                                dueTag: newPackTag(question) ?? dueTag,
-                                reminderTime: reminderTime,
-                                takenTime: store.takenAt(on: today).map(takenTime),
-                                locale: locale
-                            ),
-                            onExplainLate: lateExplainer(shown, pack: pack).map { built in { explainer = built } },
-                            onChangeType: { showsPackSheet = true },
-                            onStartNew: { showsNewPackConfirmation = true }
-                        )
-                        switch line {
-                        case .late(let late):
-                            MissedDoseLine(text: late.text(locale: locale), label: .yourPill) {
-                                openMissedDosePage($0)
-                            }
-                        case .missed(let missed):
-                            MissedDoseLine(text: missed.text, label: missed.pageLabel) {
-                                openMissedDosePage($0)
-                            }
-                        case .newPackNotStarted(let dueDay):
-                            MissedDoseLine(
-                                text: NewPackNoteContent.lineText(
-                                    dueDay: dueDay, now: PillieClock.now, calendar: .current, locale: locale
-                                ),
-                                label: .newPack(due: dueDay)
-                            ) { openMissedDosePage($0) }
-                        case nil:
-                            EmptyView()
-                        }
-                    }
+                    HomePackHeader(
+                        title: shown.title(locale: locale),
+                        line: chip.map(HomePackHeader.Line.chip) ?? shown.line(
+                            dueTag: newPackTag(question) ?? dueTag,
+                            reminderTime: reminderTime,
+                            takenTime: store.takenAt(on: today).map(takenTime),
+                            locale: locale
+                        ),
+                        onExplainLate: lateExplainer(shown, pack: pack).map { built in { explainer = built } },
+                        onChangeType: { showsPackSheet = true },
+                        onStartNew: { showsNewPackConfirmation = true }
+                    )
                     HomePillQuestionNote(question: question, onAnswer: answered(run:_:))
                     if takeInHeader, let take, take != .undo {
                         HomeTakeFooter(action: take, label: takeLabel(take, progress: progress, reminderTime: reminderTime), onTake: onTake)
@@ -294,6 +274,8 @@ struct HomePackHeader: View {
         case late(String)
         /// Taken is the one emphasised line (semibold, in the card's text colour).
         case subtitle(String, emphasized: Bool)
+        /// The ink chip, in the tag's place, whatever the slot held (missed dose).
+        case chip(MissedDoseChip)
     }
 
     let title: String
@@ -328,7 +310,9 @@ struct HomePackHeader: View {
                     }
                 }
                 lineView
-                    .transition(lineTransition)
+                    // One height for the tag, the chip and a line of words, so the pack
+                    // under the header never moves when the slot changes (board, "For the build").
+                    .frame(minHeight: Self.lineHeight, alignment: .leading)
             }
             .contentTransition(.opacity)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -376,13 +360,59 @@ struct HomePackHeader: View {
 }
 
 extension HomePackHeader {
+    /// The white tag's height with its padding above and below (7 + 32 + 4).
+    static let lineHeight: CGFloat = 43
+
     @ViewBuilder
     private var lineView: some View {
+        // The tag and the chip are one view, so going late morphs one into the other.
+        if let pill = pillFace {
+            HStack(spacing: 8) {
+                HomeHeaderPill(face: pill, tagIdentifier: "homePackDueTag")
+                    .fixedSize(horizontal: false, vertical: true)
+                    .onAppear(perform: firstReminderShown)
+                if case .chip = line, let onExplainLate {
+                    HomePackInfoButton(action: onExplainLate)
+                        .accessibilityIdentifier("homePackLateInfo")
+                        .transition(.opacity)
+                }
+            }
+            .padding(.top, 7)
+            .padding(.bottom, 4)
+        } else {
+            wordsLine
+                .transition(lineTransition)
+        }
+    }
+
+    private var pillFace: HomeHeaderPill.Face? {
         switch line {
-        case let .tag(tag, time):
-            HomeDueTagView(tag: tag, time: time)
-                .padding(.top, 7)
-                .padding(.bottom, 4)
+        case let .tag(tag, time): .tag(glyph: tag == .firstReminder ? .bell : .clock, text: tagText(tag, time: time))
+        case .chip(let chip): .chip(chip)
+        case .late, .subtitle: nil
+        }
+    }
+
+    private func firstReminderShown() {
+        if case .tag(.firstReminder, _) = line { ProductAnalyticsTelemetry.live.firstReminderStateShown() }
+    }
+
+    /// The time keeps its words together, so a long tag wraps after "Due" (ENG-253).
+    private func tagText(_ tag: HomeDueTag, time: String) -> String {
+        let unbrokenTime = time.replacingOccurrences(of: " ", with: "\u{00A0}")
+        return switch tag {
+        case .due: PillieLocalization.formatted("home.countdown.chip.due", locale: locale, arguments: unbrokenTime)
+        case .dueToday: PillieLocalization.string("home.pack.tag.due_today", locale: locale)
+        case .firstReminder: "\(PillieLocalization.string("today.first_reminder.card", locale: locale)) \(unbrokenTime)"
+        case .wasDue(let day): day
+        }
+    }
+
+    @ViewBuilder
+    private var wordsLine: some View {
+        switch line {
+        case .tag, .chip:
+            EmptyView()
         case .late(let text):
             HStack(spacing: 8) {
                 Text(text)
@@ -453,53 +483,6 @@ private struct HomePackInfoButton: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(PillieLocalization.string("home.window.info", locale: locale))
-    }
-}
-
-/// The white tag with the time: the one white thing on the coral card (board "time B").
-private struct HomeDueTagView: View {
-    let tag: HomeDueTag
-    let time: String
-
-    @Environment(\.locale) private var locale
-
-    var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 6) {
-            PillieIcon(tag == .firstReminder ? .bell : .clock, tone: .ink, size: 16)
-                .alignmentGuide(.firstTextBaseline) { $0[.bottom] - $0.height * 0.14 }
-            text
-                .font(.pillie(16, weight: .bold))
-                .foregroundStyle(PillieTheme.textPrimary)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(.vertical, 6)
-        .padding(.leading, 9)
-        .padding(.trailing, 13)
-        .background(CappedCapsule(maxRadius: 28).fill(.white))
-        .padding(.leading, -2)
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("homePackDueTag")
-        .onAppear {
-            if tag == .firstReminder { ProductAnalyticsTelemetry.live.firstReminderStateShown() }
-        }
-    }
-
-    /// The time keeps its words together, so a long tag wraps after "Due" (ENG-253).
-    private var unbrokenTime: String {
-        time.replacingOccurrences(of: " ", with: "\u{00A0}")
-    }
-
-    private var text: Text {
-        switch tag {
-        case .due:
-            Text(PillieLocalization.formatted("home.countdown.chip.due", locale: locale, arguments: unbrokenTime))
-        case .dueToday:
-            Text(PillieLocalization.string("home.pack.tag.due_today", locale: locale))
-        case .firstReminder:
-            Text("\(PillieLocalization.string("today.first_reminder.card", locale: locale)) \(unbrokenTime)")
-        case .wasDue(let day):
-            Text(day)
-        }
     }
 }
 
@@ -584,8 +567,8 @@ struct HomeTakeFooter: View {
                     .padding(.horizontal, 20)
                     .padding(.vertical, 12)
                     .frame(maxWidth: .infinity, minHeight: 54)
-                    .background(CappedCapsule(maxRadius: 28).fill(PillieTheme.dark))
-                    .contentShape(CappedCapsule(maxRadius: 28))
+                    .background(PillieCappedCapsule(maxRadius: 28).fill(PillieTheme.dark))
+                    .contentShape(PillieCappedCapsule(maxRadius: 28))
                 }
                 .buttonStyle(HomeTakeButtonStyle())
                 .accessibilityIdentifier("homeTakeButton")
@@ -603,15 +586,6 @@ private struct HomeTakeButtonStyle: ButtonStyle {
         configuration.label
             .scaleEffect(configuration.isPressed && !reduceMotion ? 0.97 : 1)
             .animation(PillieMotion.animation(for: .quick, accessibilityReduceMotion: reduceMotion), value: configuration.isPressed)
-    }
-}
-
-/// A capsule while it is one line tall; taller, its corners stop at `maxRadius`.
-private struct CappedCapsule: Shape {
-    let maxRadius: CGFloat
-
-    func path(in rect: CGRect) -> Path {
-        RoundedRectangle(cornerRadius: min(rect.height / 2, maxRadius), style: .continuous).path(in: rect)
     }
 }
 

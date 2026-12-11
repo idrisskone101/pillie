@@ -17,7 +17,7 @@ sleep 1
 shot 3a-page
 tap --id missedDoseClose
 gone id missedDoseClose 10
-wait id missedDoseLine 10
+wait id missedDoseChip 10
 expect text "Pill 9 missed yesterday"
 expect text "Where to check"
 expect-not id missedDoseNote
@@ -27,13 +27,13 @@ sleep 1
 shot 3a-line
 
 # The line opens the same page again.
-tap --id missedDoseLine
+tap --id missedDoseChip
 wait id missedDoseClose 10
 expect text "Pill 9"
 sleep 1
 shot 3a-line-reopens
 tap --id missedDoseClose
-wait id missedDoseLine 10
+wait id missedDoseChip 10
 
 # 3B: the next day the line is gone, and pill 9 is hollow with a tap that opens the page.
 # `X` is a day with nothing logged and "Missed it" already answered.
