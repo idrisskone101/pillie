@@ -10,6 +10,8 @@ struct GardenDemoView: View {
     let appeared: Bool
     /// The screen before had its dark button where Show me is: the capsule stays and only its words change.
     let buttonStays: Bool
+    /// That button's words, which fade off the capsule as Show me fades onto it.
+    var leavingTitle: String?
     var opensGrown = false
     let onBack: () -> Void
     let onFinish: () -> Void
@@ -302,7 +304,7 @@ struct GardenDemoView: View {
             Button {
                 send(.showMeTapped(calm: reduceMotion))
             } label: {
-                buttonTitle(GardenDemoCopyKey.showMe.string(locale: locale))
+                buttonTitle(GardenDemoCopyKey.showMe.string(locale: locale), over: buttonStays ? leavingTitle : nil)
             }
             .buttonStyle(.pillieDark)
             .background {
@@ -338,8 +340,9 @@ struct GardenDemoView: View {
         }
     }
 
-    /// Where the button stayed from the screen before, its words fade in on it once that screen's are gone.
-    private func buttonTitle(_ words: String) -> some View {
+    /// Where the button stayed from the screen before, that screen's words fade off it with the
+    /// screen, and its own fade in once they are gone.
+    private func buttonTitle(_ words: String, over leaving: String? = nil) -> some View {
         Text(words)
             .opacity(entered || !buttonStays ? 1 : 0)
             .animation(
@@ -347,6 +350,15 @@ struct GardenDemoView: View {
                     .delay(GardenDemoTiming.labelIn),
                 value: entered
             )
+            .overlay {
+                if let leaving {
+                    Text(leaving)
+                        .fixedSize()
+                        .opacity(entered ? 0 : 1)
+                        .animation(.linear(duration: GardenDemoTiming.handoverFade), value: entered)
+                        .accessibilityHidden(true)
+                }
+            }
     }
 
     /// The halo round Show me breathes once it is in. Under Reduce Motion it holds still.

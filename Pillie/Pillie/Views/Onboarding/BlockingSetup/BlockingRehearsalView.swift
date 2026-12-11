@@ -144,6 +144,7 @@ struct BlockingRehearsalView: View {
                         chrome: chrome(for: .garden, in: content),
                         appeared: appeared,
                         buttonStays: state.gardenFollowsPicks,
+                        leavingTitle: chrome(for: .picks, in: content).primary?.title,
                         opensGrown: opensGardenGrown,
                         onBack: { send(.gardenBackTapped) },
                         onFinish: { send(.gardenFinished) }
@@ -154,6 +155,9 @@ struct BlockingRehearsalView: View {
                     page(stage == .shake ? .ask : stage, isLive: stage != .shake, script: script, content: content)
                         .accessibilityHidden(stage == .shake)
                         .transition(Self.handover)
+                        // Named, or the page drops behind the background the moment it
+                        // leaves and vanishes instead of fading under the garden.
+                        .zIndex(0.25)
                 }
 
                 if coverIsUp {
