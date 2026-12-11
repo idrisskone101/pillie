@@ -5,7 +5,9 @@ Localizable keys go through apply-garden-missed-copy.py. The trial line goes int
 Commerce.xcstrings next to onboarding.blocking_setup.trial_line, with its
 `.active_days` variant (TrialDayRule.copyKey), and must take the same shape per
 locale as that line: the same plural categories, or a plain string where it has
-one. locked-copy.json gets the en/de/it values. Rerunning gives the same files.
+one. locked-copy.json gets the en/de/it values. A Localizable key under
+onboarding.garden_demo. that the JSON no longer lists is removed, with its
+locked entries. Rerunning gives the same files.
 
     python3 Pillie/scripts/copy-rewrite/apply-garden-demo-copy.py
 """
@@ -25,6 +27,7 @@ LOCKED = HERE / "locked-copy.json"
 TRIAL_MODEL = "onboarding.blocking_setup.trial_line"
 ACTIVE_SUFFIX = ".active_days"
 ISSUE = "garden-demo"
+PREFIX = "onboarding.garden_demo."
 LOCKED_LANGS = ("en", "de", "it")
 
 
@@ -93,11 +96,20 @@ def locked_entries(copy: dict) -> list[dict]:
     return entries
 
 
+def remove_dropped(copy: dict) -> list[str]:
+    catalog = json.loads(LOCALIZABLE.read_text(encoding="utf-8"))
+    dropped = sorted(key for key in catalog["strings"] if key.startswith(PREFIX) and key not in copy["keys"])
+    for key in dropped:
+        del catalog["strings"][key]
+    if dropped:
+        LOCALIZABLE.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return dropped
+
+
 def write_locked(copy: dict) -> None:
     data = json.loads(LOCKED.read_text(encoding="utf-8"))
     fresh = locked_entries(copy)
-    keys = {(entry["table"], entry["key"]) for entry in fresh}
-    data["entries"] = [entry for entry in data["entries"] if (entry["table"], entry["key"]) not in keys] + fresh
+    data["entries"] = [entry for entry in data["entries"] if entry.get("issue") != ISSUE] + fresh
     LOCKED.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
@@ -109,8 +121,9 @@ def main() -> int:
     if problems:
         print("\n".join(problems), file=sys.stderr)
         return 1
+    dropped = remove_dropped(copy)
     write_locked(copy)
-    print(f"wrote 2 Commerce keys and {len(copy['keys']) + 2} locked entries")
+    print(f"wrote 2 Commerce keys and {len(copy['keys']) + 2} locked entries, removed {len(dropped)} keys")
     return 0
 
 
