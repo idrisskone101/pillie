@@ -28,7 +28,7 @@ tap --id developerScenario.packComplete
 wait id settingsLanguageRow 10
 # Confirms we're back on Settings (the developer sheet is gone) before
 # switching tabs.
-tap --label Today
+tap --id tabBarToday
 wait label "Your streak, 21" 10  # the header chip after a fully elapsed 21/7 pack (DebugQA packComplete)
 # today.pack.start_new.confirm (en), Localizable.xcstrings.
 # TodayActionState.swift:9,21-24,42-43: a fully-elapsed pack makes

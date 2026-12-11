@@ -128,7 +128,12 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   `#plusSetupStep_<name>`, buttons `#plusSetupSkip` / `#plusSetupPrimary`,
   and Done `#plusSetupDone`. While the trial runs, the strip replaces the
   "You haven't set up app blocking yet" card.
-- `today-missed-dose-page` (ENG-315, behind `MissedDoseSwitch`, off until
+- `flows/missed-dose-matrix.flow` (ENG-323): the edge pass the other missed dose flows
+  leave out. German and Finnish at the largest text size (the pill question,
+  then the page for a country with no link), New Zealand for a pill
+  (Healthify) and a ring (no link), and "Your pill" for a country the link
+  table has no row for.
+- `today-missed-dose-page` (ENG-315, behind `MissedDoseSwitch`, on since
   ENG-323): "It happens. Here's where to check." Names what was missed, then
   one white ticket with a row per public source for the country and method
   (`#missedDoseSource.<url>`, opens Safari), "Ask a pharmacist", the leaflet
@@ -146,9 +151,26 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   would; `#missedDoseNoteNo` keeps them missed, counts the day for the garden
   and opens the missed dose page. Debug link
   `pillie://debug/missed-dose/pill?log=TTTTTTTMM` (`T` checked in, `M`
-  nothing logged, one letter per day from pill 1; `kind=none` for a week with
-  no pills).
-- `today-new-pack-late` (ENG-320, behind `MissedDoseSwitch`, off until
+  nothing logged, `X` nothing logged and answered "Missed it", one letter per
+  day from pill 1; `kind=none` for a week with no pills).
+- `today-missed-dose-after-answer` (ENG-322, behind `MissedDoseSwitch`, on
+  since ENG-323): after "Missed it" the pill card's one line slot holds
+  `#missedDoseLine` "Pill 9 missed yesterday" (then "on Wednesday", then "on
+  Sep 30"; "Pills 8 and 9 missed", "Pills 14 to 17 missed") with "Where to
+  check" reopening the page. It leaves at midnight and never comes back the
+  next day. That slot is `PillCardLine`: today's late line (ENG-319) first,
+  then this one, then a new pack that was never started (ENG-320); while this
+  one shows, the header drops its own "Pill N not checked in yesterday". From
+  the next day a hollow pill is its own way in (`PillStore.hollowPillTaps`):
+  a day answered "Missed it" opens the page for that pill, and a day the
+  rules let go asks its question again inside the card, where "Took it" goes
+  through the same answer path as the note. A day corrected to taken in
+  History stops being hollow and stops taking taps. `#homePackWhereToCheck`
+  in the pack menu and `#settingsMissedDoseRow` in Settings reach the page
+  with no dose named ("Your pill", "Your patch", "Your ring"), and those two
+  bring it up from below rather than growing it out of a card. `log=…X…` on
+  the pill debug link seeds a day already answered "Missed it".
+- `today-new-pack-late` (ENG-320, behind `MissedDoseSwitch`, on since
   ENG-323): once the due day's window closes with no pack started, the pill
   card draws the next pack, replaces the due time with "Was due yesterday"
   (then the weekday, then the date) and asks "Did you start your new pack on
@@ -162,7 +184,7 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   `pillie://debug/missed-dose/new-pack?late=1&active=21&break=7&answer=not`
   (`late` is how many days ago the pack was due, `answer=not` answers it
   already). Pin the clock with `/fixed-now` first, past the reminder hour.
-- `today-late-three-hours` (ENG-319, behind `MissedDoseSwitch`, off until
+- `today-late-three-hours` (ENG-319, behind `MissedDoseSwitch`, on since
   ENG-323): a dose reads on time for three hours after its reminder
   (`LateGrace.threeHours`). Until then the card keeps its colour and its due
   tag, with no Late tag. At three hours the amber card, the Late tag and the
@@ -265,6 +287,19 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   old "not checked in yesterday" line with the switch off.
 - `flows/missed-dose-pill-question-large-text.flow` — the note at the largest
   text size with its answers stacked.
+- `flows/missed-dose-after-answer.flow` — board 3A, 3B and 3C: "Missed it"
+  leaving "Pill 9 missed yesterday" in the card's line slot for the rest of
+  the day, the line reopening the page, the next day with the line gone and
+  pill 9 hollow and tappable straight to the page (`log=…X…`), then nine
+  pills in a row where no note asks: a tap on pill 8 brings its own question
+  back and "Took it" fills it, through to History. Ends with the switch off.
+- `flows/missed-dose-ways-in.flow` — board 3D, 3E, 3F and 3G: the pack menu
+  row `#homePackWhereToCheck`, the Settings row `#settingsMissedDoseRow` with
+  its country sub-line, the page as "Your pill" from both, History's
+  `#historyWhereToCheck` on a missed day and the correction to taken that
+  clears it, then the menu and Settings rows on a patch and a ring routine.
+- `flows/missed-dose-after-answer-large-text.flow` — the line, a tapped
+  hollow pill, the Settings row and the History row at the largest text size.
 - `flows/missed-dose-new-pack-late.flow` — board 4E and 4F: Monday 2 Nov 2026
   08:05 with the pack due Sunday, the question with no take button, then
   "Yes, on Sunday" leaving pill 2 for today, the streak chip and History.

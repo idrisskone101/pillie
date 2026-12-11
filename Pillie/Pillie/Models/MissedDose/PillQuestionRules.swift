@@ -17,11 +17,17 @@ enum PillQuestionRules {
     /// check-in starts the count again.
     static let maxPills = 7
 
+    /// A late pack start is asked about for at most seven days after its due day, as 1F stops
+    /// a pill run at seven. Past that, "Yes, on that day" would fill weeks of pills she was
+    /// never asked about, so the card keeps its "Was due" tag and asks nothing (ENG-323).
+    static let maxNewPackDaysBack = 7
+
     /// The question to show at `now`, or `.none`.
     ///
     /// `log` holds one entry per day, in any order; `lateStart` is a new pack whose due day
     /// passed with no pack started on it. A late pack start comes first, so Home shows it
-    /// instead of a pill question, and it waits for the answer with no time limit (board 4E).
+    /// instead of a pill question, and it waits for the answer for up to seven days (board 4E,
+    /// capped in ENG-323).
     /// Among pill questions the newest run comes first: answer it and the next call returns
     /// the one before it.
     static func question(
@@ -34,6 +40,7 @@ enum PillQuestionRules {
         // The due day is asked about once its own window closes, as a missed pill is.
         if let lateStart, !lateStart.isAnswered,
            let closes = clock.deadline(for: lateStart.dueDay), now >= closes,
+           daysBack(from: lateStart.dueDay, now: now, clock: clock) <= maxNewPackDaysBack,
            lasts(past: lateStart.dueDay, in: days, now: now, clock: clock) {
             return .newPack(dueDay: lateStart.dueDay)
         }
@@ -47,6 +54,17 @@ enum PillQuestionRules {
                 day: gap.day,
                 wording: wording(from: gap.day, to: clock.liveDay(at: now), calendar: clock.calendar)
             )
+        )
+    }
+
+    /// The one-pill question a tap on a hollow pill brings back (ENG-322, board 3C). The tap
+    /// is its reason, so nothing here decides whether today would ask it: the caller has
+    /// already found the day open with its window closed.
+    static func question(pill: Int, on day: Date, now: Date, clock: ReminderClock) -> PillQuestionRun {
+        PillQuestionRun(
+            pills: pill...pill,
+            day: day,
+            wording: wording(from: day, to: clock.liveDay(at: now), calendar: clock.calendar)
         )
     }
 
@@ -91,6 +109,15 @@ enum PillQuestionRules {
 
     /// A question lives until the end of the day of the first check-in after `day`. With no
     /// check-in after it, it lives until she answers.
+    private static func daysBack(from day: Date, now: Date, clock: ReminderClock) -> Int {
+        let calendar = clock.calendar
+        return calendar.dateComponents(
+            [.day],
+            from: calendar.startOfDay(for: day),
+            to: calendar.startOfDay(for: clock.liveDay(at: now))
+        ).day ?? 0
+    }
+
     private static func lasts(
         past day: Date,
         in days: [PillQuestionDay],

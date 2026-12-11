@@ -404,6 +404,11 @@ struct HistoryMonthSlideHost: View {
             }
             selectedDay = content
         }
+        // A missed day's card carries "Where to check" (ENG-322). On an open month that pushes
+        // its answers under the tab capsule, so the month folds to its week to give the card room.
+        if content?.whereToCheck != nil, !fold.isFolded, !fold.isSettling {
+            fold.toggle(reduceMotion: foldsWithoutMotion)
+        }
     }
 
     // MARK: - The shown week
@@ -709,7 +714,7 @@ private struct CommittedMonth: Equatable {
         weekCount: 5,
         doneCount: 0,
         missedCount: 0,
-        slot: .today(.init(date: "", title: nil, detail: nil, mark: .pillTile("PackTileActive"), ring: .today, correction: nil)),
+        slot: .today(.init(date: "", title: nil, detail: nil, mark: .pillTile("PackTileActive"), ring: .today, correction: nil, whereToCheck: nil)),
         isCurrent: true,
         isBeforeStart: false
     )

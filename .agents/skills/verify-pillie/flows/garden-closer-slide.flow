@@ -1,0 +1,75 @@
+# Sliding along a shelf up close, with the frame watch on. Shelf 2 of a half-planted wall, its
+# middle pot in the middle (dots "3/5"). Read the frames with `Pillie/scripts/frame-watch.py
+# <flow folder>`; the shots after each lift show which pot the shelf rests on.
+#
+# 1. A slow drag along the board, 60 pt to the left, that stops for half a second before it lifts.
+#    A finger that stopped is not a flick: the shelf stays on the middle pot.
+# 2. The same drag high in the empty air above the plants. It slides the shelf the same way.
+# 3. A flick to the left across the air brings the next pot on the right to the middle.
+# 4. Back and forth along the board, slow and quick, for the frame watch.
+launch -PillieFrameWatch 1
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+
+openurl "pillie://debug/garden?shelves=4&planted=20"
+wait id gardenPot19 10
+sleep 2
+tap --id gardenPot7
+wait id gardenCloserDots 10
+sleep 3
+log start
+
+touch -x 260 -y 600 --down
+sleep 0.05
+touch -x 250 -y 600 --down
+sleep 0.016
+touch -x 240 -y 600 --down
+sleep 0.016
+touch -x 230 -y 600 --down
+sleep 0.016
+touch -x 220 -y 600 --down
+sleep 0.016
+touch -x 210 -y 600 --down
+sleep 0.016
+touch -x 200 -y 600 --down
+sleep 0.5
+touch -x 200 -y 600 --up
+sleep 1.5
+shot board-drag-stopped
+expect id gardenCloserDots
+
+touch -x 260 -y 260 --down
+sleep 0.05
+touch -x 250 -y 260 --down
+sleep 0.016
+touch -x 240 -y 260 --down
+sleep 0.016
+touch -x 230 -y 260 --down
+sleep 0.016
+touch -x 220 -y 260 --down
+sleep 0.016
+touch -x 210 -y 260 --down
+sleep 0.016
+touch -x 200 -y 260 --down
+sleep 0.5
+touch -x 200 -y 260 --up
+sleep 1.5
+shot air-drag-stopped
+
+swipe --start-x 300 --start-y 260 --end-x 180 --end-y 260 --duration 0.12
+sleep 1.5
+shot air-flick
+
+swipe --start-x 330 --start-y 600 --end-x 80 --end-y 600 --duration 0.8
+sleep 1.2
+swipe --start-x 80 --start-y 600 --end-x 330 --end-y 600 --duration 0.8
+sleep 1.2
+swipe --start-x 300 --start-y 600 --end-x 200 --end-y 600 --duration 0.12
+sleep 1.2
+swipe --start-x 200 --start-y 600 --end-x 300 --end-y 600 --duration 0.12
+sleep 3
+log stop
+shot after
+
+tap --id gardenCloserBack
+gone id gardenCloserTitle 10

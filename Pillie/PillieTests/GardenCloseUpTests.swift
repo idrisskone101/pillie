@@ -59,7 +59,7 @@ struct GardenCloseUpTests {
         #expect(Self.closeUp.pot(column: 3) == 8)
     }
 
-    @Test("A slide let go settles on the nearest pot, and a flick goes one pot on")
+    @Test("A slide let go settles on the nearest pot, and a flick goes at least one pot on")
     func landing() {
         let closeUp = Self.closeUp
         #expect(closeUp.column(atSlide: 100) == 1)
@@ -84,6 +84,18 @@ struct GardenCloseUpTests {
         #expect(Self.near(end.offset.y, near.offset.y))
     }
 
+    @Test("A slide only moves the shelf sideways, by as much as it has come forward, so it can be drawn once and moved")
+    func slideIsAMove() {
+        let origin = CGPoint(x: 0, y: 120)
+        for travel in [0, 0.4, 1] as [CGFloat] {
+            let resting = Self.closeUp.camera(travel: travel, press: 0.5, slide: 0, column: 2, wallOrigin: origin)
+            let slid = Self.closeUp.camera(travel: travel, press: 0.5, slide: 300, column: 2, wallOrigin: origin)
+            #expect(Self.near(slid.scale, resting.scale))
+            #expect(Self.near(slid.offset.y, resting.offset.y))
+            #expect(Self.near(slid.offset.x, resting.offset.x - 300 * travel))
+        }
+    }
+
     @Test("A pressed shelf dips 3 percent about the pot under the finger")
     func dip() {
         let origin = CGPoint(x: 0, y: 120)
@@ -101,11 +113,48 @@ struct GardenCloseUpTests {
         #expect(camera.scene(CGPoint(x: 20, y: 50)) == CGPoint(x: 5, y: 40))
     }
 
-    @Test("A touch on the pots or the board slides the shelf, one above the soil is on the plants")
-    func slidesFromTheShelf() {
+    @Test("A hard flick glides on past the next pot, a gentle one goes one pot on")
+    func glide() {
         let closeUp = Self.closeUp
-        let soil = closeUp.camera(slide: 0).screen(Self.layout.soilPoint(5)).y
-        #expect(closeUp.slides(fromScreenY: soil + 20, slide: 0))
-        #expect(!closeUp.slides(fromScreenY: soil - 20, slide: 0))
+        #expect(closeUp.landing(fromSlide: 234, velocity: -1000) == 3)
+        #expect(closeUp.landing(fromSlide: 234, velocity: -2500) == 4)
+        #expect(closeUp.landing(fromSlide: 234, velocity: 2500) == 0)
+    }
+
+    @Test("Past either end the shelf gives less and less under the finger")
+    func edges() {
+        let closeUp = Self.closeUp
+        #expect(closeUp.slide(dragged: 200) == 200)
+        #expect(Self.near(closeUp.slide(dragged: -100), -48.20))
+        #expect(Self.near(closeUp.slide(dragged: 568), 516.20))
+        #expect(closeUp.slide(dragged: -5000) > -390)
+    }
+
+    @Test("A let-go shelf starts at the finger's speed, and a flick near a pot lands on it without passing it")
+    func settle() {
+        let gentle = GardenCloseUp.settle(fingerVelocity: -100, distance: 50)
+        #expect(gentle.initialVelocity == 2)
+        let flick = GardenCloseUp.settle(fingerVelocity: -3000, distance: 20)
+        #expect(Self.near(CGFloat(flick.initialVelocity), 14.96))
+        var position = -20.0, speed = flick.initialVelocity * 20, furthest = position
+        for _ in 0..<200_000 {
+            speed += (-flick.stiffness * position - flick.damping * speed) * 0.00001
+            position += speed * 0.00001
+            furthest = max(furthest, position)
+        }
+        #expect(furthest < 0.5)
+    }
+
+    @Test("A finger that stopped before it lifted is not a flick")
+    func liftSpeed() {
+        var moving = GardenFingerSpeed()
+        for step in 0...5 { moving.add(CGPoint(x: 100 + 10 * step, y: 600), at: 0.016 * Double(step)) }
+        var stopped = moving, paused = moving
+        moving.add(CGPoint(x: 150, y: 600), at: 0.08)
+        #expect(Self.near(moving.velocity(at: 0.08).dx, 625))
+        stopped.add(CGPoint(x: 150, y: 600), at: 0.13)
+        #expect(Self.near(stopped.velocity(at: 0.13).dx, 306.12))
+        paused.add(CGPoint(x: 150, y: 600), at: 0.58)
+        #expect(paused.velocity(at: 0.58) == .zero)
     }
 }

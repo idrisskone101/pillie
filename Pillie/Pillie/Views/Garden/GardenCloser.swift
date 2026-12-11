@@ -28,6 +28,8 @@ final class GardenCloser {
     /// Stored, not derived from `travel`, and changed in the same animation as `travel`: the
     /// screen only animates what it had already read, and it reads this one.
     private(set) var wallOpacity: CGFloat = 1
+    /// The wall has faded out under the shelf up close, so it need not be drawn.
+    private(set) var coversWall = false
     private(set) var showsChrome = false
     /// The travelling shelf. With calm motion it fades in up close while the wall keeps its own.
     private(set) var shelfOpacity: CGFloat = 1
@@ -46,7 +48,7 @@ final class GardenCloser {
     @ObservationIgnored var onCover: (Bool) -> Void = { _ in }
     @ObservationIgnored private var drag: Drag?
     @ObservationIgnored private var landing: Landing?
-    /// Where the shelf is drawn this frame, which trails `slide` while it settles.
+    /// Where the shelf is drawn this frame, which trails `slide` while it settles (`GardenSlideOffset`).
     @ObservationIgnored var drawnSlide: CGFloat = 0
 
     /// A finger down on a shelf that has not yet held still long enough to press it.
@@ -64,8 +66,6 @@ final class GardenCloser {
         let slides: Bool
         let startX: CGFloat
         let startSlide: CGFloat
-        var x: CGFloat
-        var velocity: CGFloat = 0
     }
 
     var closeUp: GardenCloseUp? {
@@ -171,15 +171,22 @@ final class GardenCloser {
             withAnimation(PillieMotion.animation(for: .standard, accessibilityReduceMotion: true)) {
                 shelfOpacity = 1
                 wallOpacity = 0
+            } completion: { [weak self] in
+                self?.coverWall()
             }
         } else {
-            withAnimation(.easeOut(duration: 0.12)) { wallOpacity = 0 }
+            withAnimation(.easeOut(duration: 0.12)) { wallOpacity = 0 } completion: { [weak self] in self?.coverWall() }
             withAnimation(PillieMotion.animation(for: .surfaceOpen)) {
                 travel = 1
                 press = 0
             }
         }
         showsChrome = true
+    }
+
+    private func coverWall() {
+        guard isNear, !isPinching else { return }
+        coversWall = true
     }
 
     // MARK: - Out
@@ -189,6 +196,7 @@ final class GardenCloser {
     func stepBack(on scene: GardenScene) {
         guard case .near(let closeUp) = phase else { return }
         phase = .leaving(closeUp)
+        coversWall = false
         drag = nil
         isPinching = false
         scene.liftFinger()
@@ -225,6 +233,7 @@ final class GardenCloser {
         guard phase == .leaving(closeUp) else { return }
         withoutAnimation {
             phase = .wall
+            coversWall = false
             travel = 0
             press = 0
             shelfOpacity = 1
@@ -247,44 +256,38 @@ final class GardenCloser {
 
     // MARK: - Along the shelf
 
-    /// A finger up close. One that started on the pots or the board carries the shelf along,
-    /// point for point. One that started on the plants pushes them.
+    /// A finger up close. One that lands on a plant takes hold of it and pulls it. Anywhere else,
+    /// in the air, on the pots or on the board, it carries the shelf along point for point.
     func touch(at point: CGPoint, velocity: CGVector, on scene: GardenScene) {
         guard case .near(let closeUp) = phase, !isPinching else { return }
         if drag == nil, drawnSlide != slide {
             // Caught while it settles: carry on from where it is drawn.
             withoutAnimation { slide = drawnSlide }
         }
-        var drag = drag ?? Drag(slides: closeUp.slides(fromScreenY: point.y, slide: slide), startX: point.x, startSlide: slide, x: point.x)
-        drag.x = point.x
-        drag.velocity = velocity.dx
+        let drag = drag ?? Drag(slides: !scene.takesHold(at: closeUp.camera(slide: slide).scene(point)), startX: point.x, startSlide: slide)
         self.drag = drag
-        if drag.slides {
-            slide = min(max(drag.startSlide - (point.x - drag.startX), 0), closeUp.maxSlide)
-            let nearest = closeUp.column(atSlide: slide)
-            if nearest != column {
-                column = nearest
-                scene.feedback.brush()
-            }
-        } else {
+        guard drag.slides else {
             let scale = closeUp.scale
             scene.touch(at: closeUp.camera(slide: slide).scene(point), velocity: CGVector(dx: velocity.dx / scale, dy: velocity.dy / scale))
+            return
+        }
+        slide = closeUp.slide(dragged: drag.startSlide - (point.x - drag.startX))
+        scene.slid()
+        let nearest = closeUp.column(atSlide: slide)
+        if nearest != column {
+            column = nearest
+            scene.feedback.brush()
         }
     }
 
-    /// The finger lifts. A slid shelf settles on the nearest pot, and a flick goes one pot on, unless it ruffled the plants.
-    func lift(on scene: GardenScene) {
+    /// The finger lifts at `velocity`. A slid shelf settles on the nearest pot, and a flick goes on at least one pot.
+    func lift(velocity: CGVector, on scene: GardenScene) {
         scene.liftFinger()
         if isPinching { restoreFromPinch() }
         guard case .near(let closeUp) = phase, let drag else { return }
         self.drag = nil
-        var target = column
-        if drag.slides {
-            target = closeUp.landing(fromSlide: slide, velocity: drag.velocity)
-        } else if !scene.fingerMetPlant, abs(drag.velocity) > GardenCloseUp.flick, abs(drag.x - drag.startX) > 40 {
-            target = min(max(column + (drag.velocity < 0 ? 1 : -1), 0), Garden.potsPerShelf - 1)
-        }
-        settle(on: target, of: closeUp, fingerVelocity: drag.slides ? drag.velocity : 0)
+        let target = drag.slides ? closeUp.landing(fromSlide: slide, velocity: velocity.dx) : closeUp.column(atSlide: slide)
+        settle(on: target, of: closeUp, fingerVelocity: drag.slides ? velocity.dx : 0)
         if target != column { scene.feedback.brush() }
         column = target
     }
@@ -305,13 +308,10 @@ final class GardenCloser {
             withAnimation(PillieMotion.animation(for: .surfaceClose, accessibilityReduceMotion: true)) { slide = stop }
             return
         }
-        let response = 0.42, damping = 0.9
-        let stiffness = pow(2 * .pi / response, 2)
-        let spring = Animation.interpolatingSpring(
-            stiffness: stiffness, damping: 2 * damping * stiffness.squareRoot(),
-            initialVelocity: Double(-fingerVelocity / distance)
-        )
-        withAnimation(spring) { slide = stop }
+        let spring = GardenCloseUp.settle(fingerVelocity: fingerVelocity, distance: distance)
+        withAnimation(.interpolatingSpring(stiffness: spring.stiffness, damping: spring.damping, initialVelocity: spring.initialVelocity)) {
+            slide = stop
+        }
     }
 
     // MARK: - Pinch
@@ -321,6 +321,7 @@ final class GardenCloser {
         guard case .near(let closeUp) = phase, !calmMotion else { return }
         if !isPinching {
             isPinching = true
+            coversWall = false
             drag = nil
             showsChrome = false
         }
@@ -346,6 +347,8 @@ final class GardenCloser {
         withAnimation(PillieMotion.animation(for: .surfaceClose, accessibilityReduceMotion: calmMotion)) {
             travel = 1
             wallOpacity = 0
+        } completion: { [weak self] in
+            self?.coverWall()
         }
         isPinching = false
         column = closeUp.column(atSlide: slide)

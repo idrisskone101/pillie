@@ -1,25 +1,25 @@
-# The missed dose switch (ENG-313). A fresh install has it off, and Home shows nothing new.
-# The developer menu holds its toggle, off. The debug link turns it on and off again; the
-# toggle follows. Ends with the switch off, as every build ships until ENG-323.
+# The missed dose switch (ENG-313), on since ENG-323. A fresh install has it on, and the
+# developer menu holds its toggle, on. The debug link turns it off and on again; the toggle
+# follows. Ends with the switch on, as every build ships.
 fresh
 launch
 wait text "Get started" 15
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
-shot home-switch-off
+shot home-switch-on
 
 tap --label Settings
-wait id settingsDeveloperMenuRow
+wait id settingsMissedDoseRow 10
 gesture scroll-down
 gesture scroll-down
 tap --id settingsDeveloperMenuRow
 wait id developerMissedDoseSwitch 10
-shot developer-menu-switch-off
-
-openurl pillie://debug/missed-dose?switch=on
-sleep 2
 shot developer-menu-switch-on
 
 openurl pillie://debug/missed-dose?switch=off
 sleep 2
-shot developer-menu-switch-off-again
+shot developer-menu-switch-off
+
+openurl pillie://debug/missed-dose?switch=on
+sleep 2
+shot developer-menu-switch-on-again

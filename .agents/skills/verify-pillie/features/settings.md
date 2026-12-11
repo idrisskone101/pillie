@@ -239,6 +239,16 @@ navigation bar is hidden; the left-edge swipe still goes back.
 
 ## Driving it with flows
 
+- `flows/missed-dose-ways-in.flow` (ENG-322, board 3F, behind
+  `MissedDoseSwitch`) - `#settingsMissedDoseRow` "Missed or late dose?" sits
+  in More, directly above "Share an idea". Its sub-line reads "Where to
+  check, for <country>" where the shipped table has a page for the resolved
+  country and the method in use, else plain "Where to check". The row opens
+  the page as "Your pill", "Your patch" or "Your ring", from below rather
+  than growing out of a card, and it is gone with the switch off. The repo
+  has no HELP group, so the row joins More rather than making one.
+  `flows/missed-dose-after-answer-large-text.flow` shoots it at the largest
+  text size.
 - `flows/settings-editors.flow` - lands on Settings via `/plus-home` (so the
   Plus-gated rows show their real controls, not a `PlusUpsellSheet`), drags
   the time wheel twelve minutes later and back, steps both follow-up steppers up and

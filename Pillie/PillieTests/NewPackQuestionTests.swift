@@ -124,6 +124,16 @@ struct NewPackQuestionTests {
         }
     }
 
+    @Test func `Seven days after the due day it still asks, and on the eighth it stops`() throws {
+        try inZone {
+            #expect(try store(at("2026-11-05", 9)).pillQuestion == .newPack(dueDay: day("2026-10-29")))
+            let later = try store(at("2026-11-06", 9))
+            #expect(later.isRefillDue)
+            #expect(later.pillQuestion == .none)
+            #expect(!later.asksAboutNewPack)
+        }
+    }
+
     @Test func `On the due day itself nothing is asked yet`() throws {
         try inZone {
             let store = try store(at("2026-10-29", 9))

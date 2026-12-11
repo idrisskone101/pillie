@@ -1,13 +1,13 @@
 import Foundation
 
-/// The one switch the missed dose notice sits behind. It is off in Release until the last
-/// ticket of ENG-312. A Debug build turns it on from the developer menu or
-/// `pillie://debug/missed-dose?switch=on`.
+/// The one switch the missed dose notice sits behind. On in Release since ENG-323. A Debug
+/// build is on too, and turns it off from the developer menu or
+/// `pillie://debug/missed-dose?switch=off` to see the app without it.
 enum MissedDoseSwitch {
     #if DEBUG
     static let storageKey = "pillieDebugMissedDoseOn"
     static var isOn: Bool {
-        get { UserDefaults.standard.object(forKey: storageKey) as? Bool ?? false }
+        get { UserDefaults.standard.object(forKey: storageKey) as? Bool ?? true }
         set { UserDefaults.standard.set(newValue, forKey: storageKey) }
     }
 
@@ -21,6 +21,6 @@ enum MissedDoseSwitch {
         }
     }
     #else
-    static let isOn = false
+    static let isOn = true
     #endif
 }

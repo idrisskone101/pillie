@@ -23,7 +23,7 @@ wait text "Not now" 10
 shot plus-sheet
 tap --label "Not now"
 
-tap --label Today
+tap --id tabBarToday
 wait text Today 10
 gesture scroll-down
 expect-not id homeGardenCard

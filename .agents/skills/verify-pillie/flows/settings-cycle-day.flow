@@ -22,7 +22,7 @@ shot pill-19-picked
 tap --id cycleDaySave
 gone id cycleDayTitle
 wait label "Cycle day, Day 19"
-tap --label Today
+tap --id tabBarToday
 wait text "Pill 19 of 28"
 shot home-after-save
 

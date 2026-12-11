@@ -18,5 +18,5 @@ openurl pillie://debug/garden?days=9
 wait id gardenSeedChip 10
 sleep 1
 shot garden
-tap --label Today
+tap --id tabBarToday
 wait id developerMenuAvatarButton 5

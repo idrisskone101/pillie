@@ -396,8 +396,8 @@ struct PillieApp: App {
                     FriendRecorderPresenter.present(.intro, locale: languagePreference.locale)
                 }
                 .missedDosePage($missedDosePageRequest)
-                .environment(\.openMissedDosePage) { label in
-                    missedDosePageRequest = MissedDosePageRequest(label: label)
+                .environment(\.openMissedDosePage) { label, entrance in
+                    missedDosePageRequest = MissedDosePageRequest(label: label, entrance: entrance)
                 }
                 #if DEBUG
                 .fullScreenCover(isPresented: $showsPackCardGallery) {

@@ -17,7 +17,7 @@ gone id seedMenu 10
 tap --id gardenPot2
 wait label "Daisy, Seed" 10
 
-tap --label Today
+tap --id tabBarToday
 tap --id homeTakeButton
 wait text "Shake to check in" 10
 tap --id shakeTapToConfirmFallback

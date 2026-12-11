@@ -1,0 +1,97 @@
+# ENG-322, board 3 on Paper page Pa16: what Pillie holds on to after "Missed it".
+# 3A the line for the rest of the day and the page it reopens; 3B the next day, with the line
+# gone and the hollow pill opening the page; 3C a hollow pill the question let go, tapped to
+# bring the question back, then "Took it" filling it. Ends with the switch back on, as it ships.
+launch
+openurl pillie://debug/plus-home?lang=en
+wait id tabBarToday 15
+
+# 3A: "Missed it" on pill 9, then the page, then the line it leaves behind.
+openurl "pillie://debug/missed-dose/pill?log=TTTTTTTTM"
+wait id missedDoseNote 10
+expect text "Did you take pill 9 yesterday?"
+tap --id missedDoseNoteNo
+wait id missedDoseClose 10
+expect text "Pill 9"
+sleep 1
+shot 3a-page
+tap --id missedDoseClose
+gone id missedDoseClose 10
+wait id missedDoseLine 10
+expect text "Pill 9 missed yesterday"
+expect text "Where to check"
+expect-not id missedDoseNote
+# The header gives its line to the slot, so it never repeats the pill.
+expect-not text "not checked in yesterday"
+sleep 1
+shot 3a-line
+
+# The line opens the same page again.
+tap --id missedDoseLine
+wait id missedDoseClose 10
+expect text "Pill 9"
+sleep 1
+shot 3a-line-reopens
+tap --id missedDoseClose
+wait id missedDoseLine 10
+
+# 3B: the next day the line is gone, and pill 9 is hollow with a tap that opens the page.
+# `X` is a day with nothing logged and "Missed it" already answered.
+openurl "pillie://debug/missed-dose/pill?log=TTTTTTTTXT"
+wait id tabBarToday 10
+# Today's own late line can hold the slot, so the proof is that nothing says pill 9
+# was missed any more.
+expect-not text "Pill 9 missed"
+expect-not id missedDoseNote
+expect text "Pill 11 of 28"
+sleep 1
+shot 3b-next-day
+tap --id packTile.9
+wait id missedDoseClose 10
+expect text "Pill 9"
+sleep 1
+shot 3b-hollow-opens-page
+tap --id missedDoseClose
+gone id missedDoseClose 10
+
+# 3C: nine pills in a row is more than the note asks about (board 1F), so each hollow pill
+# takes a tap that brings its own question back inside the card.
+openurl "pillie://debug/missed-dose/pill?log=MMMMMMMMM"
+wait text "Pill 9 not checked in yesterday" 10
+expect-not id missedDoseNote
+sleep 1
+shot 3c-before-tap
+tap --id packTile.8
+wait id missedDoseNote 10
+expect text "Did you take pill 8"
+expect label "Took it"
+expect label "Missed it"
+sleep 1
+shot 3c-asked-again
+
+# "Took it" goes through the one answer path: pill 8 fills, so it is no longer asked about
+# and no longer takes a tap. A taken pill ends the run before it, so the note now asks about
+# pill 9 alone (ENG-318).
+tap --id missedDoseNoteYes
+wait text "Did you take pill 9 yesterday?" 10
+expect-not text "Did you take pill 8"
+sleep 1
+shot 3c-after-took-it
+tap --id tabBarHistory
+wait id historyDaySlot 10
+sleep 1
+shot 3c-history
+tap --id tabBarToday
+wait id tabBarToday 10
+
+# With the switch off nothing is hollow-tappable and the card keeps today's line.
+# Let the store save before the relaunch.
+sleep 3
+openurl "pillie://debug/missed-dose?switch=off"
+launch
+wait id tabBarToday 15
+expect-not text "missed yesterday"
+expect-not id missedDoseNote
+shot switch-off
+# The switch ships on (ENG-323): leave it on for the next flow.
+openurl pillie://debug/missed-dose?switch=on

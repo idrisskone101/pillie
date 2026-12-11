@@ -327,17 +327,17 @@ struct MissedDoseFoundationTests {
 
     // MARK: - Switch
 
-    @Test func theSwitchIsOffUntilADebugLinkTurnsItOn() {
+    @Test func theSwitchIsOnUntilADebugLinkTurnsItOff() {
         UserDefaults.standard.removeObject(forKey: MissedDoseSwitch.storageKey)
         defer { UserDefaults.standard.removeObject(forKey: MissedDoseSwitch.storageKey) }
-        #expect(!MissedDoseSwitch.isOn)
+        #expect(MissedDoseSwitch.isOn)
 
-        MissedDoseSwitch.open(URL(string: "pillie://debug/missed-dose?switch=on")!)
-        #expect(MissedDoseSwitch.isOn)
-        MissedDoseSwitch.open(URL(string: "pillie://debug/missed-dose")!)
-        #expect(MissedDoseSwitch.isOn)
         MissedDoseSwitch.open(URL(string: "pillie://debug/missed-dose?switch=off")!)
         #expect(!MissedDoseSwitch.isOn)
+        MissedDoseSwitch.open(URL(string: "pillie://debug/missed-dose")!)
+        #expect(!MissedDoseSwitch.isOn)
+        MissedDoseSwitch.open(URL(string: "pillie://debug/missed-dose?switch=on")!)
+        #expect(MissedDoseSwitch.isOn)
     }
 }
 #endif

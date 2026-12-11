@@ -14,6 +14,7 @@ struct SettingsView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
     @Environment(\.openURL) private var openURL
+    @Environment(\.openMissedDosePage) private var openMissedDosePage
     /// Nil while the garden switch is off.
     @Environment(GardenStore.self) private var gardenStore: GardenStore?
     @State private var appeared = false
@@ -84,6 +85,10 @@ struct SettingsView: View {
                     .modifier(FadeInUp(appeared: appeared, delay: 0.25))
                 moreSection
                     .modifier(FadeInUp(appeared: appeared, delay: 0.25))
+                if MissedDoseSwitch.isOn {
+                    helpSection
+                        .modifier(FadeInUp(appeared: appeared, delay: 0.25))
+                }
                 #if DEBUG
                 developerSection
                     .modifier(FadeInUp(appeared: appeared, delay: 0.25))
@@ -355,8 +360,8 @@ struct SettingsView: View {
                     open(.language)
                 }
                 .accessibilityIdentifier("settingsLanguageRow")
-                SettingsRowDivider()
                 if let release = WhatsNewCatalog.latest(atOrBelow: WhatsNewSeenVersion.current()) {
+                    SettingsRowDivider()
                     SettingsNavigationRow(glyph: .star, title: string("settings.whats_new.title")) {
                         let response = settingsFeedback.openRow(accessibilityReduceMotion: accessibilityReduceMotion)
                         withAnimation(response.motionProfile.animation) {
@@ -364,22 +369,66 @@ struct SettingsView: View {
                         }
                     }
                     .accessibilityIdentifier("settingsWhatsNewRow")
+                }
+                if !MissedDoseSwitch.isOn {
                     SettingsRowDivider()
-                }
-                SettingsNavigationRow(glyph: .bulb, title: string("settings.support.suggestion")) {
-                    openMailOrFallback(OpenLine.mailURL(for: .suggestion, locale: locale))
-                    ProductAnalyticsTelemetry.live.openLineSuggestionTapped()
-                }
-                SettingsRowDivider()
-                SettingsNavigationRow(glyph: .flag, title: string("settings.support.issue_report")) {
-                    // Diagnostics are gathered live here and injected as plain
-                    // values; `OpenLine` composes a deterministic body that
-                    // carries device/app info only, never routine data.
-                    openMailOrFallback(OpenLine.mailURL(for: .issueReport(.current()), locale: locale))
-                    ProductAnalyticsTelemetry.live.openLineIssueReportTapped()
+                    contactRows
                 }
             }
         }
+    }
+
+    /// Board 3F: with the missed dose notice on, the contact rows move under HELP beside
+    /// "Missed or late dose?". With it off, Settings reads as it always has.
+    private var helpSection: some View {
+        section("settings.section.help") {
+            SettingsCard {
+                let entry = missedDoseEntryPoint
+                SettingsNavigationRow(
+                    glyph: .info,
+                    title: string("missed_dose.settings.title"),
+                    subtitle: entry.subtitle
+                ) {
+                    openMissedDosePage(entry.pageLabel, .sheet)
+                }
+                .accessibilityIdentifier("settingsMissedDoseRow")
+                SettingsRowDivider()
+                contactRows
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var contactRows: some View {
+        SettingsNavigationRow(glyph: .bulb, title: string("settings.support.suggestion")) {
+            openMailOrFallback(OpenLine.mailURL(for: .suggestion, locale: locale))
+            ProductAnalyticsTelemetry.live.openLineSuggestionTapped()
+        }
+        SettingsRowDivider()
+        SettingsNavigationRow(glyph: .flag, title: string("settings.support.issue_report")) {
+            // Diagnostics are gathered live here and injected as plain
+            // values; `OpenLine` composes a deterministic body that
+            // carries device/app info only, never routine data.
+            openMailOrFallback(OpenLine.mailURL(for: .issueReport(.current()), locale: locale))
+            ProductAnalyticsTelemetry.live.openLineIssueReportTapped()
+        }
+    }
+
+    /// Board 3F: the row opens the page for the method in use, and its sub-line names the
+    /// country only where a source there has a page.
+    private var missedDoseEntryPoint: MissedDoseEntryPoint {
+        let method = store.pack.method
+        let country = MissedDoseCountry.current
+        return MissedDoseEntryPoint(
+            method: method,
+            sources: MissedDoseLinkTable.shipped.sources(
+                country: country,
+                task: MissedDoseEntryPoint.pageLabel(for: method).task,
+                language: locale.language.languageCode?.identifier
+            ),
+            country: country,
+            locale: locale
+        )
     }
 
     #if DEBUG

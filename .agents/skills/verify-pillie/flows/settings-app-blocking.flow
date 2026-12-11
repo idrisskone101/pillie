@@ -97,7 +97,7 @@ wait id settingsAppBlockingRow
 
 # The sheet form from the Home card, nothing picked, then picked.
 openurl "pillie://debug/blocking-picks?picks=0"
-tap --label Today
+tap --id tabBarToday
 wait id homeBlockingStatusCardCTA 10
 tap --id homeBlockingStatusCardCTA
 wait id blockedAppsNothingPicked

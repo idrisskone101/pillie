@@ -26,6 +26,12 @@ struct HomePackCard: View {
     @State private var showsResetConfirmation = false
     @State private var heldTaken: Bool?
     @State private var explainer: DoseWindowExplainer?
+    /// The run she last answered "Missed it" and when. `MissedDoseAnswer` keeps no time, and
+    /// the line is a reaction to what she just did, so it lives no longer than this run of
+    /// the app (ENG-321 made the same call for the cycle card's row).
+    @State private var answeredMissed: (run: PillQuestionRun, at: Date)?
+    /// A hollow pill she tapped, so that pill's question is back inside the card (board 3C).
+    @State private var askedDay: Date?
     private let homeFeedback = HomeActionInteractionFeedback()
 
     var body: some View {
@@ -57,17 +63,31 @@ struct HomePackCard: View {
             grace: .current,
             now: PillieClock.now
         )
+        // The hollow look and what its tiles do are read together, so a tile is a button
+        // exactly when it is drawn hollow (board 3B).
+        let hollowTaps = showsNextPack ? [:] : store.hollowPillTaps
+        let askedRun = askedRun(in: hollowTaps)
         PackCard(
             regimen: progress.regimen,
             dayOneWeekday: progress.dayOneWeekday,
             todayIndex: progress.todayIndex,
             marks: progress.marks,
+            hollowTaps: hollowHints(hollowTaps, asking: askedRun),
+            onTapHollow: { index in hollowTaps[index].map(tapHollow) },
             logArrival: logArrival
         ) {
             // A question opens when a dose's window closes, so the header looks again each minute.
             TimelineView(.everyMinute) { _ in
-                let question = store.pillQuestion
-                let shown = progress.asking(about: question)
+                let question = askedRun.map(PillQuestion.pills) ?? store.pillQuestion
+                let asksAboutPills = if case .pills = question { true } else { false }
+                // The line leaves at midnight on its own, because this reads the clock
+                // again each minute.
+                let line = PillCardLine.resolve(
+                    late: lateLine,
+                    missed: missedLine,
+                    newPackDueDayNotStarted: store.newPackDueDayNotStarted
+                )
+                let shown = progress.covering(missedPills: asksAboutPills || line?.coversMissedPills == true)
                 VStack(alignment: .leading, spacing: 16) {
                     VStack(alignment: .leading, spacing: 10) {
                         HomePackHeader(
@@ -82,19 +102,27 @@ struct HomePackCard: View {
                             onChangeType: { showsPackSheet = true },
                             onStartNew: { showsNewPackConfirmation = true }
                         )
-                        if let lateLine {
-                            MissedDoseLine(text: lateLine.text(locale: locale), label: .yourPill, open: openMissedDosePage)
-                        } else if let dueDay = store.newPackDueDayNotStarted {
+                        switch line {
+                        case .late(let late):
+                            MissedDoseLine(text: late.text(locale: locale), label: .yourPill) {
+                                openMissedDosePage($0, .card)
+                            }
+                        case .missed(let missed):
+                            MissedDoseLine(text: missed.text, label: missed.pageLabel) {
+                                openMissedDosePage($0, .card)
+                            }
+                        case .newPackNotStarted(let dueDay):
                             MissedDoseLine(
                                 text: NewPackNoteContent.lineText(
                                     dueDay: dueDay, now: PillieClock.now, calendar: .current, locale: locale
                                 ),
-                                label: .newPack(due: dueDay),
-                                open: openMissedDosePage
-                            )
+                                label: .newPack(due: dueDay)
+                            ) { openMissedDosePage($0, .card) }
+                        case nil:
+                            EmptyView()
                         }
                     }
-                    HomePillQuestionNote(question: question)
+                    HomePillQuestionNote(question: question, onAnswer: answered(run:_:))
                     if takeInHeader, let take, take != .undo {
                         HomeTakeFooter(action: take, label: takeLabel(take, progress: progress, reminderTime: reminderTime), onTake: onTake)
                     }
@@ -133,6 +161,62 @@ struct HomePackCard: View {
             Button(resetConfirmation.confirmTitle, role: .destructive) { startOver() }
         } message: {
             Text(resetConfirmation.body)
+        }
+    }
+
+    // MARK: Board 3: after the answer
+
+    /// "Pill 17 missed yesterday", for the rest of the day she answered (3A).
+    private var missedLine: PillMissedLineContent? {
+        guard let answeredMissed,
+              PillMissedLineContent.shows(answeredAt: answeredMissed.at, now: PillieClock.now, calendar: .current),
+              store.saidMissed(answeredMissed.run)
+        else { return nil }
+        return PillMissedLineContent(
+            run: answeredMissed.run, now: PillieClock.now, calendar: .current, locale: locale
+        )
+    }
+
+    /// The question a tapped hollow pill brought back, while that day still asks one (3C).
+    private func askedRun(in taps: [Int: HollowPillTap]) -> PillQuestionRun? {
+        guard let askedDay else { return nil }
+        for case .askAgain(let run) in taps.values where run.day == askedDay { return run }
+        return nil
+    }
+
+    /// What VoiceOver reads after "Pill 17, Not checked in". The pill already being asked
+    /// about is not a button, as a cycle step on show is not (ENG-321).
+    private func hollowHints(_ taps: [Int: HollowPillTap], asking run: PillQuestionRun?) -> [Int: String] {
+        taps.compactMapValues { tap in
+            switch tap {
+            case .openPage:
+                PillieLocalization.string("missed_dose.line.where_to_check", locale: locale)
+            case .askAgain(let asked):
+                asked.day == run?.day ? nil : PillieLocalization.string("missed_dose.cycle.step.answer", locale: locale)
+            }
+        }
+    }
+
+    private func tapHollow(_ tap: HollowPillTap) {
+        switch tap {
+        case .openPage(let number, let day):
+            openMissedDosePage(.pill(number: number, day: day), .card)
+        case .askAgain(let run):
+            // The slot changing because she tapped is a plain state change.
+            withAnimation(PillieMotion.animation(for: .standard, accessibilityReduceMotion: accessibilityReduceMotion)) {
+                askedDay = run.day
+            }
+        }
+    }
+
+    private func answered(run: PillQuestionRun, _ reply: MissedDoseNote.Answer) {
+        withAnimation(PillieMotion.animation(for: .standard, accessibilityReduceMotion: accessibilityReduceMotion)) {
+            askedDay = nil
+            if reply == .no {
+                answeredMissed = (run: run, at: PillieClock.now)
+            } else {
+                answeredMissed = nil
+            }
         }
     }
 
@@ -221,6 +305,7 @@ struct HomePackHeader: View {
     @Environment(\.locale) private var locale
     @Environment(\.packCardSurface) private var surface
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.openMissedDosePage) private var openMissedDosePage
 
     private var isLate: Bool {
         if case .late = line { true } else { false }
@@ -264,6 +349,21 @@ struct HomePackHeader: View {
                     } icon: {
                         Image("PillieIcons/refresh")
                     }
+                }
+                if MissedDoseSwitch.isOn {
+                    Divider()
+                    // The board draws a question mark in a circle; the set has none, so the
+                    // row takes the i, as the patch and ring menu takes its method's icon.
+                    Button {
+                        openMissedDosePage(.yourPill, .sheet)
+                    } label: {
+                        Label {
+                            Text(PillieLocalization.string("missed_dose.menu.missed_or_late_pill", locale: locale))
+                        } icon: {
+                            Image("PillieIcons/info")
+                        }
+                    }
+                    .accessibilityIdentifier("homePackWhereToCheck")
                 }
             } label: {
                 HomePackMenuLabel()

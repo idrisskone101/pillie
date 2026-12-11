@@ -21,7 +21,7 @@ wait id gardenSeedChip 10
 sleep 1
 shot garden-tile-opens-garden
 log stop
-tap --label Today
+tap --id tabBarToday
 wait id developerMenuAvatarButton 10
 
 openurl pillie://debug/whats-new?release=two
@@ -98,7 +98,7 @@ openurl pillie://debug/plus-home?lang=en
 wait text Today 15
 
 # A hidden garden has no tab to open: the panel closes and Home stays.
-tap --label Today
+tap --id tabBarToday
 wait id developerMenuAvatarButton 10
 openurl pillie://debug/garden?hidden=1
 gone id tabBarGarden 10
@@ -115,7 +115,7 @@ shot garden-tile-hidden-garden
 # Without Pillie Plus the tile opens the locked garden.
 openurl "pillie://debug/garden?days=9&plus=off"
 wait id gardenLockedButton 10
-tap --label Today
+tap --id tabBarToday
 wait id developerMenuAvatarButton 10
 openurl pillie://debug/whats-new?release=launch
 wait id whatsNewTile.garden 10

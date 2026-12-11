@@ -32,7 +32,7 @@ wait label "Daisy, Seed" 10
 sleep 1
 shot first-seed-in
 
-tap --label Today
+tap --id tabBarToday
 tap --id homeTakeButton
 wait text "Shake to check in" 10
 tap --id shakeTapToConfirmFallback

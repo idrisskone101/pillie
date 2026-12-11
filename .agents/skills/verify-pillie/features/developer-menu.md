@@ -31,8 +31,8 @@ not exist in a release build.
   (`#icon-grid-<case>`). `Views/Developer/PillieIconGalleryView.swift`.
 
 - `developer-missed-dose-switch` — the "Missed dose notice" toggle
-  (`#developerMissedDoseSwitch`) for `MissedDoseSwitch` (ENG-313), off by
-  default and off in Release. `pillie://debug/missed-dose?switch=on|off` sets
+  (`#developerMissedDoseSwitch`) for `MissedDoseSwitch` (ENG-313), on by
+  default and on in Release since ENG-323. `pillie://debug/missed-dose?switch=on|off` sets
   the same switch. `Models/MissedDose/MissedDoseSwitch.swift`.
 
 ## How to get to it (user POV)
@@ -54,9 +54,9 @@ not exist in a release build.
   floating CTA switched to "Start new"
   (`today.pack.start_new.confirm`, `TodayActionState.swift:9,42-43`), i.e.
   the scenario actually changed Home, not just that a sheet closed.
-- `flows/missed-dose-switch.flow` — a fresh install's Home with the missed
-  dose switch off, the toggle off in the menu, then the debug link turning it
-  on and off with the toggle following.
+- `flows/missed-dose-switch.flow` — a fresh install with the missed dose
+  switch on (Settings has its row), the toggle on in the menu, then the debug
+  link turning it off and on with the toggle following.
 - `flows/icon-gallery.flow` — the icon gallery: board groups, the
   right-to-left card, every tone grid one by one, and the board groups again
   at accessibility large text. Run it with `SCALE=100%` and then

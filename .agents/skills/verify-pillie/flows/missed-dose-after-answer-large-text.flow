@@ -1,0 +1,77 @@
+# ENG-322 at the largest text size: the line under the pill card header (3A), a hollow pill
+# tapped to bring its question back (3C), Settings' row with its sub-line (3F) and History's
+# "Where to check" row (3D). Nothing is cut and the pack keeps its size.
+# Ends with the switch back on, as it ships.
+launch -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityXXXL
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl "pillie://debug/history-state?state=board&lang=en"
+openurl pillie://debug/plus-home?lang=en
+openurl pillie://debug/missed-dose?switch=on
+wait text Today 15
+
+# 3A: the line, answered on the day.
+openurl "pillie://debug/missed-dose/pill?log=TTTTTTTTM"
+wait id missedDoseNote 10
+# The answers sit below the fold at this size.
+gesture scroll-down
+tap --id missedDoseNoteNo
+wait id missedDoseClose 10
+tap --id missedDoseClose
+wait id missedDoseLine 10
+expect text "Pill 9 missed yesterday"
+# The scroll that reached the answers left the line above the fold; bring it back.
+gesture scroll-up
+sleep 1
+shot 3a-line
+gesture scroll-down
+sleep 1
+shot 3a-line-scrolled
+
+# 3C: a hollow pill brings its question back inside the card at this size too.
+openurl "pillie://debug/missed-dose/pill?log=MMMMMMMMM"
+wait text "Pill 9 not checked in yesterday" 10
+sleep 1
+shot 3c-before-tap
+# At this size the pack is taller than the screen, so the only stable place to stand is
+# the bottom: scroll all the way there, then back one screen, and pill 8 is in the middle.
+gesture scroll-down
+gesture scroll-down
+gesture scroll-down
+gesture scroll-up
+sleep 1
+tap --id packTile.8
+wait id missedDoseNote 10
+sleep 1
+shot 3c-asked-again
+gesture scroll-down
+sleep 1
+shot 3c-answers
+
+# 3F: the Settings row stacks its title over its sub-line.
+tap --label Settings
+wait id settingsMissedDoseRow 15
+gesture scroll-down
+gesture scroll-down
+gesture scroll-down
+gesture scroll-down
+gesture scroll-down
+sleep 1
+shot 3f-settings-row
+
+# 3D: the History row beside the three correction buttons.
+tap --label History
+wait id historyMonthTitle 15
+tap --id historyEditableDay.2026-11.10
+wait id historyWhereToCheck 10
+sleep 1
+shot 3d-history-row
+gesture scroll-down
+sleep 1
+shot 3d-history-scrolled
+
+# Let the store save before the relaunch.
+sleep 3
+openurl pillie://debug/missed-dose?switch=off
+openurl pillie://debug/fixed-now?at=off
+# The switch ships on (ENG-323): leave it on for the next flow.
+openurl pillie://debug/missed-dose?switch=on

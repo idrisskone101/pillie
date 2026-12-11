@@ -12,6 +12,8 @@ struct GardenSceneView: View {
     let shelvesInView: Range<Int>
     /// The shelf she is stepping closer to, drawn over the wall on its way and left out here.
     var shelfAway: Int?
+    /// A shelf up close covers the whole wall, so the wall stops drawing until it shows again.
+    var isCovered = false
     let marks: SeedPotMarks
     let perform: (GardenPotAction, Int) -> Void
     let onShelfTap: () -> Void
@@ -19,7 +21,7 @@ struct GardenSceneView: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        GardenWallCanvas(scene: scene, layout: layout, shelfAway: shelfAway)
+        GardenWallCanvas(scene: scene, layout: layout, shelfAway: shelfAway, isCovered: isCovered)
         .overlay(alignment: .topLeading) {
             SeedPotTargets(marks: marks, garden: garden, layout: layout, shelvesInView: shelvesInView)
         }
@@ -141,12 +143,15 @@ private struct GardenWallCanvas: View {
     let scene: GardenScene
     let layout: GardenLayout
     let shelfAway: Int?
+    let isCovered: Bool
 
     var body: some View {
         // Taller than the wall by the room a plant on the top row may grow into, so the wall
         // decides where the top shelf's plants are cut, not the canvas.
         // Drawn synchronously, a gust over the moving plants held the wall to 30 fps (ENG-309).
         Canvas(rendersAsynchronously: true) { context, _ in
+            // Before the frame is read, so a covered wall is not drawn again on every frame.
+            guard !isCovered else { return }
             _ = scene.frame
             context.translateBy(x: 0, y: layout.plantRoom)
             draw(in: &context)
