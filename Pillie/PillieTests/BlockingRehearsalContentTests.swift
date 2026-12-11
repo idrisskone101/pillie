@@ -86,29 +86,18 @@ struct BlockingRehearsalContentTests {
         #expect(chrome.quietTitle == "Use reminders only")
     }
 
-    @Test func `While the sample garden is still to come, the ask's button opens it and keeps the Apple line for later`() {
-        let chrome = content.chrome(for: .ask, isAuthorized: false, hasEntitlement: false, gardenPending: true)
-        #expect(chrome.title == "Checked in.\nTikTok is open.")
-        #expect(chrome.footnotes == [.trial(content.trialLine)])
-        #expect(chrome.primary == .init(title: "Continue", event: .chooseTapped, showsArrow: false))
-        #expect(chrome.quietTitle == nil)
-    }
-
-    @Test func `The grown garden carries its trial line and the Apple line, then starts her garden`() {
+    @Test func `The grown garden carries its own trial line, then starts her garden`() {
         let chrome = chrome(.garden, isAuthorized: false)
         #expect(chrome.header == "Set it up")
         #expect(chrome.title == "60 days of check-ins.")
         #expect(chrome.body == "Yours starts today, with one shelf and 5 seeds.")
-        #expect(chrome.footnotes == [
-            .trial("Part of Pillie Plus, free for your next 14 days."),
-            .apple("Apple asks for Screen Time access first. Tap Continue."),
-        ])
+        #expect(chrome.footnotes == [.trial("Part of Pillie Plus, free for your next 14 days.")])
         #expect(chrome.primary == .init(title: "Start my garden", event: .gardenFinished, showsArrow: false))
         #expect(chrome.quietTitle == nil)
     }
 
-    @Test func `A paid entitlement with Screen Time allowed sees no line under the grown garden`() {
-        #expect(chrome(.garden, isAuthorized: true, hasEntitlement: true).footnotes == [])
+    @Test func `A paid entitlement sees no line under the grown garden`() {
+        #expect(chrome(.garden, isAuthorized: false, hasEntitlement: true).footnotes == [])
     }
 
     @Test func `After a refusal she can ask again or use reminders only`() {

@@ -12,10 +12,12 @@
 //        &access=notAsked             draw the stage as before Apple's prompt (the simulator is always allowed)
 //        &terms=hard&expired=1        the locked screen
 //        &garden=grown                the sample garden already grown, its last screen (implies stage=garden)
-//        &garden=seen                 the ask as after the garden, Apple line and all
+//        &garden=seen                 the garden already seen: picks' Continue and reminders only leave at once
 //
-//  A seeded stage draws the garden as still to come, whatever was saved, unless
-//  `garden=seen` says otherwise or the garden switch is off.
+//  `stage=garden` opens the garden in front of the picks' way out, so "Start my
+//  garden" saves her picks and goes on. Every other seeded stage draws the garden
+//  as still to come, whatever was saved, unless `garden=seen` says otherwise or
+//  the garden switch is off.
 //
 //  With no `stage` and no `selected` the link opens the ask. `stage=` works on
 //  any other debug link that lands on the step too.

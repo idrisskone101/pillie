@@ -1,14 +1,15 @@
 import SwiftUI
 
-/// The sample garden between the blocking step's ask and Apple's prompt. Her practice check-in
-/// plants a seed, Show me plays 60 days of check-ins in a few seconds, and the grown wall goes on
-/// to Apple's prompt. It draws with the Garden tab's own scene and layout, and never reads or
+/// The sample garden at the end of the blocking step, in front of the way out she chose. Her
+/// first pot holds a seed, Show me plays 60 days of check-ins in a few seconds, and the grown wall
+/// leads off the step. It draws with the Garden tab's own scene and layout, and never reads or
 /// writes her garden. Nothing on it takes a touch but its buttons.
 struct GardenDemoView: View {
-    /// The blocking step's words for the grown wall, with its trial line and its button on to Apple's prompt.
+    /// The blocking step's words for the grown wall, with its trial line and its button off the step.
     let chrome: BlockingRehearsalChrome
-    let isRequesting: Bool
     let appeared: Bool
+    /// The screen before had its dark button where Show me is: the capsule stays and only its words change.
+    let buttonStays: Bool
     var opensGrown = false
     let onBack: () -> Void
     let onFinish: () -> Void
@@ -32,10 +33,12 @@ struct GardenDemoView: View {
     @State private var progress: CGFloat = 0
     /// Under Reduce Motion, Show me cross-fades the whole wall.
     @State private var wallFade: CGFloat = 1
+    /// Set once the garden is on screen, so its content comes in over the screen it replaced.
+    @State private var entered = false
     @State private var haloBreathes = false
     @State private var growing: Task<Void, Never>?
     @State private var playing: Task<Void, Never>?
-    @AccessibilityFocusState private var grownTitleFocused: Bool
+    @AccessibilityFocusState private var focusedTitle: Screen?
 
     /// The coral family's text tone: the coral itself is too light to read at this size.
     private static let eyebrowInk = PillieTheme.IconTone.ringCoral.line
@@ -56,13 +59,13 @@ struct GardenDemoView: View {
                 .padding(.bottom, 12)
 
                 copy(isCompact: isCompact)
-                    .modifier(FadeInUp(appeared: appeared, delay: PillieTheme.stagger2))
+                    .modifier(FadeInUp(appeared: entered, delay: GardenDemoTiming.wordsIn))
                     .padding(.horizontal, 24)
-                    .padding(.top, isCompact ? 16 : 34)
+                    .padding(.top, isCompact ? 12 : 24)
 
                 stage
-                    .modifier(FadeInUp(appeared: appeared, delay: PillieTheme.stagger2))
-                    .padding(.top, isCompact ? 12 : 20)
+                    .modifier(FadeInUp(appeared: entered, delay: GardenDemoTiming.wallIn))
+                    .padding(.top, isCompact ? 8 : 12)
                     .layoutPriority(-1)
 
                 footer
@@ -72,7 +75,17 @@ struct GardenDemoView: View {
             }
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-        .onAppear(perform: open)
+        .onAppear {
+            open()
+            // A turn after the first frame, so the entrance has a hidden frame to animate from.
+            Task { @MainActor in
+                entered = true
+                guard !reduceMotion,
+                      (try? await Task.sleep(for: .seconds(GardenDemoTiming.haloBreathFrom))) != nil
+                else { return }
+                breathe()
+            }
+        }
         // A debug link can reseed the garden while it is up.
         .onChange(of: opensGrown) { open() }
         .onDisappear(perform: close)
@@ -86,14 +99,13 @@ struct GardenDemoView: View {
             scene.adopt(shown, layout: layout)
         }
         .onChange(of: demo.phase) {
-            if demo.phase == .grown { grownTitleFocused = true }
+            if demo.phase == .grown { focusedTitle = .grown }
         }
-        .onChange(of: appeared, initial: true) { breathe() }
     }
 
     // MARK: - Words
 
-    private enum Screen: CaseIterable {
+    private enum Screen: CaseIterable, Hashable {
         case seed, playing, grown
     }
 
@@ -116,14 +128,7 @@ struct GardenDemoView: View {
             ZStack(alignment: .topLeading) {
                 ForEach(Screen.allCases, id: \.self) { screen in
                     VStack(alignment: .leading, spacing: 10) {
-                        title(of: screen)
-                            .font(.pillie(isCompact ? 32 : 38, weight: .extraBold))
-                            .pillieTracking(isCompact ? -0.96 : -1.14)
-                            .foregroundStyle(PillieTheme.textPrimary)
-                            .lineLimit(3)
-                            .minimumScaleFactor(0.6)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .accessibilityAddTraits(.isHeader)
+                        title(of: screen, isCompact: isCompact)
                         Text(words(of: screen))
                             .font(.pillie(17, weight: .regular))
                             .foregroundStyle(PillieTheme.textMuted)
@@ -141,19 +146,51 @@ struct GardenDemoView: View {
         .animation(PillieMotion.animation(for: .standard, accessibilityReduceMotion: reduceMotion), value: current)
     }
 
-    @ViewBuilder
-    private func title(of screen: Screen) -> some View {
-        switch screen {
-        case .seed:
-            Text(GardenDemoCopyKey.seedTitle.string(locale: locale))
-        case .playing:
-            Text(GardenDemoCopyKey.day.formatted(day, locale: locale))
+    /// Each title takes one line, at the largest size it fits, and wraps to two only at the smallest.
+    private func title(of screen: Screen, isCompact: Bool) -> some View {
+        let sizes = isCompact ? Self.compactTitleSizes : Self.titleSizes
+        let smallest = sizes[sizes.count - 1]
+        return ViewThatFits(in: .horizontal) {
+            ForEach(sizes, id: \.self) { size in
+                titleLine(of: screen, size: size)
+                    .lineLimit(1)
+            }
+            titleLine(of: screen, size: smallest)
+                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .foregroundStyle(PillieTheme.textPrimary)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
+        .accessibilityFocused($focusedTitle, equals: screen)
+    }
+
+    private static let titleSizes: [CGFloat] = [34, 30, 26]
+    private static let compactTitleSizes: [CGFloat] = [30, 26]
+
+    /// The day counts over a hidden last day, so the size it fits at holds for the whole count.
+    private func titleLine(of screen: Screen, size: CGFloat) -> some View {
+        ZStack(alignment: .leading) {
+            if screen == .playing {
+                Text(GardenDemoCopyKey.day.formatted(GardenDemoSample.days, locale: locale))
+                    .monospacedDigit()
+                    .hidden()
+            }
+            Text(titleWords(of: screen))
                 .monospacedDigit()
                 // A day lasts 83 ms, shorter than any digit transition: the digits change in place.
                 .contentTransition(.identity)
-        case .grown:
-            Text(chrome.title)
-                .accessibilityFocused($grownTitleFocused)
+        }
+        .font(.pillie(size, weight: .extraBold))
+        .pillieTracking(-0.03 * size)
+    }
+
+    private func titleWords(of screen: Screen) -> String {
+        switch screen {
+        case .seed: GardenDemoCopyKey.seedTitle.string(locale: locale)
+        case .playing: GardenDemoCopyKey.day.formatted(day, locale: locale)
+        case .grown: chrome.title
         }
     }
 
@@ -249,19 +286,22 @@ struct GardenDemoView: View {
             .padding(.horizontal, 6)
             .padding(.bottom, 16)
             .animation(PillieMotion.animation(for: .standard, accessibilityReduceMotion: reduceMotion), value: current)
+            .modifier(FadeInUp(appeared: entered, delay: GardenDemoTiming.noteIn))
 
             button
+                .modifier(FadeInUp(appeared: entered || buttonStays, delay: GardenDemoTiming.noteIn))
                 .accessibilityIdentifier("blockingRehearsalPrimary")
         }
-        .modifier(FadeInUp(appeared: appeared, delay: PillieTheme.stagger2))
     }
 
     @ViewBuilder
     private var button: some View {
         switch demo.phase {
         case .seed:
-            Button(GardenDemoCopyKey.showMe.string(locale: locale)) {
+            Button {
                 send(.showMeTapped(calm: reduceMotion))
+            } label: {
+                buttonTitle(GardenDemoCopyKey.showMe.string(locale: locale))
             }
             .buttonStyle(.pillieDark)
             .background {
@@ -269,10 +309,18 @@ struct GardenDemoView: View {
                     .fill(PillieTheme.coral.opacity(0.45))
                     .padding(-GardenDemoTiming.haloSpread)
                     .scaleEffect(haloBreathes ? GardenDemoTiming.haloScale : 1)
+                    .opacity(entered ? 1 : 0)
+                    .animation(
+                        PillieMotion.animation(for: .entrance, accessibilityReduceMotion: reduceMotion)
+                            .delay(GardenDemoTiming.haloIn),
+                        value: entered
+                    )
             }
         case .playing:
-            Button(GardenDemoCopyKey.skip.string(locale: locale)) {
+            Button {
                 send(.skipTapped)
+            } label: {
+                buttonTitle(GardenDemoCopyKey.skip.string(locale: locale))
             }
             .buttonStyle(.pillieSecondary)
             .frame(height: PillieTheme.ctaHeight)
@@ -283,22 +331,26 @@ struct GardenDemoView: View {
             }
         case .grown:
             Button(action: onFinish) {
-                HStack(spacing: 10) {
-                    if isRequesting {
-                        ProgressView().tint(.white)
-                    } else {
-                        Text(chrome.primary?.title ?? GardenDemoCopyKey.grownCTA.string(locale: locale))
-                    }
-                }
+                buttonTitle(chrome.primary?.title ?? GardenDemoCopyKey.grownCTA.string(locale: locale))
             }
             .buttonStyle(.pillieDark)
-            .disabled(isRequesting)
         }
     }
 
-    /// The halo round Show me breathes once the screen is in. Under Reduce Motion it holds still.
+    /// Where the button stayed from the screen before, its words fade in on it once that screen's are gone.
+    private func buttonTitle(_ words: String) -> some View {
+        Text(words)
+            .opacity(entered || !buttonStays ? 1 : 0)
+            .animation(
+                PillieMotion.animation(for: .quick, accessibilityReduceMotion: reduceMotion)
+                    .delay(GardenDemoTiming.labelIn),
+                value: entered
+            )
+    }
+
+    /// The halo round Show me breathes once it is in. Under Reduce Motion it holds still.
     private func breathe() {
-        guard appeared, !reduceMotion, !haloBreathes else { return }
+        guard !reduceMotion, !haloBreathes else { return }
         withAnimation(.easeInOut(duration: GardenDemoTiming.haloBreath).repeatForever(autoreverses: true)) {
             haloBreathes = true
         }

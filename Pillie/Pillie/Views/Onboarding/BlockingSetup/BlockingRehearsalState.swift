@@ -3,7 +3,8 @@
 //  Pillie
 //
 //  The whole journey on the open blocking step as one value: three beats, the
-//  ask, the sample garden, Apple's refusal, her picks. Events go in, effects come out. No beat
+//  ask, Apple's refusal, her picks, and the sample garden in front of the way out.
+//  Events go in, effects come out. No beat
 //  moves on by itself: each waits for her tap or shake. Time enters only as
 //  "the exit you asked for has played", so every path runs without a clock.
 //
@@ -24,9 +25,8 @@ struct BlockingRehearsalState: Equatable {
         }
     }
 
-    /// The sample garden waits between the ask and Apple's prompt: the ask's
-    /// button opens it instead of asking.
-    private(set) var gardenPending = false
+    /// The garden came up from her picks, whose Continue sat where Show me is.
+    var gardenFollowsPicks: Bool { position == .garden(before: .picks) }
 
     /// She has played the beat on screen and its exit is running.
     var isLeavingBeat: Bool {
@@ -38,7 +38,7 @@ struct BlockingRehearsalState: Equatable {
 
     var isRequesting: Bool {
         switch position {
-        case .ask(let requesting), .garden(let requesting), .refused(_, let requesting), .picks(let requesting): requesting
+        case .ask(let requesting), .refused(_, let requesting), .picks(let requesting): requesting
         default: false
         }
     }
@@ -95,15 +95,23 @@ struct BlockingRehearsalState: Equatable {
         case popped
     }
 
+    /// The two ways off the step that the sample garden stands in front of.
+    private enum Exit: Equatable {
+        /// Her picks are saved and onboarding goes on.
+        case picks
+        /// Reminders only, chosen on the refused screen (with its refusal) or on the ask (nil).
+        case remindersOnly(after: ScreenTimeRefusal?)
+    }
+
     private enum Position: Equatable {
         case unopened
         case reminder(BeatPhase)
         case paused(BeatPhase)
         case shake(ShakePhase)
         case ask(requesting: Bool)
-        case garden(requesting: Bool)
         case refused(ScreenTimeRefusal, requesting: Bool)
         case picks(requesting: Bool)
+        case garden(before: Exit)
     }
 
     private var position: Position = .unopened
@@ -111,6 +119,10 @@ struct BlockingRehearsalState: Equatable {
     private var hasSelection = false
     private var shakesToCheckIn = 1
     private var gardenOn = false
+    private var gardenSeen = false
+
+    /// The garden still stands in front of the way out.
+    private var gardenWaits: Bool { gardenOn && !gardenSeen }
 
     /// Total: every event is legal in every position. One that does not apply
     /// returns `[]` and changes nothing.
@@ -122,7 +134,7 @@ struct BlockingRehearsalState: Equatable {
             isAuthorized = opening.isAuthorized
             shakesToCheckIn = max(1, opening.shakesToCheckIn)
             gardenOn = opening.gardenOn
-            gardenPending = opening.gardenOn && !opening.gardenSeen && !opening.hasSelection
+            gardenSeen = opening.gardenSeen
             #if DEBUG
             if let seed = opening.debugSeed {
                 return jump(to: seed)
@@ -131,9 +143,7 @@ struct BlockingRehearsalState: Equatable {
             if opening.hasSelection {
                 return enter(.picks(requesting: false))
             }
-            guard opening.demoSeen else { return enter(.reminder(.waiting)) }
-            // She left the app on the way to Apple's prompt: back on the wall.
-            return enter(gardenPending ? .garden(requesting: false) : .ask(requesting: false))
+            return enter(opening.demoSeen ? .ask(requesting: false) : .reminder(.waiting))
 
         case .beatControlTapped:
             return play(by: .herTap)
@@ -164,32 +174,33 @@ struct BlockingRehearsalState: Equatable {
             }
 
         case .chooseTapped:
-            if gardenPending, position == .ask(requesting: false) {
-                return enter(.garden(requesting: false))
-            }
             return requestAccess()
 
         case .gardenBackTapped:
-            guard position == .garden(requesting: false) else { return [] }
-            return enter(.ask(requesting: false))
+            guard case .garden(let exit) = position else { return [] }
+            switch exit {
+            case .picks: return enter(.picks(requesting: false))
+            case .remindersOnly(let refusal?): return enter(.refused(refusal, requesting: false))
+            case .remindersOnly(nil): return enter(.ask(requesting: false))
+            }
 
         case .gardenFinished:
-            guard position == .garden(requesting: false) else { return [] }
-            gardenPending = false
-            return [.persistGardenSeen] + requestAccess()
+            guard case .garden(let exit) = position else { return [] }
+            gardenSeen = true
+            return [.persistGardenSeen] + leave(by: exit)
 
         case .continueTapped:
             guard position == .picks(requesting: false) else { return [] }
-            return isAuthorized ? [.saveAndContinue] : requestAccess()
+            return isAuthorized ? leaveOrGarden(by: .picks) : requestAccess()
 
         case .remindersOnlyTapped:
             switch position {
-            case .refused(_, requesting: false):
-                return [.report(.choseRemindersOnly(on: .refused)), .useRemindersOnly]
+            case .refused(let refusal, requesting: false):
+                return leaveOrGarden(by: .remindersOnly(after: refusal))
             // Once Screen Time is allowed, Apple's prompt is no longer a way to
             // say no, so the ask needs its own.
             case .ask(requesting: false) where isAuthorized:
-                return [.report(.choseRemindersOnly(on: .ask)), .useRemindersOnly]
+                return leaveOrGarden(by: .remindersOnly(after: nil))
             default:
                 return []
             }
@@ -199,11 +210,8 @@ struct BlockingRehearsalState: Equatable {
             switch outcome {
             case .granted:
                 isAuthorized = true
-                switch position {
-                case .refused, .garden:
+                if case .refused = position {
                     return enter(restingPosition) + [.presentPicker]
-                default:
-                    break
                 }
                 position = restingPosition
                 return [.presentPicker]
@@ -238,18 +246,33 @@ struct BlockingRehearsalState: Equatable {
     #if DEBUG
     private mutating func jump(to seed: BlockingRehearsalDebugSeed) -> [BlockingRehearsalEffect] {
         if seed.accessNotAsked { isAuthorized = false }
-        gardenPending = gardenOn && !seed.gardenSeen
+        gardenSeen = seed.gardenSeen
         switch seed.stage {
         case .reminder: return enter(.reminder(.waiting))
         case .paused: return enter(.paused(.waiting))
         case .shake: return enter(.shake(.shaking(0)))
         case .ask: return enter(.ask(requesting: false))
-        case .garden: return enter(.garden(requesting: false))
+        case .garden: return enter(.garden(before: .picks))
         case .refused: return enter(.refused(seed.refusal, requesting: false))
         case .picks: return enter(.picks(requesting: false))
         }
     }
     #endif
+
+    /// The sample garden first while she has not seen it, then the way out she chose.
+    private mutating func leaveOrGarden(by exit: Exit) -> [BlockingRehearsalEffect] {
+        gardenWaits ? enter(.garden(before: exit)) : leave(by: exit)
+    }
+
+    /// Reminders only is reported here, as she leaves, so backing out of the garden reports nothing.
+    private func leave(by exit: Exit) -> [BlockingRehearsalEffect] {
+        switch exit {
+        case .picks:
+            return [.saveAndContinue]
+        case .remindersOnly(let refusal):
+            return [.report(.choseRemindersOnly(on: refusal == nil ? .ask : .refused)), .useRemindersOnly]
+        }
+    }
 
     private var restingPosition: Position {
         hasSelection ? .picks(requesting: false) : .ask(requesting: false)
@@ -291,9 +314,6 @@ struct BlockingRehearsalState: Equatable {
             return [.authorize]
         case .picks(requesting: false):
             position = .picks(requesting: true)
-            return [.authorize]
-        case .garden(requesting: false):
-            position = .garden(requesting: true)
             return [.authorize]
         case .refused(let refusal, requesting: false):
             position = .refused(refusal, requesting: true)
@@ -372,9 +392,9 @@ enum BlockingRehearsalEvent: Equatable {
     case timerFired(BlockingRehearsalTimer)
 
     case chooseTapped
-    /// Back from the sample garden.
+    /// Back from the sample garden, to the screen she left it from.
     case gardenBackTapped
-    /// "Start my garden": on to Apple's prompt, as the ask's button was.
+    /// "Start my garden": out of the step the way she chose before the garden.
     case gardenFinished
     case continueTapped
     case remindersOnlyTapped

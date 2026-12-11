@@ -2,7 +2,8 @@ import Testing
 
 @testable import Pillie
 
-/// The sample garden between the ask and Apple's prompt.
+/// The sample garden in front of the blocking step's two ways out: her picks' Continue, and
+/// reminders only.
 struct BlockingRehearsalGardenTests {
     private func opened(
         demoSeen: Bool = false,
@@ -19,95 +20,115 @@ struct BlockingRehearsalGardenTests {
         return (state, effects)
     }
 
-    private func atAsk(gardenOn: Bool = true, gardenSeen: Bool = false) -> BlockingRehearsalState {
-        var (state, _) = opened(gardenOn: gardenOn, gardenSeen: gardenSeen)
-        _ = state.handle(.beatControlTapped)
-        _ = state.handle(.timerFired(.appPressed))
-        _ = state.handle(.beatControlTapped)
-        _ = state.handle(.timerFired(.coralSpreads))
-        _ = state.handle(.shaken)
-        _ = state.handle(.shakeClipFinished)
-        _ = state.handle(.timerFired(.settleAfterPop))
-        return state
+    /// Back on her picks with Screen Time allowed, as after the picker.
+    private func onPicks(gardenOn: Bool = true, gardenSeen: Bool = false) -> BlockingRehearsalState {
+        opened(demoSeen: true, hasSelection: true, isAuthorized: true, gardenOn: gardenOn, gardenSeen: gardenSeen).0
     }
 
-    private func inGarden() -> BlockingRehearsalState {
-        var state = atAsk()
+    /// On the refused screen after Apple's "Don't Allow".
+    private func refused(_ refusal: ScreenTimeRefusal = .notAllowed) -> BlockingRehearsalState {
+        var (state, _) = opened(demoSeen: true)
         _ = state.handle(.chooseTapped)
+        _ = state.handle(.authorizationResolved(.refused(refusal)))
         return state
     }
 
-    @Test func `The ask's button opens the garden instead of asking Apple`() {
-        var state = atAsk()
+    @Test func `The ask asks Apple, with no garden in the way`() {
+        var (state, _) = opened(demoSeen: true)
         #expect(state.stage == .ask)
-        #expect(state.gardenPending)
-        #expect(state.handle(.chooseTapped) == [.report(.viewed(.garden))])
+        #expect(state.handle(.chooseTapped) == [.authorize])
+        #expect(state.isRequesting)
+    }
+
+    @Test func `Picks' Continue opens the garden, whose button stays where Continue was`() {
+        var state = onPicks()
+        #expect(state.handle(.continueTapped) == [.report(.viewed(.garden))])
         #expect(state.stage == .garden)
+        #expect(state.gardenFollowsPicks)
         #expect(!state.isRequesting)
     }
 
-    @Test func `Back from the garden returns to the ask, whose button opens the garden again`() {
-        var state = inGarden()
+    @Test func `Start my garden after picks marks it seen, saves her picks and goes on`() {
+        var state = onPicks()
+        _ = state.handle(.continueTapped)
+        #expect(state.handle(.gardenFinished) == [.persistGardenSeen, .saveAndContinue])
+    }
+
+    @Test func `Back from the garden returns to her picks, whose Continue opens it again`() {
+        var state = onPicks()
+        _ = state.handle(.continueTapped)
+        #expect(state.handle(.gardenBackTapped) == [.report(.viewed(.picks))])
+        #expect(state.stage == .picks)
+        #expect(state.handle(.continueTapped) == [.report(.viewed(.garden))])
+    }
+
+    @Test func `Reminders only after a refusal opens the garden, and reports the choice only on the way out`() {
+        var state = refused()
+        #expect(state.handle(.remindersOnlyTapped) == [.report(.viewed(.garden))])
+        #expect(state.stage == .garden)
+        #expect(!state.gardenFollowsPicks)
+        #expect(state.handle(.gardenFinished) == [
+            .persistGardenSeen,
+            .report(.choseRemindersOnly(on: .refused)),
+            .useRemindersOnly,
+        ])
+    }
+
+    @Test func `Back from the garden returns to the same refusal`() {
+        var state = refused(.heldByAnotherApp)
+        _ = state.handle(.remindersOnlyTapped)
+        #expect(state.handle(.gardenBackTapped) == [.report(.viewed(.refused))])
+        #expect(state.stage == .refused)
+        #expect(state.refusal == .heldByAnotherApp)
+    }
+
+    @Test func `Reminders only from an allowed ask goes through the garden and back to the ask`() {
+        var (state, _) = opened(demoSeen: true, isAuthorized: true)
+        #expect(state.handle(.remindersOnlyTapped) == [.report(.viewed(.garden))])
         #expect(state.handle(.gardenBackTapped) == [.report(.viewed(.ask))])
         #expect(state.stage == .ask)
-        #expect(state.handle(.chooseTapped) == [.report(.viewed(.garden))])
-        #expect(state.stage == .garden)
-    }
-
-    @Test func `Start my garden marks it seen and asks Apple once`() {
-        var state = inGarden()
-        #expect(state.handle(.gardenFinished) == [.persistGardenSeen, .authorize])
-        #expect(state.stage == .garden)
-        #expect(state.isRequesting)
-        #expect(!state.gardenPending)
-        #expect(state.handle(.gardenFinished) == [])
-        #expect(state.handle(.gardenBackTapped) == [])
-    }
-
-    @Test func `A grant leaves the garden for the ask under the picker`() {
-        var state = inGarden()
-        _ = state.handle(.gardenFinished)
-        #expect(state.handle(.authorizationResolved(.granted)) == [.report(.viewed(.ask)), .presentPicker])
-        #expect(state.stage == .ask)
-        #expect(!state.isRequesting)
-        #expect(state.handle(.chooseTapped) == [.authorize])
-    }
-
-    @Test func `Don't Allow from the garden shows the refused state`() {
-        var state = inGarden()
-        _ = state.handle(.gardenFinished)
-        #expect(state.handle(.authorizationResolved(.refused(.notAllowed))) == [.report(.viewed(.refused))])
-        #expect(state.stage == .refused)
-        #expect(state.refusal == .notAllowed)
+        _ = state.handle(.remindersOnlyTapped)
+        #expect(state.handle(.gardenFinished) == [
+            .persistGardenSeen,
+            .report(.choseRemindersOnly(on: .ask)),
+            .useRemindersOnly,
+        ])
     }
 
     @Test func `A garden seen once, or switched off, is skipped`() {
-        var seen = atAsk(gardenSeen: true)
-        #expect(!seen.gardenPending)
-        #expect(seen.handle(.chooseTapped) == [.authorize])
+        var seen = onPicks(gardenSeen: true)
+        #expect(seen.handle(.continueTapped) == [.saveAndContinue])
 
-        var off = atAsk(gardenOn: false)
-        #expect(!off.gardenPending)
-        #expect(off.handle(.chooseTapped) == [.authorize])
+        var off = onPicks(gardenOn: false)
+        #expect(off.handle(.continueTapped) == [.saveAndContinue])
+
+        var (seenRefused, _) = opened(demoSeen: true, gardenSeen: true)
+        _ = seenRefused.handle(.chooseTapped)
+        _ = seenRefused.handle(.authorizationResolved(.refused(.notAllowed)))
+        #expect(seenRefused.handle(.remindersOnlyTapped) == [.report(.choseRemindersOnly(on: .refused)), .useRemindersOnly])
     }
 
-    @Test func `Picks already made skip the garden`() {
-        var (state, effects) = opened(demoSeen: true, hasSelection: true)
-        #expect(effects == [.report(.viewed(.picks))])
-        #expect(!state.gardenPending)
-        _ = state.handle(.selectionChanged(hasSelection: false))
-        #expect(state.stage == .ask)
-        #expect(state.handle(.chooseTapped) == [.authorize])
+    @Test func `Once she has started her garden, Back from picks' Continue leaves at once`() {
+        var state = onPicks()
+        _ = state.handle(.continueTapped)
+        _ = state.handle(.gardenFinished)
+        #expect(state.handle(.gardenBackTapped) == [.report(.viewed(.picks))])
+        #expect(state.handle(.continueTapped) == [.saveAndContinue])
     }
 
-    @Test func `A relaunch on the way to Apple's prompt resumes on the wall`() {
-        let (state, effects) = opened(demoSeen: true)
-        #expect(effects == [.report(.viewed(.garden))])
-        #expect(state.stage == .garden)
+    @Test func `Picks without Screen Time ask Apple before any garden`() {
+        var (state, _) = opened(demoSeen: true, hasSelection: true, isAuthorized: false)
+        #expect(state.handle(.continueTapped) == [.authorize])
+    }
 
-        let (after, afterEffects) = opened(demoSeen: true, gardenSeen: true)
-        #expect(afterEffects == [.report(.viewed(.ask))])
-        #expect(after.stage == .ask)
+    @Test func `A relaunch never resumes on the garden`() {
+        let (ask, askEffects) = opened(demoSeen: true)
+        #expect(askEffects == [.report(.viewed(.ask))])
+        #expect(ask.stage == .ask)
+
+        let (picks, picksEffects) = opened(demoSeen: true, hasSelection: true, isAuthorized: true)
+        #expect(picksEffects == [.report(.viewed(.picks))])
+        #expect(picks.stage == .picks)
     }
 
     @Test func `Garden events do nothing anywhere else`() {
@@ -116,9 +137,9 @@ struct BlockingRehearsalGardenTests {
         #expect(state.handle(.gardenFinished) == [])
         #expect(state.stage == .reminder)
 
-        var ask = atAsk()
-        #expect(ask.handle(.gardenFinished) == [])
-        #expect(ask.stage == .ask)
+        var picks = onPicks()
+        #expect(picks.handle(.gardenFinished) == [])
+        #expect(picks.stage == .picks)
     }
 
     @Test func `The garden is reported as its own analytics step`() {
@@ -137,10 +158,12 @@ struct BlockingRehearsalGardenTests {
         return (state, effects)
     }
 
-    @Test func `The debug link opens the garden, on the seed or grown`() throws {
-        let (wall, effects) = try seeded("stage=garden")
+    @Test func `The debug link opens the garden in front of the picks, on the seed or grown`() throws {
+        var (garden, effects) = try seeded("stage=garden")
         #expect(effects == [.report(.viewed(.garden))])
-        #expect(wall.stage == .garden)
+        #expect(garden.stage == .garden)
+        #expect(garden.gardenFollowsPicks)
+        #expect(garden.handle(.gardenFinished) == [.persistGardenSeen, .saveAndContinue])
         #expect(BlockingRehearsalDebugSeed(link: "pillie://debug/plus-app-blocking-setup?stage=garden")?.opensGrown == false)
 
         let grown = try #require(BlockingRehearsalDebugSeed(link: "pillie://debug/plus-app-blocking-setup?garden=grown"))
@@ -148,15 +171,15 @@ struct BlockingRehearsalGardenTests {
         #expect(grown.opensGrown)
     }
 
-    @Test func `A seeded ask draws the garden as still to come unless the link says it was seen`() throws {
-        var (pending, _) = try seeded("stage=ask")
-        #expect(pending.handle(.chooseTapped) == [.report(.viewed(.garden))])
+    @Test func `Seeded picks draw the garden as still to come unless the link says it was seen`() throws {
+        var (pending, _) = try seeded("selected=2")
+        #expect(pending.handle(.continueTapped) == [.report(.viewed(.garden))])
 
-        var (seen, _) = try seeded("stage=ask&garden=seen")
-        #expect(seen.handle(.chooseTapped) == [.authorize])
+        var (seen, _) = try seeded("selected=2&garden=seen")
+        #expect(seen.handle(.continueTapped) == [.saveAndContinue])
 
-        var (off, _) = try seeded("stage=ask", gardenOn: false)
-        #expect(off.handle(.chooseTapped) == [.authorize])
+        var (off, _) = try seeded("selected=2", gardenOn: false)
+        #expect(off.handle(.continueTapped) == [.saveAndContinue])
     }
     #endif
 }

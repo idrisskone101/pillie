@@ -58,7 +58,7 @@ struct BlockingRehearsalContent: Equatable {
 
     let trialLine: String
 
-    /// The sample garden's last screen, grown, which goes on to Apple's prompt.
+    /// The sample garden's last screen, grown, which leads off the step.
     let gardenTitle: String
     let gardenBody: String
     let gardenCTA: String
@@ -68,17 +68,13 @@ struct BlockingRehearsalContent: Equatable {
     /// one. The ask has none while Screen Time is not
     /// allowed, so her first chance to say no is Apple's prompt. Once it is
     /// allowed that prompt never comes back, so the ask offers the exit itself.
-    /// While the garden is still to come the ask's button opens it, and the
-    /// Apple line waits for the garden's last screen, right before the prompt.
     func chrome(
         for stage: BlockingRehearsalStage,
         refusal: ScreenTimeRefusal? = nil,
         isAuthorized: Bool,
-        hasEntitlement: Bool,
-        gardenPending: Bool = false
+        hasEntitlement: Bool
     ) -> BlockingRehearsalChrome {
         let trial: [BlockingRehearsalChrome.Footnote] = hasEntitlement ? [] : [.trial(trialLine)]
-        let apple: [BlockingRehearsalChrome.Footnote] = isAuthorized ? [] : [.apple(appleLine)]
         switch stage {
         case .reminder:
             return BlockingRehearsalChrome(
@@ -104,17 +100,15 @@ struct BlockingRehearsalContent: Equatable {
             return BlockingRehearsalChrome(
                 layout: .page, header: setupHeader, eyebrow: nil,
                 title: askTitle, body: askBody,
-                footnotes: gardenPending ? trial : trial + apple,
-                primary: gardenPending
-                    ? .init(title: continueCTA, event: .chooseTapped, showsArrow: false)
-                    : .init(title: chooseCTA, event: .chooseTapped, showsArrow: true),
+                footnotes: isAuthorized ? trial : trial + [.apple(appleLine)],
+                primary: .init(title: chooseCTA, event: .chooseTapped, showsArrow: true),
                 quietTitle: isAuthorized ? remindersOnly : nil
             )
         case .garden:
             return BlockingRehearsalChrome(
                 layout: .page, header: setupHeader, eyebrow: nil,
                 title: gardenTitle, body: gardenBody,
-                footnotes: (hasEntitlement ? [] : [.trial(gardenTrialLine)]) + apple,
+                footnotes: hasEntitlement ? [] : [.trial(gardenTrialLine)],
                 primary: .init(title: gardenCTA, event: .gardenFinished, showsArrow: false),
                 quietTitle: nil
             )

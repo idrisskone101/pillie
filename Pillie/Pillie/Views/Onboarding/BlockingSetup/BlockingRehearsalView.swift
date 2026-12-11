@@ -80,8 +80,7 @@ struct BlockingRehearsalView: View {
             for: stage,
             refusal: state.refusal,
             isAuthorized: state.isAuthorized,
-            hasEntitlement: SubscriptionManager.shared.hasEntitlement,
-            gardenPending: state.gardenPending
+            hasEntitlement: SubscriptionManager.shared.hasEntitlement
         )
     }
 
@@ -111,6 +110,13 @@ struct BlockingRehearsalView: View {
         #endif
     }
 
+    private static var handover: AnyTransition {
+        .asymmetric(
+            insertion: .identity,
+            removal: .opacity.animation(.linear(duration: GardenDemoTiming.handoverFade))
+        )
+    }
+
     private var coverIsUp: Bool {
         state.stage == .shake || (state.stage == .paused && state.isLeavingBeat)
     }
@@ -130,20 +136,24 @@ struct BlockingRehearsalView: View {
             if let stage = state.stage {
                 // The ask waits under the cover, so pulling the coral back
                 // reveals it instead of the beat she just left.
+                // The garden and the page share the header and, from picks, the dark
+                // button, so neither blinks: whichever arrives is there at once and
+                // whichever leaves fades where it stands, the garden on top.
                 if stage == .garden {
                     GardenDemoView(
                         chrome: chrome(for: .garden, in: content),
-                        isRequesting: state.isRequesting,
                         appeared: appeared,
+                        buttonStays: state.gardenFollowsPicks,
                         opensGrown: opensGardenGrown,
                         onBack: { send(.gardenBackTapped) },
                         onFinish: { send(.gardenFinished) }
                     )
-                    .transition(.opacity)
+                    .transition(Self.handover)
+                    .zIndex(0.5)
                 } else {
                     page(stage == .shake ? .ask : stage, isLive: stage != .shake, script: script, content: content)
                         .accessibilityHidden(stage == .shake)
-                        .transition(.opacity)
+                        .transition(Self.handover)
                 }
 
                 if coverIsUp {
@@ -168,7 +178,6 @@ struct BlockingRehearsalView: View {
             }
         }
         .animation(coverAnimation, value: coverIsUp)
-        .animation(.easeInOut(duration: reduceMotion ? 0.2 : 0.3), value: state.stage == .garden)
         .familyActivityPicker(
             isPresented: $showPicker,
             selection: Bindable(blockingManager).activitySelection

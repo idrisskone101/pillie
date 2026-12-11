@@ -23,6 +23,23 @@ enum GardenDemoTiming {
     static let haloBreath = 0.8
     /// Under Reduce Motion, Show me cross-fades day 1 to day 60 in Quick.
     static var calmCrossFade: Double { PillieMotion.profile(for: .quick).duration }
+
+    // The handover from the screen before. Only the shelf travels; everything else fades where it stands.
+
+    /// The screen she leaves fades out where it stands, linear, under the garden or over it on the way back.
+    static let handoverFade = 0.12
+    /// The words fade in and rise on Entrance from here, as a new screen's content does.
+    static let wordsIn = 0.16
+    /// The wall follows the words, and the note follows the wall, this far apart.
+    static let entranceStagger = 0.05
+    static var wallIn: Double { wordsIn + entranceStagger }
+    /// The note, and the button when it was not already there.
+    static var noteIn: Double { wallIn + entranceStagger }
+    /// After picks, Continue's capsule stays and Show me fades in on it, on Quick, once the page under it has gone.
+    static var labelIn: Double { handoverFade }
+    /// The halo fades in on Entrance after the note, and breathes once it is in.
+    static var haloIn: Double { noteIn + entranceStagger }
+    static var haloBreathFrom: Double { haloIn + PillieMotion.profile(for: .entrance).duration }
 }
 
 /// The garden demo's three screens: the seed her check-in planted, the time-lapse, and the grown
