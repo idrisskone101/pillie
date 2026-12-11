@@ -113,10 +113,17 @@ With Reduce Motion the two views cross-fade and nothing travels. `GardenCloserVi
 travelling shelf afresh at every size, so it is sharp the whole way, and the scene keeps the
 resting plants' pictures that much sharper (`GardenScene.look(at:)`).
 
-Up close a drag that starts on the pots or the board slides the shelf point for point and
-settles on the nearest pot (a flick goes one pot on). A drag that starts above the soil pushes
-the plants, and a quick flick there that touches no plant also goes one pot on. The can pours the same way, and a
-tap on it still waters every plant.
+Up close a finger that lands on a plant takes hold of it and pulls it. Anywhere else, in the
+air, on the pots or on the board, a drag slides the shelf point for point, giving less and less
+past either end. On
+release the shelf settles on the nearest pot without passing it; a flick faster than 500 pt a
+second goes at least one pot on, further as a fast scroll would glide. The speed on release is the
+finger's over its last tenth of a second, so a finger that stops before it lifts is not a flick
+(`GardenFingerSpeed`). The wind drops while the shelf slides, as it does while the wall scrolls.
+The close shelf is drawn once, as wide as the whole shelf, and a slide only moves the drawing
+and the labels (`GardenSlideFollower`); once the wall has faded out under it, the wall stops
+drawing.
+The can pours the same way, and a tap on it still waters every plant.
 
 - Up close: `#gardenCloserTitle` ("Shelf 2"), `#gardenCloserBack`, a label under each planted
   pot `#gardenCloserLabel0` to `4` ("Tomato, Sprout"), and `#gardenCloserDots`, whose value is
@@ -497,6 +504,10 @@ names such a case and judges it by the float64 run only (green bean and coriande
 - `garden-closer.flow`: steps closer to the second shelf from a tap on its middle pot, slides
   to the last pot, steps back, then does the same step with `rm=1`. `01-record.mp4` and
   `02-record.mp4` hold the moves.
+- `garden-closer-slide.flow`: sliding along shelf 2 up close with the frame watch on. A drag
+  along the board that stops before it lifts rests on the pot it is nearest, the same drag in
+  the air above the plants slides the shelf too, a flick in the air goes one pot on, then
+  swipes back and forth for the frame watch. Read it with `Pillie/scripts/frame-watch.py`.
 - `garden-scroll-press.flow`: two scrolls on the wall of thirty with the app log on. A scroll
   never dips a shelf, so `app.log` has no "shelf N pressed" line from them; a finger held still
   dips its shelf and steps closer (ENG-311).
@@ -505,7 +516,8 @@ names such a case and judges it by the float64 run only (green bean and coriande
   between shelves, and a tap on the top shelf, a little faded, steps closer to shelf 5.
 - `garden-finger.flow`: the finger up close on the tomato of shelf 2 (ENG-308). A press on a
   leaf holds it where it is, a slow drag pulls the leaf with the finger and it springs back once,
-  a fast drag that lands in the air brushes through the leaves. `01-record.mp4` holds the moves;
+  a finger that lands in the air above the plant and moves straight down leaves the shelf where
+  it was. `01-record.mp4` holds the moves;
   the shots are after each lift. Rig numbers for the same touches: `Pillie/scripts/garden-rig/touch.sh`.
 - `garden-water.flow`: watering beside board section 6. The can dragged straight onto
   `#gardenPot0` with the `drag` step grows it a stage and offers Water the rest, a pot on the

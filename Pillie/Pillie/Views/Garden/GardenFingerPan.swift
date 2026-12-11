@@ -6,7 +6,8 @@ import UIKit
 /// the space of the view this is attached to.
 struct GardenFingerTouch: ViewModifier {
     let onMove: (CGPoint, CGVector) -> Void
-    let onLift: () -> Void
+    /// The finger's speed as it lifts.
+    let onLift: (CGVector) -> Void
 
     func body(content: Content) -> some View {
         if #available(iOS 18.0, *) {
@@ -15,7 +16,7 @@ struct GardenFingerTouch: ViewModifier {
             content.simultaneousGesture(
                 DragGesture(minimumDistance: 0)
                     .onChanged { onMove($0.location, CGVector(dx: $0.velocity.width, dy: $0.velocity.height)) }
-                    .onEnded { _ in onLift() }
+                    .onEnded { onLift(CGVector(dx: $0.velocity.width, dy: $0.velocity.height)) }
             )
         }
     }
@@ -24,7 +25,7 @@ struct GardenFingerTouch: ViewModifier {
 @available(iOS 18.0, *)
 private struct GardenFingerPress: UIGestureRecognizerRepresentable {
     let onMove: (CGPoint, CGVector) -> Void
-    let onLift: () -> Void
+    let onLift: (CGVector) -> Void
 
     func makeCoordinator(converter: CoordinateSpaceConverter) -> Coordinator { Coordinator() }
 
@@ -45,16 +46,20 @@ private struct GardenFingerPress: UIGestureRecognizerRepresentable {
             let point = context.converter.localLocation, now = CACurrentMediaTime()
             if recognizer.state == .began {
                 coordinator.velocity = .zero
+                coordinator.speed.reset()
             } else if let last = coordinator.last, now > last.time {
                 let dt = now - last.time
                 let raw = CGVector(dx: (point.x - last.point.x) / dt, dy: (point.y - last.point.y) / dt)
                 coordinator.velocity = CGVector(dx: (coordinator.velocity.dx + raw.dx) / 2, dy: (coordinator.velocity.dy + raw.dy) / 2)
             }
             coordinator.last = (point, now)
+            coordinator.speed.add(point, at: now)
             onMove(point, coordinator.velocity)
         case .ended, .cancelled, .failed:
+            let now = CACurrentMediaTime()
             coordinator.last = nil
-            onLift()
+            coordinator.speed.add(context.converter.localLocation, at: now)
+            onLift(coordinator.speed.velocity(at: now))
         default:
             break
         }
@@ -64,6 +69,7 @@ private struct GardenFingerPress: UIGestureRecognizerRepresentable {
     final class Coordinator: NSObject, UIGestureRecognizerDelegate {
         var last: (point: CGPoint, time: CFTimeInterval)?
         var velocity = CGVector.zero
+        var speed = GardenFingerSpeed()
 
         func gestureRecognizer(_ recognizer: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool {
             true

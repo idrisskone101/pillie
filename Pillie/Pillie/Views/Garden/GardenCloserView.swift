@@ -19,17 +19,26 @@ struct GardenCloserView<Tray: View>: View {
     var body: some View {
         if let closeUp = closer.closeUp {
             ZStack {
-                GardenCloserShelf(
-                    closer: closer, scene: scene, closeUp: closeUp, column: closer.column, wallOrigin: scene.origin, wallClip: wallClip,
-                    drawsWater: closer.isNear, travel: closer.travel, press: closer.press, slide: closer.slide
-                )
-                .opacity(closer.shelfOpacity)
-                .accessibilityHidden(true)
+                // As wide as the whole shelf up close, so a slide moves the drawing and draws nothing again.
+                Color.clear
+                    .overlay(alignment: .topLeading) {
+                        GardenCloserShelf(
+                            scene: scene, closeUp: closeUp, column: closer.column, wallClip: wallClip,
+                            drawsWater: closer.isNear, travel: closer.travel, press: closer.press
+                        )
+                        .frame(width: closeUp.screen.width + closeUp.maxSlide)
+                        .modifier(GardenSlideFollower(closer: closer, withTravel: true))
+                    }
+                    .overlay {
+                        GardenReachFromBelow(scene: scene, closeUp: closeUp, wallClip: wallClip, travel: closer.travel)
+                    }
+                    .opacity(closer.shelfOpacity)
+                    .accessibilityHidden(true)
                 Color.clear
                     .contentShape(Rectangle())
                     .modifier(GardenFingerTouch(
                         onMove: { closer.touch(at: $0, velocity: $1, on: scene) },
-                        onLift: { closer.lift(on: scene) }
+                        onLift: { closer.lift(velocity: $0, on: scene) }
                     ))
                     .simultaneousGesture(
                         MagnifyGesture()
@@ -37,7 +46,8 @@ struct GardenCloserView<Tray: View>: View {
                             .onEnded { closer.endPinch($0.magnification, on: scene) }
                     )
                     .accessibilityHidden(true)
-                labels(of: closeUp)
+                ZStack { labels(of: closeUp) }
+                    .modifier(GardenSlideFollower(closer: closer, withTravel: false))
                 chrome(of: closeUp)
             }
             .environment(\.layoutDirection, .leftToRight)
@@ -127,10 +137,10 @@ struct GardenCloserView<Tray: View>: View {
                 .accessibilityIdentifier("gardenCloserLabel\(column)")
                 .accessibilityActions { potActions(actions, on: pot) }
                 .modifier(arrival(1))
-                .position(closeUp.labelCenter(column: column, slide: closer.slide))
+                .position(closeUp.labelCenter(column: column, slide: 0))
                 .allowsHitTesting(false)
             } else {
-                let frame = closeUp.potFrame(column: column, slide: closer.slide)
+                let frame = closeUp.potFrame(column: column, slide: 0)
                 Color.clear
                     .frame(width: frame.width, height: frame.height)
                     .accessibilityElement()
@@ -219,63 +229,105 @@ private struct GardenArrival: ViewModifier {
 }
 
 /// The shelf on its way between the wall and up close, drawn afresh at every size so it is sharp
-/// the whole way. Its place and size come from the three numbers SwiftUI animates.
+/// the whole way. Its place and size come from the two numbers SwiftUI animates; it is drawn slid
+/// to its left end, and `GardenSlideFollower` moves it along.
 private struct GardenCloserShelf: View, Animatable {
-    let closer: GardenCloser
     let scene: GardenScene
     let closeUp: GardenCloseUp
     let column: Int
-    let wallOrigin: CGPoint
     let wallClip: CGRect
     let drawsWater: Bool
     var travel: CGFloat
     var press: CGFloat
-    var slide: CGFloat
 
-    var animatableData: AnimatablePair<CGFloat, AnimatablePair<CGFloat, CGFloat>> {
-        get { AnimatablePair(travel, AnimatablePair(press, slide)) }
+    var animatableData: AnimatablePair<CGFloat, CGFloat> {
+        get { AnimatablePair(travel, press) }
         set {
             travel = newValue.first
-            press = newValue.second.first
-            slide = newValue.second.second
+            press = newValue.second
         }
     }
 
     var body: some View {
-        let camera = closeUp.camera(travel: travel, press: press, slide: slide, column: column, wallOrigin: wallOrigin)
-        let _ = closer.drawnSlide = slide
+        let camera = closeUp.camera(travel: travel, press: press, slide: 0, column: column, wallOrigin: scene.origin)
         // Asynchronous, as the wall is: drawn synchronously, moving plants held it to 30 fps (ENG-309).
         Canvas(rendersAsynchronously: true) { context, _ in
             _ = scene.frame
             // On the wall, as under a finger or a scroll that took over from one, the shelf is
-            // part of the wall and never crosses the tray. Once it travels, it is free.
+            // part of the wall and never crosses the tray. Once it travels, it is free. It has not
+            // moved along yet, so the canvas is where the screen is.
             if travel == 0, !wallClip.isNull { context.clip(to: Path(wallClip)) }
-            let wall = context
             context.translateBy(x: camera.offset.x, y: camera.offset.y)
             context.scaleBy(x: camera.scale, y: camera.scale)
             GardenSceneView.draw(closeUp.shelf, of: scene, picture: nil, in: &context)
             if drawsWater { PlantPainter.draw(scene.water, in: &context) }
-            drawReachFromBelow(in: wall)
         }
     }
 }
 
-extension GardenCloserShelf {
-    /// On the wall a tall plant on the shelf below stands in front of this shelf's board. While
-    /// this shelf dips under a finger, or settles back, it is drawn over the wall, so the part of
-    /// that plant above its own row is drawn again here, over it, and fades as the shelf steps closer.
-    fileprivate func drawReachFromBelow(in context: GraphicsContext) {
+/// Moves what it wraps along the shelf up close. Only this reads the slide, so a slide moves the
+/// drawing and the labels as they are, and draws nothing again.
+private struct GardenSlideFollower: ViewModifier {
+    let closer: GardenCloser
+    /// The shelf moves by the slide as far as it has come forward. The labels only show up close.
+    let withTravel: Bool
+
+    func body(content: Content) -> some View {
+        content.modifier(GardenSlideOffset(closer: closer, slide: closer.slide, travel: withTravel ? closer.travel : 1))
+    }
+}
+
+/// The slide as it is drawn this frame, which trails the finger's slide while it settles.
+private struct GardenSlideOffset: ViewModifier, Animatable {
+    let closer: GardenCloser
+    var slide: CGFloat
+    var travel: CGFloat
+
+    var animatableData: AnimatablePair<CGFloat, CGFloat> {
+        get { AnimatablePair(slide, travel) }
+        set {
+            slide = newValue.first
+            travel = newValue.second
+        }
+    }
+
+    func body(content: Content) -> some View {
+        let _ = closer.drawnSlide = slide
+        content.offset(x: -slide * travel)
+    }
+}
+
+/// On the wall a tall plant on the shelf below stands in front of this shelf's board. While this
+/// shelf dips under a finger, or settles back, it is drawn over the wall, so the part of that
+/// plant above its own row is drawn again over it, and fades as the shelf steps closer.
+private struct GardenReachFromBelow: View, Animatable {
+    let scene: GardenScene
+    let closeUp: GardenCloseUp
+    let wallClip: CGRect
+    var travel: CGFloat
+
+    var animatableData: CGFloat {
+        get { travel }
+        set { travel = newValue }
+    }
+
+    var body: some View {
         let layout = scene.layout
         let below = closeUp.shelf - 1
-        guard below >= 0, travel < 1 else { return }
-        let shown = layout.presence(of: below, atOffset: scene.scrollOffset) * (1 - travel)
-        guard shown > 0 else { return }
-        var reach = context
-        reach.translateBy(x: wallOrigin.x, y: wallOrigin.y)
-        reach.clip(to: Path(CGRect(x: 0, y: layout.rowTop(below) - layout.plantRoom, width: layout.width, height: layout.plantRoom)))
-        reach.opacity = shown
-        reach.drawLayer { layer in
-            GardenSceneView.draw(below, of: scene, picture: nil, in: &layer)
+        if below >= 0, travel < 1 {
+            Canvas(rendersAsynchronously: true) { context, _ in
+                _ = scene.frame
+                let shown = layout.presence(of: below, atOffset: scene.scrollOffset) * (1 - travel)
+                guard shown > 0 else { return }
+                if travel == 0, !wallClip.isNull { context.clip(to: Path(wallClip)) }
+                context.translateBy(x: scene.origin.x, y: scene.origin.y)
+                context.clip(to: Path(CGRect(x: 0, y: layout.rowTop(below) - layout.plantRoom, width: layout.width, height: layout.plantRoom)))
+                context.opacity = shown
+                context.drawLayer { layer in
+                    GardenSceneView.draw(below, of: scene, picture: nil, in: &layer)
+                }
+            }
+            .allowsHitTesting(false)
         }
     }
 }
