@@ -6119,6 +6119,223 @@
       "en": "Your garden is paused until you have Pillie Plus.",
       "de": "Dein Garten pausiert, bis du Pillie Plus hast.",
       "it": "Il tuo giardino è in pausa finché non hai Pillie Plus."
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Localizable",
+      "key": "onboarding.garden_demo.eyebrow",
+      "create": true,
+      "comment": "Garden demo in onboarding: header over the sample garden [standard]",
+      "en": "Every check-in grows a garden",
+      "de": "Jedes Häkchen lässt einen Garten wachsen",
+      "it": "Ogni conferma fa crescere un giardino"
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Localizable",
+      "key": "onboarding.garden_demo.wall.title",
+      "create": true,
+      "comment": "Garden demo title over a sample garden; %lld is how many days of check-ins grew it (60) [standard]",
+      "en": {
+        "one": "%lld day of check-ins.",
+        "other": "%lld days of check-ins."
+      },
+      "de": {
+        "one": "%lld Tag voller Häkchen.",
+        "other": "%lld Tage voller Häkchen."
+      },
+      "it": {
+        "one": "%lld giorno di conferme.",
+        "many": "%lld giorni di conferme.",
+        "other": "%lld giorni di conferme."
+      }
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Localizable",
+      "key": "onboarding.garden_demo.wall.body",
+      "create": true,
+      "comment": "Garden demo line under the title, inviting her to touch the sample plants [standard]",
+      "en": "A sample garden. Go on, touch it.",
+      "de": "Ein Beispielgarten. Na los, berühr ihn.",
+      "it": "Un giardino di esempio. Dai, toccalo."
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Localizable",
+      "key": "onboarding.garden_demo.chip.sample",
+      "create": true,
+      "comment": "Small label under the sample garden, so she knows it is not hers [standard]",
+      "en": "Sample garden",
+      "de": "Beispielgarten",
+      "it": "Giardino di esempio"
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Localizable",
+      "key": "onboarding.garden_demo.chip.shelf",
+      "create": true,
+      "comment": "The same label once she has touched a plant: tapping a shelf steps closer to it [standard]",
+      "en": "Tap a shelf to step closer",
+      "de": "Tippe auf ein Regal, um näher ranzugehen",
+      "it": "Tocca una mensola per avvicinarti"
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Localizable",
+      "key": "onboarding.garden_demo.plants",
+      "create": true,
+      "comment": "VoiceOver count of plants in the sample garden; %lld is the count [standard]",
+      "en": {
+        "one": "%lld plant",
+        "other": "%lld plants"
+      },
+      "de": {
+        "one": "%lld Pflanze",
+        "other": "%lld Pflanzen"
+      },
+      "it": {
+        "one": "%lld pianta",
+        "many": "%lld piante",
+        "other": "%lld piante"
+      }
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Localizable",
+      "key": "onboarding.garden_demo.show_mine",
+      "create": true,
+      "comment": "Garden demo primary button: leaves the sample garden for her own empty shelf [standard]",
+      "en": "Show me mine",
+      "de": "Zeig mir meinen",
+      "it": "Mostrami il mio"
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Localizable",
+      "key": "onboarding.garden_demo.near.title",
+      "create": true,
+      "comment": "Garden demo title while she looks closely at one sample shelf; the three groups of plants [standard]",
+      "en": "Flowers, food and herbs.",
+      "de": "Blumen, Gemüse und Kräuter.",
+      "it": "Fiori, ortaggi ed erbe aromatiche."
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Localizable",
+      "key": "onboarding.garden_demo.near.body",
+      "create": true,
+      "comment": "Garden demo line while she looks closely at one shelf; %lld is how many kinds of plant the garden has [standard]",
+      "en": {
+        "one": "%lld kind to grow.",
+        "other": "%lld kinds to grow."
+      },
+      "de": {
+        "one": "%lld Sorte zum Anbauen.",
+        "other": "%lld Sorten zum Anbauen."
+      },
+      "it": {
+        "one": "%lld varietà da coltivare.",
+        "many": "%lld varietà da coltivare.",
+        "other": "%lld varietà da coltivare."
+      }
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Localizable",
+      "key": "onboarding.garden_demo.plant_label",
+      "create": true,
+      "comment": "Label over a sample plant she touches; %1$@ is the plant name, %2$lld the check-in day it was planted [standard]",
+      "en": "%1$@ · day %2$lld",
+      "de": "%1$@ · Tag %2$lld",
+      "it": "%1$@ · giorno %2$lld"
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Localizable",
+      "key": "onboarding.garden_demo.yours.header",
+      "create": true,
+      "comment": "Garden demo header over her own empty shelf [standard]",
+      "en": "Your garden",
+      "de": "Dein Garten",
+      "it": "Il tuo giardino"
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Localizable",
+      "key": "onboarding.garden_demo.yours.title",
+      "create": true,
+      "comment": "Garden demo title over her own empty shelf: her garden starts today [standard]",
+      "en": "Yours starts today.",
+      "de": "Deiner beginnt heute.",
+      "it": "Il tuo inizia oggi."
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Localizable",
+      "key": "onboarding.garden_demo.yours.body",
+      "create": true,
+      "comment": "What she starts with: one shelf, five pots, and %lld seeds to plant (5) [standard]",
+      "en": {
+        "one": "One shelf, five pots, %lld seed to spend.",
+        "other": "One shelf, five pots, %lld seeds to spend."
+      },
+      "de": "Ein Regal, fünf Töpfe, %lld Samen zum Einpflanzen.",
+      "it": {
+        "one": "Una mensola, cinque vasi, %lld seme da piantare.",
+        "many": "Una mensola, cinque vasi, %lld semi da piantare.",
+        "other": "Una mensola, cinque vasi, %lld semi da piantare."
+      }
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Localizable",
+      "key": "onboarding.garden_demo.yours.cta",
+      "create": true,
+      "comment": "Garden demo last button; goes on to Apple's Screen Time prompt [standard]",
+      "en": "Start my garden",
+      "de": "Meinen Garten starten",
+      "it": "Inizia il mio giardino"
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Commerce",
+      "key": "onboarding.garden_demo.trial_line",
+      "create": true,
+      "comment": "Line above Start my garden at the end of the onboarding garden demo: the garden is part of Pillie Plus, which the reverse trial gives free. %lld is the trial days left, counted in calendar days [trial granted]",
+      "en": {
+        "one": "Part of Pillie Plus, free for your next %lld day.",
+        "other": "Part of Pillie Plus, free for your next %lld days."
+      },
+      "de": {
+        "one": "Teil von Pillie Plus, den nächsten %lld Tag gratis.",
+        "other": "Teil von Pillie Plus, die nächsten %lld Tage gratis."
+      },
+      "it": {
+        "one": "Fa parte di Pillie Plus, gratis per il prossimo %lld giorno.",
+        "many": "Fa parte di Pillie Plus, gratis per i prossimi %lld giorni.",
+        "other": "Fa parte di Pillie Plus, gratis per i prossimi %lld giorni."
+      }
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Commerce",
+      "key": "onboarding.garden_demo.trial_line.active_days",
+      "create": true,
+      "comment": "Line above Start my garden at the end of the onboarding garden demo: the garden is part of Pillie Plus, which the reverse trial gives free. %lld is the trial length in active days [trial granted] Active-day install (ENG-242): the trial counts hormone-active days.",
+      "en": {
+        "one": "Part of Pillie Plus, free for your next %lld active day.",
+        "other": "Part of Pillie Plus, free for your next %lld active days."
+      },
+      "de": {
+        "one": "Teil von Pillie Plus, den nächsten %lld aktiven Tag gratis.",
+        "other": "Teil von Pillie Plus, die nächsten %lld aktiven Tage gratis."
+      },
+      "it": {
+        "one": "Fa parte di Pillie Plus, gratis per il prossimo %lld giorno attivo.",
+        "many": "Fa parte di Pillie Plus, gratis per i prossimi %lld giorni attivi.",
+        "other": "Fa parte di Pillie Plus, gratis per i prossimi %lld giorni attivi."
+      }
     }
   ]
 }
