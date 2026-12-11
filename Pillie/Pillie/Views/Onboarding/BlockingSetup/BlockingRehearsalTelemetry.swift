@@ -40,6 +40,7 @@ extension BlockingRehearsalStage {
         case .paused: .rehearsalPaused
         case .shake: .rehearsalShake
         case .ask: .rehearsalAsk
+        case .garden: .rehearsalGarden
         case .refused: .rehearsalRefused
         case .picks: .rehearsalPicks
         }

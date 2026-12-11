@@ -86,6 +86,31 @@ struct BlockingRehearsalContentTests {
         #expect(chrome.quietTitle == "Use reminders only")
     }
 
+    @Test func `While the sample garden is still to come, the ask's button opens it and keeps the Apple line for later`() {
+        let chrome = content.chrome(for: .ask, isAuthorized: false, hasEntitlement: false, gardenPending: true)
+        #expect(chrome.title == "Checked in.\nTikTok is open.")
+        #expect(chrome.footnotes == [.trial(content.trialLine)])
+        #expect(chrome.primary == .init(title: "Continue", event: .chooseTapped, showsArrow: false))
+        #expect(chrome.quietTitle == nil)
+    }
+
+    @Test func `Her own shelf carries the garden's trial line and the Apple line, then starts her garden`() {
+        let chrome = chrome(.garden, isAuthorized: false)
+        #expect(chrome.header == "Your garden")
+        #expect(chrome.title == "Yours starts today.")
+        #expect(chrome.body == "One shelf, five pots, 5 seeds to spend.")
+        #expect(chrome.footnotes == [
+            .trial("Part of Pillie Plus, free for your next 14 days."),
+            .apple("Apple asks for Screen Time access first. Tap Continue."),
+        ])
+        #expect(chrome.primary == .init(title: "Start my garden", event: .gardenFinished, showsArrow: false))
+        #expect(chrome.quietTitle == nil)
+    }
+
+    @Test func `A paid entitlement with Screen Time allowed sees no line under her own shelf`() {
+        #expect(chrome(.garden, isAuthorized: true, hasEntitlement: true).footnotes == [])
+    }
+
     @Test func `After a refusal she can ask again or use reminders only`() {
         let chrome = chrome(.refused, refusal: .notAllowed, isAuthorized: false)
         #expect(chrome.header == "Set it up")
@@ -221,6 +246,35 @@ struct BlockingRehearsalContentTests {
                 )
             }
         }
+    }
+
+    @Test func `Every garden demo key is translated in every shipped catalog`() {
+        let catalogs = AppLanguage.allCases.compactMap(\.catalogIdentifier)
+        #expect(catalogs.count == 44)
+
+        for identifier in catalogs {
+            let locale = Locale(identifier: identifier)
+            for key in GardenDemoCopyKey.allCases {
+                let value = key.string(locale: locale)
+                #expect(value != key.rawValue, "\(identifier) has no value for \(key.rawValue)")
+                #expect(!value.isEmpty, "\(identifier) is empty for \(key.rawValue)")
+            }
+            let label = GardenDemoCopyKey.plantLabel.string(locale: locale)
+            #expect(label.contains("%1$@") && label.contains("%2$lld"), "\(identifier) changes the arguments of the plant label")
+        }
+    }
+
+    @Test func `The garden demo's words read with their numbers in English`() {
+        #expect(GardenDemoCopyKey.wallTitle.formatted(60, locale: english) == "60 days of check-ins.")
+        #expect(GardenDemoCopyKey.nearBody.formatted(72, locale: english) == "72 kinds to grow.")
+        #expect(GardenDemoCopyKey.plants.formatted(18, locale: english) == "18 plants")
+        #expect(GardenDemoCopyKey.yoursBody.formatted(1, locale: english) == "One shelf, five pots, 1 seed to spend.")
+        #expect(GardenDemoCopyKey.plantLabel.formatted("Sunflower", 41, locale: english) == "Sunflower · day 41")
+    }
+
+    @Test func `The garden demo's words read with their numbers in German`() {
+        let german = Locale(identifier: "de")
+        #expect(GardenDemoCopyKey.plantLabel.formatted("Sonnenblume", 41, locale: german) == "Sonnenblume · Tag 41")
     }
 
     @Test func `The catalog holds no rehearsal key the app does not read`() throws {

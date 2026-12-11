@@ -19,7 +19,7 @@ struct BlockingRehearsalPhoneCard: View {
             case .reminder: self = .reminder
             case .paused: self = .paused
             case .shake, .ask: self = .ask
-            case .refused, .picks: return nil
+            case .garden, .refused, .picks: return nil
             }
         }
     }

@@ -58,17 +58,28 @@ struct BlockingRehearsalContent: Equatable {
 
     let trialLine: String
 
+    /// The sample garden's last screen, her own shelf, which goes on to Apple's prompt.
+    let gardenHeader: String
+    let gardenTitle: String
+    let gardenBody: String
+    let gardenCTA: String
+    let gardenTrialLine: String
+
     /// The quiet button is the only way to leave without blocking. No beat has
     /// one. The ask has none while Screen Time is not
     /// allowed, so her first chance to say no is Apple's prompt. Once it is
     /// allowed that prompt never comes back, so the ask offers the exit itself.
+    /// While the garden is still to come the ask's button opens it, and the
+    /// Apple line waits for the garden's last screen, right before the prompt.
     func chrome(
         for stage: BlockingRehearsalStage,
         refusal: ScreenTimeRefusal? = nil,
         isAuthorized: Bool,
-        hasEntitlement: Bool
+        hasEntitlement: Bool,
+        gardenPending: Bool = false
     ) -> BlockingRehearsalChrome {
         let trial: [BlockingRehearsalChrome.Footnote] = hasEntitlement ? [] : [.trial(trialLine)]
+        let apple: [BlockingRehearsalChrome.Footnote] = isAuthorized ? [] : [.apple(appleLine)]
         switch stage {
         case .reminder:
             return BlockingRehearsalChrome(
@@ -94,9 +105,19 @@ struct BlockingRehearsalContent: Equatable {
             return BlockingRehearsalChrome(
                 layout: .page, header: setupHeader, eyebrow: nil,
                 title: askTitle, body: askBody,
-                footnotes: isAuthorized ? trial : trial + [.apple(appleLine)],
-                primary: .init(title: chooseCTA, event: .chooseTapped, showsArrow: true),
+                footnotes: gardenPending ? trial : trial + apple,
+                primary: gardenPending
+                    ? .init(title: continueCTA, event: .chooseTapped, showsArrow: false)
+                    : .init(title: chooseCTA, event: .chooseTapped, showsArrow: true),
                 quietTitle: isAuthorized ? remindersOnly : nil
+            )
+        case .garden:
+            return BlockingRehearsalChrome(
+                layout: .page, header: gardenHeader, eyebrow: nil,
+                title: gardenTitle, body: gardenBody,
+                footnotes: (hasEntitlement ? [] : [.trial(gardenTrialLine)]) + apple,
+                primary: .init(title: gardenCTA, event: .gardenFinished, showsArrow: false),
+                quietTitle: nil
             )
         case .refused:
             return BlockingRehearsalChrome(
@@ -179,20 +200,28 @@ struct BlockingRehearsalContent: Equatable {
             refusedCaption: BlockingRehearsalCopyKey.refusedCaption.string(locale: locale),
             retryCTA: PillieLocalization.string("global.action.retry", locale: locale),
             remindersOnly: BlockingRehearsalCopyKey.refusedRemindersOnly.string(locale: locale),
-            trialLine: trialLine(locale: locale, trialClock: trialClock, now: now)
+            trialLine: trialLine(locale: locale, trialClock: trialClock, now: now),
+            gardenHeader: GardenDemoCopyKey.yoursHeader.string(locale: locale),
+            gardenTitle: GardenDemoCopyKey.yoursTitle.string(locale: locale),
+            gardenBody: GardenDemoCopyKey.yoursBody.formatted(Garden.starterSeeds, locale: locale),
+            gardenCTA: GardenDemoCopyKey.yoursCTA.string(locale: locale),
+            gardenTrialLine: trialLine(
+                "onboarding.garden_demo.trial_line", locale: locale, trialClock: trialClock, now: now
+            )
         )
     }
 
     /// `trialClock` is the Reverse Trial already granted, if any: a resumed or
     /// reinstalled setup promises the days it has left.
     static func trialLine(
+        _ key: String = "onboarding.blocking_setup.trial_line",
         locale: Locale = PillieLocalization.appLocale,
         trialClock: ReverseTrialClock? = nil,
         now: Date = Date()
     ) -> String {
         String(
             format: PillieLocalization.string(
-                TrialDayRule.copyKey("onboarding.blocking_setup.trial_line"),
+                TrialDayRule.copyKey(key),
                 table: "Commerce",
                 locale: locale
             ),

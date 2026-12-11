@@ -5,12 +5,17 @@
 //  QA entry points. One debug link opens any stage of the blocking step:
 //
 //    pillie://debug/plus-app-blocking-setup
-//        ?stage=reminder|paused|shake|ask|refused|picks
+//        ?stage=reminder|paused|shake|ask|garden|refused|picks
 //        &selected=N                  a stand-in selection of N picks (implies stage=picks)
 //        &reason=cancelled|conflict   which refusal the refused stage shows
 //        &featured=tiktok|instagram|youtube|messages
 //        &access=notAsked             draw the stage as before Apple's prompt (the simulator is always allowed)
 //        &terms=hard&expired=1        the locked screen
+//        &garden=yours                the sample garden on her own shelf (implies stage=garden)
+//        &garden=seen                 the ask as after the garden, Apple line and all
+//
+//  A seeded stage draws the garden as still to come, whatever was saved, unless
+//  `garden=seen` says otherwise or the garden switch is off.
 //
 //  With no `stage` and no `selected` the link opens the ask. `stage=` works on
 //  any other debug link that lands on the step too.
@@ -30,6 +35,9 @@ struct BlockingRehearsalDebugSeed: Equatable {
     /// stage as a first-time user sees it, until the next request "allows" it.
     let accessNotAsked: Bool
     let stubSelectionCount: Int
+    let gardenSeen: Bool
+    /// The garden opens on her own shelf instead of the sample wall.
+    let opensOnYours: Bool
 
     init?(link: String) {
         guard let components = URLComponents(string: link) else { return nil }
@@ -38,8 +46,12 @@ struct BlockingRehearsalDebugSeed: Equatable {
         }
 
         let selected = value("selected").flatMap(Int.init).map { max($0, 0) } ?? 0
+        opensOnYours = value("garden") == "yours"
+        gardenSeen = value("garden") == "seen"
         if let stage = value("stage").flatMap(BlockingRehearsalStage.init(rawValue:)) {
             self.stage = stage
+        } else if opensOnYours {
+            stage = .garden
         } else if selected > 0 {
             stage = .picks
         } else if components.path == Self.setupPath {
