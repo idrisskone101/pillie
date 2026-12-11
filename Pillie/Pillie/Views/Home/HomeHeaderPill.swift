@@ -33,6 +33,8 @@ struct HomeHeaderPill: View {
         let animates = scenePhase == .active && Date.now.timeIntervalSince(activeSince) > 1
         Button(action: open) {
             HomeHeaderPillFace(face: face, locale: locale, maxRadius: maxRadius, words: animates ? change.words : nil)
+                // The button reads the full sentence; the short words stay unread.
+                .accessibilityHidden(true)
         }
         .buttonStyle(HomeHeaderPillPress())
         .allowsHitTesting(chip != nil)
@@ -44,7 +46,6 @@ struct HomeHeaderPill: View {
         .onChange(of: scenePhase, initial: true) { _, phase in
             if phase == .active { activeSince = .now }
         }
-        .accessibilityElement(children: .ignore)
         .accessibilityLabel(accessibilityText)
         .accessibilityHint(chip == nil ? "" : PillieLocalization.string("missed_dose.chip.get_help", locale: locale))
         .accessibilityAddTraits(chip == nil ? [] : .isButton)

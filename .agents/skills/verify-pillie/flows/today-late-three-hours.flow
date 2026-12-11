@@ -1,7 +1,8 @@
 # ENG-319: the late state waits three hours. Board 4, top half (4A to 4C) on Paper page Pa16.
 # Pill 21 of 28 on an 8:00 AM reminder, with MissedDoseSwitch on. One hour and 2 h 59 after
-# the reminder the card keeps its due tag; at 3 h it turns amber with the Late tag and
-# "Over 3 hours late"; a check-in then keeps "Checked in 3 hours late" until midnight.
+# the reminder the card keeps its due tag; at 3 h it turns amber and the tag becomes the ink
+# chip "3 h late · Get help" (read as "Over 3 hours late"), counting up each hour; a check-in
+# then keeps "Taken 3 h late" (read as "Checked in 3 hours late") until midnight.
 # `/trial-eve-of-break` is the scenario, because `/pill-pack` starts the pack today and
 # ENG-148's start-day grace keeps a pack started after the reminder off the late state.
 # Ends with the switch back on, as it ships, and the pinned clock off.
@@ -30,13 +31,22 @@ expect-not id homePackLateTag
 expect-not id missedDoseChip
 shot two-hours-fifty-nine
 
-# 11:00 AM. The amber card, its Late tag and the line arrive together (4A).
+# 11:00 AM. The amber card and the chip, in the tag's place, arrive together (4A).
 openurl pillie://debug/fixed-now?at=2026-09-28T15:00:00Z
-wait id homePackLateTag 10
+wait id missedDoseChip 10
 wait text "Over 3 hours late" 10
-expect text "Still time until 8:00 AM tomorrow"
+expect id homePackLateInfo
+expect-not id homePackLateTag
 expect-not id homePackDueTag
 shot three-hours
+
+# 1:30 PM. The chip counts whole hours since the reminder.
+openurl pillie://debug/fixed-now?at=2026-09-28T17:30:00Z
+sleep 2
+expect id missedDoseChip
+shot five-hours
+openurl pillie://debug/fixed-now?at=2026-09-28T15:00:00Z
+wait text "Over 3 hours late" 10
 
 # The line opens the page, named "Your pill".
 tap --id missedDoseChip

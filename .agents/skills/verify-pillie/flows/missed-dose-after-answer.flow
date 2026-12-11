@@ -19,7 +19,6 @@ tap --id missedDoseClose
 gone id missedDoseClose 10
 wait id missedDoseChip 10
 expect text "Pill 9 missed yesterday"
-expect text "Where to check"
 expect-not id missedDoseNote
 # The header gives its line to the slot, so it never repeats the pill.
 expect-not text "not checked in yesterday"

@@ -65,7 +65,6 @@ tap --id missedDoseClose
 gone id missedDoseClose 10
 wait text "Patch 3 was due Monday" 10
 expect id missedDoseChip
-expect text "Where to check"
 expect text "Overdue"
 expect text "Change to patch 3"
 shot 5d-patch-was-due-monday-row
