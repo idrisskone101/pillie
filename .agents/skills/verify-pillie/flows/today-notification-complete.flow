@@ -12,7 +12,7 @@ openurl pillie://debug/trial-grant?lang=en
 openurl pillie://debug/fixed-now?at=2026-09-28T16:00:00Z
 # DebugQA.trialEveOfBreak: today is pill 21, due and untaken.
 openurl pillie://debug/trial-eve-of-break?lang=en
-wait text "Still time until" 10
+wait id missedDoseChip 10
 expect text "Pill 21 of 28"
 wait text "Take pill" 10
 shot due

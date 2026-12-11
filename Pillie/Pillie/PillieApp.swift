@@ -259,7 +259,7 @@ struct PillieApp: App {
     @State private var languagePreference = AppLanguagePreference()
     @State private var showFirstInterventionConfirmation = false
     /// The missed dose page covers the whole app, so it opens from here. Cards ask for it
-    /// through `\.openMissedDosePage`.
+    /// through `\.openMissedDosePage`, and debug links set it straight.
     @State private var missedDosePageRequest: MissedDosePageRequest?
     #if DEBUG
     @State private var showsPackCardGallery = false
@@ -396,9 +396,6 @@ struct PillieApp: App {
                     FriendRecorderPresenter.present(.intro, locale: languagePreference.locale)
                 }
                 .missedDosePage($missedDosePageRequest)
-                .environment(\.openMissedDosePage) { label, entrance in
-                    missedDosePageRequest = MissedDosePageRequest(label: label, entrance: entrance)
-                }
                 #if DEBUG
                 .fullScreenCover(isPresented: $showsPackCardGallery) {
                     PackCardGalleryView(only: packCardGalleryCard)

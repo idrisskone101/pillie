@@ -65,7 +65,7 @@ struct ReminderSoundTrimScreen: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             ReminderSoundSubHeader(title: string(draft.source.titleKey), onBack: back)
-                .reminderSoundEntrance(shown, order: 0)
+                .surfaceEntrance(shown, order: 0)
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 12) {
                     Text(string("reminder_sound.trim.title"))
@@ -76,13 +76,13 @@ struct ReminderSoundTrimScreen: View {
                         .padding(.horizontal, 4)
                         .padding(.top, 10)
                         .padding(.bottom, 2)
-                        .reminderSoundEntrance(shown, order: 1)
+                        .surfaceEntrance(shown, order: 1)
                     trimCard
-                        .reminderSoundEntrance(shown, order: 2)
+                        .surfaceEntrance(shown, order: 2)
                     effects
-                        .reminderSoundEntrance(shown, order: 3)
+                        .surfaceEntrance(shown, order: 3)
                     nameField
-                        .reminderSoundEntrance(shown, order: 4)
+                        .surfaceEntrance(shown, order: 4)
                     if failed {
                         Text(string("reminder_sound.trim.save_failed"))
                             .font(.pillie(15, weight: .medium))
@@ -97,7 +97,7 @@ struct ReminderSoundTrimScreen: View {
             .scrollDismissesKeyboard(.interactively)
             saveButton
                 .padding(.bottom, 28)
-                .reminderSoundEntrance(shown, order: 5)
+                .surfaceEntrance(shown, order: 5)
         }
         .padding(.horizontal, PillieTheme.screenHorizontalPadding)
         .padding(.top, 10)

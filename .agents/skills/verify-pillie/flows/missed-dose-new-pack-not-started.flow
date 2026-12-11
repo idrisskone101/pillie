@@ -25,7 +25,7 @@ shot 4g-page
 # 4H: the line stays on the card, and the button starts the pack today.
 tap --id missedDoseClose
 gone id missedDoseClose 10
-wait id missedDoseLine 10
+wait id missedDoseChip 10
 expect text "New pack was due Sunday"
 expect text "Pill 1 of 28"
 expect label "Take pill 1"
@@ -34,17 +34,17 @@ sleep 1
 shot 4h-line
 
 # The line opens the same page again.
-tap --id missedDoseLine
+tap --id missedDoseChip
 wait id missedDoseClose 10
 wait text "New pack · due Sunday" 10
 tap --id missedDoseClose
-wait id missedDoseLine 10
+wait id missedDoseChip 10
 
 # Checking in pill 1 starts the pack on today, Monday.
 tap --id homeTakeButton
 wait id shakeTapToConfirmFallback 15
 tap --id shakeTapToConfirmFallback
-gone id missedDoseLine 15
+gone id missedDoseChip 15
 # The shake cover holds the screen until the pop is over (ENG-150).
 wait text "Taken today at 8:05 AM" 15
 expect text "Pill 1 of 28"

@@ -60,6 +60,8 @@ struct HistoryDaySlot: View, Equatable {
 
     @Environment(\.locale) private var locale
     @Environment(\.openMissedDosePage) private var openMissedDosePage
+    /// The "Where to check" row, which the missed dose page grows from.
+    @State private var whereToCheckSpot = ScreenSpot()
 
     static func == (lhs: HistoryDaySlot, rhs: HistoryDaySlot) -> Bool {
         lhs.content == rhs.content
@@ -134,7 +136,9 @@ struct HistoryDaySlot: View, Equatable {
     /// Board 3D: between the day and its three answers, the way to the missed dose page.
     private func whereToCheckRow(_ whereToCheck: HistoryDaySlotContent.Day.WhereToCheck) -> some View {
         Button {
-            openMissedDosePage(whereToCheck.label, .card)
+            openMissedDosePage(whereToCheck.label, from: MissedDosePageOrigin(
+                spot: whereToCheckSpot, cornerRadius: 18, fill: PillieTheme.coralLight
+            ))
         } label: {
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 1) {
@@ -156,6 +160,7 @@ struct HistoryDaySlot: View, Equatable {
             .padding(.trailing, 14)
             .background(PillieTheme.coralLight, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
             .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .modifier(ReportsSpot(spot: whereToCheckSpot))
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)

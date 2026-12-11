@@ -31,7 +31,7 @@ struct ReminderSoundRecordScreen: View {
     var body: some View {
         VStack(spacing: 12) {
             ReminderSoundSubHeader(title: string("reminder_sound.record.title"), onBack: back)
-                .reminderSoundEntrance(shown, order: 0)
+                .surfaceEntrance(shown, order: 0)
             Group {
                 if recorder.state == .denied {
                     denied
@@ -40,11 +40,11 @@ struct ReminderSoundRecordScreen: View {
                 }
             }
             .frame(maxHeight: .infinity)
-            .reminderSoundEntrance(shown, order: 1)
+            .surfaceEntrance(shown, order: 1)
             if recorder.state != .denied {
                 control
                     .padding(.bottom, 40)
-                    .reminderSoundEntrance(shown, order: 2)
+                    .surfaceEntrance(shown, order: 2)
             }
         }
         .padding(.horizontal, PillieTheme.screenHorizontalPadding)

@@ -15,6 +15,8 @@ struct SettingsView: View {
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
     @Environment(\.openURL) private var openURL
     @Environment(\.openMissedDosePage) private var openMissedDosePage
+    /// Where the missed dose page grows from: the HELP row.
+    @State private var missedDoseRowSpot = ScreenSpot()
     /// Nil while the garden switch is off.
     @Environment(GardenStore.self) private var gardenStore: GardenStore?
     @State private var appeared = false
@@ -389,8 +391,11 @@ struct SettingsView: View {
                     title: string("missed_dose.settings.title"),
                     subtitle: entry.subtitle
                 ) {
-                    openMissedDosePage(entry.pageLabel, .sheet)
+                    openMissedDosePage(entry.pageLabel, from: MissedDosePageOrigin(
+                        spot: missedDoseRowSpot, cornerRadius: PillieTheme.cardRadius, fill: PillieTheme.cardWhite
+                    ))
                 }
+                .modifier(ReportsSpot(spot: missedDoseRowSpot))
                 .accessibilityIdentifier("settingsMissedDoseRow")
                 SettingsRowDivider()
                 contactRows

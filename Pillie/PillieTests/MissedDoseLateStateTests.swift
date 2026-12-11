@@ -69,6 +69,7 @@ struct MissedDoseLateStateTests {
             MissedDoseLateLine.resolve(
                 standing: standing,
                 checkIn: checkIn,
+                reminder: clock.reminder(on: calendar.startOfDay(for: now)),
                 grace: grace,
                 now: now,
                 calendar: calendar
@@ -143,7 +144,14 @@ struct MissedDoseLateStateTests {
     @Test func theAmberCardCarriesTheOverThreeHoursLine() {
         let fixture = Fixture()
         let now = fixture.at("2026-12-09", 11)
-        #expect(fixture.line(standing: fixture.late("2026-12-09"), now: now) == .stillLate)
+        #expect(fixture.line(standing: fixture.late("2026-12-09"), now: now) == .stillLate(hours: 3))
+    }
+
+    @Test func theLateLineCountsWholeHoursFromTheReminder() {
+        let fixture = Fixture()
+        let late = fixture.late("2026-12-09")
+        #expect(fixture.line(standing: late, now: fixture.at("2026-12-09", 13, 59)) == .stillLate(hours: 5))
+        #expect(fixture.line(standing: late, now: fixture.at("2026-12-09", 14)) == .stillLate(hours: 6))
     }
 
     @Test func aDoseThatIsStillOnTimeHasNoLine() {
@@ -202,7 +210,7 @@ struct MissedDoseLateStateTests {
 
     @Test func theLineWritesTheGraceOutInEnglish() {
         let english = Locale(identifier: "en")
-        #expect(MissedDoseLateLine.stillLate.text(locale: english)
+        #expect(MissedDoseLateLine.stillLate(hours: 4).text(locale: english)
             .contains("\(LateGrace.threeHours.hours)"))
         #expect(MissedDoseLateLine.checkedIn(hours: 3).text(locale: english) == "Checked in 3 hours late")
         #expect(MissedDoseLateLine.checkedIn(hours: 12).text(locale: english) == "Checked in 12 hours late")

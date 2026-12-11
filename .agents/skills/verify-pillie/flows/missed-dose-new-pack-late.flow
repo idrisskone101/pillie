@@ -21,7 +21,7 @@ expect id homePackDueTag
 expect text "Was due yesterday"
 # The take button waits for the answer, so the pack starts on the day she names.
 expect-not id homeTakeButton
-expect-not id missedDoseLine
+expect-not id missedDoseChip
 sleep 1
 shot 4e-asks
 
@@ -32,7 +32,7 @@ wait text "Pill 2 of 28" 10
 expect id homeTakeButton
 expect label "Take pill 2"
 expect-not text "Was due yesterday"
-expect-not id missedDoseLine
+expect-not id missedDoseChip
 sleep 1
 shot 4f-after-yes
 

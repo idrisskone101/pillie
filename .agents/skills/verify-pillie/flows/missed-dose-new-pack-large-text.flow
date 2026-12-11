@@ -18,7 +18,7 @@ shot question-answers
 
 # The line after "Not on Sunday", at the same size.
 openurl "pillie://debug/missed-dose/new-pack?late=1&answer=not"
-wait id missedDoseLine 10
+wait id missedDoseChip 10
 sleep 1
 shot line-top
 

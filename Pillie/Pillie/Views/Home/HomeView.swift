@@ -453,6 +453,7 @@ struct HomeView: View {
                         }
 
                         homeCard(state)
+                            .growsMissedDosePage(cornerRadius: PillieTheme.cardRadius, fill: cardSurface(state).fill)
                             .environment(\.packCardSurface, cardSurface(state))
                             .environment(\.packCardFooterCeiling, takeButtonCeiling(state))
                             .environment(\.packCardTodaySpot, travellerSpot(on: state.card))

@@ -58,8 +58,13 @@ struct HomePillQuestionNote: View {
             }
             InteractionFeedback.live.perform(.meaningfulCommit)
         case .no:
-            store.answerPillQuestion(missed: run)
-            openMissedDosePage(label, .card)
+            // The page grows first; the miss is written once it covers Home, so the card's
+            // relayout is not on the page's first frames.
+            openMissedDosePage(label) {
+                store.answerPillQuestion(missed: run)
+                onAnswer(run, answer)
+            }
+            return
         }
         onAnswer(run, answer)
     }
@@ -73,8 +78,9 @@ struct HomePillQuestionNote: View {
             }
             InteractionFeedback.live.perform(.meaningfulCommit)
         case .no:
-            store.answerNewPackQuestion(notStartedOn: dueDay)
-            openMissedDosePage(label, .card)
+            openMissedDosePage(label) {
+                store.answerNewPackQuestion(notStartedOn: dueDay)
+            }
         }
     }
 }

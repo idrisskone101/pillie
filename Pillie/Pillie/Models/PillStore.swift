@@ -278,6 +278,13 @@ class PillStore {
     /// Memoization only. Observing a fill during layout aborts AttributeGraph.
     @ObservationIgnored
     private var snapshotCacheByPackID: [UUID: [Int: PillScheduleSnapshot]] = [:]
+    /// Bumped whenever a snapshot is invalidated, so memos built on snapshots know to rebuild.
+    @ObservationIgnored
+    private(set) var snapshotGeneration = 0
+    /// Memoization only: the pill question's log (ENG-318), read by several Home views per
+    /// update. Rebuilt when its key changes.
+    @ObservationIgnored
+    var pillQuestionLogMemo: (key: PillQuestionLogKey, log: [PillQuestionDay])?
     private var packTimeline: [PackTimelineEntry] = []
 
     /// Live day the cached read model was last computed against. Status is
@@ -2260,6 +2267,7 @@ class PillStore {
         rebuildPackTimeline()
         rebuildDayRecordIndex()
         snapshotCacheByPackID.removeAll(keepingCapacity: true)
+        snapshotGeneration &+= 1
     }
 
     private func rebuildPackTimeline() {
@@ -2370,9 +2378,11 @@ class PillStore {
 
     private func invalidateAllSnapshotCaches() {
         snapshotCacheByPackID.removeAll(keepingCapacity: true)
+        snapshotGeneration &+= 1
     }
 
     private func invalidateSnapshotCache(forPackID packID: UUID, epochDay: Int) {
+        snapshotGeneration &+= 1
         guard var packCache = snapshotCacheByPackID[packID] else { return }
         // A patch or ring task decides whether the wearing days after it are worn.
         if packs.first(where: { $0.id == packID })?.method != .pill {

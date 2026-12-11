@@ -54,7 +54,7 @@ struct ReminderSoundAddFlowLayer: View {
     var body: some View {
         ZStack {
             if motion.addPresent {
-                ReminderSoundSurface(
+                GrowingSurface(
                     origin: addCardFrame,
                     originRadius: 24,
                     progress: motion.addGrown ? 1 : 0,
@@ -72,7 +72,7 @@ struct ReminderSoundAddFlowLayer: View {
                 .accessibilityHidden(hasDetail)
             }
             if hasDetail {
-                ReminderSoundSurface(
+                GrowingSurface(
                     origin: detailOrigin,
                     originRadius: motion.landing == nil ? 28 : 24,
                     progress: motion.detailGrown ? 1 : 0,
@@ -160,7 +160,7 @@ struct ReminderSoundAddFlowLayer: View {
             return
         }
         motion.addShown = false
-        withAnimation(PillieMotion.animation(for: .surfaceClose).delay(ReminderSoundSurfaceMotion.contentOutDuration)) {
+        withAnimation(PillieMotion.animation(for: .surfaceClose).delay(GrowingSurfaceMotion.contentOutDuration)) {
             motion.addGrown = false
         } completion: {
             flow = nil
@@ -208,7 +208,7 @@ struct ReminderSoundAddFlowLayer: View {
             return
         }
         motion.detailShown = false
-        withAnimation(PillieMotion.animation(for: .surfaceClose).delay(ReminderSoundSurfaceMotion.contentOutDuration)) {
+        withAnimation(PillieMotion.animation(for: .surfaceClose).delay(GrowingSurfaceMotion.contentOutDuration)) {
             motion.detailGrown = false
         } completion: {
             leaveDetail()
@@ -265,11 +265,11 @@ struct ReminderSoundAddFlowLayer: View {
             return
         }
         motion.detailShown = false
-        withAnimation(PillieMotion.animation(for: .surfaceClose).delay(ReminderSoundSurfaceMotion.contentOutDuration)) {
+        withAnimation(PillieMotion.animation(for: .surfaceClose).delay(GrowingSurfaceMotion.contentOutDuration)) {
             motion.detailGrown = false
         } completion: {
             onLanded(id)
-            withAnimation(ReminderSoundSurfaceMotion.landedFade) {
+            withAnimation(GrowingSurfaceMotion.landedFade) {
                 motion.detailVisible = false
             } completion: {
                 flow = nil
