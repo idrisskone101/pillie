@@ -7,32 +7,6 @@ import SwiftUI
 import UIKit
 import os
 
-/// The capsule's touch surface (feedback F7). A tap selects the tab under the
-/// finger. A finger that moves along the bar carries the pill, ticks once for
-/// each tab it crosses, and selects the nearest tab when it lifts.
-struct TabCapsuleTouch: UIViewRepresentable {
-    var capsule: TabCapsuleControl
-    var tabs: [PillieTab]
-    var onSelect: (PillieTab, TabSelectionGesture) -> Void
-
-    func makeUIView(context: Context) -> TabCapsuleTouchPad {
-        TabCapsuleTouchPad(capsule: capsule, tabs: tabs, layout: layout(in: context), onSelect: onSelect)
-    }
-
-    func updateUIView(_ pad: TabCapsuleTouchPad, context: Context) {
-        pad.tabs = tabs
-        pad.layout = layout(in: context)
-        pad.onSelect = onSelect
-    }
-
-    private func layout(in context: Context) -> TabCapsuleLayout {
-        TabCapsuleLayout(
-            tabCount: tabs.count,
-            isRightToLeft: context.environment.layoutDirection == .rightToLeft
-        )
-    }
-}
-
 final class TabCapsuleTouchPad: UIView {
     var tabs: [PillieTab]
     var layout: TabCapsuleLayout
@@ -95,5 +69,31 @@ final class TabCapsuleTouchPad: UIView {
         guard let crossed else { return }
         InteractionFeedback.live.perform(.tabChange)
         Self.log.debug("tab drag crossed to \(crossed, privacy: .public): selection tick")
+    }
+}
+
+/// The capsule's touch surface (feedback F7). A tap selects the tab under the
+/// finger. A finger that moves along the bar carries the pill, ticks once for
+/// each tab it crosses, and selects the nearest tab when it lifts.
+struct TabCapsuleTouch: UIViewRepresentable {
+    var capsule: TabCapsuleControl
+    var tabs: [PillieTab]
+    var onSelect: (PillieTab, TabSelectionGesture) -> Void
+
+    func makeUIView(context: Context) -> TabCapsuleTouchPad {
+        TabCapsuleTouchPad(capsule: capsule, tabs: tabs, layout: layout(in: context), onSelect: onSelect)
+    }
+
+    func updateUIView(_ pad: TabCapsuleTouchPad, context: Context) {
+        pad.tabs = tabs
+        pad.layout = layout(in: context)
+        pad.onSelect = onSelect
+    }
+
+    private func layout(in context: Context) -> TabCapsuleLayout {
+        TabCapsuleLayout(
+            tabCount: tabs.count,
+            isRightToLeft: context.environment.layoutDirection == .rightToLeft
+        )
     }
 }

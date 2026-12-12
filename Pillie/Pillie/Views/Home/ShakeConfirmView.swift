@@ -5,45 +5,6 @@
 
 import SwiftUI
 
-struct ShakeConfirmationInteractionFeedback {
-    struct Response: Equatable {
-        let motion: PillieMotion.Semantic
-        let motionProfile: PillieMotion.Profile
-    }
-
-    private let feedback: InteractionFeedback
-    private let performanceTier: PerformanceTier
-
-    init(
-        feedback: InteractionFeedback = .live,
-        performanceTier: PerformanceTier = .standard
-    ) {
-        self.feedback = feedback
-        self.performanceTier = performanceTier
-    }
-
-    @discardableResult
-    func shakeLanded(on progress: ShakeProgress, accessibilityReduceMotion: Bool) -> Response {
-        let (intent, motion): (InteractionFeedback.Intent, PillieMotion.Semantic) =
-            if progress.isDone {
-                (.success, .rewardSpring)
-            } else if progress.isPastHalfway {
-                (.rareHighEnergy, .quick)
-            } else {
-                (.meaningfulCommit, .quick)
-            }
-        feedback.perform(intent)
-        return Response(
-            motion: motion,
-            motionProfile: PillieMotion.profile(
-                for: motion,
-                accessibilityReduceMotion: accessibilityReduceMotion,
-                performanceTier: performanceTier
-            )
-        )
-    }
-}
-
 struct ShakeConfirmView: View {
     let action: DoseScheduleAction
     let streak: ShakeStreak
@@ -676,6 +637,45 @@ struct ShakeConfirmView: View {
             .disabled(progress.isDone)
             .modifier(entrance(3))
         }
+    }
+}
+
+struct ShakeConfirmationInteractionFeedback {
+    struct Response: Equatable {
+        let motion: PillieMotion.Semantic
+        let motionProfile: PillieMotion.Profile
+    }
+
+    private let feedback: InteractionFeedback
+    private let performanceTier: PerformanceTier
+
+    init(
+        feedback: InteractionFeedback = .live,
+        performanceTier: PerformanceTier = .standard
+    ) {
+        self.feedback = feedback
+        self.performanceTier = performanceTier
+    }
+
+    @discardableResult
+    func shakeLanded(on progress: ShakeProgress, accessibilityReduceMotion: Bool) -> Response {
+        let (intent, motion): (InteractionFeedback.Intent, PillieMotion.Semantic) =
+            if progress.isDone {
+                (.success, .rewardSpring)
+            } else if progress.isPastHalfway {
+                (.rareHighEnergy, .quick)
+            } else {
+                (.meaningfulCommit, .quick)
+            }
+        feedback.perform(intent)
+        return Response(
+            motion: motion,
+            motionProfile: PillieMotion.profile(
+                for: motion,
+                accessibilityReduceMotion: accessibilityReduceMotion,
+                performanceTier: performanceTier
+            )
+        )
     }
 }
 

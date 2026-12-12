@@ -5,55 +5,6 @@
 
 import SwiftUI
 
-/// What sits in the white month card under the month.
-enum HistoryDaySlotContent: Equatable {
-    case today(Day)
-    /// A day tapped in the month (ENG-268). Tapping it again, or today, goes back to today.
-    case selected(Day)
-    case beforeStart(month: String, started: String)
-    case ahead(month: String, title: String, body: String?)
-
-    struct Day: Equatable {
-        enum Mark: Equatable {
-            case pillTile(String)
-            /// A patch or ring photo from Home's dish.
-            case dish(String)
-        }
-
-        enum Ring: Equatable {
-            case today
-            case done
-            case missed
-            case breakDay
-            case plain
-        }
-
-        enum Detail: Equatable {
-            case streak(String)
-            case late(String)
-            /// A watering can covered this missed day: the day is still missed everywhere else.
-            case canCovered(String)
-        }
-
-        /// The row that opens the missed dose page (board 3D). Nil with the switch off and on
-        /// every day the calendar does not read as missed.
-        struct WhereToCheck: Equatable {
-            let label: MissedDosePageLabel
-            /// "SOGC · Stay on Schedule", or nil where no source has a page.
-            let source: String?
-        }
-
-        let date: String
-        let title: String?
-        let detail: Detail?
-        let mark: Mark
-        let ring: Ring
-        /// The day's correction choices. Nil for today and for a day that cannot be corrected.
-        let correction: HistoryEditableDay?
-        let whereToCheck: WhereToCheck?
-    }
-}
-
 struct HistoryDaySlot: View, Equatable {
     let content: HistoryDaySlotContent
     var onCorrect: (DayCorrectionOutcome, HistoryEditableDay) -> Void = { _, _ in }
@@ -184,6 +135,55 @@ struct HistoryDaySlot: View, Equatable {
         }
         .fixedSize(horizontal: false, vertical: true)
         .padding(20)
+    }
+}
+
+/// What sits in the white month card under the month.
+enum HistoryDaySlotContent: Equatable {
+    case today(Day)
+    /// A day tapped in the month (ENG-268). Tapping it again, or today, goes back to today.
+    case selected(Day)
+    case beforeStart(month: String, started: String)
+    case ahead(month: String, title: String, body: String?)
+
+    struct Day: Equatable {
+        enum Mark: Equatable {
+            case pillTile(String)
+            /// A patch or ring photo from Home's dish.
+            case dish(String)
+        }
+
+        enum Ring: Equatable {
+            case today
+            case done
+            case missed
+            case breakDay
+            case plain
+        }
+
+        enum Detail: Equatable {
+            case streak(String)
+            case late(String)
+            /// A watering can covered this missed day: the day is still missed everywhere else.
+            case canCovered(String)
+        }
+
+        /// The row that opens the missed dose page (board 3D). Nil with the switch off and on
+        /// every day the calendar does not read as missed.
+        struct WhereToCheck: Equatable {
+            let label: MissedDosePageLabel
+            /// "SOGC · Stay on Schedule", or nil where no source has a page.
+            let source: String?
+        }
+
+        let date: String
+        let title: String?
+        let detail: Detail?
+        let mark: Mark
+        let ring: Ring
+        /// The day's correction choices. Nil for today and for a day that cannot be corrected.
+        let correction: HistoryEditableDay?
+        let whereToCheck: WhereToCheck?
     }
 }
 
