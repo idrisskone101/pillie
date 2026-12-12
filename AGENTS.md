@@ -35,6 +35,10 @@ Before you add or change an animation, read `docs/design/MOTION.md`. It is the a
 
 Own technical execution: ship features, fix bugs, keep the app shippable. Prefer existing Swift, SwiftUI, service, and view-model patterns. Scope the diff to the task.
 
+## Before you commit
+
+Run `/simplify` over the diff before every commit, and apply what it finds. `/poteto-mode` comes from the upstream pstack plugin (`pstack:poteto-mode`), which is written for Cursor. Where it names `/deslop`, use `/simplify`. Where it names `control-ui` or `control-cli`, use `verify-pillie`.
+
 ## Copy and locales
 
 Any user-facing copy you add or change ships translated into every shipped locale in the same change. That includes strings added by model or "no UI" issues, such as preset names and subtitles. English-only is not done.
