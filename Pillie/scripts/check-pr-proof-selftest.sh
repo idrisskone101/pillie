@@ -16,7 +16,7 @@ mkdir -p Pillie/Pillie/Views/Home Pillie/Pillie/Models Pillie/PillieTests Pillie
 echo 'struct HomeView {}' > Pillie/Pillie/Views/Home/HomeView.swift
 echo 'struct Pack {}' > Pillie/Pillie/Models/Pack.swift
 echo 'final class PackTests {}' > Pillie/PillieTests/PackTests.swift
-echo '# allowlist' > Pillie/scripts/swift-taste-allowlist.txt
+printf '# allowlist\nlong-init\tPack.swift\tPack.init/9\n' > Pillie/scripts/swift-taste-allowlist.txt
 echo 'notes' > docs/notes.md
 git add -A && git commit -q -m base
 
@@ -68,6 +68,10 @@ branch gate-alone; echo 'long-init	x	y' >> Pillie/scripts/swift-taste-allowlist.
 check ok gate-alone "$verified"
 check gate-change gate-alone "$verified" --agent-merge
 check ok docs-only "$verified" --agent-merge
+
+branch debt-paid; echo 'extension Pack {}' >> Pillie/Pillie/Models/Pack.swift
+echo '# allowlist' > Pillie/scripts/swift-taste-allowlist.txt; commit
+check ok debt-paid "$verified$reviewed" --agent-merge
 
 branch removed-check; git rm -q Pillie/PillieTests/PackTests.swift; commit
 check removed-check removed-check "$verified"
