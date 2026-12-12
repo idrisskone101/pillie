@@ -56,6 +56,18 @@ Merge a pull request only when Idriss has said to merge it, or a standing rule o
 - On a Mac: `gh pr merge <number> --squash`
 - In a cloud session: `gh api -X PUT repos/idrisskone101/pillie/pulls/<number>/merge -f merge_method=squash`
 
+### The merge gate
+
+A hook in `.claude/settings.json` runs `Pillie/scripts/merge-gate.py` before either merge command. It checks out the PR head and runs `make swift-taste`, `make verify-flows` and `make pr-proof` against it. A red gate blocks the merge. Fix what it names. Do not edit the hook, the checkers or the allowlist to get through, and do not merge another way.
+
+`pr-proof` reads the PR body and the diff. Run it yourself before you merge: `make pr-proof BODY=<file with the PR body> BASE=origin/<base>`. It wants:
+
+- `## Verification`, saying how you proved the change.
+- For a change under `Pillie/Pillie/Views/`, the `verify-pillie` flow you ran or a simulator screenshot, named under `## Verification`.
+- For any app Swift change, `## Review`. Before you merge, start a fresh subagent that did not write the code. Give it the diff and `.agents/skills/swift-taste/SKILL.md`, and ask what breaks the twelve rules. No script checks rules 1, 6, 8 and 9, so ask about those by name. Write what it found and what you did about each finding under `## Review`.
+- Gate changes (`Pillie/scripts/check-*`, `merge-gate.py`, the swift-taste allowlist and fixtures, `.github/`, `.claude/`) in a PR of their own, with no app Swift. The hook refuses to merge a gate change at all, because it would be judged by its own new rules. Open the PR and ask Idriss to merge it on github.com.
+- A `Removed checks:` line with the reason when you delete or switch off a test, a flow or a lint rule.
+
 ## Worktrees
 
 Treat `/Users/idrisskone/Developer/Pillie` as the orchestration checkout. App edits go in a feature worktree; the loop is in `pillie-ios`. Edit this checkout directly only for `AGENTS.md`, `.agents/skills`, `opencode.json`, or worktree helper scripts, unless the user asks to work on `main`.

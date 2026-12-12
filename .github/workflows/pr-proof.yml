@@ -1,0 +1,29 @@
+name: PR proof
+
+on:
+  pull_request:
+    branches: [main, redesign]
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  pr-proof:
+    name: pr-proof
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+      - name: Prove the checker
+        run: make pr-proof-selftest
+      - name: Check the pull request shows its proof
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          printf '%s' "$PR_BODY" > "$RUNNER_TEMP/body.md"
+          python3 Pillie/scripts/check-pr-proof.py --base "origin/$BASE_REF" --head "$HEAD_SHA" --body-file "$RUNNER_TEMP/body.md"

@@ -33,7 +33,7 @@ FLOWS_DIR := $(ROOT)/.agents/skills/verify-pillie/flows
 # FLOW=today-home, FLOW="today-home history-calendar", FLOW=path/to/x.flow, or FLOW=all.
 flow_files = $(if $(filter all,$(FLOW)),$(sort $(wildcard $(FLOWS_DIR)/*.flow)),$(foreach f,$(FLOW),$(if $(wildcard $(f)),$(f),$(FLOWS_DIR)/$(f).flow)))
 
-.PHONY: help diagnose build run build-and-run test screenshot console \
+.PHONY: pr-proof pr-proof-selftest help diagnose build run build-and-run test screenshot console \
 	worktree agent-verify udid qa measure-frames flow ns-mac-flow \
 	ns-mac-status ns-mac-start ns-mac-stop ns-mac-done ns-mac-sync ns-mac-diagnose \
 	ns-mac-exec ns-mac-verify ns-mac-screenshot ns-mac-qa ns-mac-check-sync \
@@ -199,6 +199,13 @@ swift-taste:
 
 swift-taste-selftest:
 	@$(SCRIPTS)/check-swift-taste-selftest.sh
+
+# make pr-proof BODY=/path/to/pr-body.md [BASE=origin/redesign]
+pr-proof:
+	@python3 $(SCRIPTS)/check-pr-proof.py --base "$(or $(BASE),origin/redesign)" --body-file "$(BODY)"
+
+pr-proof-selftest:
+	@$(SCRIPTS)/check-pr-proof-selftest.sh
 
 sim-qa-selftest:
 	@$(SCRIPTS)/sim-qa-selftest.sh

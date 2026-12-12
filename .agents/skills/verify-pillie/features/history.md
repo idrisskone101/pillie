@@ -43,8 +43,8 @@ moves one week. A Today button in the card's header comes back to today.
   week. It is there only away from today (another month when open, another
   week when folded). `HistoryTodayButton` in `HistoryDaySlot.swift`.
 - `history-marker-legend` (parity Y5): a patch or ring month marks change days
-  with a dot, and one line above the grabber names it ("Change day" / "New ring
-  day"), id `historyMarkerLegend`. A pill month has no dot and no legend.
+  with a dot, and the change-day chip names it ("Change day" / "New ring
+  day"), id `historyChip.change`. A pill month has no dot and no chip.
 - `history-haptics` (feedback F9): a light impact when a fold lands either way
   and when a week or month page is decided (swipe release, chevron, Today).
   Nothing plays during a drag. A Debug build logs
