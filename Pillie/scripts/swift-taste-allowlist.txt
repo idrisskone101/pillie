@@ -10,11 +10,6 @@
 # Rules: empty-catch, deps-bag, dump-folder, view-exported-type,
 #   closure-bag, main-type-first, long-init, force-try, mirrored-state
 
-closure-bag	Pillie/Pillie/Services/NotificationManager.swift	NotificationManager
-closure-bag	Pillie/Pillie/Services/OnboardingReminderCommit.swift	OnboardingReminderCommit
-closure-bag	Pillie/Pillie/Services/ProductAnalyticsTelemetry.swift	ProductAnalyticsTelemetry
-force-try	Pillie/Pillie/Models/PillStore.swift	PillStore#1
-force-try	Pillie/Pillie/PillieApp.swift	PillieApp#1
 long-init	Pillie/Pillie/Models/MissedDose/CycleTaskNotice.swift	CycleTaskNotice.init/8
 long-init	Pillie/Pillie/Models/PillPack.swift	PillPack.init/9
 long-init	Pillie/Pillie/Models/ProtectionPlanDiagnosis.swift	ProtectionPlanDiagnosis.init/9

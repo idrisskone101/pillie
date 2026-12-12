@@ -211,7 +211,7 @@ final class TrialScheduleChangeTests: XCTestCase {
         Self.retainedFixtures.append(fixture)
         manager.updateActiveDaySchedule(pack: fixture.store.activePack, now: switchMoment)
 
-        let requests = KeptNotificationManager.make(hasBlockerSetup: { false })
+        let requests = KeptNotificationManager.make(hasBlockerSetup: false)
             .managedRequestSummariesForTesting(store: fixture.store, now: switchMoment)
 
         let baseDays = requests

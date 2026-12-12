@@ -3,8 +3,8 @@
 //  PillieTests
 //
 //  Hosted XCTest aborts on the Xcode 27 beta when an implicitly @MainActor
-//  class deallocates inside a test, so managers built with an injected
-//  blocker-setup closure live for the whole process.
+//  class deallocates inside a test, so managers built for a test live for
+//  the whole process.
 //
 
 @testable import Pillie
@@ -13,8 +13,8 @@
 enum KeptNotificationManager {
     private static var kept: [NotificationManager] = []
 
-    static func make(hasBlockerSetup: @escaping () -> Bool) -> NotificationManager {
-        let manager = NotificationManager(hasBlockerSetup: hasBlockerSetup)
+    static func make(hasBlockerSetup: Bool) -> NotificationManager {
+        let manager = NotificationManager(blocking: StubReminderAppBlocking(hasAppsSelected: hasBlockerSetup))
         kept.append(manager)
         return manager
     }
@@ -24,11 +24,9 @@ enum KeptNotificationManager {
         let manager = NotificationManager(
             center: center,
             isRunningTests: false,
-            scheduleDeviceActivityBlock: { _, _ in },
-            trackSchedulingError: { _ in },
-            hasPlusAccess: hasPlusAccess,
-            hasBlockerSetup: { false },
-            trackSmartReminderRetryScheduled: { _ in }
+            blocking: StubReminderAppBlocking(),
+            telemetry: RecordingReminderSchedulingTelemetry(),
+            hasPlusAccess: hasPlusAccess
         )
         kept.append(manager)
         return manager

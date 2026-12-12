@@ -2153,7 +2153,11 @@ class PillStore {
     static let previewContainer: ModelContainer = {
         let schema = Schema([PillPack.self, PillDay.self])
         let config = ModelConfiguration(isStoredInMemoryOnly: true)
-        return try! ModelContainer(for: schema, configurations: [config])
+        do {
+            return try ModelContainer(for: schema, configurations: [config])
+        } catch {
+            fatalError("Preview store failed to open: \(error)")
+        }
     }()
 
     static func previewStore() -> PillStore {

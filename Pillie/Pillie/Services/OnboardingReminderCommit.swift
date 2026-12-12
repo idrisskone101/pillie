@@ -14,48 +14,59 @@
 
 import Foundation
 
-struct OnboardingReminderCommit {
-    let saveReminderTime: (_ hour: Int, _ minute: Int) -> Void
-    var commitRoutine: () -> Void = {}
-    let trackPermissionRequested: () -> Void
-    let requestAuthorization: (_ completion: @escaping (_ granted: Bool) -> Void) -> Void
-    let trackPermissionCompleted: (_ granted: Bool) -> Void
-    let scheduleReminders: () -> Void
+protocol OnboardingReminderCommit {
+    func saveReminderTime(hour: Int, minute: Int)
+    func commitRoutine()
+    func trackPermissionRequested()
+    func requestAuthorization(completion: @escaping (_ granted: Bool) -> Void)
+    func trackPermissionCompleted(granted: Bool)
+    func scheduleReminders()
+}
 
+extension OnboardingReminderCommit {
     func run(hour: Int, minute: Int, completion: @escaping () -> Void) {
-        saveReminderTime(hour, minute)
+        saveReminderTime(hour: hour, minute: minute)
         commitRoutine()
         trackPermissionRequested()
         requestAuthorization { granted in
-            trackPermissionCompleted(granted)
+            trackPermissionCompleted(granted: granted)
             if granted {
                 scheduleReminders()
             }
             completion()
         }
     }
+}
 
-    /// Production wiring: persists through `ScheduleCriticalSettingChange`,
-    /// resolves authorization through `NotificationManager` (which delivers the
-    /// outcome on the main queue), and schedules only after a grant.
-    static func live(
-        store: PillStore,
-        telemetry: OnboardingTelemetry,
-        todayPick: OnboardingTodayPick?
-    ) -> OnboardingReminderCommit {
-        OnboardingReminderCommit(
-            saveReminderTime: { hour, minute in
-                ScheduleCriticalSettingChange.saveOnboardingReminderTime(store: store, hour: hour, minute: minute)
-            },
-            commitRoutine: { todayPick?.commit(to: store) },
-            trackPermissionRequested: { telemetry.notificationPermissionRequested() },
-            requestAuthorization: { completion in
-                NotificationManager.shared.requestAuthorization(completion: completion)
-            },
-            trackPermissionCompleted: { granted in telemetry.notificationPermissionCompleted(granted: granted) },
-            scheduleReminders: {
-                ScheduleCriticalSettingChange.scheduleOnboardingReminders(store: store)
-            }
-        )
+/// Production wiring: persists through `ScheduleCriticalSettingChange`,
+/// resolves authorization through `NotificationManager` (which delivers the
+/// outcome on the main queue), and schedules only after a grant.
+struct LiveOnboardingReminderCommit: OnboardingReminderCommit {
+    let store: PillStore
+    let telemetry: OnboardingTelemetry
+    let todayPick: OnboardingTodayPick?
+
+    func saveReminderTime(hour: Int, minute: Int) {
+        ScheduleCriticalSettingChange.saveOnboardingReminderTime(store: store, hour: hour, minute: minute)
+    }
+
+    func commitRoutine() {
+        todayPick?.commit(to: store)
+    }
+
+    func trackPermissionRequested() {
+        telemetry.notificationPermissionRequested()
+    }
+
+    func requestAuthorization(completion: @escaping (_ granted: Bool) -> Void) {
+        NotificationManager.shared.requestAuthorization(completion: completion)
+    }
+
+    func trackPermissionCompleted(granted: Bool) {
+        telemetry.notificationPermissionCompleted(granted: granted)
+    }
+
+    func scheduleReminders() {
+        ScheduleCriticalSettingChange.scheduleOnboardingReminders(store: store)
     }
 }

@@ -43,7 +43,7 @@ final class ReminderCheckInTests: XCTestCase {
     }
 
     private func checkIn(_ store: PillStore, onReminderFor iso: String) {
-        KeptNotificationManager.make(hasBlockerSetup: { false })
+        KeptNotificationManager.make(hasBlockerSetup: false)
             .completeReminder(store: store, dueDate: day(iso))
     }
 
