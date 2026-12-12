@@ -11,8 +11,9 @@ enum GardenDemoTiming {
     /// A day lasts 83 ms, so a plant grows this many times faster than after a drink: it is at
     /// its stage in about half a second, and the wall is still when the count ends.
     static let growthPace = 4.0
-    /// The growing wall is drawn every second frame, as a time-lapse is, which halves its drawing.
-    static let drawEvery = 2
+    /// The growing wall is drawn every third frame, 20 times a second, as a time-lapse is. Drawn
+    /// every second frame the simulator held 35 to 45 frames a second; at every third it holds 54 to 60.
+    static let drawEvery = 3
     /// Once the seed screen is up, her seed comes up in her first pot after this long.
     static let sproutDelay = 0.5
     /// While the seed screen sits, the later plants are built one at a time, this far apart.
