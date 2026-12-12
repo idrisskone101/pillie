@@ -212,8 +212,7 @@ private enum TrialStatusPalette {
 #Preview {
     TrialStatusSheet(
         content: TrialStatusPresentation(
-            daysRemaining: 14,
-            trialEndDate: Date().addingTimeInterval(14 * 86_400)
+            countdown: TrialCountdown(daysRemaining: 14, endDate: Date().addingTimeInterval(14 * 86_400))
         ).sheetContent,
         onKeepPlus: {},
         onDismiss: {}

@@ -92,11 +92,8 @@ private struct GalleryCard: Identifiable {
                 isTodayTaken: taken,
                 standing: late ? .late(until: deadline) : .upcoming,
                 misses: misses,
-                reminderHour: 8,
-                reminderMinute: 0,
-                today: today,
-                now: noon,
-                calendar: calendar
+                reminderTime: .init(hour: 8, minute: 0),
+                moment: LiveMoment(today: today, now: noon, calendar: calendar)
             )
         )
     }

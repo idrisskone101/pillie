@@ -39,11 +39,8 @@ struct HomeCountdownProgressTests {
             standing: late ? .late(until: date(29, hour: 20)) : .upcoming,
             misses: Dictionary(uniqueKeysWithValues: missed.map { ($0, .pending) })
                 .merging(caughtUp.mapValues { .caughtUp(onLiveDay: $0) }) { _, caught in caught },
-            reminderHour: 20,
-            reminderMinute: 0,
-            today: date(28),
-            now: now ?? date(28, hour: 22),
-            calendar: calendar
+            reminderTime: .init(hour: 20, minute: 0),
+            moment: LiveMoment(today: date(28), now: now ?? date(28, hour: 22), calendar: calendar)
         )
     }
 

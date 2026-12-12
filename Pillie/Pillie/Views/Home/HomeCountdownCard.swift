@@ -46,11 +46,8 @@ struct HomeCountdownCard: View {
             isTodayTaken: live.taken,
             standing: standing,
             misses: live.misses,
-            reminderHour: store.reminderHour,
-            reminderMinute: store.reminderMinute,
-            today: today,
-            now: PillieClock.now,
-            calendar: .current
+            reminderTime: store.reminderClock.current,
+            moment: LiveMoment(today: today, now: PillieClock.now)
         )
         let lateExplainer: DoseWindowExplainer? = if case .late = progress.state {
             DoseWindowExplainer(
@@ -168,15 +165,13 @@ struct HomeCountdownCard: View {
         }
         return CycleTaskNotice(
             method: method,
-            liveDay: today,
             liveCycleDay: cycleDay,
             // A cycle set up partway through starts the day she set it up; the anchor gives
             // day 1 for a cycle from before `startedAt` existed.
             knownFrom: pack.startedAt ?? calendar.date(byAdding: .day, value: 1 - cycleDay, to: today) ?? today,
             days: days,
             askedCycleDay: askedCycleDay,
-            now: PillieClock.now,
-            calendar: calendar
+            moment: LiveMoment(today: today, now: PillieClock.now, calendar: calendar)
         )
     }
 

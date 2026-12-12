@@ -15,17 +15,7 @@ closure-bag	Pillie/Pillie/Services/OnboardingReminderCommit.swift	OnboardingRemi
 closure-bag	Pillie/Pillie/Services/ProductAnalyticsTelemetry.swift	ProductAnalyticsTelemetry
 force-try	Pillie/Pillie/Models/PillStore.swift	PillStore#1
 force-try	Pillie/Pillie/PillieApp.swift	PillieApp#1
-long-init	Pillie/Pillie/Models/MissedDose/CycleTaskNotice.swift	CycleTaskNotice.init/8
-long-init	Pillie/Pillie/Models/PillPack.swift	PillPack.init/9
-long-init	Pillie/Pillie/Models/ProtectionPlanDiagnosis.swift	ProtectionPlanDiagnosis.init/9
 long-init	Pillie/Pillie/Services/AnalyticsManager.swift	AnalyticsPayload.init/38
-long-init	Pillie/Pillie/Services/TrialStatusPresentation.swift	TrialStatusPresentation.init/8
-long-init	Pillie/Pillie/Views/Garden/Plant/PlantRigTypes.swift	RigChain.init/8
-long-init	Pillie/Pillie/Views/Garden/Plant/PlantRigTypes.swift	RigHead.init/10
-long-init	Pillie/Pillie/Views/Home/HomeCountdownProgress.swift	HomeCountdownProgress.init/10
-long-init	Pillie/Pillie/Views/Home/HomePackProgress.swift	HomePackProgress.init/9
-long-init	Pillie/Pillie/Views/PackCard/PackCard.swift	PackCard.init/10
-long-init	Pillie/Pillie/Views/PackCard/PackCard.swift	PackCard.init/9
 main-type-first	Pillie/Pillie/Localization/AppLanguagePreference.swift	AppLanguage
 main-type-first	Pillie/Pillie/Models/OnboardingDraft.swift	OnboardingDraftPick
 main-type-first	Pillie/Pillie/Models/ProtectionPlanDiagnosis.swift	DistractionApp

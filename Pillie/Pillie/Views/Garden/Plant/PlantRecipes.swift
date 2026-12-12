@@ -61,7 +61,7 @@ struct RigBody {
                        on parent: RigChain? = nil, at: Double = 0) -> RigChain {
         let spec = RigChain.Stem(lengths: lengths, lean: lean, curve: curve, hook: hook, kink: kink, dx: dx, arch: arch, at: at)
         return add(RigChain(kind: .stem(spec), id: chains.count, parent: parent,
-                            spring: .init(n: n, f: f, lim: lim, kb: kb), w0: w0, w1: w1, colors: colors))
+                            spring: .init(n: n, f: f, lim: lim, kb: kb), tube: .init(w0: w0, w1: w1, colors: colors)))
     }
 
     @discardableResult
@@ -84,7 +84,7 @@ struct RigBody {
                          colors: TubeColors = .green) -> RigChain {
         let spec = RigChain.Rachis(length: length, anchor: anchor, side: side, a0: a0, on: on)
         return add(RigChain(kind: .rachis(spec), id: chains.count, parent: stem,
-                            spring: .init(n: 3, f: f, zeta: 0.55, lim: 1.6), w0: w0, w1: w1, z: z, colors: colors))
+                            spring: .init(n: 3, f: f, zeta: 0.55, lim: 1.6), tube: .init(w0: w0, w1: w1, colors: colors), z: z))
     }
 
     /// A leaf made of leaflets: a thin stalk carrying each one on its own spring.
@@ -142,8 +142,9 @@ struct RigBody {
                                         out: kit.sepalsStay ? a : (a < 0 ? -1 : 1) * (1.9 + draw * 0.7)))
         }
         stem.head = heads.count
-        heads.append(RigHead(chain: stem, kit: kit, size: size, bud: bud, opening: opening, tilt: tilt, petals: petals,
-                             sepals: sepals, centre: kit.centre.map { part($0) }, pod: kit.pod.map { part($0) }))
+        let parts = RigHead.Parts(petals: petals, sepals: sepals, centre: kit.centre.map { part($0) },
+                                  pod: kit.pod.map { part($0) })
+        heads.append(RigHead(chain: stem, kit: kit, size: size, bud: bud, opening: opening, tilt: tilt, parts: parts))
     }
 
     /// A fruit on its own short stalk. Give `size`, or `length` in points for a body that is not a ball.
@@ -152,8 +153,8 @@ struct RigBody {
                         ripe: ClosedRange<Double>, a0: Double? = nil, a1: Double? = nil) {
         let spec = RigChain.Branch(distance: distance, side: side, out: out, green: green, a0: a0 ?? kit.a0, a1: a1 ?? kit.a1)
         let branch = add(RigChain(kind: .branch(spec), id: chains.count, parent: stem,
-                                  spring: .init(n: 2, f: 2.4, zeta: 0.55, lim: 1.4, soft: 0.6), w0: kit.w0, w1: kit.w1,
-                                  colors: stem.colors))
+                                  spring: .init(n: 2, f: 2.4, zeta: 0.55, lim: 1.4, soft: 0.6),
+                                  tube: .init(w0: kit.w0, w1: kit.w1, colors: stem.colors)))
         let bodyPart = part(body ?? kit.body)
         branch.fruit = fruits.count
         fruits.append(RigFruit(branch: branch, kit: kit, body: bodyPart, cap: kit.cap.map { part($0) },

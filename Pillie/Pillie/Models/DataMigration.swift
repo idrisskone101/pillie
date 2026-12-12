@@ -67,8 +67,7 @@ enum DataMigration {
                     method: .pill,
                     pillRegimen: regimen,
                     startDate: legacy.startDate,
-                    packNumber: legacy.packNumber,
-                    isCurrent: true
+                    packNumber: legacy.packNumber
                 )
                 context.insert(pack)
                 migratedPack = pack
@@ -125,8 +124,7 @@ enum DataMigration {
                 method: .pill,
                 pillRegimen: .twentyOneSeven,
                 startDate: defaultStartDate,
-                packNumber: 1,
-                isCurrent: true
+                packNumber: 1
             )
             context.insert(defaultPack)
             activePack = defaultPack

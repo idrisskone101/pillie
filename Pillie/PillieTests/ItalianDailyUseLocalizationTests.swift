@@ -511,18 +511,16 @@ final class ItalianDailyUseLocalizationTests: XCTestCase {
         let italian = Locale(identifier: "it_IT")
 
         let active = TrialStatusPresentation(
-            daysRemaining: 7,
+            countdown: TrialCountdown(daysRemaining: 7, endDate: trialEnd),
             protectionActive: true,
-            trialEndDate: trialEnd,
             locale: italian
         )
         XCTAssertEqual(active.indicatorLabel, "Plus è attivo · 7 giorni rimasti")
         XCTAssertEqual(active.sheetContent.ctaTitle, "Tieni Pillie Plus")
 
         let countdown = TrialStatusPresentation(
-            daysRemaining: 7,
+            countdown: TrialCountdown(daysRemaining: 7, endDate: trialEnd),
             protectionActive: false,
-            trialEndDate: trialEnd,
             locale: italian,
             calendar: calendar
         )

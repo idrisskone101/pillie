@@ -13,48 +13,17 @@
 import Foundation
 
 struct TrialStatusPresentation: Equatable {
-    /// Local-day rollovers until expiry (`ReverseTrialClock.daysRemaining`).
-    let daysRemaining: Int
-    let protectionActive: Bool
-    let trialEndDate: Date?
-    let locale: Locale
-    let trialEndTerms: TrialEndAccessTerms
-    let calendar: Calendar
-    /// `ReverseTrialClock.fullDays`: the days the trial promised.
-    let fullDays: Int
-    /// Clock question: expiry is the next local midnight. Not `daysRemaining == 1`.
-    private let expiresTonight: Bool
-
-    init(
-        daysRemaining: Int,
-        protectionActive: Bool = false,
-        trialEndDate: Date? = nil,
-        locale: Locale = PillieLocalization.appLocale,
-        trialEndTerms: TrialEndAccessTerms = .legacy,
-        calendar: Calendar = .current,
-        fullDays: Int = TrialLength.fourteenDays.fullDays,
-        expiresTonight: Bool? = nil
-    ) {
-        self.daysRemaining = daysRemaining
-        self.protectionActive = protectionActive
-        self.trialEndDate = trialEndDate
-        self.locale = locale
-        self.trialEndTerms = trialEndTerms
-        self.calendar = calendar
-        self.fullDays = fullDays
-        self.expiresTonight = expiresTonight ?? (daysRemaining == 1)
-    }
+    let countdown: TrialCountdown
+    var protectionActive = false
+    var locale = PillieLocalization.appLocale
+    var trialEndTerms = TrialEndAccessTerms.legacy
+    var calendar = Calendar.current
 
     /// Day count as shown to the user. Same clamp as the paywall stamp so
     /// the home badge and Plus screen never disagree.
     var displayedDaysRemaining: Int {
-        min(max(0, daysRemaining), fullDays)
+        min(max(0, countdown.daysRemaining), countdown.fullDays)
     }
-
-    /// Whether the trial expires at tonight's local-day rollover — the whole
-    /// last day is still protected, so copy says "ends tonight", never "0 days
-    /// left" (misleading while active) or "1 days left".
-    var endsTonight: Bool { expiresTonight }
 
     /// The persistent indicator. Once blocking is on it says Plus is on;
     /// before that it is a plain countdown (the setup strip owns the ask).
@@ -65,13 +34,13 @@ struct TrialStatusPresentation: Equatable {
     /// "%lld days left", or "Ends tonight" on the last protected day.
     /// The badge and the sheet hero share it.
     var countdownLabel: String {
-        endsTonight
+        countdown.endsTonight
             ? commerce("trial.status.indicator.countdown_tonight")
             : commerce(TrialDayRule.copyKey("trial.status.indicator.countdown"), Int64(displayedDaysRemaining))
     }
 
     private var activeLabel: String {
-        endsTonight
+        countdown.endsTonight
             ? commerce("trial.status.indicator.active_tonight")
             : commerce(TrialDayRule.copyKey("trial.status.indicator.active"), Int64(displayedDaysRemaining))
     }
@@ -79,7 +48,7 @@ struct TrialStatusPresentation: Equatable {
     /// The counted day the user is on, 1 through `fullDays`. Pairs with the
     /// countdown so "Day N" plus "M days left" always spans the promised days.
     var currentDay: Int {
-        min(max(1, fullDays + 1 - displayedDaysRemaining), fullDays)
+        min(max(1, countdown.fullDays + 1 - displayedDaysRemaining), countdown.fullDays)
     }
 
     /// Status and commerce only. Setup lives in the Today strip.
@@ -87,7 +56,7 @@ struct TrialStatusPresentation: Equatable {
         TrialStatusSheetContent(
             eyebrow: commerce("trial.status.eyebrow"),
             headline: countdownLabel,
-            until: trialEndDate.map {
+            until: countdown.endDate.map {
                 PillieLocalization.formatted(
                     "trial.status.until",
                     table: "Commerce",
@@ -97,9 +66,9 @@ struct TrialStatusPresentation: Equatable {
             },
             progress: TrialProgress(
                 filledDays: currentDay,
-                totalDays: fullDays,
+                totalDays: countdown.fullDays,
                 todayLabel: commerce("trial.status.day_today", Int64(currentDay)),
-                endLabel: trialEndDate.map { $0.formatted(dateStyle.day().month(.abbreviated)) }
+                endLabel: countdown.endDate.map { $0.formatted(dateStyle.day().month(.abbreviated)) }
             ),
             timelineTitle: commerce("trial.status.timeline_title"),
             timeline: timeline,
@@ -112,7 +81,7 @@ struct TrialStatusPresentation: Equatable {
     /// `ReverseTrialClock` expiry, so an active-day trial's break week moves every
     /// date together.
     var timeline: [TrialTimelineRow] {
-        guard let expiry = trialEndDate else { return [] }
+        guard let expiry = countdown.endDate else { return [] }
         let warningKeys = [
             10: "trial.status.timeline.heads_up",
             13: "trial.status.timeline.last_call",
@@ -179,9 +148,8 @@ struct TrialStatusPresentation: Equatable {
         let assignedTermsCohort = termsCohort
             ?? HardPaywallPolicy.cohort(forTrialGrantedAt: clock.grantDate)
         return TrialStatusPresentation(
-            daysRemaining: clock.daysRemaining(calendar: calendar, now: now),
+            countdown: TrialCountdown(clock: clock, calendar: calendar, now: now),
             protectionActive: protectionActive,
-            trialEndDate: clock.expiryMoment(calendar: calendar),
             locale: locale,
             // A gift is only handed out once no trial is running, so an
             // active trial never has one.
@@ -190,10 +158,36 @@ struct TrialStatusPresentation: Equatable {
                 hardPaywallEnabled: hardPaywallEnabled,
                 earlyGift: nil
             ),
-            calendar: calendar,
-            fullDays: clock.fullDays,
-            expiresTonight: clock.endsTonight(calendar: calendar, now: now)
+            calendar: calendar
         )
+    }
+}
+
+/// What the trial clock says about the days left. `endsTonight` is the clock's answer
+/// (expiry is the next local midnight) when a clock is at hand, and `daysRemaining == 1`
+/// for a count that comes without one.
+struct TrialCountdown: Equatable {
+    /// Local-day rollovers until expiry (`ReverseTrialClock.daysRemaining`).
+    let daysRemaining: Int
+    let endDate: Date?
+    /// `ReverseTrialClock.fullDays`: the days the trial promised.
+    let fullDays: Int
+    /// The whole last day is still protected, so copy says "ends tonight", never
+    /// "0 days left" (misleading while active) or "1 days left".
+    let endsTonight: Bool
+
+    init(daysRemaining: Int, endDate: Date? = nil, fullDays: Int = TrialLength.fourteenDays.fullDays) {
+        self.daysRemaining = daysRemaining
+        self.endDate = endDate
+        self.fullDays = fullDays
+        endsTonight = daysRemaining == 1
+    }
+
+    init(clock: ReverseTrialClock, calendar: Calendar, now: Date) {
+        daysRemaining = clock.daysRemaining(calendar: calendar, now: now)
+        endDate = clock.expiryMoment(calendar: calendar)
+        fullDays = clock.fullDays
+        endsTonight = clock.endsTonight(calendar: calendar, now: now)
     }
 }
 

@@ -30,24 +30,22 @@ struct CycleTaskNotice: Equatable {
 
     init(
         method: RoutineDialMethod,
-        liveDay: Date,
         liveCycleDay: Int,
         knownFrom: Date,
         days: [Int: CycleTaskDay],
         askedCycleDay: Int?,
-        now: Date,
-        calendar: Calendar
+        moment: LiveMoment
     ) {
         let input = CycleTaskQuestionRules.Input(
             method: method,
-            liveDay: liveDay,
+            liveDay: moment.today,
             liveCycleDay: liveCycleDay,
             knownFrom: knownFrom,
             records: days.mapValues(\.record),
-            calendar: calendar
+            calendar: moment.calendar
         )
         let taskDays = CycleTaskQuestionRules.taskCycleDays(method: method)
-        let slot = Self.slot(input: input, days: days, taskDays: taskDays, askedCycleDay: askedCycleDay, now: now)
+        let slot = Self.slot(input: input, days: days, taskDays: taskDays, askedCycleDay: askedCycleDay, now: moment.now)
         shown = slot.shown
         askableCycleDays = Set(taskDays.filter { cycleDay in
             cycleDay != slot.cycleDay
