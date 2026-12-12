@@ -28,7 +28,8 @@ shot late-out
 tap --id homeTakeButton
 wait id shakeTapToConfirmFallback 10
 tap --id shakeTapToConfirmFallback
-wait text "Out today" 15
+wait id homeUndoButton 15
+expect text "Checked in"
 expect text "until it goes back in"
 expect id homeUndoButton
 shot logged-out
@@ -51,7 +52,7 @@ shot new-ring-day
 tap --id homeTakeButton
 wait id shakeTapToConfirmFallback 10
 tap --id shakeTapToConfirmFallback
-wait text "In today" 15
+wait id homeUndoButton 15
 expect text "until it comes out"
 shot ring-logged
 

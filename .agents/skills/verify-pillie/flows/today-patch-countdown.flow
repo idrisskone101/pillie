@@ -30,16 +30,18 @@ expect id homeCountdownLateInfo
 expect text "Late"
 shot late-change
 
-# The real log path: the card's button, then Shake to Confirm's tap fallback.
+# The real log path: the card's button, then Shake to Confirm's tap fallback. Logged this
+# late, the chip stands where "On today" would (read as "Checked in 4 hours late").
 tap --id homeTakeButton
 wait id shakeTapToConfirmFallback 10
 tap --id shakeTapToConfirmFallback
-wait text "On today" 15
+wait id homeUndoButton 15
+expect text "Checked in"
 expect text "until you take it off"
 expect id homeUndoButton
 shot changed
 
-# Undo beside "On today" takes the change back.
+# Undo beside the chip takes the change back.
 tap --id homeUndoButton
 wait text "Change to patch 3" 10
 expect-not id homeUndoButton
@@ -73,7 +75,7 @@ shot new-pack-day
 tap --id homeTakeButton
 wait id shakeTapToConfirmFallback 10
 tap --id shakeTapToConfirmFallback
-wait text "On today" 15
+wait id homeUndoButton 15
 expect text "Patch 1 of 3"
 expect text "until you change it"
 shot new-pack-applied
