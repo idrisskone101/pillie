@@ -100,7 +100,7 @@ final class AppErrorTrackingTests: XCTestCase {
     let telemetry = ProductAnalyticsTelemetry(
       analytics: recorder,
       isPlus: { false },
-      acquisitionSource: { nil }
+      attribution: StubAnalyticsAttribution()
     )
     // Park the struct's storage too — destroying it releases app-module closure
     // contexts, which trips the same beta deinit abort.
@@ -121,7 +121,7 @@ final class AppErrorTrackingTests: XCTestCase {
     let telemetry = ProductAnalyticsTelemetry(
       analytics: recorder,
       isPlus: { false },
-      acquisitionSource: { nil }
+      attribution: StubAnalyticsAttribution()
     )
     retainedForProcessLifetime.append(RetainBox(telemetry))
 

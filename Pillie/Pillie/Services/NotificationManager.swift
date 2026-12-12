@@ -72,11 +72,9 @@ final class NotificationManager {
 
     private let rescheduleDebounceDelay: TimeInterval = 0.25
     private let isRunningTests: Bool
-    private let scheduleDeviceActivityBlock: (_ hour: Int, _ minute: Int) -> Void
-    private let trackSchedulingError: (_ error: any Error) -> Void
+    private let blocking: any ReminderAppBlocking
+    private let telemetry: any ReminderSchedulingTelemetry
     private let hasPlusAccess: () -> Bool
-    private let hasBlockerSetup: () -> Bool
-    private let trackSmartReminderRetryScheduled: (_ count: Int) -> Void
 
     private var pendingRescheduleWorkItem: DispatchWorkItem?
 
@@ -102,28 +100,15 @@ final class NotificationManager {
     init(
         center: any NotificationCenterScheduling = UNUserNotificationCenter.current(),
         isRunningTests: Bool = ProcessRuntime.isRunningTests,
-        scheduleDeviceActivityBlock: @escaping (_ hour: Int, _ minute: Int) -> Void = { hour, minute in
-            AppBlockingManager.shared.scheduleDeviceActivityBlock(hour: hour, minute: minute)
-        },
-        trackSchedulingError: @escaping (_ error: any Error) -> Void = { error in
-            os_log(.error, "Pillie schedule error: %{public}@", error.localizedDescription)
-            ProductAnalyticsTelemetry.live.trackError(
-                .notifications, error: error, context: ["operation": "schedule"]
-            )
-        },
-        hasPlusAccess: @escaping () -> Bool = { SubscriptionManager.shared.hasPlusAccess },
-        hasBlockerSetup: @escaping () -> Bool = { AppBlockingManager.shared.hasAppsSelected },
-        trackSmartReminderRetryScheduled: @escaping (_ count: Int) -> Void = {
-            ProductAnalyticsTelemetry.live.smartReminderRetryScheduled(count: $0)
-        }
+        blocking: any ReminderAppBlocking = LiveReminderAppBlocking(),
+        telemetry: any ReminderSchedulingTelemetry = LiveReminderSchedulingTelemetry(),
+        hasPlusAccess: @escaping () -> Bool = { SubscriptionManager.shared.hasPlusAccess }
     ) {
         self.center = center
         self.isRunningTests = isRunningTests
-        self.scheduleDeviceActivityBlock = scheduleDeviceActivityBlock
-        self.trackSchedulingError = trackSchedulingError
+        self.blocking = blocking
+        self.telemetry = telemetry
         self.hasPlusAccess = hasPlusAccess
-        self.hasBlockerSetup = hasBlockerSetup
-        self.trackSmartReminderRetryScheduled = trackSmartReminderRetryScheduled
         registerCategories()
     }
 
@@ -186,7 +171,7 @@ final class NotificationManager {
         content.sound = ReminderSoundFile.notificationSound(named: soundName)
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: delay, repeats: false)
         let request = UNNotificationRequest(identifier: reminderSoundTestID, content: content, trigger: trigger)
-        let errorReporter = NotificationScheduleBatchErrorReporter(report: trackSchedulingError)
+        let errorReporter = NotificationScheduleBatchErrorReporter(report: telemetry.schedulingFailed)
         center.removePendingNotificationRequests(withIdentifiers: [reminderSoundTestID])
         center.add(request) { error in
             if let error {
@@ -247,7 +232,7 @@ final class NotificationManager {
         }
 
         // Sync DeviceActivity schedule with reminder time
-        scheduleDeviceActivityBlock(store.reminderHour, store.reminderMinute)
+        blocking.scheduleDeviceActivityBlock(hour: store.reminderHour, minute: store.reminderMinute)
     }
 
     func cancelAllMethodReminders() {
@@ -420,7 +405,7 @@ final class NotificationManager {
                 newPackNudge: store.newPackNudge,
                 trialGrantDate: SubscriptionManager.shared.trialGrantDate,
                 hasEntitlement: SubscriptionManager.shared.hasEntitlement,
-                trialCohort: hasBlockerSetup() ? .blockerConfigured : .reminderOnly,
+                trialCohort: blocking.hasAppsSelected ? .blockerConfigured : .reminderOnly,
                 trialEndTerms: SubscriptionManager.shared.trialEndTerms,
                 currentStreak: store.currentStreak,
                 winback: winbackContext(store: store),
@@ -742,8 +727,8 @@ final class NotificationManager {
         else { return }
         center.getAuthorizationStatus { [weak self] status in
             guard let self, status.permitsNotificationScheduling else { return }
-            self.center.add(request) { [trackSchedulingError] error in
-                if let error { trackSchedulingError(error) }
+            self.center.add(request) { [telemetry] error in
+                if let error { telemetry.schedulingFailed(error) }
             }
         }
     }
@@ -866,7 +851,7 @@ final class NotificationManager {
         let managedNewRequests = newRequests.filter { isManagedReminderID($0.identifier) }
         let newRequestByID = Dictionary(uniqueKeysWithValues: managedNewRequests.map { ($0.identifier, $0) })
         let newManagedIDs = Array(newRequestByID.keys)
-        let errorReporter = NotificationScheduleBatchErrorReporter(report: trackSchedulingError)
+        let errorReporter = NotificationScheduleBatchErrorReporter(report: telemetry.schedulingFailed)
         let calendar = Calendar.current
 
         center.getPendingNotificationRequests { [weak self] existingRequests in
@@ -947,7 +932,7 @@ final class NotificationManager {
                 count += 1
             }
             if scheduledRetryCount > 0 {
-                self.trackSmartReminderRetryScheduled(scheduledRetryCount)
+                self.telemetry.smartReminderRetryScheduled(count: scheduledRetryCount)
             }
 
             self.center.getDeliveredNotifications { [weak self] notifications in

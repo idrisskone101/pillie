@@ -14,7 +14,7 @@ enum KeptNotificationManager {
     private static var kept: [NotificationManager] = []
 
     static func make(hasBlockerSetup: @escaping () -> Bool) -> NotificationManager {
-        let manager = NotificationManager(hasBlockerSetup: hasBlockerSetup)
+        let manager = NotificationManager(blocking: StubReminderAppBlocking(hasAppsSelected: hasBlockerSetup()))
         kept.append(manager)
         return manager
     }
@@ -24,13 +24,32 @@ enum KeptNotificationManager {
         let manager = NotificationManager(
             center: center,
             isRunningTests: false,
-            scheduleDeviceActivityBlock: { _, _ in },
-            trackSchedulingError: { _ in },
-            hasPlusAccess: hasPlusAccess,
-            hasBlockerSetup: { false },
-            trackSmartReminderRetryScheduled: { _ in }
+            blocking: StubReminderAppBlocking(),
+            telemetry: RecordingReminderSchedulingTelemetry(),
+            hasPlusAccess: hasPlusAccess
         )
         kept.append(manager)
         return manager
+    }
+}
+
+/// App Blocking that schedules nothing.
+struct StubReminderAppBlocking: ReminderAppBlocking {
+    var hasAppsSelected = false
+
+    func scheduleDeviceActivityBlock(hour: Int, minute: Int) {}
+}
+
+/// Keeps what reminder scheduling reported, and sends nothing.
+final class RecordingReminderSchedulingTelemetry: ReminderSchedulingTelemetry {
+    private(set) var errors: [any Error] = []
+    private(set) var retryCounts: [Int] = []
+
+    func schedulingFailed(_ error: any Error) {
+        errors.append(error)
+    }
+
+    func smartReminderRetryScheduled(count: Int) {
+        retryCounts.append(count)
     }
 }

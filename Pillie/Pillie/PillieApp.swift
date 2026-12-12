@@ -327,7 +327,15 @@ struct PillieApp: App {
             // Phase 5: switch to shared App Group container URL.
             config = ModelConfiguration(for: PillPack.self, PillDay.self)
         }
-        let container = try! ModelContainer(for: schema, configurations: [config])
+        let container: ModelContainer
+        do {
+            container = try ModelContainer(for: schema, configurations: [config])
+        } catch {
+            // Without the store there are no packs to show and no reminders to
+            // rebuild. Running on an empty store would look like lost data and
+            // could clear the reminders already scheduled, so stop with the cause.
+            fatalError("Pillie store failed to open: \(error)")
+        }
         self.container = container
 
         if !Self.isRunningTests {

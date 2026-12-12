@@ -30,15 +30,12 @@ final class OnboardingReminderCommitTests: XCTestCase {
 
   func testCommitSavesReminderTimeBeforeRequestingAuthorization() {
     var steps: [Step] = []
-    let commit = OnboardingReminderCommit(
-      saveReminderTime: { hour, minute in steps.append(.save(hour: hour, minute: minute)) },
-      trackPermissionRequested: {},
-      requestAuthorization: { completion in
+    let commit = StubCommit(
+      save: { hour, minute in steps.append(.save(hour: hour, minute: minute)) },
+      authorize: { completion in
         steps.append(.authorizationRequested)
         completion(true)
-      },
-      trackPermissionCompleted: { _ in },
-      scheduleReminders: {}
+      }
     )
 
     commit.run(hour: 21, minute: 30, completion: {})
@@ -53,15 +50,13 @@ final class OnboardingReminderCommitTests: XCTestCase {
   func testGrantedAuthorizationSchedulesRemindersOnlyAfterPermissionResolves() {
     var steps: [Step] = []
     var pendingAuthorization: ((Bool) -> Void)?
-    let commit = OnboardingReminderCommit(
-      saveReminderTime: { hour, minute in steps.append(.save(hour: hour, minute: minute)) },
-      trackPermissionRequested: {},
-      requestAuthorization: { completion in
+    let commit = StubCommit(
+      save: { hour, minute in steps.append(.save(hour: hour, minute: minute)) },
+      authorize: { completion in
         steps.append(.authorizationRequested)
         pendingAuthorization = completion
       },
-      trackPermissionCompleted: { _ in },
-      scheduleReminders: { steps.append(.schedule) }
+      schedule: { steps.append(.schedule) }
     )
 
     commit.run(hour: 8, minute: 0, completion: {})
@@ -83,15 +78,13 @@ final class OnboardingReminderCommitTests: XCTestCase {
   func testDeniedAuthorizationSkipsSchedulingAndStillContinues() {
     var steps: [Step] = []
     var continued = false
-    let commit = OnboardingReminderCommit(
-      saveReminderTime: { hour, minute in steps.append(.save(hour: hour, minute: minute)) },
-      trackPermissionRequested: {},
-      requestAuthorization: { completion in
+    let commit = StubCommit(
+      save: { hour, minute in steps.append(.save(hour: hour, minute: minute)) },
+      authorize: { completion in
         steps.append(.authorizationRequested)
         completion(false)
       },
-      trackPermissionCompleted: { _ in },
-      scheduleReminders: { steps.append(.schedule) }
+      schedule: { steps.append(.schedule) }
     )
 
     commit.run(hour: 8, minute: 0, completion: { continued = true })
@@ -105,16 +98,14 @@ final class OnboardingReminderCommitTests: XCTestCase {
 
   func testRoutineCommitsWithTheSavedTimeBeforeAuthorizationIsRequested() {
     var steps: [Step] = []
-    let commit = OnboardingReminderCommit(
-      saveReminderTime: { hour, minute in steps.append(.save(hour: hour, minute: minute)) },
-      commitRoutine: { steps.append(.commitRoutine) },
-      trackPermissionRequested: {},
-      requestAuthorization: { completion in
+    let commit = StubCommit(
+      save: { hour, minute in steps.append(.save(hour: hour, minute: minute)) },
+      routine: { steps.append(.commitRoutine) },
+      authorize: { completion in
         steps.append(.authorizationRequested)
         completion(true)
       },
-      trackPermissionCompleted: { _ in },
-      scheduleReminders: { steps.append(.schedule) }
+      schedule: { steps.append(.schedule) }
     )
 
     commit.run(hour: 20, minute: 0, completion: {})
@@ -128,15 +119,15 @@ final class OnboardingReminderCommitTests: XCTestCase {
 
   func testPermissionTelemetryBracketsTheAuthorizationRequest() {
     var steps: [Step] = []
-    let commit = OnboardingReminderCommit(
-      saveReminderTime: { _, _ in },
-      trackPermissionRequested: { steps.append(.permissionRequestedTracked) },
-      requestAuthorization: { completion in
+    let commit = StubCommit(
+      save: { _, _ in },
+      permissionRequested: { steps.append(.permissionRequestedTracked) },
+      authorize: { completion in
         steps.append(.authorizationRequested)
         completion(true)
       },
-      trackPermissionCompleted: { granted in steps.append(.permissionCompletedTracked(granted: granted)) },
-      scheduleReminders: { steps.append(.schedule) }
+      permissionCompleted: { granted in steps.append(.permissionCompletedTracked(granted: granted)) },
+      schedule: { steps.append(.schedule) }
     )
 
     commit.run(hour: 8, minute: 0, completion: {})
@@ -152,4 +143,22 @@ final class OnboardingReminderCommitTests: XCTestCase {
       "The funnel must show notification_permission_requested before any scheduling attempt (#196 acceptance criteria)."
     )
   }
+}
+
+/// A commit whose steps do nothing unless a test sets them. A value type, so
+/// nothing deallocates under the hosted-XCTest deinit crash.
+private struct StubCommit: OnboardingReminderCommit {
+  var save: (_ hour: Int, _ minute: Int) -> Void = { _, _ in }
+  var routine: () -> Void = {}
+  var permissionRequested: () -> Void = {}
+  var authorize: (_ completion: @escaping (Bool) -> Void) -> Void = { $0(true) }
+  var permissionCompleted: (_ granted: Bool) -> Void = { _ in }
+  var schedule: () -> Void = {}
+
+  func saveReminderTime(hour: Int, minute: Int) { save(hour, minute) }
+  func commitRoutine() { routine() }
+  func trackPermissionRequested() { permissionRequested() }
+  func requestAuthorization(completion: @escaping (_ granted: Bool) -> Void) { authorize(completion) }
+  func trackPermissionCompleted(granted: Bool) { permissionCompleted(granted) }
+  func scheduleReminders() { schedule() }
 }

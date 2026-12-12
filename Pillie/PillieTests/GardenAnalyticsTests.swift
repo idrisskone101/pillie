@@ -31,7 +31,7 @@ struct GardenAnalyticsTests {
         )
         Self.kept += [analytics, client]
         analytics.configure()
-        return (ProductAnalyticsTelemetry(analytics: analytics, isPlus: { true }, acquisitionSource: { nil }), client)
+        return (ProductAnalyticsTelemetry(analytics: analytics, isPlus: { true }, attribution: StubAnalyticsAttribution()), client)
     }
 
     private static func freshDefaults() -> UserDefaults {

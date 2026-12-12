@@ -22,7 +22,7 @@ struct NotificationAuthorizationSchedulingTests {
         let manager = NotificationManager(
             center: center,
             isRunningTests: false,
-            scheduleDeviceActivityBlock: { _, _ in }
+            blocking: StubReminderAppBlocking()
         )
         let fixture = try InMemoryStoreFactory.makeStore(
             now: InMemoryStoreFactory.fixedDate("2026-07-14", hour: 8)
@@ -42,7 +42,7 @@ struct NotificationAuthorizationSchedulingTests {
         let manager = NotificationManager(
             center: center,
             isRunningTests: false,
-            scheduleDeviceActivityBlock: { _, _ in }
+            blocking: StubReminderAppBlocking()
         )
         let fixture = try InMemoryStoreFactory.makeStore(
             now: InMemoryStoreFactory.fixedDate("2026-07-14", hour: 8)
@@ -62,7 +62,7 @@ struct NotificationAuthorizationSchedulingTests {
         let manager = NotificationManager(
             center: center,
             isRunningTests: false,
-            scheduleDeviceActivityBlock: { _, _ in }
+            blocking: StubReminderAppBlocking()
         )
         let fixture = try InMemoryStoreFactory.makeStore(
             now: InMemoryStoreFactory.fixedDate("2026-07-14", hour: 8)
@@ -81,7 +81,7 @@ struct NotificationAuthorizationSchedulingTests {
         let manager = NotificationManager(
             center: center,
             isRunningTests: false,
-            scheduleDeviceActivityBlock: { _, _ in }
+            blocking: StubReminderAppBlocking()
         )
         let fixture = try InMemoryStoreFactory.makeStore(
             now: InMemoryStoreFactory.fixedDate("2026-07-14", hour: 8)
@@ -102,12 +102,12 @@ struct NotificationAuthorizationSchedulingTests {
             authorizationStatus: .authorized,
             addError: schedulingError
         )
-        var reportedErrors: [any Error] = []
+        let telemetry = RecordingReminderSchedulingTelemetry()
         let manager = NotificationManager(
             center: center,
             isRunningTests: false,
-            scheduleDeviceActivityBlock: { _, _ in },
-            trackSchedulingError: { reportedErrors.append($0) }
+            blocking: StubReminderAppBlocking(),
+            telemetry: telemetry
         )
         let fixture = try InMemoryStoreFactory.makeStore(
             now: InMemoryStoreFactory.fixedDate("2026-07-14", hour: 8)
@@ -116,19 +116,19 @@ struct NotificationAuthorizationSchedulingTests {
         manager.rescheduleFromStore(fixture.store)
 
         #expect(center.addedRequests.count > 1)
-        #expect(reportedErrors.count == 1)
+        #expect(telemetry.errors.count == 1)
     }
 
     @Test
     func `Authorized scheduling reports one aggregate Smart Reminder retry count`() throws {
         let center = RecordingNotificationCenter(authorizationStatus: .authorized)
-        var scheduledRetryCounts: [Int] = []
+        let telemetry = RecordingReminderSchedulingTelemetry()
         let manager = NotificationManager(
             center: center,
             isRunningTests: false,
-            scheduleDeviceActivityBlock: { _, _ in },
-            hasPlusAccess: { true },
-            trackSmartReminderRetryScheduled: { scheduledRetryCounts.append($0) }
+            blocking: StubReminderAppBlocking(),
+            telemetry: telemetry,
+            hasPlusAccess: { true }
         )
         let fixture = try InMemoryStoreFactory.makeStore(
             now: InMemoryStoreFactory.fixedDate("2026-07-14", hour: 8)
@@ -140,7 +140,7 @@ struct NotificationAuthorizationSchedulingTests {
             $0.content.userInfo["requestKind"] as? String == "retry"
         }.count
         #expect(addedRetryCount > 0)
-        #expect(scheduledRetryCounts == [addedRetryCount])
+        #expect(telemetry.retryCounts == [addedRetryCount])
     }
 }
 

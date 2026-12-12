@@ -46,8 +46,7 @@ final class TodayPillCommitTests: XCTestCase {
         let telemetry = ProductAnalyticsTelemetry(
             analytics: recorder,
             isPlus: { false },
-            acquisitionSource: { nil },
-            trialTermsCohort: { nil }
+            attribution: StubAnalyticsAttribution()
         )
         retainedForProcessLifetime.append(contentsOf: [fixture, recorder, defaults, telemetry] as [Any])
         return Harness(store: fixture.store, recorder: recorder, defaults: defaults, telemetry: telemetry, now: now)
