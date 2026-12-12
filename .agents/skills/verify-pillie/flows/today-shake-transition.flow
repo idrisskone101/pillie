@@ -3,6 +3,8 @@
 # Open and Cancel land on the same due card. A check-in lands on the taken card,
 # which turns sage from the pill. A strip that becomes due must not arrive while the
 # card is still on its way back. Frames: today-shake-perf.
+# The pill check-in is more than three hours after the reminder, so the taken card
+# carries the ink chip, read as "Checked in 3 hours late" (ENG-319).
 # The simulator cannot shake, so the tap fallback checks in.
 fresh
 launch
@@ -37,7 +39,8 @@ wait id shakeWeekRow 10
 shot shake-done
 gone id shakeConfirmStage 10
 wait id homeUndoButton 10
-expect text "Taken today at"
+expect id missedDoseChip
+expect text "Checked in"
 sleep 1
 shot home-after-check-in
 
