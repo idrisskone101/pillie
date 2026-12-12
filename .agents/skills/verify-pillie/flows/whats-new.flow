@@ -1,8 +1,10 @@
 # The What's New panel (Views/WhatsNew) in every layout, from debug links that
 # put a release up over Home without touching the seen version. The garden
-# tile opens the Garden tab. Then a tile that opens History, a Plus-only tile
-# for someone without Plus, and German. Last, the garden tile with the garden
-# hidden (the panel closes and Home stays) and without Plus (the locked garden).
+# tile opens the Garden tab, the missed-dose tile opens the missed dose page,
+# and the sounds tile opens the reminder sound sheet. Then a tile that opens
+# History, a Plus-only tile for someone without Plus, and German. Last, the
+# garden tile with the garden hidden (the panel closes and Home stays) and
+# without Plus (the locked garden).
 launch
 openurl pillie://debug/whats-new?version=off&seen=clear
 openurl pillie://debug/plus-home?lang=en
@@ -21,6 +23,36 @@ wait id gardenSeedChip 10
 sleep 1
 shot garden-tile-opens-garden
 log stop
+tap --id tabBarToday
+wait id developerMenuAvatarButton 10
+
+# The missed-dose tile closes the panel, opens Settings (never opened this run,
+# so this proves the cold-tab case), and opens the missed dose page, the way
+# the HELP row's `settingsMissedDoseRow` does.
+openurl pillie://debug/whats-new?release=launch
+wait id whatsNewTile.missed-dose 10
+sleep 1
+tap --id whatsNewTile.missed-dose
+gone id whatsNewClose
+wait id missedDoseClose 10
+shot missed-dose-tile-opens-missed-dose
+tap --id missedDoseClose
+gone id missedDoseClose
+tap --id tabBarToday
+wait id developerMenuAvatarButton 10
+
+# The sounds tile (Plus is on) closes the panel, opens Settings (already
+# opened above), and opens the reminder sound sheet, the way the Reminder
+# sound row does.
+openurl pillie://debug/whats-new?release=launch
+wait id whatsNewTile.sounds 10
+sleep 1
+tap --id whatsNewTile.sounds
+gone id whatsNewClose
+wait id reminderSoundTabFirst 10
+shot sounds-tile-opens-reminder-sound
+tap --id settingsSubScreenClose
+gone id reminderSoundTabFirst
 tap --id tabBarToday
 wait id developerMenuAvatarButton 10
 

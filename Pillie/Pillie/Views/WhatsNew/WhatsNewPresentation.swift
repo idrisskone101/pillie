@@ -93,6 +93,10 @@ private struct WhatsNewPanelPresenter: ViewModifier {
                 object: PillieTab.garden,
                 userInfo: [GardenEvent.OpenSource.userInfoKey: GardenEvent.OpenSource.whatsNew]
             )
+        case .reminderSound:
+            SettingsPendingDestination.request(.reminderSound)
+        case .missedDose:
+            SettingsPendingDestination.request(.missedDose)
         }
     }
 }

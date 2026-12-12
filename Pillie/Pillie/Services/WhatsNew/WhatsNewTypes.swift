@@ -23,6 +23,8 @@ struct WhatsNewFeature: Equatable, Identifiable {
         case packBlisters
         case soundWave
         case icon(PillieIcon.Glyph)
+        /// The pack card's own blister on a white disc (`MissedDoseHero`'s pill case).
+        case missedDoseBlister
     }
 
     enum Tint: Equatable {
@@ -38,6 +40,10 @@ struct WhatsNewFeature: Equatable, Identifiable {
         case history
         case settings
         case garden
+        /// Settings, with the reminder sound sheet already open.
+        case reminderSound
+        /// Settings, with the missed dose page already open.
+        case missedDose
     }
 
     let id: String

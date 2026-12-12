@@ -98,9 +98,26 @@ struct WhatsNewLayoutTests {
 
     @Test func versionThreeIsTheFullLaunch() {
         let entry = WhatsNewCatalog.releases.first { $0.version == AppVersion("3.0") }
-        #expect(entry?.features.map(\.id) == ["garden", "new-look", "sounds"])
-        #expect(entry?.notes.count == 3)
+        #expect(entry?.features.map(\.id) == ["garden", "new-look", "sounds", "missed-dose"])
+        #expect(entry?.notes == ["whats_new.v3.note.improvements"])
         #expect(entry?.features.first?.destination == .garden)
+        #expect(entry?.features.first?.isPlusOnly == false)
+
+        guard let entry else { return }
+        #expect(WhatsNewLayout.make(for: entry) == .grid(
+            primary: entry.features[0],
+            side: .two(entry.features[1], entry.features[2]),
+            extra: .one(entry.features[3]),
+            notes: entry.notes
+        ))
+
+        let sounds = entry.features.first { $0.id == "sounds" }
+        #expect(sounds?.isPlusOnly == true)
+        #expect(sounds?.destination == .reminderSound)
+
+        let missedDose = entry.features.first { $0.id == "missed-dose" }
+        #expect(missedDose?.destination == .missedDose)
+        #expect(missedDose?.isPlusOnly == false)
     }
 }
 

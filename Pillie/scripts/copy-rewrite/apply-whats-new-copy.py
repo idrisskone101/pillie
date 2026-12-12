@@ -3,8 +3,8 @@
 
 The source of truth is whats-new-copy.tsv next to this script: one column
 per key, a `comment` row, then one row per AppLanguage code. The script
-refuses to write when any locale is missing or empty, and running it twice
-changes nothing.
+refuses to write when any locale is missing or empty, drops any `whats_new.`
+key the table no longer has, and running it twice changes nothing.
 
     python3 Pillie/scripts/copy-rewrite/apply-whats-new-copy.py          # write
     python3 Pillie/scripts/copy-rewrite/apply-whats-new-copy.py --check  # fail if the catalog differs
@@ -56,6 +56,8 @@ def read_table() -> dict[str, dict]:
 
 def apply(catalog: dict, entries: dict[str, dict]) -> dict:
     strings = catalog["strings"]
+    for stale in [key for key in strings if key.startswith("whats_new.") and key not in entries]:
+        del strings[stale]
     for key, entry in entries.items():
         strings[key] = {
             "comment": entry["comment"],

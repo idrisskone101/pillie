@@ -55,6 +55,8 @@ struct WhatsNewPanel: View {
                     ScrollView(.vertical, showsIndicators: false) {
                         page(width: width, compact: compact)
                     }
+                    // Scrolled words stop at the status bar instead of sliding behind the clock.
+                    .clipped()
                     .onAppear { scrolls = true }
                 }
             }
@@ -77,7 +79,8 @@ struct WhatsNewPanel: View {
                 .padding(.top, 18)
         }
         .padding(.horizontal, PillieTheme.screenHorizontalPadding)
-        .padding(.bottom, 22)
+        // Four tiles and a note fit an iPhone 17 Pro without scrolling at this, not at 22.
+        .padding(.bottom, 10)
     }
 
     @ViewBuilder
@@ -135,8 +138,7 @@ struct WhatsNewPanel: View {
             case .none:
                 EmptyView()
             case .one(let only):
-                tile(only, role: .extra, width: width, order: 3)
-                    .frame(height: 150)
+                tile(only, role: .wide, width: width, order: 3)
             case .two(let leading, let trailing):
                 HStack(spacing: 10) {
                     tile(leading, role: .extra, width: halfWidth, order: 3)

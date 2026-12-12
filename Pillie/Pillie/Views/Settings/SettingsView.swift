@@ -54,6 +54,10 @@ struct SettingsView: View {
             openIncomingSound()
         }
         .onAppear(perform: openIncomingSound)
+        .onReceive(NotificationCenter.default.publisher(for: .pillieSettingsPendingDestination)) { _ in
+            openPendingDestination()
+        }
+        .onAppear(perform: openPendingDestination)
         #if DEBUG
         .onReceive(NotificationCenter.default.publisher(for: .pillieDebugOpenSoundDraft)) { _ in
             path = []
@@ -542,6 +546,25 @@ struct SettingsView: View {
             guard IncomingSoundFile.takeUpsell() else { return }
             path = []
             sheet = .upsell(.reminderSound)
+        case nil:
+            return
+        }
+    }
+
+    /// Where What's New (or another outside request) asked Settings to open, the way
+    /// `settingsMissedDoseRow` or `settingsReminderSoundRow` would open it themselves.
+    private func openPendingDestination() {
+        switch SettingsPendingDestination.take() {
+        case .reminderSound:
+            path = []
+            sheet = .reminderSound
+        case .missedDose:
+            // Switched off in Debug: land on Settings with nothing open, same as a tap on a
+            // page that doesn't exist would.
+            guard MissedDoseSwitch.isOn else { return }
+            openMissedDosePage(missedDoseEntryPoint.pageLabel, from: MissedDosePageOrigin(
+                spot: missedDoseRowSpot, cornerRadius: PillieTheme.cardRadius, fill: PillieTheme.cardWhite
+            ))
         case nil:
             return
         }
