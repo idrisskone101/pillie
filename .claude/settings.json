@@ -39,6 +39,17 @@
           }
         ]
       }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "for d in \"$CLAUDE_PROJECT_DIR\" \"$CLAUDE_PROJECT_DIR/pillie\"; do f=\"$d/Pillie/scripts/merge-gate.py\"; [ -f \"$f\" ] && exec python3 \"$f\"; done; exit 0"
+          }
+        ]
+      }
     ]
   },
   "enabledPlugins": {
