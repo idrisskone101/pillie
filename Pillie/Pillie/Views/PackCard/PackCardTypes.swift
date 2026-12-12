@@ -41,6 +41,24 @@ enum PackPageLabel: Hashable, Sendable {
     case week(Int, total: Int)
 }
 
+/// What a tap on a tile does. A card takes one way in, never both.
+enum PackCardTaps {
+    case none
+    /// Every tile is a button, and today's carries the flag.
+    case everyDay((Int) -> Void)
+    /// Only the hollow days in `hints` are buttons, each with the hint VoiceOver reads (ENG-322).
+    case hollow(hints: [Int: String], (Int) -> Void)
+
+    /// The hint and action of the button at `index`, or nil where the tile is inert.
+    func button(at index: Int) -> (hint: String?, action: (Int) -> Void)? {
+        switch self {
+        case .none: nil
+        case .everyDay(let select): (nil, select)
+        case .hollow(let hints, let tap): hints[index].map { ($0, tap) }
+        }
+    }
+}
+
 struct PackCardLayout: Hashable, Sendable {
     static let daysPerWeek = 7
     static let weeksPerPage = 4

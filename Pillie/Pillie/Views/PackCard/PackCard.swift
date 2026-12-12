@@ -5,19 +5,13 @@
 
 import SwiftUI
 
-/// Callers change `todayIndex` / `marks` and the card plays the pop cascade. Haptics are the caller's.
+/// Callers change the layout's `todayIndex` / `marks` and the card plays the pop cascade. Haptics are the caller's.
 struct PackCard<Header: View, Footer: View>: View {
-    let regimen: PackRegimen
+    let layout: PackCardLayout
     /// Calendar weekday (1 = Sunday) of day index 0. nil while the start day is unknown,
     /// which keeps the weekday row's space but shows no names.
     let dayOneWeekday: Int?
-    let todayIndex: Int?
-    let marks: [Int: PackTileMark]
-    let onSelectDay: ((Int) -> Void)?
-    /// Hollow days a tap acts on, each with the hint VoiceOver reads (ENG-322). A day not here
-    /// stays inert. `onSelectDay` is the other way in and makes every tile a button.
-    var hollowTaps: [Int: String] = [:]
-    var onTapHollow: (Int) -> Void = { _ in }
+    let taps: PackCardTaps
     let logArrival: PackCardLogArrival
     let header: Header
     /// Under the pack. With `packCardFooterCeiling` set it rides up inside the card
@@ -43,24 +37,16 @@ struct PackCard<Header: View, Footer: View>: View {
     @State private var rideTop: CGFloat = 0
 
     init(
-        regimen: PackRegimen,
+        layout: PackCardLayout,
         dayOneWeekday: Int?,
-        todayIndex: Int?,
-        marks: [Int: PackTileMark] = [:],
-        onSelectDay: ((Int) -> Void)? = nil,
-        hollowTaps: [Int: String] = [:],
-        onTapHollow: @escaping (Int) -> Void = { _ in },
+        taps: PackCardTaps = .none,
         logArrival: PackCardLogArrival = .pops,
         @ViewBuilder header: () -> Header,
         @ViewBuilder footer: () -> Footer
     ) {
-        self.regimen = regimen
+        self.layout = layout
         self.dayOneWeekday = dayOneWeekday
-        self.todayIndex = todayIndex
-        self.marks = marks
-        self.onSelectDay = onSelectDay
-        self.hollowTaps = hollowTaps
-        self.onTapHollow = onTapHollow
+        self.taps = taps
         self.logArrival = logArrival
         self.header = header()
         self.footer = footer()
@@ -70,12 +56,11 @@ struct PackCard<Header: View, Footer: View>: View {
 
     private var palette: PackCardPalette? { surface.palette }
 
-    private var flagIndex: Int? {
-        onSelectDay != nil ? todayIndex : nil
-    }
+    private var regimen: PackRegimen { layout.regimen }
+    private var todayIndex: Int? { layout.todayIndex }
 
-    private var layout: PackCardLayout {
-        PackCardLayout(regimen: regimen, todayIndex: todayIndex, marks: marks)
+    private var flagIndex: Int? {
+        if case .everyDay = taps { todayIndex } else { nil }
     }
 
     private var viewedPage: Int {
@@ -102,7 +87,6 @@ struct PackCard<Header: View, Footer: View>: View {
     private static var coordinateSpace: String { "packCard" }
 
     var body: some View {
-        let layout = layout
         VStack(spacing: rowGap) {
             header
                 .padding(.top, 2)
@@ -290,11 +274,9 @@ struct PackCard<Header: View, Footer: View>: View {
             .scaleEffect(tileScale)
             .frame(width: tileSide, height: tileSide)
             .modifier(ReportsSpot(spot: index == todayIndex ? todaySpot : nil))
-        if let onSelectDay {
-            tileButton(face, day: day, state: state, hint: nil) { onSelectDay(index) }
+        if let button = taps.button(at: index) {
+            tileButton(face, day: day, state: state, hint: button.hint) { button.action(index) }
                 .accessibilityAddTraits(index == flagIndex ? .isSelected : [])
-        } else if let hint = hollowTaps[index] {
-            tileButton(face, day: day, state: state, hint: hint) { onTapHollow(index) }
         } else {
             face
                 .tileAccessibility(label: accessibilityLabel(for: day), value: accessibilityValue(for: day.kind, state: state))
@@ -636,24 +618,16 @@ private enum PackCardColor {
 
 extension PackCard where Footer == EmptyView {
     init(
-        regimen: PackRegimen,
+        layout: PackCardLayout,
         dayOneWeekday: Int?,
-        todayIndex: Int?,
-        marks: [Int: PackTileMark] = [:],
-        onSelectDay: ((Int) -> Void)? = nil,
-        hollowTaps: [Int: String] = [:],
-        onTapHollow: @escaping (Int) -> Void = { _ in },
+        taps: PackCardTaps = .none,
         logArrival: PackCardLogArrival = .pops,
         @ViewBuilder header: () -> Header
     ) {
         self.init(
-            regimen: regimen,
+            layout: layout,
             dayOneWeekday: dayOneWeekday,
-            todayIndex: todayIndex,
-            marks: marks,
-            onSelectDay: onSelectDay,
-            hollowTaps: hollowTaps,
-            onTapHollow: onTapHollow,
+            taps: taps,
             logArrival: logArrival,
             header: header,
             footer: { EmptyView() }
@@ -716,7 +690,7 @@ private struct PackCardPreviewHeader: View {
 }
 
 private func packCardPreview(_ title: String, _ regimen: PackRegimen, today: Int?) -> some View {
-    PackCard(regimen: regimen, dayOneWeekday: 2, todayIndex: today) {
+    PackCard(layout: PackCardLayout(regimen: regimen, todayIndex: today), dayOneWeekday: 2) {
         PackCardPreviewHeader(title: title)
     }
     .padding(16)

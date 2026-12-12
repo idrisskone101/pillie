@@ -48,7 +48,7 @@ struct HomePackCard: View {
         let dayOne = store.newPackQuestionDueDay ?? today
         let showsNextPack = take == .startPackAndTake || store.asksAboutNewPack
         let progress = showsNextPack
-            ? HomePackProgress(regimen: pack.regimen, elapsedDays: 0, isTodayTaken: false, today: dayOne, now: PillieClock.now, calendar: .current)
+            ? HomePackProgress(regimen: pack.regimen, elapsedDays: 0, isTodayTaken: false, moment: LiveMoment(today: dayOne, now: PillieClock.now))
             : HomePackProgress.live(store: store, isTodayTaken: heldTaken ?? store.isTodayTaken, now: PillieClock.now)
         let reminderTime = SettingsPresentation.time(
             hour: store.reminderHour,
@@ -61,12 +61,9 @@ struct HomePackCard: View {
         let hollowTaps = showsNextPack ? [:] : store.hollowPillTaps
         let askedRun = askedRun(in: hollowTaps)
         PackCard(
-            regimen: progress.regimen,
+            layout: progress.layout,
             dayOneWeekday: progress.dayOneWeekday,
-            todayIndex: progress.todayIndex,
-            marks: progress.marks,
-            hollowTaps: hollowHints(hollowTaps, asking: askedRun),
-            onTapHollow: { index in hollowTaps[index].map(tapHollow) },
+            taps: .hollow(hints: hollowHints(hollowTaps, asking: askedRun)) { index in hollowTaps[index].map(tapHollow) },
             logArrival: logArrival
         ) {
             // A question opens when a dose's window closes, so the header looks again each minute.

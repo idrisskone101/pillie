@@ -25,13 +25,13 @@ final class TrialDaysLeftGrammarTests: XCTestCase {
             state: state, protectionActive: true, calendar: .current, now: now, locale: english
         ))
 
-        XCTAssertEqual(badge.daysRemaining, 1)
+        XCTAssertEqual(badge.countdown.daysRemaining, 1)
         XCTAssertEqual(badge.countdownLabel, "1 day left")
         XCTAssertEqual(plusOnBadge.indicatorLabel, "Plus is on · 1 day left")
         XCTAssertEqual(
             HonestPaywallStoryFactory.duringTrial(
                 displayedDaysRemaining: badge.displayedDaysRemaining,
-                endsTonight: badge.endsTonight,
+                endsTonight: badge.countdown.endsTonight,
                 locale: english
             ).subtitle,
             "You have 1 day left. Pick a plan now and nothing turns off on day 14."

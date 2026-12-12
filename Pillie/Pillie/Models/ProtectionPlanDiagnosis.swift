@@ -217,8 +217,6 @@ struct ProtectionPlanDiagnosis: Equatable {
     /// Extra committed answers, surfaced as "we read your answers" chips during the
     /// analyzing beat. They reflect the user's own selections — never invented.
     let distractionChoices: Set<DistractionChoice>
-    let delayConsequence: DelayConsequence?
-    let missFrequency: MissFrequency?
     let locale: Locale
 
     init(
@@ -228,8 +226,6 @@ struct ProtectionPlanDiagnosis: Equatable {
         dueActionTimeText: String,
         riskWindow: RiskWindow?,
         distractionChoices: Set<DistractionChoice> = [],
-        delayConsequence: DelayConsequence? = nil,
-        missFrequency: MissFrequency? = nil,
         locale: Locale = PillieLocalization.appLocale
     ) {
         self.primaryDistraction = primaryDistraction
@@ -238,12 +234,8 @@ struct ProtectionPlanDiagnosis: Equatable {
         self.dueActionTimeText = dueActionTimeText
         self.riskWindow = riskWindow
         self.distractionChoices = distractionChoices
-        self.delayConsequence = delayConsequence
-        self.missFrequency = missFrequency
         self.locale = locale
     }
-
-    private var language: MethodActionLanguage { MethodActionLanguage(method: method) }
 
     /// The capitalised method word used in the plan name.
     private var planWord: String {
@@ -299,10 +291,9 @@ struct ProtectionPlanDiagnosis: Equatable {
     }
 
     /// The signals Pillie "detected" from the calibration, shown as chips during the
-    /// analyzing beat. Drawn from the user's own answers across the whole flow — the
-    /// primary distraction, Due Action Time, risk window, how often reminders slip,
-    /// how missing feels, and their specific habits — so the plan reads as built from
-    /// what they told us. Deduped and capped so the scan stays readable.
+    /// analyzing beat. Drawn from the user's own answers — the primary distraction,
+    /// Due Action Time, risk window, and their specific habits — so the plan reads as
+    /// built from what they told us. Deduped and capped so the scan stays readable.
     var detectedSignals: [String] {
         var raw: [String] = [mainRiskValue, windowValue]
         if let riskWindow { raw.append(riskWindow.localizedTitle(locale: locale)) }
@@ -316,82 +307,15 @@ struct ProtectionPlanDiagnosis: Equatable {
         return Array(unique.prefix(6))
     }
 
-    /// Short, friendly chips for the "I snooze it / I'm busy / I just forget" habits.
-    private var distractionHabitChips: [String] {
-        var chips: [String] = []
-        if distractionChoices.contains(.snooze) { chips.append("Snoozes reminders") }
-        if distractionChoices.contains(.busy) { chips.append("Busy mornings") }
-        if distractionChoices.contains(.forget) { chips.append("Easy to forget") }
-        return chips
-    }
-
-    /// A short, non-judgmental read of how often reminders slip.
-    private var missFrequencyChip: String? {
-        switch missFrequency {
-        case .rarely: return "Rarely slips"
-        case .sometimes: return "Occasional slips"
-        case .often: return "Weekly slips"
-        case .almostDaily: return "Needs daily backup"
-        case nil: return nil
-        }
-    }
-
-    /// A short, non-medical read of how missing feels (skips "I don't care much").
-    private var delayConsequenceChip: String? {
-        switch delayConsequence {
-        case .stressful: return "Late = stress"
-        case .annoying: return "Hates slipping"
-        case .scary: return "Wants peace of mind"
-        case .overthink: return "Overthinks gaps"
-        case .doubleCheck: return "Likes to be sure"
-        case .dontCare, nil: return nil
-        }
-    }
-
-    /// What the plan *does*, in Pillie's voice: warm and plain-spoken, like a friend
-    /// walking the journey with you. Personalized to the answers the user gave (their
-    /// Due Action Time, the risk window they described, and how missing feels), while
-    /// staying free of fake stats, specific app names (no trademark snags), em dashes,
-    /// and mechanism claims the app doesn't honor.
+    /// What the plan *does*, in Pillie's voice: warm and plain-spoken. The same three
+    /// lines for everyone, free of fake stats, specific app names (no trademark snags),
+    /// em dashes, and mechanism claims the app doesn't honor.
     var strategyPoints: [String] {
         [
             PillieLocalization.string("onboarding.plan.subtitle", locale: locale),
             PillieLocalization.string("onboarding.blocking_setup.subtitle", locale: locale),
             PillieLocalization.string("onboarding.plan.disclaimer", locale: locale),
         ]
-    }
-
-    /// The concrete "what happens" when it's time. Generic about which apps (never
-    /// naming a brand), warm, method-aware, and short (two lines max).
-    private var lockStrategyPoint: String {
-        "At \(dueActionTimeText), your distracting apps lock tight till you \(language.actionPhrase)."
-    }
-
-    /// Speaks back to the risk window the user told us about, like Pillie listened.
-    private var riskStrategyPoint: String {
-        switch riskWindow {
-        case .rightAfterAlarm: return "You're quick on the snooze, so Pillie jumps in the second it rings."
-        case .withinFiveMinutes: return "Those first few minutes are slippery, so Pillie's got them covered."
-        case .laterInDay: return "Your slips sneak in later, so Pillie keeps watch till you check in."
-        case .randomly: return "Slips can strike anytime, so Pillie stays on guard all day."
-        case nil: return "Pillie holds the line till you check in. No quiet skips."
-        }
-    }
-
-    /// The warm payoff, speaking to how missing feels (or how often it happens).
-    private var reassuranceStrategyPoint: String {
-        switch delayConsequence {
-        case .stressful: return "No more frantic scramble. One tap and you can breathe easy."
-        case .annoying: return "No more nagging guilt. Done once, off your mind."
-        case .scary: return "Pure peace of mind. You'll always know it's handled."
-        case .overthink: return "No more replaying it in your head. Pillie remembers for you."
-        case .doubleCheck: return "One record you can trust, so you never double-check again."
-        case .dontCare, .none:
-            switch missFrequency {
-            case .often, .almostDaily: return "We'll catch the slips before they pile up. Gently."
-            case .rarely, .sometimes, .none: return "Friendly nudges that slip right into your day."
-            }
-        }
     }
 
     /// Honest framing: this is an editable draft, not a committed configuration.

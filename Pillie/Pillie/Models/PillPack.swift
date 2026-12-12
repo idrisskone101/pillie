@@ -214,6 +214,12 @@ final class PillPack {
         regimen.day(atIndex: cycleDayIndex(on: date, calendar: calendar))
     }
 
+    /// She started this pack at `instant`, with `firstLiveDay` the day she named as today's.
+    func markStarted(at instant: Date, firstLiveDay: Date) {
+        startedAt = instant
+        self.firstLiveDay = firstLiveDay
+    }
+
     /// The day this pack was due to start. A pack that started after it started late.
     var dueDay: Date { scheduledStartDay ?? startDate }
 
@@ -230,18 +236,12 @@ final class PillPack {
         customRegimen: PackRegimen? = nil,
         startDate: Date,
         cycleDayAnchorIndex: Int = 0,
-        packNumber: Int,
-        isCurrent: Bool = true,
-        startedAt: Date? = nil,
-        firstLiveDay: Date? = nil
+        packNumber: Int
     ) {
-        self.startedAt = startedAt
-        self.firstLiveDay = firstLiveDay
         self.packType = pillRegimen.legacyPackType
         self.methodRaw = method.rawValue
         self.startDate = startDate
         self.packNumber = packNumber
-        self.isCurrent = isCurrent
         setPillRegimen(pillRegimen, customRegimen: customRegimen)
         self.cycleDayAnchorIndex = Self.normalizedCycleDayAnchorIndex(
             cycleDayAnchorIndex,

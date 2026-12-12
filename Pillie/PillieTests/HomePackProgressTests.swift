@@ -47,9 +47,7 @@ struct HomePackProgressTests {
             isTodayTaken: taken,
             missedDays: missed,
             lateUntil: lateUntil,
-            today: monday,
-            now: now ?? monday,
-            calendar: calendar
+            moment: LiveMoment(today: monday, now: now ?? monday, calendar: calendar)
         )
     }
 

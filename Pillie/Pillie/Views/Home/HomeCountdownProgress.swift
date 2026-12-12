@@ -125,15 +125,13 @@ struct HomeCountdownProgress: Hashable, Sendable {
         isTodayTaken: Bool,
         standing: DoseStanding?,
         misses: [Int: Miss] = [:],
-        reminderHour: Int,
-        reminderMinute: Int,
-        today: Date,
-        now: Date,
-        calendar: Calendar
+        reminderTime: ReminderTimeChange.Time,
+        moment: LiveMoment
     ) {
+        let calendar = moment.calendar
         self.method = method
         self.cycleDay = cycleDay
-        self.today = calendar.startOfDay(for: today)
+        self.today = calendar.startOfDay(for: moment.today)
         self.calendar = calendar
 
         let state = Self.state(
@@ -142,7 +140,7 @@ struct HomeCountdownProgress: Hashable, Sendable {
             isTodayTaken: isTodayTaken,
             standing: standing,
             misses: misses,
-            now: now,
+            now: moment.now,
             calendar: calendar
         )
         self.state = state
@@ -163,7 +161,7 @@ struct HomeCountdownProgress: Hashable, Sendable {
         } else {
             daysLeft = next - cycleDay
             nextTaskDate = calendar.date(byAdding: .day, value: daysLeft, to: self.today).flatMap {
-                calendar.date(bySettingHour: reminderHour, minute: reminderMinute, second: 0, of: $0)
+                DoseWindow.reminder(for: $0, hour: reminderTime.hour, minute: reminderTime.minute, calendar: calendar)
             }
         }
 

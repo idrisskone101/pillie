@@ -118,8 +118,7 @@ final class DayCorrectionPolicyTests: XCTestCase {
             method: method,
             pillRegimen: .twentyOneSeven,
             startDate: anchor,
-            packNumber: 1,
-            isCurrent: true
+            packNumber: 1
         )
 
         let action = DoseScheduleAction(

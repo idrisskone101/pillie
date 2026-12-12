@@ -369,18 +369,24 @@ final class RigChain {
         var age: Double
     }
 
-    init(kind: Kind, id: Int, parent: RigChain?, spring: Spring, w0: Double = 0, w1: Double = 0, z: Double = 1,
-         colors: TubeColors = .green) {
+    /// The tube a chain is drawn as: its width at each end and its colours. A leaf has none.
+    struct Tube {
+        var w0 = 0.0
+        var w1 = 0.0
+        var colors = TubeColors.green
+    }
+
+    init(kind: Kind, id: Int, parent: RigChain?, spring: Spring, tube: Tube = Tube(), z: Double = 1) {
         self.kind = kind
         self.id = id
         self.parent = parent
         self.spring = spring
         n = spring.n
         w = spring.f * rigTau
-        self.w0 = w0
-        self.w1 = w1
+        w0 = tube.w0
+        w1 = tube.w1
         self.z = z
-        self.colors = colors
+        colors = tube.colors
         seed = Double(id) * 7.3 + 1
         if case .stem = kind { isStem = true } else { isStem = false }
         if case .leaf = kind { isLeaf = true } else { isLeaf = false }
@@ -437,18 +443,26 @@ final class RigHead {
         var out: Double
     }
 
+    /// The art a kit resolves to for one head: each petal and sepal with its own draw of the dice.
+    struct Parts {
+        var petals: [Petal]
+        var sepals: [Sepal]
+        var centre: PlantPart?
+        var pod: PlantPart?
+    }
+
     init(chain: RigChain, kit: HeadKit, size: Double, bud: ClosedRange<Double>, opening: ClosedRange<Double>, tilt: Double,
-         petals: [Petal], sepals: [Sepal], centre: PlantPart?, pod: PlantPart?) {
+         parts: Parts) {
         self.chain = chain
         self.kit = kit
         self.size = size
         self.bud = bud
         self.opening = opening
         self.tilt = tilt
-        self.petals = petals
-        self.sepals = sepals
-        self.centre = centre
-        self.pod = pod
+        petals = parts.petals
+        sepals = parts.sepals
+        centre = parts.centre
+        pod = parts.pod
     }
 }
 

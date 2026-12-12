@@ -98,8 +98,7 @@ enum InMemoryStoreFactory {
             pillRegimen: method == .pill ? regimen : .twentyOneSeven,
             customRegimen: customRegimen,
             startDate: startDate ?? PillieClock.today,
-            packNumber: 1,
-            isCurrent: true
+            packNumber: 1
         )
         pack.ringInsertionDate = ringInsertionDate
         context.insert(pack)

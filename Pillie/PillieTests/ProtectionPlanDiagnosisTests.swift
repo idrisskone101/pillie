@@ -241,18 +241,16 @@ final class ProtectionPlanDiagnosisTests: XCTestCase {
         XCTAssertEqual(plan.detectedSignals, ["TikTok", "8:00 AM"])
     }
 
-    func testDetectedSignalsDrawFromFrequencyFeelingAndHabitAnswers() {
-        // The analyzing chips should reflect the user's own answers across the flow,
-        // so the plan feels built from what they told us.
+    func testDetectedSignalsDrawFromHabitAnswers() {
+        // The analyzing chips reflect the user's own answers, so the plan feels built
+        // from what they told us.
         let plan = ProtectionPlanDiagnosis(
             primaryDistraction: .app(.tiktok),
             protectedApps: [.tiktok],
             method: .pill,
             dueActionTimeText: "9:30 PM",
             riskWindow: .withinFiveMinutes,
-            distractionChoices: [.tiktok, .snooze, .forget],
-            delayConsequence: .stressful,
-            missFrequency: .often
+            distractionChoices: [.tiktok, .snooze, .forget]
         )
         let chips = plan.detectedSignals
         XCTAssertEqual(
@@ -269,18 +267,15 @@ final class ProtectionPlanDiagnosisTests: XCTestCase {
         XCTAssertEqual(Set(chips).count, chips.count, "Chips must be de-duplicated.")
     }
 
-    func testDetectedSignalsSkipTheDontCareFeeling() {
+    func testDetectedSignalsWithNoAnswersAreTheRiskAndTime() {
         let plan = ProtectionPlanDiagnosis(
             primaryDistraction: .generic,
             protectedApps: [],
             method: .pill,
             dueActionTimeText: "8:00 AM",
             riskWindow: nil,
-            distractionChoices: [],
-            delayConsequence: .dontCare,
-            missFrequency: nil
+            distractionChoices: []
         )
-        // "I don't care much" is not surfaced as a chip (nothing judgmental).
         XCTAssertEqual(plan.detectedSignals, ["Distracting apps", "8:00 AM"])
     }
 
@@ -317,12 +312,8 @@ final class ProtectionPlanDiagnosisTests: XCTestCase {
         }
     }
 
-    func testStrategyReassurancePointReflectsHowMissingFeels() {
-        let plan = ProtectionPlanDiagnosis(
-            primaryDistraction: .app(.tiktok), protectedApps: [.tiktok], method: .pill,
-            dueActionTimeText: "9:30 PM", riskWindow: .rightAfterAlarm,
-            distractionChoices: [], delayConsequence: .scary, missFrequency: nil
-        )
+    func testStrategyDisclaimerPointMentionsSettings() {
+        let plan = diagnosis(primary: .app(.tiktok), protectedApps: [.tiktok], method: .pill, time: "9:30 PM")
         XCTAssertTrue(
             plan.strategyPoints[2].contains("Settings"),
             "Disclaimer explains the draft can be edited later: \(plan.strategyPoints[2])"

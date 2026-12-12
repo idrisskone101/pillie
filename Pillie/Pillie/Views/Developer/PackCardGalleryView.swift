@@ -22,10 +22,8 @@ struct PackCardGalleryView: View {
                     }
                     ForEach(only == nil ? GalleryCard.all : []) { card in
                         PackCard(
-                            regimen: card.regimen,
-                            dayOneWeekday: 2,
-                            todayIndex: card.todayIndex,
-                            marks: card.marks
+                            layout: PackCardLayout(regimen: card.regimen, todayIndex: card.todayIndex, marks: card.marks),
+                            dayOneWeekday: 2
                         ) {
                             GalleryTitle(text: card.title)
                         }
@@ -61,11 +59,9 @@ private struct InteractivePackCard: View {
     var body: some View {
         VStack(spacing: 12) {
             PackCard(
-                regimen: PackRegimen(activeDays: 21, breakDays: 7),
+                layout: PackCardLayout(regimen: PackRegimen(activeDays: 21, breakDays: 7), todayIndex: todayIndex, marks: marks),
                 dayOneWeekday: 2,
-                todayIndex: todayIndex,
-                marks: marks,
-                onSelectDay: { index in
+                taps: .everyDay { index in
                     marks = [:]
                     todayIndex = index
                 }
@@ -203,9 +199,7 @@ private struct HomeGalleryCard: Identifiable {
             isTodayTaken: taken,
             missedDays: missed,
             lateUntil: late ? Calendar.current.date(byAdding: .day, value: 1, to: now) : nil,
-            today: now,
-            now: now,
-            calendar: .current
+            moment: LiveMoment(today: now, now: now)
         )
     }
 
@@ -230,7 +224,7 @@ private struct HomeGalleryCard: Identifiable {
     var view: some View {
         VStack(alignment: .leading, spacing: 8) {
             GalleryTitle(text: caption)
-            PackCard(regimen: progress.regimen, dayOneWeekday: 1, todayIndex: progress.todayIndex, marks: progress.marks) {
+            PackCard(layout: progress.layout, dayOneWeekday: 1) {
                 HomePackHeader(
                     title: progress.title(locale: PillieLocalization.appLocale),
                     line: progress.line(

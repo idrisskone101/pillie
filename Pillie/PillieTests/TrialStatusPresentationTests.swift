@@ -58,7 +58,7 @@ final class TrialStatusPresentationTests: XCTestCase {
             now: date(2026, 7, 2, 9, 0)
         )
 
-        XCTAssertEqual(presentation?.daysRemaining, 14)
+        XCTAssertEqual(presentation?.countdown.daysRemaining, 14)
     }
 
     func testActiveTrialWithProtectionShowsTruthfulProtectionStatus() {
@@ -140,7 +140,7 @@ final class TrialStatusPresentationTests: XCTestCase {
                 presentation?.indicatorLabel,
                 commerce("trial.status.indicator.active", days: 14)
             )
-            XCTAssertEqual(presentation?.endsTonight, false)
+            XCTAssertEqual(presentation?.countdown.endsTonight, false)
         }
 
         let burned = TrialStatusPresentation.make(
@@ -188,7 +188,7 @@ final class TrialStatusPresentationTests: XCTestCase {
             presentation?.indicatorLabel,
             commerce("trial.status.indicator.countdown_tonight")
         )
-        XCTAssertEqual(presentation?.endsTonight, true)
+        XCTAssertEqual(presentation?.countdown.endsTonight, true)
     }
 
     // MARK: - Status sheet content (ENG-135: status + commerce only)
@@ -377,8 +377,8 @@ final class TrialStatusPresentationTests: XCTestCase {
             locale: english
         )
 
-        XCTAssertEqual(presentation?.daysRemaining, 1)
-        XCTAssertEqual(presentation?.endsTonight, false)
+        XCTAssertEqual(presentation?.countdown.daysRemaining, 1)
+        XCTAssertEqual(presentation?.countdown.endsTonight, false)
         XCTAssertEqual(
             presentation?.indicatorLabel,
             commerce("trial.status.indicator.countdown", days: 1)

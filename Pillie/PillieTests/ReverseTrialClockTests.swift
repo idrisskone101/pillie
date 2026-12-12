@@ -191,8 +191,7 @@ final class ReverseTrialClockTests: XCTestCase {
             pillRegimen: .twentyOneSeven,
             startDate: grant,
             cycleDayAnchorIndex: 20,
-            packNumber: 1,
-            isCurrent: true
+            packNumber: 1
         )
         Self.retainedPacks.append(pack)
 
