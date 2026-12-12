@@ -7,12 +7,6 @@ import AVFoundation
 import Foundation
 import os
 
-/// A finished sound file and how long it plays.
-nonisolated struct RenderedSound: Equatable {
-    let url: URL
-    let duration: TimeInterval
-}
-
 /// Turns a draft into the file a notification plays: the kept part, through
 /// the effect, as mono 44.1 kHz 16-bit PCM in a `.caf` (iOS plays up to 30
 /// seconds of it), peak normalised with short fades so it starts and ends
@@ -172,6 +166,12 @@ nonisolated enum SoundRender {
         )
         try file.write(from: buffer)
     }
+}
+
+/// A finished sound file and how long it plays.
+nonisolated struct RenderedSound: Equatable {
+    let url: URL
+    let duration: TimeInterval
 }
 
 nonisolated enum SoundRenderError: Error {

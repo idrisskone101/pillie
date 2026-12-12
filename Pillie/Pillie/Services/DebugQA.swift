@@ -1,182 +1,6 @@
 #if DEBUG
 import Foundation
 
-/// Simulator-only QA catalog. Never compiled into release.
-enum DebugQASection: String, CaseIterable, Identifiable {
-    case pack
-    case trialNewUser
-    case trialGrandfather
-    case other
-
-    var id: String { rawValue }
-
-    var title: String {
-        switch self {
-        case .pack: return "Pack & calendar"
-        case .trialNewUser: return "Trial — new users"
-        case .trialGrandfather: return "Trial — grandfathered"
-        case .other: return "Other"
-        }
-    }
-}
-
-enum DebugQAScenario: String, CaseIterable, Identifiable {
-    case missedRecentDays
-    case packComplete
-    case marketingCalendar
-    case trialActive
-    case trialEveOfBreak
-    case trialMidBreak
-    case trialLastDay
-    case trialExpiredNewUserBlocker
-    case trialExpiredNewUserReminder
-    case trialExpiredNewUserSuccess
-    case trialExpiredNewUserRollback
-    case trialExpiredGrandfatherBlocker
-    case trialExpiredGrandfatherReminder
-    case trialExpiredNewUserReturning
-    case trialExpiredGrandfatherReturning
-    case plusSubscriber
-    case existingUserTrialAnnouncement
-    case reviewPrompt
-    case clearTrial
-
-    var id: String { rawValue }
-
-    var section: DebugQASection {
-        switch self {
-        case .missedRecentDays, .packComplete, .marketingCalendar:
-            return .pack
-        case .trialActive, .trialEveOfBreak, .trialMidBreak, .trialLastDay, .trialExpiredNewUserBlocker,
-             .trialExpiredNewUserReminder, .trialExpiredNewUserSuccess,
-             .trialExpiredNewUserRollback, .trialExpiredNewUserReturning:
-            return .trialNewUser
-        case .trialExpiredGrandfatherBlocker, .trialExpiredGrandfatherReminder,
-             .trialExpiredGrandfatherReturning:
-            return .trialGrandfather
-        case .plusSubscriber, .existingUserTrialAnnouncement, .reviewPrompt, .clearTrial:
-            return .other
-        }
-    }
-
-    var title: String {
-        switch self {
-        case .missedRecentDays: return "Missed the last 2 days"
-        case .packComplete: return "Pack finished — start a new pack"
-        case .marketingCalendar: return "Marketing calendar (mixed usage)"
-        case .trialActive: return "Active Reverse Trial (day 3)"
-        case .trialEveOfBreak: return "Trial the day before break week"
-        case .trialMidBreak: return "Trial during break week"
-        case .trialLastDay: return "Last day of trial"
-        case .trialExpiredNewUserBlocker: return "Expired hard paywall (blocker)"
-        case .trialExpiredNewUserReminder: return "Expired hard paywall (reminders)"
-        case .trialExpiredNewUserSuccess: return "Expired hard paywall — purchased"
-        case .trialExpiredNewUserRollback: return "Expired legacy rollback (kill switch off)"
-        case .trialExpiredGrandfatherBlocker: return "Expired dismissible paywall (blocker)"
-        case .trialExpiredGrandfatherReminder: return "Expired dismissible paywall (reminders)"
-        case .trialExpiredNewUserReturning: return "Expired hard paywall (returning)"
-        case .trialExpiredGrandfatherReturning: return "Expired dismissible paywall (returning)"
-        case .plusSubscriber: return "Plus subscriber home"
-        case .existingUserTrialAnnouncement: return "Existing-user trial announcement"
-        case .reviewPrompt: return "Review prompt card"
-        case .clearTrial: return "Clear trial grant"
-        }
-    }
-
-    var detail: String {
-        switch self {
-        case .missedRecentDays:
-            return "10-day pack history, last two due days missed."
-        case .packComplete:
-            return "21/7 pack fully elapsed so Home shows Start New Pack."
-        case .marketingCalendar:
-            return "Realistic taken/missed mix for screenshots."
-        case .trialActive:
-            return "Onboarded new-user cohort, 12 days left."
-        case .trialEveOfBreak:
-            return "Granted today on pack day 21. Break starts tomorrow. Badge is 14 days."
-        case .trialMidBreak:
-            return "Granted on last active day. Today is a break day. Active-day rule: badge stays at 14. Calendar rule: 8."
-        case .trialLastDay:
-            return "Onboarded new-user cohort, expires tonight."
-        case .trialExpiredNewUserBlocker:
-            return "Post-cutover hard wall, loss-framed blocker stats."
-        case .trialExpiredNewUserReminder:
-            return "Post-cutover hard wall, reminder-only offer."
-        case .trialExpiredNewUserSuccess:
-            return "Hard wall success state after a sandbox purchase."
-        case .trialExpiredNewUserRollback:
-            return "Post-cutover install with hard paywall remotely disabled."
-        case .trialExpiredGrandfatherBlocker:
-            return "Pre-cutover terms, dismissible loss-framed sheet."
-        case .trialExpiredGrandfatherReminder:
-            return "Pre-cutover terms, dismissible reminder-only sheet."
-        case .trialExpiredNewUserReturning:
-            return "Post-cutover hard wall after reinstall, no leftover trial stats."
-        case .trialExpiredGrandfatherReturning:
-            return "Pre-cutover dismissible offer after reinstall, no leftover trial stats."
-        case .plusSubscriber:
-            return "Paid Plus, onboarding complete."
-        case .existingUserTrialAnnouncement:
-            return "Onboarded free user, no grant — relaunch to announce."
-        case .reviewPrompt:
-            return "Unbroken streak so the Home review card appears."
-        case .clearTrial:
-            return "Remove Keychain grant and expiry flags."
-        }
-    }
-
-    static func scenarios(in section: DebugQASection) -> [DebugQAScenario] {
-        allCases.filter { $0.section == section }
-    }
-}
-
-/// Pure description of a DEBUG pack seed. Index 0 is the pack start date;
-/// `pastStatuses.count` equals `startDaysAgo`.
-struct DebugPackHistoryPlan: Equatable {
-    let startDaysAgo: Int
-    let pastStatuses: [PillDay.Status]
-    var firstLiveDaysAgo: Int?
-
-    static func missedRecentDays(historyDays: Int = 10, missedCount: Int = 2) -> DebugPackHistoryPlan {
-        let count = max(missedCount, historyDays)
-        var statuses = Array(repeating: PillDay.Status.taken, count: count)
-        let miss = min(missedCount, count)
-        if miss > 0 {
-            for index in (count - miss)..<count {
-                statuses[index] = .missed
-            }
-        }
-        return DebugPackHistoryPlan(startDaysAgo: count, pastStatuses: statuses)
-    }
-
-    static func completedTwentyOneSevenPack() -> DebugPackHistoryPlan {
-        let regimen = PackRegimen(activeDays: 21, breakDays: 7)
-        let statuses: [PillDay.Status] = (0..<regimen.totalDays).map { index in
-            regimen.day(atIndex: index).kind == .active ? .taken : .breakDay
-        }
-        return DebugPackHistoryPlan(startDaysAgo: regimen.totalDays, pastStatuses: statuses)
-    }
-
-    static func marketingScreenshot() -> DebugPackHistoryPlan {
-        // 18 days of a 21/7 pack: mostly taken, a couple of isolated misses,
-        // and one two-day slip so History looks lived-in rather than perfect.
-        let pattern: [PillDay.Status] = [
-            .taken, .taken, .taken, .missed, .taken,
-            .taken, .taken, .taken, .taken, .missed, .missed,
-            .taken, .taken, .taken, .missed, .taken,
-            .taken, .taken
-        ]
-        return DebugPackHistoryPlan(startDaysAgo: pattern.count, pastStatuses: pattern)
-    }
-
-    /// A pack that starts today with no past days, so an expired grant has no
-    /// leftover dose or streak record. Matches a delete-and-reinstall.
-    static func freshReinstall() -> DebugPackHistoryPlan {
-        DebugPackHistoryPlan(startDaysAgo: 0, pastStatuses: [])
-    }
-}
-
 enum DebugQA {
     static func apply(_ scenario: DebugQAScenario, store: PillStore) {
         switch scenario {
@@ -565,6 +389,182 @@ enum DebugQA {
             reminderMinute: store.reminderMinute,
             method: store.pack.method
         )
+    }
+}
+
+/// Simulator-only QA catalog. Never compiled into release.
+enum DebugQASection: String, CaseIterable, Identifiable {
+    case pack
+    case trialNewUser
+    case trialGrandfather
+    case other
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .pack: return "Pack & calendar"
+        case .trialNewUser: return "Trial — new users"
+        case .trialGrandfather: return "Trial — grandfathered"
+        case .other: return "Other"
+        }
+    }
+}
+
+enum DebugQAScenario: String, CaseIterable, Identifiable {
+    case missedRecentDays
+    case packComplete
+    case marketingCalendar
+    case trialActive
+    case trialEveOfBreak
+    case trialMidBreak
+    case trialLastDay
+    case trialExpiredNewUserBlocker
+    case trialExpiredNewUserReminder
+    case trialExpiredNewUserSuccess
+    case trialExpiredNewUserRollback
+    case trialExpiredGrandfatherBlocker
+    case trialExpiredGrandfatherReminder
+    case trialExpiredNewUserReturning
+    case trialExpiredGrandfatherReturning
+    case plusSubscriber
+    case existingUserTrialAnnouncement
+    case reviewPrompt
+    case clearTrial
+
+    var id: String { rawValue }
+
+    var section: DebugQASection {
+        switch self {
+        case .missedRecentDays, .packComplete, .marketingCalendar:
+            return .pack
+        case .trialActive, .trialEveOfBreak, .trialMidBreak, .trialLastDay, .trialExpiredNewUserBlocker,
+             .trialExpiredNewUserReminder, .trialExpiredNewUserSuccess,
+             .trialExpiredNewUserRollback, .trialExpiredNewUserReturning:
+            return .trialNewUser
+        case .trialExpiredGrandfatherBlocker, .trialExpiredGrandfatherReminder,
+             .trialExpiredGrandfatherReturning:
+            return .trialGrandfather
+        case .plusSubscriber, .existingUserTrialAnnouncement, .reviewPrompt, .clearTrial:
+            return .other
+        }
+    }
+
+    var title: String {
+        switch self {
+        case .missedRecentDays: return "Missed the last 2 days"
+        case .packComplete: return "Pack finished — start a new pack"
+        case .marketingCalendar: return "Marketing calendar (mixed usage)"
+        case .trialActive: return "Active Reverse Trial (day 3)"
+        case .trialEveOfBreak: return "Trial the day before break week"
+        case .trialMidBreak: return "Trial during break week"
+        case .trialLastDay: return "Last day of trial"
+        case .trialExpiredNewUserBlocker: return "Expired hard paywall (blocker)"
+        case .trialExpiredNewUserReminder: return "Expired hard paywall (reminders)"
+        case .trialExpiredNewUserSuccess: return "Expired hard paywall — purchased"
+        case .trialExpiredNewUserRollback: return "Expired legacy rollback (kill switch off)"
+        case .trialExpiredGrandfatherBlocker: return "Expired dismissible paywall (blocker)"
+        case .trialExpiredGrandfatherReminder: return "Expired dismissible paywall (reminders)"
+        case .trialExpiredNewUserReturning: return "Expired hard paywall (returning)"
+        case .trialExpiredGrandfatherReturning: return "Expired dismissible paywall (returning)"
+        case .plusSubscriber: return "Plus subscriber home"
+        case .existingUserTrialAnnouncement: return "Existing-user trial announcement"
+        case .reviewPrompt: return "Review prompt card"
+        case .clearTrial: return "Clear trial grant"
+        }
+    }
+
+    var detail: String {
+        switch self {
+        case .missedRecentDays:
+            return "10-day pack history, last two due days missed."
+        case .packComplete:
+            return "21/7 pack fully elapsed so Home shows Start New Pack."
+        case .marketingCalendar:
+            return "Realistic taken/missed mix for screenshots."
+        case .trialActive:
+            return "Onboarded new-user cohort, 12 days left."
+        case .trialEveOfBreak:
+            return "Granted today on pack day 21. Break starts tomorrow. Badge is 14 days."
+        case .trialMidBreak:
+            return "Granted on last active day. Today is a break day. Active-day rule: badge stays at 14. Calendar rule: 8."
+        case .trialLastDay:
+            return "Onboarded new-user cohort, expires tonight."
+        case .trialExpiredNewUserBlocker:
+            return "Post-cutover hard wall, loss-framed blocker stats."
+        case .trialExpiredNewUserReminder:
+            return "Post-cutover hard wall, reminder-only offer."
+        case .trialExpiredNewUserSuccess:
+            return "Hard wall success state after a sandbox purchase."
+        case .trialExpiredNewUserRollback:
+            return "Post-cutover install with hard paywall remotely disabled."
+        case .trialExpiredGrandfatherBlocker:
+            return "Pre-cutover terms, dismissible loss-framed sheet."
+        case .trialExpiredGrandfatherReminder:
+            return "Pre-cutover terms, dismissible reminder-only sheet."
+        case .trialExpiredNewUserReturning:
+            return "Post-cutover hard wall after reinstall, no leftover trial stats."
+        case .trialExpiredGrandfatherReturning:
+            return "Pre-cutover dismissible offer after reinstall, no leftover trial stats."
+        case .plusSubscriber:
+            return "Paid Plus, onboarding complete."
+        case .existingUserTrialAnnouncement:
+            return "Onboarded free user, no grant — relaunch to announce."
+        case .reviewPrompt:
+            return "Unbroken streak so the Home review card appears."
+        case .clearTrial:
+            return "Remove Keychain grant and expiry flags."
+        }
+    }
+
+    static func scenarios(in section: DebugQASection) -> [DebugQAScenario] {
+        allCases.filter { $0.section == section }
+    }
+}
+
+/// Pure description of a DEBUG pack seed. Index 0 is the pack start date;
+/// `pastStatuses.count` equals `startDaysAgo`.
+struct DebugPackHistoryPlan: Equatable {
+    let startDaysAgo: Int
+    let pastStatuses: [PillDay.Status]
+    var firstLiveDaysAgo: Int?
+
+    static func missedRecentDays(historyDays: Int = 10, missedCount: Int = 2) -> DebugPackHistoryPlan {
+        let count = max(missedCount, historyDays)
+        var statuses = Array(repeating: PillDay.Status.taken, count: count)
+        let miss = min(missedCount, count)
+        if miss > 0 {
+            for index in (count - miss)..<count {
+                statuses[index] = .missed
+            }
+        }
+        return DebugPackHistoryPlan(startDaysAgo: count, pastStatuses: statuses)
+    }
+
+    static func completedTwentyOneSevenPack() -> DebugPackHistoryPlan {
+        let regimen = PackRegimen(activeDays: 21, breakDays: 7)
+        let statuses: [PillDay.Status] = (0..<regimen.totalDays).map { index in
+            regimen.day(atIndex: index).kind == .active ? .taken : .breakDay
+        }
+        return DebugPackHistoryPlan(startDaysAgo: regimen.totalDays, pastStatuses: statuses)
+    }
+
+    static func marketingScreenshot() -> DebugPackHistoryPlan {
+        // 18 days of a 21/7 pack: mostly taken, a couple of isolated misses,
+        // and one two-day slip so History looks lived-in rather than perfect.
+        let pattern: [PillDay.Status] = [
+            .taken, .taken, .taken, .missed, .taken,
+            .taken, .taken, .taken, .taken, .missed, .missed,
+            .taken, .taken, .taken, .missed, .taken,
+            .taken, .taken
+        ]
+        return DebugPackHistoryPlan(startDaysAgo: pattern.count, pastStatuses: pattern)
+    }
+
+    /// A pack that starts today with no past days, so an expired grant has no
+    /// leftover dose or streak record. Matches a delete-and-reinstall.
+    static func freshReinstall() -> DebugPackHistoryPlan {
+        DebugPackHistoryPlan(startDaysAgo: 0, pastStatuses: [])
     }
 }
 

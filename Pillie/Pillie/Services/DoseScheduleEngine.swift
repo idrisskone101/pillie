@@ -5,6 +5,120 @@
 
 import Foundation
 
+enum DoseScheduleEngine {
+    /// Pure due-action generator. Status inference belongs to `PillStore` so all
+    /// UI surfaces consume one synchronized read model.
+    static func dueAction(on date: Date, pack: PillPack, calendar: Calendar = .current) -> DoseScheduleAction? {
+        let cycleDay = pack.cycleDayIndex(on: date, calendar: calendar) + 1
+        switch pack.method {
+        case .pill:
+            let type: PillDay.ActionType = switch pack.regimen.day(atIndex: cycleDay - 1).kind {
+            case .active: .pillActive
+            case .sugarPill: .pillSugar
+            case .noPill: .pillBreak
+            }
+            return DoseScheduleAction(
+                date: calendar.startOfDay(for: date),
+                type: type,
+                method: .pill,
+                cycleDay: cycleDay,
+                cycleLength: pack.cycleLength
+            )
+
+        case .patch:
+            // Patch schedule days come from the same cycleDayIndex math as the
+            // calendar and cycle strip, so change/remove days honor a mid-cycle
+            // start (cycleDayAnchorIndex > 0 after a method switch) instead of
+            // silently restarting the 1/8/15 rhythm at the pack's startDate.
+            let day = RoutineDialDay.day(cycleDay, method: .patch)
+            let type: PillDay.ActionType = switch (day.task, day.phase) {
+            case (.putOn, _): .patchChange
+            case (.takeOff, _): .patchRemove
+            case (nil, .wearing): .patchActive
+            case (nil, .free): .patchBreak
+            }
+            return DoseScheduleAction(
+                date: calendar.startOfDay(for: date),
+                type: type,
+                method: .patch,
+                cycleDay: cycleDay,
+                cycleLength: RoutineDialDay.cycleLength
+            )
+
+        case .ring:
+            // Ring actions are anchored to ringInsertionDate (pinned at first
+            // check-in) so that editing the cycle day in Settings never shifts
+            // the removal date. While unpinned this follows cycleDayIndex —
+            // startDate plus the mid-cycle anchor — so the schedule and the
+            // displayed cycle day always agree.
+            let day = RoutineDialDay.day(cycleDay, method: .ring)
+            let type: PillDay.ActionType = switch (day.task, day.phase) {
+            case (.putOn, _):
+                pack.elapsedCycleDays(on: date, calendar: calendar) > 0 ? .ringReinsert : .ringInsert
+            case (.takeOff, _): .ringRemove
+            case (nil, .wearing): .ringActive
+            case (nil, .free): .ringBreak
+            }
+            return DoseScheduleAction(
+                date: calendar.startOfDay(for: date),
+                type: type,
+                method: .ring,
+                cycleDay: cycleDay,
+                cycleLength: RoutineDialDay.cycleLength
+            )
+        }
+    }
+
+    static func dueActions(
+        in range: ClosedRange<Date>,
+        pack: PillPack,
+        calendar: Calendar = .current
+    ) -> [DoseScheduleAction] {
+        let start = calendar.startOfDay(for: range.lowerBound)
+        let end = calendar.startOfDay(for: range.upperBound)
+        guard start <= end else { return [] }
+
+        var cursor = start
+        var actions: [DoseScheduleAction] = []
+        while cursor <= end {
+            if let due = dueAction(on: cursor, pack: pack, calendar: calendar) {
+                actions.append(due)
+            }
+            guard let next = calendar.date(byAdding: .day, value: 1, to: cursor) else { break }
+            cursor = next
+        }
+        return actions
+    }
+
+    static func nextDueActions(
+        from date: Date,
+        limit: Int,
+        pack: PillPack,
+        calendar: Calendar = .current
+    ) -> [DoseScheduleAction] {
+        guard limit > 0 else { return [] }
+
+        var cursor = calendar.startOfDay(for: date)
+        var actions: [DoseScheduleAction] = []
+        var safetyCounter = 0
+        let maxDaysToScan = max(365, pack.cycleLength * max(2, limit))
+
+        while actions.count < limit && safetyCounter < maxDaysToScan {
+            // A day before the pack's first day has nothing due; `dueAction`
+            // would wrap it onto the pack's last day, a sugar pill on most packs.
+            if pack.elapsedCycleDays(on: cursor, calendar: calendar) >= 0,
+               let due = dueAction(on: cursor, pack: pack, calendar: calendar),
+               due.type.requiresUserAction {
+                actions.append(due)
+            }
+            guard let next = calendar.date(byAdding: .day, value: 1, to: cursor) else { break }
+            cursor = next
+            safetyCounter += 1
+        }
+        return actions
+    }
+}
+
 struct DoseScheduleAction: Hashable {
     let date: Date
     let type: PillDay.ActionType
@@ -119,119 +233,5 @@ struct DoseScheduleAction: Hashable {
 
     func localizedFollowUpBody(locale: Locale = PillieLocalization.appLocale) -> String {
         PillieLocalization.string("notification.followup.body", locale: locale)
-    }
-}
-
-enum DoseScheduleEngine {
-    /// Pure due-action generator. Status inference belongs to `PillStore` so all
-    /// UI surfaces consume one synchronized read model.
-    static func dueAction(on date: Date, pack: PillPack, calendar: Calendar = .current) -> DoseScheduleAction? {
-        let cycleDay = pack.cycleDayIndex(on: date, calendar: calendar) + 1
-        switch pack.method {
-        case .pill:
-            let type: PillDay.ActionType = switch pack.regimen.day(atIndex: cycleDay - 1).kind {
-            case .active: .pillActive
-            case .sugarPill: .pillSugar
-            case .noPill: .pillBreak
-            }
-            return DoseScheduleAction(
-                date: calendar.startOfDay(for: date),
-                type: type,
-                method: .pill,
-                cycleDay: cycleDay,
-                cycleLength: pack.cycleLength
-            )
-
-        case .patch:
-            // Patch schedule days come from the same cycleDayIndex math as the
-            // calendar and cycle strip, so change/remove days honor a mid-cycle
-            // start (cycleDayAnchorIndex > 0 after a method switch) instead of
-            // silently restarting the 1/8/15 rhythm at the pack's startDate.
-            let day = RoutineDialDay.day(cycleDay, method: .patch)
-            let type: PillDay.ActionType = switch (day.task, day.phase) {
-            case (.putOn, _): .patchChange
-            case (.takeOff, _): .patchRemove
-            case (nil, .wearing): .patchActive
-            case (nil, .free): .patchBreak
-            }
-            return DoseScheduleAction(
-                date: calendar.startOfDay(for: date),
-                type: type,
-                method: .patch,
-                cycleDay: cycleDay,
-                cycleLength: RoutineDialDay.cycleLength
-            )
-
-        case .ring:
-            // Ring actions are anchored to ringInsertionDate (pinned at first
-            // check-in) so that editing the cycle day in Settings never shifts
-            // the removal date. While unpinned this follows cycleDayIndex —
-            // startDate plus the mid-cycle anchor — so the schedule and the
-            // displayed cycle day always agree.
-            let day = RoutineDialDay.day(cycleDay, method: .ring)
-            let type: PillDay.ActionType = switch (day.task, day.phase) {
-            case (.putOn, _):
-                pack.elapsedCycleDays(on: date, calendar: calendar) > 0 ? .ringReinsert : .ringInsert
-            case (.takeOff, _): .ringRemove
-            case (nil, .wearing): .ringActive
-            case (nil, .free): .ringBreak
-            }
-            return DoseScheduleAction(
-                date: calendar.startOfDay(for: date),
-                type: type,
-                method: .ring,
-                cycleDay: cycleDay,
-                cycleLength: RoutineDialDay.cycleLength
-            )
-        }
-    }
-
-    static func dueActions(
-        in range: ClosedRange<Date>,
-        pack: PillPack,
-        calendar: Calendar = .current
-    ) -> [DoseScheduleAction] {
-        let start = calendar.startOfDay(for: range.lowerBound)
-        let end = calendar.startOfDay(for: range.upperBound)
-        guard start <= end else { return [] }
-
-        var cursor = start
-        var actions: [DoseScheduleAction] = []
-        while cursor <= end {
-            if let due = dueAction(on: cursor, pack: pack, calendar: calendar) {
-                actions.append(due)
-            }
-            guard let next = calendar.date(byAdding: .day, value: 1, to: cursor) else { break }
-            cursor = next
-        }
-        return actions
-    }
-
-    static func nextDueActions(
-        from date: Date,
-        limit: Int,
-        pack: PillPack,
-        calendar: Calendar = .current
-    ) -> [DoseScheduleAction] {
-        guard limit > 0 else { return [] }
-
-        var cursor = calendar.startOfDay(for: date)
-        var actions: [DoseScheduleAction] = []
-        var safetyCounter = 0
-        let maxDaysToScan = max(365, pack.cycleLength * max(2, limit))
-
-        while actions.count < limit && safetyCounter < maxDaysToScan {
-            // A day before the pack's first day has nothing due; `dueAction`
-            // would wrap it onto the pack's last day, a sugar pill on most packs.
-            if pack.elapsedCycleDays(on: cursor, calendar: calendar) >= 0,
-               let due = dueAction(on: cursor, pack: pack, calendar: calendar),
-               due.type.requiresUserAction {
-                actions.append(due)
-            }
-            guard let next = calendar.date(byAdding: .day, value: 1, to: cursor) else { break }
-            cursor = next
-            safetyCounter += 1
-        }
-        return actions
     }
 }
