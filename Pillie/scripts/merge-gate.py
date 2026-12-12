@@ -18,7 +18,9 @@ from pathlib import Path
 
 REPO = "idrisskone101/pillie"
 REPO_ROOT = Path(__file__).resolve().parents[2]
-MERGE_COMMAND = re.compile(r"gh\s+pr\s+merge\s+(\d+)|pulls/(\d+)/(?:merge|ccr/auto_merge)\b")
+PORCELAIN_MERGE = re.compile(r"\bgh\s+pr\s+merge\b([^|;&\n]*)")
+API_MERGE = re.compile(r"pulls/(\d+)/(?:merge|ccr/auto_merge)\b")
+PULL_NUMBER = re.compile(r"(?:^|\s|/pull/)(\d+)(?=\s|$)")
 
 
 def run(args: list[str], cwd: Path) -> subprocess.CompletedProcess[str]:
@@ -50,19 +52,19 @@ def gate(number: str) -> int:
             body.write_text(data.get("body") or "", encoding="utf-8")
             scripts = tree / "Pillie" / "scripts"
             checks = {
-                "swift-taste": ["python3", str(scripts / "check-swift-taste.py")],
-                "verify-flows": ["python3", str(scripts / "check-verify-flows.py")],
-                "pr-proof": [
-                    "python3", str(scripts / "check-pr-proof.py"),
-                    "--base", f"origin/{base_ref}", "--head", head_sha, "--body-file", str(body),
-                ],
+                "swift-taste": (scripts / "check-swift-taste.py", []),
+                "verify-flows": (scripts / "check-verify-flows.py", []),
+                "pr-proof": (
+                    scripts / "check-pr-proof.py",
+                    ["--agent-merge", "--base", f"origin/{base_ref}", "--head", head_sha, "--body-file", str(body)],
+                ),
             }
             failed = []
-            for name, command in checks.items():
-                if not Path(command[1]).is_file():
+            for name, (script, arguments) in checks.items():
+                if not script.is_file():
                     failed.append(f"{name}:\nthe branch predates this gate; merge origin/{base_ref} into {head_ref} first")
                     continue
-                result = run(command, tree)
+                result = run(["python3", str(script), *arguments], tree)
                 if result.returncode != 0:
                     failed.append(f"{name}:\n{(result.stdout + result.stderr).strip()[-1500:]}")
         finally:
@@ -77,10 +79,16 @@ def main() -> int:
         command = json.load(sys.stdin).get("tool_input", {}).get("command", "")
     except (json.JSONDecodeError, AttributeError):
         return 0
-    match = MERGE_COMMAND.search(command)
-    if not match:
+    api = API_MERGE.search(command)
+    if api and re.search(r"(-X|--method)\s*PUT\b", command):
+        return gate(api.group(1))
+    porcelain = PORCELAIN_MERGE.search(command)
+    if not porcelain:
         return 0
-    return gate(match.group(1) or match.group(2))
+    number = PULL_NUMBER.search(porcelain.group(1))
+    if not number:
+        return block("name the pull request by number, as in `gh pr merge 123 --squash`, so the gate can check it")
+    return gate(number.group(1))
 
 
 if __name__ == "__main__":

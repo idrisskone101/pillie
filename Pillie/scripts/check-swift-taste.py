@@ -478,7 +478,7 @@ def find_closure_bags(masked: str, decls: list[TopLevelDecl], relpath: str) -> l
     return findings
 
 
-def find_main_type_first(decls: list[TopLevelDecl], path: Path, masked: str, relpath: str) -> list[Finding]:
+def find_main_type_first(masked: str, decls: list[TopLevelDecl], path: Path, relpath: str) -> list[Finding]:
     stem = path.stem.split("+")[0]
     ordered = [d for d in decls if d.kind not in ("extension", "typealias")]
     for index, decl in enumerate(ordered):
@@ -591,7 +591,7 @@ def scan_file(path: Path, display_root: Path) -> list[Finding]:
     findings.extend(find_view_exported_types(masked, path, relpath))
     decls = top_level_decls(masked)
     findings.extend(find_closure_bags(masked, decls, relpath))
-    findings.extend(find_main_type_first(decls, path, masked, relpath))
+    findings.extend(find_main_type_first(masked, decls, path, relpath))
     findings.extend(find_long_inits(masked, decls, relpath))
     findings.extend(find_force_tries(masked, decls, relpath))
     findings.extend(find_mirrored_state(masked, relpath))

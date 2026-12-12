@@ -8,6 +8,8 @@ what the author left behind:
 - A change to a SwiftUI view names a verify-pillie flow or links a screenshot.
 - A change to app Swift carries a `## Review` section from an independent reader.
 - App Swift does not ride along with a change to the gates themselves.
+- With `--agent-merge`, the gates do not change at all. A gate change would be
+  judged by its own new rules, so Idriss merges those himself.
 - Tests, flows and lint rules are not removed or switched off without a
   `Removed checks:` line that says why.
 
@@ -24,12 +26,7 @@ from pathlib import Path
 
 APP_SWIFT = re.compile(r"^Pillie/(Pillie|PillieShieldAction|PillieShieldConfiguration|PillieDeviceActivityMonitor)/.*\.swift$")
 VIEW_SWIFT = re.compile(r"^Pillie/Pillie/Views/.*\.swift$")
-GATE_FILE = re.compile(
-    r"^(Pillie/scripts/(check-swift-taste|check-pr-proof|check-verify-flows|merge-gate)[^/]*"
-    r"|Pillie/scripts/swift-taste-allowlist\.txt"
-    r"|\.github/workflows/.*"
-    r"|\.claude/settings\.json)$"
-)
+GATE_FILE = re.compile(r"^(Pillie/scripts/(check-|merge-gate|swift-taste-).*|\.github/.*|\.claude/.*)$")
 CHECK_FILE = re.compile(r"^(Pillie/PillieTests/.*\.swift|\.agents/skills/verify-pillie/flows/.*\.flow)$")
 SWITCHED_OFF = re.compile(r"XCTSkip|swiftlint:disable|\.disabled\(|@Test\(\.disabled")
 VISUAL_PROOF = re.compile(r"[\w-]+\.flow\b|FLOW=[\w-]+|!\[|\.(png|jpe?g|gif|mp4|mov)\b", re.I)
@@ -62,7 +59,7 @@ def added_lines(base: str, head: str, paths: list[str]) -> list[str]:
     return [line[1:] for line in out.splitlines() if line.startswith("+") and not line.startswith("+++")]
 
 
-def problems(base: str, head: str, body: str) -> list[str]:
+def problems(base: str, head: str, body: str, agent_merge: bool) -> list[str]:
     body = HTML_COMMENT.sub("", body)
     files = changed_files(base, head)
     paths = [path for _, path in files]
@@ -88,6 +85,10 @@ def problems(base: str, head: str, body: str) -> list[str]:
             f"no-review: {len(app_swift)} app Swift file(s) changed; add a `## Review` section with "
             "what an independent reader found against swift-taste and what you did about it"
         )
+    if agent_merge and gates:
+        found.append(
+            f"gate-change: {gates[0]} is part of the gate; a gate change is merged by Idriss on github.com, not by an agent"
+        )
     if app_swift and gates:
         found.append(
             f"gate-with-code: {gates[0]} changes in the same PR as app Swift ({app_swift[0]}); "
@@ -110,8 +111,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--base", default="origin/redesign", help="Base ref the PR merges into.")
     parser.add_argument("--head", default="HEAD", help="Head ref of the PR.")
     parser.add_argument("--body-file", type=Path, required=True, help="File holding the PR body.")
+    parser.add_argument("--agent-merge", action="store_true", help="An agent is about to merge: refuse any gate change.")
     args = parser.parse_args(argv)
-    found = problems(args.base, args.head, args.body_file.read_text(encoding="utf-8"))
+    found = problems(args.base, args.head, args.body_file.read_text(encoding="utf-8"), args.agent_merge)
     if found:
         print(f"pr-proof: {len(found)} problem(s)")
         for item in found:

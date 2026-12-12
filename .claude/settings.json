@@ -46,7 +46,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "for d in \"$CLAUDE_PROJECT_DIR\" \"$CLAUDE_PROJECT_DIR/pillie\"; do f=\"$d/Pillie/scripts/merge-gate.py\"; [ -f \"$f\" ] && exec python3 \"$f\"; done; exit 0"
+            "command": "in=$(cat); case \"$in\" in *merge*) ;; *) exit 0 ;; esac; for d in \"$CLAUDE_PROJECT_DIR\" \"$CLAUDE_PROJECT_DIR/pillie\"; do f=\"$d/Pillie/scripts/merge-gate.py\"; [ -f \"$f\" ] && { printf '%s' \"$in\" | python3 \"$f\"; exit $?; }; done; exit 0"
           }
         ]
       }

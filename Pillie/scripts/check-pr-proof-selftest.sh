@@ -27,10 +27,10 @@ commit() {
   git add -A && git commit -q -m change
 }
 check() {
-  local want="$1" name="$2" text="$3" out status
+  local want="$1" name="$2" text="$3" flag="${4:-}" out status
   printf '%b' "$text" > "$body"
   set +e
-  out="$(python3 "$checker" --base base --head "$name" --body-file "$body" 2>&1)"
+  out="$(python3 "$checker" $flag --base base --head "$name" --body-file "$body" 2>&1)"
   status=$?
   set -e
   if [[ "$want" == "ok" ]]; then
@@ -66,6 +66,8 @@ check gate-with-code gate-with-code "$verified$reviewed"
 
 branch gate-alone; echo 'long-init	x	y' >> Pillie/scripts/swift-taste-allowlist.txt; commit
 check ok gate-alone "$verified"
+check gate-change gate-alone "$verified" --agent-merge
+check ok docs-only "$verified" --agent-merge
 
 branch removed-check; git rm -q Pillie/PillieTests/PackTests.swift; commit
 check removed-check removed-check "$verified"
