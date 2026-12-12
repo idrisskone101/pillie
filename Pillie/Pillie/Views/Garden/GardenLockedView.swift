@@ -1,19 +1,6 @@
 import SwiftData
 import SwiftUI
 
-/// The Garden tab's pane: the real wall normally, the locked screen with no Pillie Plus.
-/// With the garden off there is no tab, so `.off` never draws.
-struct GardenTab: View {
-    @Environment(GardenStore.self) private var gardenStore
-
-    var body: some View {
-        switch gardenStore.access {
-        case .locked: GardenLockedView()
-        case .open, .off: GardenView()
-        }
-    }
-}
-
 /// The Garden tab with no Pillie Plus: the same header, the wall exactly as she left it, still
 /// and dimmed, and one line that sends her to `PlusUpsellSheet`.
 struct GardenLockedView: View {
@@ -104,6 +91,19 @@ struct GardenLockedView: View {
                 .shadow(color: .black.opacity(0.05), radius: 5, y: 4)
         }
         .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).strokeBorder(PillieTheme.listLine, lineWidth: 1))
+    }
+}
+
+/// The Garden tab's pane: the real wall normally, the locked screen with no Pillie Plus.
+/// With the garden off there is no tab, so `.off` never draws.
+struct GardenTab: View {
+    @Environment(GardenStore.self) private var gardenStore
+
+    var body: some View {
+        switch gardenStore.access {
+        case .locked: GardenLockedView()
+        case .open, .off: GardenView()
+        }
     }
 }
 

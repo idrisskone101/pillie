@@ -8,24 +8,6 @@
 
 import SwiftUI
 
-enum ClassicPaywallCheckoutSection {
-    case stack
-    case footer
-}
-
-enum ClassicPaywallMetrics {
-    static let horizontalInset: CGFloat = 24
-    static let ctaHeight: CGFloat = 56
-    static let closeSize: CGFloat = 32
-    static let stackTileRadius: CGFloat = 24
-    static let stackTilePadding: CGFloat = 16
-}
-
-struct ClassicPaywallContinueFreeAction {
-    let title: String
-    let action: () -> Void
-}
-
 struct ClassicPaywallCheckoutChrome: View {
     @Environment(\.locale) private var locale
 
@@ -219,4 +201,22 @@ struct ClassicPaywallCheckoutChrome: View {
             .frame(minHeight: 44)
             .contentShape(Rectangle())
     }
+}
+
+enum ClassicPaywallCheckoutSection {
+    case stack
+    case footer
+}
+
+enum ClassicPaywallMetrics {
+    static let horizontalInset: CGFloat = 24
+    static let ctaHeight: CGFloat = 56
+    static let closeSize: CGFloat = 32
+    static let stackTileRadius: CGFloat = 24
+    static let stackTilePadding: CGFloat = 16
+}
+
+struct ClassicPaywallContinueFreeAction {
+    let title: String
+    let action: () -> Void
 }

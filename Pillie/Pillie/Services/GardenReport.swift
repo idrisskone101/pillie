@@ -1,212 +1,5 @@
 import Foundation
 
-/// One garden event for product analytics (ENG-301). Steps and counts only: never a date, a day,
-/// the method or the pack. `GardenEvent+Analytics.swift` spells the names PostHog sees.
-enum GardenEvent: Equatable {
-    case opened(source: OpenSource, wall: Wall)
-    case homeCardViewed(Wall)
-    case homeCardTapped(HomeCardAction)
-    case seedsChanged(amount: Int, reason: SeedReason, seeds: Int)
-    /// Once for each day's can.
-    case watered(method: WaterMethod, plantsWatered: Int, plantsGrew: Int)
-    case seedMenuOpened(seeds: Int, potsEmpty: Int, blocked: SeedMenuBlock)
-    /// `shelf` counts from 1.
-    case plantPlanted(PlantKind, price: Int, shelf: Int, seeds: Int, first: Bool)
-    /// `days` from planting to the day of the can that grew it, nil when no one can was that day's.
-    case plantGrown(PlantKind, days: Int?)
-    case plantCut(CutAction, PlantKind, stage: GardenPlant.Stage)
-    case shelfZoomed(shelf: Int)
-    case shelfOfferViewed(shelf: Int, price: Int, seeds: Int, daysLeft: Int)
-    case shelfUnlocked(shelf: Int, by: ShelfMethod)
-    case conditionChanged(from: WallCondition, to: WallCondition, reason: ConditionReason, plantsAlive: Int)
-    case wallDied(plantsLost: Int, shelvesOpen: Int, seeds: Int)
-    case canOfferViewed(CanSurface, missedDays: MissedDays, seeds: Int, canAfford: Bool)
-    /// One purchase, however many cans it holds. Cans are only sold in the Garden tab.
-    /// `missedDays` is the offer's, nil when no can was on offer before buying.
-    case canBought(cans: Int, missedDays: MissedDays?, keptStreak: Bool, seeds: Int)
-    case lockedViewed(plantsAlive: Int, seeds: Int, hadPlus: Bool)
-    /// `settings_change_saved`, the event every other setting already sends.
-    case settingSaved(GardenSetting, enabled: Bool)
-
-    enum OpenSource: String, Equatable {
-        case tab
-        case homeCard = "home_card"
-        case seedRow = "seed_row"
-        case whatsNew = "whats_new"
-
-        /// Rides `pillieOpenTab` when something other than the tab bar opens the garden.
-        static let userInfoKey = "gardenOpenSource"
-    }
-
-    enum HomeCardAction: String, Equatable {
-        case open, pour
-    }
-
-    enum SeedReason: String, Equatable {
-        /// The seeds every new garden starts with.
-        case start
-        case day
-        case seventhDay = "seventh_day"
-        case undone
-        case corrected
-    }
-
-    /// Ordered: a can poured in more than one way reports the most deliberate.
-    enum WaterMethod: String, Codable, Comparable {
-        case soakedIn = "soaked_in"
-        case auto
-        case pour
-        case waterAll = "water_all"
-
-        private var rank: Int {
-            switch self {
-            case .soakedIn: 0
-            case .auto: 1
-            case .pour: 2
-            case .waterAll: 3
-            }
-        }
-
-        static func < (lhs: WaterMethod, rhs: WaterMethod) -> Bool { lhs.rank < rhs.rank }
-    }
-
-    enum SeedMenuBlock: String, Equatable {
-        case none
-        case noEmptyPot = "no_empty_pot"
-        case notEnoughSeeds = "not_enough_seeds"
-    }
-
-    enum CutAction: String, Equatable {
-        case trim
-        case clearDead = "clear_dead"
-        case remove
-    }
-
-    enum ShelfMethod: Equatable {
-        case streak
-        case seeds(price: Int)
-    }
-
-    enum ConditionReason: String, Equatable {
-        case missedDay = "missed_day"
-        case watered
-        case can
-        case corrected
-    }
-
-    enum CanSurface: String, Codable, Equatable {
-        case garden, home
-        case seedRow = "seed_row"
-    }
-
-    /// 1, 2 or 3, where 3 means three or more.
-    struct MissedDays: Equatable {
-        let value: Int
-
-        init(_ days: Int) {
-            value = min(max(days, 1), 3)
-        }
-    }
-
-    /// The wall as `garden_opened` and the Home card see it.
-    struct Wall: Equatable {
-        let plantsAlive: Int
-        let plantsDead: Int
-        let potsEmpty: Int
-        let shelvesOpen: Int
-        let seeds: Int
-        let condition: WallCondition
-        let can: CanLevel
-    }
-
-    enum CanLevel: String, Equatable {
-        case full, part, empty
-
-        init(_ garden: Garden) {
-            switch garden.water {
-            case .full: self = garden.hasPouredToday ? .part : .full
-            case .empty, .poured: self = .empty
-            }
-        }
-    }
-}
-
-/// The wall's state in one word: its driest living plant above the soil, dead once the wall has
-/// died and nothing living stands, and resting while nothing above the soil can dry.
-enum WallCondition: String, Codable, Equatable {
-    case fresh, thirsty, wilting, dried, dead, resting
-
-    /// Nil for resting, which is no step on the way from fresh to dead.
-    fileprivate var step: Int? {
-        switch self {
-        case .fresh: 0
-        case .thirsty: 1
-        case .wilting: 2
-        case .dried: 3
-        case .dead: 4
-        case .resting: nil
-        }
-    }
-}
-
-enum GardenSetting: Equatable {
-    case watersItself, hidden
-}
-
-/// How a hand on the screen watered: the can dragged over a pot, or Water all's rain.
-enum GardenPour: Equatable {
-    case can, rain
-}
-
-/// What came on screen, for the events only a view can see.
-enum GardenSighting: Equatable {
-    /// The Garden tab became visible.
-    case tab(GardenEvent.OpenSource)
-    case homeCard
-    case homeCardTapped(GardenEvent.HomeCardAction)
-    /// The seed row on the pill taken screen offered a can.
-    case seedRowCanOffer
-    case seedMenu
-    /// Counted from 1.
-    case shelfZoomed(shelf: Int)
-    case shelfOffer(ShelfOffer)
-}
-
-/// Why `GardenStore` worked the garden: anything that goes through its one funnel.
-enum GardenMoment: Equatable {
-    /// The log settled, or a plant, a can or a shelf was bought, or the new shelf was seen.
-    case changed
-    case poured(GardenPour)
-    /// The shears at the soil.
-    case removed
-    /// The dried out note's button.
-    case clearedDead
-    case set(GardenSetting, on: Bool)
-    /// The shears cut a leaf or a stem. It changes no rule.
-    case trimmed(pot: Int)
-    /// The app went to the background.
-    case left
-    case saw(GardenSighting)
-}
-
-/// The garden's person properties, sent with `$set`.
-struct GardenPersonState: Codable, Equatable {
-    enum State: String, Codable {
-        case none, planted, grown, dead, hidden, locked
-    }
-
-    let state: State
-    /// Nil while hidden: a hidden garden says only that it is hidden.
-    let plantsAlive: Int?
-    let shelvesOpen: Int?
-}
-
-/// What the report sends for one moment. `person` rides the first event.
-struct GardenBatch: Equatable {
-    var events: [GardenEvent] = []
-    var person: GardenPersonState?
-}
-
 /// The garden's memory of what it reported, and the pure translation from what the garden did to
 /// events, so the garden worked out again from the same log never reports twice (the way
 /// `StreakChangeReport` remembers the streak). Saved as JSON, beside the garden and never in it.
@@ -491,6 +284,213 @@ struct GardenReport: Codable, Equatable {
             }
         }
     }
+}
+
+/// One garden event for product analytics (ENG-301). Steps and counts only: never a date, a day,
+/// the method or the pack. `GardenEvent+Analytics.swift` spells the names PostHog sees.
+enum GardenEvent: Equatable {
+    case opened(source: OpenSource, wall: Wall)
+    case homeCardViewed(Wall)
+    case homeCardTapped(HomeCardAction)
+    case seedsChanged(amount: Int, reason: SeedReason, seeds: Int)
+    /// Once for each day's can.
+    case watered(method: WaterMethod, plantsWatered: Int, plantsGrew: Int)
+    case seedMenuOpened(seeds: Int, potsEmpty: Int, blocked: SeedMenuBlock)
+    /// `shelf` counts from 1.
+    case plantPlanted(PlantKind, price: Int, shelf: Int, seeds: Int, first: Bool)
+    /// `days` from planting to the day of the can that grew it, nil when no one can was that day's.
+    case plantGrown(PlantKind, days: Int?)
+    case plantCut(CutAction, PlantKind, stage: GardenPlant.Stage)
+    case shelfZoomed(shelf: Int)
+    case shelfOfferViewed(shelf: Int, price: Int, seeds: Int, daysLeft: Int)
+    case shelfUnlocked(shelf: Int, by: ShelfMethod)
+    case conditionChanged(from: WallCondition, to: WallCondition, reason: ConditionReason, plantsAlive: Int)
+    case wallDied(plantsLost: Int, shelvesOpen: Int, seeds: Int)
+    case canOfferViewed(CanSurface, missedDays: MissedDays, seeds: Int, canAfford: Bool)
+    /// One purchase, however many cans it holds. Cans are only sold in the Garden tab.
+    /// `missedDays` is the offer's, nil when no can was on offer before buying.
+    case canBought(cans: Int, missedDays: MissedDays?, keptStreak: Bool, seeds: Int)
+    case lockedViewed(plantsAlive: Int, seeds: Int, hadPlus: Bool)
+    /// `settings_change_saved`, the event every other setting already sends.
+    case settingSaved(GardenSetting, enabled: Bool)
+
+    enum OpenSource: String, Equatable {
+        case tab
+        case homeCard = "home_card"
+        case seedRow = "seed_row"
+        case whatsNew = "whats_new"
+
+        /// Rides `pillieOpenTab` when something other than the tab bar opens the garden.
+        static let userInfoKey = "gardenOpenSource"
+    }
+
+    enum HomeCardAction: String, Equatable {
+        case open, pour
+    }
+
+    enum SeedReason: String, Equatable {
+        /// The seeds every new garden starts with.
+        case start
+        case day
+        case seventhDay = "seventh_day"
+        case undone
+        case corrected
+    }
+
+    /// Ordered: a can poured in more than one way reports the most deliberate.
+    enum WaterMethod: String, Codable, Comparable {
+        case soakedIn = "soaked_in"
+        case auto
+        case pour
+        case waterAll = "water_all"
+
+        private var rank: Int {
+            switch self {
+            case .soakedIn: 0
+            case .auto: 1
+            case .pour: 2
+            case .waterAll: 3
+            }
+        }
+
+        static func < (lhs: WaterMethod, rhs: WaterMethod) -> Bool { lhs.rank < rhs.rank }
+    }
+
+    enum SeedMenuBlock: String, Equatable {
+        case none
+        case noEmptyPot = "no_empty_pot"
+        case notEnoughSeeds = "not_enough_seeds"
+    }
+
+    enum CutAction: String, Equatable {
+        case trim
+        case clearDead = "clear_dead"
+        case remove
+    }
+
+    enum ShelfMethod: Equatable {
+        case streak
+        case seeds(price: Int)
+    }
+
+    enum ConditionReason: String, Equatable {
+        case missedDay = "missed_day"
+        case watered
+        case can
+        case corrected
+    }
+
+    enum CanSurface: String, Codable, Equatable {
+        case garden, home
+        case seedRow = "seed_row"
+    }
+
+    /// 1, 2 or 3, where 3 means three or more.
+    struct MissedDays: Equatable {
+        let value: Int
+
+        init(_ days: Int) {
+            value = min(max(days, 1), 3)
+        }
+    }
+
+    /// The wall as `garden_opened` and the Home card see it.
+    struct Wall: Equatable {
+        let plantsAlive: Int
+        let plantsDead: Int
+        let potsEmpty: Int
+        let shelvesOpen: Int
+        let seeds: Int
+        let condition: WallCondition
+        let can: CanLevel
+    }
+
+    enum CanLevel: String, Equatable {
+        case full, part, empty
+
+        init(_ garden: Garden) {
+            switch garden.water {
+            case .full: self = garden.hasPouredToday ? .part : .full
+            case .empty, .poured: self = .empty
+            }
+        }
+    }
+}
+
+/// The wall's state in one word: its driest living plant above the soil, dead once the wall has
+/// died and nothing living stands, and resting while nothing above the soil can dry.
+enum WallCondition: String, Codable, Equatable {
+    case fresh, thirsty, wilting, dried, dead, resting
+
+    /// Nil for resting, which is no step on the way from fresh to dead.
+    fileprivate var step: Int? {
+        switch self {
+        case .fresh: 0
+        case .thirsty: 1
+        case .wilting: 2
+        case .dried: 3
+        case .dead: 4
+        case .resting: nil
+        }
+    }
+}
+
+enum GardenSetting: Equatable {
+    case watersItself, hidden
+}
+
+/// How a hand on the screen watered: the can dragged over a pot, or Water all's rain.
+enum GardenPour: Equatable {
+    case can, rain
+}
+
+/// What came on screen, for the events only a view can see.
+enum GardenSighting: Equatable {
+    /// The Garden tab became visible.
+    case tab(GardenEvent.OpenSource)
+    case homeCard
+    case homeCardTapped(GardenEvent.HomeCardAction)
+    /// The seed row on the pill taken screen offered a can.
+    case seedRowCanOffer
+    case seedMenu
+    /// Counted from 1.
+    case shelfZoomed(shelf: Int)
+    case shelfOffer(ShelfOffer)
+}
+
+/// Why `GardenStore` worked the garden: anything that goes through its one funnel.
+enum GardenMoment: Equatable {
+    /// The log settled, or a plant, a can or a shelf was bought, or the new shelf was seen.
+    case changed
+    case poured(GardenPour)
+    /// The shears at the soil.
+    case removed
+    /// The dried out note's button.
+    case clearedDead
+    case set(GardenSetting, on: Bool)
+    /// The shears cut a leaf or a stem. It changes no rule.
+    case trimmed(pot: Int)
+    /// The app went to the background.
+    case left
+    case saw(GardenSighting)
+}
+
+/// The garden's person properties, sent with `$set`.
+struct GardenPersonState: Codable, Equatable {
+    enum State: String, Codable {
+        case none, planted, grown, dead, hidden, locked
+    }
+
+    let state: State
+    /// Nil while hidden: a hidden garden says only that it is hidden.
+    let plantsAlive: Int?
+    let shelvesOpen: Int?
+}
+
+/// What the report sends for one moment. `person` rides the first event.
+struct GardenBatch: Equatable {
+    var events: [GardenEvent] = []
+    var person: GardenPersonState?
 }
 
 extension GardenEvent.Wall {

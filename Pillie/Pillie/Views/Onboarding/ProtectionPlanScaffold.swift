@@ -11,78 +11,6 @@
 
 import SwiftUI
 
-/// Visible section progress for onboarding. `nil` on screens that intentionally
-/// hide progress (e.g. Welcome).
-struct ProtectionPlanProgress: Equatable {
-    enum Section: Int, CaseIterable {
-        case seeHowPillieWorks = 1
-        case personalizeYourPlan
-        case setYourReminder
-
-        var title: String {
-            switch self {
-            case .seeHowPillieWorks:
-                PillieLocalization.string("accessibility.progress.intro.title")
-            case .personalizeYourPlan:
-                PillieLocalization.string("accessibility.progress.personalize.title")
-            case .setYourReminder:
-                PillieLocalization.string("accessibility.progress.reminder.title")
-            }
-        }
-
-        var accessibilityLabel: String {
-            switch self {
-            case .seeHowPillieWorks:
-                PillieLocalization.string("accessibility.progress.intro")
-            case .personalizeYourPlan:
-                PillieLocalization.string("accessibility.progress.personalize")
-            case .setYourReminder:
-                PillieLocalization.string("accessibility.progress.reminder")
-            }
-        }
-    }
-
-    let section: Section
-    private(set) var titleOverride: String?
-
-    var index: Int { section.rawValue }
-    var total: Int { Section.allCases.count }
-    var title: String { titleOverride ?? section.title }
-
-    /// The bar and the VoiceOver label stay the section's.
-    func titled(_ title: String) -> ProtectionPlanProgress {
-        var progress = self
-        progress.titleOverride = title
-        return progress
-    }
-
-    var fraction: CGFloat {
-        return CGFloat(index) / CGFloat(total)
-    }
-
-    var accessibilityLabel: String { section.accessibilityLabel }
-}
-
-/// Single source of truth for the stable, user-facing onboarding sections. Individual
-/// screens can be inserted, retired, or skipped without changing the three-section
-/// expectation or making progress move backward.
-enum ProtectionPlanProgressIndex {
-    static func progress(for step: OnboardingFlow.Step) -> ProtectionPlanProgress {
-        let section: ProtectionPlanProgress.Section = switch step {
-        case .welcome, .analyticsConsent, .productDemo, .plusBlockingDemo:
-            .seeHowPillieWorks
-        case .reviewPrompt, .missFrequency, .painPoints, .missFeeling, .goal:
-            .personalizeYourPlan
-        case .draftBlockedApps, .method, .schedule, .reminderTime, .riskWindow,
-             .reminderPlan, .paywall, .freePlanConfirmation, .appBlocking,
-             .acquisitionSource, .complete, .mechanismProof, .protectionPlanReady,
-             .trialGranted, .onboardingPaywall:
-            .setYourReminder
-        }
-        return ProtectionPlanProgress(section: section)
-    }
-}
-
 struct ProtectionPlanScaffold<Content: View>: View {
     var progress: ProtectionPlanProgress? = nil
     var onBack: (() -> Void)? = nil
@@ -237,5 +165,77 @@ struct ProtectionPlanScaffold<Content: View>: View {
         // A loading CTA keeps full opacity: it is busy, not unavailable.
         .opacity(isPrimaryEnabled || isPrimaryLoading ? 1 : 0.38)
         .accessibilityIdentifier("protectionPlanPrimaryCTA")
+    }
+}
+
+/// Visible section progress for onboarding. `nil` on screens that intentionally
+/// hide progress (e.g. Welcome).
+struct ProtectionPlanProgress: Equatable {
+    enum Section: Int, CaseIterable {
+        case seeHowPillieWorks = 1
+        case personalizeYourPlan
+        case setYourReminder
+
+        var title: String {
+            switch self {
+            case .seeHowPillieWorks:
+                PillieLocalization.string("accessibility.progress.intro.title")
+            case .personalizeYourPlan:
+                PillieLocalization.string("accessibility.progress.personalize.title")
+            case .setYourReminder:
+                PillieLocalization.string("accessibility.progress.reminder.title")
+            }
+        }
+
+        var accessibilityLabel: String {
+            switch self {
+            case .seeHowPillieWorks:
+                PillieLocalization.string("accessibility.progress.intro")
+            case .personalizeYourPlan:
+                PillieLocalization.string("accessibility.progress.personalize")
+            case .setYourReminder:
+                PillieLocalization.string("accessibility.progress.reminder")
+            }
+        }
+    }
+
+    let section: Section
+    private(set) var titleOverride: String?
+
+    var index: Int { section.rawValue }
+    var total: Int { Section.allCases.count }
+    var title: String { titleOverride ?? section.title }
+
+    /// The bar and the VoiceOver label stay the section's.
+    func titled(_ title: String) -> ProtectionPlanProgress {
+        var progress = self
+        progress.titleOverride = title
+        return progress
+    }
+
+    var fraction: CGFloat {
+        return CGFloat(index) / CGFloat(total)
+    }
+
+    var accessibilityLabel: String { section.accessibilityLabel }
+}
+
+/// Single source of truth for the stable, user-facing onboarding sections. Individual
+/// screens can be inserted, retired, or skipped without changing the three-section
+/// expectation or making progress move backward.
+enum ProtectionPlanProgressIndex {
+    static func progress(for step: OnboardingFlow.Step) -> ProtectionPlanProgress {
+        let section: ProtectionPlanProgress.Section = switch step {
+        case .welcome, .analyticsConsent, .productDemo, .plusBlockingDemo:
+            .seeHowPillieWorks
+        case .reviewPrompt, .missFrequency, .painPoints, .missFeeling, .goal:
+            .personalizeYourPlan
+        case .draftBlockedApps, .method, .schedule, .reminderTime, .riskWindow,
+             .reminderPlan, .paywall, .freePlanConfirmation, .appBlocking,
+             .acquisitionSource, .complete, .mechanismProof, .protectionPlanReady,
+             .trialGranted, .onboardingPaywall:
+            .setYourReminder
+        }
+        return ProtectionPlanProgress(section: section)
     }
 }

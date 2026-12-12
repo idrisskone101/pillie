@@ -7,82 +7,6 @@ import Foundation
 import OSLog
 import RevenueCat
 
-enum SubscriptionPurchaseError: Error, Equatable, LocalizedError {
-    case userCancelled
-    case missingPlusEntitlement
-    case storefrontUnavailable
-
-    var errorDescription: String? {
-        switch self {
-        case .userCancelled:
-            return "Purchase cancelled."
-        case .missingPlusEntitlement:
-            return "The purchase finished, but Pillie Plus was not activated. Please try again or restore purchases."
-        case .storefrontUnavailable:
-            return "Purchases is not available."
-        }
-    }
-}
-
-/// The paid-conversion telemetry that a successful purchase should emit.
-enum SubscriptionConversionEvent: Equatable {
-    /// A free trial began — its own funnel step, distinct from a paid charge.
-    case trialStarted
-    /// A real, immediate paid charge.
-    case purchaseCompleted
-}
-
-/// What a successful `purchase` actually was, so the paywall can record the right
-/// (or no) analytics event. The classification is a pure value type so the
-/// trial/paid/sandbox decision is unit-testable without RevenueCat.
-struct PurchaseOutcome: Equatable {
-    /// The active entitlement is in its trial period (`PeriodType.trial`).
-    let isTrial: Bool
-    /// The transaction came from the StoreKit/RevenueCat sandbox (dev, TestFlight,
-    /// App Review). Never a real payer, so it must not inflate paid metrics.
-    let isSandbox: Bool
-
-    /// The conversion event to record, or `nil` to suppress it. Sandbox transactions
-    /// emit nothing; otherwise a trial and a paid charge are distinct events.
-    var conversionEvent: SubscriptionConversionEvent? {
-        guard !isSandbox else { return nil }
-        return isTrial ? .trialStarted : .purchaseCompleted
-    }
-}
-
-/// The attribution writes Pillie sends to RevenueCat, as a seam over
-/// `Purchases.shared.attribution` so the wiring is testable without configuring
-/// the real SDK (issue #197). The live conformance can only exist after
-/// `Purchases.configure(...)`, which is what makes AdServices enablement and
-/// subscriber-attribute writes safely ordered.
-protocol RevenueCatAttributionSetting: AnyObject {
-    func setPostHogUserID(_ id: String)
-    func setAppsflyerID(_ id: String)
-    func setAttributes(_ attributes: [String: String])
-    func enableAdServicesAttributionTokenCollection()
-}
-
-/// Live adapter over `Purchases.shared.attribution`. Must only be constructed
-/// after `Purchases.configure(...)` — `SubscriptionManager.configure()` is the
-/// sole construction site.
-private final class PurchasesAttributionSink: RevenueCatAttributionSetting {
-    func setPostHogUserID(_ id: String) {
-        Purchases.shared.attribution.setPostHogUserID(id)
-    }
-
-    func setAppsflyerID(_ id: String) {
-        Purchases.shared.attribution.setAppsflyerID(id)
-    }
-
-    func setAttributes(_ attributes: [String: String]) {
-        Purchases.shared.attribution.setAttributes(attributes)
-    }
-
-    func enableAdServicesAttributionTokenCollection() {
-        Purchases.shared.attribution.enableAdServicesAttributionTokenCollection()
-    }
-}
-
 @Observable
 final class SubscriptionManager: NSObject {
     static let shared = SubscriptionManager()
@@ -900,6 +824,82 @@ final class SubscriptionManager: NSObject {
         }
 
         setEntitlement(true)
+    }
+}
+
+enum SubscriptionPurchaseError: Error, Equatable, LocalizedError {
+    case userCancelled
+    case missingPlusEntitlement
+    case storefrontUnavailable
+
+    var errorDescription: String? {
+        switch self {
+        case .userCancelled:
+            return "Purchase cancelled."
+        case .missingPlusEntitlement:
+            return "The purchase finished, but Pillie Plus was not activated. Please try again or restore purchases."
+        case .storefrontUnavailable:
+            return "Purchases is not available."
+        }
+    }
+}
+
+/// The paid-conversion telemetry that a successful purchase should emit.
+enum SubscriptionConversionEvent: Equatable {
+    /// A free trial began — its own funnel step, distinct from a paid charge.
+    case trialStarted
+    /// A real, immediate paid charge.
+    case purchaseCompleted
+}
+
+/// What a successful `purchase` actually was, so the paywall can record the right
+/// (or no) analytics event. The classification is a pure value type so the
+/// trial/paid/sandbox decision is unit-testable without RevenueCat.
+struct PurchaseOutcome: Equatable {
+    /// The active entitlement is in its trial period (`PeriodType.trial`).
+    let isTrial: Bool
+    /// The transaction came from the StoreKit/RevenueCat sandbox (dev, TestFlight,
+    /// App Review). Never a real payer, so it must not inflate paid metrics.
+    let isSandbox: Bool
+
+    /// The conversion event to record, or `nil` to suppress it. Sandbox transactions
+    /// emit nothing; otherwise a trial and a paid charge are distinct events.
+    var conversionEvent: SubscriptionConversionEvent? {
+        guard !isSandbox else { return nil }
+        return isTrial ? .trialStarted : .purchaseCompleted
+    }
+}
+
+/// The attribution writes Pillie sends to RevenueCat, as a seam over
+/// `Purchases.shared.attribution` so the wiring is testable without configuring
+/// the real SDK (issue #197). The live conformance can only exist after
+/// `Purchases.configure(...)`, which is what makes AdServices enablement and
+/// subscriber-attribute writes safely ordered.
+protocol RevenueCatAttributionSetting: AnyObject {
+    func setPostHogUserID(_ id: String)
+    func setAppsflyerID(_ id: String)
+    func setAttributes(_ attributes: [String: String])
+    func enableAdServicesAttributionTokenCollection()
+}
+
+/// Live adapter over `Purchases.shared.attribution`. Must only be constructed
+/// after `Purchases.configure(...)` — `SubscriptionManager.configure()` is the
+/// sole construction site.
+private final class PurchasesAttributionSink: RevenueCatAttributionSetting {
+    func setPostHogUserID(_ id: String) {
+        Purchases.shared.attribution.setPostHogUserID(id)
+    }
+
+    func setAppsflyerID(_ id: String) {
+        Purchases.shared.attribution.setAppsflyerID(id)
+    }
+
+    func setAttributes(_ attributes: [String: String]) {
+        Purchases.shared.attribution.setAttributes(attributes)
+    }
+
+    func enableAdServicesAttributionTokenCollection() {
+        Purchases.shared.attribution.enableAdServicesAttributionTokenCollection()
     }
 }
 

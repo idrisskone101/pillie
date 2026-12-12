@@ -1,28 +1,5 @@
 import Foundation
 
-/// How one calendar day stands in the streak, read walking back from today.
-enum StreakVerdict: Equatable {
-    /// Taken, or a patch or ring day she is known to be wearing: adds one.
-    case counts
-    /// A break, a skipped day, or a wearing day after a missed put-on: neither adds nor ends.
-    case neutral
-    /// A dose that went unlogged: the run ends here.
-    case missed
-    /// A dose day from before Pillie tracked the pack: the run ends here, with nothing missed.
-    case unrecorded
-    /// A missed dose a watering can covered, inside a run short enough to bridge: neither
-    /// adds nor ends. `bridged(_:covered:)` is the only place this is produced.
-    case covered
-}
-
-/// One calendar day of the walk, newest first. The walk stops where the routine began.
-struct StreakWalkDay: Equatable {
-    let date: Date
-    let verdict: StreakVerdict
-    /// Before `streakResetDate`: a run that reaches it goes on with the carried count.
-    let isBeforeReset: Bool
-}
-
 enum StreakWalk {
     /// The run ending on the walk's first day.
     static func streak(of days: some Sequence<StreakWalkDay>, carried: Int) -> Int {
@@ -52,6 +29,29 @@ enum StreakWalk {
     ) -> some Sequence<StreakWalkDay> {
         BridgedStreakWalk(base: days, covered: covered, calendar: calendar)
     }
+}
+
+/// How one calendar day stands in the streak, read walking back from today.
+enum StreakVerdict: Equatable {
+    /// Taken, or a patch or ring day she is known to be wearing: adds one.
+    case counts
+    /// A break, a skipped day, or a wearing day after a missed put-on: neither adds nor ends.
+    case neutral
+    /// A dose that went unlogged: the run ends here.
+    case missed
+    /// A dose day from before Pillie tracked the pack: the run ends here, with nothing missed.
+    case unrecorded
+    /// A missed dose a watering can covered, inside a run short enough to bridge: neither
+    /// adds nor ends. `bridged(_:covered:)` is the only place this is produced.
+    case covered
+}
+
+/// One calendar day of the walk, newest first. The walk stops where the routine began.
+struct StreakWalkDay: Equatable {
+    let date: Date
+    let verdict: StreakVerdict
+    /// Before `streakResetDate`: a run that reaches it goes on with the carried count.
+    let isBeforeReset: Bool
 }
 
 /// `StreakWalk.bridged(_:covered:)`'s lazy pass. `covered.isEmpty` short-circuits to the

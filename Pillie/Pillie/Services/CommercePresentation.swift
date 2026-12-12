@@ -1,48 +1,6 @@
 import Foundation
 import RevenueCat
 
-enum PilliePlusPlan: String, CaseIterable, Equatable {
-    case annual
-    case monthly
-    case lifetime
-
-    var productID: String {
-        switch self {
-        case .annual: SubscriptionManager.annualProductID
-        case .monthly: SubscriptionManager.monthlyProductID
-        case .lifetime: SubscriptionManager.lifetimeProductID
-        }
-    }
-
-    var analyticsPlan: AnalyticsPlan {
-        switch self {
-        case .annual: .annual
-        case .monthly: .monthly
-        case .lifetime: .lifetime
-        }
-    }
-
-    var showsCancellationDisclosure: Bool {
-        switch self {
-        case .annual, .monthly: true
-        case .lifetime: false
-        }
-    }
-}
-
-enum PilliePlusPackageResolver {
-    static func resolve<Package>(
-        plan: PilliePlusPlan,
-        preferredPackage: Package?,
-        availablePackages: [Package],
-        productIdentifier: KeyPath<Package, String>
-    ) -> Package? {
-        preferredPackage ?? availablePackages.first {
-            $0[keyPath: productIdentifier] == plan.productID
-        }
-    }
-}
-
 enum CommercePresentation {
     enum PeriodUnit {
         case day
@@ -205,5 +163,47 @@ enum CommercePresentation {
         return formatted.hasPrefix(prefix)
             ? String(formatted.dropFirst(prefix.count))
             : formatted
+    }
+}
+
+enum PilliePlusPlan: String, CaseIterable, Equatable {
+    case annual
+    case monthly
+    case lifetime
+
+    var productID: String {
+        switch self {
+        case .annual: SubscriptionManager.annualProductID
+        case .monthly: SubscriptionManager.monthlyProductID
+        case .lifetime: SubscriptionManager.lifetimeProductID
+        }
+    }
+
+    var analyticsPlan: AnalyticsPlan {
+        switch self {
+        case .annual: .annual
+        case .monthly: .monthly
+        case .lifetime: .lifetime
+        }
+    }
+
+    var showsCancellationDisclosure: Bool {
+        switch self {
+        case .annual, .monthly: true
+        case .lifetime: false
+        }
+    }
+}
+
+enum PilliePlusPackageResolver {
+    static func resolve<Package>(
+        plan: PilliePlusPlan,
+        preferredPackage: Package?,
+        availablePackages: [Package],
+        productIdentifier: KeyPath<Package, String>
+    ) -> Package? {
+        preferredPackage ?? availablePackages.first {
+            $0[keyPath: productIdentifier] == plan.productID
+        }
     }
 }

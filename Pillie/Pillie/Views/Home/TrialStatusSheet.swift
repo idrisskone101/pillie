@@ -11,29 +11,6 @@
 
 import SwiftUI
 
-/// The small persistent in-trial indicator. A capsule chip, informational by
-/// design — it must never grow into an upsell card.
-struct TrialIndicatorBadge: View {
-    let label: String
-    let onTap: () -> Void
-
-    var body: some View {
-        Button(action: onTap) {
-            HStack(spacing: 8) {
-                PillieIcon(.sparkle, tone: .ink, size: 14)
-                Text(label)
-                    .font(.pillie(14, weight: .semibold))
-                    .foregroundStyle(PillieTheme.textPrimary)
-                    .pillieAdaptiveLineLimit(minimumScaleFactor: 0.72)
-            }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 8)
-            .background(PillieTheme.coralLight, in: Capsule())
-        }
-        .buttonStyle(.plain)
-    }
-}
-
 /// The trial status sheet. Sizes itself to its content.
 struct TrialStatusSheet: View {
     let content: TrialStatusSheetContent
@@ -78,6 +55,29 @@ struct TrialStatusSheet: View {
         .padding(.horizontal, 28)
         .padding(.bottom, 24)
         .frame(maxWidth: .infinity)
+    }
+}
+
+/// The small persistent in-trial indicator. A capsule chip, informational by
+/// design — it must never grow into an upsell card.
+struct TrialIndicatorBadge: View {
+    let label: String
+    let onTap: () -> Void
+
+    var body: some View {
+        Button(action: onTap) {
+            HStack(spacing: 8) {
+                PillieIcon(.sparkle, tone: .ink, size: 14)
+                Text(label)
+                    .font(.pillie(14, weight: .semibold))
+                    .foregroundStyle(PillieTheme.textPrimary)
+                    .pillieAdaptiveLineLimit(minimumScaleFactor: 0.72)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
+            .background(PillieTheme.coralLight, in: Capsule())
+        }
+        .buttonStyle(.plain)
     }
 }
 
