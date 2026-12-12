@@ -132,8 +132,8 @@ struct WhatsNewPanel: View {
                 }
             }
             // The board's 398 pt row on a 350 pt-wide page, kept in proportion. A second row
-            // takes some of it back so the notes still show above the button.
-            .frame(height: ((compact ? 300 : extra == .none ? 398 : 348) * width / 350).rounded())
+            // takes a little of it back so the notes still show above the button.
+            .frame(height: ((compact ? 300 : extra == .none ? 398 : 390) * width / 350).rounded())
             switch extra {
             case .none:
                 EmptyView()
