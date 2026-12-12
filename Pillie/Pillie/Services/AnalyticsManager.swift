@@ -109,24 +109,24 @@ final class AnalyticsManager: AnalyticsTracking {
     retryBodyCustomized: Bool? = nil,
   ) {
     let payload = AnalyticsPayload(
-      source: source,
-      step: step,
-      stepIndex: stepIndex,
-      screen: screen,
-      plan: plan,
-      result: result,
-      setting: setting,
-      acquisitionSource: acquisitionSource,
-      isPlus: isPlus,
-      hasBlockingSelection: hasBlockingSelection,
-      interventionCount: interventionCount,
-      shakeCount: shakeCount,
-      trialWarningDay: trialWarningDay,
-      trialEndCohort: trialEndCohort,
-      titleCustomized: titleCustomized,
-      bodyCustomized: bodyCustomized,
-      retryTitleCustomized: retryTitleCustomized,
-      retryBodyCustomized: retryBodyCustomized,
+      .source(source),
+      .step(step),
+      .stepIndex(stepIndex),
+      .screen(screen),
+      .plan(plan),
+      .result(result),
+      .setting(setting),
+      .acquisitionSource(acquisitionSource),
+      .isPlus(isPlus),
+      .hasBlockingSelection(hasBlockingSelection),
+      .interventionCount(interventionCount),
+      .shakeCount(shakeCount),
+      .trialWarningDay(trialWarningDay),
+      .trialEndCohort(trialEndCohort),
+      .titleCustomized(titleCustomized),
+      .bodyCustomized(bodyCustomized),
+      .retryTitleCustomized(retryTitleCustomized),
+      .retryBodyCustomized(retryBodyCustomized),
     )
 
     capture(event, payload: payload, source: source, step: step)
@@ -142,15 +142,15 @@ final class AnalyticsManager: AnalyticsTracking {
     editedAfterPreset: Bool
   ) {
     let payload = AnalyticsPayload(
-      source: .settings,
-      setting: .customReminders,
-      isPlus: isPlus,
-      titleCustomized: titleCustomized,
-      bodyCustomized: bodyCustomized,
-      retryTitleCustomized: retryTitleCustomized,
-      retryBodyCustomized: retryBodyCustomized,
-      reminderPreset: preset,
-      reminderPresetEdited: preset == nil ? nil : editedAfterPreset
+      .source(.settings),
+      .setting(.customReminders),
+      .isPlus(isPlus),
+      .titleCustomized(titleCustomized),
+      .bodyCustomized(bodyCustomized),
+      .retryTitleCustomized(retryTitleCustomized),
+      .retryBodyCustomized(retryBodyCustomized),
+      .reminderPreset(preset),
+      .reminderPresetEdited(preset == nil ? nil : editedAfterPreset)
     )
     capture(.settingsChangeSaved, payload: payload, source: .settings)
   }
@@ -164,11 +164,11 @@ final class AnalyticsManager: AnalyticsTracking {
     isPlus: Bool?
   ) {
     let payload = AnalyticsPayload(
-      source: source,
-      plan: plan,
-      result: result,
-      isPlus: isPlus,
-      paywallSurface: surface
+      .source(source),
+      .plan(plan),
+      .result(result),
+      .isPlus(isPlus),
+      .paywallSurface(surface)
     )
 
     capture(event, payload: payload, source: source)
@@ -184,12 +184,12 @@ final class AnalyticsManager: AnalyticsTracking {
     isPlus: Bool?
   ) {
     let payload = AnalyticsPayload(
-      source: source,
-      plan: plan,
-      result: result,
-      isPlus: isPlus,
-      trialTermsCohort: trialTermsCohort,
-      paywallSurface: surface
+      .source(source),
+      .plan(plan),
+      .result(result),
+      .isPlus(isPlus),
+      .trialTermsCohort(trialTermsCohort),
+      .paywallSurface(surface)
     )
 
     capture(event, payload: payload, source: source)
@@ -204,11 +204,11 @@ final class AnalyticsManager: AnalyticsTracking {
     isPlus: Bool?
   ) {
     let payload = AnalyticsPayload(
-      source: source,
-      isPlus: isPlus,
-      trialEndCohort: trialEndCohort,
-      trialTermsCohort: trialTermsCohort,
-      paywallSurface: surface
+      .source(source),
+      .isPlus(isPlus),
+      .trialEndCohort(trialEndCohort),
+      .trialTermsCohort(trialTermsCohort),
+      .paywallSurface(surface)
     )
 
     capture(event, payload: payload, source: source)
@@ -225,13 +225,13 @@ final class AnalyticsManager: AnalyticsTracking {
     isPlus: Bool?
   ) {
     let payload = AnalyticsPayload(
-      source: source,
-      plan: plan,
-      result: result,
-      isPlus: isPlus,
-      trialEndCohort: trialEndCohort,
-      trialTermsCohort: trialTermsCohort,
-      paywallSurface: surface
+      .source(source),
+      .plan(plan),
+      .result(result),
+      .isPlus(isPlus),
+      .trialEndCohort(trialEndCohort),
+      .trialTermsCohort(trialTermsCohort),
+      .paywallSurface(surface)
     )
 
     capture(event, payload: payload, source: source)
@@ -246,13 +246,13 @@ final class AnalyticsManager: AnalyticsTracking {
     isPlus: Bool?
   ) {
     let payload = AnalyticsPayload(
-      source: .trialEnd,
-      isPlus: isPlus,
-      trialEndCohort: trialEndCohort,
-      trialTermsCohort: trialTermsCohort,
-      paywallSurface: .trialEnd,
-      extendSource: extendSource,
-      extendOffering: extendOffering
+      .source(.trialEnd),
+      .isPlus(isPlus),
+      .trialEndCohort(trialEndCohort),
+      .trialTermsCohort(trialTermsCohort),
+      .paywallSurface(.trialEnd),
+      .extendSource(extendSource),
+      .extendOffering(extendOffering)
     )
 
     capture(event, payload: payload, source: .trialEnd)
@@ -270,14 +270,14 @@ final class AnalyticsManager: AnalyticsTracking {
     isPlus: Bool?
   ) {
     let payload = AnalyticsPayload(
-      source: source,
-      plan: plan,
-      result: result,
-      isPlus: isPlus,
-      trialEndCohort: trialEndCohort,
-      trialTermsCohort: trialTermsCohort,
-      paywallSurface: surface,
-      winback: winback
+      .source(source),
+      .plan(plan),
+      .result(result),
+      .isPlus(isPlus),
+      .trialEndCohort(trialEndCohort),
+      .trialTermsCohort(trialTermsCohort),
+      .paywallSurface(surface),
+      .winback(winback)
     )
 
     capture(event, payload: payload, source: source)
@@ -293,12 +293,12 @@ final class AnalyticsManager: AnalyticsTracking {
     isPlus: Bool?
   ) {
     let payload = AnalyticsPayload(
-      source: source,
-      isPlus: isPlus,
-      trialEndCohort: trialEndCohort,
-      trialTermsCohort: trialTermsCohort,
-      paywallSurface: surface,
-      restoreOutcome: restoreOutcome
+      .source(source),
+      .isPlus(isPlus),
+      .trialEndCohort(trialEndCohort),
+      .trialTermsCohort(trialTermsCohort),
+      .paywallSurface(surface),
+      .restoreOutcome(restoreOutcome)
     )
 
     capture(event, payload: payload, source: source)
@@ -312,10 +312,10 @@ final class AnalyticsManager: AnalyticsTracking {
     isPlus: Bool?
   ) {
     let payload = AnalyticsPayload(
-      source: source,
-      step: step,
-      isPlus: isPlus,
-      authorizationState: authorizationState
+      .source(source),
+      .step(step),
+      .isPlus(isPlus),
+      .authorizationState(authorizationState)
     )
 
     capture(event, payload: payload, source: source, step: step)
@@ -327,8 +327,8 @@ final class AnalyticsManager: AnalyticsTracking {
     isPlus: Bool?
   ) {
     let payload = AnalyticsPayload(
-      isPlus: isPlus,
-      retryCount: retryCount
+      .isPlus(isPlus),
+      .retryCount(retryCount)
     )
 
     capture(event, payload: payload)
@@ -342,11 +342,11 @@ final class AnalyticsManager: AnalyticsTracking {
     isPlus: Bool?
   ) {
     let payload = AnalyticsPayload(
-      source: .home,
-      isPlus: isPlus,
-      plusSetupStep: plusSetupStep,
-      plusSetupAction: plusSetupAction,
-      completedCount: completedCount
+      .source(.home),
+      .isPlus(isPlus),
+      .plusSetupStep(plusSetupStep),
+      .plusSetupAction(plusSetupAction),
+      .completedCount(completedCount)
     )
 
     capture(event, payload: payload, source: .home)
@@ -358,8 +358,8 @@ final class AnalyticsManager: AnalyticsTracking {
     isPlus: Bool?
   ) {
     let payload = AnalyticsPayload(
-      isPlus: isPlus,
-      smartReminderOutcome: smartReminderOutcome
+      .isPlus(isPlus),
+      .smartReminderOutcome(smartReminderOutcome)
     )
 
     capture(event, payload: payload)
@@ -372,10 +372,10 @@ final class AnalyticsManager: AnalyticsTracking {
     isPlus: Bool?
   ) {
     let payload = AnalyticsPayload(
-      source: .onboarding,
-      isPlus: isPlus,
-      todayAnswer: todayAnswer,
-      reminderPassed: reminderPassed
+      .source(.onboarding),
+      .isPlus(isPlus),
+      .todayAnswer(todayAnswer),
+      .reminderPassed(reminderPassed)
     )
 
     capture(event, payload: payload, source: .onboarding)
@@ -387,8 +387,8 @@ final class AnalyticsManager: AnalyticsTracking {
     isPlus: Bool?
   ) {
     let payload = AnalyticsPayload(
-      isPlus: isPlus,
-      streakChange: streakChange
+      .isPlus(isPlus),
+      .streakChange(streakChange)
     )
 
     capture(event, payload: payload)
@@ -402,11 +402,11 @@ final class AnalyticsManager: AnalyticsTracking {
     isPlus: Bool?
   ) {
     let payload = AnalyticsPayload(
-      source: .settings,
-      result: result,
-      isPlus: isPlus,
-      hasBlockingSelection: hasBlockingSelection,
-      blockerSetupSurface: blockerSetupSurface
+      .source(.settings),
+      .result(result),
+      .isPlus(isPlus),
+      .hasBlockingSelection(hasBlockingSelection),
+      .blockerSetupSurface(blockerSetupSurface)
     )
 
     capture(event, payload: payload, source: .settings)
@@ -421,11 +421,11 @@ final class AnalyticsManager: AnalyticsTracking {
     isPlus: Bool?
   ) {
     let payload = AnalyticsPayload(
-      source: source,
-      acquisitionSource: acquisitionSource,
-      isPlus: isPlus,
-      garden: garden,
-      gardenPerson: gardenPerson
+      .source(source),
+      .acquisitionSource(acquisitionSource),
+      .isPlus(isPlus),
+      .garden(garden),
+      .gardenPerson(gardenPerson)
     )
 
     capture(event, payload: payload, source: source)
@@ -1593,251 +1593,17 @@ enum AnalyticsSetting: String {
   case gardenHidden = "garden_hidden"
 }
 
+/// What one event carries, as the fields its caller had. A later field wins a key two
+/// fields share (`surface`, `step`, `result`, `reason`).
 struct AnalyticsPayload {
-  let source: AnalyticsSource?
-  let step: AnalyticsStep?
-  let stepIndex: Int?
-  let screen: AnalyticsScreen?
-  let plan: AnalyticsPlan?
-  let result: AnalyticsResult?
-  let setting: AnalyticsSetting?
-  let acquisitionSource: AcquisitionSource?
-  let isPlus: Bool?
-  let hasBlockingSelection: Bool?
-  /// Aggregated shield-intercept count carried by `blocker_intervention_fired`
-  /// — one event per flush, never one per intercept (#161).
-  let interventionCount: Int?
-  /// Real shakes behind a rehearsal beat she played, carried as `shake_count`
-  /// by `blocking_rehearsal_beat_played`.
-  let shakeCount: Int?
-  /// The trial day (10 or 13) carried as `day` by `trial_expiry_warning_sent`
-  /// (#168 / ADR 0007).
-  let trialWarningDay: Int?
-  /// The Trial-End Paywall presentation variant carried as the compatibility
-  /// `cohort` key and the explicit `paywall_variant` alias (#169 / ADR 0007).
-  let trialEndCohort: TrialEndPaywallCohort?
-  /// The immutable pre/post-cutover trial cohort for issue #257.
-  let trialTermsCohort: TrialTermsCohort?
-  let paywallSurface: AnalyticsPaywallSurface?
-  let blockerSetupSurface: AnalyticsBlockerSetupSurface?
-  let authorizationState: AnalyticsAuthorizationState?
-  let retryCount: Int?
-  let smartReminderOutcome: AnalyticsSmartReminderOutcome?
-  let titleCustomized: Bool?
-  let bodyCustomized: Bool?
-  let retryTitleCustomized: Bool?
-  let retryBodyCustomized: Bool?
-  let reminderPreset: CustomReminderPreset?
-  let reminderPresetEdited: Bool?
-  let restoreOutcome: RestoreOutcome?
-  let plusSetupStep: PlusSetupStep?
-  let plusSetupAction: AnalyticsPlusSetupAction?
-  let completedCount: Int?
-  let todayAnswer: TodayPillPick.Answer?
-  let reminderPassed: Bool?
-  let streakChange: StreakChangeReport.Change?
-  let extendSource: TrialEndExtendTrigger?
-  let extendOffering: String?
-  let winback: AnalyticsWinback?
-  let garden: GardenEvent?
-  let gardenPerson: GardenPersonState?
+  private let fields: [AnalyticsField]
 
-  init(
-    source: AnalyticsSource? = nil,
-    step: AnalyticsStep? = nil,
-    stepIndex: Int? = nil,
-    screen: AnalyticsScreen? = nil,
-    plan: AnalyticsPlan? = nil,
-    result: AnalyticsResult? = nil,
-    setting: AnalyticsSetting? = nil,
-    acquisitionSource: AcquisitionSource? = nil,
-    isPlus: Bool? = nil,
-    hasBlockingSelection: Bool? = nil,
-    interventionCount: Int? = nil,
-    shakeCount: Int? = nil,
-    trialWarningDay: Int? = nil,
-    trialEndCohort: TrialEndPaywallCohort? = nil,
-    trialTermsCohort: TrialTermsCohort? = nil,
-    paywallSurface: AnalyticsPaywallSurface? = nil,
-    blockerSetupSurface: AnalyticsBlockerSetupSurface? = nil,
-    authorizationState: AnalyticsAuthorizationState? = nil,
-    retryCount: Int? = nil,
-    smartReminderOutcome: AnalyticsSmartReminderOutcome? = nil,
-    titleCustomized: Bool? = nil,
-    bodyCustomized: Bool? = nil,
-    retryTitleCustomized: Bool? = nil,
-    retryBodyCustomized: Bool? = nil,
-    reminderPreset: CustomReminderPreset? = nil,
-    reminderPresetEdited: Bool? = nil,
-    restoreOutcome: RestoreOutcome? = nil,
-    plusSetupStep: PlusSetupStep? = nil,
-    plusSetupAction: AnalyticsPlusSetupAction? = nil,
-    completedCount: Int? = nil,
-    todayAnswer: TodayPillPick.Answer? = nil,
-    reminderPassed: Bool? = nil,
-    streakChange: StreakChangeReport.Change? = nil,
-    extendSource: TrialEndExtendTrigger? = nil,
-    extendOffering: String? = nil,
-    winback: AnalyticsWinback? = nil,
-    garden: GardenEvent? = nil,
-    gardenPerson: GardenPersonState? = nil
-  ) {
-    self.source = source
-    self.step = step
-    self.stepIndex = stepIndex
-    self.screen = screen
-    self.plan = plan
-    self.result = result
-    self.setting = setting
-    self.acquisitionSource = acquisitionSource
-    self.isPlus = isPlus
-    self.hasBlockingSelection = hasBlockingSelection
-    self.interventionCount = interventionCount
-    self.shakeCount = shakeCount
-    self.trialWarningDay = trialWarningDay
-    self.trialEndCohort = trialEndCohort
-    self.trialTermsCohort = trialTermsCohort
-    self.paywallSurface = paywallSurface
-    self.blockerSetupSurface = blockerSetupSurface
-    self.authorizationState = authorizationState
-    self.retryCount = retryCount
-    self.smartReminderOutcome = smartReminderOutcome
-    self.titleCustomized = titleCustomized
-    self.bodyCustomized = bodyCustomized
-    self.retryTitleCustomized = retryTitleCustomized
-    self.retryBodyCustomized = retryBodyCustomized
-    self.reminderPreset = reminderPreset
-    self.reminderPresetEdited = reminderPresetEdited
-    self.restoreOutcome = restoreOutcome
-    self.plusSetupStep = plusSetupStep
-    self.plusSetupAction = plusSetupAction
-    self.completedCount = completedCount
-    self.todayAnswer = todayAnswer
-    self.reminderPassed = reminderPassed
-    self.streakChange = streakChange
-    self.extendSource = extendSource
-    self.extendOffering = extendOffering
-    self.winback = winback
-    self.garden = garden
-    self.gardenPerson = gardenPerson
+  init(_ fields: AnalyticsField...) {
+    self.fields = fields
   }
 
   var properties: [String: AnalyticsPropertyValue] {
-    var properties: [String: AnalyticsPropertyValue] = [:]
-    if let source { properties["source"] = .string(source.rawValue) }
-    if let step { properties["step"] = .string(step.rawValue) }
-    if let stepIndex { properties["step_index"] = .int(stepIndex) }
-    if let screen { properties["screen"] = .string(screen.rawValue) }
-    if let plan { properties["plan"] = .string(plan.rawValue) }
-    if let result { properties["result"] = .string(result.rawValue) }
-    if let setting { properties["setting"] = .string(setting.rawValue) }
-    if let acquisitionSource {
-      properties["acquisition_source"] = .string(acquisitionSource.rawValue)
-    }
-    if let isPlus { properties["is_plus"] = .bool(isPlus) }
-    if let hasBlockingSelection {
-      properties["has_blocking_selection"] = .bool(hasBlockingSelection)
-    }
-    if let interventionCount {
-      properties["intervention_count"] = .int(interventionCount)
-    }
-    if let shakeCount {
-      properties["shake_count"] = .int(shakeCount)
-    }
-    if let trialWarningDay {
-      properties["day"] = .int(trialWarningDay)
-    }
-    if let trialEndCohort {
-      properties["cohort"] = .string(trialEndCohort.rawValue)
-      properties["paywall_variant"] = .string(trialEndCohort.rawValue)
-    }
-    if let trialTermsCohort {
-      properties["trial_terms_cohort"] = .string(trialTermsCohort.rawValue)
-    }
-    if let paywallSurface {
-      properties["surface"] = .string(paywallSurface.rawValue)
-    }
-    if let blockerSetupSurface {
-      properties["surface"] = .string(blockerSetupSurface.rawValue)
-    }
-    if let authorizationState {
-      properties["authorization_state"] = .string(authorizationState.rawValue)
-    }
-    if let retryCount {
-      properties["retry_count"] = .int(retryCount)
-    }
-    if let smartReminderOutcome {
-      properties["outcome"] = .string(smartReminderOutcome.rawValue)
-    }
-    if let titleCustomized {
-      properties["title_customized"] = .bool(titleCustomized)
-    }
-    if let bodyCustomized {
-      properties["body_customized"] = .bool(bodyCustomized)
-    }
-    if let retryTitleCustomized {
-      properties["retry_title_customized"] = .bool(retryTitleCustomized)
-    }
-    if let retryBodyCustomized {
-      properties["retry_body_customized"] = .bool(retryBodyCustomized)
-    }
-    if let reminderPreset {
-      properties["reminder_preset"] = .string(reminderPreset.rawValue)
-    }
-    if let reminderPresetEdited {
-      properties["reminder_preset_edited"] = .bool(reminderPresetEdited)
-    }
-    if let plusSetupStep {
-      properties["step"] = .string(plusSetupStep.rawValue)
-    }
-    if let plusSetupAction {
-      properties["action"] = .string(plusSetupAction.rawValue)
-    }
-    if let completedCount {
-      properties["completed_count"] = .int(completedCount)
-    }
-    if let todayAnswer {
-      properties["answer"] = .string(todayAnswer == .taken ? "taken" : "not_yet")
-    }
-    if let reminderPassed {
-      properties["reminder_passed"] = .bool(reminderPassed)
-    }
-    if let streakChange {
-      properties["from"] = .int(streakChange.from)
-      properties["to"] = .int(streakChange.to)
-      properties["reason"] = .string(streakChange.reason.rawValue)
-    }
-    if let extendSource {
-      properties["extend_source"] = .string(extendSource.rawValue)
-    }
-    if let extendOffering {
-      properties["offering_id"] = .string(extendOffering)
-    }
-    switch winback {
-    case .push(let slot, let variant):
-      properties["slot"] = .int(slot.rawValue)
-      if let variant { properties["variant"] = .string(variant.rawValue) }
-    case .attributed(let open):
-      properties["winback_slot"] = .int(open.slot.rawValue)
-      properties["winback_variant"] = .string(open.variant.rawValue)
-    case nil:
-      break
-    }
-    if let restoreOutcome {
-      properties["result"] = .string(restoreOutcome.analyticsResult.rawValue)
-      switch restoreOutcome {
-      case .restored:
-        break
-      case .noActivePurchase:
-        properties["reason"] = .string("no_active_purchase")
-      case .failed(let failure):
-        properties["error_category"] = .string(failure.category.rawValue)
-      }
-    }
-    if let garden {
-      properties.merge(garden.properties) { $1 }
-    }
-    return properties
+    fields.reduce(into: [:]) { properties, field in field.write(into: &properties) }
   }
 
   /// Person properties (`$set`) to attach to the event. `acquisition_source` is
@@ -1845,14 +1611,149 @@ struct AnalyticsPayload {
   /// broken down by source. It rides the event that already carries it (the
   /// acquisition-source onboarding step) — no extra event, no `identify`.
   var personProperties: [String: AnalyticsPropertyValue] {
-    var properties: [String: AnalyticsPropertyValue] = [:]
-    if let acquisitionSource {
-      properties["acquisition_source"] = .string(acquisitionSource.rawValue)
+    fields.reduce(into: [:]) { properties, field in
+      switch field {
+      case .acquisitionSource:
+        field.write(into: &properties)
+      case .gardenPerson(let person?):
+        properties.merge(person.personProperties) { $1 }
+      default:
+        break
+      }
     }
-    if let gardenPerson {
-      properties.merge(gardenPerson.personProperties) { $1 }
+  }
+}
+
+/// One labelled value on an event. The case owns the spelling of its keys, and `nil`
+/// writes nothing, so a caller passes what it has.
+enum AnalyticsField {
+  case source(AnalyticsSource?)
+  case step(AnalyticsStep?)
+  case stepIndex(Int?)
+  case screen(AnalyticsScreen?)
+  case plan(AnalyticsPlan?)
+  case result(AnalyticsResult?)
+  case setting(AnalyticsSetting?)
+  case acquisitionSource(AcquisitionSource?)
+  case isPlus(Bool?)
+  case hasBlockingSelection(Bool?)
+  /// Aggregated shield-intercept count carried by `blocker_intervention_fired`
+  /// — one event per flush, never one per intercept (#161).
+  case interventionCount(Int?)
+  /// Real shakes behind a rehearsal beat she played, carried as `shake_count`
+  /// by `blocking_rehearsal_beat_played`.
+  case shakeCount(Int?)
+  /// The trial day (10 or 13) carried as `day` by `trial_expiry_warning_sent`
+  /// (#168 / ADR 0007).
+  case trialWarningDay(Int?)
+  /// The Trial-End Paywall presentation variant carried as the compatibility
+  /// `cohort` key and the explicit `paywall_variant` alias (#169 / ADR 0007).
+  case trialEndCohort(TrialEndPaywallCohort?)
+  /// The immutable pre/post-cutover trial cohort for issue #257.
+  case trialTermsCohort(TrialTermsCohort?)
+  case paywallSurface(AnalyticsPaywallSurface?)
+  case blockerSetupSurface(AnalyticsBlockerSetupSurface?)
+  case authorizationState(AnalyticsAuthorizationState?)
+  case retryCount(Int?)
+  case smartReminderOutcome(AnalyticsSmartReminderOutcome?)
+  case titleCustomized(Bool?)
+  case bodyCustomized(Bool?)
+  case retryTitleCustomized(Bool?)
+  case retryBodyCustomized(Bool?)
+  case reminderPreset(CustomReminderPreset?)
+  case reminderPresetEdited(Bool?)
+  case restoreOutcome(RestoreOutcome?)
+  case plusSetupStep(PlusSetupStep?)
+  case plusSetupAction(AnalyticsPlusSetupAction?)
+  case completedCount(Int?)
+  case todayAnswer(TodayPillPick.Answer?)
+  case reminderPassed(Bool?)
+  case streakChange(StreakChangeReport.Change?)
+  case extendSource(TrialEndExtendTrigger?)
+  case extendOffering(String?)
+  case winback(AnalyticsWinback?)
+  case garden(GardenEvent?)
+  /// Rides the event as `$set` only; see `AnalyticsPayload.personProperties`.
+  case gardenPerson(GardenPersonState?)
+
+  fileprivate func write(into properties: inout [String: AnalyticsPropertyValue]) {
+    func set(_ key: String, _ value: String?) {
+      if let value { properties[key] = .string(value) }
     }
-    return properties
+    func set(_ key: String, _ value: Bool?) {
+      if let value { properties[key] = .bool(value) }
+    }
+    func set(_ key: String, _ value: Int?) {
+      if let value { properties[key] = .int(value) }
+    }
+
+    switch self {
+    case .source(let source): set("source", source?.rawValue)
+    case .step(let step): set("step", step?.rawValue)
+    case .stepIndex(let index): set("step_index", index)
+    case .screen(let screen): set("screen", screen?.rawValue)
+    case .plan(let plan): set("plan", plan?.rawValue)
+    case .result(let result): set("result", result?.rawValue)
+    case .setting(let setting): set("setting", setting?.rawValue)
+    case .acquisitionSource(let source): set("acquisition_source", source?.rawValue)
+    case .isPlus(let isPlus): set("is_plus", isPlus)
+    case .hasBlockingSelection(let hasSelection): set("has_blocking_selection", hasSelection)
+    case .interventionCount(let count): set("intervention_count", count)
+    case .shakeCount(let count): set("shake_count", count)
+    case .trialWarningDay(let day): set("day", day)
+    case .trialEndCohort(let cohort):
+      set("cohort", cohort?.rawValue)
+      set("paywall_variant", cohort?.rawValue)
+    case .trialTermsCohort(let cohort): set("trial_terms_cohort", cohort?.rawValue)
+    case .paywallSurface(let surface): set("surface", surface?.rawValue)
+    case .blockerSetupSurface(let surface): set("surface", surface?.rawValue)
+    case .authorizationState(let state): set("authorization_state", state?.rawValue)
+    case .retryCount(let count): set("retry_count", count)
+    case .smartReminderOutcome(let outcome): set("outcome", outcome?.rawValue)
+    case .titleCustomized(let customized): set("title_customized", customized)
+    case .bodyCustomized(let customized): set("body_customized", customized)
+    case .retryTitleCustomized(let customized): set("retry_title_customized", customized)
+    case .retryBodyCustomized(let customized): set("retry_body_customized", customized)
+    case .reminderPreset(let preset): set("reminder_preset", preset?.rawValue)
+    case .reminderPresetEdited(let edited): set("reminder_preset_edited", edited)
+    case .restoreOutcome(let outcome):
+      set("result", outcome?.analyticsResult.rawValue)
+      switch outcome {
+      case .restored, nil:
+        break
+      case .noActivePurchase:
+        set("reason", "no_active_purchase")
+      case .failed(let failure):
+        set("error_category", failure.category.rawValue)
+      }
+    case .plusSetupStep(let step): set("step", step?.rawValue)
+    case .plusSetupAction(let action): set("action", action?.rawValue)
+    case .completedCount(let count): set("completed_count", count)
+    case .todayAnswer(let answer):
+      set("answer", answer.map { $0 == .taken ? "taken" : "not_yet" })
+    case .reminderPassed(let passed): set("reminder_passed", passed)
+    case .streakChange(let change):
+      set("from", change?.from)
+      set("to", change?.to)
+      set("reason", change?.reason.rawValue)
+    case .extendSource(let trigger): set("extend_source", trigger?.rawValue)
+    case .extendOffering(let offering): set("offering_id", offering)
+    case .winback(let winback):
+      switch winback {
+      case .push(let slot, let variant):
+        set("slot", slot.rawValue)
+        set("variant", variant?.rawValue)
+      case .attributed(let open):
+        set("winback_slot", open.slot.rawValue)
+        set("winback_variant", open.variant.rawValue)
+      case nil:
+        break
+      }
+    case .garden(let garden):
+      if let garden { properties.merge(garden.properties) { $1 } }
+    case .gardenPerson:
+      break
+    }
   }
 }
 

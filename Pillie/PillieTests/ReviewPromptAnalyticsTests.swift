@@ -34,7 +34,7 @@ final class ReviewPromptAnalyticsTests: XCTestCase {
     func testReviewPromptPayloadCarriesNoEventSpecificProperties() {
         // The events ride only the structural envelope; there is no payload field
         // for method, Streak value, or appearance ordinal, so none can be sent.
-        let properties = AnalyticsPayload(source: .home, isPlus: false).properties
+        let properties = AnalyticsPayload(.source(.home), .isPlus(false)).properties
         XCTAssertEqual(Set(properties.keys), ["source", "is_plus"])
         XCTAssertEqual(properties["source"], .string("home"))
         XCTAssertEqual(properties["is_plus"], .bool(false))

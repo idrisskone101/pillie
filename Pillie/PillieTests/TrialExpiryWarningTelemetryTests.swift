@@ -29,7 +29,7 @@ final class TrialExpiryWarningTelemetryTests: XCTestCase {
     }
 
     func testPayloadCarriesDayProperty() {
-        let properties = AnalyticsPayload(trialWarningDay: 13).properties
+        let properties = AnalyticsPayload(.trialWarningDay(13)).properties
         XCTAssertEqual(properties["day"], .int(13))
 
         XCTAssertNil(AnalyticsPayload().properties["day"])

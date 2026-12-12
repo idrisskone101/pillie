@@ -36,8 +36,8 @@ final class OpenLineTelemetryTests: XCTestCase {
         // Source and the coarse plan flag — no setting category, no message
         // content, no intent detail beyond the event name itself.
         let properties = AnalyticsPayload(
-            source: .settings,
-            isPlus: false
+            .source(.settings),
+            .isPlus(false)
         ).properties
 
         XCTAssertEqual(properties, [

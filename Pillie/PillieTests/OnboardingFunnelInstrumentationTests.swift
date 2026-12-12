@@ -21,12 +21,12 @@ final class OnboardingFunnelInstrumentationTests: XCTestCase {
   // MARK: - step_index payload
 
   func testPayloadEmitsStepIndexAsIntWhenPresent() {
-    let payload = AnalyticsPayload(step: .painPoints, stepIndex: 4)
+    let payload = AnalyticsPayload(.step(.painPoints), .stepIndex(4))
     XCTAssertEqual(payload.properties["step_index"], .int(4))
   }
 
   func testPayloadOmitsStepIndexWhenAbsent() {
-    let payload = AnalyticsPayload(step: .painPoints)
+    let payload = AnalyticsPayload(.step(.painPoints))
     XCTAssertNil(payload.properties["step_index"])
   }
 
