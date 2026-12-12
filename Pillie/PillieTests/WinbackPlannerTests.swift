@@ -414,7 +414,7 @@ struct WinbackTelemetryTests {
         let telemetry = ProductAnalyticsTelemetry(
             analytics: analytics,
             isPlus: { false },
-            recentWinbackOpen: { recentOpen }
+            attribution: StubAnalyticsAttribution(recentWinbackOpen: recentOpen)
         )
         return (telemetry, client)
     }

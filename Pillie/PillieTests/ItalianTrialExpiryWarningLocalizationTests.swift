@@ -78,7 +78,7 @@ final class ItalianTrialExpiryWarningLocalizationTests: XCTestCase {
         }
 
         let fixture = try InMemoryStoreFactory.makeStore(now: now, startDate: now)
-        let warnings = KeptNotificationManager.make(hasBlockerSetup: { true }).managedRequestSummariesForTesting(
+        let warnings = KeptNotificationManager.make(hasBlockerSetup: true).managedRequestSummariesForTesting(
             store: fixture.store,
             now: now,
             locale: Locale(identifier: "it_IT")

@@ -26,31 +26,16 @@ struct ProductAnalyticsTelemetry {
 
   private let analytics: AnalyticsTracking
   private let isPlus: () -> Bool
-  private let acquisitionSource: () -> AcquisitionSource?
-  private let trialTermsCohort: () -> TrialTermsCohort?
-  private let recentWinbackOpen: () -> WinbackOpen?
+  private let attribution: any AnalyticsAttribution
 
   init(
     analytics: AnalyticsTracking = AnalyticsManager.shared,
     isPlus: @escaping () -> Bool = { SubscriptionManager.shared.hasPlusAccess },
-    acquisitionSource: @escaping () -> AcquisitionSource? = {
-      AcquisitionSource(
-        rawValue: UserDefaults.standard.string(forKey: PillStore.acquisitionSourceKey) ?? "")
-    },
-    trialTermsCohort: @escaping () -> TrialTermsCohort? = {
-      SubscriptionManager.shared.trialTermsCohort
-    },
-    // The test host shares the simulator's defaults, where a QA tap would
-    // otherwise leak into exact-payload assertions.
-    recentWinbackOpen: @escaping () -> WinbackOpen? = {
-      ProcessRuntime.isRunningTests ? nil : WinbackOpen.recent()
-    }
+    attribution: any AnalyticsAttribution = LiveAnalyticsAttribution()
   ) {
     self.analytics = analytics
     self.isPlus = isPlus
-    self.acquisitionSource = acquisitionSource
-    self.trialTermsCohort = trialTermsCohort
-    self.recentWinbackOpen = recentWinbackOpen
+    self.attribution = attribution
   }
 
   // The activation funnel can only be split by channel if `acquisition_source` rides
@@ -62,7 +47,7 @@ struct ProductAnalyticsTelemetry {
     analytics.track(
       .appLaunched,
       source: source,
-      acquisitionSource: acquisitionSource(),
+      acquisitionSource: attribution.acquisitionSource,
       garden: nil,
       gardenPerson: garden,
       isPlus: isPlus()
@@ -70,7 +55,7 @@ struct ProductAnalyticsTelemetry {
   }
 
   func appBecameActive() {
-    track(.appBecameActive, acquisitionSource: acquisitionSource())
+    track(.appBecameActive, acquisitionSource: attribution.acquisitionSource)
   }
 
   func onboardingStarted(step: AnalyticsStep) {
@@ -300,7 +285,7 @@ struct ProductAnalyticsTelemetry {
       surface: nil,
       plan: nil,
       result: nil,
-      trialTermsCohort: trialTermsCohort(),
+      trialTermsCohort: attribution.trialTermsCohort,
       isPlus: isPlus()
     )
   }
@@ -685,7 +670,7 @@ struct ProductAnalyticsTelemetry {
   }
 
   private func winbackAttribution() -> AnalyticsWinback? {
-    recentWinbackOpen().map(AnalyticsWinback.attributed)
+    attribution.recentWinbackOpen.map(AnalyticsWinback.attributed)
   }
 
   // MARK: - Win-back pushes (ENG-173)
@@ -727,7 +712,7 @@ struct ProductAnalyticsTelemetry {
       surface: surface,
       plan: nil,
       result: nil,
-      trialTermsCohort: trialTermsCohort(),
+      trialTermsCohort: attribution.trialTermsCohort,
       isPlus: isPlus()
     )
   }
@@ -835,7 +820,7 @@ struct ProductAnalyticsTelemetry {
       source: source(for: surface),
       surface: surface,
       restoreOutcome: outcome,
-      trialTermsCohort: trialTermsCohort(),
+      trialTermsCohort: attribution.trialTermsCohort,
       trialEndCohort: nil,
       isPlus: isPlus()
     )
@@ -882,7 +867,7 @@ struct ProductAnalyticsTelemetry {
       surface: surface,
       plan: plan,
       result: result,
-      trialTermsCohort: trialTermsCohort(),
+      trialTermsCohort: attribution.trialTermsCohort,
       isPlus: isPlus()
     )
   }

@@ -50,7 +50,7 @@ final class TrialExpiryWarningNotificationTests: XCTestCase {
         now: Date,
         cohort: TrialEndPaywallCohort = .reminderOnly
     ) -> [NotificationManager.ReminderRequestDebugSummary] {
-        let manager = KeptNotificationManager.make(hasBlockerSetup: { cohort == .blockerConfigured })
+        let manager = KeptNotificationManager.make(hasBlockerSetup: cohort == .blockerConfigured)
         return manager.managedRequestSummariesForTesting(store: store, now: now)
             .filter { $0.requestKind == "trialExpiryWarning" }
             .sorted { (a: NotificationManager.ReminderRequestDebugSummary, b) in
@@ -115,7 +115,7 @@ final class TrialExpiryWarningNotificationTests: XCTestCase {
         ])
         XCTAssertTrue(warnings.allSatisfy { $0.identifier.contains("_blocker_configured_hard_r2_") })
 
-        let winbackIDs = KeptNotificationManager.make(hasBlockerSetup: { true })
+        let winbackIDs = KeptNotificationManager.make(hasBlockerSetup: true)
             .managedRequestSummariesForTesting(store: fixture.store, now: now)
             .filter { $0.requestKind == WinbackPayload.requestKindValue }
             .map(\.identifier)
