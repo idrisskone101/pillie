@@ -79,7 +79,8 @@ struct WhatsNewPanel: View {
                 .padding(.top, 18)
         }
         .padding(.horizontal, PillieTheme.screenHorizontalPadding)
-        .padding(.bottom, 22)
+        // Four tiles and a note fit an iPhone 17 Pro without scrolling at this, not at 22.
+        .padding(.bottom, 10)
     }
 
     @ViewBuilder
@@ -131,9 +132,8 @@ struct WhatsNewPanel: View {
                     }
                 }
             }
-            // The board's 398 pt row on a 350 pt-wide page, kept in proportion. A second row
-            // takes a little of it back so the notes still show above the button.
-            .frame(height: ((compact ? 300 : extra == .none ? 398 : 390) * width / 350).rounded())
+            // The board's 398 pt row on a 350 pt-wide page, kept in proportion.
+            .frame(height: ((compact ? 300 : 398) * width / 350).rounded())
             switch extra {
             case .none:
                 EmptyView()
