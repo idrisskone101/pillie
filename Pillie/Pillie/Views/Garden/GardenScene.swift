@@ -36,6 +36,10 @@ final class GardenScene {
     @ObservationIgnored private var nearestStop: CGFloat = 0
     /// The shelves wholly on screen. A gust only crosses one of these.
     @ObservationIgnored var shelvesInView: Range<Int> = 0..<0
+    /// A time-lapse: plants grow toward their stage this many times faster than after a drink,
+    /// and the wall is drawn on every `drawEvery`th frame while the plants still move on each.
+    @ObservationIgnored var timeLapse: (pace: Double, drawEvery: Int) = (1, 1)
+    @ObservationIgnored private var ticks = 0
     /// The shelf she has stepped closer to, and how much larger it is drawn there. Its plants
     /// rest as pictures that much sharper, and the wind keeps to it.
     @ObservationIgnored private(set) var near: (shelf: Int, scale: CGFloat)?
@@ -206,6 +210,8 @@ final class GardenScene {
                 }
                 continue
             }
+            // A plant already heading there stays the picture it is.
+            guard plant.growth != pot.rig.growthTarget || plant.dryness != pot.rig.drynessTarget else { continue }
             pot.rig.growthTarget = plant.growth
             pot.rig.drynessTarget = plant.dryness
             pot.still = nil
@@ -283,7 +289,7 @@ final class GardenScene {
                 continue
             }
             pot.still = nil
-            if pot.rig.step(dt: dt, time: time, wind: wind, finger: tip, floor: pot.placement.floor) {
+            if pot.rig.step(dt: dt, time: time, wind: wind, finger: tip, floor: pot.placement.floor, pace: timeLapse.pace) {
                 feedback.brush()
             }
             soak(index, pot, dt: dt)
@@ -299,8 +305,11 @@ final class GardenScene {
             pot.rig.pose()
             if pot.calmFor > 0.4, pot.rig.loose.isEmpty { pot.still = picture(of: pot, detail: detail(of: index)) }
         }
-        frame &+= 1
-        if awake.allSatisfy({ $0.pot.still != nil }), !isSharpening, !isFading, water.drops.isEmpty, water.specks.isEmpty, can == nil, gust == nil, rain == nil, time >= marksMoveUntil, cutLines == cutLinesTarget { rest() }
+        let isStill = awake.allSatisfy({ $0.pot.still != nil }) && !isSharpening && !isFading && water.drops.isEmpty && water.specks.isEmpty && can == nil && gust == nil && rain == nil && time >= marksMoveUntil && cutLines == cutLinesTarget
+        ticks &+= 1
+        // The frame the wall comes to rest on is always drawn, or it would rest on an older one.
+        if isStill || ticks % max(timeLapse.drawEvery, 1) == 0 { frame &+= 1 }
+        if isStill { rest() }
     }
 
     /// Stops the clock until the next gust is due.
