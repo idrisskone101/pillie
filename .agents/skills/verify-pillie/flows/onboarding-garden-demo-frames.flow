@@ -1,0 +1,27 @@
+# Frames on the sample garden: picks' "Continue" into the seed (the handover), the seed
+# coming up, the wait while the later plants' rigs are built, then "Show me" through the
+# time-lapse to the grown wall. The frame watch writes a line a second to app.log;
+# `Pillie/scripts/frame-watch.py` sums it. The seed should cost one plant, and the
+# time-lapse should build no rig. The MP4 is for judging the motion.
+#
+# The frame watch starts only once the tab bar has appeared, so plus-home opens first.
+launch -PillieFrameWatch 1
+openurl pillie://debug/plus-home?lang=en
+wait id tabBarToday 15
+openurl "pillie://debug/plus-app-blocking-setup?selected=2&terms=hard&lang=en"
+wait id blockingRehearsalChangePicks 15
+sleep 2
+
+record start
+log start
+tap --id blockingRehearsalPrimary
+wait text "Show me" 10
+sleep 3
+tap --id blockingRehearsalPrimary
+# Sleeps through the time-lapse: a `wait` reads the accessibility tree several times a
+# second, and each read holds the main thread long enough to show up as dropped frames.
+sleep 6
+wait text "Start my garden" 5
+log stop
+record stop
+shot grown

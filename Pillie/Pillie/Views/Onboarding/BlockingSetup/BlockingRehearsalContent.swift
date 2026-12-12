@@ -58,6 +58,12 @@ struct BlockingRehearsalContent: Equatable {
 
     let trialLine: String
 
+    /// The sample garden's last screen, grown, which leads off the step.
+    let gardenTitle: String
+    let gardenBody: String
+    let gardenCTA: String
+    let gardenTrialLine: String
+
     /// The quiet button is the only way to leave without blocking. No beat has
     /// one. The ask has none while Screen Time is not
     /// allowed, so her first chance to say no is Apple's prompt. Once it is
@@ -97,6 +103,14 @@ struct BlockingRehearsalContent: Equatable {
                 footnotes: isAuthorized ? trial : trial + [.apple(appleLine)],
                 primary: .init(title: chooseCTA, event: .chooseTapped, showsArrow: true),
                 quietTitle: isAuthorized ? remindersOnly : nil
+            )
+        case .garden:
+            return BlockingRehearsalChrome(
+                layout: .page, header: setupHeader, eyebrow: nil,
+                title: gardenTitle, body: gardenBody,
+                footnotes: hasEntitlement ? [] : [.trial(gardenTrialLine)],
+                primary: .init(title: gardenCTA, event: .gardenFinished, showsArrow: false),
+                quietTitle: nil
             )
         case .refused:
             return BlockingRehearsalChrome(
@@ -179,20 +193,27 @@ struct BlockingRehearsalContent: Equatable {
             refusedCaption: BlockingRehearsalCopyKey.refusedCaption.string(locale: locale),
             retryCTA: PillieLocalization.string("global.action.retry", locale: locale),
             remindersOnly: BlockingRehearsalCopyKey.refusedRemindersOnly.string(locale: locale),
-            trialLine: trialLine(locale: locale, trialClock: trialClock, now: now)
+            trialLine: trialLine(locale: locale, trialClock: trialClock, now: now),
+            gardenTitle: GardenDemoCopyKey.grownTitle.formatted(GardenDemoSample.days, locale: locale),
+            gardenBody: GardenDemoCopyKey.grownBody.formatted(Garden.starterSeeds, locale: locale),
+            gardenCTA: GardenDemoCopyKey.grownCTA.string(locale: locale),
+            gardenTrialLine: trialLine(
+                "onboarding.garden_demo.trial_line", locale: locale, trialClock: trialClock, now: now
+            )
         )
     }
 
     /// `trialClock` is the Reverse Trial already granted, if any: a resumed or
     /// reinstalled setup promises the days it has left.
     static func trialLine(
+        _ key: String = "onboarding.blocking_setup.trial_line",
         locale: Locale = PillieLocalization.appLocale,
         trialClock: ReverseTrialClock? = nil,
         now: Date = Date()
     ) -> String {
         String(
             format: PillieLocalization.string(
-                TrialDayRule.copyKey("onboarding.blocking_setup.trial_line"),
+                TrialDayRule.copyKey(key),
                 table: "Commerce",
                 locale: locale
             ),

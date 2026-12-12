@@ -145,6 +145,20 @@ wait id blockingRehearsalChangePicks 15
 shot rehearsal-picks
 tap --id blockingRehearsalPrimary
 
+# Picks' "Continue" opens the sample garden on the seed, and "Show me" plays 60
+# days of check-ins to the grown wall. "Start my garden" saves the picks and
+# goes on. onboarding-garden-demo drives Back, Skip and reminders only.
+wait text "Show me" 10
+expect id gardenDemoWall
+expect text "You planted a seed."
+sleep 2
+shot rehearsal-garden
+tap --id blockingRehearsalPrimary
+wait text "Start my garden" 10
+sleep 1
+shot rehearsal-garden-grown
+tap --id blockingRehearsalPrimary
+
 # acquisitionSource, the last question, after app blocking. Tap and go, with
 # "Not now" (protectionPlanSecondaryCTA) as the skip.
 wait text "Where did you find Pillie?"

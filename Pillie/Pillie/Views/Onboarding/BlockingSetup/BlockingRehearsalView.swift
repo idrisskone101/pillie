@@ -22,6 +22,7 @@ struct BlockingRehearsalView: View {
     @State private var shakeDetector = ShakeDetectionManager(requiredShakes: .max)
     @State private var appeared = false
     @AppStorage(BlockingRehearsalView.demoSeenKey) private var demoSeen = false
+    @AppStorage(BlockingRehearsalView.gardenSeenKey) private var gardenSeen = false
     #if DEBUG
     @AppStorage(BlockingRehearsalDebugSeed.storageKey) private var debugSeedLink = ""
     #endif
@@ -39,6 +40,7 @@ struct BlockingRehearsalView: View {
     private let shakeFeedback = ShakeConfirmationInteractionFeedback()
 
     static let demoSeenKey = "onboarding_blocking_rehearsal_seen"
+    static let gardenSeenKey = "onboarding_garden_demo_seen"
 
     private var blockingManager: AppBlockingManager { .shared }
 
@@ -87,7 +89,9 @@ struct BlockingRehearsalView: View {
             demoSeen: demoSeen,
             hasSelection: blockingManager.selectionState.hasSelection,
             isAuthorized: blockingManager.isAuthorized,
-            shakesToCheckIn: script.shakeClip.shakeCount
+            shakesToCheckIn: script.shakeClip.shakeCount,
+            gardenOn: GardenSwitch.isOn,
+            gardenSeen: gardenSeen
         )
         #if DEBUG
         var seeded = opening
@@ -96,6 +100,21 @@ struct BlockingRehearsalView: View {
         #else
         return opening
         #endif
+    }
+
+    private var opensGardenGrown: Bool {
+        #if DEBUG
+        BlockingRehearsalDebugSeed(link: debugSeedLink)?.opensGrown ?? false
+        #else
+        false
+        #endif
+    }
+
+    private static var handover: AnyTransition {
+        .asymmetric(
+            insertion: .identity,
+            removal: .opacity.animation(.linear(duration: GardenDemoTiming.handoverFade))
+        )
     }
 
     private var coverIsUp: Bool {
@@ -117,8 +136,29 @@ struct BlockingRehearsalView: View {
             if let stage = state.stage {
                 // The ask waits under the cover, so pulling the coral back
                 // reveals it instead of the beat she just left.
-                page(stage == .shake ? .ask : stage, isLive: stage != .shake, script: script, content: content)
-                    .accessibilityHidden(stage == .shake)
+                // The garden and the page share the header and, from picks, the dark
+                // button, so neither blinks: whichever arrives is there at once and
+                // whichever leaves fades where it stands, the garden on top.
+                if stage == .garden {
+                    GardenDemoView(
+                        chrome: chrome(for: .garden, in: content),
+                        appeared: appeared,
+                        buttonStays: state.gardenFollowsPicks,
+                        leavingTitle: chrome(for: .picks, in: content).primary?.title,
+                        opensGrown: opensGardenGrown,
+                        onBack: { send(.gardenBackTapped) },
+                        onFinish: { send(.gardenFinished) }
+                    )
+                    .transition(Self.handover)
+                    .zIndex(0.5)
+                } else {
+                    page(stage == .shake ? .ask : stage, isLive: stage != .shake, script: script, content: content)
+                        .accessibilityHidden(stage == .shake)
+                        .transition(Self.handover)
+                        // Named, or the page drops behind the background the moment it
+                        // leaves and vanishes instead of fading under the garden.
+                        .zIndex(0.25)
+                }
 
                 if coverIsUp {
                     PillieTheme.coral
@@ -142,6 +182,8 @@ struct BlockingRehearsalView: View {
             }
         }
         .animation(coverAnimation, value: coverIsUp)
+        // Drives the handover's removal fade: a transition does not run outside an animation.
+        .animation(.linear(duration: GardenDemoTiming.handoverFade), value: state.stage == .garden)
         .familyActivityPicker(
             isPresented: $showPicker,
             selection: Bindable(blockingManager).activitySelection
@@ -321,7 +363,7 @@ struct BlockingRehearsalView: View {
             if !chrome.footnotes.isEmpty {
                 VStack(alignment: .leading, spacing: 10) {
                     ForEach(Array(chrome.footnotes.enumerated()), id: \.offset) { index, footnote in
-                        footnoteLine(footnote)
+                        BlockingRehearsalFootnote(footnote: footnote)
                             .modifier(FadeInUp(appeared: shown, delay: Double(index) * step))
                     }
                 }
@@ -362,43 +404,6 @@ struct BlockingRehearsalView: View {
         }
     }
 
-    @ViewBuilder
-    private func footnoteLine(_ footnote: BlockingRehearsalChrome.Footnote) -> some View {
-        switch footnote {
-        case .trial(let text):
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                PillieIcon(.sparkle, tone: .coral, size: 16)
-                    .pillieIconBaseline(14)
-                Text(text)
-                    .font(.pillie(14, weight: .medium))
-                    .foregroundStyle(PillieTheme.textPrimary)
-                    .lineSpacing(3)
-                    .lineLimit(3)
-                    .minimumScaleFactor(0.8)
-                    .allowsTightening(true)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("appBlockingTrialLine")
-        case .apple(let text):
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                PillieIcon(.lock, size: 16)
-                    .foregroundStyle(PillieTheme.textMuted)
-                    .pillieIconBaseline(13)
-                Text(text)
-                    .font(.pillie(13, weight: .medium))
-                    .foregroundStyle(PillieTheme.textMuted)
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.8)
-                    .allowsTightening(true)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            .accessibilityElement(children: .combine)
-        }
-    }
-
     // MARK: - Events and effects
 
     private func send(_ event: BlockingRehearsalEvent) {
@@ -416,6 +421,8 @@ struct BlockingRehearsalView: View {
             InteractionFeedback.live.perform(.lowRiskTap)
         case .persistDemoSeen:
             demoSeen = true
+        case .persistGardenSeen:
+            gardenSeen = true
         case .authorize:
             Task {
                 send(.authorizationResolved(await actions.authorize()))

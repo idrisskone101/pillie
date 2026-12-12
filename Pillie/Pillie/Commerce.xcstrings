@@ -69456,6 +69456,1504 @@
           }
         }
       }
+    },
+    "onboarding.garden_demo.trial_line": {
+      "comment": "Line above Start my garden at the end of the onboarding garden demo: the garden is part of Pillie Plus, which the reverse trial gives free. %lld is the trial days left, counted in calendar days [trial granted]",
+      "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "جزء من Pillie Plus، مجانًا خلال %lld يوم قادم."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "جزء من Pillie Plus، مجانًا خلال %lld يوم قادم."
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "جزء من Pillie Plus، مجانًا خلال %lld يومين قادمين."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "جزء من Pillie Plus، مجانًا خلال الأيام الـ%lld القادمة."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "جزء من Pillie Plus، مجانًا خلال الأيام الـ%lld القادمة."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "جزء من Pillie Plus، مجانًا خلال الأيام الـ%lld القادمة."
+                }
+              }
+            }
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus-এর অংশ, পরের %lld দিন ফ্রি।"
+          }
+        },
+        "ca": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Part de Pillie Plus, gratis %lld dia més."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Part de Pillie Plus, gratis els propers %lld dies."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Part de Pillie Plus, gratis els propers %lld dies."
+                }
+              }
+            }
+          }
+        },
+        "cs": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Součást Pillie Plus, zdarma na další %lld den."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Součást Pillie Plus, zdarma na další %lld dny."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Součást Pillie Plus, zdarma na dalších %lld dní."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Součást Pillie Plus, zdarma na dalších %lld dní."
+                }
+              }
+            }
+          }
+        },
+        "da": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "En del af Pillie Plus, gratis den næste %lld dag."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "En del af Pillie Plus, gratis de næste %lld dage."
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Teil von Pillie Plus, den nächsten %lld Tag gratis."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Teil von Pillie Plus, die nächsten %lld Tage gratis."
+                }
+              }
+            }
+          }
+        },
+        "el": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Μέρος του Pillie Plus, δωρεάν για %lld ημέρα."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Μέρος του Pillie Plus, δωρεάν για %lld ημέρες."
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Part of Pillie Plus, free for your next %lld day."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Part of Pillie Plus, free for your next %lld days."
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Parte de Pillie Plus, gratis %lld día más."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Parte de Pillie Plus, gratis los próximos %lld días."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Parte de Pillie Plus, gratis los próximos %lld días."
+                }
+              }
+            }
+          }
+        },
+        "fi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Osa Pillie Plusia, ilmainen seuraavan %lld päivän."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Osa Pillie Plusia, ilmainen seuraavat %lld päivää."
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Inclus dans Pillie Plus, gratuit encore %lld jour."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Inclus dans Pillie Plus, gratuit pour tes %lld prochains jours."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Inclus dans Pillie Plus, gratuit pour tes %lld prochains jours."
+                }
+              }
+            }
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plusનો ભાગ, આગામી %lld દિવસ મફત."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus का हिस्सा, अगले %lld दिन मुफ़्त।"
+          }
+        },
+        "hr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Dio Pillie Plusa, besplatno sljedeći %lld dan."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Dio Pillie Plusa, besplatno sljedeća %lld dana."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Dio Pillie Plusa, besplatno sljedećih %lld dana."
+                }
+              }
+            }
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Pillie Plus része, a következő %lld napon át ingyenes."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bagian dari Pillie Plus, gratis %lld hari ke depan."
+          }
+        },
+        "it": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Fa parte di Pillie Plus, gratis per il prossimo %lld giorno."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Fa parte di Pillie Plus, gratis per i prossimi %lld giorni."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Fa parte di Pillie Plus, gratis per i prossimi %lld giorni."
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plusの機能。これから%lld日間無料。"
+          }
+        },
+        "kn": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pillie Plus ನ ಭಾಗ, ಮುಂದಿನ %lld ದಿನ ಉಚಿತ."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pillie Plus ನ ಭಾಗ, ಮುಂದಿನ %lld ದಿನಗಳು ಉಚಿತ."
+                }
+              }
+            }
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus에 포함돼요. 앞으로 %lld일 동안 무료예요."
+          }
+        },
+        "ml": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pillie Plus-ന്റെ ഭാഗം, അടുത്ത %lld ദിനം സൗജന്യം."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pillie Plus-ന്റെ ഭാഗം, അടുത്ത %lld ദിനങ്ങൾ സൗജന്യം."
+                }
+              }
+            }
+          }
+        },
+        "mr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pillie Plus चा भाग, पुढचा %lld दिवस मोफत."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pillie Plus चा भाग, पुढचे %lld दिवस मोफत."
+                }
+              }
+            }
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sebahagian daripada Pillie Plus, percuma %lld hari lagi."
+          }
+        },
+        "nb": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "En del av Pillie Plus, gratis den neste %lld dagen."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "En del av Pillie Plus, gratis de neste %lld dagene."
+                }
+              }
+            }
+          }
+        },
+        "nl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Onderdeel van Pillie Plus, de komende %lld dag gratis."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Onderdeel van Pillie Plus, de komende %lld dagen gratis."
+                }
+              }
+            }
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus ର ଅଂଶ, ପରବର୍ତ୍ତୀ %lld ଦିନ ମାଗଣା।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus ਦਾ ਹਿੱਸਾ, ਅਗਲੇ %lld ਦਿਨ ਮੁਫ਼ਤ।"
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Część Pillie Plus, za darmo przez %lld dzień."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Część Pillie Plus, za darmo przez %lld dni."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Część Pillie Plus, za darmo przez %lld dni."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Część Pillie Plus, za darmo przez %lld dni."
+                }
+              }
+            }
+          }
+        },
+        "pt-BR": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Parte do Pillie Plus, grátis por mais %lld dia."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Parte do Pillie Plus, grátis nos próximos %lld dias."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Parte do Pillie Plus, grátis nos próximos %lld dias."
+                }
+              }
+            }
+          }
+        },
+        "pt-PT": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Faz parte do Pillie Plus, grátis por mais %lld dia."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Faz parte do Pillie Plus, grátis nos próximos %lld dias."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Faz parte do Pillie Plus, grátis nos próximos %lld dias."
+                }
+              }
+            }
+          }
+        },
+        "ro": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Face parte din Pillie Plus, gratuit în următoarea %lld zi."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Face parte din Pillie Plus, gratuit în următoarele %lld zile."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Face parte din Pillie Plus, gratuit în următoarele %lld de zile."
+                }
+              }
+            }
+          }
+        },
+        "ru": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Входит в Pillie Plus, бесплатно на следующий %lld день."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Входит в Pillie Plus, бесплатно на следующие %lld дня."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Входит в Pillie Plus, бесплатно на следующие %lld дней."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Входит в Pillie Plus, бесплатно на следующие %lld дней."
+                }
+              }
+            }
+          }
+        },
+        "sk": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Súčasť Pillie Plus, zdarma na ďalší %lld deň."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Súčasť Pillie Plus, zdarma na ďalšie %lld dni."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Súčasť Pillie Plus, zdarma na ďalších %lld dní."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Súčasť Pillie Plus, zdarma na ďalších %lld dní."
+                }
+              }
+            }
+          }
+        },
+        "sl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Del Pillie Plus, brezplačno naslednji %lld dan."
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Del Pillie Plus, brezplačno naslednja %lld dneva."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Del Pillie Plus, brezplačno naslednje %lld dneve."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Del Pillie Plus, brezplačno naslednjih %lld dni."
+                }
+              }
+            }
+          }
+        },
+        "sv": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ingår i Pillie Plus, gratis i %lld dag framåt."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ingår i Pillie Plus, gratis i %lld dagar framåt."
+                }
+              }
+            }
+          }
+        },
+        "ta": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pillie Plus-இன் ஒரு பகுதி, %lld நாளுக்கு இலவசம்."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pillie Plus-இன் ஒரு பகுதி, %lld நாட்களுக்கு இலவசம்."
+                }
+              }
+            }
+          }
+        },
+        "te": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pillie Plus లో భాగం, తదుపరి %lld రోజు ఉచితం."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pillie Plus లో భాగం, తదుపరి %lld రోజులు ఉచితం."
+                }
+              }
+            }
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เป็นส่วนหนึ่งของ Pillie Plus ใช้ฟรีตลอด %lld วันถัดไป"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus'ın bir parçası, önümüzdeki %lld gün ücretsiz."
+          }
+        },
+        "uk": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Входить у Pillie Plus, безкоштовно на наступний %lld день."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Входить у Pillie Plus, безкоштовно на наступні %lld дні."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Входить у Pillie Plus, безкоштовно на наступні %lld днів."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Входить у Pillie Plus, безкоштовно на наступні %lld днів."
+                }
+              }
+            }
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus کا حصہ، اگلے %lld دن مفت۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thuộc Pillie Plus, miễn phí %lld ngày tới."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus 功能，接下来 %lld 天免费。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus 功能，接下來 %lld 天免費。"
+          }
+        }
+      }
+    },
+    "onboarding.garden_demo.trial_line.active_days": {
+      "comment": "Line above Start my garden at the end of the onboarding garden demo: the garden is part of Pillie Plus, which the reverse trial gives free. %lld is the trial length in active days [trial granted] Active-day install (ENG-242): the trial counts hormone-active days.",
+      "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "جزء من Pillie Plus، مجانًا خلال %lld يوم نشط قادم."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "جزء من Pillie Plus، مجانًا خلال %lld يوم نشط قادم."
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "جزء من Pillie Plus، مجانًا خلال %lld يومين نشطين قادمين."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "جزء من Pillie Plus، مجانًا خلال الأيام الـ%lld النشطة القادمة."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "جزء من Pillie Plus، مجانًا خلال الأيام الـ%lld النشطة القادمة."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "جزء من Pillie Plus، مجانًا خلال الأيام الـ%lld النشطة القادمة."
+                }
+              }
+            }
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus-এর অংশ, পরের %lld সক্রিয় দিন ফ্রি।"
+          }
+        },
+        "ca": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Part de Pillie Plus, gratis %lld dia actiu més."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Part de Pillie Plus, gratis els propers %lld dies actius."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Part de Pillie Plus, gratis els propers %lld dies actius."
+                }
+              }
+            }
+          }
+        },
+        "cs": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Součást Pillie Plus, zdarma na další %lld aktivní den."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Součást Pillie Plus, zdarma na další %lld aktivní dny."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Součást Pillie Plus, zdarma na dalších %lld aktivních dní."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Součást Pillie Plus, zdarma na dalších %lld aktivních dní."
+                }
+              }
+            }
+          }
+        },
+        "da": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "En del af Pillie Plus, gratis den næste %lld aktive dag."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "En del af Pillie Plus, gratis de næste %lld aktive dage."
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Teil von Pillie Plus, den nächsten %lld aktiven Tag gratis."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Teil von Pillie Plus, die nächsten %lld aktiven Tage gratis."
+                }
+              }
+            }
+          }
+        },
+        "el": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Μέρος του Pillie Plus, δωρεάν για %lld ενεργή ημέρα."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Μέρος του Pillie Plus, δωρεάν για %lld ενεργές ημέρες."
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Part of Pillie Plus, free for your next %lld active day."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Part of Pillie Plus, free for your next %lld active days."
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Parte de Pillie Plus, gratis %lld día activo más."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Parte de Pillie Plus, gratis los próximos %lld días activos."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Parte de Pillie Plus, gratis los próximos %lld días activos."
+                }
+              }
+            }
+          }
+        },
+        "fi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Osa Pillie Plusia, ilmainen seuraavan %lld aktiivisen päivän."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Osa Pillie Plusia, ilmainen seuraavat %lld aktiivista päivää."
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Inclus dans Pillie Plus, gratuit encore %lld jour actif."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Inclus dans Pillie Plus, gratuit pour tes %lld prochains jours actifs."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Inclus dans Pillie Plus, gratuit pour tes %lld prochains jours actifs."
+                }
+              }
+            }
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plusનો ભાગ, આગામી %lld સક્રિય દિવસ મફત."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus का हिस्सा, अगले %lld सक्रिय दिन मुफ़्त।"
+          }
+        },
+        "hr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Dio Pillie Plusa, besplatno sljedeći %lld aktivni dan."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Dio Pillie Plusa, besplatno sljedeća %lld aktivna dana."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Dio Pillie Plusa, besplatno sljedećih %lld aktivnih dana."
+                }
+              }
+            }
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Pillie Plus része, a következő %lld aktív napon át ingyenes."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bagian dari Pillie Plus, gratis %lld hari aktif ke depan."
+          }
+        },
+        "it": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Fa parte di Pillie Plus, gratis per il prossimo %lld giorno attivo."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Fa parte di Pillie Plus, gratis per i prossimi %lld giorni attivi."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Fa parte di Pillie Plus, gratis per i prossimi %lld giorni attivi."
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plusの機能。これから服用%lld日間無料。"
+          }
+        },
+        "kn": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pillie Plus ನ ಭಾಗ, ಮುಂದಿನ %lld ಸಕ್ರಿಯ ದಿನ ಉಚಿತ."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pillie Plus ನ ಭಾಗ, ಮುಂದಿನ %lld ಸಕ್ರಿಯ ದಿನಗಳು ಉಚಿತ."
+                }
+              }
+            }
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus에 포함돼요. 앞으로 복용 %lld일 동안 무료예요."
+          }
+        },
+        "ml": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pillie Plus-ന്റെ ഭാഗം, അടുത്ത %lld സജീവ ദിനം സൗജന്യം."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pillie Plus-ന്റെ ഭാഗം, അടുത്ത %lld സജീവ ദിനങ്ങൾ സൗജന്യം."
+                }
+              }
+            }
+          }
+        },
+        "mr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pillie Plus चा भाग, पुढचा %lld सक्रिय दिवस मोफत."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pillie Plus चा भाग, पुढचे %lld सक्रिय दिवस मोफत."
+                }
+              }
+            }
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sebahagian daripada Pillie Plus, percuma %lld hari aktif lagi."
+          }
+        },
+        "nb": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "En del av Pillie Plus, gratis den neste %lld aktive dagen."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "En del av Pillie Plus, gratis de neste %lld aktive dagene."
+                }
+              }
+            }
+          }
+        },
+        "nl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Onderdeel van Pillie Plus, de komende %lld actieve dag gratis."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Onderdeel van Pillie Plus, de komende %lld actieve dagen gratis."
+                }
+              }
+            }
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus ର ଅଂଶ, ପରବର୍ତ୍ତୀ %lld ସକ୍ରିୟ ଦିନ ମାଗଣା।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus ਦਾ ਹਿੱਸਾ, ਅਗਲੇ %lld ਸਰਗਰਮ ਦਿਨ ਮੁਫ਼ਤ।"
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Część Pillie Plus, za darmo przez %lld dzień aktywny."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Część Pillie Plus, za darmo przez %lld dni aktywne."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Część Pillie Plus, za darmo przez %lld dni aktywnych."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Część Pillie Plus, za darmo przez %lld dni aktywnych."
+                }
+              }
+            }
+          }
+        },
+        "pt-BR": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Parte do Pillie Plus, grátis por mais %lld dia ativo."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Parte do Pillie Plus, grátis nos próximos %lld dias ativos."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Parte do Pillie Plus, grátis nos próximos %lld dias ativos."
+                }
+              }
+            }
+          }
+        },
+        "pt-PT": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Faz parte do Pillie Plus, grátis por mais %lld dia ativo."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Faz parte do Pillie Plus, grátis nos próximos %lld dias ativos."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Faz parte do Pillie Plus, grátis nos próximos %lld dias ativos."
+                }
+              }
+            }
+          }
+        },
+        "ro": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Face parte din Pillie Plus, gratuit în următoarea %lld zi activă."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Face parte din Pillie Plus, gratuit în următoarele %lld zile active."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Face parte din Pillie Plus, gratuit în următoarele %lld de zile active."
+                }
+              }
+            }
+          }
+        },
+        "ru": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Входит в Pillie Plus, бесплатно на следующий %lld активный день."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Входит в Pillie Plus, бесплатно на следующие %lld активных дня."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Входит в Pillie Plus, бесплатно на следующие %lld активных дней."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Входит в Pillie Plus, бесплатно на следующие %lld активных дней."
+                }
+              }
+            }
+          }
+        },
+        "sk": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Súčasť Pillie Plus, zdarma na ďalší %lld aktívny deň."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Súčasť Pillie Plus, zdarma na ďalšie %lld aktívne dni."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Súčasť Pillie Plus, zdarma na ďalších %lld aktívnych dní."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Súčasť Pillie Plus, zdarma na ďalších %lld aktívnych dní."
+                }
+              }
+            }
+          }
+        },
+        "sl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Del Pillie Plus, brezplačno naslednji %lld aktivni dan."
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Del Pillie Plus, brezplačno naslednja %lld aktivna dneva."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Del Pillie Plus, brezplačno naslednje %lld aktivne dneve."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Del Pillie Plus, brezplačno naslednjih %lld aktivnih dni."
+                }
+              }
+            }
+          }
+        },
+        "sv": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ingår i Pillie Plus, gratis i %lld aktiv dag framåt."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ingår i Pillie Plus, gratis i %lld aktiva dagar framåt."
+                }
+              }
+            }
+          }
+        },
+        "ta": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pillie Plus-இன் ஒரு பகுதி, %lld செயல் நாளுக்கு இலவசம்."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pillie Plus-இன் ஒரு பகுதி, %lld செயல் நாட்களுக்கு இலவசம்."
+                }
+              }
+            }
+          }
+        },
+        "te": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pillie Plus లో భాగం, తదుపరి %lld యాక్టివ్ రోజు ఉచితం."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Pillie Plus లో భాగం, తదుపరి %lld యాక్టివ్ రోజులు ఉచితం."
+                }
+              }
+            }
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เป็นส่วนหนึ่งของ Pillie Plus ใช้ฟรีตลอด %lld วันกินยาถัดไป"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus'ın bir parçası, önümüzdeki %lld aktif gün ücretsiz."
+          }
+        },
+        "uk": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Входить у Pillie Plus, безкоштовно на наступний %lld активний день."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Входить у Pillie Plus, безкоштовно на наступні %lld активні дні."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Входить у Pillie Plus, безкоштовно на наступні %lld активних днів."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Входить у Pillie Plus, безкоштовно на наступні %lld активних днів."
+                }
+              }
+            }
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus کا حصہ، اگلے %lld فعال دن مفت۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thuộc Pillie Plus, miễn phí %lld ngày uống tới."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus 功能，接下来 %lld 个服药日免费。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus 功能，接下來 %lld 個服藥日免費。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

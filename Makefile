@@ -9,7 +9,8 @@ SCALE ?= 33.33%
 TESTS ?=
 BRANCH ?=
 
-ifeq ($(shell command -v xcodebuildmcp >/dev/null 2>&1 && echo yes),yes)
+# The xcodebuildmcp wrappers take no build settings, so PILLIE_OPTIMIZE=1 builds with the shell scripts.
+ifeq ($(PILLIE_OPTIMIZE)$(shell command -v xcodebuildmcp >/dev/null 2>&1 && echo yes),yes)
 BUILD_CMD := $(SCRIPTS)/mcp-build-and-run.sh
 TEST_CMD := $(SCRIPTS)/mcp-test-focused.sh
 else

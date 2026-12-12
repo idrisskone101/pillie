@@ -86,6 +86,20 @@ struct BlockingRehearsalContentTests {
         #expect(chrome.quietTitle == "Use reminders only")
     }
 
+    @Test func `The grown garden carries its own trial line, then starts her garden`() {
+        let chrome = chrome(.garden, isAuthorized: false)
+        #expect(chrome.header == "Set it up")
+        #expect(chrome.title == "60 days of check-ins.")
+        #expect(chrome.body == "Yours starts today, with one shelf and 5 seeds.")
+        #expect(chrome.footnotes == [.trial("Part of Pillie Plus, free for your next 14 days.")])
+        #expect(chrome.primary == .init(title: "Start my garden", event: .gardenFinished, showsArrow: false))
+        #expect(chrome.quietTitle == nil)
+    }
+
+    @Test func `A paid entitlement sees no line under the grown garden`() {
+        #expect(chrome(.garden, isAuthorized: false, hasEntitlement: true).footnotes == [])
+    }
+
     @Test func `After a refusal she can ask again or use reminders only`() {
         let chrome = chrome(.refused, refusal: .notAllowed, isAuthorized: false)
         #expect(chrome.header == "Set it up")
@@ -221,6 +235,36 @@ struct BlockingRehearsalContentTests {
                 )
             }
         }
+    }
+
+    @Test func `Every garden demo key is translated in every shipped catalog`() {
+        let catalogs = AppLanguage.allCases.compactMap(\.catalogIdentifier)
+        #expect(catalogs.count == 44)
+
+        for identifier in catalogs {
+            let locale = Locale(identifier: identifier)
+            for key in GardenDemoCopyKey.allCases {
+                let value = key.string(locale: locale)
+                #expect(value != key.rawValue, "\(identifier) has no value for \(key.rawValue)")
+                #expect(!value.isEmpty, "\(identifier) is empty for \(key.rawValue)")
+            }
+            #expect(GardenDemoCopyKey.day.string(locale: locale).contains("%lld"), "\(identifier) drops the day from its title")
+        }
+    }
+
+    @Test func `The garden demo's words read with their numbers in English`() {
+        #expect(GardenDemoCopyKey.seedTitle.string(locale: english) == "You planted a seed.")
+        #expect(GardenDemoCopyKey.seedBody.formatted(60, locale: english) == "See what 60 days of check-ins grow.")
+        #expect(GardenDemoCopyKey.day.formatted(24, locale: english) == "Day 24.")
+        #expect(GardenDemoCopyKey.grownTitle.formatted(60, locale: english) == "60 days of check-ins.")
+        #expect(GardenDemoCopyKey.grownBody.formatted(1, locale: english) == "Yours starts today, with one shelf and 1 seed.")
+        #expect(GardenDemoCopyKey.plants.formatted(18, locale: english) == "18 plants")
+    }
+
+    @Test func `The garden demo's words read with their numbers in German`() {
+        let german = Locale(identifier: "de")
+        #expect(GardenDemoCopyKey.day.formatted(24, locale: german) == "Tag 24.")
+        #expect(GardenDemoCopyKey.seedBody.formatted(60, locale: german) == "Sieh, was aus 60 Tagen voller Häkchen wächst.")
     }
 
     @Test func `The catalog holds no rehearsal key the app does not read`() throws {

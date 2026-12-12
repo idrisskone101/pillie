@@ -458,6 +458,17 @@ struct Garden: Codable, Equatable {
     }
 }
 
+extension Garden {
+    /// A garden that is only looked at, as the onboarding sample is. It never settles a day, so
+    /// nothing in it grows or dries, and nobody saves it.
+    init(showing shelves: Int, plants: [Int: GardenPlant]) {
+        self.init()
+        shelvesBought = min(max(shelves, 1), GardenShelf.unlocks.count + 1) - 1
+        let pots = potCount
+        self.plants = plants.filter { $0.key < pots }
+    }
+}
+
 private extension GardenChange.WaterSource {
     var recoverReason: GardenChange.RecoverReason {
         switch self {

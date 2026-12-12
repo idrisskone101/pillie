@@ -6119,6 +6119,203 @@
       "en": "Your garden is paused until you have Pillie Plus.",
       "de": "Dein Garten pausiert, bis du Pillie Plus hast.",
       "it": "Il tuo giardino è in pausa finché non hai Pillie Plus."
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Localizable",
+      "key": "onboarding.garden_demo.eyebrow",
+      "create": true,
+      "comment": "Garden demo in onboarding: header over the sample garden [standard]",
+      "en": "Every check-in grows a garden",
+      "de": "Jedes Häkchen lässt einen Garten wachsen",
+      "it": "Ogni conferma fa crescere un giardino"
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Localizable",
+      "key": "onboarding.garden_demo.wall.title",
+      "create": true,
+      "comment": "Garden demo title once the sample garden has grown; %lld is how many days of check-ins grew it (60) [standard]",
+      "en": {
+        "one": "%lld day of check-ins.",
+        "other": "%lld days of check-ins."
+      },
+      "de": {
+        "one": "%lld Tag voller Häkchen.",
+        "other": "%lld Tage voller Häkchen."
+      },
+      "it": {
+        "one": "%lld giorno di conferme.",
+        "many": "%lld giorni di conferme.",
+        "other": "%lld giorni di conferme."
+      }
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Localizable",
+      "key": "onboarding.garden_demo.chip.sample",
+      "create": true,
+      "comment": "Small note above the button under the sample garden, so she knows it is not hers [standard]",
+      "en": "Sample garden",
+      "de": "Beispielgarten",
+      "it": "Giardino di esempio"
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Localizable",
+      "key": "onboarding.garden_demo.plants",
+      "create": true,
+      "comment": "VoiceOver count of plants in the sample garden; %lld is the count [standard]",
+      "en": {
+        "one": "%lld plant",
+        "other": "%lld plants"
+      },
+      "de": {
+        "one": "%lld Pflanze",
+        "other": "%lld Pflanzen"
+      },
+      "it": {
+        "one": "%lld pianta",
+        "many": "%lld piante",
+        "other": "%lld piante"
+      }
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Localizable",
+      "key": "onboarding.garden_demo.yours.cta",
+      "create": true,
+      "comment": "Garden demo button on the grown garden: starts her garden and goes on with onboarding [standard]",
+      "en": "Start my garden",
+      "de": "Meinen Garten starten",
+      "it": "Inizia il mio giardino"
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Localizable",
+      "key": "onboarding.garden_demo.seed.title",
+      "create": true,
+      "comment": "Garden demo title, one line: her check-ins plant seeds, and this one planted the first in her first pot. Short in every language [standard]",
+      "en": "You planted a seed.",
+      "de": "Du hast einen Samen gepflanzt.",
+      "it": "Hai piantato un seme."
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Localizable",
+      "key": "onboarding.garden_demo.seed.body",
+      "create": true,
+      "comment": "Garden demo line under the seed title; %lld is how many days of check-ins the sample shows (60) [standard]",
+      "en": {
+        "one": "See what %lld day of check-ins grows.",
+        "other": "See what %lld days of check-ins grow."
+      },
+      "de": {
+        "one": "Sieh, was aus %lld Tag voller Häkchen wächst.",
+        "other": "Sieh, was aus %lld Tagen voller Häkchen wächst."
+      },
+      "it": {
+        "many": "Guarda cosa fanno crescere %lld giorni di conferme.",
+        "one": "Guarda cosa fa crescere %lld giorno di conferme.",
+        "other": "Guarda cosa fanno crescere %lld giorni di conferme."
+      }
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Localizable",
+      "key": "onboarding.garden_demo.show_me",
+      "create": true,
+      "comment": "Garden demo button that plays the sample garden growing [standard]",
+      "en": "Show me",
+      "de": "Zeig es mir",
+      "it": "Fammi vedere"
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Localizable",
+      "key": "onboarding.garden_demo.day",
+      "create": true,
+      "comment": "Garden demo title counting the days while the sample garden grows; %lld is the day (1 to 60) [standard]",
+      "en": "Day %lld.",
+      "de": "Tag %lld.",
+      "it": "Giorno %lld."
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Localizable",
+      "key": "onboarding.garden_demo.playing.body",
+      "create": true,
+      "comment": "Garden demo line while the sample garden grows by itself [standard]",
+      "en": "Keep checking in. It keeps growing.",
+      "de": "Bleib dran. Dein Garten wächst weiter.",
+      "it": "Continua a confermare. Il giardino continua a crescere."
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Localizable",
+      "key": "onboarding.garden_demo.grown.body",
+      "create": true,
+      "comment": "Garden demo line on the grown garden; %lld is how many seeds her own garden starts with (5) [standard]",
+      "en": {
+        "one": "Yours starts today, with one shelf and %lld seed.",
+        "other": "Yours starts today, with one shelf and %lld seeds."
+      },
+      "de": "Deiner beginnt heute, mit einem Regal und %lld Samen.",
+      "it": {
+        "many": "Il tuo inizia oggi, con una mensola e %lld semi.",
+        "one": "Il tuo inizia oggi, con una mensola e %lld seme.",
+        "other": "Il tuo inizia oggi, con una mensola e %lld semi."
+      }
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Localizable",
+      "key": "onboarding.garden_demo.skip",
+      "create": true,
+      "comment": "Garden demo button that skips to the end of the sample garden growing [standard]",
+      "en": "Skip",
+      "de": "Überspringen",
+      "it": "Salta"
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Commerce",
+      "key": "onboarding.garden_demo.trial_line",
+      "create": true,
+      "comment": "Line above Start my garden at the end of the onboarding garden demo: the garden is part of Pillie Plus, which the reverse trial gives free. %lld is the trial days left, counted in calendar days [trial granted]",
+      "en": {
+        "one": "Part of Pillie Plus, free for your next %lld day.",
+        "other": "Part of Pillie Plus, free for your next %lld days."
+      },
+      "de": {
+        "one": "Teil von Pillie Plus, den nächsten %lld Tag gratis.",
+        "other": "Teil von Pillie Plus, die nächsten %lld Tage gratis."
+      },
+      "it": {
+        "one": "Fa parte di Pillie Plus, gratis per il prossimo %lld giorno.",
+        "many": "Fa parte di Pillie Plus, gratis per i prossimi %lld giorni.",
+        "other": "Fa parte di Pillie Plus, gratis per i prossimi %lld giorni."
+      }
+    },
+    {
+      "issue": "garden-demo",
+      "table": "Commerce",
+      "key": "onboarding.garden_demo.trial_line.active_days",
+      "create": true,
+      "comment": "Line above Start my garden at the end of the onboarding garden demo: the garden is part of Pillie Plus, which the reverse trial gives free. %lld is the trial length in active days [trial granted] Active-day install (ENG-242): the trial counts hormone-active days.",
+      "en": {
+        "one": "Part of Pillie Plus, free for your next %lld active day.",
+        "other": "Part of Pillie Plus, free for your next %lld active days."
+      },
+      "de": {
+        "one": "Teil von Pillie Plus, den nächsten %lld aktiven Tag gratis.",
+        "other": "Teil von Pillie Plus, die nächsten %lld aktiven Tage gratis."
+      },
+      "it": {
+        "one": "Fa parte di Pillie Plus, gratis per il prossimo %lld giorno attivo.",
+        "many": "Fa parte di Pillie Plus, gratis per i prossimi %lld giorni attivi.",
+        "other": "Fa parte di Pillie Plus, gratis per i prossimi %lld giorni attivi."
+      }
     }
   ]
 }

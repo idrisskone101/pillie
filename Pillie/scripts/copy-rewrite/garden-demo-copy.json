@@ -1,0 +1,1480 @@
+{
+  "_comment": "Garden demo at the end of the app-blocking step, after her picks or her choice of reminders only: she planted a seed, the sample garden grows 60 days in a few seconds, then hers starts. Applied by apply-garden-demo-copy.py. Values follow the keys order; a dict is plural categories.",
+  "keys": [
+    "onboarding.garden_demo.eyebrow",
+    "onboarding.garden_demo.wall.title",
+    "onboarding.garden_demo.chip.sample",
+    "onboarding.garden_demo.plants",
+    "onboarding.garden_demo.yours.cta",
+    "onboarding.garden_demo.seed.title",
+    "onboarding.garden_demo.seed.body",
+    "onboarding.garden_demo.show_me",
+    "onboarding.garden_demo.day",
+    "onboarding.garden_demo.playing.body",
+    "onboarding.garden_demo.grown.body",
+    "onboarding.garden_demo.skip"
+  ],
+  "comments": {
+    "onboarding.garden_demo.eyebrow": "Garden demo in onboarding: header over the sample garden [standard]",
+    "onboarding.garden_demo.wall.title": "Garden demo title once the sample garden has grown; %lld is how many days of check-ins grew it (60) [standard]",
+    "onboarding.garden_demo.chip.sample": "Small note above the button under the sample garden, so she knows it is not hers [standard]",
+    "onboarding.garden_demo.plants": "VoiceOver count of plants in the sample garden; %lld is the count [standard]",
+    "onboarding.garden_demo.yours.cta": "Garden demo button on the grown garden: starts her garden and goes on with onboarding [standard]",
+    "onboarding.garden_demo.seed.title": "Garden demo title, one line: her check-ins plant seeds, and this one planted the first in her first pot. Short in every language [standard]",
+    "onboarding.garden_demo.seed.body": "Garden demo line under the seed title; %lld is how many days of check-ins the sample shows (60) [standard]",
+    "onboarding.garden_demo.show_me": "Garden demo button that plays the sample garden growing [standard]",
+    "onboarding.garden_demo.day": "Garden demo title counting the days while the sample garden grows; %lld is the day (1 to 60) [standard]",
+    "onboarding.garden_demo.playing.body": "Garden demo line while the sample garden grows by itself [standard]",
+    "onboarding.garden_demo.grown.body": "Garden demo line on the grown garden; %lld is how many seeds her own garden starts with (5) [standard]",
+    "onboarding.garden_demo.skip": "Garden demo button that skips to the end of the sample garden growing [standard]"
+  },
+  "locales": {
+    "en": [
+      "Every check-in grows a garden",
+      {
+        "one": "%lld day of check-ins.",
+        "other": "%lld days of check-ins."
+      },
+      "Sample garden",
+      {
+        "one": "%lld plant",
+        "other": "%lld plants"
+      },
+      "Start my garden",
+      "You planted a seed.",
+      {
+        "one": "See what %lld day of check-ins grows.",
+        "other": "See what %lld days of check-ins grow."
+      },
+      "Show me",
+      "Day %lld.",
+      "Keep checking in. It keeps growing.",
+      {
+        "one": "Yours starts today, with one shelf and %lld seed.",
+        "other": "Yours starts today, with one shelf and %lld seeds."
+      },
+      "Skip"
+    ],
+    "ar": [
+      "كل تسجيل يُنمي حديقة",
+      {
+        "zero": "%lld يوم من التسجيلات.",
+        "one": "%lld يوم من التسجيلات.",
+        "two": "يومان من التسجيلات.",
+        "few": "%lld أيام من التسجيلات.",
+        "many": "%lld يومًا من التسجيلات.",
+        "other": "%lld يوم من التسجيلات."
+      },
+      "حديقة للتجربة",
+      {
+        "zero": "%lld نبتة",
+        "one": "نبتة واحدة",
+        "two": "نبتتان",
+        "few": "%lld نباتات",
+        "many": "%lld نبتة",
+        "other": "%lld نبتة"
+      },
+      "ابدئي حديقتي",
+      "لقد زرعتِ بذرة.",
+      {
+        "few": "شاهدي ما ينمو مع %lld أيام من التسجيلات.",
+        "many": "شاهدي ما ينمو مع %lld يومًا من التسجيلات.",
+        "one": "شاهدي ما ينمو مع %lld يوم من التسجيلات.",
+        "other": "شاهدي ما ينمو مع %lld يوم من التسجيلات.",
+        "two": "شاهدي ما ينمو مع يومين من التسجيلات.",
+        "zero": "شاهدي ما ينمو مع %lld يوم من التسجيلات."
+      },
+      "أريني",
+      "اليوم %lld.",
+      "واصلي التسجيل. وستواصل النمو.",
+      {
+        "few": "حديقتكِ تبدأ اليوم، برف واحد و%lld بذور.",
+        "many": "حديقتكِ تبدأ اليوم، برف واحد و%lld بذرة.",
+        "one": "حديقتكِ تبدأ اليوم، برف واحد وبذرة واحدة.",
+        "other": "حديقتكِ تبدأ اليوم، برف واحد و%lld بذرة.",
+        "two": "حديقتكِ تبدأ اليوم، برف واحد وبذرتين.",
+        "zero": "حديقتكِ تبدأ اليوم، برف واحد و%lld بذرة."
+      },
+      "تخطي"
+    ],
+    "bn": [
+      "প্রতিটি টিকে একটি বাগান বেড়ে ওঠে",
+      "%lld দিনের টিক।",
+      "নমুনা বাগান",
+      "%lld টি গাছ",
+      "আমার বাগান শুরু করুন",
+      "আপনি একটি বীজ বুনলেন।",
+      "দেখুন %lld দিনের টিকে কী বেড়ে ওঠে।",
+      "দেখান",
+      "দিন %lld।",
+      "টিক দিতে থাকুন। বাগান বাড়তেই থাকবে।",
+      "আপনারটা আজ শুরু, একটি তাক আর %lld টি বীজ নিয়ে।",
+      "এড়িয়ে যান"
+    ],
+    "ca": [
+      "Cada confirmació fa créixer un jardí",
+      {
+        "one": "%lld dia de confirmacions.",
+        "many": "%lld dies de confirmacions.",
+        "other": "%lld dies de confirmacions."
+      },
+      "Jardí d’exemple",
+      {
+        "one": "%lld planta",
+        "many": "%lld plantes",
+        "other": "%lld plantes"
+      },
+      "Començar el meu jardí",
+      "Has plantat una llavor.",
+      {
+        "many": "Mira què fan créixer %lld dies de confirmacions.",
+        "one": "Mira què fa créixer %lld dia de confirmacions.",
+        "other": "Mira què fan créixer %lld dies de confirmacions."
+      },
+      "Mostra-m’ho",
+      "Dia %lld.",
+      "Segueix confirmant. El jardí no para de créixer.",
+      {
+        "many": "El teu comença avui, amb un prestatge i %lld llavors.",
+        "one": "El teu comença avui, amb un prestatge i %lld llavor.",
+        "other": "El teu comença avui, amb un prestatge i %lld llavors."
+      },
+      "Saltar"
+    ],
+    "cs": [
+      "Každé odškrtnutí pěstuje zahradu",
+      {
+        "one": "%lld den odškrtnutí.",
+        "few": "%lld dny odškrtnutí.",
+        "many": "%lld dne odškrtnutí.",
+        "other": "%lld dní odškrtnutí."
+      },
+      "Ukázková zahrada",
+      {
+        "one": "%lld rostlina",
+        "few": "%lld rostliny",
+        "many": "%lld rostliny",
+        "other": "%lld rostlin"
+      },
+      "Založit moji zahradu",
+      "Zasadila jsi semínko.",
+      {
+        "few": "Podívej, co vyroste za %lld dny odškrtnutí.",
+        "many": "Podívej, co vyroste za %lld dne odškrtnutí.",
+        "one": "Podívej, co vyroste za %lld den odškrtnutí.",
+        "other": "Podívej, co vyroste za %lld dní odškrtnutí."
+      },
+      "Ukaž mi to",
+      "Den %lld.",
+      "Odškrtávej dál. Zahrada poroste dál.",
+      {
+        "few": "Tvoje začíná dnes, s jednou policí a %lld semínky.",
+        "many": "Tvoje začíná dnes, s jednou policí a %lld semínky.",
+        "one": "Tvoje začíná dnes, s jednou policí a %lld semínkem.",
+        "other": "Tvoje začíná dnes, s jednou policí a %lld semínky."
+      },
+      "Přeskočit"
+    ],
+    "da": [
+      "Hvert kryds får en have til at gro",
+      {
+        "one": "%lld dag med kryds.",
+        "other": "%lld dage med kryds."
+      },
+      "Eksempelhave",
+      {
+        "one": "%lld plante",
+        "other": "%lld planter"
+      },
+      "Start min have",
+      "Du har plantet et frø.",
+      {
+        "one": "Se, hvad %lld dag med kryds får til at gro.",
+        "other": "Se, hvad %lld dage med kryds får til at gro."
+      },
+      "Vis mig det",
+      "Dag %lld.",
+      "Bliv ved med at krydse af. Haven bliver ved med at gro.",
+      "Din starter i dag, med én hylde og %lld frø.",
+      "Spring over"
+    ],
+    "de": [
+      "Jedes Häkchen lässt einen Garten wachsen",
+      {
+        "one": "%lld Tag voller Häkchen.",
+        "other": "%lld Tage voller Häkchen."
+      },
+      "Beispielgarten",
+      {
+        "one": "%lld Pflanze",
+        "other": "%lld Pflanzen"
+      },
+      "Meinen Garten starten",
+      "Du hast einen Samen gepflanzt.",
+      {
+        "one": "Sieh, was aus %lld Tag voller Häkchen wächst.",
+        "other": "Sieh, was aus %lld Tagen voller Häkchen wächst."
+      },
+      "Zeig es mir",
+      "Tag %lld.",
+      "Bleib dran. Dein Garten wächst weiter.",
+      "Deiner beginnt heute, mit einem Regal und %lld Samen.",
+      "Überspringen"
+    ],
+    "el": [
+      "Κάθε σημείωση μεγαλώνει έναν κήπο",
+      {
+        "one": "%lld μέρα σημειώσεων.",
+        "other": "%lld μέρες σημειώσεων."
+      },
+      "Κήπος για δείγμα",
+      {
+        "one": "%lld φυτό",
+        "other": "%lld φυτά"
+      },
+      "Ξεκίνα τον κήπο μου",
+      "Φύτεψες έναν σπόρο.",
+      {
+        "one": "Δες τι μεγαλώνει σε %lld μέρα σημειώσεων.",
+        "other": "Δες τι μεγαλώνει σε %lld μέρες σημειώσεων."
+      },
+      "Δείξε μου",
+      "Μέρα %lld.",
+      "Συνέχισε να σημειώνεις. Ο κήπος συνεχίζει να μεγαλώνει.",
+      {
+        "one": "Ο δικός σου ξεκινά σήμερα, με ένα ράφι και %lld σπόρο.",
+        "other": "Ο δικός σου ξεκινά σήμερα, με ένα ράφι και %lld σπόρους."
+      },
+      "Παράλειψη"
+    ],
+    "es": [
+      "Cada día que marcas hace crecer un jardín",
+      {
+        "one": "%lld día marcado.",
+        "many": "%lld días marcados.",
+        "other": "%lld días marcados."
+      },
+      "Jardín de ejemplo",
+      {
+        "one": "%lld planta",
+        "many": "%lld plantas",
+        "other": "%lld plantas"
+      },
+      "Empezar mi jardín",
+      "Plantaste una semilla.",
+      {
+        "many": "Mira lo que crece con %lld días marcados.",
+        "one": "Mira lo que crece con %lld día marcado.",
+        "other": "Mira lo que crece con %lld días marcados."
+      },
+      "Muéstramelo",
+      "Día %lld.",
+      "Sigue marcando. El jardín no deja de crecer.",
+      {
+        "many": "El tuyo empieza hoy, con un estante y %lld semillas.",
+        "one": "El tuyo empieza hoy, con un estante y %lld semilla.",
+        "other": "El tuyo empieza hoy, con un estante y %lld semillas."
+      },
+      "Omitir"
+    ],
+    "fi": [
+      "Jokainen kuittaus kasvattaa puutarhaa",
+      {
+        "one": "%lld päivä kuittauksia.",
+        "other": "%lld päivää kuittauksia."
+      },
+      "Esimerkkipuutarha",
+      {
+        "one": "%lld kasvi",
+        "other": "%lld kasvia"
+      },
+      "Aloita puutarhani",
+      "Istutit siemenen.",
+      "Katso, mitä %lld päivän kuittaukset kasvattavat.",
+      "Näytä",
+      "Päivä %lld.",
+      "Jatka kuittaamista. Puutarha kasvaa yhä.",
+      {
+        "one": "Sinun alkaa tänään: yksi hylly ja %lld siemen.",
+        "other": "Sinun alkaa tänään: yksi hylly ja %lld siementä."
+      },
+      "Ohita"
+    ],
+    "fr": [
+      "Chaque validation fait pousser un jardin",
+      {
+        "one": "%lld jour de validations.",
+        "many": "%lld jours de validations.",
+        "other": "%lld jours de validations."
+      },
+      "Jardin d’exemple",
+      {
+        "one": "%lld plante",
+        "many": "%lld plantes",
+        "other": "%lld plantes"
+      },
+      "Commencer mon jardin",
+      "Tu as planté une graine.",
+      {
+        "many": "Découvre ce que font pousser %lld jours de validations.",
+        "one": "Découvre ce que fait pousser %lld jour de validations.",
+        "other": "Découvre ce que font pousser %lld jours de validations."
+      },
+      "Montre-moi",
+      "Jour %lld.",
+      "Continue de valider. Le jardin continue de pousser.",
+      {
+        "many": "Le tien commence aujourd’hui, avec une étagère et %lld graines.",
+        "one": "Le tien commence aujourd’hui, avec une étagère et %lld graine.",
+        "other": "Le tien commence aujourd’hui, avec une étagère et %lld graines."
+      },
+      "Passer"
+    ],
+    "gu": [
+      "દરેક નોંધથી બગીચો ઊગે છે",
+      "%lld દિવસની નોંધ.",
+      "નમૂનાનો બગીચો",
+      "%lld છોડ",
+      "મારો બગીચો શરૂ કરો",
+      "તમે એક બીજ વાવ્યું.",
+      "જુઓ %lld દિવસની નોંધથી શું ઊગે છે.",
+      "મને બતાવો",
+      "દિવસ %lld.",
+      "નોંધ કરતા રહો. બગીચો વધતો રહેશે.",
+      "તમારો આજથી શરૂ થાય છે, એક છાજલી અને %lld બીજ સાથે.",
+      "છોડો"
+    ],
+    "hi": [
+      "हर एंट्री से एक बगीचा बढ़ता है",
+      {
+        "one": "%lld दिन की एंट्री।",
+        "other": "%lld दिनों की एंट्री।"
+      },
+      "नमूना बगीचा",
+      {
+        "one": "%lld पौधा",
+        "other": "%lld पौधे"
+      },
+      "मेरा बगीचा शुरू करें",
+      "आपने एक बीज बोया।",
+      {
+        "one": "देखें %lld दिन की एंट्री से क्या उगता है।",
+        "other": "देखें %lld दिनों की एंट्री से क्या उगता है।"
+      },
+      "मुझे दिखाएँ",
+      "दिन %lld।",
+      "एंट्री करते रहें। बगीचा बढ़ता रहेगा।",
+      {
+        "one": "आपका आज से शुरू होता है, एक शेल्फ़ और %lld बीज के साथ।",
+        "other": "आपका आज से शुरू होता है, एक शेल्फ़ और %lld बीजों के साथ।"
+      },
+      "छोड़ें"
+    ],
+    "hr": [
+      "Svako javljanje uzgaja vrt",
+      {
+        "one": "%lld dan javljanja.",
+        "few": "%lld dana javljanja.",
+        "other": "%lld dana javljanja."
+      },
+      "Primjer vrta",
+      {
+        "one": "%lld biljka",
+        "few": "%lld biljke",
+        "other": "%lld biljaka"
+      },
+      "Započni moj vrt",
+      "Posadila si sjemenku.",
+      {
+        "few": "Pogledaj što izraste za %lld dana javljanja.",
+        "one": "Pogledaj što izraste za %lld dan javljanja.",
+        "other": "Pogledaj što izraste za %lld dana javljanja."
+      },
+      "Pokaži mi",
+      "Dan %lld.",
+      "Nastavi se javljati. Vrt nastavlja rasti.",
+      {
+        "few": "Tvoj počinje danas, s jednom policom i %lld sjemenke.",
+        "one": "Tvoj počinje danas, s jednom policom i %lld sjemenkom.",
+        "other": "Tvoj počinje danas, s jednom policom i %lld sjemenki."
+      },
+      "Preskoči"
+    ],
+    "hu": [
+      "Minden kipipálás kertet növeszt",
+      "%lld napnyi kipipálás.",
+      "Mintakert",
+      "%lld növény",
+      "Elkezdem a kertem",
+      "Elültettél egy magot.",
+      "Nézd meg, mi nő ki %lld napnyi kipipálásból.",
+      "Mutasd",
+      "%lld. nap.",
+      "Pipálj tovább. A kert tovább nő.",
+      "A tiéd ma kezdődik, egy polccal és %lld maggal.",
+      "Kihagyás"
+    ],
+    "id": [
+      "Setiap check-in menumbuhkan taman",
+      "%lld hari check-in.",
+      "Contoh taman",
+      "%lld tanaman",
+      "Mulai tamanku",
+      "Kamu menanam satu benih.",
+      "Lihat apa yang tumbuh dari %lld hari check-in.",
+      "Tunjukkan",
+      "Hari ke-%lld.",
+      "Terus check-in. Tamannya terus tumbuh.",
+      "Tamanmu mulai hari ini, dengan satu rak dan %lld benih.",
+      "Lewati"
+    ],
+    "it": [
+      "Ogni conferma fa crescere un giardino",
+      {
+        "one": "%lld giorno di conferme.",
+        "many": "%lld giorni di conferme.",
+        "other": "%lld giorni di conferme."
+      },
+      "Giardino di esempio",
+      {
+        "one": "%lld pianta",
+        "many": "%lld piante",
+        "other": "%lld piante"
+      },
+      "Inizia il mio giardino",
+      "Hai piantato un seme.",
+      {
+        "many": "Guarda cosa fanno crescere %lld giorni di conferme.",
+        "one": "Guarda cosa fa crescere %lld giorno di conferme.",
+        "other": "Guarda cosa fanno crescere %lld giorni di conferme."
+      },
+      "Fammi vedere",
+      "Giorno %lld.",
+      "Continua a confermare. Il giardino continua a crescere.",
+      {
+        "many": "Il tuo inizia oggi, con una mensola e %lld semi.",
+        "one": "Il tuo inizia oggi, con una mensola e %lld seme.",
+        "other": "Il tuo inizia oggi, con una mensola e %lld semi."
+      },
+      "Salta"
+    ],
+    "ja": [
+      "記録するたびに、ガーデンが育つ",
+      "%lld日分の記録。",
+      "サンプルのガーデン",
+      "%lld株",
+      "ガーデンを始める",
+      "種をひとつまきました。",
+      "%lld日分の記録で何が育つか見てみましょう。",
+      "見てみる",
+      "%lld日目。",
+      "記録を続ければ、どんどん育ちます。",
+      "あなたのガーデンは今日から。棚がひとつ、種が%lld個。",
+      "スキップ"
+    ],
+    "kn": [
+      "ಪ್ರತಿ ದಾಖಲಿನಿಂದ ತೋಟ ಬೆಳೆಯುತ್ತದೆ",
+      {
+        "one": "%lld ದಿನದ ದಾಖಲುಗಳು.",
+        "other": "%lld ದಿನಗಳ ದಾಖಲುಗಳು."
+      },
+      "ಮಾದರಿ ತೋಟ",
+      {
+        "one": "%lld ಗಿಡ",
+        "other": "%lld ಗಿಡಗಳು"
+      },
+      "ನನ್ನ ತೋಟ ಶುರು ಮಾಡಿ",
+      "ನೀವು ಒಂದು ಬೀಜ ನೆಟ್ಟಿರಿ.",
+      {
+        "one": "%lld ದಿನದ ದಾಖಲುಗಳಿಂದ ಏನು ಬೆಳೆಯುತ್ತದೆ ನೋಡಿ.",
+        "other": "%lld ದಿನಗಳ ದಾಖಲುಗಳಿಂದ ಏನು ಬೆಳೆಯುತ್ತದೆ ನೋಡಿ."
+      },
+      "ನನಗೆ ತೋರಿಸಿ",
+      "ದಿನ %lld.",
+      "ದಾಖಲಿಸುತ್ತಾ ಇರಿ. ತೋಟ ಬೆಳೆಯುತ್ತಲೇ ಇರುತ್ತದೆ.",
+      {
+        "one": "ನಿಮ್ಮದು ಇಂದೇ ಶುರು, ಒಂದು ಕಪಾಟು ಮತ್ತು %lld ಬೀಜದೊಂದಿಗೆ.",
+        "other": "ನಿಮ್ಮದು ಇಂದೇ ಶುರು, ಒಂದು ಕಪಾಟು ಮತ್ತು %lld ಬೀಜಗಳೊಂದಿಗೆ."
+      },
+      "ಬಿಟ್ಟುಬಿಡಿ"
+    ],
+    "ko": [
+      "체크할 때마다 정원이 자라요",
+      "%lld일 동안의 체크.",
+      "샘플 정원",
+      "식물 %lld개",
+      "내 정원 시작하기",
+      "씨앗 하나를 심었어요.",
+      "%lld일 동안 체크하면 무엇이 자라는지 보세요.",
+      "보여 주세요",
+      "%lld일째.",
+      "계속 체크하세요. 정원도 계속 자라요.",
+      "내 정원은 오늘부터예요. 선반 하나와 씨앗 %lld개로 시작해요.",
+      "건너뛰기"
+    ],
+    "ml": [
+      "ഓരോ രേഖപ്പെടുത്തലും ഒരു പൂന്തോട്ടം വളർത്തുന്നു",
+      "%lld ദിവസത്തെ രേഖപ്പെടുത്തലുകൾ.",
+      "മാതൃകാ പൂന്തോട്ടം",
+      {
+        "one": "%lld ചെടി",
+        "other": "%lld ചെടികൾ"
+      },
+      "എന്റെ പൂന്തോട്ടം തുടങ്ങൂ",
+      "നിങ്ങൾ ഒരു വിത്ത് നട്ടു.",
+      "%lld ദിവസത്തെ രേഖപ്പെടുത്തലുകൾ എന്തു വളർത്തുമെന്ന് കാണൂ.",
+      "കാണിക്കൂ",
+      "ദിവസം %lld.",
+      "രേഖപ്പെടുത്തുന്നത് തുടരൂ. പൂന്തോട്ടം വളർന്നുകൊണ്ടേയിരിക്കും.",
+      {
+        "one": "നിങ്ങളുടേത് ഇന്ന് തുടങ്ങുന്നു, ഒരു ഷെൽഫും %lld വിത്തുമായി.",
+        "other": "നിങ്ങളുടേത് ഇന്ന് തുടങ്ങുന്നു, ഒരു ഷെൽഫും %lld വിത്തുകളുമായി."
+      },
+      "ഒഴിവാക്കുക"
+    ],
+    "mr": [
+      "प्रत्येक नोंदीने बाग वाढते",
+      {
+        "one": "%lld दिवसाच्या नोंदी.",
+        "other": "%lld दिवसांच्या नोंदी."
+      },
+      "नमुना बाग",
+      {
+        "one": "%lld रोप",
+        "other": "%lld रोपं"
+      },
+      "माझी बाग सुरू करा",
+      "तुम्ही एक बी पेरले.",
+      {
+        "one": "%lld दिवसाच्या नोंदींनी काय वाढते ते पाहा.",
+        "other": "%lld दिवसांच्या नोंदींनी काय वाढते ते पाहा."
+      },
+      "मला दाखवा",
+      "दिवस %lld.",
+      "नोंद करत राहा. बाग वाढत राहील.",
+      "तुमची आजपासून सुरू होते, एक शेल्फ आणि %lld बियांसह.",
+      "वगळा"
+    ],
+    "ms": [
+      "Setiap pengesahan menumbuhkan taman",
+      "%lld hari pengesahan.",
+      "Contoh taman",
+      "%lld pokok",
+      "Mulakan taman saya",
+      "Anda telah menanam sebiji benih.",
+      "Lihat apa yang tumbuh daripada %lld hari pengesahan.",
+      "Tunjukkan",
+      "Hari ke-%lld.",
+      "Teruskan pengesahan. Taman terus membesar.",
+      "Taman kamu bermula hari ini, dengan satu rak dan %lld benih.",
+      "Langkau"
+    ],
+    "nb": [
+      "Hver avkrysning får en hage til å gro",
+      {
+        "one": "%lld dag med avkrysninger.",
+        "other": "%lld dager med avkrysninger."
+      },
+      "Eksempelhage",
+      {
+        "one": "%lld plante",
+        "other": "%lld planter"
+      },
+      "Start hagen min",
+      "Du har plantet et frø.",
+      {
+        "one": "Se hva %lld dag med avkrysninger får til å gro.",
+        "other": "Se hva %lld dager med avkrysninger får til å gro."
+      },
+      "Vis meg",
+      "Dag %lld.",
+      "Fortsett å krysse av. Hagen fortsetter å gro.",
+      "Din starter i dag, med én hylle og %lld frø.",
+      "Hopp over"
+    ],
+    "nl": [
+      "Elk vinkje laat een tuin groeien",
+      {
+        "one": "%lld dag vol vinkjes.",
+        "other": "%lld dagen vol vinkjes."
+      },
+      "Voorbeeldtuin",
+      {
+        "one": "%lld plant",
+        "other": "%lld planten"
+      },
+      "Start mijn tuin",
+      "Je hebt een zaadje geplant.",
+      {
+        "one": "Kijk wat %lld dag vol vinkjes laat groeien.",
+        "other": "Kijk wat %lld dagen vol vinkjes laten groeien."
+      },
+      "Laat zien",
+      "Dag %lld.",
+      "Blijf afvinken. De tuin blijft groeien.",
+      {
+        "one": "De jouwe begint vandaag, met één plank en %lld zaadje.",
+        "other": "De jouwe begint vandaag, met één plank en %lld zaadjes."
+      },
+      "Overslaan"
+    ],
+    "or": [
+      "ପ୍ରତି ଦର୍ଜରେ ଏକ ବଗିଚା ବଢ଼େ",
+      "%lld ଦିନର ଦର୍ଜ।",
+      "ନମୁନା ବଗିଚା",
+      "%lld ଟି ଗଛ",
+      "ମୋ ବଗିଚା ଆରମ୍ଭ କରନ୍ତୁ",
+      "ଆପଣ ଗୋଟିଏ ମଞ୍ଜି ବୁଣିଲେ।",
+      "ଦେଖନ୍ତୁ %lld ଦିନର ଦର୍ଜରେ କଣ ବଢ଼େ।",
+      "ମୋତେ ଦେଖାନ୍ତୁ",
+      "ଦିନ %lld।",
+      "ଦର୍ଜ କରୁଥାନ୍ତୁ। ବଗିଚା ବଢ଼ିଚାଲିବ।",
+      "ଆପଣଙ୍କର ଆଜିଠାରୁ ଆରମ୍ଭ, ଗୋଟିଏ ସେଲ୍ଫ ଓ %lld ଟି ମଞ୍ଜି ସହ।",
+      "ଛାଡ଼ନ୍ତୁ"
+    ],
+    "pa": [
+      "ਹਰ ਵਾਰ ਦਰਜ ਕਰਨ ਨਾਲ ਬਗੀਚਾ ਵਧਦਾ ਹੈ",
+      {
+        "one": "%lld ਦਿਨ ਦਰਜ ਕੀਤਾ।",
+        "other": "%lld ਦਿਨ ਦਰਜ ਕੀਤੇ।"
+      },
+      "ਨਮੂਨੇ ਦਾ ਬਗੀਚਾ",
+      {
+        "one": "%lld ਬੂਟਾ",
+        "other": "%lld ਬੂਟੇ"
+      },
+      "ਮੇਰਾ ਬਗੀਚਾ ਸ਼ੁਰੂ ਕਰੋ",
+      "ਤੁਸੀਂ ਇੱਕ ਬੀਜ ਬੀਜਿਆ।",
+      "ਦੇਖੋ %lld ਦਿਨ ਦਰਜ ਕਰਨ ਨਾਲ ਕੀ ਉੱਗਦਾ ਹੈ।",
+      "ਮੈਨੂੰ ਦਿਖਾਓ",
+      "ਦਿਨ %lld।",
+      "ਦਰਜ ਕਰਦੇ ਰਹੋ। ਬਗੀਚਾ ਵਧਦਾ ਰਹੇਗਾ।",
+      "ਤੁਹਾਡਾ ਅੱਜ ਤੋਂ ਸ਼ੁਰੂ, ਇੱਕ ਸ਼ੈਲਫ਼ ਅਤੇ %lld ਬੀਜਾਂ ਨਾਲ।",
+      "ਛੱਡੋ"
+    ],
+    "pl": [
+      "Każde odhaczenie hoduje ogród",
+      {
+        "one": "%lld dzień odhaczeń.",
+        "few": "%lld dni odhaczeń.",
+        "many": "%lld dni odhaczeń.",
+        "other": "%lld dnia odhaczeń."
+      },
+      "Przykładowy ogród",
+      {
+        "one": "%lld roślina",
+        "few": "%lld rośliny",
+        "many": "%lld roślin",
+        "other": "%lld rośliny"
+      },
+      "Zacznij mój ogród",
+      "Zasadziłaś nasionko.",
+      {
+        "few": "Zobacz, co wyrośnie z %lld dni odhaczeń.",
+        "many": "Zobacz, co wyrośnie z %lld dni odhaczeń.",
+        "one": "Zobacz, co wyrośnie z %lld dnia odhaczeń.",
+        "other": "Zobacz, co wyrośnie z %lld dni odhaczeń."
+      },
+      "Pokaż mi",
+      "Dzień %lld.",
+      "Odhaczaj dalej. Ogród dalej rośnie.",
+      {
+        "few": "Twój zaczyna się dziś: jedna półka i %lld nasiona.",
+        "many": "Twój zaczyna się dziś: jedna półka i %lld nasion.",
+        "one": "Twój zaczyna się dziś: jedna półka i %lld nasiono.",
+        "other": "Twój zaczyna się dziś: jedna półka i %lld nasiona."
+      },
+      "Pomiń"
+    ],
+    "pt-BR": [
+      "Cada registro faz um jardim crescer",
+      {
+        "one": "%lld dia de registros.",
+        "many": "%lld dias de registros.",
+        "other": "%lld dias de registros."
+      },
+      "Jardim de exemplo",
+      {
+        "one": "%lld planta",
+        "many": "%lld plantas",
+        "other": "%lld plantas"
+      },
+      "Começar meu jardim",
+      "Você plantou uma semente.",
+      {
+        "many": "Veja o que %lld dias de registros fazem crescer.",
+        "one": "Veja o que %lld dia de registros faz crescer.",
+        "other": "Veja o que %lld dias de registros fazem crescer."
+      },
+      "Me mostre",
+      "Dia %lld.",
+      "Continue registrando. O jardim continua crescendo.",
+      {
+        "many": "O seu começa hoje, com uma prateleira e %lld sementes.",
+        "one": "O seu começa hoje, com uma prateleira e %lld semente.",
+        "other": "O seu começa hoje, com uma prateleira e %lld sementes."
+      },
+      "Pular"
+    ],
+    "pt-PT": [
+      "Cada registo faz crescer um jardim",
+      {
+        "one": "%lld dia de registos.",
+        "many": "%lld dias de registos.",
+        "other": "%lld dias de registos."
+      },
+      "Jardim de exemplo",
+      {
+        "one": "%lld planta",
+        "many": "%lld plantas",
+        "other": "%lld plantas"
+      },
+      "Começar o meu jardim",
+      "Plantaste uma semente.",
+      {
+        "many": "Vê o que %lld dias de registos fazem crescer.",
+        "one": "Vê o que %lld dia de registos faz crescer.",
+        "other": "Vê o que %lld dias de registos fazem crescer."
+      },
+      "Mostra-me",
+      "Dia %lld.",
+      "Continua a registar. O jardim continua a crescer.",
+      {
+        "many": "O teu começa hoje, com uma prateleira e %lld sementes.",
+        "one": "O teu começa hoje, com uma prateleira e %lld semente.",
+        "other": "O teu começa hoje, com uma prateleira e %lld sementes."
+      },
+      "Saltar"
+    ],
+    "ro": [
+      "Fiecare bifare crește o grădină",
+      {
+        "one": "%lld zi de bifări.",
+        "few": "%lld zile de bifări.",
+        "other": "%lld de zile de bifări."
+      },
+      "Grădină de exemplu",
+      {
+        "one": "%lld plantă",
+        "few": "%lld plante",
+        "other": "%lld de plante"
+      },
+      "Pornește grădina mea",
+      "Ai plantat o sămânță.",
+      {
+        "few": "Vezi ce crește din %lld zile de bifări.",
+        "one": "Vezi ce crește din %lld zi de bifări.",
+        "other": "Vezi ce crește din %lld de zile de bifări."
+      },
+      "Arată-mi",
+      "Ziua %lld.",
+      "Bifează în continuare. Grădina tot crește.",
+      {
+        "few": "A ta începe azi, cu un raft și %lld semințe.",
+        "one": "A ta începe azi, cu un raft și %lld sămânță.",
+        "other": "A ta începe azi, cu un raft și %lld de semințe."
+      },
+      "Sari peste"
+    ],
+    "ru": [
+      "Каждая отметка растит сад",
+      {
+        "one": "%lld день отметок.",
+        "few": "%lld дня отметок.",
+        "many": "%lld дней отметок.",
+        "other": "%lld дня отметок."
+      },
+      "Пример сада",
+      {
+        "one": "%lld растение",
+        "few": "%lld растения",
+        "many": "%lld растений",
+        "other": "%lld растения"
+      },
+      "Начать мой сад",
+      "Ты посадила семечко.",
+      {
+        "few": "Посмотри, что вырастет за %lld дня отметок.",
+        "many": "Посмотри, что вырастет за %lld дней отметок.",
+        "one": "Посмотри, что вырастет за %lld день отметок.",
+        "other": "Посмотри, что вырастет за %lld дня отметок."
+      },
+      "Покажи",
+      "День %lld.",
+      "Продолжай отмечать. Сад продолжает расти.",
+      {
+        "few": "Твой начинается сегодня: одна полка и %lld семечка.",
+        "many": "Твой начинается сегодня: одна полка и %lld семечек.",
+        "one": "Твой начинается сегодня: одна полка и %lld семечко.",
+        "other": "Твой начинается сегодня: одна полка и %lld семечка."
+      },
+      "Пропустить"
+    ],
+    "sk": [
+      "Každé odškrtnutie pestuje záhradu",
+      {
+        "one": "%lld deň odškrtnutí.",
+        "few": "%lld dni odškrtnutí.",
+        "many": "%lld dňa odškrtnutí.",
+        "other": "%lld dní odškrtnutí."
+      },
+      "Ukážková záhrada",
+      {
+        "one": "%lld rastlina",
+        "few": "%lld rastliny",
+        "many": "%lld rastliny",
+        "other": "%lld rastlín"
+      },
+      "Založiť moju záhradu",
+      "Zasadila si semienko.",
+      {
+        "few": "Pozri, čo vyrastie za %lld dni odškrtnutí.",
+        "many": "Pozri, čo vyrastie za %lld dňa odškrtnutí.",
+        "one": "Pozri, čo vyrastie za %lld deň odškrtnutí.",
+        "other": "Pozri, čo vyrastie za %lld dní odškrtnutí."
+      },
+      "Ukáž mi to",
+      "Deň %lld.",
+      "Odškrtávaj ďalej. Záhrada rastie ďalej.",
+      {
+        "few": "Tvoja sa začína dnes, s jednou policou a %lld semienkami.",
+        "many": "Tvoja sa začína dnes, s jednou policou a %lld semienkami.",
+        "one": "Tvoja sa začína dnes, s jednou policou a %lld semienkom.",
+        "other": "Tvoja sa začína dnes, s jednou policou a %lld semienkami."
+      },
+      "Preskočiť"
+    ],
+    "sl": [
+      "Z vsako kljukico raste vrt",
+      {
+        "one": "%lld dan kljukic.",
+        "two": "%lld dneva kljukic.",
+        "few": "%lld dnevi kljukic.",
+        "other": "%lld dni kljukic."
+      },
+      "Primer vrta",
+      {
+        "one": "%lld rastlina",
+        "two": "%lld rastlini",
+        "few": "%lld rastline",
+        "other": "%lld rastlin"
+      },
+      "Začni moj vrt",
+      "Posadila si seme.",
+      {
+        "few": "Poglej, kaj zraste v %lld dneh kljukic.",
+        "one": "Poglej, kaj zraste v %lld dnevu kljukic.",
+        "other": "Poglej, kaj zraste v %lld dneh kljukic.",
+        "two": "Poglej, kaj zraste v %lld dneh kljukic."
+      },
+      "Pokaži mi",
+      "Dan %lld.",
+      "Kar naprej kljukaj. Vrt kar naprej raste.",
+      {
+        "few": "Tvoj se začne danes, z eno polico in %lld semeni.",
+        "one": "Tvoj se začne danes, z eno polico in %lld semenom.",
+        "other": "Tvoj se začne danes, z eno polico in %lld semeni.",
+        "two": "Tvoj se začne danes, z eno polico in %lld semenoma."
+      },
+      "Preskoči"
+    ],
+    "sv": [
+      "Varje bock får en trädgård att växa",
+      {
+        "one": "%lld dag med bockar.",
+        "other": "%lld dagar med bockar."
+      },
+      "Exempelträdgård",
+      {
+        "one": "%lld växt",
+        "other": "%lld växter"
+      },
+      "Starta min trädgård",
+      "Du har planterat ett frö.",
+      {
+        "one": "Se vad %lld dag med bockar får att växa.",
+        "other": "Se vad %lld dagar med bockar får att växa."
+      },
+      "Visa mig",
+      "Dag %lld.",
+      "Fortsätt bocka av. Trädgården fortsätter att växa.",
+      {
+        "one": "Din börjar i dag, med en hylla och %lld frö.",
+        "other": "Din börjar i dag, med en hylla och %lld frön."
+      },
+      "Hoppa över"
+    ],
+    "ta": [
+      "ஒவ்வொரு பதிவும் ஒரு தோட்டத்தை வளர்க்கிறது",
+      {
+        "one": "%lld நாளின் பதிவுகள்.",
+        "other": "%lld நாட்களின் பதிவுகள்."
+      },
+      "மாதிரித் தோட்டம்",
+      {
+        "one": "%lld செடி",
+        "other": "%lld செடிகள்"
+      },
+      "என் தோட்டத்தைத் தொடங்கு",
+      "நீங்கள் ஒரு விதையை நட்டீர்கள்.",
+      {
+        "one": "%lld நாளின் பதிவுகள் என்ன வளர்க்கும் என்று பாருங்கள்.",
+        "other": "%lld நாட்களின் பதிவுகள் என்ன வளர்க்கும் என்று பாருங்கள்."
+      },
+      "காட்டுங்கள்",
+      "நாள் %lld.",
+      "பதிவு செய்துகொண்டே இருங்கள். தோட்டம் வளர்ந்துகொண்டே இருக்கும்.",
+      {
+        "one": "உங்களுடையது இன்று தொடங்குகிறது, ஓர் அலமாரியும் %lld விதையும்.",
+        "other": "உங்களுடையது இன்று தொடங்குகிறது, ஓர் அலமாரியும் %lld விதைகளும்."
+      },
+      "தவிர்க்கவும்"
+    ],
+    "te": [
+      "ప్రతి నమోదుతో ఒక తోట పెరుగుతుంది",
+      {
+        "one": "%lld రోజు నమోదులు.",
+        "other": "%lld రోజుల నమోదులు."
+      },
+      "నమూనా తోట",
+      {
+        "one": "%lld మొక్క",
+        "other": "%lld మొక్కలు"
+      },
+      "నా తోట మొదలుపెట్టు",
+      "మీరు ఒక విత్తనం నాటారు.",
+      {
+        "one": "%lld రోజు నమోదులతో ఏం పెరుగుతుందో చూడండి.",
+        "other": "%lld రోజుల నమోదులతో ఏం పెరుగుతుందో చూడండి."
+      },
+      "చూపించండి",
+      "రోజు %lld.",
+      "నమోదు చేస్తూ ఉండండి. తోట పెరుగుతూనే ఉంటుంది.",
+      {
+        "one": "మీది ఈ రోజే మొదలవుతుంది, ఒక అర, %lld విత్తనంతో.",
+        "other": "మీది ఈ రోజే మొదలవుతుంది, ఒక అర, %lld విత్తనాలతో."
+      },
+      "దాటవేయండి"
+    ],
+    "th": [
+      "ทุกการเช็กอินทำให้สวนเติบโต",
+      "เช็กอิน %lld วัน",
+      "สวนตัวอย่าง",
+      "ต้นไม้ %lld ต้น",
+      "เริ่มสวนของฉัน",
+      "คุณปลูกเมล็ดไปหนึ่งเมล็ดแล้ว",
+      "มาดูว่าเช็กอิน %lld วันจะปลูกอะไรได้บ้าง",
+      "ดูเลย",
+      "วันที่ %lld",
+      "เช็กอินต่อไปนะ สวนจะโตขึ้นเรื่อยๆ",
+      "สวนของคุณเริ่มวันนี้ มีชั้นหนึ่งชั้นและเมล็ด %lld เมล็ด",
+      "ข้าม"
+    ],
+    "tr": [
+      "Her işaretleme bir bahçe büyütür",
+      "%lld günlük işaretleme.",
+      "Örnek bahçe",
+      "%lld bitki",
+      "Bahçemi başlat",
+      "Bir tohum ektin.",
+      "%lld günlük işaretlemenin neler büyüttüğünü gör.",
+      "Göster",
+      "%lld. gün.",
+      "İşaretlemeye devam et. Bahçe büyümeye devam ediyor.",
+      "Seninki bugün başlıyor: bir raf ve %lld tohum.",
+      "Atla"
+    ],
+    "uk": [
+      "Кожна відмітка вирощує сад",
+      {
+        "one": "%lld день відміток.",
+        "few": "%lld дні відміток.",
+        "many": "%lld днів відміток.",
+        "other": "%lld дня відміток."
+      },
+      "Приклад саду",
+      {
+        "one": "%lld рослина",
+        "few": "%lld рослини",
+        "many": "%lld рослин",
+        "other": "%lld рослини"
+      },
+      "Почати мій сад",
+      "Ти посадила насінину.",
+      {
+        "few": "Подивися, що виросте за %lld дні відміток.",
+        "many": "Подивися, що виросте за %lld днів відміток.",
+        "one": "Подивися, що виросте за %lld день відміток.",
+        "other": "Подивися, що виросте за %lld дня відміток."
+      },
+      "Покажи",
+      "День %lld.",
+      "Відмічай далі. Сад росте далі.",
+      {
+        "few": "Твій починається сьогодні: одна полиця і %lld насінини.",
+        "many": "Твій починається сьогодні: одна полиця і %lld насінин.",
+        "one": "Твій починається сьогодні: одна полиця і %lld насінина.",
+        "other": "Твій починається сьогодні: одна полиця і %lld насінини."
+      },
+      "Пропустити"
+    ],
+    "ur": [
+      "ہر اندراج سے ایک باغ بڑھتا ہے",
+      "%lld دن کے اندراج۔",
+      "نمونے کا باغ",
+      {
+        "one": "%lld پودا",
+        "other": "%lld پودے"
+      },
+      "میرا باغ شروع کریں",
+      "آپ نے ایک بیج بویا۔",
+      "دیکھیں %lld دن کے اندراج سے کیا اگتا ہے۔",
+      "مجھے دکھائیں",
+      "دن %lld۔",
+      "اندراج کرتے رہیں۔ باغ بڑھتا رہے گا۔",
+      "آپ کا آج سے شروع، ایک شیلف اور %lld بیجوں کے ساتھ۔",
+      "چھوڑیں"
+    ],
+    "vi": [
+      "Mỗi lần điểm danh làm khu vườn lớn lên",
+      "%lld ngày điểm danh.",
+      "Khu vườn mẫu",
+      "%lld cây",
+      "Bắt đầu khu vườn của mình",
+      "Bạn đã gieo một hạt giống.",
+      "Xem %lld ngày điểm danh làm mọc lên những gì.",
+      "Cho tôi xem",
+      "Ngày %lld.",
+      "Cứ tiếp tục điểm danh. Vườn sẽ tiếp tục lớn.",
+      "Vườn của bạn bắt đầu hôm nay, với một kệ và %lld hạt giống.",
+      "Bỏ qua"
+    ],
+    "zh-Hans": [
+      "每次打卡，花园都在长大",
+      "%lld 天的打卡。",
+      "示例花园",
+      "%lld 株植物",
+      "开始我的花园",
+      "你种下了一颗种子。",
+      "看看 %lld 天的打卡能长出什么。",
+      "看看",
+      "第 %lld 天。",
+      "继续打卡，花园会一直长大。",
+      "你的花园从今天开始，一层架子，%lld 颗种子。",
+      "跳过"
+    ],
+    "zh-Hant": [
+      "每次打卡，花園都在長大",
+      "%lld 天的打卡。",
+      "示範花園",
+      "%lld 株植物",
+      "開始我的花園",
+      "你種下了一顆種子。",
+      "看看 %lld 天的打卡能長出什麼。",
+      "看看",
+      "第 %lld 天。",
+      "繼續打卡，花園會一直長大。",
+      "你的花園從今天開始，一層架子，%lld 顆種子。",
+      "略過"
+    ]
+  },
+  "commerce": {
+    "base": "onboarding.garden_demo.trial_line",
+    "comment": "Line above Start my garden at the end of the onboarding garden demo: the garden is part of Pillie Plus, which the reverse trial gives free. %lld is the trial days left, counted in calendar days [trial granted]",
+    "active_comment": "Line above Start my garden at the end of the onboarding garden demo: the garden is part of Pillie Plus, which the reverse trial gives free. %lld is the trial length in active days [trial granted] Active-day install (ENG-242): the trial counts hormone-active days.",
+    "locales": {
+      "en": [
+        {
+          "one": "Part of Pillie Plus, free for your next %lld day.",
+          "other": "Part of Pillie Plus, free for your next %lld days."
+        },
+        {
+          "one": "Part of Pillie Plus, free for your next %lld active day.",
+          "other": "Part of Pillie Plus, free for your next %lld active days."
+        }
+      ],
+      "ar": [
+        {
+          "zero": "جزء من Pillie Plus، مجانًا خلال %lld يوم قادم.",
+          "one": "جزء من Pillie Plus، مجانًا خلال %lld يوم قادم.",
+          "two": "جزء من Pillie Plus، مجانًا خلال %lld يومين قادمين.",
+          "few": "جزء من Pillie Plus، مجانًا خلال الأيام الـ%lld القادمة.",
+          "many": "جزء من Pillie Plus، مجانًا خلال الأيام الـ%lld القادمة.",
+          "other": "جزء من Pillie Plus، مجانًا خلال الأيام الـ%lld القادمة."
+        },
+        {
+          "zero": "جزء من Pillie Plus، مجانًا خلال %lld يوم نشط قادم.",
+          "one": "جزء من Pillie Plus، مجانًا خلال %lld يوم نشط قادم.",
+          "two": "جزء من Pillie Plus، مجانًا خلال %lld يومين نشطين قادمين.",
+          "few": "جزء من Pillie Plus، مجانًا خلال الأيام الـ%lld النشطة القادمة.",
+          "many": "جزء من Pillie Plus، مجانًا خلال الأيام الـ%lld النشطة القادمة.",
+          "other": "جزء من Pillie Plus، مجانًا خلال الأيام الـ%lld النشطة القادمة."
+        }
+      ],
+      "bn": [
+        "Pillie Plus-এর অংশ, পরের %lld দিন ফ্রি।",
+        "Pillie Plus-এর অংশ, পরের %lld সক্রিয় দিন ফ্রি।"
+      ],
+      "ca": [
+        {
+          "one": "Part de Pillie Plus, gratis %lld dia més.",
+          "many": "Part de Pillie Plus, gratis els propers %lld dies.",
+          "other": "Part de Pillie Plus, gratis els propers %lld dies."
+        },
+        {
+          "one": "Part de Pillie Plus, gratis %lld dia actiu més.",
+          "many": "Part de Pillie Plus, gratis els propers %lld dies actius.",
+          "other": "Part de Pillie Plus, gratis els propers %lld dies actius."
+        }
+      ],
+      "cs": [
+        {
+          "one": "Součást Pillie Plus, zdarma na další %lld den.",
+          "few": "Součást Pillie Plus, zdarma na další %lld dny.",
+          "many": "Součást Pillie Plus, zdarma na dalších %lld dní.",
+          "other": "Součást Pillie Plus, zdarma na dalších %lld dní."
+        },
+        {
+          "one": "Součást Pillie Plus, zdarma na další %lld aktivní den.",
+          "few": "Součást Pillie Plus, zdarma na další %lld aktivní dny.",
+          "many": "Součást Pillie Plus, zdarma na dalších %lld aktivních dní.",
+          "other": "Součást Pillie Plus, zdarma na dalších %lld aktivních dní."
+        }
+      ],
+      "da": [
+        {
+          "one": "En del af Pillie Plus, gratis den næste %lld dag.",
+          "other": "En del af Pillie Plus, gratis de næste %lld dage."
+        },
+        {
+          "one": "En del af Pillie Plus, gratis den næste %lld aktive dag.",
+          "other": "En del af Pillie Plus, gratis de næste %lld aktive dage."
+        }
+      ],
+      "de": [
+        {
+          "one": "Teil von Pillie Plus, den nächsten %lld Tag gratis.",
+          "other": "Teil von Pillie Plus, die nächsten %lld Tage gratis."
+        },
+        {
+          "one": "Teil von Pillie Plus, den nächsten %lld aktiven Tag gratis.",
+          "other": "Teil von Pillie Plus, die nächsten %lld aktiven Tage gratis."
+        }
+      ],
+      "el": [
+        {
+          "one": "Μέρος του Pillie Plus, δωρεάν για %lld ημέρα.",
+          "other": "Μέρος του Pillie Plus, δωρεάν για %lld ημέρες."
+        },
+        {
+          "one": "Μέρος του Pillie Plus, δωρεάν για %lld ενεργή ημέρα.",
+          "other": "Μέρος του Pillie Plus, δωρεάν για %lld ενεργές ημέρες."
+        }
+      ],
+      "es": [
+        {
+          "one": "Parte de Pillie Plus, gratis %lld día más.",
+          "many": "Parte de Pillie Plus, gratis los próximos %lld días.",
+          "other": "Parte de Pillie Plus, gratis los próximos %lld días."
+        },
+        {
+          "one": "Parte de Pillie Plus, gratis %lld día activo más.",
+          "many": "Parte de Pillie Plus, gratis los próximos %lld días activos.",
+          "other": "Parte de Pillie Plus, gratis los próximos %lld días activos."
+        }
+      ],
+      "fi": [
+        {
+          "one": "Osa Pillie Plusia, ilmainen seuraavan %lld päivän.",
+          "other": "Osa Pillie Plusia, ilmainen seuraavat %lld päivää."
+        },
+        {
+          "one": "Osa Pillie Plusia, ilmainen seuraavan %lld aktiivisen päivän.",
+          "other": "Osa Pillie Plusia, ilmainen seuraavat %lld aktiivista päivää."
+        }
+      ],
+      "fr": [
+        {
+          "one": "Inclus dans Pillie Plus, gratuit encore %lld jour.",
+          "many": "Inclus dans Pillie Plus, gratuit pour tes %lld prochains jours.",
+          "other": "Inclus dans Pillie Plus, gratuit pour tes %lld prochains jours."
+        },
+        {
+          "one": "Inclus dans Pillie Plus, gratuit encore %lld jour actif.",
+          "many": "Inclus dans Pillie Plus, gratuit pour tes %lld prochains jours actifs.",
+          "other": "Inclus dans Pillie Plus, gratuit pour tes %lld prochains jours actifs."
+        }
+      ],
+      "gu": [
+        "Pillie Plusનો ભાગ, આગામી %lld દિવસ મફત.",
+        "Pillie Plusનો ભાગ, આગામી %lld સક્રિય દિવસ મફત."
+      ],
+      "hi": [
+        "Pillie Plus का हिस्सा, अगले %lld दिन मुफ़्त।",
+        "Pillie Plus का हिस्सा, अगले %lld सक्रिय दिन मुफ़्त।"
+      ],
+      "hr": [
+        {
+          "one": "Dio Pillie Plusa, besplatno sljedeći %lld dan.",
+          "few": "Dio Pillie Plusa, besplatno sljedeća %lld dana.",
+          "other": "Dio Pillie Plusa, besplatno sljedećih %lld dana."
+        },
+        {
+          "one": "Dio Pillie Plusa, besplatno sljedeći %lld aktivni dan.",
+          "few": "Dio Pillie Plusa, besplatno sljedeća %lld aktivna dana.",
+          "other": "Dio Pillie Plusa, besplatno sljedećih %lld aktivnih dana."
+        }
+      ],
+      "hu": [
+        "A Pillie Plus része, a következő %lld napon át ingyenes.",
+        "A Pillie Plus része, a következő %lld aktív napon át ingyenes."
+      ],
+      "id": [
+        "Bagian dari Pillie Plus, gratis %lld hari ke depan.",
+        "Bagian dari Pillie Plus, gratis %lld hari aktif ke depan."
+      ],
+      "it": [
+        {
+          "one": "Fa parte di Pillie Plus, gratis per il prossimo %lld giorno.",
+          "many": "Fa parte di Pillie Plus, gratis per i prossimi %lld giorni.",
+          "other": "Fa parte di Pillie Plus, gratis per i prossimi %lld giorni."
+        },
+        {
+          "one": "Fa parte di Pillie Plus, gratis per il prossimo %lld giorno attivo.",
+          "many": "Fa parte di Pillie Plus, gratis per i prossimi %lld giorni attivi.",
+          "other": "Fa parte di Pillie Plus, gratis per i prossimi %lld giorni attivi."
+        }
+      ],
+      "ja": [
+        "Pillie Plusの機能。これから%lld日間無料。",
+        "Pillie Plusの機能。これから服用%lld日間無料。"
+      ],
+      "kn": [
+        {
+          "one": "Pillie Plus ನ ಭಾಗ, ಮುಂದಿನ %lld ದಿನ ಉಚಿತ.",
+          "other": "Pillie Plus ನ ಭಾಗ, ಮುಂದಿನ %lld ದಿನಗಳು ಉಚಿತ."
+        },
+        {
+          "one": "Pillie Plus ನ ಭಾಗ, ಮುಂದಿನ %lld ಸಕ್ರಿಯ ದಿನ ಉಚಿತ.",
+          "other": "Pillie Plus ನ ಭಾಗ, ಮುಂದಿನ %lld ಸಕ್ರಿಯ ದಿನಗಳು ಉಚಿತ."
+        }
+      ],
+      "ko": [
+        "Pillie Plus에 포함돼요. 앞으로 %lld일 동안 무료예요.",
+        "Pillie Plus에 포함돼요. 앞으로 복용 %lld일 동안 무료예요."
+      ],
+      "ml": [
+        {
+          "one": "Pillie Plus-ന്റെ ഭാഗം, അടുത്ത %lld ദിനം സൗജന്യം.",
+          "other": "Pillie Plus-ന്റെ ഭാഗം, അടുത്ത %lld ദിനങ്ങൾ സൗജന്യം."
+        },
+        {
+          "one": "Pillie Plus-ന്റെ ഭാഗം, അടുത്ത %lld സജീവ ദിനം സൗജന്യം.",
+          "other": "Pillie Plus-ന്റെ ഭാഗം, അടുത്ത %lld സജീവ ദിനങ്ങൾ സൗജന്യം."
+        }
+      ],
+      "mr": [
+        {
+          "one": "Pillie Plus चा भाग, पुढचा %lld दिवस मोफत.",
+          "other": "Pillie Plus चा भाग, पुढचे %lld दिवस मोफत."
+        },
+        {
+          "one": "Pillie Plus चा भाग, पुढचा %lld सक्रिय दिवस मोफत.",
+          "other": "Pillie Plus चा भाग, पुढचे %lld सक्रिय दिवस मोफत."
+        }
+      ],
+      "ms": [
+        "Sebahagian daripada Pillie Plus, percuma %lld hari lagi.",
+        "Sebahagian daripada Pillie Plus, percuma %lld hari aktif lagi."
+      ],
+      "nb": [
+        {
+          "one": "En del av Pillie Plus, gratis den neste %lld dagen.",
+          "other": "En del av Pillie Plus, gratis de neste %lld dagene."
+        },
+        {
+          "one": "En del av Pillie Plus, gratis den neste %lld aktive dagen.",
+          "other": "En del av Pillie Plus, gratis de neste %lld aktive dagene."
+        }
+      ],
+      "nl": [
+        {
+          "one": "Onderdeel van Pillie Plus, de komende %lld dag gratis.",
+          "other": "Onderdeel van Pillie Plus, de komende %lld dagen gratis."
+        },
+        {
+          "one": "Onderdeel van Pillie Plus, de komende %lld actieve dag gratis.",
+          "other": "Onderdeel van Pillie Plus, de komende %lld actieve dagen gratis."
+        }
+      ],
+      "or": [
+        "Pillie Plus ର ଅଂଶ, ପରବର୍ତ୍ତୀ %lld ଦିନ ମାଗଣା।",
+        "Pillie Plus ର ଅଂଶ, ପରବର୍ତ୍ତୀ %lld ସକ୍ରିୟ ଦିନ ମାଗଣା।"
+      ],
+      "pa": [
+        "Pillie Plus ਦਾ ਹਿੱਸਾ, ਅਗਲੇ %lld ਦਿਨ ਮੁਫ਼ਤ।",
+        "Pillie Plus ਦਾ ਹਿੱਸਾ, ਅਗਲੇ %lld ਸਰਗਰਮ ਦਿਨ ਮੁਫ਼ਤ।"
+      ],
+      "pl": [
+        {
+          "one": "Część Pillie Plus, za darmo przez %lld dzień.",
+          "few": "Część Pillie Plus, za darmo przez %lld dni.",
+          "many": "Część Pillie Plus, za darmo przez %lld dni.",
+          "other": "Część Pillie Plus, za darmo przez %lld dni."
+        },
+        {
+          "one": "Część Pillie Plus, za darmo przez %lld dzień aktywny.",
+          "few": "Część Pillie Plus, za darmo przez %lld dni aktywne.",
+          "many": "Część Pillie Plus, za darmo przez %lld dni aktywnych.",
+          "other": "Część Pillie Plus, za darmo przez %lld dni aktywnych."
+        }
+      ],
+      "pt-BR": [
+        {
+          "one": "Parte do Pillie Plus, grátis por mais %lld dia.",
+          "many": "Parte do Pillie Plus, grátis nos próximos %lld dias.",
+          "other": "Parte do Pillie Plus, grátis nos próximos %lld dias."
+        },
+        {
+          "one": "Parte do Pillie Plus, grátis por mais %lld dia ativo.",
+          "many": "Parte do Pillie Plus, grátis nos próximos %lld dias ativos.",
+          "other": "Parte do Pillie Plus, grátis nos próximos %lld dias ativos."
+        }
+      ],
+      "pt-PT": [
+        {
+          "one": "Faz parte do Pillie Plus, grátis por mais %lld dia.",
+          "many": "Faz parte do Pillie Plus, grátis nos próximos %lld dias.",
+          "other": "Faz parte do Pillie Plus, grátis nos próximos %lld dias."
+        },
+        {
+          "one": "Faz parte do Pillie Plus, grátis por mais %lld dia ativo.",
+          "many": "Faz parte do Pillie Plus, grátis nos próximos %lld dias ativos.",
+          "other": "Faz parte do Pillie Plus, grátis nos próximos %lld dias ativos."
+        }
+      ],
+      "ro": [
+        {
+          "one": "Face parte din Pillie Plus, gratuit în următoarea %lld zi.",
+          "few": "Face parte din Pillie Plus, gratuit în următoarele %lld zile.",
+          "other": "Face parte din Pillie Plus, gratuit în următoarele %lld de zile."
+        },
+        {
+          "one": "Face parte din Pillie Plus, gratuit în următoarea %lld zi activă.",
+          "few": "Face parte din Pillie Plus, gratuit în următoarele %lld zile active.",
+          "other": "Face parte din Pillie Plus, gratuit în următoarele %lld de zile active."
+        }
+      ],
+      "ru": [
+        {
+          "one": "Входит в Pillie Plus, бесплатно на следующий %lld день.",
+          "few": "Входит в Pillie Plus, бесплатно на следующие %lld дня.",
+          "many": "Входит в Pillie Plus, бесплатно на следующие %lld дней.",
+          "other": "Входит в Pillie Plus, бесплатно на следующие %lld дней."
+        },
+        {
+          "one": "Входит в Pillie Plus, бесплатно на следующий %lld активный день.",
+          "few": "Входит в Pillie Plus, бесплатно на следующие %lld активных дня.",
+          "many": "Входит в Pillie Plus, бесплатно на следующие %lld активных дней.",
+          "other": "Входит в Pillie Plus, бесплатно на следующие %lld активных дней."
+        }
+      ],
+      "sk": [
+        {
+          "one": "Súčasť Pillie Plus, zdarma na ďalší %lld deň.",
+          "few": "Súčasť Pillie Plus, zdarma na ďalšie %lld dni.",
+          "many": "Súčasť Pillie Plus, zdarma na ďalších %lld dní.",
+          "other": "Súčasť Pillie Plus, zdarma na ďalších %lld dní."
+        },
+        {
+          "one": "Súčasť Pillie Plus, zdarma na ďalší %lld aktívny deň.",
+          "few": "Súčasť Pillie Plus, zdarma na ďalšie %lld aktívne dni.",
+          "many": "Súčasť Pillie Plus, zdarma na ďalších %lld aktívnych dní.",
+          "other": "Súčasť Pillie Plus, zdarma na ďalších %lld aktívnych dní."
+        }
+      ],
+      "sl": [
+        {
+          "one": "Del Pillie Plus, brezplačno naslednji %lld dan.",
+          "two": "Del Pillie Plus, brezplačno naslednja %lld dneva.",
+          "few": "Del Pillie Plus, brezplačno naslednje %lld dneve.",
+          "other": "Del Pillie Plus, brezplačno naslednjih %lld dni."
+        },
+        {
+          "one": "Del Pillie Plus, brezplačno naslednji %lld aktivni dan.",
+          "two": "Del Pillie Plus, brezplačno naslednja %lld aktivna dneva.",
+          "few": "Del Pillie Plus, brezplačno naslednje %lld aktivne dneve.",
+          "other": "Del Pillie Plus, brezplačno naslednjih %lld aktivnih dni."
+        }
+      ],
+      "sv": [
+        {
+          "one": "Ingår i Pillie Plus, gratis i %lld dag framåt.",
+          "other": "Ingår i Pillie Plus, gratis i %lld dagar framåt."
+        },
+        {
+          "one": "Ingår i Pillie Plus, gratis i %lld aktiv dag framåt.",
+          "other": "Ingår i Pillie Plus, gratis i %lld aktiva dagar framåt."
+        }
+      ],
+      "ta": [
+        {
+          "one": "Pillie Plus-இன் ஒரு பகுதி, %lld நாளுக்கு இலவசம்.",
+          "other": "Pillie Plus-இன் ஒரு பகுதி, %lld நாட்களுக்கு இலவசம்."
+        },
+        {
+          "one": "Pillie Plus-இன் ஒரு பகுதி, %lld செயல் நாளுக்கு இலவசம்.",
+          "other": "Pillie Plus-இன் ஒரு பகுதி, %lld செயல் நாட்களுக்கு இலவசம்."
+        }
+      ],
+      "te": [
+        {
+          "one": "Pillie Plus లో భాగం, తదుపరి %lld రోజు ఉచితం.",
+          "other": "Pillie Plus లో భాగం, తదుపరి %lld రోజులు ఉచితం."
+        },
+        {
+          "one": "Pillie Plus లో భాగం, తదుపరి %lld యాక్టివ్ రోజు ఉచితం.",
+          "other": "Pillie Plus లో భాగం, తదుపరి %lld యాక్టివ్ రోజులు ఉచితం."
+        }
+      ],
+      "th": [
+        "เป็นส่วนหนึ่งของ Pillie Plus ใช้ฟรีตลอด %lld วันถัดไป",
+        "เป็นส่วนหนึ่งของ Pillie Plus ใช้ฟรีตลอด %lld วันกินยาถัดไป"
+      ],
+      "tr": [
+        "Pillie Plus'ın bir parçası, önümüzdeki %lld gün ücretsiz.",
+        "Pillie Plus'ın bir parçası, önümüzdeki %lld aktif gün ücretsiz."
+      ],
+      "uk": [
+        {
+          "one": "Входить у Pillie Plus, безкоштовно на наступний %lld день.",
+          "few": "Входить у Pillie Plus, безкоштовно на наступні %lld дні.",
+          "many": "Входить у Pillie Plus, безкоштовно на наступні %lld днів.",
+          "other": "Входить у Pillie Plus, безкоштовно на наступні %lld днів."
+        },
+        {
+          "one": "Входить у Pillie Plus, безкоштовно на наступний %lld активний день.",
+          "few": "Входить у Pillie Plus, безкоштовно на наступні %lld активні дні.",
+          "many": "Входить у Pillie Plus, безкоштовно на наступні %lld активних днів.",
+          "other": "Входить у Pillie Plus, безкоштовно на наступні %lld активних днів."
+        }
+      ],
+      "ur": [
+        "Pillie Plus کا حصہ، اگلے %lld دن مفت۔",
+        "Pillie Plus کا حصہ، اگلے %lld فعال دن مفت۔"
+      ],
+      "vi": [
+        "Thuộc Pillie Plus, miễn phí %lld ngày tới.",
+        "Thuộc Pillie Plus, miễn phí %lld ngày uống tới."
+      ],
+      "zh-Hans": [
+        "Pillie Plus 功能，接下来 %lld 天免费。",
+        "Pillie Plus 功能，接下来 %lld 个服药日免费。"
+      ],
+      "zh-Hant": [
+        "Pillie Plus 功能，接下來 %lld 天免費。",
+        "Pillie Plus 功能，接下來 %lld 個服藥日免費。"
+      ]
+    }
+  }
+}

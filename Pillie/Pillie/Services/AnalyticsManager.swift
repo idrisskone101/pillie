@@ -962,6 +962,7 @@ enum AnalyticsStep: String {
   case rehearsalPaused = "rehearsal_paused"
   case rehearsalShake = "rehearsal_shake"
   case rehearsalAsk = "rehearsal_ask"
+  case rehearsalGarden = "rehearsal_garden"
   case rehearsalRefused = "rehearsal_refused"
   case rehearsalPicks = "rehearsal_picks"
   case paywall
