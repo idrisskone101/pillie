@@ -205,7 +205,7 @@ struct ProtectionPlanReminderTimeView: View {
         guard !isCommitting else { return }
         isCommitting = true
         let selection = ReminderTimeConverter.hourAndMinute(from: selectedTime)
-        OnboardingReminderCommit.live(store: store, telemetry: onboardingTelemetry, todayPick: todayPick)
+        LiveOnboardingReminderCommit(store: store, telemetry: onboardingTelemetry, todayPick: todayPick)
             .run(hour: selection.hour, minute: selection.minute) {
                 isCommitting = false
                 onContinue()

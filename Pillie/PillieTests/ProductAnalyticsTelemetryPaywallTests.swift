@@ -140,7 +140,7 @@ final class ProductAnalyticsTelemetryPaywallTests: XCTestCase {
         let telemetry = ProductAnalyticsTelemetry(
             analytics: analytics,
             isPlus: { false },
-            trialTermsCohort: { .postCutover }
+            attribution: StubAnalyticsAttribution(trialTermsCohort: .postCutover)
         )
 
         analytics.configure()
@@ -170,7 +170,7 @@ final class ProductAnalyticsTelemetryPaywallTests: XCTestCase {
         let telemetry = ProductAnalyticsTelemetry(
             analytics: analytics,
             isPlus: { false },
-            trialTermsCohort: { .postCutover }
+            attribution: StubAnalyticsAttribution(trialTermsCohort: .postCutover)
         )
 
         analytics.configure()
@@ -210,7 +210,7 @@ final class ProductAnalyticsTelemetryPaywallTests: XCTestCase {
         let telemetry = ProductAnalyticsTelemetry(
             analytics: analytics,
             isPlus: { false },
-            trialTermsCohort: { .postCutover }
+            attribution: StubAnalyticsAttribution(trialTermsCohort: .postCutover)
         )
 
         analytics.configure()
@@ -242,7 +242,7 @@ final class ProductAnalyticsTelemetryPaywallTests: XCTestCase {
         let telemetry = ProductAnalyticsTelemetry(
             analytics: analytics,
             isPlus: { false },
-            trialTermsCohort: { .postCutover }
+            attribution: StubAnalyticsAttribution(trialTermsCohort: .postCutover)
         )
 
         analytics.configure()

@@ -109,7 +109,7 @@ final class TimeZoneTravelTests: XCTestCase {
         fly(to: "America/Toronto")
         PillieClock.setFixedNowForTesting(InMemoryStoreFactory.localDate("2026-10-06", hour: 8, minute: 1))
         made.store.refreshDayContextIfNeeded()
-        let manager = KeptNotificationManager.make(hasBlockerSetup: { false })
+        let manager = KeptNotificationManager.make(hasBlockerSetup: false)
         let dueDate = try XCTUnwrap(manager.dueDateFromPayload(userInfo: payload))
         manager.completeReminder(store: made.store, dueDate: dueDate)
 

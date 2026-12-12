@@ -134,7 +134,7 @@ final class OnboardingFunnelInstrumentationTests: XCTestCase {
   func testAppLaunchedAttachesPersistedAcquisitionSourceWhenKnown() {
     let recorder = FunnelRecorder()
     let telemetry = ProductAnalyticsTelemetry(
-      analytics: recorder, isPlus: { false }, acquisitionSource: { .tiktok })
+      analytics: recorder, isPlus: { false }, attribution: StubAnalyticsAttribution(acquisitionSource: .tiktok))
 
     telemetry.appLaunched()
 
@@ -147,7 +147,7 @@ final class OnboardingFunnelInstrumentationTests: XCTestCase {
   func testAppBecameActiveAttachesPersistedAcquisitionSourceWhenKnown() {
     let recorder = FunnelRecorder()
     let telemetry = ProductAnalyticsTelemetry(
-      analytics: recorder, isPlus: { false }, acquisitionSource: { .reddit })
+      analytics: recorder, isPlus: { false }, attribution: StubAnalyticsAttribution(acquisitionSource: .reddit))
 
     telemetry.appBecameActive()
 
@@ -160,7 +160,7 @@ final class OnboardingFunnelInstrumentationTests: XCTestCase {
     // rather than a synthetic value (no empty `$set`).
     let recorder = FunnelRecorder()
     let telemetry = ProductAnalyticsTelemetry(
-      analytics: recorder, isPlus: { false }, acquisitionSource: { nil })
+      analytics: recorder, isPlus: { false }, attribution: StubAnalyticsAttribution())
 
     telemetry.appLaunched()
 
@@ -176,7 +176,7 @@ final class OnboardingFunnelInstrumentationTests: XCTestCase {
     let manager = makeManager(client: client, token: "phc_valid_token")
     manager.configure()
     let telemetry = ProductAnalyticsTelemetry(
-      analytics: manager, isPlus: { false }, acquisitionSource: { .tiktok })
+      analytics: manager, isPlus: { false }, attribution: StubAnalyticsAttribution(acquisitionSource: .tiktok))
 
     telemetry.appLaunched()
 
