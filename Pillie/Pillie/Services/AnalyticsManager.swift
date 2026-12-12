@@ -1593,8 +1593,8 @@ enum AnalyticsSetting: String {
   case gardenHidden = "garden_hidden"
 }
 
-/// What one event carries, as the fields its caller had. A later field wins a key two
-/// fields share (`surface`, `step`, `result`, `reason`).
+/// What one event carries, as the fields its caller had. Some fields spell the same key
+/// (`surface`, `step`, `result`, `reason`); one payload carries at most one of them.
 struct AnalyticsPayload {
   private let fields: [AnalyticsField]
 
@@ -1677,15 +1677,14 @@ enum AnalyticsField {
   case gardenPerson(GardenPersonState?)
 
   fileprivate func write(into properties: inout [String: AnalyticsPropertyValue]) {
-    func set(_ key: String, _ value: String?) {
-      if let value { properties[key] = .string(value) }
+    func set(_ key: String, _ value: AnalyticsPropertyValue?) {
+      guard let value else { return }
+      assert(properties[key] == nil, "Two analytics fields wrote \(key)")
+      properties[key] = value
     }
-    func set(_ key: String, _ value: Bool?) {
-      if let value { properties[key] = .bool(value) }
-    }
-    func set(_ key: String, _ value: Int?) {
-      if let value { properties[key] = .int(value) }
-    }
+    func set(_ key: String, _ value: String?) { set(key, value.map(AnalyticsPropertyValue.string)) }
+    func set(_ key: String, _ value: Bool?) { set(key, value.map(AnalyticsPropertyValue.bool)) }
+    func set(_ key: String, _ value: Int?) { set(key, value.map(AnalyticsPropertyValue.int)) }
 
     switch self {
     case .source(let source): set("source", source?.rawValue)

@@ -2,8 +2,8 @@ import Testing
 
 @testable import Pillie
 
-/// What a payload writes when fields are missing or share a key. The key spellings
-/// themselves are pinned by the telemetry tests of each feature.
+/// What a payload writes when a field has no value, and where the person properties come
+/// from. The key spellings themselves are pinned by the telemetry tests of each feature.
 struct AnalyticsPayloadTests {
     @Test
     func `A field with no value writes nothing`() {
@@ -14,13 +14,10 @@ struct AnalyticsPayloadTests {
     }
 
     @Test
-    func `A later field wins a key two fields share`() {
-        let restore = AnalyticsPayload(.result(.granted), .restoreOutcome(.noActivePurchase)).properties
-        #expect(restore["result"] == .string("completed"))
-        #expect(restore["reason"] == .string("no_active_purchase"))
+    func `A restore outcome writes its result and reason`() {
+        let properties = AnalyticsPayload(.restoreOutcome(.noActivePurchase)).properties
 
-        let surface = AnalyticsPayload(.paywallSurface(.trialEnd), .blockerSetupSurface(.settings)).properties
-        #expect(surface["surface"] == .string("settings"))
+        #expect(properties == ["result": .string("completed"), "reason": .string("no_active_purchase")])
     }
 
     @Test
