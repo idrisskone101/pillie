@@ -65,7 +65,7 @@ A hook in `.claude/settings.json` runs `Pillie/scripts/merge-gate.py` before eit
 - `## Verification`, saying how you proved the change.
 - For a change under `Pillie/Pillie/Views/`, the `verify-pillie` flow you ran or a simulator screenshot, named under `## Verification`.
 - For any app Swift change, `## Review`. Before you merge, start a fresh subagent that did not write the code. Give it the diff and `.agents/skills/swift-taste/SKILL.md`, and ask what breaks the twelve rules. No script checks rules 1, 6, 8 and 9, so ask about those by name. Write what it found and what you did about each finding under `## Review`.
-- Gate changes (`Pillie/scripts/check-*`, `merge-gate.py`, the swift-taste allowlist and fixtures, `.github/`, `.claude/`) in a PR of their own, with no app Swift. The hook refuses to merge a gate change at all, because it would be judged by its own new rules. Open the PR and ask Idriss to merge it on github.com.
+- Gate changes (`Pillie/scripts/check-*`, `merge-gate.py`, the swift-taste allowlist and fixtures, `.github/`, `.claude/`) in a PR of their own, with no app Swift. The hook refuses to merge a gate change at all, because it would be judged by its own new rules. Open the PR and ask Idriss to merge it on github.com. Removing entries from the swift-taste allowlist is the exception: that pays debt down, so it rides with the app Swift that fixes it.
 - A `Removed checks:` line with the reason when you delete or switch off a test, a flow or a lint rule.
 
 ## Worktrees

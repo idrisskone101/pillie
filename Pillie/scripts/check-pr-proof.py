@@ -8,6 +8,7 @@ what the author left behind:
 - A change to a SwiftUI view names a verify-pillie flow or links a screenshot.
 - A change to app Swift carries a `## Review` section from an independent reader.
 - App Swift does not ride along with a change to the gates themselves.
+  Removing entries from the swift-taste allowlist is not a gate change.
 - With `--agent-merge`, the gates do not change at all. A gate change would be
   judged by its own new rules, so Idriss merges those himself.
 - Tests, flows and lint rules are not removed or switched off without a
@@ -26,6 +27,7 @@ from pathlib import Path
 
 APP_SWIFT = re.compile(r"^Pillie/(Pillie|PillieShieldAction|PillieShieldConfiguration|PillieDeviceActivityMonitor)/.*\.swift$")
 VIEW_SWIFT = re.compile(r"^Pillie/Pillie/Views/.*\.swift$")
+ALLOWLIST = "Pillie/scripts/swift-taste-allowlist.txt"
 GATE_FILE = re.compile(r"^(Pillie/scripts/(check-|merge-gate|swift-taste-).*|\.github/.*|\.claude/.*)$")
 CHECK_FILE = re.compile(r"^(Pillie/PillieTests/.*\.swift|\.agents/skills/verify-pillie/flows/.*\.flow)$")
 SWITCHED_OFF = re.compile(r"XCTSkip|swiftlint:disable|\.disabled\(|@Test\(\.disabled")
@@ -59,6 +61,11 @@ def added_lines(base: str, head: str, paths: list[str]) -> list[str]:
     return [line[1:] for line in out.splitlines() if line.startswith("+") and not line.startswith("+++")]
 
 
+def allowlist_grows(base: str, head: str) -> bool:
+    """Removing entries pays debt down. Only a new entry loosens the gate."""
+    return any(line.strip() and not line.startswith("#") for line in added_lines(base, head, [ALLOWLIST]))
+
+
 def problems(base: str, head: str, body: str, agent_merge: bool) -> list[str]:
     body = HTML_COMMENT.sub("", body)
     files = changed_files(base, head)
@@ -66,6 +73,8 @@ def problems(base: str, head: str, body: str, agent_merge: bool) -> list[str]:
     app_swift = [path for path in paths if APP_SWIFT.match(path)]
     views = [path for path in paths if VIEW_SWIFT.match(path)]
     gates = [path for path in paths if GATE_FILE.match(path)]
+    if ALLOWLIST in gates and not allowlist_grows(base, head):
+        gates.remove(ALLOWLIST)
     removed_checks = [path for status, path in files if status == "D" and CHECK_FILE.match(path)]
     live_checks = [path for status, path in files if status != "D" and CHECK_FILE.match(path)]
     switched_off = [line.strip() for line in added_lines(base, head, live_checks + app_swift) if SWITCHED_OFF.search(line)]
