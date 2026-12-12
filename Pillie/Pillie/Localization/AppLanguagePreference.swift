@@ -1,6 +1,23 @@
 import Foundation
 import Observation
 
+@Observable
+@MainActor
+final class AppLanguagePreference {
+    var selection: AppLanguage {
+        didSet {
+            UserDefaults.standard.set(selection.rawValue, forKey: AppLanguage.storageKey)
+        }
+    }
+
+    var locale: Locale { selection.resolvedLocale }
+
+    init(defaults: UserDefaults = .standard) {
+        let stored = defaults.string(forKey: AppLanguage.storageKey) ?? AppLanguage.system.rawValue
+        selection = AppLanguage(rawValue: stored) ?? .system
+    }
+}
+
 /// In-app language override. `system` follows the iPhone language.
 ///
 /// Every case except `system` is a String Catalog language the app ships.
@@ -128,21 +145,4 @@ enum AppLanguage: String, CaseIterable, Identifiable {
             .sorted { $0.nativeName.localizedStandardCompare($1.nativeName) == .orderedAscending }
         return [.system, .english] + rest
     }()
-}
-
-@Observable
-@MainActor
-final class AppLanguagePreference {
-    var selection: AppLanguage {
-        didSet {
-            UserDefaults.standard.set(selection.rawValue, forKey: AppLanguage.storageKey)
-        }
-    }
-
-    var locale: Locale { selection.resolvedLocale }
-
-    init(defaults: UserDefaults = .standard) {
-        let stored = defaults.string(forKey: AppLanguage.storageKey) ?? AppLanguage.system.rawValue
-        selection = AppLanguage(rawValue: stored) ?? .system
-    }
 }

@@ -8,28 +8,6 @@ import CoreMedia
 import Foundation
 import os
 
-/// Why a picked file cannot become a reminder sound. Each case is one line
-/// the Add screen shows.
-nonisolated enum SoundImportError: Error, Equatable {
-    case noAudioTrack
-    /// It cannot be read, or it is copy protected.
-    case unreadable
-    case tooShort
-    case tooLong
-    /// Copying or decoding failed for a reason the person cannot fix by picking again.
-    case failed
-
-    var messageKey: String {
-        switch self {
-        case .noAudioTrack: "reminder_sound.import.error.no_audio"
-        case .unreadable: "reminder_sound.import.error.unreadable"
-        case .tooShort: "reminder_sound.import.error.too_short"
-        case .tooLong: "reminder_sound.import.error.too_long"
-        case .failed: "reminder_sound.import.error.failed"
-        }
-    }
-}
-
 /// The boundary every sound comes in through: a recording, a video from
 /// Photos, an audio file, and later a file shared into Pillie. It trusts
 /// nothing about the input. It copies the file into the app's temporary
@@ -204,6 +182,28 @@ nonisolated enum SoundImport {
             try FileManager.default.removeItem(at: url)
         } catch {
             logger.error("Pillie sound import could not remove \(url.lastPathComponent, privacy: .public): \(error.localizedDescription, privacy: .public)")
+        }
+    }
+}
+
+/// Why a picked file cannot become a reminder sound. Each case is one line
+/// the Add screen shows.
+nonisolated enum SoundImportError: Error, Equatable {
+    case noAudioTrack
+    /// It cannot be read, or it is copy protected.
+    case unreadable
+    case tooShort
+    case tooLong
+    /// Copying or decoding failed for a reason the person cannot fix by picking again.
+    case failed
+
+    var messageKey: String {
+        switch self {
+        case .noAudioTrack: "reminder_sound.import.error.no_audio"
+        case .unreadable: "reminder_sound.import.error.unreadable"
+        case .tooShort: "reminder_sound.import.error.too_short"
+        case .tooLong: "reminder_sound.import.error.too_long"
+        case .failed: "reminder_sound.import.error.failed"
         }
     }
 }

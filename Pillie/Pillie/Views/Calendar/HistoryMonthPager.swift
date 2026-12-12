@@ -6,6 +6,57 @@
 import SwiftUI
 import UIKit
 
+struct HistoryMonthPager: UIViewControllerRepresentable {
+    var unit: HistoryPagerUnit = .month
+    /// The first day of the month or week on the centre page.
+    var displayedMonth: Date
+    /// Bumped by the host whenever its month models were rebuilt.
+    var generation: Int
+    var makePage: (Date) -> AnyView
+    var control: HistoryMonthPagerControl
+    /// Months only: the runs draw on and pull back as the page slides.
+    var turn: HistoryMonthTurn?
+    var onCommit: (Date) -> Void
+    var onSettle: () -> Void
+    var constrainedMotion: Bool
+    var reduceMotion: Bool
+    /// Set by `HistoryFoldStrip` for the strip that is not showing.
+    var isHiddenFromAccessibility = false
+
+    func makeUIViewController(context: Context) -> HistoryMonthPagerViewController {
+        let controller = HistoryMonthPagerViewController()
+        control.controller = controller
+        bind(controller, context: context)
+        controller.configure(
+            current: displayedMonth,
+            generation: generation,
+            makePage: makePage
+        )
+        return controller
+    }
+
+    func updateUIViewController(_ controller: HistoryMonthPagerViewController, context: Context) {
+        control.controller = controller
+        bind(controller, context: context)
+        controller.configure(
+            current: displayedMonth,
+            generation: generation,
+            makePage: makePage
+        )
+    }
+
+    private func bind(_ controller: HistoryMonthPagerViewController, context: Context) {
+        controller.unit = unit
+        controller.turn = turn
+        controller.view.accessibilityElementsHidden = isHiddenFromAccessibility
+        controller.onCommit = onCommit
+        controller.onSettle = onSettle
+        controller.constrainedMotion = constrainedMotion
+        controller.reduceMotion = reduceMotion
+        controller.isRightToLeft = context.environment.layoutDirection == .rightToLeft
+    }
+}
+
 /// What one page of the strip holds: a month open, a week folded (feedback F4).
 /// A page is named by the first day of its month or week.
 enum HistoryPagerUnit {
@@ -148,57 +199,6 @@ final class HistoryMonthTurn {
 
     private static func ramp(_ progress: CGFloat, from start: CGFloat, to end: CGFloat) -> CGFloat {
         min(max((progress - start) / (end - start), 0), 1)
-    }
-}
-
-struct HistoryMonthPager: UIViewControllerRepresentable {
-    var unit: HistoryPagerUnit = .month
-    /// The first day of the month or week on the centre page.
-    var displayedMonth: Date
-    /// Bumped by the host whenever its month models were rebuilt.
-    var generation: Int
-    var makePage: (Date) -> AnyView
-    var control: HistoryMonthPagerControl
-    /// Months only: the runs draw on and pull back as the page slides.
-    var turn: HistoryMonthTurn?
-    var onCommit: (Date) -> Void
-    var onSettle: () -> Void
-    var constrainedMotion: Bool
-    var reduceMotion: Bool
-    /// Set by `HistoryFoldStrip` for the strip that is not showing.
-    var isHiddenFromAccessibility = false
-
-    func makeUIViewController(context: Context) -> HistoryMonthPagerViewController {
-        let controller = HistoryMonthPagerViewController()
-        control.controller = controller
-        bind(controller, context: context)
-        controller.configure(
-            current: displayedMonth,
-            generation: generation,
-            makePage: makePage
-        )
-        return controller
-    }
-
-    func updateUIViewController(_ controller: HistoryMonthPagerViewController, context: Context) {
-        control.controller = controller
-        bind(controller, context: context)
-        controller.configure(
-            current: displayedMonth,
-            generation: generation,
-            makePage: makePage
-        )
-    }
-
-    private func bind(_ controller: HistoryMonthPagerViewController, context: Context) {
-        controller.unit = unit
-        controller.turn = turn
-        controller.view.accessibilityElementsHidden = isHiddenFromAccessibility
-        controller.onCommit = onCommit
-        controller.onSettle = onSettle
-        controller.constrainedMotion = constrainedMotion
-        controller.reduceMotion = reduceMotion
-        controller.isRightToLeft = context.environment.layoutDirection == .rightToLeft
     }
 }
 

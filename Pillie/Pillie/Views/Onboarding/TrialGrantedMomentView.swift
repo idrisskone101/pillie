@@ -15,6 +15,104 @@
 
 import SwiftUI
 
+struct TrialGrantedMomentView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.locale) private var locale
+    @State private var animateIn = false
+    @State private var blobPhase: CGFloat = 0
+    private let performanceTier = PerformanceTier.current
+    private let subscriptionManager = SubscriptionManager.shared
+    private var content: TrialGrantedMomentContent {
+        TrialGrantedMomentContent.localized(
+            locale: locale,
+            trialEndTerms: subscriptionManager.trialEndTerms
+        )
+    }
+
+    let onBack: () -> Void
+    let onContinue: () -> Void
+
+    var body: some View {
+        ZStack {
+            OnboardingBackground(blobPhase: blobPhase, tier: performanceTier)
+
+            VStack(spacing: 0) {
+                header
+                    .modifier(FadeInUp(appeared: animateIn, delay: PillieTheme.stagger1))
+                    .padding(.horizontal, 24)
+                    .padding(.top, 20)
+
+                ScrollView(showsIndicators: false) {
+                    VStack(alignment: .leading, spacing: 14) {
+                        TrialGrantedHeadline(
+                            badge: content.badge,
+                            title: content.title,
+                            titleAccent: content.titleAccent,
+                            subtitle: content.subtitle
+                        )
+                        .modifier(FadeInUp(appeared: animateIn, delay: PillieTheme.stagger2))
+
+                        TrialGrantedTimelineCard(today: content.today, laterDays: content.laterDays)
+                            .modifier(FadeInUp(appeared: animateIn, delay: PillieTheme.stagger3))
+                    }
+                    .padding(.horizontal, 24)
+                    .padding(.top, 16)
+                    .padding(.bottom, 12)
+                }
+                .scrollBounceBehavior(.basedOnSize)
+
+                footer
+                    .modifier(FadeInUp(appeared: animateIn, delay: PillieTheme.stagger5))
+                    .padding(.horizontal, 24)
+                    .padding(.bottom, PillieTheme.onboardingCTABottomPadding)
+            }
+        }
+        .onAppear {
+            animateIn = true
+            guard PillieMotion.decorativeMotionEnabled(
+                accessibilityReduceMotion: reduceMotion,
+                performanceTier: performanceTier
+            ) else {
+                blobPhase = 0
+                return
+            }
+            withAnimation(.easeInOut(duration: 8).repeatForever(autoreverses: true)) {
+                blobPhase = 1
+            }
+        }
+    }
+
+    private var header: some View {
+        PersonalizationOnboardingHeader(
+            appeared: animateIn,
+            progress: ProtectionPlanProgressIndex.progress(for: .trialGranted),
+            onBack: onBack
+        )
+    }
+
+    private var footer: some View {
+        VStack(spacing: 12) {
+            Text(content.disclosure)
+                .font(.pillie(12, weight: .medium))
+                .foregroundStyle(PillieTheme.textMuted)
+                .lineSpacing(2)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 4)
+                .accessibilityIdentifier("trialGrantedDisclosure")
+
+            Button(action: onContinue) {
+                HStack(spacing: 10) {
+                    Text(content.primaryCTA)
+                    PillieIcon(.check, size: 20)
+                }
+            }
+            .buttonStyle(.pillieDark)
+            .accessibilityIdentifier("trialGrantedPrimaryCTA")
+        }
+    }
+}
+
 /// Copy for the Trial Granted Moment. Entirely fixed — the screen personalizes
 /// nothing. Kept as a value type so the App Review disclosure line and the
 /// no-purchase-UI boundary are testable without driving the SwiftUI view.
@@ -120,104 +218,6 @@ struct TrialGrantedMomentContent {
             )),
             primaryCTA: commerce("trial.granted.cta")
         )
-    }
-}
-
-struct TrialGrantedMomentView: View {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.locale) private var locale
-    @State private var animateIn = false
-    @State private var blobPhase: CGFloat = 0
-    private let performanceTier = PerformanceTier.current
-    private let subscriptionManager = SubscriptionManager.shared
-    private var content: TrialGrantedMomentContent {
-        TrialGrantedMomentContent.localized(
-            locale: locale,
-            trialEndTerms: subscriptionManager.trialEndTerms
-        )
-    }
-
-    let onBack: () -> Void
-    let onContinue: () -> Void
-
-    var body: some View {
-        ZStack {
-            OnboardingBackground(blobPhase: blobPhase, tier: performanceTier)
-
-            VStack(spacing: 0) {
-                header
-                    .modifier(FadeInUp(appeared: animateIn, delay: PillieTheme.stagger1))
-                    .padding(.horizontal, 24)
-                    .padding(.top, 20)
-
-                ScrollView(showsIndicators: false) {
-                    VStack(alignment: .leading, spacing: 14) {
-                        TrialGrantedHeadline(
-                            badge: content.badge,
-                            title: content.title,
-                            titleAccent: content.titleAccent,
-                            subtitle: content.subtitle
-                        )
-                        .modifier(FadeInUp(appeared: animateIn, delay: PillieTheme.stagger2))
-
-                        TrialGrantedTimelineCard(today: content.today, laterDays: content.laterDays)
-                            .modifier(FadeInUp(appeared: animateIn, delay: PillieTheme.stagger3))
-                    }
-                    .padding(.horizontal, 24)
-                    .padding(.top, 16)
-                    .padding(.bottom, 12)
-                }
-                .scrollBounceBehavior(.basedOnSize)
-
-                footer
-                    .modifier(FadeInUp(appeared: animateIn, delay: PillieTheme.stagger5))
-                    .padding(.horizontal, 24)
-                    .padding(.bottom, PillieTheme.onboardingCTABottomPadding)
-            }
-        }
-        .onAppear {
-            animateIn = true
-            guard PillieMotion.decorativeMotionEnabled(
-                accessibilityReduceMotion: reduceMotion,
-                performanceTier: performanceTier
-            ) else {
-                blobPhase = 0
-                return
-            }
-            withAnimation(.easeInOut(duration: 8).repeatForever(autoreverses: true)) {
-                blobPhase = 1
-            }
-        }
-    }
-
-    private var header: some View {
-        PersonalizationOnboardingHeader(
-            appeared: animateIn,
-            progress: ProtectionPlanProgressIndex.progress(for: .trialGranted),
-            onBack: onBack
-        )
-    }
-
-    private var footer: some View {
-        VStack(spacing: 12) {
-            Text(content.disclosure)
-                .font(.pillie(12, weight: .medium))
-                .foregroundStyle(PillieTheme.textMuted)
-                .lineSpacing(2)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.horizontal, 4)
-                .accessibilityIdentifier("trialGrantedDisclosure")
-
-            Button(action: onContinue) {
-                HStack(spacing: 10) {
-                    Text(content.primaryCTA)
-                    PillieIcon(.check, size: 20)
-                }
-            }
-            .buttonStyle(.pillieDark)
-            .accessibilityIdentifier("trialGrantedPrimaryCTA")
-        }
     }
 }
 

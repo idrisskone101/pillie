@@ -5,6 +5,50 @@
 
 import SwiftUI
 
+/// One month's week rows. It is a pure function of its model, the selection and
+/// the staying week, so the pager can rebind a page without touching the store.
+struct HistoryMonthPage: View, Equatable {
+    let model: HistoryMonthModel
+    let selection: HistoryDaySelection
+    let stay: HistoryStayWeek
+    let fold: HistoryFold
+    /// Set only on the rebind that follows a correction, so a recycled page never animates.
+    var changeAnimation: Animation?
+    var onDayTap: ((Int) -> Void)?
+    var turn: HistoryMonthTurn?
+
+    static func == (lhs: HistoryMonthPage, rhs: HistoryMonthPage) -> Bool {
+        lhs.model == rhs.model && lhs.selection === rhs.selection && lhs.stay === rhs.stay && lhs.fold === rhs.fold
+            && lhs.changeAnimation == rhs.changeAnimation
+            && (lhs.onDayTap == nil) == (rhs.onDayTap == nil)
+            && lhs.turn === rhs.turn
+    }
+
+    var body: some View {
+        let selected = selection.selectedDay(inMonth: model.id)
+        // A month that is not the displayed one rests on its own week until it is shown.
+        let stayIndex = stay.row(inMonth: model.id) ?? model.restingWeek
+        VStack(spacing: HistoryMonthMetrics.rowSpacing) {
+            ForEach(model.weeks) { row in
+                HistoryWeekRowView(
+                    row: row,
+                    monthID: model.id,
+                    selectedDay: row.cells.contains { $0.day == selected } ? selected : nil,
+                    onDayTap: onDayTap,
+                    turn: turn,
+                    foldsInto: row.index == stayIndex ? fold : nil
+                )
+                .equatable()
+            }
+        }
+        .animation(changeAnimation, value: model)
+        .modifier(HistoryFoldWeeksLift(fold: fold, stayIndex: stayIndex))
+        .padding(.top, HistoryMonthMetrics.clipOutsetTop)
+        .padding(.bottom, HistoryMonthMetrics.selectionOutset)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+    }
+}
+
 enum HistoryMonthMetrics {
     static let rowHeight = HistoryFoldGeometry.rowHeight
     static let rowSpacing = HistoryFoldGeometry.rowSpacing
@@ -76,50 +120,6 @@ final class HistoryStayWeek {
 
     func row(inMonth id: String) -> Int? {
         monthID == id ? row : nil
-    }
-}
-
-/// One month's week rows. It is a pure function of its model, the selection and
-/// the staying week, so the pager can rebind a page without touching the store.
-struct HistoryMonthPage: View, Equatable {
-    let model: HistoryMonthModel
-    let selection: HistoryDaySelection
-    let stay: HistoryStayWeek
-    let fold: HistoryFold
-    /// Set only on the rebind that follows a correction, so a recycled page never animates.
-    var changeAnimation: Animation?
-    var onDayTap: ((Int) -> Void)?
-    var turn: HistoryMonthTurn?
-
-    static func == (lhs: HistoryMonthPage, rhs: HistoryMonthPage) -> Bool {
-        lhs.model == rhs.model && lhs.selection === rhs.selection && lhs.stay === rhs.stay && lhs.fold === rhs.fold
-            && lhs.changeAnimation == rhs.changeAnimation
-            && (lhs.onDayTap == nil) == (rhs.onDayTap == nil)
-            && lhs.turn === rhs.turn
-    }
-
-    var body: some View {
-        let selected = selection.selectedDay(inMonth: model.id)
-        // A month that is not the displayed one rests on its own week until it is shown.
-        let stayIndex = stay.row(inMonth: model.id) ?? model.restingWeek
-        VStack(spacing: HistoryMonthMetrics.rowSpacing) {
-            ForEach(model.weeks) { row in
-                HistoryWeekRowView(
-                    row: row,
-                    monthID: model.id,
-                    selectedDay: row.cells.contains { $0.day == selected } ? selected : nil,
-                    onDayTap: onDayTap,
-                    turn: turn,
-                    foldsInto: row.index == stayIndex ? fold : nil
-                )
-                .equatable()
-            }
-        }
-        .animation(changeAnimation, value: model)
-        .modifier(HistoryFoldWeeksLift(fold: fold, stayIndex: stayIndex))
-        .padding(.top, HistoryMonthMetrics.clipOutsetTop)
-        .padding(.bottom, HistoryMonthMetrics.selectionOutset)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }
 }
 

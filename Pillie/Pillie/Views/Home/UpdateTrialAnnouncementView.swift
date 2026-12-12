@@ -11,6 +11,55 @@
 
 import SwiftUI
 
+/// The one-time announcement sheet. Presentation-only: the grant itself and
+/// `trial_granted` (source: update) are written by the flow container before
+/// this sheet is presented, mirroring how the Trial Granted Moment stays
+/// presentation-only.
+struct UpdateTrialAnnouncementView: View {
+    static let presentationHeight: CGFloat = 620
+
+    @Environment(\.locale) private var locale
+    private var content: UpdateTrialAnnouncementContent {
+        UpdateTrialAnnouncementContent.localized(locale: locale)
+    }
+
+    let onSetUpBlocking: () -> Void
+    let onDismiss: () -> Void
+
+    var body: some View {
+        ScrollView(showsIndicators: false) {
+            VStack(spacing: 20) {
+                Capsule()
+                    .fill(PillieTheme.sage)
+                    .frame(width: 36, height: 5)
+                    .padding(.top, 12)
+
+                UpdateTrialAnnouncementHeader(
+                    badge: content.badge,
+                    title: content.title,
+                    titleAccent: content.titleAccent,
+                    subtitle: content.subtitle
+                )
+
+                UpdateTrialPerkGrid(perks: content.perks)
+                    .padding(.horizontal, 28)
+
+                UpdateTrialAnnouncementActions(
+                    disclosure: content.disclosure,
+                    primaryCTA: content.primaryCTA,
+                    dismissCTA: content.dismissCTA,
+                    onSetUpBlocking: onSetUpBlocking,
+                    onDismiss: onDismiss
+                )
+            }
+            .padding(.bottom, 20)
+            .frame(maxWidth: .infinity, alignment: .top)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .background(PillieTheme.bg)
+    }
+}
+
 /// Copy for the update announcement sheet. Entirely fixed — nothing is
 /// personalized.
 struct UpdateTrialAnnouncementContent {
@@ -66,55 +115,6 @@ struct UpdateTrialAnnouncementContent {
             primaryCTA: PillieLocalization.string("global.action.continue", locale: locale),
             dismissCTA: PillieLocalization.string("global.action.not_now", locale: locale)
         )
-    }
-}
-
-/// The one-time announcement sheet. Presentation-only: the grant itself and
-/// `trial_granted` (source: update) are written by the flow container before
-/// this sheet is presented, mirroring how the Trial Granted Moment stays
-/// presentation-only.
-struct UpdateTrialAnnouncementView: View {
-    static let presentationHeight: CGFloat = 620
-
-    @Environment(\.locale) private var locale
-    private var content: UpdateTrialAnnouncementContent {
-        UpdateTrialAnnouncementContent.localized(locale: locale)
-    }
-
-    let onSetUpBlocking: () -> Void
-    let onDismiss: () -> Void
-
-    var body: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(spacing: 20) {
-                Capsule()
-                    .fill(PillieTheme.sage)
-                    .frame(width: 36, height: 5)
-                    .padding(.top, 12)
-
-                UpdateTrialAnnouncementHeader(
-                    badge: content.badge,
-                    title: content.title,
-                    titleAccent: content.titleAccent,
-                    subtitle: content.subtitle
-                )
-
-                UpdateTrialPerkGrid(perks: content.perks)
-                    .padding(.horizontal, 28)
-
-                UpdateTrialAnnouncementActions(
-                    disclosure: content.disclosure,
-                    primaryCTA: content.primaryCTA,
-                    dismissCTA: content.dismissCTA,
-                    onSetUpBlocking: onSetUpBlocking,
-                    onDismiss: onDismiss
-                )
-            }
-            .padding(.bottom, 20)
-            .frame(maxWidth: .infinity, alignment: .top)
-        }
-        .scrollBounceBehavior(.basedOnSize)
-        .background(PillieTheme.bg)
     }
 }
 

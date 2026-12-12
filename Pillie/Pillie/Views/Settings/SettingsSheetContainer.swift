@@ -5,23 +5,6 @@
 
 import SwiftUI
 
-struct SettingsSheetHeader: View {
-    let title: String
-
-    var body: some View {
-        VStack(spacing: 24) {
-            Capsule()
-                .fill(PillieTheme.sage)
-                .frame(width: 36, height: 5)
-                .padding(.top, 36)
-
-            Text(title)
-                .font(.pillieSubtitleBold())
-                .foregroundStyle(PillieTheme.textPrimary)
-        }
-    }
-}
-
 struct SettingsSheetContainer<Content: View>: View {
     let title: String
     let spacing: CGFloat
@@ -58,6 +41,23 @@ struct SettingsSheetContainer<Content: View>: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .background(PillieTheme.bg.ignoresSafeArea())
+    }
+}
+
+struct SettingsSheetHeader: View {
+    let title: String
+
+    var body: some View {
+        VStack(spacing: 24) {
+            Capsule()
+                .fill(PillieTheme.sage)
+                .frame(width: 36, height: 5)
+                .padding(.top, 36)
+
+            Text(title)
+                .font(.pillieSubtitleBold())
+                .foregroundStyle(PillieTheme.textPrimary)
+        }
     }
 }
 
