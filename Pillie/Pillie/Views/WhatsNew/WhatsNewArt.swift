@@ -12,6 +12,8 @@ struct WhatsNewArt: View {
     let width: CGFloat
     /// Tallest row count to try; fewer rows are tried after it.
     let maxRows: Int
+    /// Side of the round arts (an icon badge, the missed dose blister).
+    var badgeSide: CGFloat = 44
 
     var body: some View {
         switch art {
@@ -38,9 +40,9 @@ struct WhatsNewArt: View {
             }
             .frame(width: width, alignment: .leading)
         case .icon(let glyph):
-            WhatsNewIconBadge(glyph: glyph, side: 44)
+            WhatsNewIconBadge(glyph: glyph, side: badgeSide)
         case .missedDoseBlister:
-            MissedDoseHero(hero: .pill, size: 42)
+            MissedDoseHero(hero: .pill, size: badgeSide)
                 .accessibilityHidden(true)
         }
     }

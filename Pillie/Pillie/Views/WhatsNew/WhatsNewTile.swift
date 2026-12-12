@@ -15,6 +15,8 @@ struct WhatsNewTile: View {
         case side(alone: Bool)
         /// Features four and five: an icon on top.
         case extra
+        /// A fourth feature alone on the second row: art beside the words.
+        case wide
         /// The only feature, full width. `fills` when nothing follows it.
         case single(fills: Bool)
         /// Accessibility text sizes: one column, words above art.
@@ -58,7 +60,7 @@ struct WhatsNewTile: View {
         switch role {
         case .primary, .side, .extra: true
         case .single(let fills): fills
-        case .stacked: false
+        case .stacked, .wide: false
         }
     }
 
@@ -96,6 +98,17 @@ struct WhatsNewTile: View {
                     .layoutPriority(1)
             }
             .padding(14)
+            .overlay(alignment: .topTrailing) { accessory.padding(14) }
+        case .wide:
+            HStack(alignment: .center, spacing: 14) {
+                WhatsNewArt(art: feature.art, width: 64, maxRows: 1, badgeSide: 64)
+                    .fixedSize()
+                words(labelSize: 11, labelColor: PillieTheme.textPrimary.opacity(0.7), titleSize: 18, titleLeading: 22, titleWeight: .bold, gap: 1)
+                    .padding(.trailing, accessoryRoom)
+                    .layoutPriority(1)
+            }
+            .padding(14)
+            .frame(minHeight: 96)
             .overlay(alignment: .topTrailing) { accessory.padding(14) }
         case .single(let fills):
             VStack(alignment: .leading, spacing: 0) {
@@ -189,7 +202,7 @@ struct WhatsNewTile: View {
     private var showsBody: Bool {
         switch role {
         case .single: true
-        case .stacked, .primary, .side, .extra: false
+        case .stacked, .primary, .side, .extra, .wide: false
         }
     }
 

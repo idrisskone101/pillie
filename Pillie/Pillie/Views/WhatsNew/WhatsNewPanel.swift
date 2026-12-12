@@ -55,6 +55,8 @@ struct WhatsNewPanel: View {
                     ScrollView(.vertical, showsIndicators: false) {
                         page(width: width, compact: compact)
                     }
+                    // Scrolled words stop at the status bar instead of sliding behind the clock.
+                    .clipped()
                     .onAppear { scrolls = true }
                 }
             }
@@ -129,14 +131,14 @@ struct WhatsNewPanel: View {
                     }
                 }
             }
-            // The board's 398 pt row on a 350 pt-wide page, kept in proportion.
-            .frame(height: ((compact ? 300 : 398) * width / 350).rounded())
+            // The board's 398 pt row on a 350 pt-wide page, kept in proportion. A second row
+            // takes some of it back so the notes still show above the button.
+            .frame(height: ((compact ? 300 : extra == .none ? 398 : 348) * width / 350).rounded())
             switch extra {
             case .none:
                 EmptyView()
             case .one(let only):
-                tile(only, role: .extra, width: width, order: 3)
-                    .frame(height: 150)
+                tile(only, role: .wide, width: width, order: 3)
             case .two(let leading, let trailing):
                 HStack(spacing: 10) {
                     tile(leading, role: .extra, width: halfWidth, order: 3)
