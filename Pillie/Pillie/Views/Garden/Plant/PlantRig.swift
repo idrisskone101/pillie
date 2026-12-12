@@ -98,10 +98,11 @@ final class PlantRig {
 
     /// One frame: ease growth and dryness, then four physics substeps. `wind` scales the prototype's breeze
     /// (0 is still air). `floor` is where loose pieces land. Returns true when the finger took hold of the
-    /// plant, slipped off it, or brushed something it was not already touching.
+    /// plant, slipped off it, or brushed something it was not already touching. `pace` is how many times faster
+    /// than after a drink the plant grows toward its target.
     @discardableResult
-    func step(dt: Double, time: Double, wind: Double, finger: RigFinger? = nil, floor: Double = 63) -> Bool {
-        growth += (growthTarget - growth) * (1 - exp(-dt * 2.2))
+    func step(dt: Double, time: Double, wind: Double, finger: RigFinger? = nil, floor: Double = 63, pace: Double = 1) -> Bool {
+        growth += (growthTarget - growth) * (1 - exp(-dt * 2.2 * pace))
         dryness += (drynessTarget - dryness) * (1 - exp(-dt * 1.6))
         wet = max(0, wet - dt * 0.12)
         sinceCut += dt

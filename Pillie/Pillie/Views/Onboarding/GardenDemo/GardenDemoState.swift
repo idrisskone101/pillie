@@ -8,6 +8,11 @@ import CoreGraphics
 enum GardenDemoTiming {
     /// Day 1 to day 60.
     static let playLength = 5.0
+    /// A day lasts 83 ms, so a plant grows this many times faster than after a drink: it is at
+    /// its stage in about half a second, and the wall is still when the count ends.
+    static let growthPace = 4.0
+    /// The growing wall is drawn every second frame, as a time-lapse is, which halves its drawing.
+    static let drawEvery = 2
     /// Once the seed screen is up, her seed comes up in her first pot after this long.
     static let sproutDelay = 0.5
     /// While the seed screen sits, the later plants are built one at a time, this far apart.

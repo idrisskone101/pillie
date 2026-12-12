@@ -395,6 +395,7 @@ struct GardenDemoView: View {
         openedFrom = openShelves
         progress = opensGrown ? 1 : 0
         wallFade = 1
+        scene.timeLapse = (GardenDemoTiming.growthPace, GardenDemoTiming.drawEvery)
         if layout != .empty { scene.adopt(shown, layout: layout) }
         guard !opensGrown else { return }
         growing = Task { @MainActor in
