@@ -3,6 +3,41 @@ import Foundation
 import CoreGraphics
 #endif
 
+/// The garden demo's three screens: the seed her check-in planted, the time-lapse, and the grown
+/// wall. Events go in, effects come out; the view plays the days.
+struct GardenDemoState: Equatable {
+    enum Phase: Equatable {
+        case seed
+        case playing
+        case grown
+    }
+
+    private(set) var phase: Phase
+
+    init(opensGrown: Bool = false) {
+        phase = opensGrown ? .grown : .seed
+    }
+
+    mutating func handle(_ event: GardenDemoEvent) -> [GardenDemoEffect] {
+        switch (event, phase) {
+        case (.showMeTapped(calm: false), .seed):
+            phase = .playing
+            return [.play]
+        case (.showMeTapped(calm: true), .seed):
+            phase = .grown
+            return [.crossFadeToEnd]
+        case (.skipTapped, .playing):
+            phase = .grown
+            return [.jumpToEnd]
+        case (.playFinished, .playing):
+            phase = .grown
+            return []
+        default:
+            return []
+        }
+    }
+}
+
 /// Every length and distance the garden demo uses, in one place to tune on a phone. Motion names
 /// are `docs/design/MOTION.md`'s.
 enum GardenDemoTiming {
@@ -46,41 +81,6 @@ enum GardenDemoTiming {
     /// The halo fades in on Entrance after the note, and breathes once it is in.
     static var haloIn: Double { noteIn + entranceStagger }
     static var haloBreathFrom: Double { haloIn + PillieMotion.profile(for: .entrance).duration }
-}
-
-/// The garden demo's three screens: the seed her check-in planted, the time-lapse, and the grown
-/// wall. Events go in, effects come out; the view plays the days.
-struct GardenDemoState: Equatable {
-    enum Phase: Equatable {
-        case seed
-        case playing
-        case grown
-    }
-
-    private(set) var phase: Phase
-
-    init(opensGrown: Bool = false) {
-        phase = opensGrown ? .grown : .seed
-    }
-
-    mutating func handle(_ event: GardenDemoEvent) -> [GardenDemoEffect] {
-        switch (event, phase) {
-        case (.showMeTapped(calm: false), .seed):
-            phase = .playing
-            return [.play]
-        case (.showMeTapped(calm: true), .seed):
-            phase = .grown
-            return [.crossFadeToEnd]
-        case (.skipTapped, .playing):
-            phase = .grown
-            return [.jumpToEnd]
-        case (.playFinished, .playing):
-            phase = .grown
-            return []
-        default:
-            return []
-        }
-    }
 }
 
 enum GardenDemoEvent: Equatable {

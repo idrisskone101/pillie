@@ -3,20 +3,6 @@ import Foundation
 import CoreGraphics
 #endif
 
-/// How the scene is put on screen: a scene point is scaled, then moved.
-struct GardenCamera: Equatable {
-    var scale: CGFloat = 1
-    var offset: CGPoint = .zero
-
-    func screen(_ point: CGPoint) -> CGPoint {
-        CGPoint(x: point.x * scale + offset.x, y: point.y * scale + offset.y)
-    }
-
-    func scene(_ point: CGPoint) -> CGPoint {
-        CGPoint(x: (point.x - offset.x) / scale, y: (point.y - offset.y) / scale)
-    }
-}
-
 /// One shelf stepped closer to, from board section 7 (`phC` and the step closer player in
 /// `plants-r5/board/app.js`). The board draws the close shelf 858 wide on a 390 pt phone, so it
 /// is the wall's shelf at a little over twice the size and 2.2 screens wide. It slides sideways
@@ -151,5 +137,19 @@ struct GardenCloseUp: Equatable {
     func labelCenter(column: Int, slide: CGFloat) -> CGPoint {
         let x = camera(slide: slide).screen(CGPoint(x: layout.potCenterX(column: column), y: 0)).x
         return CGPoint(x: x, y: floor + Self.labelGap + Self.labelHeight / 2)
+    }
+}
+
+/// How the scene is put on screen: a scene point is scaled, then moved.
+struct GardenCamera: Equatable {
+    var scale: CGFloat = 1
+    var offset: CGPoint = .zero
+
+    func screen(_ point: CGPoint) -> CGPoint {
+        CGPoint(x: point.x * scale + offset.x, y: point.y * scale + offset.y)
+    }
+
+    func scene(_ point: CGPoint) -> CGPoint {
+        CGPoint(x: (point.x - offset.x) / scale, y: (point.y - offset.y) / scale)
     }
 }

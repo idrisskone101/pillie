@@ -5,11 +5,6 @@
 
 import Foundation
 
-enum HonestPaywallTelemetryMode: Equatable {
-    case trialEnd(TrialEndPaywallContent)
-    case surface
-}
-
 enum HonestPaywallTelemetry {
     /// Trial-end events only fire for the C2 board. An expired grant on C1/C3
     /// still uses surface-scoped paywall events.
@@ -22,4 +17,9 @@ enum HonestPaywallTelemetry {
         }
         return .surface
     }
+}
+
+enum HonestPaywallTelemetryMode: Equatable {
+    case trialEnd(TrialEndPaywallContent)
+    case surface
 }

@@ -1,5 +1,22 @@
 import Foundation
 
+struct HistoryMonthModel: Equatable {
+    let id: String
+    let weeks: [HistoryWeekRow]
+    let doneCount: Int
+    let missedCount: Int
+    /// The week a folded month shows when no day is selected (ENG-269): this week,
+    /// or the week nearest today, the last of a past month and the first of a coming one.
+    let restingWeek: Int
+
+    static let empty = HistoryMonthModel(id: "", weeks: [], doneCount: 0, missedCount: 0, restingWeek: 0)
+
+    func weekIndex(holdingDay day: Int?) -> Int? {
+        guard let day else { return nil }
+        return weeks.first { row in row.cells.contains { $0.day == day } }?.index
+    }
+}
+
 /// How one History day is drawn. What counts as done, missed or break comes from
 /// `PillScheduleSnapshot`; this only decides the drawing.
 enum HistoryDayTone: Equatable {
@@ -134,23 +151,6 @@ struct HistoryWeekRow: Equatable, Identifiable {
     let runs: [HistoryRun]
 
     var id: Int { index }
-}
-
-struct HistoryMonthModel: Equatable {
-    let id: String
-    let weeks: [HistoryWeekRow]
-    let doneCount: Int
-    let missedCount: Int
-    /// The week a folded month shows when no day is selected (ENG-269): this week,
-    /// or the week nearest today, the last of a past month and the first of a coming one.
-    let restingWeek: Int
-
-    static let empty = HistoryMonthModel(id: "", weeks: [], doneCount: 0, missedCount: 0, restingWeek: 0)
-
-    func weekIndex(holdingDay day: Int?) -> Int? {
-        guard let day else { return nil }
-        return weeks.first { row in row.cells.contains { $0.day == day } }?.index
-    }
 }
 
 extension HistoryMonthModel {

@@ -5,37 +5,6 @@
 
 import Foundation
 
-enum CalendarDayRelation {
-    case past
-    case today
-    case future
-}
-
-enum CalendarPatchSemanticStyle: Equatable {
-    case invalid
-    case neutral
-    case patchApplied
-    case plannedApplied
-    case changedTaken
-    case changedMissed
-    case changedUpcoming
-    case offWeek
-    case plannedChange
-    case plannedOffWeek
-}
-
-enum CalendarRingSemanticStyle: Equatable {
-    case invalid
-    case neutral
-    case inserted
-    case reinserted
-    case missed
-    case ringFree
-    case plannedInserted
-    case plannedReinserted
-    case plannedRingFree
-}
-
 struct CalendarDayPresentation: Equatable {
     let method: ContraceptiveMethod
     let relation: CalendarDayRelation
@@ -203,4 +172,35 @@ struct CalendarDayPresentation: Equatable {
             }
         }
     }
+}
+
+enum CalendarDayRelation {
+    case past
+    case today
+    case future
+}
+
+enum CalendarPatchSemanticStyle: Equatable {
+    case invalid
+    case neutral
+    case patchApplied
+    case plannedApplied
+    case changedTaken
+    case changedMissed
+    case changedUpcoming
+    case offWeek
+    case plannedChange
+    case plannedOffWeek
+}
+
+enum CalendarRingSemanticStyle: Equatable {
+    case invalid
+    case neutral
+    case inserted
+    case reinserted
+    case missed
+    case ringFree
+    case plannedInserted
+    case plannedReinserted
+    case plannedRingFree
 }
