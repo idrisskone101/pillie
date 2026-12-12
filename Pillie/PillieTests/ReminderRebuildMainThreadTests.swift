@@ -51,8 +51,7 @@ final class ReminderRebuildMainThreadTests: XCTestCase {
             method: .pill,
             pillRegimen: .twentyOneSeven,
             startDate: PillieClock.today,
-            packNumber: 1,
-            isCurrent: true
+            packNumber: 1
         )
         container.mainContext.insert(pack)
         try container.mainContext.save()

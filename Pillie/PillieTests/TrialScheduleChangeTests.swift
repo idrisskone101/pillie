@@ -80,7 +80,7 @@ final class TrialScheduleChangeTests: XCTestCase {
                 state: manager.plusAccessState,
                 calendar: .current,
                 now: local(10, 5, 12)
-            )?.daysRemaining,
+            )?.countdown.daysRemaining,
             10
         )
         XCTAssertEqual(
@@ -114,7 +114,7 @@ final class TrialScheduleChangeTests: XCTestCase {
                 state: manager.plusAccessState,
                 calendar: .current,
                 now: local(10, 5, 12)
-            )?.daysRemaining,
+            )?.countdown.daysRemaining,
             14
         )
         XCTAssertEqual(
@@ -148,7 +148,7 @@ final class TrialScheduleChangeTests: XCTestCase {
                 state: manager.plusAccessState,
                 calendar: .current,
                 now: switchMoment
-            )?.daysRemaining,
+            )?.countdown.daysRemaining,
             7
         )
     }
@@ -171,7 +171,7 @@ final class TrialScheduleChangeTests: XCTestCase {
                 state: manager.plusAccessState,
                 calendar: .current,
                 now: switchMoment
-            )?.daysRemaining,
+            )?.countdown.daysRemaining,
             2
         )
     }
@@ -305,8 +305,7 @@ final class TrialScheduleChangeTests: XCTestCase {
             method: .pill,
             pillRegimen: regimen,
             startDate: startDate,
-            packNumber: 1,
-            isCurrent: true
+            packNumber: 1
         )
         Self.retainedPacks.append(pack)
         return pack

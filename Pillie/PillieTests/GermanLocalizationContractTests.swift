@@ -289,7 +289,7 @@ final class GermanLocalizationContractTests: XCTestCase {
         XCTAssertEqual(protectionOff.ctaTitle, "Plus wieder einschalten")
 
         let trial = TrialStatusPresentation(
-            daysRemaining: 7,
+            countdown: TrialCountdown(daysRemaining: 7),
             protectionActive: true,
             locale: german
         )
@@ -300,7 +300,7 @@ final class GermanLocalizationContractTests: XCTestCase {
         )
 
         XCTAssertEqual(
-            TrialStatusPresentation(daysRemaining: 7, locale: german).indicatorLabel,
+            TrialStatusPresentation(countdown: TrialCountdown(daysRemaining: 7), locale: german).indicatorLabel,
             "Noch 7 Tage"
         )
     }

@@ -103,8 +103,7 @@ final class ActiveDayScheduleTests: XCTestCase {
             pillRegimen: .twentyOneSeven,
             startDate: start,
             cycleDayAnchorIndex: 20,
-            packNumber: 1,
-            isCurrent: true
+            packNumber: 1
         )
         Self.retainedPacks.append(pack)
         let schedule = ActiveDaySchedule(pack: pack, calendar: calendar)
@@ -129,8 +128,7 @@ final class ActiveDayScheduleTests: XCTestCase {
             method: .patch,
             startDate: start,
             cycleDayAnchorIndex: 21,
-            packNumber: 1,
-            isCurrent: true
+            packNumber: 1
         )
         Self.retainedPacks.append(pack)
 

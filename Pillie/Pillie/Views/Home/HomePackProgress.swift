@@ -41,17 +41,16 @@ struct HomePackProgress: Hashable, Sendable {
         missedDays: Set<Int> = [],
         previousPackMissedPill: Int? = nil,
         lateUntil: Date? = nil,
-        today: Date,
-        now: Date,
-        calendar: Calendar
+        moment: LiveMoment
     ) {
+        let calendar = moment.calendar
         self.regimen = regimen
         self.elapsedDays = elapsedDays
         self.isTodayTaken = isTodayTaken
         self.missedDays = missedDays
         self.previousPackMissedPill = previousPackMissedPill
-        lateEndsTomorrow = lateUntil.map { !calendar.isDate($0, inSameDayAs: now) }
-        let dayOne = calendar.date(byAdding: .day, value: -elapsedDays, to: calendar.startOfDay(for: today)) ?? today
+        lateEndsTomorrow = lateUntil.map { !calendar.isDate($0, inSameDayAs: moment.now) }
+        let dayOne = calendar.date(byAdding: .day, value: -elapsedDays, to: calendar.startOfDay(for: moment.today)) ?? moment.today
         dayOneWeekday = calendar.component(.weekday, from: dayOne)
     }
 
@@ -78,6 +77,11 @@ struct HomePackProgress: Hashable, Sendable {
             marks[todayIndex] = .late
         }
         return marks
+    }
+
+    /// What the pack card draws.
+    var layout: PackCardLayout {
+        PackCardLayout(regimen: regimen, todayIndex: todayIndex, marks: marks)
     }
 
     var status: Status {
@@ -223,9 +227,7 @@ extension HomePackProgress {
                 ? calendar.date(byAdding: .day, value: -1, to: today).flatMap { missedPill(on: $0, in: store) }
                 : nil,
             lateUntil: lateUntil,
-            today: today,
-            now: now,
-            calendar: calendar
+            moment: LiveMoment(today: today, now: now, calendar: calendar)
         )
     }
 

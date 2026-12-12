@@ -1436,11 +1436,9 @@ class PillStore {
                 customRegimen: customRegimen,
                 startDate: startDate,
                 cycleDayAnchorIndex: cycleDayAnchorIndex,
-                packNumber: nextPackNumber,
-                isCurrent: true,
-                startedAt: PillieClock.now,
-                firstLiveDay: anchor
+                packNumber: nextPackNumber
             )
+            nextPack.markStarted(at: PillieClock.now, firstLiveDay: anchor)
             modelContext.insert(nextPack)
 
             // Same-method restart mid-cycle: the back-dated startDate makes this
@@ -1455,8 +1453,7 @@ class PillStore {
             activePack.method = method
             activePack.setPillRegimen(method == .pill ? regimen : .twentyOneSeven, customRegimen: customRegimen)
             activePack.startDate = startDate
-            activePack.startedAt = PillieClock.now
-            activePack.firstLiveDay = anchor
+            activePack.markStarted(at: PillieClock.now, firstLiveDay: anchor)
             activePack.scheduledStartDay = nil
             activePack.ringInsertionDate = nil
             activePack.cycleDayAnchorIndex = PillPack.normalizedCycleDayAnchorIndex(
@@ -1482,11 +1479,9 @@ class PillStore {
                 customRegimen: customRegimen,
                 startDate: startDate,
                 cycleDayAnchorIndex: cycleDayAnchorIndex,
-                packNumber: nextPackNumber,
-                isCurrent: true,
-                startedAt: PillieClock.now,
-                firstLiveDay: anchor
+                packNumber: nextPackNumber
             )
+            nextPack.markStarted(at: PillieClock.now, firstLiveDay: anchor)
             modelContext.insert(nextPack)
 
             backfillPriorDays(from: startDate, count: safeCycleDay - 1, pack: nextPack, calendar: Calendar.current)
@@ -1544,11 +1539,9 @@ class PillStore {
             customRegimen: customRegimen,
             startDate: startDate,
             cycleDayAnchorIndex: 0,
-            packNumber: 1,
-            isCurrent: true,
-            startedAt: PillieClock.now,
-            firstLiveDay: anchor
+            packNumber: 1
         )
+        freshPack.markStarted(at: PillieClock.now, firstLiveDay: anchor)
         modelContext.insert(freshPack)
 
         // 4. Backfill current cycle days before today (days 1 through safeCycleDay-1)
@@ -1727,11 +1720,9 @@ class PillStore {
             customRegimen: currentPack.regimen,
             startDate: startDay,
             cycleDayAnchorIndex: 0,
-            packNumber: nextPackNumber,
-            isCurrent: true,
-            startedAt: PillieClock.now,
-            firstLiveDay: startDay
+            packNumber: nextPackNumber
         )
+        newPack.markStarted(at: PillieClock.now, firstLiveDay: startDay)
         newPack.scheduledStartDay = currentPack.nextPackDueDay()
         modelContext.insert(newPack)
 
@@ -1759,8 +1750,7 @@ class PillStore {
                 method: .pill,
                 pillRegimen: .twentyOneSeven,
                 startDate: PillieClock.today,
-                packNumber: 1,
-                isCurrent: true
+                packNumber: 1
             )
             modelContext.insert(defaultPack)
             try? modelContext.save()
@@ -2051,8 +2041,7 @@ class PillStore {
             method: .pill,
             pillRegimen: .twentyOneSeven,
             startDate: startDate,
-            packNumber: 1,
-            isCurrent: true
+            packNumber: 1
         )
         modelContext.insert(pack)
         try? modelContext.save()
@@ -2111,12 +2100,12 @@ class PillStore {
                 method: .pill,
                 pillRegimen: .twentyOneSeven,
                 startDate: startDate,
-                packNumber: index + 1,
-                isCurrent: index == plans.count - 1,
-                firstLiveDay: plan.firstLiveDaysAgo.flatMap {
-                    calendar.date(byAdding: .day, value: -$0, to: today)
-                }
+                packNumber: index + 1
             )
+            pack.isCurrent = index == plans.count - 1
+            pack.firstLiveDay = plan.firstLiveDaysAgo.flatMap {
+                calendar.date(byAdding: .day, value: -$0, to: today)
+            }
             modelContext.insert(pack)
 
             for (offset, status) in plan.pastStatuses.enumerated() {
@@ -2172,8 +2161,7 @@ class PillStore {
             method: .pill,
             pillRegimen: .twentyOneSeven,
             startDate: startDate,
-            packNumber: 2,
-            isCurrent: true
+            packNumber: 2
         )
         context.insert(pack)
 

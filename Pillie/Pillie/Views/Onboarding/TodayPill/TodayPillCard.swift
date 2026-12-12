@@ -48,11 +48,9 @@ struct TodayPillCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             PackCard(
-                regimen: selection.packRegimen,
+                layout: PackCardLayout(regimen: selection.packRegimen, todayIndex: selection.dayIndex, marks: marks),
                 dayOneWeekday: dayOneWeekday,
-                todayIndex: selection.dayIndex,
-                marks: marks,
-                onSelectDay: tap
+                taps: .everyDay(tap)
             ) {
                 TodayPillPackHeader(pack: selection.pack) { showsPackSheet = true }
             }

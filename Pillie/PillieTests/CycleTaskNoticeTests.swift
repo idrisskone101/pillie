@@ -61,13 +61,15 @@ struct CycleTaskNoticeTests {
     ) -> CycleTaskNotice {
         CycleTaskNotice(
             method: method,
-            liveDay: day(liveCycleDay),
             liveCycleDay: liveCycleDay,
             knownFrom: day(knownFromCycleDay),
             days: days,
             askedCycleDay: askedCycleDay,
-            now: instant(nowCycleDay ?? liveCycleDay, hour: 11),
-            calendar: Self.toronto
+            moment: LiveMoment(
+                today: day(liveCycleDay),
+                now: instant(nowCycleDay ?? liveCycleDay, hour: 11),
+                calendar: Self.toronto
+            )
         )
     }
 
