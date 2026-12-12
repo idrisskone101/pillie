@@ -39,7 +39,7 @@ final class DaylightSavingReminderTests: XCTestCase {
         made.store.reminderMinute = 30
         let springForward = Calendar.current.startOfDay(for: InMemoryStoreFactory.localDate("2027-03-14", hour: 12))
 
-        let base = KeptNotificationManager.make(hasBlockerSetup: { false })
+        let base = KeptNotificationManager.make(hasBlockerSetup: false)
             .managedRequestSummariesForTesting(store: made.store, now: now)
             .first { $0.dueDayEpoch == Int(springForward.timeIntervalSince1970) && $0.requestKind == "base" }
 

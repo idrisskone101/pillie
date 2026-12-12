@@ -102,7 +102,7 @@ final class ReminderTimeChangeTests: XCTestCase {
         let store = try makeStore(now: at("2026-05-10", 21), reminderHour: 22)
         ScheduleCriticalSettingChange.saveSettingsReminderTime(store: store, hour: 20, minute: 0)
 
-        let tenthReminder = KeptNotificationManager.make(hasBlockerSetup: { false })
+        let tenthReminder = KeptNotificationManager.make(hasBlockerSetup: false)
             .managedRequestSummariesForTesting(store: store, now: at("2026-05-10", 21))
             .first { $0.dueDayEpoch == Int(day("2026-05-10").timeIntervalSince1970) && $0.requestKind == "base" }
 
