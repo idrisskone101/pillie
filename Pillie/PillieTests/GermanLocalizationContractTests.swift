@@ -30,12 +30,11 @@ final class GermanLocalizationContractTests: XCTestCase {
             "onboarding.cycle_position.title": "Wo stehst du in deiner Routine?",
             "onboarding.reminder_time.title": "Wähle eine Zeit.",
             "onboarding.plan.title": "Dein Erinnerungsplan",
-            "onboarding.permission.title": "Mitteilungen erlauben",
             "onboarding.blocking_setup.title": "Wähle Apps zum Pausieren",
             "onboarding.ready.title": "Alles bereit.",
-            "notification.reminder.pill.title": "Pillie-Zeit!",
-            "notification.reminder.patch.title": "Pillie-Zeit!",
-            "notification.reminder.ring.title": "Pillie-Zeit!",
+            "notification.reminder.pill.title": "Zeit für deine Pille",
+            "notification.reminder.patch.title": "Zeit für dein Pflaster",
+            "notification.reminder.ring.title": "Zeit für deinen Ring",
             "notification.action.complete": "Abhaken",
             "notification.action.snooze": "Später erinnern",
         ]
@@ -115,7 +114,7 @@ final class GermanLocalizationContractTests: XCTestCase {
         )
         XCTAssertEqual(
             actions.map { $0.localizedReminderTitle(locale: german) },
-            ["Pillie-Zeit!", "Pillie-Zeit!", "Pillie-Zeit!"]
+            ["Zeit für deine Pille", "Zeit für dein Pflaster", "Zeit für deinen Ring"]
         )
         XCTAssertEqual(
             NotificationManager.shared.reminderCategoryActionTitlesForTesting(
@@ -275,8 +274,8 @@ final class GermanLocalizationContractTests: XCTestCase {
                 locale: german
             )
         )
-        XCTAssertEqual(entitledCard.title, "Du hast die App-Sperre noch nicht eingerichtet.")
-        XCTAssertEqual(entitledCard.ctaTitle, "App-Sperre einrichten")
+        XCTAssertEqual(entitledCard.title, "App-Sperre ist nicht eingerichtet")
+        XCTAssertEqual(entitledCard.ctaTitle, "Jetzt einrichten")
 
         let protectionOff = try XCTUnwrap(
             ProtectionOffCardContent.make(
@@ -286,7 +285,7 @@ final class GermanLocalizationContractTests: XCTestCase {
             )
         )
         XCTAssertEqual(protectionOff.title, "App-Sperre ist aus")
-        XCTAssertEqual(protectionOff.ctaTitle, "Plus wieder einschalten")
+        XCTAssertEqual(protectionOff.ctaTitle, "Plus einschalten")
 
         let trial = TrialStatusPresentation(
             countdown: TrialCountdown(daysRemaining: 7),
@@ -377,11 +376,11 @@ final class GermanLocalizationContractTests: XCTestCase {
         )
         XCTAssertEqual(
             PillieLocalization.string(
-                "notification.trial_ending.title",
+                "notification.trial_expiry.day13.title",
                 table: "Notifications",
                 locale: german
             ),
-            "Deine Pillie-Plus-Testphase endet bald"
+            "Deine Plus-Testphase ist fast vorbei"
         )
     }
 
@@ -435,7 +434,7 @@ final class GermanLocalizationContractTests: XCTestCase {
                 status: .unlogged,
                 locale: german
             ),
-            "15. Juli 2026: Nicht eingetragen"
+            "15. Juli 2026: Verpasst"
         )
 
         let confirmation = ScheduleCriticalSettingChange.confirmation(
@@ -445,7 +444,7 @@ final class GermanLocalizationContractTests: XCTestCase {
         XCTAssertEqual(confirmation.title, "Deinen Verlauf löschen?")
         XCTAssertEqual(
             confirmation.body,
-            "Wenn du den Zeitplan änderst, wird der gesamte Protokollverlauf zurückgesetzt und bei Tag 8 neu begonnen. Dies kann nicht rückgängig gemacht werden."
+            "Wenn du deinen Zeitplan änderst, wird dein ganzer Verlauf gelöscht und du startest bei Tag 8. Das lässt sich nicht rückgängig machen."
         )
         XCTAssertEqual(confirmation.confirmTitle, "Löschen und speichern")
         XCTAssertEqual(confirmation.cancelTitle, "Abbrechen")
