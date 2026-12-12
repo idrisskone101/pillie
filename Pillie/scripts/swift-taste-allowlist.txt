@@ -11,8 +11,4 @@
 #   closure-bag, main-type-first, long-init, force-try, mirrored-state
 
 long-init	Pillie/Pillie/Services/AnalyticsManager.swift	AnalyticsPayload.init/38
-main-type-first	Pillie/Pillie/Models/ProtectionPlanDiagnosis.swift	DistractionApp
-main-type-first	Pillie/Pillie/PillieApp.swift	SubscriptionLaunchPolicy
-main-type-first	Pillie/Pillie/Services/AnalyticsManager.swift	AnalyticsPropertyValue
-main-type-first	Pillie/Pillie/Services/NotificationManager.swift	NotificationCenterScheduling
 
