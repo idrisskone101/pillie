@@ -143,7 +143,7 @@ struct WhatsNewTile: View {
         switch feature.art {
         case .gardenShelves: WhatsNewGardenShelves(width: min(width - 36, 260), rows: 2)
         case .packBlisters: WhatsNewBlisters(width: 102, rows: 2)
-        case .soundWave, .icon: WhatsNewArt(art: feature.art, width: width - 36, maxRows: 1)
+        case .soundWave, .icon, .missedDoseBlister: WhatsNewArt(art: feature.art, width: width - 36, maxRows: 1)
         }
     }
 

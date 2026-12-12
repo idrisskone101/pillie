@@ -30,6 +30,19 @@ after the panel is up, and keeps it, so the picture fades in a moment after the
 panel and no plant ever runs there. Wait a second after `#whatsNewTile.garden`
 before a shot. The tile opens the Garden tab with `GardenEvent.OpenSource.whatsNew`.
 
+## Tiles that open Settings
+
+The `sounds` tile (Plus only) and the `missed-dose` tile both close the panel,
+switch to the Settings tab, and open something inside it: the reminder sound
+sheet (`sounds`) or the missed dose page (`missed-dose`, the same open the HELP
+row's `settingsMissedDoseRow` does). `SettingsPendingDestination`
+(`Services/SettingsPendingDestination.swift`) holds the request until
+`SettingsView` is on screen, the way `IncomingSoundFile` holds an opened sound
+file, so a cold Settings tab (never opened this run) still receives it. Without
+Plus, `sounds` shows the Plus tag and opens the paywall instead
+(`WhatsNewPanel.tile`). With the missed dose switch off in Debug, the
+`missed-dose` tile closes the panel and lands on Settings with nothing open.
+
 ## Debug link
 
 `pillie://debug/whats-new` (`PillieApp.swift`, fixtures in
@@ -44,10 +57,12 @@ before a shot. The tile opens the Garden tab with `GardenEvent.OpenSource.whatsN
 ## Flows
 
 - `whats-new.flow`: every layout, the garden tile opening the Garden tab
-  (`app.log` holds `garden_opened` with `source=whats_new`), a tile that opens
-  History, the Plus tag and upsell for a free user, and German. Then the garden
-  tile with the garden hidden (the panel closes and Home stays, because there
-  is no Garden tab to open) and without Plus (the locked garden).
+  (`app.log` holds `garden_opened` with `source=whats_new`), the missed-dose
+  tile opening the missed dose page (on a cold Settings tab), the sounds tile
+  opening the reminder sound sheet, a tile that opens History, the Plus tag and
+  upsell for a free user, and German. Then the garden tile with the garden
+  hidden (the panel closes and Home stays, because there is no Garden tab to
+  open) and without Plus (the locked garden).
 - `whats-new-launch.flow`: the panel on a real launch once, not on the next
   launch, the Settings row reopening with Done, the row hidden on a 2.2.3 build, and
   the AccessibilityL text size.
@@ -55,8 +70,8 @@ before a shot. The tile opens the Garden tab with `GardenEvent.OpenSource.whatsN
 ## Ids
 
 `#whatsNewPanel`, `#whatsNewClose` (Continue or Done), `#whatsNewNotes`,
-`#whatsNewTile.<feature id>` (`garden`, `new-look`, `sounds`, `history`,
-`follow-ups`).
+`#whatsNewTile.<feature id>` (`garden`, `new-look`, `sounds`, `missed-dose`,
+`history`, `follow-ups`).
 
 ## Not reachable here
 

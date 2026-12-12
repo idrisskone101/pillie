@@ -35,13 +35,21 @@ enum WhatsNewCatalog {
                     labelKey: "whats_new.v3.sounds.label",
                     titleKey: "whats_new.v3.sounds.title",
                     art: .soundWave,
-                    tint: .lavender
+                    tint: .lavender,
+                    destination: .reminderSound,
+                    isPlusOnly: true
+                ),
+                WhatsNewFeature(
+                    id: "missed-dose",
+                    labelKey: "whats_new.v3.missed_dose.label",
+                    titleKey: "whats_new.v3.missed_dose.title",
+                    art: .missedDoseBlister,
+                    tint: .sand,
+                    destination: .missedDose
                 ),
             ],
             notes: [
-                "whats_new.v3.note.history",
-                "whats_new.v3.note.follow_ups",
-                "whats_new.v3.note.fixes",
+                "whats_new.v3.note.improvements",
             ]
         ),
     ]

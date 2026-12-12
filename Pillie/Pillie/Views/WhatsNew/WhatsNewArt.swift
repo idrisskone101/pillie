@@ -39,6 +39,9 @@ struct WhatsNewArt: View {
             .frame(width: width, alignment: .leading)
         case .icon(let glyph):
             WhatsNewIconBadge(glyph: glyph, side: 44)
+        case .missedDoseBlister:
+            MissedDoseHero(hero: .pill, size: 42)
+                .accessibilityHidden(true)
         }
     }
 }
