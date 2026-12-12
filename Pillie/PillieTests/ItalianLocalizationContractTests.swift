@@ -162,8 +162,6 @@ final class ItalianLocalizationContractTests: XCTestCase {
             dueActionTimeText: "21:05",
             riskWindow: nil,
             distractionChoices: [],
-            delayConsequence: nil,
-            missFrequency: nil,
             locale: italian
         )
         XCTAssertEqual(genericDiagnosis.mainRiskValue, "App che distraggono")

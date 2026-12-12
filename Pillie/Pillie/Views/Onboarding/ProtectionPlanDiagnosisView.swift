@@ -92,8 +92,6 @@ struct ProtectionPlanDiagnosisView: View {
             dueActionTimeText: timeText,
             riskWindow: model.riskWindow,
             distractionChoices: model.distractionChoices,
-            delayConsequence: model.delayConsequence,
-            missFrequency: store.missFrequency,
             locale: locale
         )
     }
