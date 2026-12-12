@@ -63,7 +63,7 @@ struct ReminderSoundAddFlowLayer: View {
                     ReminderSoundAddScreen(
                         shown: motion.addShown,
                         onBack: closeAdd,
-                        onOpen: { tile in openDetail(tile == .friend ? .friend : .record, from: tile) },
+                        onRecord: { openDetail(.record, from: .record) },
                         onDraft: { draft, tile in openDetail(.trim(draft), from: tile) },
                         onTileFrame: { tile, frame in tileFrames[tile] = frame }
                     )
@@ -103,9 +103,6 @@ struct ReminderSoundAddFlowLayer: View {
                 }
             )
             .transition(.opacity)
-        case .friend:
-            ReminderSoundFriendScreen(shown: motion.detailShown, onBack: closeDetail)
-                .transition(.opacity)
         case .trim(let draft):
             ReminderSoundTrimScreen(
                 initial: draft,

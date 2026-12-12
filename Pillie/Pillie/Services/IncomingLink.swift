@@ -10,8 +10,6 @@ nonisolated enum IncomingLink: Equatable {
     /// A file opened in Pillie from Files, Messages, or a share sheet. With
     /// `LSSupportsOpeningDocumentsInPlace` off, it is Pillie's own copy.
     case soundFile(URL)
-    /// `pillie://record`: a friend records a reminder sound to send back.
-    case friendRecorder
     #if DEBUG
     /// `pillie://debug/...`: QA shortcuts.
     case debug(URL)
@@ -28,8 +26,6 @@ nonisolated enum IncomingLink: Equatable {
             return
         }
         switch url.host?.lowercased() {
-        case "record":
-            self = .friendRecorder
         #if DEBUG
         case "debug":
             self = .debug(url)

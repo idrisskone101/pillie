@@ -5,7 +5,7 @@
 
 import Foundation
 
-/// Turns file names into sound names, and sound names into file names.
+/// Turns file names into sound names.
 nonisolated enum SoundFileName {
     /// The name a file was given, when a person gave it: "Owl voice memo" from
     /// `../Owl  voice..memo.caf`. Nil for a name that is mostly digits or
@@ -23,20 +23,6 @@ nonisolated enum SoundFileName {
         let visible = name.filter { !$0.isWhitespace }.count
         guard letters > 0, letters * 2 >= visible, UUID(uuidString: name) == nil else { return nil }
         return name
-    }
-
-    /// A file name for a sound someone shares: "Take your pill bestie" stays
-    /// as it is, and anything outside letters, digits, spaces, `-` and `'`
-    /// goes, so the name is safe on any phone.
-    static func shareBaseName(for name: String, fallback: String) -> String {
-        let kept = name.map { character -> Character in
-            character.isLetter || character.isNumber || "-'".contains(character) ? character : " "
-        }
-        let words = String(kept)
-            .split(whereSeparator: \.isWhitespace)
-            .joined(separator: " ")
-        let base = String(words.prefix(CustomSound.nameLimit)).trimmingCharacters(in: .whitespaces)
-        return base.isEmpty ? fallback : base
     }
 
     /// Drops an extension of one to five letters or digits, like `.caf` or `.opus`.

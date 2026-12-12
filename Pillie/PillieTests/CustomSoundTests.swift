@@ -94,7 +94,7 @@ struct CustomSoundIndexTests {
     }
 
     @Test func anUnknownSourceReadsAsAFile() throws {
-        let json = #"{"sounds":[{"id":"11111111-1111-1111-1111-111111111111","name":"Hi","duration":2,"source":"friend","createdAt":0}]}"#
+        let json = #"{"sounds":[{"id":"11111111-1111-1111-1111-111111111111","name":"Hi","duration":2,"source":"hologram","createdAt":0}]}"#
         let index = try JSONDecoder().decode(CustomSoundIndex.self, from: Data(json.utf8))
         #expect(index.sounds.map(\.source) == [.file])
         #expect(index.sounds.map(\.name) == ["Hi"])

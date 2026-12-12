@@ -9,11 +9,6 @@ struct IncomingLinkTests {
         #expect(IncomingLink(url) == .soundFile(url))
     }
 
-    @Test func pillieRecordOpensTheRecorder() {
-        #expect(IncomingLink(URL(string: "pillie://record")!) == .friendRecorder)
-        #expect(IncomingLink(URL(string: "PILLIE://Record")!) == .friendRecorder)
-    }
-
     #if DEBUG
     @Test func aDebugLinkStaysADebugLink() {
         let url = URL(string: "pillie://debug/sound-shared?preset=owl")!
@@ -23,6 +18,7 @@ struct IncomingLinkTests {
 
     @Test func anythingElseIsUnknown() {
         #expect(IncomingLink(URL(string: "pillie://settings")!) == .unknown)
+        #expect(IncomingLink(URL(string: "pillie://record")!) == .unknown)
         #expect(IncomingLink(URL(string: "pillie:")!) == .unknown)
         #expect(IncomingLink(URL(string: "https://apps.apple.com/app/id6759352439")!) == .unknown)
     }
@@ -77,22 +73,11 @@ struct SoundFileNameTests {
         #expect(SoundFileName.displayName(fromFileName: "\u{202E}evil.m4a") == "evil")
         #expect(SoundFileName.displayName(fromFileName: "Hoot\n\tnow.m4a") == "Hoot now")
     }
-
-    @Test func aShareNameKeepsWordsAndDropsTheRest() {
-        #expect(SoundFileName.shareBaseName(for: "Take your pill bestie!!", fallback: "Sound") == "Take your pill bestie")
-        #expect(SoundFileName.shareBaseName(for: "../a/b:c", fallback: "Sound") == "a b c")
-        #expect(SoundFileName.shareBaseName(for: "🦉", fallback: "Sound") == "Sound")
-        #expect(SoundFileName.shareBaseName(for: "Don't forget", fallback: "Sound") == "Don't forget")
-    }
 }
 
 struct PillieAppStoreTests {
     @Test func theLinkIsPilliesAppStorePage() {
         #expect(PillieAppStore.url.absoluteString == "https://apps.apple.com/app/id6759352439")
-    }
-
-    @Test func theInviteLinkIsTheRecordPage() {
-        #expect(PillieAppStore.recordInviteURL.absoluteString == "https://idrisskone101.github.io/pillie/record")
     }
 }
 
@@ -100,8 +85,8 @@ struct SoundFileSweepTests {
     private let now = Date(timeIntervalSince1970: 1_800_000_000)
 
     @Test func onlyItemsOlderThanADayGo() {
-        let old = URL(fileURLWithPath: "/tmp/ReminderSoundShare/old")
-        let fresh = URL(fileURLWithPath: "/tmp/ReminderSoundShare/fresh")
+        let old = URL(fileURLWithPath: "/tmp/ReminderSoundDrafts/old")
+        let fresh = URL(fileURLWithPath: "/tmp/ReminderSoundDrafts/fresh")
         let edge = URL(fileURLWithPath: "/Documents/Inbox/edge.m4a")
         let changed = [
             old: now.addingTimeInterval(-(24 * 60 * 60 + 1)),

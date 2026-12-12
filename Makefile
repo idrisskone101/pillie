@@ -37,7 +37,7 @@ flow_files = $(if $(filter all,$(FLOW)),$(sort $(wildcard $(FLOWS_DIR)/*.flow)),
 	worktree agent-verify udid qa measure-frames flow ns-mac-flow \
 	ns-mac-status ns-mac-start ns-mac-stop ns-mac-done ns-mac-sync ns-mac-diagnose \
 	ns-mac-exec ns-mac-verify ns-mac-screenshot ns-mac-qa ns-mac-check-sync \
-	ns-mac-ensure-tools ensure-qa-tools swift-taste swift-taste-selftest verify-flows record-page sim-qa-selftest icons icons-check
+	ns-mac-ensure-tools ensure-qa-tools swift-taste swift-taste-selftest verify-flows sim-qa-selftest icons icons-check
 
 help:
 	@printf "%s\n" \
@@ -67,8 +67,7 @@ help:
 		"  make ns-mac-diagnose          Remote uname / Xcode / repo check" \
 		"  make ns-mac-exec CMD='make x' Run a command on the Namespace Mac" \
 		"  make ns-mac-flow FLOW=today-home Run flows on the Namespace Mac, pull the results" \
-		"  make verify-flows             Check flows, feature docs and the invite page against source" \
-		"  make record-page              Rebuild docs/record.html from the string catalog" \
+		"  make verify-flows             Check flows and feature docs against source" \
 		"  make icons                    Rebuild the custom icon set into the asset catalog" \
 		"  make icons-check              Fail if the icon assets differ from the design sources" \
 		"  make ensure-qa-tools          Install axe and ImageMagick if missing" \
@@ -187,11 +186,7 @@ ns-mac-screenshot:
 		$(SCRIPTS)/namespace-mac.sh qa
 
 verify-flows:
-	@rc=0; python3 $(SCRIPTS)/check-verify-flows.py || rc=1; \
-		python3 $(SCRIPTS)/record-page/build.py --check || rc=1; exit $$rc
-
-record-page:
-	@python3 $(SCRIPTS)/record-page/build.py
+	@python3 $(SCRIPTS)/check-verify-flows.py
 
 icons:
 	@python3 $(SCRIPTS)/pillie-icons/build_icons.py

@@ -7,7 +7,7 @@ import Foundation
 import os
 
 /// Empties what reminder sounds leave behind when the app is killed midway:
-/// files opened in Pillie (`Documents/Inbox`), drafts, and shared `.m4a`s.
+/// files opened in Pillie (`Documents/Inbox`) and drafts.
 /// It runs at launch and takes only items more than a day old, so a file
 /// arriving through "Open in Pillie" on this very launch is never touched.
 nonisolated enum SoundFileSweep {
@@ -19,7 +19,6 @@ nonisolated enum SoundFileSweep {
         [
             URL.documentsDirectory.appendingPathComponent("Inbox", isDirectory: true),
             SoundImport.workingDirectory,
-            SoundShareFile.directory,
         ]
     }
 

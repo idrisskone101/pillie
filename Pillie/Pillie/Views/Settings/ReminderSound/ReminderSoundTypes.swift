@@ -149,15 +149,10 @@ enum ReminderSoundAddTile: String, CaseIterable, Hashable {
     case record
     case video
     case file
-    case friend
 
-    var titleKey: String {
-        self == .friend ? "reminder_sound.friend.tile.title" : "reminder_sound.add.source.\(rawValue).title"
-    }
+    var titleKey: String { "reminder_sound.add.source.\(rawValue).title" }
 
-    var detailKey: String {
-        self == .friend ? "reminder_sound.friend.tile.detail" : "reminder_sound.add.source.\(rawValue).detail"
-    }
+    var detailKey: String { "reminder_sound.add.source.\(rawValue).detail" }
 }
 
 /// Where "Add your own sound" stands while it is open over the picker.
@@ -166,8 +161,6 @@ struct ReminderSoundAddFlow: Equatable {
         /// The coral screen with a tile per source.
         case sources
         case record
-        /// Ask a friend: a link to send, and the friend records.
-        case friend
         case trim(SoundDraft)
     }
 
@@ -195,7 +188,6 @@ enum ReminderSoundAddColor {
         case .record: PillieTheme.coral
         case .video: PillieTheme.lavender
         case .file: PillieTheme.sage
-        case .friend: PillieTheme.amberFaded
         }
     }
 }

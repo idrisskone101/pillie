@@ -15,11 +15,9 @@ struct ReminderSoundTrimScreen: View {
     let initial: SoundDraft
     let shown: Bool
     let player: ReminderSoundPreviewPlayer
-    /// "Save sound", or "Send it back" in recorder mode.
-    var saveTitleKey = "reminder_sound.trim.save"
     let onBack: () -> Void
-    /// Keeps the edited draft's rendered file: the library adds it, recorder
-    /// mode shares it. A throw shows the "didn't save" line.
+    /// Keeps the edited draft's rendered file in the library. A throw shows
+    /// the "didn't save" line.
     let onSave: (SoundDraft, RenderedSound) async throws -> Void
 
     @Environment(\.locale) private var locale
@@ -231,7 +229,7 @@ struct ReminderSoundTrimScreen: View {
                 if isSaving {
                     ProgressView().tint(.white)
                 } else {
-                    Text(string(saveTitleKey))
+                    Text(string("reminder_sound.trim.save"))
                         .font(.pillie(18, weight: .bold))
                         .foregroundStyle(.white)
                 }

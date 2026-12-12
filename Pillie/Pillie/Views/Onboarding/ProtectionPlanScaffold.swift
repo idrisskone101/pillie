@@ -110,10 +110,6 @@ struct ProtectionPlanScaffold<Content: View>: View {
     /// bottom-anchored — used where the screen wants "Continue" to lead.
     var primaryAboveSecondary: Bool = false
 
-    /// A small text link under the CTAs, for a side path off the screen.
-    var footerLinkTitle: String? = nil
-    var onFooterLink: (() -> Void)? = nil
-
     /// Off hands the content the whole height between the header and the CTAs,
     /// for a screen that lays out and scrolls its own content.
     var scrollsContent: Bool = true
@@ -197,23 +193,6 @@ struct ProtectionPlanScaffold<Content: View>: View {
                 secondaryButton
                 if showsPrimary { primaryButton }
             }
-            footerLink
-        }
-    }
-
-    @ViewBuilder private var footerLink: some View {
-        if let footerLinkTitle, let onFooterLink {
-            Button(action: onFooterLink) {
-                Text(footerLinkTitle)
-                    .font(.pillie(14, weight: .medium))
-                    .foregroundStyle(PillieTheme.textMuted)
-                    .underline()
-                    .multilineTextAlignment(.center)
-                    .frame(maxWidth: .infinity, minHeight: 32)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("protectionPlanFooterLink")
         }
     }
 
