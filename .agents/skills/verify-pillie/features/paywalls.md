@@ -283,3 +283,7 @@ CTA, a reassurance line, and Restore · Terms · Privacy. The board is a
   change.
 - `pillie://debug/honest-paywall?board=settingsFree` is unreliable: it applies `existingUserTrialAnnouncement`, whose one-shot announcement sheet ("Your next two weeks are on us.") can cover the paywall, and after the first run the sheet no longer shows either. `paywall-boards.flow` skips that board. Verified live 2026-09-26.
 - The duringTrial post can land before Home subscribes. `paywall-boards.flow` waits for `Today` after every `launch`, before the link.
+- `flows/paywall-frames.flow` - frames while the during-trial board, the Settings board, the
+  soft trial-end wall and the What's New panel each rise, with the boards scrolled. Each
+  board comes up through a debug link, so the frame watch charges its rise to the `openurl`
+  step, which it counts as the harness. Read the total for this flow, not the app figure.

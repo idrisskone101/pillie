@@ -192,3 +192,6 @@ moves one week. A Today button in the card's header comes back to today.
 - The haptic log line is Debug only and proves the code path, not the feel.
 - `/history-state` replaces every pack; run it after `/fixed-now`, since the
   seed counts days back from the pinned clock.
+- `flows/history-frames.flow` - frames on History with the frame watch on: the month paged
+  by swipe and by button, a past day picked and corrected, the fold pulled and tapped, and
+  the folded week paged. The tour runs twice (`note second pass`).
