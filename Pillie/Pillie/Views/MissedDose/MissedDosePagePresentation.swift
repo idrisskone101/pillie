@@ -305,12 +305,17 @@ private struct MissedDosePagePresenter: ViewModifier {
             var quiet = Transaction()
             quiet.disablesAnimations = true
             withTransaction(quiet) { motion.contentGone = true }
-        }
-        withAnimation(PillieMotion.animation(for: .surfaceClose).delay(GrowingSurfaceMotion.contentOutDuration)) {
-            motion.grown = false
-        } completion: {
-            guard self.shown?.id == id else { return }
-            withAnimation(GrowingSurfaceMotion.contentOut) { motion.visible = false } completion: { finish() }
+            // The shape goes in at full size and shrinks from the next turn of the run loop.
+            // Started any earlier, it would go in already at the card's size and never be seen to move.
+            DispatchQueue.main.async {
+                guard self.shown?.id == id else { return }
+                withAnimation(PillieMotion.animation(for: .surfaceClose)) {
+                    motion.grown = false
+                } completion: {
+                    guard self.shown?.id == id else { return }
+                    withAnimation(GrowingSurfaceMotion.contentOut) { motion.visible = false } completion: { finish() }
+                }
+            }
         }
     }
 }
