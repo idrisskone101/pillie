@@ -71,7 +71,9 @@ struct NotificationAuthorizationSchedulingTests {
         manager.rescheduleFromStore(fixture.store)
 
         #expect(center.authorizationStatusRequestCount == 1)
-        #expect(center.pendingRequestFetchCount == 1)
+        // One rebuild reads the pending requests twice: once for what was already served,
+        // once to diff against the new plan.
+        #expect(center.pendingRequestFetchCount == 2)
         #expect(!center.addedRequests.isEmpty)
     }
 
@@ -130,9 +132,9 @@ struct NotificationAuthorizationSchedulingTests {
             telemetry: telemetry,
             hasPlusAccess: { true }
         )
-        let fixture = try InMemoryStoreFactory.makeStore(
-            now: InMemoryStoreFactory.fixedDate("2026-07-14", hour: 8)
-        )
+        // The manager plans against the wall clock and drops follow-ups already past, so the
+        // store has to live on the same day.
+        let fixture = try InMemoryStoreFactory.makeStore(now: Date())
 
         manager.rescheduleFromStore(fixture.store)
 

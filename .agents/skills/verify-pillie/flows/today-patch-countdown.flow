@@ -1,7 +1,8 @@
 # Patch users' A2 Home card (HomeCountdownCard, ENG-267, board ENG-249) on
 # real Home through one cycle. /routine-day seeds an established 21 + 7 patch
 # routine on a cycle day (DebugQA.applyRoutineDay, no start-day grace). 16:00Z
-# is past the default 8:00 AM reminder, so an untaken task is late. A task day
+# is more than three hours past the default 8:00 AM reminder, so an untaken task
+# is late and the tag is the ink chip (ENG-319), read as "Over 3 hours late". A task day
 # only reads "Due" in the start-day grace (ENG-148): before its reminder the
 # live day is still the day before. The gallery flow
 # (today-patch-ring-card-states) shows the due cards.
@@ -23,21 +24,24 @@ expect-not id homeTakeButton
 shot patch-on
 
 openurl "pillie://debug/routine-day?method=patch&day=15&lang=en"
-wait text "Until tomorrow 8:00 AM" 10
+wait id missedDoseChip 10
+expect text "Over 3 hours late"
 expect id homeCountdownLateInfo
 expect text "Late"
 shot late-change
 
-# The real log path: the card's button, then Shake to Confirm's tap fallback.
+# The real log path: the card's button, then Shake to Confirm's tap fallback. Logged this
+# late, the chip stands where "On today" would (read as "Checked in 4 hours late").
 tap --id homeTakeButton
 wait id shakeTapToConfirmFallback 10
 tap --id shakeTapToConfirmFallback
-wait text "On today" 15
+wait id homeUndoButton 15
+expect text "Checked in"
 expect text "until you take it off"
 expect id homeUndoButton
 shot changed
 
-# Undo beside "On today" takes the change back.
+# Undo beside the chip takes the change back.
 tap --id homeUndoButton
 wait text "Change to patch 3" 10
 expect-not id homeUndoButton
@@ -71,7 +75,7 @@ shot new-pack-day
 tap --id homeTakeButton
 wait id shakeTapToConfirmFallback 10
 tap --id shakeTapToConfirmFallback
-wait text "On today" 15
+wait id homeUndoButton 15
 expect text "Patch 1 of 3"
 expect text "until you change it"
 shot new-pack-applied

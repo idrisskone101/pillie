@@ -61,7 +61,9 @@ struct HomeCountdownCard: View {
             nil
         }
         let notice = notice(cycleDay: cycleDay, today: today)
-        let lateLine = MissedDoseLateLine.resolve(
+        // A cycle waiting to start has no late dose of its own, the same as the pill's next pack.
+        let waitsForNewCycle = if case .newCycleDue = progress.state { true } else { false }
+        let lateLine = waitsForNewCycle ? nil : MissedDoseLateLine.resolve(
             standing: standing,
             checkIn: store.checkIn(on: today),
             reminder: store.reminderClock.reminder(on: today),

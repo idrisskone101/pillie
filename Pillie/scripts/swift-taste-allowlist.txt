@@ -10,5 +10,5 @@
 # Rules: empty-catch, deps-bag, dump-folder, view-exported-type,
 #   closure-bag, main-type-first, long-init, force-try, mirrored-state
 
-long-init	Pillie/Pillie/Services/AnalyticsManager.swift	AnalyticsPayload.init/38
+# (none — HEAD is clean for the static heuristics)
 

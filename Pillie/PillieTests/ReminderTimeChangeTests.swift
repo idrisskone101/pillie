@@ -85,15 +85,20 @@ final class ReminderTimeChangeTests: XCTestCase {
     }
 
     /// Reminder 10 PM, pill 9 taken. At 10 AM on 10 May the reminder moves to 8 PM:
-    /// tonight's pill 10 uses the new time.
+    /// tonight's pill 10 uses the new time. It reads late three hours after 8 PM (ENG-319),
+    /// which is 11 PM; on the old 10 PM reminder it would not be late until 1 AM.
     func testMovingTheReminderEarlierWithNothingLateAppliesTonight() throws {
         let store = try makeStore(now: at("2026-05-10", 10), reminderHour: 22)
         store.markTodayAsTaken()
 
         ScheduleCriticalSettingChange.saveSettingsReminderTime(store: store, hour: 20, minute: 0)
-        setNow(at("2026-05-10", 20, 30), store)
+        setNow(at("2026-05-10", 22, 59), store)
 
         XCTAssertEqual(store.today, day("2026-05-10"))
+        XCTAssertEqual(store.doseStanding(on: day("2026-05-10")), .upcoming)
+
+        setNow(at("2026-05-10", 23), store)
+
         XCTAssertEqual(store.doseStanding(on: day("2026-05-10")), .late(until: at("2026-05-11", 20)))
     }
 

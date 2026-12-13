@@ -81,9 +81,9 @@ final class SmartRemindersUpsellTests: XCTestCase {
         XCTAssertEqual(AnalyticsEvent.plusUpsellViewed.rawValue, "plus_upsell_viewed")
 
         let properties = AnalyticsPayload(
-            source: .upsell,
-            isPlus: false,
-            paywallSurface: .plusUpsell
+            .source(.upsell),
+            .isPlus(false),
+            .paywallSurface(.plusUpsell)
         ).properties
         XCTAssertEqual(properties, [
             "source": .string("upsell"),
