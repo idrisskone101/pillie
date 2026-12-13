@@ -101,17 +101,20 @@ tokens() {
 }
 
 record_step() {
-  # record_step LINE OK MS [ARTIFACT] [DETAIL]
+  # record_step LINE OK MS [ARTIFACT] [DETAIL] [TAP_MS]
+  # TAP_MS is how long before the step's end a selector tap stopped reading the accessibility tree and touched.
   python3 - "$STEPS" "$@" <<'PY'
-import json, sys
+import json, sys, time
 path, line, ok, ms = sys.argv[1:5]
 art = sys.argv[5] if len(sys.argv) > 5 else ""
 detail = sys.argv[6] if len(sys.argv) > 6 else ""
-row = {"step": line, "ok": ok == "1", "ms": int(ms)}
+row = {"step": line, "ok": ok == "1", "ms": int(ms), "end": round(time.time(), 3)}
 if art:
     row["artifact"] = art
 if detail:
     row["detail"] = detail
+if len(sys.argv) > 7:
+    row["tap_ms"] = int(sys.argv[7])
 with open(path, "a", encoding="utf-8") as fh:
     fh.write(json.dumps(row, ensure_ascii=False) + "\n")
 PY
@@ -227,12 +230,14 @@ select_tap() {
     fi
     sleep 0.25
   done
+  local touched
+  touched="$(now_ms)"
   if ! axe tap --udid "$UDID" -x "${xy% *}" -y "${xy#* }" >/dev/null 2>&1; then
     record_step "$line" 0 $(( $(now_ms) - t )) "" "axe tap at $xy failed"
     echo "FAIL $line: axe tap at $xy failed"
     return 1
   fi
-  record_step "$line" 1 $(( $(now_ms) - t )) "" "at $xy"
+  record_step "$line" 1 $(( $(now_ms) - t )) "" "at $xy" $(( $(now_ms) - touched ))
   echo "ok   $line @ $xy ($(( $(now_ms) - t ))ms)"
 }
 
