@@ -262,7 +262,7 @@ navigation bar is hidden; the left-edge swipe still goes back.
   reminder, App blocking, Language). It runs the whole tour twice after a `note second
   pass` line, so a first open (cold) reads apart from a later one.
 - `flows/settings-reminder-messages-frames.flow` - frames opening the Reminder messages
-  sheet three times, a tone tapped, and the words editor opened twice.
+  sheet three times, two tones tapped, and the words editor opened twice.
 - `flows/settings-reminder-sound-add.flow` - `/sound-draft?preset=sad_trombone`
   opens "Pick the best part"; Chipmunk and Save land the sound as
   `#reminderSoundCustom_0` ("Sound file", "from a file"), Follow-ups lists it,

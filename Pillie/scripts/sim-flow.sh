@@ -103,12 +103,13 @@ tokens() {
 record_step() {
   # record_step LINE OK MS [ARTIFACT] [DETAIL] [TAP_MS]
   # TAP_MS is how long before the step's end a selector tap stopped reading the accessibility tree and touched.
+  # STEP_END_MS, when set, is the clock reading MS was taken from, so the row's end matches it.
   python3 - "$STEPS" "$@" <<'PY'
-import json, sys, time
+import json, os, sys, time
 path, line, ok, ms = sys.argv[1:5]
 art = sys.argv[5] if len(sys.argv) > 5 else ""
 detail = sys.argv[6] if len(sys.argv) > 6 else ""
-row = {"step": line, "ok": ok == "1", "ms": int(ms), "end": round(time.time(), 3)}
+row = {"step": line, "ok": ok == "1", "ms": int(ms), "end": round(int(os.environ.get("STEP_END_MS") or time.time() * 1000) / 1000, 3)}
 if art:
     row["artifact"] = art
 if detail:
@@ -237,8 +238,9 @@ select_tap() {
     echo "FAIL $line: axe tap at $xy failed"
     return 1
   fi
-  record_step "$line" 1 $(( $(now_ms) - t )) "" "at $xy" $(( $(now_ms) - touched ))
-  echo "ok   $line @ $xy ($(( $(now_ms) - t ))ms)"
+  local ended; ended="$(now_ms)"
+  STEP_END_MS="$ended" record_step "$line" 1 $(( ended - t )) "" "at $xy" $(( ended - touched ))
+  echo "ok   $line @ $xy ($(( ended - t ))ms)"
 }
 
 flush_batch() {
@@ -255,8 +257,9 @@ flush_batch() {
     echo "FAIL batch: $steps $(printf '%s' "$err" | tail -3 | tr '\n' ' ')"
     return 1
   fi
-  record_step "batch: $steps" 1 $(( $(now_ms) - t ))
-  echo "ok   batch: $steps ($(( $(now_ms) - t ))ms)"
+  local ended; ended="$(now_ms)"
+  STEP_END_MS="$ended" record_step "batch: $steps" 1 $(( ended - t ))
+  echo "ok   batch: $steps ($(( ended - t ))ms)"
 }
 
 launch_app() {

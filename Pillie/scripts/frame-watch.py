@@ -22,7 +22,7 @@ SECOND = re.compile(r"PILLIE_WATCH frames=(\d+) dropped=(\d+) worst=([0-9.]+)ms 
 GAP = re.compile(r"PILLIE_WATCH_GAP gap=([0-9.]+)ms hz=(\d+)")
 TIME = re.compile(r"\d\d:\d\d:\d\d\.\d+")
 STAMP = re.compile(r"\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d+")
-READS_TREE = ("wait ", "gone ", "expect", "shot ", "tap --id", "tap --label", "tap --value", "drag ", "openurl ")
+READS_TREE = ("launch", "fresh", "wait ", "gone ", "expect", "shot ", "tap --id", "tap --label", "tap --value", "drag ", "openurl ")
 
 
 def lost_frames(gap_ms: float, hz: int) -> int:
@@ -151,6 +151,12 @@ def main() -> int:
             f"{log}: {result['seconds']} s, {result['frames']} frames, {result['dropped']} dropped "
             f"({result['dropped_per_100']} per 100), worst {result['worst_ms']:.1f} ms"
         )
+        if "steps" in result and result["longest_gaps_ms"] and not result["steps"]:
+            print(
+                "  warning: no gap fell inside a step. The log's stamps are local time; "
+                "read it on the machine, or in the time zone, that ran the flow.",
+                file=sys.stderr,
+            )
         if "steps" in result:
             print(
                 f"  app {result['app_dropped']} dropped, worst {result['app_worst_ms']:.1f} ms; "
