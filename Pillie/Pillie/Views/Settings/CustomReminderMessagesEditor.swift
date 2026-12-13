@@ -25,8 +25,12 @@ struct CustomReminderMessagesEditor: View {
         )
     )
     @State private var editing: CustomReminderKind?
-    /// Chosen once by the fit ladder, then held, so a tone change lays out one layout.
-    @State private var clockSize: CGFloat?
+    /// Starts at the full clock and steps down while the page overflows. Every tone reserves
+    /// the same height, so a tone change never moves it.
+    @State private var clockSize = clockSizes[0]
+    private static let clockSizes: [CGFloat] = [72, 52, 40]
+    @State private var pageHeight: CGFloat = 0
+    @State private var roomHeight: CGFloat = 0
 
     private let settingsFeedback = SettingsInteractionFeedback()
 
@@ -89,25 +93,19 @@ struct CustomReminderMessagesEditor: View {
             bottomPadding: 0
         ) {
             VStack(spacing: 0) {
-                // Prefer the full clock, then smaller ones; scroll only when neither fits
-                // (long locales, large Dynamic Type). Every tone reserves the same height,
-                // so the size picked on open fits them all.
-                Group {
-                    if let clockSize {
-                        ScrollView(.vertical, showsIndicators: false) {
-                            content(clockSize: clockSize)
-                        }
-                        .scrollBounceBehavior(.basedOnSize)
-                    } else {
-                        ViewThatFits(in: .vertical) {
-                            fitting(clockSize: 72)
-                            fitting(clockSize: 52)
-                            fitting(clockSize: 40)
-                            ScrollView(.vertical, showsIndicators: false) {
-                                fitting(clockSize: 40)
-                            }
-                        }
-                    }
+                // Prefer the full clock, then smaller ones; scroll only when the smallest
+                // still overflows (long locales, large Dynamic Type). The page holds every
+                // tone's copy, so it is laid out once and measured, never once per clock size.
+                ScrollView(.vertical, showsIndicators: false) {
+                    content(clockSize: clockSize)
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { pageHeight = $0 }
+                }
+                .scrollBounceBehavior(.basedOnSize)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { roomHeight = $0 }
+                .onChange(of: pageHeight - roomHeight) { _, overflow in
+                    guard roomHeight > 0, overflow > 0.5,
+                          let smaller = Self.clockSizes.first(where: { $0 < clockSize }) else { return }
+                    clockSize = smaller
                 }
                 .frame(maxHeight: .infinity, alignment: .top)
 
@@ -135,10 +133,6 @@ struct CustomReminderMessagesEditor: View {
             )
             ProductAnalyticsTelemetry.live.customRemindersSettingsOpened()
         }
-    }
-
-    private func fitting(clockSize size: CGFloat) -> some View {
-        content(clockSize: size).onAppear { clockSize = size }
     }
 
     /// Every tone's banner copy, the default included, so no tone moves the layout.

@@ -307,6 +307,9 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   into the missed dose page (pack menu, the card's "Missed it", Settings),
   each opened and closed under the frame watch. Sum with
   `Pillie/scripts/frame-watch.py`.
+- `flows/today-frames.flow` — frames on Home with the frame watch on: tabs by tap and
+  by dragging the capsule, Home scrolled, the pack menu, the pack type sheet, Take, two
+  shakes, the check-in landing, and Undo. The tour runs twice (`note second pass`).
 - `flows/missed-dose-after-answer-large-text.flow` — the line, a tapped
   hollow pill, the Settings row and the History row at the largest text size.
 - `flows/missed-dose-new-pack-late.flow` — board 4E and 4F: Monday 2 Nov 2026
