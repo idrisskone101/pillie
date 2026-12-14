@@ -11,25 +11,25 @@ log start
 openurl pillie://debug/trial-end-extend?arm=default&trigger=cancel&notifications=on&clear=1&lang=en
 wait id extendOfferTitle 20
 tap --id extendOfferNotNowButton
-wait text "Get your reminders and app blocking back." 10
+wait text "Your daily reminders and app blocking are off." 10
 sleep 1
 shot not-now-plans
 
 openurl pillie://debug/winback-open?slot=3
 sleep 5
 expect-not id extendOfferTitle
-expect text "Get your reminders and app blocking back."
+expect text "Your daily reminders and app blocking are off."
 shot slot3-refused
 
 openurl pillie://debug/winback-open?slot=4
 sleep 3
 expect-not id extendOfferTitle
-expect text "Get your reminders and app blocking back."
+expect text "Your daily reminders and app blocking are off."
 shot slot4-wall
 
 openurl pillie://debug/winback-open?slot=1
 sleep 3
-expect text "Get your reminders and app blocking back."
+expect text "Your daily reminders and app blocking are off."
 shot slot1-wall
 log stop
 openurl pillie://debug/trial-end-extend?arm=none&trigger=none&clear=1&lang=en

@@ -45,7 +45,7 @@ struct HonestPaywallTelemetryTests {
     @Test func `Expired grant on C3 stays surface-scoped`() {
         let board = HonestPaywallBoard(
             moment: .settingsFree,
-            layout: .s3(HonestPaywallStoryFactory.settingsFree(method: .pill, locale: english))
+            story: .settingsFree(ClassicPaywallStoryFactory.settingsFree(locale: english))
         )
         #expect(
             HonestPaywallTelemetry.mode(
@@ -58,9 +58,8 @@ struct HonestPaywallTelemetryTests {
     @Test func `Expired grant on C1 stays surface-scoped`() {
         let board = HonestPaywallBoard(
             moment: .duringTrial,
-            layout: .s3(HonestPaywallStoryFactory.duringTrial(
+            story: .duringTrial(ClassicPaywallStoryFactory.duringTrial(
                 displayedDaysRemaining: 4,
-                endsTonight: false,
                 locale: english
             ))
         )
@@ -75,9 +74,9 @@ struct HonestPaywallTelemetryTests {
     @Test func `C2 board without trial-end content stays surface-scoped`() {
         let board = HonestPaywallBoard(
             moment: .trialEnded(.hardPaywall),
-            layout: .s3(HonestPaywallStoryFactory.trialEnded(
+            story: .trialEnded(ClassicPaywallStoryFactory.trialEnded(
+                stats: .none,
                 terms: .hardPaywall,
-                method: .pill,
                 locale: english
             ))
         )
@@ -88,9 +87,9 @@ struct HonestPaywallTelemetryTests {
     func `C2 board uses trial-end events`(terms: TrialEndAccessTerms) throws {
         let board = HonestPaywallBoard(
             moment: .trialEnded(terms),
-            layout: .s3(HonestPaywallStoryFactory.trialEnded(
+            story: .trialEnded(ClassicPaywallStoryFactory.trialEnded(
+                stats: .none,
                 terms: terms,
-                method: .pill,
                 locale: english
             ))
         )

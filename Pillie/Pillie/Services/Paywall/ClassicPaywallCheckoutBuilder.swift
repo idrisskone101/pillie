@@ -2,8 +2,7 @@
 //  ClassicPaywallCheckoutBuilder.swift
 //  Pillie
 //
-//  Ported from PaywallCheckoutBuilder at 2c8062a. Keys that changed since
-//  then live under `paywall.classic.`.
+//  Most of its copy lives under `paywall.classic.` in Commerce.xcstrings.
 //
 
 import Foundation

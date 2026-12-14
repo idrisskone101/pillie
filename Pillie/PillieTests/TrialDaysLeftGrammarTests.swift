@@ -4,7 +4,7 @@
 //
 //  An active-day trial's break right before its last active day freezes the count at 1
 //  for up to a week. Every surface that names the count must then read it in
-//  the singular: the Home badge, the Plus-on badge, the paywall, and the
+//  the singular: the Home badge, the Plus-on badge, and the
 //  blocking step's trial line.
 //
 
@@ -28,14 +28,6 @@ final class TrialDaysLeftGrammarTests: XCTestCase {
         XCTAssertEqual(badge.countdown.daysRemaining, 1)
         XCTAssertEqual(badge.countdownLabel, "1 day left")
         XCTAssertEqual(plusOnBadge.indicatorLabel, "Plus is on · 1 day left")
-        XCTAssertEqual(
-            HonestPaywallStoryFactory.duringTrial(
-                displayedDaysRemaining: badge.displayedDaysRemaining,
-                endsTonight: badge.countdown.endsTonight,
-                locale: english
-            ).subtitle,
-            "You have 1 day left. Pick a plan now and nothing turns off on day 14."
-        )
         XCTAssertEqual(
             BlockingRehearsalContent.trialLine(locale: english, trialClock: state.trialClock, now: now),
             "Pillie Plus is on for your next 1 day, free. No\u{00A0}card. We’ll remind you before it ends."

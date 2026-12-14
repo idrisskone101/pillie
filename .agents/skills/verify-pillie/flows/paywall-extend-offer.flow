@@ -9,10 +9,9 @@ launch
 openurl pillie://debug/trial-clear?lang=en
 launch
 wait text Today 15
-openurl pillie://debug/honest-paywall?design=control
 log start
 
-# Control arm: a real cancel of the Apple sheet raises the card at $29.99.
+# Default offering: a real cancel of the Apple sheet raises the card at $29.99.
 openurl pillie://debug/purchase-outcome?result=cancelled
 openurl pillie://debug/trial-end-extend?arm=default&trigger=none&notifications=on&clear=1&lang=en
 wait id paywallPurchaseButton 20
@@ -62,7 +61,7 @@ wait text Today 15
 openurl pillie://debug/trial-end-extend?arm=v2&trigger=cancel&notifications=on&clear=1&lang=en
 wait id extendOfferTitle 20
 tap --id extendOfferNotNowButton
-wait text "Get your reminders and app blocking back." 10
+wait text "Your daily reminders and app blocking are off." 10
 sleep 1
 shot not-now-plans
 
@@ -76,24 +75,8 @@ sleep 2
 tap --id paywallPurchaseButton
 sleep 4
 expect-not id extendOfferTitle
-expect text "Get your reminders and app blocking back."
+expect text "Your daily reminders and app blocking are off."
 shot declined-stays-declined
-
-# The classic paywall design raises the same card.
-openurl pillie://debug/honest-paywall?design=classic
-openurl pillie://debug/trial-clear?lang=en
-launch
-wait text Today 15
-openurl pillie://debug/purchase-outcome?result=cancelled
-openurl pillie://debug/trial-end-extend?arm=default&trigger=none&notifications=on&clear=1&lang=en
-wait id paywallPurchaseButton 20
-sleep 2
-tap --id paywallPurchaseButton
-wait id extendOfferTitle 10
-expect text "$29.99 a year"
-sleep 1
-shot classic-cancel
-openurl pillie://debug/honest-paywall?design=control
 
 # The restore path, and the last-day row when notifications are off.
 openurl pillie://debug/trial-clear?lang=en
@@ -144,5 +127,4 @@ log stop
 
 openurl pillie://debug/purchase-outcome?result=clear
 openurl pillie://debug/trial-end-extend?arm=none&trigger=none&clear=1&lang=en
-openurl pillie://debug/honest-paywall?design=none
 openurl pillie://debug/trial-clear?lang=en

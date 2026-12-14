@@ -2,8 +2,8 @@
 //  ClassicPaywallView.swift
 //  Pillie
 //
-//  The paywall_design_v1 `classic` arm, ported from HonestPaywallView at
-//  2c8062a. HonestPaywallScreen owns everything but the layout.
+//  The paywall's layout. HonestPaywallScreen owns purchase, restore, the
+//  extend offer and success.
 //
 
 import SwiftUI

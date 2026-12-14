@@ -1,78 +1,60 @@
 # Every /honest-paywall board, one launch each so state never carries over
-# between them. Each deep link's DebugQA scenario calls completeOnboarding()
-# itself (Services/DebugQA.swift), so no /plus-home landing step is needed
-# first — @AppStorage(OnboardingFlow.stepStorageKey) in ContentView.swift:11
-# observes the UserDefaults write and switches straight to MainTabView.
-# Never tap a purchase CTA (paywall.action.upgrade, "Get Pillie Plus") or a
-# restore control.
+# between them. Never tap a purchase CTA or a restore control.
+
+# Own state first: an earlier flow can leave an expired trial whose wall
+# auto-presents on launch and swallows the board's post.
+launch
+openurl pillie://debug/trial-clear?lang=en
 
 launch
 openurl pillie://debug/plus-home?lang=en  # any earlier flow may have left onboarding open
 wait text Today 15  # the link rebuilds Home, then posts; an early post is lost
-openurl pillie://debug/honest-paywall?design=none  # forget an arm an earlier flow left pinned
 openurl pillie://debug/honest-paywall?board=duringTrial&lang=en
-wait text "Keep Plus after your trial ends." 10
-expect text "days left"
-expect text "charged today"
+wait text "You still have Pillie Plus." 10
+expect text "days left on Pillie Plus"
+expect text "Follow-up reminders stay on"
+expect id paywallTile.annual
+expect id paywallRestoreButton
 expect id paywallTermsLink
 expect id paywallPrivacyLink
-expect text "5-star review on the App Store"
 expect id paywallPlusIncludes
 expect text "Included in Plus"
-expect text "Follow-up reminders"
-# paywall.board.during_trial.title (en), Commerce.xcstrings.
-# HonestPaywallStoryFactory.swift duringTrial(...). PillieApp.swift case
-# "/honest-paywall" -> "duringTrial": DebugQA.apply(.trialActive) then posts
-# .pillieDebugPresentHonestPaywall(object: "duringTrial"), observed by
-# HomeView.swift:644-654, which sets showTrialKeepPlusPaywall = true.
+expect text "Reminder sound"
+# ClassicPaywallStoryFactory.duringTrial: paywall.classic.paywall.story.
+# trial_active.title (en), Commerce.xcstrings. The "Included in Plus" list is
+# there for guideline 3.1.2(c). PillieApp.swift case "/honest-paywall" ->
+# "duringTrial": DebugQA.apply(.trialActive), then a post Home observes.
 shot paywall-during-trial
 tap --id paywallClose --element-type Button  # paywall close; a review-prompt "Close" can sit behind it
-# HonestPaywallBoard.chrome for .duringTrial has showsClose: true.
-# HonestPaywallBoard.swift:26-31. Close's accessibilityLabel is
-# global.action.close -> "Close". HonestPaywallView.swift:46-63.
 
 # settingsFree is not driven here: its link applies existingUserTrialAnnouncement,
 # whose one-shot announcement sheet blocks the paywall cover (PillieApp.swift
 # /honest-paywall, HomeView.swift onReceive). Reach it from Settings > Pillie
 # Plus on a free user instead. See features/paywalls.md.
-# .settingsFree chrome also has showsClose: true. HonestPaywallBoard.swift
-# :26-31.
 
 launch
 wait text Today 15  # the link rebuilds Home, then posts; an early post is lost
 openurl pillie://debug/honest-paywall?board=trialEndedReturningLegacy&lang=en
-wait text "Lock your apps until you take your pill." 10
+wait text "Welcome back." 10
+expect text "Your trial ended. Daily reminders stay free."
 expect text "Continue with free reminders"
 expect id paywallPlusIncludes
-expect-not text "Get your reminders"
-# Grandfathered users keep free daily reminders, so the legacy wall reuses
-# the Get Plus story (paywall.board.get_plus.title.pill). PillieApp.swift
-# case "trialEndedReturningLegacy": DebugQA.apply
-# (.trialExpiredGrandfatherReturning) -> applyExpiredPaywall(...,
-# pack: .freshReinstall()), which completes onboarding and clears the
-# one-shot auto-present flag (DebugQA.swift:311-327), so HomeView's
-# autoPresentTrialEndPaywallIfNeeded (HomeView.swift:180-201,511) presents it
-# once Home appears.
+expect id paywallTermsLink
+# No own-record stats on the fresh QA pack, so the legacy story falls back to
+# the Free / Pillie Plus comparison (ClassicPaywallStoryFactory.trialEnded).
 shot paywall-trial-ended-legacy
 tap --id paywallClose --element-type Button  # paywall close; a review-prompt "Close" can sit behind it
-# terms .legacy -> HonestPaywallChrome(showsClose: true,
-# allowsInteractiveDismiss: true, showsContinueFree: true).
-# HonestPaywallStoryFactory.swift chrome(for:).
 
 launch
 wait text Today 15  # the link rebuilds Home, then posts; an early post is lost
 openurl pillie://debug/honest-paywall?board=trialEndedReturningHard&lang=en
-wait text "Get your reminders and app blocking back." 10
-expect text "Cancel anytime in Settings"
+wait text "Your trial has ended." 10
+expect text "App blocking turns back on"
+expect text "pick up where you left off"
 expect id paywallPlusIncludes
+expect id paywallPrivacyLink
 expect-not id paywallClose
-# paywall.board.trial_ended.title (en). PillieApp.swift case
-# "trialEndedReturningHard": DebugQA.apply(.trialExpiredNewUserReturning).
 shot paywall-trial-ended-hard
-# Not dismissible on purpose: terms .hardPaywall -> showsClose: false,
-# allowsInteractiveDismiss: false (HonestPaywallStoryFactory.swift
-# chrome(for:); HonestPaywallScreen.swift:55
-# .interactiveDismissDisabled(!chrome.allowsInteractiveDismiss)). No Close
-# tap here — the only exits are Restore/purchase, which this skill never
-# taps. A later flow's own `launch` starts over instead of leaving this
-# screen.
+# Not dismissible on purpose (terms .hardPaywall): the only exits are Restore
+# and purchase, which this skill never taps. A later flow's own `launch`
+# starts over instead of leaving this screen.

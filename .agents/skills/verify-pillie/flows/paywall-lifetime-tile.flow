@@ -11,7 +11,7 @@ openurl pillie://debug/paywall-lifetime?price=%2489.99
 openurl pillie://debug/honest-paywall?board=trialEndedReturningHard&lang=en
 # A relaunch presents the hard wall when the install already holds this state.
 launch
-wait text "Get your reminders and app blocking back." 20
+wait text "Your daily reminders and app blocking are off." 20
 wait id paywallTile.lifetime 10
 expect id paywallTile.annual
 expect id paywallTile.monthly
@@ -29,7 +29,7 @@ tap --id paywallReassurance
 sleep 3
 expect-not text "No subscription found"
 expect-not text "Couldn’t restore your purchases"
-expect text "Get your reminders and app blocking back."
+expect text "Your daily reminders and app blocking are off."
 note no restore alert 3s after tapping Cancel anytime
 shot cancel-anytime-tap-no-restore
 

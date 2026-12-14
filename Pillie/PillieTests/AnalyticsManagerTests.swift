@@ -471,6 +471,19 @@ final class AnalyticsManagerTests: XCTestCase {
     XCTAssertEqual(unconfiguredClient.flushCount, 0)
   }
 
+  func testAnInstallThePaywallDesignTestEnrolledDropsItsArmOnce() {
+    defaults.set("classic", forKey: "paywall_design_v1_arm")
+    let enrolled = RecordingAnalyticsClient()
+    makeManager(client: enrolled, token: "phc_test_token").configure()
+
+    let relaunched = RecordingAnalyticsClient()
+    makeManager(client: relaunched, token: "phc_test_token").configure()
+
+    XCTAssertEqual(enrolled.unregisteredSuperProperties, ["exp_paywall_design"])
+    XCTAssertEqual(relaunched.unregisteredSuperProperties, [])
+    XCTAssertNil(defaults.object(forKey: "paywall_design_v1_arm"))
+  }
+
   private func makeManager(
     client: RecordingAnalyticsClient,
     token: String,
@@ -504,6 +517,11 @@ private final class RecordingAnalyticsClient: ProductAnalyticsClient {
     personProperties: [String: AnalyticsPropertyValue]
   )] = []
   private(set) var flushCount = 0
+  private(set) var unregisteredSuperProperties: [String] = []
+
+  func unregisterSuperProperty(_ key: String) {
+    unregisteredSuperProperties.append(key)
+  }
 
   func configure(_ configuration: ProductAnalyticsConfiguration) {
     configurations.append(configuration)
