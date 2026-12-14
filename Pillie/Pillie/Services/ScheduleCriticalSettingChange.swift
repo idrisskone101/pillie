@@ -137,7 +137,7 @@ enum ScheduleCriticalSettingChange {
 
     /// Saves the Custom Reminder Message copy (Pillie+) for the Due Action Reminder and
     /// the Auto-Reminder Retry, then reschedules so the new words take effect on the next
-    /// build. Words never affect timing, snooze, retry cadence, or supply scheduling —
+    /// build. Words never affect timing, retry cadence, or supply scheduling —
     /// only the title/body strings. The save event carries only four coarse customization
     /// booleans plus preset attribution, never the strings.
     static func saveSettingsCustomReminders(

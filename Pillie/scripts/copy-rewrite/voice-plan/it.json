@@ -689,7 +689,6 @@
   "Commerce:trial.timeline.today": "Oggi",
   "Commerce:trial.timeline.today_title": "Le funzioni Plus sono disponibili",
   "Notifications:notification.action.complete": "Conferma",
-  "Notifications:notification.action.snooze": "Ricordamelo più tardi",
   "Notifications:notification.break_start.body": "Nessun promemoria della pillola nei giorni di pausa. Ripartono con la prossima confezione.",
   "Notifications:notification.break_start.patch.body": "Nessun promemoria del cerotto nei giorni senza cerotto. Ripartono con il prossimo cerotto.",
   "Notifications:notification.break_start.ring.body": "Nessun promemoria dell’anello nei giorni senza anello. Ripartono quando è il momento di inserire l’anello.",

@@ -685,7 +685,6 @@
   "Commerce:trial.timeline.today": "Σήμερα",
   "Commerce:trial.timeline.today_title": "Οι λειτουργίες Plus είναι διαθέσιμες",
   "Notifications:notification.action.complete": "Σημείωσέ το",
-  "Notifications:notification.action.snooze": "Θύμισέ μου αργότερα",
   "Notifications:notification.break_start.body": "Δεν υπάρχουν υπενθυμίσεις χαπιού στις ημέρες διαλείμματος. Ξεκινούν ξανά με την επόμενη συσκευασία.",
   "Notifications:notification.break_start.patch.body": "Δεν υπάρχουν υπενθυμίσεις αυτοκόλλητου στις ημέρες χωρίς αυτοκόλλητο. Ξεκινούν ξανά με το επόμενο αυτοκόλλητο.",
   "Notifications:notification.break_start.ring.body": "Δεν υπάρχουν υπενθυμίσεις δακτυλίου στις ημέρες χωρίς δακτύλιο. Ξεκινούν ξανά όταν έρθει η ώρα να βάλεις τον δακτύλιό σου.",

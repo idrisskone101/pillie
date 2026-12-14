@@ -71,7 +71,7 @@ final class TrialExpiryWarningNotificationTests: XCTestCase {
             XCTAssertTrue(warning.identifier.hasPrefix("pillie_trial_warning_day_\(day)_blocker_configured_"))
             XCTAssertEqual(warning.title, TrialExpiryWarningCopy.title(day: day))
             XCTAssertEqual(warning.body, TrialExpiryWarningCopy.body(day: day, cohort: .blockerConfigured, terms: .legacy))
-            // Informational: no reminder category, no Mark as Taken / Snooze.
+            // Informational: no reminder category, no Mark as Taken.
             XCTAssertEqual(warning.categoryIdentifier, "")
         }
     }

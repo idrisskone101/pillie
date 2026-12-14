@@ -685,7 +685,6 @@
   "Commerce:trial.timeline.today": "Danes",
   "Commerce:trial.timeline.today_title": "Funkcije Plus so na voljo",
   "Notifications:notification.action.complete": "Odkljukaj",
-  "Notifications:notification.action.snooze": "Opomni me pozneje",
   "Notifications:notification.break_start.body": "Med dnevi premora ni opomnikov za tabletko. Spet se začnejo z naslednjim zavitkom.",
   "Notifications:notification.break_start.patch.body": "Med dnevi brez obliža ni opomnikov za obliž. Spet se začnejo z naslednjim obližem.",
   "Notifications:notification.break_start.ring.body": "Med dnevi brez obročka ni opomnikov za obroček. Spet se začnejo, ko bo čas, da vstaviš obroček.",

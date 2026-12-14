@@ -106,7 +106,7 @@ struct ReminderSoundSettings: Codable, Equatable {
 
 /// Which reminder of the day a sound is for.
 enum ReminderSoundSlot: Hashable {
-    /// The day's reminder, a new-pack nudge, and a snoozed reminder firing again.
+    /// The day's reminder and a new-pack nudge.
     case first
     /// Each follow-up after the first reminder.
     case followUp

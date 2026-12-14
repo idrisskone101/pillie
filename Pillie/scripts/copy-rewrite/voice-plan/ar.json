@@ -705,7 +705,6 @@
   "Commerce:trial.timeline.today": "اليوم",
   "Commerce:trial.timeline.today_title": "ميزات Plus متاحة",
   "Notifications:notification.action.complete": "سجّلي",
-  "Notifications:notification.action.snooze": "ذكّرني لاحقًا",
   "Notifications:notification.break_start.body": "لا تذكيرات بالحبة خلال أيام الاستراحة. تعود مع علبتك التالية.",
   "Notifications:notification.break_start.patch.body": "لا تذكيرات باللصقة خلال أيامك بدون لصقة. تعود مع لصقتك التالية.",
   "Notifications:notification.break_start.ring.body": "لا تذكيرات بالحلقة خلال أيامك بدون حلقة. تعود عندما يحين وقت إدخال حلقتك.",

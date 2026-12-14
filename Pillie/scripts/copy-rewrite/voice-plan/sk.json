@@ -685,7 +685,6 @@
   "Commerce:trial.timeline.today": "Dnes",
   "Commerce:trial.timeline.today_title": "Funkcie Plus sú dostupné",
   "Notifications:notification.action.complete": "Odškrtnúť",
-  "Notifications:notification.action.snooze": "Pripomenúť neskôr",
   "Notifications:notification.break_start.body": "Počas dní pauzy neprídu pripomienky na tabletku. Vrátia sa s ďalším balením.",
   "Notifications:notification.break_start.patch.body": "Počas dní bez náplasti neprídu pripomienky na náplasť. Vrátia sa s ďalšou náplasťou.",
   "Notifications:notification.break_start.ring.body": "Počas dní bez krúžku neprídu pripomienky na krúžok. Vrátia sa, keď bude čas zaviesť krúžok.",

@@ -676,7 +676,6 @@
   "Commerce:trial.timeline.today": "今天",
   "Commerce:trial.timeline.today_title": "Plus 功能已可使用",
   "Notifications:notification.action.complete": "打卡",
-  "Notifications:notification.action.snooze": "稍后提醒我",
   "Notifications:notification.break_start.body": "停药日期间不会有服药提醒。下一板开始时会恢复。",
   "Notifications:notification.break_start.patch.body": "无贴片期间不会有贴片提醒。贴下一片时会恢复。",
   "Notifications:notification.break_start.ring.body": "无环期间不会有阴道环提醒。到了放入阴道环的时候会恢复。",

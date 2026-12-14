@@ -676,7 +676,6 @@
   "Commerce:trial.timeline.today": "วันนี้",
   "Commerce:trial.timeline.today_title": "ฟีเจอร์ Plus พร้อมใช้งาน",
   "Notifications:notification.action.complete": "เช็กอิน",
-  "Notifications:notification.action.snooze": "เตือนฉันทีหลัง",
   "Notifications:notification.break_start.body": "ไม่มีการแจ้งเตือนกินยาในช่วงวันพักของคุณ และจะเริ่มอีกครั้งเมื่อเริ่มแผงใหม่",
   "Notifications:notification.break_start.patch.body": "ไม่มีการแจ้งเตือนแผ่นแปะในช่วงวันที่ไม่แปะแผ่น และจะเริ่มอีกครั้งเมื่อถึงแผ่นถัดไป",
   "Notifications:notification.break_start.ring.body": "ไม่มีการแจ้งเตือนวงแหวนในช่วงวันที่ไม่ใส่วงแหวน และจะเริ่มอีกครั้งเมื่อถึงเวลาใส่วงแหวน",

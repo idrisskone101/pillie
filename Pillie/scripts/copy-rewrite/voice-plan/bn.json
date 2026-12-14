@@ -679,7 +679,6 @@
   "Commerce:trial.timeline.today": "আজ",
   "Commerce:trial.timeline.today_title": "Plus ফিচার ব্যবহার করা যাচ্ছে",
   "Notifications:notification.action.complete": "টিক দিন",
-  "Notifications:notification.action.snooze": "পরে মনে করিয়ে দিন",
   "Notifications:notification.break_start.body": "বিরতির দিনগুলোতে পিলের রিমাইন্ডার আসবে না। পরের প্যাক থেকে আবার শুরু হবে।",
   "Notifications:notification.break_start.patch.body": "প্যাচ-মুক্ত দিনগুলোতে প্যাচের রিমাইন্ডার আসবে না। পরের প্যাচ থেকে আবার শুরু হবে।",
   "Notifications:notification.break_start.ring.body": "রিং-মুক্ত দিনগুলোতে রিংয়ের রিমাইন্ডার আসবে না। রিং লাগানোর সময় হলে আবার শুরু হবে।",

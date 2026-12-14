@@ -57,7 +57,7 @@ RevenueCat remains authoritative for a real initial purchase. `purchase_started`
 | `blocker_setup_skipped` | `authorization_state = not_requested \| denied \| authorized` | Segments the setup boundary without selected apps, categories, or token counts. |
 | `smart_reminder_retry_scheduled` | `retry_count` | Count of newly queued retry requests in one scheduler diff, not every reschedule attempt. |
 | `smart_reminder_retry_fired` | `is_plus` | A retry was delivered in the foreground or later handled; request ids are used only for local dedupe and are never captured. |
-| `smart_reminder_outcome` | `outcome = opened \| completed \| snoozed`, `is_plus` | The action taken on that retry notification. It does not claim medication adherence beyond the recorded app action. |
+| `smart_reminder_outcome` | `outcome = opened \| completed`, `is_plus` | The action taken on that retry notification. It does not claim medication adherence beyond the recorded app action. |
 
 Do not attach reminder title/body, medication or regimen data, reminder times, FamilyControls selections/tokens/counts, notification request identifiers, or session-replay identifiers to these events. Counts and closed enums are the privacy boundary.
 
@@ -70,4 +70,4 @@ Use a Debug build and the analytics OSLog mirror; do not send simulator or TestF
 3. Tap **Keep Pillie Plus**, the Settings subscription row, a blocking gate, and the Smart Reminders gate in separate runs; each `paywall_viewed` keeps its legacy `source` and has the matching stable `surface`.
 4. Exercise blocker skip before requesting Screen Time, after denial, and after authorization; expect one persisted `blocker_setup_skipped` per onboarding install with the matching `authorization_state` and no selection data.
 5. Trigger one authorized reminder rebuild with newly missing retries; expect one `smart_reminder_retry_scheduled` whose `retry_count` equals the newly queued retry requests. A no-op rebuild must emit none.
-6. Deliver or handle one retry request; expect one deduplicated `smart_reminder_retry_fired`. Open, mark complete, or snooze it; expect one `smart_reminder_outcome` with the corresponding enum and no notification content or identifier.
+6. Deliver or handle one retry request; expect one deduplicated `smart_reminder_retry_fired`. Open or mark it complete; expect one `smart_reminder_outcome` with the corresponding enum and no notification content or identifier.

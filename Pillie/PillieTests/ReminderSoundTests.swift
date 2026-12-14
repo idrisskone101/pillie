@@ -99,7 +99,6 @@ struct ReminderSoundTests {
 
     @Test func dueReminderKindsMapToTheirSlot() {
         #expect(ReminderSoundSlot(.base) == .first)
-        #expect(ReminderSoundSlot(.snooze) == .first)
         #expect(ReminderSoundSlot(.newPack) == .first)
         #expect(ReminderSoundSlot(.retry) == .followUp)
     }

@@ -685,7 +685,6 @@
   "Commerce:trial.timeline.today": "Сегодня",
   "Commerce:trial.timeline.today_title": "Функции Plus доступны",
   "Notifications:notification.action.complete": "Отметиться",
-  "Notifications:notification.action.snooze": "Напомнить позже",
   "Notifications:notification.break_start.body": "Во время дней перерыва напоминаний о таблетке не будет. Они вернутся со следующей упаковкой.",
   "Notifications:notification.break_start.patch.body": "Во время дней без пластыря напоминаний о пластыре не будет. Они вернутся со следующим пластырем.",
   "Notifications:notification.break_start.ring.body": "Во время дней без кольца напоминаний о кольце не будет. Они вернутся, когда придёт время ввести кольцо.",

@@ -689,7 +689,6 @@
   "Commerce:trial.timeline.today": "Hoy",
   "Commerce:trial.timeline.today_title": "Las funciones Plus están disponibles",
   "Notifications:notification.action.complete": "Marcar",
-  "Notifications:notification.action.snooze": "Recuérdamelo más tarde",
   "Notifications:notification.break_start.body": "Sin recordatorios de píldora durante tus días de descanso. Vuelven con tu próximo blíster.",
   "Notifications:notification.break_start.patch.body": "Sin recordatorios de parche durante tus días sin parche. Vuelven con tu próximo parche.",
   "Notifications:notification.break_start.ring.body": "Sin recordatorios de anillo durante tus días sin anillo. Vuelven cuando toque insertar tu anillo.",

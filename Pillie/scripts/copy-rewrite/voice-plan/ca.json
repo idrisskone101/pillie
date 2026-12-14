@@ -689,7 +689,6 @@
   "Commerce:trial.timeline.today": "Avui",
   "Commerce:trial.timeline.today_title": "Les funcions Plus estan disponibles",
   "Notifications:notification.action.complete": "Confirmar",
-  "Notifications:notification.action.snooze": "Recorda-m’ho més tard",
   "Notifications:notification.break_start.body": "No hi ha recordatoris de la píndola durant els dies de pausa. Tornen amb el pròxim envàs.",
   "Notifications:notification.break_start.patch.body": "No hi ha recordatoris del pegat durant els dies sense pegat. Tornen amb el pròxim pegat.",
   "Notifications:notification.break_start.ring.body": "No hi ha recordatoris de l’anell durant els dies sense anell. Tornen quan toqui posar-te l’anell.",

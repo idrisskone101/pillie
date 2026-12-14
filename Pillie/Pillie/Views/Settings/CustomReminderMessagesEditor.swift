@@ -9,7 +9,7 @@ import SwiftUI
 /// Due Action Reminder and the Auto-Reminder Retry exactly as they will fire, and a Tone
 /// control rewrites both. The pencil on a banner edits its words. A blank field falls back to
 /// the default copy at fire time (see `CustomReminderCopy`). Words never change reminder
-/// timing, snooze, retry cadence, or supply scheduling.
+/// timing, retry cadence, or supply scheduling.
 struct CustomReminderMessagesEditor: View {
     @Bindable var store: PillStore
     @Environment(\.dismiss) private var dismiss

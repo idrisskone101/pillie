@@ -48,17 +48,6 @@ final class NotificationEdgeCaseTests: XCTestCase {
         XCTAssertEqual(todayDueReminders.filter { $0.requestKind == "retry" }.count, 3)
     }
 
-    func testReminderCategoryDropsSnoozeActionForFreeUsers() {
-        let freeActions = NotificationManager.shared.reminderCategoryActionIdentifiersForTesting(isPlus: false)
-        let plusActions = NotificationManager.shared.reminderCategoryActionIdentifiersForTesting(isPlus: true)
-
-        XCTAssertEqual(freeActions, [NotificationManager.shared.markTakenAction])
-        XCTAssertEqual(
-            plusActions,
-            [NotificationManager.shared.markTakenAction, NotificationManager.shared.snoozeAction]
-        )
-    }
-
     func testFreeUserStoredRetryLimitIsPreservedAndReturnsOnUpgrade() throws {
         let now = InMemoryStoreFactory.fixedDate("2026-05-26", hour: 7)
         let fixture = try InMemoryStoreFactory.makeStore(now: now, startDate: now)
@@ -242,27 +231,6 @@ final class NotificationEdgeCaseTests: XCTestCase {
                 "Expected \(retryLimit) automatic retries for limit \(retryLimit)."
             )
         }
-    }
-
-    func testSnoozeRequestIsSeparateFromAutomaticRetryLimit() throws {
-        let now = InMemoryStoreFactory.fixedDate("2026-05-26", hour: 7)
-        let fixture = try InMemoryStoreFactory.makeStore(now: now, startDate: now)
-        fixture.store.autoReminderRetryLimit = 1
-        // Snooze is a Smart Reminders (Plus) perk now (ADR 0004).
-        SubscriptionManager.shared.setPlusForTesting(true)
-        let snoozeFireDate = now.addingTimeInterval(10 * 60)
-
-        let summaries = NotificationManager.shared.managedRequestSummariesForTesting(
-            store: fixture.store,
-            now: now,
-            snoozeFirstFireDate: snoozeFireDate
-        )
-        let todayEpoch = Int(Calendar.current.startOfDay(for: now).timeIntervalSince1970)
-        let todayDueReminders = summaries.filter { $0.dueDayEpoch == todayEpoch }
-
-        XCTAssertEqual(todayDueReminders.filter { $0.requestKind == "snooze" }.count, 1)
-        XCTAssertEqual(todayDueReminders.filter { $0.requestKind == "retry" }.count, 1)
-        XCTAssertEqual(todayDueReminders.filter { $0.requestKind == "base" }.count, 0)
     }
 
     func testPrimaryDueReminderCopyIsWarmAndDiscreetForEachDueAction() throws {

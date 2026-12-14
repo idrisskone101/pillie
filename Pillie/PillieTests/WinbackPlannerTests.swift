@@ -298,7 +298,6 @@ struct WinbackReminderPlannerTests {
                 patchRestockReminderThresholdPatches: store.patchRestockReminderThresholdPatches,
                 candidateDueActions: candidateDueActions,
                 statusByEpochDay: store.statusesByEpochDay(for: candidateDueActions.map(\.date)),
-                snoozeOverride: nil,
                 smartRemindersEnabled: true,
                 cycleTransitionEnabled: true,
                 trialGrantDate: grant ?? now,

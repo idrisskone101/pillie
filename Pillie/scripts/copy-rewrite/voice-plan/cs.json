@@ -685,7 +685,6 @@
   "Commerce:trial.timeline.today": "Dnes",
   "Commerce:trial.timeline.today_title": "Funkce Plus jsou dostupné",
   "Notifications:notification.action.complete": "Odškrtnout",
-  "Notifications:notification.action.snooze": "Připomenout později",
   "Notifications:notification.break_start.body": "Během dnů pauzy nepřijdou připomínky na pilulku. Vrátí se s dalším balením.",
   "Notifications:notification.break_start.patch.body": "Během dnů bez náplasti nepřijdou připomínky na náplast. Vrátí se s další náplastí.",
   "Notifications:notification.break_start.ring.body": "Během dnů bez kroužku nepřijdou připomínky na kroužek. Vrátí se, až bude čas zavést kroužek.",

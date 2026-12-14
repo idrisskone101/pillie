@@ -624,7 +624,7 @@ struct PillieApp: App {
                 for request in requests.sorted(by: { $0.identifier < $1.identifier }) {
                     let fireDate = (request.trigger as? UNCalendarNotificationTrigger)?.nextTriggerDate()
                     logger.debug(
-                        "Pillie QA pending: \(request.identifier, privacy: .public) fire=\(fireDate?.description ?? "-", privacy: .public) title=\(request.content.title, privacy: .public) body=\(request.content.body, privacy: .public)"
+                        "Pillie QA pending: \(request.identifier, privacy: .public) fire=\(fireDate?.description ?? "-", privacy: .public) category=\(request.content.categoryIdentifier, privacy: .public) title=\(request.content.title, privacy: .public) body=\(request.content.body, privacy: .public)"
                     )
                 }
             }
@@ -1147,7 +1147,6 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
             requestKind: requestKind,
             actionIdentifier: response.actionIdentifier,
             markTakenActionIdentifier: NotificationManager.shared.markTakenAction,
-            snoozeActionIdentifier: NotificationManager.shared.snoozeAction,
             defaultActionIdentifier: UNNotificationDefaultActionIdentifier
         ) else { return }
         ProductAnalyticsTelemetry.live.smartReminderOutcome(outcome)
@@ -1175,8 +1174,6 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         switch response.actionIdentifier {
         case NotificationManager.shared.markTakenAction:
             NotificationManager.shared.handleMarkTakenAction(store: store, response: response)
-        case NotificationManager.shared.snoozeAction:
-            NotificationManager.shared.handleSnoozeAction(store: store, response: response)
         case UNNotificationDefaultActionIdentifier:
             // User tapped the notification banner — shield now if the dose is due
             store.reconcileBlocking()

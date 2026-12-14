@@ -95,7 +95,6 @@ final class ReminderSchedulePlannerTests: XCTestCase {
             intents.map(\.dueDayEpoch).max(),
             epochDay(for: InMemoryStoreFactory.localDate("2026-05-27", hour: 12))
         )
-        XCTAssertEqual(intents.filter(\.offersSnooze).count, 0)
     }
 
     func testNewPackNudgeFollowsItsSwitchAndCadence() {
@@ -346,28 +345,6 @@ final class ReminderSchedulePlannerTests: XCTestCase {
         XCTAssertEqual(due.filter { $0.kind == .retry }.count, 10)
     }
 
-    func testTreatsSnoozeAsSeparateFromAutomaticRetries() throws {
-        let now = InMemoryStoreFactory.localDate("2026-05-26", hour: 7)
-        let fixture = try InMemoryStoreFactory.makeStore(now: now, startDate: now)
-        let todayEpoch = epochDay(for: now)
-        let snoozeFireDate = now.addingTimeInterval(10 * 60)
-
-        let todayIntents = dueIntents(
-            for: fixture.store,
-            now: now,
-            autoReminderRetryLimit: 1,
-            snoozeOverride: ReminderSchedulePlanner.SnoozeOverride(
-                dueDayEpoch: todayEpoch,
-                firstFireDate: snoozeFireDate
-            )
-        )
-        .filter { $0.dueDayEpoch == todayEpoch }
-
-        XCTAssertEqual(todayIntents.filter { $0.kind == .snooze }.count, 1)
-        XCTAssertEqual(todayIntents.filter { $0.kind == .retry }.count, 1)
-        XCTAssertEqual(todayIntents.filter { $0.kind == .base }.count, 0)
-    }
-
     func testFreeUserGetsSingleDueReminderWithNoRetries() throws {
         let now = InMemoryStoreFactory.localDate("2026-05-26", hour: 7)
         let fixture = try InMemoryStoreFactory.makeStore(now: now, startDate: now)
@@ -385,50 +362,21 @@ final class ReminderSchedulePlannerTests: XCTestCase {
         XCTAssertEqual(todayIntents.filter { $0.kind == .retry }.count, 0)
     }
 
-    func testFreeUserSnoozeOverrideIsIgnored() throws {
+    func testPlusUserRetainsRetries() throws {
         let now = InMemoryStoreFactory.localDate("2026-05-26", hour: 7)
         let fixture = try InMemoryStoreFactory.makeStore(now: now, startDate: now)
         let todayEpoch = epochDay(for: now)
-        let snoozeFireDate = now.addingTimeInterval(10 * 60)
 
         let todayIntents = dueIntents(
             for: fixture.store,
             now: now,
             autoReminderRetryLimit: 3,
-            snoozeOverride: ReminderSchedulePlanner.SnoozeOverride(
-                dueDayEpoch: todayEpoch,
-                firstFireDate: snoozeFireDate
-            ),
-            smartRemindersEnabled: false
-        )
-        .filter { $0.dueDayEpoch == todayEpoch }
-
-        XCTAssertEqual(todayIntents.filter { $0.kind == .snooze }.count, 0)
-        XCTAssertEqual(todayIntents.filter { $0.kind == .retry }.count, 0)
-        XCTAssertEqual(todayIntents.filter { $0.kind == .base }.count, 1)
-    }
-
-    func testPlusUserRetainsRetriesAndSnooze() throws {
-        let now = InMemoryStoreFactory.localDate("2026-05-26", hour: 7)
-        let fixture = try InMemoryStoreFactory.makeStore(now: now, startDate: now)
-        let todayEpoch = epochDay(for: now)
-        let snoozeFireDate = now.addingTimeInterval(10 * 60)
-
-        let todayIntents = dueIntents(
-            for: fixture.store,
-            now: now,
-            autoReminderRetryLimit: 3,
-            snoozeOverride: ReminderSchedulePlanner.SnoozeOverride(
-                dueDayEpoch: todayEpoch,
-                firstFireDate: snoozeFireDate
-            ),
             smartRemindersEnabled: true
         )
         .filter { $0.dueDayEpoch == todayEpoch }
 
-        XCTAssertEqual(todayIntents.filter { $0.kind == .snooze }.count, 1)
         XCTAssertEqual(todayIntents.filter { $0.kind == .retry }.count, 3)
-        XCTAssertEqual(todayIntents.filter { $0.kind == .base }.count, 0)
+        XCTAssertEqual(todayIntents.filter { $0.kind == .base }.count, 1)
     }
 
     func testFreeUserStillReceivesSupplyReminders() throws {
@@ -819,29 +767,6 @@ final class ReminderSchedulePlannerTests: XCTestCase {
         XCTAssertTrue(todayIntents.isEmpty)
     }
 
-    func testSnoozeBypassesServedBaseRecord() throws {
-        let now = InMemoryStoreFactory.localDate("2026-05-26", hour: 21, minute: 17)
-        let fixture = try InMemoryStoreFactory.makeStore(now: now, startDate: now)
-        let todayEpoch = epochDay(for: now)
-        let servedAt = InMemoryStoreFactory.localDate("2026-05-26", hour: 21, minute: 15)
-        let snoozeFireDate = now.addingTimeInterval(10 * 60)
-
-        let todayIntents = dueIntents(
-            for: fixture.store,
-            now: now,
-            snoozeOverride: ReminderSchedulePlanner.SnoozeOverride(
-                dueDayEpoch: todayEpoch,
-                firstFireDate: snoozeFireDate
-            ),
-            smartRemindersEnabled: true,
-            servedBaseFireDateByDueDayEpoch: [todayEpoch: servedAt]
-        )
-        .filter { $0.dueDayEpoch == todayEpoch }
-
-        XCTAssertEqual(todayIntents.filter { $0.kind == .snooze }.count, 1)
-        XCTAssertEqual(todayIntents.filter { $0.kind == .base }.count, 0)
-    }
-
     func testServedCommitmentDoesNotBlockTomorrow() throws {
         let now = InMemoryStoreFactory.localDate("2026-05-26", hour: 21, minute: 17)
         let fixture = try InMemoryStoreFactory.makeStore(now: now, startDate: now)
@@ -1111,7 +1036,6 @@ final class ReminderSchedulePlannerTests: XCTestCase {
         autoReminderIntervalMinutes: Int? = nil,
         autoReminderRetryLimit: Int? = nil,
         statusOverrides: [Int: PillDay.Status] = [:],
-        snoozeOverride: ReminderSchedulePlanner.SnoozeOverride? = nil,
         smartRemindersEnabled: Bool = true,
         cycleTransitionEnabled: Bool = true,
         supplyReminderEnabled: Bool = true,
@@ -1141,7 +1065,6 @@ final class ReminderSchedulePlannerTests: XCTestCase {
                 patchRestockReminderThresholdPatches: store.patchRestockReminderThresholdPatches,
                 candidateDueActions: candidateDueActions,
                 statusByEpochDay: statusByEpochDay,
-                snoozeOverride: snoozeOverride,
                 smartRemindersEnabled: smartRemindersEnabled,
                 cycleTransitionEnabled: cycleTransitionEnabled,
                 supplyReminderEnabled: supplyReminderEnabled,
@@ -1161,7 +1084,6 @@ final class ReminderSchedulePlannerTests: XCTestCase {
         autoReminderIntervalMinutes: Int? = nil,
         autoReminderRetryLimit: Int? = nil,
         statusOverrides: [Int: PillDay.Status] = [:],
-        snoozeOverride: ReminderSchedulePlanner.SnoozeOverride? = nil,
         smartRemindersEnabled: Bool = true,
         currentStreak: Int = 0,
         servedBaseFireDateByDueDayEpoch: [Int: Date] = [:],
@@ -1173,7 +1095,6 @@ final class ReminderSchedulePlannerTests: XCTestCase {
             autoReminderIntervalMinutes: autoReminderIntervalMinutes,
             autoReminderRetryLimit: autoReminderRetryLimit,
             statusOverrides: statusOverrides,
-            snoozeOverride: snoozeOverride,
             smartRemindersEnabled: smartRemindersEnabled,
             currentStreak: currentStreak,
             servedBaseFireDateByDueDayEpoch: servedBaseFireDateByDueDayEpoch,

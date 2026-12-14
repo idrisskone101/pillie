@@ -17,7 +17,6 @@ final class ItalianLocalizationContractTests: XCTestCase {
             "notification.reminder.patch.title",
             "notification.reminder.ring.title",
             "notification.action.complete",
-            "notification.action.snooze",
         ]
 
         for key in requiredKeys {
@@ -289,11 +288,8 @@ final class ItalianLocalizationContractTests: XCTestCase {
             Array(repeating: "Ancora da fare oggi", count: 3)
         )
         XCTAssertEqual(
-            NotificationManager.shared.reminderCategoryActionTitlesForTesting(
-                isPlus: true,
-                locale: italian
-            ),
-            ["Conferma", "Ricordamelo più tardi"]
+            NotificationManager.shared.reminderCategoryActionTitlesForTesting(locale: italian),
+            ["Conferma"]
         )
 
         XCTAssertEqual(

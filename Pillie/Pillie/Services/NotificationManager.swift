@@ -23,10 +23,11 @@ final class NotificationManager {
     /// Outside every managed prefix, so the reconcile never removes or counts it.
     private let reminderSoundTestID = "pillie_sound_test"
     private let categoryID = "PILL_REMINDER"
-    /// The same reminder with Snooze, a Plus perk (ADR 0004).
-    private let plusCategoryID = "PILL_REMINDER_PLUS"
+    /// Reminders planned before Snooze was removed carry this category. It stays
+    /// registered so one already on the lock screen keeps its Complete action.
+    /// Drop it a release after 3.0, when none of those can be left.
+    private let retiredSnoozeCategoryID = "PILL_REMINDER_PLUS"
     private let markTakenActionID = "MARK_TAKEN_ACTION"
-    private let snoozeActionID = "SNOOZE_ACTION"
     private let minimumSupportedEpoch: TimeInterval = -2_208_988_800 // 1900-01-01
     private let maximumSupportedEpoch: TimeInterval = 7_258_118_400 // 2200-01-01
     private let schedulePlanner = ReminderSchedulePlanner()
@@ -115,7 +116,7 @@ final class NotificationManager {
 
             let workItem = DispatchWorkItem { [weak self, weak store] in
                 guard let self, let store else { return }
-                self.rescheduleFromStore(store, snoozeOverride: nil, reason: reason)
+                self.rescheduleFromStore(store, reason: reason)
             }
 
             self.pendingRescheduleWorkItem = workItem
@@ -146,10 +147,10 @@ final class NotificationManager {
         guard !isRunningTests else { return }
         pendingRescheduleWorkItem?.cancel()
         pendingRescheduleWorkItem = nil
-        rescheduleFromStore(store, snoozeOverride: nil, reason: "immediate")
+        rescheduleFromStore(store, reason: "immediate")
     }
 
-    private func rescheduleFromStore(_ store: PillStore, snoozeOverride: ReminderSchedulePlanner.SnoozeOverride?, reason: String) {
+    private func rescheduleFromStore(_ store: PillStore, reason: String) {
         let signpostID = OSSignpostID(log: Self.perfLog)
         os_signpost(.begin, log: Self.perfLog, name: "reminderRebuild", signpostID: signpostID)
         defer { os_signpost(.end, log: Self.perfLog, name: "reminderRebuild", signpostID: signpostID) }
@@ -184,7 +185,6 @@ final class NotificationManager {
                     let requests = self.buildReminderRequests(
                         store: store,
                         now: now,
-                        snoozeOverride: snoozeOverride ?? Self.pendingSnooze(in: managedPending, now: now),
                         locale: PillieLocalization.appLocale,
                         servedBaseFireDateByDueDayEpoch: servedMap
                     )
@@ -203,29 +203,17 @@ final class NotificationManager {
 
     // MARK: - Category Registration
 
-    /// Registers the reminder categories, with and without Snooze. Snooze is a Smart
-    /// Reminders perk (ADR 0004), and iOS reads a reminder's actions when it shows it,
-    /// so each reminder names the category for Plus Access at its own fire time.
     private func registerCategories() {
-        center.setNotificationCategories([
-            UNNotificationCategory(
-                identifier: categoryID,
-                actions: reminderCategoryActions(includeSnooze: false),
-                intentIdentifiers: []
-            ),
-            UNNotificationCategory(
-                identifier: plusCategoryID,
-                actions: reminderCategoryActions(includeSnooze: true),
-                intentIdentifiers: []
-            ),
-        ])
+        let actions = reminderCategoryActions()
+        center.setNotificationCategories(Set([categoryID, retiredSnoozeCategoryID].map { identifier in
+            UNNotificationCategory(identifier: identifier, actions: actions, intentIdentifiers: [])
+        }))
     }
 
     private func reminderCategoryActions(
-        includeSnooze: Bool,
         locale: Locale = PillieLocalization.appLocale
     ) -> [UNNotificationAction] {
-        var actions = [
+        [
             UNNotificationAction(
                 identifier: markTakenActionID,
                 title: PillieLocalization.string(
@@ -235,19 +223,6 @@ final class NotificationManager {
                 options: []
             )
         ]
-        if includeSnooze {
-            actions.append(
-                UNNotificationAction(
-                    identifier: snoozeActionID,
-                    title: PillieLocalization.string(
-                        "notification.action.snooze",
-                        locale: locale
-                    ),
-                    options: []
-                )
-            )
-        }
-        return actions
     }
 
     // MARK: - Action Handling
@@ -291,53 +266,14 @@ final class NotificationManager {
         rescheduleFromStore(store)
     }
 
-    func handleSnoozeAction(store: PillStore, response: UNNotificationResponse) {
-        guard let dueDate = dueDateFromPayload(userInfo: response.notification.request.content.userInfo) else {
-            rescheduleFromStore(store)
-            return
-        }
-
-        let calendar = Calendar.current
-        let dueDay = calendar.startOfDay(for: dueDate)
-        let dueEpoch = Int(dueDay.timeIntervalSince1970)
-
-        // If it was already confirmed, just rebuild future reminders.
-        if store.statusForDate(dueDay) == .taken {
-            rescheduleFromStore(store)
-            return
-        }
-
-        let snoozeStart = Date().addingTimeInterval(TimeInterval(store.autoReminderIntervalMinutes * 60))
-        rescheduleAfterSnooze(store: store, dueDayEpoch: dueEpoch, firstFireDate: snoozeStart)
-    }
-
-    func rescheduleAfterSnooze(store: PillStore, dueDayEpoch: Int, firstFireDate: Date) {
-        guard !isRunningTests else { return }
-        pendingRescheduleWorkItem?.cancel()
-        pendingRescheduleWorkItem = nil
-        clearReminders(forDueDayEpoch: dueDayEpoch)
-        rescheduleFromStore(
-            store,
-            snoozeOverride: ReminderSchedulePlanner.SnoozeOverride(
-                dueDayEpoch: dueDayEpoch,
-                firstFireDate: firstFireDate
-            ),
-            reason: "snooze"
-        )
-    }
-
     /// Returns the action identifier for "Mark as Taken"
     var markTakenAction: String { markTakenActionID }
-
-    /// Returns the action identifier for "Snooze"
-    var snoozeAction: String { snoozeActionID }
 
     // MARK: - Request Construction
 
     private func buildReminderRequests(
         store: PillStore,
         now: Date,
-        snoozeOverride: ReminderSchedulePlanner.SnoozeOverride?,
         locale: Locale,
         servedBaseFireDateByDueDayEpoch: [Int: Date]
     ) -> [UNNotificationRequest] {
@@ -360,7 +296,6 @@ final class NotificationManager {
                 patchRestockReminderThresholdPatches: store.patchRestockReminderThresholdPatches,
                 candidateDueActions: candidateDueActions,
                 statusByEpochDay: store.statusesByEpochDay(for: candidateDueActions.map(\.date)),
-                snoozeOverride: snoozeOverride,
                 smartRemindersEnabled: hasPlusAccess(),
                 cycleTransitionEnabled: store.cycleTransitionNoticeEnabled,
                 supplyReminderEnabled: store.supplyReminderEnabled,
@@ -553,7 +488,7 @@ final class NotificationManager {
                 isPlus: isPlus
             )
         } else {
-            // The base (and snooze re-fire) Due Action Reminder carries the user's custom
+            // The base Due Action Reminder carries the user's custom
             // copy when Plus; any blank field falls back independently to the default
             // method-aware copy, so an empty notification can never fire.
             let defaultBody = due.streakAtRisk.map {
@@ -581,7 +516,7 @@ final class NotificationManager {
         content.sound = ReminderSoundFile.notificationSound(named: soundName)
         // The new-pack nudge carries no Complete action: the pack is started on Home.
         if due.kind != .newPack {
-            content.categoryIdentifier = due.offersSnooze ? plusCategoryID : categoryID
+            content.categoryIdentifier = categoryID
         }
         var userInfo: [AnyHashable: Any] = [
             PayloadKey.dueDayEpoch: due.dueDayEpoch,
@@ -609,7 +544,6 @@ final class NotificationManager {
             dueDayEpoch: due.dueDayEpoch,
             kind: due.kind,
             streakAtRisk: due.streakAtRisk,
-            offersSnooze: due.offersSnooze,
             fireDate: due.fireDate
         )
         return UNNotificationRequest(identifier: id, content: content, trigger: trigger)
@@ -646,7 +580,7 @@ final class NotificationManager {
     /// Builds the free Cycle Transition Notice (#123). Copy is Pillie-authored and
     /// method-aware (`CycleTransitionCopy`) — never the user's custom reminder copy, since
     /// this is not part of the Custom Reminder Message perk. The notice is informational,
-    /// so it carries no category/actions (no Mark as Taken / Snooze).
+    /// so it carries no category/actions (no Mark as Taken).
     private func makeCycleTransitionRequest(
         for notice: ReminderSchedulePlanner.CycleTransitionIntent,
         calendar: Calendar
@@ -1031,19 +965,17 @@ final class NotificationManager {
 
     // MARK: - ID + Payload
 
-    /// The streak and Snooze are part of the id so a change to either replaces the
-    /// pending request (same reasoning as `trialWarningIdentifier`): the managed diff
-    /// is by identifier, and an unchanged id would keep the stale copy or actions.
+    /// The streak is part of the id so a change to it replaces the pending request
+    /// (same reasoning as `trialWarningIdentifier`): the managed diff is by
+    /// identifier, and an unchanged id would keep the stale copy.
     private func reminderIdentifier(
         dueDayEpoch: Int,
         kind: ReminderSchedulePlanner.DueReminderKind,
         streakAtRisk: Int?,
-        offersSnooze: Bool,
         fireDate: Date
     ) -> String {
         let streakToken = streakAtRisk.map { "_streak\($0)" } ?? ""
-        let snoozeToken = offersSnooze ? "_snooze" : ""
-        return "\(reminderPrefix)due_\(dueDayEpoch)_\(kind.rawValue)\(streakToken)\(snoozeToken)_\(Int(fireDate.timeIntervalSince1970))"
+        return "\(reminderPrefix)due_\(dueDayEpoch)_\(kind.rawValue)\(streakToken)_\(Int(fireDate.timeIntervalSince1970))"
     }
 
     private func refillReminderIdentifier(dueDayEpoch: Int, fireDate: Date) -> String {
@@ -1085,19 +1017,6 @@ final class NotificationManager {
             return nil
         }
         return Date(timeIntervalSince1970: fireEpoch)
-    }
-
-    /// A Snooze still waiting to fire keeps its time across rebuilds, until it fires or its day is logged.
-    private static func pendingSnooze(in requests: [UNNotificationRequest], now: Date) -> ReminderSchedulePlanner.SnoozeOverride? {
-        for request in requests
-        where request.content.userInfo[PayloadKey.requestKind] as? String == ReminderSchedulePlanner.DueReminderKind.snooze.rawValue {
-            guard let dueDayEpoch = request.content.userInfo[PayloadKey.dueDayEpoch] as? Int,
-                  let fireDate = fireDate(from: request),
-                  fireDate > now
-            else { continue }
-            return ReminderSchedulePlanner.SnoozeOverride(dueDayEpoch: dueDayEpoch, firstFireDate: fireDate)
-        }
-        return nil
     }
 
     /// The day a reminder was for, on the same date after a time zone change.
@@ -1145,22 +1064,16 @@ final class NotificationManager {
         }
     }
 
-    func reminderCategoryActionIdentifiersForTesting(isPlus: Bool) -> [String] {
-        reminderCategoryActions(includeSnooze: isPlus).map(\.identifier)
-    }
-
     func reminderCategoryActionTitlesForTesting(
-        isPlus: Bool,
         locale: Locale = PillieLocalization.appLocale
     ) -> [String] {
-        reminderCategoryActions(includeSnooze: isPlus, locale: locale).map(\.title)
+        reminderCategoryActions(locale: locale).map(\.title)
     }
 
     func managedRequestIdentifiersForTesting(store: PillStore, now: Date = Date()) -> [String] {
         buildReminderRequests(
             store: store,
             now: now,
-            snoozeOverride: nil,
             locale: PillieLocalization.appLocale,
             servedBaseFireDateByDueDayEpoch: [:]
         )
@@ -1177,32 +1090,11 @@ final class NotificationManager {
             from: buildReminderRequests(
                 store: store,
                 now: now,
-                snoozeOverride: nil,
                 locale: locale,
                 servedBaseFireDateByDueDayEpoch: [:]
             )
         )
     }
-
-    func managedRequestSummariesForTesting(
-        store: PillStore,
-        now: Date,
-        snoozeFirstFireDate: Date
-    ) -> [ReminderRequestDebugSummary] {
-        let dueDayEpoch = Int(Calendar.current.startOfDay(for: now).timeIntervalSince1970)
-        return reminderRequestSummaries(
-                from: buildReminderRequests(
-                    store: store,
-                    now: now,
-                    snoozeOverride: ReminderSchedulePlanner.SnoozeOverride(
-                        dueDayEpoch: dueDayEpoch,
-                        firstFireDate: snoozeFirstFireDate
-                    ),
-                    locale: PillieLocalization.appLocale,
-                    servedBaseFireDateByDueDayEpoch: [:]
-                )
-            )
-        }
 
     private func reminderRequestSummaries(from requests: [UNNotificationRequest]) -> [ReminderRequestDebugSummary] {
         requests.compactMap { request in
