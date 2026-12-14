@@ -11,7 +11,7 @@ openurl pillie://debug/honest-paywall?board=trialEndedReturningHard&lang=en
 # install already holds this expired state, the link flips nothing, so a
 # relaunch is what presents the hard wall.
 launch
-wait text "Get your reminders and app blocking back." 20
+wait text "Your daily reminders and app blocking are off." 20
 log start
 
 openurl pillie://debug/restore-outcome?result=error

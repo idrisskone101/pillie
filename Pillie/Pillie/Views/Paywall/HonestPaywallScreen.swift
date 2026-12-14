@@ -87,6 +87,15 @@ struct HonestPaywallScreen: View {
             consumeWinbackOpen()
         }
         .paywallAlert($activeAlert, surface: surface, onRetryRestore: restorePurchases)
+        .task(id: success) {
+            // Fires as the success sheet starts to rise, not on StoreKit's return.
+            guard success != nil else { return }
+            try? await Task.sleep(
+                for: accessibilityReduceMotion ? PaywallSuccessMotion.reducedHapticDelay : PaywallSuccessMotion.hapticDelay
+            )
+            guard !Task.isCancelled else { return }
+            plusFeedback.successfulPaidOutcome(accessibilityReduceMotion: accessibilityReduceMotion)
+        }
     }
 
     private var screenContent: some View {
@@ -115,50 +124,24 @@ struct HonestPaywallScreen: View {
         }
     }
 
-    /// The paywall_design_v1 arm decides only this view; purchase, restore,
-    /// the extend offer and success stay shared.
-    @ViewBuilder
     private var paywallLayout: some View {
-        let isAway = showsExtendOffer || success != nil
-        let onContinueFree: (() -> Void)? = board.chrome.showsContinueFree ? { continueFree() } : nil
-        switch board.layout {
-        case .s3(let story):
-            HonestPaywallView(
-                scene: HonestPaywallSceneBuilder.build(
-                    board: board,
-                    story: story,
-                    offerings: offeringsSnapshot,
-                    selection: selection,
-                    locale: locale
-                ),
-                isPurchasing: isPurchasing && !showsExtendOffer,
-                onSelect: selectPlan,
-                onPurchase: purchase,
-                onRestore: restorePurchases,
-                onDismiss: onDismiss,
-                onContinueFree: onContinueFree,
-                isSheetAway: isAway,
-                phoneShield: success.map { .plusOn(line: $0.phoneLine) } ?? .paused
-            )
-        case .classic(let story):
-            ClassicPaywallView(
-                moment: board.moment,
-                story: story,
-                checkout: ClassicPaywallCheckoutBuilder.build(
-                    verb: board.ctaVerb,
-                    offerings: offeringsSnapshot,
-                    selection: selection,
-                    locale: locale
-                ),
-                isPurchasing: isPurchasing && !showsExtendOffer,
-                onSelect: selectPlan,
-                onPurchase: purchase,
-                onRestore: restorePurchases,
-                onDismiss: onDismiss,
-                onContinueFree: onContinueFree,
-                isAway: isAway
-            )
-        }
+        ClassicPaywallView(
+            moment: board.moment,
+            story: board.story,
+            checkout: ClassicPaywallCheckoutBuilder.build(
+                verb: board.ctaVerb,
+                offerings: offeringsSnapshot,
+                selection: selection,
+                locale: locale
+            ),
+            isPurchasing: isPurchasing && !showsExtendOffer,
+            onSelect: selectPlan,
+            onPurchase: purchase,
+            onRestore: restorePurchases,
+            onDismiss: onDismiss,
+            onContinueFree: board.chrome.showsContinueFree ? { continueFree() } : nil,
+            isAway: showsExtendOffer || success != nil
+        )
     }
 
     private func selectPlan(_ intent: PaywallPurchaseIntent) {
@@ -426,8 +409,7 @@ struct HonestPaywallScreen: View {
 
     // MARK: - Success
 
-    /// Every purchase and restore lands here. The success haptic fires when the
-    /// phone's check badge lands, not on StoreKit's return.
+    /// Every purchase and restore lands here.
     private func presentSuccess(_ receipt: PaywallSuccessReceipt) {
         let now = Date()
         showsExtendOffer = false
@@ -436,9 +418,6 @@ struct HonestPaywallScreen: View {
             isReturning: board.isTrialEnd || receipt == .restored,
             opensFromSettings: surface == .settingsSubscription,
             reminder: .live(store: store, now: now, calendar: .current),
-            blockingSetUp: AppBlockingManager.shared.hasAppsSelected,
-            reminderHour: store.reminderHour,
-            reminderMinute: store.reminderMinute,
             now: now,
             calendar: .current,
             locale: locale

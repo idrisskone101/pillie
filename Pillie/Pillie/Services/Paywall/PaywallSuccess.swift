@@ -12,12 +12,13 @@ import SwiftUI
 /// What Pillie Plus adds, as the paywall and the success screen list it.
 enum PilliePlusPerks {
     /// Reading order: App blocking, Follow-up reminders, Shake to check in, Reminder messages,
-    /// then the garden last, only while its switch is on (ENG-304).
+    /// Reminder sound, then the garden last, only while its switch is on (ENG-304).
     private static let base = [
         "paywall.feature.app_blocking",
         "paywall.feature.smart_reminders",
         "paywall.feature.shake",
         "paywall.feature.custom_messages",
+        "paywall.feature.reminder_sound.compact",
     ]
 
     static func commerceKeys(gardenIsOn: Bool = GardenSwitch.isOn) -> [String] {
@@ -40,8 +41,6 @@ struct PaywallSuccessContent: Equatable {
     let button: String
     /// Only a renewing subscription has something to cancel.
     let manageLine: String?
-    /// The phone shield's line under "Plus is on".
-    let phoneLine: String
 
     /// - Parameter isReturning: the person had Plus before this purchase: their trial
     ///   already ended, or the receipt is `.restored`. Drives the "again" title and
@@ -51,19 +50,12 @@ struct PaywallSuccessContent: Equatable {
         isReturning: Bool,
         opensFromSettings: Bool,
         reminder: PaywallSuccessReminder?,
-        blockingSetUp: Bool,
-        reminderHour: Int,
-        reminderMinute: Int,
         now: Date,
         calendar: Calendar,
         locale: Locale,
         gardenIsOn: Bool = GardenSwitch.isOn
     ) -> PaywallSuccessContent {
         let format = PaywallSuccessFormat(now: now, calendar: calendar, locale: locale)
-        let dailyReminder = DoseWindow.reminder(
-            for: now, hour: reminderHour, minute: reminderMinute, calendar: calendar
-        ) ?? now
-
         let manageLine: String? = switch receipt {
         case .renewing, .freeTrial: format.commerce("paywall.success.manage")
         case .lifetime, .restored: nil
@@ -82,10 +74,7 @@ struct PaywallSuccessContent: Equatable {
                 )
             },
             button: opensFromSettings ? format.app("global.action.done") : format.commerce("trial.end.back_today"),
-            manageLine: manageLine,
-            phoneLine: blockingSetUp
-                ? format.commerce("paywall.mockup.plus.blocking", format.time(dailyReminder))
-                : format.commerce("paywall.mockup.plus.reminders")
+            manageLine: manageLine
         )
     }
 }
@@ -217,14 +206,11 @@ struct PaywallSuccessReminder: Equatable {
 }
 
 /// The S2c motion table. Every delay counts from StoreKit's success, the moment
-/// the success sheet is inserted and the phone flips to `.plusOn`.
+/// the success sheet is inserted.
 enum PaywallSuccessMotion {
     static let sheetRise: CGFloat = 480
     static let rowRise: CGFloat = 8
     static let sheet = Animation.spring(duration: 0.55, bounce: 0.12).delay(0.30)
-    static let shieldFade = Animation.easeOut(duration: 0.15).delay(0.10)
-    static let badge = Animation.spring(duration: 0.45, bounce: 0.45).delay(0.12)
-    static let rings = Animation.easeOut(duration: 0.6).delay(0.12)
     static let hapticDelay: Duration = .seconds(0.32)
     static let settled: Duration = .seconds(1.14)
 
@@ -302,7 +288,7 @@ private struct PaywallSuccessFormat {
         }
     }
 
-    func time(_ date: Date) -> String {
+    private func time(_ date: Date) -> String {
         date.formatted(Date.FormatStyle(
             date: .omitted, time: .shortened, locale: locale, calendar: calendar, timeZone: calendar.timeZone
         ))

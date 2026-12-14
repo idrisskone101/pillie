@@ -60,10 +60,10 @@ final class AnalyticsManager: AnalyticsTracking {
         // Auto-capture stays off regardless: lifecycle/screen-view/element/survey
         // flags below are what actually enable the other swizzling integrations.
         enableSwizzling: true,
-        // Exposure is captured by hand, only when a paywall_design_v1 paywall shows.
+        // Exposure is captured by hand, at the trial_length_v1 grant.
         sendFeatureFlagEvent: false,
-        // The trial-end wall can open at launch, so the paywall-design flag must
-        // already be cached.
+        // The trial grant can land early in onboarding, so the trial-length flag
+        // must already be cached.
         preloadFeatureFlags: true,
         setDefaultPersonProperties: false,
         sessionReplay: true,
@@ -77,6 +77,17 @@ final class AnalyticsManager: AnalyticsTracking {
         captureExceptions: true
       ))
     isConfigured = true
+    retirePaywallDesignArm()
+  }
+
+  /// paywall_design_v1 ended with one paywall for everyone. An install it
+  /// enrolled stored its arm here and would otherwise keep tagging every event
+  /// with it. Runs once per enrolled install.
+  private func retirePaywallDesignArm() {
+    let storedArmKey = "paywall_design_v1_arm"
+    guard defaults.object(forKey: storedArmKey) != nil else { return }
+    client.unregisterSuperProperty("exp_paywall_design")
+    defaults.removeObject(forKey: storedArmKey)
   }
 
   /// The PostHog anonymous distinct id, exposed so RevenueCat can tag the subscriber
@@ -648,6 +659,7 @@ protocol ProductAnalyticsClient: AnyObject {
   func flush()
   /// Super properties ride every later capture and persist across launches.
   func registerSuperProperties(_ properties: [String: AnalyticsPropertyValue])
+  func unregisterSuperProperty(_ key: String)
   /// Reads the cached flag value. Sends no exposure event, since
   /// `sendFeatureFlagEvent` is off.
   func featureFlag(_ key: String) -> Any?
@@ -682,10 +694,11 @@ enum AppErrorSeverity: String {
 }
 
 // Default no-ops keep the many test spies compiling as the client grows (#179,
-// paywall_design_v1). `PostHogAnalyticsClient` overrides them for real capture.
+// trial_length_v1). `PostHogAnalyticsClient` overrides them for real capture.
 extension ProductAnalyticsClient {
   func captureException(_ error: Error, properties: [String: AnalyticsPropertyValue]) {}
   func registerSuperProperties(_ properties: [String: AnalyticsPropertyValue]) {}
+  func unregisterSuperProperty(_ key: String) {}
   func featureFlag(_ key: String) -> Any? { nil }
 }
 
@@ -760,6 +773,12 @@ final class PostHogAnalyticsClient: ProductAnalyticsClient {
   func registerSuperProperties(_ properties: [String: AnalyticsPropertyValue]) {
     captureQueue.async {
       PostHogSDK.shared.register(properties.mapValues(\.postHogValue))
+    }
+  }
+
+  func unregisterSuperProperty(_ key: String) {
+    captureQueue.async {
+      PostHogSDK.shared.unregister(key)
     }
   }
 

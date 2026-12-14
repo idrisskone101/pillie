@@ -7,7 +7,7 @@ import Foundation
 
 struct HonestPaywallBoard: Equatable {
     let moment: HonestPaywallMoment
-    let layout: HonestPaywallLayout
+    let story: ClassicPaywallStory
 
     var chrome: HonestPaywallChrome { moment.chrome }
     var ctaVerb: PaywallCTAVerb { moment.ctaVerb }
@@ -18,12 +18,6 @@ struct HonestPaywallBoard: Equatable {
         case .duringTrial, .settingsFree: false
         }
     }
-}
-
-/// What the board renders, by paywall_design_v1 arm.
-enum HonestPaywallLayout: Equatable {
-    case s3(HonestPaywallStory)
-    case classic(ClassicPaywallStory)
 }
 
 enum HonestPaywallMoment: Equatable {
@@ -71,15 +65,4 @@ struct HonestPaywallChrome: Equatable {
 enum PaywallCTAVerb: Equatable {
     case keep
     case get
-}
-
-struct HonestPaywallStory: Equatable {
-    let title: String
-    let subtitle: String
-    let review: PaywallReview
-}
-
-struct PaywallReview: Equatable {
-    let quote: String
-    let source: String
 }

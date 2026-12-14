@@ -11,9 +11,6 @@ final class ItalianCommerceRuntimeLocalizationTests: XCTestCase {
             isReturning: false,
             opensFromSettings: true,
             reminder: nil,
-            blockingSetUp: false,
-            reminderHour: 20,
-            reminderMinute: 0,
             now: Date(timeIntervalSince1970: 1_791_331_200),
             calendar: Calendar(identifier: .gregorian),
             locale: italian

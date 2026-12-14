@@ -29,7 +29,6 @@ struct PaywallSuccessContentTests {
         isReturning: Bool = true,
         opensFromSettings: Bool = false,
         reminder: PaywallSuccessReminder? = nil,
-        blockingSetUp: Bool = true,
         now: Date? = nil,
         gardenIsOn: Bool = false
     ) -> PaywallSuccessContent {
@@ -38,9 +37,6 @@ struct PaywallSuccessContentTests {
             isReturning: isReturning,
             opensFromSettings: opensFromSettings,
             reminder: reminder,
-            blockingSetUp: blockingSetUp,
-            reminderHour: 20,
-            reminderMinute: 0,
             now: now ?? self.now,
             calendar: calendar,
             locale: locale,
@@ -122,22 +118,17 @@ struct PaywallSuccessContentTests {
     }
 
     @Test func `Perks read in the board's order`() {
-        #expect(content().perks == ["App blocking", "Follow-up reminders", "Shake to check in", "Reminder messages"])
+        #expect(content().perks == ["App blocking", "Follow-up reminders", "Shake to check in", "Reminder messages", "Reminder sound"])
     }
 
     @Test func `Garden joins the perks last, only while its switch is on`() {
-        #expect(content(gardenIsOn: false).perks == ["App blocking", "Follow-up reminders", "Shake to check in", "Reminder messages"])
-        #expect(content(gardenIsOn: true).perks == ["App blocking", "Follow-up reminders", "Shake to check in", "Reminder messages", "Garden"])
+        #expect(content(gardenIsOn: false).perks == ["App blocking", "Follow-up reminders", "Shake to check in", "Reminder messages", "Reminder sound"])
+        #expect(content(gardenIsOn: true).perks == ["App blocking", "Follow-up reminders", "Shake to check in", "Reminder messages", "Reminder sound", "Garden"])
     }
 
     @Test func `Settings closes with Done and the trial wall goes back to today`() {
         #expect(content(opensFromSettings: true).button == "Done")
         #expect(content(opensFromSettings: false).button == "Back to today")
-    }
-
-    @Test func `The phone names the blocking time only when blocking is set up`() {
-        #expect(content(blockingSetUp: true).phoneLine == "At 8:00\u{202F}PM your chosen apps pause until you check in.")
-        #expect(content(blockingSetUp: false).phoneLine == "Pillie keeps reminding you until you check in.")
     }
 
     // MARK: Next reminder
