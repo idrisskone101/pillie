@@ -3,6 +3,7 @@
 # on the paywall opened during the trial. The garden has to exist before the
 # paywall opens, because the board is fixed when it appears.
 launch
+openurl pillie://debug/plus-home?lang=en
 wait text Today 15
 openurl "pillie://debug/garden?days=9&plus=off"
 sleep 2

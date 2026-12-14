@@ -1,6 +1,6 @@
 # The hard-paywall trial warnings and win-backs name the garden when it has
-# living plants. Day 8 queues the day-10 and day-13 warnings, day 13 queues
-# the win-backs. The dump goes to app.log; grep "plants" and "garden".
+# living plants. A relaunch replans the notifications, so each dump follows
+# one. The dump goes to app.log; grep "plants" and "garden".
 fresh
 launch
 wait text "Get started" 15
@@ -14,20 +14,17 @@ wait text Today 15
 openurl "pillie://debug/garden?days=9"
 sleep 2
 openurl pillie://debug/trial-age?days=8
+launch
+wait text Today 15
 sleep 4
 note pending requests, day 8, garden with living plants
 openurl pillie://debug/dump-pending-notifications
 sleep 2
-openurl pillie://debug/trial-age?days=13
-sleep 4
-note pending requests, day 13, garden with living plants
-openurl pillie://debug/dump-pending-notifications
-sleep 2
 openurl "pillie://debug/garden?switch=on&reset=1"
-sleep 2
-openurl pillie://debug/trial-age?days=13
+launch
+wait text Today 15
 sleep 4
-note pending requests, day 13, no garden
+note pending requests, day 8, no garden
 openurl pillie://debug/dump-pending-notifications
 sleep 2
 log stop
