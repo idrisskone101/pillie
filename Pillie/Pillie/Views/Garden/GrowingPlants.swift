@@ -6,9 +6,8 @@ struct GrowingPlants: Hashable {
     let count: Int
 
     init?(garden: Garden, switchIsOn: Bool = GardenSwitch.isOn) {
-        let access = GardenAccess(switchIsOn: switchIsOn, isHidden: garden.isHidden, hasPlus: !garden.isLocked)
         let alive = garden.plantsAlive
-        guard access != .off, alive > 0 else { return nil }
+        guard GardenAccess(garden: garden, switchIsOn: switchIsOn) != .off, alive > 0 else { return nil }
         count = alive
     }
 }

@@ -30,7 +30,7 @@ final class GardenStore {
 
     /// What the tab shows. The one place this is worked out for the app.
     var access: GardenAccess {
-        GardenAccess(switchIsOn: GardenSwitch.isOn, isHidden: garden.isHidden, hasPlus: !garden.isLocked)
+        GardenAccess(garden: garden)
     }
 
     @ObservationIgnored private let defaults: UserDefaults
