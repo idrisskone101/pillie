@@ -87,6 +87,15 @@ struct HonestPaywallScreen: View {
             consumeWinbackOpen()
         }
         .paywallAlert($activeAlert, surface: surface, onRetryRestore: restorePurchases)
+        .task(id: success) {
+            // Fires as the success sheet starts to rise, not on StoreKit's return.
+            guard success != nil else { return }
+            try? await Task.sleep(
+                for: accessibilityReduceMotion ? PaywallSuccessMotion.reducedHapticDelay : PaywallSuccessMotion.hapticDelay
+            )
+            guard !Task.isCancelled else { return }
+            plusFeedback.successfulPaidOutcome(accessibilityReduceMotion: accessibilityReduceMotion)
+        }
     }
 
     private var screenContent: some View {
@@ -400,8 +409,7 @@ struct HonestPaywallScreen: View {
 
     // MARK: - Success
 
-    /// Every purchase and restore lands here. The success haptic fires as the
-    /// success sheet starts to rise, not on StoreKit's return.
+    /// Every purchase and restore lands here.
     private func presentSuccess(_ receipt: PaywallSuccessReceipt) {
         let now = Date()
         showsExtendOffer = false
@@ -416,12 +424,6 @@ struct HonestPaywallScreen: View {
         )
         withAnimation(PaywallSuccessSheet.entrance(reduceMotion: accessibilityReduceMotion)) {
             success = content
-        }
-        Task {
-            try? await Task.sleep(
-                for: accessibilityReduceMotion ? PaywallSuccessMotion.reducedHapticDelay : PaywallSuccessMotion.hapticDelay
-            )
-            plusFeedback.successfulPaidOutcome(accessibilityReduceMotion: accessibilityReduceMotion)
         }
     }
 
