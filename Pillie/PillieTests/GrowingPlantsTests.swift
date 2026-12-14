@@ -28,7 +28,7 @@ struct GrowingPlantsTests {
     @Test("A seed in the soil is a living plant")
     func seedInTheSoilCounts() throws {
         let garden = try Self.garden("days=1")
-        #expect(garden.plants.values.allSatisfy(\.isUnderground))
+        #expect(garden.plants.values.allSatisfy { $0.isUnderground })
         #expect(GrowingPlants(garden: garden, switchIsOn: true)?.count == 1)
     }
 
@@ -50,7 +50,7 @@ struct GrowingPlantsTests {
     func deadPlantsOnly() throws {
         let garden = try Self.garden("days=12&missed=4")
         try #require(!garden.plants.isEmpty)
-        #expect(garden.plants.values.allSatisfy(\.isDead))
+        #expect(garden.plants.values.allSatisfy { $0.isDead })
         #expect(GrowingPlants(garden: garden, switchIsOn: true) == nil)
     }
 
