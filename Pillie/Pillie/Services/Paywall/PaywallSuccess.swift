@@ -288,6 +288,12 @@ private struct PaywallSuccessFormat {
         }
     }
 
+    private func time(_ date: Date) -> String {
+        date.formatted(Date.FormatStyle(
+            date: .omitted, time: .shortened, locale: locale, calendar: calendar, timeZone: calendar.timeZone
+        ))
+    }
+
     /// "Oct 7, 2027", or "Nov 7" inside the current year.
     private func day(_ date: Date) -> String {
         let monthDay = style.month(.abbreviated).day()
