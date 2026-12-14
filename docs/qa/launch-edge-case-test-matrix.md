@@ -86,7 +86,6 @@ Status key: `Not Run`, `Pass`, `Bug`, `Blocked`, `Real Device Required`.
 | --- | --- | --- | --- | --- | --- | --- |
 | DEV-NOTIF-001 | Notification delivery | Physical iPhone, notifications allowed | Set reminder a few minutes ahead and wait | Notification arrives at configured time | Real Device Required |  |
 | DEV-NOTIF-002 | Notification action | Delivered notification | Tap Mark as Taken action | Due action is logged and future retries clear | Real Device Required |  |
-| DEV-NOTIF-003 | Snooze | Delivered notification | Tap Snooze | Follow-up reminder fires after selected retry interval | Real Device Required |  |
 | DEV-BLOCK-001 | Screen Time auth | Physical iPhone, Plus entitlement | Grant Screen Time authorization | Authorization status becomes approved | Real Device Required |  |
 | DEV-BLOCK-002 | App selection | Physical iPhone, Plus entitlement | Select apps/categories in FamilyActivityPicker | Selection persists and Settings count updates | Real Device Required |  |
 | DEV-BLOCK-003 | Blocking active | Physical iPhone, selected apps, due action untaken after reminder time | Open selected blocked app | Shield appears with Pillie messaging | Real Device Required |  |

@@ -34,19 +34,20 @@ tap --id packSheet.24_4
 wait text "Clear your history?" 10
 tap --label "Clear and save"
 wait text "Pill 1 of 28" 10
-expect text "New pack · 24/4"
-gone text "Late · still time until" 2
+expect text "Due today"  # started after the day's reminder: the first day is never late (ENG-256)
+gone text "Still time until" 2
+expect-not id missedDoseChip
 shot after-24-4
 
 # A pack started after the day's reminder is not late before its first reminder.
 openurl pillie://debug/fixed-now?at=2026-09-29T07:00:00Z
 wait text "Pill 1 of 28" 10
-expect text "New pack · 24/4"
+expect text "Due 8:00 AM"
 shot before-first-reminder
 
-# The first reminder closes pill 1's window unlogged.
+# The first reminder closes pill 1's window unlogged, and the card asks about it (ENG-318).
 openurl pillie://debug/fixed-now?at=2026-09-29T13:00:00Z
-wait text "Pill 1 not checked in yesterday" 10
+wait text "Did you take pill 1 yesterday?" 10
 expect text "Pill 2 of 28"
 shot missed-at-first-reminder
 
@@ -60,8 +61,9 @@ wait id packSheet.custom 10
 tap --id packSheet.21_7
 wait text "Clear your history?" 10
 tap --label "Clear and save"
-wait text "New pack · Standard" 10
-expect text "Pill 1 of 28"
-gone text "Late · still time until" 2
+wait text "Pill 1 of 28" 10
+expect text "Due 8:00 AM"
+gone text "Still time until" 2
+expect-not id missedDoseChip
 shot new-pack-before-reminder
 openurl pillie://debug/fixed-now?at=off

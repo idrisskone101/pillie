@@ -98,8 +98,7 @@ enum InMemoryStoreFactory {
             pillRegimen: method == .pill ? regimen : .twentyOneSeven,
             customRegimen: customRegimen,
             startDate: startDate ?? PillieClock.today,
-            packNumber: 1,
-            isCurrent: true
+            packNumber: 1
         )
         pack.ringInsertionDate = ringInsertionDate
         context.insert(pack)
@@ -134,6 +133,8 @@ enum InMemoryStoreFactory {
             "pillie_reminder_minute",
             "pillie_auto_reminder_interval_minutes",
             "pillie_auto_reminder_retry_limit",
+            "pillie_calm_follow_up_defaults",
+            "pillie_new_pack_nudge",
             "pillie_refill_reminder_threshold_days",
             "pillie_patch_restock_threshold_patches",
             "pillie_contraceptive_method",
@@ -143,8 +144,10 @@ enum InMemoryStoreFactory {
             "pillie_custom_retry_reminder_body",
             "pillie_app_activated_date",
             "pillie_streak_reset_date",
+            "pillie_streak_carry",
             "pillie_stored_days_time_zone",
             "pillie_reminder_time_change",
+            "pillie_time_zone_move",
             "pillie_pain_points",
             "personalGoal",
             "missFrequency",

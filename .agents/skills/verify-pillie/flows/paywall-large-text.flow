@@ -1,0 +1,61 @@
+# Both paywall designs at the AccessibilityL text size, English then German.
+# The launch argument sets the size for that launch only. S3: the purchase
+# label wraps inside the capsule, and scrolled copy fades out under the top
+# fade before the status bar and the pinned X (HonestPaywallView topFade).
+# Classic: the days badge grows with its digits. Never tap a purchase CTA or
+# a restore control. design=none first, so an earlier flow's pinned arm
+# cannot leak in; the classic boards pin `classic` and the last step forgets it.
+
+# Own state first: an earlier flow (paywall-boards ends on the hard wall) can
+# leave an expired trial whose wall auto-presents on launch and swallows the
+# board's post; a failed run can leave an arm pinned.
+launch
+openurl pillie://debug/honest-paywall?design=none
+openurl pillie://debug/trial-clear?lang=en
+
+launch -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+openurl pillie://debug/honest-paywall?board=duringTrial&lang=en
+wait id paywallPurchaseButton 10
+sleep 1
+shot paywall-s3-ax-top
+swipe --start-x 200 --start-y 560 --end-x 200 --end-y 160 --duration 0.6  # above the pinned checkout
+sleep 1
+shot paywall-s3-ax-scrolled
+tap --id paywallClose --element-type Button
+gone id paywallPurchaseButton
+
+launch -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL
+openurl pillie://debug/plus-home?lang=de
+wait label Einstellungen 15
+openurl pillie://debug/honest-paywall?board=duringTrial&lang=de
+wait id paywallPurchaseButton 10
+sleep 1
+shot paywall-s3-ax-top-de
+swipe --start-x 200 --start-y 560 --end-x 200 --end-y 160 --duration 0.6  # above the pinned checkout
+sleep 1
+shot paywall-s3-ax-scrolled-de
+tap --id paywallClose --element-type Button
+gone id paywallPurchaseButton
+
+launch -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+openurl pillie://debug/honest-paywall?board=duringTrial&design=classic&lang=en
+wait text "days left on Pillie Plus" 10
+sleep 1
+shot paywall-classic-ax-top
+tap --id paywallClose --element-type Button
+gone text "days left on Pillie Plus"
+
+launch -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL
+openurl pillie://debug/plus-home?lang=de
+wait label Einstellungen 15
+openurl pillie://debug/honest-paywall?board=duringTrial&design=classic&lang=de
+wait id paywallClose 10
+sleep 1
+shot paywall-classic-ax-top-de
+tap --id paywallClose --element-type Button
+gone id paywallClose
+openurl pillie://debug/honest-paywall?design=none

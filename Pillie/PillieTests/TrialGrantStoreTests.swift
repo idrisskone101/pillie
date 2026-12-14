@@ -82,6 +82,29 @@ final class TrialGrantStoreTests: XCTestCase {
         XCTAssertNil(store.loadTrialLength(), "\(name): clear should remove the trial length")
     }
 
+    private func assertEarlyGiftContract(_ store: TrialGrantStoring, _ name: String) {
+        defer { store.clearEarlyGiftStart() }
+        store.clearEarlyGiftStart()
+        XCTAssertNil(store.loadEarlyGiftStart(), "\(name): cleared store has no gift")
+
+        let start = Date(timeIntervalSince1970: 1_795_000_000)
+        store.saveEarlyGiftStart(start)
+        store.clearGrantDate()
+        XCTAssertEqual(
+            store.loadEarlyGiftStart()?.timeIntervalSince1970 ?? 0,
+            start.timeIntervalSince1970,
+            accuracy: 0.001,
+            "\(name): clearing the grant keeps the gift start"
+        )
+        store.clearEarlyGiftStart()
+        XCTAssertNil(store.loadEarlyGiftStart(), "\(name): clear removes the gift start")
+    }
+
+    func testEarlyGiftStartSurvivesAGrantClear() {
+        assertEarlyGiftContract(InMemoryTrialGrantStore(), "in-memory")
+        assertEarlyGiftContract(KeychainTrialGrantStore(), "keychain")
+    }
+
     func testInMemoryStoreHonorsContract() {
         assertContract(InMemoryTrialGrantStore(), "in-memory")
     }

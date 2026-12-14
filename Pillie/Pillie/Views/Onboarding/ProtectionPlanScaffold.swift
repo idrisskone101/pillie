@@ -11,84 +11,12 @@
 
 import SwiftUI
 
-/// Visible section progress for onboarding. `nil` on screens that intentionally
-/// hide progress (e.g. Welcome).
-struct ProtectionPlanProgress: Equatable {
-    enum Section: Int, CaseIterable {
-        case seeHowPillieWorks = 1
-        case personalizeYourPlan
-        case setYourReminder
-
-        var title: String {
-            switch self {
-            case .seeHowPillieWorks:
-                PillieLocalization.string("accessibility.progress.intro.title")
-            case .personalizeYourPlan:
-                PillieLocalization.string("accessibility.progress.personalize.title")
-            case .setYourReminder:
-                PillieLocalization.string("accessibility.progress.reminder.title")
-            }
-        }
-
-        var accessibilityLabel: String {
-            switch self {
-            case .seeHowPillieWorks:
-                PillieLocalization.string("accessibility.progress.intro")
-            case .personalizeYourPlan:
-                PillieLocalization.string("accessibility.progress.personalize")
-            case .setYourReminder:
-                PillieLocalization.string("accessibility.progress.reminder")
-            }
-        }
-    }
-
-    let section: Section
-    private(set) var titleOverride: String?
-
-    var index: Int { section.rawValue }
-    var total: Int { Section.allCases.count }
-    var title: String { titleOverride ?? section.title }
-
-    /// The bar and the VoiceOver label stay the section's.
-    func titled(_ title: String) -> ProtectionPlanProgress {
-        var progress = self
-        progress.titleOverride = title
-        return progress
-    }
-
-    var fraction: CGFloat {
-        return CGFloat(index) / CGFloat(total)
-    }
-
-    var accessibilityLabel: String { section.accessibilityLabel }
-}
-
-/// Single source of truth for the stable, user-facing onboarding sections. Individual
-/// screens can be inserted, retired, or skipped without changing the three-section
-/// expectation or making progress move backward.
-enum ProtectionPlanProgressIndex {
-    static func progress(for step: OnboardingFlow.Step) -> ProtectionPlanProgress {
-        let section: ProtectionPlanProgress.Section = switch step {
-        case .welcome, .analyticsConsent, .productDemo, .plusBlockingDemo:
-            .seeHowPillieWorks
-        case .reviewPrompt, .painPoints, .goal, .missFrequency, .acquisitionSource,
-             .riskWindow, .draftBlockedApps:
-            .personalizeYourPlan
-        case .method, .schedule, .reminderTime, .reminderPlan, .paywall,
-             .freePlanConfirmation, .appBlocking, .complete, .mechanismProof,
-             .protectionPlanReady, .trialGranted, .onboardingPaywall:
-            .setYourReminder
-        }
-        return ProtectionPlanProgress(section: section)
-    }
-}
-
 struct ProtectionPlanScaffold<Content: View>: View {
     var progress: ProtectionPlanProgress? = nil
     var onBack: (() -> Void)? = nil
 
     let primaryTitle: String
-    var primaryIcon: String? = "arrow.right"
+    var primaryIcon: PillieIcon.Glyph? = .arrowRight
     /// Whether the primary icon gets the gentle horizontal "go" nudge. Directional
     /// arrows nudge; a static icon (e.g. a shield on a "Save" CTA) should not.
     var animatesPrimaryIcon: Bool = true
@@ -109,6 +37,10 @@ struct ProtectionPlanScaffold<Content: View>: View {
     /// secondary-above-primary order. Opt-in per screen so the primary is not
     /// bottom-anchored — used where the screen wants "Continue" to lead.
     var primaryAboveSecondary: Bool = false
+
+    /// Off hands the content the whole height between the header and the CTAs,
+    /// for a screen that lays out and scrolls its own content.
+    var scrollsContent: Bool = true
 
     @ViewBuilder var content: () -> Content
 
@@ -137,16 +69,21 @@ struct ProtectionPlanScaffold<Content: View>: View {
                     .padding(.bottom, 12)
                 }
 
-                ScrollView(showsIndicators: false) {
+                if scrollsContent {
+                    ScrollView(showsIndicators: false) {
+                        content()
+                            .padding(.horizontal, PillieTheme.screenHorizontalPadding)
+                            .padding(.top, progress == nil ? 8 : 4)
+                            .padding(.bottom, 24)
+                    }
+                    // Only scroll/bounce when content actually overflows. When it fits
+                    // (the Early Value Proof case), there's no vertical gesture to
+                    // conflict with the horizontal drag on the demo.
+                    .scrollBounceBehavior(.basedOnSize)
+                } else {
                     content()
-                        .padding(.horizontal, PillieTheme.screenHorizontalPadding)
-                        .padding(.top, progress == nil ? 8 : 4)
-                        .padding(.bottom, 24)
+                        .frame(maxHeight: .infinity)
                 }
-                // Only scroll/bounce when content actually overflows. When it fits
-                // (the Early Value Proof case), there's no vertical gesture to
-                // conflict with the horizontal drag on the demo.
-                .scrollBounceBehavior(.basedOnSize)
 
                 ctaStack
                     .padding(.horizontal, PillieTheme.screenHorizontalPadding)
@@ -218,7 +155,7 @@ struct ProtectionPlanScaffold<Content: View>: View {
                     ProgressView()
                         .tint(.white)
                 } else if let primaryIcon {
-                    Image(systemName: primaryIcon)
+                    PillieIcon(primaryIcon, size: 20)
                         .offset(x: animatesPrimaryIcon ? arrowNudge : 0)
                 }
             }
@@ -228,5 +165,77 @@ struct ProtectionPlanScaffold<Content: View>: View {
         // A loading CTA keeps full opacity: it is busy, not unavailable.
         .opacity(isPrimaryEnabled || isPrimaryLoading ? 1 : 0.38)
         .accessibilityIdentifier("protectionPlanPrimaryCTA")
+    }
+}
+
+/// Visible section progress for onboarding. `nil` on screens that intentionally
+/// hide progress (e.g. Welcome).
+struct ProtectionPlanProgress: Equatable {
+    enum Section: Int, CaseIterable {
+        case seeHowPillieWorks = 1
+        case personalizeYourPlan
+        case setYourReminder
+
+        var title: String {
+            switch self {
+            case .seeHowPillieWorks:
+                PillieLocalization.string("accessibility.progress.intro.title")
+            case .personalizeYourPlan:
+                PillieLocalization.string("accessibility.progress.personalize.title")
+            case .setYourReminder:
+                PillieLocalization.string("accessibility.progress.reminder.title")
+            }
+        }
+
+        var accessibilityLabel: String {
+            switch self {
+            case .seeHowPillieWorks:
+                PillieLocalization.string("accessibility.progress.intro")
+            case .personalizeYourPlan:
+                PillieLocalization.string("accessibility.progress.personalize")
+            case .setYourReminder:
+                PillieLocalization.string("accessibility.progress.reminder")
+            }
+        }
+    }
+
+    let section: Section
+    private(set) var titleOverride: String?
+
+    var index: Int { section.rawValue }
+    var total: Int { Section.allCases.count }
+    var title: String { titleOverride ?? section.title }
+
+    /// The bar and the VoiceOver label stay the section's.
+    func titled(_ title: String) -> ProtectionPlanProgress {
+        var progress = self
+        progress.titleOverride = title
+        return progress
+    }
+
+    var fraction: CGFloat {
+        return CGFloat(index) / CGFloat(total)
+    }
+
+    var accessibilityLabel: String { section.accessibilityLabel }
+}
+
+/// Single source of truth for the stable, user-facing onboarding sections. Individual
+/// screens can be inserted, retired, or skipped without changing the three-section
+/// expectation or making progress move backward.
+enum ProtectionPlanProgressIndex {
+    static func progress(for step: OnboardingFlow.Step) -> ProtectionPlanProgress {
+        let section: ProtectionPlanProgress.Section = switch step {
+        case .welcome, .analyticsConsent, .productDemo, .plusBlockingDemo:
+            .seeHowPillieWorks
+        case .reviewPrompt, .missFrequency, .painPoints, .missFeeling, .goal:
+            .personalizeYourPlan
+        case .draftBlockedApps, .method, .schedule, .reminderTime, .riskWindow,
+             .reminderPlan, .paywall, .freePlanConfirmation, .appBlocking,
+             .acquisitionSource, .complete, .mechanismProof, .protectionPlanReady,
+             .trialGranted, .onboardingPaywall:
+            .setYourReminder
+        }
+        return ProtectionPlanProgress(section: section)
     }
 }

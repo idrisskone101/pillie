@@ -2,8 +2,6 @@ import Foundation
 
 enum MethodAwareCopy {
     enum Surface {
-        case todayOff
-        case todaySetup
         case upsellBlocking
     }
 
@@ -14,10 +12,6 @@ enum MethodAwareCopy {
     ) -> String {
         let variant = variantToken(action: action, method: method)
         switch surface {
-        case .todayOff:
-            return "today.protection.off.detail.\(variant)"
-        case .todaySetup:
-            return "today.protection.setup.detail.\(variant)"
         case .upsellBlocking:
             return "paywall.upsell.app_blocking.body.\(variant)"
         }

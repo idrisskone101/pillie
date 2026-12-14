@@ -1,6 +1,6 @@
 # Smart Reminders Move to Pillie Plus
 
-Status: accepted (reverses the "smart reminders stay free" stance in ADR 0002)
+Status: accepted (reverses the "smart reminders stay free" stance in ADR 0002). Amended December 2026: the Snooze action was removed from Pillie altogether, so Smart Reminders now means the Auto-Reminder Retry escalation only.
 
 Pillie will move Smart Reminders behind Pillie Plus as an entitlement, alongside Plus App Blocking. Smart Reminders is the umbrella for every same-day re-fire of a Due Action Reminder after the first: the automatic Auto-Reminder Retry escalation (the Interval and Retry Limit settings) and the user-initiated Snooze re-fire on the reminder notification. Free users keep exactly one Due Action Reminder per due action with no retries and no Snooze action.
 

@@ -1,0 +1,34 @@
+# Settings › Reminder sound (Plus): the row opens the sheet on the iPhone
+# default, a tapped sound gets the check, Follow-ups starts on "Same as first
+# reminder" naming that sound, Shuffle turns the checks into a one-sound mix,
+# and the Settings row then reads Shuffle.
+fresh
+launch
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+tap --label Settings
+wait id settingsReminderSoundRow
+expect label "Reminder sound, iPhone default"
+
+tap --id settingsReminderSoundRow
+wait id reminderSoundTabFirst                   # ReminderSoundSheet.swift
+wait text "A new sound each day"
+shot first-reminder
+
+tap --id reminderSound_kalimba
+
+tap --id reminderSoundTabFollowUps
+wait text "Same as first reminder"
+expect text Kalimba
+shot follow-ups
+
+tap --id reminderSoundTabFirst
+wait id reminderSoundShuffle
+tap --id reminderSoundShuffle
+wait text "1 in the mix"
+shot shuffle-on
+
+tap --id settingsSubScreenClose
+gone id reminderSoundTabFirst
+wait label "Reminder sound, Shuffle"
+shot settings-row

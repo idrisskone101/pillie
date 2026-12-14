@@ -12,8 +12,10 @@ import UIKit
 /// display's refresh rate on ProMotion phones; a UIKit transform animation is
 /// committed once and interpolated by the render server, exactly like a sheet
 /// presentation. All panes stay alive (state, scroll position, entrance
-/// animations) — only visibility and transforms change.
+/// animations) — only visibility and transforms change. A change of tabs adds or tears down
+/// only the panes it touches, so the pane on screen is not rebuilt.
 struct TabPaneContainer: UIViewControllerRepresentable {
+    let tabs: [PillieTab]
     let selectedTab: PillieTab
     let crossfades: Bool
     let duration: TimeInterval
@@ -22,11 +24,8 @@ struct TabPaneContainer: UIViewControllerRepresentable {
     let makePane: (PillieTab) -> AnyView
 
     func makeUIViewController(context: Context) -> TabPaneContainerViewController {
-        let controller = TabPaneContainerViewController(
-            panes: PillieTab.allCases.map { tab in
-                (tab, UIHostingController(rootView: makePane(tab)))
-            }
-        )
+        let controller = TabPaneContainerViewController()
+        controller.show(tabs, makePane: hostedPane(for:))
         controller.onEdgeSwipe = onEdgeSwipe
         controller.onTransitionStart = onTransitionStart
         controller.isRightToLeft = context.environment.layoutDirection == .rightToLeft
@@ -35,10 +34,15 @@ struct TabPaneContainer: UIViewControllerRepresentable {
     }
 
     func updateUIViewController(_ controller: TabPaneContainerViewController, context: Context) {
+        controller.show(tabs, makePane: hostedPane(for:))
         controller.onEdgeSwipe = onEdgeSwipe
         controller.onTransitionStart = onTransitionStart
         controller.isRightToLeft = context.environment.layoutDirection == .rightToLeft
         controller.select(selectedTab, animated: true, crossfades: crossfades, duration: duration)
+    }
+
+    private func hostedPane(for tab: PillieTab) -> UIViewController {
+        UIHostingController(rootView: makePane(tab))
     }
 }
 
@@ -49,12 +53,11 @@ final class TabPaneContainerViewController: UIViewController {
     /// left: slides and edge swipes follow that order.
     var isRightToLeft = false
 
-    private let panes: [(tab: PillieTab, controller: UIViewController)]
+    private var panes: [(tab: PillieTab, controller: UIViewController)] = []
     private var selectedTab: PillieTab?
     private var animator: UIViewPropertyAnimator?
 
-    init(panes: [(PillieTab, UIViewController)]) {
-        self.panes = panes.map { (tab: $0.0, controller: $0.1) }
+    init() {
         super.init(nibName: nil, bundle: nil)
     }
 
@@ -68,18 +71,6 @@ final class TabPaneContainerViewController: UIViewController {
         view.backgroundColor = UIColor(PillieTheme.bg)
         view.overrideUserInterfaceStyle = .light
         view.clipsToBounds = true
-
-        for pane in panes {
-            let child = pane.controller
-            addChild(child)
-            child.view.frame = view.bounds
-            child.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-            child.view.backgroundColor = UIColor(PillieTheme.bg)
-            child.view.isHidden = true
-            view.addSubview(child.view)
-            child.didMove(toParent: self)
-            child.view.layoutIfNeeded()
-        }
 
         // A plain pan with an edge-zone check rather than UIScreenEdgePanGestureRecognizer,
         // which does not reliably begin for synthesized touches in the simulator.
@@ -99,6 +90,39 @@ final class TabPaneContainerViewController: UIViewController {
         return nil
     }
 
+    /// Builds the panes `tabs` gained and removes the ones it lost, so a removed pane's screen is
+    /// torn down. The panes it keeps stay as they are, the one on screen included.
+    func show(_ tabs: [PillieTab], makePane: (PillieTab) -> UIViewController) {
+        guard tabs != panes.map({ $0.tab }) else { return }
+        loadViewIfNeeded()
+        landRunningTransition()
+        for pane in panes where !tabs.contains(pane.tab) {
+            pane.controller.willMove(toParent: nil)
+            pane.controller.view.removeFromSuperview()
+            pane.controller.removeFromParent()
+        }
+        let kept = panes
+        panes = tabs.map { tab in
+            if let pane = kept.first(where: { $0.tab == tab }) { return pane }
+            let pane = (tab: tab, controller: makePane(tab))
+            embed(pane.controller)
+            return pane
+        }
+        if let selectedTab, !tabs.contains(selectedTab) { self.selectedTab = nil }
+        settlePanes()
+    }
+
+    private func embed(_ child: UIViewController) {
+        addChild(child)
+        child.view.frame = view.bounds
+        child.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        child.view.backgroundColor = UIColor(PillieTheme.bg)
+        child.view.isHidden = true
+        view.addSubview(child.view)
+        child.didMove(toParent: self)
+        child.view.layoutIfNeeded()
+    }
+
     func select(_ tab: PillieTab, animated: Bool, crossfades: Bool, duration: TimeInterval) {
         guard tab != selectedTab else { return }
         guard let incoming = paneView(for: tab) else { return }
@@ -106,12 +130,7 @@ final class TabPaneContainerViewController: UIViewController {
         let outgoing = previousTab.flatMap(paneView(for:))
         selectedTab = tab
 
-        // A tap mid-transition lands the running one on its end state first so the
-        // new animation starts from settled geometry rather than a partial offset.
-        if let animator {
-            animator.stopAnimation(false)
-            animator.finishAnimation(at: .end)
-        }
+        landRunningTransition()
 
         incoming.isHidden = false
         view.bringSubviewToFront(incoming)
@@ -149,6 +168,14 @@ final class TabPaneContainerViewController: UIViewController {
         self.animator = animator
     }
 
+    /// A tap mid-transition lands the running one on its end state first so the
+    /// new animation starts from settled geometry rather than a partial offset.
+    private func landRunningTransition() {
+        guard let animator else { return }
+        animator.stopAnimation(false)
+        animator.finishAnimation(at: .end)
+    }
+
     /// Final state after any transition: only the selected pane is visible and
     /// every pane is back at identity, so the next switch starts clean.
     private func settlePanes() {
@@ -158,6 +185,20 @@ final class TabPaneContainerViewController: UIViewController {
             paneView.alpha = 1
             paneView.isHidden = pane.tab != selectedTab
         }
+    }
+
+    /// A pane with a pushed screen (Settings sub-screens) owns its edge swipe:
+    /// it goes back instead of switching tabs.
+    private func selectedPaneShowsPushedScreen() -> Bool {
+        guard let controller = panes.first(where: { $0.tab == selectedTab })?.controller else { return false }
+        return Self.hasPushedScreen(in: controller)
+    }
+
+    private static func hasPushedScreen(in controller: UIViewController) -> Bool {
+        if let navigation = controller as? UINavigationController, navigation.viewControllers.count > 1 {
+            return true
+        }
+        return controller.children.contains { hasPushedScreen(in: $0) }
     }
 
     private func paneView(for tab: PillieTab) -> UIView? {
@@ -181,18 +222,20 @@ extension TabPaneContainerViewController: UIGestureRecognizerDelegate {
     /// everything else fails immediately so pane scroll views behave normally.
     func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
         guard let pan = gestureRecognizer as? UIPanGestureRecognizer,
-              startedEdge(of: pan) != nil else { return false }
+              startedEdge(of: pan) != nil,
+              !selectedPaneShowsPushedScreen() else { return false }
         let translation = pan.translation(in: view)
         return abs(translation.x) > abs(translation.y)
     }
 
     /// Same arrangement UIKit uses for the navigation pop gesture: pans inside the
     /// panes (scroll views, the History month drag) wait for an edge pan to fail,
-    /// so a swipe that starts at the screen edge always reaches the tab switch.
+    /// so a swipe that starts at the screen edge always reaches the tab switch. A press
+    /// does not wait: it has to see the finger land (the garden's shelf dips under it).
     func gestureRecognizer(
         _ gestureRecognizer: UIGestureRecognizer,
         shouldBeRequiredToFailBy otherGestureRecognizer: UIGestureRecognizer
     ) -> Bool {
-        true
+        !(otherGestureRecognizer is UILongPressGestureRecognizer)
     }
 }

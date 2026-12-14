@@ -1,2 +1,3 @@
+"NSMicrophoneUsageDescription" = "لا يستخدم Pillie الميكروفون إلا أثناء تسجيلكِ صوت تذكير. يبقى التسجيل على iPhone الخاص بكِ.";
 "NSMotionUsageDescription" = "يستخدم Pillie مستشعر الحركة ليعرف متى تهزّين هاتفك للتسجيل.";
 "NSUserTrackingUsageDescription" = "اسمحي بالتتبع ليعرف Pillie القنوات التي أوصلتكِ إليه ويحسّن التطبيق. لن نبيع بياناتك الشخصية أبدًا.";

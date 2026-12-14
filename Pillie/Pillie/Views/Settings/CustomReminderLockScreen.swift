@@ -33,10 +33,8 @@ struct CustomReminderLockScreenStage: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            Image(systemName: "lock.fill")
-                .font(.system(size: 15, weight: .semibold))
+            PillieIcon(.lock, size: 16)
                 .foregroundStyle(CustomReminderLockScreenColor.clock)
-                .accessibilityHidden(true)
 
             Text(Date.now.formatted(.dateTime.weekday(.wide).month(.wide).day().locale(locale)))
                 .font(.pillie(15, weight: .semibold))
@@ -106,6 +104,11 @@ struct CustomReminderNotificationBanner: View {
     let onEdit: ((CustomReminderKind) -> Void)?
 
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// A real banner shows more lines at the accessibility sizes; so does this one.
+    private var titleLines: Int { dynamicTypeSize.isAccessibilitySize ? 3 : 2 }
+    private var bodyLines: Int { dynamicTypeSize.isAccessibilitySize ? 6 : 3 }
 
     var body: some View {
         HStack(alignment: .center, spacing: 10) {
@@ -130,9 +133,7 @@ struct CustomReminderNotificationBanner: View {
 
             if let onEdit {
                 Button { onEdit(kind) } label: {
-                    Image(systemName: "pencil")
-                        .font(.system(size: 14, weight: .bold))
-                        .foregroundStyle(PillieTheme.textPrimary)
+                    PillieIcon(.pencil, tone: .ink, size: 16)
                         .frame(width: 32, height: 32)
                         .background(Circle().fill(PillieTheme.sage))
                         .contentShape(Circle().inset(by: -6))
@@ -165,7 +166,7 @@ struct CustomReminderNotificationBanner: View {
                 Text(content.title)
                     .font(.pillie(15, weight: .semibold))
                     .foregroundStyle(PillieTheme.textPrimary)
-                    .lineLimit(2)
+                    .lineLimit(titleLines)
                 Spacer(minLength: 0)
                 Text(timestamp)
                     .font(.pillie(12, weight: .medium))
@@ -176,7 +177,7 @@ struct CustomReminderNotificationBanner: View {
             Text(content.body)
                 .font(.pillie(15))
                 .foregroundStyle(CustomReminderLockScreenColor.body)
-                .lineLimit(3)
+                .lineLimit(bodyLines)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }

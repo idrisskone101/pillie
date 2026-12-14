@@ -1,0 +1,147 @@
+# ENG-250: Allo draws Latin; other scripts fall back to Apple's rounded system font
+# (ScriptFallback.swift, ScriptFontCascade.swift). Home, History, Settings and the
+# App blocking screen per language. en and de prove Latin is unchanged; ja, zh-Hans
+# and ko show the CJK interface cuts; ru and el show SF Rounded with letter spacing kept.
+# Tab labels are the localized navigation titles. `/pill-pack` pins Home to the
+# same pack and day on every run, so before and after shots line up.
+
+launch -AppleLanguages "(en)" -AppleLocale en
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl "pillie://debug/pill-pack?active=21&break=7&kind=sugar&day=12&lang=en&picks=4,2"
+wait id developerMenuAvatarButton 15
+sleep 1
+shot en-home
+tap --label "History" --element-type Button
+wait id historyMonthTitle 10
+sleep 1
+shot en-history
+tap --label "Settings" --element-type Button
+wait id settingsLanguageRow 10
+sleep 1
+shot en-settings
+gesture scroll-down
+tap --id settingsAppBlockingRow
+wait id blockedAppsCardOn 10
+sleep 1
+shot en-app-blocking
+
+launch -AppleLanguages "(de)" -AppleLocale de
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl "pillie://debug/pill-pack?active=21&break=7&kind=sugar&day=12&lang=de&picks=4,2"
+wait id developerMenuAvatarButton 15
+sleep 1
+shot de-home
+tap --label "Verlauf" --element-type Button
+wait id historyMonthTitle 10
+sleep 1
+shot de-history
+tap --label "Einstellungen" --element-type Button
+wait id settingsLanguageRow 10
+sleep 1
+shot de-settings
+gesture scroll-down
+tap --id settingsAppBlockingRow
+wait id blockedAppsCardOn 10
+sleep 1
+shot de-app-blocking
+
+launch -AppleLanguages "(ja)" -AppleLocale ja
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl "pillie://debug/pill-pack?active=21&break=7&kind=sugar&day=12&lang=ja&picks=4,2"
+wait id developerMenuAvatarButton 15
+sleep 1
+shot ja-home
+tap --label "履歴" --element-type Button
+wait id historyMonthTitle 10
+sleep 1
+shot ja-history
+tap --label "設定" --element-type Button
+wait id settingsLanguageRow 10
+sleep 1
+shot ja-settings
+gesture scroll-down
+tap --id settingsAppBlockingRow
+wait id blockedAppsCardOn 10
+sleep 1
+shot ja-app-blocking
+
+launch -AppleLanguages "(zh-Hans)" -AppleLocale zh-Hans
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl "pillie://debug/pill-pack?active=21&break=7&kind=sugar&day=12&lang=zh-Hans&picks=4,2"
+wait id developerMenuAvatarButton 15
+sleep 1
+shot zh-Hans-home
+tap --label "历史" --element-type Button
+wait id historyMonthTitle 10
+sleep 1
+shot zh-Hans-history
+tap --label "设置" --element-type Button
+wait id settingsLanguageRow 10
+sleep 1
+shot zh-Hans-settings
+gesture scroll-down
+tap --id settingsAppBlockingRow
+wait id blockedAppsCardOn 10
+sleep 1
+shot zh-Hans-app-blocking
+
+launch -AppleLanguages "(ko)" -AppleLocale ko
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl "pillie://debug/pill-pack?active=21&break=7&kind=sugar&day=12&lang=ko&picks=4,2"
+wait id developerMenuAvatarButton 15
+sleep 1
+shot ko-home
+tap --label "기록" --element-type Button
+wait id historyMonthTitle 10
+sleep 1
+shot ko-history
+tap --label "설정" --element-type Button
+wait id settingsLanguageRow 10
+sleep 1
+shot ko-settings
+gesture scroll-down
+tap --id settingsAppBlockingRow
+wait id blockedAppsCardOn 10
+sleep 1
+shot ko-app-blocking
+
+launch -AppleLanguages "(ru)" -AppleLocale ru
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl "pillie://debug/pill-pack?active=21&break=7&kind=sugar&day=12&lang=ru&picks=4,2"
+wait id developerMenuAvatarButton 15
+sleep 1
+shot ru-home
+tap --label "История" --element-type Button
+wait id historyMonthTitle 10
+sleep 1
+shot ru-history
+tap --label "Настройки" --element-type Button
+wait id settingsLanguageRow 10
+sleep 1
+shot ru-settings
+gesture scroll-down
+tap --id settingsAppBlockingRow
+wait id blockedAppsCardOn 10
+sleep 1
+shot ru-app-blocking
+
+launch -AppleLanguages "(el)" -AppleLocale el
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl "pillie://debug/pill-pack?active=21&break=7&kind=sugar&day=12&lang=el&picks=4,2"
+wait id developerMenuAvatarButton 15
+sleep 1
+shot el-home
+tap --label "Ιστορικό" --element-type Button
+wait id historyMonthTitle 10
+sleep 1
+shot el-history
+tap --label "Ρυθμίσεις" --element-type Button
+wait id settingsLanguageRow 10
+sleep 1
+shot el-settings
+gesture scroll-down
+tap --id settingsAppBlockingRow
+wait id blockedAppsCardOn 10
+sleep 1
+shot el-app-blocking
+openurl "pillie://debug/blocking-picks?picks=0&lang=en"

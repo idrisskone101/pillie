@@ -270,275 +270,6 @@
         }
       }
     },
-    "notification.action.snooze": {
-      "comment": "Category action [notification]",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remind me later"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ricordamelo più tardi"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Später erinnern"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rappelle-moi plus tard"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recuérdamelo más tarde"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lembrar mais tarde"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Later herinneren"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Påminn mig senare"
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mind mig om det senere"
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Minn meg senere"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Muistuta myöhemmin"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lembrar mais tarde"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recorda-m’ho més tard"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Przypomnij później"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Připomenout později"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Напомнить позже"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Нагадати пізніше"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "あとで通知"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "나중에 알림"
-          }
-        },
-        "ms": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ingatkan saya nanti"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Amintește-mi mai târziu"
-          }
-        },
-        "sk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pripomenúť neskôr"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "เตือนฉันทีหลัง"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "稍后提醒我"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "बाद में याद दिलाएँ"
-          }
-        },
-        "hr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Podsjeti me kasnije"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Emlékeztess később"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sonra hatırlat"
-          }
-        },
-        "ta": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "பிறகு நினைவூட்டவும்"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ingatkan nanti"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ذكّرني لاحقًا"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nhắc lại sau"
-          }
-        },
-        "bn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "পরে মনে করিয়ে দিন"
-          }
-        },
-        "ur": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "بعد میں یاد دلائیں"
-          }
-        },
-        "sl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Opomni me pozneje"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Θύμισέ μου αργότερα"
-          }
-        },
-        "te": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "తర్వాత గుర్తు చేయండి"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "稍後提醒我"
-          }
-        },
-        "gu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "પછી યાદ અપાવો"
-          }
-        },
-        "kn": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ನಂತರ ನೆನಪಿಸಿ"
-          }
-        },
-        "ml": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "പിന്നീട് ഓർമ്മിപ്പിക്കൂ"
-          }
-        },
-        "mr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "नंतर आठवण करून द्या"
-          }
-        },
-        "or": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ପରେ ମନେ ପକାନ୍ତୁ"
-          }
-        },
-        "pa": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ਮੈਨੂੰ ਬਾਅਦ ਵਿੱਚ ਯਾਦ ਕਰਾਓ"
-          }
-        }
-      }
-    },
     "notification.break_start.body": {
       "comment": "Pill regimen only [health]",
       "localizations": {
@@ -7533,6 +7264,546 @@
         }
       }
     },
+    "notification.reminder.pill.new_pack.title": {
+      "comment": "Notification title on the day a new pill pack is due and has not been started",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حان وقت بدء عبوتك الجديدة"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "নতুন প্যাক শুরু করার সময় হয়েছে"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "És l’hora de començar el paquet nou"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Čas začít nové balení"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tid til at starte din nye pakke"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeit für deine neue Packung"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ώρα να ξεκινήσεις τη νέα συσκευασία"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time to start your new pack"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora de empezar tu nuevo paquete"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aika aloittaa uusi pakkaus"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C’est l’heure de commencer ta nouvelle plaquette"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "નવું પૅક શરૂ કરવાનો સમય"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नया पैक शुरू करने का समय"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vrijeme je za novo pakiranje"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ideje elkezdeni az új csomagot"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waktunya memulai kemasan baru"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "È ora di iniziare la nuova confezione"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しいパックを始める時間です"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಹೊಸ ಪ್ಯಾಕ್ ಆರಂಭಿಸುವ ಸಮಯ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새 팩을 시작할 시간이에요"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "പുതിയ പാക്ക് തുടങ്ങാനുള്ള സമയം"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नवीन पॅक सुरू करण्याची वेळ"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masa untuk mulakan pek baharu"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tid for å starte den nye pakken"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tijd om je nieuwe verpakking te beginnen"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ନୂଆ ପ୍ୟାକ୍ ଆରମ୍ଭ କରିବାର ସମୟ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਨਵਾਂ ਪੈਕ ਸ਼ੁਰੂ ਕਰਨ ਦਾ ਸਮਾਂ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czas zacząć nowe opakowanie"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora de começar a nova cartela"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora de começar a nova embalagem"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E timpul să începi pachetul nou"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пора начать новую упаковку"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Čas začať nové balenie"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Čas za novo pakiranje"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dags att börja på din nya förpackning"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "புதிய பேக்கைத் தொடங்கும் நேரம்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "కొత్త ప్యాక్ మొదలుపెట్టే సమయం"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ถึงเวลาเริ่มแผงใหม่แล้ว"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni pakete başlama zamanı"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Час почати нову упаковку"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نیا پیک شروع کرنے کا وقت"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đến giờ bắt đầu vỉ mới"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "该开始新的一盒了"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "該開始新的一盒了"
+          }
+        }
+      }
+    },
+    "notification.reminder.pill.new_pack.body": {
+      "comment": "Notification body under the new-pack title; tapping opens Home, where the pack is started",
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتحي Pillie لبدئها."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "শুরু করতে Pillie খুলুন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obre Pillie per començar-lo."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otevři Pillie a začni ho."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åbn Pillie for at starte den."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne Pillie, um sie zu starten."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Άνοιξε το Pillie για να την ξεκινήσεις."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Pillie to start it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre Pillie para empezarlo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aloita se avaamalla Pillie."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvre Pillie pour la commencer."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તે શરૂ કરવા Pillie ખોલો."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसे शुरू करने के लिए Pillie खोलें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otvori Pillie i započni ga."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nyisd meg a Pillie-t, és kezdd el."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka Pillie untuk memulainya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri Pillie per iniziarla."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillieを開いて始めましょう。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಅದನ್ನು ಆರಂಭಿಸಲು Pillie ತೆರೆಯಿರಿ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie를 열어 시작하세요."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "അത് തുടങ്ങാൻ Pillie തുറക്കൂ."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तो सुरू करण्यासाठी Pillie उघडा."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka Pillie untuk memulakannya."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åpne Pillie for å starte den."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Pillie om ermee te beginnen."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଏହାକୁ ଆରମ୍ଭ କରିବାକୁ Pillie ଖୋଲନ୍ତୁ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਇਸਨੂੰ ਸ਼ੁਰੂ ਕਰਨ ਲਈ Pillie ਖੋਲ੍ਹੋ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz Pillie, aby je zacząć."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abra o Pillie para começar."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre o Pillie para a começar."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deschide Pillie ca să-l începi."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открой Pillie, чтобы начать её."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otvor Pillie a začni ho."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odpri Pillie in ga začni."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öppna Pillie för att börja på den."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "அதைத் தொடங்க Pillie-ஐத் திறக்கவும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "దాన్ని మొదలుపెట్టడానికి Pillie తెరవండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิด Pillie เพื่อเริ่มแผงใหม่"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlamak için Pillie'yi aç."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкрий Pillie, щоб почати її."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسے شروع کرنے کے لیے Pillie کھولیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở Pillie để bắt đầu."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 Pillie 开始新的一盒。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打開 Pillie 開始新的一盒。"
+          }
+        }
+      }
+    },
     "notification.reminder.pill.streak.body": {
       "comment": "Base pill reminder body while the streak is 1 to 6 days. %lld = streak length in days. A full spoken sentence; keep the number. [notification]",
       "localizations": {
@@ -13537,6 +13808,544 @@
         }
       }
     },
+    "notification.trial_end_extend.title": {
+      "comment": "Renewal reminder title, 2 days before the free week ends. %@ = charge date, e.g. Oct 14",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتجدد Plus في %@"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus %@-এ রিনিউ হবে"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El Plus es renova el %@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus se obnoví %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus fornyes den %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus verlängert sich am %@"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Plus ανανεώνεται στις %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus renews on %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus se renueva el %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus uusiutuu %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus se renouvelle le %@"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus %@ના રોજ રિન્યૂ થશે"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus %@ को रिन्यू होगा"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus se obnavlja %@"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Plus megújul: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus diperpanjang pada %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus si rinnova il %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plusは%@に更新されます"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus %@ ರಂದು ನವೀಕರಣಗೊಳ್ಳುತ್ತದೆ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus가 %@에 갱신돼요"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus %@-ന് പുതുക്കും"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus चे %@ रोजी नूतनीकरण होईल"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus diperbaharui pada %@"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus fornyes %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus wordt verlengd op %@"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus %@ରେ ରିନ୍ୟୁ ହେବ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus %@ ਨੂੰ ਰੀਨਿਊ ਹੋਵੇਗਾ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus odnowi się %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Plus renova em %@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Plus renova a %@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus se reînnoiește pe %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus продлится %@"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus sa obnoví %@"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus se podaljša %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus förnyas den %@"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus %@ அன்று புதுப்பிக்கப்படும்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus %@న రెన్యూ అవుతుంది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus จะต่ออายุในวันที่ %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus %@ tarihinde yenilenir"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus поновиться %@"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus کی تجدید %@ کو ہو گی"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus gia hạn vào %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus 将于 %@ 续订"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus 將於 %@ 續訂"
+          }
+        }
+      }
+    },
+    "notification.trial_end_extend.body": {
+      "comment": "Renewal reminder body. %1$@ = yearly price, %2$@ = last day to cancel",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ينتهي أسبوعك المجاني بعد يومين، ثم تصبح تكلفة Plus %1$@ سنويًا. لإيقافه، ألغي من الإعدادات حتى %2$@."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার ফ্রি সপ্তাহ 2 দিন পরে শেষ হবে, তারপর Plus-এর দাম বছরে %1$@। বন্ধ করতে চাইলে %2$@-এর মধ্যে সেটিংসে বাতিল করুন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La setmana gratuïta s’acaba d’aquí a 2 dies i després el Plus costa %1$@ l’any. Per aturar-ho, cancel·la a Configuració com a tard el %2$@."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Týden zdarma končí za 2 dny, pak Plus stojí %1$@ ročně. Pokud ho nechceš, zruš ho v Nastavení do %2$@."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din gratis uge slutter om 2 dage, og derefter koster Plus %1$@ om året. Vil du stoppe det, så opsig i Indstillinger senest %2$@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Gratiswoche endet in 2 Tagen, danach kostet Plus %1$@ pro Jahr. Wenn du das nicht willst, kündige bis zum %2$@ in den Einstellungen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η δωρεάν εβδομάδα σου λήγει σε 2 μέρες και μετά το Plus κοστίζει %1$@ τον χρόνο. Για να το σταματήσεις, ακύρωσε στις Ρυθμίσεις έως τις %2$@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your free week ends in 2 days, then Plus costs %1$@ a year. To stop it, cancel in Settings by %2$@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu semana gratis termina en 2 días y después Plus cuesta %1$@ al año. Para evitarlo, cancela en Ajustes hasta el %2$@."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ilmainen viikkosi päättyy 2 päivän päästä, ja sen jälkeen Plus maksaa %1$@ vuodessa. Jos haluat lopettaa, peru Asetuksissa viimeistään %2$@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta semaine gratuite se termine dans 2 jours, ensuite Plus coûte %1$@ par an. Pour l’arrêter, annule dans Réglages jusqu’au %2$@."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારું મફત અઠવાડિયું 2 દિવસમાં પૂરું થશે, પછી Plusની કિંમત વર્ષે %1$@ થશે. તે રોકવા માટે %2$@ સુધીમાં સેટિંગ્સમાં રદ કરો."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका मुफ़्त हफ़्ता 2 दिन में ख़त्म होगा, फिर Plus की कीमत %1$@ प्रति वर्ष होगी। इसे रोकने के लिए %2$@ तक सेटिंग्स में रद्द करें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoj besplatni tjedan završava za 2 dana, a zatim Plus stoji %1$@ godišnje. Ako to ne želiš, otkaži u Postavkama do %2$@."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az ingyenes heted 2 nap múlva lejár, utána a Plus évi %1$@. Ha nem kéred, mondd le a Beállításokban legkésőbb %2$@."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minggu gratismu berakhir 2 hari lagi, lalu Plus jadi %1$@ per tahun. Untuk menghentikannya, batalkan di Pengaturan paling lambat %2$@."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tua settimana gratis finisce tra 2 giorni, poi Plus costa %1$@ all’anno. Per fermarlo, disdici in Impostazioni entro il %2$@."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無料の1週間はあと2日で終わり、その後Plusは年額%1$@です。止めるには、%2$@までに設定から解約してください。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನಿಮ್ಮ ಉಚಿತ ವಾರ 2 ದಿನಗಳಲ್ಲಿ ಮುಗಿಯುತ್ತದೆ, ನಂತರ Plus ಬೆಲೆ ವರ್ಷಕ್ಕೆ %1$@. ಇದನ್ನು ನಿಲ್ಲಿಸಲು %2$@ ಒಳಗೆ ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ರದ್ದುಮಾಡಿ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무료 1주일이 2일 후에 끝나고, 이후 Plus는 연 %1$@예요. 원하지 않으면 %2$@까지 설정에서 해지하세요."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നിങ്ങളുടെ സൗജന്യ ആഴ്ച 2 ദിവസത്തിനുള്ളിൽ അവസാനിക്കും, പിന്നീട് Plus-ന് വർഷം %1$@ ആകും. ഇത് നിർത്താൻ %2$@-നകം സെറ്റിംഗ്‌സിൽ റദ്ദാക്കുക."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुमचा मोफत आठवडा 2 दिवसांत संपेल, त्यानंतर Plus ची किंमत वर्षाला %1$@ असेल. ते थांबवण्यासाठी %2$@ पर्यंत सेटिंग्जमध्ये रद्द करा."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minggu percuma kamu tamat dalam 2 hari, kemudian Plus berharga %1$@ setahun. Untuk menghentikannya, batal dalam Tetapan selewat-lewatnya %2$@."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratisuken din slutter om 2 dager, og deretter koster Plus %1$@ i året. For å stoppe det, si opp i Innstillinger innen %2$@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je gratis week eindigt over 2 dagen, daarna kost Plus %1$@ per jaar. Wil je dat niet, zeg dan uiterlijk %2$@ op in Instellingen."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆପଣଙ୍କ ମାଗଣା ସପ୍ତାହ 2 ଦିନରେ ଶେଷ ହେବ, ତାପରେ Plus ର ମୂଲ୍ୟ ବର୍ଷକୁ %1$@ ହେବ। ଏହାକୁ ବନ୍ଦ କରିବାକୁ %2$@ ସୁଦ୍ଧା ସେଟିଂସରେ ବାତିଲ୍ କରନ୍ତୁ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤੁਹਾਡਾ ਮੁਫ਼ਤ ਹਫ਼ਤਾ 2 ਦਿਨਾਂ ਵਿੱਚ ਖ਼ਤਮ ਹੋਵੇਗਾ, ਉਸ ਤੋਂ ਬਾਅਦ Plus ਦੀ ਕੀਮਤ %1$@ ਪ੍ਰਤੀ ਸਾਲ ਹੋਵੇਗੀ। ਇਸਨੂੰ ਰੋਕਣ ਲਈ %2$@ ਤੱਕ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਰੱਦ ਕਰੋ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twój darmowy tydzień kończy się za 2 dni, potem Plus kosztuje %1$@ rocznie. Aby to zatrzymać, anuluj w Ustawieniach do %2$@."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sua semana grátis termina em 2 dias, e depois o Plus custa %1$@ por ano. Para evitar a cobrança, cancele em Ajustes até %2$@."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A tua semana grátis termina daqui a 2 dias e depois o Plus custa %1$@ por ano. Para o parares, cancela nas Definições até %2$@."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Săptămâna ta gratuită se încheie în 2 zile, apoi Plus costă %1$@ pe an. Ca să-l oprești, anulează din Configurări până pe %2$@."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бесплатная неделя закончится через 2 дня, затем Plus будет стоить %1$@ в год. Чтобы этого избежать, отмени в Настройках до %2$@ включительно."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Týždeň zadarmo sa končí o 2 dni, potom Plus stojí %1$@ ročne. Ak ho nechceš, zruš ho v Nastaveniach do %2$@."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoj brezplačni teden se konča čez 2 dni, nato Plus stane %1$@ na leto. Če ga ne želiš, ga prekliči v Nastavitvah do %2$@."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din gratisvecka slutar om 2 dagar, sedan kostar Plus %1$@ per år. Vill du stoppa det, avsluta i Inställningar senast %2$@."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உங்கள் இலவச வாரம் 2 நாட்களில் முடியும், அதன் பிறகு Plus ஆண்டுக்கு %1$@. இதை நிறுத்த, %2$@-க்குள் அமைப்புகளில் ரத்துசெய்யுங்கள்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ ఉచిత వారం 2 రోజుల్లో ముగుస్తుంది, ఆ తర్వాత Plus ధర సంవత్సరానికి %1$@. దీన్ని ఆపాలంటే, %2$@ లోపు సెట్టింగ్స్‌లో రద్దు చేయండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สัปดาห์ฟรีของคุณจะหมดในอีก 2 วัน จากนั้น Plus ราคา %1$@ ต่อปี หากไม่ต้องการ ให้ยกเลิกในการตั้งค่าภายใน %2$@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretsiz haftan 2 gün sonra bitiyor, ardından Plus yılda %1$@. Durdurmak için %2$@ tarihine kadar Ayarlar’dan iptal et."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Безкоштовний тиждень закінчиться через 2 дні, потім Plus коштуватиме %1$@ на рік. Щоб цього уникнути, скасуй у Параметрах до %2$@ включно."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کا مفت ہفتہ 2 دن میں ختم ہو گا، پھر Plus کی قیمت %1$@ سالانہ ہو گی۔ اسے روکنے کے لیے %2$@ تک سیٹنگز میں منسوخ کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuần miễn phí của bạn kết thúc sau 2 ngày, sau đó Plus có giá %1$@ mỗi năm. Để dừng, hãy hủy trong Cài đặt chậm nhất vào %2$@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的免费一周将在 2 天后结束，之后 Plus 每年 %1$@。如需停止，请在 %2$@ 结束前到设置中取消。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的免費一週將在 2 天後結束，之後 Plus 每年 %1$@。如需停止，請在 %2$@ 結束前到設定中取消。"
+          }
+        }
+      }
+    },
     "notification.winback.slot1.title": {
       "comment": "ENG-173 win-back push after a hard-paywall trial ends",
       "localizations": {
@@ -18816,6 +19625,1082 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "notification.early_gift.waiting.title": {
+      "comment": "Notification 3 days before the gift is required [early gift, ADR 0008]",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هديتكِ ما زالت بانتظاركِ"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার উপহার এখনো অপেক্ষা করছে"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El teu regal encara t’espera"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvůj dárek pořád čeká"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din gave venter stadig"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Geschenk wartet noch"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το δώρο σου ακόμα σε περιμένει"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your gift is still waiting"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu regalo todavía te espera"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lahjasi odottaa yhä"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton cadeau t’attend toujours"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારી ભેટ હજુ રાહ જુએ છે"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका तोहफ़ा अब भी इंतज़ार कर रहा है"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoj poklon još čeka"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Még mindig vár az ajándékod"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hadiahmu masih menunggu"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo regalo ti aspetta ancora"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "贈りものがまだ届いています"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನಿಮ್ಮ ಉಡುಗೊರೆ ಇನ್ನೂ ಕಾಯುತ್ತಿದೆ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선물이 아직 기다리고 있어요"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നിങ്ങളുടെ സമ്മാനം ഇപ്പോഴും കാത്തിരിക്കുന്നു"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुमची भेट अजूनही वाट पाहत आहे"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hadiah kamu masih menunggu"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaven din venter fortsatt"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je cadeau ligt nog klaar"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆପଣଙ୍କ ଉପହାର ଏବେ ବି ଅପେକ୍ଷା କରୁଛି"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤੁਹਾਡਾ ਤੋਹਫ਼ਾ ਅਜੇ ਵੀ ਉਡੀਕ ਰਿਹਾ ਹੈ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twój prezent wciąż czeka"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu presente ainda está esperando"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O teu presente ainda está à espera"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cadoul tău încă te așteaptă"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Твой подарок всё ещё ждёт"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoj darček stále čaká"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoje darilo še vedno čaka"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din gåva väntar fortfarande"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உங்கள் பரிசு இன்னும் காத்திருக்கிறது"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ కానుక ఇంకా ఎదురుచూస్తోంది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ของขวัญของคุณยังรออยู่"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hediyen hâlâ seni bekliyor"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Твій подарунок досі чекає"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کا تحفہ اب بھی انتظار کر رہا ہے"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quà của bạn vẫn đang chờ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的礼物还在等你"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的禮物還在等你"
+          }
+        }
+      }
+    },
+    "notification.early_gift.waiting.body": {
+      "comment": "Notification 3 days before the gift is required [early gift, ADR 0008]",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus مدى الحياة، مجانًا، شكرًا لأنكِ جئتِ مبكرًا. افتحي Pillie لاستلامها."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আগেভাগে আসার ধন্যবাদ হিসেবে Pillie Plus লাইফটাইম, ফ্রি। এটি নিতে Pillie খুলুন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus vitalici, gratis, com a agraïment per haver arribat aviat. Obre Pillie per reclamar-lo."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus navždy a zdarma jako poděkování, že jsi tu byla brzy. Otevři Pillie a vyzvedni si ho."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus Livstid, gratis, som tak, fordi du var tidligt med. Åbn Pillie for at hente den."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus Lifetime, gratis, als Dankeschön, weil du so früh dabei warst. Öffne Pillie, um es einzulösen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus εφ’ όρου ζωής, δωρεάν, ως ευχαριστώ που ήρθες νωρίς. Άνοιξε το Pillie για να το πάρεις."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lifetime Pillie Plus, free, as a thank-you for being early. Open Pillie to claim it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus de por vida, gratis, como agradecimiento por llegar pronto. Abre Pillie para reclamarlo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pysyvä Pillie Plus ilmaiseksi kiitokseksi siitä, että olit mukana ajoissa. Avaa Pillie ja lunasta se."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus à vie, offert pour te remercier d’être là depuis le début. Ouvre Pillie pour le récupérer."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "વહેલા આવવા બદલ આભારરૂપે Pillie Plus આજીવન, મફત. તે મેળવવા Pillie ખોલો."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जल्दी आने के शुक्रिया के तौर पर Pillie Plus लाइफ़टाइम, मुफ़्त। इसे लेने के लिए Pillie खोलें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus zauvijek i besplatno, kao hvala što si bila tu rano. Otvori Pillie i preuzmi ga."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus örökre, ingyen, köszönetképpen, amiért korán itt voltál. Nyisd meg a Pillie-t, és váltsd be."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus Seumur Hidup, gratis, sebagai terima kasih karena kamu datang lebih awal. Buka Pillie untuk mengklaimnya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus a vita, gratis, come grazie per esserci stata dall’inizio. Apri Pillie per riscattarlo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "はやくから使ってくれたお礼に、Pillie Plus 永久版を無料で。Pillieを開いて受け取ってください。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಬೇಗ ಬಂದದ್ದಕ್ಕೆ ಕೃತಜ್ಞತೆಯಾಗಿ Pillie Plus ಜೀವಮಾನ, ಉಚಿತ. ಅದನ್ನು ಪಡೆಯಲು Pillie ತೆರೆಯಿರಿ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일찍 와 주신 데 대한 감사로 Pillie Plus 평생 이용권을 무료로 드려요. Pillie를 열어 받아 가세요."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നേരത്തേ വന്നതിനുള്ള നന്ദിയായി Pillie Plus ആജീവനാന്തം, സൗജന്യം. അത് നേടാൻ Pillie തുറക്കുക."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लवकर आल्याबद्दल आभार म्हणून Pillie Plus आजीवन, मोफत. ती घेण्यासाठी Pillie उघडा."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus Seumur Hidup, percuma, sebagai tanda terima kasih kerana kamu datang awal. Buka Pillie untuk menuntutnya."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus Livstid, gratis, som takk for at du var tidlig ute. Åpne Pillie for å hente den."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus Lifetime, gratis, als bedankje omdat je er vroeg bij was. Open Pillie om het op te halen."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଶୀଘ୍ର ଆସିଥିବାରୁ ଧନ୍ୟବାଦ ସ୍ୱରୂପ Pillie Plus ଆଜୀବନ, ମାଗଣା। ଏହାକୁ ନେବାକୁ Pillie ଖୋଲନ୍ତୁ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਜਲਦੀ ਆਉਣ ਦੇ ਸ਼ੁਕਰਾਨੇ ਵਜੋਂ Pillie Plus ਲਾਈਫ਼ਟਾਈਮ, ਮੁਫ਼ਤ। ਇਸਨੂੰ ਲੈਣ ਲਈ Pillie ਖੋਲ੍ਹੋ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus na zawsze, za darmo, w podziękowaniu za to, że byłaś tu wcześnie. Otwórz Pillie, żeby go odebrać."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus Vitalício, grátis, como agradecimento por ter chegado cedo. Abra o Pillie para resgatar."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus Vitalício, grátis, como agradecimento por teres chegado cedo. Abre o Pillie para o resgatar."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus pe viață, gratuit, ca mulțumire că ai venit devreme. Deschide Pillie ca să-l revendici."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus навсегда и бесплатно в благодарность за то, что ты с нами с самого начала. Открой Pillie, чтобы получить его."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus navždy a zadarmo ako poďakovanie, že si tu bola skoro. Otvor Pillie a vyzdvihni si ho."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus za vedno in brezplačno, kot zahvala, ker si bila tu zgodaj. Odpri Pillie in ga prevzemi."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus Livstid, gratis, som tack för att du var tidig. Öppna Pillie för att hämta den."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "முன்கூட்டியே வந்ததற்கு நன்றியாக Pillie Plus வாழ்நாள், இலவசம். அதைப் பெற Pillie-ஐத் திறக்கவும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ముందుగా వచ్చినందుకు కృతజ్ఞతగా Pillie Plus జీవితకాలం, ఉచితం. దాన్ని పొందడానికి Pillie తెరవండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus ตลอดชีพ ฟรี เป็นการขอบคุณที่คุณมาก่อนใคร เปิด Pillie เพื่อรับเลย"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erkenden geldiğin için teşekkür olarak ömür boyu Pillie Plus, ücretsiz. Almak için Pillie’yi aç."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus назавжди й безкоштовно як подяка за те, що ти з нами від початку. Відкрий Pillie, щоб отримати його."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جلدی آنے کے شکریے کے طور پر Pillie Plus لائف ٹائم، مفت۔ اسے لینے کے لیے Pillie کھولیں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus Trọn đời, miễn phí, như lời cảm ơn vì bạn đến sớm. Mở Pillie để nhận quà."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "为感谢你来得早，送你免费的 Pillie Plus 终身版。打开 Pillie 领取吧。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "為了感謝你來得早，送你免費的 Pillie Plus 終身版。打開 Pillie 領取吧。"
+          }
+        }
+      }
+    },
+    "notification.early_gift.required.title": {
+      "comment": "Notification on the first day the gift is required; reminders stop until it is claimed [early gift, ADR 0008]",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استلمي هديتكِ لتبقى تذكيراتكِ"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "রিমাইন্ডার চালু রাখতে আপনার উপহার নিন"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reclama el teu regal per mantenir els recordatoris"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyzvedni si dárek, ať ti zůstanou připomínky"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hent din gave, så du beholder dine påmindelser"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Löse dein Geschenk ein, damit deine Erinnerungen bleiben"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Πάρε το δώρο σου για να κρατήσεις τις υπενθυμίσεις"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claim your gift to keep your reminders"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reclama tu regalo para mantener tus recordatorios"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lunasta lahjasi, niin muistutuksesi jatkuvat"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Récupère ton cadeau pour garder tes rappels"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "રિમાઇન્ડર ચાલુ રાખવા તમારી ભેટ મેળવો"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपने रिमाइंडर जारी रखने के लिए तोहफ़ा लें"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preuzmi poklon da zadržiš podsjetnike"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Váltsd be az ajándékod, hogy megmaradjanak az emlékeztetőid"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klaim hadiahmu agar pengingatmu tetap jalan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riscatta il regalo per non perdere i promemoria"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リマインダーを続けるには、贈りものを受け取ってください"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಜ್ಞಾಪನೆಗಳು ಮುಂದುವರಿಯಲು ನಿಮ್ಮ ಉಡುಗೊರೆ ಪಡೆಯಿರಿ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알림을 계속 받으려면 선물을 받아 주세요"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "റിമൈൻഡറുകൾ തുടരാൻ നിങ്ങളുടെ സമ്മാനം നേടുക"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रिमाइंडर सुरू ठेवण्यासाठी तुमची भेट घ्या"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuntut hadiah kamu supaya peringatan terus berjalan"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hent gaven din for å beholde påminnelsene"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haal je cadeau op om je herinneringen te houden"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ରିମାଇଣ୍ଡର୍ ଜାରି ରଖିବାକୁ ଆପଣଙ୍କ ଉପହାର ନିଅନ୍ତୁ"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਆਪਣੇ ਰਿਮਾਈਂਡਰ ਜਾਰੀ ਰੱਖਣ ਲਈ ਤੋਹਫ਼ਾ ਲਓ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odbierz prezent, żeby zachować przypomnienia"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resgate seu presente para manter seus lembretes"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resgata o teu presente para manteres os lembretes"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revendică-ți cadoul ca să-ți păstrezi mementourile"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Получи подарок, чтобы напоминания не прекратились"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vyzdvihni si darček, nech ti zostanú pripomienky"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prevzemi darilo, da obdržiš opomnike"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hämta din gåva för att behålla dina påminnelser"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "நினைவூட்டல்கள் தொடர உங்கள் பரிசைப் பெறுங்கள்"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "రిమైండర్లు కొనసాగాలంటే మీ కానుక పొందండి"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "รับของขวัญเพื่อให้การแจ้งเตือนยังทำงานต่อ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatırlatmaların sürsün diye hediyeni al"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отримай подарунок, щоб нагадування не припинилися"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اپنی یاد دہانیاں جاری رکھنے کے لیے تحفہ لیں"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhận quà để giữ lời nhắc của bạn"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "领取礼物，提醒才能继续"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "領取禮物，提醒才能繼續"
+          }
+        }
+      }
+    },
+    "notification.early_gift.required.body": {
+      "comment": "Notification on the first day the gift is required [early gift, ADR 0008]",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus لكِ مدى الحياة، مجانًا. يكفي نقرة واحدة."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus আজীবন আপনার, ফ্রি। শুধু একটি ট্যাপ।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus és teu per sempre, gratis. Només cal un toc."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus je tvoje navždy a zdarma. Stačí jedno klepnutí."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus er dit for altid, gratis. Det kræver ét tryk."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus gehört dir für immer, gratis. Ein Tippen genügt."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Pillie Plus είναι δικό σου για πάντα, δωρεάν. Αρκεί ένα πάτημα."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus is yours for life, free. It takes one tap."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus es tuyo de por vida, gratis. Solo hace falta un toque."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus on sinun pysyvästi ja ilmaiseksi. Yksi napautus riittää."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus est à toi à vie, gratuitement. Un seul geste suffit."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus આજીવન તમારું છે, મફત. બસ એક ટૅપ."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus ज़िंदगी भर आपका है, मुफ़्त। बस एक टैप।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus je tvoj zauvijek i besplatno. Dovoljan je jedan dodir."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Pillie Plus örökre a tiéd, ingyen. Egyetlen koppintás az egész."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus milikmu seumur hidup, gratis. Cukup satu ketukan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus è tuo a vita, gratis. Basta un tocco."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plusがずっと無料で使えます。タップひとつで完了します。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus ಜೀವಮಾನವಿಡೀ ನಿಮ್ಮದು, ಉಚಿತ. ಒಂದೇ ಟ್ಯಾಪ್ ಸಾಕು."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus를 평생 무료로 쓰세요. 한 번만 탭하면 돼요."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus ആജീവനാന്തം നിങ്ങളുടേതാണ്, സൗജന്യമായി. ഒരൊറ്റ ടാപ്പ് മതി."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus आयुष्यभर तुमचे आहे, मोफत. फक्त एक टॅप."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus milik kamu seumur hidup, percuma. Hanya satu ketikan."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus er ditt for alltid, gratis. Det holder med ett trykk."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus is voor altijd van jou, gratis. Eén tik is genoeg."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus ଆଜୀବନ ଆପଣଙ୍କର, ମାଗଣା। କେବଳ ଗୋଟିଏ ଟ୍ୟାପ୍।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus ਉਮਰ ਭਰ ਲਈ ਤੁਹਾਡਾ ਹੈ, ਮੁਫ਼ਤ। ਬੱਸ ਇੱਕ ਟੈਪ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus jest twoja na zawsze, za darmo. Wystarczy jedno dotknięcie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Pillie Plus é seu para sempre, grátis. É só um toque."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Pillie Plus é teu para sempre, grátis. Basta um toque."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus e al tău pe viață, gratuit. E nevoie de o singură atingere."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus твой навсегда и бесплатно. Хватит одного касания."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus je tvoja navždy a zadarmo. Stačí jedno ťuknutie."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus je tvoj za vedno in brezplačno. Dovolj je en dotik."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus är ditt för alltid, gratis. Det räcker med ett tryck."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus வாழ்நாள் முழுவதும் உங்களுடையது, இலவசம். ஒரே ஒரு தட்டல் போதும்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus జీవితకాలం మీదే, ఉచితం. ఒక్క ట్యాప్ చాలు."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus เป็นของคุณตลอดชีพ ฟรี แตะครั้งเดียวก็เสร็จ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus ömür boyu senin, ücretsiz. Tek bir dokunuş yeter."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus твій назавжди й безкоштовно. Досить одного дотику."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus عمر بھر کے لیے آپ کا ہے، مفت۔ بس ایک ٹیپ۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus là của bạn trọn đời, miễn phí. Chỉ cần một chạm."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus 终身归你，完全免费。轻点一下就好。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus 終身歸你，完全免費。輕點一下就好。"
           }
         }
       }

@@ -81,7 +81,7 @@ struct BlockingSetupLaterTelemetryTests {
 
     @Test func `every editor surface has its own value`() {
         #expect(AnalyticsBlockerSetupSurface.allCases.map(\.rawValue) == [
-            "settings", "home_blocking_card", "plus_setup", "update_trial",
+            "settings", "home_blocking_card", "plus_setup", "update_trial", "home_blocking_line",
         ])
     }
 

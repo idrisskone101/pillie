@@ -5,26 +5,6 @@
 
 import Foundation
 
-enum RoutineDialMethod: String, Codable, CaseIterable {
-    case patch
-    case ring
-
-    init?(_ method: ContraceptiveMethod) {
-        switch method {
-        case .pill: return nil
-        case .patch: self = .patch
-        case .ring: self = .ring
-        }
-    }
-
-    var contraceptiveMethod: ContraceptiveMethod {
-        switch self {
-        case .patch: .patch
-        case .ring: .ring
-        }
-    }
-}
-
 struct RoutineDialDay: Equatable {
     enum Phase: Equatable {
         case wearing
@@ -66,5 +46,25 @@ struct RoutineDialDay: Equatable {
             patchNumber: method == .patch && isWearing ? (cycleDay - 1) / daysPerPatch + 1 : nil,
             task: task
         )
+    }
+}
+
+enum RoutineDialMethod: String, Codable, CaseIterable {
+    case patch
+    case ring
+
+    init?(_ method: ContraceptiveMethod) {
+        switch method {
+        case .pill: return nil
+        case .patch: self = .patch
+        case .ring: self = .ring
+        }
+    }
+
+    var contraceptiveMethod: ContraceptiveMethod {
+        switch self {
+        case .patch: .patch
+        case .ring: .ring
+        }
     }
 }

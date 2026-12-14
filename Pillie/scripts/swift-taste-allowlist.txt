@@ -7,7 +7,8 @@
 # Do not add a new smell to this file to land a feature. Fix the smell
 # or put the file in a feature folder instead.
 #
-# Rules: empty-catch, deps-bag, dump-folder, view-exported-type
+# Rules: empty-catch, deps-bag, dump-folder, view-exported-type,
+#   closure-bag, main-type-first, long-init, force-try, mirrored-state
 
 # (none — HEAD is clean for the static heuristics)
 

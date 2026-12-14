@@ -1,26 +1,41 @@
-# Settings: open every editor from its row, prove its sheet, close it; then one
-# real edit (interval) that must persist on the row. Markers come from a live
-# explore run; row labels are "<title>, <value>" (SettingsView.swift rows).
+# Settings root (ENG-261): change the in-place controls, then open every row's
+# editor and close it. The time wheel is turned twelve minutes later and back; the
+# stepper buttons are labeled "<title>, <value they move to>"; the break-week
+# switch flips off and on. Nav rows read "<title>, <value>" (SettingsRows.swift).
 # Close = drag the sheet down (no sheet here disables interactive dismiss).
+# The clock is pinned and the pack is seeded after the pin, so pill 1 is
+# 1 Dec whatever the real date is (`fresh` alone starts the pack on the real day).
+# Supply reminder and App blocking are sheets with a glass close button.
 fresh
 launch
+openurl "pillie://debug/fixed-now?at=2026-12-01T15:00:00Z"
+openurl "pillie://debug/pill-pack?active=21&break=7&day=1&lang=en"
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
 tap --label Settings
-wait id settingsLanguageRow
+wait id settingsReminderRuler
+wait text "8:00"
 shot settings-open
 
-tap --label "Method, Pill (Standard)"
-wait id todayPillChangeButton
-shot editor-method
-tap --id protocolEditorClose
-gone id todayPillChangeButton
+# The wheel: 10 pt is one minute, less the 10 pt a drag needs to start. A
+# 130 pt drag to the left is 12 minutes later. Slow, so it does not coast.
+swipe --start-x 335 --start-y 360 --end-x 205 --end-y 360 --duration 2 --delta 2
+wait text "8:12"
+shot wheel-moved
+swipe --start-x 65 --start-y 360 --end-x 195 --end-y 360 --duration 2 --delta 2
+wait text "8:00"
 
-tap --label "Reminder time, 8:00 AM"            # runner folds the   in "8:00 AM"
-wait label Save
-shot editor-reminder-time
-swipe --start-x 200 --start-y 200 --end-x 200 --end-y 860 --duration 0.4
-gone label Save
+# Steppers edit in place. A first launch starts at one follow-up after 30
+# minutes: 30 -> 15 minutes, 1 -> 2 times, then back.
+tap --label "Follow up every, 15 min" --element-type Button
+wait label "Follow up every, 10 min"
+tap --label "Repeat up to, 2 times" --element-type Button
+wait label "Repeat up to, 3 times"
+shot steppers-changed
+tap --label "Follow up every, 30 min" --element-type Button
+wait label "Follow up every, 15 min"
+tap --label "Repeat up to, 1 time" --element-type Button
+wait label "Repeat up to, 2 times"
 
 tap --label "Reminder messages, Default"
 wait id reminder-tone-gentle                  # CustomReminderMessagesEditor.swift
@@ -28,29 +43,64 @@ shot editor-reminder-messages
 swipe --start-x 200 --start-y 200 --end-x 200 --end-y 860 --duration 0.4
 gone id reminder-tone-gentle
 
-tap --label "Pill supply reminder, 5"
-wait label Save
-shot editor-supply-reminder
-swipe --start-x 200 --start-y 200 --end-x 200 --end-y 860 --duration 0.4
-gone label Save
+gesture scroll-down                            # Method sits under the tab bar
+tap --label "Method, Pill, 21 + 7"
+wait id todayPillChangeButton
+shot editor-method
+tap --id protocolEditorClose
+gone id todayPillChangeButton
 
-tap --label "Repeats, 3"
-wait label Off
-shot editor-repeats
-swipe --start-x 200 --start-y 200 --end-x 200 --end-y 860 --duration 0.4
-gone label Save
+tap --id settingsBreakNoticeToggle
+shot break-notice-off
+tap --id settingsBreakNoticeToggle
 
-# The edit: interval 10 -> 15 minutes, saved, visible on the row.
-tap --label "Interval, Every 10 minutes"
-wait label "Every 15 minutes"
-shot editor-interval
-tap --label "Every 15 minutes"
-tap --label Save
-wait label "Interval, Every 15 minutes"
-shot interval-saved
+# Cycle day (ENG-270): the sheet opens on pill 1's week with pill 1 ringed.
+# Tap pill 3, swipe to the next week, then drag the sheet away: nothing changes.
+tap --label "Cycle day, Day 1"
+wait id cycleDayTitle
+expect label "Pill 1, of 28"
+shot editor-cycle-day
+tap --id cycleDayTile.3
+wait label "Pill 3, of 28"
+swipe --start-x 330 --start-y 600 --end-x 80 --end-y 600 --duration 0.3
+wait id cycleDayTile.8
+shot cycle-day-next-week
+swipe --start-x 200 --start-y 470 --end-x 200 --end-y 860 --duration 0.4
+gone id cycleDayTitle
+wait label "Cycle day, Day 1"
 
-gesture scroll-down
-wait label "Your apps, Off"
-tap --label "Your apps, Off"
-wait id blockedAppsEnabledToggle                # BlockedAppsEditor.swift:104
+# Supply reminder (ENG-271) is a sheet (feedback F3). The clock is pinned to 1 Dec, pill 1 of
+# 21 + 7: 5 days before the end is 24 Dec, 7 is 22 Dec, 3 is 26 Dec.
+tap --label "Supply reminder, 5 days before"
+wait id supplyReminderToggle
+wait text "Thursday, December 24"
+shot supply-reminder-on
+tap --label "Before the pack ends, 7 days" --element-type Button
+wait text "Tuesday, December 22"
+tap --label "Before the pack ends, 5 days" --element-type Button
+wait text "Thursday, December 24"
+tap --label "Before the pack ends, 3 days" --element-type Button
+wait text "With this pack, that is Saturday, December 26. It comes once per pack and doesn’t repeat."
+shot supply-reminder-two-taps
+tap --id supplyReminderToggle
+gone id supplyReminderDate
+shot supply-reminder-off
+tap --id supplyReminderToggle
+wait id supplyReminderDate
+expect-not id settingsSubScreenBack
+tap --id settingsSubScreenClose
+gone id supplyReminderToggle
+wait label "Supply reminder, 3 days before"
+tap --label "Supply reminder, 3 days before"
+wait id supplyReminderToggle
+tap --label "Before the pack ends, 5 days" --element-type Button
+wait text "December 24"
+# Dragging the sheet down closes it too.
+swipe --start-x 120 --start-y 385 --end-x 120 --end-y 870 --duration 0.4   # from the title
+gone id supplyReminderToggle
+wait label "Supply reminder, 5 days before"
+
+tap --id settingsAppBlockingRow
+wait id blockedAppsNothingPicked                # BlockedAppsEditor.swift, a sheet
+expect id settingsSubScreenClose
 shot editor-blocked-apps

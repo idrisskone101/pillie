@@ -5,21 +5,6 @@
 
 import Foundation
 
-/// The honest paywall's look in the paywall_design_v1 test. Raw values are the
-/// PostHog variant keys of the `paywall-design` flag.
-enum PaywallDesign: String {
-    /// The S3 sheet-over-phone paywall (PR #383).
-    case s3 = "control"
-    /// The paywall main shipped before PR #383.
-    case classic
-}
-
-struct PaywallDesignAssignment: Equatable {
-    let design: PaywallDesign
-    /// The arm came from the experiment, so a paywall view counts as exposure.
-    let isFromFlag: Bool
-}
-
 enum PaywallDesignExperiment {
     static let name = "paywall_design_v1"
     static let flagKey = "paywall-design"
@@ -36,6 +21,21 @@ enum PaywallDesignExperiment {
         }
         return PaywallDesignAssignment(design: .s3, isFromFlag: false)
     }
+}
+
+/// The honest paywall's look in the paywall_design_v1 test. Raw values are the
+/// PostHog variant keys of the `paywall-design` flag.
+enum PaywallDesign: String {
+    /// The S3 sheet-over-phone paywall (PR #383).
+    case s3 = "control"
+    /// The paywall main shipped before PR #383.
+    case classic
+}
+
+struct PaywallDesignAssignment: Equatable {
+    let design: PaywallDesign
+    /// The arm came from the experiment, so a paywall view counts as exposure.
+    let isFromFlag: Bool
 }
 
 /// This install's arm, kept once the flag has assigned one.

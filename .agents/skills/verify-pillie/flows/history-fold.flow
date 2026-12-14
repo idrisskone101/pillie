@@ -1,0 +1,123 @@
+# History fold (ENG-269): pulling the white month card up, or tapping its
+# grabber, folds the month to one week and lists that week's past days under
+# the day card, newest first (feedback F4). Board seed: November 2026, pills 4 and 10 missed, today
+# the 17th, break 22 to 28.
+launch
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl pillie://debug/history-state?state=board&lang=en
+wait text Today 15
+tap --label History
+wait id historyMonthTitle 10
+wait text "Pill 17 is due at" 10
+wait label "Show this week" 10
+expect-not id historyListDay.2026-11.16
+shot open
+# A pull up that starts on the day card: the fold's own pan takes it, the page does not scroll.
+swipe --start-x 200 --start-y 672 --end-x 200 --end-y 432 --duration 0.5
+wait label "Show the month" 10
+wait id historyListDay.2026-11.16 10
+expect id historyDay.2026-11.17
+expect id historyEditableDay.2026-11.15
+# The other weeks are gone from the tree, and the list stops at this week's Sunday.
+expect-not id historyEditableDay.2026-11.1
+expect-not id historyDay.2026-11.29
+expect label "Monday 16"
+expect id historyListDay.2026-11.15
+expect-not id historyListDay.2026-11.14
+shot folded-by-pull
+# One week back, a row selects its day and the day card shows it.
+swipe --start-x 80 --start-y 356 --end-x 330 --end-y 356 --duration 0.4
+wait id historyListDay.2026-11.10 10
+tap --id historyListDay.2026-11.10
+wait text "Pill 10 is still in the pack" 10
+sleep 1
+wait id historyEditableDay.2026-11.10 10
+shot list-day-selected
+tap --id historyDayAction.taken
+wait text "Pill 10 taken" 10
+wait label "November 10, 2026: Done" 10
+shot corrected-while-folded
+tap --id historyDayAction.unlogged
+wait text "Pill 10 is still in the pack" 10
+wait label "November 10, 2026: Missed" 10
+# The selected day again goes back to today's card, and Today to this week.
+tap --id historyEditableDay.2026-11.10
+wait text "Pill 17 is due at" 10
+tap --id historyToday
+wait id historyDay.2026-11.17 10
+wait id historyListDay.2026-11.16 10
+shot back-to-this-week
+# Paging the month keeps the fold: a past month rests on its last week.
+tap --id historyMonthPrevious
+wait text "October 2026" 10
+expect label "Show the month"
+shot folded-previous-month
+tap --id historyMonthNext
+wait text "November 2026" 10
+wait id historyDay.2026-11.17 10
+# From the top of the page, a pull down opens the month again.
+swipe --start-x 200 --start-y 462 --end-x 200 --end-y 712 --duration 0.5
+wait label "Show this week" 10
+wait id historyEditableDay.2026-11.1 10
+expect id historyDay.2026-11.29
+expect-not id historyListDay.2026-11.16
+shot open-by-pull
+tap --id historyFoldGrabber
+wait label "Show the month" 10
+wait id historyListDay.2026-11.16 10
+shot folded-by-grabber
+tap --id historyFoldGrabber
+wait label "Show this week" 10
+expect-not id historyListDay.2026-11.16
+shot open-by-grabber
+# With Reduce Motion nothing tracks the finger: a pull of 24 pt or more, or a tap,
+# cross-fades between the month and the week. `rm=1` stands in for the system switch.
+openurl pillie://debug/history-fold?rm=1
+swipe --start-x 200 --start-y 672 --end-x 200 --end-y 622 --duration 0.4
+wait label "Show the month" 10
+wait id historyListDay.2026-11.16 10
+shot reduce-motion-folded-by-pull
+swipe --start-x 200 --start-y 462 --end-x 200 --end-y 512 --duration 0.4
+wait label "Show this week" 10
+tap --id historyFoldGrabber
+wait label "Show the month" 10
+tap --id historyFoldGrabber
+wait label "Show this week" 10
+shot reduce-motion-open
+openurl pillie://debug/history-fold?rm=0
+# Without it, the same short pull springs back to the open month.
+swipe --start-x 200 --start-y 672 --end-x 200 --end-y 622 --duration 0.4
+sleep 1
+expect label "Show this week"
+# Pills from before Pillie are listed as taken, with the pale dot.
+openurl pillie://debug/history-state?state=midpack&lang=en
+wait text "November 2026" 10
+tap --id historyFoldGrabber
+wait id historyListDay.2026-11.16 10
+shot folded-before-pillie
+tap --id historyFoldGrabber
+wait label "Show this week" 10
+# A first day has nothing to list: the day card ends the white card (ENG-256).
+openurl pillie://debug/history-state?state=dayone&lang=en
+wait text "November 2026" 10
+tap --id historyFoldGrabber
+wait label "Show the month" 10
+expect-not id historyListDay.2026-11.16
+shot folded-day-one
+tap --id historyFoldGrabber
+wait label "Show this week" 10
+# A passed break week is listed as break days.
+openurl pillie://debug/fixed-now?at=2026-11-29T15:00:00Z
+openurl pillie://debug/history-state?state=afterbreak&lang=en
+wait text "November 2026" 10
+tap --id historyFoldGrabber
+wait label "Show the month" 10
+# The 29th is a Sunday, so this week has no past day yet; the break is last week.
+expect-not id historyListDay.2026-11.28
+swipe --start-x 80 --start-y 356 --end-x 330 --end-y 356 --duration 0.4
+wait id historyListDay.2026-11.24 10
+shot folded-after-break
+tap --id historyToday
+gone id historyToday 10
+tap --id historyFoldGrabber
+wait label "Show this week" 10

@@ -3,6 +3,8 @@
 # The keypad's Done key has no accessibility element, so it is tapped by point.
 fresh
 defaults onboardingStep -int 10
+# A stored onboarding step reads as an existing install, which is shown the version 3 panel.
+defaults whatsNewLastSeenVersion -string 3.0
 launch
 wait id todayPillChangeButton 15
 tap --id todayPillChangeButton
@@ -37,16 +39,29 @@ wait text "Pick a time."
 tap --label Evening
 tap --id protectionPlanPrimaryCTA
 tap --label Allow
+wait text "When do you usually take it?" 15
+tap --id riskWindow.rightAfterAlarm
 wait id protectionPlanPrimaryCTA 15
 tap --id protectionPlanPrimaryCTA
 wait id blockingRehearsalBanner 15
-openurl "pillie://debug/plus-app-blocking-setup?selected=3&lang=en"
+openurl "pillie://debug/plus-app-blocking-setup?selected=3&garden=seen&lang=en"
 wait id blockingRehearsalChangePicks 15
 tap --id blockingRehearsalPrimary
+wait text "Where did you find Pillie?"
+tap --id acquisitionSource.tiktok
 wait id protectionPlanReadyStartButton
 tap --id protectionPlanReadyStartButton
 wait text "of 91" 15
+# The card runs past the tab capsule: #homeTakeButton rides 10 above it, over the pack (ENG-253).
+wait id homeTakeButton 10
+shot home-long-pack-top
 gesture scroll-down
 sleep 1
 expect text "Weeks 5 to 8 of 13"
 shot home-long-pack
+# Weeks 9 to 12, then the last page: the pack's last four weeks, never a lone week (ENG-253).
+tap --label "Later weeks"
+wait text "Weeks 9 to 12 of 13" 5
+tap --label "Later weeks"
+wait text "Weeks 10 to 13 of 13" 5
+shot home-long-pack-last-page

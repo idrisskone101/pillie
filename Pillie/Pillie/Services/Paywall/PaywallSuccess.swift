@@ -11,13 +11,18 @@ import SwiftUI
 
 /// What Pillie Plus adds, as the paywall and the success screen list it.
 enum PilliePlusPerks {
-    /// Reading order: App blocking, Follow-up reminders, Shake to check in, Reminder messages.
-    static let commerceKeys = [
+    /// Reading order: App blocking, Follow-up reminders, Shake to check in, Reminder messages,
+    /// then the garden last, only while its switch is on (ENG-304).
+    private static let base = [
         "paywall.feature.app_blocking",
         "paywall.feature.smart_reminders",
         "paywall.feature.shake",
         "paywall.feature.custom_messages",
     ]
+
+    static func commerceKeys(gardenIsOn: Bool = GardenSwitch.isOn) -> [String] {
+        gardenIsOn ? base + ["paywall.feature.garden.compact"] : base
+    }
 }
 
 struct PaywallSuccessContent: Equatable {
@@ -51,7 +56,8 @@ struct PaywallSuccessContent: Equatable {
         reminderMinute: Int,
         now: Date,
         calendar: Calendar,
-        locale: Locale
+        locale: Locale,
+        gardenIsOn: Bool = GardenSwitch.isOn
     ) -> PaywallSuccessContent {
         let format = PaywallSuccessFormat(now: now, calendar: calendar, locale: locale)
         let dailyReminder = DoseWindow.reminder(
@@ -67,7 +73,7 @@ struct PaywallSuccessContent: Equatable {
             title: format.commerce(isReturning ? "trial.end.welcome_back" : "paywall.success.title.first"),
             receipt: format.receipt(receipt),
             perksLabel: format.commerce(isReturning ? "paywall.success.perks.returning" : "paywall.success.perks.first"),
-            perks: PilliePlusPerks.commerceKeys.map { format.commerce($0) },
+            perks: PilliePlusPerks.commerceKeys(gardenIsOn: gardenIsOn).map { format.commerce($0) },
             reminder: reminder.map { reminder in
                 Reminder(
                     label: format.app("onboarding.today_pill.plan.next_reminder"),

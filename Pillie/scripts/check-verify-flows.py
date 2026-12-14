@@ -26,7 +26,7 @@ RUNNER = ROOT / "Pillie/scripts/sim-flow.sh"
 
 # Steps whose runner branch reads positional args; fewer args crash it under set -u.
 MIN_ARGS = {"shot": 1, "appearance": 1, "statusbar": 1, "openurl": 1, "push": 1,
-            "record": 1, "log": 1, "privacy": 2, "defaults": 3}
+            "record": 1, "log": 1, "privacy": 2, "defaults": 3, "drag": 2}
 
 AXE_STEPS = {"tap", "swipe", "gesture", "touch", "type", "button", "key", "key-sequence", "key-combo", "sleep"}
 
@@ -49,6 +49,12 @@ def swift_ids():
             head = arg.split("\\(", 1)[0]
             (prefixes if "\\(" in arg else lits).add(head)
         lits.update(re.findall(r'systemName:\s*"([^"]+)"', text))
+        # A type that names its own ids, as `PillieTab.accessibilityIdentifier` does for each tab.
+        for body in re.findall(r'var accessibilityIdentifier: String \{(.*?)\n    \}', text, re.S):
+            lits.update(re.findall(r'"([^"\\]+)"', body))
+        # Onboarding question cards are `<key>.<rawValue>` (OnboardingQuestion.cardIdentifier).
+        if "OnboardingQuestion" in path.name:
+            prefixes.update(f"{key}." for key in re.findall(r'\bkey:\s*"([A-Za-z]+)"', text))
     return lits, {p for p in prefixes if p}
 
 
@@ -94,6 +100,7 @@ def main():
                     errors.append(f"{where}: PillieApp.swift has no deep link `{path}`")
             ids = [rest[1]] if verb in ("wait", "gone", "expect", "expect-not") and rest[:1] == ["id"] and len(rest) > 1 else []
             ids += [rest[i + 1] for i, w in enumerate(rest[:-1]) if w == "--id"]
+            ids += rest[:2] if verb == "drag" else []
             for ident in ids:
                 if not known_id(ident):
                     errors.append(f"{where}: id `{ident}` is not an accessibilityIdentifier or SF Symbol in app source")

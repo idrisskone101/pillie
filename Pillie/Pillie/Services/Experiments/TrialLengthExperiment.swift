@@ -5,6 +5,22 @@
 
 import Foundation
 
+enum TrialLengthExperiment {
+    static let name = "trial_length_v1"
+    static let flagKey = "trial-length"
+
+    /// Only a calendar-day install (ENG-242) can enroll: an active-day install
+    /// keeps "14 active days". No flag yet, an inactive flag, or an unknown
+    /// variant gives 14 days outside the test.
+    static func assignment(dayRule: TrialDayRule, flagValue: Any?) -> TrialLengthAssignment {
+        guard dayRule == .calendarDays,
+              let variant = flagValue as? String,
+              let length = TrialLength(rawValue: variant)
+        else { return TrialLengthAssignment(length: .fourteenDays, isFromFlag: false) }
+        return TrialLengthAssignment(length: length, isFromFlag: true)
+    }
+}
+
 /// How many full days this install's Reverse Trial runs in the trial_length_v1
 /// test. Raw values are the PostHog variant keys of the `trial-length` flag.
 /// `nonisolated` so the nonisolated Keychain grant store can read it.
@@ -43,22 +59,6 @@ struct TrialLengthAssignment: Equatable {
     let length: TrialLength
     /// The length came from the experiment, so the grant counts as exposure.
     let isFromFlag: Bool
-}
-
-enum TrialLengthExperiment {
-    static let name = "trial_length_v1"
-    static let flagKey = "trial-length"
-
-    /// Only a calendar-day install (ENG-242) can enroll: an active-day install
-    /// keeps "14 active days". No flag yet, an inactive flag, or an unknown
-    /// variant gives 14 days outside the test.
-    static func assignment(dayRule: TrialDayRule, flagValue: Any?) -> TrialLengthAssignment {
-        guard dayRule == .calendarDays,
-              let variant = flagValue as? String,
-              let length = TrialLength(rawValue: variant)
-        else { return TrialLengthAssignment(length: .fourteenDays, isFromFlag: false) }
-        return TrialLengthAssignment(length: length, isFromFlag: true)
-    }
 }
 
 /// Reads the length for the onboarding grant and reports its exposure. The

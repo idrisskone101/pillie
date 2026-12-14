@@ -40,7 +40,7 @@ final class ProtectionPlanQuestionAnswersTests: XCTestCase {
             titles,
             [
                 "TikTok", "Instagram", "YouTube", "Messages",
-                "I snooze it", "I'm busy", "I just forget", "Other"
+                "I swipe reminders away.", "I’m busy then.", "I just forget.", "Other"
             ]
         )
         XCTAssertTrue(DistractionChoice.allCases.contains(.other))
@@ -147,5 +147,38 @@ final class ProtectionPlanQuestionAnswersTests: XCTestCase {
         XCTAssertEqual(state.currentStep, .distractionChoices)
         XCTAssertEqual(state.distractionChoices, [.instagram, .snooze])
         XCTAssertEqual(state.delayConsequence, .doubleCheck, "Stepping back must not erase a committed answer.")
+    }
+
+    // MARK: - MissFeeling (single-select answer)
+
+    func testMissFeelingOffersSixAnswersMildFirst() {
+        XCTAssertEqual(
+            MissFeeling.allCases.map(\.rawValue),
+            ["notMuch", "annoying", "stressful", "doubleCheck", "onMyMind", "worry"]
+        )
+    }
+
+    func testMissFeelingSurvivesAppInterruption() {
+        var state = ProtectionPlanOnboardingState()
+        state.recordMissFeeling(.onMyMind)
+        ProtectionPlanOnboardingStore.save(state, to: defaults)
+
+        XCTAssertEqual(defaults.string(forKey: ProtectionPlanOnboardingStore.Keys.missFeeling), "onMyMind")
+        XCTAssertEqual(ProtectionPlanOnboardingStore.load(from: defaults).missFeeling, .onMyMind)
+    }
+
+    func testClearingMissFeelingRemovesThePersistedAnswer() {
+        var state = ProtectionPlanOnboardingState(missFeeling: .worry)
+        ProtectionPlanOnboardingStore.save(state, to: defaults)
+        state.recordMissFeeling(nil)
+        ProtectionPlanOnboardingStore.save(state, to: defaults)
+
+        XCTAssertNil(defaults.object(forKey: ProtectionPlanOnboardingStore.Keys.missFeeling))
+        XCTAssertNil(ProtectionPlanOnboardingStore.load(from: defaults).missFeeling)
+    }
+
+    func testUnknownPersistedMissFeelingLoadsAsUnanswered() {
+        defaults.set("panicked", forKey: ProtectionPlanOnboardingStore.Keys.missFeeling)
+        XCTAssertNil(ProtectionPlanOnboardingStore.load(from: defaults).missFeeling)
     }
 }

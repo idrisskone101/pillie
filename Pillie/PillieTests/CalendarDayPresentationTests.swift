@@ -233,8 +233,7 @@ final class CalendarDayPresentationTests: XCTestCase {
             method: method,
             pillRegimen: .twentyOneSeven,
             startDate: now,
-            packNumber: 1,
-            isCurrent: true
+            packNumber: 1
         )
         Self.keepAlivePacks.append(pack)
 

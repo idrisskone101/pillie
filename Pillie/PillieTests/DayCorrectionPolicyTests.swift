@@ -10,12 +10,12 @@ import XCTest
 final class DayCorrectionPolicyTests: XCTestCase {
     private let anchor = InMemoryStoreFactory.fixedDate("2026-06-01")
 
-    func testPastDueDayWithNoRecordOffersAllOutcomesWithUnloggedCurrent() {
+    func testPastHormonePillOffersTakenOrUnloggedNeverABreak() {
         let snapshot = makeSnapshot(method: .pill, type: .pillActive, status: .missed)
 
         let options = DayCorrectionPolicy.options(for: snapshot, relation: .past)
 
-        XCTAssertEqual(options?.selectableOutcomes, [.taken, .unlogged, .breakDay])
+        XCTAssertEqual(options?.selectableOutcomes, [.taken, .unlogged])
         XCTAssertEqual(options?.currentOutcome, .unlogged)
     }
 
@@ -47,12 +47,21 @@ final class DayCorrectionPolicyTests: XCTestCase {
         XCTAssertNil(DayCorrectionPolicy.options(for: taken, relation: .past))
     }
 
-    func testRingInsertDayIsEditable() {
+    func testRingInsertDayIsEditableWithNoBreak() {
         let snapshot = makeSnapshot(method: .ring, type: .ringInsert, status: .missed)
 
         XCTAssertEqual(
             DayCorrectionPolicy.options(for: snapshot, relation: .past)?.selectableOutcomes,
-            [.taken, .unlogged, .breakDay]
+            [.taken, .unlogged]
+        )
+    }
+
+    func testPatchChangeDayOffersNoBreak() {
+        let snapshot = makeSnapshot(method: .patch, type: .patchChange, status: .taken)
+
+        XCTAssertEqual(
+            DayCorrectionPolicy.options(for: snapshot, relation: .past)?.selectableOutcomes,
+            [.taken, .unlogged]
         )
     }
 
@@ -91,7 +100,7 @@ final class DayCorrectionPolicyTests: XCTestCase {
 
     func testOutcomeLocalizationKeysResolve() {
         for outcome in [DayCorrectionOutcome.taken, .unlogged, .breakDay] {
-            for field in ["title", "subtitle"] {
+            for field in ["title"] {
                 let key = "history.dayCorrection.\(outcome.localizationKey).\(field)"
                 XCTAssertNotEqual(PillieLocalization.string(key, locale: Locale(identifier: "en")), key)
             }
@@ -109,8 +118,7 @@ final class DayCorrectionPolicyTests: XCTestCase {
             method: method,
             pillRegimen: .twentyOneSeven,
             startDate: anchor,
-            packNumber: 1,
-            isCurrent: true
+            packNumber: 1
         )
 
         let action = DoseScheduleAction(

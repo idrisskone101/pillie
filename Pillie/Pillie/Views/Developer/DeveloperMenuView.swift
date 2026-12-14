@@ -4,6 +4,8 @@ import SwiftUI
 struct DeveloperMenuView: View {
     @Environment(PillStore.self) private var store
     @Environment(\.dismiss) private var dismiss
+    @AppStorage(GardenSwitch.storageKey) private var gardenIsOn = true
+    @AppStorage(MissedDoseSwitch.storageKey) private var missedDoseIsOn = false
 
     var body: some View {
         NavigationStack {
@@ -12,6 +14,54 @@ struct DeveloperMenuView: View {
                     Text(verbatim: "Debug-only. These jumps rewrite local pack history, trial grant, and paywall flags. Never compiled into release.")
                         .font(.pillie(14, weight: .regular))
                         .foregroundStyle(PillieTheme.textMuted)
+
+                    NavigationLink {
+                        PillieIconGalleryView(route: .init())
+                    } label: {
+                        Text(verbatim: "Icon gallery")
+                            .font(.pillie(16, weight: .semibold))
+                            .foregroundStyle(PillieTheme.textPrimary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 20)
+                            .padding(.vertical, 16)
+                            .background(PillieTheme.cardWhite, in: .rect(cornerRadius: PillieTheme.cardRadius))
+                    }
+                    .accessibilityIdentifier("developerIconGalleryRow")
+
+                    NavigationLink {
+                        GardenPlantGalleryView(route: .init())
+                    } label: {
+                        Text(verbatim: "Plant gallery")
+                            .font(.pillie(16, weight: .semibold))
+                            .foregroundStyle(PillieTheme.textPrimary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 20)
+                            .padding(.vertical, 16)
+                            .background(PillieTheme.cardWhite, in: .rect(cornerRadius: PillieTheme.cardRadius))
+                    }
+                    .accessibilityIdentifier("developerPlantGalleryRow")
+
+                    Toggle(isOn: $gardenIsOn) {
+                        Text(verbatim: "Garden tab")
+                            .font(.pillie(16, weight: .semibold))
+                            .foregroundStyle(PillieTheme.textPrimary)
+                    }
+                    .tint(PillieTheme.coral)
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 12)
+                    .background(PillieTheme.cardWhite, in: .rect(cornerRadius: PillieTheme.cardRadius))
+                    .accessibilityIdentifier("developerGardenSwitch")
+
+                    Toggle(isOn: $missedDoseIsOn) {
+                        Text(verbatim: "Missed dose notice")
+                            .font(.pillie(16, weight: .semibold))
+                            .foregroundStyle(PillieTheme.textPrimary)
+                    }
+                    .tint(PillieTheme.coral)
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 12)
+                    .background(PillieTheme.cardWhite, in: .rect(cornerRadius: PillieTheme.cardRadius))
+                    .accessibilityIdentifier("developerMissedDoseSwitch")
 
                     ForEach(DebugQASection.allCases) { section in
                         DeveloperMenuSectionView(

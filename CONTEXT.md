@@ -50,14 +50,14 @@ _Avoid_: Pill time for every method, generic reminder time
 
 **Auto-Reminder Retry**:
 A same-day follow-up reminder for an untaken due action, scheduled at the user's selected retry interval. It is the automatic part of [[Smart Reminders]] and requires a Pillie Plus entitlement. It does not define the primary reminder time.
-_Avoid_: Reminder time, snooze interval, free-tier follow-up
+_Avoid_: Reminder time, free-tier follow-up
 
 **Due Action Window / Today**:
 The live day in Pillie is the 24-hour span from one Due Action Reminder to the next, not the civil calendar day that starts at midnight. A 9:00 PM reminder stays completable until the next 9:00 PM. Home, History, Settings cycle day, streak, blocking, and reminder catch-up all use this same `today`. After midnight and before the next reminder, yesterday remains today if that dose is still due. The day becomes missed only when the next reminder arrives still untaken.
 _Avoid_: Calendar today, midnight rollover, civil day as the check-in boundary
 
 **Smart Reminders**:
-The Pillie Plus feature covering every same-day re-fire of a Due Action Reminder after the first: the automatic Auto-Reminder Retry escalation and the user-initiated Snooze re-fire. Free users receive a single Due Action Reminder per due action with no retries and no Snooze action. Smart Reminders is a behavioral nudge enhancement; it does not change the primary reminder time and is not a medical or efficacy claim. The free-tier "Daily reminders" benefit refers only to the primary Due Action Reminder, not to Smart Reminders. User-facing copy calls this feature "Follow-up reminders" (see `docs/copy/voice.md`); Smart Reminders stays the internal domain term.
+The Pillie Plus feature covering every same-day re-fire of a Due Action Reminder after the first: the automatic Auto-Reminder Retry escalation. Free users receive a single Due Action Reminder per due action with no retries. Pillie has no Snooze: a reminder offers only the Complete action. Smart Reminders is a behavioral nudge enhancement; it does not change the primary reminder time and is not a medical or efficacy claim. The free-tier "Daily reminders" benefit refers only to the primary Due Action Reminder, not to Smart Reminders. User-facing copy calls this feature "Follow-up reminders" (see `docs/copy/voice.md`); Smart Reminders stays the internal domain term.
 _Avoid_: Daily reminders, smart notifications for free users, never-miss reminders, Last Call Reminder
 
 **Last Call Reminder**:
@@ -240,11 +240,11 @@ Domain Expert: "No. The Due Action Reminder time and Auto-Reminder Retry cadence
 
 Dev: "We promised daily reminders stay free, so doesn't gating the auto-reminder settings break that promise?"
 
-Domain Expert: "No. The free 'Daily reminders' benefit is the single Due Action Reminder. Smart Reminders are the same-day follow-ups after it — the Auto-Reminder Retry escalation and the Snooze re-fire — and those are Pillie Plus only."
+Domain Expert: "No. The free 'Daily reminders' benefit is the single Due Action Reminder. Smart Reminders are the same-day follow-ups after it, the Auto-Reminder Retry escalation, and those are Pillie Plus only."
 
-Dev: "Can a free user still tap Snooze on a reminder?"
+Dev: "Can anyone snooze a reminder?"
 
-Domain Expert: "No. Snooze is part of Smart Reminders. Free users get one Due Action Reminder per due action with no Snooze action and no retries. Supply Reminders stay free."
+Domain Expert: "No. Pillie has no Snooze. Every reminder offers only the Complete action. Free users get one Due Action Reminder per due action with no retries. Supply Reminders stay free."
 
 Dev: "Can personalized setup copy say pill time after the user chose Patch?"
 

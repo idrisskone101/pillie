@@ -64,7 +64,7 @@ struct BlockingSetupLockedView: View {
             Text(content.title)
                 .font(.pillie(34, weight: .bold))
                 .foregroundStyle(PillieTheme.textPrimary)
-                .tracking(-0.85)
+                .pillieTracking(-0.85)
                 .lineSpacing(4)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -79,9 +79,7 @@ struct BlockingSetupLockedView: View {
 
     private var lockedSection: some View {
         VStack(spacing: 16) {
-            Image(systemName: "lock.fill")
-                .font(.system(size: 30, weight: .semibold))
-                .foregroundStyle(PillieTheme.coral)
+            PillieIcon(.lock, tone: .coral, size: 28)
 
             Text(content.cardTitle)
                 .font(.pillieBodyBold())

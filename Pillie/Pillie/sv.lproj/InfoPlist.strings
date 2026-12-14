@@ -1,2 +1,3 @@
+"NSMicrophoneUsageDescription" = "Pillie använder bara mikrofonen medan du spelar in ett påminnelseljud. Inspelningen stannar på din iPhone.";
 "NSMotionUsageDescription" = "Pillie använder rörelsedata för att märka när du skakar telefonen för att bocka av.";
 "NSUserTrackingUsageDescription" = "Tillåt spårning så att Pillie kan se vilka kanaler som ledde dig hit och göra appen bättre. Vi säljer aldrig dina personuppgifter.";

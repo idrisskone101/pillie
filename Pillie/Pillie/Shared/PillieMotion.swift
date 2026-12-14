@@ -13,6 +13,18 @@ enum PillieMotion {
         case entrance
         case commitSpring
         case rewardSpring
+        /// A surface growing to fill the screen.
+        case surfaceOpen
+        /// The way back, and a pulled sheet or fold settling on release.
+        case surfaceClose
+        /// The leading edge of a stretching control.
+        case pillFront
+        /// Its trailing edge.
+        case pillBack
+        /// A container springing back after it widened.
+        case capsuleReturn
+        /// A state change nobody caused, such as a pill going late while Home is open.
+        case drift
     }
 
     enum Curve: Equatable {
@@ -93,7 +105,35 @@ enum PillieMotion {
                 dampingFraction: 0.6,
                 usesCalmerSpatialMotion: false
             )
+        case .surfaceOpen:
+            return spring(response: 0.5, dampingFraction: 0.86)
+        case .surfaceClose:
+            return spring(response: 0.42, dampingFraction: 0.9)
+        case .pillFront:
+            return spring(response: 0.28, dampingFraction: 0.72)
+        case .pillBack:
+            return spring(response: 0.4, dampingFraction: 0.72)
+        case .capsuleReturn:
+            return spring(response: 0.45, dampingFraction: 0.5)
+        case .drift:
+            return Profile(
+                curve: .easeInOut,
+                duration: 0.4,
+                response: nil,
+                dampingFraction: nil,
+                usesCalmerSpatialMotion: false
+            )
         }
+    }
+
+    private static func spring(response: Double, dampingFraction: Double) -> Profile {
+        Profile(
+            curve: .spring,
+            duration: response,
+            response: response,
+            dampingFraction: dampingFraction,
+            usesCalmerSpatialMotion: false
+        )
     }
 
     static func animation(
@@ -125,7 +165,8 @@ enum PillieMotion {
         switch semantic {
         case .quick:
             duration = 0.12
-        case .standard, .commitSpring, .rewardSpring:
+        case .standard, .commitSpring, .rewardSpring,
+             .surfaceOpen, .surfaceClose, .pillFront, .pillBack, .capsuleReturn, .drift:
             duration = 0.16
         case .entrance:
             duration = 0.22

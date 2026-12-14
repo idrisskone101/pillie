@@ -41,6 +41,7 @@ Environment:
   PILLIE_SIMULATOR_UDID=<simulator-udid>
   PILLIE_BUILD_JOBS=<n>          compile cores (default 4)
   PILLIE_KEEP_EXTRA_SIMS=YES     leave other booted simulators running
+  PILLIE_OPTIMIZE=1              compile Swift with -O, to measure frames near a Release build
 EOF
 }
 
@@ -87,6 +88,7 @@ build() {
     -derivedDataPath "$DERIVED_DATA" \
     -configuration Debug \
     -jobs "$jobs" \
+    ${PILLIE_OPTIMIZE:+SWIFT_OPTIMIZATION_LEVEL=-O} \
     build 2>&1 | pillie_filter_xcodebuild
 }
 

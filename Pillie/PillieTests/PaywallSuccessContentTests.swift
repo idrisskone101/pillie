@@ -30,7 +30,8 @@ struct PaywallSuccessContentTests {
         opensFromSettings: Bool = false,
         reminder: PaywallSuccessReminder? = nil,
         blockingSetUp: Bool = true,
-        now: Date? = nil
+        now: Date? = nil,
+        gardenIsOn: Bool = false
     ) -> PaywallSuccessContent {
         .make(
             receipt: receipt,
@@ -42,7 +43,8 @@ struct PaywallSuccessContentTests {
             reminderMinute: 0,
             now: now ?? self.now,
             calendar: calendar,
-            locale: locale
+            locale: locale,
+            gardenIsOn: gardenIsOn
         )
     }
 
@@ -121,6 +123,11 @@ struct PaywallSuccessContentTests {
 
     @Test func `Perks read in the board's order`() {
         #expect(content().perks == ["App blocking", "Follow-up reminders", "Shake to check in", "Reminder messages"])
+    }
+
+    @Test func `Garden joins the perks last, only while its switch is on`() {
+        #expect(content(gardenIsOn: false).perks == ["App blocking", "Follow-up reminders", "Shake to check in", "Reminder messages"])
+        #expect(content(gardenIsOn: true).perks == ["App blocking", "Follow-up reminders", "Shake to check in", "Reminder messages", "Garden"])
     }
 
     @Test func `Settings closes with Done and the trial wall goes back to today`() {

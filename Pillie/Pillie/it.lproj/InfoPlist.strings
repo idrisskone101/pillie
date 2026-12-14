@@ -1,2 +1,3 @@
+"NSMicrophoneUsageDescription" = "Pillie usa il microfono solo mentre registri un suono per il promemoria. La registrazione resta sul tuo iPhone.";
 "NSMotionUsageDescription" = "Pillie usa il movimento per capire quando scuoti il telefono per confermare.";
 "NSUserTrackingUsageDescription" = "Consenti il tracciamento per aiutare Pillie a capire quali canali ti hanno fatto conoscere Pillie e migliorare l’app. Non vendiamo mai i tuoi dati personali.";

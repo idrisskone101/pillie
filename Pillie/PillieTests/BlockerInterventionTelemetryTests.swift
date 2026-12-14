@@ -24,7 +24,7 @@ final class BlockerInterventionTelemetryTests: XCTestCase {
     }
 
     func testBlockerInterventionPayloadCarriesAggregatedCountOnly() {
-        let properties = AnalyticsPayload(isPlus: false, interventionCount: 4).properties
+        let properties = AnalyticsPayload(.isPlus(false), .interventionCount(4)).properties
 
         XCTAssertEqual(Set(properties.keys), ["is_plus", "intervention_count"])
         XCTAssertEqual(properties["intervention_count"], .int(4))

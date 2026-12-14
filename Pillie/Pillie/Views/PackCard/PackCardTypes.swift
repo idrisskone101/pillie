@@ -41,6 +41,24 @@ enum PackPageLabel: Hashable, Sendable {
     case week(Int, total: Int)
 }
 
+/// What a tap on a tile does. A card takes one way in, never both.
+enum PackCardTaps {
+    case none
+    /// Every tile is a button, and today's carries the flag.
+    case everyDay((Int) -> Void)
+    /// Only the hollow days in `hints` are buttons, each with the hint VoiceOver reads (ENG-322).
+    case hollow(hints: [Int: String], (Int) -> Void)
+
+    /// The hint and action of the button at `index`, or nil where the tile is inert.
+    func button(at index: Int) -> (hint: String?, action: (Int) -> Void)? {
+        switch self {
+        case .none: nil
+        case .everyDay(let select): (nil, select)
+        case .hollow(let hints, let tap): hints[index].map { ($0, tap) }
+        }
+    }
+}
+
 struct PackCardLayout: Hashable, Sendable {
     static let daysPerWeek = 7
     static let weeksPerPage = 4
@@ -64,6 +82,12 @@ struct PackCardLayout: Hashable, Sendable {
         return min(max(todayIndex, 0) / Self.daysPerPage, pageCount - 1)
     }
 
+    /// The page's first week. The last page shows the pack's last four weeks,
+    /// so it is never a lone week (ENG-253): 13 weeks page 1-4, 5-8, 9-12, 10-13.
+    func firstWeek(onPage page: Int) -> Int {
+        max(0, min(page * Self.weeksPerPage, regimen.weekCount - Self.weeksPerPage))
+    }
+
     var states: [PackTileState] {
         (0..<totalDays).map(state(at:))
     }
@@ -84,7 +108,7 @@ struct PackCardLayout: Hashable, Sendable {
     }
 
     func dayIndices(onPage page: Int) -> Range<Int> {
-        let start = page * Self.daysPerPage
+        let start = firstWeek(onPage: page) * Self.daysPerWeek
         return start..<min(start + Self.daysPerPage, totalDays)
     }
 
@@ -97,7 +121,7 @@ struct PackCardLayout: Hashable, Sendable {
     }
 
     func pageLabel(forPage page: Int) -> PackPageLabel {
-        let firstWeek = page * Self.weeksPerPage + 1
+        let firstWeek = firstWeek(onPage: page) + 1
         let lastWeek = min(firstWeek + Self.weeksPerPage - 1, regimen.weekCount)
         if firstWeek == lastWeek {
             return .week(firstWeek, total: regimen.weekCount)
@@ -107,10 +131,10 @@ struct PackCardLayout: Hashable, Sendable {
 
     /// One tone per week, relative to the page being viewed.
     func trackTones(viewedPage: Int) -> [PackTrackTone] {
-        (0..<regimen.weekCount).map { week in
-            let page = week / Self.weeksPerPage
-            if page < viewedPage { return .passed }
-            if page == viewedPage { return .viewed }
+        let viewed = firstWeek(onPage: viewedPage)..<(firstWeek(onPage: viewedPage) + Self.weeksPerPage)
+        return (0..<regimen.weekCount).map { week in
+            if week < viewed.lowerBound { return .passed }
+            if viewed.contains(week) { return .viewed }
             let days = (week * Self.daysPerWeek)..<min((week + 1) * Self.daysPerWeek, totalDays)
             let hasBreak = days.contains { regimen.day(atIndex: $0).kind != .active }
             return hasBreak ? .upcomingBreak : .upcoming
@@ -143,6 +167,14 @@ enum PackPopSequence {
     }
 
     /// Tiles outside `visible` settle at once: nobody watches an off-page cascade.
+    /// The tiles while the shake screen lands today's pill: popped, with its ring and badge still to come.
+    static func landed(_ target: [PackTileState], today: Int?) -> [PackTileState] {
+        guard let today, target.indices.contains(today), target[today] == .logged else { return target }
+        var states = target
+        states[today] = .popped
+        return states
+    }
+
     static func steps(
         from displayed: [PackTileState],
         to target: [PackTileState],

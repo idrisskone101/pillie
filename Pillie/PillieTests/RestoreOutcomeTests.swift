@@ -199,7 +199,7 @@ struct RestoreTelemetryTests {
         let telemetry = ProductAnalyticsTelemetry(
             analytics: analytics,
             isPlus: { false },
-            trialTermsCohort: { .postCutover }
+            attribution: StubAnalyticsAttribution(trialTermsCohort: .postCutover)
         )
         return (telemetry, spy)
     }

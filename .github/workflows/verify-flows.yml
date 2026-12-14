@@ -2,7 +2,7 @@ name: Verify flows
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, redesign]
   push:
 
 permissions:

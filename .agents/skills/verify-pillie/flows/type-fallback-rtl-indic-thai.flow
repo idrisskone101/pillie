@@ -1,0 +1,126 @@
+# ENG-250: Arabic and Urdu (right to left, Nastaliq is the tallest script), three
+# Indic scripts and Thai. These drop letter spacing (`pillieTracking`), and Thai and
+# Urdu draw Medium as Regular. Digits and times stay in Allo.
+# Tab labels are the localized navigation titles. `/pill-pack` pins Home to the
+# same pack and day on every run, so before and after shots line up.
+
+launch -AppleLanguages "(ar)" -AppleLocale ar
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl "pillie://debug/pill-pack?active=21&break=7&kind=sugar&day=12&lang=ar&picks=4,2"
+wait id developerMenuAvatarButton 15
+sleep 1
+shot ar-home
+tap --label "السجل" --element-type Button
+wait id historyMonthTitle 10
+sleep 1
+shot ar-history
+tap --label "الإعدادات" --element-type Button
+wait id settingsLanguageRow 10
+sleep 1
+shot ar-settings
+gesture scroll-down
+tap --id settingsAppBlockingRow
+wait id blockedAppsCardOn 10
+sleep 1
+shot ar-app-blocking
+
+launch -AppleLanguages "(ur)" -AppleLocale ur
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl "pillie://debug/pill-pack?active=21&break=7&kind=sugar&day=12&lang=ur&picks=4,2"
+wait id developerMenuAvatarButton 15
+sleep 1
+shot ur-home
+tap --label "ہسٹری" --element-type Button
+wait id historyMonthTitle 10
+sleep 1
+shot ur-history
+tap --label "سیٹنگز" --element-type Button
+wait id settingsLanguageRow 10
+sleep 1
+shot ur-settings
+gesture scroll-down
+tap --id settingsAppBlockingRow
+wait id blockedAppsCardOn 10
+sleep 1
+shot ur-app-blocking
+
+launch -AppleLanguages "(hi)" -AppleLocale hi
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl "pillie://debug/pill-pack?active=21&break=7&kind=sugar&day=12&lang=hi&picks=4,2"
+wait id developerMenuAvatarButton 15
+sleep 1
+shot hi-home
+tap --label "इतिहास" --element-type Button
+wait id historyMonthTitle 10
+sleep 1
+shot hi-history
+tap --label "सेटिंग्ज़" --element-type Button
+wait id settingsLanguageRow 10
+sleep 1
+shot hi-settings
+gesture scroll-down
+tap --id settingsAppBlockingRow
+wait id blockedAppsCardOn 10
+sleep 1
+shot hi-app-blocking
+
+launch -AppleLanguages "(bn)" -AppleLocale bn
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl "pillie://debug/pill-pack?active=21&break=7&kind=sugar&day=12&lang=bn&picks=4,2"
+wait id developerMenuAvatarButton 15
+sleep 1
+shot bn-home
+tap --label "ইতিহাস" --element-type Button
+wait id historyMonthTitle 10
+sleep 1
+shot bn-history
+tap --label "সেটিংস" --element-type Button
+wait id settingsLanguageRow 10
+sleep 1
+shot bn-settings
+gesture scroll-down
+tap --id settingsAppBlockingRow
+wait id blockedAppsCardOn 10
+sleep 1
+shot bn-app-blocking
+
+launch -AppleLanguages "(ta)" -AppleLocale ta
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl "pillie://debug/pill-pack?active=21&break=7&kind=sugar&day=12&lang=ta&picks=4,2"
+wait id developerMenuAvatarButton 15
+sleep 1
+shot ta-home
+tap --label "வரலாறு" --element-type Button
+wait id historyMonthTitle 10
+sleep 1
+shot ta-history
+tap --label "அமைப்புகள்" --element-type Button
+wait id settingsLanguageRow 10
+sleep 1
+shot ta-settings
+gesture scroll-down
+tap --id settingsAppBlockingRow
+wait id blockedAppsCardOn 10
+sleep 1
+shot ta-app-blocking
+
+launch -AppleLanguages "(th)" -AppleLocale th
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl "pillie://debug/pill-pack?active=21&break=7&kind=sugar&day=12&lang=th&picks=4,2"
+wait id developerMenuAvatarButton 15
+sleep 1
+shot th-home
+tap --label "ประวัติ" --element-type Button
+wait id historyMonthTitle 10
+sleep 1
+shot th-history
+tap --label "การตั้งค่า" --element-type Button
+wait id settingsLanguageRow 10
+sleep 1
+shot th-settings
+gesture scroll-down
+tap --id settingsAppBlockingRow
+wait id blockedAppsCardOn 10
+sleep 1
+shot th-app-blocking
+openurl "pillie://debug/blocking-picks?picks=0&lang=en"

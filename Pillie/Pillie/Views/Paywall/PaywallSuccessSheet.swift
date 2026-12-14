@@ -60,7 +60,7 @@ struct PaywallSuccessSheet: View {
         return VStack(alignment: .leading, spacing: 0) {
             Text(content.title)
                 .font(.pillie(30, weight: .black))
-                .tracking(-0.9)
+                .pillieTracking(-0.9)
                 .foregroundStyle(PillieTheme.textPrimary)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityAddTraits(.isHeader)
@@ -192,7 +192,7 @@ struct PaywallPlusIncludes: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        let perks = PilliePlusPerks.commerceKeys.map {
+        let perks = PilliePlusPerks.commerceKeys().map {
             PillieLocalization.string($0, table: "Commerce", locale: locale)
         }
         VStack(alignment: .leading, spacing: 10) {

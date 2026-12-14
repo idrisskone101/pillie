@@ -8,8 +8,6 @@ final class ItalianDailyUseLocalizationTests: XCTestCase {
             "global.action.save",
             "global.action.cancel",
             "global.status.completed",
-            "global.status.missed",
-            "global.status.break_day",
             "today.navigation.title",
             "today.action.take_pill",
             "today.action.apply_patch",
@@ -21,8 +19,6 @@ final class ItalianDailyUseLocalizationTests: XCTestCase {
             "today.action.undo_complete",
             "today.action.shake",
             "today.empty.title",
-            "today.empty.body",
-            "today.next_action.title",
             "today.next_action.date",
             "today.next_action.weekday",
             "today.next_action.today",
@@ -35,9 +31,7 @@ final class ItalianDailyUseLocalizationTests: XCTestCase {
             "today.refill.title",
             "today.refill.title.patch",
             "today.refill.title.ring",
-            "today.refill.body",
             "today.protection.status_title",
-            "today.protection.active",
             "today.protection.inactive",
             "today.intervention.alert.title",
             "today.intervention.alert.body",
@@ -83,32 +77,14 @@ final class ItalianDailyUseLocalizationTests: XCTestCase {
             "settings.tone.direct",
             "settings.tone.encouraging",
             "settings.tone.private",
-            "settings.blocked_apps.title",
-            "settings.blocked_apps.edit",
-            "settings.subscription.manage",
-            "settings.restore.title",
-            "settings.support.email",
-            "settings.support.privacy",
-            "settings.support.terms",
-            "settings.support.version",
             "support.mail_failed.title",
             "support.mail_failed.body",
-            "error.generic.title",
-            "error.generic.body",
-            "error.notifications_denied.title",
-            "error.notifications_denied.body",
             "error.screen_time.title",
             "error.screen_time.body",
             "error.screen_time.conflict_body",
             "onboarding.blocking_setup.privacy",
-            "empty.history.title",
-            "empty.history.body",
             "empty.blocked_apps.title",
-            "empty.blocked_apps.body",
             "accessibility.shake.progress",
-            "accessibility.paywall.selected",
-            "accessibility.toggle.state",
-            "legal.disclaimer",
         ]
         let commerceKeys = [
             "paywall.title",
@@ -120,31 +96,22 @@ final class ItalianDailyUseLocalizationTests: XCTestCase {
             "paywall.feature.shake",
             "paywall.feature.custom_messages",
             "paywall.feature.custom_messages.compact",
-            "paywall.feature.future",
             "paywall.feature.future.compact",
             "paywall.plan.annual",
             "paywall.plan.monthly",
-            "paywall.plan.best_value",
             "paywall.plan.price_period",
-            "paywall.plan.cancel_anytime",
             "paywall.plan.cancel_anytime_short",
             "paywall.action.upgrade",
             "paywall.action.restore",
-            "paywall.action.terms",
-            "paywall.action.privacy",
-            "paywall.loading.failed",
             "paywall.purchase_error.title",
             "paywall.error.generic_body",
             "paywall.restore_error.title",
             "paywall.no_subscription.title",
             "paywall.no_subscription.body",
-            "trial.granted.title",
             "trial.granted.subtitle",
             "trial.granted.disclosure",
             "trial.timeline.today",
             "trial.timeline.today_title",
-            "trial.timeline.warning",
-            "trial.timeline.choose",
             "trial.status.active_short",
             "trial.status.ends",
             "trial.status.indicator.active",
@@ -162,7 +129,6 @@ final class ItalianDailyUseLocalizationTests: XCTestCase {
             "trial.status.keep_plus",
             "trial.end.title",
             "trial.end.kicker",
-            "trial.end.subtitle",
             "trial.end.blocks",
             "trial.end.actions",
             "trial.end.streak",
@@ -231,21 +197,6 @@ final class ItalianDailyUseLocalizationTests: XCTestCase {
         )!
 
         XCTAssertEqual(
-            HistoryPresentation.monthSummary(
-                completed: 3,
-                percentage: 75,
-                displayedMonth: date,
-                locale: italian
-            ),
-            HistoryPresentation.MonthSummary(
-                title: "Questo mese",
-                month: "luglio 2026",
-                completedCount: "3 check-in",
-                completedBody: "Conferme finora",
-                percentage: "75% registrato"
-            )
-        )
-        XCTAssertEqual(
             HistoryPresentation.dayAccessibilityLabel(
                 date: date,
                 status: .completed,
@@ -259,7 +210,7 @@ final class ItalianDailyUseLocalizationTests: XCTestCase {
                 status: .unlogged,
                 locale: italian
             ),
-            "15 luglio 2026: Non registrato"
+            "15 luglio 2026: Mancato"
         )
         XCTAssertEqual(
             HistoryPresentation.dayAccessibilityLabel(
@@ -280,7 +231,7 @@ final class ItalianDailyUseLocalizationTests: XCTestCase {
         XCTAssertEqual(confirmation.title, "Cancellare la cronologia?")
         XCTAssertEqual(
             confirmation.body,
-            "La modifica del programma reimposta tutta la cronologia e riparte dal giorno 8. L’operazione non può essere annullata."
+            "Se cambi il programma, cancelli tutta la cronologia e riparti dal giorno 8. Non puoi annullare questa operazione."
         )
         XCTAssertEqual(confirmation.confirmTitle, "Cancella e salva")
         XCTAssertEqual(confirmation.cancelTitle, "Annulla")
@@ -465,10 +416,8 @@ final class ItalianDailyUseLocalizationTests: XCTestCase {
         XCTAssertEqual(commerce("paywall.feature.app_blocking"), "Blocco app")
         XCTAssertEqual(commerce("paywall.feature.app_blocking.compact"), "Blocco app")
         XCTAssertEqual(commerce("paywall.feature.custom_messages.compact"), "Testi dei promemoria")
-        XCTAssertEqual(commerce("paywall.feature.future"), "Funzioni future")
         XCTAssertEqual(commerce("paywall.feature.future.compact"), "Funzioni future")
         XCTAssertEqual(commerce("paywall.feature.shake"), "Scuoti per confermare")
-        XCTAssertEqual(commerce("paywall.plan.best_value"), "Conviene di più")
         XCTAssertEqual(commerce("paywall.plan.cancel_anytime_short"), "Disdici quando vuoi")
         XCTAssertEqual(commerce("trial.end.kicker"), "I tuoi 14 giorni")
         XCTAssertEqual(commerce("trial.end.welcome_back"), "Pillie Plus è di nuovo attivo.")
@@ -528,18 +477,16 @@ final class ItalianDailyUseLocalizationTests: XCTestCase {
         let italian = Locale(identifier: "it_IT")
 
         let active = TrialStatusPresentation(
-            daysRemaining: 7,
+            countdown: TrialCountdown(daysRemaining: 7, endDate: trialEnd),
             protectionActive: true,
-            trialEndDate: trialEnd,
             locale: italian
         )
         XCTAssertEqual(active.indicatorLabel, "Plus è attivo · 7 giorni rimasti")
         XCTAssertEqual(active.sheetContent.ctaTitle, "Tieni Pillie Plus")
 
         let countdown = TrialStatusPresentation(
-            daysRemaining: 7,
+            countdown: TrialCountdown(daysRemaining: 7, endDate: trialEnd),
             protectionActive: false,
-            trialEndDate: trialEnd,
             locale: italian,
             calendar: calendar
         )
@@ -562,7 +509,7 @@ final class ItalianDailyUseLocalizationTests: XCTestCase {
         XCTAssertEqual(review.headline, "Ti piace Pillie?")
         XCTAssertEqual(review.body, "Come sta andando finora?")
         XCTAssertEqual(review.positiveTitle, "Sì, mi piace")
-        XCTAssertEqual(review.negativeTitle, "Non molto")
+        XCTAssertEqual(review.negativeTitle, "Non proprio")
     }
 
     func testSupportMailComposerKeepsRoutingSubjectsStableAndLocalizesBody() throws {
@@ -593,7 +540,7 @@ final class ItalianDailyUseLocalizationTests: XCTestCase {
             "Pillie — Issue Report"
         )
         let body = try XCTUnwrap(issue.localizedBody(locale: italian))
-        XCTAssertTrue(body.contains("Raccontaci che cosa non ha funzionato"))
+        XCTAssertTrue(body.contains("Raccontaci cosa non ha funzionato"))
         XCTAssertTrue(body.contains("Dispositivo: iPhone17,1"))
         XCTAssertFalse(body.contains("Device:"))
     }

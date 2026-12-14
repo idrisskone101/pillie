@@ -78,10 +78,15 @@ CTA, a reassurance line, and Restore · Terms · Privacy. The board is a
   Lifetime. The footer's "Restore" (`#paywallRestoreButton`, a11y label
   "Restore purchases") is the only control that restores; Terms
   (`#paywallTermsLink`) and Privacy (`#paywallPrivacyLink`) open the GitHub
-  Pages legal docs. `Services/Paywall/PaywallCheckoutBuilder.swift`,
+  Pages legal docs. On S3 the purchase button (`#paywallPurchaseButton`),
+  continue-free, reassurance and footer are pinned to the bottom edge, and the
+  phone hero gives up height (down to 190 pt) so the story fits above them;
+  longer copy scrolls under the pinned checkout, so Restore is tappable at
+  rest. Close (`#paywallClose`) is pinned outside the scroll in both designs.
+  `Services/Paywall/PaywallCheckoutBuilder.swift`,
   `Views/Paywall/HonestPaywallView.swift`.
 - `paywall-success` (ENG-172, Paper S2c) — every honest-paywall purchase and
-  restore ends on one screen: the plans drop, the
+  restore, the extend offer included, ends on one screen: the plans drop, the
   phone's shield flips to "Plus is on" with a check badge and one `.success`
   haptic, then a sheet rises with the title ("…on again." after a trial or a
   restore), the plan chip, the four Plus perks, the next reminder (left out
@@ -91,6 +96,20 @@ CTA, a reassurance line, and Restore · Terms · Privacy. The board is a
   keeps the board it opened on, so Plus turning on does not drop the screen.
   `Services/Paywall/PaywallSuccess.swift`, `Views/Paywall/PaywallSuccessSheet.swift`,
   `Views/Paywall/PaywallPhoneMockup.swift`.
+- `early-gift` (ADR 0008, 2026-12-08) — not a paywall board. A pre-cutover
+  install with no Plus and no trial, when the RevenueCat offering metadata
+  has `early_gift_code`, is gifted lifetime Pillie Plus. The gift screen
+  (`#earlyGift`): coral gradient, a gift tile, a ticket card
+  (`#earlyGiftTicket`), three rows, "Claim my gift" (`#earlyGiftClaim`) and
+  Later (`#earlyGiftLater`). It shows once over Home before What's New, and
+  the Home strip slot row (`#homeEarlyGiftStrip`, Open `#homeEarlyGiftOpen`)
+  reopens it for 30 days. From day 31 it replaces the root without Later,
+  with Restore purchases (`#earlyGiftRestore`). Claim opens Apple's offer
+  code redemption, so never tap it on the simulator: `claimed=1` on the
+  debug link turns Plus on instead, and the thank-you (`#earlyGiftThanks`,
+  done `#earlyGiftThanksDone`) follows. `#earlyGiftTypedCode` shows the code
+  only when the redemption URL did not open. `Services/EarlyGift/*.swift`,
+  `Views/EarlyGift/*.swift`, `Views/Home/EarlyGiftStrip.swift`.
 - `paywall-commerce-access-verification` — a transient full-screen loading
   gate (`#commerceAccessVerification`) shown (a) at the app root right after
   onboarding, before `MainTabView`, while RevenueCat resolves, and (b) inside
@@ -122,6 +141,16 @@ CTA, a reassurance line, and Restore · Terms · Privacy. The board is a
   the Today indicator and `TrialStatusSheet` three days in ("5 days left",
   "Day 3"), and the hard trial-end wall, with no "14 days" on any of them. The
   wall is the honest paywall board, which names no length.
+- `flows/early-gift-offer.flow` — day 0: the gift screen before What's New,
+  Later, the Home row, no return after a relaunch, Open reopens it, day 27.
+- `flows/early-gift-thanks.flow` — `claimed=1` on day 10 and on the day-31
+  wall: the thank-you once, then Home without the gift row.
+- `flows/early-gift-required.flow` — day 31 with and without a trial grant:
+  no Later, Restore purchases, back after a relaunch; day 30 still waits.
+- `flows/early-gift-off.flow` — `code=0` (no metadata): no gift on day 0 or
+  day 31.
+- `flows/early-gift-locales.flow` — the gift screen and the thank-you in
+  German and Japanese.
 - `flows/paywall-restore.flow` — every restore outcome without RevenueCat,
   through `pillie://debug/restore-outcome?result=error|none|restored|clear`.
   On the hard trial-end board: error alert, then Try again into the
@@ -139,15 +168,28 @@ CTA, a reassurance line, and Restore · Terms · Privacy. The board is a
   the same links show the two-fade path.
 - `flows/paywall-trial-end-link.flow` opens the hard and the closable trial-end
   walls from Home through `/trial-end-paywall`, with no developer menu.
-- `flows/paywall-no-extend-offer.flow` — the hard trial-end wall stays on the
-  regular plans (`#paywallTile.monthly` and `#paywallTile.annual`). An empty
-  restore (`/restore-outcome?result=none`) shows "No subscription found" and,
-  after OK, the same plans.
+- `flows/paywall-extend-offer.flow` (ENG-172, ENG-325) — the trial-end wall
+  offers 7 more days free once per device (Keychain), after a cancelled Apple
+  sheet or an empty restore. The card reads the custom `extend` package from
+  `offerings.current` only, so each price-test arm sells its own plan.
+  `pillie://debug/trial-end-extend?arm=default|v2` serves that arm's fixture
+  offering (annual.extend at $29.99, annual.extend.v2 at $39.99) through the
+  same lookup, and `/purchase-outcome?result=cancelled|trial` ends the purchase
+  without StoreKit, logging `Pillie QA purchase product=… offering=…` to
+  `app.log`. Shots: each arm's cancel card and its accepted success screen,
+  Not now and the plans-only relaunch (declined is final), the classic design's
+  card, the restore card with its chip, the notifications-off card ("Last day
+  to cancel"), and de, fi and ru for truncation.
+- `flows/paywall-no-extend-offer.flow` (ENG-325) — `arm=none` reads the real
+  Test Store offerings: the current one has no `extend` package, so a
+  cancelled sheet, a forced `trigger=cancel` and an empty restore all stay on
+  the plans. The old `trial_end_extend` offering still sells annual.extend; the
+  card must never reach it.
 - `flows/paywall-winback-open.flow` (ENG-173, ENG-175) — taps on the win-back
-  pushes, simulated with `pillie://debug/winback-open?slot=N`. The plain
-  trial-end wall is already up. Slots 4 and 1 leave that wall in place.
-  Slot 3 is retired, so `slot=3` is refused. `app.log` carries
-  `winback_notification_opened` and `paywall_viewed source=winback`.
+  pushes, simulated with `pillie://debug/winback-open?slot=N`. After Not now
+  on the extend card, slots 4 and 1 open the plain trial-end wall and never
+  raise the card again. Slot 3 is retired, so `slot=3` is refused. `app.log`
+  carries `winback_notification_opened` and `paywall_viewed source=winback`.
 - `flows/paywall-lifetime-tile.flow` — on the hard trial-end board: three
   tiles with Year selected; a tap on "Cancel anytime" with a restore outcome
   armed raises no alert and logs no `restore_started`; the Lifetime tile
@@ -167,7 +209,17 @@ CTA, a reassurance line, and Restore · Terms · Privacy. The board is a
 - `flows/paywall-classic-boards.flow` — the `classic` arm through
   `design=classic`: `duringTrial`, `trialEndedReturningLegacy` and
   `trialEndedReturningHard`, each checked for its 2c8062a title and the
-  Terms and Privacy links, then `design=none` so later flows see S3.
+  Terms and Privacy links, then `design=none` so later flows see S3. A run
+  that fails early leaves `classic` pinned, so every S3 paywall flow opens
+  `/honest-paywall?design=none` first. The classic boards and
+  `paywall-large-text.flow` also open `/trial-clear` before their first
+  board: `paywall-boards.flow` ends on the hard wall, whose expired trial
+  would auto-present on launch and swallow the board's post.
+- `flows/paywall-large-text.flow` — both designs at AccessibilityL (the
+  `-UIPreferredContentSizeCategoryName` launch argument), English and German:
+  the S3 purchase label wraps inside the capsule, scrolled copy fades out under
+  the top fade before the status bar and the X, and the classic days badge
+  grows with its digits.
 - Not driven by a flow, and why:
   - `paywall-plus-upsell` is reachable only from `features/settings.md`'s
     locked rows on a free account, not from a debug deep link, and its
@@ -190,7 +242,8 @@ CTA, a reassurance line, and Restore · Terms · Privacy. The board is a
 
 ## Gotchas
 
-- **Never tap** `paywall.action.upgrade` ("Get Pillie Plus"), a recurrence
+- **Never tap** `#earlyGiftClaim` (it opens Apple's offer code redemption),
+  `paywall.action.upgrade` ("Get Pillie Plus"), a recurrence
   toggle's underlying purchase button, `#commerceAccessRestoreButton`, or a
   `PlusUpsellSheet`'s "Restore" — the scheme's `Configuration.storekit` has
   real sandbox products, and a completed purchase/restore flips
@@ -202,9 +255,9 @@ CTA, a reassurance line, and Restore · Terms · Privacy. The board is a
   Restore tap never reaches RevenueCat until `result=clear` or a relaunch.
 - On a free Home the "Pillie+, App blocking" card (@206,816) overlaps the
   Settings tab's center, and a center tap can open the paywall with its
-  purchase CTA under your next tap. `paywall-restore.flow` taps the tab at
-  `-x 319 -y 800`. If a "Test Store Purchase" sheet ever appears, tap its
-  Cancel.
+  purchase CTA under your next tap. `paywall-restore.flow` taps the tab with
+  `tap --label Settings --element-type Button`. If a "Test Store Purchase"
+  sheet ever appears, tap its Cancel.
 - An install that already holds the hard-board state does not re-present it
   from the `board=trialEndedReturningHard` link alone; relaunch after the
   link (`paywall-restore.flow` does).
@@ -230,3 +283,7 @@ CTA, a reassurance line, and Restore · Terms · Privacy. The board is a
   change.
 - `pillie://debug/honest-paywall?board=settingsFree` is unreliable: it applies `existingUserTrialAnnouncement`, whose one-shot announcement sheet ("Your next two weeks are on us.") can cover the paywall, and after the first run the sheet no longer shows either. `paywall-boards.flow` skips that board. Verified live 2026-09-26.
 - The duringTrial post can land before Home subscribes. `paywall-boards.flow` waits for `Today` after every `launch`, before the link.
+- `flows/paywall-frames.flow` - frames while the during-trial board, the Settings board, the
+  soft trial-end wall and the What's New panel each rise, with the boards scrolled. Each
+  board comes up through a debug link, so the frame watch charges its rise to the `openurl`
+  step, which it counts as the harness. Read the total for this flow, not the app figure.

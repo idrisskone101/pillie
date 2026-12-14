@@ -32,6 +32,9 @@ final class PillPack {
     /// The day the user named as today's pill when setting this pack up. Before the
     /// reminder that day is ahead of the live day, which already holds the previous pill.
     var firstLiveDay: Date?
+    /// The day this pack was due to start, the day after the pack before it ended, read
+    /// through `dueDay`. Nil on first packs and packs from before ENG-313.
+    var scheduledStartDay: Date?
 
     @Relationship(deleteRule: .cascade, inverse: \PillDay.pack)
     var days: [PillDay] = []
@@ -211,24 +214,34 @@ final class PillPack {
         regimen.day(atIndex: cycleDayIndex(on: date, calendar: calendar))
     }
 
+    /// She started this pack at `instant`, with `firstLiveDay` the day she named as today's.
+    func markStarted(at instant: Date, firstLiveDay: Date) {
+        startedAt = instant
+        self.firstLiveDay = firstLiveDay
+    }
+
+    /// The day this pack was due to start. A pack that started after it started late.
+    var dueDay: Date { scheduledStartDay ?? startDate }
+
+    /// The day after this pack's last cycle day, when the next pack is due.
+    func nextPackDueDay(calendar: Calendar = .current) -> Date {
+        let anchor = resolvedCycleAnchor()
+        let start = calendar.startOfDay(for: Self.validatedDate(anchor.date, fallback: Date()))
+        return calendar.date(byAdding: .day, value: cycleLength - anchor.dayIndex, to: start) ?? start
+    }
+
     init(
         method: ContraceptiveMethod = .pill,
         pillRegimen: PillRegimenPreset = .twentyOneSeven,
         customRegimen: PackRegimen? = nil,
         startDate: Date,
         cycleDayAnchorIndex: Int = 0,
-        packNumber: Int,
-        isCurrent: Bool = true,
-        startedAt: Date? = nil,
-        firstLiveDay: Date? = nil
+        packNumber: Int
     ) {
-        self.startedAt = startedAt
-        self.firstLiveDay = firstLiveDay
         self.packType = pillRegimen.legacyPackType
         self.methodRaw = method.rawValue
         self.startDate = startDate
         self.packNumber = packNumber
-        self.isCurrent = isCurrent
         setPillRegimen(pillRegimen, customRegimen: customRegimen)
         self.cycleDayAnchorIndex = Self.normalizedCycleDayAnchorIndex(
             cycleDayAnchorIndex,

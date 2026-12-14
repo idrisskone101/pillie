@@ -6,19 +6,17 @@ sleep 2
 openurl pillie://debug/fixed-now?at=2026-09-15T21:00:00Z
 wait id protectionPlanPrimaryCTA
 tap --id protectionPlanPrimaryCTA
+wait text "How often do you forget?"
+tap --id missFrequency.rarely
 wait text "What’s in the way?"
-tap --label TikTok
-tap --label "A simpler routine"
+tap --id painPoints.tiktok
 tap --id protectionPlanPrimaryCTA
-wait text "How often do you miss your pill?"
-tap --label Rarely
-tap --label "Right after the reminder"
-tap --id protectionPlanPrimaryCTA
-wait text "Where did you find Pillie?"
-tap --id acquisitionSource.tiktok
-tap --id protectionPlanPrimaryCTA
+wait text "How does forgetting feel?"
+tap --id missFeeling.notMuch
+wait text "What would help most?"
+tap --id goal.dontCare
 wait text "Pick your method."
-tap --id protectionPlanPrimaryCTA
+tap --id method.pill
 wait text "Tap the pill you’re on today."
 tap --id packTile.1
 wait id todayPillQuestion
@@ -31,12 +29,16 @@ shot reminder-time
 log start
 tap --id protectionPlanPrimaryCTA
 tap --label Allow
+wait text "When do you usually take it?" 15
+tap --id riskWindow.rightAfterAlarm
 wait id protectionPlanPrimaryCTA 15
 tap --id protectionPlanPrimaryCTA
 wait id blockingRehearsalBanner 15
-openurl "pillie://debug/plus-app-blocking-setup?selected=3&lang=en"
+openurl "pillie://debug/plus-app-blocking-setup?selected=3&garden=seen&lang=en"
 wait id blockingRehearsalChangePicks 15
 tap --id blockingRehearsalPrimary
+wait text "Where did you find Pillie?"
+tap --id acquisitionSource.tiktok
 wait id protectionPlanReadyStartButton
 tap --id protectionPlanReadyStartButton
 sleep 2
@@ -44,8 +46,9 @@ wait id developerMenuAvatarButton 15
 sleep 2
 shot home-after-onboarding
 expect-not text "Your first reminder"  # the catch-up reminder fires within a minute
-expect-not id firstReminderTookIt
-expect label "Take pill"
+expect id homeTakeButton
+expect label "Take pill 1"
+expect text "Due today"  # setup ended after the 8 AM reminder: the first day is not late (ENG-256)
 openurl pillie://debug/dump-pending-notifications
 sleep 5
 log stop

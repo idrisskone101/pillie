@@ -8,23 +8,6 @@
 
 import SwiftUI
 
-enum ClassicPaywallCheckoutSection {
-    case stack
-    case footer
-}
-
-enum ClassicPaywallMetrics {
-    static let horizontalInset: CGFloat = 24
-    static let ctaHeight: CGFloat = 56
-    static let stackTileRadius: CGFloat = 24
-    static let stackTilePadding: CGFloat = 16
-}
-
-struct ClassicPaywallContinueFreeAction {
-    let title: String
-    let action: () -> Void
-}
-
 struct ClassicPaywallCheckoutChrome: View {
     @Environment(\.locale) private var locale
 
@@ -98,7 +81,7 @@ struct ClassicPaywallCheckoutChrome: View {
                 if let badge = tile.savingsBadge {
                     Text(badge.label)
                         .font(.pillie(11, weight: .extraBold))
-                        .tracking(0.44)
+                        .pillieTracking(0.44)
                         .textCase(.uppercase)
                         .foregroundStyle(PillieTheme.dark)
                         .padding(.horizontal, 8)
@@ -139,9 +122,7 @@ struct ClassicPaywallCheckoutChrome: View {
                     .fill(PillieTheme.dark)
                     .frame(width: 22, height: 22)
                     .overlay {
-                        Image(systemName: "checkmark")
-                            .font(.system(size: 11, weight: .bold))
-                            .foregroundStyle(.white)
+                        PillieIcon(.check, tone: .white, size: 16)
                     }
             }
         }
@@ -170,6 +151,7 @@ struct ClassicPaywallCheckoutChrome: View {
             .clipShape(Capsule())
         }
         .disabled(!checkout.isPurchaseEnabled || isPurchasing)
+        .accessibilityIdentifier("paywallPurchaseButton")
     }
 
     private var footerRow: some View {
@@ -219,4 +201,22 @@ struct ClassicPaywallCheckoutChrome: View {
             .frame(minHeight: 44)
             .contentShape(Rectangle())
     }
+}
+
+enum ClassicPaywallCheckoutSection {
+    case stack
+    case footer
+}
+
+enum ClassicPaywallMetrics {
+    static let horizontalInset: CGFloat = 24
+    static let ctaHeight: CGFloat = 56
+    static let closeSize: CGFloat = 32
+    static let stackTileRadius: CGFloat = 24
+    static let stackTilePadding: CGFloat = 16
+}
+
+struct ClassicPaywallContinueFreeAction {
+    let title: String
+    let action: () -> Void
 }

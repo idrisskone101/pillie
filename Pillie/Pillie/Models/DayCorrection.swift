@@ -10,7 +10,7 @@ enum DayCorrectionOutcome: String, Equatable {
     case unlogged
     case breakDay
 
-    /// Suffix of the `history.dayCorrection.<key>.title` / `.subtitle` strings.
+    /// Suffix of the `history.dayCorrection.<key>.title` strings.
     var localizationKey: String {
         switch self {
         case .taken: "taken"
@@ -89,8 +89,9 @@ enum DayCorrectionPolicy {
             return nil
         case (false, _):
             guard snapshot.isDue else { return nil }
+            // A hormone dose is taken or missed, never a break: a break would bridge the streak.
             return DayCorrectionOptions(
-                selectableOutcomes: [.taken, .unlogged, .breakDay],
+                selectableOutcomes: [.taken, .unlogged],
                 currentOutcome: currentOutcome(for: snapshot.status)
             )
         }

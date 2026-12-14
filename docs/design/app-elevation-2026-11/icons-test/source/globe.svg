@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="language" data-waive-heavy="a globe needs both its meridian and its equator to read">
+  <circle cx="12" cy="12" r="10"/>
+  <ellipse cx="12" cy="12" rx="4" ry="10" data-role="detail"/>
+  <path d="M2 12h20" data-role="detail"/>
+  <circle cx="12" cy="12" r="10" data-role="silhouette"/>
+</svg>

@@ -20,10 +20,6 @@ final class DueActionCopyTests: XCTestCase {
     func testMethodAwareProtectionCopyUsesApplyOnFirstPatchDay() {
         let apply = action(.patchChange, method: .patch, day: 1)
         XCTAssertEqual(
-            MethodAwareCopy.key(.todayOff, action: apply, method: .patch),
-            "today.protection.off.detail.patch.apply"
-        )
-        XCTAssertEqual(
             MethodAwareCopy.key(.upsellBlocking, action: apply, method: .patch),
             "paywall.upsell.app_blocking.body.patch.apply"
         )

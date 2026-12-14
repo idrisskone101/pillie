@@ -10,15 +10,7 @@ enum PillieFontRegistration {
     private static var hasRegistered = false
 
     private static let fontFiles = [
-        "Outfit-Black",
-        "Outfit-Bold",
-        "Outfit-ExtraBold",
-        "Outfit-ExtraLight",
-        "Outfit-Light",
-        "Outfit-Medium",
-        "Outfit-Regular",
-        "Outfit-SemiBold",
-        "Outfit-Thin",
+        "AlloVariable",
         "ReenieBeanie-Regular"
     ]
 

@@ -1,2 +1,3 @@
+"NSMicrophoneUsageDescription" = "A Pillie csak akkor használja a mikrofont, amikor emlékeztetőhangot veszel fel. A felvétel az iPhone-odon marad.";
 "NSMotionUsageDescription" = "A Pillie a mozgásérzékelővel ismeri fel, amikor megrázod a telefont, hogy kipipáld a mai lépést.";
 "NSUserTrackingUsageDescription" = "Engedélyezd a követést, hogy a Pillie lássa, melyik csatornán találtál ránk, és jobbá tegye az appot. A személyes adataidat soha nem adjuk el.";

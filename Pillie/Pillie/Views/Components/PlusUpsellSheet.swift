@@ -4,41 +4,6 @@
 
 import SwiftUI
 
-/// Copy for a `PlusUpsellSheet` variant, kept as a value type so the framing of
-/// each Plus-gated feature can be unit-tested without rendering the view.
-struct PlusUpsellContent: Equatable {
-    let localizedFeatureKey: String
-    let subtitleKey: String
-    let paywallSurface: AnalyticsPaywallSurface
-
-    static func appBlocking(
-        action: DoseScheduleAction? = nil,
-        method: ContraceptiveMethod = .pill
-    ) -> PlusUpsellContent {
-        PlusUpsellContent(
-            localizedFeatureKey: "paywall.feature.app_blocking.compact",
-            subtitleKey: MethodAwareCopy.key(
-                .upsellBlocking,
-                action: action,
-                method: method
-            ),
-            paywallSurface: .plusUpsell
-        )
-    }
-
-    static let smartReminders = PlusUpsellContent(
-        localizedFeatureKey: "paywall.feature.smart_reminders",
-        subtitleKey: "paywall.upsell.smart_reminders.body",
-        paywallSurface: .plusUpsell
-    )
-
-    static let customReminders = PlusUpsellContent(
-        localizedFeatureKey: "paywall.feature.custom_messages.compact",
-        subtitleKey: "paywall.upsell.custom_messages.body",
-        paywallSurface: .plusUpsell
-    )
-}
-
 struct PlusUpsellSheet: View {
     let localizedFeatureKey: String
     let subtitleKey: String
@@ -66,6 +31,10 @@ struct PlusUpsellSheet: View {
     static func customReminders() -> PlusUpsellSheet {
         PlusUpsellSheet(content: .customReminders)
     }
+
+    static func reminderSound() -> PlusUpsellSheet {
+        PlusUpsellSheet(content: .reminderSound)
+    }
     @State private var showPaywall = false
     @State private var hasTrackedView = false
     @State private var isRestoring = false
@@ -84,14 +53,15 @@ struct PlusUpsellSheet: View {
                 .padding(.top, 12)
 
             VStack(spacing: 8) {
-                Image(systemName: "lock.fill")
-                    .font(.system(size: 32))
-                    .foregroundStyle(PillieTheme.coral)
+                PillieIcon(.lock, tone: .coral, size: 28)
 
                 Text(localizedFeatureName)
                     .font(.pillieExtraBold(24))
                     .foregroundStyle(PillieTheme.textPrimary)
-                    .pillieAdaptiveLineLimit(minimumScaleFactor: 0.72)
+                    .pillieAdaptiveLineLimit(minimumScaleFactor: 0.72, accessibility: 3)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 16)
 
                 Text(PillieLocalization.string(
                     subtitleKey,
@@ -108,7 +78,7 @@ struct PlusUpsellSheet: View {
             VStack(spacing: 12) {
                 Button {
                     let response = plusFeedback.openPaywallOrStartPurchase(accessibilityReduceMotion: accessibilityReduceMotion)
-                    telemetry.plusUpsellUpgradeTapped()
+                    telemetry.plusUpsellUpgradeTapped(surface: paywallSurface)
                     withAnimation(response.motionProfile.animation) {
                         showPaywall = true
                     }
@@ -124,7 +94,7 @@ struct PlusUpsellSheet: View {
 
                 Button {
                     let response = plusFeedback.dismissOrContinueFree(accessibilityReduceMotion: accessibilityReduceMotion)
-                    telemetry.plusUpsellDismissed()
+                    telemetry.plusUpsellDismissed(surface: paywallSurface)
                     withAnimation(response.motionProfile.animation) {
                         dismiss()
                     }
@@ -170,7 +140,7 @@ struct PlusUpsellSheet: View {
         .onAppear {
             guard !hasTrackedView else { return }
             hasTrackedView = true
-            telemetry.plusUpsellViewed()
+            telemetry.plusUpsellViewed(surface: paywallSurface)
         }
     }
 
@@ -208,4 +178,51 @@ struct PlusUpsellSheet: View {
     private var localizedFeatureName: String {
         PillieLocalization.string(localizedFeatureKey, table: "Commerce", locale: locale)
     }
+}
+
+/// Copy for a `PlusUpsellSheet` variant, kept as a value type so the framing of
+/// each Plus-gated feature can be unit-tested without rendering the view.
+struct PlusUpsellContent: Equatable {
+    let localizedFeatureKey: String
+    let subtitleKey: String
+    let paywallSurface: AnalyticsPaywallSurface
+
+    static func appBlocking(
+        action: DoseScheduleAction? = nil,
+        method: ContraceptiveMethod = .pill
+    ) -> PlusUpsellContent {
+        PlusUpsellContent(
+            localizedFeatureKey: "paywall.feature.app_blocking.compact",
+            subtitleKey: MethodAwareCopy.key(
+                .upsellBlocking,
+                action: action,
+                method: method
+            ),
+            paywallSurface: .plusUpsell
+        )
+    }
+
+    static let smartReminders = PlusUpsellContent(
+        localizedFeatureKey: "paywall.feature.smart_reminders",
+        subtitleKey: "paywall.upsell.smart_reminders.body",
+        paywallSurface: .plusUpsell
+    )
+
+    static let customReminders = PlusUpsellContent(
+        localizedFeatureKey: "paywall.feature.custom_messages.compact",
+        subtitleKey: "paywall.upsell.custom_messages.body",
+        paywallSurface: .plusUpsell
+    )
+
+    static let reminderSound = PlusUpsellContent(
+        localizedFeatureKey: "paywall.feature.reminder_sound.compact",
+        subtitleKey: "paywall.upsell.reminder_sound.body",
+        paywallSurface: .plusUpsell
+    )
+
+    static let garden = PlusUpsellContent(
+        localizedFeatureKey: "paywall.feature.garden.compact",
+        subtitleKey: "paywall.upsell.garden.body",
+        paywallSurface: .garden
+    )
 }

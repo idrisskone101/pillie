@@ -149,10 +149,10 @@ final class AppSelectionBlockerSaveTests: XCTestCase {
         // selection bit only. `AnalyticsPropertyValue` has no numeric case and the
         // payload has no app-name/token/count slot, so the boundary is structural.
         let properties = AnalyticsPayload(
-            source: .onboarding,
-            step: .appBlocking,
-            isPlus: true,
-            hasBlockingSelection: true
+            .source(.onboarding),
+            .step(.appBlocking),
+            .isPlus(true),
+            .hasBlockingSelection(true)
         ).properties
 
         XCTAssertEqual(properties["source"], .string("onboarding"))

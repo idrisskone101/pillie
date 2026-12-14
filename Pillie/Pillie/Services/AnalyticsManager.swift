@@ -7,6 +7,580 @@ import Foundation
 import PostHog
 import os
 
+final class AnalyticsManager: AnalyticsTracking {
+  static let shared = AnalyticsManager()
+
+  private var isConfigured = false
+  private let defaults: UserDefaults
+  private let client: ProductAnalyticsClient
+  private let infoDictionary: [String: Any]?
+  private let sessionID: String
+
+  /// `true` when `configure()` ran but found no usable `PostHogProjectToken`, so the
+  /// SDK was never set up and every event is dropped. Surfaced (not silent) because a
+  /// missing token is what reduced PostHog install coverage to ~25% (#140). Observable
+  /// for tests and asserted loudly in DEBUG.
+  private(set) var didFailConfiguration = false
+
+  init(
+    defaults: UserDefaults = .standard,
+    client: ProductAnalyticsClient = PostHogAnalyticsClient(),
+    infoDictionary: [String: Any]? = nil,
+    sessionID: String = UUID().uuidString
+  ) {
+    self.defaults = defaults
+    self.client = client
+    self.infoDictionary = infoDictionary
+    self.sessionID = sessionID
+  }
+
+  // Product analytics is collected for everyone — there is no consent gate or
+  // opt-out. The telemetry payload is PII-free by construction (low-cardinality
+  // labels only; see AnalyticsPayload), so capture is always enabled.
+  var isAnalyticsEnabled: Bool { true }
+
+  func configure() {
+    guard !isConfigured else { return }
+    guard let projectToken = infoDictionaryString("PostHogProjectToken"), !projectToken.isEmpty
+    else {
+      reportConfigurationFailure()
+      return
+    }
+
+    let host = infoDictionaryString("PostHogHost") ?? "https://us.i.posthog.com"
+    client.configure(
+      ProductAnalyticsConfiguration(
+        projectToken: projectToken,
+        host: host,
+        captureApplicationLifecycleEvents: false,
+        captureScreenViews: false,
+        captureElementInteractions: false,
+        // PostHogReplayIntegration.requiresSwizzling — with swizzling off the SDK
+        // silently skips installing session replay even when sessionReplay is true.
+        // Auto-capture stays off regardless: lifecycle/screen-view/element/survey
+        // flags below are what actually enable the other swizzling integrations.
+        enableSwizzling: true,
+        // Exposure is captured by hand, only when a paywall_design_v1 paywall shows.
+        sendFeatureFlagEvent: false,
+        // The trial-end wall can open at launch, so the paywall-design flag must
+        // already be cached.
+        preloadFeatureFlags: true,
+        setDefaultPersonProperties: false,
+        sessionReplay: true,
+        sessionReplayScreenshotMode: true,
+        sessionReplayMaskAllTextInputs: true,
+        sessionReplayMaskAllImages: true,
+        sessionReplayMaskAllSandboxedViews: true,
+        surveys: false,
+        isOptedOut: !isAnalyticsEnabled,
+        personProfilesAlways: true,
+        captureExceptions: true
+      ))
+    isConfigured = true
+  }
+
+  /// The PostHog anonymous distinct id, exposed so RevenueCat can tag the subscriber
+  /// with it and join server-side subscription events to the same person. `nil` until
+  /// PostHog is configured.
+  var distinctId: String? {
+    guard isConfigured else { return nil }
+    return client.distinctId()
+  }
+
+  func track(
+    _ event: AnalyticsEvent,
+    source: AnalyticsSource? = nil,
+    step: AnalyticsStep? = nil,
+    stepIndex: Int? = nil,
+    screen: AnalyticsScreen? = nil,
+    plan: AnalyticsPlan? = nil,
+    result: AnalyticsResult? = nil,
+    setting: AnalyticsSetting? = nil,
+    acquisitionSource: AcquisitionSource? = nil,
+    isPlus: Bool? = nil,
+    hasBlockingSelection: Bool? = nil,
+    interventionCount: Int? = nil,
+    shakeCount: Int? = nil,
+    trialWarningDay: Int? = nil,
+    trialEndCohort: TrialEndPaywallCohort? = nil,
+    titleCustomized: Bool? = nil,
+    bodyCustomized: Bool? = nil,
+    retryTitleCustomized: Bool? = nil,
+    retryBodyCustomized: Bool? = nil,
+  ) {
+    let payload = AnalyticsPayload(
+      .source(source),
+      .step(step),
+      .stepIndex(stepIndex),
+      .screen(screen),
+      .plan(plan),
+      .result(result),
+      .setting(setting),
+      .acquisitionSource(acquisitionSource),
+      .isPlus(isPlus),
+      .hasBlockingSelection(hasBlockingSelection),
+      .interventionCount(interventionCount),
+      .shakeCount(shakeCount),
+      .trialWarningDay(trialWarningDay),
+      .trialEndCohort(trialEndCohort),
+      .titleCustomized(titleCustomized),
+      .bodyCustomized(bodyCustomized),
+      .retryTitleCustomized(retryTitleCustomized),
+      .retryBodyCustomized(retryBodyCustomized),
+    )
+
+    capture(event, payload: payload, source: source, step: step)
+  }
+
+  func trackCustomReminderSave(
+    isPlus: Bool,
+    titleCustomized: Bool,
+    bodyCustomized: Bool,
+    retryTitleCustomized: Bool,
+    retryBodyCustomized: Bool,
+    preset: CustomReminderPreset?,
+    editedAfterPreset: Bool
+  ) {
+    let payload = AnalyticsPayload(
+      .source(.settings),
+      .setting(.customReminders),
+      .isPlus(isPlus),
+      .titleCustomized(titleCustomized),
+      .bodyCustomized(bodyCustomized),
+      .retryTitleCustomized(retryTitleCustomized),
+      .retryBodyCustomized(retryBodyCustomized),
+      .reminderPreset(preset),
+      .reminderPresetEdited(preset == nil ? nil : editedAfterPreset)
+    )
+    capture(.settingsChangeSaved, payload: payload, source: .settings)
+  }
+
+  func track(
+    _ event: AnalyticsEvent,
+    source: AnalyticsSource?,
+    surface: AnalyticsPaywallSurface?,
+    plan: AnalyticsPlan?,
+    result: AnalyticsResult?,
+    isPlus: Bool?
+  ) {
+    let payload = AnalyticsPayload(
+      .source(source),
+      .plan(plan),
+      .result(result),
+      .isPlus(isPlus),
+      .paywallSurface(surface)
+    )
+
+    capture(event, payload: payload, source: source)
+  }
+
+  func track(
+    _ event: AnalyticsEvent,
+    source: AnalyticsSource?,
+    surface: AnalyticsPaywallSurface?,
+    plan: AnalyticsPlan?,
+    result: AnalyticsResult?,
+    trialTermsCohort: TrialTermsCohort?,
+    isPlus: Bool?
+  ) {
+    let payload = AnalyticsPayload(
+      .source(source),
+      .plan(plan),
+      .result(result),
+      .isPlus(isPlus),
+      .trialTermsCohort(trialTermsCohort),
+      .paywallSurface(surface)
+    )
+
+    capture(event, payload: payload, source: source)
+  }
+
+  func track(
+    _ event: AnalyticsEvent,
+    source: AnalyticsSource?,
+    surface: AnalyticsPaywallSurface,
+    trialTermsCohort: TrialTermsCohort,
+    trialEndCohort: TrialEndPaywallCohort,
+    isPlus: Bool?
+  ) {
+    let payload = AnalyticsPayload(
+      .source(source),
+      .isPlus(isPlus),
+      .trialEndCohort(trialEndCohort),
+      .trialTermsCohort(trialTermsCohort),
+      .paywallSurface(surface)
+    )
+
+    capture(event, payload: payload, source: source)
+  }
+
+  func track(
+    _ event: AnalyticsEvent,
+    source: AnalyticsSource?,
+    surface: AnalyticsPaywallSurface,
+    plan: AnalyticsPlan?,
+    result: AnalyticsResult?,
+    trialTermsCohort: TrialTermsCohort,
+    trialEndCohort: TrialEndPaywallCohort,
+    isPlus: Bool?
+  ) {
+    let payload = AnalyticsPayload(
+      .source(source),
+      .plan(plan),
+      .result(result),
+      .isPlus(isPlus),
+      .trialEndCohort(trialEndCohort),
+      .trialTermsCohort(trialTermsCohort),
+      .paywallSurface(surface)
+    )
+
+    capture(event, payload: payload, source: source)
+  }
+
+  func track(
+    _ event: AnalyticsEvent,
+    extendSource: TrialEndExtendTrigger,
+    extendOffering: String,
+    trialTermsCohort: TrialTermsCohort,
+    trialEndCohort: TrialEndPaywallCohort,
+    isPlus: Bool?
+  ) {
+    let payload = AnalyticsPayload(
+      .source(.trialEnd),
+      .isPlus(isPlus),
+      .trialEndCohort(trialEndCohort),
+      .trialTermsCohort(trialTermsCohort),
+      .paywallSurface(.trialEnd),
+      .extendSource(extendSource),
+      .extendOffering(extendOffering)
+    )
+
+    capture(event, payload: payload, source: .trialEnd)
+  }
+
+  func track(
+    _ event: AnalyticsEvent,
+    source: AnalyticsSource?,
+    surface: AnalyticsPaywallSurface?,
+    plan: AnalyticsPlan?,
+    result: AnalyticsResult?,
+    trialTermsCohort: TrialTermsCohort?,
+    trialEndCohort: TrialEndPaywallCohort?,
+    winback: AnalyticsWinback?,
+    isPlus: Bool?
+  ) {
+    let payload = AnalyticsPayload(
+      .source(source),
+      .plan(plan),
+      .result(result),
+      .isPlus(isPlus),
+      .trialEndCohort(trialEndCohort),
+      .trialTermsCohort(trialTermsCohort),
+      .paywallSurface(surface),
+      .winback(winback)
+    )
+
+    capture(event, payload: payload, source: source)
+  }
+
+  func track(
+    _ event: AnalyticsEvent,
+    source: AnalyticsSource?,
+    surface: AnalyticsPaywallSurface,
+    restoreOutcome: RestoreOutcome?,
+    trialTermsCohort: TrialTermsCohort?,
+    trialEndCohort: TrialEndPaywallCohort?,
+    isPlus: Bool?
+  ) {
+    let payload = AnalyticsPayload(
+      .source(source),
+      .isPlus(isPlus),
+      .trialEndCohort(trialEndCohort),
+      .trialTermsCohort(trialTermsCohort),
+      .paywallSurface(surface),
+      .restoreOutcome(restoreOutcome)
+    )
+
+    capture(event, payload: payload, source: source)
+  }
+
+  func track(
+    _ event: AnalyticsEvent,
+    source: AnalyticsSource?,
+    step: AnalyticsStep?,
+    authorizationState: AnalyticsAuthorizationState,
+    isPlus: Bool?
+  ) {
+    let payload = AnalyticsPayload(
+      .source(source),
+      .step(step),
+      .isPlus(isPlus),
+      .authorizationState(authorizationState)
+    )
+
+    capture(event, payload: payload, source: source, step: step)
+  }
+
+  func track(
+    _ event: AnalyticsEvent,
+    retryCount: Int,
+    isPlus: Bool?
+  ) {
+    let payload = AnalyticsPayload(
+      .isPlus(isPlus),
+      .retryCount(retryCount)
+    )
+
+    capture(event, payload: payload)
+  }
+
+  func track(
+    _ event: AnalyticsEvent,
+    plusSetupStep: PlusSetupStep?,
+    plusSetupAction: AnalyticsPlusSetupAction?,
+    completedCount: Int?,
+    isPlus: Bool?
+  ) {
+    let payload = AnalyticsPayload(
+      .source(.home),
+      .isPlus(isPlus),
+      .plusSetupStep(plusSetupStep),
+      .plusSetupAction(plusSetupAction),
+      .completedCount(completedCount)
+    )
+
+    capture(event, payload: payload, source: .home)
+  }
+
+  func track(
+    _ event: AnalyticsEvent,
+    smartReminderOutcome: AnalyticsSmartReminderOutcome,
+    isPlus: Bool?
+  ) {
+    let payload = AnalyticsPayload(
+      .isPlus(isPlus),
+      .smartReminderOutcome(smartReminderOutcome)
+    )
+
+    capture(event, payload: payload)
+  }
+
+  func track(
+    _ event: AnalyticsEvent,
+    todayAnswer: TodayPillPick.Answer,
+    reminderPassed: Bool,
+    isPlus: Bool?
+  ) {
+    let payload = AnalyticsPayload(
+      .source(.onboarding),
+      .isPlus(isPlus),
+      .todayAnswer(todayAnswer),
+      .reminderPassed(reminderPassed)
+    )
+
+    capture(event, payload: payload, source: .onboarding)
+  }
+
+  func track(
+    _ event: AnalyticsEvent,
+    streakChange: StreakChangeReport.Change,
+    isPlus: Bool?
+  ) {
+    let payload = AnalyticsPayload(
+      .isPlus(isPlus),
+      .streakChange(streakChange)
+    )
+
+    capture(event, payload: payload)
+  }
+
+  func track(
+    _ event: AnalyticsEvent,
+    blockerSetupSurface: AnalyticsBlockerSetupSurface,
+    result: AnalyticsResult?,
+    hasBlockingSelection: Bool?,
+    isPlus: Bool?
+  ) {
+    let payload = AnalyticsPayload(
+      .source(.settings),
+      .result(result),
+      .isPlus(isPlus),
+      .hasBlockingSelection(hasBlockingSelection),
+      .blockerSetupSurface(blockerSetupSurface)
+    )
+
+    capture(event, payload: payload, source: .settings)
+  }
+
+  func track(
+    _ event: AnalyticsEvent,
+    source: AnalyticsSource?,
+    acquisitionSource: AcquisitionSource?,
+    garden: GardenEvent?,
+    gardenPerson: GardenPersonState?,
+    isPlus: Bool?
+  ) {
+    let payload = AnalyticsPayload(
+      .source(source),
+      .acquisitionSource(acquisitionSource),
+      .isPlus(isPlus),
+      .garden(garden),
+      .gardenPerson(gardenPerson)
+    )
+
+    capture(event, payload: payload, source: source)
+  }
+
+  private func capture(
+    _ event: AnalyticsEvent,
+    payload: AnalyticsPayload,
+    source: AnalyticsSource? = nil,
+    step: AnalyticsStep? = nil
+  ) {
+    var properties = payload.properties
+    if source == .onboarding, step != nil, event.carriesSplitOnboardingContext {
+      properties["app_version"] = .string(
+        infoDictionaryString("CFBundleShortVersionString") ?? "unknown")
+      properties["app_build"] = .string(infoDictionaryString("CFBundleVersion") ?? "unknown")
+      properties["session_id"] = .string(sessionID)
+    }
+
+    #if DEBUG
+      // Debug builds ship without a PostHog token, so the PII-free event mirror
+      // is the simulator verification surface. Person properties read `$set.key=value`.
+      let sent = properties.map { "\($0.key)=\($0.value.postHogValue)" }.sorted()
+      let setProperties = payload.personProperties.map { "$set.\($0.key)=\($0.value.postHogValue)" }.sorted()
+      let line = (sent + setProperties).joined(separator: " ")
+      Logger(subsystem: "com.idrisskone.pillie", category: "analytics")
+        .debug("Pillie analytics capture: \(event.rawValue, privacy: .public) \(line, privacy: .public)")
+    #endif
+
+    guard isConfigured, isAnalyticsEnabled else { return }
+    client.capture(
+      event: event.rawValue,
+      properties: properties,
+      personProperties: payload.personProperties
+    )
+  }
+
+  /// Report a handled failure (#179). Emits two captures:
+  ///   • `app_error` — flat, dashboard-friendly (`domain`, `message`, `code`,
+  ///     `severity`, plus any `context` entries), the event the founder
+  ///     dashboard's error-rate panel plots.
+  ///   • `$exception` — the raw error through PostHog Error Tracking, so handled
+  ///     failures group by fingerprint next to autocaptured crashes.
+  /// PII boundary: `domain`/`severity` are closed enums, `code` is the NSError
+  /// code, and `message` is the error's own description — never user content,
+  /// tokens, or free-form input. `context` values must be low-cardinality labels
+  /// chosen at the call site (e.g. `operation: schedule`).
+  /// Expected user cancellations (StoreKit `.userCancelled`) must NOT be routed
+  /// here — they keep their product events and stay out of the error rate.
+  func trackError(
+    _ domain: AppErrorDomain,
+    error: Error,
+    context: [String: String] = [:],
+    severity: AppErrorSeverity = .error
+  ) {
+    // The `$exception` capture carries only the classification labels — PostHog
+    // derives message/stack from the error itself; `app_error` adds the flat
+    // `message` + `code` the dashboard plots.
+    var exceptionProperties: [String: AnalyticsPropertyValue] = [
+      "domain": .string(domain.rawValue),
+      "severity": .string(severity.rawValue),
+    ]
+    for (key, value) in context {
+      exceptionProperties[key] = .string(value)
+    }
+    var properties = exceptionProperties
+    properties["message"] = .string(error.localizedDescription)
+    properties["code"] = .int((error as NSError).code)
+
+    #if DEBUG
+      // Same OSLog mirror as track(): debug builds have no PostHog token, so this
+      // is the only way simulator QA can see the error capture.
+      Logger(subsystem: "com.idrisskone.pillie", category: "analytics")
+        .debug(
+          "Pillie analytics capture: \(AnalyticsEvent.appError.rawValue, privacy: .public) \(properties.map { "\($0.key)=\($0.value.postHogValue)" }.sorted().joined(separator: " "), privacy: .public)"
+        )
+    #endif
+
+    guard isConfigured, isAnalyticsEnabled else { return }
+    client.capture(
+      event: AnalyticsEvent.appError.rawValue,
+      properties: properties,
+      personProperties: [:]
+    )
+    client.captureException(error, properties: exceptionProperties)
+  }
+
+  func flush() {
+    guard isConfigured, isAnalyticsEnabled else { return }
+    client.flush()
+  }
+
+  func featureFlag(_ key: String) -> Any? {
+    guard isConfigured, isAnalyticsEnabled else { return nil }
+    return client.featureFlag(key)
+  }
+
+  func registerSuperProperties(_ properties: [String: AnalyticsPropertyValue]) {
+    debugLog("register", properties)
+    guard isConfigured, isAnalyticsEnabled else { return }
+    client.registerSuperProperties(properties)
+  }
+
+  /// PostHog's experiment exposure event, sent by hand so it fires only when the
+  /// experiment's surface shows. `personProperties` ride it as `$set`.
+  func captureFeatureFlagCalled(
+    _ key: String,
+    response: String,
+    personProperties: [String: AnalyticsPropertyValue]
+  ) {
+    let properties: [String: AnalyticsPropertyValue] = [
+      "$feature_flag": .string(key),
+      "$feature_flag_response": .string(response),
+    ]
+    debugLog("$feature_flag_called", properties.merging(personProperties) { $1 })
+    guard isConfigured, isAnalyticsEnabled else { return }
+    client.capture(
+      event: "$feature_flag_called",
+      properties: properties,
+      personProperties: personProperties
+    )
+  }
+
+  private func debugLog(_ operation: String, _ properties: [String: AnalyticsPropertyValue]) {
+    #if DEBUG
+      Logger(subsystem: "com.idrisskone.pillie", category: "analytics")
+        .debug(
+          "Pillie analytics \(operation, privacy: .public): \(properties.map { "\($0.key)=\($0.value.postHogValue)" }.sorted().joined(separator: " "), privacy: .public)"
+        )
+    #endif
+  }
+
+  /// A missing token used to fail silently — `configure()` returned, every `track`
+  /// no-opped, and no one noticed until the funnel looked broken. Make it loud: flag
+  /// it for observability (tests, in-app diagnostics) and fault-log it so a tokenless
+  /// Release build is visible in Console instead of silently dropping every event.
+  /// Debug builds intentionally ship without a token (no dev analytics, no prod
+  /// pollution), so this stays a log + flag rather than a crash.
+  private func reportConfigurationFailure() {
+    didFailConfiguration = true
+    os_log(
+      .fault,
+      "Pillie analytics: PostHogProjectToken missing or empty — analytics disabled and every event will be dropped. Set POSTHOG_PROJECT_TOKEN (Config/Release.xcconfig)."
+    )
+  }
+
+  private func infoDictionaryString(_ key: String) -> String? {
+    let rawValue = infoDictionary?[key] ?? Bundle.main.object(forInfoDictionaryKey: key)
+    guard let raw = rawValue as? String else { return nil }
+    let value = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !value.isEmpty, !value.hasPrefix("$(") else { return nil }
+    return value
+  }
+}
+
 enum AnalyticsPropertyValue: Equatable {
   case string(String)
   case bool(Bool)
@@ -95,6 +669,8 @@ enum AppErrorDomain: String {
   case notifications
   /// Deliberate QA errors fired from the DEBUG smoke deep link.
   case debug
+  /// The garden failed to save or to read, or its plant parts failed to load (ENG-301).
+  case garden
 }
 
 /// Coarse severity on `app_error` so the dashboard can split noise (`warning`)
@@ -323,6 +899,17 @@ protocol AnalyticsTracking {
     isPlus: Bool?
   )
 
+  /// The Trial-End extend offer card (ENG-172). Always `source: trial_end`;
+  /// `extendOffering` is the RevenueCat offering that served the card (ENG-325).
+  func track(
+    _ event: AnalyticsEvent,
+    extendSource: TrialEndExtendTrigger,
+    extendOffering: String,
+    trialTermsCohort: TrialTermsCohort,
+    trialEndCohort: TrialEndPaywallCohort,
+    isPlus: Bool?
+  )
+
   /// The win-back pushes (ENG-173), the wall they open, and the trial-end
   /// conversions they are attributed to.
   func track(
@@ -345,6 +932,17 @@ protocol AnalyticsTracking {
     blockerSetupSurface: AnalyticsBlockerSetupSurface,
     result: AnalyticsResult?,
     hasBlockingSelection: Bool?,
+    isPlus: Bool?
+  )
+
+  /// The garden (ENG-301): its events, and its person properties, which also ride
+  /// `app_launched`.
+  func track(
+    _ event: AnalyticsEvent,
+    source: AnalyticsSource?,
+    acquisitionSource: AcquisitionSource?,
+    garden: GardenEvent?,
+    gardenPerson: GardenPersonState?,
     isPlus: Bool?
   )
 
@@ -526,6 +1124,24 @@ extension AnalyticsTracking {
     )
   }
 
+  func track(
+    _ event: AnalyticsEvent,
+    extendSource: TrialEndExtendTrigger,
+    extendOffering: String,
+    trialTermsCohort: TrialTermsCohort,
+    trialEndCohort: TrialEndPaywallCohort,
+    isPlus: Bool?
+  ) {
+    track(
+      event,
+      source: .trialEnd,
+      surface: .trialEnd,
+      trialTermsCohort: trialTermsCohort,
+      trialEndCohort: trialEndCohort,
+      isPlus: isPlus
+    )
+  }
+
   /// Recorders that predate ENG-173 still see the call they already handle,
   /// minus the win-back fields.
   func track(
@@ -584,6 +1200,38 @@ extension AnalyticsTracking {
       acquisitionSource: nil,
       isPlus: isPlus,
       hasBlockingSelection: hasBlockingSelection,
+      interventionCount: nil,
+      shakeCount: nil,
+      trialWarningDay: nil,
+      trialEndCohort: nil,
+      titleCustomized: nil,
+      bodyCustomized: nil,
+      retryTitleCustomized: nil,
+      retryBodyCustomized: nil,
+    )
+  }
+
+  /// Recorders that predate the garden still see the event, minus the garden's fields.
+  func track(
+    _ event: AnalyticsEvent,
+    source: AnalyticsSource?,
+    acquisitionSource: AcquisitionSource?,
+    garden: GardenEvent?,
+    gardenPerson: GardenPersonState?,
+    isPlus: Bool?
+  ) {
+    track(
+      event,
+      source: source,
+      step: nil,
+      stepIndex: nil,
+      screen: nil,
+      plan: nil,
+      result: nil,
+      setting: nil,
+      acquisitionSource: acquisitionSource,
+      isPlus: isPlus,
+      hasBlockingSelection: nil,
       interventionCount: nil,
       shakeCount: nil,
       trialWarningDay: nil,
@@ -677,6 +1325,15 @@ enum AnalyticsEvent: String, CaseIterable {
   case trialStatusSheetViewed = "trial_status_sheet_viewed"
   /// The Plus setup strip was on Today; recorded at most once per day.
   case plusSetupStripViewed = "plus_setup_strip_viewed"
+  /// The early gift screen as an offer (ADR 0008); `early_gift_wall_viewed` once it is the wall.
+  case earlyGiftViewed = "early_gift_viewed"
+  case earlyGiftWallViewed = "early_gift_wall_viewed"
+  case earlyGiftClaimTapped = "early_gift_claim_tapped"
+  case earlyGiftLaterTapped = "early_gift_later_tapped"
+  /// `pillie_plus` turned active while the gift screen was up.
+  case earlyGiftClaimed = "early_gift_claimed"
+  case earlyGiftRowViewed = "early_gift_row_viewed"
+  case earlyGiftRowTapped = "early_gift_row_tapped"
   case plusSetupStripTapped = "plus_setup_strip_tapped"
   case plusSetupStep = "plus_setup_step"
   /// Today's "set up app blocking" card was on screen; at most once per day.
@@ -702,6 +1359,12 @@ enum AnalyticsEvent: String, CaseIterable {
   /// A restore that could not finish; carries `error_category`.
   case restoreFailed = "restore_failed"
   case continueFreeSelected = "continue_free_selected"
+  /// The one-time extend offer on the Trial-End Paywall (ENG-172). Each
+  /// carries `extend_source: sheet_cancel | restore_empty` and the
+  /// `offering_id` that served it (ENG-325).
+  case trialEndExtendOfferShown = "trial_end_extend_offer_shown"
+  case trialEndExtendOfferAccepted = "trial_end_extend_offer_accepted"
+  case trialEndExtendOfferDismissed = "trial_end_extend_offer_dismissed"
   /// A win-back push (ENG-173) was handed to iOS. Carries `slot: 1 | 2 | 4`;
   /// recorded at most once per slot per install.
   case winbackNotificationScheduled = "winback_notification_scheduled"
@@ -731,7 +1394,7 @@ enum AnalyticsEvent: String, CaseIterable {
   /// Recorded once per install.
   case firstReminderStateShown = "first_reminder_state_shown"
   /// The streak moved. Carries `from`, `to` and `reason`
-  /// (logged | missed | pack_change | undone).
+  /// (logged | worn | missed | pack_change | undone).
   case streakChanged = "streak_changed"
   case newPackOrCyclePrompted = "new_pack_or_cycle_prompted"
   case newPackOrCycleStarted = "new_pack_or_cycle_started"
@@ -758,6 +1421,25 @@ enum AnalyticsEvent: String, CaseIterable {
   /// (ENG-176). Recorded at most once per launch; the paired `app_error`
   /// carries the `BGTaskScheduler` code.
   case bgTaskScheduleFailed = "bg_task_schedule_failed"
+  // The garden (ENG-301), each sent once by `GardenReport`. Properties in
+  // `GardenEvent+Analytics.swift`.
+  case gardenOpened = "garden_opened"
+  case homeGardenCardViewed = "home_garden_card_viewed"
+  case homeGardenCardTapped = "home_garden_card_tapped"
+  case gardenSeedsChanged = "garden_seeds_changed"
+  case gardenWatered = "garden_watered"
+  case gardenSeedMenuOpened = "garden_seed_menu_opened"
+  case gardenPlantPlanted = "garden_plant_planted"
+  case gardenPlantGrown = "garden_plant_grown"
+  case gardenPlantCut = "garden_plant_cut"
+  case gardenShelfZoomed = "garden_shelf_zoomed"
+  case gardenShelfOfferViewed = "garden_shelf_offer_viewed"
+  case gardenShelfUnlocked = "garden_shelf_unlocked"
+  case gardenConditionChanged = "garden_condition_changed"
+  case gardenWallDied = "garden_wall_died"
+  case gardenCanOfferViewed = "garden_can_offer_viewed"
+  case gardenCanBought = "garden_can_bought"
+  case gardenLockedViewed = "garden_locked_viewed"
 }
 
 enum AnalyticsSource: String {
@@ -780,6 +1462,7 @@ enum AnalyticsSource: String {
   case firstReminder = "first_reminder"
   /// The trial-end wall opened from a win-back push tap (ENG-173).
   case winback
+  case earlyGift = "early_gift"
 }
 
 /// How a win-back push (ENG-173) rides an event.
@@ -801,6 +1484,8 @@ enum AnalyticsPaywallSurface: String, CaseIterable {
   case plusUpsell = "plus_upsell"
   /// The onboarding access-verification screen's Restore button (ENG-74).
   case onboardingVerification = "onboarding_verification"
+  /// The Garden tab with no Pillie Plus (ENG-304).
+  case garden = "garden"
 }
 
 /// What opened the blocked-apps editor after onboarding. Sent as `surface`,
@@ -810,6 +1495,8 @@ enum AnalyticsBlockerSetupSurface: String, CaseIterable {
   case homeBlockingCard = "home_blocking_card"
   case plusSetup = "plus_setup"
   case updateTrial = "update_trial"
+  /// The line under Home's card while blocking is on (ENG-259).
+  case homeBlockingLine = "home_blocking_line"
 }
 
 enum AnalyticsPlusSetupAction: String, CaseIterable {
@@ -827,7 +1514,6 @@ enum AnalyticsAuthorizationState: String, CaseIterable {
 enum AnalyticsSmartReminderOutcome: String, CaseIterable {
   case opened
   case completed
-  case snoozed
 }
 
 enum AnalyticsStep: String {
@@ -841,6 +1527,7 @@ enum AnalyticsStep: String {
   case delayConsequence = "delay_consequence"
   case goal
   case missFrequency = "miss_frequency"
+  case missFeeling = "miss_feeling"
   case riskWindow = "risk_window"
   case draftBlockedApps = "draft_blocked_apps"
   case acquisitionSource = "acquisition_source"
@@ -848,6 +1535,7 @@ enum AnalyticsStep: String {
   case rehearsalPaused = "rehearsal_paused"
   case rehearsalShake = "rehearsal_shake"
   case rehearsalAsk = "rehearsal_ask"
+  case rehearsalGarden = "rehearsal_garden"
   case rehearsalRefused = "rehearsal_refused"
   case rehearsalPicks = "rehearsal_picks"
   case paywall
@@ -871,6 +1559,7 @@ enum AnalyticsStep: String {
 
 enum AnalyticsScreen: String {
   case home
+  case garden
   case calendar
   case settings
 }
@@ -899,232 +1588,21 @@ enum AnalyticsSetting: String {
   case blockedApps = "blocked_apps"
   case customReminders = "custom_reminders"
   case subscription
+  case gardenWatersItself = "garden_waters_itself"
+  case gardenHidden = "garden_hidden"
 }
 
+/// What one event carries, as the fields its caller had. Some fields spell the same key
+/// (`surface`, `step`, `result`, `reason`); one payload carries at most one of them.
 struct AnalyticsPayload {
-  let source: AnalyticsSource?
-  let step: AnalyticsStep?
-  let stepIndex: Int?
-  let screen: AnalyticsScreen?
-  let plan: AnalyticsPlan?
-  let result: AnalyticsResult?
-  let setting: AnalyticsSetting?
-  let acquisitionSource: AcquisitionSource?
-  let isPlus: Bool?
-  let hasBlockingSelection: Bool?
-  /// Aggregated shield-intercept count carried by `blocker_intervention_fired`
-  /// — one event per flush, never one per intercept (#161).
-  let interventionCount: Int?
-  /// Real shakes behind a rehearsal beat she played, carried as `shake_count`
-  /// by `blocking_rehearsal_beat_played`.
-  let shakeCount: Int?
-  /// The trial day (10 or 13) carried as `day` by `trial_expiry_warning_sent`
-  /// (#168 / ADR 0007).
-  let trialWarningDay: Int?
-  /// The Trial-End Paywall presentation variant carried as the compatibility
-  /// `cohort` key and the explicit `paywall_variant` alias (#169 / ADR 0007).
-  let trialEndCohort: TrialEndPaywallCohort?
-  /// The immutable pre/post-cutover trial cohort for issue #257.
-  let trialTermsCohort: TrialTermsCohort?
-  let paywallSurface: AnalyticsPaywallSurface?
-  let blockerSetupSurface: AnalyticsBlockerSetupSurface?
-  let authorizationState: AnalyticsAuthorizationState?
-  let retryCount: Int?
-  let smartReminderOutcome: AnalyticsSmartReminderOutcome?
-  let titleCustomized: Bool?
-  let bodyCustomized: Bool?
-  let retryTitleCustomized: Bool?
-  let retryBodyCustomized: Bool?
-  let reminderPreset: CustomReminderPreset?
-  let reminderPresetEdited: Bool?
-  let restoreOutcome: RestoreOutcome?
-  let plusSetupStep: PlusSetupStep?
-  let plusSetupAction: AnalyticsPlusSetupAction?
-  let completedCount: Int?
-  let todayAnswer: TodayPillPick.Answer?
-  let reminderPassed: Bool?
-  let streakChange: StreakChangeReport.Change?
-  let winback: AnalyticsWinback?
+  private let fields: [AnalyticsField]
 
-  init(
-    source: AnalyticsSource? = nil,
-    step: AnalyticsStep? = nil,
-    stepIndex: Int? = nil,
-    screen: AnalyticsScreen? = nil,
-    plan: AnalyticsPlan? = nil,
-    result: AnalyticsResult? = nil,
-    setting: AnalyticsSetting? = nil,
-    acquisitionSource: AcquisitionSource? = nil,
-    isPlus: Bool? = nil,
-    hasBlockingSelection: Bool? = nil,
-    interventionCount: Int? = nil,
-    shakeCount: Int? = nil,
-    trialWarningDay: Int? = nil,
-    trialEndCohort: TrialEndPaywallCohort? = nil,
-    trialTermsCohort: TrialTermsCohort? = nil,
-    paywallSurface: AnalyticsPaywallSurface? = nil,
-    blockerSetupSurface: AnalyticsBlockerSetupSurface? = nil,
-    authorizationState: AnalyticsAuthorizationState? = nil,
-    retryCount: Int? = nil,
-    smartReminderOutcome: AnalyticsSmartReminderOutcome? = nil,
-    titleCustomized: Bool? = nil,
-    bodyCustomized: Bool? = nil,
-    retryTitleCustomized: Bool? = nil,
-    retryBodyCustomized: Bool? = nil,
-    reminderPreset: CustomReminderPreset? = nil,
-    reminderPresetEdited: Bool? = nil,
-    restoreOutcome: RestoreOutcome? = nil,
-    plusSetupStep: PlusSetupStep? = nil,
-    plusSetupAction: AnalyticsPlusSetupAction? = nil,
-    completedCount: Int? = nil,
-    todayAnswer: TodayPillPick.Answer? = nil,
-    reminderPassed: Bool? = nil,
-    streakChange: StreakChangeReport.Change? = nil,
-    winback: AnalyticsWinback? = nil
-  ) {
-    self.source = source
-    self.step = step
-    self.stepIndex = stepIndex
-    self.screen = screen
-    self.plan = plan
-    self.result = result
-    self.setting = setting
-    self.acquisitionSource = acquisitionSource
-    self.isPlus = isPlus
-    self.hasBlockingSelection = hasBlockingSelection
-    self.interventionCount = interventionCount
-    self.shakeCount = shakeCount
-    self.trialWarningDay = trialWarningDay
-    self.trialEndCohort = trialEndCohort
-    self.trialTermsCohort = trialTermsCohort
-    self.paywallSurface = paywallSurface
-    self.blockerSetupSurface = blockerSetupSurface
-    self.authorizationState = authorizationState
-    self.retryCount = retryCount
-    self.smartReminderOutcome = smartReminderOutcome
-    self.titleCustomized = titleCustomized
-    self.bodyCustomized = bodyCustomized
-    self.retryTitleCustomized = retryTitleCustomized
-    self.retryBodyCustomized = retryBodyCustomized
-    self.reminderPreset = reminderPreset
-    self.reminderPresetEdited = reminderPresetEdited
-    self.restoreOutcome = restoreOutcome
-    self.plusSetupStep = plusSetupStep
-    self.plusSetupAction = plusSetupAction
-    self.completedCount = completedCount
-    self.todayAnswer = todayAnswer
-    self.reminderPassed = reminderPassed
-    self.streakChange = streakChange
-    self.winback = winback
+  init(_ fields: AnalyticsField...) {
+    self.fields = fields
   }
 
   var properties: [String: AnalyticsPropertyValue] {
-    var properties: [String: AnalyticsPropertyValue] = [:]
-    if let source { properties["source"] = .string(source.rawValue) }
-    if let step { properties["step"] = .string(step.rawValue) }
-    if let stepIndex { properties["step_index"] = .int(stepIndex) }
-    if let screen { properties["screen"] = .string(screen.rawValue) }
-    if let plan { properties["plan"] = .string(plan.rawValue) }
-    if let result { properties["result"] = .string(result.rawValue) }
-    if let setting { properties["setting"] = .string(setting.rawValue) }
-    if let acquisitionSource {
-      properties["acquisition_source"] = .string(acquisitionSource.rawValue)
-    }
-    if let isPlus { properties["is_plus"] = .bool(isPlus) }
-    if let hasBlockingSelection {
-      properties["has_blocking_selection"] = .bool(hasBlockingSelection)
-    }
-    if let interventionCount {
-      properties["intervention_count"] = .int(interventionCount)
-    }
-    if let shakeCount {
-      properties["shake_count"] = .int(shakeCount)
-    }
-    if let trialWarningDay {
-      properties["day"] = .int(trialWarningDay)
-    }
-    if let trialEndCohort {
-      properties["cohort"] = .string(trialEndCohort.rawValue)
-      properties["paywall_variant"] = .string(trialEndCohort.rawValue)
-    }
-    if let trialTermsCohort {
-      properties["trial_terms_cohort"] = .string(trialTermsCohort.rawValue)
-    }
-    if let paywallSurface {
-      properties["surface"] = .string(paywallSurface.rawValue)
-    }
-    if let blockerSetupSurface {
-      properties["surface"] = .string(blockerSetupSurface.rawValue)
-    }
-    if let authorizationState {
-      properties["authorization_state"] = .string(authorizationState.rawValue)
-    }
-    if let retryCount {
-      properties["retry_count"] = .int(retryCount)
-    }
-    if let smartReminderOutcome {
-      properties["outcome"] = .string(smartReminderOutcome.rawValue)
-    }
-    if let titleCustomized {
-      properties["title_customized"] = .bool(titleCustomized)
-    }
-    if let bodyCustomized {
-      properties["body_customized"] = .bool(bodyCustomized)
-    }
-    if let retryTitleCustomized {
-      properties["retry_title_customized"] = .bool(retryTitleCustomized)
-    }
-    if let retryBodyCustomized {
-      properties["retry_body_customized"] = .bool(retryBodyCustomized)
-    }
-    if let reminderPreset {
-      properties["reminder_preset"] = .string(reminderPreset.rawValue)
-    }
-    if let reminderPresetEdited {
-      properties["reminder_preset_edited"] = .bool(reminderPresetEdited)
-    }
-    if let plusSetupStep {
-      properties["step"] = .string(plusSetupStep.rawValue)
-    }
-    if let plusSetupAction {
-      properties["action"] = .string(plusSetupAction.rawValue)
-    }
-    if let completedCount {
-      properties["completed_count"] = .int(completedCount)
-    }
-    if let todayAnswer {
-      properties["answer"] = .string(todayAnswer == .taken ? "taken" : "not_yet")
-    }
-    if let reminderPassed {
-      properties["reminder_passed"] = .bool(reminderPassed)
-    }
-    if let streakChange {
-      properties["from"] = .int(streakChange.from)
-      properties["to"] = .int(streakChange.to)
-      properties["reason"] = .string(streakChange.reason.rawValue)
-    }
-    switch winback {
-    case .push(let slot, let variant):
-      properties["slot"] = .int(slot.rawValue)
-      if let variant { properties["variant"] = .string(variant.rawValue) }
-    case .attributed(let open):
-      properties["winback_slot"] = .int(open.slot.rawValue)
-      properties["winback_variant"] = .string(open.variant.rawValue)
-    case nil:
-      break
-    }
-    if let restoreOutcome {
-      properties["result"] = .string(restoreOutcome.analyticsResult.rawValue)
-      switch restoreOutcome {
-      case .restored:
-        break
-      case .noActivePurchase:
-        properties["reason"] = .string("no_active_purchase")
-      case .failed(let failure):
-        properties["error_category"] = .string(failure.category.rawValue)
-      }
-    }
-    return properties
+    fields.reduce(into: [:]) { properties, field in field.write(into: &properties) }
   }
 
   /// Person properties (`$set`) to attach to the event. `acquisition_source` is
@@ -1132,544 +1610,148 @@ struct AnalyticsPayload {
   /// broken down by source. It rides the event that already carries it (the
   /// acquisition-source onboarding step) — no extra event, no `identify`.
   var personProperties: [String: AnalyticsPropertyValue] {
-    var properties: [String: AnalyticsPropertyValue] = [:]
-    if let acquisitionSource {
-      properties["acquisition_source"] = .string(acquisitionSource.rawValue)
+    fields.reduce(into: [:]) { properties, field in
+      switch field {
+      case .acquisitionSource:
+        field.write(into: &properties)
+      case .gardenPerson(let person?):
+        properties.merge(person.personProperties) { $1 }
+      default:
+        break
+      }
     }
-    return properties
   }
 }
 
-final class AnalyticsManager: AnalyticsTracking {
-  static let shared = AnalyticsManager()
+/// One labelled value on an event. The case owns the spelling of its keys, and `nil`
+/// writes nothing, so a caller passes what it has.
+enum AnalyticsField {
+  case source(AnalyticsSource?)
+  case step(AnalyticsStep?)
+  case stepIndex(Int?)
+  case screen(AnalyticsScreen?)
+  case plan(AnalyticsPlan?)
+  case result(AnalyticsResult?)
+  case setting(AnalyticsSetting?)
+  case acquisitionSource(AcquisitionSource?)
+  case isPlus(Bool?)
+  case hasBlockingSelection(Bool?)
+  /// Aggregated shield-intercept count carried by `blocker_intervention_fired`
+  /// — one event per flush, never one per intercept (#161).
+  case interventionCount(Int?)
+  /// Real shakes behind a rehearsal beat she played, carried as `shake_count`
+  /// by `blocking_rehearsal_beat_played`.
+  case shakeCount(Int?)
+  /// The trial day (10 or 13) carried as `day` by `trial_expiry_warning_sent`
+  /// (#168 / ADR 0007).
+  case trialWarningDay(Int?)
+  /// The Trial-End Paywall presentation variant carried as the compatibility
+  /// `cohort` key and the explicit `paywall_variant` alias (#169 / ADR 0007).
+  case trialEndCohort(TrialEndPaywallCohort?)
+  /// The immutable pre/post-cutover trial cohort for issue #257.
+  case trialTermsCohort(TrialTermsCohort?)
+  case paywallSurface(AnalyticsPaywallSurface?)
+  case blockerSetupSurface(AnalyticsBlockerSetupSurface?)
+  case authorizationState(AnalyticsAuthorizationState?)
+  case retryCount(Int?)
+  case smartReminderOutcome(AnalyticsSmartReminderOutcome?)
+  case titleCustomized(Bool?)
+  case bodyCustomized(Bool?)
+  case retryTitleCustomized(Bool?)
+  case retryBodyCustomized(Bool?)
+  case reminderPreset(CustomReminderPreset?)
+  case reminderPresetEdited(Bool?)
+  case restoreOutcome(RestoreOutcome?)
+  case plusSetupStep(PlusSetupStep?)
+  case plusSetupAction(AnalyticsPlusSetupAction?)
+  case completedCount(Int?)
+  case todayAnswer(TodayPillPick.Answer?)
+  case reminderPassed(Bool?)
+  case streakChange(StreakChangeReport.Change?)
+  case extendSource(TrialEndExtendTrigger?)
+  case extendOffering(String?)
+  case winback(AnalyticsWinback?)
+  case garden(GardenEvent?)
+  /// Rides the event as `$set` only; see `AnalyticsPayload.personProperties`.
+  case gardenPerson(GardenPersonState?)
 
-  private var isConfigured = false
-  private let defaults: UserDefaults
-  private let client: ProductAnalyticsClient
-  private let infoDictionary: [String: Any]?
-  private let sessionID: String
-
-  /// `true` when `configure()` ran but found no usable `PostHogProjectToken`, so the
-  /// SDK was never set up and every event is dropped. Surfaced (not silent) because a
-  /// missing token is what reduced PostHog install coverage to ~25% (#140). Observable
-  /// for tests and asserted loudly in DEBUG.
-  private(set) var didFailConfiguration = false
-
-  init(
-    defaults: UserDefaults = .standard,
-    client: ProductAnalyticsClient = PostHogAnalyticsClient(),
-    infoDictionary: [String: Any]? = nil,
-    sessionID: String = UUID().uuidString
-  ) {
-    self.defaults = defaults
-    self.client = client
-    self.infoDictionary = infoDictionary
-    self.sessionID = sessionID
-  }
-
-  // Product analytics is collected for everyone — there is no consent gate or
-  // opt-out. The telemetry payload is PII-free by construction (low-cardinality
-  // labels only; see AnalyticsPayload), so capture is always enabled.
-  var isAnalyticsEnabled: Bool { true }
-
-  func configure() {
-    guard !isConfigured else { return }
-    guard let projectToken = infoDictionaryString("PostHogProjectToken"), !projectToken.isEmpty
-    else {
-      reportConfigurationFailure()
-      return
+  fileprivate func write(into properties: inout [String: AnalyticsPropertyValue]) {
+    func set(_ key: String, _ value: AnalyticsPropertyValue?) {
+      guard let value else { return }
+      assert(properties[key] == nil, "Two analytics fields wrote \(key)")
+      properties[key] = value
     }
+    func set(_ key: String, _ value: String?) { set(key, value.map(AnalyticsPropertyValue.string)) }
+    func set(_ key: String, _ value: Bool?) { set(key, value.map(AnalyticsPropertyValue.bool)) }
+    func set(_ key: String, _ value: Int?) { set(key, value.map(AnalyticsPropertyValue.int)) }
 
-    let host = infoDictionaryString("PostHogHost") ?? "https://us.i.posthog.com"
-    client.configure(
-      ProductAnalyticsConfiguration(
-        projectToken: projectToken,
-        host: host,
-        captureApplicationLifecycleEvents: false,
-        captureScreenViews: false,
-        captureElementInteractions: false,
-        // PostHogReplayIntegration.requiresSwizzling — with swizzling off the SDK
-        // silently skips installing session replay even when sessionReplay is true.
-        // Auto-capture stays off regardless: lifecycle/screen-view/element/survey
-        // flags below are what actually enable the other swizzling integrations.
-        enableSwizzling: true,
-        // Exposure is captured by hand, only when a paywall_design_v1 paywall shows.
-        sendFeatureFlagEvent: false,
-        // The trial-end wall can open at launch, so the paywall-design flag must
-        // already be cached.
-        preloadFeatureFlags: true,
-        setDefaultPersonProperties: false,
-        sessionReplay: true,
-        sessionReplayScreenshotMode: true,
-        sessionReplayMaskAllTextInputs: true,
-        sessionReplayMaskAllImages: true,
-        sessionReplayMaskAllSandboxedViews: true,
-        surveys: false,
-        isOptedOut: !isAnalyticsEnabled,
-        personProfilesAlways: true,
-        captureExceptions: true
-      ))
-    isConfigured = true
-  }
-
-  /// The PostHog anonymous distinct id, exposed so RevenueCat can tag the subscriber
-  /// with it and join server-side subscription events to the same person. `nil` until
-  /// PostHog is configured.
-  var distinctId: String? {
-    guard isConfigured else { return nil }
-    return client.distinctId()
-  }
-
-  func track(
-    _ event: AnalyticsEvent,
-    source: AnalyticsSource? = nil,
-    step: AnalyticsStep? = nil,
-    stepIndex: Int? = nil,
-    screen: AnalyticsScreen? = nil,
-    plan: AnalyticsPlan? = nil,
-    result: AnalyticsResult? = nil,
-    setting: AnalyticsSetting? = nil,
-    acquisitionSource: AcquisitionSource? = nil,
-    isPlus: Bool? = nil,
-    hasBlockingSelection: Bool? = nil,
-    interventionCount: Int? = nil,
-    shakeCount: Int? = nil,
-    trialWarningDay: Int? = nil,
-    trialEndCohort: TrialEndPaywallCohort? = nil,
-    titleCustomized: Bool? = nil,
-    bodyCustomized: Bool? = nil,
-    retryTitleCustomized: Bool? = nil,
-    retryBodyCustomized: Bool? = nil,
-  ) {
-    let payload = AnalyticsPayload(
-      source: source,
-      step: step,
-      stepIndex: stepIndex,
-      screen: screen,
-      plan: plan,
-      result: result,
-      setting: setting,
-      acquisitionSource: acquisitionSource,
-      isPlus: isPlus,
-      hasBlockingSelection: hasBlockingSelection,
-      interventionCount: interventionCount,
-      shakeCount: shakeCount,
-      trialWarningDay: trialWarningDay,
-      trialEndCohort: trialEndCohort,
-      titleCustomized: titleCustomized,
-      bodyCustomized: bodyCustomized,
-      retryTitleCustomized: retryTitleCustomized,
-      retryBodyCustomized: retryBodyCustomized,
-    )
-
-    capture(event, payload: payload, source: source, step: step)
-  }
-
-  func trackCustomReminderSave(
-    isPlus: Bool,
-    titleCustomized: Bool,
-    bodyCustomized: Bool,
-    retryTitleCustomized: Bool,
-    retryBodyCustomized: Bool,
-    preset: CustomReminderPreset?,
-    editedAfterPreset: Bool
-  ) {
-    let payload = AnalyticsPayload(
-      source: .settings,
-      setting: .customReminders,
-      isPlus: isPlus,
-      titleCustomized: titleCustomized,
-      bodyCustomized: bodyCustomized,
-      retryTitleCustomized: retryTitleCustomized,
-      retryBodyCustomized: retryBodyCustomized,
-      reminderPreset: preset,
-      reminderPresetEdited: preset == nil ? nil : editedAfterPreset
-    )
-    capture(.settingsChangeSaved, payload: payload, source: .settings)
-  }
-
-  func track(
-    _ event: AnalyticsEvent,
-    source: AnalyticsSource?,
-    surface: AnalyticsPaywallSurface?,
-    plan: AnalyticsPlan?,
-    result: AnalyticsResult?,
-    isPlus: Bool?
-  ) {
-    let payload = AnalyticsPayload(
-      source: source,
-      plan: plan,
-      result: result,
-      isPlus: isPlus,
-      paywallSurface: surface
-    )
-
-    capture(event, payload: payload, source: source)
-  }
-
-  func track(
-    _ event: AnalyticsEvent,
-    source: AnalyticsSource?,
-    surface: AnalyticsPaywallSurface?,
-    plan: AnalyticsPlan?,
-    result: AnalyticsResult?,
-    trialTermsCohort: TrialTermsCohort?,
-    isPlus: Bool?
-  ) {
-    let payload = AnalyticsPayload(
-      source: source,
-      plan: plan,
-      result: result,
-      isPlus: isPlus,
-      trialTermsCohort: trialTermsCohort,
-      paywallSurface: surface
-    )
-
-    capture(event, payload: payload, source: source)
-  }
-
-  func track(
-    _ event: AnalyticsEvent,
-    source: AnalyticsSource?,
-    surface: AnalyticsPaywallSurface,
-    trialTermsCohort: TrialTermsCohort,
-    trialEndCohort: TrialEndPaywallCohort,
-    isPlus: Bool?
-  ) {
-    let payload = AnalyticsPayload(
-      source: source,
-      isPlus: isPlus,
-      trialEndCohort: trialEndCohort,
-      trialTermsCohort: trialTermsCohort,
-      paywallSurface: surface
-    )
-
-    capture(event, payload: payload, source: source)
-  }
-
-  func track(
-    _ event: AnalyticsEvent,
-    source: AnalyticsSource?,
-    surface: AnalyticsPaywallSurface,
-    plan: AnalyticsPlan?,
-    result: AnalyticsResult?,
-    trialTermsCohort: TrialTermsCohort,
-    trialEndCohort: TrialEndPaywallCohort,
-    isPlus: Bool?
-  ) {
-    let payload = AnalyticsPayload(
-      source: source,
-      plan: plan,
-      result: result,
-      isPlus: isPlus,
-      trialEndCohort: trialEndCohort,
-      trialTermsCohort: trialTermsCohort,
-      paywallSurface: surface
-    )
-
-    capture(event, payload: payload, source: source)
-  }
-
-  func track(
-    _ event: AnalyticsEvent,
-    source: AnalyticsSource?,
-    surface: AnalyticsPaywallSurface?,
-    plan: AnalyticsPlan?,
-    result: AnalyticsResult?,
-    trialTermsCohort: TrialTermsCohort?,
-    trialEndCohort: TrialEndPaywallCohort?,
-    winback: AnalyticsWinback?,
-    isPlus: Bool?
-  ) {
-    let payload = AnalyticsPayload(
-      source: source,
-      plan: plan,
-      result: result,
-      isPlus: isPlus,
-      trialEndCohort: trialEndCohort,
-      trialTermsCohort: trialTermsCohort,
-      paywallSurface: surface,
-      winback: winback
-    )
-
-    capture(event, payload: payload, source: source)
-  }
-
-  func track(
-    _ event: AnalyticsEvent,
-    source: AnalyticsSource?,
-    surface: AnalyticsPaywallSurface,
-    restoreOutcome: RestoreOutcome?,
-    trialTermsCohort: TrialTermsCohort?,
-    trialEndCohort: TrialEndPaywallCohort?,
-    isPlus: Bool?
-  ) {
-    let payload = AnalyticsPayload(
-      source: source,
-      isPlus: isPlus,
-      trialEndCohort: trialEndCohort,
-      trialTermsCohort: trialTermsCohort,
-      paywallSurface: surface,
-      restoreOutcome: restoreOutcome
-    )
-
-    capture(event, payload: payload, source: source)
-  }
-
-  func track(
-    _ event: AnalyticsEvent,
-    source: AnalyticsSource?,
-    step: AnalyticsStep?,
-    authorizationState: AnalyticsAuthorizationState,
-    isPlus: Bool?
-  ) {
-    let payload = AnalyticsPayload(
-      source: source,
-      step: step,
-      isPlus: isPlus,
-      authorizationState: authorizationState
-    )
-
-    capture(event, payload: payload, source: source, step: step)
-  }
-
-  func track(
-    _ event: AnalyticsEvent,
-    retryCount: Int,
-    isPlus: Bool?
-  ) {
-    let payload = AnalyticsPayload(
-      isPlus: isPlus,
-      retryCount: retryCount
-    )
-
-    capture(event, payload: payload)
-  }
-
-  func track(
-    _ event: AnalyticsEvent,
-    plusSetupStep: PlusSetupStep?,
-    plusSetupAction: AnalyticsPlusSetupAction?,
-    completedCount: Int?,
-    isPlus: Bool?
-  ) {
-    let payload = AnalyticsPayload(
-      source: .home,
-      isPlus: isPlus,
-      plusSetupStep: plusSetupStep,
-      plusSetupAction: plusSetupAction,
-      completedCount: completedCount
-    )
-
-    capture(event, payload: payload, source: .home)
-  }
-
-  func track(
-    _ event: AnalyticsEvent,
-    smartReminderOutcome: AnalyticsSmartReminderOutcome,
-    isPlus: Bool?
-  ) {
-    let payload = AnalyticsPayload(
-      isPlus: isPlus,
-      smartReminderOutcome: smartReminderOutcome
-    )
-
-    capture(event, payload: payload)
-  }
-
-  func track(
-    _ event: AnalyticsEvent,
-    todayAnswer: TodayPillPick.Answer,
-    reminderPassed: Bool,
-    isPlus: Bool?
-  ) {
-    let payload = AnalyticsPayload(
-      source: .onboarding,
-      isPlus: isPlus,
-      todayAnswer: todayAnswer,
-      reminderPassed: reminderPassed
-    )
-
-    capture(event, payload: payload, source: .onboarding)
-  }
-
-  func track(
-    _ event: AnalyticsEvent,
-    streakChange: StreakChangeReport.Change,
-    isPlus: Bool?
-  ) {
-    let payload = AnalyticsPayload(
-      isPlus: isPlus,
-      streakChange: streakChange
-    )
-
-    capture(event, payload: payload)
-  }
-
-  func track(
-    _ event: AnalyticsEvent,
-    blockerSetupSurface: AnalyticsBlockerSetupSurface,
-    result: AnalyticsResult?,
-    hasBlockingSelection: Bool?,
-    isPlus: Bool?
-  ) {
-    let payload = AnalyticsPayload(
-      source: .settings,
-      result: result,
-      isPlus: isPlus,
-      hasBlockingSelection: hasBlockingSelection,
-      blockerSetupSurface: blockerSetupSurface
-    )
-
-    capture(event, payload: payload, source: .settings)
-  }
-
-  private func capture(
-    _ event: AnalyticsEvent,
-    payload: AnalyticsPayload,
-    source: AnalyticsSource? = nil,
-    step: AnalyticsStep? = nil
-  ) {
-    var properties = payload.properties
-    if source == .onboarding, step != nil, event.carriesSplitOnboardingContext {
-      properties["app_version"] = .string(
-        infoDictionaryString("CFBundleShortVersionString") ?? "unknown")
-      properties["app_build"] = .string(infoDictionaryString("CFBundleVersion") ?? "unknown")
-      properties["session_id"] = .string(sessionID)
+    switch self {
+    case .source(let source): set("source", source?.rawValue)
+    case .step(let step): set("step", step?.rawValue)
+    case .stepIndex(let index): set("step_index", index)
+    case .screen(let screen): set("screen", screen?.rawValue)
+    case .plan(let plan): set("plan", plan?.rawValue)
+    case .result(let result): set("result", result?.rawValue)
+    case .setting(let setting): set("setting", setting?.rawValue)
+    case .acquisitionSource(let source): set("acquisition_source", source?.rawValue)
+    case .isPlus(let isPlus): set("is_plus", isPlus)
+    case .hasBlockingSelection(let hasSelection): set("has_blocking_selection", hasSelection)
+    case .interventionCount(let count): set("intervention_count", count)
+    case .shakeCount(let count): set("shake_count", count)
+    case .trialWarningDay(let day): set("day", day)
+    case .trialEndCohort(let cohort):
+      set("cohort", cohort?.rawValue)
+      set("paywall_variant", cohort?.rawValue)
+    case .trialTermsCohort(let cohort): set("trial_terms_cohort", cohort?.rawValue)
+    case .paywallSurface(let surface): set("surface", surface?.rawValue)
+    case .blockerSetupSurface(let surface): set("surface", surface?.rawValue)
+    case .authorizationState(let state): set("authorization_state", state?.rawValue)
+    case .retryCount(let count): set("retry_count", count)
+    case .smartReminderOutcome(let outcome): set("outcome", outcome?.rawValue)
+    case .titleCustomized(let customized): set("title_customized", customized)
+    case .bodyCustomized(let customized): set("body_customized", customized)
+    case .retryTitleCustomized(let customized): set("retry_title_customized", customized)
+    case .retryBodyCustomized(let customized): set("retry_body_customized", customized)
+    case .reminderPreset(let preset): set("reminder_preset", preset?.rawValue)
+    case .reminderPresetEdited(let edited): set("reminder_preset_edited", edited)
+    case .restoreOutcome(let outcome):
+      set("result", outcome?.analyticsResult.rawValue)
+      switch outcome {
+      case .restored, nil:
+        break
+      case .noActivePurchase:
+        set("reason", "no_active_purchase")
+      case .failed(let failure):
+        set("error_category", failure.category.rawValue)
+      }
+    case .plusSetupStep(let step): set("step", step?.rawValue)
+    case .plusSetupAction(let action): set("action", action?.rawValue)
+    case .completedCount(let count): set("completed_count", count)
+    case .todayAnswer(let answer):
+      set("answer", answer.map { $0 == .taken ? "taken" : "not_yet" })
+    case .reminderPassed(let passed): set("reminder_passed", passed)
+    case .streakChange(let change):
+      set("from", change?.from)
+      set("to", change?.to)
+      set("reason", change?.reason.rawValue)
+    case .extendSource(let trigger): set("extend_source", trigger?.rawValue)
+    case .extendOffering(let offering): set("offering_id", offering)
+    case .winback(let winback):
+      switch winback {
+      case .push(let slot, let variant):
+        set("slot", slot.rawValue)
+        set("variant", variant?.rawValue)
+      case .attributed(let open):
+        set("winback_slot", open.slot.rawValue)
+        set("winback_variant", open.variant.rawValue)
+      case nil:
+        break
+      }
+    case .garden(let garden):
+      if let garden { properties.merge(garden.properties) { $1 } }
+    case .gardenPerson:
+      break
     }
-
-    #if DEBUG
-      // Debug builds ship without a PostHog token, so the PII-free event mirror
-      // is the simulator verification surface.
-      Logger(subsystem: "com.idrisskone.pillie", category: "analytics")
-        .debug(
-          "Pillie analytics capture: \(event.rawValue, privacy: .public) \(properties.map { "\($0.key)=\($0.value.postHogValue)" }.sorted().joined(separator: " "), privacy: .public)"
-        )
-    #endif
-
-    guard isConfigured, isAnalyticsEnabled else { return }
-    client.capture(
-      event: event.rawValue,
-      properties: properties,
-      personProperties: payload.personProperties
-    )
-  }
-
-  /// Report a handled failure (#179). Emits two captures:
-  ///   • `app_error` — flat, dashboard-friendly (`domain`, `message`, `code`,
-  ///     `severity`, plus any `context` entries), the event the founder
-  ///     dashboard's error-rate panel plots.
-  ///   • `$exception` — the raw error through PostHog Error Tracking, so handled
-  ///     failures group by fingerprint next to autocaptured crashes.
-  /// PII boundary: `domain`/`severity` are closed enums, `code` is the NSError
-  /// code, and `message` is the error's own description — never user content,
-  /// tokens, or free-form input. `context` values must be low-cardinality labels
-  /// chosen at the call site (e.g. `operation: schedule`).
-  /// Expected user cancellations (StoreKit `.userCancelled`) must NOT be routed
-  /// here — they keep their product events and stay out of the error rate.
-  func trackError(
-    _ domain: AppErrorDomain,
-    error: Error,
-    context: [String: String] = [:],
-    severity: AppErrorSeverity = .error
-  ) {
-    // The `$exception` capture carries only the classification labels — PostHog
-    // derives message/stack from the error itself; `app_error` adds the flat
-    // `message` + `code` the dashboard plots.
-    var exceptionProperties: [String: AnalyticsPropertyValue] = [
-      "domain": .string(domain.rawValue),
-      "severity": .string(severity.rawValue),
-    ]
-    for (key, value) in context {
-      exceptionProperties[key] = .string(value)
-    }
-    var properties = exceptionProperties
-    properties["message"] = .string(error.localizedDescription)
-    properties["code"] = .int((error as NSError).code)
-
-    #if DEBUG
-      // Same OSLog mirror as track(): debug builds have no PostHog token, so this
-      // is the only way simulator QA can see the error capture.
-      Logger(subsystem: "com.idrisskone.pillie", category: "analytics")
-        .debug(
-          "Pillie analytics capture: \(AnalyticsEvent.appError.rawValue, privacy: .public) \(properties.map { "\($0.key)=\($0.value.postHogValue)" }.sorted().joined(separator: " "), privacy: .public)"
-        )
-    #endif
-
-    guard isConfigured, isAnalyticsEnabled else { return }
-    client.capture(
-      event: AnalyticsEvent.appError.rawValue,
-      properties: properties,
-      personProperties: [:]
-    )
-    client.captureException(error, properties: exceptionProperties)
-  }
-
-  func flush() {
-    guard isConfigured, isAnalyticsEnabled else { return }
-    client.flush()
-  }
-
-  func featureFlag(_ key: String) -> Any? {
-    guard isConfigured, isAnalyticsEnabled else { return nil }
-    return client.featureFlag(key)
-  }
-
-  func registerSuperProperties(_ properties: [String: AnalyticsPropertyValue]) {
-    debugLog("register", properties)
-    guard isConfigured, isAnalyticsEnabled else { return }
-    client.registerSuperProperties(properties)
-  }
-
-  /// PostHog's experiment exposure event, sent by hand so it fires only when the
-  /// experiment's surface shows. `personProperties` ride it as `$set`.
-  func captureFeatureFlagCalled(
-    _ key: String,
-    response: String,
-    personProperties: [String: AnalyticsPropertyValue]
-  ) {
-    let properties: [String: AnalyticsPropertyValue] = [
-      "$feature_flag": .string(key),
-      "$feature_flag_response": .string(response),
-    ]
-    debugLog("$feature_flag_called", properties.merging(personProperties) { $1 })
-    guard isConfigured, isAnalyticsEnabled else { return }
-    client.capture(
-      event: "$feature_flag_called",
-      properties: properties,
-      personProperties: personProperties
-    )
-  }
-
-  private func debugLog(_ operation: String, _ properties: [String: AnalyticsPropertyValue]) {
-    #if DEBUG
-      Logger(subsystem: "com.idrisskone.pillie", category: "analytics")
-        .debug(
-          "Pillie analytics \(operation, privacy: .public): \(properties.map { "\($0.key)=\($0.value.postHogValue)" }.sorted().joined(separator: " "), privacy: .public)"
-        )
-    #endif
-  }
-
-  /// A missing token used to fail silently — `configure()` returned, every `track`
-  /// no-opped, and no one noticed until the funnel looked broken. Make it loud: flag
-  /// it for observability (tests, in-app diagnostics) and fault-log it so a tokenless
-  /// Release build is visible in Console instead of silently dropping every event.
-  /// Debug builds intentionally ship without a token (no dev analytics, no prod
-  /// pollution), so this stays a log + flag rather than a crash.
-  private func reportConfigurationFailure() {
-    didFailConfiguration = true
-    os_log(
-      .fault,
-      "Pillie analytics: PostHogProjectToken missing or empty — analytics disabled and every event will be dropped. Set POSTHOG_PROJECT_TOKEN (Config/Release.xcconfig)."
-    )
-  }
-
-  private func infoDictionaryString(_ key: String) -> String? {
-    let rawValue = infoDictionary?[key] ?? Bundle.main.object(forInfoDictionaryKey: key)
-    guard let raw = rawValue as? String else { return nil }
-    let value = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-    guard !value.isEmpty, !value.hasPrefix("$(") else { return nil }
-    return value
   }
 }
 
