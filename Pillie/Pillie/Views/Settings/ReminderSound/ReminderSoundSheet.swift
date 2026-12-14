@@ -158,7 +158,7 @@ struct ReminderSoundSheet: View {
             guard (try? await Task.sleep(for: .seconds(ReminderSoundTest.delay))) != nil else { return }
             testSentAt = nil
         }
-        .onDisappear { player.stop() }
+        .onDisappear { player.close() }
     }
 
     // MARK: - Header and tabs
@@ -545,6 +545,8 @@ struct ReminderSoundSheet: View {
     }
 
     private func sendTest() {
+        // A preview still playing would cover the test's own sound.
+        player.stop()
         settingsFeedback.commitScheduleSave(accessibilityReduceMotion: accessibilityReduceMotion)
         let slot = tab.slot
         let copy = ReminderSoundTest.copy(for: slot, store: store, isPlus: SubscriptionManager.shared.hasPlusAccess)
@@ -750,7 +752,9 @@ private enum ReminderSoundColor {
 
 /// "Send me a test": the words a real reminder in that slot would carry today.
 enum ReminderSoundTest {
-    static let delay: TimeInterval = 5
+    /// The app shows a reminder with its sound in the foreground, so a short wait is enough.
+    /// The trigger needs an interval above zero.
+    static let delay: TimeInterval = 1
 
     static func copy(
         for slot: ReminderSoundSlot,

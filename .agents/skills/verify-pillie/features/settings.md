@@ -74,9 +74,9 @@ navigation bar is hidden; the left-edge swipe still goes back.
   Kalimba") only plays. With Shuffle on, the rows become checkboxes for the
   mix, and the last one cannot be unchecked. Follow-ups: "Same as first
   reminder" (`#reminderSound_same_as_first`, naming that sound) over the same
-  list. "Send me a test" (`#reminderSoundTest`) sends one notification 5 s out
+  list. "Send me a test" (`#reminderSoundTest`) sends one notification 1 s out
   with the visible tab's sound (id `pillie_sound_test`, outside the managed
-  reminder ids) and reads "Coming in 5 seconds…" meanwhile; with
+  reminder ids) and reads "On its way…" meanwhile; with
   notifications off it reads "Turn on notifications". Each change saves and
   reschedules: pending reminders keep their ids and come back with the new
   sound (`soundName` in `userInfo`).

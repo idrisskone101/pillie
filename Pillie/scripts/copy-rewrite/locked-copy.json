@@ -4830,10 +4830,10 @@
       "table": "Localizable",
       "key": "reminder_sound.test.waiting",
       "create": true,
-      "comment": "The test button while the test notification is on its way; it arrives five seconds after the tap [notification]",
-      "en": "Coming in 5 seconds…",
-      "de": "Kommt in 5 Sekunden…",
-      "it": "Arriva tra 5 secondi…"
+      "comment": "The test button while the test notification is on its way; it arrives about a second after the tap [notification]",
+      "en": "On its way…",
+      "de": "Ist unterwegs…",
+      "it": "Sta arrivando…"
     },
     {
       "issue": "reminder-sound",
