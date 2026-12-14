@@ -44,9 +44,8 @@ struct ReminderSchedulePlanner {
     enum DueReminderKind: String {
         case base
         case retry
-        case snooze
         /// The pack is over and the next one has not been started: one nudge a
-        /// day, with no follow-ups and no snooze.
+        /// day, with no follow-ups.
         case newPack
     }
 
@@ -119,11 +118,6 @@ struct ReminderSchedulePlanner {
             }
     }
 
-    struct SnoozeOverride {
-        let dueDayEpoch: Int
-        let firstFireDate: Date
-    }
-
     struct Input {
         let now: Date
         /// Live dose day (24-hour reminder window). Supply and cycle-transition
@@ -138,13 +132,11 @@ struct ReminderSchedulePlanner {
         let patchRestockReminderThresholdPatches: Int
         let candidateDueActions: [DoseScheduleAction]
         let statusByEpochDay: [Int: PillDay.Status]
-        let snoozeOverride: SnoozeOverride?
-        /// Whether Smart Reminders (Auto-Reminder Retry + Snooze re-fire) apply.
+        /// Whether Smart Reminders (Auto-Reminder Retry) apply.
         /// Mirrors the `pillie_plus` entitlement. When false, the effective retry
-        /// limit is forced to 0 and any snooze override is ignored, so a free user
-        /// gets exactly one Due Action Reminder. The stored Interval/Retry Limit
-        /// settings are never mutated — gating happens here, not in storage. See
-        /// ADR 0004.
+        /// limit is forced to 0, so a free user gets exactly one Due Action
+        /// Reminder. The stored Interval/Retry Limit settings are never mutated —
+        /// gating happens here, not in storage. See ADR 0004.
         let smartRemindersEnabled: Bool
         /// Whether the free Cycle Transition Notice is planned (#123). Defaults ON in
         /// Settings. This is NOT a Smart Reminders / Pillie+ perk — it is a free,
@@ -228,8 +220,6 @@ struct ReminderSchedulePlanner {
         /// (ENG-168). Later days stay `nil` because their streak depends on
         /// check-ins that haven't happened yet.
         var streakAtRisk: Int? = nil
-        /// Whether Plus Access covers the fire time, so the reminder offers Snooze.
-        var offersSnooze = false
     }
 
     struct SupplyReminderIntent: Hashable {
@@ -309,11 +299,10 @@ struct ReminderSchedulePlanner {
 
     private func planAccessibleReminders(_ input: Input) -> [Intent] {
         // Smart Reminders gating: free users keep exactly one Due Action Reminder
-        // with no auto-retries and no snooze re-fire. Supply reminders are planned
+        // with no auto-retries. Supply reminders are planned
         // separately below and are unaffected. The stored settings are read but not
         // mutated (ADR 0004).
         let effectiveRetryLimit = input.smartRemindersEnabled ? input.autoReminderRetryLimit : 0
-        let effectiveSnoozeOverride = input.smartRemindersEnabled ? input.snoozeOverride : nil
 
         let supplyIntent = planSupplyReminder(input)
         // The Cycle Transition Notice is free and not gated by `smartRemindersEnabled`.
@@ -379,7 +368,6 @@ struct ReminderSchedulePlanner {
                 dueDay: dueDay,
                 now: input.now,
                 clock: input.clock,
-                snoozeOverride: effectiveSnoozeOverride,
                 servedBaseFireDate: served,
                 scheduleDay: input.scheduleDay,
                 calendar: input.calendar
@@ -387,8 +375,7 @@ struct ReminderSchedulePlanner {
 
             if let firstReminderDate,
                input.clock.isOpen(day: dueDay, now: firstReminderDate) {
-                let firstKind: DueReminderKind = isNewPackDay(due) ? .newPack
-                    : (effectiveSnoozeOverride?.dueDayEpoch == dueEpoch) ? .snooze : .base
+                let firstKind: DueReminderKind = isNewPackDay(due) ? .newPack : .base
                 let namesStreak = firstKind == .base
                     && due.method == .pill
                     && due.type.enforcesAdherence
@@ -432,12 +419,7 @@ struct ReminderSchedulePlanner {
             })
         }
 
-        let snoozeEnd = input.smartRemindersEnabled ? (trialEnd ?? .distantFuture) : .distantPast
-        var intents = Array(plannedIntents.prefix(dueReminderBudget)).map { intent in
-            var intent = intent
-            intent.offersSnooze = intent.kind != .newPack && intent.fireDate < snoozeEnd
-            return Intent.due(intent)
-        }
+        var intents = plannedIntents.prefix(dueReminderBudget).map(Intent.due)
         if let supplyIntent {
             intents.append(.supply(supplyIntent))
         }
@@ -761,18 +743,10 @@ struct ReminderSchedulePlanner {
         dueDay: Date,
         now: Date,
         clock: ReminderClock,
-        snoozeOverride: SnoozeOverride?,
         servedBaseFireDate: Date?,
         scheduleDay: Date,
         calendar: Calendar
     ) -> Date? {
-        let dueEpoch = Int(dueDay.timeIntervalSince1970)
-
-        if let snoozeOverride,
-           snoozeOverride.dueDayEpoch == dueEpoch {
-            return max(snoozeOverride.firstFireDate, now.addingTimeInterval(1))
-        }
-
         let configured = clock.reminder(on: dueDay) ?? dueDay
         let windowEnd = clock.deadline(for: dueDay) ?? endOfDayExclusive(for: dueDay, calendar: calendar)
 
@@ -854,7 +828,7 @@ struct ReminderSchedulePlanner {
 extension ReminderSoundSlot {
     init(_ kind: ReminderSchedulePlanner.DueReminderKind) {
         switch kind {
-        case .base, .snooze, .newPack: self = .first
+        case .base, .newPack: self = .first
         case .retry: self = .followUp
         }
     }

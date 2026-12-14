@@ -679,7 +679,6 @@
   "Commerce:trial.timeline.today": "Ma",
   "Commerce:trial.timeline.today_title": "A Plus-funkciók elérhetők",
   "Notifications:notification.action.complete": "Kipipálás",
-  "Notifications:notification.action.snooze": "Emlékeztess később",
   "Notifications:notification.break_start.body": "A szünetnapokon nincs tablettaemlékeztető. A következő levéllel újra indulnak.",
   "Notifications:notification.break_start.patch.body": "A tapaszmentes napokon nincs tapaszemlékeztető. A következő tapasszal újra indulnak.",
   "Notifications:notification.break_start.ring.body": "A gyűrűmentes napokon nincs gyűrűemlékeztető. Akkor indulnak újra, amikor ideje behelyezni a gyűrűt.",

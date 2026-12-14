@@ -1147,7 +1147,6 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
             requestKind: requestKind,
             actionIdentifier: response.actionIdentifier,
             markTakenActionIdentifier: NotificationManager.shared.markTakenAction,
-            snoozeActionIdentifier: NotificationManager.shared.snoozeAction,
             defaultActionIdentifier: UNNotificationDefaultActionIdentifier
         ) else { return }
         ProductAnalyticsTelemetry.live.smartReminderOutcome(outcome)
@@ -1175,8 +1174,6 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         switch response.actionIdentifier {
         case NotificationManager.shared.markTakenAction:
             NotificationManager.shared.handleMarkTakenAction(store: store, response: response)
-        case NotificationManager.shared.snoozeAction:
-            NotificationManager.shared.handleSnoozeAction(store: store, response: response)
         case UNNotificationDefaultActionIdentifier:
             // User tapped the notification banner — shield now if the dose is due
             store.reconcileBlocking()

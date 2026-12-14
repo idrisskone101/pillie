@@ -689,7 +689,6 @@
   "Commerce:trial.timeline.today": "Hoje",
   "Commerce:trial.timeline.today_title": "Recursos Plus disponíveis",
   "Notifications:notification.action.complete": "Registrar",
-  "Notifications:notification.action.snooze": "Lembrar mais tarde",
   "Notifications:notification.break_start.body": "Sem lembretes de pílula nos seus dias de intervalo. Eles voltam com a próxima cartela.",
   "Notifications:notification.break_start.patch.body": "Sem lembretes de adesivo nos seus dias sem adesivo. Eles voltam com o próximo adesivo.",
   "Notifications:notification.break_start.ring.body": "Sem lembretes de anel nos seus dias sem anel. Eles voltam quando for hora de inserir o anel.",

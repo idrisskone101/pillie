@@ -90,7 +90,6 @@ struct SugarPillScheduleTests {
                         calendar: calendar
                     ),
                     statusByEpochDay: [:],
-                    snoozeOverride: nil,
                     smartRemindersEnabled: false,
                     cycleTransitionEnabled: true,
                     trialGrantDate: nil,

@@ -1514,7 +1514,6 @@ enum AnalyticsAuthorizationState: String, CaseIterable {
 enum AnalyticsSmartReminderOutcome: String, CaseIterable {
   case opened
   case completed
-  case snoozed
 }
 
 enum AnalyticsStep: String {

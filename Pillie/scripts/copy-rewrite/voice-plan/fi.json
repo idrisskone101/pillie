@@ -685,7 +685,6 @@
   "Commerce:trial.timeline.today": "Tänään",
   "Commerce:trial.timeline.today_title": "Plus-ominaisuudet ovat käytettävissä",
   "Notifications:notification.action.complete": "Kuittaa",
-  "Notifications:notification.action.snooze": "Muistuta myöhemmin",
   "Notifications:notification.break_start.body": "Ei pillerimuistutuksia taukopäivinäsi. Ne alkavat taas seuraavasta liuskasta.",
   "Notifications:notification.break_start.patch.body": "Ei laastarimuistutuksia laastarittomina päivinäsi. Ne alkavat taas seuraavasta laastarista.",
   "Notifications:notification.break_start.ring.body": "Ei rengasmuistutuksia renkaattomina päivinäsi. Ne alkavat taas, kun on aika asettaa rengas.",

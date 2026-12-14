@@ -679,7 +679,6 @@
   "Commerce:trial.timeline.today": "आज",
   "Commerce:trial.timeline.today_title": "Plus सुविधा उपलब्ध आहेत",
   "Notifications:notification.action.complete": "नोंद करा",
-  "Notifications:notification.action.snooze": "नंतर आठवण करून द्या",
   "Notifications:notification.break_start.body": "ब्रेकच्या दिवसांत गोळीचे रिमाइंडर येणार नाहीत. पुढच्या पॅकसोबत ते पुन्हा सुरू होतील.",
   "Notifications:notification.break_start.patch.body": "पॅचशिवायच्या दिवसांत पॅचचे रिमाइंडर येणार नाहीत. पुढच्या पॅचसोबत ते पुन्हा सुरू होतील.",
   "Notifications:notification.break_start.ring.body": "रिंगशिवायच्या दिवसांत रिंगचे रिमाइंडर येणार नाहीत. रिंग घालायची वेळ आल्यावर ते पुन्हा सुरू होतील.",

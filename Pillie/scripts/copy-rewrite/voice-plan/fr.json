@@ -689,7 +689,6 @@
   "Commerce:trial.timeline.today": "Aujourd’hui",
   "Commerce:trial.timeline.today_title": "Les fonctionnalités Plus sont disponibles",
   "Notifications:notification.action.complete": "Valider",
-  "Notifications:notification.action.snooze": "Rappelle-moi plus tard",
   "Notifications:notification.break_start.body": "Pas de rappel de pilule pendant tes jours d’arrêt. Ils reprennent avec ta prochaine plaquette.",
   "Notifications:notification.break_start.patch.body": "Pas de rappel de patch pendant tes jours sans patch. Ils reprennent avec ton prochain patch.",
   "Notifications:notification.break_start.ring.body": "Pas de rappel d’anneau pendant tes jours sans anneau. Ils reprennent quand il est temps d’insérer ton anneau.",

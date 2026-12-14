@@ -36,7 +36,6 @@ final class GermanLocalizationContractTests: XCTestCase {
             "notification.reminder.patch.title": "Zeit für dein Pflaster",
             "notification.reminder.ring.title": "Zeit für deinen Ring",
             "notification.action.complete": "Abhaken",
-            "notification.action.snooze": "Später erinnern",
         ]
         let german = Locale(identifier: "de_DE")
 
@@ -117,11 +116,8 @@ final class GermanLocalizationContractTests: XCTestCase {
             ["Zeit für deine Pille", "Zeit für dein Pflaster", "Zeit für deinen Ring"]
         )
         XCTAssertEqual(
-            NotificationManager.shared.reminderCategoryActionTitlesForTesting(
-                isPlus: true,
-                locale: german
-            ),
-            ["Abhaken", "Später erinnern"]
+            NotificationManager.shared.reminderCategoryActionTitlesForTesting(locale: german),
+            ["Abhaken"]
         )
         XCTAssertEqual(
             PillPack.PillRegimenPreset.twentyOneSeven.localizedScheduleSummary(locale: german),

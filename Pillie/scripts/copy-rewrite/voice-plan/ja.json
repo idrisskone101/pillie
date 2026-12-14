@@ -676,7 +676,6 @@
   "Commerce:trial.timeline.today": "今日",
   "Commerce:trial.timeline.today_title": "Plusの機能が使えます",
   "Notifications:notification.action.complete": "記録する",
-  "Notifications:notification.action.snooze": "あとで通知",
   "Notifications:notification.break_start.body": "休薬日の間は、ピルのリマインダーはありません。次のシートから再開します。",
   "Notifications:notification.break_start.patch.body": "パッチを貼らない日の間は、パッチのリマインダーはありません。次のパッチから再開します。",
   "Notifications:notification.break_start.ring.body": "リングを外している日の間は、リングのリマインダーはありません。リングを入れる日になったら再開します。",

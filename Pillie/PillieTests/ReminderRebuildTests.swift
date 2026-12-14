@@ -48,22 +48,37 @@ struct ReminderRebuildTests {
         #expect(fireDate.timeIntervalSinceNow <= 2 * 60)
     }
 
-    /// The served reminder is snoozed for ten minutes, and Home opens before the snooze fires.
+    /// A build that still had Snooze left one waiting to fire in ten minutes, then the app updated.
     @Test(.enabled(if: ReminderRebuildTests.remindedToday))
-    func `A snooze waiting to fire survives the next rebuild`() throws {
+    func `A snooze left by an older build is dropped at the first rebuild`() throws {
         let (fixture, todayEpoch) = try storeRemindedFiveMinutesAgo()
         defer { cleanUp() }
-        let store = fixture.store
         let center = InMemoryNotificationCenter()
         let manager = KeptNotificationManager.make(center: center, hasPlusAccess: { true })
-        manager.rescheduleFromStore(store)
-        manager.rescheduleAfterSnooze(store: store, dueDayEpoch: todayEpoch, firstFireDate: Date().addingTimeInterval(10 * 60))
-        let snoozed = requests(center, kind: "snooze", dueDayEpoch: todayEpoch).map(\.identifier)
-        #expect(snoozed.count == 1)
+        let fireDate = Date().addingTimeInterval(10 * 60)
+        let content = UNMutableNotificationContent()
+        content.categoryIdentifier = "PILL_REMINDER_PLUS"
+        content.userInfo = ["requestKind": "snooze", "dueDayEpoch": todayEpoch]
+        center.add(
+            UNNotificationRequest(
+                identifier: "pillie_reminder_due_\(todayEpoch)_snooze_snooze_\(Int(fireDate.timeIntervalSince1970))",
+                content: content,
+                trigger: UNCalendarNotificationTrigger(
+                    dateMatching: Calendar.current.dateComponents([.year, .month, .day, .hour, .minute, .second], from: fireDate),
+                    repeats: false
+                )
+            ),
+            withCompletionHandler: nil
+        )
 
-        manager.rescheduleFromStore(store)
+        manager.rescheduleFromStore(fixture.store)
 
-        #expect(requests(center, kind: "snooze", dueDayEpoch: todayEpoch).map(\.identifier) == snoozed)
+        #expect(!center.pending.isEmpty, "the rebuild did not run")
+        #expect(requests(center, kind: "snooze", dueDayEpoch: todayEpoch).isEmpty)
+        #expect(center.pending.allSatisfy { $0.content.categoryIdentifier != "PILL_REMINDER_PLUS" })
+        // A reminder that older build already delivered keeps its Complete action.
+        let retired = try #require(center.categories.first { $0.identifier == "PILL_REMINDER_PLUS" })
+        #expect(retired.actions.map(\.identifier) == [manager.markTakenAction])
     }
 
     /// A pill pack from three days ago whose reminder fired five minutes ago and was

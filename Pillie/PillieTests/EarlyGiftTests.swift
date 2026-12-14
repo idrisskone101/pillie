@@ -204,7 +204,6 @@ struct EarlyGiftReminderPlannerTests {
                 patchRestockReminderThresholdPatches: store.patchRestockReminderThresholdPatches,
                 candidateDueActions: candidateDueActions,
                 statusByEpochDay: store.statusesByEpochDay(for: candidateDueActions.map(\.date)),
-                snoozeOverride: nil,
                 smartRemindersEnabled: false,
                 cycleTransitionEnabled: true,
                 trialGrantDate: grant,

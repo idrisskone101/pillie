@@ -676,7 +676,6 @@
   "Commerce:trial.timeline.today": "Hari ini",
   "Commerce:trial.timeline.today_title": "Fitur Plus tersedia",
   "Notifications:notification.action.complete": "Check-in",
-  "Notifications:notification.action.snooze": "Ingatkan nanti",
   "Notifications:notification.break_start.body": "Tidak ada pengingat pil selama hari istirahatmu. Pengingat mulai lagi dengan strip berikutnya.",
   "Notifications:notification.break_start.patch.body": "Tidak ada pengingat koyo selama hari tanpa koyo. Pengingat mulai lagi dengan koyo berikutnya.",
   "Notifications:notification.break_start.ring.body": "Tidak ada pengingat cincin selama hari tanpa cincin. Pengingat mulai lagi saat waktunya memasang cincin.",

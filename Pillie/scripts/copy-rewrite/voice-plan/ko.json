@@ -676,7 +676,6 @@
   "Commerce:trial.timeline.today": "오늘",
   "Commerce:trial.timeline.today_title": "Plus 기능을 사용할 수 있어요",
   "Notifications:notification.action.complete": "체크하기",
-  "Notifications:notification.action.snooze": "나중에 알림",
   "Notifications:notification.break_start.body": "휴약일에는 피임약 알림이 없어요. 다음 팩부터 다시 시작돼요.",
   "Notifications:notification.break_start.patch.body": "패치 없는 날에는 패치 알림이 없어요. 다음 패치부터 다시 시작돼요.",
   "Notifications:notification.break_start.ring.body": "링 없는 날에는 링 알림이 없어요. 링을 넣을 때가 되면 다시 시작돼요.",

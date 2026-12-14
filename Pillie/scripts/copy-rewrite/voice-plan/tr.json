@@ -679,7 +679,6 @@
   "Commerce:trial.timeline.today": "Bugün",
   "Commerce:trial.timeline.today_title": "Plus özellikleri kullanılabilir",
   "Notifications:notification.action.complete": "İşaretle",
-  "Notifications:notification.action.snooze": "Sonra hatırlat",
   "Notifications:notification.break_start.body": "Ara günlerinde hap hatırlatması yok. Bir sonraki paketinle yeniden başlarlar.",
   "Notifications:notification.break_start.patch.body": "Bantsız günlerinde bant hatırlatması yok. Bir sonraki bandınla yeniden başlarlar.",
   "Notifications:notification.break_start.ring.body": "Halkasız günlerinde halka hatırlatması yok. Halkanı yerleştirme zamanı geldiğinde yeniden başlarlar.",

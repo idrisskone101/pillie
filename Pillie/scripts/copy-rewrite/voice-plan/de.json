@@ -685,7 +685,6 @@
   "Commerce:trial.timeline.today": "Heute",
   "Commerce:trial.timeline.today_title": "Plus-Funktionen sind verfügbar",
   "Notifications:notification.action.complete": "Abhaken",
-  "Notifications:notification.action.snooze": "Später erinnern",
   "Notifications:notification.break_start.body": "Während deiner Pausentage gibt es keine Pillenerinnerungen. Mit deiner nächsten Packung kommen sie wieder.",
   "Notifications:notification.break_start.patch.body": "Während deiner pflasterfreien Tage gibt es keine Pflastererinnerungen. Mit deinem nächsten Pflaster kommen sie wieder.",
   "Notifications:notification.break_start.ring.body": "Während deiner ringfreien Tage gibt es keine Ringerinnerungen. Sie kommen wieder, wenn du deinen Ring einsetzen sollst.",

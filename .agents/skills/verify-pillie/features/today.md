@@ -504,7 +504,7 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
 
 - Once a pill or patch pack is over and the next one is not started
   (`PillStore.isRefillDue`), the planner stops dose reminders. It plans one
-  `newPack` reminder a day for 3 days, with no follow-ups, no snooze and no
+  `newPack` reminder a day for 3 days, with no follow-ups and no
   Complete action, then nothing. Settings, Supply reminder holds the switch
   (`#newPackReminderToggle`) and one "How often" stepper
   (`#newPackReminderCadence`): once, daily for 3 days, daily for a week, or

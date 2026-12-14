@@ -682,7 +682,6 @@
   "Commerce:trial.timeline.today": "Danas",
   "Commerce:trial.timeline.today_title": "Plus značajke su dostupne",
   "Notifications:notification.action.complete": "Javi se",
-  "Notifications:notification.action.snooze": "Podsjeti me kasnije",
   "Notifications:notification.break_start.body": "Tijekom dana pauze nema podsjetnika za pilulu. Ponovno kreću s novim pakiranjem.",
   "Notifications:notification.break_start.patch.body": "Tijekom dana bez flastera nema podsjetnika za flaster. Ponovno kreću sa sljedećim flasterom.",
   "Notifications:notification.break_start.ring.body": "Tijekom dana bez prstena nema podsjetnika za prsten. Ponovno kreću kad bude vrijeme da umetneš prsten.",

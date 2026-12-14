@@ -25,13 +25,11 @@ struct SmartReminderDelivery {
         requestKind: String?,
         actionIdentifier: String,
         markTakenActionIdentifier: String,
-        snoozeActionIdentifier: String,
         defaultActionIdentifier: String
     ) -> AnalyticsSmartReminderOutcome? {
         guard requestKind == retryRequestKind else { return nil }
         switch actionIdentifier {
         case markTakenActionIdentifier: return .completed
-        case snoozeActionIdentifier: return .snoozed
         case defaultActionIdentifier: return .opened
         default: return nil
         }

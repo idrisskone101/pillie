@@ -685,7 +685,6 @@
   "Commerce:trial.timeline.today": "I dag",
   "Commerce:trial.timeline.today_title": "Plus-funksjonene er tilgjengelige",
   "Notifications:notification.action.complete": "Kryss av",
-  "Notifications:notification.action.snooze": "Minn meg senere",
   "Notifications:notification.break_start.body": "Ingen pillepåminnelser i pausedagene. De starter igjen med neste brett.",
   "Notifications:notification.break_start.patch.body": "Ingen plasterpåminnelser i de plasterfrie dagene. De starter igjen med neste plaster.",
   "Notifications:notification.break_start.ring.body": "Ingen ringpåminnelser i de ringfrie dagene. De starter igjen når det er tid for å sette inn ringen.",

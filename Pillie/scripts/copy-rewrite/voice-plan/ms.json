@@ -676,7 +676,6 @@
   "Commerce:trial.timeline.today": "Hari ini",
   "Commerce:trial.timeline.today_title": "Ciri Plus tersedia",
   "Notifications:notification.action.complete": "Sahkan",
-  "Notifications:notification.action.snooze": "Ingatkan saya nanti",
   "Notifications:notification.break_start.body": "Tiada peringatan pil semasa hari rehat kamu. Ia bermula semula dengan pek kamu yang seterusnya.",
   "Notifications:notification.break_start.patch.body": "Tiada peringatan tampalan semasa hari tanpa tampalan kamu. Ia bermula semula dengan tampalan kamu yang seterusnya.",
   "Notifications:notification.break_start.ring.body": "Tiada peringatan cincin semasa hari tanpa cincin kamu. Ia bermula semula apabila tiba masa untuk masukkan cincin.",

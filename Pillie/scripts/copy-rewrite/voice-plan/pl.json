@@ -685,7 +685,6 @@
   "Commerce:trial.timeline.today": "Dziś",
   "Commerce:trial.timeline.today_title": "Funkcje Plus są dostępne",
   "Notifications:notification.action.complete": "Odhacz",
-  "Notifications:notification.action.snooze": "Przypomnij później",
   "Notifications:notification.break_start.body": "W dni przerwy nie ma przypomnień o tabletce. Wrócą z następnym opakowaniem.",
   "Notifications:notification.break_start.patch.body": "W dni bez plastra nie ma przypomnień o plastrze. Wrócą z następnym plastrem.",
   "Notifications:notification.break_start.ring.body": "W dni bez krążka nie ma przypomnień o krążku. Wrócą, gdy przyjdzie pora założyć krążek.",
