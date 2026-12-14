@@ -104,6 +104,9 @@ final class TrialExpiryWarningNotificationTests: XCTestCase {
         addTeardownBlock { @MainActor in
             SubscriptionManager.shared.debugSetHardPaywallEnabled(nil)
         }
+        // The test host records its own launch as an app open. Dated after
+        // this trial's expiry, that open would put every slot in the quiet window.
+        WinbackStorage.clear()
 
         let warnings = trialWarningSummaries(store: fixture.store, now: now, cohort: .blockerConfigured)
 
