@@ -167,6 +167,9 @@ struct ReminderSchedulePlanner {
         /// Post-expiry win-back inputs (ENG-173). `nil` plans none and keeps
         /// the day-15 expiry-day notice.
         var winback: WinbackContext? = nil
+        /// The garden the hard-paywall trial notices and win-backs name;
+        /// `nil` keeps their words without it.
+        var growingPlants: GrowingPlants? = nil
         /// For each untaken due day, the fire date of a base reminder already
         /// committed by NotificationManager (persisted, pending, or delivered).
         /// Empty → planner may emit first-time catch-up. Non-empty + fire <= now
@@ -252,6 +255,7 @@ struct ReminderSchedulePlanner {
         let fireDate: Date
         let cohort: TrialEndPaywallCohort
         let terms: TrialEndAccessTerms
+        let plants: GrowingPlants?
     }
 
     /// The early gift's two notices (ADR 0008). Informational, never
@@ -505,7 +509,8 @@ struct ReminderSchedulePlanner {
                 day: slot.day,
                 fireDate: fireDate,
                 cohort: input.trialCohort,
-                terms: input.trialEndTerms
+                terms: input.trialEndTerms,
+                plants: input.growingPlants
             )
         }
     }
@@ -521,6 +526,7 @@ struct ReminderSchedulePlanner {
                 reminderHour: input.reminderHour,
                 reminderMinute: input.reminderMinute,
                 cohort: input.trialCohort,
+                plants: input.growingPlants,
                 context: context,
                 calendar: input.calendar
             )

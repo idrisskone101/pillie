@@ -6026,6 +6026,66 @@
         "many": "Fa parte di Pillie Plus, gratis per i prossimi %lld giorni attivi.",
         "other": "Fa parte di Pillie Plus, gratis per i prossimi %lld giorni attivi."
       }
+    },
+    {
+      "issue": "trial-garden",
+      "table": "Notifications",
+      "key": "notification.winback.slot1.garden.body",
+      "create": true,
+      "comment": "ENG-173 win-back push after a hard-paywall trial ends, garden has living plants; %1$@ = reminder time, already formatted (9:00 PM); plants = living plants. The garden pauses and is kept: never say plants die or wither [paywall]",
+      "en": "Your %1$@ reminder is off and your garden is paused. %2$#@plants@ Tap to pick up again.",
+      "de": "Deine Erinnerung um %1$@ ist aus, und dein Garten pausiert. %2$#@plants@ Tippe, um weiterzumachen.",
+      "it": "Il tuo promemoria delle %1$@ è disattivato e il tuo giardino è in pausa. %2$#@plants@ Tocca per riprendere."
+    },
+    {
+      "issue": "trial-garden",
+      "table": "Notifications",
+      "key": "notification.winback.slot4.garden.body",
+      "create": true,
+      "comment": "ENG-173 last win-back push after a hard-paywall trial ends, garden has living plants; thanks = days checked in (3 or more), garden = living plants. The final full stop sits in the format so each substitution is a whole clause [paywall]",
+      "en": "%1$#@thanks@ This is our last notification. %2$#@garden@.",
+      "de": "%1$#@thanks@ Das ist unsere letzte Mitteilung. %2$#@garden@.",
+      "it": "%1$#@thanks@ Questa è la nostra ultima notifica. %2$#@garden@."
+    },
+    {
+      "issue": "honest-paywall",
+      "table": "Commerce",
+      "key": "paywall.classic.paywall.story.trial_ended.garden.subtitle",
+      "create": true,
+      "comment": "Expired-trial paywall subtitle when the garden has living plants. The garden pauses and is kept [paywall_design_v1 classic arm]",
+      "en": "Your daily reminders and app blocking are off, and your garden is paused. Pick a plan to pick up where you left off.",
+      "de": "Deine täglichen Erinnerungen und die App-Sperre sind aus, und dein Garten pausiert. Wähl einen Tarif, um da weiterzumachen, wo du aufgehört hast.",
+      "it": "I promemoria giornalieri e il blocco app sono disattivati, e il tuo giardino è in pausa. Scegli un piano per riprendere da dove eri rimasta."
+    },
+    {
+      "issue": "honest-paywall",
+      "table": "Commerce",
+      "key": "paywall.classic.paywall.story.trial_ended.tile.plants",
+      "create": true,
+      "comment": "Expired-trial stat tile label under the count of living plants. The number is drawn above it, so no form holds a number; each form reads right after it. Lowercase like tile.doses [paywall_design_v1 classic arm]",
+      "en": "%#@plants@",
+      "de": "%#@plants@",
+      "it": "%#@plants@"
+    },
+    {
+      "issue": "honest-paywall",
+      "table": "Commerce",
+      "key": "paywall.classic.paywall.story.trial_ended.garden.aside",
+      "create": true,
+      "comment": "Expired-trial aside in a handwriting font under the stat tiles, when the garden has living plants. Keep it short [paywall_design_v1 classic arm]",
+      "en": "Nothing in your garden dries out while you’re away.",
+      "de": "In deinem Garten trocknet nichts aus, solange du weg bist.",
+      "it": "Nel tuo giardino non si secca niente mentre sei via."
+    },
+    {
+      "issue": "honest-paywall",
+      "table": "Commerce",
+      "key": "paywall.classic.paywall.story.trial_active.chip.garden",
+      "create": true,
+      "comment": "Trial-active chip when the garden has plants. No full stop, like chip.reminders [paywall_design_v1 classic arm]",
+      "en": "Your garden keeps growing",
+      "de": "Dein Garten wächst weiter",
+      "it": "Il tuo giardino continua a crescere"
     }
   ]
 }

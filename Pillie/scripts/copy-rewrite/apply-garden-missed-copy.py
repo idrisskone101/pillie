@@ -10,6 +10,9 @@ copy JSON's filename (same shape) to apply it instead. A value can also be a sub
 -- {"_value": "%#@name@ for %2$lld", "_substitutions": {"name": {"argNum": 1,
 "formatSpecifier": "lld", "plural": {category: text}}}} -- for a key with a plural argument
 and a second, plain one; see apply-garden-can-copy.py.
+
+`apply()` takes a `catalog_path` to write another catalog (see apply-trial-garden-copy.py).
+Plural categories still come from Localizable's garden.hint.plants_to_go.
 """
 
 from __future__ import annotations
@@ -47,11 +50,11 @@ def substitution_localization(value: dict, locale: str, key: str, model: dict, p
     return {"stringUnit": {"state": "translated", "value": value["_value"]}, "substitutions": subs}
 
 
-def apply(json_name: str = DEFAULT_JSON) -> int:
+def apply(json_name: str = DEFAULT_JSON, catalog_path: Path = CATALOG) -> int:
     copy = json.loads((HERE / json_name).read_text(encoding="utf-8"))
-    catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
     strings = catalog["strings"]
-    model = strings[PLURAL_MODEL]["localizations"]
+    model = json.loads(CATALOG.read_text(encoding="utf-8"))["strings"][PLURAL_MODEL]["localizations"]
     problems = []
     if set(copy["locales"]) != set(model):
         problems.append(f"locales differ: {sorted(set(copy['locales']) ^ set(model))}")
@@ -78,7 +81,7 @@ def apply(json_name: str = DEFAULT_JSON) -> int:
     if problems:
         print("\n".join(problems), file=sys.stderr)
         return 1
-    CATALOG.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    catalog_path.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {len(copy['keys']) + len(copied)} keys in {len(copy['locales'])} locales")
     return 0
 

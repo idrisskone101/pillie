@@ -40,6 +40,7 @@ struct ClassicPaywallStoryFactoryTests {
         #expect(story.body == .stats(
             dose: ClassicPaywallStatTile(label: "doses taken", value: "11", background: .coralSoft),
             streak: ClassicPaywallStatTile(label: "day streak", value: "3", background: .ink),
+            plants: nil,
             lossLine: "11 so far. Keep it up."
         ))
     }
@@ -59,6 +60,7 @@ struct ClassicPaywallStoryFactoryTests {
         #expect(story.body == .stats(
             dose: nil,
             streak: ClassicPaywallStatTile(label: "day streak", value: "4", background: .ink),
+            plants: nil,
             lossLine: "4 so far. Keep it up."
         ))
     }
@@ -114,6 +116,61 @@ struct ClassicPaywallStoryFactoryTests {
         ))
     }
 
+    @Test func `During a trial a garden adds a fourth chip`() {
+        let story = ClassicPaywallStoryFactory.duringTrial(
+            displayedDaysRemaining: 6,
+            plants: .sown(6),
+            locale: english
+        )
+        #expect(story.benefitChips.count == 4)
+        #expect(story.benefitChips.last == ClassicPaywallBenefitChip(
+            label: commerce("paywall.classic.paywall.story.trial_active.chip.garden"),
+            tint: .lavender
+        ))
+    }
+
+    @Test func `Hard terms with plants add a plants tile and name the garden`() {
+        let story = ClassicPaywallStoryFactory.trialEnded(
+            stats: TrialEndOwnStats(
+                blocksIntercepted: 3,
+                dosesTaken: 11,
+                dosesDue: 15,
+                currentStreak: 3
+            ),
+            terms: .hardPaywall,
+            plants: .sown(6),
+            locale: english
+        )
+        #expect(story.title == "Your Pillie Plus trial is over.")
+        #expect(story.subtitle == commerce("paywall.classic.paywall.story.trial_ended.garden.subtitle"))
+        #expect(story.body == .stats(
+            dose: ClassicPaywallStatTile(label: "doses taken", value: "11", background: .coralSoft),
+            streak: ClassicPaywallStatTile(label: "day streak", value: "3", background: .ink),
+            plants: ClassicPaywallStatTile(
+                label: PillieLocalization.formatted(
+                    "paywall.classic.paywall.story.trial_ended.tile.plants",
+                    table: "Commerce",
+                    locale: english,
+                    arguments: 6
+                ),
+                value: "6",
+                background: .lavender
+            ),
+            lossLine: commerce("paywall.classic.paywall.story.trial_ended.garden.aside")
+        ))
+    }
+
+    @Test func `Hard terms with plants and no stats name the garden over the chips`() {
+        let story = ClassicPaywallStoryFactory.trialEnded(stats: .none, terms: .hardPaywall, plants: .sown(1), locale: english)
+        #expect(story.title == "Your trial has ended.")
+        #expect(story.subtitle == commerce("paywall.classic.paywall.story.trial_ended.garden.subtitle"))
+        guard case .chips(_, let aside) = story.body else {
+            Issue.record("Expected the returning chips")
+            return
+        }
+        #expect(aside == "pick up where you left off")
+    }
+
     @Test func `German reads the restored classic translation`() {
         let story = ClassicPaywallStoryFactory.trialEnded(
             stats: .none,
@@ -121,5 +178,9 @@ struct ClassicPaywallStoryFactoryTests {
             locale: Locale(identifier: "de")
         )
         #expect(story.title == "Willkommen zurück.")
+    }
+
+    private func commerce(_ key: String) -> String {
+        PillieLocalization.string(key, table: "Commerce", locale: english)
     }
 }

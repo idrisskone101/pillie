@@ -306,6 +306,7 @@ final class NotificationManager {
                 trialEndTerms: SubscriptionManager.shared.trialEndTerms,
                 currentStreak: store.currentStreak,
                 winback: winbackContext(store: store),
+                growingPlants: GardenStore.savedGrowingPlants(),
                 servedBaseFireDateByDueDayEpoch: servedBaseFireDateByDueDayEpoch,
                 calendar: calendar,
                 reminderChange: store.reminderTimeChange,
@@ -430,6 +431,7 @@ final class NotificationManager {
             day: warning.day,
             cohort: warning.cohort,
             terms: warning.terms,
+            plants: warning.plants,
             locale: locale
         )
         content.sound = .default

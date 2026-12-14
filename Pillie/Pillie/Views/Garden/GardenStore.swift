@@ -97,6 +97,12 @@ final class GardenStore {
         (try? savedGarden(defaults: defaults))?.coveredDays ?? []
     }
 
+    /// The saved garden's living plants, for the notifications, which plan without the store.
+    static func savedGrowingPlants(defaults: UserDefaults = .standard) -> GrowingPlants? {
+        guard GardenSwitch.isOn else { return nil }
+        return (try? savedGarden(defaults: defaults)).flatMap { GrowingPlants(garden: $0) }
+    }
+
     /// Throws when a saved garden does not decode. Nil when none was saved.
     private static func savedGarden(defaults: UserDefaults) throws -> Garden? {
         try defaults.data(forKey: storageKey).map { try JSONDecoder().decode(Garden.self, from: $0) }

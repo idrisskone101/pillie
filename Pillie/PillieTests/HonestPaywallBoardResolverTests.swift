@@ -31,6 +31,7 @@ struct HonestPaywallBoardResolverTests {
         hasEntitlement: Bool = false,
         entry: PaywallEntryPoint,
         trialStats: TrialEndOwnStats? = nil,
+        plants: GrowingPlants? = nil,
         now: Date,
         termsCohort: TrialTermsCohort? = nil
     ) -> HonestPaywallBoard? {
@@ -38,6 +39,7 @@ struct HonestPaywallBoardResolverTests {
             access: PlusAccessState(hasEntitlement: hasEntitlement, trialGrantDate: grant),
             entry: entry,
             trialStats: trialStats,
+            plants: plants,
             calendar: calendar,
             now: now,
             locale: english,
@@ -179,7 +181,7 @@ struct HonestPaywallBoardResolverTests {
         )
         #expect(board?.moment == .trialEnded(.legacy))
         guard case .trialEnded(let story) = board?.story,
-              case .stats(let dose, let streak, let lossLine) = story.body
+              case .stats(let dose, let streak, let plants, let lossLine) = story.body
         else {
             Issue.record("Expected the stats body")
             return
@@ -187,7 +189,68 @@ struct HonestPaywallBoardResolverTests {
         #expect(story.title == "Your Pillie Plus trial is over.")
         #expect(dose?.value == "12")
         #expect(streak == nil)
+        #expect(plants == nil)
         #expect(lossLine == "12 so far. Keep it up.")
+    }
+
+    @Test func `During a hard-paywall trial the garden adds a chip, and a legacy trial does not`() {
+        func chips(_ cohort: TrialTermsCohort) -> [ClassicPaywallBenefitChip] {
+            let board = resolve(
+                grant: date(2026, 7, 10, 9),
+                entry: .trialStatus,
+                plants: .sown(6),
+                now: date(2026, 7, 20),
+                termsCohort: cohort
+            )
+            guard case .duringTrial(let story) = board?.story else { return [] }
+            return story.benefitChips
+        }
+        let garden = ClassicPaywallBenefitChip(
+            label: PillieLocalization.string(
+                "paywall.classic.paywall.story.trial_active.chip.garden",
+                table: "Commerce",
+                locale: english
+            ),
+            tint: .lavender
+        )
+        #expect(chips(.postCutover).count == 4)
+        #expect(chips(.postCutover).last == garden)
+        #expect(chips(.preCutover).count == 3)
+        #expect(!chips(.preCutover).contains(garden))
+    }
+
+    @Test func `Trial end on hard terms names her garden`() {
+        let board = resolve(
+            grant: date(2026, 8, 14, 0),
+            entry: .trialEndAutoPresent,
+            plants: .sown(6),
+            now: date(2026, 8, 29),
+            termsCohort: .postCutover
+        )
+        guard case .trialEnded(let story) = board?.story else {
+            Issue.record("Expected the trial-ended story")
+            return
+        }
+        #expect(story.subtitle == PillieLocalization.string(
+            "paywall.classic.paywall.story.trial_ended.garden.subtitle",
+            table: "Commerce",
+            locale: english
+        ))
+    }
+
+    @Test func `Trial end on legacy terms keeps today's story with a garden`() {
+        func board(_ plants: GrowingPlants?) -> HonestPaywallBoard? {
+            resolve(
+                grant: date(2026, 7, 10, 9),
+                entry: .trialEndAutoPresent,
+                trialStats: TrialEndOwnStats(blocksIntercepted: nil, dosesTaken: 12, dosesDue: 14, currentStreak: 4),
+                plants: plants,
+                now: date(2026, 8, 29),
+                termsCohort: .preCutover
+            )
+        }
+        #expect(board(.sown(6))?.moment == .trialEnded(.legacy))
+        #expect(board(.sown(6)) == board(nil))
     }
 
     @Test func `Free user resolves to the Get Plus story`() {

@@ -7,6 +7,8 @@ import SwiftUI
 
 struct HonestPaywallHost: View {
     @Environment(\.locale) private var locale
+    /// Nil while the garden switch is off, and from the launch What's New panel, which sits above the tabs.
+    @Environment(GardenStore.self) private var gardenStore: GardenStore?
 
     let entry: PaywallEntryPoint
     let surface: AnalyticsPaywallSurface
@@ -44,6 +46,7 @@ struct HonestPaywallHost: View {
             access: subscriptionManager.plusAccessState,
             entry: entry,
             trialStats: trialStats,
+            plants: gardenStore.flatMap { GrowingPlants(garden: $0.garden) },
             calendar: .current,
             now: Date(),
             locale: locale,

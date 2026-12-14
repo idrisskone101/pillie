@@ -10,6 +10,7 @@ enum HonestPaywallBoardResolver {
         access: PlusAccessState,
         entry: PaywallEntryPoint,
         trialStats: TrialEndOwnStats?,
+        plants: GrowingPlants? = nil,
         calendar: Calendar,
         now: Date,
         locale: Locale,
@@ -19,30 +20,35 @@ enum HonestPaywallBoardResolver {
     ) -> HonestPaywallBoard? {
         guard !access.hasEntitlement else { return nil }
 
+        let cohort = termsCohort
+            ?? access.trialGrantDate.map(HardPaywallPolicy.cohort(forTrialGrantedAt:))
+            ?? .postCutover
+        let terms = HardPaywallPolicy.terms(
+            for: cohort,
+            hardPaywallEnabled: hardPaywallEnabled,
+            earlyGift: earlyGift
+        )
+        // Legacy terms keep today's story: the garden is named only where Plus is the way back to it.
+        let plants = terms == .hardPaywall ? plants : nil
+
         if let clock = access.trialClock, clock.isActive(calendar: calendar, now: now) {
             return HonestPaywallBoard(
                 moment: .duringTrial,
                 story: .duringTrial(ClassicPaywallStoryFactory.duringTrial(
                     displayedDaysRemaining: clock.displayedDaysRemaining(calendar: calendar, now: now),
+                    plants: plants,
                     locale: locale
                 ))
             )
         }
 
         if access.trialGrantDate != nil, Self.showsTrialEndedBoard(entry) {
-            let cohort = termsCohort
-                ?? access.trialGrantDate.map(HardPaywallPolicy.cohort(forTrialGrantedAt:))
-                ?? .postCutover
-            let terms = HardPaywallPolicy.terms(
-                for: cohort,
-                hardPaywallEnabled: hardPaywallEnabled,
-                earlyGift: earlyGift
-            )
             return HonestPaywallBoard(
                 moment: .trialEnded(terms),
                 story: .trialEnded(ClassicPaywallStoryFactory.trialEnded(
                     stats: trialStats ?? .none,
                     terms: terms,
+                    plants: plants,
                     locale: locale
                 ))
             )

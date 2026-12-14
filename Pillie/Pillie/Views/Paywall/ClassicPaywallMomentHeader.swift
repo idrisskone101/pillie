@@ -62,7 +62,7 @@ struct ClassicPaywallMomentHeader: View {
             titleBlock(title: story.title, subtitle: story.subtitle)
 
             switch story.body {
-            case .stats(let doseTile, let streakTile, let lossLine):
+            case .stats(let doseTile, let streakTile, let plantsTile, let lossLine):
                 if doseTile != nil || streakTile != nil {
                     HStack(alignment: .top, spacing: 10) {
                         if let doseTile {
@@ -71,7 +71,12 @@ struct ClassicPaywallMomentHeader: View {
                         if let streakTile {
                             statTile(streakTile)
                         }
+                        if let plantsTile {
+                            statTile(plantsTile)
+                        }
                     }
+                    // A label that wraps in a narrow tile stretches its neighbours to match.
+                    .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, 16)
                 }
                 handwrittenAside(lossLine)
@@ -146,6 +151,8 @@ struct ClassicPaywallMomentHeader: View {
             Text(tile.value)
                 .font(.pillie(40, weight: .black))
                 .tracking(-0.8)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
                 .foregroundStyle(tile.background == .ink ? PillieTheme.coral : PillieTheme.dark)
             Text(tile.label)
                 .font(.pillie(13, weight: .semibold))
@@ -153,7 +160,7 @@ struct ClassicPaywallMomentHeader: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
-        .frame(minHeight: 92, alignment: .topLeading)
+        .frame(minHeight: 92, maxHeight: .infinity, alignment: .topLeading)
         .background(tileBackground(tile.background), in: RoundedRectangle(cornerRadius: 28))
     }
 
