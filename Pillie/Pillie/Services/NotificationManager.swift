@@ -847,32 +847,21 @@ final class NotificationManager {
             }
 
             // The ledger is written once, when the last reminder is in. A write per reminder
-            // was thirty main-thread saves in a row, under whatever the tap was animating.
+            // was a main-thread save for each one, under whatever the tap was animating.
             let requestsToAdd = (diff.missingRequestIDs + rewordedIDs).compactMap { newRequestByID[$0] }
             let adds = OSAllocatedUnfairLock(initialState: PendingAdds(remaining: requestsToAdd.count))
             for request in requestsToAdd {
                 self.center.add(request) { error in
-                    var scheduled: (dueDayEpoch: Int, fireDate: Date)?
-                    defer {
-                        if let all = adds.withLock({ $0.finishOne(scheduled) }) {
-                            Self.onMain { Self.recordScheduled(all, store: store, calendar: calendar) }
-                        }
-                    }
-                    let firstReminderKinds: [ReminderSchedulePlanner.DueReminderKind] = [.base, .newPack]
-                    if error == nil,
-                       firstReminderKinds.map(\.rawValue).contains(
-                        request.content.userInfo[PayloadKey.requestKind] as? String ?? ""
-                       ),
-                       let dueEpoch = request.content.userInfo[PayloadKey.dueDayEpoch] as? Int,
-                       let fireDate = Self.fireDate(from: request) {
-                        scheduled = (dueEpoch, fireDate)
-                    }
                     if error == nil,
                        let winback = WinbackPayload.push(from: request.content.userInfo) {
                         DispatchQueue.main.async { WinbackStorage.reportScheduled(winback.slot) }
                     }
                     if let error {
                         errorReporter.reportOnce(error)
+                    }
+                    let scheduled = error == nil ? Self.firstReminder(in: request) : nil
+                    if let all = adds.withLock({ $0.finishOne(scheduled) }) {
+                        Self.onMain { Self.recordScheduled(all, store: store, calendar: calendar) }
                     }
                 }
             }
@@ -916,6 +905,17 @@ final class NotificationManager {
             remaining -= 1
             return remaining == 0 && !scheduled.isEmpty ? scheduled : nil
         }
+    }
+
+    /// The due day and fire time of a first reminder (base or new pack), nil for any other request.
+    private static func firstReminder(in request: UNNotificationRequest) -> (dueDayEpoch: Int, fireDate: Date)? {
+        let firstReminderKinds: [ReminderSchedulePlanner.DueReminderKind] = [.base, .newPack]
+        guard firstReminderKinds.map(\.rawValue).contains(
+            request.content.userInfo[PayloadKey.requestKind] as? String ?? ""
+        ),
+            let dueEpoch = request.content.userInfo[PayloadKey.dueDayEpoch] as? Int,
+            let fireDate = Self.fireDate(from: request) else { return nil }
+        return (dueEpoch, fireDate)
     }
 
     private static func recordScheduled(
