@@ -214601,270 +214601,270 @@
       }
     },
     "reminder_sound.test.waiting": {
-      "comment": "The test button while the test notification is on its way; it arrives five seconds after the tap [notification]",
+      "comment": "The test button while the test notification is on its way; it arrives about a second after the tap [notification]",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Coming in 5 seconds…"
+            "value": "On its way…"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arriva tra 5 secondi…"
+            "value": "Sta arrivando…"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kommt in 5 Sekunden…"
+            "value": "Ist unterwegs…"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arrive dans 5 secondes…"
+            "value": "Ça arrive…"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Llega en 5 segundos…"
+            "value": "Está en camino…"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chega em 5 segundos…"
+            "value": "Está a caminho…"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Komt over 5 seconden…"
+            "value": "Komt eraan…"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kommer om 5 sekunder…"
+            "value": "På väg…"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kommer om 5 sekunder…"
+            "value": "På vej…"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kommer om 5 sekunder…"
+            "value": "På vei…"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tulee 5 sekunnin päästä…"
+            "value": "Tulossa…"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chega daqui a 5 segundos…"
+            "value": "Está a caminho…"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arriba d’aquí a 5 segons…"
+            "value": "Està en camí…"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przyjdzie za 5 sekund…"
+            "value": "Już w drodze…"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dorazí za 5 sekund…"
+            "value": "Už je na cestě…"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Придёт через 5 секунд…"
+            "value": "Уже в пути…"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Прийде за 5 секунд…"
+            "value": "Вже в дорозі…"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "5秒後に届きます…"
+            "value": "まもなく届きます…"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "5초 후에 와요…"
+            "value": "곧 와요…"
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tiba dalam 5 saat…"
+            "value": "Sedang dihantar…"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vine în 5 secunde…"
+            "value": "Vine imediat…"
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Príde o 5 sekúnd…"
+            "value": "Už je na ceste…"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "จะมาใน 5 วินาที…"
+            "value": "กำลังมา…"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "5 秒后送达…"
+            "value": "马上送达…"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "5 सेकंड में आ रहा है…"
+            "value": "आ रहा है…"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stiže za 5 sekundi…"
+            "value": "Stiže…"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "5 másodperc múlva jön…"
+            "value": "Már úton van…"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "5 saniye içinde geliyor…"
+            "value": "Geliyor…"
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "5 வினாடிகளில் வரும்…"
+            "value": "வருகிறது…"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Datang dalam 5 detik…"
+            "value": "Sedang dikirim…"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "يصل خلال 5 ثوانٍ…"
+            "value": "في الطريق إليك…"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sẽ đến sau 5 giây…"
+            "value": "Đang đến…"
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "5 সেকেন্ডে আসছে…"
+            "value": "আসছে…"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "5 سیکنڈ میں آ رہا ہے…"
+            "value": "آ رہا ہے…"
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pride čez 5 sekund…"
+            "value": "Je na poti…"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Έρχεται σε 5 δευτερόλεπτα…"
+            "value": "Έρχεται…"
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "5 సెకన్లలో వస్తుంది…"
+            "value": "వస్తోంది…"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "5 秒後送達…"
+            "value": "馬上送達…"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "5 સેકન્ડમાં આવે છે…"
+            "value": "આવી રહ્યું છે…"
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "5 ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಬರುತ್ತದೆ…"
+            "value": "ಬರುತ್ತಿದೆ…"
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "5 സെക്കൻഡിൽ വരും…"
+            "value": "വരുന്നു…"
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "5 सेकंदांत येत आहे…"
+            "value": "येत आहे…"
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "5 ସେକେଣ୍ଡରେ ଆସୁଛି…"
+            "value": "ଆସୁଛି…"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "5 ਸਕਿੰਟਾਂ ਵਿੱਚ ਆ ਰਿਹਾ ਹੈ…"
+            "value": "ਆ ਰਿਹਾ ਹੈ…"
           }
         }
       }

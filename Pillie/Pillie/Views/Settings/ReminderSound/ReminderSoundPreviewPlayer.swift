@@ -8,7 +8,8 @@ import Observation
 import os
 
 /// Plays one sound at a time in the Reminder sound sheet. The session is
-/// `.ambient`, so the silent switch mutes it and music keeps playing under it.
+/// `.playback`, so a preview plays with the silent switch on, the way someone picking a sound
+/// expects. It mixes with others, so music keeps playing under it.
 ///
 /// Starting a sound waits on the audio server, about 150 ms the first time in a launch, so the
 /// sound starts on a queue of its own: the row shows it playing at once and the tap never waits.
@@ -60,6 +61,13 @@ final class ReminderSoundPreviewPlayer {
         playingFile = nil
     }
 
+    /// The sheet is closing. The session goes back to how the rest of the app expects it,
+    /// so `.playback` does not outlive the previews.
+    func close() {
+        stop()
+        output.rest()
+    }
+
     private func start(_ url: URL, label: String) {
         generation += 1
         let started = generation
@@ -86,7 +94,7 @@ private nonisolated final class PreviewOutput: @unchecked Sendable {
     func warmUp(with url: URL) {
         queue.async {
             do {
-                try AVAudioSession.sharedInstance().setCategory(.ambient)
+                try Self.setPlaybackCategory()
                 _ = try AVAudioPlayer(contentsOf: url).prepareToPlay()
             } catch {
                 os_log(.error, "Pillie reminder sound warm-up failed: %{public}@", error.localizedDescription)
@@ -100,7 +108,7 @@ private nonisolated final class PreviewOutput: @unchecked Sendable {
             player?.stop()
             player = nil
             do {
-                try AVAudioSession.sharedInstance().setCategory(.ambient)
+                try Self.setPlaybackCategory()
                 try AVAudioSession.sharedInstance().setActive(true)
                 let player = try AVAudioPlayer(contentsOf: url)
                 guard player.play() else {
@@ -126,5 +134,21 @@ private nonisolated final class PreviewOutput: @unchecked Sendable {
             player?.stop()
             player = nil
         }
+    }
+
+    func rest() {
+        queue.async {
+            do {
+                try AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+                try AVAudioSession.sharedInstance().setCategory(.ambient)
+            } catch {
+                os_log(.error, "Pillie reminder sound preview could not rest the session: %{public}@", error.localizedDescription)
+            }
+        }
+    }
+
+    /// Warm-up and play share one category, so the first preview sounds like the rest.
+    private static func setPlaybackCategory() throws {
+        try AVAudioSession.sharedInstance().setCategory(.playback, options: .mixWithOthers)
     }
 }
