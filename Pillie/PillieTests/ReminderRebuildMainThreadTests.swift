@@ -30,12 +30,19 @@ final class ReminderRebuildMainThreadTests: XCTestCase {
         let store = try makeStore()
         let center = InMemoryNotificationCenter(callbackQueue: DispatchQueue(label: "ReminderRebuildMainThreadTests.center"))
         let manager = KeptNotificationManager.make(center: center, hasPlusAccess: { false })
+        // The first reminder of each due day, a new pack's included: the ones the ledger records.
         let baseReminders = {
-            center.pending.filter { $0.content.userInfo["requestKind"] as? String == "base" }.count
+            center.pending.filter {
+                ["base", "newPack"].contains($0.content.userInfo["requestKind"] as? String ?? "")
+            }.count
         }
 
         manager.rescheduleFromStore(store)
-        drainMainQueue(until: { center.isIdle && baseReminders() > 0 && store.statusReads > baseReminders() })
+        // The ledger is written once, after the last reminder is in.
+        drainMainQueue(until: {
+            center.isIdle && baseReminders() > 0
+                && ServedBaseReminderLedger.load().fireEpochByDueDayEpoch.count == baseReminders()
+        })
 
         XCTAssertGreaterThan(baseReminders(), 0)
         XCTAssertEqual(store.statusReadsOffMain, 0, "PillStore was read off the main thread")

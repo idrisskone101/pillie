@@ -142,12 +142,8 @@ struct ReminderSoundAddFlowLayer: View {
             }
             return
         }
-        // The next turn of the run loop: the screen is built by then, so the first frame of
-        // the movement only draws (MOTION.md rule 7).
-        DispatchQueue.main.async {
-            withAnimation(PillieMotion.animation(for: .surfaceOpen)) { motion.addGrown = true }
-            motion.addShown = true
-        }
+        withAnimation(PillieMotion.animation(for: .surfaceOpen)) { motion.addGrown = true }
+        motion.addShown = true
     }
 
     private func closeAdd() {
@@ -191,10 +187,8 @@ struct ReminderSoundAddFlowLayer: View {
             }
             return
         }
-        DispatchQueue.main.async {
-            withAnimation(PillieMotion.animation(for: .surfaceOpen)) { motion.detailGrown = true }
-            motion.detailShown = true
-        }
+        withAnimation(PillieMotion.animation(for: .surfaceOpen)) { motion.detailGrown = true }
+        motion.detailShown = true
     }
 
     private func closeDetail() {

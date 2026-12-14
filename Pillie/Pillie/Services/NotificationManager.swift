@@ -846,9 +846,18 @@ final class NotificationManager {
                 self.center.removePendingNotificationRequests(withIdentifiers: diff.stalePendingIDs)
             }
 
-            for id in diff.missingRequestIDs + rewordedIDs {
-                guard let request = newRequestByID[id] else { continue }
+            // The ledger is written once, when the last reminder is in. A write per reminder
+            // was thirty main-thread saves in a row, under whatever the tap was animating.
+            let requestsToAdd = (diff.missingRequestIDs + rewordedIDs).compactMap { newRequestByID[$0] }
+            let adds = OSAllocatedUnfairLock(initialState: PendingAdds(remaining: requestsToAdd.count))
+            for request in requestsToAdd {
                 self.center.add(request) { error in
+                    var scheduled: (dueDayEpoch: Int, fireDate: Date)?
+                    defer {
+                        if let all = adds.withLock({ $0.finishOne(scheduled) }) {
+                            Self.onMain { Self.recordScheduled(all, store: store, calendar: calendar) }
+                        }
+                    }
                     let firstReminderKinds: [ReminderSchedulePlanner.DueReminderKind] = [.base, .newPack]
                     if error == nil,
                        firstReminderKinds.map(\.rawValue).contains(
@@ -856,26 +865,7 @@ final class NotificationManager {
                        ),
                        let dueEpoch = request.content.userInfo[PayloadKey.dueDayEpoch] as? Int,
                        let fireDate = Self.fireDate(from: request) {
-                        Self.onMain {
-                            var ledger = ServedBaseReminderLedger.load()
-                            ledger.recordScheduled(dueDayEpoch: dueEpoch, fireDate: fireDate)
-                            let candidateDates = DoseScheduleEngine.nextDueActions(
-                                from: Date(),
-                                limit: ReminderSchedulePlanner.dueScanLimit,
-                                pack: store.pack
-                            ).map(\.date)
-                            let takenEpochs = Set(
-                                store.statusesByEpochDay(for: candidateDates).compactMap { epoch, status in
-                                    status == .taken ? epoch : nil
-                                }
-                            )
-                            ledger.prune(
-                                takenDueDayEpochs: takenEpochs,
-                                todayStart: calendar.startOfDay(for: store.today),
-                                calendar: calendar
-                            )
-                            ledger.save()
-                        }
+                        scheduled = (dueEpoch, fireDate)
                     }
                     if error == nil,
                        let winback = WinbackPayload.push(from: request.content.userInfo) {
@@ -913,6 +903,46 @@ final class NotificationManager {
                 }
             }
         }
+    }
+
+    /// The reminders one rebuild is still adding, and the first reminders that went in.
+    private struct PendingAdds {
+        var remaining: Int
+        var scheduled: [(dueDayEpoch: Int, fireDate: Date)] = []
+
+        /// The whole batch once the last add has answered, nil until then.
+        mutating func finishOne(_ reminder: (dueDayEpoch: Int, fireDate: Date)?) -> [(dueDayEpoch: Int, fireDate: Date)]? {
+            if let reminder { scheduled.append(reminder) }
+            remaining -= 1
+            return remaining == 0 && !scheduled.isEmpty ? scheduled : nil
+        }
+    }
+
+    private static func recordScheduled(
+        _ scheduled: [(dueDayEpoch: Int, fireDate: Date)],
+        store: PillStore,
+        calendar: Calendar
+    ) {
+        var ledger = ServedBaseReminderLedger.load()
+        for reminder in scheduled {
+            ledger.recordScheduled(dueDayEpoch: reminder.dueDayEpoch, fireDate: reminder.fireDate)
+        }
+        let candidateDates = DoseScheduleEngine.nextDueActions(
+            from: Date(),
+            limit: ReminderSchedulePlanner.dueScanLimit,
+            pack: store.pack
+        ).map(\.date)
+        let takenEpochs = Set(
+            store.statusesByEpochDay(for: candidateDates).compactMap { epoch, status in
+                status == .taken ? epoch : nil
+            }
+        )
+        ledger.prune(
+            takenDueDayEpochs: takenEpochs,
+            todayStart: calendar.startOfDay(for: store.today),
+            calendar: calendar
+        )
+        ledger.save()
     }
 
     /// UNUserNotificationCenter answers on a background queue, and PillStore, its models,
