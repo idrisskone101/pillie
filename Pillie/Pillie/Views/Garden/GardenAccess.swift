@@ -8,4 +8,8 @@ enum GardenAccess: Equatable {
     init(switchIsOn: Bool, isHidden: Bool, hasPlus: Bool) {
         self = !switchIsOn || isHidden ? .off : hasPlus ? .open : .locked
     }
+
+    init(garden: Garden, switchIsOn: Bool = GardenSwitch.isOn) {
+        self.init(switchIsOn: switchIsOn, isHidden: garden.isHidden, hasPlus: !garden.isLocked)
+    }
 }

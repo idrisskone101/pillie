@@ -149,6 +149,11 @@ a footer with Restore purchases, Terms and Privacy. The board is a
   the same links show the two-fade path.
 - `flows/paywall-trial-end-link.flow` opens the hard and the closable trial-end
   walls from Home through `/trial-end-paywall`, with no developer menu.
+- `flows/paywall-trial-garden.flow` — a hard-paywall trial names the garden
+  when it has living plants: the trial-end wall gets the garden subtitle, a
+  third tile "plants growing" and the line under the tiles, and the paywall
+  opened during the trial gets a fourth chip. Its last shot resets the garden
+  and shows today's wall unchanged.
 - `flows/paywall-extend-offer.flow` (ENG-172, ENG-325) — the trial-end wall
   offers 7 more days free once per device (Keychain), after a cancelled Apple
   sheet or an empty restore. The card reads the custom `extend` package from

@@ -20704,6 +20704,5434 @@
           }
         }
       }
+    },
+    "notification.trial_expiry.day10.hard.garden.body": {
+      "comment": "Reverse Trial day-10 warning; hard-paywall terms, garden has living plants; %lld = living plants [paywall]",
+      "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تنتهي تجربتك بعد 5 أيام. بعدها تتوقف تذكيراتك اليومية وتتوقف نباتاتك الـ%lld مؤقتًا حتى تختاري اشتراكًا."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تنتهي تجربتك بعد 5 أيام. بعدها تتوقف تذكيراتك اليومية وتتوقف نبتتك مؤقتًا حتى تختاري اشتراكًا."
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تنتهي تجربتك بعد 5 أيام. بعدها تتوقف تذكيراتك اليومية وتتوقف نبتتاك مؤقتًا حتى تختاري اشتراكًا."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تنتهي تجربتك بعد 5 أيام. بعدها تتوقف تذكيراتك اليومية وتتوقف نباتاتك الـ%lld مؤقتًا حتى تختاري اشتراكًا."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تنتهي تجربتك بعد 5 أيام. بعدها تتوقف تذكيراتك اليومية وتتوقف نباتاتك الـ%lld مؤقتًا حتى تختاري اشتراكًا."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تنتهي تجربتك بعد 5 أيام. بعدها تتوقف تذكيراتك اليومية وتتوقف نباتاتك الـ%lld مؤقتًا حتى تختاري اشتراكًا."
+                }
+              }
+            }
+          }
+        },
+        "bn": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "5 দিন পর আপনার ট্রায়াল শেষ হবে। এরপর প্ল্যান বেছে না নেওয়া পর্যন্ত আপনার দৈনিক রিমাইন্ডার বন্ধ থাকবে এবং আপনার গাছটি থেমে থাকবে।"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "5 দিন পর আপনার ট্রায়াল শেষ হবে। এরপর প্ল্যান বেছে না নেওয়া পর্যন্ত আপনার দৈনিক রিমাইন্ডার বন্ধ থাকবে এবং আপনার %lld টি গাছ থেমে থাকবে।"
+                }
+              }
+            }
+          }
+        },
+        "ca": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La teva prova s’acaba d’aquí a 5 dies. Després, els recordatoris diaris s’aturen i la teva planta queda en pausa fins que triïs un pla."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La teva prova s’acaba d’aquí a 5 dies. Després, els recordatoris diaris s’aturen i les teves %lld plantes queden en pausa fins que triïs un pla."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La teva prova s’acaba d’aquí a 5 dies. Després, els recordatoris diaris s’aturen i les teves %lld plantes queden en pausa fins que triïs un pla."
+                }
+              }
+            }
+          }
+        },
+        "cs": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zkušební doba končí za 5 dní. Pak se denní připomínky zastaví a tvoje rostlina bude mít pauzu, dokud si nevybereš plán."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zkušební doba končí za 5 dní. Pak se denní připomínky zastaví a tvoje %lld rostliny budou mít pauzu, dokud si nevybereš plán."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zkušební doba končí za 5 dní. Pak se denní připomínky zastaví a %lld rostliny bude mít pauzu, dokud si nevybereš plán."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zkušební doba končí za 5 dní. Pak se denní připomínky zastaví a tvých %lld rostlin bude mít pauzu, dokud si nevybereš plán."
+                }
+              }
+            }
+          }
+        },
+        "da": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Din prøveperiode slutter om 5 dage. Derefter stopper dine daglige påmindelser, og din plante sættes på pause, indtil du vælger et abonnement."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Din prøveperiode slutter om 5 dage. Derefter stopper dine daglige påmindelser, og dine %lld planter sættes på pause, indtil du vælger et abonnement."
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Deine Testphase endet in 5 Tagen. Danach hören deine täglichen Erinnerungen auf und deine Pflanze pausiert, bis du einen Tarif wählst."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Deine Testphase endet in 5 Tagen. Danach hören deine täglichen Erinnerungen auf und deine %lld Pflanzen pausieren, bis du einen Tarif wählst."
+                }
+              }
+            }
+          }
+        },
+        "el": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Η δοκιμή σου τελειώνει σε 5 ημέρες. Μετά, οι καθημερινές υπενθυμίσεις σου σταματούν και το φυτό σου μπαίνει σε παύση μέχρι να διαλέξεις πρόγραμμα."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Η δοκιμή σου τελειώνει σε 5 ημέρες. Μετά, οι καθημερινές υπενθυμίσεις σου σταματούν και τα %lld φυτά σου μπαίνουν σε παύση μέχρι να διαλέξεις πρόγραμμα."
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Your trial ends in 5 days. After that, your daily reminders stop and your plant pauses until you pick a plan."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Your trial ends in 5 days. After that, your daily reminders stop and your %lld plants pause until you pick a plan."
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Tu prueba termina en 5 días. Después, tus recordatorios diarios se detienen y tu planta queda en pausa hasta que elijas un plan."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Tu prueba termina en 5 días. Después, tus recordatorios diarios se detienen y tus %lld plantas quedan en pausa hasta que elijas un plan."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Tu prueba termina en 5 días. Después, tus recordatorios diarios se detienen y tus %lld plantas quedan en pausa hasta que elijas un plan."
+                }
+              }
+            }
+          }
+        },
+        "fi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Kokeilusi päättyy 5 päivän kuluttua. Sen jälkeen päivittäiset muistutuksesi loppuvat ja kasvisi jää tauolle, kunnes valitset tilauksen."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Kokeilusi päättyy 5 päivän kuluttua. Sen jälkeen päivittäiset muistutuksesi loppuvat ja %lld kasviasi jää tauolle, kunnes valitset tilauksen."
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ton essai se termine dans 5 jours. Ensuite, tes rappels quotidiens s’arrêtent et ta plante se met en pause jusqu’à ce que tu choisisses une formule."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ton essai se termine dans 5 jours. Ensuite, tes rappels quotidiens s’arrêtent et tes %lld plantes se mettent en pause jusqu’à ce que tu choisisses une formule."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ton essai se termine dans 5 jours. Ensuite, tes rappels quotidiens s’arrêtent et tes %lld plantes se mettent en pause jusqu’à ce que tu choisisses une formule."
+                }
+              }
+            }
+          }
+        },
+        "gu": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "તમારો ટ્રાયલ 5 દિવસમાં પૂરો થશે. ત્યાર પછી તમે પ્લાન પસંદ ન કરો ત્યાં સુધી તમારાં રોજનાં રિમાઇન્ડર બંધ રહેશે અને તમારો છોડ થોભેલો રહેશે."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "તમારો ટ્રાયલ 5 દિવસમાં પૂરો થશે. ત્યાર પછી તમે પ્લાન પસંદ ન કરો ત્યાં સુધી તમારાં રોજનાં રિમાઇન્ડર બંધ રહેશે અને તમારા %lld છોડ થોભેલા રહેશે."
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "आपका ट्रायल 5 दिन में खत्म हो जाएगा। उसके बाद, प्लान चुनने तक आपके रोज़ के रिमाइंडर बंद रहेंगे और आपका पौधा रुका रहेगा।"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "आपका ट्रायल 5 दिन में खत्म हो जाएगा। उसके बाद, प्लान चुनने तक आपके रोज़ के रिमाइंडर बंद रहेंगे और आपके %lld पौधे रुके रहेंगे।"
+                }
+              }
+            }
+          }
+        },
+        "hr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Probno razdoblje završava za 5 dana. Nakon toga dnevni podsjetnici prestaju, a tvoja %lld biljka pauzira dok ne odabereš plan."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Probno razdoblje završava za 5 dana. Nakon toga dnevni podsjetnici prestaju, a tvoje %lld biljke pauziraju dok ne odabereš plan."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Probno razdoblje završava za 5 dana. Nakon toga dnevni podsjetnici prestaju, a tvojih %lld biljaka pauzira dok ne odabereš plan."
+                }
+              }
+            }
+          }
+        },
+        "hu": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "A próbaidőd 5 nap múlva lejár. Utána a napi emlékeztetőid leállnak, és a növényed szünetel, amíg nem választasz csomagot."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "A próbaidőd 5 nap múlva lejár. Utána a napi emlékeztetőid leállnak, és %lld növényed szünetel, amíg nem választasz csomagot."
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Masa uji cobamu berakhir dalam 5 hari. Setelah itu, pengingat harianmu berhenti dan %lld tanamanmu dijeda sampai kamu memilih paket."
+                }
+              }
+            }
+          }
+        },
+        "it": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La tua prova finisce tra 5 giorni. Poi i promemoria giornalieri si fermano e la tua pianta va in pausa finché non scegli un piano."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La tua prova finisce tra 5 giorni. Poi i promemoria giornalieri si fermano e le tue %lld piante vanno in pausa finché non scegli un piano."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La tua prova finisce tra 5 giorni. Poi i promemoria giornalieri si fermano e le tue %lld piante vanno in pausa finché non scegli un piano."
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "トライアルは5日後に終わります。その後は、プランを選ぶまで毎日のリマインダーが止まり、%lld株の植物もお休みします。"
+                }
+              }
+            }
+          }
+        },
+        "kn": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ನಿಮ್ಮ ಟ್ರಯಲ್ 5 ದಿನಗಳಲ್ಲಿ ಮುಗಿಯುತ್ತದೆ. ಅದರ ನಂತರ, ನೀವು ಯೋಜನೆಯನ್ನು ಆರಿಸುವವರೆಗೆ ನಿಮ್ಮ ದೈನಂದಿನ ಜ್ಞಾಪನೆಗಳು ನಿಲ್ಲುತ್ತವೆ ಮತ್ತು ನಿಮ್ಮ ಗಿಡ ವಿರಾಮದಲ್ಲಿರುತ್ತದೆ."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ನಿಮ್ಮ ಟ್ರಯಲ್ 5 ದಿನಗಳಲ್ಲಿ ಮುಗಿಯುತ್ತದೆ. ಅದರ ನಂತರ, ನೀವು ಯೋಜನೆಯನ್ನು ಆರಿಸುವವರೆಗೆ ನಿಮ್ಮ ದೈನಂದಿನ ಜ್ಞಾಪನೆಗಳು ನಿಲ್ಲುತ್ತವೆ ಮತ್ತು ನಿಮ್ಮ %lld ಗಿಡಗಳು ವಿರಾಮದಲ್ಲಿರುತ್ತವೆ."
+                }
+              }
+            }
+          }
+        },
+        "ko": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "체험 기간이 5일 후에 끝나요. 그 후에는 이용권을 선택할 때까지 매일 알림이 멈추고, 식물 %lld개도 잠시 멈춰요."
+                }
+              }
+            }
+          }
+        },
+        "ml": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "നിങ്ങളുടെ ട്രയൽ 5 ദിവസത്തിനുള്ളിൽ അവസാനിക്കും. അതിനുശേഷം, നിങ്ങൾ ഒരു പ്ലാൻ തിരഞ്ഞെടുക്കുന്നതുവരെ നിങ്ങളുടെ ദൈനംദിന റിമൈൻഡറുകൾ നിലയ്ക്കും, നിങ്ങളുടെ ചെടി നിർത്തിവെച്ചിരിക്കും."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "നിങ്ങളുടെ ട്രയൽ 5 ദിവസത്തിനുള്ളിൽ അവസാനിക്കും. അതിനുശേഷം, നിങ്ങൾ ഒരു പ്ലാൻ തിരഞ്ഞെടുക്കുന്നതുവരെ നിങ്ങളുടെ ദൈനംദിന റിമൈൻഡറുകൾ നിലയ്ക്കും, നിങ്ങളുടെ %lld ചെടികൾ നിർത്തിവെച്ചിരിക്കും."
+                }
+              }
+            }
+          }
+        },
+        "mr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "तुमचा ट्रायल 5 दिवसांत संपेल. त्यानंतर तुम्ही प्लॅन निवडेपर्यंत तुमचे रोजचे रिमाइंडर बंद राहतील आणि तुमचे रोप थांबलेले राहील."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "तुमचा ट्रायल 5 दिवसांत संपेल. त्यानंतर तुम्ही प्लॅन निवडेपर्यंत तुमचे रोजचे रिमाइंडर बंद राहतील आणि तुमची %lld रोपं थांबलेली राहतील."
+                }
+              }
+            }
+          }
+        },
+        "ms": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Percubaan anda tamat dalam 5 hari. Selepas itu, peringatan harian anda berhenti dan %lld pokok anda dijeda sehingga anda pilih pelan."
+                }
+              }
+            }
+          }
+        },
+        "nb": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Prøveperioden din slutter om 5 dager. Etter det stopper de daglige påminnelsene dine, og planten din settes på pause til du velger et abonnement."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Prøveperioden din slutter om 5 dager. Etter det stopper de daglige påminnelsene dine, og de %lld plantene dine settes på pause til du velger et abonnement."
+                }
+              }
+            }
+          }
+        },
+        "nl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Je proefperiode eindigt over 5 dagen. Daarna stoppen je dagelijkse herinneringen en staat je plant op pauze tot je een abonnement kiest."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Je proefperiode eindigt over 5 dagen. Daarna stoppen je dagelijkse herinneringen en staan je %lld planten op pauze tot je een abonnement kiest."
+                }
+              }
+            }
+          }
+        },
+        "or": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ଆପଣଙ୍କ ଟ୍ରାଏଲ 5 ଦିନ ପରେ ଶେଷ ହେବ। ତାପରେ ଆପଣ ଏକ ପ୍ଲାନ ନ ବାଛିବା ପର୍ଯ୍ୟନ୍ତ ଆପଣଙ୍କ ଦୈନିକ ରିମାଇଣ୍ଡର୍ ବନ୍ଦ ରହିବ ଏବଂ ଆପଣଙ୍କ ଗଛଟି ଅଟକି ରହିବ।"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ଆପଣଙ୍କ ଟ୍ରାଏଲ 5 ଦିନ ପରେ ଶେଷ ହେବ। ତାପରେ ଆପଣ ଏକ ପ୍ଲାନ ନ ବାଛିବା ପର୍ଯ୍ୟନ୍ତ ଆପଣଙ୍କ ଦୈନିକ ରିମାଇଣ୍ଡର୍ ବନ୍ଦ ରହିବ ଏବଂ ଆପଣଙ୍କ %lld ଟି ଗଛ ଅଟକି ରହିବ।"
+                }
+              }
+            }
+          }
+        },
+        "pa": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ਤੁਹਾਡਾ ਟ੍ਰਾਇਲ 5 ਦਿਨਾਂ ਵਿੱਚ ਖਤਮ ਹੋ ਜਾਵੇਗਾ। ਉਸ ਤੋਂ ਬਾਅਦ, ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਕੋਈ ਪਲਾਨ ਨਹੀਂ ਚੁਣਦੇ, ਤੁਹਾਡੇ ਰੋਜ਼ਾਨਾ ਰਿਮਾਈਂਡਰ ਬੰਦ ਰਹਿਣਗੇ ਅਤੇ ਤੁਹਾਡਾ ਬੂਟਾ ਰੁਕਿਆ ਰਹੇਗਾ।"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ਤੁਹਾਡਾ ਟ੍ਰਾਇਲ 5 ਦਿਨਾਂ ਵਿੱਚ ਖਤਮ ਹੋ ਜਾਵੇਗਾ। ਉਸ ਤੋਂ ਬਾਅਦ, ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਕੋਈ ਪਲਾਨ ਨਹੀਂ ਚੁਣਦੇ, ਤੁਹਾਡੇ ਰੋਜ਼ਾਨਾ ਰਿਮਾਈਂਡਰ ਬੰਦ ਰਹਿਣਗੇ ਅਤੇ ਤੁਹਾਡੇ %lld ਬੂਟੇ ਰੁਕੇ ਰਹਿਣਗੇ।"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Twój okres próbny kończy się za 5 dni. Potem codzienne przypomnienia się zatrzymają, a twoja roślina zostanie wstrzymana, dopóki nie wybierzesz planu."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Twój okres próbny kończy się za 5 dni. Potem codzienne przypomnienia się zatrzymają, a twoje %lld rośliny zostaną wstrzymane, dopóki nie wybierzesz planu."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Twój okres próbny kończy się za 5 dni. Potem codzienne przypomnienia się zatrzymają, a twoich %lld roślin zostanie wstrzymanych, dopóki nie wybierzesz planu."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Twój okres próbny kończy się za 5 dni. Potem codzienne przypomnienia się zatrzymają, a twoje %lld rośliny zostaną wstrzymane, dopóki nie wybierzesz planu."
+                }
+              }
+            }
+          }
+        },
+        "pt-BR": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Seu teste termina em 5 dias. Depois disso, seus lembretes diários param e sua planta fica em pausa até você escolher um plano."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Seu teste termina em 5 dias. Depois disso, seus lembretes diários param e suas %lld plantas ficam em pausa até você escolher um plano."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Seu teste termina em 5 dias. Depois disso, seus lembretes diários param e suas %lld plantas ficam em pausa até você escolher um plano."
+                }
+              }
+            }
+          }
+        },
+        "pt-PT": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "O teu teste termina daqui a 5 dias. Depois disso, os teus lembretes diários param e a tua planta fica em pausa até escolheres um plano."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "O teu teste termina daqui a 5 dias. Depois disso, os teus lembretes diários param e as tuas %lld plantas ficam em pausa até escolheres um plano."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "O teu teste termina daqui a 5 dias. Depois disso, os teus lembretes diários param e as tuas %lld plantas ficam em pausa até escolheres um plano."
+                }
+              }
+            }
+          }
+        },
+        "ro": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Proba ta se încheie în 5 zile. După aceea, mementourile zilnice se opresc și planta ta intră în pauză până alegi un plan."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Proba ta se încheie în 5 zile. După aceea, mementourile zilnice se opresc și cele %lld plante ale tale intră în pauză până alegi un plan."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Proba ta se încheie în 5 zile. După aceea, mementourile zilnice se opresc și cele %lld de plante ale tale intră în pauză până alegi un plan."
+                }
+              }
+            }
+          }
+        },
+        "ru": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Пробный период закончится через 5 дней. Потом ежедневные напоминания остановятся, а %lld растение в твоём саду встанет на паузу, пока ты не выберешь план."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Пробный период закончится через 5 дней. Потом ежедневные напоминания остановятся, а %lld растения в твоём саду встанут на паузу, пока ты не выберешь план."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Пробный период закончится через 5 дней. Потом ежедневные напоминания остановятся, а %lld растений в твоём саду встанут на паузу, пока ты не выберешь план."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Пробный период закончится через 5 дней. Потом ежедневные напоминания остановятся, а %lld растения в твоём саду встанут на паузу, пока ты не выберешь план."
+                }
+              }
+            }
+          }
+        },
+        "sk": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Skúšobné obdobie končí o 5 dní. Potom sa denné pripomienky zastavia a tvoja rastlina bude mať pauzu, kým si nevyberieš plán."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Skúšobné obdobie končí o 5 dní. Potom sa denné pripomienky zastavia a tvoje %lld rastliny budú mať pauzu, kým si nevyberieš plán."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Skúšobné obdobie končí o 5 dní. Potom sa denné pripomienky zastavia a %lld rastliny bude mať pauzu, kým si nevyberieš plán."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Skúšobné obdobie končí o 5 dní. Potom sa denné pripomienky zastavia a tvojich %lld rastlín bude mať pauzu, kým si nevyberieš plán."
+                }
+              }
+            }
+          }
+        },
+        "sl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Tvoj preizkus se konča čez 5 dni. Potem se dnevni opomniki ustavijo, tvoja %lld rastlina pa gre na premor, dokler ne izbereš paketa."
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Tvoj preizkus se konča čez 5 dni. Potem se dnevni opomniki ustavijo, tvoji %lld rastlini pa gresta na premor, dokler ne izbereš paketa."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Tvoj preizkus se konča čez 5 dni. Potem se dnevni opomniki ustavijo, tvoje %lld rastline pa gredo na premor, dokler ne izbereš paketa."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Tvoj preizkus se konča čez 5 dni. Potem se dnevni opomniki ustavijo, tvojih %lld rastlin pa gre na premor, dokler ne izbereš paketa."
+                }
+              }
+            }
+          }
+        },
+        "sv": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Din provperiod tar slut om 5 dagar. Sedan stoppar dina dagliga påminnelser och din växt pausas tills du väljer ett abonnemang."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Din provperiod tar slut om 5 dagar. Sedan stoppar dina dagliga påminnelser och dina %lld växter pausas tills du väljer ett abonnemang."
+                }
+              }
+            }
+          }
+        },
+        "ta": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "உங்கள் சோதனைக்காலம் 5 நாட்களில் முடிகிறது. அதன் பிறகு, நீங்கள் ஒரு திட்டத்தைத் தேர்ந்தெடுக்கும் வரை உங்கள் தினசரி நினைவூட்டல்கள் நின்றுவிடும், உங்கள் செடி இடைநிறுத்தத்தில் இருக்கும்."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "உங்கள் சோதனைக்காலம் 5 நாட்களில் முடிகிறது. அதன் பிறகு, நீங்கள் ஒரு திட்டத்தைத் தேர்ந்தெடுக்கும் வரை உங்கள் தினசரி நினைவூட்டல்கள் நின்றுவிடும், உங்கள் %lld செடிகள் இடைநிறுத்தத்தில் இருக்கும்."
+                }
+              }
+            }
+          }
+        },
+        "te": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "మీ ట్రయల్ 5 రోజుల్లో ముగుస్తుంది. ఆ తర్వాత, మీరు ప్లాన్ ఎంచుకునే వరకు మీ రోజువారీ రిమైండర్లు ఆగిపోతాయి, మీ మొక్క విరామంలో ఉంటుంది."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "మీ ట్రయల్ 5 రోజుల్లో ముగుస్తుంది. ఆ తర్వాత, మీరు ప్లాన్ ఎంచుకునే వరకు మీ రోజువారీ రిమైండర్లు ఆగిపోతాయి, మీ %lld మొక్కలు విరామంలో ఉంటాయి."
+                }
+              }
+            }
+          }
+        },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ช่วงทดลองจะจบในอีก 5 วัน หลังจากนั้นการแจ้งเตือนประจำวันจะหยุด และต้นไม้ %lld ต้นของคุณจะหยุดพักไว้จนกว่าคุณจะเลือกแพ็กเกจ"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Denemen 5 gün sonra bitiyor. Sonrasında, bir plan seçene kadar günlük hatırlatmaların durur ve bitkin duraklatılır."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Denemen 5 gün sonra bitiyor. Sonrasında, bir plan seçene kadar günlük hatırlatmaların durur ve %lld bitkin duraklatılır."
+                }
+              }
+            }
+          }
+        },
+        "uk": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Пробний період закінчиться через 5 днів. Потім щоденні нагадування зупиняться, а %lld рослина у твоєму саду стане на паузу, доки ти не обереш план."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Пробний період закінчиться через 5 днів. Потім щоденні нагадування зупиняться, а %lld рослини у твоєму саду стануть на паузу, доки ти не обереш план."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Пробний період закінчиться через 5 днів. Потім щоденні нагадування зупиняться, а %lld рослин у твоєму саду стануть на паузу, доки ти не обереш план."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Пробний період закінчиться через 5 днів. Потім щоденні нагадування зупиняться, а %lld рослини у твоєму саду стануть на паузу, доки ти не обереш план."
+                }
+              }
+            }
+          }
+        },
+        "ur": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "آپ کا ٹرائل 5 دن میں ختم ہو جائے گا۔ اس کے بعد پلان چننے تک آپ کی روزانہ کی یاد دہانیاں بند رہیں گی اور آپ کا پودا رکا رہے گا۔"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "آپ کا ٹرائل 5 دن میں ختم ہو جائے گا۔ اس کے بعد پلان چننے تک آپ کی روزانہ کی یاد دہانیاں بند رہیں گی اور آپ کے %lld پودے رکے رہیں گے۔"
+                }
+              }
+            }
+          }
+        },
+        "vi": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Thời gian dùng thử của bạn sẽ kết thúc trong 5 ngày nữa. Sau đó, lời nhắc hàng ngày của bạn sẽ dừng và %lld cây của bạn sẽ tạm dừng cho đến khi bạn chọn một gói."
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "试用将在 5 天后结束。之后，在你选择方案前，每日提醒会停止，你的 %lld 株植物也会暂停。"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hant": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "試用將在 5 天後結束。之後，在你選擇方案前，每日提醒會停止，你的 %lld 株植物也會暫停。"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "notification.trial_expiry.day13.hard.garden.body": {
+      "comment": "Reverse Trial day-13 warning; hard-paywall terms, garden has living plants; %lld = living plants [paywall]",
+      "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تنتهي تجربتك مساء الغد، فتتوقف تذكيراتك اليومية وتتوقف نباتاتك الـ%lld مؤقتًا معها. اختاري اشتراكًا ليستمر كل شيء."
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تنتهي تجربتك مساء الغد، فتتوقف تذكيراتك اليومية وتتوقف نبتتك مؤقتًا معها. اختاري اشتراكًا ليستمر كل شيء."
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تنتهي تجربتك مساء الغد، فتتوقف تذكيراتك اليومية وتتوقف نبتتاك مؤقتًا معها. اختاري اشتراكًا ليستمر كل شيء."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تنتهي تجربتك مساء الغد، فتتوقف تذكيراتك اليومية وتتوقف نباتاتك الـ%lld مؤقتًا معها. اختاري اشتراكًا ليستمر كل شيء."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تنتهي تجربتك مساء الغد، فتتوقف تذكيراتك اليومية وتتوقف نباتاتك الـ%lld مؤقتًا معها. اختاري اشتراكًا ليستمر كل شيء."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تنتهي تجربتك مساء الغد، فتتوقف تذكيراتك اليومية وتتوقف نباتاتك الـ%lld مؤقتًا معها. اختاري اشتراكًا ليستمر كل شيء."
+                }
+              }
+            }
+          }
+        },
+        "bn": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "আপনার ট্রায়াল আগামীকাল রাতে শেষ হবে। তার সঙ্গে আপনার দৈনিক রিমাইন্ডার বন্ধ হয়ে যাবে এবং আপনার গাছটিও থেমে থাকবে। সবকিছু চালু রাখতে একটি প্ল্যান বেছে নিন।"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "আপনার ট্রায়াল আগামীকাল রাতে শেষ হবে। তার সঙ্গে আপনার দৈনিক রিমাইন্ডার বন্ধ হয়ে যাবে এবং আপনার %lld টি গাছও থেমে থাকবে। সবকিছু চালু রাখতে একটি প্ল্যান বেছে নিন।"
+                }
+              }
+            }
+          }
+        },
+        "ca": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La teva prova s’acaba demà a la nit. Els recordatoris diaris s’aturen i la teva planta queda en pausa amb ella. Tria un pla perquè tot continuï."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La teva prova s’acaba demà a la nit. Els recordatoris diaris s’aturen i les teves %lld plantes queden en pausa amb ella. Tria un pla perquè tot continuï."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La teva prova s’acaba demà a la nit. Els recordatoris diaris s’aturen i les teves %lld plantes queden en pausa amb ella. Tria un pla perquè tot continuï."
+                }
+              }
+            }
+          }
+        },
+        "cs": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zkušební doba končí zítra večer. S ní skončí denní připomínky a tvoje rostlina bude mít pauzu. Vyber si plán, ať vše pokračuje."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zkušební doba končí zítra večer. S ní skončí denní připomínky a tvoje %lld rostliny budou mít pauzu. Vyber si plán, ať vše pokračuje."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zkušební doba končí zítra večer. S ní skončí denní připomínky a %lld rostliny bude mít pauzu. Vyber si plán, ať vše pokračuje."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Zkušební doba končí zítra večer. S ní skončí denní připomínky a tvých %lld rostlin bude mít pauzu. Vyber si plán, ať vše pokračuje."
+                }
+              }
+            }
+          }
+        },
+        "da": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Din prøveperiode slutter i morgen aften. Dine daglige påmindelser stopper, og din plante sættes på pause samtidig. Vælg et abonnement for at holde det hele i gang."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Din prøveperiode slutter i morgen aften. Dine daglige påmindelser stopper, og dine %lld planter sættes på pause samtidig. Vælg et abonnement for at holde det hele i gang."
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Deine Testphase endet morgen Abend. Damit enden deine täglichen Erinnerungen, und deine Pflanze pausiert. Wähl einen Tarif, damit es weitergeht."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Deine Testphase endet morgen Abend. Damit enden deine täglichen Erinnerungen, und deine %lld Pflanzen pausieren. Wähl einen Tarif, damit es weitergeht."
+                }
+              }
+            }
+          }
+        },
+        "el": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Η δοκιμή σου τελειώνει αύριο το βράδυ. Μαζί της σταματούν οι καθημερινές υπενθυμίσεις σου και το φυτό σου μπαίνει σε παύση. Διάλεξε πρόγραμμα για να συνεχίσουν όλα."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Η δοκιμή σου τελειώνει αύριο το βράδυ. Μαζί της σταματούν οι καθημερινές υπενθυμίσεις σου και τα %lld φυτά σου μπαίνουν σε παύση. Διάλεξε πρόγραμμα για να συνεχίσουν όλα."
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Your trial ends tomorrow night. Your daily reminders stop and your plant pauses with it. Pick a plan to keep them going."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Your trial ends tomorrow night. Your daily reminders stop and your %lld plants pause with it. Pick a plan to keep them going."
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Tu prueba termina mañana por la noche. Con ella se detienen tus recordatorios diarios y tu planta queda en pausa. Elige un plan para que todo siga."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Tu prueba termina mañana por la noche. Con ella se detienen tus recordatorios diarios y tus %lld plantas quedan en pausa. Elige un plan para que todo siga."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Tu prueba termina mañana por la noche. Con ella se detienen tus recordatorios diarios y tus %lld plantas quedan en pausa. Elige un plan para que todo siga."
+                }
+              }
+            }
+          }
+        },
+        "fi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Kokeilusi päättyy huomenna illalla. Samalla päivittäiset muistutuksesi loppuvat ja kasvisi jää tauolle. Valitse tilaus, niin kaikki jatkuu."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Kokeilusi päättyy huomenna illalla. Samalla päivittäiset muistutuksesi loppuvat ja %lld kasviasi jää tauolle. Valitse tilaus, niin kaikki jatkuu."
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ton essai se termine demain soir. Tes rappels quotidiens s’arrêtent et ta plante se met en pause avec lui. Choisis une formule pour que tout continue."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ton essai se termine demain soir. Tes rappels quotidiens s’arrêtent et tes %lld plantes se mettent en pause avec lui. Choisis une formule pour que tout continue."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ton essai se termine demain soir. Tes rappels quotidiens s’arrêtent et tes %lld plantes se mettent en pause avec lui. Choisis une formule pour que tout continue."
+                }
+              }
+            }
+          }
+        },
+        "gu": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "તમારો ટ્રાયલ આવતીકાલે રાત્રે પૂરો થશે. તેની સાથે તમારાં રોજનાં રિમાઇન્ડર બંધ થઈ જશે અને તમારો છોડ પણ થોભેલો રહેશે. બધું ચાલુ રાખવા પ્લાન પસંદ કરો."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "તમારો ટ્રાયલ આવતીકાલે રાત્રે પૂરો થશે. તેની સાથે તમારાં રોજનાં રિમાઇન્ડર બંધ થઈ જશે અને તમારા %lld છોડ પણ થોભેલા રહેશે. બધું ચાલુ રાખવા પ્લાન પસંદ કરો."
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "आपका ट्रायल कल रात खत्म हो रहा है। उसके साथ आपके रोज़ के रिमाइंडर रुक जाएँगे और आपका पौधा भी रुका रहेगा। सब कुछ जारी रखने के लिए कोई प्लान चुनें।"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "आपका ट्रायल कल रात खत्म हो रहा है। उसके साथ आपके रोज़ के रिमाइंडर रुक जाएँगे और आपके %lld पौधे भी रुके रहेंगे। सब कुछ जारी रखने के लिए कोई प्लान चुनें।"
+                }
+              }
+            }
+          }
+        },
+        "hr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Probno razdoblje završava sutra navečer. S njim prestaju tvoji dnevni podsjetnici, a tvoja %lld biljka pauzira. Odaberi plan da sve ide dalje."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Probno razdoblje završava sutra navečer. S njim prestaju tvoji dnevni podsjetnici, a tvoje %lld biljke pauziraju. Odaberi plan da sve ide dalje."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Probno razdoblje završava sutra navečer. S njim prestaju tvoji dnevni podsjetnici, a tvojih %lld biljaka pauzira. Odaberi plan da sve ide dalje."
+                }
+              }
+            }
+          }
+        },
+        "hu": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "A próbaidőd holnap este lejár. Vele együtt leállnak a napi emlékeztetőid, és a növényed szünetel. Válassz csomagot, hogy minden folytatódjon."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "A próbaidőd holnap este lejár. Vele együtt leállnak a napi emlékeztetőid, és %lld növényed szünetel. Válassz csomagot, hogy minden folytatódjon."
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Masa uji cobamu berakhir besok malam. Pengingat harianmu ikut berhenti dan %lld tanamanmu dijeda. Pilih paket supaya semuanya tetap jalan."
+                }
+              }
+            }
+          }
+        },
+        "it": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La tua prova finisce domani sera. Con lei si fermano i promemoria giornalieri e la tua pianta va in pausa. Scegli un piano per andare avanti."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La tua prova finisce domani sera. Con lei si fermano i promemoria giornalieri e le tue %lld piante vanno in pausa. Scegli un piano per andare avanti."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La tua prova finisce domani sera. Con lei si fermano i promemoria giornalieri e le tue %lld piante vanno in pausa. Scegli un piano per andare avanti."
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "トライアルは明日の夜に終わります。毎日のリマインダーが止まり、%lld株の植物もお休みに入ります。続けるには、プランを選んでください。"
+                }
+              }
+            }
+          }
+        },
+        "kn": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ನಿಮ್ಮ ಟ್ರಯಲ್ ನಾಳೆ ರಾತ್ರಿ ಮುಗಿಯುತ್ತದೆ. ಅದರೊಂದಿಗೆ ನಿಮ್ಮ ದೈನಂದಿನ ಜ್ಞಾಪನೆಗಳು ನಿಲ್ಲುತ್ತವೆ ಮತ್ತು ನಿಮ್ಮ ಗಿಡವೂ ವಿರಾಮದಲ್ಲಿರುತ್ತದೆ. ಎಲ್ಲವೂ ಮುಂದುವರಿಯಲು ಯೋಜನೆಯನ್ನು ಆರಿಸಿ."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ನಿಮ್ಮ ಟ್ರಯಲ್ ನಾಳೆ ರಾತ್ರಿ ಮುಗಿಯುತ್ತದೆ. ಅದರೊಂದಿಗೆ ನಿಮ್ಮ ದೈನಂದಿನ ಜ್ಞಾಪನೆಗಳು ನಿಲ್ಲುತ್ತವೆ ಮತ್ತು ನಿಮ್ಮ %lld ಗಿಡಗಳೂ ವಿರಾಮದಲ್ಲಿರುತ್ತವೆ. ಎಲ್ಲವೂ ಮುಂದುವರಿಯಲು ಯೋಜನೆಯನ್ನು ಆರಿಸಿ."
+                }
+              }
+            }
+          }
+        },
+        "ko": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "체험 기간이 내일 밤에 끝나요. 매일 알림이 멈추고 식물 %lld개도 함께 잠시 멈춰요. 계속 이어가려면 이용권을 선택하세요."
+                }
+              }
+            }
+          }
+        },
+        "ml": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "നിങ്ങളുടെ ട്രയൽ നാളെ രാത്രി അവസാനിക്കും. അതോടൊപ്പം നിങ്ങളുടെ ദൈനംദിന റിമൈൻഡറുകൾ നിലയ്ക്കും, നിങ്ങളുടെ ചെടിയും നിർത്തിവെച്ചിരിക്കും. എല്ലാം തുടരാൻ ഒരു പ്ലാൻ തിരഞ്ഞെടുക്കൂ."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "നിങ്ങളുടെ ട്രയൽ നാളെ രാത്രി അവസാനിക്കും. അതോടൊപ്പം നിങ്ങളുടെ ദൈനംദിന റിമൈൻഡറുകൾ നിലയ്ക്കും, നിങ്ങളുടെ %lld ചെടികളും നിർത്തിവെച്ചിരിക്കും. എല്ലാം തുടരാൻ ഒരു പ്ലാൻ തിരഞ്ഞെടുക്കൂ."
+                }
+              }
+            }
+          }
+        },
+        "mr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "तुमचा ट्रायल उद्या रात्री संपेल. त्यासोबत तुमचे रोजचे रिमाइंडर थांबतील आणि तुमचे रोपही थांबलेले राहील. सगळं सुरू ठेवण्यासाठी प्लॅन निवडा."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "तुमचा ट्रायल उद्या रात्री संपेल. त्यासोबत तुमचे रोजचे रिमाइंडर थांबतील आणि तुमची %lld रोपंही थांबलेली राहतील. सगळं सुरू ठेवण्यासाठी प्लॅन निवडा."
+                }
+              }
+            }
+          }
+        },
+        "ms": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Percubaan anda tamat esok malam. Peringatan harian anda turut berhenti dan %lld pokok anda dijeda. Pilih pelan supaya semuanya terus berjalan."
+                }
+              }
+            }
+          }
+        },
+        "nb": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Prøveperioden din slutter i morgen kveld. De daglige påminnelsene dine stopper, og planten din settes på pause samtidig. Velg et abonnement for å holde alt i gang."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Prøveperioden din slutter i morgen kveld. De daglige påminnelsene dine stopper, og de %lld plantene dine settes på pause samtidig. Velg et abonnement for å holde alt i gang."
+                }
+              }
+            }
+          }
+        },
+        "nl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Je proefperiode eindigt morgenavond. Dan stoppen je dagelijkse herinneringen en gaat je plant op pauze. Kies een abonnement zodat alles doorgaat."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Je proefperiode eindigt morgenavond. Dan stoppen je dagelijkse herinneringen en gaan je %lld planten op pauze. Kies een abonnement zodat alles doorgaat."
+                }
+              }
+            }
+          }
+        },
+        "or": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ଆପଣଙ୍କ ଟ୍ରାଏଲ ଆସନ୍ତାକାଲି ରାତିରେ ଶେଷ ହେବ। ତା ସହିତ ଆପଣଙ୍କ ଦୈନିକ ରିମାଇଣ୍ଡର୍ ବନ୍ଦ ହୋଇଯିବ ଏବଂ ଆପଣଙ୍କ ଗଛଟି ମଧ୍ୟ ଅଟକି ରହିବ। ସବୁକିଛି ଜାରି ରଖିବାକୁ ଏକ ପ୍ଲାନ ବାଛନ୍ତୁ।"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ଆପଣଙ୍କ ଟ୍ରାଏଲ ଆସନ୍ତାକାଲି ରାତିରେ ଶେଷ ହେବ। ତା ସହିତ ଆପଣଙ୍କ ଦୈନିକ ରିମାଇଣ୍ଡର୍ ବନ୍ଦ ହୋଇଯିବ ଏବଂ ଆପଣଙ୍କ %lld ଟି ଗଛ ମଧ୍ୟ ଅଟକି ରହିବ। ସବୁକିଛି ଜାରି ରଖିବାକୁ ଏକ ପ୍ଲାନ ବାଛନ୍ତୁ।"
+                }
+              }
+            }
+          }
+        },
+        "pa": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ਤੁਹਾਡਾ ਟ੍ਰਾਇਲ ਕੱਲ੍ਹ ਰਾਤ ਖਤਮ ਹੋ ਜਾਵੇਗਾ। ਉਸਦੇ ਨਾਲ ਤੁਹਾਡੇ ਰੋਜ਼ਾਨਾ ਰਿਮਾਈਂਡਰ ਬੰਦ ਹੋ ਜਾਣਗੇ ਅਤੇ ਤੁਹਾਡਾ ਬੂਟਾ ਵੀ ਰੁਕਿਆ ਰਹੇਗਾ। ਸਭ ਕੁਝ ਜਾਰੀ ਰੱਖਣ ਲਈ ਕੋਈ ਪਲਾਨ ਚੁਣੋ।"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ਤੁਹਾਡਾ ਟ੍ਰਾਇਲ ਕੱਲ੍ਹ ਰਾਤ ਖਤਮ ਹੋ ਜਾਵੇਗਾ। ਉਸਦੇ ਨਾਲ ਤੁਹਾਡੇ ਰੋਜ਼ਾਨਾ ਰਿਮਾਈਂਡਰ ਬੰਦ ਹੋ ਜਾਣਗੇ ਅਤੇ ਤੁਹਾਡੇ %lld ਬੂਟੇ ਵੀ ਰੁਕੇ ਰਹਿਣਗੇ। ਸਭ ਕੁਝ ਜਾਰੀ ਰੱਖਣ ਲਈ ਕੋਈ ਪਲਾਨ ਚੁਣੋ।"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Twój okres próbny kończy się jutro wieczorem. Razem z nim zatrzymają się codzienne przypomnienia, a twoja roślina zostanie wstrzymana. Wybierz plan, żeby wszystko działało dalej."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Twój okres próbny kończy się jutro wieczorem. Razem z nim zatrzymają się codzienne przypomnienia, a twoje %lld rośliny zostaną wstrzymane. Wybierz plan, żeby wszystko działało dalej."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Twój okres próbny kończy się jutro wieczorem. Razem z nim zatrzymają się codzienne przypomnienia, a twoich %lld roślin zostanie wstrzymanych. Wybierz plan, żeby wszystko działało dalej."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Twój okres próbny kończy się jutro wieczorem. Razem z nim zatrzymają się codzienne przypomnienia, a twoje %lld rośliny zostaną wstrzymane. Wybierz plan, żeby wszystko działało dalej."
+                }
+              }
+            }
+          }
+        },
+        "pt-BR": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Seu teste termina amanhã à noite. Seus lembretes diários param e sua planta fica em pausa junto. Escolha um plano para que tudo continue."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Seu teste termina amanhã à noite. Seus lembretes diários param e suas %lld plantas ficam em pausa junto. Escolha um plano para que tudo continue."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Seu teste termina amanhã à noite. Seus lembretes diários param e suas %lld plantas ficam em pausa junto. Escolha um plano para que tudo continue."
+                }
+              }
+            }
+          }
+        },
+        "pt-PT": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "O teu teste termina amanhã à noite. Os teus lembretes diários param e a tua planta fica em pausa com ele. Escolhe um plano para que tudo continue."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "O teu teste termina amanhã à noite. Os teus lembretes diários param e as tuas %lld plantas ficam em pausa com ele. Escolhe um plano para que tudo continue."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "O teu teste termina amanhã à noite. Os teus lembretes diários param e as tuas %lld plantas ficam em pausa com ele. Escolhe um plano para que tudo continue."
+                }
+              }
+            }
+          }
+        },
+        "ro": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Proba ta se încheie mâine seară. Odată cu ea se opresc mementourile zilnice, iar planta ta intră în pauză. Alege un plan ca totul să continue."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Proba ta se încheie mâine seară. Odată cu ea se opresc mementourile zilnice, iar cele %lld plante ale tale intră în pauză. Alege un plan ca totul să continue."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Proba ta se încheie mâine seară. Odată cu ea se opresc mementourile zilnice, iar cele %lld de plante ale tale intră în pauză. Alege un plan ca totul să continue."
+                }
+              }
+            }
+          }
+        },
+        "ru": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Пробный период закончится завтра вечером. Вместе с ним остановятся ежедневные напоминания, а %lld растение в твоём саду встанет на паузу. Выбери план, чтобы всё продолжалось."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Пробный период закончится завтра вечером. Вместе с ним остановятся ежедневные напоминания, а %lld растения в твоём саду встанут на паузу. Выбери план, чтобы всё продолжалось."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Пробный период закончится завтра вечером. Вместе с ним остановятся ежедневные напоминания, а %lld растений в твоём саду встанут на паузу. Выбери план, чтобы всё продолжалось."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Пробный период закончится завтра вечером. Вместе с ним остановятся ежедневные напоминания, а %lld растения в твоём саду встанут на паузу. Выбери план, чтобы всё продолжалось."
+                }
+              }
+            }
+          }
+        },
+        "sk": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Skúšobné obdobie končí zajtra večer. S ním skončia denné pripomienky a tvoja rastlina bude mať pauzu. Vyber si plán, nech všetko pokračuje."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Skúšobné obdobie končí zajtra večer. S ním skončia denné pripomienky a tvoje %lld rastliny budú mať pauzu. Vyber si plán, nech všetko pokračuje."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Skúšobné obdobie končí zajtra večer. S ním skončia denné pripomienky a %lld rastliny bude mať pauzu. Vyber si plán, nech všetko pokračuje."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Skúšobné obdobie končí zajtra večer. S ním skončia denné pripomienky a tvojich %lld rastlín bude mať pauzu. Vyber si plán, nech všetko pokračuje."
+                }
+              }
+            }
+          }
+        },
+        "sl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Tvoj preizkus se konča jutri zvečer. Z njim se ustavijo dnevni opomniki, tvoja %lld rastlina pa gre na premor. Izberi paket, da bo vse teklo naprej."
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Tvoj preizkus se konča jutri zvečer. Z njim se ustavijo dnevni opomniki, tvoji %lld rastlini pa gresta na premor. Izberi paket, da bo vse teklo naprej."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Tvoj preizkus se konča jutri zvečer. Z njim se ustavijo dnevni opomniki, tvoje %lld rastline pa gredo na premor. Izberi paket, da bo vse teklo naprej."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Tvoj preizkus se konča jutri zvečer. Z njim se ustavijo dnevni opomniki, tvojih %lld rastlin pa gre na premor. Izberi paket, da bo vse teklo naprej."
+                }
+              }
+            }
+          }
+        },
+        "sv": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Din provperiod tar slut i morgon kväll. Dina dagliga påminnelser stoppar och din växt pausas samtidigt. Välj ett abonnemang för att hålla allt igång."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Din provperiod tar slut i morgon kväll. Dina dagliga påminnelser stoppar och dina %lld växter pausas samtidigt. Välj ett abonnemang för att hålla allt igång."
+                }
+              }
+            }
+          }
+        },
+        "ta": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "உங்கள் சோதனைக்காலம் நாளை இரவு முடிகிறது. அதனுடன் உங்கள் தினசரி நினைவூட்டல்கள் நின்றுவிடும், உங்கள் செடியும் இடைநிறுத்தத்தில் இருக்கும். அனைத்தும் தொடர ஒரு திட்டத்தைத் தேர்ந்தெடுங்கள்."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "உங்கள் சோதனைக்காலம் நாளை இரவு முடிகிறது. அதனுடன் உங்கள் தினசரி நினைவூட்டல்கள் நின்றுவிடும், உங்கள் %lld செடிகளும் இடைநிறுத்தத்தில் இருக்கும். அனைத்தும் தொடர ஒரு திட்டத்தைத் தேர்ந்தெடுங்கள்."
+                }
+              }
+            }
+          }
+        },
+        "te": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "మీ ట్రయల్ రేపు రాత్రి ముగుస్తుంది. దానితో పాటే మీ రోజువారీ రిమైండర్లు ఆగిపోతాయి, మీ మొక్క కూడా విరామంలో ఉంటుంది. అన్నీ కొనసాగాలంటే ఒక ప్లాన్ ఎంచుకోండి."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "మీ ట్రయల్ రేపు రాత్రి ముగుస్తుంది. దానితో పాటే మీ రోజువారీ రిమైండర్లు ఆగిపోతాయి, మీ %lld మొక్కలు కూడా విరామంలో ఉంటాయి. అన్నీ కొనసాగాలంటే ఒక ప్లాన్ ఎంచుకోండి."
+                }
+              }
+            }
+          }
+        },
+        "th": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ช่วงทดลองจะจบคืนพรุ่งนี้ การแจ้งเตือนประจำวันจะหยุด และต้นไม้ %lld ต้นของคุณจะหยุดพักไปด้วย เลือกแพ็กเกจเพื่อให้ทุกอย่างดำเนินต่อไป"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Denemen yarın akşam bitiyor. Onunla birlikte günlük hatırlatmaların durur ve bitkin duraklatılır. Her şeyin devam etmesi için bir plan seç."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Denemen yarın akşam bitiyor. Onunla birlikte günlük hatırlatmaların durur ve %lld bitkin duraklatılır. Her şeyin devam etmesi için bir plan seç."
+                }
+              }
+            }
+          }
+        },
+        "uk": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Пробний період закінчиться завтра ввечері. Разом із ним зупиняться щоденні нагадування, а %lld рослина у твоєму саду стане на паузу. Обери план, щоб усе тривало далі."
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Пробний період закінчиться завтра ввечері. Разом із ним зупиняться щоденні нагадування, а %lld рослини у твоєму саду стануть на паузу. Обери план, щоб усе тривало далі."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Пробний період закінчиться завтра ввечері. Разом із ним зупиняться щоденні нагадування, а %lld рослин у твоєму саду стануть на паузу. Обери план, щоб усе тривало далі."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Пробний період закінчиться завтра ввечері. Разом із ним зупиняться щоденні нагадування, а %lld рослини у твоєму саду стануть на паузу. Обери план, щоб усе тривало далі."
+                }
+              }
+            }
+          }
+        },
+        "ur": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "آپ کا ٹرائل کل رات ختم ہو جائے گا۔ اس کے ساتھ آپ کی روزانہ کی یاد دہانیاں بند ہو جائیں گی اور آپ کا پودا بھی رکا رہے گا۔ سب کچھ جاری رکھنے کے لیے کوئی پلان چنیں۔"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "آپ کا ٹرائل کل رات ختم ہو جائے گا۔ اس کے ساتھ آپ کی روزانہ کی یاد دہانیاں بند ہو جائیں گی اور آپ کے %lld پودے بھی رکے رہیں گے۔ سب کچھ جاری رکھنے کے لیے کوئی پلان چنیں۔"
+                }
+              }
+            }
+          }
+        },
+        "vi": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Thời gian dùng thử kết thúc vào tối mai. Lời nhắc hàng ngày của bạn sẽ dừng và %lld cây của bạn cũng tạm dừng theo. Chọn một gói để mọi thứ tiếp tục."
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "试用将在明晚结束。你的每日提醒会停止，%lld 株植物也会随之暂停。选择一个方案，让一切继续。"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hant": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "試用將在明晚結束。你的每日提醒會停止，%lld 株植物也會隨之暫停。選擇一個方案，讓一切繼續。"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "notification.winback.slot1.garden.body": {
+      "comment": "ENG-173 win-back push after a hard-paywall trial ends, garden has living plants; %1$@ = reminder time, already formatted (9:00 PM); plants = living plants. The garden pauses and is kept: never say plants die or wither [paywall]",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تذكيرك في %1$@ متوقف، وحديقتك متوقفة مؤقتًا. %2$#@plants@ انقري لتكملي من جديد."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "zero": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "نباتاتك الـ%lld كما تركتها تمامًا."
+                    }
+                  },
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "نبتتك كما تركتها تمامًا."
+                    }
+                  },
+                  "two": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "نبتتاك كما تركتهما تمامًا."
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "نباتاتك الـ%lld كما تركتها تمامًا."
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "نباتاتك الـ%lld كما تركتها تمامًا."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "نباتاتك الـ%lld كما تركتها تمامًا."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার %1$@-এর রিমাইন্ডার বন্ধ, আর আপনার বাগান থেমে আছে। %2$#@plants@ আবার শুরু করতে ট্যাপ করুন।"
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "আপনার গাছটি যেমন রেখে গিয়েছিলেন, তেমনই আছে।"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "আপনার %lld টি গাছ যেমন রেখে গিয়েছিলেন, তেমনই আছে।"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El recordatori de les %1$@ està desactivat i el teu jardí està en pausa. %2$#@plants@ Toca per continuar."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "La teva planta està tal com la vas deixar."
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Les teves %lld plantes estan tal com les vas deixar."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Les teves %lld plantes estan tal com les vas deixar."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Připomínka v %1$@ je vypnutá a tvoje zahrada má pauzu. %2$#@plants@ Klepni a pokračuj."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tvoje rostlina zůstala přesně tak, jak jsi ji zanechala."
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tvoje %lld rostliny zůstaly přesně tak, jak jsi je zanechala."
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld rostliny zůstalo přesně tak, jak jsi je zanechala."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tvých %lld rostlin zůstalo přesně tak, jak jsi je zanechala."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din påmindelse kl. %1$@ er slået fra, og din have er sat på pause. %2$#@plants@ Tryk for at fortsætte."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Din plante er lige som du efterlod den."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Dine %lld planter er lige som du efterlod dem."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Erinnerung um %1$@ ist aus, und dein Garten pausiert. %2$#@plants@ Tippe, um weiterzumachen."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Deine Pflanze ist genau so, wie du sie gelassen hast."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Deine %lld Pflanzen sind genau so, wie du sie gelassen hast."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η υπενθύμισή σου στις %1$@ είναι ανενεργή και ο κήπος σου είναι σε παύση. %2$#@plants@ Πάτα για να συνεχίσεις."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Το φυτό σου είναι ακριβώς όπως το άφησες."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Τα %lld φυτά σου είναι ακριβώς όπως τα άφησες."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your %1$@ reminder is off and your garden is paused. %2$#@plants@ Tap to pick up again."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Your plant is as you left it."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Your %lld plants are as you left them."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu recordatorio de las %1$@ está desactivado y tu jardín está en pausa. %2$#@plants@ Toca para seguir."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tu planta está tal como la dejaste."
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tus %lld plantas están tal como las dejaste."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tus %lld plantas están tal como las dejaste."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muistutuksesi klo %1$@ on pois päältä ja puutarhasi on tauolla. %2$#@plants@ Napauta ja jatka."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Kasvisi on juuri niin kuin jätit sen."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld kasviasi on juuri niin kuin jätit ne."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton rappel de %1$@ est désactivé et ton jardin est en pause. %2$#@plants@ Touche pour reprendre."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Ta plante est comme tu l’as laissée."
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tes %lld plantes sont comme tu les as laissées."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tes %lld plantes sont comme tu les as laissées."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારું %1$@નું રિમાઇન્ડર બંધ છે અને તમારો બગીચો થોભેલો છે. %2$#@plants@ ફરી આગળ વધવા ટૅપ કરો."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "તમારો છોડ તમે છોડ્યો હતો તેવો જ છે."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "તમારા %lld છોડ તમે છોડ્યા હતા તેવા જ છે."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका %1$@ वाला रिमाइंडर बंद है और आपका बगीचा रुका हुआ है। %2$#@plants@ फिर से शुरू करने के लिए टैप करें।"
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "आपका पौधा वैसा ही है जैसा आपने छोड़ा था।"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "आपके %lld पौधे वैसे ही हैं जैसे आपने छोड़े थे।"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoj podsjetnik u %1$@ je isključen, a tvoj vrt je pauziran. %2$#@plants@ Dodirni da nastaviš."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tvoja %lld biljka je baš kako si je ostavila."
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tvoje %lld biljke su baš kako si ih ostavila."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tvojih %lld biljaka je baš kako si ih ostavila."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nincs emlékeztető %1$@-kor, és a kerted szünetel. %2$#@plants@ Koppints, és folytasd."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "A növényed pont úgy van, ahogy hagytad."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld növényed pont úgy van, ahogy hagytad."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengingatmu pukul %1$@ mati dan tamanmu dijeda. %2$#@plants@ Ketuk untuk lanjut lagi."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld tanamanmu persis seperti saat kamu meninggalkannya."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo promemoria delle %1$@ è disattivato e il tuo giardino è in pausa. %2$#@plants@ Tocca per riprendere."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "La tua pianta è come l’hai lasciata."
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Le tue %lld piante sono come le hai lasciate."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Le tue %lld piante sono come le hai lasciate."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@のリマインダーはオフになり、ガーデンはお休み中です。%2$#@plants@タップして再開しましょう。"
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld株の植物は離れたときのままです。"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನಿಮ್ಮ %1$@ ಜ್ಞಾಪನೆ ಆಫ್ ಆಗಿದೆ ಮತ್ತು ನಿಮ್ಮ ತೋಟ ವಿರಾಮದಲ್ಲಿದೆ. %2$#@plants@ ಮತ್ತೆ ಮುಂದುವರಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "ನಿಮ್ಮ ಗಿಡ ನೀವು ಬಿಟ್ಟಂತೆಯೇ ಇದೆ."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "ನಿಮ್ಮ %lld ಗಿಡಗಳು ನೀವು ಬಿಟ್ಟಂತೆಯೇ ಇವೆ."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ 알림이 꺼졌고 정원은 잠시 멈춰 있어요. %2$#@plants@ 탭해서 다시 시작하세요."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "식물 %lld개는 두고 간 그대로예요."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നിങ്ങളുടെ %1$@-നുള്ള റിമൈൻഡർ ഓഫാണ്, നിങ്ങളുടെ പൂന്തോട്ടം നിർത്തിവെച്ചിരിക്കുകയാണ്. %2$#@plants@ വീണ്ടും തുടരാൻ ടാപ്പ് ചെയ്യൂ."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "നിങ്ങളുടെ ചെടി നിങ്ങൾ വിട്ടതുപോലെ തന്നെയുണ്ട്."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "നിങ്ങളുടെ %lld ചെടികൾ നിങ്ങൾ വിട്ടതുപോലെ തന്നെയുണ്ട്."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुमचा %1$@ चा रिमाइंडर बंद आहे आणि तुमची बाग थांबलेली आहे. %2$#@plants@ पुन्हा सुरू करण्यासाठी टॅप करा."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "तुमचे रोप तुम्ही सोडले तसेच आहे."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "तुमची %lld रोपं तुम्ही सोडली तशीच आहेत."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peringatan pukul %1$@ kamu dimatikan dan taman kamu dijeda. %2$#@plants@ Ketik untuk sambung semula."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld pokok kamu sama seperti kamu tinggalkan."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Påminnelsen din kl. %1$@ er av, og hagen din er satt på pause. %2$#@plants@ Trykk for å fortsette."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Planten din er akkurat som du lot den være."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "De %lld plantene dine er akkurat som du lot dem være."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je herinnering van %1$@ staat uit en je tuin staat op pauze. %2$#@plants@ Tik om verder te gaan."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Je plant is precies zoals je hem achterliet."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Je %lld planten zijn precies zoals je ze achterliet."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆପଣଙ୍କ %1$@ର ରିମାଇଣ୍ଡର୍ ବନ୍ଦ ଅଛି ଏବଂ ଆପଣଙ୍କ ବଗିଚା ଅଟକି ରହିଛି। %2$#@plants@ ପୁଣି ଆରମ୍ଭ କରିବାକୁ ଟ୍ୟାପ୍ କରନ୍ତୁ।"
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "ଆପଣଙ୍କ ଗଛଟି ଆପଣ ଛାଡ଼ିଥିବା ଭଳି ଅଛି।"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "ଆପଣଙ୍କ %lld ଟି ଗଛ ଆପଣ ଛାଡ଼ିଥିବା ଭଳି ଅଛି।"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤੁਹਾਡਾ %1$@ ਵਾਲਾ ਰਿਮਾਈਂਡਰ ਬੰਦ ਹੈ ਅਤੇ ਤੁਹਾਡਾ ਬਗੀਚਾ ਰੁਕਿਆ ਹੋਇਆ ਹੈ। %2$#@plants@ ਮੁੜ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਟੈਪ ਕਰੋ।"
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "ਤੁਹਾਡਾ ਬੂਟਾ ਉਵੇਂ ਹੀ ਹੈ ਜਿਵੇਂ ਤੁਸੀਂ ਛੱਡਿਆ ਸੀ।"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "ਤੁਹਾਡੇ %lld ਬੂਟੇ ਉਵੇਂ ਹੀ ਹਨ ਜਿਵੇਂ ਤੁਸੀਂ ਛੱਡੇ ਸਨ।"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przypomnienie o %1$@ jest wyłączone, a twój ogród jest wstrzymany. %2$#@plants@ Stuknij, aby kontynuować."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Twoja roślina jest dokładnie taka, jak ją zostawiłaś."
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Twoje %lld rośliny są dokładnie takie, jak je zostawiłaś."
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Twoich %lld roślin jest dokładnie takich, jak je zostawiłaś."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Twoje %lld rośliny są dokładnie takie, jak je zostawiłaś."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu lembrete das %1$@ está desligado e seu jardim está em pausa. %2$#@plants@ Toque para continuar."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Sua planta está do jeito que você deixou."
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Suas %lld plantas estão do jeito que você deixou."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Suas %lld plantas estão do jeito que você deixou."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O teu lembrete das %1$@ está desligado e o teu jardim está em pausa. %2$#@plants@ Toca para continuar."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "A tua planta está tal como a deixaste."
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "As tuas %lld plantas estão tal como as deixaste."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "As tuas %lld plantas estão tal como as deixaste."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mementoul tău de la %1$@ e oprit, iar grădina ta e în pauză. %2$#@plants@ Atinge ca să continui."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Planta ta e exact cum ai lăsat-o."
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Cele %lld plante ale tale sunt exact cum le-ai lăsat."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Cele %lld de plante ale tale sunt exact cum le-ai lăsat."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Напоминание в %1$@ выключено, а твой сад на паузе. %2$#@plants@ Коснись, чтобы продолжить."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld растение в саду такое же, каким ты его оставила."
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld растения в саду такие же, какими ты их оставила."
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld растений в саду такие же, какими ты их оставила."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld растения в саду такие же, какими ты их оставила."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pripomienka o %1$@ je vypnutá a tvoja záhrada má pauzu. %2$#@plants@ Ťukni a pokračuj."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tvoja rastlina zostala presne tak, ako si ju zanechala."
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tvoje %lld rastliny zostali presne tak, ako si ich zanechala."
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld rastliny zostalo presne tak, ako si ich zanechala."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tvojich %lld rastlín zostalo presne tak, ako si ich zanechala."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoj opomnik ob %1$@ je izklopljen in tvoj vrt je na premoru. %2$#@plants@ Tapni, da nadaljuješ."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tvoja %lld rastlina je prav taka, kot si jo pustila."
+                    }
+                  },
+                  "two": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tvoji %lld rastlini sta prav taki, kot si ju pustila."
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tvoje %lld rastline so prav take, kot si jih pustila."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tvojih %lld rastlin je prav takih, kot si jih pustila."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din påminnelse kl. %1$@ är avstängd och din trädgård är pausad. %2$#@plants@ Tryck för att fortsätta."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Din växt är precis som du lämnade den."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Dina %lld växter är precis som du lämnade dem."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உங்கள் %1$@ நினைவூட்டல் ஆஃப் ஆகியுள்ளது, உங்கள் தோட்டம் இடைநிறுத்தத்தில் உள்ளது. %2$#@plants@ மீண்டும் தொடரத் தட்டுங்கள்."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "உங்கள் செடி நீங்கள் விட்டுச் சென்றது போலவே உள்ளது."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "உங்கள் %lld செடிகள் நீங்கள் விட்டுச் சென்றது போலவே உள்ளன."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ %1$@ రిమైండర్ ఆఫ్‌లో ఉంది, మీ తోట విరామంలో ఉంది. %2$#@plants@ మళ్లీ కొనసాగించడానికి నొక్కండి."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "మీ మొక్క మీరు వదిలిన విధంగానే ఉంది."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "మీ %lld మొక్కలు మీరు వదిలిన విధంగానే ఉన్నాయి."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การแจ้งเตือนเวลา %1$@ ของคุณปิดอยู่ และสวนของคุณหยุดพักไว้ %2$#@plants@ แตะเพื่อทำต่อ"
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "ต้นไม้ %lld ต้นของคุณยังเหมือนตอนที่คุณทิ้งไว้"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saat %1$@ hatırlatman kapalı ve bahçen duraklatıldı. %2$#@plants@ Devam etmek için dokun."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Bitkin tam bıraktığın gibi."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld bitkin tam bıraktığın gibi."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нагадування о %1$@ вимкнено, а твій сад на паузі. %2$#@plants@ Торкнись, щоб продовжити."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld рослина в саду така сама, як ти її залишила."
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld рослини в саду такі самі, як ти їх залишила."
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld рослин у саду такі самі, як ти їх залишила."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld рослини в саду такі самі, як ти їх залишила."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کی %1$@ والی یاد دہانی بند ہے اور آپ کا باغ رکا ہوا ہے۔ %2$#@plants@ دوبارہ شروع کرنے کے لیے ٹیپ کریں۔"
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "آپ کا پودا ویسا ہی ہے جیسا آپ نے چھوڑا تھا۔"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "آپ کے %lld پودے ویسے ہی ہیں جیسے آپ نے چھوڑے تھے۔"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lời nhắc lúc %1$@ của bạn đã tắt và khu vườn của bạn đang tạm dừng. %2$#@plants@ Chạm để tiếp tục."
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld cây của bạn vẫn y như khi bạn để lại."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你 %1$@ 的提醒已关闭，花园已暂停。%2$#@plants@点按即可继续。"
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "你的 %lld 株植物和你离开时一样。"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你 %1$@ 的提醒已關閉，花園已暫停。%2$#@plants@點一下即可繼續。"
+          },
+          "substitutions": {
+            "plants": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "你的 %lld 株植物和你離開時一樣。"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "notification.winback.slot4.garden.body": {
+      "comment": "ENG-173 last win-back push after a hard-paywall trial ends, garden has living plants; thanks = days checked in (3 or more), garden = living plants. The final full stop sits in the format so each substitution is a whole clause [paywall]",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ هذا آخر إشعار منا. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "zero": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "شكرًا لأنك سجّلتِ معنا لمدة %lld يوم."
+                    }
+                  },
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "شكرًا لأنك سجّلتِ معنا لمدة %lld يوم."
+                    }
+                  },
+                  "two": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "شكرًا لأنك سجّلتِ معنا لمدة %lld يومين."
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "شكرًا لأنك سجّلتِ معنا لمدة %lld أيام."
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "شكرًا لأنك سجّلتِ معنا لمدة %lld يومًا."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "شكرًا لأنك سجّلتِ معنا لمدة %lld يوم."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "zero": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "حديقتك ونباتاتها الـ%lld هنا متى أردتِها"
+                    }
+                  },
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "حديقتك ونبتتها هنا متى أردتِهما"
+                    }
+                  },
+                  "two": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "حديقتك ونبتتاها هنا متى أردتِها"
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "حديقتك ونباتاتها الـ%lld هنا متى أردتِها"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "حديقتك ونباتاتها الـ%lld هنا متى أردتِها"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "حديقتك ونباتاتها الـ%lld هنا متى أردتِها"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ এটাই আমাদের শেষ নোটিফিকেশন। %2$#@garden@।"
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "আমাদের সাথে %lld দিন টিক দেওয়ার জন্য ধন্যবাদ।"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "আমাদের সাথে %lld দিন টিক দেওয়ার জন্য ধন্যবাদ।"
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "চাইলে আপনার বাগান আর তার গাছটি এখানেই আছে"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "চাইলে আপনার বাগান আর তার %lld টি গাছ এখানেই আছে"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ És la nostra última notificació. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Gràcies per confirmar %lld dia amb nosaltres."
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Gràcies per confirmar %lld dies amb nosaltres."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Gràcies per confirmar %lld dies amb nosaltres."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "El teu jardí i la seva planta són aquí quan vulguis"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "El teu jardí i les seves %lld plantes són aquí quan vulguis"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "El teu jardí i les seves %lld plantes són aquí quan vulguis"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ Tohle je naše poslední oznámení. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Díky za %lld odškrtnutý den s námi."
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Díky za %lld odškrtnuté dny s námi."
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Díky za %lld odškrtnutého dne s námi."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Díky za %lld odškrtnutých dní s námi."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tvoje zahrada i její rostlina tu jsou, kdykoli je budeš chtít"
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tvoje zahrada i její %lld rostliny tu jsou, kdykoli je budeš chtít"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tvoje zahrada i její %lld rostliny tu jsou, kdykoli je budeš chtít"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tvoje zahrada i jejích %lld rostlin tu jsou, kdykoli je budeš chtít"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ Det er vores sidste notifikation. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tak, fordi du har krydset af i %lld dag med os."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tak, fordi du har krydset af i %lld dage med os."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Din have og dens plante er her, hvis du vil"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Din have og dens %lld planter er her, hvis du vil"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ Das ist unsere letzte Mitteilung. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Danke, dass du %lld Tag bei uns abgehakt hast."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Danke, dass du %lld Tage bei uns abgehakt hast."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Dein Garten und seine Pflanze sind da, wenn du magst"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Dein Garten und seine %lld Pflanzen sind da, wenn du magst"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ Είναι η τελευταία μας ειδοποίηση. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Ευχαριστούμε που το σημείωνες %lld μέρα μαζί μας."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Ευχαριστούμε που το σημείωνες %lld μέρες μαζί μας."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Ο κήπος σου και το φυτό του είναι εδώ όποτε θέλεις"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Ο κήπος σου και τα %lld φυτά του είναι εδώ όποτε θέλεις"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ This is our last notification. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Thanks for logging %lld day with us."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Thanks for logging %lld days with us."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Your garden and its plant are here if you want them"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Your garden and its %lld plants are here if you want them"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ Es nuestra última notificación. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Gracias por marcar %lld día con nosotros."
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Gracias por marcar %lld días con nosotros."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Gracias por marcar %lld días con nosotros."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tu jardín y su planta siguen aquí cuando quieras"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tu jardín y sus %lld plantas siguen aquí cuando quieras"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tu jardín y sus %lld plantas siguen aquí cuando quieras"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ Tämä on viimeinen ilmoituksemme. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Kiitos %lld kuitatusta päivästä kanssamme."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Kiitos %lld kuitatusta päivästä kanssamme."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Puutarhasi ja sen kasvi ovat täällä, jos haluat"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Puutarhasi ja sen %lld kasvia ovat täällä, jos haluat"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ C’est notre dernière notification. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Merci d’avoir validé %lld jour avec nous."
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Merci d’avoir validé %lld jours avec nous."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Merci d’avoir validé %lld jours avec nous."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Ton jardin et sa plante sont là si tu en as envie"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Ton jardin et ses %lld plantes sont là si tu en as envie"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Ton jardin et ses %lld plantes sont là si tu en as envie"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ આ અમારું છેલ્લું નોટિફિકેશન છે. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "અમારી સાથે %lld દિવસ નોંધ કરવા બદલ આભાર."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "અમારી સાથે %lld દિવસ નોંધ કરવા બદલ આભાર."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "તમારે જોઈએ ત્યારે તમારો બગીચો અને તેનો છોડ અહીં જ છે"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "તમારે જોઈએ ત્યારે તમારો બગીચો અને તેના %lld છોડ અહીં જ છે"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ यह हमारा आख़िरी नोटिफ़िकेशन है। %2$#@garden@।"
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "हमारे साथ %lld दिन दर्ज करने के लिए धन्यवाद।"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "हमारे साथ %lld दिन दर्ज करने के लिए धन्यवाद।"
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "जब चाहें, आपका बगीचा और उसका पौधा यहीं हैं"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "जब चाहें, आपका बगीचा और उसके %lld पौधे यहीं हैं"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ Ovo je naša posljednja obavijest. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Hvala ti za %lld dan javljanja s nama."
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Hvala ti za %lld dana javljanja s nama."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Hvala ti za %lld dana javljanja s nama."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tvoj vrt i njegova %lld biljka tu su kad god ti zatrebaju"
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tvoj vrt i njegove %lld biljke tu su kad god ti zatrebaju"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tvoj vrt i njegovih %lld biljaka tu su kad god ti zatrebaju"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ Ez az utolsó értesítésünk. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Köszönjük, hogy %lld napot kipipáltál velünk."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Köszönjük, hogy %lld napot kipipáltál velünk."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "A kerted és a növénye itt van, ha szeretnéd"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "A kerted és %lld növénye itt van, ha szeretnéd"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ Ini notifikasi terakhir dari kami. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Terima kasih sudah check-in %lld hari bersama kami."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tamanmu dan %lld tanamannya ada di sini kalau kamu mau"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ Questa è la nostra ultima notifica. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Grazie per aver confermato %lld giorno con noi."
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Grazie per aver confermato %lld giorni con noi."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Grazie per aver confermato %lld giorni con noi."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Il tuo giardino e la sua pianta sono qui quando vuoi"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Il tuo giardino e le sue %lld piante sono qui quando vuoi"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Il tuo giardino e le sue %lld piante sono qui quando vuoi"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@通知はこれで最後です。%2$#@garden@。"
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld日間の記録をありがとうございました。"
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "ガーデンと%lld株の植物は、いつでもここにあります"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ ಇದು ನಮ್ಮ ಕೊನೆಯ ಅಧಿಸೂಚನೆ. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "ನಮ್ಮೊಂದಿಗೆ %lld ದಿನ ದಾಖಲಿಸಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "ನಮ್ಮೊಂದಿಗೆ %lld ದಿನಗಳ ಕಾಲ ದಾಖಲಿಸಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "ನಿಮಗೆ ಬೇಕಾದಾಗ ನಿಮ್ಮ ತೋಟ ಮತ್ತು ಅದರ ಗಿಡ ಇಲ್ಲೇ ಇರುತ್ತವೆ"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "ನಿಮಗೆ ಬೇಕಾದಾಗ ನಿಮ್ಮ ತೋಟ ಮತ್ತು ಅದರ %lld ಗಿಡಗಳು ಇಲ್ಲೇ ಇರುತ್ತವೆ"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ 이번이 마지막 알림이에요. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%lld일 동안 함께 체크해 주셔서 고마워요."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "정원과 식물 %lld개는 언제든 여기 있어요"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ ഇത് ഞങ്ങളുടെ അവസാന അറിയിപ്പാണ്. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "ഞങ്ങളോടൊപ്പം %lld ദിവസം രേഖപ്പെടുത്തിയതിന് നന്ദി."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "ഞങ്ങളോടൊപ്പം %lld ദിവസം രേഖപ്പെടുത്തിയതിന് നന്ദി."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "വേണമെങ്കിൽ നിങ്ങളുടെ പൂന്തോട്ടവും അതിലെ ചെടിയും ഇവിടെയുണ്ട്"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "വേണമെങ്കിൽ നിങ്ങളുടെ പൂന്തോട്ടവും അതിലെ %lld ചെടികളും ഇവിടെയുണ്ട്"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ ही आमची शेवटची सूचना आहे. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "आमच्यासोबत %lld दिवस नोंद केल्याबद्दल धन्यवाद."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "आमच्यासोबत %lld दिवस नोंद केल्याबद्दल धन्यवाद."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "हवे असेल तेव्हा तुमची बाग आणि तिचे रोप इथेच आहेत"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "हवे असेल तेव्हा तुमची बाग आणि तिची %lld रोपं इथेच आहेत"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ Ini pemberitahuan terakhir kami. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Terima kasih kerana sahkan %lld hari bersama kami."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Taman kamu dan %lld pokoknya ada di sini jika kamu mahu"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ Dette er vårt siste varsel. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Takk for at du har krysset av i %lld dag med oss."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Takk for at du har krysset av i %lld dager med oss."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Hagen din og planten i den er her hvis du vil"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Hagen din og de %lld plantene i den er her hvis du vil"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ Dit is onze laatste melding. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Bedankt dat je %lld dag bij ons hebt afgevinkt."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Bedankt dat je %lld dagen bij ons hebt afgevinkt."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Je tuin en je plant zijn er als je wilt"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Je tuin en je %lld planten zijn er als je wilt"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ ଏହା ଆମର ଶେଷ ନୋଟିଫିକେସନ୍। %2$#@garden@।"
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "ଆମ ସହ %lld ଦିନ ଦର୍ଜ କରିଥିବାରୁ ଧନ୍ୟବାଦ।"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "ଆମ ସହ %lld ଦିନ ଦର୍ଜ କରିଥିବାରୁ ଧନ୍ୟବାଦ।"
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "ଚାହିଁଲେ ଆପଣଙ୍କ ବଗିଚା ଓ ତାର ଗଛଟି ଏଠାରେ ଅଛି"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "ଚାହିଁଲେ ଆପଣଙ୍କ ବଗିଚା ଓ ତାର %lld ଟି ଗଛ ଏଠାରେ ଅଛି"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ ਇਹ ਸਾਡਾ ਆਖ਼ਰੀ ਨੋਟੀਫ਼ਿਕੇਸ਼ਨ ਹੈ। %2$#@garden@।"
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "ਸਾਡੇ ਨਾਲ %lld ਦਿਨ ਦਰਜ ਕਰਨ ਲਈ ਧੰਨਵਾਦ।"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "ਸਾਡੇ ਨਾਲ %lld ਦਿਨ ਦਰਜ ਕਰਨ ਲਈ ਧੰਨਵਾਦ।"
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "ਜਦੋਂ ਚਾਹੋ, ਤੁਹਾਡਾ ਬਗੀਚਾ ਅਤੇ ਉਸਦਾ ਬੂਟਾ ਇੱਥੇ ਹੀ ਹਨ"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "ਜਦੋਂ ਚਾਹੋ, ਤੁਹਾਡਾ ਬਗੀਚਾ ਅਤੇ ਉਸਦੇ %lld ਬੂਟੇ ਇੱਥੇ ਹੀ ਹਨ"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ To nasze ostatnie powiadomienie. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Dziękujemy za %lld odhaczony dzień z nami."
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Dziękujemy za %lld odhaczone dni z nami."
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Dziękujemy za %lld odhaczonych dni z nami."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Dziękujemy za %lld odhaczonego dnia z nami."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Twój ogród i jego roślina są tu, jeśli zechcesz"
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Twój ogród i jego %lld rośliny są tu, jeśli zechcesz"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Twój ogród i jego %lld roślin są tu, jeśli zechcesz"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Twój ogród i jego %lld rośliny są tu, jeśli zechcesz"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ É nossa última notificação. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Obrigado por registrar %lld dia com a gente."
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Obrigado por registrar %lld dias com a gente."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Obrigado por registrar %lld dias com a gente."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Seu jardim e sua planta estão aqui se quiser"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Seu jardim e suas %lld plantas estão aqui se quiser"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Seu jardim e suas %lld plantas estão aqui se quiser"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ É a nossa última notificação. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Obrigado por registares %lld dia connosco."
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Obrigado por registares %lld dias connosco."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Obrigado por registares %lld dias connosco."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "O teu jardim e a tua planta estão aqui se quiseres"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "O teu jardim e as tuas %lld plantas estão aqui se quiseres"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "O teu jardim e as tuas %lld plantas estão aqui se quiseres"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ Asta e ultima noastră notificare. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Mulțumim că ai bifat %lld zi cu noi."
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Mulțumim că ai bifat %lld zile cu noi."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Mulțumim că ai bifat %lld de zile cu noi."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Grădina ta și planta ei sunt aici dacă vrei"
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Grădina ta și cele %lld plante ale ei sunt aici dacă vrei"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Grădina ta și cele %lld de plante ale ei sunt aici dacă vrei"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ Это наше последнее уведомление. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Спасибо, что отмечалась с нами %lld день."
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Спасибо, что отмечалась с нами %lld дня."
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Спасибо, что отмечалась с нами %lld дней."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Спасибо, что отмечалась с нами %lld дня."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Твой сад и %lld растение в нём здесь, если понадобятся"
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Твой сад и %lld растения в нём здесь, если понадобятся"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Твой сад и %lld растений в нём здесь, если понадобятся"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Твой сад и %lld растения в нём здесь, если понадобятся"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ Toto je naše posledné oznámenie. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Vďaka za %lld odškrtnutý deň s nami."
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Vďaka za %lld odškrtnuté dni s nami."
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Vďaka za %lld odškrtnutého dňa s nami."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Vďaka za %lld odškrtnutých dní s nami."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tvoja záhrada aj jej rastlina sú tu, kedykoľvek ich budeš chcieť"
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tvoja záhrada aj jej %lld rastliny sú tu, kedykoľvek ich budeš chcieť"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tvoja záhrada aj jej %lld rastliny sú tu, kedykoľvek ich budeš chcieť"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tvoja záhrada aj jej %lld rastlín sú tu, kedykoľvek ich budeš chcieť"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ To je naše zadnje obvestilo. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Hvala za %lld odkljukan dan z nami."
+                    }
+                  },
+                  "two": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Hvala za %lld odkljukana dneva z nami."
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Hvala za %lld odkljukane dni z nami."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Hvala za %lld odkljukanih dni z nami."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tvoj vrt in njegova %lld rastlina ostajata tu, kadar ti bo prav"
+                    }
+                  },
+                  "two": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tvoj vrt in njegovi %lld rastlini ostajajo tu, kadar ti bo prav"
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tvoj vrt in njegove %lld rastline ostajajo tu, kadar ti bo prav"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tvoj vrt in njegovih %lld rastlin ostajajo tu, kadar ti bo prav"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ Det här är vår sista notis. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tack för att du har bockat av %lld dag med oss."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Tack för att du har bockat av %lld dagar med oss."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Din trädgård och dess växt finns här om du vill"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Din trädgård och dess %lld växter finns här om du vill"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ இது எங்கள் கடைசி அறிவிப்பு. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "எங்களுடன் %lld நாள் பதிவு செய்ததற்கு நன்றி."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "எங்களுடன் %lld நாட்கள் பதிவு செய்ததற்கு நன்றி."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "வேண்டும்போது உங்கள் தோட்டமும் அதன் செடியும் இங்கேயே இருக்கும்"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "வேண்டும்போது உங்கள் தோட்டமும் அதன் %lld செடிகளும் இங்கேயே இருக்கும்"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ ఇది మా చివరి నోటిఫికేషన్. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "మాతో %lld రోజు నమోదు చేసినందుకు ధన్యవాదాలు."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "మాతో %lld రోజులు నమోదు చేసినందుకు ధన్యవాదాలు."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "మీకు కావాలంటే మీ తోట, దాని మొక్క ఇక్కడే ఉంటాయి"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "మీకు కావాలంటే మీ తోట, దాని %lld మొక్కలు ఇక్కడే ఉంటాయి"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ นี่เป็นการแจ้งเตือนครั้งสุดท้ายจากเรา %2$#@garden@"
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "ขอบคุณที่เช็กอินกับเรามา %lld วัน"
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "สวนของคุณและต้นไม้ %lld ต้นยังอยู่ตรงนี้ถ้าคุณต้องการ"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ Bu son bildirimimiz. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Bizimle %lld gün işaretlediğin için teşekkürler."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Bizimle %lld gün işaretlediğin için teşekkürler."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "İstersen bahçen ve bitkisi burada"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "İstersen bahçen ve %lld bitkisi burada"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ Це наше останнє сповіщення. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Дякуємо, що відмічалася з нами %lld день."
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Дякуємо, що відмічалася з нами %lld дні."
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Дякуємо, що відмічалася з нами %lld днів."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Дякуємо, що відмічалася з нами %lld дня."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Твій сад і %lld рослина в ньому будуть тут, якщо захочеш"
+                    }
+                  },
+                  "few": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Твій сад і %lld рослини в ньому будуть тут, якщо захочеш"
+                    }
+                  },
+                  "many": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Твій сад і %lld рослин у ньому будуть тут, якщо захочеш"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Твій сад і %lld рослини в ньому будуть тут, якщо захочеш"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ یہ ہمارا آخری نوٹیفکیشن ہے۔ %2$#@garden@۔"
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "ہمارے ساتھ %lld دن درج کرنے کا شکریہ۔"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "ہمارے ساتھ %lld دن درج کرنے کا شکریہ۔"
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "جب چاہیں، آپ کا باغ اور اس کا پودا یہیں ہیں"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "جب چاہیں، آپ کا باغ اور اس کے %lld پودے یہیں ہیں"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@ Đây là thông báo cuối cùng của chúng mình. %2$#@garden@."
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Cảm ơn bạn đã điểm danh cùng chúng mình %lld ngày."
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Khu vườn và %lld cây của bạn vẫn ở đây nếu bạn cần"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@这是我们的最后一条通知。%2$#@garden@。"
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "谢谢你和我们一起打卡 %lld 天。"
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "需要时，你的花园和 %lld 株植物一直都在"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$#@thanks@這是我們的最後一則通知。%2$#@garden@。"
+          },
+          "substitutions": {
+            "thanks": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "謝謝你和我們一起打卡 %lld 天。"
+                    }
+                  }
+                }
+              }
+            },
+            "garden": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "需要時，你的花園和 %lld 株植物一直都在"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "version": "1.0"

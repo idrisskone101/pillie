@@ -336,6 +336,10 @@ navigation bar is hidden; the left-edge swipe still goes back.
   starts a hard-paywall trial at day 13 with reminders only, and dumps the
   pending requests: day 10 and day 13 trial notices, no day 15 notice, and the
   `pillie_winback_slot1/2/4_*` pushes (slot 3 is retired). Then the same on a blocker trial in German.
+- `flows/notifications-trial-garden.flow` — the same trial with a garden that
+  has living plants: the day-10 and day-13 notices and win-backs 1 and 4 name
+  the plants, slot 2 does not, and after the garden is reset every body is
+  today's again.
 - Not driven by a flow, and why:
   - `settings-subscription`'s paywall branch (free/trial accounts) is the
     same `HonestPaywallBoard.settingsFree` covered by

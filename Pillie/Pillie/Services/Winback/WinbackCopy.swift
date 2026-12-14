@@ -1,7 +1,7 @@
 //  Authored copy for the win-back pushes (ENG-173). Informational: never a
 //  pregnancy scare, guilt, or fake urgency, and never a hint that reminders
-//  stay free. Every key lives in `Notifications`; each line takes at most one
-//  argument, the one its slot's `WinbackDetail` carries.
+//  stay free. Every key lives in `Notifications`; each line takes its slot's
+//  `WinbackDetail` first and, in a garden line, the plant count second.
 
 import Foundation
 
@@ -11,11 +11,12 @@ enum WinbackCopy {
 
     static func title(for intent: WinbackIntent, locale: Locale = PillieLocalization.appLocale) -> String {
         let key = titleKey(slot: intent.slot, variant: intent.variant, reminderHour: reminderHour(intent.detail))
-        return localized(key, detail: intent.detail, locale: locale)
+        return localized(key, intent: intent, locale: locale)
     }
 
     static func body(for intent: WinbackIntent, locale: Locale = PillieLocalization.appLocale) -> String {
-        localized(bodyKey(slot: intent.slot, variant: intent.variant), detail: intent.detail, locale: locale)
+        let key = bodyKey(slot: intent.slot, variant: intent.variant, namesPlants: intent.plants != nil)
+        return localized(key, intent: intent, locale: locale)
     }
 
     static func titleKey(slot: WinbackSlot, variant: WinbackVariant, reminderHour: Int) -> String {
@@ -32,8 +33,10 @@ enum WinbackCopy {
         }
     }
 
-    static func bodyKey(slot: WinbackSlot, variant: WinbackVariant) -> String {
-        switch (slot, variant) {
+    /// Only slots 1 and 4 have a garden line: `WinbackPlanner` gives no other slot plants.
+    static func bodyKey(slot: WinbackSlot, variant: WinbackVariant, namesPlants: Bool = false) -> String {
+        if namesPlants { return "\(prefix).slot\(slot.rawValue).garden.body" }
+        return switch (slot, variant) {
         case (.dayAfter, .notAReminder):
             "\(prefix).slot2.challenger.body"
         case (_, .blocker):
@@ -53,20 +56,22 @@ enum WinbackCopy {
         return hour
     }
 
-    /// Lines without a placeholder ignore the argument, so every key of a
-    /// slot formats with that slot's detail.
-    private static func localized(_ key: String, detail: WinbackDetail, locale: Locale) -> String {
+    /// Lines without a placeholder ignore its argument, so every key of a
+    /// slot formats with that slot's detail and the plant count.
+    private static func localized(_ key: String, intent: WinbackIntent, locale: Locale) -> String {
         let table = "Notifications"
-        switch detail {
+        let plants = intent.plants?.count ?? 0
+        switch intent.detail {
         case .reminderTime(let hour, let minute):
             return PillieLocalization.formatted(
                 key,
                 table: table,
                 locale: locale,
-                arguments: SettingsPresentation.time(hour: hour, minute: minute, locale: locale)
+                arguments: SettingsPresentation.time(hour: hour, minute: minute, locale: locale),
+                plants
             )
         case .daysLogged(let days):
-            return PillieLocalization.formatted(key, table: table, locale: locale, arguments: days)
+            return PillieLocalization.formatted(key, table: table, locale: locale, arguments: days, plants)
         }
     }
 }

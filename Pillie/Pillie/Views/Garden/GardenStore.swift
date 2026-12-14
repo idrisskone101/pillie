@@ -30,7 +30,7 @@ final class GardenStore {
 
     /// What the tab shows. The one place this is worked out for the app.
     var access: GardenAccess {
-        GardenAccess(switchIsOn: GardenSwitch.isOn, isHidden: garden.isHidden, hasPlus: !garden.isLocked)
+        GardenAccess(garden: garden)
     }
 
     @ObservationIgnored private let defaults: UserDefaults
@@ -95,6 +95,12 @@ final class GardenStore {
     /// garden, so `PillStore.init` agrees with it at launch.
     static func savedCoveredDays(defaults: UserDefaults = .standard) -> Set<DayStamp> {
         (try? savedGarden(defaults: defaults))?.coveredDays ?? []
+    }
+
+    /// The saved garden's living plants, for the notifications, which plan without the store.
+    static func savedGrowingPlants(defaults: UserDefaults = .standard) -> GrowingPlants? {
+        guard GardenSwitch.isOn else { return nil }
+        return (try? savedGarden(defaults: defaults)).flatMap { GrowingPlants(garden: $0) }
     }
 
     /// Throws when a saved garden does not decode. Nil when none was saved.

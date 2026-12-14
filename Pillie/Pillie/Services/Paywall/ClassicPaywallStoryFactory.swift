@@ -10,42 +10,52 @@ import Foundation
 enum ClassicPaywallStoryFactory {
     static func duringTrial(
         displayedDaysRemaining: Int,
+        plants: GrowingPlants? = nil,
         locale: Locale
     ) -> ClassicPaywallTrialActiveStory {
-        ClassicPaywallTrialActiveStory(
+        var chips = [
+            ClassicPaywallBenefitChip(
+                label: commerce("paywall.classic.paywall.story.trial_active.chip.reminders", locale),
+                tint: .lavender
+            ),
+            ClassicPaywallBenefitChip(
+                label: commerce("paywall.classic.paywall.story.trial_active.chip.blocking", locale),
+                tint: .sage
+            ),
+            ClassicPaywallBenefitChip(
+                label: commerce("paywall.classic.paywall.story.trial_active.chip.history", locale),
+                tint: .coralSoft
+            ),
+        ]
+        if plants != nil {
+            chips.append(ClassicPaywallBenefitChip(
+                label: commerce("paywall.classic.paywall.story.trial_active.chip.garden", locale),
+                tint: .lavender
+            ))
+        }
+        return ClassicPaywallTrialActiveStory(
             title: commerce("paywall.classic.paywall.story.trial_active.title", locale),
             subtitle: commerce("paywall.classic.paywall.story.trial_active.subtitle", locale),
             daysRemaining: displayedDaysRemaining,
             daysStampText: commerce("paywall.story.trial_active.stamp", locale),
-            benefitChips: [
-                ClassicPaywallBenefitChip(
-                    label: commerce("paywall.classic.paywall.story.trial_active.chip.reminders", locale),
-                    tint: .lavender
-                ),
-                ClassicPaywallBenefitChip(
-                    label: commerce("paywall.classic.paywall.story.trial_active.chip.blocking", locale),
-                    tint: .sage
-                ),
-                ClassicPaywallBenefitChip(
-                    label: commerce("paywall.classic.paywall.story.trial_active.chip.history", locale),
-                    tint: .coralSoft
-                ),
-            ]
+            benefitChips: chips
         )
     }
 
     static func trialEnded(
         stats: TrialEndOwnStats,
         terms: TrialEndAccessTerms,
+        plants: GrowingPlants? = nil,
         locale: Locale
     ) -> ClassicPaywallTrialEndedStory {
-        if let body = ownRecordBody(stats: stats, locale: locale) {
+        let hardSubtitle = plants != nil
+            ? "paywall.classic.paywall.story.trial_ended.garden.subtitle"
+            : "paywall.classic.paywall.story.trial_ended.returning.hard.subtitle"
+        if let body = ownRecordBody(stats: stats, plants: plants, locale: locale) {
             return ClassicPaywallTrialEndedStory(
                 title: commerce("paywall.classic.paywall.story.trial_ended.title", locale),
                 subtitle: commerce(
-                    terms == .hardPaywall
-                        ? "paywall.classic.paywall.story.trial_ended.returning.hard.subtitle"
-                        : "paywall.classic.paywall.story.trial_ended.subtitle",
+                    terms == .hardPaywall ? hardSubtitle : "paywall.classic.paywall.story.trial_ended.subtitle",
                     locale
                 ),
                 body: body
@@ -63,7 +73,7 @@ enum ClassicPaywallStoryFactory {
         case .hardPaywall:
             return ClassicPaywallTrialEndedStory(
                 title: commerce("paywall.classic.paywall.story.trial_ended.returning.hard.title", locale),
-                subtitle: commerce("paywall.classic.paywall.story.trial_ended.returning.hard.subtitle", locale),
+                subtitle: commerce(hardSubtitle, locale),
                 body: .chips(
                     returningHardChips(locale: locale),
                     aside: commerce("paywall.classic.paywall.story.trial_ended.returning.hard.aside", locale)
@@ -97,6 +107,7 @@ enum ClassicPaywallStoryFactory {
 
     private static func ownRecordBody(
         stats: TrialEndOwnStats,
+        plants: GrowingPlants?,
         locale: Locale
     ) -> ClassicPaywallTrialEndedBody? {
         let doseTile = statTile(
@@ -113,6 +124,25 @@ enum ClassicPaywallStoryFactory {
         )
         guard doseTile != nil || streakTile != nil else { return nil }
 
+        if let plants {
+            let plantsTile = ClassicPaywallStatTile(
+                label: PillieLocalization.formatted(
+                    "paywall.classic.paywall.story.trial_ended.tile.plants",
+                    table: "Commerce",
+                    locale: locale,
+                    arguments: plants.count
+                ),
+                value: "\(plants.count)",
+                background: .lavender
+            )
+            return .stats(
+                dose: doseTile,
+                streak: streakTile,
+                plants: plantsTile,
+                lossLine: commerce("paywall.classic.paywall.story.trial_ended.garden.aside", locale)
+            )
+        }
+
         let lossCount = [stats.dosesTaken, stats.currentStreak, stats.blocksIntercepted]
             .compactMap { $0 }
             .first { $0 > 0 }
@@ -125,7 +155,7 @@ enum ClassicPaywallStoryFactory {
             )
         } ?? ""
 
-        return .stats(dose: doseTile, streak: streakTile, lossLine: lossLine)
+        return .stats(dose: doseTile, streak: streakTile, plants: nil, lossLine: lossLine)
     }
 
     private static func returningHardChips(locale: Locale) -> [ClassicPaywallBenefitChip] {

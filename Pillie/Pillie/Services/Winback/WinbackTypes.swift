@@ -61,6 +61,8 @@ struct WinbackIntent: Hashable {
     let variant: WinbackVariant
     let fireDate: Date
     let detail: WinbackDetail
+    /// Slots 1 and 4 name the garden. Nil keeps their words without it.
+    var plants: GrowingPlants? = nil
 }
 
 /// What the win-back plan needs beyond `ReminderSchedulePlanner.Input`.

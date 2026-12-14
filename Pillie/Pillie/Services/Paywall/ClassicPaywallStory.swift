@@ -22,7 +22,12 @@ struct ClassicPaywallTrialActiveStory: Equatable {
 }
 
 enum ClassicPaywallTrialEndedBody: Equatable {
-    case stats(dose: ClassicPaywallStatTile?, streak: ClassicPaywallStatTile?, lossLine: String)
+    case stats(
+        dose: ClassicPaywallStatTile?,
+        streak: ClassicPaywallStatTile?,
+        plants: ClassicPaywallStatTile?,
+        lossLine: String
+    )
     case comparison(free: ClassicPaywallComparisonCard, plus: ClassicPaywallComparisonCard)
     case chips([ClassicPaywallBenefitChip], aside: String)
 }

@@ -17,7 +17,13 @@ enum WinbackPlanner {
                   fire > input.now,
                   !openedJustBefore(fire, input)
             else { return nil }
-            return WinbackIntent(slot: slot, variant: words.variant, fireDate: fire, detail: words.detail)
+            return WinbackIntent(
+                slot: slot,
+                variant: words.variant,
+                fireDate: fire,
+                detail: words.detail,
+                plants: words.plants
+            )
         }
     }
 
@@ -47,21 +53,26 @@ enum WinbackPlanner {
     private static func message(
         for slot: WinbackSlot,
         _ input: WinbackPlanInput
-    ) -> (variant: WinbackVariant, detail: WinbackDetail)? {
+    ) -> (variant: WinbackVariant, detail: WinbackDetail, plants: GrowingPlants?)? {
         let context = input.context
         let blocker = input.cohort == .blockerConfigured
         let reminderTime = WinbackDetail.reminderTime(hour: input.reminderHour, minute: input.reminderMinute)
         switch slot {
         case .expiryDay:
-            return (variant: blocker ? .blocker : .reminder, detail: reminderTime)
+            return (variant: blocker ? .blocker : .reminder, detail: reminderTime, plants: input.plants)
         case .dayAfter:
+            // Slot 2's words are under an A/B test, so they never name the garden.
             // Blocker users stay out of the A/B: their line is about the lock.
-            if blocker { return (variant: .blocker, detail: reminderTime) }
-            return (variant: context.slot2Arm == .challenger ? .notAReminder : .reminder, detail: reminderTime)
+            if blocker { return (variant: .blocker, detail: reminderTime, plants: nil) }
+            return (
+                variant: context.slot2Arm == .challenger ? .notAReminder : .reminder,
+                detail: reminderTime,
+                plants: nil
+            )
         case .lastNote:
             let days = context.daysLogged
-            guard days >= 3 else { return (variant: .new, detail: .daysLogged(days)) }
-            return (variant: blocker ? .blocker : .days, detail: .daysLogged(days))
+            guard days >= 3 else { return (variant: .new, detail: .daysLogged(days), plants: nil) }
+            return (variant: blocker ? .blocker : .days, detail: .daysLogged(days), plants: input.plants)
         }
     }
 }
@@ -73,6 +84,7 @@ struct WinbackPlanInput {
     let reminderHour: Int
     let reminderMinute: Int
     let cohort: TrialEndPaywallCohort
+    let plants: GrowingPlants?
     let context: WinbackContext
     let calendar: Calendar
 }
