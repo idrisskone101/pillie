@@ -61,9 +61,8 @@ a footer with Restore purchases, Terms and Privacy. The board is a
   so the paywall sells Year and Month only; `pillie://debug/paywall-lifetime`
   still forces the tile for QA. The selected card is what the CTA buys and fires
   `paywall_plan_selected` with its `plan`. The reassurance
-  (`#paywallReassurance`) is plain text: "Cancel anytime in Settings", the
-  in-trial "You’re charged today…" line, or "One payment. No renewal." for
-  Lifetime. The footer's "Restore" (`#paywallRestoreButton`, a11y label
+  (`#paywallReassurance`) is plain text: "Cancel anytime", or "One payment. No
+  renewal." for Lifetime. The footer's "Restore" (`#paywallRestoreButton`, a11y label
   "Restore purchases") is the only control that restores; Terms
   (`#paywallTermsLink`) and Privacy (`#paywallPrivacyLink`) open the GitHub
   Pages legal docs. Close (`#paywallClose`) is pinned outside the scroll.
@@ -174,7 +173,7 @@ a footer with Restore purchases, Terms and Privacy. The board is a
 - `flows/paywall-lifetime-tile.flow` — on the hard trial-end board: three
   tiles with Year selected; a tap on "Cancel anytime" with a restore outcome
   armed raises no alert and logs no `restore_started`; the Lifetime tile
-  turns the CTA into "… one-time …" with "One payment. No renewal." and logs
+  turns the CTA into "… once" with "One payment. No renewal." and logs
   `paywall_plan_selected plan=lifetime`; Restore purchases raises "No
   Subscription Found". Then the Settings > Pillie Plus door's three tiles.
   The Test Store offering has no lifetime package, so the flow stands one in

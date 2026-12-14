@@ -33,3 +33,4 @@ sleep 1
 shot paywall-ax-scrolled-de
 tap --id paywallClose --element-type Button
 gone id paywallClose
+openurl pillie://debug/plus-home?lang=en  # leave English behind for the next flow

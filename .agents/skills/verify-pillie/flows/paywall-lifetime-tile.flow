@@ -15,8 +15,8 @@ wait text "Your daily reminders and app blocking are off." 20
 wait id paywallTile.lifetime 10
 expect id paywallTile.annual
 expect id paywallTile.monthly
-expect text "a year"
-expect label "Cancel anytime in Settings"
+expect text "/year"
+expect text "Cancel anytime"
 expect id paywallReassurance
 expect id paywallRestoreButton
 shot hard-wall-year-three-tiles
@@ -35,7 +35,8 @@ shot cancel-anytime-tap-no-restore
 
 tap --id paywallTile.lifetime
 wait text "One payment. No renewal." 10
-expect text "one-time"
+expect text "once"
+expect text "Pay once, keep Plus for good"
 shot lifetime-selected
 
 tap --id paywallRestoreButton
