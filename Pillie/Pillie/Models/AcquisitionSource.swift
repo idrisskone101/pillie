@@ -24,13 +24,18 @@ enum AcquisitionSource: String, CaseIterable, Hashable, Identifiable {
     var id: String { rawValue }
 
     var title: String {
-        switch self {
-        case .tiktok: return PillieLocalization.string("onboarding.acquisition.tiktok")
-        case .instagram: return PillieLocalization.string("onboarding.acquisition.instagram")
-        case .appStoreSearch: return PillieLocalization.string("onboarding.acquisition.app_store")
-        case .friendOrWordOfMouth: return PillieLocalization.string("onboarding.acquisition.friend")
-        case .reddit: return PillieLocalization.string("onboarding.acquisition.reddit")
-        case .other: return PillieLocalization.string("onboarding.acquisition.other")
+        localizedTitle()
+    }
+
+    func localizedTitle(locale: Locale = PillieLocalization.appLocale) -> String {
+        let key = switch self {
+        case .tiktok: "onboarding.acquisition.tiktok"
+        case .instagram: "onboarding.acquisition.instagram"
+        case .appStoreSearch: "onboarding.acquisition.app_store"
+        case .friendOrWordOfMouth: "onboarding.acquisition.friend"
+        case .reddit: "onboarding.acquisition.reddit"
+        case .other: "onboarding.acquisition.other"
         }
+        return PillieLocalization.string(key, locale: locale)
     }
 }

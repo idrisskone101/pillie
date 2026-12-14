@@ -81,7 +81,7 @@ struct BlockingRehearsalTelemetryTests {
     }
 
     @Test func `The shake count rides the payload as an int`() {
-        #expect(AnalyticsPayload(shakeCount: 1).properties["shake_count"] == .int(1))
+        #expect(AnalyticsPayload(.shakeCount(1)).properties["shake_count"] == .int(1))
         #expect(AnalyticsPayload().properties["shake_count"] == nil)
     }
 }

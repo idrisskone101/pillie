@@ -1,0 +1,158 @@
+# The What's New panel (Views/WhatsNew) in every layout, from debug links that
+# put a release up over Home without touching the seen version. The garden
+# tile opens the Garden tab, the missed-dose tile opens the missed dose page,
+# and the sounds tile opens the reminder sound sheet. Then a tile that opens
+# History, a Plus-only tile for someone without Plus, and German. Last, the
+# garden tile with the garden hidden (the panel closes and Home stays) and
+# without Plus (the locked garden).
+launch
+openurl pillie://debug/whats-new?version=off&seen=clear
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+
+openurl pillie://debug/whats-new?release=launch
+wait id whatsNewTile.garden 10
+sleep 1
+shot full-launch
+# The garden tile closes the panel and opens the Garden tab. `app.log` holds
+# "garden_opened ... source=whats_new".
+log start
+tap --id whatsNewTile.garden
+gone id whatsNewClose
+wait id gardenSeedChip 10
+sleep 1
+shot garden-tile-opens-garden
+log stop
+tap --id tabBarToday
+wait id developerMenuAvatarButton 10
+
+# The missed-dose tile closes the panel, opens Settings (never opened this run,
+# so this proves the cold-tab case), and opens the missed dose page, the way
+# the HELP row's `settingsMissedDoseRow` does.
+openurl pillie://debug/whats-new?release=launch
+wait id whatsNewTile.missed-dose 10
+sleep 1
+tap --id whatsNewTile.missed-dose
+gone id whatsNewClose
+wait id missedDoseClose 10
+shot missed-dose-tile-opens-missed-dose
+tap --id missedDoseClose
+gone id missedDoseClose
+tap --id tabBarToday
+wait id developerMenuAvatarButton 10
+
+# The sounds tile (Plus is on) closes the panel, opens Settings (already
+# opened above), and opens the reminder sound sheet, the way the Reminder
+# sound row does.
+openurl pillie://debug/whats-new?release=launch
+wait id whatsNewTile.sounds 10
+sleep 1
+tap --id whatsNewTile.sounds
+gone id whatsNewClose
+wait id reminderSoundTabFirst 10
+shot sounds-tile-opens-reminder-sound
+tap --id settingsSubScreenClose
+gone id reminderSoundTabFirst
+tap --id tabBarToday
+wait id developerMenuAvatarButton 10
+
+openurl pillie://debug/whats-new?release=two
+wait id whatsNewTile.new-look 10
+sleep 1
+shot two-features
+tap --id whatsNewClose
+gone id whatsNewClose
+
+openurl pillie://debug/whats-new?release=single-notes
+wait text "Two more plots to plant" 10
+sleep 1
+shot one-feature-notes
+tap --id whatsNewClose
+gone id whatsNewClose
+
+openurl pillie://debug/whats-new?release=single
+wait text "Use a sound of your own" 10
+sleep 1
+shot one-feature-alone
+tap --id whatsNewClose
+gone id whatsNewClose
+
+openurl pillie://debug/whats-new?release=notes
+wait text "A little tidier" 10
+sleep 1
+shot notes-only-sheet
+tap --id whatsNewClose
+gone text "A little tidier"
+
+openurl pillie://debug/whats-new?release=five
+wait id whatsNewTile.history 10
+sleep 1
+shot five-features
+gesture scroll-down
+sleep 1
+shot five-scrolled-under-footer
+tap --id whatsNewClose
+gone id whatsNewClose
+openurl pillie://debug/whats-new?release=six
+wait id whatsNewTile.follow-ups 10
+sleep 1
+shot six-draws-five
+tap --id whatsNewTile.history
+gone id whatsNewClose
+wait id historyMonthTitle 10
+shot routed-to-history
+
+openurl pillie://debug/trial-clear
+openurl pillie://debug/review-prompt?lang=en
+wait text Today 15
+openurl pillie://debug/whats-new?release=plus
+wait id whatsNewTile.sounds 10
+sleep 1
+shot plus-tag-free-user
+tap --id whatsNewTile.sounds
+wait id paywallClose 10
+shot plus-tile-paywall
+tap --id paywallClose --element-type Button
+gone id paywallClose
+wait id whatsNewClose 10
+tap --id whatsNewClose
+gone id whatsNewClose
+
+openurl pillie://debug/plus-home?lang=de
+wait label Einstellungen 15
+openurl pillie://debug/whats-new?release=launch
+wait id whatsNewTile.garden 10
+sleep 1
+shot full-launch-de
+tap --id whatsNewClose
+gone id whatsNewClose
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+
+# A hidden garden has no tab to open: the panel closes and Home stays.
+tap --id tabBarToday
+wait id developerMenuAvatarButton 10
+openurl pillie://debug/garden?hidden=1
+gone id tabBarGarden 10
+openurl pillie://debug/whats-new?release=launch
+wait id whatsNewTile.garden 10
+sleep 1
+tap --id whatsNewTile.garden
+gone id whatsNewClose
+wait id developerMenuAvatarButton 10
+expect-not id gardenSeedChip
+expect-not id tabBarGarden
+shot garden-tile-hidden-garden
+
+# Without Pillie Plus the tile opens the locked garden.
+openurl "pillie://debug/garden?days=9&plus=off"
+wait id gardenLockedButton 10
+tap --id tabBarToday
+wait id developerMenuAvatarButton 10
+openurl pillie://debug/whats-new?release=launch
+wait id whatsNewTile.garden 10
+sleep 1
+tap --id whatsNewTile.garden
+gone id whatsNewClose
+wait id gardenLockedButton 10
+shot garden-tile-locked-garden

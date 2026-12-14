@@ -82,10 +82,6 @@ final class BreakDayInterventionTests: XCTestCase {
                 patchRestockReminderThresholdPatches: fixture.store.patchRestockReminderThresholdPatches,
                 candidateDueActions: candidates,
                 statusByEpochDay: [:],
-                snoozeOverride: ReminderSchedulePlanner.SnoozeOverride(
-                    dueDayEpoch: epochDay(for: day27),
-                    firstFireDate: day27.addingTimeInterval(10 * 60)
-                ),
                 smartRemindersEnabled: true,
                 cycleTransitionEnabled: false,
                 trialGrantDate: nil,

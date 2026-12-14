@@ -1,0 +1,1093 @@
+{
+  "_comment": "Missed dose ink chip (Dec 11 2026, Paper 'The ink chip · every version'): the dark chip under a Home card's title reads '<what> · Get help ›'. The code joins the two halves with ' · ', so translate each half alone. Applied by apply-garden-missed-copy.py (pass this filename). Two pills and a range reuse missed_dose.line.pills_two_missed / pills_range_missed.",
+  "keys": [
+    "missed_dose.chip.get_help",
+    "missed_dose.chip.late_hours",
+    "missed_dose.chip.taken_late_hours",
+    "missed_dose.chip.pill_missed",
+    "missed_dose.chip.pack_due.weekday",
+    "missed_dose.chip.pack_due.date",
+    "missed_dose.chip.patch_missed",
+    "missed_dose.chip.patch_off_missed",
+    "missed_dose.chip.new_patch_missed",
+    "missed_dose.chip.ring_out_missed",
+    "missed_dose.chip.new_ring_missed",
+    "missed_dose.chip.days_late"
+  ],
+  "comments": {
+    "missed_dose.chip.get_help": "Second half of the dark ink chip under a Home card's title, after a middle dot: '3 h late · Get help ›'. The whole chip is a button that opens a page with what to do about a late or missed dose and who to ask. Two words, imperative, as short as your language allows [health]",
+    "missed_dose.chip.late_hours": "First half of the ink chip on the pill, patch or ring card while today's dose has no check-in and is past the 3 hour grace. %lld = whole hours since the reminder (3 or more). Use your language's short abbreviation for hours, as on a clock or timer, and keep it very short; the chip is one line on a phone. Neutral, no blame [health]",
+    "missed_dose.chip.taken_late_hours": "First half of the ink chip on the green 'taken' pill card after she checked in that late, until midnight. %lld = whole hours late (3 or more). Same hour abbreviation as missed_dose.chip.late_hours. Very short, neutral [health]",
+    "missed_dose.chip.pill_missed": "First half of the ink chip after she answered that one pill was missed. %lld = pill number in the pack. Same wording as missed_dose.line.pill_missed.yesterday without the day. Very short, neutral, no blame [health]",
+    "missed_dose.chip.pack_due.weekday": "First half of the ink chip when a new pill pack was due and she said it was not started that day. %@ = weekday name (Sunday), already in the app language, 1 to 6 days ago. Short form of missed_dose.line.new_pack_due.weekday. Use the preposition your language needs before a weekday [health]",
+    "missed_dose.chip.pack_due.date": "Same chip, the pack was due 7 or more days ago. %@ = short date (Dec 7), already in the app language. Short form of missed_dose.line.new_pack_due.date. Use the preposition your language needs before a date [health]",
+    "missed_dose.chip.patch_missed": "First half of the ink chip on the patch card after she answered that the weekly patch change was not done. %lld = patch number in the cycle (1 to 3). Very short, neutral [health]",
+    "missed_dose.chip.patch_off_missed": "Same chip, the step was taking the patch off for the patch-free week and it was not done. Very short, neutral [health]",
+    "missed_dose.chip.new_patch_missed": "Same chip, the step was putting on the first patch of a new cycle and it was not done. Very short, neutral [health]",
+    "missed_dose.chip.ring_out_missed": "Same chip on the vaginal ring card, the step was taking the ring out for the ring-free week and it was not done. Very short, neutral [health]",
+    "missed_dose.chip.new_ring_missed": "Same chip, the step was putting in a new ring and it was not done. Very short, neutral [health]",
+    "missed_dose.chip.days_late": "First half of the ink chip on the patch or ring card after she logged the step late, until midnight. %lld = days late (1 or more). Very short, neutral [health]"
+  },
+  "locales": {
+    "en": [
+      "Get help",
+      {
+        "one": "%lld h late",
+        "other": "%lld h late"
+      },
+      {
+        "one": "Taken %lld h late",
+        "other": "Taken %lld h late"
+      },
+      "Pill %lld missed",
+      "Pack due %@",
+      "Pack due %@",
+      "Patch %lld missed",
+      "Patch off missed",
+      "New patch missed",
+      "Ring out missed",
+      "New ring missed",
+      {
+        "one": "%lld day late",
+        "other": "%lld days late"
+      }
+    ],
+    "ar": [
+      "اطلبي المساعدة",
+      {
+        "zero": "تأخير %lld س",
+        "one": "تأخير %lld س",
+        "two": "تأخير %lld س",
+        "few": "تأخير %lld س",
+        "many": "تأخير %lld س",
+        "other": "تأخير %lld س"
+      },
+      {
+        "zero": "أُخذت بتأخير %lld س",
+        "one": "أُخذت بتأخير %lld س",
+        "two": "أُخذت بتأخير %lld س",
+        "few": "أُخذت بتأخير %lld س",
+        "many": "أُخذت بتأخير %lld س",
+        "other": "أُخذت بتأخير %lld س"
+      },
+      "الحبة %lld فائتة",
+      "موعد العلبة يوم %@",
+      "موعد العلبة في %@",
+      "فاتت اللصقة %lld",
+      "فاتت إزالة اللصقة",
+      "فاتت اللصقة الجديدة",
+      "فاتت إزالة الحلقة",
+      "فاتت الحلقة الجديدة",
+      {
+        "zero": "تأخير %lld يوم",
+        "one": "تأخير %lld يوم",
+        "two": "تأخير %lld يومين",
+        "few": "تأخير %lld أيام",
+        "many": "تأخير %lld يومًا",
+        "other": "تأخير %lld يوم"
+      }
+    ],
+    "bn": [
+      "সাহায্য নিন",
+      {
+        "one": "%lld ঘণ্টা দেরি",
+        "other": "%lld ঘণ্টা দেরি"
+      },
+      {
+        "one": "%lld ঘণ্টা দেরিতে খাওয়া",
+        "other": "%lld ঘণ্টা দেরিতে খাওয়া"
+      },
+      "পিল %lld মিস হয়েছে",
+      "প্যাক %@ নির্ধারিত ছিল",
+      "প্যাক %@ তারিখে নির্ধারিত ছিল",
+      "প্যাচ %lld মিস হয়েছে",
+      "প্যাচ তোলা মিস হয়েছে",
+      "নতুন প্যাচ মিস হয়েছে",
+      "রিং বের করা মিস হয়েছে",
+      "নতুন রিং মিস হয়েছে",
+      {
+        "one": "%lld দিন দেরি",
+        "other": "%lld দিন দেরি"
+      }
+    ],
+    "ca": [
+      "Demana ajuda",
+      {
+        "one": "%lld h de retard",
+        "many": "%lld h de retard",
+        "other": "%lld h de retard"
+      },
+      {
+        "one": "Presa amb %lld h de retard",
+        "many": "Presa amb %lld h de retard",
+        "other": "Presa amb %lld h de retard"
+      },
+      "Píndola %lld omesa",
+      "L’envàs tocava %@",
+      "L’envàs tocava el %@",
+      "Pegat %lld omès",
+      "Retirada del pegat omesa",
+      "Pegat nou omès",
+      "Retirada de l’anell omesa",
+      "Anell nou omès",
+      {
+        "one": "%lld dia de retard",
+        "many": "%lld dies de retard",
+        "other": "%lld dies de retard"
+      }
+    ],
+    "cs": [
+      "Získat pomoc",
+      {
+        "one": "Zpoždění %lld h",
+        "few": "Zpoždění %lld h",
+        "many": "Zpoždění %lld h",
+        "other": "Zpoždění %lld h"
+      },
+      {
+        "one": "Užita o %lld h později",
+        "few": "Užita o %lld h později",
+        "many": "Užita o %lld h později",
+        "other": "Užita o %lld h později"
+      },
+      "Pilulka %lld vynechána",
+      "Termín balení: %@",
+      "Termín balení: %@",
+      "Náplast %lld vynechána",
+      "Sundání náplasti vynecháno",
+      "Nová náplast vynechána",
+      "Vyjmutí kroužku vynecháno",
+      "Nový kroužek vynechán",
+      {
+        "one": "Zpoždění %lld den",
+        "few": "Zpoždění %lld dny",
+        "many": "Zpoždění %lld dne",
+        "other": "Zpoždění %lld dní"
+      }
+    ],
+    "da": [
+      "Få hjælp",
+      {
+        "one": "%lld t. for sent",
+        "other": "%lld t. for sent"
+      },
+      {
+        "one": "Taget %lld t. for sent",
+        "other": "Taget %lld t. for sent"
+      },
+      "P-pille %lld ikke taget",
+      "Pakke planlagt %@",
+      "Pakke planlagt den %@",
+      "Plaster %lld ikke skiftet",
+      "Plasteret ikke taget af",
+      "Nyt plaster ikke sat på",
+      "Ringen ikke taget ud",
+      "Ny ring ikke sat ind",
+      {
+        "one": "%lld dag for sent",
+        "other": "%lld dage for sent"
+      }
+    ],
+    "de": [
+      "Hilfe holen",
+      {
+        "one": "%lld Std. zu spät",
+        "other": "%lld Std. zu spät"
+      },
+      {
+        "one": "%lld Std. zu spät genommen",
+        "other": "%lld Std. zu spät genommen"
+      },
+      "Pille %lld verpasst",
+      "Packung am %@ fällig",
+      "Packung am %@ fällig",
+      "Pflaster %lld verpasst",
+      "Pflaster abnehmen verpasst",
+      "Neues Pflaster verpasst",
+      "Ring rausnehmen verpasst",
+      "Neuer Ring verpasst",
+      {
+        "one": "%lld Tag zu spät",
+        "other": "%lld Tage zu spät"
+      }
+    ],
+    "el": [
+      "Βρες βοήθεια",
+      {
+        "one": "%lld ώ. καθυστέρηση",
+        "other": "%lld ώ. καθυστέρηση"
+      },
+      {
+        "one": "Πάρθηκε με %lld ώ. καθυστέρηση",
+        "other": "Πάρθηκε με %lld ώ. καθυστέρηση"
+      },
+      "Το χάπι %lld ξεχάστηκε",
+      "Η συσκευασία ήταν για %@",
+      "Η συσκευασία ήταν για %@",
+      "Το αυτοκόλλητο %lld δεν άλλαξε",
+      "Δεν αφαιρέθηκε το αυτοκόλλητο",
+      "Δεν μπήκε νέο αυτοκόλλητο",
+      "Δεν βγήκε ο δακτύλιος",
+      "Δεν μπήκε νέος δακτύλιος",
+      {
+        "one": "%lld ημέρα καθυστέρηση",
+        "other": "%lld ημέρες καθυστέρηση"
+      }
+    ],
+    "es": [
+      "Pedir ayuda",
+      {
+        "one": "%lld h de retraso",
+        "many": "%lld h de retraso",
+        "other": "%lld h de retraso"
+      },
+      {
+        "one": "Tomada con %lld h de retraso",
+        "many": "Tomada con %lld h de retraso",
+        "other": "Tomada con %lld h de retraso"
+      },
+      "Píldora %lld olvidada",
+      "El blíster tocaba el %@",
+      "El blíster tocaba el %@",
+      "Parche %lld sin cambiar",
+      "Parche sin quitar",
+      "Parche nuevo sin poner",
+      "Anillo sin quitar",
+      "Anillo nuevo sin poner",
+      {
+        "one": "%lld día de retraso",
+        "many": "%lld días de retraso",
+        "other": "%lld días de retraso"
+      }
+    ],
+    "fi": [
+      "Hae apua",
+      {
+        "one": "%lld t myöhässä",
+        "other": "%lld t myöhässä"
+      },
+      {
+        "one": "Otettu %lld t myöhässä",
+        "other": "Otettu %lld t myöhässä"
+      },
+      "Pilleri %lld jäi väliin",
+      "Liuskan ajankohta: %@",
+      "Liuskan ajankohta: %@",
+      "Laastari %lld jäi väliin",
+      "Laastarin poisto jäi väliin",
+      "Uusi laastari jäi väliin",
+      "Renkaan poisto jäi väliin",
+      "Uusi rengas jäi väliin",
+      {
+        "one": "%lld päivä myöhässä",
+        "other": "%lld päivää myöhässä"
+      }
+    ],
+    "fr": [
+      "Obtenir de l’aide",
+      {
+        "one": "%lld h de retard",
+        "many": "%lld h de retard",
+        "other": "%lld h de retard"
+      },
+      {
+        "one": "Prise avec %lld h de retard",
+        "many": "Prise avec %lld h de retard",
+        "other": "Prise avec %lld h de retard"
+      },
+      "Pilule %lld oubliée",
+      "Plaquette prévue %@",
+      "Plaquette prévue le %@",
+      "Patch %lld oublié",
+      "Retrait du patch oublié",
+      "Nouveau patch oublié",
+      "Retrait de l’anneau oublié",
+      "Nouvel anneau oublié",
+      {
+        "one": "%lld jour de retard",
+        "many": "%lld jours de retard",
+        "other": "%lld jours de retard"
+      }
+    ],
+    "gu": [
+      "મદદ મેળવો",
+      {
+        "one": "%lld કલાક મોડું",
+        "other": "%lld કલાક મોડું"
+      },
+      {
+        "one": "%lld કલાક મોડેથી લીધી",
+        "other": "%lld કલાક મોડેથી લીધી"
+      },
+      "ગોળી %lld ચૂકી ગઈ",
+      "પેક %@ નિર્ધારિત હતું",
+      "પેક %@ નિર્ધારિત હતું",
+      "પેચ %lld બદલવાનું ચૂકી ગયું",
+      "પેચ કાઢવાનું ચૂકી ગયું",
+      "નવો પેચ લગાવવાનું ચૂકી ગયું",
+      "રિંગ કાઢવાનું ચૂકી ગયું",
+      "નવી રિંગ મૂકવાનું ચૂકી ગયું",
+      {
+        "one": "%lld દિવસ મોડું",
+        "other": "%lld દિવસ મોડું"
+      }
+    ],
+    "hi": [
+      "मदद लें",
+      {
+        "one": "%lld घंटा देर",
+        "other": "%lld घंटे देर"
+      },
+      {
+        "one": "%lld घंटा देर से ली",
+        "other": "%lld घंटे देर से ली"
+      },
+      "गोली %lld छूट गई",
+      "पैक %@ को नियत था",
+      "पैक %@ को नियत था",
+      "पैच %lld छूट गया",
+      "पैच हटाना छूट गया",
+      "नया पैच छूट गया",
+      "रिंग निकालना छूट गया",
+      "नई रिंग छूट गई",
+      {
+        "one": "%lld दिन देर",
+        "other": "%lld दिन देर"
+      }
+    ],
+    "hr": [
+      "Potraži pomoć",
+      {
+        "one": "%lld h kašnjenja",
+        "few": "%lld h kašnjenja",
+        "other": "%lld h kašnjenja"
+      },
+      {
+        "one": "Uzeta %lld h kasnije",
+        "few": "Uzeta %lld h kasnije",
+        "other": "Uzeta %lld h kasnije"
+      },
+      "Pilula %lld propuštena",
+      "Rok pakiranja: %@",
+      "Rok pakiranja: %@",
+      "Flaster %lld propušten",
+      "Skidanje flastera propušteno",
+      "Novi flaster propušten",
+      "Vađenje prstena propušteno",
+      "Novi prsten propušten",
+      {
+        "one": "%lld dan kašnjenja",
+        "few": "%lld dana kašnjenja",
+        "other": "%lld dana kašnjenja"
+      }
+    ],
+    "hu": [
+      "Kérj segítséget",
+      {
+        "one": "%lld óra késés",
+        "other": "%lld óra késés"
+      },
+      {
+        "one": "%lld óra késéssel bevéve",
+        "other": "%lld óra késéssel bevéve"
+      },
+      "A %lld. tabletta kimaradt",
+      "Levél esedékes: %@",
+      "Levél esedékes: %@",
+      "A %lld. tapasz kimaradt",
+      "Tapasz levétele kimaradt",
+      "Új tapasz kimaradt",
+      "Gyűrű kivétele kimaradt",
+      "Új gyűrű kimaradt",
+      {
+        "one": "%lld nap késés",
+        "other": "%lld nap késés"
+      }
+    ],
+    "id": [
+      "Cari bantuan",
+      {
+        "other": "Terlambat %lld jam"
+      },
+      {
+        "other": "Diminum terlambat %lld jam"
+      },
+      "Pil %lld terlewat",
+      "Strip dijadwalkan %@",
+      "Strip dijadwalkan tanggal %@",
+      "Koyo %lld terlewat",
+      "Lepas koyo terlewat",
+      "Koyo baru terlewat",
+      "Lepas cincin terlewat",
+      "Cincin baru terlewat",
+      {
+        "other": "Terlambat %lld hari"
+      }
+    ],
+    "it": [
+      "Chiedi aiuto",
+      {
+        "one": "%lld h di ritardo",
+        "many": "%lld h di ritardo",
+        "other": "%lld h di ritardo"
+      },
+      {
+        "one": "Presa con %lld h di ritardo",
+        "many": "Presa con %lld h di ritardo",
+        "other": "Presa con %lld h di ritardo"
+      },
+      "Pillola %lld dimenticata",
+      "Confezione prevista %@",
+      "Confezione prevista il %@",
+      "Cerotto %lld non cambiato",
+      "Cerotto non tolto",
+      "Nuovo cerotto non messo",
+      "Anello non tolto",
+      "Nuovo anello non messo",
+      {
+        "one": "%lld giorno di ritardo",
+        "many": "%lld giorni di ritardo",
+        "other": "%lld giorni di ritardo"
+      }
+    ],
+    "ja": [
+      "対処法を見る",
+      {
+        "other": "%lld時間遅れ"
+      },
+      {
+        "other": "%lld時間遅れで服用"
+      },
+      "%lld錠目 未服用",
+      "シートの予定日は%@",
+      "シートの予定日は%@",
+      "パッチ%lld 未実施",
+      "パッチはがし 未実施",
+      "新しいパッチ 未実施",
+      "リング外し 未実施",
+      "新しいリング 未実施",
+      {
+        "other": "%lld日遅れ"
+      }
+    ],
+    "kn": [
+      "ಸಹಾಯ ಪಡೆಯಿರಿ",
+      {
+        "one": "%lld ಗಂಟೆ ತಡ",
+        "other": "%lld ಗಂಟೆ ತಡ"
+      },
+      {
+        "one": "%lld ಗಂಟೆ ತಡವಾಗಿ ಸೇವಿಸಲಾಗಿದೆ",
+        "other": "%lld ಗಂಟೆ ತಡವಾಗಿ ಸೇವಿಸಲಾಗಿದೆ"
+      },
+      "ಮಾತ್ರೆ %lld ತಪ್ಪಿಹೋಗಿದೆ",
+      "ಪ್ಯಾಕ್ %@ ನಿಗದಿಯಾಗಿತ್ತು",
+      "ಪ್ಯಾಕ್ %@ ರಂದು ನಿಗದಿಯಾಗಿತ್ತು",
+      "ಪ್ಯಾಚ್ %lld ತಪ್ಪಿಹೋಗಿದೆ",
+      "ಪ್ಯಾಚ್ ತೆಗೆಯುವುದು ತಪ್ಪಿಹೋಗಿದೆ",
+      "ಹೊಸ ಪ್ಯಾಚ್ ತಪ್ಪಿಹೋಗಿದೆ",
+      "ರಿಂಗ್ ತೆಗೆಯುವುದು ತಪ್ಪಿಹೋಗಿದೆ",
+      "ಹೊಸ ರಿಂಗ್ ತಪ್ಪಿಹೋಗಿದೆ",
+      {
+        "one": "%lld ದಿನ ತಡ",
+        "other": "%lld ದಿನ ತಡ"
+      }
+    ],
+    "ko": [
+      "도움 받기",
+      {
+        "other": "%lld시간 늦음"
+      },
+      {
+        "other": "%lld시간 늦게 복용함"
+      },
+      "%lld번째 알약 놓침",
+      "새 팩 %@ 예정",
+      "새 팩 %@ 예정",
+      "패치 %lld 놓침",
+      "패치 떼기 놓침",
+      "새 패치 놓침",
+      "링 빼기 놓침",
+      "새 링 놓침",
+      {
+        "other": "%lld일 늦음"
+      }
+    ],
+    "ml": [
+      "സഹായം തേടുക",
+      {
+        "one": "%lld മണിക്കൂർ വൈകി",
+        "other": "%lld മണിക്കൂർ വൈകി"
+      },
+      {
+        "one": "%lld മണിക്കൂർ വൈകി കഴിച്ചു",
+        "other": "%lld മണിക്കൂർ വൈകി കഴിച്ചു"
+      },
+      "ഗുളിക %lld വിട്ടുപോയി",
+      "പാക്ക് നിശ്ചയിച്ചത് %@",
+      "പാക്ക് നിശ്ചയിച്ചത് %@-ന്",
+      "പാച്ച് %lld വിട്ടുപോയി",
+      "പാച്ച് നീക്കൽ വിട്ടുപോയി",
+      "പുതിയ പാച്ച് വിട്ടുപോയി",
+      "റിംഗ് നീക്കൽ വിട്ടുപോയി",
+      "പുതിയ റിംഗ് വിട്ടുപോയി",
+      {
+        "one": "%lld ദിവസം വൈകി",
+        "other": "%lld ദിവസം വൈകി"
+      }
+    ],
+    "mr": [
+      "मदत घ्या",
+      {
+        "one": "%lld तास उशीर",
+        "other": "%lld तास उशीर"
+      },
+      {
+        "one": "%lld तास उशिरा घेतली",
+        "other": "%lld तास उशिरा घेतली"
+      },
+      "गोळी %lld राहून गेली",
+      "पॅक %@ ला ठरलेले होते",
+      "पॅक %@ रोजी ठरलेले होते",
+      "पॅच %lld राहून गेला",
+      "पॅच काढणे राहून गेले",
+      "नवीन पॅच राहून गेला",
+      "रिंग काढणे राहून गेले",
+      "नवीन रिंग राहून गेली",
+      {
+        "one": "%lld दिवस उशीर",
+        "other": "%lld दिवस उशीर"
+      }
+    ],
+    "ms": [
+      "Dapatkan bantuan",
+      {
+        "other": "Lewat %lld jam"
+      },
+      {
+        "other": "Diambil lewat %lld jam"
+      },
+      "Pil %lld terlepas",
+      "Pek dijadualkan pada %@",
+      "Pek dijadualkan pada %@",
+      "Tampalan %lld terlepas",
+      "Tampalan belum ditanggalkan",
+      "Tampalan baharu belum dipakai",
+      "Cincin belum dikeluarkan",
+      "Cincin baharu belum dimasukkan",
+      {
+        "other": "Lewat %lld hari"
+      }
+    ],
+    "nb": [
+      "Få hjelp",
+      {
+        "one": "%lld t for sent",
+        "other": "%lld t for sent"
+      },
+      {
+        "one": "Tatt %lld t for sent",
+        "other": "Tatt %lld t for sent"
+      },
+      "P-pille %lld ikke tatt",
+      "Brett planlagt %@",
+      "Brett planlagt den %@",
+      "Plaster %lld ikke byttet",
+      "Plasteret ikke tatt av",
+      "Nytt plaster ikke satt på",
+      "Ringen ikke tatt ut",
+      "Ny ring ikke satt inn",
+      {
+        "one": "%lld dag for sent",
+        "other": "%lld dager for sent"
+      }
+    ],
+    "nl": [
+      "Hulp zoeken",
+      {
+        "one": "%lld uur te laat",
+        "other": "%lld uur te laat"
+      },
+      {
+        "one": "%lld uur te laat genomen",
+        "other": "%lld uur te laat genomen"
+      },
+      "Pil %lld gemist",
+      "Strip gepland op %@",
+      "Strip gepland op %@",
+      "Pleister %lld niet gewisseld",
+      "Pleister niet verwijderd",
+      "Nieuwe pleister niet geplakt",
+      "Ring niet verwijderd",
+      "Nieuwe ring niet ingebracht",
+      {
+        "one": "%lld dag te laat",
+        "other": "%lld dagen te laat"
+      }
+    ],
+    "or": [
+      "ସାହାଯ୍ୟ ନିଅନ୍ତୁ",
+      {
+        "one": "%lld ଘଣ୍ଟା ବିଳମ୍ବ",
+        "other": "%lld ଘଣ୍ଟା ବିଳମ୍ବ"
+      },
+      {
+        "one": "%lld ଘଣ୍ଟା ବିଳମ୍ବରେ ନିଆଗଲା",
+        "other": "%lld ଘଣ୍ଟା ବିଳମ୍ବରେ ନିଆଗଲା"
+      },
+      "ପିଲ୍ %lld ଛାଡ଼ି ଯାଇଛି",
+      "ପ୍ୟାକ୍ %@ ଦିନ ନିର୍ଧାରିତ ଥିଲା",
+      "ପ୍ୟାକ୍ %@ ରେ ନିର୍ଧାରିତ ଥିଲା",
+      "ପ୍ୟାଚ୍ %lld ଛାଡ଼ି ଯାଇଛି",
+      "ପ୍ୟାଚ୍ କାଢ଼ିବା ଛାଡ଼ି ଯାଇଛି",
+      "ନୂଆ ପ୍ୟାଚ୍ ଛାଡ଼ି ଯାଇଛି",
+      "ରିଙ୍ଗ କାଢ଼ିବା ଛାଡ଼ି ଯାଇଛି",
+      "ନୂଆ ରିଙ୍ଗ ଛାଡ଼ି ଯାଇଛି",
+      {
+        "one": "%lld ଦିନ ବିଳମ୍ବ",
+        "other": "%lld ଦିନ ବିଳମ୍ବ"
+      }
+    ],
+    "pa": [
+      "ਮਦਦ ਲਓ",
+      {
+        "one": "%lld ਘੰਟਾ ਦੇਰੀ",
+        "other": "%lld ਘੰਟੇ ਦੇਰੀ"
+      },
+      {
+        "one": "%lld ਘੰਟਾ ਦੇਰੀ ਨਾਲ ਲਈ",
+        "other": "%lld ਘੰਟੇ ਦੇਰੀ ਨਾਲ ਲਈ"
+      },
+      "ਗੋਲੀ %lld ਖੁੰਝ ਗਈ",
+      "ਪੈਕ %@ ਨੂੰ ਤੈਅ ਸੀ",
+      "ਪੈਕ %@ ਨੂੰ ਤੈਅ ਸੀ",
+      "ਪੈਚ %lld ਖੁੰਝ ਗਿਆ",
+      "ਪੈਚ ਉਤਾਰਨਾ ਖੁੰਝ ਗਿਆ",
+      "ਨਵਾਂ ਪੈਚ ਖੁੰਝ ਗਿਆ",
+      "ਰਿੰਗ ਕੱਢਣੀ ਖੁੰਝ ਗਈ",
+      "ਨਵੀਂ ਰਿੰਗ ਖੁੰਝ ਗਈ",
+      {
+        "one": "%lld ਦਿਨ ਦੇਰੀ",
+        "other": "%lld ਦਿਨ ਦੇਰੀ"
+      }
+    ],
+    "pl": [
+      "Uzyskaj pomoc",
+      {
+        "one": "%lld godz. po czasie",
+        "few": "%lld godz. po czasie",
+        "many": "%lld godz. po czasie",
+        "other": "%lld godz. po czasie"
+      },
+      {
+        "one": "Wzięta %lld godz. po czasie",
+        "few": "Wzięta %lld godz. po czasie",
+        "many": "Wzięta %lld godz. po czasie",
+        "other": "Wzięta %lld godz. po czasie"
+      },
+      "Tabletka %lld pominięta",
+      "Termin opakowania: %@",
+      "Termin opakowania: %@",
+      "Plaster %lld pominięty",
+      "Zdjęcie plastra pominięte",
+      "Nowy plaster pominięty",
+      "Wyjęcie krążka pominięte",
+      "Nowy krążek pominięty",
+      {
+        "one": "%lld dzień za późno",
+        "few": "%lld dni za późno",
+        "many": "%lld dni za późno",
+        "other": "%lld dnia za późno"
+      }
+    ],
+    "pt-BR": [
+      "Buscar ajuda",
+      {
+        "one": "%lld h de atraso",
+        "many": "%lld h de atraso",
+        "other": "%lld h de atraso"
+      },
+      {
+        "one": "Tomada com %lld h de atraso",
+        "many": "Tomada com %lld h de atraso",
+        "other": "Tomada com %lld h de atraso"
+      },
+      "Pílula %lld esquecida",
+      "Cartela prevista %@",
+      "Cartela prevista no dia %@",
+      "Adesivo %lld não trocado",
+      "Adesivo não retirado",
+      "Adesivo novo não colocado",
+      "Anel não retirado",
+      "Anel novo não colocado",
+      {
+        "one": "%lld dia de atraso",
+        "many": "%lld dias de atraso",
+        "other": "%lld dias de atraso"
+      }
+    ],
+    "pt-PT": [
+      "Obter ajuda",
+      {
+        "one": "%lld h de atraso",
+        "many": "%lld h de atraso",
+        "other": "%lld h de atraso"
+      },
+      {
+        "one": "Tomada com %lld h de atraso",
+        "many": "Tomada com %lld h de atraso",
+        "other": "Tomada com %lld h de atraso"
+      },
+      "Pílula %lld esquecida",
+      "Embalagem prevista %@",
+      "Embalagem prevista a %@",
+      "Adesivo %lld não trocado",
+      "Adesivo não retirado",
+      "Adesivo novo não colocado",
+      "Anel não retirado",
+      "Anel novo não colocado",
+      {
+        "one": "%lld dia de atraso",
+        "many": "%lld dias de atraso",
+        "other": "%lld dias de atraso"
+      }
+    ],
+    "ro": [
+      "Cere ajutor",
+      {
+        "one": "%lld h întârziere",
+        "few": "%lld h întârziere",
+        "other": "%lld h întârziere"
+      },
+      {
+        "one": "Luată cu %lld h întârziere",
+        "few": "Luată cu %lld h întârziere",
+        "other": "Luată cu %lld h întârziere"
+      },
+      "Pilula %lld uitată",
+      "Folia era programată %@",
+      "Folia era programată pe %@",
+      "Plasture %lld omis",
+      "Scoaterea plasturelui omisă",
+      "Plasture nou omis",
+      "Scoaterea inelului omisă",
+      "Inel nou omis",
+      {
+        "one": "%lld zi întârziere",
+        "few": "%lld zile întârziere",
+        "other": "%lld de zile întârziere"
+      }
+    ],
+    "ru": [
+      "Получить помощь",
+      {
+        "one": "Опоздание на %lld ч",
+        "few": "Опоздание на %lld ч",
+        "many": "Опоздание на %lld ч",
+        "other": "Опоздание на %lld ч"
+      },
+      {
+        "one": "Принята на %lld ч позже",
+        "few": "Принята на %lld ч позже",
+        "many": "Принята на %lld ч позже",
+        "other": "Принята на %lld ч позже"
+      },
+      "Таблетка %lld пропущена",
+      "Срок упаковки: %@",
+      "Срок упаковки: %@",
+      "Пластырь %lld пропущен",
+      "Снятие пластыря пропущено",
+      "Новый пластырь пропущен",
+      "Извлечение кольца пропущено",
+      "Новое кольцо пропущено",
+      {
+        "one": "Опоздание на %lld день",
+        "few": "Опоздание на %lld дня",
+        "many": "Опоздание на %lld дней",
+        "other": "Опоздание на %lld дня"
+      }
+    ],
+    "sk": [
+      "Získať pomoc",
+      {
+        "one": "Meškanie %lld h",
+        "few": "Meškanie %lld h",
+        "many": "Meškanie %lld h",
+        "other": "Meškanie %lld h"
+      },
+      {
+        "one": "Užitá o %lld h neskôr",
+        "few": "Užitá o %lld h neskôr",
+        "many": "Užitá o %lld h neskôr",
+        "other": "Užitá o %lld h neskôr"
+      },
+      "Tabletka %lld vynechaná",
+      "Termín balenia: %@",
+      "Termín balenia: %@",
+      "Náplasť %lld vynechaná",
+      "Odlepenie náplasti vynechané",
+      "Nová náplasť vynechaná",
+      "Vybratie krúžku vynechané",
+      "Nový krúžok vynechaný",
+      {
+        "one": "Meškanie %lld deň",
+        "few": "Meškanie %lld dni",
+        "many": "Meškanie %lld dňa",
+        "other": "Meškanie %lld dní"
+      }
+    ],
+    "sl": [
+      "Poišči pomoč",
+      {
+        "one": "%lld h zamude",
+        "two": "%lld h zamude",
+        "few": "%lld h zamude",
+        "other": "%lld h zamude"
+      },
+      {
+        "one": "Vzeta %lld h pozneje",
+        "two": "Vzeta %lld h pozneje",
+        "few": "Vzeta %lld h pozneje",
+        "other": "Vzeta %lld h pozneje"
+      },
+      "Tabletka %lld izpuščena",
+      "Rok zavitka: %@",
+      "Rok zavitka: %@",
+      "Obliž %lld izpuščen",
+      "Odstranitev obliža izpuščena",
+      "Nov obliž izpuščen",
+      "Odstranitev obročka izpuščena",
+      "Nov obroček izpuščen",
+      {
+        "one": "%lld dan zamude",
+        "two": "%lld dneva zamude",
+        "few": "%lld dni zamude",
+        "other": "%lld dni zamude"
+      }
+    ],
+    "sv": [
+      "Få hjälp",
+      {
+        "one": "%lld tim för sent",
+        "other": "%lld tim för sent"
+      },
+      {
+        "one": "Taget %lld tim för sent",
+        "other": "Taget %lld tim för sent"
+      },
+      "P-piller %lld missat",
+      "Karta planerad på %@",
+      "Karta planerad den %@",
+      "Plåster %lld inte bytt",
+      "Plåstret inte borttaget",
+      "Nytt plåster inte påsatt",
+      "Ringen inte uttagen",
+      "Ny ring inte insatt",
+      {
+        "one": "%lld dag för sent",
+        "other": "%lld dagar för sent"
+      }
+    ],
+    "ta": [
+      "உதவி பெறுங்கள்",
+      {
+        "one": "%lld மணி நேரம் தாமதம்",
+        "other": "%lld மணி நேரம் தாமதம்"
+      },
+      {
+        "one": "%lld மணி நேரம் தாமதமாக எடுக்கப்பட்டது",
+        "other": "%lld மணி நேரம் தாமதமாக எடுக்கப்பட்டது"
+      },
+      "மாத்திரை %lld தவறியது",
+      "பேக் %@ திட்டமிட்டது",
+      "பேக் %@ திட்டமிட்டது",
+      "பேட்ச் %lld தவறியது",
+      "பேட்ச் அகற்றுதல் தவறியது",
+      "புதிய பேட்ச் தவறியது",
+      "ரிங் அகற்றுதல் தவறியது",
+      "புதிய ரிங் தவறியது",
+      {
+        "one": "%lld நாள் தாமதம்",
+        "other": "%lld நாட்கள் தாமதம்"
+      }
+    ],
+    "te": [
+      "సహాయం పొందండి",
+      {
+        "one": "%lld గంట ఆలస్యం",
+        "other": "%lld గంటలు ఆలస్యం"
+      },
+      {
+        "one": "%lld గంట ఆలస్యంగా వేసుకున్నారు",
+        "other": "%lld గంటలు ఆలస్యంగా వేసుకున్నారు"
+      },
+      "మాత్ర %lld మిస్ అయింది",
+      "ప్యాక్ గడువు %@",
+      "ప్యాక్ గడువు %@న",
+      "ప్యాచ్ %lld మిస్ అయింది",
+      "ప్యాచ్ తీసివేయడం మిస్ అయింది",
+      "కొత్త ప్యాచ్ మిస్ అయింది",
+      "రింగ్ తీసివేయడం మిస్ అయింది",
+      "కొత్త రింగ్ మిస్ అయింది",
+      {
+        "one": "%lld రోజు ఆలస్యం",
+        "other": "%lld రోజులు ఆలస్యం"
+      }
+    ],
+    "th": [
+      "ขอความช่วยเหลือ",
+      {
+        "other": "ช้า %lld ชม."
+      },
+      {
+        "other": "กินช้า %lld ชม."
+      },
+      "ยาคุมเม็ดที่ %lld ไม่ได้กิน",
+      "แผงใหม่กำหนด%@",
+      "แผงใหม่กำหนดวันที่ %@",
+      "แผ่นที่ %lld ไม่ได้เปลี่ยน",
+      "ไม่ได้แกะแผ่นแปะออก",
+      "ไม่ได้แปะแผ่นใหม่",
+      "ไม่ได้ถอดวงแหวน",
+      "ไม่ได้ใส่วงแหวนอันใหม่",
+      {
+        "other": "ช้า %lld วัน"
+      }
+    ],
+    "tr": [
+      "Yardım al",
+      {
+        "one": "%lld sa. geç",
+        "other": "%lld sa. geç"
+      },
+      {
+        "one": "%lld sa. geç alındı",
+        "other": "%lld sa. geç alındı"
+      },
+      "%lld. hap kaçırıldı",
+      "Paketin zamanı %@ günüydü",
+      "Paketin zamanı %@ tarihiydi",
+      "%lld. bant kaçırıldı",
+      "Bant çıkarma kaçırıldı",
+      "Yeni bant kaçırıldı",
+      "Halka çıkarma kaçırıldı",
+      "Yeni halka kaçırıldı",
+      {
+        "one": "%lld gün geç",
+        "other": "%lld gün geç"
+      }
+    ],
+    "uk": [
+      "Отримати допомогу",
+      {
+        "one": "Запізнення на %lld год",
+        "few": "Запізнення на %lld год",
+        "many": "Запізнення на %lld год",
+        "other": "Запізнення на %lld год"
+      },
+      {
+        "one": "Прийнята на %lld год пізніше",
+        "few": "Прийнята на %lld год пізніше",
+        "many": "Прийнята на %lld год пізніше",
+        "other": "Прийнята на %lld год пізніше"
+      },
+      "Таблетка %lld пропущена",
+      "Термін упаковки: %@",
+      "Термін упаковки: %@",
+      "Пластир %lld пропущено",
+      "Зняття пластиру пропущено",
+      "Новий пластир пропущено",
+      "Виймання кільця пропущено",
+      "Нове кільце пропущено",
+      {
+        "one": "Запізнення на %lld день",
+        "few": "Запізнення на %lld дні",
+        "many": "Запізнення на %lld днів",
+        "other": "Запізнення на %lld дня"
+      }
+    ],
+    "ur": [
+      "مدد لیں",
+      {
+        "one": "%lld گھنٹہ دیر",
+        "other": "%lld گھنٹے دیر"
+      },
+      {
+        "one": "%lld گھنٹہ دیر سے لی",
+        "other": "%lld گھنٹے دیر سے لی"
+      },
+      "گولی %lld چھوٹ گئی",
+      "پیک %@ کو مقرر تھا",
+      "پیک %@ کو مقرر تھا",
+      "پیچ %lld چھوٹ گیا",
+      "پیچ اتارنا چھوٹ گیا",
+      "نیا پیچ چھوٹ گیا",
+      "رِنگ نکالنا چھوٹ گیا",
+      "نئی رِنگ چھوٹ گئی",
+      {
+        "one": "%lld دن دیر",
+        "other": "%lld دن دیر"
+      }
+    ],
+    "vi": [
+      "Tìm trợ giúp",
+      {
+        "other": "Trễ %lld giờ"
+      },
+      {
+        "other": "Uống trễ %lld giờ"
+      },
+      "Viên %lld bỏ lỡ",
+      "Vỉ mới dự kiến %@",
+      "Vỉ mới dự kiến ngày %@",
+      "Chưa thay miếng %lld",
+      "Chưa gỡ miếng dán",
+      "Chưa dán miếng mới",
+      "Chưa tháo vòng",
+      "Chưa đặt vòng mới",
+      {
+        "other": "Trễ %lld ngày"
+      }
+    ],
+    "zh-Hans": [
+      "获取帮助",
+      {
+        "other": "已晚 %lld 小时"
+      },
+      {
+        "other": "晚 %lld 小时服用"
+      },
+      "第 %lld 片漏服",
+      "新一板原定%@",
+      "新一板原定%@",
+      "贴片 %lld 未更换",
+      "未取下贴片",
+      "未贴新贴片",
+      "未取出阴道环",
+      "未放入新阴道环",
+      {
+        "other": "晚 %lld 天"
+      }
+    ],
+    "zh-Hant": [
+      "取得協助",
+      {
+        "other": "已晚 %lld 小時"
+      },
+      {
+        "other": "晚 %lld 小時服用"
+      },
+      "第 %lld 顆漏服",
+      "新的一盒原定%@",
+      "新的一盒原定%@",
+      "貼片 %lld 未更換",
+      "未取下貼片",
+      "未貼新貼片",
+      "未取出陰道環",
+      "未放入新陰道環",
+      {
+        "other": "晚 %lld 天"
+      }
+    ]
+  }
+}

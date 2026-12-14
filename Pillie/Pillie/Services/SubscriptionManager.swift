@@ -4,83 +4,8 @@
 //
 
 import Foundation
+import OSLog
 import RevenueCat
-
-enum SubscriptionPurchaseError: Error, Equatable, LocalizedError {
-    case userCancelled
-    case missingPlusEntitlement
-    case storefrontUnavailable
-
-    var errorDescription: String? {
-        switch self {
-        case .userCancelled:
-            return "Purchase cancelled."
-        case .missingPlusEntitlement:
-            return "The purchase finished, but Pillie Plus was not activated. Please try again or restore purchases."
-        case .storefrontUnavailable:
-            return "Purchases is not available."
-        }
-    }
-}
-
-/// The paid-conversion telemetry that a successful purchase should emit.
-enum SubscriptionConversionEvent: Equatable {
-    /// A free trial began — its own funnel step, distinct from a paid charge.
-    case trialStarted
-    /// A real, immediate paid charge.
-    case purchaseCompleted
-}
-
-/// What a successful `purchase` actually was, so the paywall can record the right
-/// (or no) analytics event. The classification is a pure value type so the
-/// trial/paid/sandbox decision is unit-testable without RevenueCat.
-struct PurchaseOutcome: Equatable {
-    /// The active entitlement is in its trial period (`PeriodType.trial`).
-    let isTrial: Bool
-    /// The transaction came from the StoreKit/RevenueCat sandbox (dev, TestFlight,
-    /// App Review). Never a real payer, so it must not inflate paid metrics.
-    let isSandbox: Bool
-
-    /// The conversion event to record, or `nil` to suppress it. Sandbox transactions
-    /// emit nothing; otherwise a trial and a paid charge are distinct events.
-    var conversionEvent: SubscriptionConversionEvent? {
-        guard !isSandbox else { return nil }
-        return isTrial ? .trialStarted : .purchaseCompleted
-    }
-}
-
-/// The attribution writes Pillie sends to RevenueCat, as a seam over
-/// `Purchases.shared.attribution` so the wiring is testable without configuring
-/// the real SDK (issue #197). The live conformance can only exist after
-/// `Purchases.configure(...)`, which is what makes AdServices enablement and
-/// subscriber-attribute writes safely ordered.
-protocol RevenueCatAttributionSetting: AnyObject {
-    func setPostHogUserID(_ id: String)
-    func setAppsflyerID(_ id: String)
-    func setAttributes(_ attributes: [String: String])
-    func enableAdServicesAttributionTokenCollection()
-}
-
-/// Live adapter over `Purchases.shared.attribution`. Must only be constructed
-/// after `Purchases.configure(...)` — `SubscriptionManager.configure()` is the
-/// sole construction site.
-private final class PurchasesAttributionSink: RevenueCatAttributionSetting {
-    func setPostHogUserID(_ id: String) {
-        Purchases.shared.attribution.setPostHogUserID(id)
-    }
-
-    func setAppsflyerID(_ id: String) {
-        Purchases.shared.attribution.setAppsflyerID(id)
-    }
-
-    func setAttributes(_ attributes: [String: String]) {
-        Purchases.shared.attribution.setAttributes(attributes)
-    }
-
-    func enableAdServicesAttributionTokenCollection() {
-        Purchases.shared.attribution.enableAdServicesAttributionTokenCollection()
-    }
-}
 
 @Observable
 final class SubscriptionManager: NSObject {
@@ -122,6 +47,12 @@ final class SubscriptionManager: NSObject {
     /// otherwise a paying subscriber would be misread as free.
     private(set) var hasResolvedEntitlement = false
 
+    /// The App Store storefront's country, ISO 3166-1 alpha-3 ("CAN"), as RevenueCat already
+    /// reads it for purchases. Nil before RevenueCat is configured (hosted tests, no Apple account).
+    var storefrontCountryCode: String? {
+        Purchases.isConfigured ? Purchases.shared.storeFrontCountryCode : nil
+    }
+
     /// Issue #257's remotely controlled cutover gate from the current RevenueCat
     /// offering metadata. The ratified hard-paywall default is enabled unless the
     /// dashboard explicitly sets `hard_paywall_enabled` to false. The flag can
@@ -129,23 +60,84 @@ final class SubscriptionManager: NSObject {
     /// user's terms replans like an access change.
     private(set) var hardPaywallEnabled = true {
         didSet {
-            guard trialEndTerms(hardPaywallEnabled: oldValue) != trialEndTerms else { return }
+            if refreshTrialEndTerms() { onEntitlementChange?(hasPlusAccess) }
+        }
+    }
+
+    /// The early gift, once a grandfathered install has been handed one
+    /// (Keychain-backed, never restarted).
+    private(set) var earlyGift: EarlyGift?
+
+    /// The offer code from the current offering's metadata, nil when the key
+    /// is missing or invalid: then there is no gift at all. Kept across
+    /// launches so reminders planned before the offerings refresh agree with
+    /// the last answer.
+    private(set) var earlyGiftCode: EarlyGiftCode? = EarlyGiftCode(
+        UserDefaults.standard.string(forKey: SubscriptionManager.earlyGiftCodeStorageKey)
+    ) {
+        didSet {
+            guard oldValue != earlyGiftCode else { return }
+            UserDefaults.standard.set(earlyGiftCode?.rawValue, forKey: Self.earlyGiftCodeStorageKey)
+            guard earlyGift != nil else { return }
+            refreshTrialEndTerms()
             onEntitlementChange?(hasPlusAccess)
         }
     }
 
+    private static let earlyGiftCodeStorageKey = "earlyGiftCode"
+
     /// The terms this user's trial ends on. Only legacy (grandfathered) terms
     /// keep daily reminders free; an unknown cohort reads as hard paywall so no
-    /// surface promises free reminders the app won't keep.
-    var trialEndTerms: TrialEndAccessTerms {
-        trialEndTerms(hardPaywallEnabled: hardPaywallEnabled)
+    /// surface promises free reminders the app won't keep. Stored, not computed:
+    /// a required early gift flips it at local midnight, and `refreshPlusAccess`
+    /// (launch, foreground, day change) is where that flip is noticed.
+    private(set) var trialEndTerms: TrialEndAccessTerms = .hardPaywall
+
+    /// The install's cohort, with the stored install assignment for a user who
+    /// was never granted a trial.
+    var resolvedTermsCohort: TrialTermsCohort {
+        trialTermsCohort ?? TrialInstallCohort.storedAssignment() ?? .postCutover
     }
 
-    private func trialEndTerms(hardPaywallEnabled: Bool) -> TrialEndAccessTerms {
-        HardPaywallPolicy.terms(
-            for: trialTermsCohort ?? TrialInstallCohort.storedAssignment() ?? .postCutover,
-            hardPaywallEnabled: hardPaywallEnabled
+    /// The gift when it governs this install: grandfathered, handed out, a
+    /// code on offer, and the kill switch on. Nil rolls every surface back to
+    /// legacy and hides the gift.
+    var activeEarlyGift: EarlyGift? {
+        guard hardPaywallEnabled, earlyGiftCode != nil, resolvedTermsCohort == .preCutover else { return nil }
+        return earlyGift
+    }
+
+    func earlyGiftPhase(now: Date = Date(), calendar: Calendar = .current) -> EarlyGift.Phase? {
+        activeEarlyGift?.phase(now: now, calendar: calendar)
+    }
+
+    /// The gift screen is the wall: required, unclaimed. Reads the stored
+    /// terms so the root re-renders when they flip at local midnight.
+    var earlyGiftWallIsUp: Bool {
+        !hasEntitlement && activeEarlyGift != nil && trialEndTerms == .hardPaywall
+    }
+
+    /// Returns whether the terms changed. Only a kill-switch flip replans
+    /// from here: an access refresh reports its own change, and a gift's
+    /// reminders are already planned to its required day.
+    @discardableResult
+    private func refreshTrialEndTerms(now: Date = Date()) -> Bool {
+        let terms = HardPaywallPolicy.terms(
+            for: resolvedTermsCohort,
+            hardPaywallEnabled: hardPaywallEnabled,
+            earlyGift: earlyGiftPhase(now: now)
         )
+        guard terms != trialEndTerms else { return false }
+        trialEndTerms = terms
+        return true
+    }
+
+    /// Records the gift's start once. Later calls keep the first date.
+    func startEarlyGift(now: Date = Date()) {
+        guard earlyGift == nil else { return }
+        trialGrantStore.saveEarlyGiftStart(now)
+        earlyGift = EarlyGift(startedAt: now)
+        onEntitlementChange?(hasPlusAccess)
     }
 
     /// Auto-presentation waits for this first launch refresh so a dashboard kill
@@ -198,11 +190,14 @@ final class SubscriptionManager: NSObject {
     static let monthlyProductID = "com.idrisskone.pillie.plus.monthly"
     static let annualProductID = "com.idrisskone.pillie.plus.annual"
     static let lifetimeProductID = "com.idrisskone.pillie.plus.lifetime"
-    /// Retired extend annual (ENG-172). The app no longer sells it. RevenueCat
-    /// still attaches it to `pillie_plus`. Entitlement and restore read that
-    /// entitlement, and the day-5 reminder stays only while this product is
-    /// the active free week.
-    static let extendAnnualProductID = "com.idrisskone.pillie.plus.annual.extend"
+    /// The annual plans with a one-week free intro offer that the trial-end
+    /// extend card sells (ENG-172, ENG-325): one per `price_test_v2` arm. The
+    /// card buys whichever the current offering's `extend` package carries, and
+    /// the renewal reminder stays only while one of these is the active free week.
+    static let extendAnnualProductIDs: Set<String> = [
+        "com.idrisskone.pillie.plus.annual.extend",
+        "com.idrisskone.pillie.plus.annual.extend.v2",
+    ]
     private var isConfigured = false
 
     /// False until `configure()` runs. Test hosts and pre-configure UI must not
@@ -226,7 +221,9 @@ final class SubscriptionManager: NSObject {
         } else if let trialGrantDate {
             trialTermsCohort = HardPaywallPolicy.cohort(forTrialGrantedAt: trialGrantDate)
         }
+        earlyGift = trialGrantStore.loadEarlyGiftStart().map(EarlyGift.init(startedAt:))
         hasPlusAccess = plusAccessState.hasPlusAccess(calendar: .current, now: Date())
+        refreshTrialEndTerms()
         if ProcessRuntime.isRunningTests {
             resolveStorefrontWithoutPurchases()
         }
@@ -308,6 +305,7 @@ final class SubscriptionManager: NSObject {
         let validUntil = PlusAccessMirror.validUntil(state: plusAccessState, calendar: .current)
         ScreenTimeSharedState.setPlusAccessValidUntil(validUntil)
         AppBlockingManager.shared.scheduleAccessExpiryWake(validUntil: validUntil)
+        refreshTrialEndTerms(now: now)
         let newValue = plusAccessState.hasPlusAccess(calendar: .current, now: now)
         guard hasPlusAccess != newValue else { return }
         hasPlusAccess = newValue
@@ -453,12 +451,6 @@ final class SubscriptionManager: NSObject {
         attributionSink?.setAttributes(["acquisition_source": source.rawValue])
     }
 
-    /// Tags the subscriber with the paywall_design_v1 arm. RevenueCat rejects
-    /// attribute keys that start with `$`.
-    func recordPaywallDesign(_ design: PaywallDesign) {
-        attributionSink?.setAttributes(["experiment_paywall_design": design.rawValue])
-    }
-
     /// Tags the subscriber with the trial_length_v1 arm. RevenueCat rejects
     /// attribute keys that start with `$`.
     func recordTrialLength(_ length: TrialLength) {
@@ -469,6 +461,11 @@ final class SubscriptionManager: NSObject {
 
     @discardableResult
     func purchase(_ package: Package) async throws -> PurchaseOutcome {
+        #if DEBUG
+        if let debugPurchaseOutcome {
+            return try debugPurchase(package, outcome: debugPurchaseOutcome)
+        }
+        #endif
         try requireConfiguredPurchases()
         isLoading = true
         defer { isLoading = false }
@@ -557,12 +554,21 @@ final class SubscriptionManager: NSObject {
     }
 
     /// Shared restore result funnel. RevenueCat maps every Plus product to
-    /// `pillie_plus`, including the retired extend annual
-    /// (`extendAnnualProductID`). The client restores that entitlement and
-    /// does not branch on product id or duration.
+    /// `pillie_plus`, the extend annuals included (`extendAnnualProductIDs`).
+    /// The client restores that entitlement and does not branch on product id
+    /// or duration.
     func applyRestoreResult(isPlusEntitlementActive: Bool) -> RestoreOutcome {
         setEntitlement(isPlusEntitlementActive)
         return isPlusEntitlementActive ? .restored : .noActivePurchase
+    }
+
+    // MARK: - Intro Eligibility
+
+    /// `.unknown` before `configure()`: reading `Purchases.shared` first traps.
+    func extendOfferEligibility(for product: StoreProduct) async -> TrialEndExtendEligibility {
+        guard isConfigured else { return .unknown }
+        let status = await Purchases.shared.checkTrialOrIntroDiscountEligibility(product: product)
+        return TrialEndExtendEligibility(status)
     }
 
     // MARK: - Fetch Offerings
@@ -583,6 +589,13 @@ final class SubscriptionManager: NSObject {
         hardPaywallEnabled = configuration.isEnabled
         #endif
         hasResolvedHardPaywallConfiguration = true
+        #if DEBUG
+        // The Test Store shares the live offering's metadata. Debug builds take
+        // the code only from `/early-gift`, so QA scenarios start without a gift.
+        earlyGiftCode = EarlyGiftCode(UserDefaults.standard.string(forKey: Self.debugEarlyGiftCodeKey))
+        #else
+        earlyGiftCode = EarlyGiftCode(offeringMetadata: offerings.current?.metadata ?? [:])
+        #endif
         return offerings
     }
 
@@ -622,6 +635,23 @@ final class SubscriptionManager: NSObject {
         setEntitlement(customerInfo.entitlements[Self.entitlementID]?.isActive == true)
     }
 
+    /// Back from an offer code redemption in the App Store. RevenueCat asks for
+    /// `syncPurchases` there: the purchase happened outside the app.
+    func syncAfterOfferCodeRedemption() async {
+        guard isConfigured else { return }
+        #if DEBUG
+        if let debugEntitlementOverride {
+            setEntitlement(debugEntitlementOverride)
+            return
+        }
+        #endif
+        guard let customerInfo = try? await Purchases.shared.syncPurchases() else {
+            await refreshStatus()
+            return
+        }
+        setEntitlement(customerInfo.entitlements[Self.entitlementID]?.isActive == true)
+    }
+
     /// Resolves both pieces of launch commerce state used by the hard-wall gate.
     /// Keeping them in one awaited operation prevents onboarding or the root gate
     /// from retrying customer info while silently leaving the kill switch pending.
@@ -635,11 +665,64 @@ final class SubscriptionManager: NSObject {
     #if DEBUG
     private(set) var debugTrialEndEvaluationDate: Date?
     private var debugHardPaywallEnabledOverride: Bool?
+    /// Simulator QA (`/early-gift`): the only source of the code in a Debug
+    /// build, kept across relaunches. Nil is no code.
+    private static let debugEarlyGiftCodeKey = "debugEarlyGiftCode"
+
+    /// Simulator QA (`/early-gift`): a grandfathered install whose gift was
+    /// handed out at `start`, offered with `code` (nil: no code, so no gift).
+    /// A nil start removes the gift; the next start check records a fresh one
+    /// for an install that still qualifies.
+    func debugSetEarlyGift(start: Date?, code: String?) {
+        if let code {
+            UserDefaults.standard.set(code, forKey: Self.debugEarlyGiftCodeKey)
+        } else {
+            UserDefaults.standard.removeObject(forKey: Self.debugEarlyGiftCodeKey)
+        }
+        earlyGiftCode = EarlyGiftCode(code)
+        if let start {
+            trialGrantStore.saveEarlyGiftStart(start)
+            trialGrantStore.saveTermsCohort(.preCutover)
+            trialTermsCohort = .preCutover
+        } else {
+            trialGrantStore.clearEarlyGiftStart()
+        }
+        earlyGift = start.map(EarlyGift.init(startedAt:))
+        refreshPlusAccess()
+    }
 
     /// Simulator QA fault injection: `restore()` returns this without calling
     /// RevenueCat, so every restore outcome is reachable from a deep link.
     @ObservationIgnored
     var debugRestoreOutcome: RestoreOutcome?
+
+    /// Simulator QA fault injection (ENG-325): `purchase(_:)` ends this way
+    /// without RevenueCat, and logs the product it was asked to buy, so a flow
+    /// can prove which plan a button buys without a Test Store purchase.
+    @ObservationIgnored
+    var debugPurchaseOutcome: DebugPurchaseOutcome?
+
+    enum DebugPurchaseOutcome {
+        /// As if the person closed Apple's purchase sheet.
+        case cancelled
+        /// A free-trial purchase that turns Plus on.
+        case trial
+    }
+
+    private func debugPurchase(_ package: Package, outcome: DebugPurchaseOutcome) throws -> PurchaseOutcome {
+        let product = package.storeProduct.productIdentifier
+        let offering = package.presentedOfferingContext.offeringIdentifier
+        os.Logger(subsystem: "com.idrisskone.pillie", category: "qa").notice(
+            "Pillie QA purchase product=\(product, privacy: .public) offering=\(offering, privacy: .public) result=\(String(describing: outcome), privacy: .public)"
+        )
+        switch outcome {
+        case .cancelled:
+            throw SubscriptionPurchaseError.userCancelled
+        case .trial:
+            setPlusForTesting(true)
+            return PurchaseOutcome(isTrial: true, isSandbox: true)
+        }
+    }
 
     func setPlusForTesting(_ isPlus: Bool) {
         debugEntitlementOverride = isPlus
@@ -672,6 +755,7 @@ final class SubscriptionManager: NSObject {
         } else {
             trialTermsCohort = nil
         }
+        earlyGift = store.loadEarlyGiftStart().map(EarlyGift.init(startedAt:))
         refreshPlusAccess()
     }
 
@@ -734,6 +818,82 @@ final class SubscriptionManager: NSObject {
         }
 
         setEntitlement(true)
+    }
+}
+
+enum SubscriptionPurchaseError: Error, Equatable, LocalizedError {
+    case userCancelled
+    case missingPlusEntitlement
+    case storefrontUnavailable
+
+    var errorDescription: String? {
+        switch self {
+        case .userCancelled:
+            return "Purchase cancelled."
+        case .missingPlusEntitlement:
+            return "The purchase finished, but Pillie Plus was not activated. Please try again or restore purchases."
+        case .storefrontUnavailable:
+            return "Purchases is not available."
+        }
+    }
+}
+
+/// The paid-conversion telemetry that a successful purchase should emit.
+enum SubscriptionConversionEvent: Equatable {
+    /// A free trial began — its own funnel step, distinct from a paid charge.
+    case trialStarted
+    /// A real, immediate paid charge.
+    case purchaseCompleted
+}
+
+/// What a successful `purchase` actually was, so the paywall can record the right
+/// (or no) analytics event. The classification is a pure value type so the
+/// trial/paid/sandbox decision is unit-testable without RevenueCat.
+struct PurchaseOutcome: Equatable {
+    /// The active entitlement is in its trial period (`PeriodType.trial`).
+    let isTrial: Bool
+    /// The transaction came from the StoreKit/RevenueCat sandbox (dev, TestFlight,
+    /// App Review). Never a real payer, so it must not inflate paid metrics.
+    let isSandbox: Bool
+
+    /// The conversion event to record, or `nil` to suppress it. Sandbox transactions
+    /// emit nothing; otherwise a trial and a paid charge are distinct events.
+    var conversionEvent: SubscriptionConversionEvent? {
+        guard !isSandbox else { return nil }
+        return isTrial ? .trialStarted : .purchaseCompleted
+    }
+}
+
+/// The attribution writes Pillie sends to RevenueCat, as a seam over
+/// `Purchases.shared.attribution` so the wiring is testable without configuring
+/// the real SDK (issue #197). The live conformance can only exist after
+/// `Purchases.configure(...)`, which is what makes AdServices enablement and
+/// subscriber-attribute writes safely ordered.
+protocol RevenueCatAttributionSetting: AnyObject {
+    func setPostHogUserID(_ id: String)
+    func setAppsflyerID(_ id: String)
+    func setAttributes(_ attributes: [String: String])
+    func enableAdServicesAttributionTokenCollection()
+}
+
+/// Live adapter over `Purchases.shared.attribution`. Must only be constructed
+/// after `Purchases.configure(...)` — `SubscriptionManager.configure()` is the
+/// sole construction site.
+private final class PurchasesAttributionSink: RevenueCatAttributionSetting {
+    func setPostHogUserID(_ id: String) {
+        Purchases.shared.attribution.setPostHogUserID(id)
+    }
+
+    func setAppsflyerID(_ id: String) {
+        Purchases.shared.attribution.setAppsflyerID(id)
+    }
+
+    func setAttributes(_ attributes: [String: String]) {
+        Purchases.shared.attribution.setAttributes(attributes)
+    }
+
+    func enableAdServicesAttributionTokenCollection() {
+        Purchases.shared.attribution.enableAdServicesAttributionTokenCollection()
     }
 }
 

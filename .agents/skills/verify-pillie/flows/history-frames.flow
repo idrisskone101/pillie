@@ -1,0 +1,72 @@
+# Frames on History: month paging by swipe and button, fold by pull, unfold and fold by grabber, week paging, day select and correction.
+fresh
+launch -PillieFrameWatch 1
+wait text "Get started" 15
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl pillie://debug/history-state?state=board&lang=en
+openurl pillie://debug/history-fold?rm=0
+wait id developerMenuAvatarButton 15
+tap --id tabBarHistory
+wait id historyMonthTitle 10
+sleep 2
+log start
+swipe --start-x 70 --start-y 512 --end-x 340 --end-y 512
+sleep 1.5
+swipe --start-x 340 --start-y 512 --end-x 70 --end-y 512
+sleep 1.5
+tap --id historyMonthPrevious
+sleep 1.5
+tap --id historyMonthNext
+sleep 1.5
+tap --id historyEditableDay.2026-11.10
+sleep 1.5
+tap --id historyDayAction.taken
+sleep 1.5
+tap --id historyDayAction.unlogged
+sleep 1.5
+tap --id historyEditableDay.2026-11.10
+sleep 1.5
+swipe --start-x 200 --start-y 672 --end-x 200 --end-y 432 --duration 0.5
+sleep 1.5
+swipe --start-x 330 --start-y 356 --end-x 80 --end-y 356 --duration 0.4
+sleep 1.5
+swipe --start-x 80 --start-y 356 --end-x 330 --end-y 356 --duration 0.4
+sleep 1.5
+tap --id historyFoldGrabber
+sleep 1.5
+tap --id historyFoldGrabber
+sleep 1.5
+tap --id historyFoldGrabber
+sleep 1.5
+note second pass
+swipe --start-x 70 --start-y 512 --end-x 340 --end-y 512
+sleep 1.5
+swipe --start-x 340 --start-y 512 --end-x 70 --end-y 512
+sleep 1.5
+tap --id historyMonthPrevious
+sleep 1.5
+tap --id historyMonthNext
+sleep 1.5
+tap --id historyEditableDay.2026-11.10
+sleep 1.5
+tap --id historyDayAction.taken
+sleep 1.5
+tap --id historyDayAction.unlogged
+sleep 1.5
+tap --id historyEditableDay.2026-11.10
+sleep 1.5
+swipe --start-x 200 --start-y 672 --end-x 200 --end-y 432 --duration 0.5
+sleep 1.5
+swipe --start-x 330 --start-y 356 --end-x 80 --end-y 356 --duration 0.4
+sleep 1.5
+swipe --start-x 80 --start-y 356 --end-x 330 --end-y 356 --duration 0.4
+sleep 1.5
+tap --id historyFoldGrabber
+sleep 1.5
+tap --id historyFoldGrabber
+sleep 1.5
+tap --id historyFoldGrabber
+sleep 1.5
+log stop
+shot after
+openurl pillie://debug/fixed-now?at=off

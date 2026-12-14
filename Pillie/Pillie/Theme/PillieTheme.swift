@@ -45,12 +45,51 @@ enum PillieTheme {
     static let verifiedGreen = Color(hex: "7DA37B")
     static let lavender = Color(hex: "EFEDF4")
     static let patchChangeRose = Color(hex: "E07A8F")
+    /// The change-day chip's body in History.
+    static let changeRoseTint = Color(hex: "F8E3E8")
+    static let changeCoralTint = Color(hex: "F9E6DF")
     static let ringReinsertCoral = Color(hex: "D4826A")
     static let cardWhite = Color.white
     /// Neutral 1px borders and grab handles on white surfaces.
     static let hairline = Color(hex: "E7E5E4")
+    /// The line between rows of a list on a white card, and the streak chip's edge.
+    static let listLine = Color(hex: "F0EEEA")
     /// Slightly darker hairline for unselected radio/check rings.
     static let hairlineStrong = Color(hex: "D6D3D1")
+
+    // A2 state colors
+    /// The one green for done, everywhere.
+    static let doneGreen = Color(hex: "CFE0CE")
+    static let lateAmber = Color(hex: "F4B383")
+    /// Text and tags on `lateAmber`.
+    static let lateAmberText = Color(hex: "9A5B2E")
+    static let breakLavender = lavender
+    static let breakLavenderText = Color(hex: "6B6394")
+    /// The dashed outline of a break week that has not come yet.
+    static let breakLavenderLine = Color(hex: "D5CFE6")
+    /// Day numbers before pill 1 and in a coming break, weekday initials.
+    static let textFaint = Color(hex: "A8A29E")
+    /// Day numbers that carry no state: days ahead, pills taken before Pillie.
+    static let textSoft = Color(hex: "57534E")
+    /// The day card's surface inside History's white month card.
+    static let daySurface = Color(hex: "FAF8F3")
+    /// The taken, missed and break buttons on the day card.
+    static let dayButton = Color(hex: "EFEDE8")
+
+    /// A2 icon tones: an icon's line color and the lighter fill from the same family.
+    struct IconTone {
+        let line: Color
+        let fill: Color
+
+        static let coral = IconTone(line: PillieTheme.textPrimary, fill: PillieTheme.coral)
+        static let sage = IconTone(line: Color(hex: "4F7A4D"), fill: PillieTheme.doneGreen)
+        static let amber = IconTone(line: PillieTheme.lateAmberText, fill: Color(hex: "F6CFAE"))
+        static let lavender = IconTone(line: PillieTheme.breakLavenderText, fill: Color(hex: "DDD8EE"))
+        /// Patch change days, from the rose change-day dot.
+        static let rose = IconTone(line: Color(hex: "A94A60"), fill: Color(hex: "F2C4CE"))
+        /// Ring days, from the coral ring-day dot.
+        static let ringCoral = IconTone(line: Color(hex: "A6563F"), fill: Color(hex: "F3CDC1"))
+    }
 
     // Dark background (for CTA + pill pack)
     static let dark = Color(hex: "292524")
@@ -78,10 +117,11 @@ enum PillieTheme {
     static let quietButtonHeight: CGFloat = 40
 
     // Layout constants
-    static let scrollBottomPaddingWithCTA: CGFloat = 180
     static let scrollBottomPaddingDefault: CGFloat = 100
     static let scrollTopPadding: CGFloat = 12
     static let screenHorizontalPadding: CGFloat = 20
+    /// Where the first content of Today, History and Settings starts, below the top safe area.
+    static let tabRootTopPadding: CGFloat = 68
     /// Bottom inset (above the safe area) for the fixed CTA stack on onboarding
     /// screens whose CTAs respect the safe area. Single source of truth so every
     /// such screen shares one baseline — and so the bottom button of a two-option
@@ -108,19 +148,37 @@ enum PillieFontWeight {
     case extraBold
     case black
 
-    fileprivate var outfitName: String {
+    /// Named instances of the bundled Allo variable font, one per `wght` stop.
+    var fontName: String {
         switch self {
-        case .thin: return "Outfit-Thin"
-        case .extraLight: return "Outfit-ExtraLight"
-        case .light: return "Outfit-Light"
-        case .regular: return "Outfit-Regular"
-        case .medium: return "Outfit-Medium"
-        case .semibold: return "Outfit-SemiBold"
-        case .bold: return "Outfit-Bold"
-        case .extraBold: return "Outfit-ExtraBold"
-        case .black: return "Outfit-Black"
+        case .thin: return "AlloVariable-Thin"
+        case .extraLight: return "AlloVariable-ExtraLight"
+        case .light: return "AlloVariable-Light"
+        case .regular: return "AlloVariable-Regular"
+        case .medium: return "AlloVariable-Medium"
+        case .semibold: return "AlloVariable-SemiBold"
+        case .bold: return "AlloVariable-Bold"
+        case .extraBold: return "AlloVariable-ExtraBold"
+        case .black: return "AlloVariable-Black"
         }
     }
+
+    #if os(iOS)
+    /// The system weight whose stems match this Allo stop (400 to 800 = Regular to Heavy).
+    var systemWeight: UIFont.Weight {
+        switch self {
+        case .thin: return .thin
+        case .extraLight: return .ultraLight
+        case .light: return .light
+        case .regular: return .regular
+        case .medium: return .medium
+        case .semibold: return .semibold
+        case .bold: return .bold
+        case .extraBold: return .heavy
+        case .black: return .black
+        }
+    }
+    #endif
 
     fileprivate var fallbackWeight: Font.Weight {
         switch self {
@@ -138,6 +196,9 @@ enum PillieFontWeight {
 }
 
 extension Font {
+    /// Allo's natural line height (ascent plus descent) as a multiple of the point size.
+    static let pillieNaturalLineHeight: CGFloat = 1.21
+
     private static func pillieCustomFont(
         _ name: String,
         size: CGFloat,
@@ -146,9 +207,6 @@ extension Font {
     ) -> Font {
         #if os(iOS)
         if UIFont(name: name, size: size) != nil {
-            if let cjk = CJKFontCascade.font(name: name, size: size) {
-                return Font(cjk)
-            }
             return .custom(name, size: size)
         }
         #endif
@@ -156,8 +214,13 @@ extension Font {
     }
 
     static func pillie(_ size: CGFloat, weight: PillieFontWeight = .regular) -> Font {
-        pillieCustomFont(
-            weight.outfitName,
+        #if os(iOS)
+        if let cascaded = ScriptFontCascade.font(weight: weight, size: size) {
+            return Font(cascaded)
+        }
+        #endif
+        return pillieCustomFont(
+            weight.fontName,
             size: size,
             fallbackWeight: weight.fallbackWeight
         )
@@ -274,5 +337,15 @@ extension View {
             minimumScaleFactor: minimumScaleFactor,
             accessibilityLineLimit: accessibility
         ))
+    }
+}
+
+extension View {
+    /// Paper's CSS line height on top of the app font's natural line: half
+    /// the difference above and below, the rest between lines. SwiftUI drops
+    /// negative line spacing, so a tighter multi-line block needs split lines.
+    func paperLineHeight(_ lineHeight: CGFloat, fontSize: CGFloat) -> some View {
+        let extra = lineHeight - fontSize * Font.pillieNaturalLineHeight
+        return lineSpacing(max(extra, 0)).padding(.vertical, extra / 2)
     }
 }

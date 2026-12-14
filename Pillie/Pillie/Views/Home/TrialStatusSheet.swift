@@ -11,32 +11,6 @@
 
 import SwiftUI
 
-/// The small persistent in-trial indicator. A capsule chip, informational by
-/// design — it must never grow into an upsell card.
-struct TrialIndicatorBadge: View {
-    let label: String
-    let onTap: () -> Void
-
-    var body: some View {
-        Button(action: onTap) {
-            HStack(spacing: 6) {
-                Image(systemName: "sparkles")
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(PillieTheme.coral)
-                Text(label)
-                    .font(.pillie(13, weight: .semibold))
-                    .foregroundStyle(PillieTheme.textPrimary)
-                    .pillieAdaptiveLineLimit(minimumScaleFactor: 0.72)
-            }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 8)
-            .background(PillieTheme.coralLight, in: Capsule())
-        }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("trialIndicator")
-    }
-}
-
 /// The trial status sheet. Sizes itself to its content.
 struct TrialStatusSheet: View {
     let content: TrialStatusSheetContent
@@ -46,6 +20,18 @@ struct TrialStatusSheet: View {
     @State private var contentHeight: CGFloat = 600
 
     var body: some View {
+        // At the largest text sizes the sheet is taller than the screen, so it scrolls.
+        ScrollView(.vertical, showsIndicators: false) {
+            sheetContent
+                .onGeometryChange(for: CGFloat.self, of: \.size.height) { contentHeight = $0 }
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .ignoresSafeArea(.container, edges: .bottom)
+        .background(PillieTheme.bg)
+        .presentationDetents([.height(contentHeight)])
+    }
+
+    private var sheetContent: some View {
         VStack(alignment: .leading, spacing: 22) {
             Capsule()
                 .fill(PillieTheme.sage)
@@ -68,11 +54,30 @@ struct TrialStatusSheet: View {
         .padding(.top, 12)
         .padding(.horizontal, 28)
         .padding(.bottom, 24)
-        .fixedSize(horizontal: false, vertical: true)
-        .onGeometryChange(for: CGFloat.self, of: \.size.height) { contentHeight = $0 }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .background(PillieTheme.bg)
-        .presentationDetents([.height(contentHeight)])
+        .frame(maxWidth: .infinity)
+    }
+}
+
+/// The small persistent in-trial indicator. A capsule chip, informational by
+/// design — it must never grow into an upsell card.
+struct TrialIndicatorBadge: View {
+    let label: String
+    let onTap: () -> Void
+
+    var body: some View {
+        Button(action: onTap) {
+            HStack(spacing: 8) {
+                PillieIcon(.sparkle, tone: .ink, size: 14)
+                Text(label)
+                    .font(.pillie(14, weight: .semibold))
+                    .foregroundStyle(PillieTheme.textPrimary)
+                    .pillieAdaptiveLineLimit(minimumScaleFactor: 0.72)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
+            .background(PillieTheme.coralLight, in: Capsule())
+        }
+        .buttonStyle(.plain)
     }
 }
 
@@ -84,17 +89,15 @@ private struct TrialStatusHeader: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 6) {
-                Image(systemName: "sparkles")
-                    .font(.system(size: 13, weight: .semibold))
+                PillieIcon(.sparkle, size: 16)
                     .foregroundStyle(PillieTheme.coral)
-                    .accessibilityHidden(true)
                 Text(eyebrow)
                     .font(.pillie(14, weight: .semibold))
                     .foregroundStyle(PillieTheme.textMuted)
             }
             Text(headline)
                 .font(.pillieExtraBold(40))
-                .tracking(-0.8)
+                .pillieTracking(-0.8)
                 .foregroundStyle(PillieTheme.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
@@ -151,12 +154,10 @@ private struct TrialTimeline: View {
             VStack(alignment: .leading, spacing: 16) {
                 ForEach(rows, id: \.date) { row in
                     HStack(alignment: .top, spacing: 14) {
-                        Image(systemName: row.symbol)
-                            .font(.system(size: 13, weight: .semibold))
+                        PillieIcon(row.icon, size: 16)
                             .foregroundStyle(PillieTheme.textMuted)
                             .frame(width: 32, height: 32)
                             .background(TrialStatusPalette.iconWell, in: Circle())
-                            .accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: 1) {
                             Text(row.dateText)
                                 .font(.pillie(15, weight: .semibold))
@@ -211,8 +212,7 @@ private enum TrialStatusPalette {
 #Preview {
     TrialStatusSheet(
         content: TrialStatusPresentation(
-            daysRemaining: 14,
-            trialEndDate: Date().addingTimeInterval(14 * 86_400)
+            countdown: TrialCountdown(daysRemaining: 14, endDate: Date().addingTimeInterval(14 * 86_400))
         ).sheetContent,
         onKeepPlus: {},
         onDismiss: {}

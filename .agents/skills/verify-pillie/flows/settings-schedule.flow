@@ -12,7 +12,7 @@ openurl pillie://debug/plus-home?lang=en
 wait text Today 15
 tap --label Settings
 wait id settingsLanguageRow
-tap --label "Method, Pill (Standard)"
+tap --label "Method, Pill, 21 + 7"
 wait id todayPillChangeButton
 expect id protocolEditorMethodCard
 expect id protocolEditorSave

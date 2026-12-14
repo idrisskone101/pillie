@@ -28,17 +28,21 @@ struct ClassicPaywallMomentHeader: View {
 
             VStack(alignment: .leading, spacing: 12) {
                 HStack(alignment: .bottom, spacing: 10) {
+                    // 72 square at default size; large text widens it with its digits.
                     Text("\(story.daysRemaining)")
                         .font(.pillie(40, weight: .black))
                         .tracking(-0.8)
                         .foregroundStyle(PillieTheme.dark)
-                        .frame(width: 72, height: 72)
+                        .fixedSize()
+                        .padding(.horizontal, 10)
+                        .frame(minWidth: 72, minHeight: 72)
                         .background(PillieTheme.coral, in: RoundedRectangle(cornerRadius: 28))
                         .rotationEffect(.degrees(-6))
 
                     Text(story.daysStampText)
                         .font(.pillieHandwriting(size: 28, for: story.daysStampText))
                         .foregroundStyle(PillieTheme.dark)
+                        .fixedSize(horizontal: false, vertical: true)
                         .padding(.bottom, 4)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -126,7 +130,7 @@ struct ClassicPaywallMomentHeader: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
                 .font(.pillie(28, weight: .black))
-                .tracking(-0.56)
+                .pillieTracking(-0.56)
                 .lineSpacing(0)
                 .foregroundStyle(PillieTheme.dark)
             Text(subtitle)
@@ -157,7 +161,7 @@ struct ClassicPaywallMomentHeader: View {
         VStack(alignment: .leading, spacing: 10) {
             Text(card.tierLabel)
                 .font(.pillie(12, weight: .bold))
-                .tracking(0.96)
+                .pillieTracking(0.96)
                 .textCase(.uppercase)
                 .foregroundStyle(card.background == .coralSoft ? PillieTheme.dark : PillieTheme.textMuted)
 

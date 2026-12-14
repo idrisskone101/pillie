@@ -37,19 +37,8 @@ final class ProtectionPlanCalibrationAnswersTests: XCTestCase {
         let titles = RiskWindow.allCases.map(\.title)
         XCTAssertEqual(
             titles,
-            ["Right after the alarm", "Within 5 minutes", "Later in the day", "Randomly"]
+            ["Right after the reminder", "A few minutes later", "Later in the day", "It varies"]
         )
-    }
-
-    func testRiskWindowEveryOptionHasACalibrationSubtitle() {
-        let subtitles = RiskWindow.allCases.map(\.subtitle)
-        XCTAssertEqual(
-            subtitles,
-            ["The danger zone", "The slow drift", "After the morning rush", "No specific pattern"]
-        )
-        for window in RiskWindow.allCases {
-            XCTAssertFalse(window.subtitle.isEmpty, "\(window) needs a subtitle.")
-        }
     }
 
     func testRiskWindowRawValuesRoundTripForPersistence() {

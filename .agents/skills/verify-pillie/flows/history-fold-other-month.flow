@@ -1,0 +1,48 @@
+# Folding on a month other than today's shows a week of that month only (Dec 3
+# feedback). Today is Wednesday December 2, so November's last grid row, the
+# 29th to December 5th, is this week; November must fold onto the 22nd to the
+# 28th instead, and January onto its first full week, the 3rd to the 9th.
+launch
+openurl pillie://debug/fixed-now?at=2026-12-02T15:00:00Z
+openurl pillie://debug/history-state?state=board&lang=en
+openurl pillie://debug/history-fold?rm=0
+wait id developerMenuAvatarButton 15
+tap --label History
+wait id historyMonthTitle 10
+wait text "December 2026" 10
+tap --id historyMonthPrevious
+wait text "November 2026" 10
+sleep 0.8
+tap --id historyFoldGrabber
+wait label "Show the month" 10
+wait id historyListDay.2026-11.28 10
+expect id historyListDay.2026-11.22
+expect-not id historyListDay.2026-12.1
+expect-not id historyListDay.2026-11.21
+expect-not id historyDay.2026-12.2
+expect text "November 2026"
+expect id historyToday
+sleep 0.5
+shot november-folded
+tap --id historyToday
+wait id historyDay.2026-12.2 10
+wait id historyListDay.2026-12.1 10
+gone id historyToday 10
+shot today-folded
+tap --id historyFoldGrabber
+wait label "Show this week" 10
+tap --id historyMonthNext
+wait text "January 2027" 10
+sleep 0.8
+tap --id historyFoldGrabber
+wait label "Show the month" 10
+wait id historyDay.2027-1.3 10
+expect id historyDay.2027-1.9
+expect-not id historyDay.2027-1.2
+expect-not id historyDay.2026-12.29
+expect text "January 2027"
+sleep 0.5
+shot january-folded
+tap --id historyFoldGrabber
+wait label "Show this week" 10
+openurl pillie://debug/fixed-now?at=off

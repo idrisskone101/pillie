@@ -15,7 +15,7 @@ import os
 @Observable
 final class AppBlockingManager {
     static let shared = AppBlockingManager()
-    private static let logger = Logger(
+    private nonisolated static let logger = Logger(
         subsystem: "com.idrisskone.pillie",
         category: "AppBlockingManager"
     )
@@ -51,12 +51,17 @@ final class AppBlockingManager {
     /// in for a selection of that many. The onboarding picks card draws that
     /// many sample tiles. Set via `pillie://debug/plus-app-blocking-setup?selected=4`.
     var debugSelectionCountOverride: Int?
+    /// Categories to go with it: `pillie://debug/...?picks=4,2` is 4 apps and 2 categories.
+    var debugCategoryCountOverride = 0
+    /// QA seam (F2): the simulator draws no token icons, so the tiles draw a
+    /// stand-in this many points wide inside iOS's 32 pt label. `picks=4,2&icon=20`.
+    var debugSampleIconSide: CGFloat?
     #endif
 
     var selectionState: BlockerSelectionState {
         #if DEBUG
         if let count = debugSelectionCountOverride, count > 0 {
-            return BlockerSelectionState(applicationCount: count, categoryCount: 0)
+            return BlockerSelectionState(applicationCount: count, categoryCount: debugCategoryCountOverride)
         }
         #endif
         return BlockerSelectionState(
@@ -100,10 +105,14 @@ final class AppBlockingManager {
     }
 
     private let store = ManagedSettingsStore()
-    private let center = DeviceActivityCenter()
-    private static let activityName = DeviceActivityName("pillie.reminder.block")
-    private static let accessExpiryWakeName = DeviceActivityName(PlusAccessMirror.expiryWakeActivityName)
-    private static let legacySnoozeResumeActivityName = DeviceActivityName("pillie.blocking.snooze.resume")
+    private nonisolated(unsafe) let center = DeviceActivityCenter()
+    /// DeviceActivity answers over XPC: 30 to 90 ms for a restart on an iPhone Air. Every call
+    /// to `center` goes through `onMonitoringQueue`, so a reminder rebuild never holds a frame
+    /// for it, and `center` is only ever touched on that one queue.
+    private nonisolated let monitoring = DispatchQueue(label: "com.idrisskone.pillie.blocking-monitoring", qos: .userInitiated)
+    private nonisolated static let activityName = DeviceActivityName("pillie.reminder.block")
+    private nonisolated static let accessExpiryWakeName = DeviceActivityName(PlusAccessMirror.expiryWakeActivityName)
+    private nonisolated static let legacySnoozeResumeActivityName = DeviceActivityName("pillie.blocking.snooze.resume")
 
     /// Locally tracked so @Observable fires UI updates.
     /// Kept in sync with ScreenTimeSharedState (App Group defaults).
@@ -323,22 +332,20 @@ final class AppBlockingManager {
             "scheduleDeviceActivityBlock: scheduling \(hour):\(minute) → \(bounds.end.hour ?? 0):\(bounds.end.minute ?? 0)"
         )
 
-        center.stopMonitoring([Self.activityName])
-
         let schedule = DeviceActivitySchedule(
             intervalStart: bounds.start,
             intervalEnd: bounds.end,
             repeats: true
         )
-
-        do {
-            try center.startMonitoring(Self.activityName, during: schedule)
-            Self.logger.info("scheduleDeviceActivityBlock: monitoring started successfully")
-        } catch {
-            Self.logger.error("scheduleDeviceActivityBlock: failed — \(error.localizedDescription)")
-            ProductAnalyticsTelemetry.live.trackError(
-                .screenTime, error: error, context: ["operation": "monitoring"]
-            )
+        onMonitoringQueue { center in
+            center.stopMonitoring([Self.activityName])
+            do {
+                try center.startMonitoring(Self.activityName, during: schedule)
+                Self.logger.info("scheduleDeviceActivityBlock: monitoring started successfully")
+            } catch {
+                Self.logger.error("scheduleDeviceActivityBlock: failed — \(error.localizedDescription)")
+                Self.reportMonitoringFailure(error, operation: "monitoring")
+            }
         }
         scheduleAccessExpiryWake(
             validUntil: ScreenTimeSharedState.plusAccessValidUntilEpochSeconds
@@ -349,8 +356,29 @@ final class AppBlockingManager {
 
     func stopMonitoring() {
         #if !targetEnvironment(simulator)
-        center.stopMonitoring([Self.activityName, Self.accessExpiryWakeName])
+        onMonitoringQueue { center in
+            center.stopMonitoring([Self.activityName, Self.accessExpiryWakeName])
+        }
         #endif
+    }
+
+    /// Runs one DeviceActivity change off the main thread, in the order it was asked. The
+    /// process holds background time until the queue is empty, so a restart is never left
+    /// stopped halfway when the change comes from a background refresh or just before the
+    /// app is suspended.
+    private nonisolated func onMonitoringQueue(_ change: @escaping @Sendable (DeviceActivityCenter) -> Void) {
+        monitoring.async { change(self.center) }
+        ProcessInfo.processInfo.performExpiringActivity(withReason: "pillie.blocking-monitoring") { [monitoring] expired in
+            guard !expired else { return }
+            monitoring.sync {}
+        }
+    }
+
+    /// Telemetry belongs to the main thread; the monitoring queue only hands the error over.
+    private nonisolated static func reportMonitoringFailure(_ error: Error, operation: String) {
+        Task { @MainActor in
+            ProductAnalyticsTelemetry.live.trackError(.screenTime, error: error, context: ["operation": operation])
+        }
     }
 
     /// Wakes the monitor when Plus Access ends, so shields drop then even with
@@ -361,28 +389,25 @@ final class AppBlockingManager {
     /// authorization to schedule with.
     func scheduleAccessExpiryWake(validUntil: Date, now: Date = Date()) {
         #if !targetEnvironment(simulator)
-        center.stopMonitoring([Self.accessExpiryWakeName])
-        guard hasAppsSelected,
-              let interval = PlusAccessMirror.expiryWakeInterval(
-                validUntil: validUntil,
-                now: now,
-                calendar: .current
-              )
-        else { return }
-        do {
-            try center.startMonitoring(
-                Self.accessExpiryWakeName,
-                during: DeviceActivitySchedule(
-                    intervalStart: interval.start,
-                    intervalEnd: interval.end,
-                    repeats: false
+        let interval = hasAppsSelected
+            ? PlusAccessMirror.expiryWakeInterval(validUntil: validUntil, now: now, calendar: .current)
+            : nil
+        onMonitoringQueue { center in
+            center.stopMonitoring([Self.accessExpiryWakeName])
+            guard let interval else { return }
+            do {
+                try center.startMonitoring(
+                    Self.accessExpiryWakeName,
+                    during: DeviceActivitySchedule(
+                        intervalStart: interval.start,
+                        intervalEnd: interval.end,
+                        repeats: false
+                    )
                 )
-            )
-        } catch {
-            Self.logger.error("scheduleAccessExpiryWake: failed — \(error.localizedDescription)")
-            ProductAnalyticsTelemetry.live.trackError(
-                .screenTime, error: error, context: ["operation": "expiry_wake"]
-            )
+            } catch {
+                Self.logger.error("scheduleAccessExpiryWake: failed — \(error.localizedDescription)")
+                Self.reportMonitoringFailure(error, operation: "expiry_wake")
+            }
         }
         #endif
     }
@@ -399,7 +424,9 @@ final class AppBlockingManager {
 
     private func scrubLegacyBlockingSnoozeState() {
         #if !targetEnvironment(simulator)
-        center.stopMonitoring([Self.legacySnoozeResumeActivityName])
+        onMonitoringQueue { center in
+            center.stopMonitoring([Self.legacySnoozeResumeActivityName])
+        }
         #endif
         guard let defaults = AppGroupConstants.sharedDefaults else { return }
         for key in [

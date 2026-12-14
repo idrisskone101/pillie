@@ -375,7 +375,6 @@ final class TrialExpiryWarningPlannerTests: XCTestCase {
                 patchRestockReminderThresholdPatches: store.patchRestockReminderThresholdPatches,
                 candidateDueActions: candidateDueActions,
                 statusByEpochDay: store.statusesByEpochDay(for: candidateDueActions.map(\.date)),
-                snoozeOverride: nil,
                 smartRemindersEnabled: smartRemindersEnabled,
                 cycleTransitionEnabled: true,
                 trialGrantDate: trialGrantDate,

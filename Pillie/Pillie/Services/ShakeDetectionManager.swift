@@ -24,6 +24,10 @@ final class ShakeDetectionManager {
 
     private(set) var shakeCount: Int = 0
 
+    /// Called with the new count in the same turn a shake is detected, ahead of any view
+    /// update, so feedback never waits for a frame.
+    @ObservationIgnored var onShake: ((Int) -> Void)?
+
     var isComplete: Bool { shakeCount >= requiredShakes }
     var progress: Double { min(Double(shakeCount) / Double(requiredShakes), 1.0) }
 
@@ -47,7 +51,7 @@ final class ShakeDetectionManager {
         #else
         #if os(iOS)
         guard motionManager.isAccelerometerAvailable else { return }
-        motionManager.accelerometerUpdateInterval = 1.0 / 30.0
+        motionManager.accelerometerUpdateInterval = 1.0 / 60.0
         motionManager.startAccelerometerUpdates(to: .main) { [weak self] data, _ in
             guard let self, let data else { return }
             self.processAcceleration(data.acceleration)
@@ -74,7 +78,9 @@ final class ShakeDetectionManager {
 
     /// Instantly fill progress to complete (used by tap-to-confirm alternative).
     func fillToComplete() {
+        guard !isComplete else { return }
         shakeCount = requiredShakes
+        onShake?(shakeCount)
     }
 
     // MARK: - Private
@@ -98,5 +104,6 @@ final class ShakeDetectionManager {
         lastShakeTime = now
         guard !isComplete else { return }
         shakeCount += 1
+        onShake?(shakeCount)
     }
 }

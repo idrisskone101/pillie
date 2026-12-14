@@ -1,0 +1,44 @@
+# Frames on the paywall boards and What's New, each risen and left on screen.
+fresh
+launch -PillieFrameWatch 1
+wait text "Get started" 15
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+sleep 1
+log start
+openurl "pillie://debug/honest-paywall?board=duringTrial"
+sleep 4
+gesture scroll-down
+sleep 1.5
+gesture scroll-up
+sleep 1.5
+openurl "pillie://debug/honest-paywall?board=settingsFree"
+sleep 4
+openurl "pillie://debug/trial-end-paywall?terms=soft"
+sleep 5
+gesture scroll-down
+sleep 1.5
+gesture scroll-up
+sleep 1.5
+openurl "pillie://debug/whats-new?release=launch"
+sleep 4
+note second pass
+openurl "pillie://debug/honest-paywall?board=duringTrial"
+sleep 4
+gesture scroll-down
+sleep 1.5
+gesture scroll-up
+sleep 1.5
+openurl "pillie://debug/honest-paywall?board=settingsFree"
+sleep 4
+openurl "pillie://debug/trial-end-paywall?terms=soft"
+sleep 5
+gesture scroll-down
+sleep 1.5
+gesture scroll-up
+sleep 1.5
+openurl "pillie://debug/whats-new?release=launch"
+sleep 4
+log stop
+shot after
+openurl pillie://debug/plus-home?lang=en

@@ -1,2 +1,3 @@
+"NSMicrophoneUsageDescription" = "Pillie gebruikt de microfoon alleen terwijl je een herinneringsgeluid opneemt. De opname blijft op je iPhone.";
 "NSMotionUsageDescription" = "Pillie gebruikt beweging om te merken wanneer je je telefoon schudt om af te vinken.";
 "NSUserTrackingUsageDescription" = "Sta tracking toe zodat Pillie kan zien via welke kanalen je hier kwam en de app kan verbeteren. We verkopen je persoonsgegevens nooit.";

@@ -1,0 +1,863 @@
+{
+  "_comment": "ENG-295 garden copy: the hint row on the first days. Applied to Localizable.xcstrings by `apply-garden-missed-copy.py garden-first-copy.json`. Order of each locale's list follows `keys`. A plural key's entry is an object of CLDR categories.",
+  "keys": [
+    "garden.status.have_seeds",
+    "garden.hint.daisy_costs",
+    "garden.hint.seeds_wait",
+    "garden.status.shelves_open",
+    "garden.hint.days_count",
+    "garden.hint.patch_on",
+    "garden.hint.ring_in"
+  ],
+  "comments": {
+    "garden.status.have_seeds": "Hint row under the garden wall: status when no pot is planted yet. %lld = seeds she holds [standard]",
+    "garden.hint.daisy_costs": "Hint row, after 'You have 5 seeds': what a daisy costs, and to tap the Seeds button in the tray. %lld = the price in seeds. 'Seeds' matches garden.seeds.title [standard]",
+    "garden.hint.seeds_wait": "Hint row, after 'Resting', on a day with nothing to take and no pot planted: seeds planted now wait for the first water [standard]",
+    "garden.status.shelves_open": "Hint row: status on the first visit of a garden that began with a streak. %lld = shelves already open [standard]",
+    "garden.hint.days_count": "Hint row, after '5 shelves open': the streak she already had opened them. %lld = days in a row [standard]",
+    "garden.hint.patch_on": "Hint row, after 'Can is full', for a patch user on a day with nothing to log. %1$lld = day of this patch, %2$lld = days a patch is worn [standard]",
+    "garden.hint.ring_in": "Hint row, after 'Can is full', for a ring user on a day with nothing to log. %1$lld = day of this ring, %2$lld = days a ring is worn [standard]"
+  },
+  "locales": {
+    "ar": [
+      {
+        "zero": "لديكِ %lld بذرة",
+        "one": "لديكِ %lld بذرة",
+        "two": "لديكِ %lld بذرة",
+        "few": "لديكِ %lld بذور",
+        "many": "لديكِ %lld بذرة",
+        "other": "لديكِ %lld بذرة"
+      },
+      "ثمن الأقحوان %lld. اضغطي على بذور.",
+      "البذور المزروعة اليوم تنتظر الماء",
+      {
+        "zero": "%lld رف مفتوح",
+        "one": "%lld رف مفتوح",
+        "two": "%lld رف مفتوح",
+        "few": "%lld رفوف مفتوحة",
+        "many": "%lld رفًا مفتوحًا",
+        "other": "%lld رف مفتوح"
+      },
+      {
+        "zero": "احتُسب لكِ %lld يوم",
+        "one": "احتُسب لكِ %lld يوم",
+        "two": "احتُسب لكِ %lld يوم",
+        "few": "احتُسبت لكِ %lld أيام",
+        "many": "احتُسب لكِ %lld يومًا",
+        "other": "احتُسب لكِ %lld يوم"
+      },
+      "اللصقة في مكانها، اليوم %1$lld من %2$lld",
+      "الحلقة في مكانها، اليوم %1$lld من %2$lld"
+    ],
+    "bn": [
+      {
+        "one": "তোমার কাছে %lld টি বীজ আছে",
+        "other": "তোমার কাছে %lld টি বীজ আছে"
+      },
+      "একটি ডেইজির দাম %lld। বীজ-এ ট্যাপ করো।",
+      "আজ লাগানো বীজ পানির অপেক্ষায় থাকবে",
+      {
+        "one": "%lld টি তাক খোলা",
+        "other": "%lld টি তাক খোলা"
+      },
+      {
+        "one": "তোমার %lld দিন গোনা হয়েছে",
+        "other": "তোমার %lld দিন গোনা হয়েছে"
+      },
+      "প্যাচ লাগানো আছে, দিন %1$lld/%2$lld",
+      "রিং লাগানো আছে, দিন %1$lld/%2$lld"
+    ],
+    "ca": [
+      {
+        "one": "Tens %lld llavor",
+        "many": "Tens %lld llavors",
+        "other": "Tens %lld llavors"
+      },
+      "Una margarida costa %lld. Toca Llavors.",
+      "Les llavors d'avui esperen l'aigua",
+      {
+        "one": "%lld prestatge obert",
+        "many": "%lld prestatges oberts",
+        "other": "%lld prestatges oberts"
+      },
+      {
+        "one": "El teu %lld dia compta",
+        "many": "Els teus %lld dies compten",
+        "other": "Els teus %lld dies compten"
+      },
+      "Pegat posat, dia %1$lld de %2$lld",
+      "Anell posat, dia %1$lld de %2$lld"
+    ],
+    "cs": [
+      {
+        "one": "Máš %lld semínko",
+        "few": "Máš %lld semínka",
+        "many": "Máš %lld semínka",
+        "other": "Máš %lld semínek"
+      },
+      "Sedmikráska stojí %lld. Klepni na Semínka.",
+      "Dnes zasazená semínka čekají na vodu",
+      {
+        "one": "%lld otevřená police",
+        "few": "%lld otevřené police",
+        "many": "%lld otevřené police",
+        "other": "%lld otevřených polic"
+      },
+      {
+        "one": "Tvůj %lld den se počítá",
+        "few": "Tvoje %lld dny se počítají",
+        "many": "Tvých %lld dne se počítá",
+        "other": "Tvých %lld dní se počítá"
+      },
+      "Náplast nalepená, den %1$lld ze %2$lld",
+      "Kroužek zaveden, den %1$lld ze %2$lld"
+    ],
+    "da": [
+      {
+        "one": "Du har %lld frø",
+        "other": "Du har %lld frø"
+      },
+      "En tusindfryd koster %lld. Tryk på Frø.",
+      "Frø plantet i dag venter på vand",
+      {
+        "one": "%lld hylde åben",
+        "other": "%lld hylder åbne"
+      },
+      {
+        "one": "Din %lld dag tæller",
+        "other": "Dine %lld dage tæller"
+      },
+      "Plaster på, dag %1$lld af %2$lld",
+      "Ring inde, dag %1$lld af %2$lld"
+    ],
+    "de": [
+      {
+        "one": "Du hast %lld Samen",
+        "other": "Du hast %lld Samen"
+      },
+      "Ein Gänseblümchen kostet %lld. Tipp auf Samen.",
+      "Heute gesäte Samen warten auf Wasser",
+      {
+        "one": "%lld Regal offen",
+        "other": "%lld Regale offen"
+      },
+      {
+        "one": "Dein %lld Tag zählt",
+        "other": "Deine %lld Tage zählen"
+      },
+      "Pflaster drauf, Tag %1$lld von %2$lld",
+      "Ring drin, Tag %1$lld von %2$lld"
+    ],
+    "el": [
+      {
+        "one": "Έχεις %lld σπόρο",
+        "other": "Έχεις %lld σπόρους"
+      },
+      "Μια μαργαρίτα κοστίζει %lld. Πάτα Σπόροι.",
+      "Οι σπόροι που φυτεύεις σήμερα περιμένουν νερό",
+      {
+        "one": "%lld ράφι ανοιχτό",
+        "other": "%lld ράφια ανοιχτά"
+      },
+      {
+        "one": "Η %lld μέρα σου μετράει",
+        "other": "Οι %lld μέρες σου μετράνε"
+      },
+      "Αυτοκόλλητο στη θέση του, μέρα %1$lld από %2$lld",
+      "Δακτύλιος μέσα, μέρα %1$lld από %2$lld"
+    ],
+    "en": [
+      {
+        "one": "You have %lld seed",
+        "other": "You have %lld seeds"
+      },
+      "A daisy costs %lld. Tap Seeds.",
+      "Seeds planted today wait for water",
+      {
+        "one": "%lld shelf open",
+        "other": "%lld shelves open"
+      },
+      {
+        "one": "Your %lld day counts",
+        "other": "Your %lld days count"
+      },
+      "Patch on, day %1$lld of %2$lld",
+      "Ring in, day %1$lld of %2$lld"
+    ],
+    "es": [
+      {
+        "one": "Tienes %lld semilla",
+        "many": "Tienes %lld semillas",
+        "other": "Tienes %lld semillas"
+      },
+      "Una margarita cuesta %lld. Toca Semillas.",
+      "Las semillas de hoy esperan el agua",
+      {
+        "one": "%lld estante abierto",
+        "many": "%lld estantes abiertos",
+        "other": "%lld estantes abiertos"
+      },
+      {
+        "one": "Tu %lld día cuenta",
+        "many": "Tus %lld días cuentan",
+        "other": "Tus %lld días cuentan"
+      },
+      "Parche puesto, día %1$lld de %2$lld",
+      "Anillo insertado, día %1$lld de %2$lld"
+    ],
+    "fi": [
+      {
+        "one": "Sinulla on %lld siemen",
+        "other": "Sinulla on %lld siementä"
+      },
+      "Kaunokainen maksaa %lld. Napauta Siemenet.",
+      "Tänään istutetut siemenet odottavat vettä",
+      {
+        "one": "%lld hylly auki",
+        "other": "%lld hyllyä auki"
+      },
+      {
+        "one": "Sinun %lld päiväsi lasketaan",
+        "other": "Sinun %lld päivääsi lasketaan"
+      },
+      "Laastari päällä, päivä %1$lld/%2$lld",
+      "Rengas sisällä, päivä %1$lld/%2$lld"
+    ],
+    "fr": [
+      {
+        "one": "Tu as %lld graine",
+        "many": "Tu as %lld graines",
+        "other": "Tu as %lld graines"
+      },
+      "Une pâquerette coûte %lld. Touche Graines.",
+      "Les graines plantées aujourd'hui attendent l'eau",
+      {
+        "one": "%lld étagère ouverte",
+        "many": "%lld étagères ouvertes",
+        "other": "%lld étagères ouvertes"
+      },
+      {
+        "one": "Ton %lld jour compte",
+        "many": "Tes %lld jours comptent",
+        "other": "Tes %lld jours comptent"
+      },
+      "Patch posé, jour %1$lld sur %2$lld",
+      "Anneau en place, jour %1$lld sur %2$lld"
+    ],
+    "gu": [
+      {
+        "one": "તમારી પાસે %lld બીજ છે",
+        "other": "તમારી પાસે %lld બીજ છે"
+      },
+      "એક ડેઝીની કિંમત %lld. બીજ પર ટૅપ કરો.",
+      "આજે વાવેલાં બીજ પાણીની રાહ જુએ છે",
+      {
+        "one": "%lld છાજલી ખુલ્લી છે",
+        "other": "%lld છાજલી ખુલ્લી છે"
+      },
+      {
+        "one": "તમારો %lld દિવસ ગણાય છે",
+        "other": "તમારા %lld દિવસ ગણાય છે"
+      },
+      "પેચ લગાવેલો છે, દિવસ %1$lld/%2$lld",
+      "રિંગ મૂકેલી છે, દિવસ %1$lld/%2$lld"
+    ],
+    "hi": [
+      {
+        "one": "आपके पास %lld बीज है",
+        "other": "आपके पास %lld बीज हैं"
+      },
+      "डेज़ी की कीमत %lld है. बीज पर टैप करें.",
+      "आज लगाए बीज पानी का इंतज़ार करेंगे",
+      {
+        "one": "%lld शेल्फ़ खुला है",
+        "other": "%lld शेल्फ़ खुले हैं"
+      },
+      {
+        "one": "आपका %lld दिन गिना गया",
+        "other": "आपके %lld दिन गिने गए"
+      },
+      "पैच लगा है, दिन %1$lld/%2$lld",
+      "रिंग लगी है, दिन %1$lld/%2$lld"
+    ],
+    "hr": [
+      {
+        "one": "Imaš %lld sjemenku",
+        "few": "Imaš %lld sjemenke",
+        "other": "Imaš %lld sjemenki"
+      },
+      "Tratinčica stoji %lld. Dodirni Sjemenke.",
+      "Danas posađeno sjeme čeka vodu",
+      {
+        "one": "%lld polica otvorena",
+        "few": "%lld police otvorene",
+        "other": "%lld polica otvoreno"
+      },
+      {
+        "one": "Tvoj %lld dan se broji",
+        "few": "Tvoja %lld dana se broje",
+        "other": "Tvojih %lld dana se broji"
+      },
+      "Flaster zalijepljen, dan %1$lld od %2$lld",
+      "Prsten umetnut, dan %1$lld od %2$lld"
+    ],
+    "hu": [
+      {
+        "one": "%lld magod van",
+        "other": "%lld magod van"
+      },
+      "Egy százszorszép ára %lld. Koppints a Magok gombra.",
+      "A ma ültetett magok vízre várnak",
+      {
+        "one": "%lld polc nyitva",
+        "other": "%lld polc nyitva"
+      },
+      {
+        "one": "%lld napod beszámít",
+        "other": "%lld napod beszámít"
+      },
+      "Tapasz fent: %1$lld/%2$lld. nap",
+      "Gyűrű bent: %1$lld/%2$lld. nap"
+    ],
+    "id": [
+      {
+        "other": "Kamu punya %lld benih"
+      },
+      "Daisy seharga %lld. Ketuk Benih.",
+      "Benih yang ditanam hari ini menunggu disiram",
+      {
+        "other": "%lld rak terbuka"
+      },
+      {
+        "other": "%lld harimu ikut dihitung"
+      },
+      "Koyo terpasang, hari %1$lld dari %2$lld",
+      "Cincin terpasang, hari %1$lld dari %2$lld"
+    ],
+    "it": [
+      {
+        "one": "Hai %lld seme",
+        "many": "Hai %lld semi",
+        "other": "Hai %lld semi"
+      },
+      "Una margherita costa %lld. Tocca Semi.",
+      "I semi piantati oggi aspettano l'acqua",
+      {
+        "one": "%lld mensola aperta",
+        "many": "%lld mensole aperte",
+        "other": "%lld mensole aperte"
+      },
+      {
+        "one": "Il tuo %lld giorno conta",
+        "many": "I tuoi %lld giorni contano",
+        "other": "I tuoi %lld giorni contano"
+      },
+      "Cerotto applicato, giorno %1$lld di %2$lld",
+      "Anello inserito, giorno %1$lld di %2$lld"
+    ],
+    "ja": [
+      {
+        "other": "種が%lld個あります"
+      },
+      "デイジーは種%lld個。「種」をタップしましょう。",
+      "今日まいた種は水やりを待ちます",
+      {
+        "other": "%lld段が開いています"
+      },
+      {
+        "other": "これまでの%lld日も数えています"
+      },
+      "パッチ装着中、%1$lld日目(全%2$lld日)",
+      "リング装着中、%1$lld日目(全%2$lld日)"
+    ],
+    "kn": [
+      {
+        "one": "ನಿಮ್ಮ ಬಳಿ %lld ಬೀಜ ಇದೆ",
+        "other": "ನಿಮ್ಮ ಬಳಿ %lld ಬೀಜಗಳಿವೆ"
+      },
+      "ಡೈಸಿಯ ಬೆಲೆ %lld. ಬೀಜಗಳು ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ.",
+      "ಇಂದು ನೆಟ್ಟ ಬೀಜಗಳು ನೀರಿಗಾಗಿ ಕಾಯುತ್ತವೆ",
+      {
+        "one": "%lld ಕಪಾಟು ತೆರೆದಿದೆ",
+        "other": "%lld ಕಪಾಟುಗಳು ತೆರೆದಿವೆ"
+      },
+      {
+        "one": "ನಿಮ್ಮ %lld ದಿನ ಎಣಿಕೆಯಾಗಿದೆ",
+        "other": "ನಿಮ್ಮ %lld ದಿನಗಳು ಎಣಿಕೆಯಾಗಿವೆ"
+      },
+      "ಪ್ಯಾಚ್ ಹಚ್ಚಲಾಗಿದೆ, ದಿನ %1$lld/%2$lld",
+      "ರಿಂಗ್ ಒಳಗಿದೆ, ದಿನ %1$lld/%2$lld"
+    ],
+    "ko": [
+      {
+        "other": "씨앗 %lld개가 있어요"
+      },
+      "데이지는 씨앗 %lld개예요. 씨앗을 탭해요.",
+      "오늘 심은 씨앗은 물을 기다려요",
+      {
+        "other": "선반 %lld개가 열려 있어요"
+      },
+      {
+        "other": "%lld일 연속 기록이 반영됐어요"
+      },
+      "패치 부착 중, %1$lld일째(총 %2$lld일)",
+      "링 착용 중, %1$lld일째(총 %2$lld일)"
+    ],
+    "ml": [
+      {
+        "one": "നിങ്ങൾക്ക് %lld വിത്ത് ഉണ്ട്",
+        "other": "നിങ്ങൾക്ക് %lld വിത്തുകൾ ഉണ്ട്"
+      },
+      "ഒരു ഡെയ്‌സിക്ക് %lld. വിത്തുകൾ ടാപ്പ് ചെയ്യുക.",
+      "ഇന്ന് നട്ട വിത്തുകൾ വെള്ളത്തിനായി കാത്തിരിക്കും",
+      {
+        "one": "%lld ഷെൽഫ് തുറന്നിട്ടുണ്ട്",
+        "other": "%lld ഷെൽഫുകൾ തുറന്നിട്ടുണ്ട്"
+      },
+      {
+        "one": "നിങ്ങളുടെ %lld ദിവസം കണക്കാക്കി",
+        "other": "നിങ്ങളുടെ %lld ദിവസങ്ങൾ കണക്കാക്കി"
+      },
+      "പാച്ച് ഒട്ടിച്ചിട്ടുണ്ട്, ദിവസം %1$lld/%2$lld",
+      "റിംഗ് ഉള്ളിൽ, ദിവസം %1$lld/%2$lld"
+    ],
+    "mr": [
+      {
+        "one": "तुमच्याकडे %lld बी आहे",
+        "other": "तुमच्याकडे %lld बिया आहेत"
+      },
+      "एका डेझीची किंमत %lld. बिया वर टॅप करा.",
+      "आज लावलेल्या बिया पाण्याची वाट पाहतील",
+      {
+        "one": "%lld शेल्फ उघडा आहे",
+        "other": "%lld शेल्फ उघडे आहेत"
+      },
+      {
+        "one": "तुमचा %lld दिवस मोजला गेला",
+        "other": "तुमचे %lld दिवस मोजले गेले"
+      },
+      "पॅच लावलेला आहे, दिवस %1$lld/%2$lld",
+      "रिंग घातलेली आहे, दिवस %1$lld/%2$lld"
+    ],
+    "ms": [
+      {
+        "other": "Anda ada %lld benih"
+      },
+      "Daisi berharga %lld. Ketik Benih.",
+      "Benih yang ditanam hari ini menunggu air",
+      {
+        "other": "%lld rak terbuka"
+      },
+      {
+        "other": "%lld hari anda dikira"
+      },
+      "Tampalan dipakai, hari %1$lld daripada %2$lld",
+      "Cincin dipakai, hari %1$lld daripada %2$lld"
+    ],
+    "nb": [
+      {
+        "one": "Du har %lld frø",
+        "other": "Du har %lld frø"
+      },
+      "En tusenfryd koster %lld. Trykk på Frø.",
+      "Frø plantet i dag venter på vann",
+      {
+        "one": "%lld hylle åpen",
+        "other": "%lld hyller åpne"
+      },
+      {
+        "one": "Din %lld dag teller",
+        "other": "Dine %lld dager teller"
+      },
+      "Plaster på, dag %1$lld av %2$lld",
+      "Ring inne, dag %1$lld av %2$lld"
+    ],
+    "nl": [
+      {
+        "one": "Je hebt %lld zaadje",
+        "other": "Je hebt %lld zaadjes"
+      },
+      "Een madeliefje kost %lld. Tik op Zaadjes.",
+      "Zaadjes van vandaag wachten op water",
+      {
+        "one": "%lld plank open",
+        "other": "%lld planken open"
+      },
+      {
+        "one": "Je %lld dag telt mee",
+        "other": "Je %lld dagen tellen mee"
+      },
+      "Pleister op, dag %1$lld van %2$lld",
+      "Ring erin, dag %1$lld van %2$lld"
+    ],
+    "or": [
+      {
+        "one": "ଆପଣଙ୍କ ପାଖରେ %lld ଟି ମଞ୍ଜି ଅଛି",
+        "other": "ଆପଣଙ୍କ ପାଖରେ %lld ଟି ମଞ୍ଜି ଅଛି"
+      },
+      "ଗୋଟିଏ ଡେଜିର ଦାମ %lld। ମଞ୍ଜି ଟାପ୍ କରନ୍ତୁ।",
+      "ଆଜି ଲଗାଯାଇଥିବା ମଞ୍ଜି ପାଣି ପାଇଁ ଅପେକ୍ଷା କରେ",
+      {
+        "one": "%lld ଟି ସେଲ୍ଫ ଖୋଲା",
+        "other": "%lld ଟି ସେଲ୍ଫ ଖୋଲା"
+      },
+      {
+        "one": "ଆପଣଙ୍କ %lld ଦିନ ଗଣାଯାଏ",
+        "other": "ଆପଣଙ୍କ %lld ଦିନ ଗଣାଯାଏ"
+      },
+      "ପ୍ୟାଚ୍ ଲାଗିଛି, ଦିନ %1$lld/%2$lld",
+      "ରିଙ୍ଗ ଭିତରେ, ଦିନ %1$lld/%2$lld"
+    ],
+    "pa": [
+      {
+        "one": "ਤੁਹਾਡੇ ਕੋਲ %lld ਬੀਜ ਹੈ",
+        "other": "ਤੁਹਾਡੇ ਕੋਲ %lld ਬੀਜ ਹਨ"
+      },
+      "ਇੱਕ ਡੇਜ਼ੀ ਦੀ ਕੀਮਤ %lld ਹੈ। ਬੀਜ ਉੱਤੇ ਟੈਪ ਕਰੋ।",
+      "ਅੱਜ ਲਗਾਏ ਬੀਜ ਪਾਣੀ ਦੀ ਉਡੀਕ ਕਰਦੇ ਹਨ",
+      {
+        "one": "%lld ਸ਼ੈਲਫ਼ ਖੁੱਲ੍ਹਾ ਹੈ",
+        "other": "%lld ਸ਼ੈਲਫ਼ ਖੁੱਲ੍ਹੇ ਹਨ"
+      },
+      {
+        "one": "ਤੁਹਾਡਾ %lld ਦਿਨ ਗਿਣਿਆ ਜਾਂਦਾ ਹੈ",
+        "other": "ਤੁਹਾਡੇ %lld ਦਿਨ ਗਿਣੇ ਜਾਂਦੇ ਹਨ"
+      },
+      "ਪੈਚ ਲੱਗਾ ਹੈ, ਦਿਨ %1$lld/%2$lld",
+      "ਰਿੰਗ ਪਾਈ ਹੋਈ, ਦਿਨ %1$lld/%2$lld"
+    ],
+    "pl": [
+      {
+        "one": "Masz %lld nasiono",
+        "few": "Masz %lld nasiona",
+        "many": "Masz %lld nasion",
+        "other": "Masz %lld nasiona"
+      },
+      "Stokrotka kosztuje %lld. Stuknij Nasiona.",
+      "Nasiona posadzone dziś czekają na wodę",
+      {
+        "one": "%lld półka otwarta",
+        "few": "%lld półki otwarte",
+        "many": "%lld półek otwartych",
+        "other": "%lld półki otwartej"
+      },
+      {
+        "one": "Twój %lld dzień się liczy",
+        "few": "Twoje %lld dni się liczą",
+        "many": "Twoich %lld dni się liczy",
+        "other": "Twoje %lld dnia się liczy"
+      },
+      "Plaster naklejony, dzień %1$lld z %2$lld",
+      "Krążek założony, dzień %1$lld z %2$lld"
+    ],
+    "pt-BR": [
+      {
+        "one": "Você tem %lld semente",
+        "many": "Você tem %lld sementes",
+        "other": "Você tem %lld sementes"
+      },
+      "Uma margarida custa %lld. Toque em Sementes.",
+      "Sementes plantadas hoje esperam a água",
+      {
+        "one": "%lld prateleira aberta",
+        "many": "%lld prateleiras abertas",
+        "other": "%lld prateleiras abertas"
+      },
+      {
+        "one": "Seu %lld dia conta",
+        "many": "Seus %lld dias contam",
+        "other": "Seus %lld dias contam"
+      },
+      "Adesivo colocado, dia %1$lld de %2$lld",
+      "Anel inserido, dia %1$lld de %2$lld"
+    ],
+    "pt-PT": [
+      {
+        "one": "Tens %lld semente",
+        "many": "Tens %lld sementes",
+        "other": "Tens %lld sementes"
+      },
+      "Uma margarida custa %lld. Toca em Sementes.",
+      "Sementes plantadas hoje esperam pela água",
+      {
+        "one": "%lld prateleira aberta",
+        "many": "%lld prateleiras abertas",
+        "other": "%lld prateleiras abertas"
+      },
+      {
+        "one": "O teu %lld dia conta",
+        "many": "Os teus %lld dias contam",
+        "other": "Os teus %lld dias contam"
+      },
+      "Adesivo colocado, dia %1$lld de %2$lld",
+      "Anel inserido, dia %1$lld de %2$lld"
+    ],
+    "ro": [
+      {
+        "one": "Ai %lld sămânță",
+        "few": "Ai %lld semințe",
+        "other": "Ai %lld de semințe"
+      },
+      "O margaretă costă %lld. Atinge Semințe.",
+      "Semințele plantate azi așteaptă apa",
+      {
+        "one": "%lld raft deschis",
+        "few": "%lld rafturi deschise",
+        "other": "%lld de rafturi deschise"
+      },
+      {
+        "one": "Seria ta de %lld zi contează",
+        "few": "Seria ta de %lld zile contează",
+        "other": "Seria ta de %lld de zile contează"
+      },
+      "Plasture pus, ziua %1$lld din %2$lld",
+      "Inel introdus, ziua %1$lld din %2$lld"
+    ],
+    "ru": [
+      {
+        "one": "У тебя %lld семечко",
+        "few": "У тебя %lld семечка",
+        "many": "У тебя %lld семечек",
+        "other": "У тебя %lld семечка"
+      },
+      "Маргаритка стоит %lld. Нажми «Семена».",
+      "Семена, посаженные сегодня, ждут воды",
+      {
+        "one": "Открыта %lld полка",
+        "few": "Открыто %lld полки",
+        "many": "Открыто %lld полок",
+        "other": "Открыто %lld полки"
+      },
+      {
+        "one": "Твой %lld день засчитан",
+        "few": "Твои %lld дня засчитаны",
+        "many": "Твои %lld дней засчитаны",
+        "other": "Твои %lld дня засчитаны"
+      },
+      "Пластырь наклеен, день %1$lld из %2$lld",
+      "Кольцо внутри, день %1$lld из %2$lld"
+    ],
+    "sk": [
+      {
+        "one": "Máš %lld semienko",
+        "few": "Máš %lld semienka",
+        "many": "Máš %lld semienka",
+        "other": "Máš %lld semienok"
+      },
+      "Sedmokráska stojí %lld. Ťukni na Semienka.",
+      "Semienka zasadené dnes čakajú na vodu",
+      {
+        "one": "%lld polica otvorená",
+        "few": "%lld police otvorené",
+        "many": "%lld police otvorenej",
+        "other": "%lld políc otvorených"
+      },
+      {
+        "one": "Tvoj %lld deň sa počíta",
+        "few": "Tvoje %lld dni sa počítajú",
+        "many": "Tvojich %lld dňa sa počíta",
+        "other": "Tvojich %lld dní sa počíta"
+      },
+      "Náplasť nalepená, deň %1$lld zo %2$lld",
+      "Krúžok zavedený, deň %1$lld zo %2$lld"
+    ],
+    "sl": [
+      {
+        "one": "Imaš %lld seme",
+        "two": "Imaš %lld semeni",
+        "few": "Imaš %lld semena",
+        "other": "Imaš %lld semen"
+      },
+      "Marjetica stane %lld. Tapni Semena.",
+      "Semena, posajena danes, čakajo na vodo",
+      {
+        "one": "%lld polica odprta",
+        "two": "%lld polici odprti",
+        "few": "%lld police odprte",
+        "other": "%lld polic odprtih"
+      },
+      {
+        "one": "Tvoj %lld dan šteje",
+        "two": "Tvoja %lld dneva štejeta",
+        "few": "Tvoji %lld dnevi štejejo",
+        "other": "Tvojih %lld dni šteje"
+      },
+      "Obliž nalepljen, dan %1$lld od %2$lld",
+      "Obroček vstavljen, dan %1$lld od %2$lld"
+    ],
+    "sv": [
+      {
+        "one": "Du har %lld frö",
+        "other": "Du har %lld frön"
+      },
+      "En tusensköna kostar %lld. Tryck på Frön.",
+      "Frön som planteras i dag väntar på vatten",
+      {
+        "one": "%lld hylla öppen",
+        "other": "%lld hyllor öppna"
+      },
+      {
+        "one": "Din %lld dag räknas",
+        "other": "Dina %lld dagar räknas"
+      },
+      "Plåster på, dag %1$lld av %2$lld",
+      "Ring inne, dag %1$lld av %2$lld"
+    ],
+    "ta": [
+      {
+        "one": "உங்களிடம் %lld விதை உள்ளது",
+        "other": "உங்களிடம் %lld விதைகள் உள்ளன"
+      },
+      "ஒரு டெய்சியின் விலை %lld. விதைகள் என்பதைத் தட்டுங்கள்.",
+      "இன்று நட்ட விதைகள் தண்ணீருக்காகக் காத்திருக்கும்",
+      {
+        "one": "%lld அலமாரி திறந்துள்ளது",
+        "other": "%lld அலமாரிகள் திறந்துள்ளன"
+      },
+      {
+        "one": "உங்கள் %lld நாள் கணக்கில் சேரும்",
+        "other": "உங்கள் %lld நாட்கள் கணக்கில் சேரும்"
+      },
+      "பேட்ச் ஒட்டியுள்ளது, நாள் %1$lld/%2$lld",
+      "ரிங் உள்ளே, நாள் %1$lld/%2$lld"
+    ],
+    "te": [
+      {
+        "one": "మీ దగ్గర %lld విత్తనం ఉంది",
+        "other": "మీ దగ్గర %lld విత్తనాలు ఉన్నాయి"
+      },
+      "ఒక డైసీ ధర %lld. విత్తనాలు నొక్కండి.",
+      "ఈరోజు నాటిన విత్తనాలు నీటి కోసం ఎదురుచూస్తాయి",
+      {
+        "one": "%lld అర తెరిచి ఉంది",
+        "other": "%lld అరలు తెరిచి ఉన్నాయి"
+      },
+      {
+        "one": "మీ %lld రోజు లెక్కలోకి వస్తుంది",
+        "other": "మీ %lld రోజులు లెక్కలోకి వస్తాయి"
+      },
+      "ప్యాచ్ ఉంది, రోజు %1$lld/%2$lld",
+      "రింగ్ లోపల, రోజు %1$lld/%2$lld"
+    ],
+    "th": [
+      {
+        "other": "คุณมี %lld เมล็ด"
+      },
+      "เดซี่ราคา %lld เมล็ด แตะปุ่มเมล็ด",
+      "เมล็ดที่ปลูกวันนี้จะรอน้ำ",
+      {
+        "other": "เปิดแล้ว %lld ชั้น"
+      },
+      {
+        "other": "%lld วันของคุณนับด้วย"
+      },
+      "แผ่นแปะติดอยู่ วันที่ %1$lld จาก %2$lld",
+      "ใส่วงแหวนอยู่ วันที่ %1$lld จาก %2$lld"
+    ],
+    "tr": [
+      {
+        "one": "%lld tohumun var",
+        "other": "%lld tohumun var"
+      },
+      "Bir papatya %lld tohum. Tohumlar'a dokun.",
+      "Bugün ekilen tohumlar suyu bekler",
+      {
+        "one": "%lld raf açık",
+        "other": "%lld raf açık"
+      },
+      {
+        "one": "%lld günün sayılıyor",
+        "other": "%lld günün sayılıyor"
+      },
+      "Bant takılı, gün %1$lld/%2$lld",
+      "Halka takılı, gün %1$lld/%2$lld"
+    ],
+    "uk": [
+      {
+        "one": "У тебе %lld насінина",
+        "few": "У тебе %lld насінини",
+        "many": "У тебе %lld насінин",
+        "other": "У тебе %lld насінини"
+      },
+      "Маргаритка коштує %lld. Натисни «Насіння».",
+      "Насіння, посаджене сьогодні, чекає на воду",
+      {
+        "one": "Відкрита %lld полиця",
+        "few": "Відкрито %lld полиці",
+        "many": "Відкрито %lld полиць",
+        "other": "Відкрито %lld полиці"
+      },
+      {
+        "one": "Твій %lld день зараховано",
+        "few": "Твої %lld дні зараховано",
+        "many": "Твої %lld днів зараховано",
+        "other": "Твої %lld дня зараховано"
+      },
+      "Пластир наклеєно, день %1$lld з %2$lld",
+      "Кільце всередині, день %1$lld з %2$lld"
+    ],
+    "ur": [
+      {
+        "one": "آپ کے پاس %lld بیج ہے",
+        "other": "آپ کے پاس %lld بیج ہیں"
+      },
+      "ایک ڈیزی کی قیمت %lld ہے۔ بیج پر ٹیپ کریں۔",
+      "آج لگائے گئے بیج پانی کا انتظار کرتے ہیں",
+      {
+        "one": "%lld شیلف کھلا ہے",
+        "other": "%lld شیلف کھلے ہیں"
+      },
+      {
+        "one": "آپ کا %lld دن شمار ہوتا ہے",
+        "other": "آپ کے %lld دن شمار ہوتے ہیں"
+      },
+      "پیچ لگا ہے، دن %1$lld از %2$lld",
+      "رِنگ اندر ہے، دن %1$lld از %2$lld"
+    ],
+    "vi": [
+      {
+        "other": "Bạn có %lld hạt giống"
+      },
+      "Một cây cúc họa mi giá %lld. Chạm Hạt giống.",
+      "Hạt gieo hôm nay sẽ chờ nước",
+      {
+        "other": "Đã mở %lld kệ"
+      },
+      {
+        "other": "%lld ngày của bạn được tính"
+      },
+      "Đang dán miếng dán, ngày %1$lld/%2$lld",
+      "Vòng đang đặt, ngày %1$lld/%2$lld"
+    ],
+    "zh-Hans": [
+      {
+        "other": "你有 %lld 颗种子"
+      },
+      "一朵雏菊要 %lld 颗。点“种子”。",
+      "今天种下的种子等着浇水",
+      {
+        "other": "已开 %lld 层"
+      },
+      {
+        "other": "你的 %lld 天都算数"
+      },
+      "贴片已贴，第 %1$lld 天，共 %2$lld 天",
+      "阴道环已放入，第 %1$lld 天，共 %2$lld 天"
+    ],
+    "zh-Hant": [
+      {
+        "other": "你有 %lld 顆種子"
+      },
+      "一朵雛菊要 %lld 顆。點「種子」。",
+      "今天種下的種子等著澆水",
+      {
+        "other": "已開 %lld 層"
+      },
+      {
+        "other": "你的 %lld 天都算數"
+      },
+      "貼片已貼，第 %1$lld 天，共 %2$lld 天",
+      "陰道環已放入，第 %1$lld 天，共 %2$lld 天"
+    ]
+  }
+}

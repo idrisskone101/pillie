@@ -2,7 +2,7 @@
 //  ClassicPaywallStory.swift
 //  Pillie
 //
-//  The paywall_design_v1 `classic` arm: the story main showed before PR #383.
+//  What a paywall board says above its plans.
 //
 
 import Foundation

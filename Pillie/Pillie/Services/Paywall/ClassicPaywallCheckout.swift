@@ -5,7 +5,7 @@
 
 import Foundation
 
-/// The classic arm's stacked plan tiles, CTA and footer.
+/// The paywall's stacked plan tiles, CTA and footer.
 struct ClassicPaywallCheckout: Equatable {
     let selectedIntent: PaywallPurchaseIntent
     let tiles: [ClassicPaywallStackTile]

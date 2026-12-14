@@ -1,2 +1,3 @@
+"NSMicrophoneUsageDescription" = "Pillie używa mikrofonu tylko podczas nagrywania dźwięku przypomnienia. Nagranie zostaje na twoim iPhonie.";
 "NSMotionUsageDescription" = "Pillie używa czujników ruchu, aby zauważyć, gdy potrząsasz telefonem, żeby odhaczyć dzień.";
 "NSUserTrackingUsageDescription" = "Zezwól na śledzenie, aby Pillie mogło sprawdzić, które kanały cię tu przywiodły, i ulepszać aplikację. Nigdy nie sprzedajemy twoich danych osobowych.";

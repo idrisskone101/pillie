@@ -66,22 +66,22 @@ struct BlockingRehearsalScriptTests {
 
     @Test func `The paused apps are neutral tiles with the distraction question's symbols`() {
         #expect(BlockingRehearsalApp.allCases.map(\.icon) == [
-            .symbol("music.note"),
-            .symbol("camera.fill"),
-            .symbol("play.rectangle.fill"),
-            .symbol("message.fill"),
+            .symbol(.music),
+            .symbol(.camera),
+            .symbol(.play),
+            .symbol(.chat),
         ])
     }
 
     @Test func `The rest of the Home Screen is light tiles with their own symbols`() {
         #expect(BlockingRehearsalSystemApp.allCases.map(\.icon) == [
-            .plain("photo.fill"),
-            .plain("camera.shutter.button.fill"),
-            .plain("map.fill"),
-            .plain("note.text"),
+            .plain(.photo),
+            .plain(.camera),
+            .plain(.map),
+            .plain(.note),
         ])
         #expect(BlockingRehearsalIcon.dock == [
-            .plain("phone.fill"), .plain("safari.fill"), .plain("envelope.fill"), .plain("headphones"),
+            .plain(.handset), .plain(.compass), .plain(.mail), .plain(.headphones),
         ])
     }
 

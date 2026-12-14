@@ -114,7 +114,7 @@ final class SubscriptionManagerEdgeCaseTests: XCTestCase {
         XCTAssertTrue(SubscriptionManager.shared.hasPlusAccess)
         XCTAssertTrue(TrialEndExtendReminder.shouldKeep(
             isActive: SubscriptionManager.shared.hasEntitlement,
-            productID: SubscriptionManager.extendAnnualProductID,
+            productID: "com.idrisskone.pillie.plus.annual.extend",
             willRenew: true,
             isTrial: true,
             fireDate: reminder,

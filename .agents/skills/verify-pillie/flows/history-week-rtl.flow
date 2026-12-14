@@ -1,0 +1,38 @@
+# History week paging in Arabic, right to left (feedback F4): folded, a swipe to
+# the right shows the next week and a swipe to the left the one before, as the
+# month pager does. The Arabic week starts on Saturday: this week is the 14th to
+# the 20th.
+launch -AppleLanguages "(ar)" -AppleLocale ar
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl pillie://debug/history-state?state=board&lang=ar
+openurl pillie://debug/history-fold?rm=0
+wait id developerMenuAvatarButton 15
+tap --label السجل
+wait id historyFoldGrabber 10
+tap --id historyFoldGrabber
+wait id historyListDay.2026-11.14 10
+expect-not id historyListDay.2026-11.13
+expect-not id historyToday
+shot folded
+swipe --start-x 80 --start-y 356 --end-x 330 --end-y 356 --duration 0.4
+wait id historyDay.2026-11.21 10
+expect id historyDay.2026-11.27
+expect-not id historyDay.2026-11.17
+expect-not id historyListDay.2026-11.16
+expect id historyToday
+sleep 0.5
+shot ar-swipe-right-next-week
+swipe --start-x 330 --start-y 356 --end-x 80 --end-y 356 --duration 0.4
+wait id historyDay.2026-11.17 10
+gone id historyToday 10
+swipe --start-x 330 --start-y 356 --end-x 80 --end-y 356 --duration 0.4
+wait id historyListDay.2026-11.13 10
+expect id historyListDay.2026-11.7
+expect-not id historyListDay.2026-11.16
+sleep 0.5
+shot ar-swipe-left-previous-week
+tap --id historyToday
+wait id historyListDay.2026-11.16 10
+gone id historyToday 10
+shot ar-back-at-today
+openurl pillie://debug/plus-home?lang=en

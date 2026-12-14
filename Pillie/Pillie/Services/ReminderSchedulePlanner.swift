@@ -44,12 +44,78 @@ struct ReminderSchedulePlanner {
     enum DueReminderKind: String {
         case base
         case retry
-        case snooze
+        /// The pack is over and the next one has not been started: one nudge a
+        /// day, with no follow-ups.
+        case newPack
     }
 
-    struct SnoozeOverride {
-        let dueDayEpoch: Int
-        let firstFireDate: Date
+    /// The reminder to start a new pack once the last one is over
+    /// (Settings, Supply reminder).
+    struct NewPackNudge: Codable, Equatable {
+        /// How often and for how long, as the one choice Settings offers.
+        enum Cadence: String, Codable, CaseIterable {
+            case once
+            case dailyForThreeDays
+            case dailyForAWeek
+            case everyOtherDayForAWeek
+
+            /// Days from one nudge to the next.
+            var everyDays: Int { self == .everyOtherDayForAWeek ? 2 : 1 }
+
+            /// Days past the pack's end after which Pillie goes quiet.
+            var forDays: Int {
+                switch self {
+                case .once: 1
+                case .dailyForThreeDays: 3
+                case .dailyForAWeek, .everyOtherDayForAWeek: 7
+                }
+            }
+        }
+
+        var isEnabled = true
+        var cadence = Cadence.dailyForThreeDays
+
+        /// Whether a nudge lands this many days after the pack ran out.
+        func fires(daysPastPackEnd: Int) -> Bool {
+            isEnabled && daysPastPackEnd < cadence.forDays && daysPastPackEnd % cadence.everyDays == 0
+        }
+    }
+
+    /// Days since the pack ran out, or nil while it is still running. The
+    /// ring's day 29 still belongs to its cycle: logging the new ring there
+    /// starts the next cycle, so it runs out a day later (`PillStore.isRefillDue`).
+    static func daysPastPackEnd(_ day: Date, pack: PillPack, calendar: Calendar) -> Int? {
+        let past = pack.elapsedCycleDays(on: day, calendar: calendar) - newPackDueIndex(pack)
+        return past >= 0 ? past : nil
+    }
+
+    private static func newPackDueIndex(_ pack: PillPack) -> Int {
+        max(1, pack.cycleLength) + (pack.method == .ring ? 1 : 0)
+    }
+
+    /// One action for each day the nudge fires once the pack ran out. Past its
+    /// end the engine's schedule wraps into a cycle nobody started, where a
+    /// patch or ring has nothing due for weeks, so the nudge days come from here.
+    private static func newPackActions(
+        from scheduleDay: Date,
+        pack: PillPack,
+        nudge: NewPackNudge,
+        calendar: Calendar
+    ) -> [DoseScheduleAction] {
+        let today = calendar.startOfDay(for: scheduleDay)
+        let pastToday = pack.elapsedCycleDays(on: today, calendar: calendar) - newPackDueIndex(pack)
+        let type: PillDay.ActionType = switch pack.method {
+        case .pill: .pillActive
+        case .patch: .patchChange
+        case .ring: .ringInsert
+        }
+        return (0..<nudge.cadence.forDays)
+            .filter { $0 >= pastToday && nudge.fires(daysPastPackEnd: $0) }
+            .compactMap { past in
+                calendar.date(byAdding: .day, value: past - pastToday, to: today).map { day in
+                    DoseScheduleAction(date: day, type: type, method: pack.method, cycleDay: 1, cycleLength: pack.cycleLength)
+                }
+            }
     }
 
     struct Input {
@@ -66,19 +132,20 @@ struct ReminderSchedulePlanner {
         let patchRestockReminderThresholdPatches: Int
         let candidateDueActions: [DoseScheduleAction]
         let statusByEpochDay: [Int: PillDay.Status]
-        let snoozeOverride: SnoozeOverride?
-        /// Whether Smart Reminders (Auto-Reminder Retry + Snooze re-fire) apply.
+        /// Whether Smart Reminders (Auto-Reminder Retry) apply.
         /// Mirrors the `pillie_plus` entitlement. When false, the effective retry
-        /// limit is forced to 0 and any snooze override is ignored, so a free user
-        /// gets exactly one Due Action Reminder. The stored Interval/Retry Limit
-        /// settings are never mutated — gating happens here, not in storage. See
-        /// ADR 0004.
+        /// limit is forced to 0, so a free user gets exactly one Due Action
+        /// Reminder. The stored Interval/Retry Limit settings are never mutated —
+        /// gating happens here, not in storage. See ADR 0004.
         let smartRemindersEnabled: Bool
         /// Whether the free Cycle Transition Notice is planned (#123). Defaults ON in
         /// Settings. This is NOT a Smart Reminders / Pillie+ perk — it is a free,
         /// informational notice and is deliberately independent of
         /// `smartRemindersEnabled`.
         let cycleTransitionEnabled: Bool
+        /// Whether the supply reminder is planned (Settings, Supply reminder).
+        var supplyReminderEnabled: Bool = true
+        var newPackNudge = NewPackNudge()
         /// The Reverse Trial grant moment, if any (ADR 0007). Drives the day-10/13
         /// expiry warnings and the day-15 expiry-day notice (#168); `nil` when no
         /// trial was ever granted.
@@ -118,6 +185,9 @@ struct ReminderSchedulePlanner {
         var trialLivedDays: TrialLivedDays? = nil
         /// The trial_length_v1 length (`PlusAccessState.trialLength`).
         var trialLength: TrialLength = .fourteenDays
+        /// A grandfathered install's early gift while it governs (ADR 0008):
+        /// its required day replaces the long-past trial expiry.
+        var earlyGift: EarlyGift? = nil
 
         var clock: ReminderClock {
             ReminderClock(
@@ -150,8 +220,6 @@ struct ReminderSchedulePlanner {
         /// (ENG-168). Later days stay `nil` because their streak depends on
         /// check-ins that haven't happened yet.
         var streakAtRisk: Int? = nil
-        /// Whether Plus Access covers the fire time, so the reminder offers Snooze.
-        var offersSnooze = false
     }
 
     struct SupplyReminderIntent: Hashable {
@@ -186,21 +254,36 @@ struct ReminderSchedulePlanner {
         let terms: TrialEndAccessTerms
     }
 
+    /// The early gift's two notices (ADR 0008). Informational, never
+    /// Plus-gated, and none once the gift is claimed.
+    struct EarlyGiftNoticeIntent: Hashable {
+        enum Kind: String, CaseIterable {
+            /// Three days before the last waiting day, 20:00 like the trial warnings.
+            case waiting
+            /// The first required day, at the reminder time it replaces.
+            case required
+        }
+
+        let kind: Kind
+        let fireDate: Date
+    }
+
     enum Intent: Hashable {
         case due(DueReminderIntent)
         case supply(SupplyReminderIntent)
         case cycleTransition(CycleTransitionIntent)
         case trialExpiryWarning(TrialExpiryWarningIntent)
         case winback(WinbackIntent)
+        case earlyGiftNotice(EarlyGiftNoticeIntent)
 
         /// Fire date of a reminder that needs app access; `nil` for the trial
-        /// notices and win-backs, which belong to the paywall.
+        /// and gift notices and win-backs, which belong to the paywall.
         var reminderFireDate: Date? {
             switch self {
             case .due(let due): due.fireDate
             case .supply(let supply): supply.fireDate
             case .cycleTransition(let notice): notice.fireDate
-            case .trialExpiryWarning, .winback: nil
+            case .trialExpiryWarning, .winback, .earlyGiftNotice: nil
             }
         }
     }
@@ -216,11 +299,10 @@ struct ReminderSchedulePlanner {
 
     private func planAccessibleReminders(_ input: Input) -> [Intent] {
         // Smart Reminders gating: free users keep exactly one Due Action Reminder
-        // with no auto-retries and no snooze re-fire. Supply reminders are planned
+        // with no auto-retries. Supply reminders are planned
         // separately below and are unaffected. The stored settings are read but not
         // mutated (ADR 0004).
         let effectiveRetryLimit = input.smartRemindersEnabled ? input.autoReminderRetryLimit : 0
-        let effectiveSnoozeOverride = input.smartRemindersEnabled ? input.snoozeOverride : nil
 
         let supplyIntent = planSupplyReminder(input)
         // The Cycle Transition Notice is free and not gated by `smartRemindersEnabled`.
@@ -228,10 +310,12 @@ struct ReminderSchedulePlanner {
         // Trial expiry warnings (#168) are informational, never Plus-gated.
         let trialWarningIntents = planTrialExpiryWarnings(input)
         let winbackIntents = planWinbacks(input)
+        let giftNoticeIntents = planEarlyGiftNotices(input)
         let reservedAuxiliarySlots = (supplyIntent == nil ? 0 : 1)
             + (cycleTransitionIntent == nil ? 0 : 1)
             + trialWarningIntents.count
             + winbackIntents.count
+            + giftNoticeIntents.count
         let dueReminderBudget = max(0, Self.maxPendingReminders - reservedAuxiliarySlots)
         guard dueReminderBudget > 0 else {
             var auxiliary: [Intent] = []
@@ -239,15 +323,28 @@ struct ReminderSchedulePlanner {
             if let cycleTransitionIntent { auxiliary.append(.cycleTransition(cycleTransitionIntent)) }
             auxiliary.append(contentsOf: trialWarningIntents.map(Intent.trialExpiryWarning))
             auxiliary.append(contentsOf: winbackIntents.map(Intent.winback))
+            auxiliary.append(contentsOf: giftNoticeIntents.map(Intent.earlyGiftNotice))
             return Array(auxiliary.prefix(Self.maxPendingReminders))
         }
 
-        let dueActions = input.candidateDueActions.filter { action in
+        let packActions = input.candidateDueActions.filter { action in
+            Self.daysPastPackEnd(action.date, pack: input.pack, calendar: input.calendar) == nil
+        }
+        let newPackActions = Self.newPackActions(
+            from: input.scheduleDay,
+            pack: input.pack,
+            nudge: input.newPackNudge,
+            calendar: input.calendar
+        )
+        let dueActions = (packActions + newPackActions).filter { action in
             // Break and passive days are never reminder-bearing, even if a
             // stale or malformed candidate bypasses DoseScheduleEngine's scan.
             guard action.type.requiresUserAction else { return false }
             let key = epochDay(for: action.date, calendar: input.calendar)
             return input.statusByEpochDay[key] != .taken
+        }
+        let isNewPackDay = { (action: DoseScheduleAction) in
+            Self.daysPastPackEnd(action.date, pack: input.pack, calendar: input.calendar) != nil
         }
         let baseDueActions = Array(dueActions.prefix(min(Self.baseReminderCount, dueReminderBudget)))
         let nearestDueDayEpoch = dueActions.first.map { epochDay(for: $0.date, calendar: input.calendar) }
@@ -271,7 +368,6 @@ struct ReminderSchedulePlanner {
                 dueDay: dueDay,
                 now: input.now,
                 clock: input.clock,
-                snoozeOverride: effectiveSnoozeOverride,
                 servedBaseFireDate: served,
                 scheduleDay: input.scheduleDay,
                 calendar: input.calendar
@@ -279,7 +375,7 @@ struct ReminderSchedulePlanner {
 
             if let firstReminderDate,
                input.clock.isOpen(day: dueDay, now: firstReminderDate) {
-                let firstKind: DueReminderKind = (effectiveSnoozeOverride?.dueDayEpoch == dueEpoch) ? .snooze : .base
+                let firstKind: DueReminderKind = isNewPackDay(due) ? .newPack : .base
                 let namesStreak = firstKind == .base
                     && due.method == .pill
                     && due.type.enforcesAdherence
@@ -305,7 +401,7 @@ struct ReminderSchedulePlanner {
         // front, since nothing rebuilds when the window rolls over at the next
         // reminder. During a Reverse Trial they stop where its Plus Access ends.
         let trialEnd = trialAccessEnd(input)
-        for due in baseDueActions.prefix(Self.followUpDayCount) {
+        for due in baseDueActions.prefix(Self.followUpDayCount) where !isNewPackDay(due) {
             let remainingBudget = dueReminderBudget - plannedIntents.count
             guard remainingBudget > 0 else { break }
             let retries = planRetryReminders(
@@ -323,12 +419,7 @@ struct ReminderSchedulePlanner {
             })
         }
 
-        let snoozeEnd = input.smartRemindersEnabled ? (trialEnd ?? .distantFuture) : .distantPast
-        var intents = Array(plannedIntents.prefix(dueReminderBudget)).map { intent in
-            var intent = intent
-            intent.offersSnooze = intent.fireDate < snoozeEnd
-            return Intent.due(intent)
-        }
+        var intents = plannedIntents.prefix(dueReminderBudget).map(Intent.due)
         if let supplyIntent {
             intents.append(.supply(supplyIntent))
         }
@@ -337,6 +428,7 @@ struct ReminderSchedulePlanner {
         }
         intents.append(contentsOf: trialWarningIntents.map(Intent.trialExpiryWarning))
         intents.append(contentsOf: winbackIntents.map(Intent.winback))
+        intents.append(contentsOf: giftNoticeIntents.map(Intent.earlyGiftNotice))
         return Array(intents.prefix(Self.maxPendingReminders))
     }
 
@@ -344,8 +436,33 @@ struct ReminderSchedulePlanner {
     /// they choose a plan. Grandfathered (legacy) users and subscribers keep
     /// their reminders. Only the trial notices may fire past this moment.
     private func hardPaywallAccessEnd(_ input: Input) -> Date? {
+        if let giftRequiredAt = earlyGiftAccessEnd(input) { return giftRequiredAt }
         guard input.trialEndTerms == .hardPaywall else { return nil }
         return trialAccessEnd(input)
+    }
+
+    /// A grandfathered install's reminders stop when its gift is required,
+    /// while its terms still read legacy during the 30 waiting days.
+    private func earlyGiftAccessEnd(_ input: Input) -> Date? {
+        guard !input.hasEntitlement, let gift = input.earlyGift else { return nil }
+        return gift.requiredAt(calendar: input.calendar)
+    }
+
+    private func planEarlyGiftNotices(_ input: Input) -> [EarlyGiftNoticeIntent] {
+        guard !input.hasEntitlement, let gift = input.earlyGift else { return [] }
+        let lastWaitingDay = gift.lastWaitingDay(calendar: input.calendar)
+        return EarlyGiftNoticeIntent.Kind.allCases.compactMap { kind in
+            let (day, hour, minute): (Date?, Int, Int) = switch kind {
+            case .waiting:
+                (input.calendar.date(byAdding: .day, value: -3, to: lastWaitingDay), 20, 0)
+            case .required:
+                (gift.requiredAt(calendar: input.calendar), input.reminderHour, input.reminderMinute)
+            }
+            guard let day else { return nil }
+            let fireDate = reminderDate(on: day, hour: hour, minute: minute, calendar: input.calendar)
+            guard fireDate > input.now else { return nil }
+            return EarlyGiftNoticeIntent(kind: kind, fireDate: fireDate)
+        }
     }
 
     /// When a Reverse Trial's Plus Access ends; `nil` for an entitled user or
@@ -456,20 +573,63 @@ struct ReminderSchedulePlanner {
     }
 
     private func planSupplyReminder(_ input: Input) -> SupplyReminderIntent? {
-        let today = input.calendar.startOfDay(for: input.scheduleDay)
-        let cycleLength = max(1, input.pack.cycleLength)
-        let currentDayIndex = input.pack.cycleDayIndex(on: today, calendar: input.calendar)
+        guard input.supplyReminderEnabled, let moment = Self.supplyReminderMoment(
+            pack: input.pack,
+            scheduleDay: input.scheduleDay,
+            refillReminderThresholdDays: input.refillReminderThresholdDays,
+            patchRestockReminderThresholdPatches: input.patchRestockReminderThresholdPatches,
+            clock: input.clock,
+            calendar: input.calendar
+        ) else { return nil }
+
+        // One-shot, like the Cycle Transition Notice: once the threshold day's
+        // reminder moment passes, a rebuild must not turn it into a catch-up
+        // that re-fires after every foreground, check-in, or background refresh.
+        guard moment.fireDate > input.now else { return nil }
+
+        let dueDayEpoch = Int(input.calendar.startOfDay(for: moment.triggerDay).timeIntervalSince1970)
+        return SupplyReminderIntent(
+            fireDate: moment.fireDate,
+            dueDayEpoch: dueDayEpoch,
+            supplyUnitsLeft: moment.supplyUnitsLeft,
+            method: input.pack.method
+        )
+    }
+
+    struct SupplyReminderMoment: Equatable {
+        /// The threshold day on or after the schedule day.
+        let triggerDay: Date
+        /// The reminder moment on `triggerDay`. It can be in the past on the threshold day itself.
+        let fireDate: Date
+        let supplyUnitsLeft: Int
+        /// The threshold day already passed in this pack, so `triggerDay` is in the next one.
+        let isInNextPack: Bool
+    }
+
+    /// When the supply reminder lands for a pack. Settings shows this date, so it
+    /// has to stay the one the notification uses. Nil for the ring, which has none.
+    static func supplyReminderMoment(
+        pack: PillPack,
+        scheduleDay: Date,
+        refillReminderThresholdDays: Int,
+        patchRestockReminderThresholdPatches: Int,
+        clock: ReminderClock,
+        calendar: Calendar
+    ) -> SupplyReminderMoment? {
+        let today = calendar.startOfDay(for: scheduleDay)
+        let cycleLength = max(1, pack.cycleLength)
+        let currentDayIndex = pack.cycleDayIndex(on: today, calendar: calendar)
 
         let supplyUnitsLeft: Int
         let thresholdDayIndex: Int
 
-        switch input.pack.method {
+        switch pack.method {
         case .pill:
-            let pillsLeft = min(input.refillReminderThresholdDays, cycleLength)
+            let pillsLeft = min(refillReminderThresholdDays, cycleLength)
             supplyUnitsLeft = pillsLeft
             thresholdDayIndex = max(0, cycleLength - pillsLeft)
         case .patch:
-            let patchesLeft = input.patchRestockReminderThresholdPatches
+            let patchesLeft = patchRestockReminderThresholdPatches
             supplyUnitsLeft = patchesLeft
             thresholdDayIndex = patchesLeft == 2 ? 0 : 7 // cycle day 1 or 8
         case .ring:
@@ -478,22 +638,15 @@ struct ReminderSchedulePlanner {
 
         let deltaToThresholdDay = (thresholdDayIndex - currentDayIndex + cycleLength) % cycleLength
 
-        guard let triggerDay = input.calendar.date(byAdding: .day, value: deltaToThresholdDay, to: today) else {
+        guard let triggerDay = calendar.date(byAdding: .day, value: deltaToThresholdDay, to: today) else {
             return nil
         }
 
-        let fireDate = input.clock.reminder(on: triggerDay) ?? triggerDay
-        // One-shot, like the Cycle Transition Notice: once the threshold day's
-        // reminder moment passes, a rebuild must not turn it into a catch-up
-        // that re-fires after every foreground, check-in, or background refresh.
-        guard fireDate > input.now else { return nil }
-
-        let dueDayEpoch = Int(input.calendar.startOfDay(for: triggerDay).timeIntervalSince1970)
-        return SupplyReminderIntent(
-            fireDate: fireDate,
-            dueDayEpoch: dueDayEpoch,
+        return SupplyReminderMoment(
+            triggerDay: triggerDay,
+            fireDate: clock.reminder(on: triggerDay) ?? triggerDay,
             supplyUnitsLeft: supplyUnitsLeft,
-            method: input.pack.method
+            isInNextPack: thresholdDayIndex < currentDayIndex
         )
     }
 
@@ -525,6 +678,8 @@ struct ReminderSchedulePlanner {
         var cursor = today
         var transitionDay: Date?
         for _ in 0..<scanLimit {
+            // Past the pack's end the schedule wraps into a cycle nobody started.
+            guard Self.daysPastPackEnd(cursor, pack: input.pack, calendar: calendar) == nil else { break }
             let currentIsBreak = isSilentBreakDay(cursor, pack: input.pack, calendar: calendar)
             if currentIsBreak && !previousIsBreak {
                 transitionDay = cursor
@@ -588,18 +743,10 @@ struct ReminderSchedulePlanner {
         dueDay: Date,
         now: Date,
         clock: ReminderClock,
-        snoozeOverride: SnoozeOverride?,
         servedBaseFireDate: Date?,
         scheduleDay: Date,
         calendar: Calendar
     ) -> Date? {
-        let dueEpoch = Int(dueDay.timeIntervalSince1970)
-
-        if let snoozeOverride,
-           snoozeOverride.dueDayEpoch == dueEpoch {
-            return max(snoozeOverride.firstFireDate, now.addingTimeInterval(1))
-        }
-
         let configured = clock.reminder(on: dueDay) ?? dueDay
         let windowEnd = clock.deadline(for: dueDay) ?? endOfDayExclusive(for: dueDay, calendar: calendar)
 
@@ -675,5 +822,14 @@ struct ReminderSchedulePlanner {
 
     private func epochDay(for date: Date, calendar: Calendar) -> Int {
         Int(calendar.startOfDay(for: date).timeIntervalSince1970)
+    }
+}
+
+extension ReminderSoundSlot {
+    init(_ kind: ReminderSchedulePlanner.DueReminderKind) {
+        switch kind {
+        case .base, .newPack: self = .first
+        case .retry: self = .followUp
+        }
     }
 }

@@ -12,6 +12,7 @@ Refresh the allowlist (debt payoff or heuristic change only):
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -32,7 +33,27 @@ RULES = (
     "deps-bag",
     "dump-folder",
     "view-exported-type",
+    "closure-bag",
+    "main-type-first",
+    "long-init",
+    "force-try",
+    "mirrored-state",
 )
+LONG_INIT_PARAMETERS = 8
+CLOSURE_BAG_PROPERTIES = 3
+UI_CONFORMANCE = re.compile(r"View|Representable|Controller|Modifier|Style|Shape|Gesture")
+TOP_LEVEL_DECL = re.compile(
+    r"(?:@\w+(?:\([^)\n]*\))?\s+)*"
+    r"(?:(?:public|private|fileprivate|internal|package|final|open|nonisolated|indirect)\s+)*"
+    r"(struct|class|enum|actor|protocol|extension|func|typealias)\s+(\w+)([^{\n]*)"
+)
+INIT_DECL = re.compile(r"\binit\??\s*(?:<[^>\n]*>)?\(")
+INIT_PREFIX = re.compile(
+    r"(?:@\w+(?:\([^)]*\))?\s*)*"
+    r"(?:(?:public|private|fileprivate|internal|package|convenience|required|override|nonisolated)\s*)*"
+)
+MIRRORED_STATE = re.compile(r"\b_(\w+)\s*=\s*State\((?:initialValue|wrappedValue):\s*(\w+)\s*\)")
+FORCE_TRY = re.compile(r"\btry!")
 
 
 @dataclass(frozen=True)
@@ -396,6 +417,169 @@ def find_view_exported_types(masked: str, path: Path, relpath: str) -> list[Find
     return findings
 
 
+@dataclass(frozen=True)
+class TopLevelDecl:
+    kind: str
+    name: str
+    start: int
+    tail: str
+
+
+def top_level_decls(masked: str) -> list[TopLevelDecl]:
+    decls: list[TopLevelDecl] = []
+    depth = 0
+    pos = 0
+    for line in masked.split("\n"):
+        if depth == 0:
+            match = TOP_LEVEL_DECL.match(line)
+            if match:
+                decls.append(TopLevelDecl(match.group(1), match.group(2), pos, match.group(3)))
+        depth += line.count("{") - line.count("}")
+        pos += len(line) + 1
+    return decls
+
+
+def _owner_at(decls: list[TopLevelDecl], index: int) -> str:
+    owner = "file"
+    for decl in decls:
+        if decl.start > index:
+            break
+        owner = decl.name
+    return owner
+
+
+def find_closure_bags(masked: str, decls: list[TopLevelDecl], relpath: str) -> list[Finding]:
+    findings: list[Finding] = []
+    for decl in decls:
+        if decl.kind not in ("struct", "class"):
+            continue
+        if decl.name == "Dependencies" or decl.name.endswith("Dependencies"):
+            continue
+        if UI_CONFORMANCE.search(decl.tail):
+            continue
+        brace = masked.find("{", decl.start)
+        close = _matching_brace(masked, brace) if brace != -1 else None
+        if close is None:
+            continue
+        fn_count = _function_property_count(masked[brace + 1 : close])
+        if fn_count >= CLOSURE_BAG_PROPERTIES:
+            findings.append(
+                Finding(
+                    rule="closure-bag",
+                    path=relpath,
+                    signature=decl.name,
+                    message=(
+                        f"{decl.name} stores {fn_count} function-typed properties; "
+                        "use a protocol + default impl"
+                    ),
+                    line=_line_at(masked, decl.start),
+                )
+            )
+    return findings
+
+
+def find_main_type_first(masked: str, decls: list[TopLevelDecl], path: Path, relpath: str) -> list[Finding]:
+    stem = path.stem.split("+")[0]
+    ordered = [d for d in decls if d.kind not in ("extension", "typealias")]
+    for index, decl in enumerate(ordered):
+        if decl.name == stem and decl.kind != "func":
+            if index == 0:
+                return []
+            first = ordered[0]
+            return [
+                Finding(
+                    rule="main-type-first",
+                    path=relpath,
+                    signature=first.name,
+                    message=f"{first.name} is declared before {stem}; put the file's main type first",
+                    line=_line_at(masked, first.start),
+                )
+            ]
+    return []
+
+
+def _parameter_count(masked: str, open_paren: int) -> int:
+    depth = 0
+    commas = 0
+    empty = True
+    i = open_paren
+    n = len(masked)
+    while i < n:
+        ch = masked[i]
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth -= 1
+            if depth == 0:
+                break
+        elif ch == "," and depth == 1:
+            commas += 1
+        elif not ch.isspace():
+            empty = False
+        i += 1
+    return 0 if empty else commas + 1
+
+
+def find_long_inits(masked: str, decls: list[TopLevelDecl], relpath: str) -> list[Finding]:
+    findings: list[Finding] = []
+    for match in INIT_DECL.finditer(masked):
+        line_start = masked.rfind("\n", 0, match.start()) + 1
+        if not INIT_PREFIX.fullmatch(masked[line_start : match.start()].strip()):
+            continue
+        count = _parameter_count(masked, match.end() - 1)
+        if count < LONG_INIT_PARAMETERS:
+            continue
+        owner = _owner_at(decls, match.start())
+        findings.append(
+            Finding(
+                rule="long-init",
+                path=relpath,
+                signature=f"{owner}.init/{count}",
+                message=(
+                    f"{owner} has an init with {count} parameters "
+                    f"(limit {LONG_INIT_PARAMETERS - 1}); shrink the API"
+                ),
+                line=_line_at(masked, match.start()),
+            )
+        )
+    return findings
+
+
+def find_force_tries(masked: str, decls: list[TopLevelDecl], relpath: str) -> list[Finding]:
+    findings: list[Finding] = []
+    seen: dict[str, int] = {}
+    for match in FORCE_TRY.finditer(masked):
+        owner = _owner_at(decls, match.start())
+        seen[owner] = seen.get(owner, 0) + 1
+        findings.append(
+            Finding(
+                rule="force-try",
+                path=relpath,
+                signature=f"{owner}#{seen[owner]}",
+                message=f"try! in {owner} crashes on the error branch; handle or propagate it",
+                line=_line_at(masked, match.start()),
+            )
+        )
+    return findings
+
+
+def find_mirrored_state(masked: str, relpath: str) -> list[Finding]:
+    return [
+        Finding(
+            rule="mirrored-state",
+            path=relpath,
+            signature=match.group(1),
+            message=(
+                f"@State {match.group(1)} copies the init parameter of the same name; "
+                "derive it or take a Binding"
+            ),
+            line=_line_at(masked, match.start()),
+        )
+        for match in MIRRORED_STATE.finditer(masked)
+        if match.group(1) == match.group(2)
+    ]
+
+
 def scan_file(path: Path, display_root: Path) -> list[Finding]:
     relpath = _relpath(path, display_root)
     text = path.read_text(encoding="utf-8")
@@ -405,6 +589,12 @@ def scan_file(path: Path, display_root: Path) -> list[Finding]:
     findings.extend(find_deps_bags(masked, relpath))
     findings.extend(find_dump_folder(path, relpath))
     findings.extend(find_view_exported_types(masked, path, relpath))
+    decls = top_level_decls(masked)
+    findings.extend(find_closure_bags(masked, decls, relpath))
+    findings.extend(find_main_type_first(masked, decls, path, relpath))
+    findings.extend(find_long_inits(masked, decls, relpath))
+    findings.extend(find_force_tries(masked, decls, relpath))
+    findings.extend(find_mirrored_state(masked, relpath))
     return findings
 
 
@@ -442,7 +632,8 @@ ALLOWLIST_HEADER = """\
 # Do not add a new smell to this file to land a feature. Fix the smell
 # or put the file in a feature folder instead.
 #
-# Rules: empty-catch, deps-bag, dump-folder, view-exported-type
+# Rules: empty-catch, deps-bag, dump-folder, view-exported-type,
+#   closure-bag, main-type-first, long-init, force-try, mirrored-state
 """
 
 
@@ -460,7 +651,7 @@ def write_allowlist(path: Path, findings: list[Finding]) -> None:
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Fail on concrete Swift taste smells (empty catch, deps bags, dump folders)."
+        description="Fail on concrete Swift taste smells. Rules: " + ", ".join(RULES) + "."
     )
     parser.add_argument(
         "--root",

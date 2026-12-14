@@ -9,7 +9,7 @@ import SwiftUI
 /// Due Action Reminder and the Auto-Reminder Retry exactly as they will fire, and a Tone
 /// control rewrites both. The pencil on a banner edits its words. A blank field falls back to
 /// the default copy at fire time (see `CustomReminderCopy`). Words never change reminder
-/// timing, snooze, retry cadence, or supply scheduling.
+/// timing, retry cadence, or supply scheduling.
 struct CustomReminderMessagesEditor: View {
     @Bindable var store: PillStore
     @Environment(\.dismiss) private var dismiss
@@ -25,8 +25,12 @@ struct CustomReminderMessagesEditor: View {
         )
     )
     @State private var editing: CustomReminderKind?
-    /// Chosen once by the fit ladder, then held, so a tone change lays out one layout.
-    @State private var clockSize: CGFloat?
+    /// Starts at the full clock and steps down while the page overflows. Every tone reserves
+    /// the same height, so a tone change never moves it.
+    @State private var clockSize = clockSizes[0]
+    private static let clockSizes: [CGFloat] = [72, 52, 40]
+    @State private var pageHeight: CGFloat = 0
+    @State private var roomHeight: CGFloat = 0
 
     private let settingsFeedback = SettingsInteractionFeedback()
 
@@ -89,25 +93,19 @@ struct CustomReminderMessagesEditor: View {
             bottomPadding: 0
         ) {
             VStack(spacing: 0) {
-                // Prefer the full clock, then smaller ones; scroll only when neither fits
-                // (long locales, large Dynamic Type). Every tone reserves the same height,
-                // so the size picked on open fits them all.
-                Group {
-                    if let clockSize {
-                        ScrollView(.vertical, showsIndicators: false) {
-                            content(clockSize: clockSize)
-                        }
-                        .scrollBounceBehavior(.basedOnSize)
-                    } else {
-                        ViewThatFits(in: .vertical) {
-                            fitting(clockSize: 72)
-                            fitting(clockSize: 52)
-                            fitting(clockSize: 40)
-                            ScrollView(.vertical, showsIndicators: false) {
-                                fitting(clockSize: 40)
-                            }
-                        }
-                    }
+                // Prefer the full clock, then smaller ones; scroll only when the smallest
+                // still overflows (long locales, large Dynamic Type). The page holds every
+                // tone's copy, so it is laid out once and measured, never once per clock size.
+                ScrollView(.vertical, showsIndicators: false) {
+                    content(clockSize: clockSize)
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { pageHeight = $0 }
+                }
+                .scrollBounceBehavior(.basedOnSize)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { roomHeight = $0 }
+                .onChange(of: pageHeight - roomHeight) { _, overflow in
+                    guard roomHeight > 0, overflow > 0.5,
+                          let smaller = Self.clockSizes.first(where: { $0 < clockSize }) else { return }
+                    clockSize = smaller
                 }
                 .frame(maxHeight: .infinity, alignment: .top)
 
@@ -135,10 +133,6 @@ struct CustomReminderMessagesEditor: View {
             )
             ProductAnalyticsTelemetry.live.customRemindersSettingsOpened()
         }
-    }
-
-    private func fitting(clockSize size: CGFloat) -> some View {
-        content(clockSize: size).onAppear { clockSize = size }
     }
 
     /// Every tone's banner copy, the default included, so no tone moves the layout.
@@ -251,38 +245,100 @@ private struct CustomReminderToneControl: View {
     @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
     @Namespace private var thumb
+    /// Picked once when the control first lays out, so a tone tap does not
+    /// re-run the ladder (Settings bugs #371).
+    @State private var fit: Fit?
+
+    /// One font size for all four names: the largest that fits every name in
+    /// equal segments on one row, then on two rows of two (long languages,
+    /// large text), so no name is cut and none is smaller than the others.
+    private struct Fit: Hashable {
+        let fontSize: CGFloat
+        let rows: Int
+    }
+
+    private static let ladder: [Fit] =
+        [14, 13, 12, 11.2].map { Fit(fontSize: $0, rows: 1) }
+        + [14, 12, 11.2].map { Fit(fontSize: $0, rows: 2) }
 
     var body: some View {
-        HStack(spacing: 2) {
-            ForEach(CustomReminderPreset.allCases) { preset in
-                segment(preset)
+        Group {
+            if let fit {
+                layout(fit)
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    ForEach(Self.ladder, id: \.self) { candidate in
+                        layout(candidate).onAppear { fit = candidate }
+                    }
+                }
             }
         }
         .padding(4)
-        .background(Capsule().fill(PillieTheme.sage))
+        .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(PillieTheme.sage))
         .animation(accessibilityReduceMotion ? nil : .snappy(duration: 0.25), value: selection)
     }
 
-    private func segment(_ preset: CustomReminderPreset) -> some View {
+    @ViewBuilder
+    private func layout(_ fit: Fit) -> some View {
+        let presets = CustomReminderPreset.allCases
+        if fit.rows == 1 {
+            row(presets, fontSize: fit.fontSize)
+        } else {
+            VStack(spacing: 2) {
+                row(Array(presets.prefix(presets.count / 2)), fontSize: fit.fontSize)
+                row(Array(presets.suffix(presets.count - presets.count / 2)), fontSize: fit.fontSize)
+            }
+        }
+    }
+
+    private func row(_ presets: [CustomReminderPreset], fontSize: CGFloat) -> some View {
+        HStack(spacing: 2) {
+            ForEach(presets) { preset in
+                segment(preset, fontSize: fontSize)
+            }
+        }
+    }
+
+    /// Every segment asks for the width of the longest name, so `ViewThatFits`
+    /// measures the row the way it is drawn: in equal parts.
+    private func widestName(fontSize: CGFloat) -> some View {
+        ZStack {
+            ForEach(CustomReminderPreset.allCases) { preset in
+                Text(preset.localizedDisplayName(locale: locale))
+                    .font(.pillie(fontSize, weight: .semibold))
+                    .lineLimit(1)
+            }
+        }
+        .hidden()
+        .accessibilityHidden(true)
+    }
+
+    private func segment(_ preset: CustomReminderPreset, fontSize: CGFloat) -> some View {
         let isSelected = selection == preset
         let name = preset.localizedDisplayName(locale: locale)
         return Button { onSelect(preset) } label: {
-            Text(name)
-                .font(.pillie(14, weight: isSelected ? .semibold : .medium))
-                .foregroundStyle(isSelected ? Color.white : CustomReminderToneColor.idle)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-                .padding(.horizontal, 6)
-                .frame(maxWidth: .infinity)
-                .frame(height: 40)
-                .background {
-                    if isSelected {
-                        Capsule()
-                            .fill(PillieTheme.dark)
-                            .matchedGeometryEffect(id: "thumb", in: thumb)
-                    }
+            ZStack {
+                widestName(fontSize: fontSize)
+                // Only the last rung (two rows at the smallest size) can still
+                // be too narrow, at the largest text sizes.
+                Text(name)
+                    .font(.pillie(fontSize, weight: isSelected ? .semibold : .medium))
+                    .foregroundStyle(isSelected ? Color.white : CustomReminderToneColor.idle)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+            }
+            .padding(.horizontal, 6)
+            .padding(.vertical, 6)
+            .frame(maxWidth: .infinity)
+            .frame(minHeight: 40)
+            .background {
+                if isSelected {
+                    Capsule()
+                        .fill(PillieTheme.dark)
+                        .matchedGeometryEffect(id: "thumb", in: thumb)
                 }
-                .contentShape(Capsule())
+            }
+            .contentShape(Capsule())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(name)

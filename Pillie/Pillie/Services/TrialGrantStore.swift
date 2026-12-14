@@ -27,6 +27,13 @@ nonisolated protocol TrialGrantStoring {
     func saveTrialLength(_ length: TrialLength)
     /// Removes the grant, its day ledger, the cohort, and the trial length.
     func clearGrantDate()
+    /// When the early gift was handed out (ADR 0008). Kept by
+    /// `clearGrantDate`: the gift belongs to the install, not to a trial,
+    /// and its 30 days must never restart.
+    func loadEarlyGiftStart() -> Date?
+    func saveEarlyGiftStart(_ date: Date)
+    /// Simulator QA only: production never clears the gift.
+    func clearEarlyGiftStart()
 }
 
 /// Keychain-backed grant store — the app's first Keychain use, deliberately:
@@ -44,6 +51,7 @@ nonisolated final class KeychainTrialGrantStore: TrialGrantStoring {
     private static let ledgerAccount = "reverse_trial_day_ledger"
     private static let dayRuleAccount = "reverse_trial_day_rule"
     private static let lengthAccount = "reverse_trial_length"
+    private static let earlyGiftAccount = "early_gift_start"
 
     private var baseQuery: [String: Any] {
         [
@@ -74,6 +82,14 @@ nonisolated final class KeychainTrialGrantStore: TrialGrantStoring {
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: Self.service,
             kSecAttrAccount as String: Self.lengthAccount,
+        ]
+    }
+
+    private var earlyGiftQuery: [String: Any] {
+        [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: Self.service,
+            kSecAttrAccount as String: Self.earlyGiftAccount,
         ]
     }
 
@@ -221,6 +237,36 @@ nonisolated final class KeychainTrialGrantStore: TrialGrantStoring {
         SecItemDelete(ledgerQuery as CFDictionary)
         SecItemDelete(lengthQuery as CFDictionary)
     }
+
+    func loadEarlyGiftStart() -> Date? {
+        var query = earlyGiftQuery
+        query[kSecReturnData as String] = true
+        query[kSecMatchLimit as String] = kSecMatchLimitOne
+
+        var result: AnyObject?
+        guard SecItemCopyMatching(query as CFDictionary, &result) == errSecSuccess,
+              let data = result as? Data,
+              let string = String(data: data, encoding: .utf8),
+              let interval = TimeInterval(string)
+        else { return nil }
+        return Date(timeIntervalSince1970: interval)
+    }
+
+    func saveEarlyGiftStart(_ date: Date) {
+        let data = Data(String(date.timeIntervalSince1970).utf8)
+        var attributes = earlyGiftQuery
+        attributes[kSecValueData as String] = data
+        attributes[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
+
+        let status = SecItemAdd(attributes as CFDictionary, nil)
+        if status == errSecDuplicateItem {
+            SecItemUpdate(earlyGiftQuery as CFDictionary, [kSecValueData as String: data] as CFDictionary)
+        }
+    }
+
+    func clearEarlyGiftStart() {
+        SecItemDelete(earlyGiftQuery as CFDictionary)
+    }
 }
 
 /// Process-lifetime grant store. Hosted tests start from it so a trial left in the
@@ -232,6 +278,7 @@ nonisolated final class InMemoryTrialGrantStore: TrialGrantStoring {
     private(set) var dayLedger: TrialDayLedger?
     private(set) var dayRule: TrialDayRule?
     private(set) var trialLength: TrialLength?
+    private(set) var earlyGiftStart: Date?
 
     func loadGrantDate() -> Date? { grantDate }
     func saveGrantDate(_ date: Date) { grantDate = date }
@@ -250,4 +297,7 @@ nonisolated final class InMemoryTrialGrantStore: TrialGrantStoring {
         dayLedger = nil
         trialLength = nil
     }
+    func loadEarlyGiftStart() -> Date? { earlyGiftStart }
+    func saveEarlyGiftStart(_ date: Date) { earlyGiftStart = date }
+    func clearEarlyGiftStart() { earlyGiftStart = nil }
 }

@@ -1,2 +1,3 @@
+"NSMicrophoneUsageDescription" = "Pillie chỉ dùng micrô khi bạn ghi âm thanh lời nhắc. Bản ghi được giữ trên iPhone của bạn.";
 "NSMotionUsageDescription" = "Pillie dùng cảm biến chuyển động để nhận biết khi bạn lắc điện thoại để điểm danh.";
 "NSUserTrackingUsageDescription" = "Cho phép theo dõi để Pillie đo được kênh nào đưa bạn đến đây và cải thiện ứng dụng. Chúng mình không bao giờ bán dữ liệu cá nhân của bạn.";

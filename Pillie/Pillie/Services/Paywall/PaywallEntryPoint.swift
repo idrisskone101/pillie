@@ -26,6 +26,7 @@ extension AnalyticsPaywallSurface {
         // Onboarding verification restores only; it never opens a board, and the
         // gate it guards resolves into the trial-end wall.
         case .onboardingVerification: .trialEndAutoPresent
+        case .garden: .plusUpsell
         }
     }
 }

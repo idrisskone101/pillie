@@ -36,11 +36,11 @@ final class SettingsTelemetryTests: XCTestCase {
 
     func testCustomRemindersSavedPayloadCarriesOnlyCoarseCustomizationBooleans() {
         let properties = AnalyticsPayload(
-            source: .settings,
-            setting: .customReminders,
-            isPlus: true,
-            titleCustomized: true,
-            bodyCustomized: false
+            .source(.settings),
+            .setting(.customReminders),
+            .isPlus(true),
+            .titleCustomized(true),
+            .bodyCustomized(false)
         ).properties
 
         // Only the setting category, source, is_plus, and the two customization bits —
@@ -65,13 +65,13 @@ final class SettingsTelemetryTests: XCTestCase {
         // The save event now spans the Due Action Reminder and the Auto-Reminder Retry —
         // four coarse booleans, one per field, and still never any strings or lengths.
         let properties = AnalyticsPayload(
-            source: .settings,
-            setting: .customReminders,
-            isPlus: true,
-            titleCustomized: true,
-            bodyCustomized: false,
-            retryTitleCustomized: false,
-            retryBodyCustomized: true
+            .source(.settings),
+            .setting(.customReminders),
+            .isPlus(true),
+            .titleCustomized(true),
+            .bodyCustomized(false),
+            .retryTitleCustomized(false),
+            .retryBodyCustomized(true)
         ).properties
 
         XCTAssertEqual(Set(properties.keys), [
@@ -97,10 +97,10 @@ final class SettingsTelemetryTests: XCTestCase {
 
     func testCustomReminderPresetTelemetryDistinguishesPresetFromManualEditingWithoutCopy() {
         let properties = AnalyticsPayload(
-            source: .settings,
-            setting: .customReminders,
-            reminderPreset: .gentle,
-            reminderPresetEdited: true
+            .source(.settings),
+            .setting(.customReminders),
+            .reminderPreset(.gentle),
+            .reminderPresetEdited(true)
         ).properties
 
         XCTAssertEqual(properties["reminder_preset"], .string("gentle"))
@@ -126,9 +126,9 @@ final class SettingsTelemetryTests: XCTestCase {
 
     func testSettingsTelemetryPayloadUsesOnlySafeSettingCategory() {
         let properties = AnalyticsPayload(
-            source: .settings,
-            setting: .autoReminderInterval,
-            isPlus: false
+            .source(.settings),
+            .setting(.autoReminderInterval),
+            .isPlus(false)
         ).properties
 
         XCTAssertEqual(properties, [
@@ -140,10 +140,10 @@ final class SettingsTelemetryTests: XCTestCase {
 
     func testBlockedAppsTelemetryUsesOnlyCoarseSelectionBoolean() {
         let properties = AnalyticsPayload(
-            source: .settings,
-            setting: .blockedApps,
-            isPlus: true,
-            hasBlockingSelection: true
+            .source(.settings),
+            .setting(.blockedApps),
+            .isPlus(true),
+            .hasBlockingSelection(true)
         ).properties
 
         XCTAssertEqual(Set(properties.keys), [
@@ -161,9 +161,9 @@ final class SettingsTelemetryTests: XCTestCase {
 
     func testSettingsPayloadDoesNotExposeSensitiveSettingValues() {
         let properties = AnalyticsPayload(
-            source: .settings,
-            setting: .supplyReminder,
-            isPlus: false
+            .source(.settings),
+            .setting(.supplyReminder),
+            .isPlus(false)
         ).properties
 
         XCTAssertNil(properties["method"])

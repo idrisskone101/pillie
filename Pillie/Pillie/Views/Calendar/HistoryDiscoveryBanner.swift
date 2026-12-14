@@ -12,8 +12,7 @@ struct HistoryDiscoveryBanner: View {
 
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
-            Image(systemName: "calendar")
-                .font(.system(size: 14, weight: .semibold))
+            PillieIcon(.calendar, size: 16)
                 .foregroundStyle(PillieTheme.patchChangeRose)
                 .frame(width: 36, height: 36)
                 .background(Color.white, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -22,7 +21,7 @@ struct HistoryDiscoveryBanner: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(PillieLocalization.string("history.discovery.new", locale: locale))
                     .font(.pillie(11, weight: .bold))
-                    .tracking(0.88)
+                    .pillieTracking(0.88)
                     .foregroundStyle(PillieTheme.patchChangeRose)
 
                 Text(PillieLocalization.string("history.discovery.banner", locale: locale))
@@ -34,8 +33,7 @@ struct HistoryDiscoveryBanner: View {
             .frame(maxWidth: .infinity, alignment: .leading)
 
             Button(action: onDismiss) {
-                Image(systemName: "xmark")
-                    .font(.system(size: 10, weight: .semibold))
+                PillieIcon(.x, size: 16)
                     .foregroundStyle(PillieTheme.textMuted)
                     .frame(width: 22, height: 22)
                     .contentShape(Rectangle())

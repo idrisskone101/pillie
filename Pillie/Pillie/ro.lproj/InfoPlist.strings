@@ -1,2 +1,3 @@
+"NSMicrophoneUsageDescription" = "Pillie folosește microfonul doar cât înregistrezi un sunet de memento. Înregistrarea rămâne pe iPhone-ul tău.";
 "NSMotionUsageDescription" = "Pillie folosește senzorii de mișcare ca să observe când îți scuturi telefonul pentru a bifa ziua.";
 "NSUserTrackingUsageDescription" = "Permite urmărirea ca Pillie să afle prin ce canale ai ajuns aici și să îmbunătățească aplicația. Nu îți vindem niciodată datele personale.";

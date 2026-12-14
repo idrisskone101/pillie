@@ -1,0 +1,337 @@
+{
+  "_comment": "ENG-319 late line copy: the quiet line on Home's card once a dose has run three hours past its reminder, and the same line after a check-in that late. Applied to Localizable.xcstrings by apply-garden-missed-copy.py (pass this filename). Order of each locale's list follows `keys`. missed_dose.line.checked_in_hours is plural; missed_dose.line.over_hours writes the 3 out, because the grace is fixed at three hours (LateGrace.threeHours).",
+  "keys": [
+    "missed_dose.line.over_hours",
+    "missed_dose.line.checked_in_hours"
+  ],
+  "comments": {
+    "missed_dose.line.over_hours": "Home card line while a pill, patch or ring task is more than three hours past its reminder and still not checked in. Sits beside \"Where to check\". Keep it short: it shares one row. Write the 3 out [standard]",
+    "missed_dose.line.checked_in_hours": "Home card line for the rest of the day after a check-in three or more hours late. %lld = whole hours, rounded down, always 3 or more. Sits beside \"Where to check\", so keep it short [standard]"
+  },
+  "locales": {
+    "ar": [
+      "متأخر أكثر من 3 ساعات",
+      {
+        "zero": "تم التسجيل متأخرًا %lld ساعة",
+        "one": "تم التسجيل متأخرًا %lld ساعة",
+        "two": "تم التسجيل متأخرًا %lld ساعتين",
+        "few": "تم التسجيل متأخرًا %lld ساعات",
+        "many": "تم التسجيل متأخرًا %lld ساعة",
+        "other": "تم التسجيل متأخرًا %lld ساعة"
+      }
+    ],
+    "bn": [
+      "3 ঘণ্টার বেশি দেরি",
+      {
+        "one": "%lld ঘণ্টা দেরিতে টিক দেওয়া হয়েছে",
+        "other": "%lld ঘণ্টা দেরিতে টিক দেওয়া হয়েছে"
+      }
+    ],
+    "ca": [
+      "Més de 3 hores de retard",
+      {
+        "one": "Confirmat amb %lld hora de retard",
+        "many": "Confirmat amb %lld hores de retard",
+        "other": "Confirmat amb %lld hores de retard"
+      }
+    ],
+    "cs": [
+      "Více než 3 hodiny po čase",
+      {
+        "one": "Odškrtnuto o %lld hodinu později",
+        "few": "Odškrtnuto o %lld hodiny později",
+        "many": "Odškrtnuto o %lld hodiny později",
+        "other": "Odškrtnuto o %lld hodin později"
+      }
+    ],
+    "da": [
+      "Mere end 3 timer for sent",
+      {
+        "one": "Krydset af %lld time for sent",
+        "other": "Krydset af %lld timer for sent"
+      }
+    ],
+    "de": [
+      "Über 3 Stunden zu spät",
+      {
+        "one": "%lld Stunde zu spät abgehakt",
+        "other": "%lld Stunden zu spät abgehakt"
+      }
+    ],
+    "el": [
+      "Πάνω από 3 ώρες καθυστέρηση",
+      {
+        "one": "Σημειώθηκε με %lld ώρα καθυστέρηση",
+        "other": "Σημειώθηκε με %lld ώρες καθυστέρηση"
+      }
+    ],
+    "en": [
+      "Over 3 hours late",
+      {
+        "one": "Checked in %lld hour late",
+        "other": "Checked in %lld hours late"
+      }
+    ],
+    "es": [
+      "Más de 3 horas de retraso",
+      {
+        "one": "Marcado con %lld hora de retraso",
+        "many": "Marcado con %lld horas de retraso",
+        "other": "Marcado con %lld horas de retraso"
+      }
+    ],
+    "fi": [
+      "Yli 3 tuntia myöhässä",
+      {
+        "one": "Kuitattu %lld tunti myöhässä",
+        "other": "Kuitattu %lld tuntia myöhässä"
+      }
+    ],
+    "fr": [
+      "Plus de 3 heures de retard",
+      {
+        "one": "Validé avec %lld heure de retard",
+        "many": "Validé avec %lld heures de retard",
+        "other": "Validé avec %lld heures de retard"
+      }
+    ],
+    "gu": [
+      "3 કલાકથી વધુ મોડું",
+      {
+        "one": "%lld કલાક મોડેથી નોંધ કરી",
+        "other": "%lld કલાક મોડેથી નોંધ કરી"
+      }
+    ],
+    "hi": [
+      "3 घंटे से ज़्यादा देर",
+      {
+        "one": "%lld घंटा देर से दर्ज किया",
+        "other": "%lld घंटे देर से दर्ज किया"
+      }
+    ],
+    "hr": [
+      "Više od 3 sata kasnije",
+      {
+        "one": "Javljeno %lld sat kasnije",
+        "few": "Javljeno %lld sata kasnije",
+        "other": "Javljeno %lld sati kasnije"
+      }
+    ],
+    "hu": [
+      "Több mint 3 óra késés",
+      {
+        "one": "%lld óra késéssel kipipálva",
+        "other": "%lld óra késéssel kipipálva"
+      }
+    ],
+    "id": [
+      "Terlambat lebih dari 3 jam",
+      {
+        "other": "Check-in terlambat %lld jam"
+      }
+    ],
+    "it": [
+      "Più di 3 ore di ritardo",
+      {
+        "one": "Confermato con %lld ora di ritardo",
+        "many": "Confermato con %lld ore di ritardo",
+        "other": "Confermato con %lld ore di ritardo"
+      }
+    ],
+    "ja": [
+      "3時間以上遅れています",
+      {
+        "other": "%lld時間遅れで記録"
+      }
+    ],
+    "kn": [
+      "3 ಗಂಟೆಗಿಂತ ಹೆಚ್ಚು ತಡ",
+      {
+        "one": "%lld ಗಂಟೆ ತಡವಾಗಿ ದಾಖಲಿಸಲಾಗಿದೆ",
+        "other": "%lld ಗಂಟೆ ತಡವಾಗಿ ದಾಖಲಿಸಲಾಗಿದೆ"
+      }
+    ],
+    "ko": [
+      "3시간 넘게 지났어요",
+      {
+        "other": "%lld시간 늦게 체크함"
+      }
+    ],
+    "ml": [
+      "3 മണിക്കൂറിലധികം വൈകി",
+      {
+        "one": "%lld മണിക്കൂർ വൈകി രേഖപ്പെടുത്തി",
+        "other": "%lld മണിക്കൂർ വൈകി രേഖപ്പെടുത്തി"
+      }
+    ],
+    "mr": [
+      "3 तासांपेक्षा जास्त उशीर",
+      {
+        "one": "%lld तास उशिरा नोंद केली",
+        "other": "%lld तास उशिरा नोंद केली"
+      }
+    ],
+    "ms": [
+      "Lewat lebih 3 jam",
+      {
+        "other": "Disahkan lewat %lld jam"
+      }
+    ],
+    "nb": [
+      "Mer enn 3 timer for sent",
+      {
+        "one": "Krysset av %lld time for sent",
+        "other": "Krysset av %lld timer for sent"
+      }
+    ],
+    "nl": [
+      "Meer dan 3 uur te laat",
+      {
+        "one": "%lld uur te laat afgevinkt",
+        "other": "%lld uur te laat afgevinkt"
+      }
+    ],
+    "or": [
+      "3 ଘଣ୍ଟାରୁ ଅଧିକ ବିଳମ୍ବ",
+      {
+        "one": "%lld ଘଣ୍ଟା ବିଳମ୍ବରେ ଦର୍ଜ ହୋଇଛି",
+        "other": "%lld ଘଣ୍ଟା ବିଳମ୍ବରେ ଦର୍ଜ ହୋଇଛି"
+      }
+    ],
+    "pa": [
+      "3 ਘੰਟਿਆਂ ਤੋਂ ਵੱਧ ਦੇਰੀ",
+      {
+        "one": "%lld ਘੰਟਾ ਦੇਰੀ ਨਾਲ ਦਰਜ ਕੀਤਾ",
+        "other": "%lld ਘੰਟੇ ਦੇਰੀ ਨਾਲ ਦਰਜ ਕੀਤਾ"
+      }
+    ],
+    "pl": [
+      "Ponad 3 godziny po czasie",
+      {
+        "one": "Odhaczone %lld godzinę później",
+        "few": "Odhaczone %lld godziny później",
+        "many": "Odhaczone %lld godzin później",
+        "other": "Odhaczone %lld godziny później"
+      }
+    ],
+    "pt-BR": [
+      "Mais de 3 horas de atraso",
+      {
+        "one": "Registrado com %lld hora de atraso",
+        "many": "Registrado com %lld horas de atraso",
+        "other": "Registrado com %lld horas de atraso"
+      }
+    ],
+    "pt-PT": [
+      "Mais de 3 horas de atraso",
+      {
+        "one": "Registado com %lld hora de atraso",
+        "many": "Registado com %lld horas de atraso",
+        "other": "Registado com %lld horas de atraso"
+      }
+    ],
+    "ro": [
+      "Peste 3 ore întârziere",
+      {
+        "one": "Bifat cu %lld oră întârziere",
+        "few": "Bifat cu %lld ore întârziere",
+        "other": "Bifat cu %lld de ore întârziere"
+      }
+    ],
+    "ru": [
+      "Опоздание больше 3 часов",
+      {
+        "one": "Отмечено с опозданием на %lld час",
+        "few": "Отмечено с опозданием на %lld часа",
+        "many": "Отмечено с опозданием на %lld часов",
+        "other": "Отмечено с опозданием на %lld часа"
+      }
+    ],
+    "sk": [
+      "Viac než 3 hodiny po čase",
+      {
+        "one": "Odškrtnuté o %lld hodinu neskôr",
+        "few": "Odškrtnuté o %lld hodiny neskôr",
+        "many": "Odškrtnuté o %lld hodiny neskôr",
+        "other": "Odškrtnuté o %lld hodín neskôr"
+      }
+    ],
+    "sl": [
+      "Več kot 3 ure pozneje",
+      {
+        "one": "Odkljukano %lld uro pozneje",
+        "two": "Odkljukano %lld uri pozneje",
+        "few": "Odkljukano %lld ure pozneje",
+        "other": "Odkljukano %lld ur pozneje"
+      }
+    ],
+    "sv": [
+      "Mer än 3 timmar för sent",
+      {
+        "one": "Avbockat %lld timme för sent",
+        "other": "Avbockat %lld timmar för sent"
+      }
+    ],
+    "ta": [
+      "3 மணி நேரத்துக்கு மேல் தாமதம்",
+      {
+        "one": "%lld மணி நேரம் தாமதமாகப் பதிவு செய்யப்பட்டது",
+        "other": "%lld மணி நேரம் தாமதமாகப் பதிவு செய்யப்பட்டது"
+      }
+    ],
+    "te": [
+      "3 గంటలకు పైగా ఆలస్యం",
+      {
+        "one": "%lld గంట ఆలస్యంగా నమోదు అయింది",
+        "other": "%lld గంటలు ఆలస్యంగా నమోదు అయింది"
+      }
+    ],
+    "th": [
+      "ช้ากว่า 3 ชั่วโมง",
+      {
+        "other": "เช็กอินช้า %lld ชั่วโมง"
+      }
+    ],
+    "tr": [
+      "3 saatten fazla geç",
+      {
+        "one": "%lld saat geç işaretlendi",
+        "other": "%lld saat geç işaretlendi"
+      }
+    ],
+    "uk": [
+      "Запізнення понад 3 години",
+      {
+        "one": "Відмічено із запізненням на %lld годину",
+        "few": "Відмічено із запізненням на %lld години",
+        "many": "Відмічено із запізненням на %lld годин",
+        "other": "Відмічено із запізненням на %lld години"
+      }
+    ],
+    "ur": [
+      "3 گھنٹے سے زیادہ دیر",
+      {
+        "one": "%lld گھنٹے دیر سے درج ہوا",
+        "other": "%lld گھنٹے دیر سے درج ہوا"
+      }
+    ],
+    "vi": [
+      "Trễ hơn 3 giờ",
+      {
+        "other": "Điểm danh trễ %lld giờ"
+      }
+    ],
+    "zh-Hans": [
+      "已晚 3 小时以上",
+      {
+        "other": "晚 %lld 小时打卡"
+      }
+    ],
+    "zh-Hant": [
+      "已晚 3 小時以上",
+      {
+        "other": "晚 %lld 小時打卡"
+      }
+    ]
+  }
+}

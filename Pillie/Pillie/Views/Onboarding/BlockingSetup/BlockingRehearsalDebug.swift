@@ -5,12 +5,19 @@
 //  QA entry points. One debug link opens any stage of the blocking step:
 //
 //    pillie://debug/plus-app-blocking-setup
-//        ?stage=reminder|paused|shake|ask|refused|picks
+//        ?stage=reminder|paused|shake|ask|garden|refused|picks
 //        &selected=N                  a stand-in selection of N picks (implies stage=picks)
 //        &reason=cancelled|conflict   which refusal the refused stage shows
 //        &featured=tiktok|instagram|youtube|messages
 //        &access=notAsked             draw the stage as before Apple's prompt (the simulator is always allowed)
 //        &terms=hard&expired=1        the locked screen
+//        &garden=grown                the sample garden already grown, its last screen (implies stage=garden)
+//        &garden=seen                 the garden already seen: picks' Continue and reminders only leave at once
+//
+//  `stage=garden` opens the garden in front of the picks' way out, so "Start my
+//  garden" saves her picks and goes on. Every other seeded stage draws the garden
+//  as still to come, whatever was saved, unless `garden=seen` says otherwise or
+//  the garden switch is off.
 //
 //  With no `stage` and no `selected` the link opens the ask. `stage=` works on
 //  any other debug link that lands on the step too.
@@ -30,6 +37,9 @@ struct BlockingRehearsalDebugSeed: Equatable {
     /// stage as a first-time user sees it, until the next request "allows" it.
     let accessNotAsked: Bool
     let stubSelectionCount: Int
+    let gardenSeen: Bool
+    /// The garden opens grown, on its last screen, instead of on the seed.
+    let opensGrown: Bool
 
     init?(link: String) {
         guard let components = URLComponents(string: link) else { return nil }
@@ -38,8 +48,12 @@ struct BlockingRehearsalDebugSeed: Equatable {
         }
 
         let selected = value("selected").flatMap(Int.init).map { max($0, 0) } ?? 0
+        opensGrown = value("garden") == "grown"
+        gardenSeen = value("garden") == "seen"
         if let stage = value("stage").flatMap(BlockingRehearsalStage.init(rawValue:)) {
             self.stage = stage
+        } else if opensGrown {
+            stage = .garden
         } else if selected > 0 {
             stage = .picks
         } else if components.path == Self.setupPath {

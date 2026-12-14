@@ -1,0 +1,33 @@
+# A ring whose new ring is not logged on day 29 gets the new ring nudge on the
+# next three days (Settings default), then nothing: no removal reminder or
+# break notice from a cycle that never started. The clock is pinned in the
+# future so every planned reminder stays pending; 16:00Z is past the 8:00 AM
+# reminder. Dumps go to app.log; grep "Pillie QA pending".
+fresh
+launch
+wait text "Get started" 15
+openurl "pillie://debug/plus-home?lang=en"
+wait text Today 15
+openurl pillie://debug/request-notification-permission
+tap --label Allow
+openurl pillie://debug/fixed-now?at=2027-03-01T16:00:00Z
+openurl "pillie://debug/routine-day?method=ring&day=25&lang=en"
+tap --id homeBlockingStatusCardDismiss
+gone id homeBlockingStatusCard 10
+log start
+sleep 4
+note day 25 (Mar 1): new ring due Mar 5, nudges Mar 6 to 8, nothing later
+openurl pillie://debug/dump-pending-notifications
+sleep 2
+openurl pillie://debug/fixed-now?at=2027-03-06T16:00:00Z
+button home
+sleep 2
+# Coming back to the foreground replans with the pinned clock.
+openurl pillie://debug/dump-pending-notifications
+sleep 5
+note day 30 (Mar 6), new ring not logged: nudges Mar 6 to 8 only
+openurl pillie://debug/dump-pending-notifications
+sleep 2
+log stop
+wait id homeCountdownCard 10
+shot new-ring-due

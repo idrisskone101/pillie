@@ -63,7 +63,6 @@ final class CycleTransitionNoticeTests: XCTestCase {
                 patchRestockReminderThresholdPatches: 1,
                 candidateDueActions: [],
                 statusByEpochDay: [:],
-                snoozeOverride: nil,
                 smartRemindersEnabled: smartRemindersEnabled,
                 cycleTransitionEnabled: cycleTransitionEnabled,
                 trialGrantDate: nil,

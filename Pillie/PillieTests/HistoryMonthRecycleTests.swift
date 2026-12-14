@@ -48,50 +48,6 @@ struct HistoryMonthRecycleTests {
         #expect(second.boundMonths[1].map { MonthCursor.identity(for: $0, calendar: calendar) } == "2026-7")
     }
 
-    @Test func prebindingOutgoingKeepsSecondSwipeCenterBound() {
-        let window = seededWindow()
-        let firstIncoming = HistoryMonthRecyclePlan.incomingMonth(
-            delta: 1,
-            center: window.months[1],
-            calendar: calendar
-        )
-        #expect(MonthCursor.identity(for: firstIncoming, calendar: calendar) == "2026-10")
-
-        let first = HistoryMonthRecyclePlan.apply(
-            delta: 1,
-            months: window.months,
-            boundMonths: HistoryMonthRecyclePlan.prebindOutgoing(
-                delta: 1,
-                boundMonths: window.bound,
-                incomingMonth: firstIncoming
-            ),
-            calendar: calendar
-        )
-        #expect(first.centerNeedsBind == false)
-        #expect(first.boundMonths[2].map { MonthCursor.identity(for: $0, calendar: calendar) } == "2026-10")
-
-        let secondIncoming = HistoryMonthRecyclePlan.incomingMonth(
-            delta: 1,
-            center: first.months[1],
-            calendar: calendar
-        )
-        #expect(MonthCursor.identity(for: secondIncoming, calendar: calendar) == "2026-11")
-
-        let second = HistoryMonthRecyclePlan.apply(
-            delta: 1,
-            months: first.months,
-            boundMonths: HistoryMonthRecyclePlan.prebindOutgoing(
-                delta: 1,
-                boundMonths: first.boundMonths,
-                incomingMonth: secondIncoming
-            ),
-            calendar: calendar
-        )
-        #expect(second.centerNeedsBind == false)
-        #expect(MonthCursor.identity(for: second.months[1], calendar: calendar) == "2026-10")
-        #expect(second.boundMonths[1].map { MonthCursor.identity(for: $0, calendar: calendar) } == "2026-10")
-    }
-
     @Test func bindingCenterClearsTheStaleFlag() {
         let window = seededWindow()
         let first = HistoryMonthRecyclePlan.apply(
@@ -109,6 +65,36 @@ struct HistoryMonthRecycleTests {
         second.boundMonths[1] = second.months[1]
 
         #expect(second.centerNeedsBind == false)
+    }
+
+    @Test func aJumpRebuildsTheWindowAroundThePageThatSlidIn() {
+        let july = month(2026, 7)
+        let august = month(2026, 8)
+        let december = month(2026, 12)
+        // The Today button bound December on the trailing page and slid to it.
+        let plan = HistoryMonthRecyclePlan.apply(
+            delta: 1,
+            months: [july, august, december],
+            boundMonths: [july, august, december],
+            calendar: calendar
+        )
+
+        #expect(plan.months.map { MonthCursor.identity(for: $0, calendar: calendar) } == ["2026-11", "2026-12", "2027-1"])
+        #expect(plan.centerNeedsBind == false)
+        #expect(plan.boundMonths[0] == august)
+    }
+
+    @Test func aWeekStripStepsSevenDays() {
+        let weeks = [15, 22, 29].map { calendar.date(from: DateComponents(year: 2026, month: 11, day: $0))! }
+        let plan = HistoryMonthRecyclePlan.apply(
+            delta: 1,
+            months: weeks,
+            boundMonths: weeks,
+            unit: .week,
+            calendar: calendar
+        )
+
+        #expect(plan.months == [weeks[1], weeks[2], calendar.date(from: DateComponents(year: 2026, month: 12, day: 6))!])
     }
 
     private func seededWindow() -> (months: [Date], bound: [Date?]) {

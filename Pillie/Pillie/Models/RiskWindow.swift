@@ -33,12 +33,4 @@ enum RiskWindow: String, CaseIterable, Hashable, Identifiable {
         }
         return PillieLocalization.string(key, locale: locale)
     }
-
-    var subtitle: String {
-        localizedSubtitle()
-    }
-
-    func localizedSubtitle(locale: Locale = PillieLocalization.appLocale) -> String {
-        PillieLocalization.string("onboarding.risk_window.subtitle", locale: locale)
-    }
 }

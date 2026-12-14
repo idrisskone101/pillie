@@ -1,0 +1,36 @@
+# Frames in the Reminder sound sheet: the list scrolled, sounds tapped (each one plays and saves),
+# the tabs switched, and the coral card grown into Add your own sound and back. The frame watch
+# writes a line a second to app.log; `Pillie/scripts/frame-watch.py` sums it.
+launch -PillieFrameWatch 1
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+tap --label Settings
+wait id settingsReminderSoundRow
+tap --id settingsReminderSoundRow
+wait id reminderSoundTabFirst
+sleep 2
+
+log start
+gesture scroll-down
+sleep 1
+gesture scroll-down
+sleep 1
+gesture scroll-up
+sleep 1
+gesture scroll-up
+sleep 1
+tap --id reminderSound_kalimba
+sleep 1
+tap --id reminderSound_marimba
+sleep 1
+tap --id reminderSound_soft_chime
+sleep 1
+tap --id reminderSoundTabFollowUps
+sleep 1
+tap --id reminderSoundTabFirst
+sleep 1
+tap --id reminderSoundAddCard
+wait id reminderSoundSource_record
+sleep 2
+log stop
+shot after

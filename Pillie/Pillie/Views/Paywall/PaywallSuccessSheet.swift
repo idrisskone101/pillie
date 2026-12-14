@@ -2,7 +2,7 @@
 //  PaywallSuccessSheet.swift
 //  Pillie
 //
-//  The S2c success sheet: rises over the phone once a purchase or restore lands.
+//  The S2c success sheet: rises over the paywall once a purchase or restore lands.
 //
 
 import SwiftUI
@@ -56,11 +56,11 @@ struct PaywallSuccessSheet: View {
     }
 
     private func card(gap: CGFloat, bottomInset: CGFloat) -> some View {
-        let rows = RowSequence(hasReminder: content.reminder != nil)
+        let rows = RowSequence(perkCount: content.perks.count, hasReminder: content.reminder != nil)
         return VStack(alignment: .leading, spacing: 0) {
             Text(content.title)
                 .font(.pillie(30, weight: .black))
-                .tracking(-0.9)
+                .pillieTracking(-0.9)
                 .foregroundStyle(PillieTheme.textPrimary)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityAddTraits(.isHeader)
@@ -146,13 +146,14 @@ struct PaywallSuccessSheet: View {
 
 /// Each row's place in the fade-up sequence. An absent reminder card closes its gap.
 private struct RowSequence {
+    let perkCount: Int
     let hasReminder: Bool
 
     let title = 0
     let receipt = 1
     /// The perks label rides with the first perk.
     func perk(_ index: Int) -> Int { 2 + index }
-    var reminder: Int { perk(4) }
+    var reminder: Int { perk(perkCount) }
     var button: Int { hasReminder ? reminder + 1 : reminder }
     var manage: Int { button + 1 }
 }
@@ -192,7 +193,7 @@ struct PaywallPlusIncludes: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        let perks = PilliePlusPerks.commerceKeys.map {
+        let perks = PilliePlusPerks.commerceKeys().map {
             PillieLocalization.string($0, table: "Commerce", locale: locale)
         }
         VStack(alignment: .leading, spacing: 10) {
