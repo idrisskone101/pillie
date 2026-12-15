@@ -46,15 +46,16 @@ enum PackCardTaps {
     case none
     /// Every tile is a button, and today's carries the flag.
     case everyDay((Int) -> Void)
-    /// Only the hollow days in `hints` are buttons, each with the hint VoiceOver reads (ENG-322).
-    case hollow(hints: [Int: String], (Int) -> Void)
+    /// Only the days in `hints` are buttons, each with the hint VoiceOver reads: Home's
+    /// hollow pills (ENG-322) and today's pill while it can be taken.
+    case days(hints: [Int: String], (Int) -> Void)
 
     /// The hint and action of the button at `index`, or nil where the tile is inert.
     func button(at index: Int) -> (hint: String?, action: (Int) -> Void)? {
         switch self {
         case .none: nil
         case .everyDay(let select): (nil, select)
-        case .hollow(let hints, let tap): hints[index].map { ($0, tap) }
+        case .days(let hints, let tap): hints[index].map { ($0, tap) }
         }
     }
 }

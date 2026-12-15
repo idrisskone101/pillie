@@ -60,10 +60,18 @@ struct HomePackCard: View {
         // exactly when it is drawn hollow (board 3B).
         let hollowTaps = showsNextPack ? [:] : store.hollowPillTaps
         let askedRun = askedRun(in: hollowTaps)
+        // The button's words, or on the taken card the note beside Undo.
+        let takeText = take.map { takeLabel($0, progress: progress, reminderTime: reminderTime) }
+        // Today's pill takes itself, as the button under the pack does, and says so in the same words.
+        let takeTile = take.flatMap { action in action.tileIndex(in: progress.layout).map { (index: $0, action: action) } }
+        let takeHint = takeTile.flatMap { tile in takeText.map { [tile.index: $0] } } ?? [:]
         PackCard(
             layout: progress.layout,
             dayOneWeekday: progress.dayOneWeekday,
-            taps: .hollow(hints: hollowHints(hollowTaps, asking: askedRun)) { index in hollowTaps[index].map(tapHollow) },
+            // Hollow pills are past days, so today's index is never among them.
+            taps: .days(hints: hollowHints(hollowTaps, asking: askedRun).merging(takeHint) { $1 }) { index in
+                if let takeTile, index == takeTile.index { onTake(takeTile.action) } else { hollowTaps[index].map(tapHollow) }
+            },
             logArrival: logArrival
         ) {
             // A question opens when a dose's window closes, so the header looks again each minute.
@@ -100,15 +108,15 @@ struct HomePackCard: View {
                         onStartNew: { showsNewPackConfirmation = true }
                     )
                     HomePillQuestionNote(question: question, onAnswer: answered(run:_:))
-                    if takeInHeader, let take, take != .undo {
-                        HomeTakeFooter(action: take, label: takeLabel(take, progress: progress, reminderTime: reminderTime), onTake: onTake)
+                    if takeInHeader, let take, let takeText, take != .undo {
+                        HomeTakeFooter(action: take, label: takeText, onTake: onTake)
                     }
                 }
             }
         } footer: {
             // The taken card's note and Undo stay under the pack at every text size.
-            if let take, !takeInHeader || take == .undo {
-                HomeTakeFooter(action: take, label: takeLabel(take, progress: progress, reminderTime: reminderTime), onTake: onTake)
+            if let take, let takeText, !takeInHeader || take == .undo {
+                HomeTakeFooter(action: take, label: takeText, onTake: onTake)
             }
         }
         .sheet(isPresented: $showsPackSheet, onDismiss: {
