@@ -8,6 +8,7 @@ openurl pillie://debug/fixed-now?at=2026-12-10T03:00:00Z
 # A pill pack, nine pills checked in, so the sheet shows the hours between reminders.
 openurl "pillie://debug/missed-dose/pill?log=TTTTTTTTT"
 wait id tabBarToday 15
+tap --id tabBarToday
 expect-not id homeReminderTravelStrip
 
 # East to Tokyo: 8:00 AM becomes 5:00 PM. She moves it back to 8:00 AM, her time there.
