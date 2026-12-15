@@ -87,6 +87,14 @@ struct HonestPaywallScreen: View {
             guard open != nil, isReadyForWinbackOpen else { return }
             consumeWinbackOpen()
         }
+        .onChange(of: subscriptionManager.hasEntitlement) { _, hasEntitlement in
+            guard board.chrome.letsOutOnPlus(
+                hasEntitlement: hasEntitlement,
+                isBusy: isPurchasing || isRestoring,
+                showsSuccess: success != nil
+            ) else { return }
+            presentSuccess(.restored)
+        }
         .paywallAlert($activeAlert, surface: surface, onRetryRestore: restorePurchases)
         .task(id: success) {
             // Fires as the success screen starts to arrive, not on StoreKit's return.

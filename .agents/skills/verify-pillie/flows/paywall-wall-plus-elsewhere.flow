@@ -1,0 +1,23 @@
+# The hard trial-end wall has no close button. When Plus turns on without the
+# wall's own purchase or restore (Ask to Buy approved later, a resubscribe in the
+# App Store, Family Sharing), the wall shows "Plus is on" and lets her out.
+# /plus-home flips the entitlement from outside the wall, as RevenueCat's update does.
+
+launch
+wait text Today 15
+openurl pillie://debug/honest-paywall?board=trialEndedReturningHard&lang=en
+# The link flips nothing when the install already holds this state; a relaunch presents the wall.
+launch
+wait text "Your daily reminders and app blocking are off." 20
+expect-not id paywallClose
+shot wall-up
+
+openurl pillie://debug/plus-home?lang=en
+wait id paywallSuccessDone 10
+sleep 2
+shot plus-on-elsewhere
+tap --id paywallSuccessDone
+gone id paywallSuccessTitle 10
+wait text Today 10
+expect-not text "Your daily reminders and app blocking are off."
+shot back-on-home

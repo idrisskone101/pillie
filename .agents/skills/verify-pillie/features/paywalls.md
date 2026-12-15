@@ -60,6 +60,8 @@ the other three rows. Scrolled content fades out below the status bar
   `restore_succeeded`, `restore_completed` with `reason`, `restore_failed`
   with `error_category`, all with `surface`. `Views/Paywall/PaywallAlert.swift`,
   `Services/RestoreOutcome.swift`.
+- `flows/paywall-wall-plus-elsewhere.flow` — the hard wall has no close button, so when Plus
+  turns on without its own purchase or restore it shows "Plus is on" and lets her out.
 - `paywall-checkout-stack` (ENG-155) — three side-by-side plan cards: Month
   (`#paywallTile.monthly`), Year (`#paywallTile.annual`, selected by default,
   with the SAVE badge and per-month price), and Lifetime

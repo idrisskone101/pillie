@@ -107,6 +107,12 @@ final class SubscriptionManager: NSObject {
         return earlyGift
     }
 
+    /// A grandfathered install the gift governs but has not reached yet. The root hands
+    /// it out once the splash clears, so the trial-end paywall waits for it.
+    var earlyGiftIsDue: Bool {
+        hardPaywallEnabled && earlyGiftCode != nil && resolvedTermsCohort == .preCutover && earlyGift == nil
+    }
+
     func earlyGiftPhase(now: Date = Date(), calendar: Calendar = .current) -> EarlyGift.Phase? {
         activeEarlyGift?.phase(now: now, calendar: calendar)
     }
