@@ -103,8 +103,17 @@ final class SubscriptionManager: NSObject {
     /// code on offer, and the kill switch on. Nil rolls every surface back to
     /// legacy and hides the gift.
     var activeEarlyGift: EarlyGift? {
-        guard hardPaywallEnabled, earlyGiftCode != nil, resolvedTermsCohort == .preCutover else { return nil }
-        return earlyGift
+        earlyGiftGoverns ? earlyGift : nil
+    }
+
+    private var earlyGiftGoverns: Bool {
+        hardPaywallEnabled && earlyGiftCode != nil && resolvedTermsCohort == .preCutover
+    }
+
+    /// A grandfathered install the gift governs but has not reached yet. The root hands
+    /// it out once the splash clears, so the trial-end paywall waits for it.
+    var earlyGiftIsDue: Bool {
+        earlyGiftGoverns && earlyGift == nil
     }
 
     func earlyGiftPhase(now: Date = Date(), calendar: Calendar = .current) -> EarlyGift.Phase? {

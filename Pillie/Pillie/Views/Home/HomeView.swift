@@ -272,6 +272,7 @@ struct HomeView: View {
             rollbackAlreadyShown: UserDefaults.standard.bool(
                 forKey: TrialEndPaywallAutoPresentation.rollbackShownStorageKey),
             earlyGift: SubscriptionManager.shared.earlyGiftPhase(now: trialEndEvaluationDate),
+            earlyGiftIsDue: manager.earlyGiftIsDue,
             calendar: Calendar.current,
             now: trialEndEvaluationDate
         ), trialEndPaywallContent != nil else { return }

@@ -60,6 +60,13 @@ struct HonestPaywallChrome: Equatable {
     let showsClose: Bool
     let allowsInteractiveDismiss: Bool
     let showsContinueFree: Bool
+
+    /// Plus can turn on without this screen's own purchase or restore: Ask to Buy approved
+    /// later, a resubscribe in the App Store, Family Sharing, a stale launch state corrected.
+    /// A wall with no way out then has to show its own, or a paying user stays behind it.
+    func letsOutOnPlus(hasEntitlement: Bool, isBusy: Bool, showsSuccess: Bool) -> Bool {
+        hasEntitlement && !showsClose && !isBusy && !showsSuccess
+    }
 }
 
 enum PaywallCTAVerb: Equatable {

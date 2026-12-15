@@ -57,6 +57,14 @@ struct HonestPaywallScreen: View {
         return snapshot
     }
 
+    private var letsOutOnPlus: Bool {
+        board.chrome.letsOutOnPlus(
+            hasEntitlement: subscriptionManager.hasEntitlement,
+            isBusy: isPurchasing || isRestoring,
+            showsSuccess: success != nil
+        )
+    }
+
     var body: some View {
         ZStack {
             // Behind every layer, so the pink holds still while one fades into the next.
@@ -86,6 +94,9 @@ struct HonestPaywallScreen: View {
             // The tap brought the app back with the wall already up.
             guard open != nil, isReadyForWinbackOpen else { return }
             consumeWinbackOpen()
+        }
+        .onChange(of: letsOutOnPlus) { _, letsOut in
+            if letsOut { presentSuccess(.restored) }
         }
         .paywallAlert($activeAlert, surface: surface, onRetryRestore: restorePurchases)
         .task(id: success) {
