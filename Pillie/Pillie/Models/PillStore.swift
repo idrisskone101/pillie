@@ -1940,9 +1940,9 @@ class PillStore {
         protocolChangeVersion &+= 1
         syncTodayTakenToAppGroup()
         scheduleDoseWindowRefresh(after: liveDay)
-        // A follow-up or a new pack nudge is pinned to the old zone's offset, and every
-        // pending reminder carries the old zone's day. Plan them again for this zone.
-        if movedTimeZone { scheduleNotificationResync() }
+        // A foreground or a background refresh plans reminders again. A zone change while
+        // Pillie stays open has neither, and its follow-ups keep the old zone's offset.
+        if movedTimeZone { scheduleNotificationResync(reason: "time-zone-change") }
     }
 
     /// A time zone change while Pillie stays resident: the stored days and the
@@ -2592,11 +2592,11 @@ class PillStore {
         }
     }
 
-    private func scheduleNotificationResync() {
+    private func scheduleNotificationResync(reason: String = "dose-toggle") {
         // Defer expensive reminder recomputation off the immediate tap frame.
         DispatchQueue.main.async { [weak self] in
             guard let self else { return }
-            NotificationManager.shared.requestReschedule(from: self, reason: "dose-toggle")
+            NotificationManager.shared.requestReschedule(from: self, reason: reason)
         }
     }
 

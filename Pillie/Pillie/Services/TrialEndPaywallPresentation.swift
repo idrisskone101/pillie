@@ -367,7 +367,7 @@ struct TrialEndPaywallContent: Equatable {
         formatter.timeZone = calendar.timeZone
         formatter.locale = locale
         formatter.setLocalizedDateFormatFromTemplate("MMMd")
-        return "\(formatter.string(from: clock.grantDate)) – \(formatter.string(from: lastDay))"
+        return "\(formatter.string(from: clock.grantDay(calendar: calendar))) – \(formatter.string(from: lastDay))"
     }
 }
 

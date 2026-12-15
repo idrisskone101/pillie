@@ -93,7 +93,7 @@ struct ReverseTrialCalendarDayTests {
             lived: nil,
             timeZoneIdentifier: calendar.timeZone.identifier
         )
-        .adopting(.everyCalendarDay, grantDate: grant, calendar: calendar, now: date(7, 5, 12))
+        .adopting(.everyCalendarDay, grantDay: calendar.startOfDay(for: grant), calendar: calendar, now: date(7, 5, 12))
         let clock = ReverseTrialClock(grantDate: grant, schedule: ledger.schedule, lived: ledger.lived)
 
         #expect(ledger.lived == TrialLivedDays(since: date(7, 5), activeDays: 0))

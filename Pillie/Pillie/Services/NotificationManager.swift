@@ -371,10 +371,10 @@ final class NotificationManager {
         guard subscription.trialEndTerms == .hardPaywall,
               subscription.activeEarlyGift == nil,
               !subscription.hasEntitlement,
-              let grantDate = subscription.trialGrantDate
+              let clock = subscription.plusAccessState.trialClock
         else { return nil }
         return WinbackContext(
-            daysLogged: store.doseRecord(from: grantDate, to: store.today).taken,
+            daysLogged: store.doseRecord(from: clock.grantDay(calendar: .current), to: store.today).taken,
             lastAppOpen: WinbackStorage.lastAppOpen(),
             slot2Arm: WinbackSlot2Arm.assigned()
         )

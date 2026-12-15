@@ -264,7 +264,12 @@ final class SubscriptionManager: NSObject {
         let calendar = Calendar.current
         let previous = trialDayLedger
         if let trialGrantDate, let previous {
-            trialDayLedger = previous.adopting(schedule, grantDate: trialGrantDate, calendar: calendar, now: now)
+            trialDayLedger = previous.adopting(
+                schedule,
+                grantDay: StoredDay.day(of: trialGrantDate, writtenIn: trialGrantZone, calendar: calendar),
+                calendar: calendar,
+                now: now
+            )
         } else if trialDayRule == .activeDays {
             trialDayLedger = TrialDayLedger(
                 schedule: schedule,
@@ -361,8 +366,7 @@ final class SubscriptionManager: NSObject {
         trialGrantStore.saveDayLedger(trialDayLedger)
     }
 
-    /// A new grant counts from its grant day. Only an active-day install keeps
-    /// the rhythm `updateActiveDaySchedule` staged; a calendar-day grant has no ledger.
+    /// The grant date is a calendar date in the zone it was made in.
     private func recordTrialGrantZone() {
         let zone = Calendar.current.timeZone.identifier
         trialGrantStore.saveGrantZone(zone)
@@ -379,6 +383,8 @@ final class SubscriptionManager: NSObject {
         return zone
     }
 
+    /// A new grant counts from its grant day. Only an active-day install keeps
+    /// the rhythm `updateActiveDaySchedule` staged; a calendar-day grant has no ledger.
     private func startTrialDayLedger() {
         switch trialDayRule {
         case .activeDays:

@@ -156,8 +156,8 @@ struct ReverseTrialClock: Equatable {
         return calendar.date(bySettingHour: 12, minute: 0, second: 0, of: grantDay) ?? grantDay
     }
 
-    /// Local midnight of the date the trial was granted on.
-    private func grantDay(calendar: Calendar) -> Date {
+    /// Local midnight of the date the trial was granted on, wherever the phone is now.
+    func grantDay(calendar: Calendar) -> Date {
         StoredDay.day(of: grantDate, writtenIn: grantZone, calendar: calendar)
     }
 
@@ -192,7 +192,7 @@ nonisolated struct TrialDayLedger: Codable, Equatable {
     @MainActor
     func adopting(
         _ newSchedule: ActiveDaySchedule,
-        grantDate: Date,
+        grantDay: Date,
         calendar: Calendar,
         now: Date
     ) -> TrialDayLedger {
@@ -201,7 +201,7 @@ nonisolated struct TrialDayLedger: Codable, Equatable {
               let firstFullDay = calendar.date(
                 byAdding: .day,
                 value: 1,
-                to: calendar.startOfDay(for: grantDate)
+                to: grantDay
               )
         else { return ledger }
 

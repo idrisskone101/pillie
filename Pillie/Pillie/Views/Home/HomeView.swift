@@ -246,7 +246,7 @@ struct HomeView: View {
         let calendar = Calendar.current
         let expiry = clock.expiryMoment(calendar: calendar)
         let lastProtectedDay = calendar.date(byAdding: .day, value: -1, to: expiry) ?? expiry
-        let record = store.doseRecord(from: clock.grantDate, to: lastProtectedDay)
+        let record = store.doseRecord(from: clock.grantDay(calendar: calendar), to: lastProtectedDay)
         return TrialEndOwnStats(
             blocksIntercepted: BlockerInterventionSharedState().counter.lifetimeTotal,
             dosesTaken: record.due > 0 ? record.taken : nil,
