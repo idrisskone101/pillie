@@ -1,6 +1,6 @@
 # A hard-paywall trial names the garden when it has living plants: a third
-# tile, the garden subtitle and line on the trial-end wall, and a fourth chip
-# on the paywall opened during the trial. The garden has to exist before the
+# tile, the garden subtitle and line on the trial-end wall, and its own words
+# on the garden row there and on the paywall opened during the trial. The garden has to exist before the
 # paywall opens, because the board is fixed when it appears.
 launch
 openurl pillie://debug/plus-home?lang=en
@@ -14,6 +14,7 @@ wait text "your garden is paused" 20
 expect text "plants growing"
 expect text "Nothing in your garden dries out"
 expect-not text "so far. Keep it up."
+expect text "Your garden grows again"
 shot wall-garden
 
 openurl pillie://debug/trial-clear
@@ -26,7 +27,8 @@ wait text Today 15
 openurl pillie://debug/honest-paywall?board=duringTrial
 wait text "Your garden keeps growing" 20
 expect text "Follow-up reminders stay on"
-shot trial-chip
+expect-not text "Your garden stays open"
+shot trial-row
 
 # No garden: today's wall, word for word.
 openurl pillie://debug/trial-clear
@@ -36,5 +38,6 @@ wait text Today 15
 openurl pillie://debug/trial-end-paywall?lang=en
 wait text "Your daily reminders and app blocking are off. Pick a plan to turn them back on." 20
 expect-not text "plants growing"
+expect text "Your garden opens again"
 shot wall-no-garden
 openurl pillie://debug/trial-clear

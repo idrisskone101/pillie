@@ -11,13 +11,18 @@ CTAs change often; this file names the mechanism, not the wording.
 
 Every board shares one layout (`ClassicPaywallView`, the paywall that won
 the paywall_design_v1 test in Dec 2026): the board's title and subtitle over
-its own header (coral chips, stat tiles or Free / Plus cards), the "Included
-in Plus" list (`#paywallPlusIncludes`), three stacked plan tiles, the CTA, and
-a footer with Restore purchases, Terms and Privacy. The board is a
-`HonestPaywallMoment` plus a `ClassicPaywallStory`.
+its own header (days tile, stat tiles or Free / Plus cards), what Plus gives,
+the stacked plan tiles, the CTA, and a footer with Restore purchases, Terms and
+Privacy. The pink top (`PaywallPinkTop`) sits behind every board, the extend
+offer and the success screen. The board is a `HonestPaywallMoment` plus a
+`ClassicPaywallStory`, whose `plusList` is exactly one of two things, for
+guideline 3.1.2(c): four tinted rows (`#paywallPlusRows`) during the trial and
+on hard terms, or the "Included in Plus" list (`#paywallPlusIncludes`) on
+legacy terms and the Free / Plus board. The garden row needs the garden switch,
+and reads differently with living plants.
 
 - `paywall-during-trial` (moment `duringTrial`) — "You still have Pillie
-  Plus." with the days left in a coral badge and three "stays on" chips.
+  Plus." with the days left in a coral tile and four "stays on" rows.
   Reached from Home's trial chip (`entry: .trialStatus`) or debug
   `board=duringTrial`. Dismissible (Close).
 - `paywall-settings-free` (moment `settingsFree`) — Get Plus, with a Free
@@ -26,8 +31,8 @@ a footer with Restore purchases, Terms and Privacy. The board is a
 - `paywall-trial-ended` (moment `trialEnded(terms)`) — shown once a trial has
   expired. With doses or a streak on record the header is "Your Pillie Plus
   trial is over." over stat tiles; without, it falls back to:
-  - hard (post-cutover): "Your trial has ended." over three "comes back"
-    chips. Both hard headers share the subtitle "Your daily reminders and app
+  - hard (post-cutover): "Your trial has ended." over the "comes back"
+    rows, which the hard record board shows too, under its tiles. Both hard headers share the subtitle "Your daily reminders and app
     blocking are off. …", which the flows wait for. **Not dismissible**: no
     Close, purchase/restore is the only way out. Debug
     `board=trialEndedReturningHard`.
@@ -69,14 +74,15 @@ a footer with Restore purchases, Terms and Privacy. The board is a
   `Services/Paywall/ClassicPaywallCheckoutBuilder.swift`,
   `Views/Paywall/ClassicPaywallCheckoutChrome.swift`.
 - `paywall-success` (ENG-172, Paper S2c) — every honest-paywall purchase and
-  restore, the extend offer included, ends on one screen: the plans fade, one
-  `.success` haptic fires, and a sheet rises with the title ("…on again." after a trial or a
-  restore), the plan chip, the Plus perks, the next reminder (left out
+  restore, the extend offer included, ends on one full screen: the plans fade,
+  one `.success` haptic fires, and the screen (`#paywallSuccessScreen`) fades in
+  over the same pink top with the title ("…on again." after a trial or a
+  restore), the plan chip, the Plus rows, the next reminder (left out
   when notifications are denied), the button ("Done" from Settings, else
   "Back to today") and the manage line (renewing plans only). Settled at
   1.14 s; Reduce Motion is two fades settled at 0.45 s. `HonestPaywallHost`
   keeps the board it opened on, so Plus turning on does not drop the screen.
-  `Services/Paywall/PaywallSuccess.swift`, `Views/Paywall/PaywallSuccessSheet.swift`.
+  `Services/Paywall/PaywallSuccess.swift`, `Views/Paywall/PaywallSuccessScreen.swift`.
 - `early-gift` (ADR 0008, 2026-12-08) — not a paywall board. A pre-cutover
   install with no Plus and no trial, when the RevenueCat offering metadata
   has `early_gift_code`, is gifted lifetime Pillie Plus. The gift screen
@@ -152,7 +158,7 @@ a footer with Restore purchases, Terms and Privacy. The board is a
 - `flows/paywall-trial-garden.flow` — a hard-paywall trial names the garden
   when it has living plants: the trial-end wall gets the garden subtitle, a
   third tile "plants growing" and the line under the tiles, and the paywall
-  opened during the trial gets a fourth chip. Its last shot resets the garden
+  opened during the trial says the garden keeps growing. Its last shot resets the garden
   and shows today's wall unchanged.
 - `flows/paywall-extend-offer.flow` (ENG-172, ENG-325) — the trial-end wall
   offers 7 more days free once per device (Keychain), after a cancelled Apple
@@ -185,8 +191,8 @@ a footer with Restore purchases, Terms and Privacy. The board is a
   with `pillie://debug/paywall-lifetime?price=…` and clears it at the end.
 - `flows/paywall-boards.flow` — for each of `duringTrial`,
   `trialEndedReturningLegacy` and `trialEndedReturningHard`: `launch`, open
-  the debug deep link, wait for the board's title, check the "Included in
-  Plus" list and the Terms and Privacy links, shoot it, and dismiss (Close)
+  the debug deep link, wait for the board's title, check its Plus rows
+  or "Included in Plus" list and the Terms and Privacy links, shoot it, and dismiss (Close)
   the two dismissible boards. The hard-paywall board is deliberately left on
   screen — it isn't dismissible — and the next flow starts from a fresh
   `launch`. It and `paywall-large-text.flow` open `/trial-clear` before their
@@ -194,7 +200,9 @@ a footer with Restore purchases, Terms and Privacy. The board is a
   its wall on launch and swallow the board's post.
 - `flows/paywall-large-text.flow` — the during-trial board at AccessibilityL
   (the `-UIPreferredContentSizeCategoryName` launch argument), English and
-  German: the days badge grows with its digits and the board scrolls.
+  German: the days badge grows with its digits and the board scrolls. Then the
+  extend offer and the success screen at AccessibilityXXXL: the content scrolls
+  under pinned buttons.
 - Not driven by a flow, and why:
   - `paywall-plus-upsell` is reachable only from `features/settings.md`'s
     locked rows on a free account, not from a debug deep link, and its
