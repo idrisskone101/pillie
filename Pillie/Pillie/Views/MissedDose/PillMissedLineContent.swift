@@ -33,9 +33,10 @@ struct PillMissedLineContent: Equatable {
     }
 
     /// The line belongs to the day she answered on and never comes back the next day
-    /// (board 3A). `MissedDoseAnswer` stores no time, so the card holds `answeredAt` for
-    /// this run of the app only, as the patch and ring card does (ENG-321).
-    static func shows(answeredAt: Date, now: Date, calendar: Calendar) -> Bool {
-        calendar.isDate(answeredAt, inSameDayAs: now)
+    /// (board 3A). It also gives the slot back once today's pill is checked in, so the
+    /// card can say so. `MissedDoseAnswer` stores no time, so the card holds `answeredAt`
+    /// for this run of the app only, as the patch and ring card does (ENG-321).
+    static func shows(answeredAt: Date, now: Date, isTodayTaken: Bool, calendar: Calendar) -> Bool {
+        !isTodayTaken && calendar.isDate(answeredAt, inSameDayAs: now)
     }
 }

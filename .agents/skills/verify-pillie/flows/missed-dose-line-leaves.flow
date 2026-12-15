@@ -1,0 +1,50 @@
+# The pill card never holds on to a missed pill for good. The line "Missed it" leaves goes
+# once today's pill is checked in. A hollow pill she tapped leaves no line at all: the pill
+# itself opens the page again. A question a tap brought back goes with today's check-in.
+launch
+openurl pillie://debug/plus-home?lang=en
+wait id tabBarToday 15
+
+# "Missed it" on pill 9 leaves its line, and checking in today's pill takes it away.
+openurl "pillie://debug/missed-dose/pill?log=TTTTTTTTM"
+wait id missedDoseNote 10
+tap --id missedDoseNoteNo
+wait id missedDoseClose 10
+tap --id missedDoseClose
+gone id missedDoseClose 10
+wait id missedDoseChip 10
+tap --id homeTakeButton
+wait id shakeTapToConfirmFallback 10
+tap --id shakeTapToConfirmFallback
+wait text "Taken today" 15
+expect-not id missedDoseChip
+expect-not text "Pill 9 missed"
+sleep 1
+shot line-gone-after-check-in
+
+# A tapped hollow pill: "Missed it" opens the page and leaves no line behind.
+openurl "pillie://debug/missed-dose/pill?log=MMMMMMMMM"
+wait text "Pill 9 not checked in yesterday" 10
+tap --id packTile.8
+wait id missedDoseNote 10
+expect text "Did you take pill 8"
+tap --id missedDoseNoteNo
+wait id missedDoseClose 10
+tap --id missedDoseClose
+gone id missedDoseClose 10
+sleep 1
+expect-not id missedDoseChip
+expect-not text "Pill 8 missed"
+shot tapped-pill-leaves-no-line
+
+# A question a tap brought back goes when today's pill is checked in.
+tap --id packTile.7
+wait text "Did you take pill 7" 10
+tap --id homeTakeButton
+wait id shakeTapToConfirmFallback 10
+tap --id shakeTapToConfirmFallback
+wait text "Taken today" 15
+expect-not text "Did you take pill 7"
+sleep 1
+shot tapped-question-gone-after-check-in
+openurl pillie://debug/missed-dose?switch=on

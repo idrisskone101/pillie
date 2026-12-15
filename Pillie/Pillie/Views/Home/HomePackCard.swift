@@ -132,6 +132,11 @@ struct HomePackCard: View {
         .onChange(of: holdsTodayLog || scenePhase != .active, initial: true) { _, holds in
             heldTaken = holds ? store.isTodayTaken : nil
         }
+        // A question a tap brought back is hers to leave. It goes once today's pill is
+        // checked in, and when she leaves the app.
+        .onChange(of: store.isTodayTaken || scenePhase == .background) { _, leaves in
+            if leaves { askedDay = nil }
+        }
         .alert(startNewConfirmation.title, isPresented: $showsNewPackConfirmation) {
             Button(PillieLocalization.string("today.pack.start_new.confirm", locale: locale)) {
                 let feedbackResponse = homeFeedback.commitNewPackOrCycle(
@@ -155,10 +160,16 @@ struct HomePackCard: View {
 
     // MARK: Board 3: after the answer
 
-    /// "Pill 17 missed yesterday", for the rest of the day she answered (3A).
+    /// "Pill 17 missed yesterday", for the rest of the day she answered or until she
+    /// checks in today's pill (3A).
     private var missedLine: PillMissedLineContent? {
         guard let answeredMissed,
-              PillMissedLineContent.shows(answeredAt: answeredMissed.at, now: PillieClock.now, calendar: .current),
+              PillMissedLineContent.shows(
+                answeredAt: answeredMissed.at,
+                now: PillieClock.now,
+                isTodayTaken: store.isTodayTaken,
+                calendar: .current
+              ),
               store.saidMissed(answeredMissed.run)
         else { return nil }
         return PillMissedLineContent(
@@ -199,9 +210,12 @@ struct HomePackCard: View {
     }
 
     private func answered(run: PillQuestionRun, _ reply: MissedDoseNote.Answer) {
+        // A pill she tapped is one she went looking for. Its answer leaves no line on the
+        // card: the hollow pill opens the page again.
+        let tapped = askedDay == run.day
         withAnimation(PillieMotion.animation(for: .standard, accessibilityReduceMotion: accessibilityReduceMotion)) {
             askedDay = nil
-            if reply == .no {
+            if reply == .no, !tapped {
                 answeredMissed = (run: run, at: PillieClock.now)
             } else {
                 answeredMissed = nil
