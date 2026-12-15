@@ -49,7 +49,7 @@ struct TrialEndExtendOfferCardTests {
 
         #expect(card.restoreNote == nil)
         #expect(card.title == "Try Plus for\n7 more days.")
-        #expect(card.subtitle == "No charge today. Cancel by Oct 13 to pay nothing.")
+        #expect(card.subtitle == "No charge today. Cancel by Oct 12 to pay nothing.")
         #expect(card.freeDays == "7")
         #expect(card.stamp == "free days on Pillie Plus")
         #expect(card.stops == [
@@ -68,7 +68,7 @@ struct TrialEndExtendOfferCardTests {
 
         #expect(middle == .init(
             kind: .lastDayToCancel,
-            date: "Tue, Oct 13",
+            date: "Mon, Oct 12",
             headline: "Last day to cancel",
             caption: "Notifications are off, so we can’t remind you. Cancel in Settings by the end of the day."
         ))
@@ -98,7 +98,7 @@ struct TrialEndExtendOfferCardTests {
         #expect(request.identifier == "pillie_trial_end_extend_renewal")
         #expect(request.content.title == "Plus renews on Oct 14")
         #expect(request.content.body
-            == "Your free week ends in 2 days, then Plus costs $29.99 a year. To stop it, cancel in Settings by Oct 13.")
+            == "Your free week ends in 2 days, then Plus costs $29.99 a year. To stop it, cancel in Settings by Oct 12.")
         #expect(request.content.userInfo[SmartReminderDelivery.requestKindKey] as? String == "trialEndExtendRenewal")
         #expect(trigger.repeats == false)
         #expect(trigger.dateComponents.year == 2026)
