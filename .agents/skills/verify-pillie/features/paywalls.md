@@ -18,8 +18,9 @@ offer and the success screen. The board is a `HonestPaywallMoment` plus a
 `ClassicPaywallStory`, whose `plusList` is exactly one of two things, for
 guideline 3.1.2(c): four tinted rows (`#paywallPlusRows`) during the trial and
 on hard terms, or the "Included in Plus" list (`#paywallPlusIncludes`) on
-legacy terms and the Free / Plus board. The garden row needs the garden switch,
-and reads differently with living plants. Scrolled content fades out below the status bar
+legacy terms and the Free / Plus board. The garden row needs the garden switch
+and hard terms, and reads differently with living plants; a legacy trial has
+the other three rows. Scrolled content fades out below the status bar
 (`PaywallStatusBarFade`), on the boards and on both full screens.
 
 - `paywall-during-trial` (moment `duringTrial`) — "You still have Pillie
