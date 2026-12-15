@@ -1,7 +1,8 @@
-# The shake screen writes the check-in when its ending hold (2.3 s) is over.
-# Leaving the app during the hold ends the hold, so a force quit right after
-# the reveal keeps the check-in. The simulator cannot shake, so the tap
-# fallback reveals. Home, then a relaunch, stands in for the force quit.
+# The shake screen writes the check-in when its last clip and its ending hold
+# (2.3 s) are over. Leaving the app once the shakes are done writes it at once,
+# so a force quit right after the last shake keeps the check-in. The simulator
+# cannot shake, so the tap fallback fills the shakes. Home, then a relaunch,
+# stands in for the force quit.
 fresh
 launch
 wait text "Get started" 15
