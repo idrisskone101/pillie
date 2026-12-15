@@ -61,10 +61,17 @@ struct PillMissedLineContentTests {
     @Test func `The line stays all day and is gone the next`() {
         let answeredAt = Self.date(10, 10, hour: 9)
         #expect(PillMissedLineContent.shows(
-            answeredAt: answeredAt, now: Self.date(10, 10, hour: 23), calendar: Self.calendar
+            answeredAt: answeredAt, now: Self.date(10, 10, hour: 23), isTodayTaken: false, calendar: Self.calendar
         ))
         #expect(!PillMissedLineContent.shows(
-            answeredAt: answeredAt, now: Self.date(10, 11, hour: 0), calendar: Self.calendar
+            answeredAt: answeredAt, now: Self.date(10, 11, hour: 0), isTodayTaken: false, calendar: Self.calendar
+        ))
+    }
+
+    @Test func `The line leaves once today's pill is checked in`() {
+        let answeredAt = Self.date(10, 10, hour: 9)
+        #expect(!PillMissedLineContent.shows(
+            answeredAt: answeredAt, now: Self.date(10, 10, hour: 10), isTodayTaken: true, calendar: Self.calendar
         ))
     }
 }
