@@ -1,6 +1,7 @@
 import Foundation
 
-/// The quiet line the pill card holds for the rest of the day after "Missed it" (board 3A),
+/// The quiet line the pill card holds after "Missed it" for the rest of the day, or until
+/// today's pill is checked in (board 3A),
 /// and the page it reopens. A value, so the wording is tested without a view.
 struct PillMissedLineContent: Equatable {
     let run: PillQuestionRun

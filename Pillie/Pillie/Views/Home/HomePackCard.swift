@@ -111,7 +111,9 @@ struct HomePackCard: View {
                         onChangeType: { showsPackSheet = true },
                         onStartNew: { showsNewPackConfirmation = true }
                     )
-                    HomePillQuestionNote(question: question, onAnswer: answered(run:_:))
+                    HomePillQuestionNote(question: question) { run, reply in
+                        answered(run: run, reply, tapped: askedRun != nil)
+                    }
                     if takeInHeader, let take, let takeText, take != .undo {
                         HomeTakeFooter(action: take, label: takeText, onTake: onTake)
                     }
@@ -134,8 +136,11 @@ struct HomePackCard: View {
         }
         // A question a tap brought back is hers to leave. It goes once today's pill is
         // checked in, and when she leaves the app.
-        .onChange(of: store.isTodayTaken || scenePhase == .background) { _, leaves in
-            if leaves { askedDay = nil }
+        .onChange(of: store.isTodayTaken) { _, taken in
+            if taken { askedDay = nil }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background { askedDay = nil }
         }
         .alert(startNewConfirmation.title, isPresented: $showsNewPackConfirmation) {
             Button(PillieLocalization.string("today.pack.start_new.confirm", locale: locale)) {
@@ -167,7 +172,7 @@ struct HomePackCard: View {
               PillMissedLineContent.shows(
                 answeredAt: answeredMissed.at,
                 now: PillieClock.now,
-                isTodayTaken: store.isTodayTaken,
+                isTodayTaken: heldTaken ?? store.isTodayTaken,
                 calendar: .current
               ),
               store.saidMissed(answeredMissed.run)
@@ -209,10 +214,10 @@ struct HomePackCard: View {
         }
     }
 
-    private func answered(run: PillQuestionRun, _ reply: MissedDoseNote.Answer) {
-        // A pill she tapped is one she went looking for. Its answer leaves no line on the
-        // card: the hollow pill opens the page again.
-        let tapped = askedDay == run.day
+    /// `tapped` is true when the question came from a hollow pill she tapped. That is a
+    /// pill she went looking for, so its answer leaves no line on the card: the hollow
+    /// pill opens the page again.
+    private func answered(run: PillQuestionRun, _ reply: MissedDoseNote.Answer, tapped: Bool) {
         withAnimation(PillieMotion.animation(for: .standard, accessibilityReduceMotion: accessibilityReduceMotion)) {
             askedDay = nil
             if reply == .no, !tapped {

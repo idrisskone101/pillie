@@ -13,6 +13,7 @@ wait id missedDoseClose 10
 tap --id missedDoseClose
 gone id missedDoseClose 10
 wait id missedDoseChip 10
+expect text "Pill 9 missed yesterday"
 tap --id homeTakeButton
 wait id shakeTapToConfirmFallback 10
 tap --id shakeTapToConfirmFallback
@@ -45,6 +46,8 @@ wait id shakeTapToConfirmFallback 10
 tap --id shakeTapToConfirmFallback
 wait text "Taken today" 15
 expect-not text "Did you take pill 7"
+# The card's own question about pill 9 is still there to answer (ENG-316).
+expect text "Did you take pill 9"
 sleep 1
 shot tapped-question-gone-after-check-in
 openurl pillie://debug/missed-dose?switch=on
