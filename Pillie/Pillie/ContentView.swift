@@ -897,7 +897,7 @@ struct ContentView: View {
   }
 
   private func grantOnboardingTrialIfNeeded(for route: OnboardingTrialActivationRoute) {
-    guard route == .grantTrial,
+    guard route.startsTrial,
           OnboardingFlow.grantsReverseTrial(on: .appBlocking) else { return }
     let grantDate = Date()
     let termsCohort = TrialInstallCohort.storedAssignment()
@@ -909,7 +909,7 @@ struct ContentView: View {
       now: grantDate,
       termsCohort: termsCohort,
       length: trialLength.length
-    ) {
+    ), route.countsAsTrialStart {
       TrialLengthEnrollment.expose(trialLength)
       onboardingTelemetry.trialActivated()
     }

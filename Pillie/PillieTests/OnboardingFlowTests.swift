@@ -579,6 +579,18 @@ final class OnboardingFlowTests: XCTestCase {
         )
     }
 
+    /// A purchase restored in onboarding still starts the trial clock, so a later lapse
+    /// meets the trial-end wall. It is not counted as a trial start.
+    func testASubscriberStartsTheTrialClockInOnboarding() {
+        XCTAssertTrue(OnboardingTrialActivationRoute.subscriber.startsTrial)
+        XCTAssertFalse(OnboardingTrialActivationRoute.subscriber.countsAsTrialStart)
+        XCTAssertTrue(OnboardingTrialActivationRoute.grantTrial.countsAsTrialStart)
+        XCTAssertFalse(OnboardingTrialActivationRoute.verifyingAccess.startsTrial)
+        XCTAssertTrue(
+            OnboardingTrialActivationRoute.shouldGrantTrial(after: .verifyingAccess, current: .subscriber)
+        )
+    }
+
     #if DEBUG
     func testHardPaywallDebugScenarioCanResumeExpiredOnboarding() {
         var calendar = Calendar(identifier: .gregorian)
