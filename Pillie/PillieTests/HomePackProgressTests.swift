@@ -177,6 +177,23 @@ struct HomePackProgressTests {
             == "Next one tomorrow at 9:00 PM")
     }
 
+    @Test func `After midnight the taken card counts from the calendar day`() {
+        // Reminder 9 PM, Monday's pill checked in at 11 PM. At 12:30 AM on Tuesday Monday is
+        // still the live day, but the check-in was yesterday and the next pill is today.
+        let afterMidnight = calendar.date(byAdding: .minute, value: 24 * 60 + 30, to: calendar.startOfDay(for: monday))!
+        let takenAt = calendar.date(byAdding: .hour, value: 23, to: calendar.startOfDay(for: monday))!
+        let late = progress(twentyOneSeven, elapsed: 11, taken: true, now: afterMidnight)
+
+        #expect(late.wasYesterday(takenAt))
+        #expect(!late.wasYesterday(afterMidnight))
+        #expect(late.subtitle(reminderTime: reminderTime, takenTime: "11:00 PM", takenYesterday: true, locale: english)
+            == "Taken yesterday at 11:00 PM")
+        #expect(late.nextNote(reminderTime: reminderTime, locale: english) == "Next one today at 9:00 PM")
+        #expect(progress(twentyOneFour, elapsed: 20, taken: true, now: afterMidnight)
+            .nextNote(reminderTime: reminderTime, locale: english) == "Break starts today")
+        #expect(!progress(twentyOneSeven, elapsed: 11, taken: true).wasYesterday(takenAt))
+    }
+
     @Test func `Only coral going amber drifts`() {
         #expect(HomeCardTone.change(from: .due, to: .late) == .drift)
         #expect(HomeCardTone.change(from: .done, to: .late) == .standard)

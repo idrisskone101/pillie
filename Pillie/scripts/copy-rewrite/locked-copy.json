@@ -4439,6 +4439,16 @@
       "it": "Presa oggi alle %@"
     },
     {
+      "issue": "QA-DEC15",
+      "table": "Localizable",
+      "key": "home.pack.subtitle.taken_yesterday_at",
+      "create": true,
+      "comment": "Home pack card, sage Taken state, seen after midnight while that dose day is still the live one: the pill was checked in before midnight. %@ is the clock time she checked in, e.g. 11:04 PM.",
+      "en": "Taken yesterday at %@",
+      "de": "Gestern um %@ eingenommen",
+      "it": "Presa ieri alle %@"
+    },
+    {
       "issue": "ENG-265",
       "table": "Localizable",
       "key": "home.pack.next.tomorrow",
@@ -4449,6 +4459,16 @@
       "it": "La prossima domani alle %@"
     },
     {
+      "issue": "QA-DEC15",
+      "table": "Localizable",
+      "key": "home.pack.next.today",
+      "create": true,
+      "comment": "Home pack card, Taken state, seen after midnight before the day's reminder: small line at the bottom. %@ is the coming reminder time, later the same calendar day, e.g. 10:00 PM. \"One\" means the next pill.",
+      "en": "Next one today at %@",
+      "de": "Die nächste heute um %@",
+      "it": "La prossima oggi alle %@"
+    },
+    {
       "issue": "ENG-265",
       "table": "Localizable",
       "key": "home.pack.next.break_tomorrow",
@@ -4457,6 +4477,16 @@
       "en": "Break starts tomorrow",
       "de": "Morgen beginnt die Pause",
       "it": "Domani inizia la pausa"
+    },
+    {
+      "issue": "QA-DEC15",
+      "table": "Localizable",
+      "key": "home.pack.next.break_today",
+      "create": true,
+      "comment": "Home pack card, Taken state, seen after midnight before the day's reminder, on the last hormone pill of a pack whose pill-free week follows: the break starts on this calendar day.",
+      "en": "Break starts today",
+      "de": "Heute beginnt die Pause",
+      "it": "Oggi inizia la pausa"
     },
     {
       "issue": "ENG-265",

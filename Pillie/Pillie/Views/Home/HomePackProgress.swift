@@ -27,6 +27,12 @@ struct HomePackProgress: Hashable, Sendable {
     /// On day 1, the pill the pack before missed yesterday.
     let previousPackMissedPill: Int?
     let lateEndsTomorrow: Bool?
+    /// The first moment of the calendar day at `now`. After midnight and before the
+    /// reminder the live day is still yesterday's, so "today" and "tomorrow" in the
+    /// card's lines are counted from here, not from the live day.
+    let calendarToday: Date
+    /// The day after the live one is already here on the calendar.
+    let nextDayIsToday: Bool
     /// Calendar weekday (1 = Sunday) of the pack's day 1.
     let dayOneWeekday: Int
     /// Something in the card already covers the pills with no check-in: the white note while
@@ -50,6 +56,8 @@ struct HomePackProgress: Hashable, Sendable {
         self.missedDays = missedDays
         self.previousPackMissedPill = previousPackMissedPill
         lateEndsTomorrow = lateUntil.map { !calendar.isDate($0, inSameDayAs: moment.now) }
+        calendarToday = calendar.startOfDay(for: moment.now)
+        nextDayIsToday = calendar.startOfDay(for: moment.today) < calendarToday
         let dayOne = calendar.date(byAdding: .day, value: -elapsedDays, to: calendar.startOfDay(for: moment.today)) ?? moment.today
         dayOneWeekday = calendar.component(.weekday, from: dayOne)
     }
@@ -137,36 +145,51 @@ struct HomePackProgress: Hashable, Sendable {
 
     /// What sits under the title (A2 · States and modules): the white time tag on a
     /// pill to take, the Late line on amber, or a plain line.
-    func line(dueTag: HomeDueTag, reminderTime: String, takenTime: String?, locale: Locale) -> HomePackHeader.Line {
+    func line(
+        dueTag: HomeDueTag, reminderTime: String, takenTime: String?, takenYesterday: Bool = false, locale: Locale
+    ) -> HomePackHeader.Line {
         switch status {
         case .pill, .firstPill, .lastHormonePill:
             .tag(dueTag, time: reminderTime)
         case .late:
             .late(subtitle(reminderTime: reminderTime, locale: locale))
         case .taken:
-            .subtitle(subtitle(reminderTime: reminderTime, takenTime: takenTime, locale: locale), emphasized: true)
+            .subtitle(
+                subtitle(reminderTime: reminderTime, takenTime: takenTime, takenYesterday: takenYesterday, locale: locale),
+                emphasized: true
+            )
         case .finished, .missedYesterday, .breakDay, .sugarPill:
             .subtitle(subtitle(reminderTime: reminderTime, locale: locale), emphasized: false)
         }
     }
 
-    /// The taken card's line beside Undo: tomorrow's pill, or a week with no pills starting.
+    /// A check-in made before the calendar day at `now` began.
+    func wasYesterday(_ takenAt: Date) -> Bool {
+        takenAt < calendarToday
+    }
+
+    /// The taken card's line beside Undo: the next pill, or a week with no pills starting.
     func nextNote(reminderTime: String, locale: Locale) -> String {
-        let tomorrow = elapsedDays + 1
-        if tomorrow < regimen.totalDays, regimen.day(atIndex: tomorrow).kind == .noPill {
-            return PillieLocalization.string("home.pack.next.break_tomorrow", locale: locale)
+        let next = elapsedDays + 1
+        if next < regimen.totalDays, regimen.day(atIndex: next).kind == .noPill {
+            let key = nextDayIsToday ? "home.pack.next.break_today" : "home.pack.next.break_tomorrow"
+            return PillieLocalization.string(key, locale: locale)
         }
-        return PillieLocalization.formatted("home.pack.next.tomorrow", locale: locale, arguments: reminderTime)
+        let key = nextDayIsToday ? "home.pack.next.today" : "home.pack.next.tomorrow"
+        return PillieLocalization.formatted(key, locale: locale, arguments: reminderTime)
     }
 
     /// `takenTime` is today's check-in time; days logged before ENG-268 have none.
-    func subtitle(reminderTime: String, takenTime: String? = nil, locale: Locale) -> String {
+    func subtitle(
+        reminderTime: String, takenTime: String? = nil, takenYesterday: Bool = false, locale: Locale
+    ) -> String {
         switch status {
         case .finished:
             return PillieLocalization.string("home.pack.subtitle.finished", locale: locale)
         case .taken:
             guard let takenTime else { return PillieLocalization.string("home.pack.subtitle.taken", locale: locale) }
-            return PillieLocalization.formatted("home.pack.subtitle.taken_at", locale: locale, arguments: takenTime)
+            let key = takenYesterday ? "home.pack.subtitle.taken_yesterday_at" : "home.pack.subtitle.taken_at"
+            return PillieLocalization.formatted(key, locale: locale, arguments: takenTime)
         case .missedYesterday(let pillNumber):
             return PillieLocalization.formatted(
                 "home.pack.subtitle.missed_yesterday", locale: locale, arguments: pillNumber
