@@ -23,27 +23,27 @@ struct ReminderTravelSheet: View {
         VStack(alignment: .leading, spacing: 0) {
             Capsule()
                 .fill(PillieTheme.hairlineStrong)
-                .frame(width: 36, height: 5)
+                .frame(width: 40, height: 5)
                 .frame(maxWidth: .infinity)
                 .accessibilityHidden(true)
 
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 6) {
                 Text(PillieLocalization.string("home.travel.sheet.title", locale: locale))
-                    .font(.pillieExtraBold(30))
-                    .pillieTracking(-0.6)
+                    .font(.pillieExtraBold(26))
+                    .pillieTracking(-0.52)
                     .foregroundStyle(PillieTheme.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
                 Text(notice.sheetBody(locale: locale))
-                    .font(.pillie(16))
-                    .foregroundStyle(PillieTheme.textMuted)
-                    .lineSpacing(2)
+                    .font(.pillie(15, weight: .medium))
+                    .foregroundStyle(PillieTheme.textSoft)
+                    .lineSpacing(4)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.top, 22)
 
             if let earlier = notice.earlierOption {
-                VStack(spacing: 10) {
+                VStack(spacing: 16) {
                     option(
                         title: notice.stayTitle(locale: locale),
                         line: PillieLocalization.string("home.travel.sheet.stay.line", locale: locale),
@@ -59,42 +59,42 @@ struct ReminderTravelSheet: View {
                     ) { movesEarlier = true }
                     .accessibilityIdentifier("reminderTravel.earlier")
                 }
-                .padding(.top, 22)
+                .padding(.top, 16)
             }
 
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 19) {
                 if notice.earlierOption != nil {
                     Text(PillieLocalization.string("home.travel.sheet.later_off", locale: locale))
-                        .font(.pillie(14))
-                        .foregroundStyle(PillieTheme.textMuted)
+                        .font(.pillie(14, weight: .medium))
+                        .foregroundStyle(PillieTheme.textSoft)
                 }
                 Text(PillieLocalization.string("home.travel.sheet.instructions", locale: locale))
                     .font(.pillie(14, weight: .semibold))
                     .foregroundStyle(PillieTheme.textPrimary)
                     .accessibilityIdentifier("reminderTravel.instructions")
             }
-            .lineSpacing(2)
+            .lineSpacing(3)
             .fixedSize(horizontal: false, vertical: true)
-            .padding(.top, 18)
+            .padding(.top, 16)
             .padding(.horizontal, 4)
 
             Button {
                 onDone(movesEarlier ? notice.earlierOption : nil)
             } label: {
-                Text(PillieLocalization.string("home.window.done", locale: locale))
+                Text(PillieLocalization.string("global.action.done", locale: locale))
                     .font(.pillie(17, weight: .semibold))
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)
-                    .frame(height: 56)
+                    .frame(height: 54)
                     .background(Capsule().fill(PillieTheme.dark))
                     .contentShape(Capsule())
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("reminderTravel.done")
-            .padding(.top, 24)
+            .padding(.top, 16)
         }
         .padding(.top, 12)
-        .padding(.horizontal, 24)
+        .padding(.horizontal, 22)
         .padding(.bottom, 24)
         .fixedSize(horizontal: false, vertical: true)
         .onGeometryChange(for: CGFloat.self, of: \.size.height) { contentHeight = $0 }
@@ -116,35 +116,37 @@ struct ReminderTravelSheet: View {
         Button(action: select) {
             HStack(alignment: .top, spacing: 12) {
                 Circle()
-                    .strokeBorder(isOn ? PillieTheme.dark : PillieTheme.hairlineStrong, lineWidth: 2)
+                    .strokeBorder(isOn ? PillieTheme.dark : PillieTheme.textFaint, lineWidth: 2)
                     .overlay(Circle().fill(PillieTheme.dark).padding(5).opacity(isOn ? 1 : 0))
                     .frame(width: 22, height: 22)
                     .padding(.top, 1)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(title)
-                        .font(.pillie(17, weight: .semibold))
+                        .font(.pillie(17, weight: .bold))
                         .foregroundStyle(PillieTheme.textPrimary)
                     Text(line)
                         .font(.pillie(14, weight: .medium))
-                        .foregroundStyle(PillieTheme.textMuted)
+                        .foregroundStyle(PillieTheme.textSoft)
                 }
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 if showsHoursApart, let hoursApart {
                     Text(ReminderTravelNotice.hoursApart(hoursApart, locale: locale))
-                        .font(.pillie(13, weight: .semibold))
-                        .foregroundStyle(PillieTheme.textPrimary)
+                        .font(.pillie(13, weight: .bold))
+                        .foregroundStyle(PillieTheme.sageInk)
                         .lineLimit(1)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 5)
                         .background(PillieTheme.sage, in: Capsule())
                 }
             }
-            .padding(14)
+            .padding(.vertical, 14)
+            .padding(.leading, 12)
+            .padding(.trailing, 14)
             .background(PillieTheme.cardWhite, in: RoundedRectangle(cornerRadius: 22))
             .overlay(
                 RoundedRectangle(cornerRadius: 22)
-                    .strokeBorder(isOn ? PillieTheme.dark : PillieTheme.hairline, lineWidth: 2)
+                    .strokeBorder(isOn ? PillieTheme.dark : PillieTheme.dark.opacity(0.08), lineWidth: 2)
             )
             .contentShape(RoundedRectangle(cornerRadius: 22))
         }
