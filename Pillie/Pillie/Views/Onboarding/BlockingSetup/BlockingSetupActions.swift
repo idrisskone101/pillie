@@ -25,16 +25,7 @@ struct BlockingSetupActions {
     func saveSelection(store: PillStore) -> Bool {
         let manager = AppBlockingManager.shared
         guard manager.selectionState.canSaveBlockerConfig else { return false }
-        manager.saveSelectionAndReconcile(
-            routine: AppBlockingManager.RoutineState(
-                isTodayHandled: store.isTodayHandled,
-                liveDay: store.today,
-                reminderHour: store.reminderHour,
-                reminderMinute: store.reminderMinute,
-                method: store.pack.method,
-                blockingSchedule: store.blockingScheduleMirror
-            )
-        )
+        manager.saveSelectionAndReconcile(routine: store.blockingRoutine)
         ScheduleCriticalSettingChange.blockerSetupChanged(store: store)
         ProductAnalyticsTelemetry.live.onboardingBlockerConfigSaved(
             hasSelection: manager.hasAppsSelected

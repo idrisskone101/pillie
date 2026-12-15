@@ -920,9 +920,27 @@ class PillStore {
         scheduleNotificationResync()
     }
 
+    /// The time app blocking's daily schedule starts at: the next reminder's.
+    var blockingScheduleTime: ReminderTimeChange.Time {
+        reminderClock.nextTime(after: PillieClock.now)
+    }
+
+    /// What app blocking needs to know about the routine right now.
+    var blockingRoutine: AppBlockingManager.RoutineState {
+        AppBlockingManager.RoutineState(
+            isTodayHandled: isTodayHandled,
+            liveDay: today,
+            liveDayReminder: reminderClock.time(on: today),
+            scheduleTime: blockingScheduleTime,
+            method: pack.method,
+            blockingSchedule: blockingScheduleMirror
+        )
+    }
+
     func syncTodayTakenToAppGroup() {
         ScreenTimeSharedState.setTodayTaken(isTodayHandled, day: today)
-        ScreenTimeSharedState.setReminderTime(hour: reminderHour, minute: reminderMinute)
+        let scheduleTime = blockingScheduleTime
+        ScreenTimeSharedState.setReminderTime(hour: scheduleTime.hour, minute: scheduleTime.minute)
         ScreenTimeSharedState.setBlockingScheduleMirror(blockingScheduleMirror)
     }
 
@@ -930,14 +948,7 @@ class PillStore {
     /// while blocking is switched on. Every in-app shield decision goes through here.
     func reconcileBlocking() {
         syncTodayTakenToAppGroup()
-        let liveDayTime = reminderClock.time(on: today)
-        AppBlockingManager.shared.reconcileBlockingState(
-            isTodayHandled: isTodayHandled,
-            liveDay: today,
-            reminderHour: liveDayTime.hour,
-            reminderMinute: liveDayTime.minute,
-            method: pack.method
-        )
+        AppBlockingManager.shared.reconcileBlockingState(routine: blockingRoutine)
     }
 
     /// Schedule mutations cannot wait for the debounced notification rebuild:
@@ -1942,7 +1953,13 @@ class PillStore {
         scheduleDoseWindowRefresh(after: liveDay)
         // A foreground or a background refresh plans reminders again. A zone change while
         // Pillie stays open has neither, and its follow-ups keep the old zone's offset.
-        if movedTimeZone { scheduleNotificationResync(reason: "time-zone-change") }
+        if movedTimeZone {
+            scheduleNotificationResync(reason: "time-zone-change")
+        } else if blockingScheduleTime != reminderClock.time(on: liveDay) {
+            // The day a reminder time change lands on has just opened at its own time.
+            // App blocking's daily schedule moves on to the new time with the replan.
+            scheduleNotificationResync(reason: "reminder-time-change-landed")
+        }
     }
 
     /// A time zone change while Pillie stays resident: the stored days and the

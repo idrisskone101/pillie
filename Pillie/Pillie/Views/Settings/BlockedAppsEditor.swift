@@ -44,7 +44,7 @@ struct BlockedAppsEditor: View {
             }
             .onChange(of: blockingManager.blockingEnabled) { _, enabled in
                 if enabled {
-                    blockingManager.reconcileEnabledBlocking(routine: appBlockingRoutine)
+                    blockingManager.reconcileEnabledBlocking(routine: store.blockingRoutine)
                 } else {
                     blockingManager.stopMonitoring()
                 }
@@ -152,7 +152,7 @@ struct BlockedAppsEditor: View {
 
     /// What Done used to do, now on the picker closing.
     private func savePicks(_ close: BlockedAppsPickerClose) {
-        blockingManager.saveSelectionAndReconcile(routine: appBlockingRoutine)
+        blockingManager.saveSelectionAndReconcile(routine: store.blockingRoutine)
         ScheduleCriticalSettingChange.blockerSetupChanged(store: store)
         ProductAnalyticsTelemetry.live.blockedAppsSaved(hasSelection: close.hasSelection)
         // #163: the same dedicated event onboarding fires, with this surface,
@@ -165,17 +165,6 @@ struct BlockedAppsEditor: View {
 
     private func string(_ key: String) -> String {
         PillieLocalization.string(key, locale: locale)
-    }
-
-    private var appBlockingRoutine: AppBlockingManager.RoutineState {
-        AppBlockingManager.RoutineState(
-            isTodayHandled: store.isTodayHandled,
-            liveDay: store.today,
-            reminderHour: store.reminderHour,
-            reminderMinute: store.reminderMinute,
-            method: store.pack.method,
-            blockingSchedule: store.blockingScheduleMirror
-        )
     }
 }
 

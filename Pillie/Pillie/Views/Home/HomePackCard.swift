@@ -221,9 +221,7 @@ struct HomePackCard: View {
         return DoseWindowExplainer(
             subject: .pill(number: pack.regimen.day(atIndex: progress.elapsedDays).number),
             day: store.today,
-            reminderHour: store.reminderHour,
-            reminderMinute: store.reminderMinute,
-            calendar: .current
+            clock: store.reminderClock
         )
     }
 
