@@ -364,11 +364,15 @@ enum OnboardingTrialActivationRoute: Equatable {
         return hasEntitlement ? .subscriber : .grantTrial
     }
 
+    /// A subscriber's trial starts here too. Without a grant, a purchase restored in
+    /// onboarding that later lapses would leave no trial to have ended, so no wall.
+    var startsTrial: Bool { self != .verifyingAccess }
+
     static func shouldGrantTrial(
         after previous: OnboardingTrialActivationRoute,
         current: OnboardingTrialActivationRoute
     ) -> Bool {
-        previous != current && current == .grantTrial
+        previous != current && current.startsTrial
     }
 }
 

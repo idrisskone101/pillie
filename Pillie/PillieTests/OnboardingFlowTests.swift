@@ -579,6 +579,41 @@ final class OnboardingFlowTests: XCTestCase {
         )
     }
 
+    /// A purchase restored in onboarding still starts the trial clock, so a later lapse
+    /// meets the trial-end wall. It is not counted as a trial start.
+    func testASubscriberStartsTheTrialClockInOnboarding() {
+        XCTAssertTrue(OnboardingTrialActivationRoute.subscriber.startsTrial)
+        XCTAssertFalse(OnboardingTrialActivationRoute.verifyingAccess.startsTrial)
+        XCTAssertTrue(
+            OnboardingTrialActivationRoute.shouldGrantTrial(after: .verifyingAccess, current: .subscriber)
+        )
+    }
+
+    /// Why the clock matters: once the subscription has lapsed, only an install with a
+    /// grant that has run out meets the wall. One with no grant kept the app for free.
+    func testALapsedSubscriberMeetsTheWallOnlyWithAGrant() {
+        let calendar = Calendar(identifier: .gregorian)
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        func route(grantedDaysAgo days: Int?) -> OnboardingCompletionRoute {
+            OnboardingCompletionRoute.resolve(
+                state: PlusAccessState(
+                    hasEntitlement: false,
+                    trialGrantDate: days.map { now.addingTimeInterval(-Double($0) * 86_400) }
+                ),
+                termsCohort: .postCutover,
+                hardPaywallEnabled: true,
+                entitlementResolved: true,
+                configurationResolved: true,
+                calendar: calendar,
+                now: now
+            )
+        }
+
+        XCTAssertEqual(route(grantedDaysAgo: 30), .hardPaywall)
+        XCTAssertEqual(route(grantedDaysAgo: nil), .complete)
+        XCTAssertEqual(route(grantedDaysAgo: 3), .complete)
+    }
+
     #if DEBUG
     func testHardPaywallDebugScenarioCanResumeExpiredOnboarding() {
         var calendar = Calendar(identifier: .gregorian)

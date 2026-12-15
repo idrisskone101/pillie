@@ -897,19 +897,21 @@ struct ContentView: View {
   }
 
   private func grantOnboardingTrialIfNeeded(for route: OnboardingTrialActivationRoute) {
-    guard route == .grantTrial,
+    guard route.startsTrial,
           OnboardingFlow.grantsReverseTrial(on: .appBlocking) else { return }
     let grantDate = Date()
     let termsCohort = TrialInstallCohort.storedAssignment()
       ?? HardPaywallPolicy.cohort(forTrialGrantedAt: grantDate)
     // trial_length_v1 picks the length once, here; a repeat call keeps the grant.
     let trialLength = TrialLengthEnrollment.current()
+    // A subscriber is not in the test: her clock is only there for a later lapse.
+    let startsOnTrial = route == .grantTrial
     subscriptionManager.updateActiveDaySchedule(pack: store.activePack, now: grantDate)
     if subscriptionManager.grantReverseTrial(
       now: grantDate,
       termsCohort: termsCohort,
-      length: trialLength.length
-    ) {
+      length: startsOnTrial ? trialLength.length : .fourteenDays
+    ), startsOnTrial {
       TrialLengthEnrollment.expose(trialLength)
       onboardingTelemetry.trialActivated()
     }
