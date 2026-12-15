@@ -76,10 +76,10 @@ struct WhatsNewPanel: View {
     private func page(width: CGFloat, compact: Bool) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             intro(compact: compact)
-                .padding(.top, 14)
+                .padding(.top, 8)
                 .modifier(FadeInUp(appeared: appeared, delay: 0))
             blocks(width: width, compact: compact)
-                .padding(.top, 18)
+                .padding(.top, 16)
         }
         .padding(.horizontal, PillieTheme.screenHorizontalPadding)
         // Four tiles and a note fit an iPhone 17 Pro without scrolling at this, not at 22.
@@ -225,7 +225,8 @@ struct WhatsNewPanel: View {
         .accessibilityAddTraits(.isHeader)
     }
 
-    /// Trimmed for the Rate Pillie link, so four tiles and a note still fit without scrolling.
+    /// Trimmed for the Rate Pillie link; the page's top paddings gave up 8 pt for the gap above it, so
+    /// four tiles and a note still fit without scrolling.
     private var footer: some View {
         closeControls
             .padding(.horizontal, PillieTheme.screenHorizontalPadding)
@@ -234,9 +235,9 @@ struct WhatsNewPanel: View {
             .background(PillieTheme.bg)
     }
 
-    /// Continue or Done, and the quiet Rate Pillie link under it.
+    /// Continue or Done, and the quiet Rate Pillie link under it, with room to breathe between.
     private var closeControls: some View {
-        VStack(spacing: 0) {
+        VStack(spacing: 8) {
             closeButton
             Button {
                 ProductAnalyticsTelemetry.live.ratePillieTapped(source: .whatsNew)
