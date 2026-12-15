@@ -14,6 +14,10 @@ import Security
 nonisolated protocol TrialGrantStoring {
     func loadGrantDate() -> Date?
     func saveGrantDate(_ date: Date)
+    /// The time zone the grant was made in, so its date holds through travel.
+    /// Cleared with the grant.
+    func loadGrantZone() -> String?
+    func saveGrantZone(_ identifier: String)
     func loadTermsCohort() -> TrialTermsCohort?
     func saveTermsCohort(_ cohort: TrialTermsCohort)
     func loadDayLedger() -> TrialDayLedger?
@@ -47,6 +51,7 @@ nonisolated protocol TrialGrantStoring {
 nonisolated final class KeychainTrialGrantStore: TrialGrantStoring {
     private static let service = "com.idrisskone.pillie.reverse-trial"
     private static let account = "reverse_trial_grant_date"
+    private static let zoneAccount = "reverse_trial_grant_zone"
     private static let cohortAccount = "reverse_trial_terms_cohort"
     private static let ledgerAccount = "reverse_trial_day_ledger"
     private static let dayRuleAccount = "reverse_trial_day_rule"
@@ -93,6 +98,14 @@ nonisolated final class KeychainTrialGrantStore: TrialGrantStoring {
         ]
     }
 
+    private var zoneQuery: [String: Any] {
+        [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: Self.service,
+            kSecAttrAccount as String: Self.zoneAccount,
+        ]
+    }
+
     private var ledgerQuery: [String: Any] {
         [
             kSecClass as String: kSecClassGenericPassword,
@@ -125,6 +138,30 @@ nonisolated final class KeychainTrialGrantStore: TrialGrantStoring {
         let status = SecItemAdd(attributes as CFDictionary, nil)
         if status == errSecDuplicateItem {
             SecItemUpdate(baseQuery as CFDictionary, [kSecValueData as String: data] as CFDictionary)
+        }
+    }
+
+    func loadGrantZone() -> String? {
+        var query = zoneQuery
+        query[kSecReturnData as String] = true
+        query[kSecMatchLimit as String] = kSecMatchLimitOne
+
+        var result: AnyObject?
+        guard SecItemCopyMatching(query as CFDictionary, &result) == errSecSuccess,
+              let data = result as? Data
+        else { return nil }
+        return String(data: data, encoding: .utf8)
+    }
+
+    func saveGrantZone(_ identifier: String) {
+        let data = Data(identifier.utf8)
+        var attributes = zoneQuery
+        attributes[kSecValueData as String] = data
+        attributes[kSecAttrAccessible as String] = kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
+
+        let status = SecItemAdd(attributes as CFDictionary, nil)
+        if status == errSecDuplicateItem {
+            SecItemUpdate(zoneQuery as CFDictionary, [kSecValueData as String: data] as CFDictionary)
         }
     }
 
@@ -233,6 +270,7 @@ nonisolated final class KeychainTrialGrantStore: TrialGrantStoring {
 
     func clearGrantDate() {
         SecItemDelete(baseQuery as CFDictionary)
+        SecItemDelete(zoneQuery as CFDictionary)
         SecItemDelete(cohortQuery as CFDictionary)
         SecItemDelete(ledgerQuery as CFDictionary)
         SecItemDelete(lengthQuery as CFDictionary)
@@ -274,6 +312,7 @@ nonisolated final class KeychainTrialGrantStore: TrialGrantStoring {
 /// `TrialGrantStoreTests` runs the same contract against the Keychain store.
 nonisolated final class InMemoryTrialGrantStore: TrialGrantStoring {
     private(set) var grantDate: Date?
+    private(set) var grantZone: String?
     private(set) var termsCohort: TrialTermsCohort?
     private(set) var dayLedger: TrialDayLedger?
     private(set) var dayRule: TrialDayRule?
@@ -282,6 +321,8 @@ nonisolated final class InMemoryTrialGrantStore: TrialGrantStoring {
 
     func loadGrantDate() -> Date? { grantDate }
     func saveGrantDate(_ date: Date) { grantDate = date }
+    func loadGrantZone() -> String? { grantZone }
+    func saveGrantZone(_ identifier: String) { grantZone = identifier }
     func loadTermsCohort() -> TrialTermsCohort? { termsCohort }
     func saveTermsCohort(_ cohort: TrialTermsCohort) { termsCohort = cohort }
     func loadDayLedger() -> TrialDayLedger? { dayLedger }
@@ -293,6 +334,7 @@ nonisolated final class InMemoryTrialGrantStore: TrialGrantStoring {
     func saveTrialLength(_ length: TrialLength) { trialLength = length }
     func clearGrantDate() {
         grantDate = nil
+        grantZone = nil
         termsCohort = nil
         dayLedger = nil
         trialLength = nil

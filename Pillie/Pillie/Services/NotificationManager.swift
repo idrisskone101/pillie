@@ -304,6 +304,7 @@ final class NotificationManager {
                 supplyReminderEnabled: store.supplyReminderEnabled,
                 newPackNudge: store.newPackNudge,
                 trialGrantDate: SubscriptionManager.shared.trialGrantDate,
+                trialGrantZone: SubscriptionManager.shared.trialGrantZone,
                 hasEntitlement: SubscriptionManager.shared.hasEntitlement,
                 trialCohort: blocking.hasAppsSelected ? .blockerConfigured : .reminderOnly,
                 trialEndTerms: SubscriptionManager.shared.trialEndTerms,

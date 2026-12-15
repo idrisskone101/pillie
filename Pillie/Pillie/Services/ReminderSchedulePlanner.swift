@@ -150,6 +150,8 @@ struct ReminderSchedulePlanner {
         /// expiry warnings and the day-15 expiry-day notice (#168); `nil` when no
         /// trial was ever granted.
         let trialGrantDate: Date?
+        /// The time zone the trial was granted in, when it was recorded.
+        var trialGrantZone: String? = nil
         /// The raw Plus entitlement — NOT `hasPlusAccess`, which is true during the
         /// trial itself. Entitled users get no trial notices: a mid-trial purchase
         /// replans and the pending notices fall out as stale.
@@ -206,6 +208,7 @@ struct ReminderSchedulePlanner {
             guard !hasEntitlement, let trialGrantDate else { return nil }
             return ReverseTrialClock(
                 grantDate: trialGrantDate,
+                grantZone: trialGrantZone,
                 schedule: trialSchedule,
                 lived: trialLivedDays,
                 fullDays: trialLength.fullDays

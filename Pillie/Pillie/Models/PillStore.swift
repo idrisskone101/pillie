@@ -1940,6 +1940,9 @@ class PillStore {
         protocolChangeVersion &+= 1
         syncTodayTakenToAppGroup()
         scheduleDoseWindowRefresh(after: liveDay)
+        // A follow-up or a new pack nudge is pinned to the old zone's offset, and every
+        // pending reminder carries the old zone's day. Plan them again for this zone.
+        if movedTimeZone { scheduleNotificationResync() }
     }
 
     /// A time zone change while Pillie stays resident: the stored days and the

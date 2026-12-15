@@ -18,6 +18,11 @@ import Foundation
 /// weeks freeze the badge with Plus Access left on.
 struct ReverseTrialClock: Equatable {
     let grantDate: Date
+    /// The time zone the trial was granted in. The trial counts from the grant's
+    /// date there, so travel never moves its last day. Nil on a grant saved
+    /// before the zone was recorded: that one counts from the grant moment's
+    /// date wherever the phone is.
+    var grantZone: String? = nil
     /// Counts the days from `lived.since` on, or from the grant when nil.
     let schedule: ActiveDaySchedule
     /// Days counted under earlier pack rhythms.
@@ -27,11 +32,13 @@ struct ReverseTrialClock: Equatable {
 
     init(
         grantDate: Date,
+        grantZone: String? = nil,
         schedule: ActiveDaySchedule = .everyCalendarDay,
         lived: TrialLivedDays? = nil,
         fullDays: Int = TrialLength.fourteenDays.fullDays
     ) {
         self.grantDate = grantDate
+        self.grantZone = grantZone
         self.schedule = schedule
         self.lived = lived
         self.fullDays = fullDays
@@ -46,7 +53,7 @@ struct ReverseTrialClock: Equatable {
     /// cannot be found within `maximumWalkDays`, fall back to today's
     /// calendar-day expiry so Plus Access cannot stay on forever.
     func expiryMoment(calendar: Calendar) -> Date {
-        let grantDay = calendar.startOfDay(for: grantDate)
+        let grantDay = grantDay(calendar: calendar)
         guard let firstFullDay = calendar.date(byAdding: .day, value: 1, to: grantDay) else {
             return grantDay
         }
@@ -149,8 +156,13 @@ struct ReverseTrialClock: Equatable {
         return calendar.date(bySettingHour: 12, minute: 0, second: 0, of: grantDay) ?? grantDay
     }
 
+    /// Local midnight of the date the trial was granted on.
+    private func grantDay(calendar: Calendar) -> Date {
+        StoredDay.day(of: grantDate, writtenIn: grantZone, calendar: calendar)
+    }
+
     private func isCountedDay(_ date: Date, calendar: Calendar) -> Bool {
-        calendar.isDate(date, inSameDayAs: grantDate)
+        calendar.isDate(date, inSameDayAs: grantDay(calendar: calendar))
             || schedule.isActiveDay(date, calendar: calendar)
     }
 }

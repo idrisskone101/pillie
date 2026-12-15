@@ -36,6 +36,10 @@ final class TrialGrantStoreTests: XCTestCase {
             accuracy: 0.001,
             "\(name): should round-trip the grant date"
         )
+        XCTAssertNil(store.loadGrantZone(), "\(name): cleared grant zone should be empty")
+        store.saveGrantZone("America/Toronto")
+        store.saveGrantZone("Europe/Paris")
+        XCTAssertEqual(store.loadGrantZone(), "Europe/Paris", "\(name): should keep the last grant zone saved")
         store.saveTermsCohort(.preCutover)
         XCTAssertEqual(
             store.loadTermsCohort(),
@@ -77,6 +81,7 @@ final class TrialGrantStoreTests: XCTestCase {
         // Clear empties it again.
         store.clearGrantDate()
         XCTAssertNil(store.loadGrantDate(), "\(name): clear should remove the grant")
+        XCTAssertNil(store.loadGrantZone(), "\(name): clear should remove the grant zone")
         XCTAssertNil(store.loadTermsCohort(), "\(name): clear should remove the cohort")
         XCTAssertNil(store.loadDayLedger(), "\(name): clear should remove the day ledger")
         XCTAssertNil(store.loadTrialLength(), "\(name): clear should remove the trial length")

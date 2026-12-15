@@ -26,6 +26,10 @@ final class SubscriptionManager: NSObject {
     /// The persisted Reverse Trial grant moment, if any (Keychain-backed).
     private(set) var trialGrantDate: Date?
 
+    /// The time zone the trial was granted in. The trial counts from the grant's
+    /// date there, so travel never moves its last day.
+    private(set) var trialGrantZone: String?
+
     /// The pack rhythm and lived days of an active-day trial. A calendar-day
     /// trial has none and the clock counts every calendar day.
     private var trialDayLedger: TrialDayLedger?
@@ -222,6 +226,7 @@ final class SubscriptionManager: NSObject {
     private override init() {
         super.init()
         trialGrantDate = trialGrantStore.loadGrantDate()
+        trialGrantZone = Self.grantZone(in: trialGrantStore, hasGrant: trialGrantDate != nil)
         trialDayLedger = trialGrantStore.loadDayLedger()
         trialDayRule = trialGrantStore.loadDayRule() ?? TrialDayRule.stored() ?? .calendarDays
         trialLength = trialGrantStore.loadTrialLength() ?? .fourteenDays
@@ -243,6 +248,7 @@ final class SubscriptionManager: NSObject {
         return PlusAccessState(
             hasEntitlement: hasEntitlement,
             trialGrantDate: trialGrantDate,
+            trialGrantZone: trialGrantZone,
             schedule: ledger?.schedule ?? .everyCalendarDay,
             trialLivedDays: ledger?.lived,
             trialLength: trialLength
@@ -341,6 +347,7 @@ final class SubscriptionManager: NSObject {
         trialGrantStore.saveTrialLength(length)
         trialGrantStore.saveGrantDate(now)
         trialGrantDate = now
+        recordTrialGrantZone()
         trialTermsCohort = assignedCohort
         trialLength = length
         startTrialDayLedger()
@@ -356,6 +363,22 @@ final class SubscriptionManager: NSObject {
 
     /// A new grant counts from its grant day. Only an active-day install keeps
     /// the rhythm `updateActiveDaySchedule` staged; a calendar-day grant has no ledger.
+    private func recordTrialGrantZone() {
+        let zone = Calendar.current.timeZone.identifier
+        trialGrantStore.saveGrantZone(zone)
+        trialGrantZone = zone
+    }
+
+    /// The stored grant zone. A grant saved before the zone was recorded takes the
+    /// zone the phone is in now, so its date holds from here on.
+    private static func grantZone(in store: TrialGrantStoring, hasGrant: Bool) -> String? {
+        guard hasGrant else { return nil }
+        if let stored = store.loadGrantZone() { return stored }
+        let zone = Calendar.current.timeZone.identifier
+        store.saveGrantZone(zone)
+        return zone
+    }
+
     private func startTrialDayLedger() {
         switch trialDayRule {
         case .activeDays:
@@ -758,6 +781,7 @@ final class SubscriptionManager: NSObject {
     func setTrialGrantStoreForTesting(_ store: TrialGrantStoring) {
         trialGrantStore = store
         trialGrantDate = store.loadGrantDate()
+        trialGrantZone = Self.grantZone(in: store, hasGrant: trialGrantDate != nil)
         trialDayLedger = store.loadDayLedger()
         trialDayRule = store.loadDayRule() ?? .calendarDays
         trialLength = store.loadTrialLength() ?? .fourteenDays
@@ -800,9 +824,11 @@ final class SubscriptionManager: NSObject {
                 ?? HardPaywallPolicy.cohort(forTrialGrantedAt: date)
             trialGrantStore.saveTermsCohort(cohort)
             trialGrantStore.saveGrantDate(date)
+            recordTrialGrantZone()
             trialTermsCohort = cohort
         } else {
             trialGrantStore.clearGrantDate()
+            trialGrantZone = nil
             trialTermsCohort = nil
             trialLength = .fourteenDays
         }
