@@ -6,8 +6,7 @@
 //  always-available Settings support channel opens a `mailto:` composer to Pillie
 //  support with an intent-specific subject. The subject strings are mechanical and
 //  stable — inbox filters depend on them — while the warm row labels live in the UI
-//  and may change freely. Modeled on `FeedbackEscapeHatchTests`, which pins the
-//  distinct, prompt-driven negative-path contract this must never touch.
+//  and may change freely.
 //
 
 import XCTest

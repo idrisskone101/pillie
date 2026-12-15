@@ -3,9 +3,9 @@
 //  Pillie
 //
 //  Issue #165 (Reverse Trial 6/10 / ADR 0007): grant the Reverse Trial to the
-//  existing base on first launch after the introducing update. Mirrors
-//  `ReviewPromptEligibility`: a pure value-type classifier that decides whether
-//  this launch grants the trial and shows the one-time announcement sheet.
+//  existing base on first launch after the introducing update. A pure value-type
+//  classifier that decides whether this launch grants the trial and shows the
+//  one-time announcement sheet.
 //
 
 import Foundation

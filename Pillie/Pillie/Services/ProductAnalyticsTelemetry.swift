@@ -1055,15 +1055,6 @@ struct ProductAnalyticsTelemetry {
     track(.newPackOrCycleStarted, source: .home)
   }
 
-  // MARK: - Home Review Prompt (#132 / #133)
-  //
-  // The Sentiment Gate captures only its lifecycle — shown / positive / negative /
-  // dismissed. All four are flat and property-free: the contraception method, the
-  // Streak value, the appearance ordinal, and the feedback email text are never
-  // attached (PRD #132 / ADR 0001/0004). There is no payload field for any of them, so
-  // none can leak; the Native Review Request firing and Feedback Escape Hatch text are
-  // never reported beyond this coarse funnel signal.
-
   static let earlyGiftRowViewedDayKey = "pillie_analytics_early_gift_row_viewed_day"
 
   func earlyGiftViewed(_ mode: EarlyGiftContent.Mode) {
@@ -1097,20 +1088,16 @@ struct ProductAnalyticsTelemetry {
     track(.earlyGiftRowTapped, source: .home)
   }
 
-  func reviewPromptShown() {
-    track(.reviewPromptShown, source: .home)
+  // MARK: - Reviews (ADR 0010)
+
+  /// Pillie called Apple's review prompt. Apple decides whether it shows, and never says.
+  func reviewRequested(_ moment: ReviewAsk.Moment) {
+    analytics.track(.reviewRequested, reviewMoment: moment, isPlus: isPlus())
   }
 
-  func reviewPromptPositiveTapped() {
-    track(.reviewPromptPositiveTapped, source: .home)
-  }
-
-  func reviewPromptNegativeTapped() {
-    track(.reviewPromptNegativeTapped, source: .home)
-  }
-
-  func reviewPromptDismissed() {
-    track(.reviewPromptDismissed, source: .home)
+  /// `source` is `settings` or `whatsNew`.
+  func ratePillieTapped(source: AnalyticsSource) {
+    track(.ratePillieTapped, source: source)
   }
 
   // MARK: - Open Line (#152 / #153)

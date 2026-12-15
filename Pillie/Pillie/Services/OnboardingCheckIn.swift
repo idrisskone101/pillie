@@ -6,8 +6,8 @@
 import Foundation
 
 /// The dose or task an onboarding pick logged. It answers a setup question rather than
-/// being a check-in made in the app, so the Review Prompt never counts it on its own
-/// (ADR 0005). Onboarding completion clears the pick's other keys but keeps this one.
+/// being a check-in made in the app, so the review ask never counts it on its own
+/// (ADR 0010). Onboarding completion clears the pick's other keys but keeps this one.
 enum OnboardingCheckIn {
     static let dayKey = "pillie_onboarding_check_in_day"
     static let timeZoneKey = "pillie_onboarding_check_in_time_zone"
@@ -25,19 +25,12 @@ enum OnboardingCheckIn {
 }
 
 extension PillStore {
-    /// The Review Prompt decision Home shows: a streak made only of the onboarding
-    /// check-in waits for a check-in made in the app.
-    func homeReviewPromptDecision(
-        higherPriorityCardShowing: Bool,
-        defaults: UserDefaults = .standard
-    ) -> ReviewPromptEligibility.Decision {
-        let decision = reviewPromptDecision(higherPriorityCardShowing: higherPriorityCardShowing)
-        guard decision == .show,
-              completedTaskStreak == 1,
-              let checkInDay = OnboardingCheckIn.day(in: defaults),
-              statusForDate(checkInDay) == .taken,
-              doseRecord(from: checkInDay, to: today).taken == 1
-        else { return decision }
-        return .suppressed(.ineligibleStreak)
+    /// The streak reached the method's threshold for the review ask. A streak made only of the
+    /// onboarding check-in waits for a check-in made in the app.
+    func reviewAskStreakIsReady(defaults: UserDefaults = .standard) -> Bool {
+        let streak = completedTaskStreak
+        guard streak >= ReviewAsk.streakThreshold(for: pack.method) else { return false }
+        guard streak == 1, let checkInDay = OnboardingCheckIn.day(in: defaults) else { return true }
+        return !(statusForDate(checkInDay) == .taken && doseRecord(from: checkInDay, to: today).taken == 1)
     }
 }

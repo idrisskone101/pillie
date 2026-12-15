@@ -17,8 +17,8 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
 - `today-slot` shows the first strip that applies, in `HomeStrip.first`
   order (ENG-264): "Reminders are off" (`#homeRemindersOffStrip`, only while
   notifications were refused before the first reminder), Plus setup, "App
-  blocking isn't set up", "App blocking is off" (Plus ended), the review
-  prompt. Never two at once. There is no supply strip: every card starts its
+  blocking isn't set up", "App blocking is off" (Plus ended). Never two at
+  once. There is no supply strip: every card starts its
   new pack or cycle from its own button (ENG-256, ENG-267). Every strip is one
   `HomeStripRow` (board "A2 · States and modules"): a round mark, a title, one
   line, one action. A strip fades where it stands while the card moves into or
@@ -112,9 +112,16 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   Access ends for a user who had saved blocker config. Persistent, no dismissal.
 - `today-refill-banner` no longer shows on Home: a finished pack or cycle
   restarts from its card's button (ENG-256, ENG-267).
-- `today-review-prompt` shows `homeReviewPromptCard` once an unbroken Streak
-  clears the method-aware threshold and no higher-priority card is showing;
-  it can be soft-dismissed.
+- `today-review-ask` has no card on Home (ADR 0010). Apple's review prompt
+  asks on its own at three moments, each once per install and at least 14
+  days after the last: the gift's thank-you closed, a check-in on Home that
+  brings the streak to the method's threshold (pill 3, patch 1, ring 2), and
+  a check-in on Home the day after the first seed went in. It asks only once
+  nothing has covered the screen for two seconds: the shake screen's way back
+  and the What's New panel hold it. Debug builds ask only after
+  `/review-ask` armed them; the invisible `#reviewAskDebug` marker then reads
+  "Review ask: armed", "waiting", a moment (`gift_claimed`, `early_streak`,
+  `first_seed`), "none" or "gave up".
 - `today-trial-indicator` shows `#trialIndicator` during an active Reverse
   Trial and opens `TrialStatusSheet`. It reads a plain countdown ("14 days
   left") until blocking is on, then "Plus is on · …".
@@ -237,14 +244,23 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   stands in for finishing onboarding with blocking on. Proves the strip reads
   1 of 3 and the sheet checks Blocking but not Reminders, since the default
   follow-up nudges are not a choice the user made.
-- `flows/today-review-prompt.flow` — `/review-prompt` seeds an eligible
-  Streak. The flow dismisses the blocking card first (it always renders on
-  a fresh, unconfigured pack and outranks the review ask) before proving
-  `homeReviewPromptCard`, then dismisses it.
+- `flows/today-review-ask.flow` — `/review-ask?streak=2` seeds a free pill
+  user two days in. Proves the old card's title is gone, then one check-in
+  on Home asks for `early_streak` and shoots Apple's sheet over Home.
+- `flows/today-review-ask-gap.flow` — the streak asked 13 days ago and a
+  sample garden (`/garden?days=12`) holds plants from before today: a Plus
+  check-in through the shake screen asks nothing. With the ask moved to 14
+  days ago, undo and check in again: the seed asks.
+- `flows/today-review-ask-seed.flow` — pins the clock, plants a daisy in a
+  fresh garden and checks in the same day: nothing asks. The next day's
+  check-in asks for `first_seed`.
+- `flows/today-review-ask-gift.flow` — claims the early gift, lets What's New
+  become due, and closes the thank-you. The panel holds the ask (a shot 3 s
+  in shows no sheet); closing it asks for `gift_claimed`.
 - `flows/today-slot-strips.flow` — every strip in the slot on real Home, one
   at a time (ENG-264): "App blocking isn't set up" (`/plus-home`, also in
   German and Japanese), Plus setup over blocking
-  (`/trial-activation-hub`), the review prompt after the blocking X, "App
+  (`/trial-activation-hub`), "App
   blocking is off" (`/trial-end-paywall?terms=soft&cohort=blocker&picks=4,2`,
   then the wall's close button). A patch cycle that has run out
   (`/routine-day?method=patch&day=28`, then one day later) shows no strip:
@@ -493,9 +509,9 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   whenever it needs the blocking card in its default (not dismissed) state.
   A Plus flow that taps the X and then moves the clock to a later day with
   something late or missed gets the card back once.
-- The slot shows one strip. The Review Prompt card is last in
-  `HomeStrip.first`, so dismiss the blocking card (and finish or leave the
-  trial's Plus setup) first or the review card never renders.
+- The review ask's marker reads the last calm moment only. Re-open
+  `/review-ask` (it resets the marker to "armed") before a second check-in
+  in the same flow if a wait could match the earlier result.
 - `/trial-eve-of-break` and `/trial-break-week` are about the pill pack's
   break week (hormone-active vs. placebo days), not the trial clock. The
   trial counts 14 calendar days, so the break week does not pause it. Don't

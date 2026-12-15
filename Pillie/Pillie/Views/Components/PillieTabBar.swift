@@ -216,6 +216,7 @@ private struct MainTabs: View {
     @Environment(PillStore.self) private var store
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.reviewAsk) private var reviewAsk
     private let performanceTier = PerformanceTier.current
 
     /// The garden's tab shows unless the garden is off. A locked garden keeps it.
@@ -356,6 +357,7 @@ private struct MainTabs: View {
                 .ignoresSafeArea(.container, edges: .bottom)
                 .font(.pillieBody())
                 .environment(\.tabCapsule, tabCapsule)
+                .environment(\.reviewAsk, reviewAsk)
                 .environment(store)
                 .environment(garden)
                 .modelContainer(modelContext.container)

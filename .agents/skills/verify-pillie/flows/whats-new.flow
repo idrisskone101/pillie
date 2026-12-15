@@ -103,7 +103,7 @@ wait id historyMonthTitle 10
 shot routed-to-history
 
 openurl pillie://debug/trial-clear
-openurl pillie://debug/review-prompt?lang=en
+openurl "pillie://debug/review-ask?streak=6&lang=en"
 wait text Today 15
 openurl pillie://debug/whats-new?release=plus
 wait id whatsNewTile.sounds 10

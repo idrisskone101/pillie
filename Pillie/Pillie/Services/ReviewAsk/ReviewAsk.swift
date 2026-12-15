@@ -26,6 +26,14 @@ nonisolated enum ReviewAsk {
         case firstSeed = "first_seed"
     }
 
+    /// What may ask, once the screen is at rest. Sent through `\.reviewAsk`.
+    nonisolated enum CalmMoment {
+        /// A check-in logged on Home.
+        case checkIn
+        /// The gift's thank-you closed after a claim.
+        case giftThanked
+    }
+
     nonisolated struct Ledger: Codable, Equatable {
         /// When each moment asked. A moment asks once per install, ever.
         var asked: [Moment: Date] = [:]
@@ -93,5 +101,18 @@ nonisolated enum ReviewAsk {
             return nil
         }
         return Moment.allCases.first { ready.contains($0) && ledger.asked[$0] == nil }
+    }
+}
+
+extension ReviewAsk {
+    /// The moments whose condition holds now. Read when the ask runs, so a check-in undone while
+    /// the screen settled asks nothing.
+    @MainActor
+    static func ready(ledger: Ledger, store: PillStore) -> Set<Moment> {
+        var ready: Set<Moment> = []
+        if ledger.giftThanked { ready.insert(.giftClaimed) }
+        if store.reviewAskStreakIsReady() { ready.insert(.earlyStreak) }
+        if GardenStore.savedGardenHasLivingPlant(plantedBefore: DayStamp(store.today)) { ready.insert(.firstSeed) }
+        return ready
     }
 }

@@ -1,0 +1,18 @@
+# ADR 0010: Home has no "Enjoying Pillie?" card. The check-in that brings a pill streak to 3
+# asks Apple's review prompt once nothing has covered the screen for two seconds.
+# Debug builds ask only while armed: /review-ask arms them, and the invisible marker
+# `reviewAskDebug` reads "Review ask: <what the last calm moment did>".
+# A free user, so the check-in logs at once with no shake screen.
+fresh
+launch
+wait text "Get started" 15
+openurl "pillie://debug/review-ask?streak=2&lang=en"
+wait id homeTakeButton 15
+wait label "Review ask: armed" 10
+expect-not text "Enjoying Pillie?"
+shot home-without-the-card
+
+tap --id homeTakeButton
+wait id homeUndoButton 15
+wait label "Review ask: early_streak" 20
+shot review-sheet-over-home

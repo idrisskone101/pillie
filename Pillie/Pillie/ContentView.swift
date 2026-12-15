@@ -482,6 +482,7 @@ struct ContentView: View {
         }
       }
       .font(.pillieBody())
+      .reviewAsk()
 
       // Splash screen overlay
       if isLoading {
@@ -636,7 +637,7 @@ struct ContentView: View {
       || subscriptionManager.earlyGiftWallIsUp
       || rootCommerceGate == .verifyingAccess
       || trialEndPaywallIsDue
-      || Self.rootIsPresenting
+      || UIApplication.shared.rootIsPresenting
   }
 
   /// Mirrors Home's auto-present decision. Unresolved commerce state counts
@@ -704,7 +705,7 @@ struct ContentView: View {
       manager.startEarlyGift()
     }
     guard earlyGiftOfferIsDue, !showEarlyGiftOffer else { return }
-    guard whatsNew == nil, !showUpdateTrialAnnouncement, !Self.rootIsPresenting else {
+    guard whatsNew == nil, !showUpdateTrialAnnouncement, !UIApplication.shared.rootIsPresenting else {
       retryEarlyGiftOfferSoon()
       return
     }
@@ -731,14 +732,6 @@ struct ContentView: View {
       earlyGiftRetryScheduled = false
       evaluateEarlyGift()
     }
-  }
-
-  /// Home presents its sheets and covers from inside the tab panes, and they
-  /// all land on the window's root controller: the one place to ask.
-  private static var rootIsPresenting: Bool {
-    UIApplication.shared.connectedScenes
-      .compactMap { ($0 as? UIWindowScene)?.keyWindow?.rootViewController }
-      .contains { $0.presentedViewController != nil }
   }
 
   private func handoffFromProtectionPlanIntro() {
