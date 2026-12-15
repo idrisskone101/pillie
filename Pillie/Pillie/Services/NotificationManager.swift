@@ -238,6 +238,7 @@ final class NotificationManager {
     /// It logs what Home's button would: the live day's dose, or a missed patch or
     /// ring task still open for catch-up. A reminder whose window has closed logs nothing.
     func completeReminder(store: PillStore, dueDate: Date) {
+        store.refreshDayContextIfNeeded()
         let calendar = Calendar.current
         let dueDay = calendar.startOfDay(for: dueDate)
         let dueEpoch = Int(dueDay.timeIntervalSince1970)
@@ -245,7 +246,9 @@ final class NotificationManager {
 
         let logged: Bool
         if calendar.isDate(dueDay, inSameDayAs: store.today) {
-            store.markActionAsTaken(on: dueDay)
+            if !wasTaken {
+                store.markActionAsTaken(on: dueDay)
+            }
             logged = !wasTaken && store.statusForDate(dueDay) == .taken
         } else if let catchUp = store.openCatchUp, calendar.isDate(catchUp.date, inSameDayAs: dueDay) {
             store.logCatchUp()
