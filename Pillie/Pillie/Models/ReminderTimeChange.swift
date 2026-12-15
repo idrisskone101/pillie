@@ -10,7 +10,7 @@ import Foundation
 /// and a missed one never reopens because the reminder moved. A day never opens
 /// in the past: if the new time has already passed today, it starts tomorrow.
 struct ReminderTimeChange: Codable, Equatable {
-    struct Time: Codable, Equatable, Comparable {
+    struct Time: Codable, Hashable, Comparable {
         let hour: Int
         let minute: Int
 

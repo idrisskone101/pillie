@@ -115,7 +115,6 @@ enum HomeStrip: Equatable {
     case blockingSetup(BlockingStatusCardContent)
     /// Plus ended with apps still picked.
     case protectionOff(ProtectionOffCardContent)
-    case reviewPrompt(ReviewPromptCardContent)
 
     /// The first strip that applies. The argument order is the priority order.
     /// The first reminder is not a strip: it lives in the card's tag (ENG-256).
@@ -125,16 +124,14 @@ enum HomeStrip: Equatable {
         earlyGift: EarlyGiftHomeContent? = nil,
         plusSetup: PlusSetupProgress?,
         blockingSetup: BlockingStatusCardContent?,
-        protectionOff: ProtectionOffCardContent?,
-        reviewPrompt: @autoclosure () -> ReviewPromptCardContent?
+        protectionOff: ProtectionOffCardContent?
     ) -> HomeStrip? {
         if remindersOff { return .remindersOff }
         if let reminderTravel { return .reminderTravel(reminderTravel) }
         if let earlyGift { return .earlyGift(earlyGift) }
         if let plusSetup { return .plusSetup(plusSetup) }
         if let blockingSetup { return .blockingSetup(blockingSetup) }
-        if let protectionOff { return .protectionOff(protectionOff) }
-        return reviewPrompt().map { .reviewPrompt($0) }
+        return protectionOff.map { .protectionOff($0) }
     }
 
     /// What a strip asks Home to do. Home owns the sheets and covers they open.
@@ -146,10 +143,6 @@ enum HomeStrip: Equatable {
         case protectionOffPrimary
         case blockingSetupPrimary
         case blockingSetupDismiss
-        case reviewPositive
-        case reviewNegative
-        case reviewDismiss
-        case reviewShown
     }
 }
 

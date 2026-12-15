@@ -117,10 +117,9 @@ enum DebugQA {
             SubscriptionManager.shared.debugOverrideTrialGrantDate(nil)
             UserDefaults.standard.removeObject(forKey: ExistingUserTrialGrant.handledStorageKey)
             AppBlockingManager.shared.debugBlockerConfiguredOverride = nil
-        case .reviewPrompt:
-            completeOnboarding(selectedFreePlan: true)
-            SubscriptionManager.shared.setPlusForTesting(false)
-            store.seedReviewPromptEligibleStreak()
+        case .reviewAsk:
+            ReviewAskDebug.arm()  // with nothing asked yet
+            seedReviewAskStreak(2, plus: false, store: store)
         case .clearTrial:
             UserDefaults.standard.removeObject(forKey: TrialExpiredEvent.firedStorageKey)
             UserDefaults.standard.removeObject(forKey: TrialExpiryWarningDelivery.sentDaysStorageKey)
@@ -162,6 +161,23 @@ enum DebugQA {
         default:
             store.replacePacks(with: [pack(days: 16, missed: [3, 9])])
         }
+    }
+
+    /// `pillie://debug/review-ask?streak=N`: an onboarded pill user with `days` taken before today
+    /// and today due, so one check-in on Home makes a streak of `days + 1`.
+    static func applyReviewAsk(streak days: Int, plus: Bool, store: PillStore) {
+        seedReviewAskStreak(days, plus: plus, store: store)
+        reconcile(store: store)
+        NotificationCenter.default.post(name: .pillieDebugQADidApply, object: nil)
+    }
+
+    private static func seedReviewAskStreak(_ days: Int, plus: Bool, store: PillStore) {
+        completeOnboarding(selectedFreePlan: !plus)
+        SubscriptionManager.shared.setPlusForTesting(plus)
+        store.replacePacks(with: [
+            DebugPackHistoryPlan(startDaysAgo: days, pastStatuses: Array(repeating: .taken, count: days)),
+        ])
+        store.setStreakResetDateForTesting(nil)
     }
 
     static func applyRoutineDay(_ method: ContraceptiveMethod, cycleDay: Int, store: PillStore) {
@@ -422,7 +438,7 @@ enum DebugQAScenario: String, CaseIterable, Identifiable {
     case trialExpiredGrandfatherReturning
     case plusSubscriber
     case existingUserTrialAnnouncement
-    case reviewPrompt
+    case reviewAsk
     case clearTrial
 
     var id: String { rawValue }
@@ -438,7 +454,7 @@ enum DebugQAScenario: String, CaseIterable, Identifiable {
         case .trialExpiredGrandfatherBlocker, .trialExpiredGrandfatherReminder,
              .trialExpiredGrandfatherReturning:
             return .trialGrandfather
-        case .plusSubscriber, .existingUserTrialAnnouncement, .reviewPrompt, .clearTrial:
+        case .plusSubscriber, .existingUserTrialAnnouncement, .reviewAsk, .clearTrial:
             return .other
         }
     }
@@ -462,7 +478,7 @@ enum DebugQAScenario: String, CaseIterable, Identifiable {
         case .trialExpiredGrandfatherReturning: return "Expired dismissible paywall (returning)"
         case .plusSubscriber: return "Plus subscriber home"
         case .existingUserTrialAnnouncement: return "Existing-user trial announcement"
-        case .reviewPrompt: return "Review prompt card"
+        case .reviewAsk: return "Review ask, one check-in away"
         case .clearTrial: return "Clear trial grant"
         }
     }
@@ -503,8 +519,8 @@ enum DebugQAScenario: String, CaseIterable, Identifiable {
             return "Paid Plus, onboarding complete."
         case .existingUserTrialAnnouncement:
             return "Onboarded free user, no grant — relaunch to announce."
-        case .reviewPrompt:
-            return "Unbroken streak so the Home review card appears."
+        case .reviewAsk:
+            return "Free pill user, 2 days taken. Check in on Home and Apple's review sheet asks."
         case .clearTrial:
             return "Remove Keychain grant and expiry flags."
         }

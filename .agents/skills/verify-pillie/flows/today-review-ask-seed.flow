@@ -1,0 +1,38 @@
+# ADR 0010: the first seed asks the day after it went in, at that day's check-in on Home.
+# A check-in on the day of planting asks nothing. The clock is pinned so the day is known.
+# The last line unpins it.
+fresh
+launch
+wait text "Get started" 15
+openurl pillie://debug/fixed-now?at=2026-09-15T15:00:00Z
+openurl "pillie://debug/review-ask?streak=0&plus=1&lang=en"
+wait id homeTakeButton 15
+openurl "pillie://debug/garden?switch=on&reset=1"
+wait id gardenSeedChip 15
+tap --id gardenSeeds
+wait id seedTile.daisy 10
+tap --id seedTile.daisy
+wait id seedMenuPlant 10
+tap --id seedMenuPlant
+gone id seedMenu 10
+wait id gardenCancelCarry 10
+tap --id gardenPot2
+wait label "Daisy, Seed" 10
+
+tap --id tabBarToday
+tap --id homeTakeButton
+wait id shakeTapToConfirmFallback 15
+tap --id shakeTapToConfirmFallback
+wait id homeUndoButton 15
+wait label "Review ask: none" 20
+shot planted-today-nothing-asks
+
+openurl pillie://debug/fixed-now?at=2026-09-16T15:00:00Z
+wait id homeTakeButton 15
+tap --id homeTakeButton
+wait id shakeTapToConfirmFallback 15
+tap --id shakeTapToConfirmFallback
+wait id homeUndoButton 15
+wait label "Review ask: first_seed" 20
+shot day-after-the-seed-asks
+openurl pillie://debug/fixed-now?at=off

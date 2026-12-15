@@ -1,0 +1,31 @@
+# ADR 0010: two weeks between automatic asks. The streak asked 13 days ago and a plant from
+# before today is waiting: a check-in asks nothing. Once that ask is 14 days old, the next
+# check-in asks for the seed. A Plus user, so each check-in goes through the shake screen
+# and the ask waits for the card's way back.
+fresh
+launch
+wait text "Get started" 15
+openurl "pillie://debug/review-ask?streak=0&plus=1&asked=early_streak:13&lang=en"
+wait id homeTakeButton 15
+openurl "pillie://debug/garden?days=12"
+wait id gardenPot0 15
+tap --id tabBarToday
+wait id homeTakeButton 10
+
+tap --id homeTakeButton
+wait id shakeTapToConfirmFallback 15
+tap --id shakeTapToConfirmFallback
+wait id homeUndoButton 15
+wait label "Review ask: none" 20
+shot inside-the-gap-nothing-asks
+
+openurl "pillie://debug/review-ask?asked=early_streak:14"
+wait label "Review ask: armed" 10
+tap --id homeUndoButton
+wait id homeTakeButton 15
+tap --id homeTakeButton
+wait id shakeTapToConfirmFallback 15
+tap --id shakeTapToConfirmFallback
+wait id homeUndoButton 15
+wait label "Review ask: first_seed" 20
+shot after-the-gap-the-seed-asks

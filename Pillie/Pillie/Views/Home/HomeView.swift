@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import StoreKit
 
 struct HomeView: View {
     @Environment(PillStore.self) var store
@@ -15,8 +14,7 @@ struct HomeView: View {
     @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @Environment(\.requestReview) private var requestReview
-    @Environment(\.openURL) private var openURL
+    @Environment(\.reviewAsk) private var reviewAsk
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.tabCapsule) private var tabCapsule
     @State private var appeared = false
@@ -68,7 +66,6 @@ struct HomeView: View {
             }
         )
     }
-    @State private var reviewPromptShownLogged = false
     /// The card colour last drawn, so its next change can pick its motion.
     @State private var shownTone: HomeCardTone?
     /// The screen's bottom edge in global points, read once per layout for the Take button's ride.
@@ -301,26 +298,6 @@ struct HomeView: View {
         }
     }
 
-    /// Whether a higher-priority Home ask (Plus ended, blocking setup, or new pack day's
-    /// button) would show this pass. Feeds the Review Prompt's `higherPriorityCardShowing` input so the
-    /// lowest-priority rating ask yields — at most one ask per Home visit (#132).
-    private var higherPriorityCardShowing: Bool {
-        earlyGiftContent != nil || protectionOffContent != nil || blockingCardContent != nil
-            || store.isRefillDue
-    }
-
-    /// Copy + gating for the Home Review Prompt's Sentiment Gate card (#132). `nil` unless
-    /// the user has reached Review Prompt Eligibility — an unbroken Streak past the
-    /// method-aware threshold, never answered, not in cooldown or capped — and no
-    /// higher-priority card is showing. Eligibility math lives in `ReviewPromptEligibility`
-    /// and `OnboardingCheckIn` (on-device). Shown to free and Plus users alike.
-    private var reviewPromptContent: ReviewPromptCardContent? {
-        ReviewPromptCardContent.make(
-            decision: store.homeReviewPromptDecision(higherPriorityCardShowing: higherPriorityCardShowing),
-            locale: locale
-        )
-    }
-
     /// The in-trial indicator + status sheet surface (#166), or `nil` when no
     /// indicator should exist: entitled (a mid-trial purchase hides it on the
     /// next Home pass), expired, or never granted. Derived live so day counts
@@ -377,8 +354,7 @@ struct HomeView: View {
                     finished: plusSetupFinished
                 ) ? plusSetupProgress : nil,
                 blockingSetup: blockingCardContent,
-                protectionOff: protectionOffContent,
-                reviewPrompt: reviewPromptContent
+                protectionOff: protectionOffContent
             ),
             card: card,
             tone: HomeCardTone.resolve(
@@ -643,6 +619,10 @@ struct HomeView: View {
             guard !Task.isCancelled else { return }
             advanceShake(to: next.stage)
         }
+        .onChange(of: shake) { old, new in
+            // A check-in made under the shake screen, once the card has landed back on Home.
+            if new == .idle, old.keepsCoral { reviewAsk(.checkIn) }
+        }
         #if DEBUG || PILLIE_FRAME_PROBE
         .onReceive(NotificationCenter.default.publisher(for: .pillieShakeProbe)) { note in
             switch note.object as? String {
@@ -766,18 +746,6 @@ struct HomeView: View {
             handleBlockingCardAction()
         case .blockingSetupDismiss:
             dismissBlockingCard()
-        case .reviewPositive:
-            handleReviewPromptPositive()
-        case .reviewNegative:
-            handleReviewPromptNegative()
-        case .reviewDismiss:
-            withAnimation(unifiedStateTransition) {
-                store.softDismissReviewPrompt()
-            }
-        case .reviewShown:
-            guard !reviewPromptShownLogged else { return }
-            reviewPromptShownLogged = true
-            ProductAnalyticsTelemetry.live.reviewPromptShown()
         }
     }
 
@@ -836,6 +804,8 @@ struct HomeView: View {
         guard logged else { return }
         ProductAnalyticsTelemetry.live.todayActionCompleted(source: source)
         StreakChangeReport.record(store, reason: .logged)
+        // Under the shake screen the review ask waits for the card's way back to end.
+        if !shake.isActive { reviewAsk(.checkIn) }
     }
 
     // MARK: - Shake screen (ENG-266)
@@ -914,32 +884,6 @@ struct HomeView: View {
         var transaction = Transaction()
         transaction.disablesAnimations = true
         withTransaction(transaction, body)
-    }
-
-    /// Positive Sentiment Gate response: fire Apple's Native Review Request immediately
-    /// (the system sheet animates over the card) and permanently suppress the prompt in
-    /// the same action. Pillie never waits to confirm the sheet appeared or that a rating
-    /// was left — every fire is best-effort (#132 / ADR 0005).
-    private func handleReviewPromptPositive() {
-        requestReview()
-        withAnimation(unifiedStateTransition) {
-            store.recordReviewPromptAnswered()
-        }
-        ProductAnalyticsTelemetry.live.reviewPromptPositiveTapped()
-    }
-
-    /// Negative Sentiment Gate response: open the Feedback Escape Hatch — a pre-filled,
-    /// pre-addressed Mail composer to Pillie support — and permanently suppress the
-    /// prompt. A device with no Mail account is tolerated (the prompt is still marked
-    /// answered) and never blocked on. The feedback text is private and never reported.
-    private func handleReviewPromptNegative() {
-        if let mailURL = FeedbackEscapeHatch.mailURL(locale: locale) {
-            openURL(mailURL)
-        }
-        withAnimation(unifiedStateTransition) {
-            store.recordReviewPromptAnswered()
-        }
-        ProductAnalyticsTelemetry.live.reviewPromptNegativeTapped()
     }
 
     private func startNewPackOrCycle() {

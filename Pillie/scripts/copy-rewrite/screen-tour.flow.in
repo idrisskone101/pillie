@@ -156,16 +156,7 @@ tap --id trialIndicator
 wait id trialKeepPlus
 shot trial-activation-hub
 
-defaults homeBlockingStatusCardDismissed -bool true
-launch -AppleLanguages "({{lang}})" -AppleLocale {{lang}}
-wait id developerMenuAvatarButton 15
-openurl "pillie://debug/review-prompt?lang={{lang}}"
-wait id homeReviewPromptCard 15
-gesture scroll-down
-shot home-review-prompt
-
 # Prices come from StoreKit, not the string catalogs, so "$4.99" marks a paywall in every locale.
-defaults homeBlockingStatusCardDismissed -bool false
 launch -AppleLanguages "({{lang}})" -AppleLocale {{lang}}
 wait id developerMenuAvatarButton 15
 openurl "pillie://debug/honest-paywall?board=duringTrial&lang={{lang}}"
@@ -194,7 +185,7 @@ wait text "$4.99" 10
 shot paywall-trial-ended-returning-hard
 openurl "pillie://debug/plus-home?lang={{lang}}"
 gone text "$4.99"
-openurl "pillie://debug/review-prompt?lang={{lang}}"
+openurl "pillie://debug/review-ask?streak=6&lang={{lang}}"
 openurl "pillie://debug/intervention-seed?count=6"
 openurl "pillie://debug/trial-end-paywall?cohort=blocker&terms=hard&lang={{lang}}"
 wait text "$4.99" 15

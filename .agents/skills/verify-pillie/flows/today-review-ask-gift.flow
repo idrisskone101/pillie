@@ -1,0 +1,24 @@
+# ADR 0010: closing the gift's thank-you asks for a review once Home is at rest. The What's
+# New panel that follows the gift holds the ask until it closes. Offer codes cannot be
+# redeemed on the simulator, so claimed=1 turns Plus on 8 seconds in, as Apple would.
+launch
+openurl pillie://debug/trial-clear
+launch
+openurl pillie://debug/whats-new?version=off&seen=99.0
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+openurl "pillie://debug/review-ask?lang=en"
+openurl pillie://debug/early-gift?day=10&claimed=1&lang=en
+wait id earlyGiftThanks 20
+# Now that the gift is up, What's New may follow it.
+openurl pillie://debug/whats-new?version=off&seen=1.0
+tap --id earlyGiftThanksDone
+gone id earlyGiftThanks
+wait id whatsNewClose 15
+sleep 3
+shot whats-new-holds-the-ask
+tap --id whatsNewClose
+gone id whatsNewClose
+wait label "Review ask: gift_claimed" 20
+shot review-sheet-after-the-gift
+openurl pillie://debug/trial-clear

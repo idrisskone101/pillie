@@ -161,28 +161,6 @@ class PillStore {
             UserDefaults.standard.set(try? JSONEncoder().encode(reminderSound), forKey: Self.reminderSoundKey)
         }
     }
-    /// Whether the Home Review Prompt's Sentiment Gate has been permanently answered
-    /// (PRD #132 / ADR 0005). A positive OR negative response sets this once and the card
-    /// never returns. Default off.
-    var reviewPromptPermanentlySuppressed: Bool {
-        didSet { UserDefaults.standard.set(reviewPromptPermanentlySuppressed, forKey: Self.reviewPromptPermanentlySuppressedKey) }
-    }
-    /// When the Review Prompt card was last soft-dismissed (the close control). Starts the
-    /// 90-day cooldown so the success-gated ask only re-shows after a long while (#132).
-    var reviewPromptLastSoftDismissal: Date? {
-        didSet {
-            if let date = reviewPromptLastSoftDismissal {
-                UserDefaults.standard.set(date, forKey: Self.reviewPromptLastSoftDismissalKey)
-            } else {
-                UserDefaults.standard.removeObject(forKey: Self.reviewPromptLastSoftDismissalKey)
-            }
-        }
-    }
-    /// How many times the Review Prompt card has been soft-dismissed. The card is
-    /// permanently suppressed once this reaches the lifetime cap (#132).
-    var reviewPromptSoftDismissalCount: Int {
-        didSet { UserDefaults.standard.set(reviewPromptSoftDismissalCount, forKey: Self.reviewPromptSoftDismissalCountKey) }
-    }
     var appActivatedDate: Date? {
         didSet {
             if let date = appActivatedDate {
@@ -324,9 +302,6 @@ class PillStore {
     private static let customRetryReminderTitleKey = "pillie_custom_retry_reminder_title"
     private static let customRetryReminderBodyKey = "pillie_custom_retry_reminder_body"
     private static let reminderSoundKey = "pillie_reminder_sound"
-    private static let reviewPromptPermanentlySuppressedKey = "pillie_review_prompt_permanently_suppressed"
-    private static let reviewPromptLastSoftDismissalKey = "pillie_review_prompt_last_soft_dismissal"
-    private static let reviewPromptSoftDismissalCountKey = "pillie_review_prompt_soft_dismissal_count"
     private static let appActivatedDateKey = "pillie_app_activated_date"
     private static let streakResetDateKey = "pillie_streak_reset_date"
     private static let streakCarryKey = "pillie_streak_carry"
@@ -884,41 +859,6 @@ class PillStore {
         }
 
         return statuses
-    }
-
-    // MARK: - Home Review Prompt (#132)
-
-    /// Whether the Home Review Prompt's Sentiment Gate card shows this pass, or why it is
-    /// suppressed. `higherPriorityCardShowing` is supplied by Home (whether the Refill
-    /// or Blocking card would render) so the "one ask per visit" rule stays a pure,
-    /// tested branch rather than view logic. Streak basis is the active pack's method,
-    /// matching how `currentStreak` is counted.
-    func reviewPromptDecision(higherPriorityCardShowing: Bool) -> ReviewPromptEligibility.Decision {
-        ReviewPromptEligibility.evaluate(
-            for: ReviewPromptEligibility.State(
-                method: pack.method,
-                currentStreak: completedTaskStreak,
-                permanentlySuppressed: reviewPromptPermanentlySuppressed,
-                lastSoftDismissal: reviewPromptLastSoftDismissal,
-                softDismissalCount: reviewPromptSoftDismissalCount,
-                higherPriorityCardShowing: higherPriorityCardShowing,
-                now: PillieClock.now
-            )
-        )
-    }
-
-    /// Records that the user answered the Sentiment Gate (positive or negative). Both
-    /// answers permanently suppress the prompt — a responder is never re-asked, even after
-    /// Apple's annual quota resets.
-    func recordReviewPromptAnswered() {
-        reviewPromptPermanentlySuppressed = true
-    }
-
-    /// Soft-dismisses the Review Prompt card (the close control): starts the 90-day
-    /// cooldown and counts the appearance toward the lifetime cap.
-    func softDismissReviewPrompt() {
-        reviewPromptLastSoftDismissal = PillieClock.now
-        reviewPromptSoftDismissalCount += 1
     }
 
     // MARK: - Actions
@@ -1866,17 +1806,6 @@ class PillStore {
             .flatMap { try? JSONDecoder().decode(ReminderSoundSettings.self, from: $0) }
             ?? ReminderSoundSettings()
 
-        // Default off: set once a user answers the Review Prompt's Sentiment Gate (#133).
-        self.reviewPromptPermanentlySuppressed = defaults.bool(forKey: Self.reviewPromptPermanentlySuppressedKey)
-        // Home Review Prompt soft-dismiss lifecycle (#132) — default "never dismissed".
-        if let storedReviewDismissal = defaults.object(forKey: Self.reviewPromptLastSoftDismissalKey) as? Date,
-           Self.isValidPersistedDate(storedReviewDismissal) {
-            self.reviewPromptLastSoftDismissal = storedReviewDismissal
-        } else {
-            self.reviewPromptLastSoftDismissal = nil
-        }
-        self.reviewPromptSoftDismissalCount = defaults.object(forKey: Self.reviewPromptSoftDismissalCountKey) as? Int ?? 0
-
         let defaultMethod = resolvedPacks
             .sorted(by: { $0.packNumber < $1.packNumber })
             .last(where: { $0.isCurrent })?.method ?? .pill
@@ -2104,44 +2033,6 @@ class PillStore {
     }
 
     #if DEBUG
-    /// Seeds a fresh pill pack whose recent due actions are all taken, producing an
-    /// unbroken Streak well past the pill threshold so the Home Review Prompt's Sentiment
-    /// Gate card (#133) surfaces for simulator QA. Replaces existing packs/days and clears
-    /// permanent suppression. DEBUG-only QA shortcut — never compiled into release.
-    func seedReviewPromptEligibleStreak(days: Int = 6) {
-        try? modelContext.delete(model: PillDay.self)
-        try? modelContext.delete(model: PillPack.self)
-
-        let calendar = Calendar.current
-        let today = calendar.startOfDay(for: PillieClock.now)
-        let startDate = calendar.date(byAdding: .day, value: -days, to: today) ?? today
-
-        let pack = PillPack(
-            method: .pill,
-            pillRegimen: .twentyOneSeven,
-            startDate: startDate,
-            packNumber: 1
-        )
-        modelContext.insert(pack)
-        try? modelContext.save()
-        refreshPacks()
-        rebuildReadIndexes()
-
-        // Mark every due action from the pack start through today taken.
-        for dayOffset in stride(from: days, through: 0, by: -1) {
-            guard let date = calendar.date(byAdding: .day, value: -dayOffset, to: today) else { continue }
-            markActionAsTaken(on: date)
-        }
-
-        // Clear the full suppression lifecycle so the card reliably surfaces for QA.
-        reviewPromptPermanentlySuppressed = false
-        reviewPromptLastSoftDismissal = nil
-        reviewPromptSoftDismissalCount = 0
-        try? modelContext.save()
-        refreshPacks()
-        rebuildReadIndexes()
-    }
-
     /// Starts a fresh 21 + 7 patch or ring routine on `cycleDay` today, like onboarding, but as an
     /// established routine: no start-day grace, so an untaken task past its reminder reads late.
     func seedRoutineDay(method: ContraceptiveMethod, cycleDay: Int) {
