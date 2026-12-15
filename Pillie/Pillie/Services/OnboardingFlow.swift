@@ -368,9 +368,6 @@ enum OnboardingTrialActivationRoute: Equatable {
     /// onboarding that later lapses would leave no trial to have ended, so no wall.
     var startsTrial: Bool { self != .verifyingAccess }
 
-    /// Only a trial she will live on is counted as a trial start.
-    var countsAsTrialStart: Bool { self == .grantTrial }
-
     static func shouldGrantTrial(
         after previous: OnboardingTrialActivationRoute,
         current: OnboardingTrialActivationRoute
