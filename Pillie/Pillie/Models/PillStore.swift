@@ -949,6 +949,12 @@ class PillStore {
     }
 
     func markActionAsTaken(on date: Date) {
+        markActionAsTaken(on: date, keeping: nil)
+    }
+
+    /// `earlier` is the check-in this log puts back after its record was rebuilt, so the
+    /// day keeps the time it was really checked in.
+    private func markActionAsTaken(on date: Date, keeping earlier: DoseCheckIn?) {
         let day = startOfDaySafe(date)
         guard let snapshot = scheduleSnapshot(for: day),
               let due = snapshot.dueAction else { return }
@@ -957,7 +963,7 @@ class PillStore {
         let isToday = Calendar.current.isDate(day, inSameDayAs: liveDay)
         let wasTodayTaken = isTodayTaken
         defer { noteTodayTakenChange(from: wasTodayTaken) }
-        let checkIn = makeCheckIn(on: day)
+        let checkIn = earlier ?? makeCheckIn(on: day)
 
         upsertDayRecord(
             in: targetPack,
@@ -1622,6 +1628,7 @@ class PillStore {
         // Remember whether today was already logged so a cycle-day adjustment
         // doesn't silently undo the day's check-in.
         let hadTakenToday = isTodayTaken
+        let todaysCheckIn = checkIn(on: liveDay)
         let carry = streakCarry(before: liveDay)
 
         // 1. Adjust the pack so today = safeCycleDay.
@@ -1661,7 +1668,7 @@ class PillStore {
         if hadTakenToday,
            let snapshot = scheduleSnapshot(for: liveDay),
            snapshot.dueAction?.type.requiresUserAction == true {
-            markActionAsTaken(on: liveDay)
+            markActionAsTaken(on: liveDay, keeping: todaysCheckIn)
             persist()
         }
 

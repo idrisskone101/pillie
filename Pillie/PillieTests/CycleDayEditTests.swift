@@ -108,6 +108,22 @@ final class CycleDayEditTests: XCTestCase {
         XCTAssertEqual(store.todayDueAction?.type, .patchChange)
     }
 
+    /// 8 AM reminder, checked in at 8:05, cycle day fixed in Settings at 1 PM.
+    func testChangingTheCycleDayKeepsWhenTodayWasCheckedIn() throws {
+        let store = try makeStore(now: "2026-10-01", hour: 8, startDate: "2026-09-24")
+        PillieClock.setFixedNowForTesting(InMemoryStoreFactory.localDate("2026-10-01", hour: 8, minute: 5))
+        store.markActionAsTaken(on: day("2026-10-01"))
+        let logged = store.checkIn(on: day("2026-10-01"))
+        XCTAssertEqual(logged?.lateness?.hours, 0)
+
+        setNow("2026-10-01", hour: 13, store: store)
+        store.updateCycleDay(store.currentDayIndex + 3)
+
+        XCTAssertTrue(store.isTodayTaken)
+        XCTAssertEqual(store.checkIn(on: day("2026-10-01")), logged)
+        XCTAssertEqual(store.checkInLateness(on: day("2026-10-01"))?.hours, 0)
+    }
+
     func testSavingTheSameCycleDayKeepsTheStreak() throws {
         let store = try makeStore(now: "2026-10-01", hour: 12, startDate: "2026-09-24")
         log(store, from: "2026-09-24", through: "2026-09-30")
