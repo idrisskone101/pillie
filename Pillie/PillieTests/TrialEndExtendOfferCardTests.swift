@@ -49,7 +49,7 @@ struct TrialEndExtendOfferCardTests {
 
         #expect(card.restoreNote == nil)
         #expect(card.title == "Try Plus for\n7 more days.")
-        #expect(card.subtitle == "No charge today. Cancel by Oct 13 to pay nothing.")
+        #expect(card.subtitle == "No charge today. Cancel by Oct 12 to pay nothing.")
         #expect(card.freeDays == "7")
         #expect(card.stamp == "free days on Pillie Plus")
         #expect(card.stops == [
@@ -68,10 +68,23 @@ struct TrialEndExtendOfferCardTests {
 
         #expect(middle == .init(
             kind: .lastDayToCancel,
-            date: "Tue, Oct 13",
+            date: "Mon, Oct 12",
             headline: "Last day to cancel",
             caption: "Notifications are off, so we can’t remind you. Cancel in Settings by the end of the day."
         ))
+    }
+
+    /// Apple wants the cancel 24 hours before the charge, so the last whole day is two
+    /// days before it, and never a day before the free days began.
+    @Test func `The last day to cancel is a whole day before Apple's cutoff`() {
+        let start = offer().timeline.start
+        func lastDay(freeDays: Int) -> Date {
+            offer(freeDays: freeDays).timeline.lastDayToCancel(calendar: newYork)
+        }
+
+        #expect(lastDay(freeDays: 7) == newYork.date(byAdding: .day, value: 5, to: start))
+        #expect(lastDay(freeDays: 2) == start)
+        #expect(lastDay(freeDays: 1) == start)
     }
 
     @Test func `Restore that found nothing adds the chip`() {
@@ -81,7 +94,7 @@ struct TrialEndExtendOfferCardTests {
     @Test func `German dates come from the formatter`() {
         let card = card(offer(), locale: Locale(identifier: "de_DE"))
 
-        #expect(card.subtitle == "Heute keine Kosten. Kündige bis zum 13. Okt. und du zahlst nichts.")
+        #expect(card.subtitle == "Heute keine Kosten. Kündige bis zum 12. Okt. und du zahlst nichts.")
         #expect(card.stops.map(\.date) == ["Heute", "Mo. 12. Okt.", "Mi. 14. Okt."])
         #expect(card.stops.last?.headline == "$29.99 pro Jahr")
         #expect(card.stops.last?.caption == "Abbuchung nach deinen 7 Gratistagen. Verlängert sich jedes Jahr, bis du kündigst.")
@@ -98,7 +111,7 @@ struct TrialEndExtendOfferCardTests {
         #expect(request.identifier == "pillie_trial_end_extend_renewal")
         #expect(request.content.title == "Plus renews on Oct 14")
         #expect(request.content.body
-            == "Your free week ends in 2 days, then Plus costs $29.99 a year. To stop it, cancel in Settings by Oct 13.")
+            == "Your free week ends in 2 days, then Plus costs $29.99 a year. To stop it, cancel in Settings by Oct 12.")
         #expect(request.content.userInfo[SmartReminderDelivery.requestKindKey] as? String == "trialEndExtendRenewal")
         #expect(trigger.repeats == false)
         #expect(trigger.dateComponents.year == 2026)
