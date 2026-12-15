@@ -43,6 +43,14 @@ struct TrialEndExtendOfferScreen: View {
             withAnimation(PaywallCoverMotion.animation(arriving: true, reduceMotion: accessibilityReduceMotion)) {
                 isRevealed = true
             }
+        }
+        .task(id: isPresented) {
+            guard isPresented else { return }
+            // VoiceOver drops focus on a title that is still transparent.
+            try? await Task.sleep(
+                for: accessibilityReduceMotion ? PaywallCoverMotion.reducedSettled : PaywallCoverMotion.settled
+            )
+            guard !Task.isCancelled else { return }
             isTitleFocused = true
         }
     }
