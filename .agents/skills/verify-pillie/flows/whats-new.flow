@@ -86,6 +86,7 @@ gone text "A little tidier"
 
 openurl pillie://debug/whats-new?release=five
 wait id whatsNewTile.history 10
+expect id whatsNewScrolls
 sleep 1
 shot five-features
 gesture scroll-down

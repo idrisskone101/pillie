@@ -58,6 +58,8 @@ struct WhatsNewPanel: View {
                     }
                     // Scrolled words stop at the status bar instead of sliding behind the clock.
                     .clipped()
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("whatsNewScrolls")
                     .onAppear { scrolls = true }
                 }
             }
@@ -227,8 +229,8 @@ struct WhatsNewPanel: View {
     private var footer: some View {
         closeControls
             .padding(.horizontal, PillieTheme.screenHorizontalPadding)
-            .padding(.top, 8)
-            .padding(.bottom, 14)
+            .padding(.top, 6)
+            .padding(.bottom, 12)
             .background(PillieTheme.bg)
     }
 
@@ -243,7 +245,7 @@ struct WhatsNewPanel: View {
                 Text(string("global.action.rate_pillie"))
                     .font(.pillie(14, weight: .semibold))
                     .foregroundStyle(PillieTheme.textMuted)
-                    .padding(.vertical, 6)
+                    .padding(.vertical, 4)
                     .padding(.horizontal, 20)
                     .contentShape(Rectangle())
             }

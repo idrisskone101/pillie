@@ -24,7 +24,8 @@ Under the Continue or Done button sits a quiet "Rate Pillie" link
 (`#whatsNewRatePillie`, ADR 0010). It opens the App Store on Pillie's review
 sheet and sends `rate_pillie_tapped` with `source=whats_new`. The footer's
 padding was trimmed for it so the launch panel still fits one iPhone 17 Pro
-screen.
+screen, with about 2 pt to spare. When the page does not fit, the scrolling
+layout carries `#whatsNewScrolls` and a hairline tops the footer.
 
 ## The garden tile
 
@@ -66,11 +67,12 @@ Plus, `sounds` shows the Plus tag and opens the paywall instead
   (`app.log` holds `garden_opened` with `source=whats_new`), the missed-dose
   tile opening the missed dose page (on a cold Settings tab), the sounds tile
   opening the reminder sound sheet, a tile that opens History, the Plus tag and
-  upsell for a free user, and German. Then the garden tile with the garden
+  upsell for a free user, and German. The five-tile panel scrolls
+  (`#whatsNewScrolls`). Then the garden tile with the garden
   hidden (the panel closes and Home stays, because there is no Garden tab to
   open) and without Plus (the locked garden).
 - `rate-pillie.flow`: the Rate Pillie link under the button in English,
-  German and French (the panel still fits without scrolling), and the Settings
+  German and French (no `#whatsNewScrolls`: the panel still fits), and the Settings
   row. Tapping the link leaves the app; `app.log` holds `rate_pillie_tapped`.
 - `whats-new-launch.flow`: the panel on a real launch once, not on the next
   launch, the Settings row reopening with Done, the row hidden on a 2.2.3 build, and

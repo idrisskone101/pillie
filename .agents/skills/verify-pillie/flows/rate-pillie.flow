@@ -1,7 +1,8 @@
 # ADR 0010: Rate Pillie opens the App Store on Pillie's review sheet. It is a row in
 # Settings' More card (after What's New) and a quiet link under the What's New panel's
 # button, in English and German. The launch panel keeps four tiles and a note on one
-# screen with the link (French, the longest, too). Last, the panel's link is tapped with
+# screen with the link (French, the longest, too): `whatsNewScrolls` marks the scrolling
+# layout, which whats-new.flow sees on the five-tile panel. Last, the link is tapped with
 # the app log on: `app.log` holds "rate_pillie_tapped ... source=whats_new".
 launch
 openurl pillie://debug/whats-new?version=off&seen=99.0
@@ -24,6 +25,7 @@ openurl pillie://debug/whats-new?release=launch
 wait id whatsNewRatePillie 10
 wait id whatsNewTile.garden 10
 expect label "Rate Pillie"
+expect-not id whatsNewScrolls
 sleep 1
 shot whats-new-rate-pillie
 tap --id whatsNewClose
@@ -35,6 +37,7 @@ openurl pillie://debug/whats-new?release=launch
 wait id whatsNewRatePillie 10
 wait id whatsNewTile.garden 10
 expect label "Pillie bewerten"
+expect-not id whatsNewScrolls
 sleep 1
 shot whats-new-rate-pillie-de
 tap --id whatsNewClose
@@ -46,6 +49,7 @@ openurl pillie://debug/whats-new?release=launch
 wait id whatsNewRatePillie 10
 wait id whatsNewTile.garden 10
 expect label "Noter Pillie"
+expect-not id whatsNewScrolls
 sleep 1
 shot whats-new-rate-pillie-fr
 
