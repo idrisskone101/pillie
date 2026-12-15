@@ -26,33 +26,10 @@ struct ClassicPaywallMomentHeader: View {
         VStack(alignment: .leading, spacing: 0) {
             titleBlock(title: story.title, subtitle: story.subtitle)
 
-            VStack(alignment: .leading, spacing: 12) {
-                HStack(alignment: .bottom, spacing: 10) {
-                    // 72 square at default size; large text widens it with its digits.
-                    Text("\(story.daysRemaining)")
-                        .font(.pillie(40, weight: .black))
-                        .tracking(-0.8)
-                        .foregroundStyle(PillieTheme.dark)
-                        .fixedSize()
-                        .padding(.horizontal, 10)
-                        .frame(minWidth: 72, minHeight: 72)
-                        .background(PillieTheme.coral, in: RoundedRectangle(cornerRadius: 28))
-                        .rotationEffect(.degrees(-6))
+            PaywallDaysStamp(days: "\(story.daysRemaining)", stamp: story.daysStampText, alignment: .bottom)
+                .padding(.top, 16)
 
-                    Text(story.daysStampText)
-                        .font(.pillieHandwriting(size: 28, for: story.daysStampText))
-                        .foregroundStyle(PillieTheme.dark)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(.bottom, 4)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .accessibilityElement(children: .combine)
-
-                benefitChipStack(story.benefitChips)
-            }
-            .padding(.top, 16)
-            .frame(maxWidth: .infinity, minHeight: 248, alignment: .topLeading)
+            plusList(story.plusList)
         }
     }
 
@@ -80,12 +57,14 @@ struct ClassicPaywallMomentHeader: View {
                     .padding(.top, 16)
                 }
                 handwrittenAside(lossLine)
+                plusList(story.plusList)
             case .comparison(let freeCard, let plusCard):
                 comparisonRow(free: freeCard, plus: plusCard)
-            case .chips(let chips, let aside):
-                benefitChipStack(chips)
-                    .padding(.top, 16)
-                handwrittenAside(aside)
+                plusList(story.plusList)
+            case .aside(let line):
+                plusList(story.plusList)
+                handwrittenAside(line)
+                    .padding(.top, 6)
             }
         }
     }
@@ -95,21 +74,18 @@ struct ClassicPaywallMomentHeader: View {
         VStack(alignment: .leading, spacing: 0) {
             titleBlock(title: story.title, subtitle: story.subtitle)
             comparisonRow(free: story.freeCard, plus: story.plusCard)
+            plusList(story.plusList)
         }
     }
 
-    private func benefitChipStack(_ chips: [ClassicPaywallBenefitChip]) -> some View {
-        VStack(spacing: 8) {
-            ForEach(chips, id: \.label) { chip in
-                Text(chip.label)
-                    .font(.pillie(15, weight: .bold))
-                    .foregroundStyle(PillieTheme.dark)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 12)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(chipColor(chip.tint), in: RoundedRectangle(cornerRadius: 20))
+    private func plusList(_ list: ClassicPaywallPlusList) -> some View {
+        Group {
+            switch list {
+            case .highlights(let rows): PlusHighlightRows(rows: rows)
+            case .included: PaywallPlusIncludes()
             }
         }
+        .padding(.top, 16)
     }
 
     private func comparisonRow(free: ClassicPaywallComparisonCard, plus: ClassicPaywallComparisonCard) -> some View {
@@ -182,14 +158,6 @@ struct ClassicPaywallMomentHeader: View {
         .padding(16)
         .frame(minHeight: 138, alignment: .topLeading)
         .background(tileBackground(card.background), in: RoundedRectangle(cornerRadius: 28))
-    }
-
-    private func chipColor(_ tint: ClassicPaywallChipTint) -> Color {
-        switch tint {
-        case .lavender: PillieTheme.lavender
-        case .sage: PillieTheme.sage
-        case .coralSoft: PillieTheme.coralLight
-        }
     }
 
     private func tileBackground(_ background: ClassicPaywallTileBackground) -> Color {

@@ -9,23 +9,6 @@ import Foundation
 import RevenueCat
 import SwiftUI
 
-/// What Pillie Plus adds, as the paywall and the success screen list it.
-enum PilliePlusPerks {
-    /// Reading order: App blocking, Follow-up reminders, Shake to check in, Reminder messages,
-    /// Reminder sound, then the garden last, only while its switch is on (ENG-304).
-    private static let base = [
-        "paywall.feature.app_blocking",
-        "paywall.feature.smart_reminders",
-        "paywall.feature.shake",
-        "paywall.feature.custom_messages",
-        "paywall.feature.reminder_sound.compact",
-    ]
-
-    static func commerceKeys(gardenIsOn: Bool = GardenSwitch.isOn) -> [String] {
-        gardenIsOn ? base + ["paywall.feature.garden.compact"] : base
-    }
-}
-
 struct PaywallSuccessContent: Equatable {
     struct Reminder: Equatable {
         let label: String
@@ -36,7 +19,7 @@ struct PaywallSuccessContent: Equatable {
     let title: String
     let receipt: String
     let perksLabel: String
-    let perks: [String]
+    let perks: [PlusHighlightRow]
     let reminder: Reminder?
     let button: String
     /// Only a renewing subscription has something to cancel.
@@ -65,7 +48,11 @@ struct PaywallSuccessContent: Equatable {
             title: format.commerce(isReturning ? "trial.end.welcome_back" : "paywall.success.title.first"),
             receipt: format.receipt(receipt),
             perksLabel: format.commerce(isReturning ? "paywall.success.perks.returning" : "paywall.success.perks.first"),
-            perks: PilliePlusPerks.commerceKeys(gardenIsOn: gardenIsOn).map { format.commerce($0) },
+            perks: [
+                PlusHighlightRow(highlight: .followUps, label: format.commerce("paywall.feature.smart_reminders")),
+                PlusHighlightRow(highlight: .appBlocking, label: format.commerce("paywall.feature.app_blocking")),
+                PlusHighlightRow(highlight: .history, label: format.app("history.navigation.title")),
+            ].withGarden(format.commerce("paywall.feature.garden.compact"), isOn: gardenIsOn),
             reminder: reminder.map { reminder in
                 Reminder(
                     label: format.app("onboarding.today_pill.plan.next_reminder"),
@@ -206,17 +193,21 @@ struct PaywallSuccessReminder: Equatable {
 }
 
 /// The S2c motion table. Every delay counts from StoreKit's success, the moment
-/// the success sheet is inserted.
+/// the success screen is inserted.
 enum PaywallSuccessMotion {
-    static let sheetRise: CGFloat = 480
     static let rowRise: CGFloat = 8
-    static let sheet = Animation.spring(duration: 0.55, bounce: 0.12).delay(0.30)
+    static let cover = Animation.spring(duration: 0.55, bounce: 0.12).delay(0.30)
     static let hapticDelay: Duration = .seconds(0.32)
     static let settled: Duration = .seconds(1.14)
 
     static let fadeIn = Animation.easeOut(duration: 0.3).delay(0.15)
     static let reducedHapticDelay: Duration = .seconds(0.15)
     static let reducedSettled: Duration = .seconds(0.45)
+
+    /// The screen fades in where it stands: the pink top behind it never moves.
+    static func entrance(reduceMotion: Bool) -> Animation {
+        reduceMotion ? fadeIn : cover
+    }
 
     /// Rows are one sequence; an absent row closes its gap.
     static func row(_ index: Int) -> Animation {

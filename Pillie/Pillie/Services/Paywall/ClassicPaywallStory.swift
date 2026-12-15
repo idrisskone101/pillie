@@ -18,7 +18,7 @@ struct ClassicPaywallTrialActiveStory: Equatable {
     let subtitle: String
     let daysRemaining: Int
     let daysStampText: String
-    let benefitChips: [ClassicPaywallBenefitChip]
+    let plusList: ClassicPaywallPlusList
 }
 
 enum ClassicPaywallTrialEndedBody: Equatable {
@@ -29,13 +29,15 @@ enum ClassicPaywallTrialEndedBody: Equatable {
         lossLine: String
     )
     case comparison(free: ClassicPaywallComparisonCard, plus: ClassicPaywallComparisonCard)
-    case chips([ClassicPaywallBenefitChip], aside: String)
+    /// Nothing on record: a handwritten line under the Plus list.
+    case aside(String)
 }
 
 struct ClassicPaywallTrialEndedStory: Equatable {
     let title: String
     let subtitle: String
     let body: ClassicPaywallTrialEndedBody
+    let plusList: ClassicPaywallPlusList
 }
 
 struct ClassicPaywallSettingsStory: Equatable {
@@ -43,17 +45,16 @@ struct ClassicPaywallSettingsStory: Equatable {
     let subtitle: String
     let freeCard: ClassicPaywallComparisonCard
     let plusCard: ClassicPaywallComparisonCard
+    let plusList: ClassicPaywallPlusList
 }
 
-struct ClassicPaywallBenefitChip: Equatable {
-    let label: String
-    let tint: ClassicPaywallChipTint
-}
-
-enum ClassicPaywallChipTint: Equatable {
-    case lavender
-    case sage
-    case coralSoft
+/// How a board says what Plus includes. Every board carries exactly one
+/// (App Store guideline 3.1.2(c)).
+enum ClassicPaywallPlusList: Equatable {
+    case highlights([PlusHighlightRow])
+    /// The full "Included in Plus" list. Legacy terms keep free daily
+    /// reminders, so the highlight rows would be untrue there.
+    case included
 }
 
 struct ClassicPaywallStatTile: Equatable {

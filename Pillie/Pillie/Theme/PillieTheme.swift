@@ -44,6 +44,8 @@ enum PillieTheme {
     /// The `sage` surface tint is too pale to read as a foreground.
     static let verifiedGreen = Color(hex: "7DA37B")
     static let lavender = Color(hex: "EFEDF4")
+    /// The garden's row on the paywall and the success screen.
+    static let butter = Color(hex: "FAF1D6")
     static let patchChangeRose = Color(hex: "E07A8F")
     /// The change-day chip's body in History.
     static let changeRoseTint = Color(hex: "F8E3E8")
