@@ -29,6 +29,11 @@ struct ClassicPaywallMomentHeader: View {
             PaywallDaysStamp(days: "\(story.daysRemaining)", stamp: story.daysStampText, alignment: .bottom)
                 .padding(.top, 16)
 
+            if let garden = story.garden {
+                PaywallGardenCard(record: garden)
+                    .padding(.top, 16)
+            }
+
             plusList(story.plusList)
             reviewRow(story.reviews)
         }

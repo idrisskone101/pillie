@@ -50,7 +50,7 @@ struct HonestPaywallHost: View {
             access: subscriptionManager.plusAccessState,
             entry: entry,
             trialStats: trialStats,
-            garden: PaywallGardenSnapshot(garden: gardenStore?.garden),
+            garden: PaywallGardenSnapshot(garden: gardenStore?.garden, streak: store.currentStreak),
             assignment: assignment,
             method: store.currentMethod,
             calendar: .current,

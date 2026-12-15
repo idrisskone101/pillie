@@ -341,7 +341,6 @@ struct HonestPaywallBoardResolverTests {
         (.reviews, "de", .control, false),
         (.lifetime, "en", .lifetime, true),
         (.lifetime, "de", .control, false),
-        (.garden, "de", .garden, true),
         (.priceByDay, "de", .priceByDay, true),
         (.control, "de", .control, true),
     ])
@@ -360,5 +359,49 @@ struct HonestPaywallBoardResolverTests {
         }
         #expect(board(assigned)?.exposure == PaywallConceptAssignment(concept: shown, isFromFlag: isExposed))
         #expect(board(assigned)?.story == board(shown)?.story)
+    }
+
+    @Test(arguments: [PaywallEntryPoint.trialStatus, .trialEndAutoPresent])
+    func `The garden arm counts only where its card shows`(entry: PaywallEntryPoint) {
+        func board(_ concept: PaywallConcept, _ garden: PaywallGardenSnapshot) -> HonestPaywallBoard? {
+            resolve(
+                grant: date(2026, 8, 14, 0),
+                entry: entry,
+                garden: garden,
+                concept: concept,
+                language: "de",
+                now: entry == .trialStatus ? date(2026, 8, 20) : date(2026, 8, 29),
+                termsCohort: .postCutover
+            )
+        }
+        #expect(board(.garden, .sown(3))?.exposure == PaywallConceptAssignment(concept: .garden, isFromFlag: true))
+        #expect(board(.garden, .sown(3))?.story != board(.control, .sown(3))?.story)
+        for nothingToShow in [PaywallGardenSnapshot.sown(0), .off] {
+            #expect(board(.garden, nothingToShow)?.exposure == .outsideTest)
+            #expect(board(.garden, nothingToShow)?.story == board(.control, nothingToShow)?.story)
+        }
+    }
+
+    @Test func `The lifetime arm counts once an offering brings Lifetime`() throws {
+        func offerings(lifetime: String?) -> PaywallOfferingsSnapshot {
+            .fixture(
+                annualDisplay: "$29.99", monthlyDisplay: "$4.99", lifetimeDisplay: lifetime,
+                annual: 29.99, monthly: 4.99, lifetime: nil
+            )
+        }
+        func board(_ concept: PaywallConcept) throws -> HonestPaywallBoard {
+            try #require(resolve(
+                grant: date(2026, 8, 14, 0),
+                entry: .trialEndAutoPresent,
+                concept: concept,
+                now: date(2026, 8, 29),
+                termsCohort: .postCutover
+            ))
+        }
+        let lifetime = try board(.lifetime)
+        #expect(lifetime.exposure(with: nil) == nil)
+        #expect(lifetime.exposure(with: offerings(lifetime: nil)) == nil)
+        #expect(lifetime.exposure(with: offerings(lifetime: "$69.99"))?.concept == .lifetime)
+        #expect(try board(.control).exposure(with: nil)?.concept == .control)
     }
 }

@@ -1,5 +1,5 @@
 # paywall_concept_v1, `lifetime`: Lifetime is a third plan under Month, with Year
-# still selected. Without a lifetime package the arm is the control wall. The
+# still selected. Without a lifetime package the arm is the control wall, unexposed. The
 # Test Store has none, so `paywall-lifetime?price=` stands one in. Never tap a
 # purchase CTA.
 # The notes name the exposure line; grep `app.log` for it after the run.
@@ -14,7 +14,6 @@ openurl "pillie://debug/paywall-lifetime?price=clear"
 log start
 openurl "pillie://debug/trial-end-paywall?paywallConcept=lifetime&lang=en"
 wait text "$29.99 billed yearly" 20
-note "app.log must hold exp_paywall_concept=lifetime"
 expect-not id paywallTile.lifetime
 shot wall-no-package
 
@@ -24,6 +23,7 @@ wait text Today 15
 openurl "pillie://debug/paywall-lifetime?price=%2469.99"
 openurl "pillie://debug/trial-end-paywall?lang=en"
 wait id paywallTile.lifetime 20
+note "app.log must hold exp_paywall_concept=lifetime, from here on only"
 expect text "Lifetime, Pay once, keep Plus for good, $69.99"
 expect text "$29.99 billed yearly"
 expect text "Cancel anytime"

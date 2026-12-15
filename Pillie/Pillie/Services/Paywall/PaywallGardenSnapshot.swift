@@ -10,12 +10,15 @@ struct PaywallGardenSnapshot {
     let growing: GrowingPlants?
     /// Up to three plants for a small picture.
     let finest: [GardenPlant]
+    /// Her days in a row, shown beside the plants.
+    let streak: Int
 
-    static let off = PaywallGardenSnapshot(garden: nil, switchIsOn: false)
+    static let off = PaywallGardenSnapshot(garden: nil, streak: 0, switchIsOn: false)
 
-    init(garden: Garden?, switchIsOn: Bool = GardenSwitch.isOn) {
+    init(garden: Garden?, streak: Int, switchIsOn: Bool = GardenSwitch.isOn) {
         isOn = switchIsOn
         growing = garden.flatMap { GrowingPlants(garden: $0, switchIsOn: switchIsOn) }
-        finest = garden?.finestPlants(3) ?? []
+        finest = growing == nil ? [] : garden?.finestPlants(3) ?? []
+        self.streak = streak
     }
 }

@@ -154,12 +154,13 @@ the other three rows. Scrolled content fades out below the status bar
 - `?paywallConcept=<arm>` pins the paywall_concept_v1 arm, one flow per arm. Each
   drops the pin first and at the end. Its notes name the exposure line; grep
   `app.log` for it after the run. `reviews` and `lifetime` run in English only:
-  any other app language gets the control wall and no exposure.
+  any other app language gets the control wall and no exposure. So do `garden`
+  without a living plant and `lifetime` without a lifetime package.
   - `flows/paywall-concept-reviews.flow` — the hard wall in control and with the
     reviews, a swipe to the next card, the during-trial board, and the legacy
     wall unchanged.
-  - `flows/paywall-concept-garden.flow` — the card over a 9-day garden, then the
-    stat tiles when nothing grows.
+  - `flows/paywall-concept-garden.flow` — the card over a 9-day garden on the wall, the
+    stat tiles when nothing grows, and the card during the trial in English and German.
   - `flows/paywall-concept-price-by-day.flow` — the Year row at the US prices on
     the wall and during the trial, Month and the button unchanged.
   - `flows/paywall-concept-lifetime.flow` — control without a package, then the

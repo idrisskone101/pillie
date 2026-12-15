@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// Her garden on the trial-ended wall, in the stat tiles' place: how many
-/// plants grow, her streak, and up to three of the plants themselves.
+/// Her garden under the days left of a trial, and in the stat tiles' place once
+/// it ended: how many plants grow, her streak, and up to three of the plants.
 struct PaywallGardenCard: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 

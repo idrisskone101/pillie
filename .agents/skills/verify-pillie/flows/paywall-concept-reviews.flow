@@ -33,7 +33,7 @@ swipe --start-x 330 --start-y 555 --end-x 60 --end-y 555 --duration 0.4
 sleep 1
 shot wall-reviews-next-card
 
-# The quotes are English, so a German user gets the control wall and no exposure.
+# The arm runs in English only: a German user gets the control wall and no exposure.
 openurl "pillie://debug/trial-clear"
 launch
 wait text Today 15
@@ -42,13 +42,13 @@ wait id paywallTile.annual 20
 expect-not id paywallReviews
 shot wall-german-control
 
-# The board opened during the trial leads with the trial review.
+# The board opened during the trial leads with the shorter review.
 openurl "pillie://debug/trial-clear?lang=en"
 launch
 wait text Today 15
 openurl "pillie://debug/honest-paywall?board=duringTrial&lang=en"
 wait id paywallReviews 20
-expect text "10 days of my free trial"
+expect text "simple, cute and very easy to use"
 shot trial-reviews
 tap --id paywallClose --element-type Button
 

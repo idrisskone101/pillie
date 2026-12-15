@@ -4,13 +4,19 @@
     "paywall.review.sources",
     "paywall.classic.paywall.story.trial_ended.garden.streak",
     "paywall.classic.paywall.stack.year.billed_line",
-    "paywall.classic.paywall.stack.year.per_day_badge"
+    "paywall.classic.paywall.stack.year.per_day_badge",
+    "paywall.review.simple",
+    "paywall.review.easy",
+    "paywall.review.love"
   ],
   "comments": {
-    "paywall.review.sources": "Header over two or three real 5-star App Store review cards, beside five drawn stars. App Store stays the Apple product name as Apple localizes it. [paywall_concept_v1 reviews arm]",
+    "paywall.review.sources": "Header over three real 5-star App Store review cards, beside five drawn stars. App Store stays the Apple product name as Apple localizes it. [paywall_concept_v1 reviews arm]",
     "paywall.classic.paywall.story.trial_ended.garden.streak": "Small pill on the garden card of the trial-ended paywall; %lld = days in a row she checked in [paywall_concept_v1 garden arm]",
     "paywall.classic.paywall.stack.year.billed_line": "Year plan row: the price charged once a year; %@ = the store's price, like $29.99 [paywall_concept_v1 price_by_day arm]",
-    "paywall.classic.paywall.stack.year.per_day_badge": "Badge on the Year plan row, shown in capitals; %@ = the yearly price split over 365 days and rounded up, like 9¢ [paywall_concept_v1 price_by_day arm]"
+    "paywall.classic.paywall.stack.year.per_day_badge": "Badge on the Year plan row, shown in capitals; %@ = the yearly price split over 365 days and rounded up, like 9¢ [paywall_concept_v1 price_by_day arm]",
+    "paywall.review.simple": "Real 5-star App Store review (Canada, 5 Sep 2026, cut before “with a clean aesthetic and seamless experience”. Shown to patch and ring users in place of the reminders quote from the same review). Faithful translation. No quote marks. [paywall_concept_v1 reviews arm]",
+    "paywall.review.easy": "Real 5-star App Store review (Italy, 10 Sep 2026). Faithful translation. No quote marks. [paywall_concept_v1 reviews arm]",
+    "paywall.review.love": "Real 5-star App Store review (Australia, 19 Oct 2026). Faithful translation. No quote marks. [paywall_concept_v1 reviews arm]"
   },
   "locales": {
     "ar": [
@@ -24,7 +30,10 @@
         "other": "سلسلة من %lld يوم"
       },
       "%@ سنويًا",
-      "%@ في اليوم"
+      "%@ في اليوم",
+      "التطبيق بسيط ومصمم بعناية",
+      "بسيط ولطيف وسهل الاستخدام جدًا.",
+      "أحبه!"
     ],
     "bn": [
       "App Store-এ 5-স্টার রিভিউগুলো",
@@ -33,7 +42,10 @@
         "other": "%lld দিনের স্ট্রিক"
       },
       "%@/বছর",
-      "দিনে %@"
+      "দিনে %@",
+      "অ্যাপটি সহজ, তবু সুন্দরভাবে ডিজাইন করা",
+      "এটি সহজ, মিষ্টি আর ব্যবহার করা খুবই সহজ।",
+      "আমার দারুণ লাগে!"
     ],
     "ca": [
       "Ressenyes de 5 estrelles a l’App Store",
@@ -43,7 +55,10 @@
         "other": "%lld dies seguits"
       },
       "%@/any",
-      "%@ al dia"
+      "%@ al dia",
+      "L’app és senzilla però ben dissenyada",
+      "És senzilla, bufona i molt fàcil de fer servir.",
+      "M’encanta!"
     ],
     "cs": [
       "Hodnocení s 5 hvězdičkami v App Storu",
@@ -54,7 +69,10 @@
         "other": "%lld dní v řadě"
       },
       "%@/rok",
-      "%@ denně"
+      "%@ denně",
+      "Aplikace je jednoduchá, a přitom dobře navržená",
+      "Je jednoduchá, roztomilá a moc snadno se používá.",
+      "Miluju ji!"
     ],
     "da": [
       "5-stjernede anmeldelser i App Store",
@@ -63,7 +81,10 @@
         "other": "%lld dage i træk"
       },
       "%@/år",
-      "%@ om dagen"
+      "%@ om dagen",
+      "Appen er enkel, men veldesignet",
+      "Den er enkel, sød og meget nem at bruge.",
+      "Jeg elsker den!"
     ],
     "de": [
       "5-Sterne-Bewertungen im App Store",
@@ -72,7 +93,10 @@
         "other": "%lld Tage in Folge"
       },
       "%@/Jahr",
-      "%@ pro Tag"
+      "%@ pro Tag",
+      "Die App ist einfach und trotzdem gut gestaltet",
+      "Sie ist einfach, süß und sehr leicht zu bedienen.",
+      "Ich liebe sie!"
     ],
     "el": [
       "Κριτικές 5 αστέρων στο App Store",
@@ -81,7 +105,10 @@
         "other": "%lld μέρες σερί"
       },
       "%@/χρόνο",
-      "%@ τη μέρα"
+      "%@ τη μέρα",
+      "Η εφαρμογή είναι απλή αλλά καλοσχεδιασμένη",
+      "Είναι απλή, χαριτωμένη και πολύ εύκολη στη χρήση.",
+      "Τη λατρεύω!"
     ],
     "en": [
       "5-star reviews on the App Store",
@@ -90,7 +117,10 @@
         "other": "%lld day streak"
       },
       "%@/year",
-      "%@ a day"
+      "%@ a day",
+      "The app is simple yet well designed",
+      "It’s simple, cute and very easy to use.",
+      "I love it!"
     ],
     "es": [
       "Reseñas de 5 estrellas en el App Store",
@@ -100,7 +130,10 @@
         "other": "%lld días seguidos"
       },
       "%@/año",
-      "%@ al día"
+      "%@ al día",
+      "La app es sencilla, pero está bien diseñada",
+      "Es sencilla, bonita y muy fácil de usar.",
+      "¡Me encanta!"
     ],
     "fi": [
       "5 tähden arvioita App Storessa",
@@ -109,7 +142,10 @@
         "other": "%lld päivää putkeen"
       },
       "%@/vuosi",
-      "%@ päivässä"
+      "%@ päivässä",
+      "Sovellus on yksinkertainen mutta hyvin suunniteltu",
+      "Se on yksinkertainen, söpö ja todella helppokäyttöinen.",
+      "Rakastan sitä!"
     ],
     "fr": [
       "Avis 5 étoiles sur l’App Store",
@@ -119,7 +155,10 @@
         "other": "Série de %lld jours"
       },
       "%@/an",
-      "%@ par jour"
+      "%@ par jour",
+      "L’app est simple mais bien conçue",
+      "Elle est simple, mignonne et très facile à utiliser.",
+      "Je l’adore !"
     ],
     "gu": [
       "App Store પર 5-સ્ટાર રિવ્યૂઝ",
@@ -128,7 +167,10 @@
         "other": "%lld દિવસની સ્ટ્રીક"
       },
       "%@/વર્ષ",
-      "રોજના %@"
+      "રોજના %@",
+      "એપ સરળ છતાં સારી રીતે ડિઝાઇન કરેલી છે",
+      "તે સરળ, ક્યૂટ અને વાપરવામાં ખૂબ સહેલી છે.",
+      "મને તે ખૂબ ગમે છે!"
     ],
     "hi": [
       "App Store पर 5-स्टार रिव्यूज़",
@@ -137,7 +179,10 @@
         "other": "%lld दिनों का सिलसिला"
       },
       "%@/साल",
-      "हर दिन %@"
+      "हर दिन %@",
+      "ऐप सरल है, फिर भी अच्छी तरह डिज़ाइन किया गया है",
+      "यह सरल, प्यारा और इस्तेमाल में बहुत आसान है।",
+      "मुझे यह बहुत पसंद है!"
     ],
     "hr": [
       "Recenzije s 5 zvjezdica u App Storeu",
@@ -147,7 +192,10 @@
         "other": "%lld dana u nizu"
       },
       "%@/god.",
-      "%@ dnevno"
+      "%@ dnevno",
+      "Aplikacija je jednostavna, a opet dobro dizajnirana",
+      "Jednostavna je, slatka i vrlo laka za korištenje.",
+      "Obožavam je!"
     ],
     "hu": [
       "5 csillagos értékelések az App Store-ban",
@@ -156,7 +204,10 @@
         "other": "%lld napos sorozat"
       },
       "%@/év",
-      "Napi %@"
+      "Napi %@",
+      "Az app egyszerű, mégis jól megtervezett",
+      "Egyszerű, aranyos és nagyon könnyű használni.",
+      "Imádom!"
     ],
     "id": [
       "Ulasan bintang 5 di App Store",
@@ -164,7 +215,10 @@
         "other": "%lld hari beruntun"
       },
       "%@/tahun",
-      "%@ per hari"
+      "%@ per hari",
+      "Aplikasinya sederhana tetapi dirancang dengan baik",
+      "Sederhana, imut, dan sangat mudah digunakan.",
+      "Aku suka banget!"
     ],
     "it": [
       "Recensioni a 5 stelle sull’App Store",
@@ -174,7 +228,10 @@
         "other": "%lld giorni di fila"
       },
       "%@/anno",
-      "%@ al giorno"
+      "%@ al giorno",
+      "L’app è semplice ma ben progettata",
+      "È semplice, carina e molto facile da usare.",
+      "La adoro!"
     ],
     "ja": [
       "App Storeの5つ星レビュー",
@@ -182,7 +239,10 @@
         "other": "%lld日連続"
       },
       "%@/年",
-      "1日あたり%@"
+      "1日あたり%@",
+      "シンプルなのに、よくデザインされたアプリです",
+      "シンプルでかわいくて、とても使いやすいです。",
+      "大好きです！"
     ],
     "kn": [
       "App Store ನಲ್ಲಿ 5-ಸ್ಟಾರ್ ವಿಮರ್ಶೆಗಳು",
@@ -191,7 +251,10 @@
         "other": "%lld ದಿನಗಳ ಸರಣಿ"
       },
       "%@/ವರ್ಷ",
-      "ದಿನಕ್ಕೆ %@"
+      "ದಿನಕ್ಕೆ %@",
+      "ಆ್ಯಪ್ ಸರಳವಾಗಿದ್ದರೂ ಚೆನ್ನಾಗಿ ವಿನ್ಯಾಸಗೊಂಡಿದೆ",
+      "ಇದು ಸರಳ, ಮುದ್ದಾಗಿದೆ ಮತ್ತು ಬಳಸಲು ತುಂಬಾ ಸುಲಭ.",
+      "ನನಗೆ ಇದು ತುಂಬಾ ಇಷ್ಟ!"
     ],
     "ko": [
       "App Store 별점 5점 리뷰",
@@ -199,7 +262,10 @@
         "other": "%lld일 연속"
       },
       "%@/년",
-      "하루 %@"
+      "하루 %@",
+      "앱이 심플하면서도 잘 디자인되어 있어요",
+      "심플하고 귀엽고 사용하기 정말 쉬워요.",
+      "정말 좋아요!"
     ],
     "ml": [
       "App Store-ൽ 5-സ്റ്റാർ റിവ്യൂകൾ",
@@ -208,7 +274,10 @@
         "other": "%lld ദിവസത്തെ സ്ട്രീക്ക്"
       },
       "%@/വർഷം",
-      "ദിവസം %@"
+      "ദിവസം %@",
+      "ആപ്പ് ലളിതമാണ്, എങ്കിലും നന്നായി ഡിസൈൻ ചെയ്തതാണ്",
+      "ഇത് ലളിതവും ഭംഗിയുള്ളതും ഉപയോഗിക്കാൻ വളരെ എളുപ്പവുമാണ്.",
+      "എനിക്കിത് ഒരുപാട് ഇഷ്ടമാണ്!"
     ],
     "mr": [
       "App Store वरील 5-स्टार रिव्ह्यू",
@@ -217,7 +286,10 @@
         "other": "%lld दिवसांची सलग मालिका"
       },
       "%@/वर्ष",
-      "दररोज %@"
+      "दररोज %@",
+      "अ‍ॅप साधं आहे, तरीही छान डिझाइन केलेलं आहे",
+      "ते साधं, गोंडस आणि वापरायला खूप सोपं आहे.",
+      "मला ते खूप आवडतं!"
     ],
     "ms": [
       "Ulasan 5 bintang di App Store",
@@ -225,7 +297,10 @@
         "other": "%lld hari berturut-turut"
       },
       "%@/tahun",
-      "%@ sehari"
+      "%@ sehari",
+      "Aplikasi ini ringkas tetapi direka dengan baik",
+      "Ringkas, comel dan sangat mudah digunakan.",
+      "Saya sukakannya!"
     ],
     "nb": [
       "Femstjerners anmeldelser i App Store",
@@ -234,7 +309,10 @@
         "other": "%lld dager på rad"
       },
       "%@/år",
-      "%@ om dagen"
+      "%@ om dagen",
+      "Appen er enkel, men godt utformet",
+      "Den er enkel, søt og veldig lett å bruke.",
+      "Jeg elsker den!"
     ],
     "nl": [
       "5-sterrenreviews in de App Store",
@@ -243,7 +321,10 @@
         "other": "%lld dagen achter elkaar"
       },
       "%@/jaar",
-      "%@ per dag"
+      "%@ per dag",
+      "De app is eenvoudig en toch goed ontworpen",
+      "Hij is simpel, schattig en heel makkelijk te gebruiken.",
+      "Ik vind hem geweldig!"
     ],
     "or": [
       "App Store ରେ 5-ଷ୍ଟାର୍ ରିଭ୍ୟୁଗୁଡ଼ିକ",
@@ -252,7 +333,10 @@
         "other": "%lld ଦିନର ଧାରା"
       },
       "%@/ବର୍ଷ",
-      "ଦିନକୁ %@"
+      "ଦିନକୁ %@",
+      "ଆପ୍‌ଟି ସରଳ, ତଥାପି ଭଲ ଭାବରେ ଡିଜାଇନ୍ ହୋଇଛି",
+      "ଏହା ସରଳ, ସୁନ୍ଦର ଏବଂ ବ୍ୟବହାର କରିବା ବହୁତ ସହଜ।",
+      "ମୋତେ ଏହା ବହୁତ ଭଲ ଲାଗେ!"
     ],
     "pa": [
       "App Store ’ਤੇ 5-ਸਟਾਰ ਰਿਵਿਊਜ਼",
@@ -261,7 +345,10 @@
         "other": "%lld ਦਿਨਾਂ ਦੀ ਸਟ੍ਰੀਕ"
       },
       "%@/ਸਾਲ",
-      "ਹਰ ਦਿਨ %@"
+      "ਹਰ ਦਿਨ %@",
+      "ਐਪ ਸਧਾਰਨ ਹੈ, ਫਿਰ ਵੀ ਚੰਗੀ ਤਰ੍ਹਾਂ ਡਿਜ਼ਾਈਨ ਕੀਤੀ ਗਈ ਹੈ",
+      "ਇਹ ਸਧਾਰਨ, ਪਿਆਰੀ ਅਤੇ ਵਰਤਣ ਵਿੱਚ ਬਹੁਤ ਸੌਖੀ ਹੈ।",
+      "ਮੈਨੂੰ ਇਹ ਬਹੁਤ ਪਸੰਦ ਹੈ!"
     ],
     "pl": [
       "Oceny 5 gwiazdek w App Store",
@@ -272,7 +359,10 @@
         "other": "%lld dnia z rzędu"
       },
       "%@/rok",
-      "%@ dziennie"
+      "%@ dziennie",
+      "Aplikacja jest prosta, a zarazem dobrze zaprojektowana",
+      "Jest prosta, urocza i bardzo łatwa w użyciu.",
+      "Uwielbiam ją!"
     ],
     "pt-BR": [
       "Avaliações de 5 estrelas na App Store",
@@ -282,7 +372,10 @@
         "other": "%lld dias seguidos"
       },
       "%@/ano",
-      "%@ por dia"
+      "%@ por dia",
+      "O app é simples, mas bem projetado",
+      "É simples, fofo e muito fácil de usar.",
+      "Eu amo!"
     ],
     "pt-PT": [
       "Avaliações de 5 estrelas na App Store",
@@ -292,7 +385,10 @@
         "other": "%lld dias seguidos"
       },
       "%@/ano",
-      "%@ por dia"
+      "%@ por dia",
+      "A app é simples, mas bem concebida",
+      "É simples, gira e muito fácil de usar.",
+      "Adoro!"
     ],
     "ro": [
       "Recenzii de 5 stele în App Store",
@@ -302,7 +398,10 @@
         "other": "%lld de zile la rând"
       },
       "%@/an",
-      "%@ pe zi"
+      "%@ pe zi",
+      "Aplicația e simplă, dar bine concepută",
+      "E simplă, drăguță și foarte ușor de folosit.",
+      "O ador!"
     ],
     "ru": [
       "Отзывы на 5 звёзд в App Store",
@@ -313,7 +412,10 @@
         "other": "%lld дня подряд"
       },
       "%@/год",
-      "%@ в день"
+      "%@ в день",
+      "Приложение простое, но хорошо продуманное",
+      "Оно простое, милое и очень удобное.",
+      "Обожаю его!"
     ],
     "sk": [
       "Hodnotenia s 5 hviezdičkami v App Store",
@@ -324,7 +426,10 @@
         "other": "%lld dní v rade"
       },
       "%@/rok",
-      "%@ denne"
+      "%@ denne",
+      "Aplikácia je jednoduchá, a pritom dobre navrhnutá",
+      "Je jednoduchá, roztomilá a veľmi ľahko sa používa.",
+      "Milujem ju!"
     ],
     "sl": [
       "Ocene s 5 zvezdicami v App Storu",
@@ -335,7 +440,10 @@
         "other": "%lld dni v nizu"
       },
       "%@/leto",
-      "%@ na dan"
+      "%@ na dan",
+      "Aplikacija je preprosta, a dobro zasnovana",
+      "Je preprosta, ljubka in zelo enostavna za uporabo.",
+      "Obožujem jo!"
     ],
     "sv": [
       "5-stjärniga omdömen i App Store",
@@ -344,7 +452,10 @@
         "other": "%lld dagar i rad"
       },
       "%@/år",
-      "%@ om dagen"
+      "%@ om dagen",
+      "Appen är enkel men väldesignad",
+      "Den är enkel, söt och väldigt lätt att använda.",
+      "Jag älskar den!"
     ],
     "ta": [
       "App Store-இல் 5 நட்சத்திர விமர்சனங்கள்",
@@ -353,7 +464,10 @@
         "other": "%lld நாள் தொடர்ச்சி"
       },
       "%@/ஆண்டு",
-      "நாளுக்கு %@"
+      "நாளுக்கு %@",
+      "ஆப் எளிமையானது, ஆனாலும் நன்றாக வடிவமைக்கப்பட்டுள்ளது",
+      "இது எளிமையானது, அழகானது, பயன்படுத்த மிகவும் சுலபம்.",
+      "எனக்கு இது மிகவும் பிடிக்கும்!"
     ],
     "te": [
       "App Storeలో 5-స్టార్ రివ్యూలు",
@@ -362,7 +476,10 @@
         "other": "%lld రోజుల స్ట్రీక్"
       },
       "%@/సంవత్సరం",
-      "రోజుకు %@"
+      "రోజుకు %@",
+      "యాప్ సింపుల్‌గా ఉన్నా చక్కగా డిజైన్ చేయబడింది",
+      "ఇది సింపుల్‌గా, క్యూట్‌గా ఉంది, వాడటం చాలా సులభం.",
+      "నాకు ఇది చాలా ఇష్టం!"
     ],
     "th": [
       "รีวิว 5 ดาวบน App Store",
@@ -370,7 +487,10 @@
         "other": "%lld วันติดกัน"
       },
       "%@/ปี",
-      "วันละ %@"
+      "วันละ %@",
+      "แอปเรียบง่ายแต่ออกแบบมาดี",
+      "เรียบง่าย น่ารัก และใช้งานง่ายมาก",
+      "ชอบมากเลย!"
     ],
     "tr": [
       "App Store’da 5 yıldızlı değerlendirmeler",
@@ -379,7 +499,10 @@
         "other": "%lld günlük seri"
       },
       "%@/yıl",
-      "Günde %@"
+      "Günde %@",
+      "Uygulama sade ama iyi tasarlanmış",
+      "Sade, sevimli ve kullanımı çok kolay.",
+      "Bayıldım!"
     ],
     "uk": [
       "Відгуки на 5 зірок в App Store",
@@ -390,7 +513,10 @@
         "other": "%lld дня поспіль"
       },
       "%@/рік",
-      "%@ на день"
+      "%@ на день",
+      "Застосунок простий, але добре продуманий",
+      "Він простий, милий і дуже зручний.",
+      "Обожнюю його!"
     ],
     "ur": [
       "App Store پر 5 اسٹار ریویوز",
@@ -399,7 +525,10 @@
         "other": "%lld دنوں کا سلسلہ"
       },
       "%@/سال",
-      "روزانہ %@"
+      "روزانہ %@",
+      "ایپ سادہ ہے، پھر بھی اچھی طرح ڈیزائن کی گئی ہے",
+      "یہ سادہ، پیاری اور استعمال میں بہت آسان ہے۔",
+      "مجھے یہ بہت پسند ہے!"
     ],
     "vi": [
       "Đánh giá 5 sao trên App Store",
@@ -407,7 +536,10 @@
         "other": "%lld ngày liên tiếp"
       },
       "%@/năm",
-      "%@ mỗi ngày"
+      "%@ mỗi ngày",
+      "Ứng dụng đơn giản nhưng được thiết kế tốt",
+      "Đơn giản, dễ thương và rất dễ dùng.",
+      "Tôi rất thích!"
     ],
     "zh-Hans": [
       "App Store 五星好评",
@@ -415,7 +547,10 @@
         "other": "连续 %lld 天"
       },
       "%@/年",
-      "每天 %@"
+      "每天 %@",
+      "这款 App 简单却设计精良",
+      "简单、可爱，而且非常好用。",
+      "我太喜欢了！"
     ],
     "zh-Hant": [
       "App Store 五星評價",
@@ -423,7 +558,10 @@
         "other": "連續 %lld 天"
       },
       "%@/年",
-      "每天 %@"
+      "每天 %@",
+      "這款 App 簡單卻設計精良",
+      "簡單、可愛，而且非常好用。",
+      "我好喜歡！"
     ]
   }
 }

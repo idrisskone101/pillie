@@ -18,6 +18,8 @@ struct ClassicPaywallTrialActiveStory: Equatable {
     let subtitle: String
     let daysRemaining: Int
     let daysStampText: String
+    /// Her garden, under the days left.
+    let garden: PaywallGardenRecord?
     let plusList: ClassicPaywallPlusList
     let reviews: PaywallReviews?
 }

@@ -25,21 +25,13 @@ enum PaywallConcept: String {
     case control
     /// App Store reviews between the Plus rows and the plans.
     case reviews
-    /// Her living plants and streak in one card, in place of the trial-ended stat tiles.
+    /// Her living plants and streak in one card: under the days left of a trial,
+    /// and in place of the trial-ended stat tiles.
     case garden
     /// The yearly price split over the days of the year, on the Year row's badge.
     case priceByDay = "price_by_day"
     /// Lifetime as a third plan, when the offering has one.
     case lifetime
-
-    /// The review quotes are English only, and beside three plans the buy button
-    /// falls off the screen in longer languages.
-    fileprivate var isEnglishOnly: Bool {
-        switch self {
-        case .reviews, .lifetime: true
-        case .control, .garden, .priceByDay: false
-        }
-    }
 }
 
 struct PaywallConceptAssignment: Equatable {
@@ -49,10 +41,16 @@ struct PaywallConceptAssignment: Equatable {
 
     static let outsideTest = PaywallConceptAssignment(concept: .control, isFromFlag: false)
 
-    /// What a paywall in the app language `locale` shows. An English-only
-    /// concept leaves any other language outside the test.
-    func offered(in locale: Locale) -> PaywallConceptAssignment {
-        concept.isEnglishOnly && locale.language.languageCode != .english ? .outsideTest : self
+    /// What a paywall shows her. Where the concept cannot show, she gets the
+    /// control paywall outside the test.
+    func offered(in locale: Locale, garden: PaywallGardenSnapshot) -> PaywallConceptAssignment {
+        let shows = switch concept {
+        case .control, .priceByDay: true
+        // In longer languages these push the buy button off the screen.
+        case .reviews, .lifetime: locale.language.languageCode == .english
+        case .garden: garden.growing != nil
+        }
+        return shows ? self : .outsideTest
     }
 }
 

@@ -1,6 +1,6 @@
-# paywall_concept_v1, `garden`: on the trial-ended wall with a living plant, one
-# card with the plants and the streak takes the stat tiles' place
-# (PaywallGardenCard). Any other board is the control one, still exposed.
+# paywall_concept_v1, `garden`: with a living plant, one card with the plants and
+# the streak (PaywallGardenCard) sits under the days left of a trial, and takes the
+# stat tiles' place once it ended. With no plant the board is control, unexposed.
 # Never tap a purchase CTA.
 # The notes name the exposure line; grep `app.log` for it after the run.
 launch
@@ -34,6 +34,31 @@ openurl "pillie://debug/trial-end-paywall?lang=en"
 wait text "Keep it up." 20
 expect-not id paywallGardenCard
 shot wall-no-plants
+
+# During the trial: the card under the days left, above the Plus rows.
+openurl "pillie://debug/trial-clear?lang=en"
+launch
+wait text Today 15
+openurl "pillie://debug/garden?days=9"
+sleep 2
+tap --id tabBarToday
+wait text Today 15
+openurl "pillie://debug/honest-paywall?board=duringTrial&lang=en"
+wait id paywallGardenCard 20
+expect text "days left on Pillie Plus"
+expect text "plants growing"
+expect text "Your garden keeps growing"
+sleep 1.5
+shot trial-garden
+tap --id paywallClose --element-type Button
+gone id paywallGardenCard
+openurl "pillie://debug/honest-paywall?board=duringTrial&lang=de"
+wait id paywallGardenCard 20
+sleep 1.5
+shot trial-garden-german
+tap --id paywallClose --element-type Button
+openurl "pillie://debug/plus-home?lang=en"
+wait text Today 15
 log stop
 
 # Drop the pin. It lives in defaults and would reach the next flow's paywalls.

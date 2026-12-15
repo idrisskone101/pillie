@@ -32,7 +32,7 @@ enum HonestPaywallBoardResolver {
         )
         // Legacy terms keep today's story: the garden is named only where Plus is the way back to it.
         let garden = terms == .hardPaywall ? garden : .off
-        let exposure = terms == .hardPaywall ? assignment.offered(in: locale) : nil
+        let exposure = terms == .hardPaywall ? assignment.offered(in: locale, garden: garden) : nil
         let concept = exposure?.concept ?? .control
 
         if let clock = access.trialClock, clock.isActive(calendar: calendar, now: now) {

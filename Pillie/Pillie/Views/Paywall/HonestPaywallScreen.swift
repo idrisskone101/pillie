@@ -57,6 +57,10 @@ struct HonestPaywallScreen: View {
         return snapshot
     }
 
+    private var exposure: PaywallConceptAssignment? {
+        board.exposure(with: offeringsSnapshot)
+    }
+
     private var letsOutOnPlus: Bool {
         board.chrome.letsOutOnPlus(
             hasEntitlement: subscriptionManager.hasEntitlement,
@@ -74,8 +78,11 @@ struct HonestPaywallScreen: View {
         .interactiveDismissDisabled(!board.chrome.allowsInteractiveDismiss)
         .onAppear {
             // First, so paywall_viewed already carries the arm.
-            PaywallConceptEnrollment.expose(board.exposure)
+            PaywallConceptEnrollment.expose(exposure)
             trackViewed()
+        }
+        .onChange(of: exposure) { _, exposure in
+            PaywallConceptEnrollment.expose(exposure)
         }
         .task {
             subscriptionManager.configure()

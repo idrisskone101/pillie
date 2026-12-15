@@ -16,8 +16,8 @@ extension GrowingPlants {
 
 extension PaywallGardenSnapshot {
     /// A garden that is on and shown, with `count` seeds in the soil.
-    static func sown(_ count: Int) -> PaywallGardenSnapshot {
-        PaywallGardenSnapshot(garden: .sown(count), switchIsOn: true)
+    static func sown(_ count: Int, streak: Int = 0) -> PaywallGardenSnapshot {
+        PaywallGardenSnapshot(garden: .sown(count), streak: streak, switchIsOn: true)
     }
 }
 

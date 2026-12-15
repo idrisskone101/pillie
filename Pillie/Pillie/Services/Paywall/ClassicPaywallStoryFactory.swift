@@ -10,7 +10,7 @@ import Foundation
 enum ClassicPaywallStoryFactory {
     static func duringTrial(
         displayedDaysRemaining: Int,
-        garden: PaywallGardenSnapshot = PaywallGardenSnapshot(garden: nil),
+        garden: PaywallGardenSnapshot = .off,
         concept: PaywallConcept = .control,
         method: ContraceptiveMethod,
         locale: Locale
@@ -20,6 +20,7 @@ enum ClassicPaywallStoryFactory {
             subtitle: commerce("paywall.classic.paywall.story.trial_active.subtitle", locale),
             daysRemaining: displayedDaysRemaining,
             daysStampText: commerce("paywall.story.trial_active.stamp", locale),
+            garden: gardenRecord(garden, concept: concept, locale: locale),
             plusList: .highlights([
                 PlusHighlightRow(
                     highlight: .followUps,
@@ -43,7 +44,7 @@ enum ClassicPaywallStoryFactory {
                 isOn: garden.isOn
             )),
             reviews: concept == .reviews
-                ? reviews([.trial, .reminders, .blocking], method: method, locale: locale)
+                ? reviews([.easy, .routine(method), .love], locale: locale)
                 : nil
         )
     }
@@ -51,7 +52,7 @@ enum ClassicPaywallStoryFactory {
     static func trialEnded(
         stats: TrialEndOwnStats,
         terms: TrialEndAccessTerms,
-        garden: PaywallGardenSnapshot = PaywallGardenSnapshot(garden: nil),
+        garden: PaywallGardenSnapshot = .off,
         concept: PaywallConcept = .control,
         method: ContraceptiveMethod,
         locale: Locale
@@ -64,11 +65,10 @@ enum ClassicPaywallStoryFactory {
         case .hardPaywall: .highlights(returningHighlights(garden: garden, locale: locale))
         }
         let reviews = concept == .reviews
-            ? reviews([.reminders, .trial, .blocking], method: method, locale: locale)
+            ? reviews([.routine(method), .easy, .love], locale: locale)
             : nil
-        let gardenBody = concept == .garden
-            ? gardenBody(stats: stats, garden: garden, locale: locale)
-            : nil
+        let gardenBody = gardenRecord(garden, concept: concept, locale: locale)
+            .map(ClassicPaywallTrialEndedBody.garden)
         if let body = ownRecordBody(stats: stats, plants: garden.growing, locale: locale) {
             return ClassicPaywallTrialEndedStory(
                 title: commerce("paywall.classic.paywall.story.trial_ended.title", locale),
@@ -133,47 +133,48 @@ enum ClassicPaywallStoryFactory {
         )
     }
 
+    /// One quote a reviewer, so three cards are three people.
     private enum ReviewQuote: String {
-        case reminders, trial, blocking
+        case reminders, simple, easy, love
+
+        /// Both are from one review. The reminders quote says "my pill", so a
+        /// patch or ring user reads the other.
+        static func routine(_ method: ContraceptiveMethod) -> ReviewQuote {
+            method == .pill ? .reminders : .simple
+        }
     }
 
-    /// The reminders quote says "my pill", so a patch or ring user never reads it.
     private static func reviews(
         _ quotes: [ReviewQuote],
-        method: ContraceptiveMethod,
         locale: Locale
     ) -> PaywallReviews {
         PaywallReviews(
             header: commerce("paywall.review.sources", locale),
             cardSource: commerce("paywall.review.source", locale),
-            quotes: quotes
-                .filter { method == .pill || $0 != .reminders }
-                .map { commerce("paywall.review.\($0.rawValue)", locale) }
+            quotes: quotes.map { commerce("paywall.review.\($0.rawValue)", locale) }
         )
     }
 
-    /// Nil without a living plant, and the wall reads as it does outside the test.
-    private static func gardenBody(
-        stats: TrialEndOwnStats,
-        garden: PaywallGardenSnapshot,
+    /// The card of the garden arm. Nil without a living plant, and the board
+    /// reads as it does outside the test.
+    private static func gardenRecord(
+        _ garden: PaywallGardenSnapshot,
+        concept: PaywallConcept,
         locale: Locale
-    ) -> ClassicPaywallTrialEndedBody? {
-        guard let plants = garden.growing else { return nil }
-        let streak = stats.currentStreak.flatMap { $0 > 0 ? $0 : nil }
-        return .garden(
-            PaywallGardenRecord(
-                count: "\(plants.count)",
-                label: plantsLabel(plants, locale: locale),
-                streak: streak.map {
-                    PillieLocalization.formatted(
-                        "paywall.classic.paywall.story.trial_ended.garden.streak",
-                        table: "Commerce",
-                        locale: locale,
-                        arguments: Int64($0)
-                    )
-                },
-                plants: garden.finest
-            )
+    ) -> PaywallGardenRecord? {
+        guard concept == .garden, let plants = garden.growing else { return nil }
+        return PaywallGardenRecord(
+            count: "\(plants.count)",
+            label: plantsLabel(plants, locale: locale),
+            streak: garden.streak > 0
+                ? PillieLocalization.formatted(
+                    "paywall.classic.paywall.story.trial_ended.garden.streak",
+                    table: "Commerce",
+                    locale: locale,
+                    arguments: Int64(garden.streak)
+                )
+                : nil,
+            plants: garden.finest
         )
     }
 

@@ -6130,7 +6130,7 @@
       "table": "Commerce",
       "key": "paywall.review.sources",
       "create": true,
-      "comment": "Header over two or three real 5-star App Store review cards, beside five drawn stars. App Store stays the Apple product name as Apple localizes it. [paywall_concept_v1 reviews arm]",
+      "comment": "Header over three real 5-star App Store review cards, beside five drawn stars. App Store stays the Apple product name as Apple localizes it. [paywall_concept_v1 reviews arm]",
       "en": "5-star reviews on the App Store",
       "de": "5-Sterne-Bewertungen im App Store",
       "it": "Recensioni a 5 stelle sull’App Store"
@@ -6184,6 +6184,36 @@
       "en": "Rate Pillie",
       "de": "Pillie bewerten",
       "it": "Valuta Pillie"
+    },
+    {
+      "issue": "honest-paywall",
+      "table": "Commerce",
+      "key": "paywall.review.simple",
+      "create": true,
+      "comment": "Real 5-star App Store review (Canada, 5 Sep 2026, cut before “with a clean aesthetic and seamless experience”. Shown to patch and ring users in place of the reminders quote from the same review). Faithful translation. No quote marks. [paywall_concept_v1 reviews arm]",
+      "en": "The app is simple yet well designed",
+      "de": "Die App ist einfach und trotzdem gut gestaltet",
+      "it": "L’app è semplice ma ben progettata"
+    },
+    {
+      "issue": "honest-paywall",
+      "table": "Commerce",
+      "key": "paywall.review.easy",
+      "create": true,
+      "comment": "Real 5-star App Store review (Italy, 10 Sep 2026). Faithful translation. No quote marks. [paywall_concept_v1 reviews arm]",
+      "en": "It’s simple, cute and very easy to use.",
+      "de": "Sie ist einfach, süß und sehr leicht zu bedienen.",
+      "it": "È semplice, carina e molto facile da usare."
+    },
+    {
+      "issue": "honest-paywall",
+      "table": "Commerce",
+      "key": "paywall.review.love",
+      "create": true,
+      "comment": "Real 5-star App Store review (Australia, 19 Oct 2026). Faithful translation. No quote marks. [paywall_concept_v1 reviews arm]",
+      "en": "I love it!",
+      "de": "Ich liebe sie!",
+      "it": "La adoro!"
     }
   ]
 }

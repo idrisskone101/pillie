@@ -212,36 +212,27 @@ struct ClassicPaywallStoryFactoryTests {
         #expect(story.aside == "pick up where you left off")
     }
 
-    private static let remindersQuote = "I have always struggled with keeping up with my pill. Now I don't even have to think about it!"
-    private static let trialQuote = "Within just 10 days of my free trial, I was already convinced that I would be getting a membership."
-    private static let blockingQuote = "I especially like that I can choose which apps I want to block until I take my pill."
+    private static let pillQuote = "I have always struggled with keeping up with my pill. Now I don't even have to think about it!"
+    private static let anyMethodQuote = "The app is simple yet well designed"
+    private static let easyQuote = "It's simple, cute and very easy to use."
+    private static let loveQuote = "I love it!"
 
-    @Test(arguments: [
-        (ContraceptiveMethod.pill, [remindersQuote, trialQuote, blockingQuote]),
-        (.patch, [trialQuote, blockingQuote]),
-        (.ring, [trialQuote, blockingQuote]),
-    ])
-    func `The hard wall leads with the review that fits her method`(method: ContraceptiveMethod, quotes: [String]) {
+    @Test(arguments: [(ContraceptiveMethod.pill, pillQuote), (.patch, anyMethodQuote), (.ring, anyMethodQuote)])
+    func `Three reviewers get a card each, in words that fit her method`(method: ContraceptiveMethod, routine: String) {
         for stats in [TrialEndOwnStats.none, record] {
             let story = ClassicPaywallStoryFactory.trialEnded(
                 stats: stats, terms: .hardPaywall, concept: .reviews, method: method, locale: english
             )
             #expect(story.reviews?.header == "5-star reviews on the App Store")
             #expect(story.reviews?.cardSource == "5-star review on the App Store")
-            #expect(story.reviews?.quotes.map(straight) == quotes)
+            #expect(story.reviews?.quotes.map(straight) == [routine, Self.easyQuote, Self.loveQuote])
             #expect(story.aside == nil)
         }
-    }
 
-    @Test(arguments: [
-        (ContraceptiveMethod.pill, [trialQuote, remindersQuote, blockingQuote]),
-        (.ring, [trialQuote, blockingQuote]),
-    ])
-    func `During trial the trial review leads`(method: ContraceptiveMethod, quotes: [String]) {
-        let story = ClassicPaywallStoryFactory.duringTrial(
+        let trial = ClassicPaywallStoryFactory.duringTrial(
             displayedDaysRemaining: 6, concept: .reviews, method: method, locale: english
         )
-        #expect(story.reviews?.quotes.map(straight) == quotes)
+        #expect(trial.reviews?.quotes.map(straight) == [Self.easyQuote, routine, Self.loveQuote])
     }
 
     @Test(arguments: [PaywallConcept.control, .garden, .priceByDay, .lifetime])
@@ -256,21 +247,35 @@ struct ClassicPaywallStoryFactoryTests {
         #expect(wall.reviews == nil)
     }
 
-    @Test(arguments: [(9, "9 day streak"), (1, "1 day streak"), (0, nil), (nil, nil)])
-    func `The garden arm puts plants and streak on one card`(streak: Int?, pill: String?) {
+    @Test(arguments: [(9, "9 day streak"), (1, "1 day streak"), (0, nil)])
+    func `The garden arm puts plants and streak on one card`(streak: Int, pill: String?) {
         let story = ClassicPaywallStoryFactory.trialEnded(
-            stats: TrialEndOwnStats(blocksIntercepted: nil, dosesTaken: 9, dosesDue: 14, currentStreak: streak),
+            stats: record,
             terms: .hardPaywall,
-            garden: .sown(3),
+            garden: .sown(3, streak: streak),
             concept: .garden,
             method: .pill,
             locale: english
         )
         #expect(story.title == "Your Pillie Plus trial is over.")
-        #expect(story.body == .garden(
-            PaywallGardenRecord(count: "3", label: "plants growing", streak: pill, plants: Garden.sown(3).finestPlants(3))
-        ))
+        let card = PaywallGardenRecord(
+            count: "3", label: "plants growing", streak: pill, plants: Garden.sown(3).finestPlants(3)
+        )
+        #expect(story.body == .garden(card))
         #expect(story.aside == "Nothing in your garden dries out while you’re away.")
+
+        func trial(_ concept: PaywallConcept, plants: Int = 3) -> ClassicPaywallTrialActiveStory {
+            ClassicPaywallStoryFactory.duringTrial(
+                displayedDaysRemaining: 6,
+                garden: .sown(plants, streak: streak),
+                concept: concept,
+                method: .pill,
+                locale: english
+            )
+        }
+        #expect(trial(.garden).garden == card)
+        #expect(trial(.garden, plants: 0).garden == nil)
+        #expect(trial(.control).garden == nil)
     }
 
     @Test func `The garden arm shows the card with no check-ins on record`() {
