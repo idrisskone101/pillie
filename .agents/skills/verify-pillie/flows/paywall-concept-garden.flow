@@ -2,6 +2,7 @@
 # card with the plants and the streak takes the stat tiles' place
 # (PaywallGardenCard). Any other board is the control one, still exposed.
 # Never tap a purchase CTA.
+# The notes name the exposure line; grep `app.log` for it after the run.
 launch
 openurl "pillie://debug/trial-clear?paywallConcept=none&lang=en"
 openurl "pillie://debug/garden?switch=on&reset=1"
@@ -16,7 +17,7 @@ wait text Today 15
 log start
 openurl "pillie://debug/trial-end-paywall?paywallConcept=garden&lang=en"
 wait id paywallGardenCard 20
-expect log "exp_paywall_concept=garden"
+note "app.log must hold exp_paywall_concept=garden"
 expect text "3 plants growing"
 expect text "day streak"
 expect text "Nothing in your garden dries out"

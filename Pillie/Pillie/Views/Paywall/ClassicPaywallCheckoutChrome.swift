@@ -74,9 +74,7 @@ struct ClassicPaywallCheckoutChrome: View {
                         .font(.pillie(16, weight: .bold))
                         .foregroundStyle(PillieTheme.textPrimary)
 
-                    Text(tile.primaryLine)
-                        .font(tile.primaryLineIsPrice ? .pillie(16, weight: .extraBold) : .pillie(13, weight: .medium))
-                        .foregroundStyle(tile.primaryLineIsPrice ? PillieTheme.textPrimary : PillieTheme.textMuted)
+                    primaryLine(tile.primaryLine)
                         .multilineTextAlignment(.leading)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -113,6 +111,19 @@ struct ClassicPaywallCheckoutChrome: View {
         .accessibilityLabel(tile.accessibilityLabel)
         .accessibilityAddTraits(tile.isSelected ? [.isButton, .isSelected] : .isButton)
         .accessibilityIdentifier("paywallTile.\(tile.intent.pilliePlusPlan.analyticsPlan.rawValue)")
+    }
+
+    private func primaryLine(_ line: ClassicPaywallStackTile.PrimaryLine) -> Text {
+        switch line {
+        case .note(let text):
+            Text(text)
+                .font(.pillie(13, weight: .medium))
+                .foregroundStyle(PillieTheme.textMuted)
+        case .price(let text):
+            Text(text)
+                .font(.pillie(16, weight: .extraBold))
+                .foregroundStyle(PillieTheme.textPrimary)
+        }
     }
 
     private func radioCircle(selected: Bool) -> some View {

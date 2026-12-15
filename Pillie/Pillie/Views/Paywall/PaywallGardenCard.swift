@@ -3,7 +3,6 @@
 //  Pillie
 //
 
-import os
 import SwiftUI
 
 /// Her garden on the trial-ended wall, in the stat tiles' place: how many
@@ -60,66 +59,40 @@ struct PaywallGardenCard: View {
     }
 }
 
-/// Plants in their pots as they stand on her wall, drawn by the garden's own
-/// engine. They hold still: nothing here steps the rigs.
+/// Her plants in a row, as they stand on the wall.
 private struct PaywallGardenPlants: View {
     let plants: [GardenPlant]
 
     private static let potWidth: CGFloat = 34
     private static let pitch: CGFloat = 54
     private static let height: CGFloat = 88
-    private static let log = Logger(subsystem: "com.idrisskone.pillie", category: "garden")
 
-    /// Empty until built, so the wall never waits on a plant.
-    @State private var rigs: [PlantRig] = []
+    /// Nil until built, so the wall never waits on a plant.
+    @State private var potted: PottedPlants?
 
     var body: some View {
         Canvas { context, size in
-            for (index, rig) in rigs.enumerated() {
-                draw(rig, at: index, floor: size.height, in: &context)
-            }
+            potted?.draw(in: pots(floor: size.height), shelfY: size.height, context: &context)
         }
         .frame(width: CGFloat(plants.count) * Self.pitch, height: Self.height)
-        .opacity(rigs.isEmpty ? 0 : 1)
-        .animation(PillieMotion.animation(for: .quick), value: rigs.isEmpty)
-        .task(id: plants) { await build() }
-    }
-
-    private func draw(_ rig: PlantRig, at index: Int, floor: CGFloat, in context: inout GraphicsContext) {
-        let potHeight = Self.potWidth * GardenLayout.Pot.aspect
-        let pot = CGRect(
-            x: (CGFloat(index) + 0.5) * Self.pitch - Self.potWidth / 2,
-            y: floor - potHeight,
-            width: Self.potWidth,
-            height: potHeight
-        )
-        GardenShelfPainter.drawPot(pot, in: &context)
-        GardenShelfPainter.drawSoil(of: pot, dryness: rig.dryness, wet: rig.wet, in: &context)
-        PlantPainter.draw(
-            rig,
-            at: RigPlacement(
-                soil: Vec2(x: pot.midX, y: pot.minY + potHeight * GardenLayout.Pot.soil),
-                scale: Self.potWidth * GardenLayout.plantScale / GardenLayout.potWidth,
-                potWidth: Self.potWidth,
-                shelfY: floor
-            ),
-            in: &context
-        )
-    }
-
-    /// One plant a frame, then all of them at once.
-    private func build() async {
-        var built: [PlantRig] = []
-        for plant in plants {
-            guard (try? await Task.sleep(for: .milliseconds(16))) != nil else { return }
-            do {
-                built.append(try PlantRig(
-                    kind: plant.kind, parts: PlantParts.bundled(), growth: plant.growth, dryness: plant.dryness
-                ))
-            } catch {
-                Self.log.error("No paywall picture of \(plant.kind.rawValue, privacy: .public): \(String(describing: error), privacy: .public)")
-            }
+        .opacity(potted == nil ? 0 : 1)
+        .animation(PillieMotion.animation(for: .quick), value: potted == nil)
+        .task(id: plants) {
+            potted = await PottedPlants.build(plants.map {
+                PottedPlants.Plant(kind: $0.kind, growth: $0.growth, dryness: $0.dryness)
+            })
         }
-        rigs = built
+    }
+
+    private func pots(floor: CGFloat) -> [CGRect] {
+        let height = Self.potWidth * GardenLayout.Pot.aspect
+        return plants.indices.map { index in
+            CGRect(
+                x: (CGFloat(index) + 0.5) * Self.pitch - Self.potWidth / 2,
+                y: floor - height,
+                width: Self.potWidth,
+                height: height
+            )
+        }
     }
 }

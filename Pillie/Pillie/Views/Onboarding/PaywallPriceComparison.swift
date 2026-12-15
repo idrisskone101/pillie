@@ -21,6 +21,11 @@ struct PaywallPriceComparison: Equatable {
         annualPrice / 12
     }
 
+    /// The annual price spread evenly across 365 days.
+    var dailyEquivalent: Decimal {
+        annualPrice / 365
+    }
+
     /// How many months of the monthly plan the annual buyer effectively gets free —
     /// "pay for N, get 12" math against the real prices (issue #162's annual anchor).
     /// `nil` when there is no honest saving to show: non-positive prices, or an annual
@@ -50,5 +55,18 @@ struct PaywallPriceComparison: Equatable {
     /// store-provided currency formatter so it matches the user's locale and currency.
     func monthlyEquivalentString(using formatter: NumberFormatter) -> String? {
         formatter.string(from: monthlyEquivalent as NSDecimalNumber)
+    }
+
+    /// The price of a day, rounded up to the currency's smallest unit so it never
+    /// reads cheaper than it is: "9¢", "€0.09", "¥11". `nil` without a price.
+    func dailyEquivalentString(using formatter: NumberFormatter) -> String? {
+        guard annualPrice > 0 else { return nil }
+        var exact = dailyEquivalent
+        var daily = Decimal()
+        NSDecimalRound(&daily, &exact, formatter.maximumFractionDigits, .up)
+        if formatter.currencyCode == "USD", daily < 1 {
+            return "\(daily * 100)¢"
+        }
+        return formatter.string(from: daily as NSDecimalNumber)
     }
 }

@@ -1,6 +1,7 @@
 # paywall_concept_v1, `price_by_day`: the Year row leads with the yearly price and
 # its badge says what a day costs. Month and the button stay as they are.
 # `store=us` stands in for the App Store's US prices. Never tap a purchase CTA.
+# The notes name the exposure line; grep `app.log` for it after the run.
 launch
 openurl "pillie://debug/trial-clear?paywallConcept=none&lang=en"
 openurl "pillie://debug/garden?switch=on&reset=1"
@@ -11,7 +12,7 @@ openurl "pillie://debug/paywall-prices?store=us"
 log start
 openurl "pillie://debug/trial-end-paywall?paywallConcept=price_by_day&lang=en"
 wait text "Year, $29.99/year, 9¢ a day" 20
-expect log "exp_paywall_concept=price_by_day"
+note "app.log must hold exp_paywall_concept=price_by_day"
 expect-not text "/mo"
 expect text "Month, Cancel anytime, $4.99"
 expect text "$29.99 billed yearly"

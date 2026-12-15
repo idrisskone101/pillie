@@ -43,16 +43,16 @@ struct PaywallOfferingsSnapshot: Equatable {
             productIdentifier: \Package.storeProduct.productIdentifier
         )
 
+        let comparison = PaywallPriceComparison(
+            annualPrice: annualProduct.price, monthlyPrice: monthlyProduct.price
+        )
+
         return PaywallOfferingsSnapshot(
             annualPrice: annualProduct.price,
             monthlyPrice: monthlyProduct.price,
             lifetimePrice: lifetimePackage?.storeProduct.price,
             annualDisplay: annualProduct.localizedPriceString,
-            annualDailyDisplay: PaywallDailyPrice.display(
-                annualPrice: annualProduct.price,
-                currencyCode: annualProduct.currencyCode,
-                formatter: annualProduct.priceFormatter
-            ),
+            annualDailyDisplay: annualProduct.priceFormatter.flatMap(comparison.dailyEquivalentString),
             monthlyDisplay: monthlyProduct.localizedPriceString,
             lifetimeDisplay: lifetimePackage?.storeProduct.localizedPriceString,
             currencyCode: annualProduct.currencyCode
@@ -90,9 +90,8 @@ struct PaywallOfferingsSnapshot: Equatable {
             monthlyPrice: monthly,
             lifetimePrice: lifetime,
             annualDisplay: annualDisplay,
-            annualDailyDisplay: PaywallDailyPrice.display(
-                annualPrice: annual, currencyCode: "USD", formatter: formatter
-            ),
+            annualDailyDisplay: PaywallPriceComparison(annualPrice: annual, monthlyPrice: monthly)
+                .dailyEquivalentString(using: formatter),
             monthlyDisplay: monthlyDisplay,
             lifetimeDisplay: lifetimeDisplay,
             currencyCode: "USD"

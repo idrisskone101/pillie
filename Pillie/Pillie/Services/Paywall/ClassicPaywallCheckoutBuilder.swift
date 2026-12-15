@@ -24,7 +24,7 @@ enum ClassicPaywallCheckoutBuilder {
             ClassicTileContent(
                 intent: .subscribe(.month),
                 title: commerce("paywall.stack.month.title", locale),
-                primaryLine: commerce("paywall.classic.paywall.stack.month.primary_line", locale),
+                primaryLine: .note(commerce("paywall.classic.paywall.stack.month.primary_line", locale)),
                 trailingPrice: offerings.monthlyDisplay,
                 ctaPrice: offerings.monthlyDisplay
             )
@@ -33,7 +33,7 @@ enum ClassicPaywallCheckoutBuilder {
             offers.append(ClassicTileContent(
                 intent: .lifetime,
                 title: commerce("paywall.stack.lifetime.title", locale),
-                primaryLine: commerce("paywall.classic.paywall.stack.lifetime.primary_line", locale),
+                primaryLine: .note(commerce("paywall.classic.paywall.stack.lifetime.primary_line", locale)),
                 trailingPrice: lifetimeDisplay,
                 ctaPrice: lifetimeDisplay
             ))
@@ -71,8 +71,7 @@ enum ClassicPaywallCheckoutBuilder {
             return ClassicTileContent(
                 intent: .subscribe(.year),
                 title: commerce("paywall.stack.year.title", locale),
-                primaryLine: formatted("paywall.classic.paywall.stack.year.billed_line", offerings.annualDisplay),
-                primaryLineIsPrice: true,
+                primaryLine: .price(formatted("paywall.classic.paywall.stack.year.billed_line", offerings.annualDisplay)),
                 trailingPrice: nil,
                 badge: formatted("paywall.classic.paywall.stack.year.per_day_badge", daily),
                 ctaPrice: offerings.annualDisplay
@@ -86,7 +85,7 @@ enum ClassicPaywallCheckoutBuilder {
         return ClassicTileContent(
             intent: .subscribe(.year),
             title: commerce("paywall.stack.year.title", locale),
-            primaryLine: formatted(
+            primaryLine: .note(formatted(
                 "paywall.classic.paywall.stack.year.primary_line",
                 monthlyEquivalentDisplay(
                     comparison: comparison,
@@ -94,7 +93,7 @@ enum ClassicPaywallCheckoutBuilder {
                     locale: locale
                 ) ?? "-",
                 offerings.annualDisplay
-            ),
+            )),
             trailingPrice: nil,
             badge: comparison.savingsPercent.map { formatted("paywall.stack.save_badge", Int64($0)) },
             ctaPrice: offerings.annualDisplay
@@ -110,7 +109,7 @@ enum ClassicPaywallCheckoutBuilder {
             ClassicTileContent(
                 intent: .subscribe(.year),
                 title: commerce("paywall.stack.year.title", locale),
-                primaryLine: dash,
+                primaryLine: .note(dash),
                 trailingPrice: nil,
                 ctaPrice: dash,
                 accessibilityLabel: dash
@@ -118,7 +117,7 @@ enum ClassicPaywallCheckoutBuilder {
             ClassicTileContent(
                 intent: .subscribe(.month),
                 title: commerce("paywall.stack.month.title", locale),
-                primaryLine: commerce("paywall.classic.paywall.stack.month.primary_line", locale),
+                primaryLine: .note(commerce("paywall.classic.paywall.stack.month.primary_line", locale)),
                 trailingPrice: dash,
                 ctaPrice: dash,
                 accessibilityLabel: dash
@@ -192,8 +191,7 @@ enum ClassicPaywallCheckoutBuilder {
 private struct ClassicTileContent {
     let intent: PaywallPurchaseIntent
     let title: String
-    let primaryLine: String
-    var primaryLineIsPrice = false
+    let primaryLine: ClassicPaywallStackTile.PrimaryLine
     let trailingPrice: String?
     var badge: String?
     let ctaPrice: String
@@ -204,12 +202,11 @@ private struct ClassicTileContent {
             intent: intent,
             title: title,
             primaryLine: primaryLine,
-            primaryLineIsPrice: primaryLineIsPrice,
             trailingPrice: trailingPrice,
             badge: badge,
             isSelected: isSelected,
             accessibilityLabel: accessibilityLabel
-                ?? [title, primaryLine, badge ?? trailingPrice]
+                ?? [title, primaryLine.text, badge ?? trailingPrice]
                     .compactMap { $0 }
                     .joined(separator: ", ")
         )

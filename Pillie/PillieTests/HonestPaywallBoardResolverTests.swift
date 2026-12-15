@@ -31,9 +31,10 @@ struct HonestPaywallBoardResolverTests {
         hasEntitlement: Bool = false,
         entry: PaywallEntryPoint,
         trialStats: TrialEndOwnStats? = nil,
-        plants: GrowingPlants? = nil,
+        garden: PaywallGardenSnapshot = .sown(0),
         concept: PaywallConcept = .control,
         method: ContraceptiveMethod = .pill,
+        language: String = "en",
         now: Date,
         termsCohort: TrialTermsCohort? = nil
     ) -> HonestPaywallBoard? {
@@ -41,13 +42,12 @@ struct HonestPaywallBoardResolverTests {
             access: PlusAccessState(hasEntitlement: hasEntitlement, trialGrantDate: grant),
             entry: entry,
             trialStats: trialStats,
-            plants: plants,
-            gardenIsOn: true,
+            garden: garden,
             assignment: PaywallConceptAssignment(concept: concept, isFromFlag: true),
             method: method,
             calendar: calendar,
             now: now,
-            locale: english,
+            locale: Locale(identifier: language),
             hardPaywallEnabled: true,
             termsCohort: termsCohort
         )
@@ -203,7 +203,7 @@ struct HonestPaywallBoardResolverTests {
             let board = resolve(
                 grant: date(2026, 7, 10, 9),
                 entry: .trialStatus,
-                plants: .sown(6),
+                garden: .sown(6),
                 now: date(2026, 7, 20),
                 termsCohort: cohort
             )
@@ -228,7 +228,7 @@ struct HonestPaywallBoardResolverTests {
         let board = resolve(
             grant: date(2026, 8, 14, 0),
             entry: .trialEndAutoPresent,
-            plants: .sown(6),
+            garden: .sown(6),
             now: date(2026, 8, 29),
             termsCohort: .postCutover
         )
@@ -244,18 +244,18 @@ struct HonestPaywallBoardResolverTests {
     }
 
     @Test func `Trial end on legacy terms keeps today's story with a garden`() {
-        func board(_ plants: GrowingPlants?) -> HonestPaywallBoard? {
+        func board(_ garden: PaywallGardenSnapshot) -> HonestPaywallBoard? {
             resolve(
                 grant: date(2026, 7, 10, 9),
                 entry: .trialEndAutoPresent,
                 trialStats: TrialEndOwnStats(blocksIntercepted: nil, dosesTaken: 12, dosesDue: 14, currentStreak: 4),
-                plants: plants,
+                garden: garden,
                 now: date(2026, 8, 29),
                 termsCohort: .preCutover
             )
         }
         #expect(board(.sown(6))?.moment == .trialEnded(.legacy))
-        #expect(board(.sown(6)) == board(nil))
+        #expect(board(.sown(6)) == board(.off))
     }
 
     private func reviews(_ board: HonestPaywallBoard?) -> PaywallReviews? {
@@ -333,5 +333,32 @@ struct HonestPaywallBoardResolverTests {
             return
         }
         #expect(story.title == "Daily reminders are free.")
+    }
+
+    @Test(arguments: [
+        (PaywallConcept.reviews, "en", PaywallConcept.reviews, true),
+        (.reviews, "en-GB", .reviews, true),
+        (.reviews, "de", .control, false),
+        (.lifetime, "en", .lifetime, true),
+        (.lifetime, "de", .control, false),
+        (.garden, "de", .garden, true),
+        (.priceByDay, "de", .priceByDay, true),
+        (.control, "de", .control, true),
+    ])
+    func `Reviews and Lifetime are tested in English only`(
+        assigned: PaywallConcept, language: String, shown: PaywallConcept, isExposed: Bool
+    ) {
+        func board(_ concept: PaywallConcept) -> HonestPaywallBoard? {
+            resolve(
+                grant: date(2026, 8, 14, 0),
+                entry: .trialEndAutoPresent,
+                concept: concept,
+                language: language,
+                now: date(2026, 8, 29),
+                termsCohort: .postCutover
+            )
+        }
+        #expect(board(assigned)?.exposure == PaywallConceptAssignment(concept: shown, isFromFlag: isExposed))
+        #expect(board(assigned)?.story == board(shown)?.story)
     }
 }

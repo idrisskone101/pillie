@@ -10,9 +10,7 @@ enum HonestPaywallBoardResolver {
         access: PlusAccessState,
         entry: PaywallEntryPoint,
         trialStats: TrialEndOwnStats?,
-        plants: GrowingPlants? = nil,
-        finestPlants: [GardenPlant] = [],
-        gardenIsOn: Bool = GardenSwitch.isOn,
+        garden: PaywallGardenSnapshot,
         assignment: PaywallConceptAssignment = .outsideTest,
         method: ContraceptiveMethod,
         calendar: Calendar,
@@ -33,8 +31,8 @@ enum HonestPaywallBoardResolver {
             earlyGift: earlyGift
         )
         // Legacy terms keep today's story: the garden is named only where Plus is the way back to it.
-        let plants = terms == .hardPaywall ? plants : nil
-        let exposure = terms == .hardPaywall ? assignment : nil
+        let garden = terms == .hardPaywall ? garden : .off
+        let exposure = terms == .hardPaywall ? assignment.offered(in: locale) : nil
         let concept = exposure?.concept ?? .control
 
         if let clock = access.trialClock, clock.isActive(calendar: calendar, now: now) {
@@ -42,8 +40,7 @@ enum HonestPaywallBoardResolver {
                 moment: .duringTrial,
                 story: .duringTrial(ClassicPaywallStoryFactory.duringTrial(
                     displayedDaysRemaining: clock.displayedDaysRemaining(calendar: calendar, now: now),
-                    plants: plants,
-                    gardenIsOn: gardenIsOn && terms == .hardPaywall,
+                    garden: garden,
                     concept: concept,
                     method: method,
                     locale: locale
@@ -58,9 +55,7 @@ enum HonestPaywallBoardResolver {
                 story: .trialEnded(ClassicPaywallStoryFactory.trialEnded(
                     stats: trialStats ?? .none,
                     terms: terms,
-                    plants: plants,
-                    finestPlants: finestPlants,
-                    gardenIsOn: gardenIsOn,
+                    garden: garden,
                     concept: concept,
                     method: method,
                     locale: locale

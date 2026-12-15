@@ -60,7 +60,7 @@ struct ClassicPaywallCheckoutBuilderTests {
             selection: .subscribe(.year),
             locale: english
         )
-        #expect(checkout.tiles[0].primaryLine == "$3.33/mo · billed $39.99/year")
+        #expect(checkout.tiles[0].primaryLine == .note("$3.33/mo · billed $39.99/year"))
         #expect(checkout.tiles[0].badge == "Save 33%")
         #expect(checkout.tiles[0].accessibilityLabel == "Year, $3.33/mo · billed $39.99/year, Save 33%")
     }
@@ -76,8 +76,7 @@ struct ClassicPaywallCheckoutBuilderTests {
             ).tiles
         }
         let year = tiles(.priceByDay)[0]
-        #expect(year.primaryLine == "$39.99/year")
-        #expect(year.primaryLineIsPrice)
+        #expect(year.primaryLine == .price("$39.99/year"))
         #expect(year.badge == "11¢ a day")
         #expect(year.accessibilityLabel == "Year, $39.99/year, 11¢ a day")
         #expect(tiles(.priceByDay)[1] == tiles(.control)[1])
@@ -106,7 +105,7 @@ struct ClassicPaywallCheckoutBuilderTests {
         #expect(checkout.tiles.map(\.intent) == [.subscribe(.year), .subscribe(.month), .lifetime])
         #expect(checkout.tiles.map(\.title) == ["Year", "Month", "Lifetime"])
         let lifetime = checkout.tiles[2]
-        #expect(lifetime.primaryLine == "Pay once, keep Plus for good")
+        #expect(lifetime.primaryLine == .note("Pay once, keep Plus for good"))
         #expect(lifetime.trailingPrice == "$89.99")
         #expect(lifetime.badge == nil)
     }

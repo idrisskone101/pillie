@@ -152,8 +152,9 @@ the other three rows. Scrolled content fades out below the status bar
 ## Driving it with flows
 
 - `?paywallConcept=<arm>` pins the paywall_concept_v1 arm, one flow per arm. Each
-  drops the pin first, proves the exposure with `expect log`, and drops the pin
-  at the end.
+  drops the pin first and at the end. Its notes name the exposure line; grep
+  `app.log` for it after the run. `reviews` and `lifetime` run in English only:
+  any other app language gets the control wall and no exposure.
   - `flows/paywall-concept-reviews.flow` — the hard wall in control and with the
     reviews, a swipe to the next card, the during-trial board, and the legacy
     wall unchanged.

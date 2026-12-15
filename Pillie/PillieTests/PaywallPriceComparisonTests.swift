@@ -52,4 +52,36 @@ final class PaywallPriceComparisonTests: XCTestCase {
         formatter.locale = Locale(identifier: "en_US")
         XCTAssertEqual(comparison.monthlyEquivalentString(using: formatter), "$4.17")
     }
+
+    func testDailyEquivalentStringRoundsUpToTheCurrencysSmallestUnit() throws {
+        for (annual, currency, locale, expected) in [
+            ("29.99", "USD", "en_US", "9¢"),
+            ("39.99", "USD", "en_US", "11¢"),
+            ("365", "USD", "en_US", "$1.00"),
+            ("365.01", "USD", "en_US", "$1.01"),
+            ("29.99", "GBP", "en_GB", "£0.09"),
+            ("4500", "JPY", "ja_JP", "¥13"),
+            ("0.01", "USD", "en_US", "1¢"),
+        ] {
+            let comparison = PaywallPriceComparison(
+                annualPrice: try XCTUnwrap(Decimal(string: annual)), monthlyPrice: 4.99
+            )
+            let daily = comparison.dailyEquivalentString(using: formatter(currency, locale))
+            // Japanese sets the full-width yen sign.
+            XCTAssertEqual(daily?.replacingOccurrences(of: "\u{FFE5}", with: "¥"), expected, "\(annual) \(currency)")
+        }
+    }
+
+    func testDailyEquivalentStringIsNilWithoutAPrice() {
+        let comparison = PaywallPriceComparison(annualPrice: 0, monthlyPrice: 4.99)
+        XCTAssertNil(comparison.dailyEquivalentString(using: formatter("USD", "en_US")))
+    }
+
+    private func formatter(_ currency: String, _ locale: String) -> NumberFormatter {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .currency
+        formatter.locale = Locale(identifier: locale)
+        formatter.currencyCode = currency
+        return formatter
+    }
 }

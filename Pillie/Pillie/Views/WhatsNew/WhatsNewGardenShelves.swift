@@ -65,7 +65,7 @@ final class WhatsNewGardenPictures {
         var columns: Int { width > 260 ? 4 : 2 }
 
         /// Board pixels to points, never larger than the wall draws them.
-        fileprivate var unit: CGFloat { min(1, width / (CGFloat(columns) * Self.slot)) }
+        private var unit: CGFloat { min(1, width / (CGFloat(columns) * Self.slot)) }
 
         var size: CGSize {
             CGSize(
@@ -79,46 +79,35 @@ final class WhatsNewGardenPictures {
         }
 
         /// The board as long as its pots and as thick as the wall's.
-        fileprivate func plank(row: Int) -> CGRect {
+        private func plank(row: Int) -> CGRect {
             let height = (GardenLayout.boardPhoneWidth - 2 * GardenLayout.margin) * GardenLayout.Board.aspect * unit
             let bottom = (Self.headroom + CGFloat(row + 1) * GardenLayout.pitch) * unit
             return CGRect(x: 0, y: bottom - height * GardenLayout.squash, width: size.width, height: height)
         }
 
-        fileprivate func pot(row: Int, column: Int) -> CGRect {
+        /// Where a shelf's pots stand.
+        private func surface(row: Int) -> CGFloat {
             let plank = plank(row: row)
-            let surface = plank.minY + plank.height * GardenLayout.Board.surface * GardenLayout.squash
+            return plank.minY + plank.height * GardenLayout.Board.surface * GardenLayout.squash
+        }
+
+        private func pot(row: Int, column: Int) -> CGRect {
+            let surface = surface(row: row)
             let width = GardenLayout.potWidth * unit
             let height = width * GardenLayout.Pot.aspect
             let center = (CGFloat(column) + 0.5) * Self.slot * unit
             return CGRect(x: center - width / 2, y: surface - height * GardenLayout.Pot.foot, width: width, height: height)
         }
 
-        fileprivate func placement(row: Int, column: Int) -> RigPlacement {
-            let pot = pot(row: row, column: column)
-            let plank = plank(row: row)
-            return RigPlacement(
-                soil: Vec2(x: Double(pot.midX), y: Double(pot.minY + pot.height * GardenLayout.Pot.soil)),
-                scale: Double(GardenLayout.plantScale * unit),
-                potWidth: Double(pot.width),
-                shelfY: Double(plank.minY + plank.height * GardenLayout.Board.surface * GardenLayout.squash)
-            )
-        }
-
         /// Top shelf first, so a tall plant stands in front of the board above it.
-        fileprivate func draw(_ rigs: [PlantRig], in context: inout GraphicsContext) {
+        fileprivate func draw(_ plants: PottedPlants, in context: inout GraphicsContext) {
             for row in 0..<rows {
                 let pots = (0..<columns).map { pot(row: row, column: $0) }
                 GardenShelfPainter.drawShelf(
                     plank(row: row), squash: GardenLayout.squash,
                     pots: pots.map(\.midX), potWidth: GardenLayout.potWidth * unit, in: &context
                 )
-                for (column, pot) in pots.enumerated() {
-                    let rig = rigs[row * columns + column]
-                    GardenShelfPainter.drawPot(pot, in: &context)
-                    GardenShelfPainter.drawSoil(of: pot, dryness: rig.dryness, wet: rig.wet, in: &context)
-                    PlantPainter.draw(rig, at: placement(row: row, column: column), in: &context)
-                }
+                plants.draw(from: row * columns, in: pots, shelfY: surface(row: row), context: &context)
             }
         }
     }
@@ -151,19 +140,11 @@ final class WhatsNewGardenPictures {
     }
 
     private static func draw(_ subject: Subject) async -> Image? {
-        var rigs: [PlantRig] = []
-        for kind in subject.kinds {
-            guard (try? await Task.sleep(for: .milliseconds(16))) != nil else { return nil }
-            do {
-                rigs.append(try PlantRig(kind: kind, parts: PlantParts.bundled(), growth: 4, dryness: 0))
-            } catch {
-                log.error("No What's New picture of \(kind.rawValue, privacy: .public): \(String(describing: error), privacy: .public)")
-                return nil
-            }
-        }
+        let grown = subject.kinds.map { PottedPlants.Plant(kind: $0, growth: 4, dryness: 0) }
+        guard let plants = await PottedPlants.build(grown) else { return nil }
         guard (try? await Task.sleep(for: .milliseconds(16))) != nil else { return nil }
         let renderer = ImageRenderer(
-            content: Canvas { context, _ in subject.draw(rigs, in: &context) }
+            content: Canvas { context, _ in subject.draw(plants, in: &context) }
                 .frame(width: subject.size.width, height: subject.size.height)
         )
         renderer.scale = subject.displayScale

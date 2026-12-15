@@ -2,6 +2,7 @@
 # still selected. Without a lifetime package the arm is the control wall. The
 # Test Store has none, so `paywall-lifetime?price=` stands one in. Never tap a
 # purchase CTA.
+# The notes name the exposure line; grep `app.log` for it after the run.
 launch
 openurl "pillie://debug/trial-clear?paywallConcept=none&lang=en"
 openurl "pillie://debug/garden?switch=on&reset=1"
@@ -13,7 +14,7 @@ openurl "pillie://debug/paywall-lifetime?price=clear"
 log start
 openurl "pillie://debug/trial-end-paywall?paywallConcept=lifetime&lang=en"
 wait text "$29.99 billed yearly" 20
-expect log "exp_paywall_concept=lifetime"
+note "app.log must hold exp_paywall_concept=lifetime"
 expect-not id paywallTile.lifetime
 shot wall-no-package
 

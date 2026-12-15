@@ -31,6 +31,15 @@ enum PaywallConcept: String {
     case priceByDay = "price_by_day"
     /// Lifetime as a third plan, when the offering has one.
     case lifetime
+
+    /// The review quotes are English only, and beside three plans the buy button
+    /// falls off the screen in longer languages.
+    fileprivate var isEnglishOnly: Bool {
+        switch self {
+        case .reviews, .lifetime: true
+        case .control, .garden, .priceByDay: false
+        }
+    }
 }
 
 struct PaywallConceptAssignment: Equatable {
@@ -39,6 +48,12 @@ struct PaywallConceptAssignment: Equatable {
     let isFromFlag: Bool
 
     static let outsideTest = PaywallConceptAssignment(concept: .control, isFromFlag: false)
+
+    /// What a paywall in the app language `locale` shows. An English-only
+    /// concept leaves any other language outside the test.
+    func offered(in locale: Locale) -> PaywallConceptAssignment {
+        concept.isEnglishOnly && locale.language.languageCode != .english ? .outsideTest : self
+    }
 }
 
 /// Reads the concept for a paywall that is opening and reports its exposure.

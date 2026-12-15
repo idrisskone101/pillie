@@ -27,12 +27,11 @@ struct ClassicPaywallStoryFactoryTests {
         #expect(story.daysStampText == "days left on Pillie Plus")
     }
 
-    @Test(arguments: [(nil, "Your garden stays open"), (6, "Your garden keeps growing")])
-    func `During trial four rows end in the garden`(plants: Int?, garden: String) {
+    @Test(arguments: [(0, "Your garden stays open"), (6, "Your garden keeps growing")])
+    func `During trial four rows end in the garden`(plants: Int, row: String) {
         let story = ClassicPaywallStoryFactory.duringTrial(
             displayedDaysRemaining: 6,
-            plants: plants.flatMap { .sown($0) },
-            gardenIsOn: true,
+            garden: .sown(plants),
             method: .pill,
             locale: english
         )
@@ -40,12 +39,12 @@ struct ClassicPaywallStoryFactoryTests {
             PlusHighlightRow(highlight: .followUps, label: "Follow-up reminders stay on"),
             PlusHighlightRow(highlight: .appBlocking, label: "App blocking stays on"),
             PlusHighlightRow(highlight: .history, label: "Your history stays here"),
-            PlusHighlightRow(highlight: .garden, label: garden),
+            PlusHighlightRow(highlight: .garden, label: row),
         ]))
     }
 
     @Test func `With the garden switched off no row names it`() {
-        let trial = ClassicPaywallStoryFactory.duringTrial(displayedDaysRemaining: 6, gardenIsOn: false, method: .pill, locale: english)
+        let trial = ClassicPaywallStoryFactory.duringTrial(displayedDaysRemaining: 6, garden: .off, method: .pill, locale: english)
         #expect(trial.plusList == .highlights([
             PlusHighlightRow(highlight: .followUps, label: "Follow-up reminders stay on"),
             PlusHighlightRow(highlight: .appBlocking, label: "App blocking stays on"),
@@ -53,24 +52,23 @@ struct ClassicPaywallStoryFactoryTests {
         ]))
 
         let wall = ClassicPaywallStoryFactory.trialEnded(
-            stats: .none, terms: .hardPaywall, gardenIsOn: false, method: .pill, locale: english
+            stats: .none, terms: .hardPaywall, garden: .off, method: .pill, locale: english
         )
         #expect(wall.plusList == .highlights(wallRows))
     }
 
-    @Test(arguments: [(nil, "Your garden opens again"), (6, "Your garden grows again")])
-    func `The hard wall lists four rows with and without a record`(plants: Int?, garden: String) {
+    @Test(arguments: [(0, "Your garden opens again"), (6, "Your garden grows again")])
+    func `The hard wall lists four rows with and without a record`(plants: Int, row: String) {
         for stats in [TrialEndOwnStats.none, record] {
             let story = ClassicPaywallStoryFactory.trialEnded(
                 stats: stats,
                 terms: .hardPaywall,
-                plants: plants.flatMap { .sown($0) },
-                gardenIsOn: true,
+                garden: .sown(plants),
                 method: .pill,
                 locale: english
             )
             #expect(story.plusList == .highlights(
-                wallRows + [PlusHighlightRow(highlight: .garden, label: garden)]
+                wallRows + [PlusHighlightRow(highlight: .garden, label: row)]
             ))
         }
     }
@@ -78,7 +76,7 @@ struct ClassicPaywallStoryFactoryTests {
     @Test func `Boards on legacy terms keep the included list`() {
         for stats in [TrialEndOwnStats.none, record] {
             let story = ClassicPaywallStoryFactory.trialEnded(
-                stats: stats, terms: .legacy, gardenIsOn: true, method: .pill, locale: english
+                stats: stats, terms: .legacy, garden: .sown(0), method: .pill, locale: english
             )
             #expect(story.plusList == .included)
         }
@@ -183,7 +181,7 @@ struct ClassicPaywallStoryFactoryTests {
                 currentStreak: 3
             ),
             terms: .hardPaywall,
-            plants: .sown(6),
+            garden: .sown(6),
             method: .pill,
             locale: english
         )
@@ -207,7 +205,7 @@ struct ClassicPaywallStoryFactoryTests {
     }
 
     @Test func `Hard terms with plants and no stats name the garden over the rows`() {
-        let story = ClassicPaywallStoryFactory.trialEnded(stats: .none, terms: .hardPaywall, plants: .sown(1), method: .pill, locale: english)
+        let story = ClassicPaywallStoryFactory.trialEnded(stats: .none, terms: .hardPaywall, garden: .sown(1), method: .pill, locale: english)
         #expect(story.title == "Your trial has ended.")
         #expect(story.subtitle == commerce("paywall.classic.paywall.story.trial_ended.garden.subtitle"))
         #expect(story.body == .plusListOnly)
@@ -260,26 +258,24 @@ struct ClassicPaywallStoryFactoryTests {
 
     @Test(arguments: [(9, "9 day streak"), (1, "1 day streak"), (0, nil), (nil, nil)])
     func `The garden arm puts plants and streak on one card`(streak: Int?, pill: String?) {
-        let finest = [GardenPlant(kind: .tulip, plantedOn: DayStamp(Date(timeIntervalSince1970: 0)))]
         let story = ClassicPaywallStoryFactory.trialEnded(
             stats: TrialEndOwnStats(blocksIntercepted: nil, dosesTaken: 9, dosesDue: 14, currentStreak: streak),
             terms: .hardPaywall,
-            plants: .sown(3),
-            finestPlants: finest,
+            garden: .sown(3),
             concept: .garden,
             method: .pill,
             locale: english
         )
         #expect(story.title == "Your Pillie Plus trial is over.")
         #expect(story.body == .garden(
-            PaywallGardenRecord(count: "3", label: "plants growing", streak: pill, plants: finest)
+            PaywallGardenRecord(count: "3", label: "plants growing", streak: pill, plants: Garden.sown(3).finestPlants(3))
         ))
         #expect(story.aside == "Nothing in your garden dries out while you’re away.")
     }
 
     @Test func `The garden arm shows the card with no check-ins on record`() {
         let story = ClassicPaywallStoryFactory.trialEnded(
-            stats: .none, terms: .hardPaywall, plants: .sown(1), concept: .garden, method: .pill, locale: english
+            stats: .none, terms: .hardPaywall, garden: .sown(1), concept: .garden, method: .pill, locale: english
         )
         #expect(story.title == "Your trial has ended.")
         guard case .garden(let card) = story.body else {
