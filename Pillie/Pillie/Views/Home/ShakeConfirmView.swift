@@ -199,6 +199,11 @@ struct ShakeConfirmView: View {
             }
             confirm()
         }
+        // The check-in is written when the ending hold is over. Leaving the app once the
+        // shakes are done must not lose it, so leaving ends the last clip and the hold.
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in
+            if progress.isDone || isRevealed { confirm() }
+        }
         #if DEBUG || PILLIE_FRAME_PROBE
         .onReceive(NotificationCenter.default.publisher(for: .pillieShakeProbe)) { note in
             switch note.object as? String {

@@ -422,6 +422,7 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   remove, ring insert and remove, sugar pill), one shot per shake, then the ending, where the shake dots become the
   last seven days (`#shakeWeekRow`) under "Day 1" or "N days in a row". A tap
   on `#shakeConfirmStage` counts as one shake.
+- `flows/today-shake-quit.flow` — leaving the app during the shake screen's ending hold keeps the check-in.
 - `flows/today-shake-transition.flow` — the Home card squeezes into the shake
   screen's circle and back (ENG-266, A3 · The circle): open, Cancel
   (`#shakeCancel`, or the corner `#shakeClose`) back to the same due
