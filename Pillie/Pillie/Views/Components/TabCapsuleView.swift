@@ -6,12 +6,12 @@
 import SwiftUI
 import UIKit
 
-/// The floating tab capsule: flat ink, the coral pill, and the icons.
+/// The floating tab capsule: ink over a little glass, the flat coral pill, and the icons.
 ///
 /// It is UIKit so the pill and the capsule start in the same turn as the pane
 /// slide and are interpolated by the render server, like the slide itself.
-/// The pill and the shadow are stretchable bitmaps and the plate is a plain fill,
-/// so a movement only changes layer geometry. The tab buttons sit above it in SwiftUI (`PillieTabBar`),
+/// The pill and the shadow are stretchable bitmaps, so a movement only changes
+/// layer geometry. The tab buttons sit above it in SwiftUI (`PillieTabBar`),
 /// and `TabCapsuleTouchPad` hands it the finger.
 final class TabCapsuleView: UIView {
     struct Style: Equatable {
@@ -39,6 +39,7 @@ final class TabCapsuleView: UIView {
     private let shadowView = UIImageView(image: TabCapsuleArt.capsuleShadow)
     /// Widens and returns when the capsule breathes.
     private let plateView = UIView()
+    private var glass: UIView?
     /// Keeps its size while the plate breathes, so tabs and icons stay put.
     private let tabsView = UIView()
     private let pillView = UIView()
@@ -56,6 +57,7 @@ final class TabCapsuleView: UIView {
 
         addSubview(shadowView)
         plateView.layer.cornerRadius = TabCapsuleLayout.capsuleHeight / 2
+        plateView.clipsToBounds = true
         addSubview(plateView)
         addSubview(tabsView)
 
@@ -85,8 +87,9 @@ final class TabCapsuleView: UIView {
 
     func adopt(_ newStyle: Style) {
         guard newStyle != style else { return }
+        let plateChanged = newStyle.reduceTransparency != style.reduceTransparency
         style = newStyle
-        paintPlate()
+        if plateChanged { paintPlate() }
         setNeedsLayout()
     }
 
@@ -227,11 +230,28 @@ final class TabCapsuleView: UIView {
         placePill()
     }
 
-    /// Solid with Reduce Transparency.
+    /// Mostly ink, with the page blurred through the rest. Solid ink with Reduce Transparency.
     private func paintPlate() {
-        plateView.backgroundColor = TabCapsuleArt.ink.withAlphaComponent(
-            style.reduceTransparency ? 1 : TabCapsuleArt.plateAlpha
-        )
+        glass?.removeFromSuperview()
+        glass = nil
+        plateView.backgroundColor = style.reduceTransparency ? TabCapsuleArt.ink : .clear
+        guard !style.reduceTransparency else { return }
+        let tint = TabCapsuleArt.ink.withAlphaComponent(TabCapsuleArt.tintAlpha)
+        let view: UIVisualEffectView
+        if #available(iOS 26.0, *) {
+            let effect = UIGlassEffect(style: .regular)
+            effect.tintColor = tint
+            view = UIVisualEffectView(effect: effect)
+            view.overrideUserInterfaceStyle = .dark
+            view.cornerConfiguration = .capsule()
+        } else {
+            view = UIVisualEffectView(effect: UIBlurEffect(style: .systemUltraThinMaterialDark))
+            view.contentView.backgroundColor = tint
+        }
+        view.frame = plateView.bounds
+        view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        plateView.addSubview(view)
+        glass = view
     }
 
     /// The held pill grows this much.
@@ -350,6 +370,7 @@ final class TabCapsuleView: UIView {
             options: [.curveEaseOut, .allowUserInteraction]
         ) {
             self.setCapsuleWidth(rest + amount)
+            self.plateView.layoutIfNeeded()
         }
         let back = PillieMotion.profile(for: .capsuleReturn)
         UIView.animate(
@@ -360,6 +381,7 @@ final class TabCapsuleView: UIView {
             options: [.allowUserInteraction]
         ) {
             self.setCapsuleWidth(rest)
+            self.plateView.layoutIfNeeded()
         }
     }
 
@@ -395,7 +417,8 @@ final class TabCapsuleView: UIView {
 private enum TabCapsuleArt {
     static let ink = UIColor(PillieTheme.textPrimary)
     static let coral = UIColor(PillieTheme.coral)
-    static let plateAlpha: CGFloat = 0.92
+    /// Between the glass board's 80% and the flat capsule's 92%: a little of the page comes through.
+    static let tintAlpha: CGFloat = 0.86
 
     /// Clear room around the pill bitmap, so its edge stays antialiased when it grows under a finger.
     static let pillOutset: CGFloat = 2
@@ -431,7 +454,7 @@ private enum TabCapsuleArt {
                 path.fill()
                 context.restoreGState()
             }
-            // The plate is see-through at 92%, so the shadow must not show under it.
+            // The plate is see-through, so the shadow must not show under it.
             context.setBlendMode(.clear)
             path.fill()
         }

@@ -6,14 +6,14 @@
 import CoreGraphics
 
 /// Geometry of the floating tab capsule, from the Paper board
-/// "A2 · Tab capsule · liquid glass". The finish is the flat one from before that board,
-/// as on the Settings screen of "A2 · Type fallback · non-Latin languages".
+/// "A2 · Tab capsule · liquid glass". The finish is close to the flat one from before that board,
+/// as on the Settings screen of "A2 · Type fallback · non-Latin languages", over a little glass.
 /// Frames are in the capsule's own space.
 struct TabCapsuleLayout: Equatable {
     static let tabSize = CGSize(width: 60, height: 48)
     static let tabGap: CGFloat = 6
     static let padding: CGFloat = 6
-    /// The glass capsule's rim. No line is drawn now, but it is still part of the capsule's size.
+    /// The glass board's rim. No line is drawn now, but it is still part of the capsule's size.
     static let rim: CGFloat = 1
     static let iconSize: CGFloat = 25
     /// Clear space the bar keeps above the capsule and under it, down to the screen edge.
