@@ -115,7 +115,7 @@ struct TrialEndExtendOfferScreen: View {
         VStack(spacing: 8) {
             ForEach(Array(card.stops.enumerated()), id: \.offset) { index, stop in
                 TimelineStopRow(stop: stop)
-                    // Keyed on the entrance only, so Not now drops a full card.
+                    // Keyed on the entrance only, so Not now fades a full card.
                     .opacity(isRevealed || accessibilityReduceMotion ? 1 : 0)
                     .offset(y: isRevealed || accessibilityReduceMotion ? 0 : 8)
                     .animation(Self.rowEntrance(index), value: isRevealed)
