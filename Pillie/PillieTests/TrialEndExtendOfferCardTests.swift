@@ -94,7 +94,7 @@ struct TrialEndExtendOfferCardTests {
     @Test func `German dates come from the formatter`() {
         let card = card(offer(), locale: Locale(identifier: "de_DE"))
 
-        #expect(card.subtitle == "Heute keine Kosten. Kündige bis zum 13. Okt. und du zahlst nichts.")
+        #expect(card.subtitle == "Heute keine Kosten. Kündige bis zum 12. Okt. und du zahlst nichts.")
         #expect(card.stops.map(\.date) == ["Heute", "Mo. 12. Okt.", "Mi. 14. Okt."])
         #expect(card.stops.last?.headline == "$29.99 pro Jahr")
         #expect(card.stops.last?.caption == "Abbuchung nach deinen 7 Gratistagen. Verlängert sich jedes Jahr, bis du kündigst.")
