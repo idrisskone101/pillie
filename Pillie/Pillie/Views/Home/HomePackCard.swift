@@ -50,18 +50,20 @@ struct HomePackCard: View {
         let progress = showsNextPack
             ? HomePackProgress(regimen: pack.regimen, elapsedDays: 0, isTodayTaken: false, moment: LiveMoment(today: dayOne, now: PillieClock.now))
             : HomePackProgress.live(store: store, isTodayTaken: heldTaken ?? store.isTodayTaken, now: PillieClock.now)
-        let reminderTime = SettingsPresentation.time(
-            hour: store.reminderHour,
-            minute: store.reminderMinute,
-            locale: locale
-        )
+        // A reminder time changed in Settings starts with a later dose day, so each line
+        // names the time of the day it speaks of: a late pill's line names when its window
+        // closes, which is tomorrow's reminder.
+        let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: today) ?? today
+        let nextReminderTime = reminderTime(on: tomorrow)
+        let isLate = if case .late = progress.status { true } else { false }
+        let lineTime = isLate ? nextReminderTime : reminderTime(on: today)
         let takeInHeader = dynamicTypeSize.isAccessibilitySize
         // The hollow look and what its tiles do are read together, so a tile is a button
         // exactly when it is drawn hollow (board 3B).
         let hollowTaps = showsNextPack ? [:] : store.hollowPillTaps
         let askedRun = askedRun(in: hollowTaps)
         // The button's words, or on the taken card the note beside Undo.
-        let takeText = take.map { takeLabel($0, progress: progress, reminderTime: reminderTime) }
+        let takeText = take.map { takeLabel($0, progress: progress, reminderTime: nextReminderTime) }
         // Today's pill takes itself, as the button under the pack does, and says so in the same words.
         let takeTile = take.flatMap { action in action.tileIndex(in: progress.layout).map { (index: $0, action: action) } }
         let takeHint = takeTile.flatMap { tile in takeText.map { [tile.index: $0] } } ?? [:]
@@ -99,7 +101,7 @@ struct HomePackCard: View {
                         title: shown.title(locale: locale),
                         line: chip.map(HomePackHeader.Line.chip) ?? shown.line(
                             dueTag: newPackTag(question) ?? dueTag,
-                            reminderTime: reminderTime,
+                            reminderTime: lineTime,
                             takenTime: store.takenAt(on: today).map(takenTime),
                             locale: locale
                         ),
@@ -226,6 +228,11 @@ struct HomePackCard: View {
     private func takenTime(_ date: Date) -> String {
         let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
         return SettingsPresentation.time(hour: parts.hour ?? 0, minute: parts.minute ?? 0, locale: locale)
+    }
+
+    private func reminderTime(on day: Date) -> String {
+        let time = store.reminderClock.time(on: day)
+        return SettingsPresentation.time(hour: time.hour, minute: time.minute, locale: locale)
     }
 
     /// The button's words, or on the taken card the note beside Undo.

@@ -73,11 +73,7 @@ struct HomeCountdownCard: View {
         let question: CycleTaskQuestion? = if case .question(let question) = notice.shown { question } else { nil }
         CountdownCard(
             progress: progress,
-            reminderTime: SettingsPresentation.time(
-                hour: store.reminderHour,
-                minute: store.reminderMinute,
-                locale: locale
-            ),
+            reminderTime: reminderTime(for: progress, today: today),
             dueTag: dueTag,
             logArrival: logArrival,
             wash: wash,
@@ -148,6 +144,16 @@ struct HomeCountdownCard: View {
         } message: {
             Text(startNewConfirmation.body)
         }
+    }
+
+    /// The time the tag names. A reminder time changed in Settings starts with a later
+    /// dose day, so a late task names when its window closes (tomorrow's reminder) and
+    /// a coming task names its own day's reminder.
+    private func reminderTime(for progress: HomeCountdownProgress, today: Date) -> String {
+        let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: today) ?? today
+        let day: Date = if case .late = progress.state { tomorrow } else { progress.nextTaskDate ?? today }
+        let time = store.reminderClock.time(on: day)
+        return SettingsPresentation.time(hour: time.hour, minute: time.minute, locale: locale)
     }
 
     /// Board 5's slot, built from what the store knows about this cycle's task days. Silent
