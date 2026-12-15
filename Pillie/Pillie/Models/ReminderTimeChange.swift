@@ -7,7 +7,8 @@ import Foundation
 
 /// A reminder time saved in Settings applies from the next dose day. Days already
 /// lived keep the time they were lived under, so a late dose never turns missed
-/// and a missed one never reopens because the reminder moved.
+/// and a missed one never reopens because the reminder moved. A day never opens
+/// in the past: if the new time has already passed today, it starts tomorrow.
 struct ReminderTimeChange: Codable, Equatable {
     struct Time: Codable, Equatable, Comparable {
         let hour: Int
@@ -47,10 +48,17 @@ struct ReminderTimeChange: Codable, Equatable {
         let liveDay = before.liveDay(at: now)
         guard let firstNewDay = calendar.date(byAdding: .day, value: 1, to: liveDay) else { return nil }
         let livedTime = before.time(on: liveDay)
+        // Before today's reminder the live day is yesterday, so the first new day is
+        // today. A new time today has already passed would open it in the past, late
+        // at once and with no reminder. That day keeps the time it was going to open at.
+        let opensInThePast = DoseWindow.reminder(
+            for: firstNewDay, hour: new.hour, minute: new.minute, calendar: calendar
+        ).map { $0 <= now } ?? false
+        let opening = opensInThePast ? before.time(on: firstNewDay) : new
         return ReminderTimeChange(
             firstNewDay: firstNewDay,
             previous: livedTime,
-            transition: liveDoseIsLate(liveDay, before) ? max(livedTime, new) : new
+            transition: liveDoseIsLate(liveDay, before) ? max(livedTime, opening) : opening
         )
     }
 }
