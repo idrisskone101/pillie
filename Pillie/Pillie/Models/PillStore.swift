@@ -1953,7 +1953,13 @@ class PillStore {
         scheduleDoseWindowRefresh(after: liveDay)
         // A foreground or a background refresh plans reminders again. A zone change while
         // Pillie stays open has neither, and its follow-ups keep the old zone's offset.
-        if movedTimeZone { scheduleNotificationResync(reason: "time-zone-change") }
+        if movedTimeZone {
+            scheduleNotificationResync(reason: "time-zone-change")
+        } else if blockingScheduleTime != reminderClock.time(on: liveDay) {
+            // The day a reminder time change lands on has just opened at its own time.
+            // App blocking's daily schedule moves on to the new time with the replan.
+            scheduleNotificationResync(reason: "reminder-time-change-landed")
+        }
     }
 
     /// A time zone change while Pillie stays resident: the stored days and the

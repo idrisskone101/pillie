@@ -288,12 +288,14 @@ final class AppBlockingManager {
     func saveSelectionAndReconcile(routine: RoutineState) {
         saveSelection()
         ScreenTimeSharedState.setBlockingScheduleMirror(routine.blockingSchedule)
+        ScreenTimeSharedState.setReminderTime(hour: routine.scheduleTime.hour, minute: routine.scheduleTime.minute)
         scheduleDeviceActivityBlock(hour: routine.scheduleTime.hour, minute: routine.scheduleTime.minute)
         reconcileBlockingState(routine: routine)
     }
 
     func reconcileEnabledBlocking(routine: RoutineState) {
         ScreenTimeSharedState.setBlockingScheduleMirror(routine.blockingSchedule)
+        ScreenTimeSharedState.setReminderTime(hour: routine.scheduleTime.hour, minute: routine.scheduleTime.minute)
         reconcileBlockingState(routine: routine)
         scheduleDeviceActivityBlock(hour: routine.scheduleTime.hour, minute: routine.scheduleTime.minute)
     }

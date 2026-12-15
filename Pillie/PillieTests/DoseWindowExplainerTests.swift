@@ -114,6 +114,28 @@ struct DoseWindowExplainerTests {
         #expect(explainer.timeLeft(now: now, locale: english) == "18h 0m left")
     }
 
+    /// At 9 AM the reminder moves from 10 PM to 8 AM, which has passed. Today still opens
+    /// at 10 PM and tomorrow at 8 AM, so each end of tonight's window names its own time.
+    @Test func aWindowCanCloseAtADifferentTimeThanItOpened() {
+        let clock = ReminderClock(
+            current: .init(hour: 8, minute: 0),
+            change: ReminderTimeChange(
+                firstNewDay: date(day: 28, hour: 0),
+                previous: .init(hour: 22, minute: 0),
+                transition: .init(hour: 22, minute: 0)
+            ),
+            calendar: calendar
+        )
+        let explainer = DoseWindowExplainer(subject: .pill(number: 11), day: date(day: 28, hour: 12), clock: clock)!
+        let now = date(day: 29, hour: 2)
+
+        #expect(explainer.startLabel(now: now, locale: english) == "\(time(22)) yesterday")
+        #expect(explainer.endLabel(now: now, locale: english) == "\(time(8)) today")
+        #expect(clock.nextTime(after: date(day: 28, hour: 9)) == .init(hour: 22, minute: 0))
+        #expect(clock.nextTime(after: date(day: 28, hour: 22)) == .init(hour: 8, minute: 0))
+        #expect(clock.nextTime(after: date(day: 27, hour: 23)) == .init(hour: 22, minute: 0))
+    }
+
     @Test func accessibilitySummaryReadsTheRibbonLeftToRight() {
         let explainer = window(.pill(number: 11), hour: 20)
         let now = date(day: 28, hour: 21, minute: 14)

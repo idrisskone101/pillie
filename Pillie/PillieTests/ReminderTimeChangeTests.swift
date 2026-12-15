@@ -83,6 +83,35 @@ final class ReminderTimeChangeTests: XCTestCase {
         XCTAssertEqual(store.blockingRoutine.liveDayReminder, .init(hour: 22, minute: 0))
     }
 
+    /// Reminder 10 PM, pill 9 taken. At 9 AM on 10 May the reminder moves to 8 AM, which
+    /// has passed, so 10 May still opens at 10 PM. The shields stay down until then.
+    func testAppBlockingWaitsForADayThatKeepsItsOldTime() throws {
+        let store = try makeStore(now: at("2026-05-09", 23), reminderHour: 22)
+        store.markTodayAsTaken()
+        setNow(at("2026-05-10", 9), store)
+        ScheduleCriticalSettingChange.saveSettingsReminderTime(store: store, hour: 8, minute: 0)
+
+        func decision(at now: Date) -> BlockingInterventionDecision {
+            store.syncTodayTakenToAppGroup()
+            let time = ScreenTimeSharedState.reminderTime()
+            return BlockingInterventionPolicy.decision(
+                schedule: ScreenTimeSharedState.blockingScheduleMirror,
+                handledStamp: ScreenTimeSharedState.todayTakenStamp,
+                now: now,
+                reminderHour: time.hour,
+                reminderMinute: time.minute
+            )
+        }
+
+        XCTAssertEqual(store.blockingScheduleTime, .init(hour: 22, minute: 0))
+        XCTAssertEqual(decision(at: at("2026-05-10", 9)), .clearShields)
+
+        setNow(at("2026-05-10", 22), store)
+
+        XCTAssertEqual(decision(at: at("2026-05-10", 22)), .applyShields)
+        XCTAssertEqual(store.blockingScheduleTime, .init(hour: 8, minute: 0))
+    }
+
     /// Reminder 8 PM. Pill 9 was missed at 8 PM on 10 May and pill 10 logged at 8:05 PM;
     /// at 9 PM the reminder moves to 10 PM.
     func testMovingTheReminderLaterKeepsAMissedDoseMissed() throws {

@@ -110,9 +110,7 @@ struct ReminderClock {
     /// at it, so the shields go up when that reminder rings and not at a time the day
     /// has not moved to yet.
     func nextTime(after now: Date) -> ReminderTimeChange.Time {
-        let today = calendar.startOfDay(for: now)
-        if let reminder = reminder(on: today), now < reminder { return time(on: today) }
-        return calendar.date(byAdding: .day, value: 1, to: today).map(time(on:)) ?? current
+        calendar.date(byAdding: .day, value: 1, to: liveDay(at: now)).map(time(on:)) ?? current
     }
 
     /// When `day`'s window closes: the next day's reminder.
