@@ -23,18 +23,25 @@ struct ClassicPaywallMomentHeader: View {
 
     @ViewBuilder
     private func trialActiveHeader(_ story: ClassicPaywallTrialActiveStory) -> some View {
+        // With the garden the days left shrink, so the purchase footer stays on screen.
+        let gap: CGFloat = story.garden == nil ? 16 : 12
         VStack(alignment: .leading, spacing: 0) {
             titleBlock(title: story.title, subtitle: story.subtitle)
 
-            PaywallDaysStamp(days: "\(story.daysRemaining)", stamp: story.daysStampText, alignment: .bottom)
-                .padding(.top, 16)
+            PaywallDaysStamp(
+                days: "\(story.daysRemaining)",
+                stamp: story.daysStampText,
+                alignment: .bottom,
+                isCompact: story.garden != nil
+            )
+            .padding(.top, gap)
 
             if let garden = story.garden {
-                PaywallGardenCard(record: garden)
-                    .padding(.top, 16)
+                PaywallGardenCard(record: garden, isCompact: true)
+                    .padding(.top, gap)
             }
 
-            plusList(story.plusList)
+            plusList(story.plusList, gap: gap)
             reviewRow(story.reviews)
         }
     }
@@ -90,14 +97,14 @@ struct ClassicPaywallMomentHeader: View {
         }
     }
 
-    private func plusList(_ list: ClassicPaywallPlusList) -> some View {
+    private func plusList(_ list: ClassicPaywallPlusList, gap: CGFloat = 16) -> some View {
         Group {
             switch list {
             case .highlights(let rows): PlusHighlightRows(rows: rows)
             case .included: PaywallPlusIncludes()
             }
         }
-        .padding(.top, 16)
+        .padding(.top, gap)
     }
 
     @ViewBuilder

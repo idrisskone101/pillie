@@ -11,6 +11,8 @@ struct PaywallGardenCard: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     let record: PaywallGardenRecord
+    /// One line for the count and smaller plants, under the days left of a trial.
+    var isCompact = false
 
     var body: some View {
         // Beside the largest text the plants would leave a word a line.
@@ -20,10 +22,10 @@ struct PaywallGardenCard: View {
         layout {
             numbers
                 .frame(maxWidth: .infinity, alignment: .leading)
-            PaywallGardenPlants(plants: record.plants)
+            PaywallGardenPlants(plants: record.plants, scale: isCompact ? 0.7 : 1)
         }
         .padding(.horizontal, 16)
-        .padding(.vertical, 10)
+        .padding(.vertical, isCompact ? 8 : 10)
         .background(PillieTheme.butter, in: RoundedRectangle(cornerRadius: 28))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(
@@ -34,9 +36,12 @@ struct PaywallGardenCard: View {
 
     private var numbers: some View {
         VStack(alignment: .leading, spacing: 4) {
-            VStack(alignment: .leading, spacing: 0) {
+            let layout = isCompact
+                ? AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 6))
+                : AnyLayout(VStackLayout(alignment: .leading, spacing: 0))
+            layout {
                 Text(record.count)
-                    .font(.pillie(40, weight: .black))
+                    .font(.pillie(isCompact ? 28 : 40, weight: .black))
                     .tracking(-0.8)
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
@@ -62,10 +67,10 @@ struct PaywallGardenCard: View {
 /// Her plants in a row, as they stand on the wall.
 private struct PaywallGardenPlants: View {
     let plants: [GardenPlant]
+    let scale: CGFloat
 
-    private static let potWidth: CGFloat = 34
-    private static let pitch: CGFloat = 54
-    private static let height: CGFloat = 88
+    private var potWidth: CGFloat { 34 * scale }
+    private var pitch: CGFloat { 54 * scale }
 
     /// Nil until built, so the wall never waits on a plant.
     @State private var potted: PottedPlants?
@@ -74,7 +79,7 @@ private struct PaywallGardenPlants: View {
         Canvas { context, size in
             potted?.draw(in: pots(floor: size.height), shelfY: size.height, context: &context)
         }
-        .frame(width: CGFloat(plants.count) * Self.pitch, height: Self.height)
+        .frame(width: CGFloat(plants.count) * pitch, height: 88 * scale)
         .opacity(potted == nil ? 0 : 1)
         .animation(PillieMotion.animation(for: .quick), value: potted == nil)
         .task(id: plants) {
@@ -85,12 +90,12 @@ private struct PaywallGardenPlants: View {
     }
 
     private func pots(floor: CGFloat) -> [CGRect] {
-        let height = Self.potWidth * GardenLayout.Pot.aspect
+        let height = potWidth * GardenLayout.Pot.aspect
         return plants.indices.map { index in
             CGRect(
-                x: (CGFloat(index) + 0.5) * Self.pitch - Self.potWidth / 2,
+                x: (CGFloat(index) + 0.5) * pitch - potWidth / 2,
                 y: floor - height,
-                width: Self.potWidth,
+                width: potWidth,
                 height: height
             )
         }

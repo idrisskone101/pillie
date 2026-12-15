@@ -10,18 +10,22 @@ struct PaywallDaysStamp: View {
     let days: String
     let stamp: String
     let alignment: VerticalAlignment
+    /// For a board with little height to spare.
+    var isCompact = false
+
+    private var side: CGFloat { isCompact ? 56 : 72 }
 
     var body: some View {
         HStack(alignment: alignment, spacing: 16) {
-            // 72 square at default size; large text widens it with its digits.
+            // Square at default size; large text widens it with its digits.
             Text(days)
-                .font(.pillie(40, weight: .black))
+                .font(.pillie(isCompact ? 32 : 40, weight: .black))
                 .tracking(-0.8)
                 .foregroundStyle(PillieTheme.dark)
                 .fixedSize()
                 .padding(.horizontal, 10)
-                .frame(minWidth: 72, minHeight: 72)
-                .background(PillieTheme.coral, in: RoundedRectangle(cornerRadius: 28))
+                .frame(minWidth: side, minHeight: side)
+                .background(PillieTheme.coral, in: RoundedRectangle(cornerRadius: isCompact ? 22 : 28))
                 .rotationEffect(.degrees(-6))
 
             Text(stamp)
