@@ -84,8 +84,10 @@ final class AppBlockingManager {
     struct RoutineState {
         let isTodayHandled: Bool
         let liveDay: Date
-        let reminderHour: Int
-        let reminderMinute: Int
+        /// The time the live day's reminder rang at.
+        let liveDayReminder: ReminderTimeChange.Time
+        /// The time the daily schedule starts at: the next reminder's.
+        let scheduleTime: ReminderTimeChange.Time
         let method: ContraceptiveMethod
         let blockingSchedule: BlockingScheduleMirror
     }
@@ -253,13 +255,7 @@ final class AppBlockingManager {
     /// Reconciles blocking state: applies shields after reminder time only when
     /// today's action is still pending, and removes them when today is handled
     /// (completed, passive, or a break day).
-    func reconcileBlockingState(
-        isTodayHandled: Bool,
-        liveDay: Date,
-        reminderHour: Int,
-        reminderMinute: Int,
-        method: ContraceptiveMethod
-    ) {
+    func reconcileBlockingState(routine: RoutineState) {
         scrubLegacyBlockingSnoozeState()
         guard SubscriptionManager.shared.hasPlusAccess else {
             if blockingActive { removeBlocking() }
@@ -270,7 +266,7 @@ final class AppBlockingManager {
             return
         }
 
-        if isTodayHandled {
+        if routine.isTodayHandled {
             removeBlocking()
             return
         }
@@ -278,40 +274,28 @@ final class AppBlockingManager {
         let now = PillieClock.now
         let calendar = Calendar.current
         guard let liveReminder = calendar.date(
-            bySettingHour: reminderHour,
-            minute: reminderMinute,
+            bySettingHour: routine.liveDayReminder.hour,
+            minute: routine.liveDayReminder.minute,
             second: 0,
-            of: liveDay
+            of: routine.liveDay
         ), now >= liveReminder else {
             return
         }
 
-        applyBlocking(reason: method.blockingReasonText)
+        applyBlocking(reason: routine.method.blockingReasonText)
     }
 
     func saveSelectionAndReconcile(routine: RoutineState) {
         saveSelection()
         ScreenTimeSharedState.setBlockingScheduleMirror(routine.blockingSchedule)
-        scheduleDeviceActivityBlock(hour: routine.reminderHour, minute: routine.reminderMinute)
-        reconcileBlockingState(
-            isTodayHandled: routine.isTodayHandled,
-            liveDay: routine.liveDay,
-            reminderHour: routine.reminderHour,
-            reminderMinute: routine.reminderMinute,
-            method: routine.method
-        )
+        scheduleDeviceActivityBlock(hour: routine.scheduleTime.hour, minute: routine.scheduleTime.minute)
+        reconcileBlockingState(routine: routine)
     }
 
     func reconcileEnabledBlocking(routine: RoutineState) {
         ScreenTimeSharedState.setBlockingScheduleMirror(routine.blockingSchedule)
-        reconcileBlockingState(
-            isTodayHandled: routine.isTodayHandled,
-            liveDay: routine.liveDay,
-            reminderHour: routine.reminderHour,
-            reminderMinute: routine.reminderMinute,
-            method: routine.method
-        )
-        scheduleDeviceActivityBlock(hour: routine.reminderHour, minute: routine.reminderMinute)
+        reconcileBlockingState(routine: routine)
+        scheduleDeviceActivityBlock(hour: routine.scheduleTime.hour, minute: routine.scheduleTime.minute)
     }
 
     // MARK: - DeviceActivity Scheduling

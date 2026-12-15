@@ -920,9 +920,27 @@ class PillStore {
         scheduleNotificationResync()
     }
 
+    /// The time app blocking's daily schedule starts at: the next reminder's.
+    var blockingScheduleTime: ReminderTimeChange.Time {
+        reminderClock.nextTime(after: PillieClock.now)
+    }
+
+    /// What app blocking needs to know about the routine right now.
+    var blockingRoutine: AppBlockingManager.RoutineState {
+        AppBlockingManager.RoutineState(
+            isTodayHandled: isTodayHandled,
+            liveDay: today,
+            liveDayReminder: reminderClock.time(on: today),
+            scheduleTime: blockingScheduleTime,
+            method: pack.method,
+            blockingSchedule: blockingScheduleMirror
+        )
+    }
+
     func syncTodayTakenToAppGroup() {
         ScreenTimeSharedState.setTodayTaken(isTodayHandled, day: today)
-        ScreenTimeSharedState.setReminderTime(hour: reminderHour, minute: reminderMinute)
+        let scheduleTime = blockingScheduleTime
+        ScreenTimeSharedState.setReminderTime(hour: scheduleTime.hour, minute: scheduleTime.minute)
         ScreenTimeSharedState.setBlockingScheduleMirror(blockingScheduleMirror)
     }
 
@@ -930,14 +948,7 @@ class PillStore {
     /// while blocking is switched on. Every in-app shield decision goes through here.
     func reconcileBlocking() {
         syncTodayTakenToAppGroup()
-        let liveDayTime = reminderClock.time(on: today)
-        AppBlockingManager.shared.reconcileBlockingState(
-            isTodayHandled: isTodayHandled,
-            liveDay: today,
-            reminderHour: liveDayTime.hour,
-            reminderMinute: liveDayTime.minute,
-            method: pack.method
-        )
+        AppBlockingManager.shared.reconcileBlockingState(routine: blockingRoutine)
     }
 
     /// Schedule mutations cannot wait for the debounced notification rebuild:

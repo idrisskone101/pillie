@@ -53,9 +53,7 @@ struct HomeCountdownCard: View {
             DoseWindowExplainer(
                 subject: method == .patch ? .patch : .ring,
                 day: today,
-                reminderHour: store.reminderHour,
-                reminderMinute: store.reminderMinute,
-                calendar: .current
+                clock: store.reminderClock
             )
         } else {
             nil

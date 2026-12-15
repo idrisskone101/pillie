@@ -106,6 +106,15 @@ struct ReminderClock {
         return DoseWindow.reminder(for: day, hour: time.hour, minute: time.minute, calendar: calendar)
     }
 
+    /// The time of the first reminder after `now`. App blocking's daily schedule starts
+    /// at it, so the shields go up when that reminder rings and not at a time the day
+    /// has not moved to yet.
+    func nextTime(after now: Date) -> ReminderTimeChange.Time {
+        let today = calendar.startOfDay(for: now)
+        if let reminder = reminder(on: today), now < reminder { return time(on: today) }
+        return calendar.date(byAdding: .day, value: 1, to: today).map(time(on:)) ?? current
+    }
+
     /// When `day`'s window closes: the next day's reminder.
     func deadline(for day: Date) -> Date? {
         calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: day)).flatMap(reminder(on:))
