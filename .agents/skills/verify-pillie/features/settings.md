@@ -203,7 +203,7 @@ navigation bar is hidden; the left-edge swipe still goes back.
 
 - Tap the Settings tab.
 - Scroll down: Supply reminder, App blocking, the Garden group, the More group (Pillie Plus,
-  Language, Share an idea, Report a problem) and (debug) Developer sit below
+  Language, What's new, Rate Pillie, Share an idea, Report a problem) and (debug) Developer sit below
   the first screen's fold.
 - The time wheel, the two steppers and the break-week switch change in place. Any
   other row opens its editor sheet; each editor has its own Save/Done/Cancel,
@@ -221,6 +221,10 @@ navigation bar is hidden; the left-edge swipe still goes back.
   has no HELP group, so the row joins More rather than making one.
   `flows/missed-dose-after-answer-large-text.flow` shoots it at the largest
   text size.
+- `flows/rate-pillie.flow` (ADR 0010) - `#settingsRatePillieRow` "Rate Pillie"
+  sits in More after What's new. It opens the App Store on Pillie's review
+  sheet and sends `rate_pillie_tapped` with `source=settings`. Shot in English
+  and German; the flow also covers the What's New panel's link.
 - `flows/settings-editors.flow` - lands on Settings via `/plus-home` (so the
   Plus-gated rows show their real controls, not a `PlusUpsellSheet`), drags
   the time wheel twelve minutes later and back, steps both follow-up steppers up and

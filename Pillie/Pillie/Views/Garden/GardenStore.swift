@@ -103,6 +103,13 @@ final class GardenStore {
         return (try? savedGarden(defaults: defaults)).flatMap { GrowingPlants(garden: $0) }
     }
 
+    /// Whether the saved garden has a living plant from before `day`, for the review ask, which
+    /// runs above the tabs that own the store.
+    static func savedGardenHasLivingPlant(plantedBefore day: DayStamp, defaults: UserDefaults = .standard) -> Bool {
+        guard GardenSwitch.isOn else { return false }
+        return (try? savedGarden(defaults: defaults))?.hasLivingPlant(plantedBefore: day) ?? false
+    }
+
     /// Throws when a saved garden does not decode. Nil when none was saved.
     private static func savedGarden(defaults: UserDefaults) throws -> Garden? {
         try defaults.data(forKey: storageKey).map { try JSONDecoder().decode(Garden.self, from: $0) }

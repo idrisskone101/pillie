@@ -1,0 +1,143 @@
+{
+  "_comment": "Rate Pillie (ADR 0010): the Settings row and the What's New panel link, both opening Pillie's App Store review sheet. Applied by apply-garden-missed-copy.py.",
+  "keys": [
+    "global.action.rate_pillie"
+  ],
+  "comments": {
+    "global.action.rate_pillie": "Settings row in More and a quiet link under the What's New panel's Done or Continue button. Opens the App Store to write a review. Keep \"Pillie\" untranslated."
+  },
+  "locales": {
+    "ar": [
+      "تقييم Pillie"
+    ],
+    "bn": [
+      "Pillie-কে রেটিং দিন"
+    ],
+    "ca": [
+      "Valorar Pillie"
+    ],
+    "cs": [
+      "Ohodnotit Pillie"
+    ],
+    "da": [
+      "Bedøm Pillie"
+    ],
+    "de": [
+      "Pillie bewerten"
+    ],
+    "el": [
+      "Βαθμολόγησε το Pillie"
+    ],
+    "en": [
+      "Rate Pillie"
+    ],
+    "es": [
+      "Valorar Pillie"
+    ],
+    "fi": [
+      "Arvioi Pillie"
+    ],
+    "fr": [
+      "Noter Pillie"
+    ],
+    "gu": [
+      "Pillie ને રેટિંગ આપો"
+    ],
+    "hi": [
+      "Pillie को रेटिंग दें"
+    ],
+    "hr": [
+      "Ocijeni Pillie"
+    ],
+    "hu": [
+      "Pillie értékelése"
+    ],
+    "id": [
+      "Beri nilai Pillie"
+    ],
+    "it": [
+      "Valuta Pillie"
+    ],
+    "ja": [
+      "Pillieを評価する"
+    ],
+    "kn": [
+      "Pillie ಗೆ ರೇಟಿಂಗ್ ನೀಡಿ"
+    ],
+    "ko": [
+      "Pillie 평가하기"
+    ],
+    "ml": [
+      "Pillie-ന് റേറ്റിംഗ് നൽകൂ"
+    ],
+    "mr": [
+      "Pillie ला रेटिंग द्या"
+    ],
+    "ms": [
+      "Nilaikan Pillie"
+    ],
+    "nb": [
+      "Vurder Pillie"
+    ],
+    "nl": [
+      "Beoordeel Pillie"
+    ],
+    "or": [
+      "Pillie କୁ ରେଟିଂ ଦିଅନ୍ତୁ"
+    ],
+    "pa": [
+      "Pillie ਨੂੰ ਰੇਟਿੰਗ ਦਿਓ"
+    ],
+    "pl": [
+      "Oceń Pillie"
+    ],
+    "pt-BR": [
+      "Avaliar o Pillie"
+    ],
+    "pt-PT": [
+      "Avaliar o Pillie"
+    ],
+    "ro": [
+      "Evaluează Pillie"
+    ],
+    "ru": [
+      "Оценить Pillie"
+    ],
+    "sk": [
+      "Ohodnotiť Pillie"
+    ],
+    "sl": [
+      "Oceni Pillie"
+    ],
+    "sv": [
+      "Betygsätt Pillie"
+    ],
+    "ta": [
+      "Pillie-ஐ மதிப்பிடவும்"
+    ],
+    "te": [
+      "Pillieకి రేటింగ్ ఇవ్వండి"
+    ],
+    "th": [
+      "ให้คะแนน Pillie"
+    ],
+    "tr": [
+      "Pillie’yi değerlendir"
+    ],
+    "uk": [
+      "Оцінити Pillie"
+    ],
+    "ur": [
+      "Pillie کو ریٹنگ دیں"
+    ],
+    "vi": [
+      "Đánh giá Pillie"
+    ],
+    "zh-Hans": [
+      "给 Pillie 评分"
+    ],
+    "zh-Hant": [
+      "為 Pillie 評分"
+    ]
+  }
+}

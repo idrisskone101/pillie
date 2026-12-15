@@ -4,9 +4,7 @@
 //
 //  Pure value-type address for the Open Line (PRD #152 / #153 / #154): Pillie's
 //  always-available two-way support channel, reached from a SUPPORT section in
-//  Settings on the user's own initiative. Distinct from `FeedbackEscapeHatch`,
-//  which is prompt-driven and reserved for the Sentiment Gate's negative path —
-//  neither replaces the other, and this type must never touch that contract.
+//  Settings on the user's own initiative.
 //
 //  Email is the channel deliberately (ADR 0005 precedent: Pillie has no backend,
 //  and a reply-able thread *is* the open line), so this owns the externally
