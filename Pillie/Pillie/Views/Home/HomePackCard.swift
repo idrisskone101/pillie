@@ -56,7 +56,7 @@ struct HomePackCard: View {
         let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: today) ?? today
         let nextReminderTime = reminderTime(on: tomorrow)
         let isLate = if case .late = progress.status { true } else { false }
-        let reminderTime = isLate ? nextReminderTime : reminderTime(on: today)
+        let lineTime = isLate ? nextReminderTime : reminderTime(on: today)
         let takeInHeader = dynamicTypeSize.isAccessibilitySize
         // The hollow look and what its tiles do are read together, so a tile is a button
         // exactly when it is drawn hollow (board 3B).
@@ -101,7 +101,7 @@ struct HomePackCard: View {
                         title: shown.title(locale: locale),
                         line: chip.map(HomePackHeader.Line.chip) ?? shown.line(
                             dueTag: newPackTag(question) ?? dueTag,
-                            reminderTime: reminderTime,
+                            reminderTime: lineTime,
                             takenTime: store.takenAt(on: today).map(takenTime),
                             locale: locale
                         ),

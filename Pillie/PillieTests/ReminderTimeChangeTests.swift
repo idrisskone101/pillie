@@ -158,6 +158,53 @@ final class ReminderTimeChangeTests: XCTestCase {
         XCTAssertEqual(store.today, day("2026-05-10"))
     }
 
+    /// The same steps hours apart are two changes, not one turn of the wheel. Reminder
+    /// 10 PM, pill 10 taken. At 11 PM she sets 8 AM; at 7 AM she sets 6 AM, already
+    /// passed. Pill 11 opens at 8 AM, the time she had chosen, not at 10 PM.
+    func testAnEditHoursLaterDoesNotReachBackPastTheLastOne() throws {
+        let store = try makeStore(now: at("2026-05-10", 23), reminderHour: 22)
+        store.markTodayAsTaken()
+
+        ScheduleCriticalSettingChange.saveSettingsReminderTime(store: store, hour: 8, minute: 0)
+        setNow(at("2026-05-11", 7), store)
+        ScheduleCriticalSettingChange.saveSettingsReminderTime(store: store, hour: 6, minute: 0)
+
+        XCTAssertEqual(store.today, day("2026-05-10"))
+
+        setNow(at("2026-05-11", 8, 1), store)
+
+        XCTAssertEqual(store.today, day("2026-05-11"))
+    }
+
+    /// When the time from before the edits has passed too, the day keeps the time it opens
+    /// at now. Reminder 2 PM: at 1:58 PM she sets 6 PM, and at 2:05 PM 10 AM. Pill 10
+    /// opens at 6 PM, not at 2 PM, which has gone by.
+    func testWhenTheTimeBeforeTheEditsHasPassedTooTheDayKeepsItsOpening() throws {
+        let store = try makeStore(now: at("2026-05-10", 13, 58), reminderHour: 14)
+        store.markTodayAsTaken()
+
+        ScheduleCriticalSettingChange.saveSettingsReminderTime(store: store, hour: 18, minute: 0)
+        setNow(at("2026-05-10", 14, 5), store)
+        ScheduleCriticalSettingChange.saveSettingsReminderTime(store: store, hour: 10, minute: 0)
+
+        XCTAssertEqual(store.today, day("2026-05-09"))
+
+        setNow(at("2026-05-10", 18, 1), store)
+
+        XCTAssertEqual(store.today, day("2026-05-10"))
+    }
+
+    /// A change saved before `scheduled` was recorded still decodes.
+    func testAChangeSavedBeforeTheScheduledTimeWasRecordedDecodes() throws {
+        let saved = Data(#"{"firstNewDay":0,"previous":{"hour":22,"minute":0},"transition":{"hour":10,"minute":0}}"#.utf8)
+
+        let change = try JSONDecoder().decode(ReminderTimeChange.self, from: saved)
+
+        XCTAssertNil(change.scheduled)
+        XCTAssertNil(change.edited)
+        XCTAssertEqual(change.transition, .init(hour: 10, minute: 0))
+    }
+
     /// The reminder for a day that kept its old time fires at that time.
     func testTheReminderForADayThatKeptItsTimeFiresThen() throws {
         let store = try makeStore(now: at("2026-05-10", 15), reminderHour: 22)

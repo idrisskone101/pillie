@@ -146,8 +146,6 @@ struct HomeCountdownCard: View {
         }
     }
 
-    /// Board 5's slot, built from what the store knows about this cycle's task days. Silent
-    /// while the switch is off, so nothing of ENG-312's reaches Release.
     /// The time the tag names. A reminder time changed in Settings starts with a later
     /// dose day, so a late task names when its window closes (tomorrow's reminder) and
     /// a coming task names its own day's reminder.
@@ -158,6 +156,8 @@ struct HomeCountdownCard: View {
         return SettingsPresentation.time(hour: time.hour, minute: time.minute, locale: locale)
     }
 
+    /// Board 5's slot, built from what the store knows about this cycle's task days. Silent
+    /// while the switch is off, so nothing of ENG-312's reaches Release.
     private func notice(cycleDay: Int, today: Date) -> CycleTaskNotice {
         guard MissedDoseSwitch.isOn, let pack = store.activePack else { return .silent }
         let calendar = Calendar.current
