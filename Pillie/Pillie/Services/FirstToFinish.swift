@@ -17,10 +17,11 @@ enum FirstToFinish {
             await work()
             signal.yield()
         }
-        Task {
+        let timer = Task {
             try? await Task.sleep(for: cap)
             signal.yield()
         }
         for await _ in finished { break }
+        timer.cancel()
     }
 }
