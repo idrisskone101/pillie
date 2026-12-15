@@ -44,16 +44,12 @@ struct ReviewAskPresenter: ViewModifier {
     }
 
     private func ask() {
-        let now = PillieClock.now
-        var ledger = ReviewAsk.Ledger.load()
-        let moment = ReviewAsk.due(ready: ReviewAsk.ready(ledger: ledger, store: store), ledger: ledger, now: now)
+        let moment = ReviewAsk.takeDue(store: store, now: PillieClock.now)
         #if DEBUG
         ReviewAskDebug.shared.result = moment?.rawValue ?? "none"
         #endif
         guard let moment else { return }
         requestReview()
-        ledger.asked[moment] = now
-        ledger.save()
         ProductAnalyticsTelemetry.live.reviewRequested(moment)
     }
 
@@ -99,11 +95,7 @@ private final class ReviewAskInbox {
     private(set) var received = 0
 
     func receive(_ moment: ReviewAsk.CalmMoment) {
-        if moment == .giftThanked {
-            var ledger = ReviewAsk.Ledger.load()
-            ledger.giftThanked = true
-            ledger.save()
-        }
+        if moment == .giftThanked { ReviewAsk.Ledger.recordGiftThanked() }
         received += 1
     }
 }

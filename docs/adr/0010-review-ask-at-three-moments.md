@@ -35,6 +35,9 @@ Readiness is read live from the store and the saved garden when an ask is consid
 - The Feedback Escape Hatch went with the card.
 - `review_requested` counts asks, not sheets. Only a screenshot proves a sheet appeared; it is not in the app's accessibility tree.
 - Debug builds ask only after `pillie://debug/review-ask` arms them, so the many flows that check in on Home never meet Apple's sheet. Release builds always ask. An invisible `#reviewAskDebug` marker shows the last result in Debug.
+- Only a check-in on Home and the gift's thank-you send a calm moment. Check-ins from a notification action or an editor do not, so someone who only checks in from notifications waits for her next Home check-in.
+- In-tree overlays (a wall drawn in place of Home) do not count as presented, so the rest check cannot see them.
+- An unreadable ledger counts every moment as asked: Pillie never asks twice, and Rate Pillie still works.
 
 ## Alternatives considered
 

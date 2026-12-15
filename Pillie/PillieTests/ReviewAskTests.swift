@@ -114,4 +114,19 @@ struct ReviewAskTests {
         defaults.set(true, forKey: ReviewAsk.Ledger.cardAnsweredKey)
         #expect(ReviewAsk.Ledger.load(from: defaults) == asked)
     }
+
+    @Test func `an unreadable ledger counts every moment as asked, so nothing asks twice`() throws {
+        let defaults = try defaults()
+        defaults.set(Data("not json".utf8), forKey: ReviewAsk.Ledger.storageKey)
+        let ledger = ReviewAsk.Ledger.load(from: defaults)
+        #expect(Set(ledger.asked.keys) == Set(ReviewAsk.Moment.allCases))
+        #expect(ReviewAsk.due(ready: Set(ReviewAsk.Moment.allCases), ledger: ledger, now: now) == nil)
+        #expect(ReviewAsk.Ledger.load(from: defaults) == ledger)
+    }
+
+    @Test func `the gift's thank-you is recorded in the ledger`() throws {
+        let defaults = try defaults()
+        ReviewAsk.Ledger.recordGiftThanked(in: defaults)
+        #expect(ReviewAsk.Ledger.load(from: defaults).giftThanked)
+    }
 }

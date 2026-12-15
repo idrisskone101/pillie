@@ -57,8 +57,13 @@ nonisolated enum ReviewAsk {
                 do {
                     return try JSONDecoder().decode(Self.self, from: data)
                 } catch {
+                    // An unreadable ledger may hide past asks. Count every moment as asked, so Pillie
+                    // never asks twice or inside the gap; Rate Pillie still works.
                     log.error("review ask ledger read failed: \(error.localizedDescription, privacy: .public)")
-                    return Self()
+                    var ledger = Self()
+                    Moment.allCases.forEach { ledger.asked[$0] = .distantPast }
+                    ledger.save(to: defaults)
+                    return ledger
                 }
             }
             var ledger = Self()
@@ -68,6 +73,13 @@ nonisolated enum ReviewAsk {
             ledger.save(to: defaults)
             cardStateKeys.forEach(defaults.removeObject(forKey:))
             return ledger
+        }
+
+        /// Records that the gift's thank-you closed after a claim.
+        static func recordGiftThanked(in defaults: UserDefaults = .standard) {
+            var ledger = load(from: defaults)
+            ledger.giftThanked = true
+            ledger.save(to: defaults)
         }
 
         func save(to defaults: UserDefaults = .standard) {
@@ -114,5 +126,15 @@ extension ReviewAsk {
         if store.reviewAskStreakIsReady() { ready.insert(.earlyStreak) }
         if GardenStore.savedGardenHasLivingPlant(plantedBefore: DayStamp(store.today)) { ready.insert(.firstSeed) }
         return ready
+    }
+
+    /// The moment due now, recorded as asked, or nil. The caller asks Apple for it.
+    @MainActor
+    static func takeDue(store: PillStore, now: Date) -> Moment? {
+        var ledger = Ledger.load()
+        guard let moment = due(ready: ready(ledger: ledger, store: store), ledger: ledger, now: now) else { return nil }
+        ledger.asked[moment] = now
+        ledger.save()
+        return moment
     }
 }
