@@ -201,8 +201,6 @@ struct ShakeConfirmView: View {
         }
         // The check-in is written when the ending hold is over. Leaving the app once the
         // shakes are done must not lose it, so leaving ends the last clip and the hold.
-        // The notification, not `scenePhase`: a full screen cover's scene phase did not
-        // change when the app left (seen on the simulator).
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in
             if progress.isDone || isRevealed { confirm() }
         }

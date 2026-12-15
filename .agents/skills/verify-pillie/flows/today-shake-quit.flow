@@ -2,7 +2,8 @@
 # (2.3 s) are over. Leaving the app once the shakes are done writes it at once,
 # so a force quit right after the last shake keeps the check-in. The simulator
 # cannot shake, so the tap fallback fills the shakes. Home, then a relaunch,
-# stands in for the force quit.
+# stands in for the force quit. The second of sleep lets the Home press reach
+# the app before it is killed; the clip and the hold together take over four.
 fresh
 launch
 wait text "Get started" 15
@@ -13,6 +14,7 @@ tap --id homeTakeButton
 wait id shakeConfirmStage 10
 tap --id shakeTapToConfirmFallback
 button home
+sleep 1
 launch
 wait text Today 15
 wait id homeUndoButton 10
