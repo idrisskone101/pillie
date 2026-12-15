@@ -133,7 +133,7 @@ struct ReminderTravelSheet: View {
                 if showsHoursApart, let hoursApart {
                     Text(ReminderTravelNotice.hoursApart(hoursApart, locale: locale))
                         .font(.pillie(13, weight: .semibold))
-                        .foregroundStyle(PillieTheme.doneGreen)
+                        .foregroundStyle(PillieTheme.textPrimary)
                         .lineLimit(1)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 5)
