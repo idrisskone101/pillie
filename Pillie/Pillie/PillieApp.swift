@@ -317,14 +317,7 @@ struct PillieApp: App {
 
     private static func reconcileScreenTimeState(_ store: PillStore) {
         AppBlockingManager.shared.updateAuthorizationStatus()
-        store.syncTodayTakenToAppGroup()
-        AppBlockingManager.shared.reconcileBlockingState(
-            isTodayHandled: store.isTodayHandled,
-            liveDay: store.today,
-            reminderHour: store.reminderHour,
-            reminderMinute: store.reminderMinute,
-            method: store.pack.method
-        )
+        store.reconcileBlocking()
     }
 
     private static var isOnboardingActive: Bool {
@@ -1040,7 +1033,8 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
 
         // Register BGAppRefreshTask as fallback for Screen Time reconciliation
         if !Self.isRunningTests {
-            BGTaskScheduler.shared.register(forTaskWithIdentifier: Self.bgTaskID, using: nil) { task in
+            // The handler reads the store, which lives on the main thread.
+            BGTaskScheduler.shared.register(forTaskWithIdentifier: Self.bgTaskID, using: .main) { task in
                 guard let refreshTask = task as? BGAppRefreshTask else { return }
                 self.handleScreenTimeReconcileTask(refreshTask)
             }
@@ -1182,14 +1176,9 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
             return
         }
 
-        store.syncTodayTakenToAppGroup()
-        AppBlockingManager.shared.reconcileBlockingState(
-            isTodayHandled: store.isTodayHandled,
-            liveDay: store.today,
-            reminderHour: store.reminderHour,
-            reminderMinute: store.reminderMinute,
-            method: store.pack.method
-        )
+        // The app may have slept through a day change or a time zone move.
+        store.refreshDayContextIfNeeded()
+        store.reconcileBlocking()
         NotificationManager.shared.rescheduleFromStore(store)
 
         task.setTaskCompleted(success: true)
