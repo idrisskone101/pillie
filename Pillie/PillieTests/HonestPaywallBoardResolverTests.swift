@@ -40,6 +40,7 @@ struct HonestPaywallBoardResolverTests {
             entry: entry,
             trialStats: trialStats,
             plants: plants,
+            gardenIsOn: true,
             calendar: calendar,
             now: now,
             locale: english,
@@ -193,8 +194,8 @@ struct HonestPaywallBoardResolverTests {
         #expect(lossLine == "12 so far. Keep it up.")
     }
 
-    @Test func `Growing plants are named on a hard-paywall trial, not on a legacy one`() {
-        func gardenLabel(_ cohort: TrialTermsCohort) -> String? {
+    @Test func `The garden row is on a hard-paywall trial, not on a legacy one`() {
+        func labels(_ cohort: TrialTermsCohort) -> [String]? {
             let board = resolve(
                 grant: date(2026, 7, 10, 9),
                 entry: .trialStatus,
@@ -204,10 +205,19 @@ struct HonestPaywallBoardResolverTests {
             )
             guard case .duringTrial(let story) = board?.story,
                   case .highlights(let rows) = story.plusList else { return nil }
-            return rows.first { $0.highlight == .garden }?.label
+            return rows.map(\.label)
         }
-        #expect(gardenLabel(.postCutover) == "Your garden keeps growing")
-        #expect(gardenLabel(.preCutover) == "Your garden stays open")
+        #expect(labels(.postCutover) == [
+            "Follow-up reminders stay on",
+            "App blocking stays on",
+            "Your history stays here",
+            "Your garden keeps growing",
+        ])
+        #expect(labels(.preCutover) == [
+            "Follow-up reminders stay on",
+            "App blocking stays on",
+            "Your history stays here",
+        ])
     }
 
     @Test func `Trial end on hard terms names her garden`() {

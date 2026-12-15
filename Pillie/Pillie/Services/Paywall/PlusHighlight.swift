@@ -43,20 +43,3 @@ extension [PlusHighlightRow] {
         isOn ? self + [PlusHighlightRow(highlight: .garden, label: label)] : self
     }
 }
-
-/// What Pillie Plus adds, as the "Included in Plus" list reads it.
-enum PilliePlusPerks {
-    /// Reading order: App blocking, Follow-up reminders, Shake to check in, Reminder messages,
-    /// Reminder sound, then the garden last, only while its switch is on (ENG-304).
-    private static let base = [
-        "paywall.feature.app_blocking",
-        "paywall.feature.smart_reminders",
-        "paywall.feature.shake",
-        "paywall.feature.custom_messages",
-        "paywall.feature.reminder_sound.compact",
-    ]
-
-    static func commerceKeys(gardenIsOn: Bool = GardenSwitch.isOn) -> [String] {
-        gardenIsOn ? base + ["paywall.feature.garden.compact"] : base
-    }
-}

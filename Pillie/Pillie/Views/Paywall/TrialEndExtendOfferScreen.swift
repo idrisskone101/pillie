@@ -43,6 +43,14 @@ struct TrialEndExtendOfferScreen: View {
             withAnimation(PaywallCoverMotion.animation(arriving: true, reduceMotion: accessibilityReduceMotion)) {
                 isRevealed = true
             }
+        }
+        .task(id: isPresented) {
+            guard isPresented else { return }
+            // VoiceOver drops focus on a title that is still transparent.
+            try? await Task.sleep(
+                for: accessibilityReduceMotion ? PaywallCoverMotion.reducedSettled : PaywallCoverMotion.settled
+            )
+            guard !Task.isCancelled else { return }
             isTitleFocused = true
         }
     }
@@ -107,7 +115,7 @@ struct TrialEndExtendOfferScreen: View {
         VStack(spacing: 8) {
             ForEach(Array(card.stops.enumerated()), id: \.offset) { index, stop in
                 TimelineStopRow(stop: stop)
-                    // Keyed on the entrance only, so Not now drops a full card.
+                    // Keyed on the entrance only, so Not now fades a full card.
                     .opacity(isRevealed || accessibilityReduceMotion ? 1 : 0)
                     .offset(y: isRevealed || accessibilityReduceMotion ? 0 : 8)
                     .animation(Self.rowEntrance(index), value: isRevealed)

@@ -118,7 +118,7 @@ struct ClassicPaywallMomentHeader: View {
                 .font(.pillie(14, weight: .medium))
                 .foregroundStyle(PillieTheme.textMuted)
         }
-        .padding(.top, 8)
+        .padding(.top, ClassicPaywallMetrics.titleTopInset)
         .frame(maxWidth: .infinity, minHeight: 68, alignment: .topLeading)
     }
 

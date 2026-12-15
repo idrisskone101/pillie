@@ -14,9 +14,9 @@ tap --id tabBarSettings
 sleep 1.5
 tap --id tabBarToday
 sleep 1.5
-swipe --start-x 135 --start-y 816 --end-x 267 --end-y 816 --duration 1.2
+drag tabBarToday tabBarSettings 0 0 1.2
 sleep 1.5
-swipe --start-x 267 --start-y 816 --end-x 135 --end-y 816 --duration 1.2
+drag tabBarSettings tabBarToday 0 0 1.2
 sleep 1.5
 gesture scroll-down
 sleep 1
@@ -46,9 +46,9 @@ tap --id tabBarSettings
 sleep 1.5
 tap --id tabBarToday
 sleep 1.5
-swipe --start-x 135 --start-y 816 --end-x 267 --end-y 816 --duration 1.2
+drag tabBarToday tabBarSettings 0 0 1.2
 sleep 1.5
-swipe --start-x 267 --start-y 816 --end-x 135 --end-y 816 --duration 1.2
+drag tabBarSettings tabBarToday 0 0 1.2
 sleep 1.5
 gesture scroll-down
 sleep 1

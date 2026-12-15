@@ -468,12 +468,13 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   the garden hidden (ENG-299). It fails on `redesign` before ENG-299 too.
 - `flows/tab-bar-drag.flow` — a finger moving along the capsule carries the
   pill and selects the nearest tab on release (feedback F7,
-  `TabCapsuleTouchPad.swift`): two tabs in one drag, one tab back, a drag that
+  `TabCapsuleTouchPad.swift`): Today to Settings in one drag, one tab back, a drag that
   returns to its tab, a drag past the end, plain taps, then a drag that starts
   on a tab that is not selected. `app.log` has one
   "tab drag crossed" line per tab crossed, which is the selection tick.
-  `flows/tab-bar-drag-garden-hidden.flow` runs the same steps with the garden
-  hidden (ENG-299): the three tabs keep their places.
+  Its drags go from tab button to tab button by id (`drag`), so they hold with
+  four tabs. `flows/tab-bar-drag-garden-hidden.flow` runs the same story with the
+  garden hidden (ENG-299): the three tabs keep their places.
 - Not covered by an authored flow, and why: `ProtectionOffCard` needs an
   expired trial with a saved blocker config (reachable by combining
   `/trial-eve-of-break` with a larger `/trial-age?days=N`, past the 14-day
