@@ -7,7 +7,7 @@ import SwiftUI
 import SwiftData
 import UIKit
 
-/// The tabs in a floating capsule. `TabCapsuleView` paints the glass,
+/// The tabs in a floating capsule. `TabCapsuleView` paints the capsule,
 /// the coral pill and the icons. `TabCapsuleTouchPad` takes the finger: a tap,
 /// or a drag along the bar like the system tab bar. The buttons here are what
 /// VoiceOver and the flows find.

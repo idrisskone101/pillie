@@ -6,12 +6,12 @@
 import SwiftUI
 import UIKit
 
-/// The floating tab capsule: dark glass, the coral pill, and the icons.
+/// The floating tab capsule: flat ink, the coral pill, and the icons.
 ///
 /// It is UIKit so the pill and the capsule start in the same turn as the pane
 /// slide and are interpolated by the render server, like the slide itself.
-/// Every painted piece is one stretchable bitmap, so a movement only changes
-/// layer geometry. The tab buttons sit above it in SwiftUI (`PillieTabBar`),
+/// The pill and the shadow are stretchable bitmaps and the plate is a plain fill,
+/// so a movement only changes layer geometry. The tab buttons sit above it in SwiftUI (`PillieTabBar`),
 /// and `TabCapsuleTouchPad` hands it the finger.
 final class TabCapsuleView: UIView {
     struct Style: Equatable {
@@ -37,15 +37,11 @@ final class TabCapsuleView: UIView {
     }
 
     private let shadowView = UIImageView(image: TabCapsuleArt.capsuleShadow)
-    /// Widens and returns as one piece when the capsule breathes.
-    private let glassHost = UIView()
-    private var material: UIView?
-    private let chromeView = UIImageView()
-    /// Keeps its size while the glass breathes, so tabs and icons stay put.
+    /// Widens and returns when the capsule breathes.
+    private let plateView = UIView()
+    /// Keeps its size while the plate breathes, so tabs and icons stay put.
     private let tabsView = UIView()
     private let pillView = UIView()
-    /// Clear glass over the held pill. Hidden at rest, so a tab switch still only moves layers.
-    private var lensView: UIView?
     private let inkIconsView = UIView()
     private let inkMask = CALayer()
     private var whiteIcons: [UIImageView] = []
@@ -59,9 +55,8 @@ final class TabCapsuleView: UIView {
         backgroundColor = .clear
 
         addSubview(shadowView)
-        addSubview(glassHost)
-        chromeView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-        glassHost.addSubview(chromeView)
+        plateView.layer.cornerRadius = TabCapsuleLayout.capsuleHeight / 2
+        addSubview(plateView)
         addSubview(tabsView)
 
         whiteIcons = glyphs.map { Self.iconView($0, tint: .white) }
@@ -80,8 +75,7 @@ final class TabCapsuleView: UIView {
         inkIconsView.layer.mask = inkMask
         tabsView.addSubview(inkIconsView)
 
-        installMaterial()
-        installLens()
+        paintPlate()
     }
 
     @available(*, unavailable)
@@ -91,12 +85,8 @@ final class TabCapsuleView: UIView {
 
     func adopt(_ newStyle: Style) {
         guard newStyle != style else { return }
-        let materialChanged = newStyle.reduceTransparency != style.reduceTransparency
         style = newStyle
-        if materialChanged {
-            installMaterial()
-            installLens()
-        }
+        paintPlate()
         setNeedsLayout()
     }
 
@@ -134,9 +124,6 @@ final class TabCapsuleView: UIView {
         selectedIndex = style.layout.nearestTab(toX: x)
         placePill()
         settlePill(from: rest, on: .commitSpring)
-        // The pill springs to the finger first. The lens waits until they are in register,
-        // so a touch that starts on another tab never shows glass ahead of the pill.
-        showLens(true, after: abs(rest.center.x - pillGeometry.center.x) > Self.inRegister ? Self.pillCatchUp : 0)
         return selectedIndex == origin ? nil : selectedIndex
     }
 
@@ -190,7 +177,6 @@ final class TabCapsuleView: UIView {
             return
         }
         settlePill(from: held, on: .pillBack, velocity: velocity)
-        showLens(false)
     }
 
     /// The shake screen grows over the capsule: it fades and drops 12 pt in 160 ms,
@@ -241,90 +227,14 @@ final class TabCapsuleView: UIView {
         placePill()
     }
 
-    // MARK: - Material
-
-    private func installMaterial() {
-        material?.removeFromSuperview()
-        let view: UIView
-        if style.reduceTransparency {
-            view = UIView()
-            view.backgroundColor = TabCapsuleArt.ink
-            chromeView.image = TabCapsuleArt.rimChrome
-        } else if #available(iOS 26.0, *) {
-            let glass = UIGlassEffect(style: .regular)
-            glass.tintColor = TabCapsuleArt.ink.withAlphaComponent(TabCapsuleArt.tintAlpha)
-            view = UIVisualEffectView(effect: glass)
-            view.overrideUserInterfaceStyle = .dark
-            chromeView.image = TabCapsuleArt.glassChrome
-        } else {
-            let blur = UIVisualEffectView(effect: UIBlurEffect(style: .systemUltraThinMaterialDark))
-            let tint = UIView(frame: blur.bounds)
-            tint.backgroundColor = TabCapsuleArt.ink.withAlphaComponent(TabCapsuleArt.tintAlpha)
-            tint.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-            blur.contentView.addSubview(tint)
-            view = blur
-            chromeView.image = TabCapsuleArt.glassChrome
-        }
-        if #available(iOS 26.0, *) {
-            view.cornerConfiguration = .capsule()
-        } else {
-            view.layer.cornerRadius = style.layout.capsuleSize.height / 2
-            view.layer.cornerCurve = .circular
-        }
-        view.clipsToBounds = true
-        view.frame = glassHost.bounds
-        view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-        glassHost.insertSubview(view, at: 0)
-        material = view
-    }
-
-    private func installLens() {
-        lensView?.removeFromSuperview()
-        lensView = nil
-        guard !style.reduceTransparency, #available(iOS 26.0, *) else { return }
-        let glass = UIGlassEffect(style: .clear)
-        glass.tintColor = TabCapsuleArt.coral.withAlphaComponent(TabCapsuleArt.lensTintAlpha)
-        let lens = UIVisualEffectView(effect: glass)
-        lens.cornerConfiguration = .capsule()
-        lens.isUserInteractionEnabled = false
-        lens.isHidden = true
-        lens.alpha = 0
-        tabsView.insertSubview(lens, aboveSubview: pillView)
-        lensView = lens
-    }
-
-    /// The glass samples what is behind its own frame, so it is sized, never scaled.
-    private func setLens(_ geometry: (center: CGPoint, scale: CGFloat)) {
-        lensView?.bounds = CGRect(
-            x: 0,
-            y: 0,
-            width: TabCapsuleLayout.tabSize.width * geometry.scale,
-            height: TabCapsuleLayout.tabSize.height * geometry.scale
+    /// Solid with Reduce Transparency.
+    private func paintPlate() {
+        plateView.backgroundColor = TabCapsuleArt.ink.withAlphaComponent(
+            style.reduceTransparency ? 1 : TabCapsuleArt.plateAlpha
         )
-        lensView?.center = geometry.center
     }
 
-    private func showLens(_ shown: Bool, after delay: TimeInterval = 0) {
-        guard let lensView else { return }
-        if shown { lensView.isHidden = false }
-        UIView.animate(
-            withDuration: shown ? Self.lensIn : Self.lensOut,
-            delay: delay,
-            options: [.beginFromCurrentState, .curveLinear]
-        ) {
-            lensView.alpha = shown ? 1 : 0
-        } completion: { _ in
-            if self.hold?.x == nil { lensView.isHidden = true }
-        }
-    }
-
-    private static let lensIn: TimeInterval = 0.12
-    private static let lensOut: TimeInterval = 0.16
-    /// How long the Commit spring takes to bring the pill under the finger.
-    private static let pillCatchUp: TimeInterval = 0.25
-    /// Closer than this, the pill is already under the finger.
-    private static let inRegister: CGFloat = 4
-    /// The held pill grows this much, like the system bar's lens.
+    /// The held pill grows this much.
     private static let holdScale: CGFloat = 1.16
 
     // MARK: - Geometry
@@ -332,7 +242,7 @@ final class TabCapsuleView: UIView {
     private func setCapsuleWidth(_ width: CGFloat, around capsule: CGRect? = nil) {
         let rest = capsule ?? tabsView.frame
         let frame = rest.insetBy(dx: (rest.width - width) / 2, dy: 0)
-        glassHost.frame = frame
+        plateView.frame = frame
         shadowView.frame = frame.insetBy(
             dx: -TabCapsuleArt.shadowOutset,
             dy: -TabCapsuleArt.shadowOutset
@@ -365,9 +275,6 @@ final class TabCapsuleView: UIView {
             layer.setValue(geometry.scale, forKeyPath: "transform.scale")
         }
         CATransaction.commit()
-        // The lens follows a held pill only. On release it fades out where the finger left it.
-        guard hold?.x != nil else { return }
-        UIView.performWithoutAnimation { setLens(geometry) }
     }
 
     // MARK: - Motion
@@ -443,7 +350,6 @@ final class TabCapsuleView: UIView {
             options: [.curveEaseOut, .allowUserInteraction]
         ) {
             self.setCapsuleWidth(rest + amount)
-            self.glassHost.layoutIfNeeded()
         }
         let back = PillieMotion.profile(for: .capsuleReturn)
         UIView.animate(
@@ -454,7 +360,6 @@ final class TabCapsuleView: UIView {
             options: [.allowUserInteraction]
         ) {
             self.setCapsuleWidth(rest)
-            self.glassHost.layoutIfNeeded()
         }
     }
 
@@ -490,19 +395,14 @@ final class TabCapsuleView: UIView {
 private enum TabCapsuleArt {
     static let ink = UIColor(PillieTheme.textPrimary)
     static let coral = UIColor(PillieTheme.coral)
-    static let tintAlpha: CGFloat = 0.8
-    /// The held pill's clear glass, tinted so the pill stays coral under it.
-    static let lensTintAlpha: CGFloat = 0.4
+    static let plateAlpha: CGFloat = 0.92
 
-    /// Room around the pill bitmap for its shadow.
-    static let pillOutset: CGFloat = 10
+    /// Clear room around the pill bitmap, so its edge stays antialiased when it grows under a finger.
+    static let pillOutset: CGFloat = 2
     /// Room around the capsule for its shadows (y 10, blur 24).
     static let shadowOutset: CGFloat = 36
 
     private static let pillSize = TabCapsuleLayout.tabSize
-    private static let capsuleHeight =
-        TabCapsuleLayout.tabSize.height + (TabCapsuleLayout.padding + TabCapsuleLayout.rim) * 2
-
     /// The middle of the pill stretches. Its round ends keep their shape.
     static let pillStretch: CGRect = {
         let width = pillSize.width + pillOutset * 2
@@ -510,44 +410,11 @@ private enum TabCapsuleArt {
         return CGRect(x: cap / width, y: 0, width: (width - cap * 2) / width, height: 1)
     }()
 
-    static let pill: UIImage = pillCanvas { context, rect, path in
-        context.saveGState()
-        context.setShadow(
-            offset: CGSize(width: 0, height: 2),
-            blur: 6,
-            color: ink.withAlphaComponent(0.25).cgColor
-        )
-        coral.setFill()
-        path.fill()
-        context.restoreGState()
-
-        path.addClip()
-        drawGradient(
-            in: context,
-            from: rect.minY,
-            to: rect.minY + rect.height * 0.58,
-            stops: [(0, 0.38), (1, 0)]
-        )
-        innerEdge(path, in: context, offsetY: 1, blur: 0, color: UIColor.white.withAlphaComponent(0.7))
-        innerEdge(
-            path,
-            in: context,
-            offsetY: -1,
-            blur: 2,
-            color: UIColor(red: 0xD6 / 255, green: 0x6E / 255, blue: 0x68 / 255, alpha: 0.35)
-        )
-    }
-
-    static let pillMask: UIImage = pillCanvas { _, _, path in
-        UIColor.black.setFill()
-        path.fill()
-    }
-
-    static let glassChrome: UIImage = chrome(sheen: true, edgeLight: true)
-    static let rimChrome: UIImage = chrome(sheen: false, edgeLight: false)
+    static let pill = pillCanvas(fill: coral)
+    static let pillMask = pillCanvas(fill: .black)
 
     static let capsuleShadow: UIImage = {
-        let height = capsuleHeight
+        let height = TabCapsuleLayout.capsuleHeight
         let size = CGSize(width: height + 2 + shadowOutset * 2, height: height + shadowOutset * 2)
         let rect = CGRect(origin: .zero, size: size).insetBy(dx: shadowOutset, dy: shadowOutset)
         let path = UIBezierPath(roundedRect: rect, cornerRadius: height / 2)
@@ -564,7 +431,7 @@ private enum TabCapsuleArt {
                 path.fill()
                 context.restoreGState()
             }
-            // The glass is see-through, so the shadow must not show under it.
+            // The plate is see-through at 92%, so the shadow must not show under it.
             context.setBlendMode(.clear)
             path.fill()
         }
@@ -575,99 +442,15 @@ private enum TabCapsuleArt {
         )
     }()
 
-    private static func pillCanvas(
-        _ draw: (CGContext, CGRect, UIBezierPath) -> Void
-    ) -> UIImage {
+    private static func pillCanvas(fill: UIColor) -> UIImage {
         let size = CGSize(
             width: pillSize.width + pillOutset * 2,
             height: pillSize.height + pillOutset * 2
         )
         let rect = CGRect(origin: .zero, size: size).insetBy(dx: pillOutset, dy: pillOutset)
-        let path = UIBezierPath(roundedRect: rect, cornerRadius: rect.height / 2)
-        return UIGraphicsImageRenderer(size: size).image { renderer in
-            draw(renderer.cgContext, rect, path)
+        return UIGraphicsImageRenderer(size: size).image { _ in
+            fill.setFill()
+            UIBezierPath(roundedRect: rect, cornerRadius: rect.height / 2).fill()
         }
-    }
-
-    private static func chrome(sheen: Bool, edgeLight: Bool) -> UIImage {
-        let height = capsuleHeight
-        let size = CGSize(width: height + 2, height: height)
-        let rect = CGRect(origin: .zero, size: size)
-        let path = UIBezierPath(roundedRect: rect, cornerRadius: height / 2)
-        let image = UIGraphicsImageRenderer(size: size).image { renderer in
-            let context = renderer.cgContext
-            path.addClip()
-            if sheen {
-                drawGradient(
-                    in: context,
-                    from: rect.minY,
-                    to: rect.maxY,
-                    stops: [(0, 0.13), (0.46, 0.02), (1, 0.05)]
-                )
-            }
-            if edgeLight {
-                let inner = UIBezierPath(
-                    roundedRect: rect.insetBy(dx: 1, dy: 1),
-                    cornerRadius: height / 2 - 1
-                )
-                context.saveGState()
-                inner.addClip()
-                innerEdge(inner, in: context, offsetY: 1, blur: 0, color: UIColor.white.withAlphaComponent(0.3))
-                innerEdge(inner, in: context, offsetY: -1, blur: 0, color: UIColor.white.withAlphaComponent(0.07))
-                context.restoreGState()
-            }
-            let rim = UIBezierPath(
-                roundedRect: rect.insetBy(dx: 0.5, dy: 0.5),
-                cornerRadius: height / 2 - 0.5
-            )
-            rim.lineWidth = 1
-            UIColor.white.withAlphaComponent(0.2).setStroke()
-            rim.stroke()
-        }
-        return image.resizableImage(
-            withCapInsets: UIEdgeInsets(top: 0, left: height / 2, bottom: 0, right: height / 2),
-            resizingMode: .stretch
-        )
-    }
-
-    /// A vertical white gradient. `stops` are (location, alpha).
-    private static func drawGradient(
-        in context: CGContext,
-        from top: CGFloat,
-        to bottom: CGFloat,
-        stops: [(CGFloat, CGFloat)]
-    ) {
-        let colors = stops.map { UIColor.white.withAlphaComponent($0.1).cgColor } as CFArray
-        let locations = stops.map(\.0)
-        guard let gradient = CGGradient(
-            colorsSpace: CGColorSpace(name: CGColorSpace.sRGB),
-            colors: colors,
-            locations: locations
-        ) else { return }
-        context.drawLinearGradient(
-            gradient,
-            start: CGPoint(x: 0, y: top),
-            end: CGPoint(x: 0, y: bottom),
-            options: []
-        )
-    }
-
-    /// A CSS inset shadow: the shadow that everything outside `path` casts
-    /// into it. The caller clips to the shape first.
-    private static func innerEdge(
-        _ path: UIBezierPath,
-        in context: CGContext,
-        offsetY: CGFloat,
-        blur: CGFloat,
-        color: UIColor
-    ) {
-        let outside = UIBezierPath(rect: path.bounds.insetBy(dx: -40, dy: -40))
-        outside.append(path)
-        outside.usesEvenOddFillRule = true
-        context.saveGState()
-        context.setShadow(offset: CGSize(width: 0, height: offsetY), blur: blur, color: color.cgColor)
-        UIColor.black.setFill()
-        outside.fill()
-        context.restoreGState()
     }
 }
