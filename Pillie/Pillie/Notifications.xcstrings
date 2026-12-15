@@ -26132,6 +26132,61 @@
           }
         }
       }
+    },
+    "notification.plan_end.warning.title": {
+      "comment": "Push when a paid Pillie Plus plan set not to renew is about to end or has ended. %@ is the weekday it ends, e.g. Friday.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Pillie Plus ends on %@"
+          }
+        }
+      }
+    },
+    "notification.plan_end.warning.body": {
+      "comment": "Push when a paid Pillie Plus plan set not to renew is about to end or has ended.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your daily reminders stop then. Tap to keep them."
+          }
+        }
+      }
+    },
+    "notification.plan_end.ended.title": {
+      "comment": "Push when a paid Pillie Plus plan set not to renew is about to end or has ended.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Pillie Plus ended today"
+          }
+        }
+      }
+    },
+    "notification.plan_end.ended.body": {
+      "comment": "Push when a paid Pillie Plus plan set not to renew is about to end or has ended. %@ is her reminder time, e.g. 9:00 PM.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your %@ reminder is off now. Tap to turn it back on."
+          }
+        }
+      }
+    },
+    "notification.plan_end.ended.blocker.body": {
+      "comment": "Push when a paid Pillie Plus plan set not to renew is about to end or has ended, for someone who also set up the app lock.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus ended, so your reminder and app lock are off. Tap to turn both back on."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

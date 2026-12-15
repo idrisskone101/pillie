@@ -42,3 +42,144 @@ struct PlanEndDerivationTests {
         #expect(PlusEnding(planEnd: earlier, trialExpiry: trialExpiry) == .trial)
     }
 }
+
+struct PlanEndPlannerTests {
+    private static var retainedPacks: [PillPack] = []
+    private let english = Locale(identifier: "en_US")
+
+    private var calendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "America/Toronto")!
+        return calendar
+    }
+
+    private func at(_ day: Int, _ hour: Int, _ minute: Int = 0) -> Date {
+        calendar.date(from: DateComponents(year: 2026, month: 12, day: day, hour: hour, minute: minute))!
+    }
+
+    private func plan(
+        now: Date,
+        endsAt: Date?,
+        reminderHour: Int = 21,
+        hasEntitlement: Bool = true,
+        terms: TrialEndAccessTerms = .hardPaywall,
+        cohort: TrialEndPaywallCohort = .reminderOnly,
+        earlyGift: EarlyGift? = nil
+    ) -> [ReminderSchedulePlanner.Intent] {
+        let pack = PillPack(method: .pill, pillRegimen: .twentyOneSeven, startDate: at(1, 0), packNumber: 1)
+        Self.retainedPacks.append(pack)
+        return ReminderSchedulePlanner().planReminders(
+            ReminderSchedulePlanner.Input(
+                now: now,
+                scheduleDay: calendar.startOfDay(for: now),
+                pack: pack,
+                reminderHour: reminderHour,
+                reminderMinute: 0,
+                autoReminderIntervalMinutes: 30,
+                autoReminderRetryLimit: 2,
+                refillReminderThresholdDays: 5,
+                patchRestockReminderThresholdPatches: 1,
+                candidateDueActions: DoseScheduleEngine.nextDueActions(
+                    from: now,
+                    limit: ReminderSchedulePlanner.dueScanLimit,
+                    pack: pack,
+                    calendar: calendar
+                ),
+                statusByEpochDay: [:],
+                smartRemindersEnabled: true,
+                cycleTransitionEnabled: true,
+                trialGrantDate: nil,
+                hasEntitlement: hasEntitlement,
+                trialCohort: cohort,
+                trialEndTerms: terms,
+                servedBaseFireDateByDueDayEpoch: [:],
+                calendar: calendar,
+                earlyGift: earlyGift,
+                planEnd: endsAt.map(PlanEnd.init(endsAt:))
+            )
+        )
+    }
+
+    private func notices(_ intents: [ReminderSchedulePlanner.Intent]) -> [ReminderSchedulePlanner.PlanEndNoticeIntent] {
+        intents.compactMap { intent in
+            guard case .planEndNotice(let notice) = intent else { return nil }
+            return notice
+        }
+    }
+
+    private func fireDates(_ intents: [ReminderSchedulePlanner.Intent]) -> [ReminderSchedulePlanner.PlanEndNoticeIntent.Kind: Date] {
+        Dictionary(uniqueKeysWithValues: notices(intents).map { ($0.kind, $0.fireDate) })
+    }
+
+    @Test func `A subscriber's reminders stop where her plan ends`() {
+        let endsAt = at(12, 15)
+        let ending = plan(now: at(10, 7), endsAt: endsAt)
+        let renewing = plan(now: at(10, 7), endsAt: nil)
+
+        let endingReminders = ending.compactMap(\.reminderFireDate)
+        #expect(!endingReminders.isEmpty)
+        #expect(endingReminders.allSatisfy { $0 < endsAt })
+        #expect(Set(endingReminders.map { calendar.component(.day, from: $0) }) == [10, 11])
+        #expect(renewing.compactMap(\.reminderFireDate).contains { $0 > endsAt })
+    }
+
+    @Test func `The warning comes two days before at 20:00 and the note at her evening reminder`() {
+        let intents = plan(now: at(10, 7), endsAt: at(12, 15))
+
+        #expect(fireDates(intents) == [.warning: at(10, 20), .ended: at(12, 21)])
+    }
+
+    @Test func `A reminder earlier than the end leaves the note at the end itself`() {
+        #expect(fireDates(plan(now: at(10, 7), endsAt: at(12, 15), reminderHour: 8))[.ended] == at(12, 15))
+        #expect(fireDates(plan(now: at(10, 7), endsAt: at(12, 15), reminderHour: 15))[.ended] == at(12, 15))
+    }
+
+    @Test func `The note never comes before 09:00`() {
+        let intents = plan(now: at(10, 7), endsAt: at(12, 8, 30), reminderHour: 8)
+
+        #expect(fireDates(intents)[.ended] == at(12, 9))
+    }
+
+    @Test func `Only notices still ahead are planned`() {
+        #expect(fireDates(plan(now: at(11, 9), endsAt: at(12, 15))) == [.ended: at(12, 21)])
+        #expect(notices(plan(now: at(13, 9), endsAt: at(12, 15), hasEntitlement: false)).isEmpty)
+    }
+
+    @Test func `Legacy terms, a governing gift, and a renewing plan get no notices`() {
+        let gift = EarlyGift(startedAt: at(1, 9))
+
+        let legacy = plan(now: at(10, 7), endsAt: at(12, 15), terms: .legacy)
+        let gifted = plan(now: at(10, 7), endsAt: at(12, 15), hasEntitlement: false, earlyGift: gift)
+        let renewing = plan(now: at(10, 7), endsAt: nil)
+
+        #expect(notices(legacy).isEmpty)
+        #expect(legacy.compactMap(\.reminderFireDate).contains { $0 > at(12, 15) })
+        #expect(notices(gifted).isEmpty)
+        #expect(notices(renewing).isEmpty)
+    }
+
+    @Test func `The notices carry her cohort and her reminder into their words`() throws {
+        let reminderOnly = try #require(notices(plan(now: at(10, 7), endsAt: at(12, 15))).first { $0.kind == .ended })
+        let blocker = try #require(
+            notices(plan(now: at(10, 7), endsAt: at(12, 15), cohort: .blockerConfigured)).first { $0.kind == .ended }
+        )
+        let warning = try #require(notices(plan(now: at(10, 7), endsAt: at(12, 15))).first { $0.kind == .warning })
+        let time = SettingsPresentation.time(hour: 21, minute: 0, locale: english)
+
+        #expect(PlanEndNoticeCopy.title(for: warning, calendar: calendar, locale: english) == "Your Pillie Plus ends on Saturday")
+        #expect(PlanEndNoticeCopy.body(for: warning, locale: english) == "Your daily reminders stop then. Tap to keep them.")
+        #expect(PlanEndNoticeCopy.title(for: reminderOnly, calendar: calendar, locale: english) == "Your Pillie Plus ended today")
+        #expect(PlanEndNoticeCopy.body(for: reminderOnly, locale: english) == "Your \(time) reminder is off now. Tap to turn it back on.")
+        #expect(
+            PlanEndNoticeCopy.body(for: blocker, locale: english)
+                == "Pillie Plus ended, so your reminder and app lock are off. Tap to turn both back on."
+        )
+    }
+
+    @Test func `The tap payload round-trips`() {
+        for kind in ReminderSchedulePlanner.PlanEndNoticeIntent.Kind.allCases {
+            #expect(PlanEndNoticeTap.kind(from: PlanEndNoticeTap.userInfo(for: kind)) == kind)
+        }
+        #expect(PlanEndNoticeTap.kind(from: [NotificationManager.PayloadKey.requestKind: "winback"]) == nil)
+    }
+}

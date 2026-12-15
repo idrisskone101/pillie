@@ -1146,9 +1146,14 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         recordTrialWarningDeliveryIfNeeded(userInfo: response.notification.request.content.userInfo)
         recordSmartReminderFireIfNeeded(request: response.notification.request)
         recordSmartReminderOutcomeIfNeeded(response: response)
-        if response.actionIdentifier == UNNotificationDefaultActionIdentifier,
-           let winback = WinbackPayload.push(from: response.notification.request.content.userInfo) {
-            WinbackRouter.shared.open(slot: winback.slot, variant: winback.variant)
+        if response.actionIdentifier == UNNotificationDefaultActionIdentifier {
+            let userInfo = response.notification.request.content.userInfo
+            if let winback = WinbackPayload.push(from: userInfo) {
+                WinbackRouter.shared.open(slot: winback.slot, variant: winback.variant)
+            }
+            if let planEnd = PlanEndNoticeTap.kind(from: userInfo) {
+                PlanEndNoticeTap.open(planEnd)
+            }
         }
 
         guard let store = Self.store else {
