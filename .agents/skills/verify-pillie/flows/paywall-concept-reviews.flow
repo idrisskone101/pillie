@@ -28,7 +28,7 @@ expect id paywallPlusRows
 expect id paywallTile.annual
 shot wall-reviews
 # A swipe snaps to the next card.
-swipe --start-x 330 --start-y 500 --end-x 60 --end-y 500 --duration 0.4
+swipe --start-x 330 --start-y 555 --end-x 60 --end-y 555 --duration 0.4
 sleep 1
 shot wall-reviews-next-card
 

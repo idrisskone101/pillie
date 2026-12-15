@@ -20,7 +20,6 @@ expect log "exp_paywall_concept=garden"
 expect text "3 plants growing"
 expect text "day streak"
 expect text "Nothing in your garden dries out"
-expect-not text "doses taken"
 # The plants fade in once the engine has built them.
 sleep 1.5
 shot wall-garden
@@ -31,7 +30,7 @@ openurl "pillie://debug/garden?switch=on&reset=1"
 launch
 wait text Today 15
 openurl "pillie://debug/trial-end-paywall?lang=en"
-wait text "doses taken" 20
+wait text "Keep it up." 20
 expect-not id paywallGardenCard
 shot wall-no-plants
 log stop
