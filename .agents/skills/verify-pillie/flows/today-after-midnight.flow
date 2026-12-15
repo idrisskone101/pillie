@@ -1,15 +1,20 @@
 # After midnight and before the reminder, the dose day that is still live began
-# yesterday. The taken card's note says the next pill is today, not tomorrow.
-# Reminder 8:00 AM. The check-in is at 22:00Z on the 15th and the card is read at
-# 05:00Z on the 16th, which is after midnight and before 8 AM in GMT and in Toronto.
-# The check-in is more than three hours late, so the header carries the ink chip
-# (ENG-319) and the "Taken yesterday at" line is left to HomePackProgressTests.
+# yesterday. The taken card says the pill was taken yesterday and the next one is
+# today. Reminder 8:00 AM. The check-in is at 22:00Z on the 15th and the card is
+# read at 05:00Z on the 16th, which is after midnight and before 8 AM in GMT and
+# in Toronto. The check-in time differs by zone, so the flow matches the words.
+# The pack comes from the developer menu after the clock is pinned, so it runs up
+# to the 15th. The plus-home pack starts on the real date and would hold the live
+# day there.
 fresh
 launch
 wait text "Get started" 15
 openurl "pillie://debug/plus-home?lang=en"
 openurl pillie://debug/trial-grant?lang=en
 openurl pillie://debug/fixed-now?at=2026-09-15T22:00:00Z
+tap --id developerMenuAvatarButton
+wait text "PACK & CALENDAR" 10
+tap --label "Missed the last 2 days"
 wait id homeTakeButton 10
 tap --id homeTakeButton
 wait id shakeConfirmStage 10
@@ -20,5 +25,6 @@ expect text "Next one tomorrow at 8:00 AM"
 shot before-midnight
 openurl pillie://debug/fixed-now?at=2026-09-16T05:00:00Z
 wait text "Next one today at 8:00 AM" 10
+expect text "Taken yesterday at"
 expect id homeUndoButton
 shot after-midnight

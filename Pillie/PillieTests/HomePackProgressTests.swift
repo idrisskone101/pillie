@@ -148,7 +148,7 @@ struct HomePackProgressTests {
     // MARK: Header line
 
     private func line(_ progress: HomePackProgress) -> HomePackHeader.Line {
-        progress.line(dueTag: .due, reminderTime: reminderTime, takenTime: "8:02 AM", locale: english)
+        progress.line(dueTag: .due, reminderTime: reminderTime, takenTime: "8:02 AM", takenYesterday: false, locale: english)
     }
 
     @Test func `A pill to take shows the time tag, late shows the Late line`() {
@@ -188,6 +188,10 @@ struct HomePackProgressTests {
         #expect(!late.wasYesterday(afterMidnight))
         #expect(late.subtitle(reminderTime: reminderTime, takenTime: "11:00 PM", takenYesterday: true, locale: english)
             == "Taken yesterday at 11:00 PM")
+        #expect(late.line(
+            dueTag: .due, reminderTime: reminderTime, takenTime: "11:00 PM",
+            takenYesterday: late.wasYesterday(takenAt), locale: english
+        ) == .subtitle("Taken yesterday at 11:00 PM", emphasized: true))
         #expect(late.nextNote(reminderTime: reminderTime, locale: english) == "Next one today at 9:00 PM")
         #expect(progress(twentyOneFour, elapsed: 20, taken: true, now: afterMidnight)
             .nextNote(reminderTime: reminderTime, locale: english) == "Break starts today")

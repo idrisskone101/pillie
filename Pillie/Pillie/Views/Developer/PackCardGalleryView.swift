@@ -231,6 +231,7 @@ private struct HomeGalleryCard: Identifiable {
                         dueTag: dueTag,
                         reminderTime: Self.reminderTime,
                         takenTime: SettingsPresentation.time(hour: 8, minute: 2),
+                        takenYesterday: false,
                         locale: PillieLocalization.appLocale
                     ),
                     onExplainLate: tone == .late ? {} : nil,

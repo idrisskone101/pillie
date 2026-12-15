@@ -146,7 +146,7 @@ struct HomePackProgress: Hashable, Sendable {
     /// What sits under the title (A2 · States and modules): the white time tag on a
     /// pill to take, the Late line on amber, or a plain line.
     func line(
-        dueTag: HomeDueTag, reminderTime: String, takenTime: String?, takenYesterday: Bool = false, locale: Locale
+        dueTag: HomeDueTag, reminderTime: String, takenTime: String?, takenYesterday: Bool, locale: Locale
     ) -> HomePackHeader.Line {
         switch status {
         case .pill, .firstPill, .lastHormonePill:
@@ -179,7 +179,8 @@ struct HomePackProgress: Hashable, Sendable {
         return PillieLocalization.formatted(key, locale: locale, arguments: reminderTime)
     }
 
-    /// `takenTime` is today's check-in time; days logged before ENG-268 have none.
+    /// `takenTime` is the live day's check-in time; days logged before ENG-268 have none.
+    /// `takenYesterday` says the check-in was before the calendar day at `now` began.
     func subtitle(
         reminderTime: String, takenTime: String? = nil, takenYesterday: Bool = false, locale: Locale
     ) -> String {
