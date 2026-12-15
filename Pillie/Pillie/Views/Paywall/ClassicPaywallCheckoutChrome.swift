@@ -212,6 +212,7 @@ enum ClassicPaywallMetrics {
     static let horizontalInset: CGFloat = 24
     static let ctaHeight: CGFloat = 56
     static let closeSize: CGFloat = 32
+    static let titleTopInset: CGFloat = 8
     static let stackTileRadius: CGFloat = 24
     static let stackTilePadding: CGFloat = 16
 }

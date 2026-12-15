@@ -21,6 +21,7 @@ struct PaywallCoverPage<Content: View, Footer: View>: View {
             }
             .scrollBounceBehavior(.basedOnSize)
             .scrollIndicators(.hidden)
+            .modifier(PaywallStatusBarFade())
 
             footer
                 .frame(maxWidth: .infinity)
