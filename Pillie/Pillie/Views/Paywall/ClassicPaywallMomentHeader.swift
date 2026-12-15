@@ -40,7 +40,7 @@ struct ClassicPaywallMomentHeader: View {
             titleBlock(title: story.title, subtitle: story.subtitle)
 
             switch story.body {
-            case .stats(let doseTile, let streakTile, let plantsTile, let lossLine):
+            case .stats(let doseTile, let streakTile, let plantsTile):
                 if doseTile != nil || streakTile != nil {
                     HStack(alignment: .top, spacing: 10) {
                         if let doseTile {
@@ -57,19 +57,19 @@ struct ClassicPaywallMomentHeader: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, 16)
                 }
-                handwrittenAside(lossLine)
+                handwrittenAside(story.aside)
                 plusList(story.plusList)
-            case .garden(let record, let aside):
+            case .garden(let record):
                 PaywallGardenCard(record: record)
                     .padding(.top, 16)
-                handwrittenAside(aside)
+                handwrittenAside(story.aside)
                 plusList(story.plusList)
             case .comparison(let freeCard, let plusCard):
                 comparisonRow(free: freeCard, plus: plusCard)
                 plusList(story.plusList)
-            case .aside(let line):
+            case .plusListOnly:
                 plusList(story.plusList)
-                handwrittenAside(line)
+                handwrittenAside(story.aside)
                     .padding(.top, 6)
             }
             reviewRow(story.reviews)
@@ -112,8 +112,8 @@ struct ClassicPaywallMomentHeader: View {
     }
 
     @ViewBuilder
-    private func handwrittenAside(_ line: String) -> some View {
-        if !line.isEmpty {
+    private func handwrittenAside(_ line: String?) -> some View {
+        if let line {
             Text(line)
                 .font(.pillieHandwriting(size: 26, for: line))
                 .foregroundStyle(PillieTheme.dark)

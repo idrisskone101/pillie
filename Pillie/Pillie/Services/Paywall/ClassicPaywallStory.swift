@@ -26,20 +26,22 @@ enum ClassicPaywallTrialEndedBody: Equatable {
     case stats(
         dose: ClassicPaywallStatTile?,
         streak: ClassicPaywallStatTile?,
-        plants: ClassicPaywallStatTile?,
-        lossLine: String
+        plants: ClassicPaywallStatTile?
     )
-    /// Her garden in the stat tiles' place, over a handwritten line.
-    case garden(PaywallGardenRecord, aside: String)
+    /// Her garden in the stat tiles' place.
+    case garden(PaywallGardenRecord)
     case comparison(free: ClassicPaywallComparisonCard, plus: ClassicPaywallComparisonCard)
-    /// Nothing on record: a handwritten line under the Plus list.
-    case aside(String)
+    /// Nothing on record: the Plus list alone.
+    case plusListOnly
 }
 
 struct ClassicPaywallTrialEndedStory: Equatable {
     let title: String
     let subtitle: String
     let body: ClassicPaywallTrialEndedBody
+    /// The handwritten line. The reviews take its place: with both, the buy
+    /// button leaves the screen.
+    let aside: String?
     let plusList: ClassicPaywallPlusList
     let reviews: PaywallReviews?
 }

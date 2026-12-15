@@ -186,7 +186,7 @@ struct HonestPaywallBoardResolverTests {
         )
         #expect(board?.moment == .trialEnded(.legacy))
         guard case .trialEnded(let story) = board?.story,
-              case .stats(let dose, let streak, let plants, let lossLine) = story.body
+              case .stats(let dose, let streak, let plants) = story.body
         else {
             Issue.record("Expected the stats body")
             return
@@ -195,7 +195,7 @@ struct HonestPaywallBoardResolverTests {
         #expect(dose?.value == "12")
         #expect(streak == nil)
         #expect(plants == nil)
-        #expect(lossLine == "12 so far. Keep it up.")
+        #expect(story.aside == "12 so far. Keep it up.")
     }
 
     @Test func `The garden row is on a hard-paywall trial, not on a legacy one`() {

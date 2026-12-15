@@ -79,7 +79,8 @@ enum ClassicPaywallStoryFactory {
                     terms == .hardPaywall ? hardSubtitle : "paywall.classic.paywall.story.trial_ended.subtitle",
                     locale
                 ),
-                body: gardenBody ?? (reviews == nil ? body : body.withoutAside),
+                body: gardenBody ?? body,
+                aside: reviews == nil ? ownRecordAside(stats: stats, plants: plants, locale: locale) : nil,
                 plusList: plusList,
                 reviews: reviews
             )
@@ -92,17 +93,19 @@ enum ClassicPaywallStoryFactory {
                 title: commerce("paywall.classic.paywall.story.trial_ended.returning.legacy.title", locale),
                 subtitle: commerce("paywall.classic.paywall.story.trial_ended.returning.legacy.subtitle", locale),
                 body: .comparison(free: settings.freeCard, plus: settings.plusCard),
+                aside: nil,
                 plusList: plusList,
                 reviews: reviews
             )
         case .hardPaywall:
-            let aside = ClassicPaywallTrialEndedBody.aside(
-                commerce("paywall.classic.paywall.story.trial_ended.returning.hard.aside", locale)
-            )
+            let asideKey = gardenBody == nil
+                ? "paywall.classic.paywall.story.trial_ended.returning.hard.aside"
+                : "paywall.classic.paywall.story.trial_ended.garden.aside"
             return ClassicPaywallTrialEndedStory(
                 title: commerce("paywall.classic.paywall.story.trial_ended.returning.hard.title", locale),
                 subtitle: commerce(hardSubtitle, locale),
-                body: gardenBody ?? (reviews == nil ? aside : aside.withoutAside),
+                body: gardenBody ?? .plusListOnly,
+                aside: reviews == nil ? commerce(asideKey, locale) : nil,
                 plusList: plusList,
                 reviews: reviews
             )
@@ -174,8 +177,7 @@ enum ClassicPaywallStoryFactory {
                     )
                 },
                 plants: finestPlants
-            ),
-            aside: commerce("paywall.classic.paywall.story.trial_ended.garden.aside", locale)
+            )
         )
     }
 
@@ -213,27 +215,31 @@ enum ClassicPaywallStoryFactory {
                 value: "\(plants.count)",
                 background: .lavender
             )
-            return .stats(
-                dose: doseTile,
-                streak: streakTile,
-                plants: plantsTile,
-                lossLine: commerce("paywall.classic.paywall.story.trial_ended.garden.aside", locale)
-            )
+            return .stats(dose: doseTile, streak: streakTile, plants: plantsTile)
         }
 
+        return .stats(dose: doseTile, streak: streakTile, plants: nil)
+    }
+
+    private static func ownRecordAside(
+        stats: TrialEndOwnStats,
+        plants: GrowingPlants?,
+        locale: Locale
+    ) -> String? {
+        if plants != nil {
+            return commerce("paywall.classic.paywall.story.trial_ended.garden.aside", locale)
+        }
         let lossCount = [stats.dosesTaken, stats.currentStreak, stats.blocksIntercepted]
             .compactMap { $0 }
             .first { $0 > 0 }
-        let lossLine = lossCount.map { count in
+        return lossCount.map { count in
             PillieLocalization.formatted(
                 "paywall.classic.paywall.story.trial_ended.aside",
                 table: "Commerce",
                 locale: locale,
                 arguments: Int64(count)
             )
-        } ?? ""
-
-        return .stats(dose: doseTile, streak: streakTile, plants: nil, lossLine: lossLine)
+        }
     }
 
     private static func returningHighlights(
@@ -281,19 +287,5 @@ enum ClassicPaywallStoryFactory {
 
     private static func commerce(_ key: String, _ locale: Locale) -> String {
         PillieLocalization.string(key, table: "Commerce", locale: locale)
-    }
-}
-
-private extension ClassicPaywallTrialEndedBody {
-    /// The reviews take the handwritten line's place: with both, the buy
-    /// button leaves the screen.
-    var withoutAside: Self {
-        switch self {
-        case .stats(let dose, let streak, let plants, _):
-            .stats(dose: dose, streak: streak, plants: plants, lossLine: "")
-        case .garden(let record, _): .garden(record, aside: "")
-        case .aside: .aside("")
-        case .comparison: self
-        }
     }
 }

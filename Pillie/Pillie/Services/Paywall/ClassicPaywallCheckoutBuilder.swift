@@ -65,17 +65,28 @@ enum ClassicPaywallCheckoutBuilder {
             String(format: commerce(key, locale), locale: locale, arguments: arguments)
         }
 
+        // App Store guideline 3.1.2: the yearly price leads, and the price of a
+        // day in the badge is the row's only worked-out price.
+        if concept == .priceByDay, let daily = offerings.annualDailyDisplay {
+            return ClassicTileContent(
+                intent: .subscribe(.year),
+                title: commerce("paywall.stack.year.title", locale),
+                primaryLine: formatted("paywall.classic.paywall.stack.year.billed_line", offerings.annualDisplay),
+                primaryLineIsPrice: true,
+                trailingPrice: nil,
+                badge: formatted("paywall.classic.paywall.stack.year.per_day_badge", daily),
+                ctaPrice: offerings.annualDisplay
+            )
+        }
+
         let comparison = PaywallPriceComparison(
             annualPrice: offerings.annualPrice,
             monthlyPrice: offerings.monthlyPrice
         )
-        // App Store guideline 3.1.2: the yearly price leads, and the price of a
-        // day in the badge is the row's only worked-out price.
-        let daily = concept == .priceByDay ? offerings.annualDailyDisplay : nil
-        let primaryLine = if daily != nil {
-            formatted("paywall.classic.paywall.stack.year.billed_line", offerings.annualDisplay)
-        } else {
-            formatted(
+        return ClassicTileContent(
+            intent: .subscribe(.year),
+            title: commerce("paywall.stack.year.title", locale),
+            primaryLine: formatted(
                 "paywall.classic.paywall.stack.year.primary_line",
                 monthlyEquivalentDisplay(
                     comparison: comparison,
@@ -83,16 +94,9 @@ enum ClassicPaywallCheckoutBuilder {
                     locale: locale
                 ) ?? "-",
                 offerings.annualDisplay
-            )
-        }
-        return ClassicTileContent(
-            intent: .subscribe(.year),
-            title: commerce("paywall.stack.year.title", locale),
-            primaryLine: primaryLine,
-            primaryLineIsPrice: daily != nil,
+            ),
             trailingPrice: nil,
-            badge: daily.map { formatted("paywall.classic.paywall.stack.year.per_day_badge", $0) }
-                ?? comparison.savingsPercent.map { formatted("paywall.stack.save_badge", Int64($0)) },
+            badge: comparison.savingsPercent.map { formatted("paywall.stack.save_badge", Int64($0)) },
             ctaPrice: offerings.annualDisplay
         )
     }
