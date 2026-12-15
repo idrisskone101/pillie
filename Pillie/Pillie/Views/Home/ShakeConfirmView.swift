@@ -22,6 +22,7 @@ struct ShakeConfirmView: View {
     @Environment(PillStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
     @Environment(\.locale) private var locale
+    @Environment(\.scenePhase) private var scenePhase
     @State private var shakeManager: ShakeDetectionManager
     @State private var hasConfirmed = false
     /// The garden's row was tapped: the Garden tab opens once the screen has gone.
@@ -198,6 +199,11 @@ struct ShakeConfirmView: View {
                 return
             }
             confirm()
+        }
+        // The check-in is written when the ending hold is over. Leaving the app during
+        // the hold must not lose it, so leaving ends the hold.
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active, isRevealed { confirm() }
         }
         #if DEBUG || PILLIE_FRAME_PROBE
         .onReceive(NotificationCenter.default.publisher(for: .pillieShakeProbe)) { note in
