@@ -38,19 +38,44 @@ struct PaywallConceptAssignment: Equatable {
     let concept: PaywallConcept
     /// The concept came from the experiment, so a viewed board counts as exposure.
     let isFromFlag: Bool
+    /// Who sees the board, set once one is offered.
+    var audience: PaywallConceptAudience? = nil
 
     static let outsideTest = PaywallConceptAssignment(concept: .control, isFromFlag: false)
 
     /// What a paywall shows her. Where the concept cannot show, she gets the
     /// control paywall outside the test.
     func offered(in locale: Locale, garden: PaywallGardenSnapshot) -> PaywallConceptAssignment {
+        let audience = PaywallConceptAudience(
+            language: locale.language.languageCode?.identifier,
+            hasLivingPlant: garden.growing != nil
+        )
         let shows = switch concept {
         case .control, .priceByDay: true
         // In longer languages these push the buy button off the screen.
-        case .reviews, .lifetime: locale.language.languageCode == .english
-        case .garden: garden.growing != nil
+        case .reviews, .lifetime: audience.language == "en"
+        case .garden: audience.hasLivingPlant
         }
-        return shows ? self : .outsideTest
+        guard shows else { return .outsideTest }
+        var offered = self
+        offered.audience = audience
+        return offered
+    }
+}
+
+/// What decides whether an arm can show. Every arm reports it, control included,
+/// so an arm can be read against the control users who could have seen it.
+struct PaywallConceptAudience: Equatable {
+    /// The language the paywall's copy is in.
+    let language: String?
+    let hasLivingPlant: Bool
+
+    var properties: [String: AnalyticsPropertyValue] {
+        var properties: [String: AnalyticsPropertyValue] = [
+            "paywall_concept_has_living_plant": .bool(hasLivingPlant)
+        ]
+        properties["paywall_concept_language"] = language.map(AnalyticsPropertyValue.string)
+        return properties
     }
 }
 
@@ -63,6 +88,10 @@ enum PaywallConceptEnrollment {
     /// Call when a board is viewed, with the assignment it carries.
     static func expose(_ assignment: PaywallConceptAssignment?, to analytics: AnalyticsManager = .shared) {
         guard let assignment, assignment.isFromFlag else { return }
-        PaywallConceptExperiment.flag.expose(assignment.concept.rawValue, to: analytics)
+        PaywallConceptExperiment.flag.expose(
+            assignment.concept.rawValue,
+            traits: assignment.audience?.properties ?? [:],
+            to: analytics
+        )
     }
 }

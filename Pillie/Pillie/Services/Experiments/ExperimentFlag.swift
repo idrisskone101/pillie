@@ -28,9 +28,14 @@ struct ExperimentFlag {
 
     /// Call when the experiment's surface shows, control included, and only
     /// for an arm the flag gave: an install it never reached stays out of the test.
-    func expose(_ variant: String, to analytics: AnalyticsManager = .shared) {
+    /// `traits` go on the exposure and, like the arm, on every event after it.
+    func expose(
+        _ variant: String,
+        traits: [String: AnalyticsPropertyValue] = [:],
+        to analytics: AnalyticsManager = .shared
+    ) {
         let arm: [String: AnalyticsPropertyValue] = [property: .string(variant)]
-        analytics.captureFeatureFlagCalled(key, response: variant, personProperties: arm)
-        analytics.registerSuperProperties(arm)
+        analytics.captureFeatureFlagCalled(key, response: variant, personProperties: arm, traits: traits)
+        analytics.registerSuperProperties(arm.merging(traits) { $1 })
     }
 }

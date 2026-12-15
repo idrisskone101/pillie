@@ -277,8 +277,8 @@ struct HonestPaywallBoardResolverTests {
                 termsCohort: .postCutover
             )
         }
-        #expect(board(.control)?.exposure == PaywallConceptAssignment(concept: .control, isFromFlag: true))
-        #expect(board(.reviews)?.exposure == PaywallConceptAssignment(concept: .reviews, isFromFlag: true))
+        #expect(board(.control)?.exposure?.concept == .control)
+        #expect(board(.reviews)?.exposure?.concept == .reviews)
         #expect(reviews(board(.control)) == nil)
         #expect(reviews(board(.reviews)) != nil)
         #expect(board(.reviews)?.moment == board(.control)?.moment)
@@ -357,7 +357,8 @@ struct HonestPaywallBoardResolverTests {
                 termsCohort: .postCutover
             )
         }
-        #expect(board(assigned)?.exposure == PaywallConceptAssignment(concept: shown, isFromFlag: isExposed))
+        #expect(board(assigned)?.exposure?.concept == shown)
+        #expect(board(assigned)?.exposure?.isFromFlag == isExposed)
         #expect(board(assigned)?.story == board(shown)?.story)
     }
 
@@ -374,7 +375,8 @@ struct HonestPaywallBoardResolverTests {
                 termsCohort: .postCutover
             )
         }
-        #expect(board(.garden, .sown(3))?.exposure == PaywallConceptAssignment(concept: .garden, isFromFlag: true))
+        #expect(board(.garden, .sown(3))?.exposure?.concept == .garden)
+        #expect(board(.garden, .sown(3))?.exposure?.isFromFlag == true)
         #expect(board(.garden, .sown(3))?.story != board(.control, .sown(3))?.story)
         for nothingToShow in [PaywallGardenSnapshot.sown(0), .off] {
             #expect(board(.garden, nothingToShow)?.exposure == .outsideTest)

@@ -82,8 +82,19 @@ the other three rows. Scrolled content fades out below the status bar
     the monthly equivalent and the SAVE badge.
     `Services/Paywall/PaywallDailyPrice.swift`.
   - `lifetime`: Lifetime is a third plan under Month, with Year still
-    selected. An offering without a lifetime package shows control, still
-    exposed.
+    selected. An offering without a lifetime package shows control, with
+    no exposure.
+  - Reading the arms in PostHog: control is exposed for everyone on hard terms, so
+    filter control and the arm the same way. The exposure (`$feature_flag_called`)
+    and every later event carry `paywall_concept_language` (`en`, `de`, `pt`) and
+    `paywall_concept_has_living_plant`, set when the board opens
+    (`PaywallConceptAudience`).
+    - `reviews`, `lifetime`: `paywall_concept_language` = `en`.
+    - `garden`: `paywall_concept_has_living_plant` = `true`.
+    - `price_by_day`: no filter.
+    - `lifetime` is exposed once the price loads, so its first `paywall_viewed` can
+      come before the exposure and lack all three properties. Count viewers by the
+      exposure. Control is also exposed when prices never load.
 - `flows/paywall-wall-plus-elsewhere.flow` — the hard wall has no close button, so when Plus
   turns on without its own purchase or restore it shows "Plus is on" and lets her out.
 - `flows/paywall-plan-ended.flow` — a paid plan set not to renew. Three days out the

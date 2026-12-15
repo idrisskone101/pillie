@@ -84,6 +84,32 @@ struct PaywallConceptExposureTests {
         #expect(client.superProperties["exp_paywall_concept"] == .string(variant))
     }
 
+    @Test(arguments: [
+        ("control", "de", 0, "de", false),
+        ("control", "en-GB", 3, "en", true),
+        ("reviews", "en", 0, "en", false),
+        ("garden", "fr", 3, "fr", true),
+        ("price_by_day", "pt-BR", 3, "pt", true),
+        ("lifetime", "en", 3, "en", true),
+    ])
+    func `Every arm says who saw it, control included`(
+        variant: String, locale: String, plants: Int, language: String, hasLivingPlant: Bool
+    ) {
+        let offered = PaywallConceptExperiment.assignment(flagValue: variant)
+            .offered(in: Locale(identifier: locale), garden: .sown(plants))
+        PaywallConceptEnrollment.expose(offered, to: analytics)
+
+        let exposure = client.events.first { $0.name == "$feature_flag_called" }
+        #expect(exposure?.properties["$feature_flag_response"] == .string(variant))
+        // Registered with the arm, so paywall_viewed and the purchase events carry them too.
+        for sent in [exposure?.properties, client.superProperties] {
+            #expect(sent?["paywall_concept_language"] == .string(language))
+            #expect(sent?["paywall_concept_has_living_plant"] == .bool(hasLivingPlant))
+        }
+        #expect(client.superProperties["exp_paywall_concept"] == .string(variant))
+        #expect(exposure?.personProperties == ["exp_paywall_concept": .string(variant)])
+    }
+
     @Test func `An install the flag never reached reports nothing`() {
         PaywallConceptEnrollment.expose(.outsideTest, to: analytics)
         PaywallConceptEnrollment.expose(nil, to: analytics)
