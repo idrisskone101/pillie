@@ -441,18 +441,19 @@ private enum TabCapsuleArt {
         let height = TabCapsuleLayout.capsuleHeight
         let size = CGSize(width: height + 2 + shadowOutset * 2, height: height + shadowOutset * 2)
         let rect = CGRect(origin: .zero, size: size).insetBy(dx: shadowOutset, dy: shadowOutset)
-        let path = UIBezierPath(roundedRect: rect, cornerRadius: height / 2)
+        // The shape that casts the shadows sits off the canvas, so only its shadows are drawn.
+        let caster = UIBezierPath(roundedRect: rect.offsetBy(dx: -size.width, dy: 0), cornerRadius: height / 2)
         let image = UIGraphicsImageRenderer(size: size).image { renderer in
             let context = renderer.cgContext
             for (y, blur, alpha) in [(10.0, 24.0, 0.28), (2.0, 6.0, 0.18)] {
                 context.saveGState()
                 context.setShadow(
-                    offset: CGSize(width: 0, height: y),
+                    offset: CGSize(width: size.width, height: y),
                     blur: blur,
                     color: ink.withAlphaComponent(alpha).cgColor
                 )
                 UIColor.black.setFill()
-                path.fill()
+                caster.fill()
                 context.restoreGState()
             }
             // The plate is see-through, so the shadow must not show under it. The hole is a point
