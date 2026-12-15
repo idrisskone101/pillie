@@ -1,0 +1,31 @@
+# paywall_concept_v1, `price_by_day`: the Year row leads with the yearly price and
+# its badge says what a day costs. Month and the button stay as they are.
+# `store=us` stands in for the App Store's US prices. Never tap a purchase CTA.
+launch
+openurl "pillie://debug/trial-clear?paywallConcept=none&lang=en"
+openurl "pillie://debug/garden?switch=on&reset=1"
+launch
+openurl "pillie://debug/plus-home?lang=en"
+wait text Today 15
+openurl "pillie://debug/paywall-prices?store=us"
+log start
+openurl "pillie://debug/trial-end-paywall?paywallConcept=price_by_day&lang=en"
+wait text "Year, $29.99/year, 9¢ a day" 20
+expect log "exp_paywall_concept=price_by_day"
+expect-not text "/mo"
+expect text "Month, Cancel anytime, $4.99"
+expect text "$29.99 billed yearly"
+shot wall-price-by-day
+
+openurl "pillie://debug/trial-clear"
+launch
+wait text Today 15
+openurl "pillie://debug/honest-paywall?board=duringTrial&lang=en"
+wait text "Year, $29.99/year, 9¢ a day" 20
+shot trial-price-by-day
+tap --id paywallClose --element-type Button
+log stop
+openurl "pillie://debug/paywall-prices?store=clear"
+
+# Drop the pin. It lives in defaults and would reach the next flow's paywalls.
+openurl "pillie://debug/trial-clear?paywallConcept=none"

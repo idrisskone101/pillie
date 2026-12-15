@@ -1,0 +1,39 @@
+# paywall_concept_v1, `lifetime`: Lifetime is a third plan under Month, with Year
+# still selected. Without a lifetime package the arm is the control wall. The
+# Test Store has none, so `paywall-lifetime?price=` stands one in. Never tap a
+# purchase CTA.
+launch
+openurl "pillie://debug/trial-clear?paywallConcept=none&lang=en"
+openurl "pillie://debug/garden?switch=on&reset=1"
+launch
+openurl "pillie://debug/plus-home?lang=en"
+wait text Today 15
+openurl "pillie://debug/paywall-prices?store=us"
+openurl "pillie://debug/paywall-lifetime?price=clear"
+log start
+openurl "pillie://debug/trial-end-paywall?paywallConcept=lifetime&lang=en"
+wait text "$29.99 billed yearly" 20
+expect log "exp_paywall_concept=lifetime"
+expect-not id paywallTile.lifetime
+shot wall-no-package
+
+openurl "pillie://debug/trial-clear"
+launch
+wait text Today 15
+openurl "pillie://debug/paywall-lifetime?price=%2469.99"
+openurl "pillie://debug/trial-end-paywall?lang=en"
+wait id paywallTile.lifetime 20
+expect text "Lifetime, Pay once, keep Plus for good, $69.99"
+expect text "$29.99 billed yearly"
+expect text "Cancel anytime"
+shot wall-lifetime
+tap --id paywallTile.lifetime
+wait text "One payment. No renewal." 10
+expect text "$69.99 once"
+shot wall-lifetime-selected
+log stop
+openurl "pillie://debug/paywall-lifetime?price=clear"
+openurl "pillie://debug/paywall-prices?store=clear"
+
+# Drop the pin. It lives in defaults and would reach the next flow's paywalls.
+openurl "pillie://debug/trial-clear?paywallConcept=none"

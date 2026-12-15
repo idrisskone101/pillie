@@ -6156,6 +6156,56 @@
       "en": "free days on Pillie Plus",
       "de": "Gratistage mit Pillie Plus",
       "it": "giorni gratis su Pillie Plus"
+    },
+    {
+      "issue": "honest-paywall",
+      "table": "Commerce",
+      "key": "paywall.review.sources",
+      "create": true,
+      "comment": "Header over two or three real 5-star App Store review cards, beside five drawn stars. App Store stays the Apple product name as Apple localizes it. [paywall_concept_v1 reviews arm]",
+      "en": "5-star reviews on the App Store",
+      "de": "5-Sterne-Bewertungen im App Store",
+      "it": "Recensioni a 5 stelle sull’App Store"
+    },
+    {
+      "issue": "honest-paywall",
+      "table": "Commerce",
+      "key": "paywall.classic.paywall.story.trial_ended.garden.streak",
+      "create": true,
+      "comment": "Small pill on the garden card of the trial-ended paywall; %lld = days in a row she checked in [paywall_concept_v1 garden arm]",
+      "en": {
+        "one": "%lld day streak",
+        "other": "%lld day streak"
+      },
+      "de": {
+        "one": "%lld Tag in Folge",
+        "other": "%lld Tage in Folge"
+      },
+      "it": {
+        "one": "%lld giorno di fila",
+        "many": "%lld giorni di fila",
+        "other": "%lld giorni di fila"
+      }
+    },
+    {
+      "issue": "honest-paywall",
+      "table": "Commerce",
+      "key": "paywall.classic.paywall.stack.year.billed_line",
+      "create": true,
+      "comment": "Year plan row: the price charged once a year; %@ = the store's price, like $29.99 [paywall_concept_v1 price_by_day arm]",
+      "en": "%@/year",
+      "de": "%@/Jahr",
+      "it": "%@/anno"
+    },
+    {
+      "issue": "honest-paywall",
+      "table": "Commerce",
+      "key": "paywall.classic.paywall.stack.year.per_day_badge",
+      "create": true,
+      "comment": "Badge on the Year plan row, shown in capitals; %@ = the yearly price split over 365 days and rounded up, like 9¢ [paywall_concept_v1 price_by_day arm]",
+      "en": "%@ a day",
+      "de": "%@ pro Tag",
+      "it": "%@ al giorno"
     }
   ]
 }

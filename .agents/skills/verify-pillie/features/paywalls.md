@@ -61,23 +61,37 @@ the other three rows. Scrolled content fades out below the status bar
   with `error_category`, all with `surface`. `Views/Paywall/PaywallAlert.swift`,
   `Services/RestoreOutcome.swift`.
 - `paywall-concept` (paywall_concept_v1) — the PostHog flag `paywall-concept`
-  adds one block to the classic paywall and changes nothing else. `reviews`
-  puts an App Store review card (`#paywallReviewCard`) last above the plans.
-  The trial-end wall quotes the reminders review on the pill and the trial
-  review on the patch and ring; the during-trial board always quotes the trial
-  one. Only hard-terms boards take a concept (`HonestPaywallBoard.takesConcept`),
-  and only they report exposure. No flag, or an unknown variant, is the control
-  paywall with no exposure.
-  `Services/Experiments/PaywallConceptExperiment.swift`,
-  `Views/Paywall/PaywallReviewCard.swift`.
+  changes one block of the classic paywall per arm and nothing else. Every
+  hard-terms board takes the arm and reports exposure, control included
+  (`HonestPaywallBoard.exposure`); legacy boards and the free Settings board
+  never do. No flag, or an unknown variant, is the control paywall with no
+  exposure. `Services/Experiments/PaywallConceptExperiment.swift`.
+  - `reviews`: a swipeable row of App Store review cards (`#paywallReviews`,
+    `#paywallReviewCard.1`…) between the Plus rows and the plans. It takes the
+    handwritten line's place. The wall leads with the reminders review on the
+    pill; during the trial, and on the patch and ring, the trial review leads.
+    The patch and ring never see the reminders one, so they get two cards.
+    `Views/Paywall/PaywallReviewRow.swift`.
+  - `garden`: on the trial-ended wall, one butter card (`#paywallGardenCard`)
+    with the plant count, the streak and up to three of her plants replaces
+    the stat tiles. Without a living plant, with the garden off, or during the
+    trial, this arm shows control and still counts as exposed, so those
+    installs dilute its result. `Views/Paywall/PaywallGardenCard.swift`.
+  - `price_by_day`: the Year row reads "$29.99/year" in bold with a
+    "9¢ a day" badge (the store's yearly price / 365, rounded up) instead of
+    the monthly equivalent and the SAVE badge.
+    `Services/Paywall/PaywallDailyPrice.swift`.
+  - `lifetime`: Lifetime is a third plan under Month, with Year still
+    selected. An offering without a lifetime package shows control, still
+    exposed.
 - `flows/paywall-wall-plus-elsewhere.flow` — the hard wall has no close button, so when Plus
   turns on without its own purchase or restore it shows "Plus is on" and lets her out.
 - `paywall-checkout-stack` (ENG-155) — three side-by-side plan cards: Month
   (`#paywallTile.monthly`), Year (`#paywallTile.annual`, selected by default,
   with the SAVE badge and per-month price), and Lifetime
-  (`#paywallTile.lifetime`) only when `PaywallOfferingsSnapshot.sellsLifetime`
-  is on and the offering exposes a lifetime package. It is off since Nov 2026,
-  so the paywall sells Year and Month only; `pillie://debug/paywall-lifetime`
+  (`#paywallTile.lifetime`) only in the `lifetime` arm of `paywall-concept`
+  and only when the offering has a lifetime package. Everyone else sees Year
+  and Month; `pillie://debug/paywall-lifetime`
   still forces the tile for QA. The selected card is what the CTA buys and fires
   `paywall_plan_selected` with its `plan`. The reassurance
   (`#paywallReassurance`) is plain text: "Cancel anytime", or "One payment. No
@@ -137,11 +151,18 @@ the other three rows. Scrolled content fades out below the status bar
 
 ## Driving it with flows
 
-- `flows/paywall-concept-reviews.flow` (paywall_concept_v1) —
-  `?paywallConcept=control|reviews` pins the arm. The hard trial-end wall with
-  and without the review card, the during-trial board with the trial review, and
-  the legacy wall unchanged. `app.log` has `$feature_flag_called` for the three
-  hard-terms views and none for the legacy one.
+- `?paywallConcept=<arm>` pins the paywall_concept_v1 arm, one flow per arm. Each
+  drops the pin first, proves the exposure with `expect log`, and drops the pin
+  at the end.
+  - `flows/paywall-concept-reviews.flow` — the hard wall in control and with the
+    reviews, a swipe to the next card, the during-trial board, and the legacy
+    wall unchanged.
+  - `flows/paywall-concept-garden.flow` — the card over a 9-day garden, then the
+    stat tiles when nothing grows.
+  - `flows/paywall-concept-price-by-day.flow` — the Year row at the US prices on
+    the wall and during the trial, Month and the button unchanged.
+  - `flows/paywall-concept-lifetime.flow` — control without a package, then the
+    third plan, unselected and selected.
 - `flows/trial-length-seven-days.flow` (trial_length_v1) — `?trialLength=seven_days`
   pins the 7-day arm. Proves the onboarding grant's trial line ("next 7 days"),
   the Today indicator and `TrialStatusSheet` three days in ("5 days left",

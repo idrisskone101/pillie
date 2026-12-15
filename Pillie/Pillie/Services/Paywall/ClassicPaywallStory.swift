@@ -19,7 +19,7 @@ struct ClassicPaywallTrialActiveStory: Equatable {
     let daysRemaining: Int
     let daysStampText: String
     let plusList: ClassicPaywallPlusList
-    let review: PaywallReview?
+    let reviews: PaywallReviews?
 }
 
 enum ClassicPaywallTrialEndedBody: Equatable {
@@ -29,6 +29,8 @@ enum ClassicPaywallTrialEndedBody: Equatable {
         plants: ClassicPaywallStatTile?,
         lossLine: String
     )
+    /// Her garden in the stat tiles' place, over a handwritten line.
+    case garden(PaywallGardenRecord, aside: String)
     case comparison(free: ClassicPaywallComparisonCard, plus: ClassicPaywallComparisonCard)
     /// Nothing on record: a handwritten line under the Plus list.
     case aside(String)
@@ -39,7 +41,7 @@ struct ClassicPaywallTrialEndedStory: Equatable {
     let subtitle: String
     let body: ClassicPaywallTrialEndedBody
     let plusList: ClassicPaywallPlusList
-    let review: PaywallReview?
+    let reviews: PaywallReviews?
 }
 
 struct ClassicPaywallSettingsStory: Equatable {
@@ -59,10 +61,20 @@ enum ClassicPaywallPlusList: Equatable {
     case included
 }
 
-/// A real App Store review. It never names the reviewer.
-struct PaywallReview: Equatable {
-    let quote: String
-    let source: String
+/// Real App Store reviews. They never name the reviewer.
+struct PaywallReviews: Equatable {
+    let header: String
+    /// One review's stars and source, for VoiceOver.
+    let cardSource: String
+    let quotes: [String]
+}
+
+struct PaywallGardenRecord: Equatable {
+    let count: String
+    /// What `count` counts: "plants growing".
+    let label: String
+    let streak: String?
+    let plants: [GardenPlant]
 }
 
 struct ClassicPaywallStatTile: Equatable {

@@ -123,6 +123,12 @@ class PillStore {
     var hasChosenContraceptiveMethod: Bool {
         UserDefaults.standard.string(forKey: Self.contraceptiveMethodKey) != nil
     }
+
+    /// The method she is on now: the active pack's, or her chosen one before a pack exists.
+    var currentMethod: ContraceptiveMethod {
+        activePack?.method ?? contraceptiveMethod
+    }
+
     /// Raw custom Due Action Reminder title (Pillie+ perk). A Personalization Setting,
     /// not Tracking Data: it survives a contraception method change and a Tracking Data
     /// Reset, and is retained — but ignored — when Plus lapses (build-time gate lives in
@@ -1536,7 +1542,7 @@ class PillStore {
             customRegimen: customRegimen
         )
         let safeCycleDay = max(1, min(cycleDay, normalizedCycleLength))
-        let methodChanged = method != (activePack?.method ?? contraceptiveMethod)
+        let methodChanged = method != currentMethod
         // A new pack type or pill number keeps her streak; a new method starts one.
         let carry = methodChanged ? nil : streakCarry(before: anchorDay)
         reminderTimeChange = nil

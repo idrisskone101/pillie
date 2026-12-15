@@ -13,7 +13,6 @@ struct HonestPaywallScreen: View {
 
     let board: HonestPaywallBoard
     let surface: AnalyticsPaywallSurface
-    let assignment: PaywallConceptAssignment
     let onDismiss: () -> Void
     var trialStats: TrialEndOwnStats? = nil
 
@@ -39,7 +38,7 @@ struct HonestPaywallScreen: View {
     private let winbackRouter = WinbackRouter.shared
 
     private var offeringsSnapshot: PaywallOfferingsSnapshot? {
-        var snapshot = offerings.flatMap(PaywallOfferingsSnapshot.parse)
+        var snapshot = PaywallOfferingsSnapshot.parse(offerings?.current, sellsLifetime: board.concept == .lifetime)
         #if DEBUG
         if UserDefaults.standard.bool(forKey: Self.debugUSStorePricesKey) {
             snapshot = .fixture(
@@ -75,7 +74,7 @@ struct HonestPaywallScreen: View {
         .interactiveDismissDisabled(!board.chrome.allowsInteractiveDismiss)
         .onAppear {
             // First, so paywall_viewed already carries the arm.
-            if board.takesConcept { PaywallConceptEnrollment.expose(assignment) }
+            PaywallConceptEnrollment.expose(board.exposure)
             trackViewed()
         }
         .task {
@@ -147,6 +146,7 @@ struct HonestPaywallScreen: View {
                 verb: board.ctaVerb,
                 offerings: offeringsSnapshot,
                 selection: selection,
+                concept: board.concept,
                 locale: locale
             ),
             isPurchasing: isPurchasing && !showsExtendOffer,

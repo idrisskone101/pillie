@@ -39,6 +39,7 @@ Flow steps (one per line):
   gone id|label|text X [S]  poll until X is gone
   expect id|label|text X    fail unless X is on screen now
   expect-not id|label|text X
+  expect log TEXT           fail unless app.log gains TEXT within 5s (after `log start`)
   shot NAME                 1x PNG + ax dump + outline, numbered in run order
   appearance light|dark     simctl ui appearance
   statusbar clean|clear     9:41 full-battery status bar, or clear the override
@@ -142,6 +143,17 @@ check_selector() {
   [[ "$1" =~ ^(id|label|text)$ ]] || { echo "kind must be id, label, or text (got '$1')"; return 2; }
   [[ -n "${2:-}" ]] || { echo "missing value to match"; return 2; }
   [[ -z "${3:-}" || "$3" =~ ^[0-9]+$ ]] || { echo "seconds must be a whole number (got '$3'); quote multi-word text"; return 2; }
+}
+
+expect_log() {
+  # The log stream trails the app a little, so look for up to 5s.
+  [[ -n "$1" ]] || { echo "missing text to match"; return 2; }
+  [[ -n "$LOG_PID" ]] || { echo "no app.log; run \`log start\` first"; return 2; }
+  local deadline=$((SECONDS + 5))
+  until grep -qF -- "$1" "$OUT/app.log"; do
+    (( SECONDS < deadline )) || { echo "app.log has no '$1'"; return 1; }
+    sleep 0.25
+  done
 }
 
 poll_for() {
@@ -378,7 +390,10 @@ run_pseudo() {
       ;;
     wait) poll_for want "${1:-}" "${2:-}" "${3:-$WAIT}" ;;
     gone) poll_for gone "${1:-}" "${2:-}" "${3:-$WAIT}" ;;
-    expect) check_selector "$1" "${2:-}" && present "$1" "$2" ;;
+    expect)
+      if [[ "$1" == log ]]; then expect_log "${2:-}"; return; fi
+      check_selector "$1" "${2:-}" && present "$1" "$2"
+      ;;
     expect-not)
       check_selector "$1" "${2:-}" || return 2
       local r=0

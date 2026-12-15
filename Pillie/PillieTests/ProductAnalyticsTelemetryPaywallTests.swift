@@ -440,6 +440,7 @@ final class ProductAnalyticsSpy: ProductAnalyticsClient {
 
     private(set) var configurations: [ProductAnalyticsConfiguration] = []
     private(set) var events: [Event] = []
+    private(set) var superProperties: [String: AnalyticsPropertyValue] = [:]
 
     func configure(_ configuration: ProductAnalyticsConfiguration) {
         configurations.append(configuration)
@@ -451,6 +452,10 @@ final class ProductAnalyticsSpy: ProductAnalyticsClient {
         personProperties: [String: AnalyticsPropertyValue]
     ) {
         events.append(Event(name: event, properties: properties, personProperties: personProperties))
+    }
+
+    func registerSuperProperties(_ properties: [String: AnalyticsPropertyValue]) {
+        superProperties.merge(properties) { $1 }
     }
 
     func distinctId() -> String? { nil }

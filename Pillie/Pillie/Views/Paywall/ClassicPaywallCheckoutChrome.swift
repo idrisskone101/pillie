@@ -29,7 +29,7 @@ struct ClassicPaywallCheckoutChrome: View {
     }
 
     private var stackBlock: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: isTight ? 8 : 10) {
             ForEach(checkout.tiles, id: \.intent) { tile in
                 stackTile(tile)
             }
@@ -37,6 +37,9 @@ struct ClassicPaywallCheckoutChrome: View {
         .padding(.top, 16)
         .frame(maxWidth: .infinity)
     }
+
+    /// A third plan takes its height from the rows, or the buy button leaves the screen.
+    private var isTight: Bool { checkout.tiles.count > 2 }
 
     private var footerBlock: some View {
         VStack(spacing: 10) {
@@ -72,14 +75,14 @@ struct ClassicPaywallCheckoutChrome: View {
                         .foregroundStyle(PillieTheme.textPrimary)
 
                     Text(tile.primaryLine)
-                        .font(.pillie(13, weight: .medium))
-                        .foregroundStyle(PillieTheme.textMuted)
+                        .font(tile.primaryLineIsPrice ? .pillie(16, weight: .extraBold) : .pillie(13, weight: .medium))
+                        .foregroundStyle(tile.primaryLineIsPrice ? PillieTheme.textPrimary : PillieTheme.textMuted)
                         .multilineTextAlignment(.leading)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-                if let badge = tile.savingsBadge {
-                    Text(badge.label)
+                if let badge = tile.badge {
+                    Text(badge)
                         .font(.pillie(11, weight: .extraBold))
                         .pillieTracking(0.44)
                         .textCase(.uppercase)
@@ -93,7 +96,8 @@ struct ClassicPaywallCheckoutChrome: View {
                         .foregroundStyle(PillieTheme.textPrimary)
                 }
             }
-            .padding(ClassicPaywallMetrics.stackTilePadding)
+            .padding(.horizontal, ClassicPaywallMetrics.stackTilePadding)
+            .padding(.vertical, isTight ? 12 : ClassicPaywallMetrics.stackTilePadding)
             .background(PillieTheme.cardWhite, in: RoundedRectangle(cornerRadius: ClassicPaywallMetrics.stackTileRadius))
             .overlay {
                 RoundedRectangle(cornerRadius: ClassicPaywallMetrics.stackTileRadius)

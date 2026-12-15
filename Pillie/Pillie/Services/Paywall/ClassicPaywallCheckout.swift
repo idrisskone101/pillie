@@ -18,15 +18,12 @@ struct ClassicPaywallStackTile: Equatable {
     let intent: PaywallPurchaseIntent
     let title: String
     let primaryLine: String
+    /// `primaryLine` is the price she pays, so it reads as one.
+    let primaryLineIsPrice: Bool
     let trailingPrice: String?
-    let savingsBadge: ClassicPaywallSavingsBadge?
+    let badge: String?
     let isSelected: Bool
     let accessibilityLabel: String
-}
-
-struct ClassicPaywallSavingsBadge: Equatable {
-    let percent: Int
-    let label: String
 }
 
 struct ClassicPaywallFooter: Equatable {

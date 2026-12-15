@@ -11,3 +11,16 @@ struct GrowingPlants: Hashable {
         count = alive
     }
 }
+
+extension Garden {
+    /// The living plants a small picture shows: the healthiest, then the furthest grown, then by pot.
+    func finestPlants(_ count: Int) -> [GardenPlant] {
+        plants.filter { !$0.value.isDead }
+            .sorted {
+                ($0.value.condition.rawValue, -$0.value.stage.rawValue, $0.key)
+                    < ($1.value.condition.rawValue, -$1.value.stage.rawValue, $1.key)
+            }
+            .prefix(count)
+            .map(\.value)
+    }
+}

@@ -43,7 +43,7 @@ struct HonestPaywallBoardResolverTests {
             trialStats: trialStats,
             plants: plants,
             gardenIsOn: true,
-            concept: concept,
+            assignment: PaywallConceptAssignment(concept: concept, isFromFlag: true),
             method: method,
             calendar: calendar,
             now: now,
@@ -258,16 +258,16 @@ struct HonestPaywallBoardResolverTests {
         #expect(board(.sown(6)) == board(nil))
     }
 
-    private func review(_ board: HonestPaywallBoard?) -> PaywallReview? {
+    private func reviews(_ board: HonestPaywallBoard?) -> PaywallReviews? {
         switch board?.story {
-        case .duringTrial(let story): story.review
-        case .trialEnded(let story): story.review
+        case .duringTrial(let story): story.reviews
+        case .trialEnded(let story): story.reviews
         case .settingsFree, nil: nil
         }
     }
 
     @Test(arguments: [PaywallEntryPoint.trialStatus, .trialEndAutoPresent])
-    func `The reviews concept adds only a review to a hard-terms board`(entry: PaywallEntryPoint) {
+    func `The reviews concept adds only reviews to a hard-terms board`(entry: PaywallEntryPoint) {
         func board(_ concept: PaywallConcept) -> HonestPaywallBoard? {
             resolve(
                 grant: date(2026, 8, 14, 0),
@@ -277,31 +277,34 @@ struct HonestPaywallBoardResolverTests {
                 termsCohort: .postCutover
             )
         }
-        #expect(board(.control)?.takesConcept == true)
-        #expect(board(.reviews)?.takesConcept == true)
-        #expect(review(board(.control)) == nil)
-        #expect(review(board(.reviews)) != nil)
+        #expect(board(.control)?.exposure == PaywallConceptAssignment(concept: .control, isFromFlag: true))
+        #expect(board(.reviews)?.exposure == PaywallConceptAssignment(concept: .reviews, isFromFlag: true))
+        #expect(reviews(board(.control)) == nil)
+        #expect(reviews(board(.reviews)) != nil)
         #expect(board(.reviews)?.moment == board(.control)?.moment)
     }
 
-    @Test func `The trial-end review follows her method`() {
+    @Test func `The leading trial-end review follows her method`() {
         func quote(_ method: ContraceptiveMethod) -> String? {
-            review(resolve(
+            reviews(resolve(
                 grant: date(2026, 8, 14, 0),
                 entry: .trialEndAutoPresent,
                 concept: .reviews,
                 method: method,
                 now: date(2026, 8, 29),
                 termsCohort: .postCutover
-            ))?.quote
+            ))?.quotes.first
         }
         #expect(quote(.pill)?.contains("my pill") == true)
         #expect(quote(.patch)?.contains("my pill") == false)
         #expect(quote(.ring)?.contains("my pill") == false)
     }
 
-    @Test(arguments: [PaywallEntryPoint.trialStatus, .trialEndAutoPresent, .settingsSubscription])
-    func `The reviews concept leaves legacy and settings boards alone`(entry: PaywallEntryPoint) {
+    @Test(
+        arguments: [PaywallEntryPoint.trialStatus, .trialEndAutoPresent, .settingsSubscription],
+        [PaywallConcept.reviews, .garden, .priceByDay, .lifetime]
+    )
+    func `No arm touches legacy and settings boards`(entry: PaywallEntryPoint, concept: PaywallConcept) {
         func board(_ concept: PaywallConcept) -> HonestPaywallBoard? {
             resolve(
                 grant: entry == .settingsSubscription ? nil : date(2026, 7, 10, 9),
@@ -311,9 +314,10 @@ struct HonestPaywallBoardResolverTests {
                 termsCohort: entry == .settingsSubscription ? .postCutover : .preCutover
             )
         }
-        #expect(board(.reviews) != nil)
-        #expect(board(.reviews) == board(.control))
-        #expect(board(.reviews)?.takesConcept == false)
+        #expect(board(concept) != nil)
+        #expect(board(concept) == board(.control))
+        #expect(board(concept)?.exposure == nil)
+        #expect(board(concept)?.concept == .control)
     }
 
     @Test func `Free user resolves to the Get Plus story`() {

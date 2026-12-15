@@ -1,9 +1,8 @@
-# paywall_concept_v1: `?paywallConcept=reviews` pins the flag value, and the
-# hard-terms boards gain a review card above the plans (ClassicPaywallMomentHeader).
-# Legacy boards never change. A viewed hard-terms board logs `$feature_flag_called`
-# for control and reviews alike; grep app.log for it. Never tap a purchase CTA.
+# paywall_concept_v1, `reviews`: a row of App Store review cards between the
+# Plus rows and the plans, in the handwritten line's place (PaywallReviewRow).
+# Control and legacy boards have none. Never tap a purchase CTA.
 launch
-openurl "pillie://debug/trial-clear?lang=en"
+openurl "pillie://debug/trial-clear?paywallConcept=none&lang=en"
 openurl "pillie://debug/garden?switch=on&reset=1"
 launch
 openurl "pillie://debug/plus-home?lang=en"
@@ -13,26 +12,32 @@ log start
 # The trial-end hard wall, control then reviews.
 openurl "pillie://debug/trial-end-paywall?paywallConcept=control&lang=en"
 wait text "Your daily reminders and app blocking are off." 20
-expect-not id paywallReviewCard
+expect log "exp_paywall_concept=control"
+expect-not id paywallReviews
 shot wall-control
 
 openurl "pillie://debug/trial-clear"
 launch
 wait text Today 15
 openurl "pillie://debug/trial-end-paywall?paywallConcept=reviews&lang=en"
-wait id paywallReviewCard 20
-expect text "my pill"
-expect text "5-star review on the App Store"
+wait id paywallReviews 20
+expect log "exp_paywall_concept=reviews"
+expect text "5-star reviews on the App Store"
+expect text "keeping up with my pill"
 expect id paywallPlusRows
 expect id paywallTile.annual
 shot wall-reviews
+# A swipe snaps to the next card.
+swipe --start-x 330 --start-y 500 --end-x 60 --end-y 500 --duration 0.4
+sleep 1
+shot wall-reviews-next-card
 
-# The board opened during the trial quotes the trial review.
+# The board opened during the trial leads with the trial review.
 openurl "pillie://debug/trial-clear"
 launch
 wait text Today 15
 openurl "pillie://debug/honest-paywall?board=duringTrial&lang=en"
-wait id paywallReviewCard 20
+wait id paywallReviews 20
 expect text "10 days of my free trial"
 shot trial-reviews
 tap --id paywallClose --element-type Button
@@ -43,7 +48,7 @@ launch
 wait text Today 15
 openurl "pillie://debug/trial-end-paywall?terms=soft&lang=en"
 wait text "Continue with free reminders" 20
-expect-not id paywallReviewCard
+expect-not id paywallReviews
 shot legacy-wall
 log stop
 

@@ -31,7 +31,6 @@ struct HonestPaywallHost: View {
                 HonestPaywallScreen(
                     board: board,
                     surface: surface,
-                    assignment: assignment,
                     onDismiss: onDismiss,
                     trialStats: trialStats
                 )
@@ -52,8 +51,9 @@ struct HonestPaywallHost: View {
             entry: entry,
             trialStats: trialStats,
             plants: gardenStore.flatMap { GrowingPlants(garden: $0.garden) },
-            concept: assignment.concept,
-            method: store.activePack?.method ?? store.contraceptiveMethod,
+            finestPlants: gardenStore?.garden.finestPlants(3) ?? [],
+            assignment: assignment,
+            method: store.currentMethod,
             calendar: .current,
             now: Date(),
             locale: locale,

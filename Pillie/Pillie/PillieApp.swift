@@ -954,7 +954,7 @@ struct PillieApp: App {
         SubscriptionManager.shared.debugSetTrialDayRule(rule)
     }
 
-    /// `paywallConcept=reviews|control` pins the paywall_concept_v1 flag value
+    /// `paywallConcept=<arm>` pins the paywall_concept_v1 flag value
     /// for every paywall opened from here on. `paywallConcept=none` drops the
     /// pin so the flag decides.
     private func applyDebugPaywallConcept(from url: URL) {
@@ -965,7 +965,7 @@ struct PillieApp: App {
         else { return }
         UserDefaults.standard.set(
             PaywallConcept(rawValue: value)?.rawValue,
-            forKey: PaywallConceptEnrollment.debugOverrideKey
+            forKey: PaywallConceptExperiment.flag.debugPinKey
         )
     }
 
@@ -980,10 +980,10 @@ struct PillieApp: App {
             .value
         else { return }
         guard let length = TrialLength(rawValue: value) else {
-            UserDefaults.standard.removeObject(forKey: TrialLengthEnrollment.debugOverrideKey)
+            UserDefaults.standard.removeObject(forKey: TrialLengthExperiment.flag.debugPinKey)
             return
         }
-        UserDefaults.standard.set(length.rawValue, forKey: TrialLengthEnrollment.debugOverrideKey)
+        UserDefaults.standard.set(length.rawValue, forKey: TrialLengthExperiment.flag.debugPinKey)
         SubscriptionManager.shared.debugSetTrialLength(TrialLengthEnrollment.current().length)
         reconcileScreenTimeState()
     }

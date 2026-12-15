@@ -54,6 +54,26 @@ struct GrowingPlantsTests {
         #expect(GrowingPlants(garden: garden, switchIsOn: true) == nil)
     }
 
+    @Test("A small picture takes the healthiest living plants, then the furthest grown, then by pot")
+    func finestPlants() throws {
+        func plant(_ kind: PlantKind, waters: Int, dries: Int = 0, dead: Bool = false) -> GardenPlant {
+            var plant = GardenPlant(kind: kind, plantedOn: Self.today)
+            for _ in 0..<waters { _ = plant.water(on: Self.today) }
+            for _ in 0..<dries { _ = plant.dry() }
+            if dead { plant.die() }
+            return plant
+        }
+        let garden = Garden(showing: 1, plants: [
+            0: plant(.daisy, waters: 4, dries: 1),
+            1: plant(.tulip, waters: 2),
+            2: plant(.basil, waters: 4, dead: true),
+            3: plant(.rose, waters: 4),
+            4: plant(.tomato, waters: 2),
+        ])
+        #expect(garden.finestPlants(3).map(\.kind) == [.rose, .tulip, .tomato])
+        #expect(garden.finestPlants(9).map(\.kind) == [.rose, .tulip, .tomato, .daisy])
+    }
+
     @Test("A garden with nothing planted names nothing")
     func nothingPlanted() throws {
         let garden = try Self.garden("days=0")

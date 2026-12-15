@@ -7,7 +7,7 @@ import Foundation
 
 enum PaywallConceptExperiment {
     static let name = "paywall_concept_v1"
-    static let flagKey = "paywall-concept"
+    static let flag = ExperimentFlag(key: "paywall-concept", property: "exp_paywall_concept")
 
     /// No flag yet, an inactive flag, or an unknown variant gives the control
     /// paywall outside the test.
@@ -19,12 +19,18 @@ enum PaywallConceptExperiment {
     }
 }
 
-/// What the paywall_concept_v1 test adds to a hard-terms paywall board. Raw
+/// What the paywall_concept_v1 test changes on a hard-terms paywall board. Raw
 /// values are the PostHog variant keys of the `paywall-concept` flag.
 enum PaywallConcept: String {
     case control
-    /// An App Store review above the plans.
+    /// App Store reviews between the Plus rows and the plans.
     case reviews
+    /// Her living plants and streak in one card, in place of the trial-ended stat tiles.
+    case garden
+    /// The yearly price split over the days of the year, on the Year row's badge.
+    case priceByDay = "price_by_day"
+    /// Lifetime as a third plan, when the offering has one.
+    case lifetime
 }
 
 struct PaywallConceptAssignment: Equatable {
@@ -37,36 +43,13 @@ struct PaywallConceptAssignment: Equatable {
 
 /// Reads the concept for a paywall that is opening and reports its exposure.
 enum PaywallConceptEnrollment {
-    #if DEBUG
-    /// QA pin from `?paywallConcept=` on a debug link. It stands in for the flag value.
-    static let debugOverrideKey = "debug_paywall_concept"
-    #endif
-
     static func current() -> PaywallConceptAssignment {
-        let analytics = AnalyticsManager.shared
-        guard analytics.isAnalyticsEnabled else { return .outsideTest }
-        var flagValue = analytics.featureFlag(PaywallConceptExperiment.flagKey)
-        #if DEBUG
-        if let pinned = UserDefaults.standard.string(forKey: debugOverrideKey) {
-            flagValue = pinned
-        }
-        #endif
-        return PaywallConceptExperiment.assignment(flagValue: flagValue)
+        PaywallConceptExperiment.assignment(flagValue: PaywallConceptExperiment.flag.value())
     }
 
-    /// Call when a board with `takesConcept` is viewed, control included. Only
-    /// an experiment arm is reported, so an install the flag never reached
-    /// stays out of the test.
-    static func expose(_ assignment: PaywallConceptAssignment) {
-        guard assignment.isFromFlag else { return }
-        let variant = assignment.concept.rawValue
-        let arm: [String: AnalyticsPropertyValue] = ["exp_paywall_concept": .string(variant)]
-        let analytics = AnalyticsManager.shared
-        analytics.captureFeatureFlagCalled(
-            PaywallConceptExperiment.flagKey,
-            response: variant,
-            personProperties: arm
-        )
-        analytics.registerSuperProperties(arm)
+    /// Call when a board is viewed, with the assignment it carries.
+    static func expose(_ assignment: PaywallConceptAssignment?, to analytics: AnalyticsManager = .shared) {
+        guard let assignment, assignment.isFromFlag else { return }
+        PaywallConceptExperiment.flag.expose(assignment.concept.rawValue, to: analytics)
     }
 }

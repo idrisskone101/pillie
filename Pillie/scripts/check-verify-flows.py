@@ -83,7 +83,10 @@ def main():
             line = " ".join(words)
             if verb not in steps:
                 errors.append(f"{where}: unknown step `{verb}`")
-            if verb in ("wait", "gone", "expect", "expect-not"):
+            if verb == "expect" and rest[:1] == ["log"]:
+                if len(rest) != 2:
+                    errors.append(f"{where}: `expect log TEXT`, got {len(rest)} args; quote multi-word text")
+            elif verb in ("wait", "gone", "expect", "expect-not"):
                 most = 3 if verb in ("wait", "gone") else 2
                 if len(rest) < 2 or len(rest) > most or rest[0] not in ("id", "label", "text"):
                     errors.append(f"{where}: `{verb} id|label|text VALUE{' [SECONDS]' if most == 3 else ''}`, got {len(rest)} args; quote multi-word text")

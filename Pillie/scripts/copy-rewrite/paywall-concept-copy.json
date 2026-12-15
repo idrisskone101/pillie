@@ -1,0 +1,429 @@
+{
+  "_comment": "Copy of the paywall_concept_v1 arms. Written into Commerce.xcstrings by apply-paywall-concept-copy.py. Order of each locale's list follows `keys`; a plural entry is an object of the CLDR categories garden.hint.plants_to_go uses for that locale.",
+  "keys": [
+    "paywall.review.sources",
+    "paywall.classic.paywall.story.trial_ended.garden.streak",
+    "paywall.classic.paywall.stack.year.billed_line",
+    "paywall.classic.paywall.stack.year.per_day_badge"
+  ],
+  "comments": {
+    "paywall.review.sources": "Header over two or three real 5-star App Store review cards, beside five drawn stars. App Store stays the Apple product name as Apple localizes it. [paywall_concept_v1 reviews arm]",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": "Small pill on the garden card of the trial-ended paywall; %lld = days in a row she checked in [paywall_concept_v1 garden arm]",
+    "paywall.classic.paywall.stack.year.billed_line": "Year plan row: the price charged once a year; %@ = the store's price, like $29.99 [paywall_concept_v1 price_by_day arm]",
+    "paywall.classic.paywall.stack.year.per_day_badge": "Badge on the Year plan row, shown in capitals; %@ = the yearly price split over 365 days and rounded up, like 9¢ [paywall_concept_v1 price_by_day arm]"
+  },
+  "locales": {
+    "ar": [
+      "تقييمات 5 نجوم على App Store",
+      {
+        "zero": "سلسلة من %lld يوم",
+        "one": "سلسلة من يوم واحد",
+        "two": "سلسلة من يومين",
+        "few": "سلسلة من %lld أيام",
+        "many": "سلسلة من %lld يومًا",
+        "other": "سلسلة من %lld يوم"
+      },
+      "%@ سنويًا",
+      "%@ في اليوم"
+    ],
+    "bn": [
+      "App Store-এ 5-স্টার রিভিউগুলো",
+      {
+        "one": "%lld দিনের স্ট্রিক",
+        "other": "%lld দিনের স্ট্রিক"
+      },
+      "%@/বছর",
+      "দিনে %@"
+    ],
+    "ca": [
+      "Ressenyes de 5 estrelles a l’App Store",
+      {
+        "one": "%lld dia seguit",
+        "many": "%lld dies seguits",
+        "other": "%lld dies seguits"
+      },
+      "%@/any",
+      "%@ al dia"
+    ],
+    "cs": [
+      "Hodnocení s 5 hvězdičkami v App Storu",
+      {
+        "one": "%lld den v řadě",
+        "few": "%lld dny v řadě",
+        "many": "%lld dne v řadě",
+        "other": "%lld dní v řadě"
+      },
+      "%@/rok",
+      "%@ denně"
+    ],
+    "da": [
+      "5-stjernede anmeldelser i App Store",
+      {
+        "one": "%lld dag i træk",
+        "other": "%lld dage i træk"
+      },
+      "%@/år",
+      "%@ om dagen"
+    ],
+    "de": [
+      "5-Sterne-Bewertungen im App Store",
+      {
+        "one": "%lld Tag in Folge",
+        "other": "%lld Tage in Folge"
+      },
+      "%@/Jahr",
+      "%@ pro Tag"
+    ],
+    "el": [
+      "Κριτικές 5 αστέρων στο App Store",
+      {
+        "one": "%lld μέρα σερί",
+        "other": "%lld μέρες σερί"
+      },
+      "%@/χρόνο",
+      "%@ τη μέρα"
+    ],
+    "en": [
+      "5-star reviews on the App Store",
+      {
+        "one": "%lld day streak",
+        "other": "%lld day streak"
+      },
+      "%@/year",
+      "%@ a day"
+    ],
+    "es": [
+      "Reseñas de 5 estrellas en el App Store",
+      {
+        "one": "%lld día seguido",
+        "many": "%lld días seguidos",
+        "other": "%lld días seguidos"
+      },
+      "%@/año",
+      "%@ al día"
+    ],
+    "fi": [
+      "5 tähden arvioita App Storessa",
+      {
+        "one": "%lld päivä putkeen",
+        "other": "%lld päivää putkeen"
+      },
+      "%@/vuosi",
+      "%@ päivässä"
+    ],
+    "fr": [
+      "Avis 5 étoiles sur l’App Store",
+      {
+        "one": "Série de %lld jour",
+        "many": "Série de %lld jours",
+        "other": "Série de %lld jours"
+      },
+      "%@/an",
+      "%@ par jour"
+    ],
+    "gu": [
+      "App Store પર 5-સ્ટાર રિવ્યૂઝ",
+      {
+        "one": "%lld દિવસની સ્ટ્રીક",
+        "other": "%lld દિવસની સ્ટ્રીક"
+      },
+      "%@/વર્ષ",
+      "રોજના %@"
+    ],
+    "hi": [
+      "App Store पर 5-स्टार रिव्यूज़",
+      {
+        "one": "%lld दिन का सिलसिला",
+        "other": "%lld दिनों का सिलसिला"
+      },
+      "%@/साल",
+      "हर दिन %@"
+    ],
+    "hr": [
+      "Recenzije s 5 zvjezdica u App Storeu",
+      {
+        "one": "%lld dan u nizu",
+        "few": "%lld dana u nizu",
+        "other": "%lld dana u nizu"
+      },
+      "%@/god.",
+      "%@ dnevno"
+    ],
+    "hu": [
+      "5 csillagos értékelések az App Store-ban",
+      {
+        "one": "%lld napos sorozat",
+        "other": "%lld napos sorozat"
+      },
+      "%@/év",
+      "Napi %@"
+    ],
+    "id": [
+      "Ulasan bintang 5 di App Store",
+      {
+        "other": "%lld hari beruntun"
+      },
+      "%@/tahun",
+      "%@ per hari"
+    ],
+    "it": [
+      "Recensioni a 5 stelle sull’App Store",
+      {
+        "one": "%lld giorno di fila",
+        "many": "%lld giorni di fila",
+        "other": "%lld giorni di fila"
+      },
+      "%@/anno",
+      "%@ al giorno"
+    ],
+    "ja": [
+      "App Storeの5つ星レビュー",
+      {
+        "other": "%lld日連続"
+      },
+      "%@/年",
+      "1日あたり%@"
+    ],
+    "kn": [
+      "App Store ನಲ್ಲಿ 5-ಸ್ಟಾರ್ ವಿಮರ್ಶೆಗಳು",
+      {
+        "one": "%lld ದಿನದ ಸರಣಿ",
+        "other": "%lld ದಿನಗಳ ಸರಣಿ"
+      },
+      "%@/ವರ್ಷ",
+      "ದಿನಕ್ಕೆ %@"
+    ],
+    "ko": [
+      "App Store 별점 5점 리뷰",
+      {
+        "other": "%lld일 연속"
+      },
+      "%@/년",
+      "하루 %@"
+    ],
+    "ml": [
+      "App Store-ൽ 5-സ്റ്റാർ റിവ്യൂകൾ",
+      {
+        "one": "%lld ദിവസത്തെ സ്ട്രീക്ക്",
+        "other": "%lld ദിവസത്തെ സ്ട്രീക്ക്"
+      },
+      "%@/വർഷം",
+      "ദിവസം %@"
+    ],
+    "mr": [
+      "App Store वरील 5-स्टार रिव्ह्यू",
+      {
+        "one": "%lld दिवसाची मालिका",
+        "other": "%lld दिवसांची सलग मालिका"
+      },
+      "%@/वर्ष",
+      "दररोज %@"
+    ],
+    "ms": [
+      "Ulasan 5 bintang di App Store",
+      {
+        "other": "%lld hari berturut-turut"
+      },
+      "%@/tahun",
+      "%@ sehari"
+    ],
+    "nb": [
+      "Femstjerners anmeldelser i App Store",
+      {
+        "one": "%lld dag på rad",
+        "other": "%lld dager på rad"
+      },
+      "%@/år",
+      "%@ om dagen"
+    ],
+    "nl": [
+      "5-sterrenreviews in de App Store",
+      {
+        "one": "%lld dag achter elkaar",
+        "other": "%lld dagen achter elkaar"
+      },
+      "%@/jaar",
+      "%@ per dag"
+    ],
+    "or": [
+      "App Store ରେ 5-ଷ୍ଟାର୍ ରିଭ୍ୟୁଗୁଡ଼ିକ",
+      {
+        "one": "%lld ଦିନର ଧାରା",
+        "other": "%lld ଦିନର ଧାରା"
+      },
+      "%@/ବର୍ଷ",
+      "ଦିନକୁ %@"
+    ],
+    "pa": [
+      "App Store ’ਤੇ 5-ਸਟਾਰ ਰਿਵਿਊਜ਼",
+      {
+        "one": "%lld ਦਿਨ ਦੀ ਸਟ੍ਰੀਕ",
+        "other": "%lld ਦਿਨਾਂ ਦੀ ਸਟ੍ਰੀਕ"
+      },
+      "%@/ਸਾਲ",
+      "ਹਰ ਦਿਨ %@"
+    ],
+    "pl": [
+      "Oceny 5 gwiazdek w App Store",
+      {
+        "one": "%lld dzień z rzędu",
+        "few": "%lld dni z rzędu",
+        "many": "%lld dni z rzędu",
+        "other": "%lld dnia z rzędu"
+      },
+      "%@/rok",
+      "%@ dziennie"
+    ],
+    "pt-BR": [
+      "Avaliações de 5 estrelas na App Store",
+      {
+        "one": "%lld dia seguido",
+        "many": "%lld dias seguidos",
+        "other": "%lld dias seguidos"
+      },
+      "%@/ano",
+      "%@ por dia"
+    ],
+    "pt-PT": [
+      "Avaliações de 5 estrelas na App Store",
+      {
+        "one": "%lld dia seguido",
+        "many": "%lld dias seguidos",
+        "other": "%lld dias seguidos"
+      },
+      "%@/ano",
+      "%@ por dia"
+    ],
+    "ro": [
+      "Recenzii de 5 stele în App Store",
+      {
+        "one": "%lld zi la rând",
+        "few": "%lld zile la rând",
+        "other": "%lld de zile la rând"
+      },
+      "%@/an",
+      "%@ pe zi"
+    ],
+    "ru": [
+      "Отзывы на 5 звёзд в App Store",
+      {
+        "one": "%lld день подряд",
+        "few": "%lld дня подряд",
+        "many": "%lld дней подряд",
+        "other": "%lld дня подряд"
+      },
+      "%@/год",
+      "%@ в день"
+    ],
+    "sk": [
+      "Hodnotenia s 5 hviezdičkami v App Store",
+      {
+        "one": "%lld deň v rade",
+        "few": "%lld dni v rade",
+        "many": "%lld dňa v rade",
+        "other": "%lld dní v rade"
+      },
+      "%@/rok",
+      "%@ denne"
+    ],
+    "sl": [
+      "Ocene s 5 zvezdicami v App Storu",
+      {
+        "one": "%lld dan v nizu",
+        "two": "%lld dneva v nizu",
+        "few": "%lld dnevi v nizu",
+        "other": "%lld dni v nizu"
+      },
+      "%@/leto",
+      "%@ na dan"
+    ],
+    "sv": [
+      "5-stjärniga omdömen i App Store",
+      {
+        "one": "%lld dag i rad",
+        "other": "%lld dagar i rad"
+      },
+      "%@/år",
+      "%@ om dagen"
+    ],
+    "ta": [
+      "App Store-இல் 5 நட்சத்திர விமர்சனங்கள்",
+      {
+        "one": "%lld நாள் தொடர்ச்சி",
+        "other": "%lld நாள் தொடர்ச்சி"
+      },
+      "%@/ஆண்டு",
+      "நாளுக்கு %@"
+    ],
+    "te": [
+      "App Storeలో 5-స్టార్ రివ్యూలు",
+      {
+        "one": "%lld రోజు స్ట్రీక్",
+        "other": "%lld రోజుల స్ట్రీక్"
+      },
+      "%@/సంవత్సరం",
+      "రోజుకు %@"
+    ],
+    "th": [
+      "รีวิว 5 ดาวบน App Store",
+      {
+        "other": "%lld วันติดกัน"
+      },
+      "%@/ปี",
+      "วันละ %@"
+    ],
+    "tr": [
+      "App Store’da 5 yıldızlı değerlendirmeler",
+      {
+        "one": "%lld günlük seri",
+        "other": "%lld günlük seri"
+      },
+      "%@/yıl",
+      "Günde %@"
+    ],
+    "uk": [
+      "Відгуки на 5 зірок в App Store",
+      {
+        "one": "%lld день поспіль",
+        "few": "%lld дні поспіль",
+        "many": "%lld днів поспіль",
+        "other": "%lld дня поспіль"
+      },
+      "%@/рік",
+      "%@ на день"
+    ],
+    "ur": [
+      "App Store پر 5 اسٹار ریویوز",
+      {
+        "one": "%lld دن کا سلسلہ",
+        "other": "%lld دنوں کا سلسلہ"
+      },
+      "%@/سال",
+      "روزانہ %@"
+    ],
+    "vi": [
+      "Đánh giá 5 sao trên App Store",
+      {
+        "other": "%lld ngày liên tiếp"
+      },
+      "%@/năm",
+      "%@ mỗi ngày"
+    ],
+    "zh-Hans": [
+      "App Store 五星好评",
+      {
+        "other": "连续 %lld 天"
+      },
+      "%@/年",
+      "每天 %@"
+    ],
+    "zh-Hant": [
+      "App Store 五星評價",
+      {
+        "other": "連續 %lld 天"
+      },
+      "%@/年",
+      "每天 %@"
+    ]
+  }
+}
