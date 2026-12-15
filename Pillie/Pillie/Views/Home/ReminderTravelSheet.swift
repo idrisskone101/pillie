@@ -48,16 +48,16 @@ struct ReminderTravelSheet: View {
                         title: notice.stayTitle(locale: locale),
                         line: PillieLocalization.string("home.travel.sheet.stay.line", locale: locale),
                         hoursApart: 24,
-                        isOn: !movesEarlier,
-                        identifier: "reminderTravel.stay"
+                        isOn: !movesEarlier
                     ) { movesEarlier = false }
+                    .accessibilityIdentifier("reminderTravel.stay")
                     option(
                         title: notice.earlierTitle(earlier, locale: locale),
                         line: PillieLocalization.string("home.travel.sheet.earlier.line", locale: locale),
                         hoursApart: notice.hoursApartAfterMovingEarlier,
-                        isOn: movesEarlier,
-                        identifier: "reminderTravel.earlier"
+                        isOn: movesEarlier
                     ) { movesEarlier = true }
+                    .accessibilityIdentifier("reminderTravel.earlier")
                 }
                 .padding(.top, 22)
             }
@@ -111,7 +111,6 @@ struct ReminderTravelSheet: View {
         line: String,
         hoursApart: Int?,
         isOn: Bool,
-        identifier: String,
         select: @escaping () -> Void
     ) -> some View {
         Button(action: select) {
@@ -152,6 +151,5 @@ struct ReminderTravelSheet: View {
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isOn ? [.isButton, .isSelected] : .isButton)
-        .accessibilityIdentifier(identifier)
     }
 }
