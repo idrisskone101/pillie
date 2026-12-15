@@ -46,6 +46,7 @@ struct ClassicPaywallView: View {
                 }
                 .frame(minHeight: proxy.size.height, alignment: .top)
             }
+            .modifier(PaywallStatusBarFade())
         }
         // Pinned outside the scroll so it never rides up into the status bar.
         .overlay(alignment: .top) {

@@ -11,6 +11,7 @@ enum HonestPaywallBoardResolver {
         entry: PaywallEntryPoint,
         trialStats: TrialEndOwnStats?,
         plants: GrowingPlants? = nil,
+        gardenIsOn: Bool = GardenSwitch.isOn,
         calendar: Calendar,
         now: Date,
         locale: Locale,
@@ -37,6 +38,7 @@ enum HonestPaywallBoardResolver {
                 story: .duringTrial(ClassicPaywallStoryFactory.duringTrial(
                     displayedDaysRemaining: clock.displayedDaysRemaining(calendar: calendar, now: now),
                     plants: plants,
+                    gardenIsOn: gardenIsOn && terms == .hardPaywall,
                     locale: locale
                 ))
             )
@@ -49,6 +51,7 @@ enum HonestPaywallBoardResolver {
                     stats: trialStats ?? .none,
                     terms: terms,
                     plants: plants,
+                    gardenIsOn: gardenIsOn,
                     locale: locale
                 ))
             )
