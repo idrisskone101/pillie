@@ -6156,6 +6156,66 @@
       "en": "free days on Pillie Plus",
       "de": "Gratistage mit Pillie Plus",
       "it": "giorni gratis su Pillie Plus"
+    },
+    {
+      "issue": "plan-end",
+      "table": "Notifications",
+      "key": "notification.plan_end.warning.title",
+      "create": true,
+      "comment": "Push when a paid Pillie Plus plan set not to renew is about to end or has ended. %@ is the weekday it ends, e.g. Friday.",
+      "en": "Your Pillie Plus ends on %@",
+      "de": "Dein Pillie Plus endet am %@",
+      "it": "Il tuo Pillie Plus termina %@"
+    },
+    {
+      "issue": "plan-end",
+      "table": "Notifications",
+      "key": "notification.plan_end.warning.body",
+      "create": true,
+      "comment": "Push when a paid Pillie Plus plan set not to renew is about to end or has ended.",
+      "en": "Your daily reminders stop then. Tap to keep them.",
+      "de": "Dann enden auch deine täglichen Erinnerungen. Tippe, um sie zu behalten.",
+      "it": "Quel giorno si fermano i promemoria giornalieri. Tocca per tenerli."
+    },
+    {
+      "issue": "plan-end",
+      "table": "Notifications",
+      "key": "notification.plan_end.ended.title",
+      "create": true,
+      "comment": "Push when a paid Pillie Plus plan set not to renew is about to end or has ended.",
+      "en": "Your Pillie Plus ended today",
+      "de": "Dein Pillie Plus ist heute zu Ende gegangen",
+      "it": "Il tuo Pillie Plus è terminato oggi"
+    },
+    {
+      "issue": "plan-end",
+      "table": "Notifications",
+      "key": "notification.plan_end.ended.body",
+      "create": true,
+      "comment": "Push when a paid Pillie Plus plan set not to renew is about to end or has ended. %@ is her reminder time, e.g. 9:00 PM.",
+      "en": "Your %@ reminder is off now. Tap to turn it back on.",
+      "de": "Deine Erinnerung um %@ ist jetzt aus. Tippe, um sie wieder einzuschalten.",
+      "it": "Il tuo promemoria delle %@ ora è disattivato. Tocca per riattivarlo."
+    },
+    {
+      "issue": "plan-end",
+      "table": "Notifications",
+      "key": "notification.plan_end.ended.blocker.body",
+      "create": true,
+      "comment": "Push when a paid Pillie Plus plan set not to renew is about to end or has ended, for someone who also set up the app lock.",
+      "en": "Pillie Plus ended, so your reminder and app lock are off. Tap to turn both back on.",
+      "de": "Pillie Plus ist vorbei, also sind Erinnerung und App-Sperre aus. Tippe, um beides wieder einzuschalten.",
+      "it": "Pillie Plus è terminato, quindi promemoria e blocco app sono disattivati. Tocca per riattivarli entrambi."
+    },
+    {
+      "issue": "plan-end",
+      "table": "Commerce",
+      "key": "paywall.classic.paywall.story.plan_ended.title",
+      "create": true,
+      "comment": "Wall title once a paid Pillie Plus plan has ended (the trial ended earlier)",
+      "en": "Your Pillie Plus has ended.",
+      "de": "Dein Pillie Plus ist vorbei.",
+      "it": "Il tuo Pillie Plus è terminato."
     }
   ]
 }

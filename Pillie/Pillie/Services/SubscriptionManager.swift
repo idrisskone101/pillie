@@ -92,15 +92,13 @@ final class SubscriptionManager: NSObject {
 
     /// When her paid plan stops, from RevenueCat's last answer. Kept across
     /// launches so reminders planned before RevenueCat answers stop on the
-    /// right day. A change replans, also while the entitlement stays on: she
-    /// turned renewal off, or back on.
+    /// right day. Set through `apply(entitled:planEnd:)`, which replans.
     private(set) var planEnd: PlanEnd? = (
         UserDefaults.standard.object(forKey: SubscriptionManager.planEndStorageKey) as? Date
     ).map(PlanEnd.init(endsAt:)) {
         didSet {
             guard oldValue != planEnd else { return }
             UserDefaults.standard.set(planEnd?.endsAt, forKey: Self.planEndStorageKey)
-            onEntitlementChange?(hasPlusAccess)
         }
     }
 
@@ -318,13 +316,26 @@ final class SubscriptionManager: NSObject {
     /// itself does not move — a mid-trial purchase keeps `hasPlusAccess` true,
     /// but reminders must still replan so the pending day-10/13 trial expiry
     /// warnings cancel (#168).
-    private func setEntitlement(_ newValue: Bool) {
+    @discardableResult
+    private func setEntitlement(_ newValue: Bool) -> Bool {
         let rawFlipped = hasEntitlement != newValue
         let accessBefore = hasPlusAccess
         hasEntitlement = newValue
         hasResolvedEntitlement = true
         refreshPlusAccess()
         if rawFlipped, hasPlusAccess == accessBefore {
+            onEntitlementChange?(hasPlusAccess)
+        }
+        return rawFlipped
+    }
+
+    /// One RevenueCat answer: the entitlement and when the plan ends. Replans
+    /// once, also when only the plan end moved while the entitlement stayed
+    /// on: she turned renewal off, or back on.
+    private func apply(entitled: Bool, planEnd newPlanEnd: PlanEnd?) {
+        let planEndMoved = planEnd != newPlanEnd
+        planEnd = newPlanEnd
+        if !setEntitlement(entitled), planEndMoved {
             onEntitlementChange?(hasPlusAccess)
         }
     }
@@ -525,10 +536,10 @@ final class SubscriptionManager: NSObject {
 
         let result = try await Purchases.shared.purchase(package: package)
         let entitlement = result.customerInfo.entitlements[Self.entitlementID]
-        planEnd = PlanEnd(result.customerInfo)
         try applyPurchaseResult(
             userCancelled: result.userCancelled,
-            isPlusEntitlementActive: entitlement?.isActive == true
+            isPlusEntitlementActive: entitlement?.isActive == true,
+            planEnd: PlanEnd(result.customerInfo)
         )
 
         let outcome = PurchaseOutcome(
@@ -603,9 +614,9 @@ final class SubscriptionManager: NSObject {
         do {
             try requireConfiguredPurchases()
             let customerInfo = try await Purchases.shared.restorePurchases()
-            planEnd = PlanEnd(customerInfo)
             return applyRestoreResult(
-                isPlusEntitlementActive: customerInfo.entitlements[Self.entitlementID]?.isActive == true
+                isPlusEntitlementActive: customerInfo.entitlements[Self.entitlementID]?.isActive == true,
+                planEnd: PlanEnd(customerInfo)
             )
         } catch {
             return .failed(RestoreFailure(error: error))
@@ -616,8 +627,8 @@ final class SubscriptionManager: NSObject {
     /// `pillie_plus`, the extend annuals included (`extendAnnualProductIDs`).
     /// The client restores that entitlement and does not branch on product id
     /// or duration.
-    func applyRestoreResult(isPlusEntitlementActive: Bool) -> RestoreOutcome {
-        setEntitlement(isPlusEntitlementActive)
+    func applyRestoreResult(isPlusEntitlementActive: Bool, planEnd: PlanEnd? = nil) -> RestoreOutcome {
+        apply(entitled: isPlusEntitlementActive, planEnd: planEnd)
         return isPlusEntitlementActive ? .restored : .noActivePurchase
     }
 
@@ -694,15 +705,16 @@ final class SubscriptionManager: NSObject {
         apply(customerInfo)
     }
 
-    /// Every RevenueCat answer lands here, so the entitlement and when the
-    /// plan ends come from one snapshot.
+    /// A RevenueCat answer outside a purchase or restore.
     private func apply(_ customerInfo: CustomerInfo) {
         #if DEBUG
         // A QA scenario keeps its entitlement and plan end until relaunch.
         guard debugEntitlementOverride == nil else { return }
         #endif
-        planEnd = PlanEnd(customerInfo)
-        setEntitlement(customerInfo.entitlements[Self.entitlementID]?.isActive == true)
+        apply(
+            entitled: customerInfo.entitlements[Self.entitlementID]?.isActive == true,
+            planEnd: PlanEnd(customerInfo)
+        )
     }
 
     /// Back from an offer code redemption in the App Store. RevenueCat asks for
@@ -803,7 +815,7 @@ final class SubscriptionManager: NSObject {
     /// Simulator QA (`/plan-end`). RevenueCat leaves it alone while a QA
     /// entitlement is set, so pair it with `setPlusForTesting`.
     func debugSetPlanEnd(_ planEnd: PlanEnd?) {
-        self.planEnd = planEnd
+        apply(entitled: hasEntitlement, planEnd: planEnd)
     }
 
     /// Simulator QA: pin the dashboard kill switch so `fetchOfferings()` cannot
@@ -886,17 +898,15 @@ final class SubscriptionManager: NSObject {
     }
     #endif
 
-    func applyPurchaseResult(userCancelled: Bool, isPlusEntitlementActive: Bool) throws {
+    func applyPurchaseResult(userCancelled: Bool, isPlusEntitlementActive: Bool, planEnd: PlanEnd? = nil) throws {
         if userCancelled {
             throw SubscriptionPurchaseError.userCancelled
         }
 
+        apply(entitled: isPlusEntitlementActive, planEnd: planEnd)
         guard isPlusEntitlementActive else {
-            setEntitlement(false)
             throw SubscriptionPurchaseError.missingPlusEntitlement
         }
-
-        setEntitlement(true)
     }
 }
 

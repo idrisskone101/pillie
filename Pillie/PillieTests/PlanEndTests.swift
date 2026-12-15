@@ -64,7 +64,8 @@ struct PlanEndPlannerTests {
         hasEntitlement: Bool = true,
         terms: TrialEndAccessTerms = .hardPaywall,
         cohort: TrialEndPaywallCohort = .reminderOnly,
-        earlyGift: EarlyGift? = nil
+        earlyGift: EarlyGift? = nil,
+        trialGranted: Bool = true
     ) -> [ReminderSchedulePlanner.Intent] {
         let pack = PillPack(method: .pill, pillRegimen: .twentyOneSeven, startDate: at(1, 0), packNumber: 1)
         Self.retainedPacks.append(pack)
@@ -88,7 +89,7 @@ struct PlanEndPlannerTests {
                 statusByEpochDay: [:],
                 smartRemindersEnabled: true,
                 cycleTransitionEnabled: true,
-                trialGrantDate: nil,
+                trialGrantDate: trialGranted ? calendar.date(from: DateComponents(year: 2026, month: 6, day: 1)) : nil,
                 hasEntitlement: hasEntitlement,
                 trialCohort: cohort,
                 trialEndTerms: terms,
@@ -156,6 +157,13 @@ struct PlanEndPlannerTests {
         #expect(legacy.compactMap(\.reminderFireDate).contains { $0 > at(12, 15) })
         #expect(notices(gifted).isEmpty)
         #expect(notices(renewing).isEmpty)
+    }
+
+    @Test func `An install with no trial grant keeps its reminders and hears nothing`() {
+        let ungranted = plan(now: at(10, 7), endsAt: at(12, 15), trialGranted: false)
+
+        #expect(notices(ungranted).isEmpty)
+        #expect(ungranted.compactMap(\.reminderFireDate).contains { $0 > at(12, 15) })
     }
 
     @Test func `The notices carry her cohort and her reminder into their words`() throws {

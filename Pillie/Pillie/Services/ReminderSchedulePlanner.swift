@@ -502,9 +502,10 @@ struct ReminderSchedulePlanner {
 
     /// A paid plan that stops, when it outlasts the trial under hard-paywall
     /// terms. A grandfathered install keeps its reminders, and a governing
-    /// early gift sets its own end.
+    /// early gift sets its own end. An install with no trial grant meets no
+    /// wall, so its reminders are left alone.
     private func governingPlanEnd(_ input: Input) -> PlanEnd? {
-        guard input.trialEndTerms == .hardPaywall, input.earlyGift == nil,
+        guard input.trialEndTerms == .hardPaywall, input.earlyGift == nil, input.trialGrantDate != nil,
               PlusEnding(planEnd: input.planEnd, trialExpiry: trialAccessEnd(input)) == .plan
         else { return nil }
         return input.planEnd

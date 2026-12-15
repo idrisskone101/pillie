@@ -5,8 +5,8 @@ import Foundation
 enum PlanEndNoticeTap {
     typealias Kind = ReminderSchedulePlanner.PlanEndNoticeIntent.Kind
 
-    static let requestKindValue = "planEnd"
-    static let kindKey = "planEndKind"
+    private static let requestKindValue = "planEnd"
+    private static let kindKey = "planEndKind"
 
     static func userInfo(for kind: Kind) -> [AnyHashable: Any] {
         [NotificationManager.PayloadKey.requestKind: requestKindValue, kindKey: kind.rawValue]

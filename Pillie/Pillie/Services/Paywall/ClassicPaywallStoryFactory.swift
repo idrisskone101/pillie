@@ -56,13 +56,14 @@ enum ClassicPaywallStoryFactory {
         let hardSubtitle = plants != nil
             ? "paywall.classic.paywall.story.trial_ended.garden.subtitle"
             : "paywall.classic.paywall.story.trial_ended.returning.hard.subtitle"
+        let planEndedTitle = ending == .plan ? "paywall.classic.paywall.story.plan_ended.title" : nil
         let plusList: ClassicPaywallPlusList = switch terms {
         case .legacy: .included
         case .hardPaywall: .highlights(returningHighlights(plants: plants, gardenIsOn: gardenIsOn, locale: locale))
         }
         if let body = ownRecordBody(stats: stats, plants: plants, locale: locale) {
             return ClassicPaywallTrialEndedStory(
-                title: commerce(ending == .plan ? planEndedTitle : "paywall.classic.paywall.story.trial_ended.title", locale),
+                title: commerce(planEndedTitle ?? "paywall.classic.paywall.story.trial_ended.title", locale),
                 subtitle: commerce(
                     terms == .hardPaywall ? hardSubtitle : "paywall.classic.paywall.story.trial_ended.subtitle",
                     locale
@@ -83,10 +84,7 @@ enum ClassicPaywallStoryFactory {
             )
         case .hardPaywall:
             return ClassicPaywallTrialEndedStory(
-                title: commerce(
-                    ending == .plan ? planEndedTitle : "paywall.classic.paywall.story.trial_ended.returning.hard.title",
-                    locale
-                ),
+                title: commerce(planEndedTitle ?? "paywall.classic.paywall.story.trial_ended.returning.hard.title", locale),
                 subtitle: commerce(hardSubtitle, locale),
                 body: .aside(commerce("paywall.classic.paywall.story.trial_ended.returning.hard.aside", locale)),
                 plusList: plusList
@@ -213,8 +211,6 @@ enum ClassicPaywallStoryFactory {
             background: background
         )
     }
-
-    private static let planEndedTitle = "paywall.classic.paywall.story.plan_ended.title"
 
     private static func commerce(_ key: String, _ locale: Locale) -> String {
         PillieLocalization.string(key, table: "Commerce", locale: locale)

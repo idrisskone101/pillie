@@ -25,10 +25,6 @@ enum PlusEnding: Equatable {
     case plan
 
     init(planEnd: PlanEnd?, trialExpiry: Date?) {
-        guard let planEnd, trialExpiry.map({ planEnd.endsAt >= $0 }) ?? true else {
-            self = .trial
-            return
-        }
-        self = .plan
+        self = if let planEnd, planEnd.endsAt >= (trialExpiry ?? .distantPast) { .plan } else { .trial }
     }
 }
