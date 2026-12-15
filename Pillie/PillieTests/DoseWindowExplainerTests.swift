@@ -107,11 +107,11 @@ struct DoseWindowExplainerTests {
             day: date(day: 28, hour: 12),
             clock: ReminderClock(current: .init(hour: 6, minute: 0), change: change, calendar: calendar)
         )!
-        let now = date(day: 28, hour: 14)
+        let now = date(day: 28, hour: 14, minute: 14)
 
         #expect(explainer.startLabel(now: now, locale: english) == "\(time(8)) today")
         #expect(explainer.endLabel(now: now, locale: english) == "\(time(8)) tomorrow")
-        #expect(explainer.timeLeft(now: now, locale: english) == "18h 0m left")
+        #expect(explainer.timeLeft(now: now, locale: english) == "17h 46m left")
     }
 
     /// At 9 AM the reminder moves from 10 PM to 8 AM, which has passed. Today still opens
