@@ -53,6 +53,17 @@ class PillStore {
             }
         }
     }
+    /// What Home says after the reminder moved with her to a new time zone. Nil once
+    /// she closes it or picks a time herself.
+    private(set) var reminderTravelNotice: ReminderTravelNotice? {
+        didSet {
+            if let data = reminderTravelNotice.flatMap({ try? JSONEncoder().encode($0) }) {
+                UserDefaults.standard.set(data, forKey: Self.reminderTravelNoticeKey)
+            } else {
+                UserDefaults.standard.removeObject(forKey: Self.reminderTravelNoticeKey)
+            }
+        }
+    }
     var autoReminderIntervalMinutes: Int {
         didSet {
             let normalized = Self.normalizedAutoReminderInterval(autoReminderIntervalMinutes)
@@ -296,7 +307,7 @@ class PillStore {
     private static let streakCarryKey = "pillie_streak_carry"
     private static let storedDaysTimeZoneKey = "pillie_stored_days_time_zone"
     private static let reminderTimeChangeKey = "pillie_reminder_time_change"
-    private static let timeZoneMoveKey = "pillie_time_zone_move"
+    private static let reminderTravelNoticeKey = "pillie_reminder_travel_notice"
     private static let painPointsKey = "pillie_pain_points"
     private static let personalGoalKey = "personalGoal"
     private static let missFrequencyKey = "missFrequency"
@@ -377,6 +388,7 @@ class PillStore {
         let previous = ReminderTimeChange.Time(hour: reminderHour, minute: reminderMinute)
         let new = ReminderTimeChange.Time(hour: hour, minute: minute)
         guard new != previous else { return }
+        reminderTravelNotice = nil
         reminderTimeChange = ReminderTimeChange.moving(
             from: previous,
             to: new,
@@ -387,6 +399,10 @@ class PillStore {
         }
         reminderHour = hour
         reminderMinute = minute
+    }
+
+    func dismissReminderTravelNotice() {
+        reminderTravelNotice = nil
     }
 
     private func isLate(_ day: Date, under clock: ReminderClock) -> Bool {
@@ -1715,11 +1731,23 @@ class PillStore {
             resolvedPacks = [defaultPack]
         }
 
-        let storedDaysTimeZone = defaults.string(forKey: Self.storedDaysTimeZoneKey)
-        if let storedDaysTimeZone, storedDaysTimeZone != Calendar.current.timeZone.identifier {
-            Self.saveTimeZoneMove(from: storedDaysTimeZone, defaults: defaults)
+        // The phone changed time zone while Pillie was closed. The reminder keeps its
+        // moment, and the stored days move with it.
+        let storedReminder = ReminderTimeChange.Time(
+            hour: defaults.object(forKey: Self.reminderHourKey) as? Int ?? 8,
+            minute: defaults.object(forKey: Self.reminderMinuteKey) as? Int ?? 0
+        )
+        let travel = ReminderTravel.moving(
+            storedReminder,
+            from: defaults.string(forKey: Self.storedDaysTimeZoneKey),
+            at: PillieClock.now
+        )
+        let loadedReminder = travel?.time(storedReminder) ?? storedReminder
+        if let travel {
+            Self.moveStoredDays(context: modelContext, packs: resolvedPacks, by: travel)
+            defaults.set(loadedReminder.hour, forKey: Self.reminderHourKey)
+            defaults.set(loadedReminder.minute, forKey: Self.reminderMinuteKey)
         }
-        Self.moveStoredDays(context: modelContext, packs: resolvedPacks, writtenIn: storedDaysTimeZone)
         Self.sanitizePersistedDataIfNeeded(context: modelContext, packs: resolvedPacks)
         resolvedPacks = Self.fetchPacks(context: modelContext)
 
@@ -1732,13 +1760,18 @@ class PillStore {
         self.packs = resolvedPacks
 
         // Load settings from UserDefaults
-        let loadedReminderHour = defaults.object(forKey: Self.reminderHourKey) as? Int ?? 8
-        let loadedReminderMinute = defaults.object(forKey: Self.reminderMinuteKey) as? Int ?? 0
-        self.reminderHour = loadedReminderHour
-        self.reminderMinute = loadedReminderMinute
-        self.reminderTimeChange = defaults.data(forKey: Self.reminderTimeChangeKey)
+        self.reminderHour = loadedReminder.hour
+        self.reminderMinute = loadedReminder.minute
+        let storedChange = defaults.data(forKey: Self.reminderTimeChangeKey)
             .flatMap { try? JSONDecoder().decode(ReminderTimeChange.self, from: $0) }
-            .map { $0.moved(writtenIn: storedDaysTimeZone) }
+        self.reminderTimeChange = travel.flatMap { travel in storedChange?.moved(by: travel) } ?? storedChange
+        let storedNotice = defaults.data(forKey: Self.reminderTravelNoticeKey)
+            .flatMap { try? JSONDecoder().decode(ReminderTravelNotice.self, from: $0) }
+        self.reminderTravelNotice = travel.map { travel in
+            ReminderTravelNotice.after(
+                travel, from: storedReminder, to: loadedReminder, pending: storedNotice, at: PillieClock.now
+            )
+        } ?? storedNotice
         let followUpDefaults: FollowUpDefaults = defaults.bool(forKey: Self.calmFollowUpDefaultsKey) ? .calm : .legacy
         self.followUpDefaults = followUpDefaults
         self.autoReminderIntervalMinutes = Self.normalizedAutoReminderInterval(
@@ -1785,7 +1818,7 @@ class PillStore {
 
         if let storedActivation = defaults.object(forKey: Self.appActivatedDateKey) as? Date,
            Self.isValidPersistedDate(storedActivation) {
-            self.appActivatedDate = StoredDay.day(of: storedActivation, writtenIn: storedDaysTimeZone)
+            self.appActivatedDate = travel?.day(of: storedActivation) ?? Calendar.current.startOfDay(for: storedActivation)
         } else {
             self.appActivatedDate = nil
             defaults.removeObject(forKey: Self.appActivatedDateKey)
@@ -1793,7 +1826,7 @@ class PillStore {
 
         if let storedStreakReset = defaults.object(forKey: Self.streakResetDateKey) as? Date,
            Self.isValidPersistedDate(storedStreakReset) {
-            self.streakResetDate = StoredDay.day(of: storedStreakReset, writtenIn: storedDaysTimeZone)
+            self.streakResetDate = travel?.day(of: storedStreakReset) ?? Calendar.current.startOfDay(for: storedStreakReset)
         } else {
             self.streakResetDate = nil
             defaults.removeObject(forKey: Self.streakResetDateKey)
@@ -1842,9 +1875,28 @@ class PillStore {
             }
         )
 
+        if travel != nil { saveTravelledState() }
         lastKnownTimeZone = Calendar.current.timeZone
         defaults.set(Calendar.current.timeZone.identifier, forKey: Self.storedDaysTimeZoneKey)
         refreshDayContext(force: true)
+    }
+
+    /// `init` sets these without their `didSet`, so after a time zone change at launch it
+    /// writes them itself. Otherwise the next launch would read the days from before the trip
+    /// in the new zone.
+    private func saveTravelledState() {
+        let defaults = UserDefaults.standard
+        func save(_ value: (some Encodable)?, forKey key: String) {
+            if let data = value.flatMap({ try? JSONEncoder().encode($0) }) {
+                defaults.set(data, forKey: key)
+            } else {
+                defaults.removeObject(forKey: key)
+            }
+        }
+        save(reminderTimeChange, forKey: Self.reminderTimeChangeKey)
+        save(reminderTravelNotice, forKey: Self.reminderTravelNoticeKey)
+        defaults.set(appActivatedDate, forKey: Self.appActivatedDateKey)
+        defaults.set(streakResetDate, forKey: Self.streakResetDateKey)
     }
 
     deinit {
@@ -1868,8 +1920,7 @@ class PillStore {
         lastKnownTimeZone = timeZone
         let movedTimeZone = previousTimeZone.map { $0.identifier != timeZone.identifier } ?? false
         if movedTimeZone, let previousTimeZone {
-            Self.saveTimeZoneMove(from: previousTimeZone.identifier)
-            moveStoredDays(writtenIn: previousTimeZone.identifier)
+            travel(from: previousTimeZone.identifier)
         }
         let wallClockDay = Calendar.current.startOfDay(for: PillieClock.now)
         if wallClockDay != civilDay { civilDay = wallClockDay }
@@ -1891,22 +1942,32 @@ class PillStore {
         }
     }
 
-    /// A time zone change while Pillie stays resident: the stored days and the
-    /// record index still hold the old zone's midnights.
-    private func moveStoredDays(writtenIn identifier: String) {
-        Self.moveStoredDays(context: modelContext, packs: packs, writtenIn: identifier)
-        appActivatedDate = appActivatedDate.map { StoredDay.day(of: $0, writtenIn: identifier) }
-        streakResetDate = streakResetDate.map { StoredDay.day(of: $0, writtenIn: identifier) }
-        reminderTimeChange = reminderTimeChange.map { $0.moved(writtenIn: identifier) }
+    /// A time zone change while Pillie stays resident. The reminder keeps its moment,
+    /// and the stored days and the record index move to the dates it falls on here.
+    private func travel(from identifier: String) {
+        let left = ReminderTimeChange.Time(hour: reminderHour, minute: reminderMinute)
+        guard let travel = ReminderTravel.moving(left, from: identifier, at: PillieClock.now) else { return }
+        let here = travel.time(left)
+        Self.moveStoredDays(context: modelContext, packs: packs, by: travel)
+        appActivatedDate = appActivatedDate.map { travel.day(of: $0) }
+        streakResetDate = streakResetDate.map { travel.day(of: $0) }
+        reminderTimeChange = reminderTimeChange.map { $0.moved(by: travel) }
         UserDefaults.standard.set(Calendar.current.timeZone.identifier, forKey: Self.storedDaysTimeZoneKey)
         refreshPacks()
+        reminderTravelNotice = ReminderTravelNotice.after(
+            travel, from: left, to: here, pending: reminderTravelNotice, at: PillieClock.now
+        )
+        if here != left {
+            reminderHour = here.hour
+            reminderMinute = here.minute
+        }
     }
 
     /// Every stored day is the midnight of its date in the zone it was written in.
-    /// After a time zone change, moves each one to the same date's midnight here.
-    private static func moveStoredDays(context: ModelContext, packs: [PillPack], writtenIn identifier: String?) {
-        guard let identifier, identifier != Calendar.current.timeZone.identifier else { return }
-        let move = { (stored: Date) in StoredDay.day(of: stored, writtenIn: identifier) }
+    /// After a time zone change, moves each one to the midnight of the date its
+    /// reminder falls on here.
+    private static func moveStoredDays(context: ModelContext, packs: [PillPack], by travel: ReminderTravel) {
+        let move = { (stored: Date) in travel.day(of: stored) }
         for pack in packs {
             pack.startDate = move(pack.startDate)
             pack.ringInsertionDate = pack.ringInsertionDate.map(move)
@@ -1923,18 +1984,9 @@ class PillStore {
         refreshDayContext(force: true)
     }
 
-    /// Only the last move is kept: it is all a check-in needs to find the reminder that rang.
-    private static func saveTimeZoneMove(from identifier: String, defaults: UserDefaults = .standard) {
-        let move = TimeZoneMove(fromIdentifier: identifier, at: PillieClock.now)
-        guard let data = try? JSONEncoder().encode(move) else { return }
-        defaults.set(data, forKey: timeZoneMoveKey)
-    }
-
-    /// A check-in for `day` now, measured from the reminder the day really used.
+    /// A check-in for `day` now, measured from the day's reminder.
     private func makeCheckIn(on day: Date) -> DoseCheckIn {
-        let move = UserDefaults.standard.data(forKey: Self.timeZoneMoveKey)
-            .flatMap { try? JSONDecoder().decode(TimeZoneMove.self, from: $0) }
-        return DoseCheckIn.make(day: day, at: PillieClock.now, clock: reminderClock, move: move)
+        DoseCheckIn(at: PillieClock.now, reminder: reminderClock.reminder(on: day), timeZoneChanged: false)
     }
 
     private func scheduleDoseWindowRefresh(after liveDay: Date) {

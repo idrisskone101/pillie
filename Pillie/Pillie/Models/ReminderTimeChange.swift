@@ -14,8 +14,10 @@ struct ReminderTimeChange: Codable, Equatable {
         let hour: Int
         let minute: Int
 
+        var minuteOfDay: Int { hour * 60 + minute }
+
         static func < (lhs: Time, rhs: Time) -> Bool {
-            (lhs.hour, lhs.minute) < (rhs.hour, rhs.minute)
+            lhs.minuteOfDay < rhs.minuteOfDay
         }
     }
 
@@ -37,17 +39,6 @@ struct ReminderTimeChange: Codable, Equatable {
     /// Edits this close together are one visit to the wheel, where every time on the
     /// way to the chosen one is saved. An edit made later stands on its own.
     private static let editRun: TimeInterval = 10 * 60
-
-    /// The same change with `firstNewDay` kept on its date after a time zone change.
-    func moved(writtenIn identifier: String?) -> ReminderTimeChange {
-        ReminderTimeChange(
-            firstNewDay: StoredDay.day(of: firstNewDay, writtenIn: identifier),
-            previous: previous,
-            transition: transition,
-            scheduled: scheduled,
-            edited: edited
-        )
-    }
 
     /// The change for moving from `previous` to `new` at `now`.
     static func moving(

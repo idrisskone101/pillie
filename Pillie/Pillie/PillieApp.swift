@@ -563,6 +563,18 @@ struct PillieApp: App {
                 return
             }
             store.debugClockDidMove()
+        case "/time-zone":
+            // QA control: the phone lands in another time zone. `id` is a zone identifier
+            // such as America/Los_Angeles; `id=off` returns to the simulator's own zone.
+            let raw = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?
+                .first(where: { $0.name == "id" })?
+                .value
+            guard let zone = raw == "off" ? NSTimeZone.system : raw.flatMap(TimeZone.init(identifier:)) else {
+                return
+            }
+            NSTimeZone.default = zone
+            store.debugClockDidMove()
         case "/notification-complete":
             // QA control: run the reminder's Complete action for today while Home is open.
             NotificationManager.shared.completeReminder(store: store, dueDate: store.today)

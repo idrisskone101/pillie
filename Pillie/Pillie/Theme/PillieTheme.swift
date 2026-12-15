@@ -62,6 +62,8 @@ enum PillieTheme {
     // A2 state colors
     /// The one green for done, everywhere.
     static let doneGreen = Color(hex: "CFE0CE")
+    /// Ink for words on a `sage` tag, such as the time zone sheet's "24 h apart".
+    static let sageInk = Color(hex: "3F6B3D")
     static let lateAmber = Color(hex: "F4B383")
     /// Text and tags on `lateAmber`.
     static let lateAmberText = Color(hex: "9A5B2E")
