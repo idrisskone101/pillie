@@ -102,6 +102,44 @@ final class ReminderTimeChangeTests: XCTestCase {
         XCTAssertEqual(store.doseStanding(on: day("2026-05-10")), .late(until: at("2026-05-11", 20)))
     }
 
+    /// Reminder 10 PM, pill 9 taken. At 3 PM on 10 May the reminder moves to 10 AM, a time
+    /// today has already passed. Pill 10 still opens at 10 PM tonight and is not late;
+    /// the new time starts with pill 11.
+    func testMovingTheReminderToATimeAlreadyPassedTodayKeepsTonightsTime() throws {
+        let store = try makeStore(now: at("2026-05-10", 15), reminderHour: 22)
+        store.markTodayAsTaken()
+
+        ScheduleCriticalSettingChange.saveSettingsReminderTime(store: store, hour: 10, minute: 0)
+
+        XCTAssertEqual(store.today, day("2026-05-09"))
+
+        setNow(at("2026-05-10", 22, 1), store)
+
+        XCTAssertEqual(store.today, day("2026-05-10"))
+        XCTAssertEqual(store.doseStanding(on: day("2026-05-10")), .upcoming)
+
+        setNow(at("2026-05-11", 10, 1), store)
+
+        XCTAssertEqual(store.today, day("2026-05-11"))
+    }
+
+    /// The same move made through a passed time on the way to a later one, as VoiceOver's
+    /// steps on the wheel do: 10 PM, then 10 AM, then 6 PM. Pill 10 opens at 6 PM.
+    func testAPassedTimeOnTheWayToALaterOneLeavesNoTrace() throws {
+        let store = try makeStore(now: at("2026-05-10", 15), reminderHour: 22)
+        store.markTodayAsTaken()
+
+        ScheduleCriticalSettingChange.saveSettingsReminderTime(store: store, hour: 10, minute: 0)
+        ScheduleCriticalSettingChange.saveSettingsReminderTime(store: store, hour: 18, minute: 0)
+
+        XCTAssertEqual(store.today, day("2026-05-09"))
+
+        setNow(at("2026-05-10", 18, 1), store)
+
+        XCTAssertEqual(store.today, day("2026-05-10"))
+        XCTAssertEqual(store.doseStanding(on: day("2026-05-10")), .upcoming)
+    }
+
     /// The reminder for the day after a late dose fires at the time its window opens.
     func testTheReminderAfterALateDoseFiresWhenItsWindowOpens() throws {
         let store = try makeStore(now: at("2026-05-10", 21), reminderHour: 22)
