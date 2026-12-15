@@ -11,34 +11,36 @@ enum ClassicPaywallStoryFactory {
     static func duringTrial(
         displayedDaysRemaining: Int,
         plants: GrowingPlants? = nil,
+        gardenIsOn: Bool = GardenSwitch.isOn,
         locale: Locale
     ) -> ClassicPaywallTrialActiveStory {
-        var chips = [
-            ClassicPaywallBenefitChip(
-                label: commerce("paywall.classic.paywall.story.trial_active.chip.reminders", locale),
-                tint: .lavender
-            ),
-            ClassicPaywallBenefitChip(
-                label: commerce("paywall.classic.paywall.story.trial_active.chip.blocking", locale),
-                tint: .sage
-            ),
-            ClassicPaywallBenefitChip(
-                label: commerce("paywall.classic.paywall.story.trial_active.chip.history", locale),
-                tint: .coralSoft
-            ),
-        ]
-        if plants != nil {
-            chips.append(ClassicPaywallBenefitChip(
-                label: commerce("paywall.classic.paywall.story.trial_active.chip.garden", locale),
-                tint: .lavender
-            ))
-        }
         return ClassicPaywallTrialActiveStory(
             title: commerce("paywall.classic.paywall.story.trial_active.title", locale),
             subtitle: commerce("paywall.classic.paywall.story.trial_active.subtitle", locale),
             daysRemaining: displayedDaysRemaining,
             daysStampText: commerce("paywall.story.trial_active.stamp", locale),
-            benefitChips: chips
+            plusList: .highlights([
+                PlusHighlightRow(
+                    highlight: .followUps,
+                    label: commerce("paywall.classic.paywall.story.trial_active.chip.reminders", locale)
+                ),
+                PlusHighlightRow(
+                    highlight: .appBlocking,
+                    label: commerce("paywall.classic.paywall.story.trial_active.chip.blocking", locale)
+                ),
+                PlusHighlightRow(
+                    highlight: .history,
+                    label: commerce("paywall.classic.paywall.story.trial_active.chip.history", locale)
+                ),
+            ].withGarden(
+                commerce(
+                    plants == nil
+                        ? "paywall.classic.paywall.story.trial_active.chip.garden.empty"
+                        : "paywall.classic.paywall.story.trial_active.chip.garden",
+                    locale
+                ),
+                isOn: gardenIsOn
+            ))
         )
     }
 
@@ -46,11 +48,16 @@ enum ClassicPaywallStoryFactory {
         stats: TrialEndOwnStats,
         terms: TrialEndAccessTerms,
         plants: GrowingPlants? = nil,
+        gardenIsOn: Bool = GardenSwitch.isOn,
         locale: Locale
     ) -> ClassicPaywallTrialEndedStory {
         let hardSubtitle = plants != nil
             ? "paywall.classic.paywall.story.trial_ended.garden.subtitle"
             : "paywall.classic.paywall.story.trial_ended.returning.hard.subtitle"
+        let plusList: ClassicPaywallPlusList = switch terms {
+        case .legacy: .included
+        case .hardPaywall: .highlights(returningHighlights(plants: plants, gardenIsOn: gardenIsOn, locale: locale))
+        }
         if let body = ownRecordBody(stats: stats, plants: plants, locale: locale) {
             return ClassicPaywallTrialEndedStory(
                 title: commerce("paywall.classic.paywall.story.trial_ended.title", locale),
@@ -58,7 +65,8 @@ enum ClassicPaywallStoryFactory {
                     terms == .hardPaywall ? hardSubtitle : "paywall.classic.paywall.story.trial_ended.subtitle",
                     locale
                 ),
-                body: body
+                body: body,
+                plusList: plusList
             )
         }
 
@@ -68,16 +76,15 @@ enum ClassicPaywallStoryFactory {
             return ClassicPaywallTrialEndedStory(
                 title: commerce("paywall.classic.paywall.story.trial_ended.returning.legacy.title", locale),
                 subtitle: commerce("paywall.classic.paywall.story.trial_ended.returning.legacy.subtitle", locale),
-                body: .comparison(free: settings.freeCard, plus: settings.plusCard)
+                body: .comparison(free: settings.freeCard, plus: settings.plusCard),
+                plusList: plusList
             )
         case .hardPaywall:
             return ClassicPaywallTrialEndedStory(
                 title: commerce("paywall.classic.paywall.story.trial_ended.returning.hard.title", locale),
                 subtitle: commerce(hardSubtitle, locale),
-                body: .chips(
-                    returningHardChips(locale: locale),
-                    aside: commerce("paywall.classic.paywall.story.trial_ended.returning.hard.aside", locale)
-                )
+                body: .aside(commerce("paywall.classic.paywall.story.trial_ended.returning.hard.aside", locale)),
+                plusList: plusList
             )
         }
     }
@@ -101,7 +108,8 @@ enum ClassicPaywallStoryFactory {
                     commerce("paywall.feature.app_blocking.compact", locale),
                 ],
                 background: .coralSoft
-            )
+            ),
+            plusList: .included
         )
     }
 
@@ -158,21 +166,33 @@ enum ClassicPaywallStoryFactory {
         return .stats(dose: doseTile, streak: streakTile, plants: nil, lossLine: lossLine)
     }
 
-    private static func returningHardChips(locale: Locale) -> [ClassicPaywallBenefitChip] {
+    private static func returningHighlights(
+        plants: GrowingPlants?,
+        gardenIsOn: Bool,
+        locale: Locale
+    ) -> [PlusHighlightRow] {
         [
-            ClassicPaywallBenefitChip(
-                label: commerce("paywall.classic.paywall.story.trial_ended.returning.hard.chip.blocking", locale),
-                tint: .sage
+            PlusHighlightRow(
+                highlight: .appBlocking,
+                label: commerce("paywall.classic.paywall.story.trial_ended.returning.hard.chip.blocking", locale)
             ),
-            ClassicPaywallBenefitChip(
-                label: commerce("paywall.classic.paywall.story.trial_ended.returning.hard.chip.reminders", locale),
-                tint: .lavender
+            PlusHighlightRow(
+                highlight: .followUps,
+                label: commerce("paywall.classic.paywall.story.trial_ended.returning.hard.chip.reminders", locale)
             ),
-            ClassicPaywallBenefitChip(
-                label: commerce("paywall.classic.paywall.story.trial_ended.returning.hard.chip.history", locale),
-                tint: .coralSoft
+            PlusHighlightRow(
+                highlight: .history,
+                label: commerce("paywall.classic.paywall.story.trial_ended.returning.hard.chip.history", locale)
             ),
-        ]
+        ].withGarden(
+            commerce(
+                plants == nil
+                    ? "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty"
+                    : "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden",
+                locale
+            ),
+            isOn: gardenIsOn
+        )
     }
 
     private static func statTile(

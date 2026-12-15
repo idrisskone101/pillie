@@ -21,7 +21,7 @@ struct ClassicPaywallView: View {
     let onRestore: () -> Void
     let onDismiss: () -> Void
     let onContinueFree: (() -> Void)?
-    /// The purchase success sheet has taken the plans' place.
+    /// The extend offer or the success screen has taken the plans' place.
     var isAway = false
 
     var body: some View {
@@ -35,9 +35,6 @@ struct ClassicPaywallView: View {
 
                     VStack(spacing: 0) {
                         ClassicPaywallMomentHeader(story: story)
-
-                        PaywallPlusIncludes()
-                            .padding(.top, 16)
 
                         checkoutChrome(section: .stack)
                     }
@@ -58,7 +55,6 @@ struct ClassicPaywallView: View {
         }
         // Paper's footer sits 28pt from the physical bottom, including the home-indicator band.
         .ignoresSafeArea(edges: .bottom)
-        .background { coralWash }
         .opacity(isAway ? 0 : 1)
         .allowsHitTesting(!isAway)
         .accessibilityHidden(isAway)
@@ -66,18 +62,6 @@ struct ClassicPaywallView: View {
             PaywallCoverMotion.animation(arriving: !isAway, reduceMotion: accessibilityReduceMotion),
             value: isAway
         )
-    }
-
-    private var coralWash: some View {
-        let alignment: Alignment = if case .trialEnded = moment { .topLeading } else { .topTrailing }
-        return Circle()
-            .fill(PillieTheme.coral.opacity(0.28))
-            .frame(width: 240, height: 220)
-            .blur(radius: 60)
-            .offset(x: alignment == .topLeading ? -80 : 80, y: -40)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: alignment)
-            .ignoresSafeArea()
-            .accessibilityHidden(true)
     }
 
     private var closeRow: some View {

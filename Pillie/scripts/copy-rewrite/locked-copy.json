@@ -6086,6 +6086,46 @@
       "en": "Your garden keeps growing",
       "de": "Dein Garten wächst weiter",
       "it": "Il tuo giardino continua a crescere"
+    },
+    {
+      "issue": "honest-paywall",
+      "table": "Commerce",
+      "key": "paywall.classic.paywall.story.trial_active.chip.garden.empty",
+      "create": true,
+      "comment": "Trial-active row when the garden is on and holds no living plant yet. No full stop, like chip.garden [paywall_design_v1 classic arm]",
+      "en": "Your garden stays open",
+      "de": "Dein Garten bleibt offen",
+      "it": "Il tuo giardino resta aperto"
+    },
+    {
+      "issue": "honest-paywall",
+      "table": "Commerce",
+      "key": "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden",
+      "create": true,
+      "comment": "Expired-trial row when the garden has living plants: the paused garden grows again with Plus. No full stop, like chip.history [paywall_design_v1 classic arm]",
+      "en": "Your garden grows again",
+      "de": "Dein Garten wächst wieder",
+      "it": "Il tuo giardino torna a crescere"
+    },
+    {
+      "issue": "honest-paywall",
+      "table": "Commerce",
+      "key": "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty",
+      "create": true,
+      "comment": "Expired-trial row when the garden is on and holds no living plant: the locked garden opens again with Plus. No full stop [paywall_design_v1 classic arm]",
+      "en": "Your garden opens again",
+      "de": "Dein Garten öffnet wieder",
+      "it": "Il tuo giardino riapre"
+    },
+    {
+      "issue": "honest-paywall",
+      "table": "Commerce",
+      "key": "trial.end.extend.stamp",
+      "create": true,
+      "comment": "Extend offer: handwriting beside a tile that shows the number of free days (7). Reads right after the number, lowercase like paywall.story.trial_active.stamp",
+      "en": "free days on Pillie Plus",
+      "de": "Gratistage mit Pillie Plus",
+      "it": "giorni gratis su Pillie Plus"
     }
   ]
 }

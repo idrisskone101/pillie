@@ -5,6 +5,7 @@
 # auto-presents on launch and swallows the board's post.
 launch
 openurl pillie://debug/trial-clear?lang=en
+openurl pillie://debug/garden?switch=on&reset=1  # a saved garden sample would rename the garden row
 
 launch
 openurl pillie://debug/plus-home?lang=en  # any earlier flow may have left onboarding open
@@ -17,12 +18,14 @@ expect id paywallTile.annual
 expect id paywallRestoreButton
 expect id paywallTermsLink
 expect id paywallPrivacyLink
-expect id paywallPlusIncludes
-expect text "Included in Plus"
-expect text "Reminder sound"
+expect id paywallPlusRows
+expect text "App blocking stays on"
+expect text "Your history stays here"
+expect text "Your garden stays open"
+expect-not id paywallPlusIncludes
 # ClassicPaywallStoryFactory.duringTrial: paywall.classic.paywall.story.
-# trial_active.title (en), Commerce.xcstrings. The "Included in Plus" list is
-# there for guideline 3.1.2(c). PillieApp.swift case "/honest-paywall" ->
+# trial_active.title (en), Commerce.xcstrings. The Plus rows are there for
+# guideline 3.1.2(c), as the "Included in Plus" list is on legacy terms. PillieApp.swift case "/honest-paywall" ->
 # "duringTrial": DebugQA.apply(.trialActive), then a post Home observes.
 shot paywall-during-trial
 tap --id paywallClose --element-type Button  # paywall close; a review-prompt "Close" can sit behind it
@@ -39,6 +42,9 @@ wait text "Welcome back." 10
 expect text "Your trial ended. Daily reminders stay free."
 expect text "Continue with free reminders"
 expect id paywallPlusIncludes
+expect text "Included in Plus"
+expect text "Reminder sound"
+expect-not id paywallPlusRows
 expect id paywallTermsLink
 # No own-record stats on the fresh QA pack, so the legacy story falls back to
 # the Free / Pillie Plus comparison (ClassicPaywallStoryFactory.trialEnded).
@@ -51,7 +57,11 @@ openurl pillie://debug/honest-paywall?board=trialEndedReturningHard&lang=en
 wait text "Your trial has ended." 10
 expect text "App blocking turns back on"
 expect text "pick up where you left off"
-expect id paywallPlusIncludes
+expect text "Daily reminders come back"
+expect text "Your history comes back"
+expect text "Your garden opens again"
+expect id paywallPlusRows
+expect-not id paywallPlusIncludes
 expect id paywallPrivacyLink
 expect-not id paywallClose
 shot paywall-trial-ended-hard

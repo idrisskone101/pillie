@@ -193,8 +193,8 @@ struct HonestPaywallBoardResolverTests {
         #expect(lossLine == "12 so far. Keep it up.")
     }
 
-    @Test func `During a hard-paywall trial the garden adds a chip, and a legacy trial does not`() {
-        func chips(_ cohort: TrialTermsCohort) -> [ClassicPaywallBenefitChip] {
+    @Test func `Growing plants are named on a hard-paywall trial, not on a legacy one`() {
+        func gardenLabel(_ cohort: TrialTermsCohort) -> String? {
             let board = resolve(
                 grant: date(2026, 7, 10, 9),
                 entry: .trialStatus,
@@ -202,21 +202,12 @@ struct HonestPaywallBoardResolverTests {
                 now: date(2026, 7, 20),
                 termsCohort: cohort
             )
-            guard case .duringTrial(let story) = board?.story else { return [] }
-            return story.benefitChips
+            guard case .duringTrial(let story) = board?.story,
+                  case .highlights(let rows) = story.plusList else { return nil }
+            return rows.first { $0.highlight == .garden }?.label
         }
-        let garden = ClassicPaywallBenefitChip(
-            label: PillieLocalization.string(
-                "paywall.classic.paywall.story.trial_active.chip.garden",
-                table: "Commerce",
-                locale: english
-            ),
-            tint: .lavender
-        )
-        #expect(chips(.postCutover).count == 4)
-        #expect(chips(.postCutover).last == garden)
-        #expect(chips(.preCutover).count == 3)
-        #expect(!chips(.preCutover).contains(garden))
+        #expect(gardenLabel(.postCutover) == "Your garden keeps growing")
+        #expect(gardenLabel(.preCutover) == "Your garden stays open")
     }
 
     @Test func `Trial end on hard terms names her garden`() {

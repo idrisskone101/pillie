@@ -4,7 +4,7 @@
 //
 //  Lifetime Pillie Plus, gifted to early users (ADR 0008, Paper "Early users
 //  get lifetime Pillie Plus, as a gift"). The same skeleton as the old
-//  sunset notice: coral wash, tilted tile, handwritten line, ticket, rows.
+//  sunset notice: pink top, tilted tile, handwritten line, ticket, rows.
 //
 
 import SwiftUI
@@ -39,17 +39,7 @@ struct EarlyGiftScreen: View {
 
             actions
         }
-        .background {
-            LinearGradient(
-                stops: [
-                    .init(color: Color(hex: "FFE4DF"), location: 0),
-                    .init(color: PillieTheme.bg, location: 0.34),
-                ],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-            .ignoresSafeArea()
-        }
+        .background { PaywallPinkTop() }
     }
 
     private var tileRow: some View {

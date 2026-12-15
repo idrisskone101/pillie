@@ -7,7 +7,6 @@
 //
 
 import Foundation
-import SwiftUI
 import Testing
 import UserNotifications
 
@@ -51,12 +50,14 @@ struct TrialEndExtendOfferCardTests {
         #expect(card.restoreNote == nil)
         #expect(card.title == "Try Plus for\n7 more days.")
         #expect(card.subtitle == "No charge today. Cancel by Oct 13 to pay nothing.")
+        #expect(card.freeDays == "7")
+        #expect(card.stamp == "free days on Pillie Plus")
         #expect(card.stops == [
             .init(kind: .today, date: "Today", headline: "Plus is back on",
                   caption: "Reminders and app blocking work again."),
             .init(kind: .reminder, date: "Mon, Oct 12", headline: "We remind you",
                   caption: "A notification 2 days before you’re charged."),
-            .init(kind: .charge(price: "$29.99"), date: "Wed, Oct 14", headline: "$29.99 a year",
+            .init(kind: .charge, date: "Wed, Oct 14", headline: "$29.99 a year",
                   caption: "Charged after your 7 free days. Renews every year until you cancel."),
         ])
         #expect(card.cta == "Start my free week")
@@ -86,21 +87,8 @@ struct TrialEndExtendOfferCardTests {
         #expect(card.stops.last?.caption == "Abbuchung nach deinen 7 Gratistagen. Verlängert sich jedes Jahr, bis du kündigst.")
     }
 
-    @Test(arguments: [
-        ("$29.99 a year", "$29.99", "$29.99"),
-        ("Évi 29 990 Ft", "29 990 Ft", "29 990 Ft"),
-        ("年額¥4,500", "¥4,500", "¥4,500"),
-        ("$29.99", "$29.99", "$29.99"),
-        ("29,99 € pro Jahr", "$29.99", "29,99 € pro Jahr"),
-    ])
-    func `Charge headline sets only the price at the price size`(headline: String, price: String, largeRun: String) {
-        let text = TrialEndExtendOfferStyle.chargeHeadline(headline, price: price)
-        let large = text.runs
-            .filter { $0.font == TrialEndExtendOfferStyle.priceFont }
-            .map { String(text[$0.range].characters) }
-            .joined()
-        #expect(large == largeRun)
-        #expect(String(text.characters) == headline)
+    @Test func `The free days read in the locale's digits`() {
+        #expect(card(offer(), locale: Locale(identifier: "ar_EG")).freeDays == "\u{0667}")
     }
 
     @Test func `Reminder fires at 20:00 two days before the charge with the Lock Screen copy`() throws {
