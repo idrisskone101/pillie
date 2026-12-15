@@ -318,6 +318,9 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   pill 9 hollow and tappable straight to the page (`log=…X…`), then nine
   pills in a row where no note asks: a tap on pill 8 brings its own question
   back and "Took it" fills it, through to History. Ends with the switch off.
+- `flows/missed-dose-line-leaves.flow` — the line "Missed it" leaves goes once
+  today's pill is checked in, a tapped hollow pill's "Missed it" leaves no
+  line, and a question a tap brought back goes with today's check-in.
 - `flows/missed-dose-ways-in.flow` — board 3D, 3E, 3F and 3G: the pack menu
   row `#homePackWhereToCheck`, the Settings row `#settingsMissedDoseRow` with
   its country sub-line, the page as "Your pill" from both, History's
