@@ -440,7 +440,11 @@ private enum TabCapsuleArt {
         let height = TabCapsuleLayout.capsuleHeight
         let size = CGSize(width: height + 2 + shadowOutset * 2, height: height + shadowOutset * 2)
         let rect = CGRect(origin: .zero, size: size).insetBy(dx: shadowOutset, dy: shadowOutset)
-        let path = UIBezierPath(roundedRect: rect, cornerRadius: height / 2)
+        // True half circles, like the plate's own corners. `UIBezierPath(roundedRect:)` bends its
+        // ends early, which left slivers of page between the plate and the hole cut for it.
+        let path = UIBezierPath(
+            cgPath: CGPath(roundedRect: rect, cornerWidth: height / 2, cornerHeight: height / 2, transform: nil)
+        )
         let image = UIGraphicsImageRenderer(size: size).image { renderer in
             let context = renderer.cgContext
             for (y, blur, alpha) in [(10.0, 24.0, 0.28), (2.0, 6.0, 0.18)] {
