@@ -16,7 +16,7 @@ wait id settingsLanguageRow 10
 sleep 1
 shot ar-settings
 # Settings is the leftmost tab. A drag in from the right edge brings in the
-# tab on its right (History); the old left-to-right handler did nothing here.
+# tab on its right (Garden); the old left-to-right handler did nothing here.
 # Edge swipes need a slow drag that starts inside the 30 pt zone.
 swipe --start-x 385 --start-y 450 --end-x 150 --end-y 450 --duration 0.6
 gone id settingsLanguageRow 5
@@ -28,12 +28,12 @@ sleep 1
 shot ar-swipe-from-left-edge
 # Feedback F7 in Arabic: Settings is the leftmost tab and Today the rightmost.
 # A finger moving right along the capsule from Settings lands on Today, and
-# one tab back to the left is History.
-swipe --start-x 135 --start-y 816 --end-x 267 --end-y 816 --duration 1.0
+# one tab back to the left is History. The drags go from button to button, by id.
+drag tabBarSettings tabBarToday 0 0 1.0
 wait id developerMenuAvatarButton 10
 sleep 1
 shot ar-dragged-right-to-today
-swipe --start-x 267 --start-y 816 --end-x 201 --end-y 816 --duration 0.8
+drag tabBarToday tabBarHistory 0 0 0.8
 gone id developerMenuAvatarButton 10
 expect-not id settingsLanguageRow
 sleep 1

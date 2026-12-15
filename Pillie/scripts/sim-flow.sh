@@ -49,6 +49,8 @@ Flow steps (one per line):
   perf-launch N             N cold launches, ms from `simctl launch` to first settled ax tree
   frames WORKLOAD           Pillie/scripts/measure-frames.sh WORKLOAD (idle|tabs|calendar|week|fold|all|homescroll|gardenscroll|shake)
   note TEXT                 record a note in the report
+  reveal id|label|value X   scroll the page until X sits in the middle band of the screen, clear
+                            of the large title and the tab bar, so a tap on it lands
   drag FROM_ID TO_ID [DX DY [S]]   press on one element, move over S seconds (default 1) to
                             another's center moved by DX, DY points, and lift
   tap … / swipe … / gesture … / touch … / type … / button … / key … / sleep N
@@ -302,13 +304,42 @@ drag_between() {
   axe swipe --udid "$UDID" --start-x "${from% *}" --start-y "${from#* }" --end-x "$x" --end-y "$y" --duration "${5:-1}"
 }
 
+# Scrolls until the element's center is in the middle band. A counted number of swipes breaks
+# when rows are added or removed above the target; this reads where the target is each time.
+reveal() {
+  local kind="$1" value="$2" xy y from to try
+  case "$kind" in
+    id|label|value) ;;
+    *) echo "reveal takes id, label or value, got '$kind'"; return 2 ;;
+  esac
+  for try in 1 2 3 4 5 6 7 8; do
+    dump "$OUT/.probe.json" || { echo "no ax tree"; return 1; }
+    if xy="$("$OUTLINE" "$OUT/.probe.json" --center "$kind" "$value")"; then
+      y="${xy#* }"
+      (( y >= 240 && y <= 620 )) && return 0
+      # Bring the center to y 450, at most one screenful a pass.
+      if (( y > 620 )); then
+        from=650; to=$(( 650 - (y - 450 > 400 ? 400 : y - 450) ))
+      else
+        from=250; to=$(( 250 + (450 - y > 400 ? 400 : 450 - y) ))
+      fi
+    else
+      from=650; to=250
+    fi
+    axe swipe --udid "$UDID" --start-x 200 --start-y "$from" --end-x 200 --end-y "$to" --duration 0.6 >/dev/null || return 1
+    sleep 1
+  done
+  echo "$kind '$value' did not reach the middle of the screen in 8 scrolls"
+  return 1
+}
+
 run_pseudo() {
   local verb="$1" need=0
   shift
   # set -u would kill the runner on a missing $1 before any report is written.
   case "$verb" in
     shot|appearance|statusbar|openurl|push|record|log|expect|expect-not) need=1 ;;
-    privacy|drag) need=2 ;;
+    privacy|drag|reveal) need=2 ;;
   esac
   (( $# >= need )) || { echo "$verb needs $need argument(s), got $#"; return 2; }
   case "$verb" in
@@ -398,6 +429,7 @@ run_pseudo() {
       cat "$OUT/frames.json"
       ;;
     note) : ;;
+    reveal) reveal "$@" ;;
     drag) drag_between "$@" ;;
     *) echo "unknown step: $verb"; return 2 ;;
   esac
