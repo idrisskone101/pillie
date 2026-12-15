@@ -1,0 +1,28 @@
+# A paid plan set not to renew: two days ahead the warning and the end-day
+# note are queued (grep app.log for "pillie_plan_end_"), and once it is over
+# the hard wall says the plan ended, not the trial.
+# `fresh` so the notification prompt shows: a simulator that already granted it
+# never asks again, and the Allow tap below would find nothing.
+fresh
+launch
+wait text "Get started" 15
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+openurl pillie://debug/request-notification-permission
+tap --label Allow
+log start
+openurl pillie://debug/plan-end?days=3&lang=en
+sleep 4
+note pending requests, plan ends in 3 days
+openurl pillie://debug/dump-pending-notifications
+sleep 2
+openurl pillie://debug/plan-end?days=0&lang=en
+wait text "Your Pillie Plus has ended." 20
+expect-not text "Your trial has ended."
+expect-not id paywallClose
+note pending requests, plan ended
+openurl pillie://debug/dump-pending-notifications
+sleep 2
+log stop
+shot wall-plan-ended
+openurl pillie://debug/trial-clear?lang=en
