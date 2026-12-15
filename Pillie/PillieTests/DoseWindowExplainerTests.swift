@@ -29,9 +29,7 @@ struct DoseWindowExplainerTests {
         DoseWindowExplainer(
             subject: subject,
             day: date(day: 28, hour: 12),
-            reminderHour: hour,
-            reminderMinute: 0,
-            calendar: calendar
+            clock: ReminderClock(current: .init(hour: hour, minute: 0), change: nil, calendar: calendar)
         )!
     }
 
@@ -94,6 +92,48 @@ struct DoseWindowExplainerTests {
         #expect(patch.midnightCaption(locale: english) == "Still counts as today")
         #expect(ring.title(locale: english) == "Each ring change gets 24 hours.")
         #expect(ring.midnightCaption(locale: english) == "Still counts as today")
+    }
+
+    /// A late dose keeps the 8 AM it was due at. The reminder then moves to 6 AM, and the
+    /// next day still opens at 8 AM, so the window closes at 8 AM and not at the new time.
+    @Test func aLateWindowKeepsItsTimesWhenTheReminderMoves() {
+        let change = ReminderTimeChange(
+            firstNewDay: date(day: 29, hour: 0),
+            previous: .init(hour: 8, minute: 0),
+            transition: .init(hour: 8, minute: 0)
+        )
+        let explainer = DoseWindowExplainer(
+            subject: .pill(number: 11),
+            day: date(day: 28, hour: 12),
+            clock: ReminderClock(current: .init(hour: 6, minute: 0), change: change, calendar: calendar)
+        )!
+        let now = date(day: 28, hour: 14, minute: 14)
+
+        #expect(explainer.startLabel(now: now, locale: english) == "\(time(8)) today")
+        #expect(explainer.endLabel(now: now, locale: english) == "\(time(8)) tomorrow")
+        #expect(explainer.timeLeft(now: now, locale: english) == "17h 46m left")
+    }
+
+    /// At 9 AM the reminder moves from 10 PM to 8 AM, which has passed. Today still opens
+    /// at 10 PM and tomorrow at 8 AM, so each end of tonight's window names its own time.
+    @Test func aWindowCanCloseAtADifferentTimeThanItOpened() {
+        let clock = ReminderClock(
+            current: .init(hour: 8, minute: 0),
+            change: ReminderTimeChange(
+                firstNewDay: date(day: 28, hour: 0),
+                previous: .init(hour: 22, minute: 0),
+                transition: .init(hour: 22, minute: 0)
+            ),
+            calendar: calendar
+        )
+        let explainer = DoseWindowExplainer(subject: .pill(number: 11), day: date(day: 28, hour: 12), clock: clock)!
+        let now = date(day: 29, hour: 2)
+
+        #expect(explainer.startLabel(now: now, locale: english) == "\(time(22)) yesterday")
+        #expect(explainer.endLabel(now: now, locale: english) == "\(time(8)) today")
+        #expect(clock.nextTime(after: date(day: 28, hour: 9)) == .init(hour: 22, minute: 0))
+        #expect(clock.nextTime(after: date(day: 28, hour: 22)) == .init(hour: 8, minute: 0))
+        #expect(clock.nextTime(after: date(day: 27, hour: 23)) == .init(hour: 22, minute: 0))
     }
 
     @Test func accessibilitySummaryReadsTheRibbonLeftToRight() {

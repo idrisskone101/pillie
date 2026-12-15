@@ -16,21 +16,16 @@ struct DoseWindowExplainer: Hashable, Sendable, Identifiable {
     let subject: Subject
     let opensAt: Date
     let closesAt: Date
-    let reminderHour: Int
-    let reminderMinute: Int
     let calendar: Calendar
 
-    init?(subject: Subject, day: Date, reminderHour: Int, reminderMinute: Int, calendar: Calendar) {
-        guard
-            let opensAt = DoseWindow.reminder(for: day, hour: reminderHour, minute: reminderMinute, calendar: calendar),
-            let closesAt = DoseWindow.deadline(for: day, hour: reminderHour, minute: reminderMinute, calendar: calendar)
-        else { return nil }
+    /// `clock` gives each end its own time: after a reminder time change the window
+    /// can close at a different time than it opened.
+    init?(subject: Subject, day: Date, clock: ReminderClock) {
+        guard let opensAt = clock.reminder(on: day), let closesAt = clock.deadline(for: day) else { return nil }
         self.subject = subject
         self.opensAt = opensAt
         self.closesAt = closesAt
-        self.reminderHour = reminderHour
-        self.reminderMinute = reminderMinute
-        self.calendar = calendar
+        self.calendar = clock.calendar
     }
 
     var id: Date { opensAt }
@@ -55,23 +50,23 @@ struct DoseWindowExplainer: Hashable, Sendable, Identifiable {
     }
 
     func body(locale: Locale) -> String {
-        PillieLocalization.formatted("home.window.body", locale: locale, arguments: reminderTime(locale: locale))
+        PillieLocalization.formatted("home.window.body", locale: locale, arguments: time(opensAt, locale: locale))
     }
 
     func startLabel(now: Date, locale: Locale) -> String {
         let key = if !calendar.isDate(opensAt, inSameDayAs: now) {
             "home.window.start.yesterday"
-        } else if reminderHour >= 18 {
+        } else if calendar.component(.hour, from: opensAt) >= 18 {
             "home.window.start.tonight"
         } else {
             "home.window.start.today"
         }
-        return PillieLocalization.formatted(key, locale: locale, arguments: reminderTime(locale: locale))
+        return PillieLocalization.formatted(key, locale: locale, arguments: time(opensAt, locale: locale))
     }
 
     func endLabel(now: Date, locale: Locale) -> String {
         let key = calendar.isDate(closesAt, inSameDayAs: now) ? "home.window.end.today" : "home.window.end.tomorrow"
-        return PillieLocalization.formatted(key, locale: locale, arguments: reminderTime(locale: locale))
+        return PillieLocalization.formatted(key, locale: locale, arguments: time(closesAt, locale: locale))
     }
 
     func timeLeft(now: Date, locale: Locale) -> String {
@@ -108,7 +103,8 @@ struct DoseWindowExplainer: Hashable, Sendable, Identifiable {
         return parts.joined(separator: ", ")
     }
 
-    private func reminderTime(locale: Locale) -> String {
-        SettingsPresentation.time(hour: reminderHour, minute: reminderMinute, locale: locale)
+    private func time(_ moment: Date, locale: Locale) -> String {
+        let time = calendar.dateComponents([.hour, .minute], from: moment)
+        return SettingsPresentation.time(hour: time.hour ?? 0, minute: time.minute ?? 0, locale: locale)
     }
 }

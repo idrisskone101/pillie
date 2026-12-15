@@ -381,14 +381,7 @@ enum DebugQA {
 
     private static func reconcile(store: PillStore) {
         AppBlockingManager.shared.updateAuthorizationStatus()
-        store.syncTodayTakenToAppGroup()
-        AppBlockingManager.shared.reconcileBlockingState(
-            isTodayHandled: store.isTodayHandled,
-            liveDay: store.today,
-            reminderHour: store.reminderHour,
-            reminderMinute: store.reminderMinute,
-            method: store.pack.method
-        )
+        store.reconcileBlocking()
     }
 }
 

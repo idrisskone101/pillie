@@ -194,7 +194,8 @@ final class NotificationManager {
         }
 
         // Sync DeviceActivity schedule with reminder time
-        blocking.scheduleDeviceActivityBlock(hour: store.reminderHour, minute: store.reminderMinute)
+        let blockingTime = store.blockingScheduleTime
+        blocking.scheduleDeviceActivityBlock(hour: blockingTime.hour, minute: blockingTime.minute)
     }
 
     func cancelAllMethodReminders() {
