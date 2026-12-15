@@ -76,6 +76,13 @@ enum HomeTakeAction: Equatable {
             return nil
         }
     }
+
+    /// The tile that does this when tapped: today's pill while it is still to take. Once taken
+    /// the action is `.undo`, which no tile does, so a stray tap on the pack never undoes a check-in.
+    func tileIndex(in layout: PackCardLayout) -> Int? {
+        guard self != .undo, let today = layout.todayIndex, today < layout.totalDays else { return nil }
+        return today
+    }
 }
 
 /// The white tag under the title of a due pill card (ENG-263, ENG-256).

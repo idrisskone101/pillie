@@ -136,6 +136,16 @@ struct HomeTakeActionTests {
         #expect(HomeTakeAction(.completed) == .undo)
         #expect(HomeTakeAction(.noActionDue) == nil)
     }
+
+    @Test func `today's pill takes on a tap while it is due, and a taken or finished pack has no such tile`() {
+        let regimen = PackRegimen(activeDays: 21, breakDays: 7)
+        let due = PackCardLayout(regimen: regimen, todayIndex: 16)
+        let finished = PackCardLayout(regimen: regimen, todayIndex: regimen.totalDays)
+        #expect(HomeTakeAction.take(requiresShakeConfirm: true).tileIndex(in: due) == 16)
+        #expect(HomeTakeAction.startPackAndTake.tileIndex(in: PackCardLayout(regimen: regimen, todayIndex: 0)) == 0)
+        #expect(HomeTakeAction.undo.tileIndex(in: due) == nil)
+        #expect(HomeTakeAction.take(requiresShakeConfirm: false).tileIndex(in: finished) == nil)
+    }
 }
 
 struct HomeDueTagTests {

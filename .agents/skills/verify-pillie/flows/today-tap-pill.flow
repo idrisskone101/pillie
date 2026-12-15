@@ -1,0 +1,54 @@
+# Tapping today's pill on Home's pack card takes it, the same way the button
+# under the pack does (HomeTakeAction.tileIndex). A pill that is not today's
+# does nothing, and a taken pill is not a button, so a tap never undoes a check-in.
+fresh
+launch
+wait text "Get started" 15
+openurl "pillie://debug/plus-home?lang=en"
+openurl pillie://debug/trial-grant?lang=en
+openurl pillie://debug/fixed-now?at=2026-09-28T20:00:00Z
+
+# DebugQA.trialEveOfBreak: today is pill 21 of a 21/7 pack.
+openurl pillie://debug/trial-eve-of-break?lang=en
+wait text "Pill 21 of 28" 10
+expect label "Take pill 21"
+shot due
+
+# A sealed pill ahead of today is inert.
+tap --id packTile.22
+sleep 1
+expect label "Take pill 21"
+gone id shakeTapToConfirmFallback 2
+
+tap --id packTile.21
+wait id shakeTapToConfirmFallback 10
+shot shake-from-pill
+tap --id shakeTapToConfirmFallback
+wait text "Taken today" 15
+gone id homeTakeButton 5
+shot taken
+
+# Taken: the pill no longer takes or undoes. Undo stays the way back.
+tap --id packTile.21
+sleep 1
+expect text "Taken today"
+expect id homeUndoButton
+tap --id homeUndoButton
+wait label "Take pill 21" 10
+shot undone
+
+# New pack day (the day after DebugQA.trialMidBreak's last sugar pill): pill 1
+# of the next pack starts the pack and takes it.
+openurl pillie://debug/fixed-now?at=2026-09-28T20:00:00Z
+openurl pillie://debug/trial-break-week?lang=en
+wait text "Sugar pill 7 of 7" 10
+openurl pillie://debug/fixed-now?at=2026-09-29T20:00:00Z
+wait text "Pill 1 of 28" 10
+expect label "Take pill 1"
+tap --id packTile.1
+wait id shakeTapToConfirmFallback 10
+tap --id shakeTapToConfirmFallback
+wait text "Taken today" 15
+expect text "Pill 1 of 28"
+shot new-pack-taken
+openurl pillie://debug/fixed-now?at=off

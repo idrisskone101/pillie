@@ -275,6 +275,10 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   pinned `/fixed-now` one day later. An unlogged sugar pill closes as a
   break, so the day after never reads as missed. New pack day shows "Pill 1
   of 28" and "Take pill 1", which starts the pack and logs pill 1.
+- `flows/today-tap-pill.flow` — tapping today's pill on the pack takes it:
+  `#packTile.21` opens the shake screen and logs pill 21, a sealed pill ahead
+  does nothing, a taken pill is not a button (Undo stays the way back), and on
+  new pack day `#packTile.1` starts the pack and logs pill 1.
 - `flows/today-pack-card-states.flow` — one shot per A2 card state from
   `pillie://debug/pack-card?card=<id>` (due, late, missed, taken, sugar,
   break, taken on the last pill before a week off, new pack day), the taken
