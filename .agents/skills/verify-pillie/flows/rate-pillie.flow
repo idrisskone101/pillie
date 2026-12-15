@@ -1,0 +1,57 @@
+# ADR 0010: Rate Pillie opens the App Store on Pillie's review sheet. It is a row in
+# Settings' More card (after What's New) and a quiet link under the What's New panel's
+# button, in English and German. The launch panel keeps four tiles and a note on one
+# screen with the link (French, the longest, too). Last, the panel's link is tapped with
+# the app log on: `app.log` holds "rate_pillie_tapped ... source=whats_new".
+launch
+openurl pillie://debug/whats-new?version=off&seen=99.0
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+tap --label Settings
+wait id settingsLanguageRow 10
+reveal id settingsRatePillieRow
+expect label "Rate Pillie"
+expect id settingsWhatsNewRow
+shot settings-rate-pillie
+openurl pillie://debug/plus-home?lang=de
+wait label "Pillie bewerten" 15
+reveal id settingsRatePillieRow
+shot settings-rate-pillie-de
+
+openurl pillie://debug/plus-home?lang=en
+wait label "Rate Pillie" 15
+openurl pillie://debug/whats-new?release=launch
+wait id whatsNewRatePillie 10
+wait id whatsNewTile.garden 10
+expect label "Rate Pillie"
+sleep 1
+shot whats-new-rate-pillie
+tap --id whatsNewClose
+gone id whatsNewClose
+
+openurl pillie://debug/plus-home?lang=de
+wait label Einstellungen 15
+openurl pillie://debug/whats-new?release=launch
+wait id whatsNewRatePillie 10
+wait id whatsNewTile.garden 10
+expect label "Pillie bewerten"
+sleep 1
+shot whats-new-rate-pillie-de
+tap --id whatsNewClose
+gone id whatsNewClose
+
+openurl pillie://debug/plus-home?lang=fr
+wait label "Noter Pillie" 15
+openurl pillie://debug/whats-new?release=launch
+wait id whatsNewRatePillie 10
+wait id whatsNewTile.garden 10
+expect label "Noter Pillie"
+sleep 1
+shot whats-new-rate-pillie-fr
+
+openurl pillie://debug/plus-home?lang=en
+wait label "Rate Pillie" 15
+log start
+tap --id whatsNewRatePillie
+sleep 2
+log stop

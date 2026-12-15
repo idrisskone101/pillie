@@ -20,6 +20,12 @@ Settings > More has a "What's new" row (`#settingsWhatsNewRow`) when an entry
 exists at or below the app version. It reopens that entry with Done and does
 not touch the seen version.
 
+Under the Continue or Done button sits a quiet "Rate Pillie" link
+(`#whatsNewRatePillie`, ADR 0010). It opens the App Store on Pillie's review
+sheet and sends `rate_pillie_tapped` with `source=whats_new`. The footer's
+padding was trimmed for it so the launch panel still fits one iPhone 17 Pro
+screen.
+
 ## The garden tile
 
 The garden tile's picture is `WhatsNewGardenShelves` (`Views/WhatsNew/`): shelves of
@@ -63,13 +69,16 @@ Plus, `sounds` shows the Plus tag and opens the paywall instead
   upsell for a free user, and German. Then the garden tile with the garden
   hidden (the panel closes and Home stays, because there is no Garden tab to
   open) and without Plus (the locked garden).
+- `rate-pillie.flow`: the Rate Pillie link under the button in English,
+  German and French (the panel still fits without scrolling), and the Settings
+  row. Tapping the link leaves the app; `app.log` holds `rate_pillie_tapped`.
 - `whats-new-launch.flow`: the panel on a real launch once, not on the next
   launch, the Settings row reopening with Done, the row hidden on a 2.2.3 build, and
   the AccessibilityL text size.
 
 ## Ids
 
-`#whatsNewPanel`, `#whatsNewClose` (Continue or Done), `#whatsNewNotes`,
+`#whatsNewPanel`, `#whatsNewClose` (Continue or Done), `#whatsNewRatePillie`, `#whatsNewNotes`,
 `#whatsNewTile.<feature id>` (`garden`, `new-look`, `sounds`, `missed-dose`,
 `history`, `follow-ups`).
 

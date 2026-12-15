@@ -6124,6 +6124,16 @@
       "en": "free days on Pillie Plus",
       "de": "Gratistage mit Pillie Plus",
       "it": "giorni gratis su Pillie Plus"
+    },
+    {
+      "issue": "rate-pillie",
+      "table": "Localizable",
+      "key": "global.action.rate_pillie",
+      "create": true,
+      "comment": "Settings row in More and a quiet link under the What's New panel's Done or Continue button. Opens the App Store to write a review. Keep \"Pillie\" untranslated.",
+      "en": "Rate Pillie",
+      "de": "Pillie bewerten",
+      "it": "Valuta Pillie"
     }
   ]
 }

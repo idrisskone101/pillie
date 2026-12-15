@@ -16,6 +16,7 @@ struct WhatsNewPanel: View {
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.openURL) private var openURL
     @State private var appeared = false
     @State private var scrolls = false
     @State private var sheetHeight: CGFloat = 360
@@ -187,7 +188,7 @@ struct WhatsNewPanel: View {
                 intro(compact: false)
                     .modifier(FadeInUp(appeared: appeared, delay: 0))
                 notesTile(order: 0)
-                closeButton
+                closeControls
             }
             .padding(.horizontal, PillieTheme.screenHorizontalPadding)
             .padding(.top, 30)
@@ -222,12 +223,33 @@ struct WhatsNewPanel: View {
         .accessibilityAddTraits(.isHeader)
     }
 
+    /// Trimmed for the Rate Pillie link, so four tiles and a note still fit without scrolling.
     private var footer: some View {
-        closeButton
+        closeControls
             .padding(.horizontal, PillieTheme.screenHorizontalPadding)
-            .padding(.top, 12)
-            .padding(.bottom, 30)
+            .padding(.top, 8)
+            .padding(.bottom, 14)
             .background(PillieTheme.bg)
+    }
+
+    /// Continue or Done, and the quiet Rate Pillie link under it.
+    private var closeControls: some View {
+        VStack(spacing: 0) {
+            closeButton
+            Button {
+                ProductAnalyticsTelemetry.live.ratePillieTapped(source: .whatsNew)
+                openURL(PillieAppStore.writeReviewURL)
+            } label: {
+                Text(string("global.action.rate_pillie"))
+                    .font(.pillie(14, weight: .semibold))
+                    .foregroundStyle(PillieTheme.textMuted)
+                    .padding(.vertical, 6)
+                    .padding(.horizontal, 20)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("whatsNewRatePillie")
+        }
     }
 
     private var closeButton: some View {
