@@ -232,7 +232,8 @@ final class NotificationManager {
         store.refreshDayContextIfNeeded()
         let dueDate = dueDateFromPayload(
             userInfo: response.notification.request.content.userInfo,
-            reminder: ReminderTimeChange.Time(hour: store.reminderHour, minute: store.reminderMinute)
+            deliveredAt: response.notification.date,
+            store: store
         ) ?? store.today
         completeReminder(store: store, dueDate: dueDate)
     }
@@ -1029,15 +1030,16 @@ final class NotificationManager {
         return Date(timeIntervalSince1970: fireEpoch)
     }
 
-    /// The day a reminder was for. One planned before a time zone change names its day
-    /// in the zone she left; it lands on the date that day's reminder, now at
-    /// `reminder`, falls on here.
-    func dueDateFromPayload(userInfo: [AnyHashable: Any], reminder: ReminderTimeChange.Time) -> Date? {
-        storedDueDate(userInfo: userInfo).map { stored in
-            let zone = userInfo[PayloadKey.dueDayTimeZone] as? String
-            return ReminderTravel.arriving(at: reminder, from: zone, at: PillieClock.now)?.day(of: stored)
-                ?? StoredDay.day(of: stored, writtenIn: zone)
+    /// The day a reminder was for. One planned before a time zone change names its day in
+    /// the zone she left. The reminder kept its moment, so that day is the one whose
+    /// reminder window was open here when it rang.
+    func dueDateFromPayload(userInfo: [AnyHashable: Any], deliveredAt: Date, store: PillStore) -> Date? {
+        guard let stored = storedDueDate(userInfo: userInfo) else { return nil }
+        let zone = userInfo[PayloadKey.dueDayTimeZone] as? String
+        guard let zone, zone != Calendar.current.timeZone.identifier else {
+            return StoredDay.day(of: stored, writtenIn: zone)
         }
+        return store.reminderClock.liveDay(at: deliveredAt)
     }
 
     private func storedDueDate(userInfo: [AnyHashable: Any]) -> Date? {

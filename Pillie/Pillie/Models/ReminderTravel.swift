@@ -24,33 +24,17 @@ struct ReminderTravel: Equatable {
         at now: Date,
         calendar: Calendar = .current
     ) -> ReminderTravel? {
-        guard let identifier, let minutes = minutes(from: identifier, at: now, calendar: calendar) else { return nil }
+        guard let identifier,
+              identifier != calendar.timeZone.identifier,
+              let zone = TimeZone(identifier: identifier) else { return nil }
+        let minutes = (calendar.timeZone.secondsFromGMT(for: now) - zone.secondsFromGMT(for: now)) / 60
         return ReminderTravel(fromIdentifier: identifier, minutes: minutes, minuteOfDayThere: time.minuteOfDay)
-    }
-
-    /// The same move, read from this side: the reminder is at `time` here. It places a
-    /// day that a reminder planned before the flight carries.
-    static func arriving(
-        at time: ReminderTimeChange.Time,
-        from identifier: String?,
-        at now: Date,
-        calendar: Calendar = .current
-    ) -> ReminderTravel? {
-        guard let identifier, let minutes = minutes(from: identifier, at: now, calendar: calendar) else { return nil }
-        let there = ((time.minuteOfDay - minutes) % 1440 + 1440) % 1440
-        return ReminderTravel(fromIdentifier: identifier, minutes: minutes, minuteOfDayThere: there)
     }
 
     private init(fromIdentifier: String, minutes: Int, minuteOfDayThere: Int) {
         self.fromIdentifier = fromIdentifier
         self.minutes = minutes
         dayShift = Int((Double(minuteOfDayThere + minutes) / 1440).rounded(.down))
-    }
-
-    /// Minutes the clock here is ahead of the clock in the zone `identifier`.
-    private static func minutes(from identifier: String, at now: Date, calendar: Calendar) -> Int? {
-        guard identifier != calendar.timeZone.identifier, let zone = TimeZone(identifier: identifier) else { return nil }
-        return (calendar.timeZone.secondsFromGMT(for: now) - zone.secondsFromGMT(for: now)) / 60
     }
 
     /// `time` in the zone she left, as the clock here reads the same moment.

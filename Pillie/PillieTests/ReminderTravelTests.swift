@@ -127,13 +127,11 @@ struct ReminderTravelTests {
                 NotificationManager.PayloadKey.dueDayEpoch: Int(day("2026-12-10").timeIntervalSince1970),
                 NotificationManager.PayloadKey.dueDayTimeZone: "Asia/Tokyo"
             ]
+            let rang = at("2026-12-10", 8)
 
             land(in: "America/Los_Angeles", store)
             let manager = KeptNotificationManager.make(hasBlockerSetup: false)
-            let dueDate = try #require(manager.dueDateFromPayload(
-                userInfo: payload,
-                reminder: Time(hour: store.reminderHour, minute: store.reminderMinute)
-            ))
+            let dueDate = try #require(manager.dueDateFromPayload(userInfo: payload, deliveredAt: rang, store: store))
             manager.completeReminder(store: store, dueDate: dueDate)
 
             #expect(dueDate == day("2026-12-09"))
@@ -183,6 +181,25 @@ struct ReminderTravelTests {
             #expect(store.today == day("2026-12-09"))
             #expect(store.isTodayTaken)
             #expect(store.reminderTravelNotice?.previous == Time(hour: 8, minute: 0))
+        }
+    }
+
+    /// The launch that moved everything saves it, so the next launch in the same zone
+    /// starts from the moved days and still shows the notice.
+    @Test func theLaunchAfterTheMoveKeepsIt() throws {
+        try inZone("Asia/Tokyo") {
+            let made = try fixture(now: at("2026-12-10", 8, 30), through: firstTen, reminderHour: 8)
+
+            NSTimeZone.default = TimeZone(identifier: "America/Los_Angeles")!
+            Self.retained.append(PillStore(modelContext: made.context))
+            let next = PillStore(modelContext: made.context)
+            Self.retained.append(next)
+
+            #expect(next.reminderHour == 15)
+            #expect(next.appActivatedDate == day("2026-11-30"))
+            #expect(next.today == day("2026-12-09"))
+            #expect(next.isTodayTaken)
+            #expect(next.reminderTravelNotice?.previous == Time(hour: 8, minute: 0))
         }
     }
 

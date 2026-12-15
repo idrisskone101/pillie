@@ -1946,9 +1946,28 @@ class PillStore {
             }
         )
 
+        if travel != nil { saveTravelledState() }
         lastKnownTimeZone = Calendar.current.timeZone
         defaults.set(Calendar.current.timeZone.identifier, forKey: Self.storedDaysTimeZoneKey)
         refreshDayContext(force: true)
+    }
+
+    /// `init` sets these without their `didSet`, so after a time zone change at launch it
+    /// writes them itself. Otherwise the next launch would read the days from before the trip
+    /// in the new zone.
+    private func saveTravelledState() {
+        let defaults = UserDefaults.standard
+        func save(_ value: (some Encodable)?, forKey key: String) {
+            if let data = value.flatMap({ try? JSONEncoder().encode($0) }) {
+                defaults.set(data, forKey: key)
+            } else {
+                defaults.removeObject(forKey: key)
+            }
+        }
+        save(reminderTimeChange, forKey: Self.reminderTimeChangeKey)
+        save(reminderTravelNotice, forKey: Self.reminderTravelNoticeKey)
+        defaults.set(appActivatedDate, forKey: Self.appActivatedDateKey)
+        defaults.set(streakResetDate, forKey: Self.streakResetDateKey)
     }
 
     deinit {
