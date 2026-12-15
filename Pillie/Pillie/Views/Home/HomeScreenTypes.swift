@@ -108,6 +108,8 @@ enum HomeDueTag: Equatable {
 enum HomeStrip: Equatable {
     /// Notifications were refused before the first reminder (`FirstReminderHandoff.remindersOff`).
     case remindersOff
+    /// The phone changed time zone and the reminder kept its moment.
+    case reminderTravel(ReminderTravelNotice)
     case earlyGift(EarlyGiftHomeContent)
     case plusSetup(PlusSetupProgress)
     case blockingSetup(BlockingStatusCardContent)
@@ -118,12 +120,14 @@ enum HomeStrip: Equatable {
     /// The first reminder is not a strip: it lives in the card's tag (ENG-256).
     static func first(
         remindersOff: Bool,
+        reminderTravel: ReminderTravelNotice? = nil,
         earlyGift: EarlyGiftHomeContent? = nil,
         plusSetup: PlusSetupProgress?,
         blockingSetup: BlockingStatusCardContent?,
         protectionOff: ProtectionOffCardContent?
     ) -> HomeStrip? {
         if remindersOff { return .remindersOff }
+        if let reminderTravel { return .reminderTravel(reminderTravel) }
         if let earlyGift { return .earlyGift(earlyGift) }
         if let plusSetup { return .plusSetup(plusSetup) }
         if let blockingSetup { return .blockingSetup(blockingSetup) }
@@ -132,6 +136,8 @@ enum HomeStrip: Equatable {
 
     /// What a strip asks Home to do. Home owns the sheets and covers they open.
     enum Action: Equatable {
+        case openReminderTravel
+        case reminderTravelDismiss
         case openEarlyGift
         case openPlusSetup
         case protectionOffPrimary

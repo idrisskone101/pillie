@@ -20,6 +20,7 @@ final class NotificationManager {
     private let trialWarningPrefix = "pillie_trial_warning_"
     private let winbackPrefix = "pillie_winback_"
     private let earlyGiftPrefix = "pillie_early_gift_"
+    private let planEndPrefix = "pillie_plan_end_"
     /// Outside every managed prefix, so the reconcile never removes or counts it.
     private let reminderSoundTestID = "pillie_sound_test"
     private let categoryID = "PILL_REMINDER"
@@ -229,8 +230,12 @@ final class NotificationManager {
     // MARK: - Action Handling
 
     func handleMarkTakenAction(store: PillStore, response: UNNotificationResponse) {
-        let dueDate = dueDateFromPayload(userInfo: response.notification.request.content.userInfo)
-            ?? store.today
+        store.refreshDayContextIfNeeded()
+        let dueDate = dueDateFromPayload(
+            userInfo: response.notification.request.content.userInfo,
+            deliveredAt: response.notification.date,
+            store: store
+        ) ?? store.today
         completeReminder(store: store, dueDate: dueDate)
     }
 
@@ -318,7 +323,8 @@ final class NotificationManager {
                 trialSchedule: SubscriptionManager.shared.plusAccessState.schedule,
                 trialLivedDays: SubscriptionManager.shared.plusAccessState.trialLivedDays,
                 trialLength: SubscriptionManager.shared.trialLength,
-                earlyGift: SubscriptionManager.shared.activeEarlyGift
+                earlyGift: SubscriptionManager.shared.activeEarlyGift,
+                planEnd: SubscriptionManager.shared.planEnd
             )
         )
 
@@ -360,6 +366,8 @@ final class NotificationManager {
                 return makeWinbackRequest(for: winback, calendar: calendar, locale: locale)
             case .earlyGiftNotice(let notice):
                 return makeEarlyGiftRequest(for: notice, calendar: calendar, locale: locale)
+            case .planEndNotice(let notice):
+                return makePlanEndRequest(for: notice, calendar: calendar, locale: locale)
             }
         }
     }
@@ -419,6 +427,25 @@ final class NotificationManager {
         let components = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: notice.fireDate)
         let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
         let id = "\(earlyGiftPrefix)\(notice.kind.rawValue)_\(Int(notice.fireDate.timeIntervalSince1970))"
+        return UNNotificationRequest(identifier: id, content: content, trigger: trigger)
+    }
+
+    /// Builds a plan-end push. Informational, so no category. The id names
+    /// the kind and fire time, so a moved end replaces it on replan.
+    private func makePlanEndRequest(
+        for notice: ReminderSchedulePlanner.PlanEndNoticeIntent,
+        calendar: Calendar,
+        locale: Locale
+    ) -> UNNotificationRequest {
+        let content = UNMutableNotificationContent()
+        content.title = PlanEndNoticeCopy.title(for: notice, calendar: calendar, locale: locale)
+        content.body = PlanEndNoticeCopy.body(for: notice, locale: locale)
+        content.sound = .default
+        content.userInfo = PlanEndNoticeTap.userInfo(for: notice.kind)
+
+        let components = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: notice.fireDate)
+        let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
+        let id = "\(planEndPrefix)\(notice.kind.rawValue)_\(Int(notice.fireDate.timeIntervalSince1970))"
         return UNNotificationRequest(identifier: id, content: content, trigger: trigger)
     }
 
@@ -1011,6 +1038,7 @@ final class NotificationManager {
             || id.hasPrefix(trialWarningPrefix)
             || id.hasPrefix(winbackPrefix)
             || id.hasPrefix(earlyGiftPrefix)
+            || id.hasPrefix(planEndPrefix)
     }
 
     static func fireDate(from request: UNNotificationRequest) -> Date? {
@@ -1026,11 +1054,16 @@ final class NotificationManager {
         return Date(timeIntervalSince1970: fireEpoch)
     }
 
-    /// The day a reminder was for, on the same date after a time zone change.
-    func dueDateFromPayload(userInfo: [AnyHashable: Any]) -> Date? {
-        storedDueDate(userInfo: userInfo).map {
-            StoredDay.day(of: $0, writtenIn: userInfo[PayloadKey.dueDayTimeZone] as? String)
+    /// The day a reminder was for. One planned before a time zone change names its day in
+    /// the zone she left. The reminder kept its moment, so that day is the one whose
+    /// reminder window was open here when it rang.
+    func dueDateFromPayload(userInfo: [AnyHashable: Any], deliveredAt: Date, store: PillStore) -> Date? {
+        guard let stored = storedDueDate(userInfo: userInfo) else { return nil }
+        let zone = userInfo[PayloadKey.dueDayTimeZone] as? String
+        guard let zone, zone != Calendar.current.timeZone.identifier else {
+            return StoredDay.day(of: stored, writtenIn: zone)
         }
+        return store.reminderClock.liveDay(at: deliveredAt)
     }
 
     private func storedDueDate(userInfo: [AnyHashable: Any]) -> Date? {

@@ -86,6 +86,10 @@ the other three rows. Scrolled content fades out below the status bar
     exposed.
 - `flows/paywall-wall-plus-elsewhere.flow` — the hard wall has no close button, so when Plus
   turns on without its own purchase or restore it shows "Plus is on" and lets her out.
+- `flows/paywall-plan-ended.flow` — a paid plan set not to renew. Three days out the
+  warning (2 days before, 20:00) and the end-day note are queued as `pillie_plan_end_*`
+  in `app.log`; once it is over the hard wall reads "Your Pillie Plus has ended."
+  with the trial wall's subtitle and chips. `Services/PlanEnd/`.
 - `paywall-checkout-stack` (ENG-155) — three side-by-side plan cards: Month
   (`#paywallTile.monthly`), Year (`#paywallTile.annual`, selected by default,
   with the SAVE badge and per-month price), and Lifetime

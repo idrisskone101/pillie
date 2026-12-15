@@ -55,6 +55,7 @@ enum HonestPaywallBoardResolver {
                 story: .trialEnded(ClassicPaywallStoryFactory.trialEnded(
                     stats: trialStats ?? .none,
                     terms: terms,
+                    ending: access.ending(calendar: calendar),
                     garden: garden,
                     concept: concept,
                     method: method,

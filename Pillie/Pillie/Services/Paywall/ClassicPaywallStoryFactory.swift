@@ -49,9 +49,11 @@ enum ClassicPaywallStoryFactory {
         )
     }
 
+    /// `ending` names what ran out: a plan she paid for takes the trial's title.
     static func trialEnded(
         stats: TrialEndOwnStats,
         terms: TrialEndAccessTerms,
+        ending: PlusEnding = .trial,
         garden: PaywallGardenSnapshot = .off,
         concept: PaywallConcept = .control,
         method: ContraceptiveMethod,
@@ -60,6 +62,7 @@ enum ClassicPaywallStoryFactory {
         let hardSubtitle = garden.growing != nil
             ? "paywall.classic.paywall.story.trial_ended.garden.subtitle"
             : "paywall.classic.paywall.story.trial_ended.returning.hard.subtitle"
+        let planEndedTitle = ending == .plan ? "paywall.classic.paywall.story.plan_ended.title" : nil
         let plusList: ClassicPaywallPlusList = switch terms {
         case .legacy: .included
         case .hardPaywall: .highlights(returningHighlights(garden: garden, locale: locale))
@@ -71,7 +74,7 @@ enum ClassicPaywallStoryFactory {
             .map(ClassicPaywallTrialEndedBody.garden)
         if let body = ownRecordBody(stats: stats, plants: garden.growing, locale: locale) {
             return ClassicPaywallTrialEndedStory(
-                title: commerce("paywall.classic.paywall.story.trial_ended.title", locale),
+                title: commerce(planEndedTitle ?? "paywall.classic.paywall.story.trial_ended.title", locale),
                 subtitle: commerce(
                     terms == .hardPaywall ? hardSubtitle : "paywall.classic.paywall.story.trial_ended.subtitle",
                     locale
@@ -99,7 +102,7 @@ enum ClassicPaywallStoryFactory {
                 ? "paywall.classic.paywall.story.trial_ended.returning.hard.aside"
                 : "paywall.classic.paywall.story.trial_ended.garden.aside"
             return ClassicPaywallTrialEndedStory(
-                title: commerce("paywall.classic.paywall.story.trial_ended.returning.hard.title", locale),
+                title: commerce(planEndedTitle ?? "paywall.classic.paywall.story.trial_ended.returning.hard.title", locale),
                 subtitle: commerce(hardSubtitle, locale),
                 body: gardenBody ?? .plusListOnly,
                 aside: reviews == nil ? commerce(asideKey, locale) : nil,

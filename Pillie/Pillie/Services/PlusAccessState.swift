@@ -24,6 +24,8 @@ struct PlusAccessState: Equatable {
     var trialLivedDays: TrialLivedDays? = nil
     /// The trial_length_v1 length stored beside the grant.
     var trialLength: TrialLength = .fourteenDays
+    /// When a paid plan stops, if it won't renew or already ended.
+    var planEnd: PlanEnd? = nil
 
     /// The Reverse Trial clock every trial surface reads, if a trial was ever granted.
     var trialClock: ReverseTrialClock? {
@@ -46,5 +48,10 @@ struct PlusAccessState: Equatable {
     /// The Plus Access predicate: entitlement || active trial.
     func hasPlusAccess(calendar: Calendar, now: Date) -> Bool {
         hasEntitlement || trialActive(calendar: calendar, now: now)
+    }
+
+    /// What the wall names once Plus is gone.
+    func ending(calendar: Calendar) -> PlusEnding {
+        PlusEnding(planEnd: planEnd, trialExpiry: trialClock?.expiryMoment(calendar: calendar))
     }
 }

@@ -277,24 +277,25 @@ struct MissedDoseFoundationTests {
         }
     }
 
-    /// 8:00 AM reminder in Toronto (12:00 UTC). She lands in London and checks in at 00:30 on
-    /// 7 Oct there (23:30 UTC), still 6 Oct's dose: 11 hours from the reminder that rang.
-    @Test func aCheckInAfterMidnightInANewTimeZoneStoresTheRightHoursAndMarksTheDay() throws {
+    /// 8:00 AM reminder in Toronto (12:00 UTC). She lands in London, where the reminder keeps
+    /// its moment at 1:00 PM, and checks in at 00:30 on 7 Oct there (23:30 UTC), still 6 Oct's
+    /// dose: 11 hours from the reminder that rang.
+    @Test func aCheckInAfterMidnightInANewTimeZoneStoresTheRightHours() throws {
         try inZone("America/Toronto") {
             let made = try fixture(now: "2026-10-06", hour: 17)
             let store = made.store
 
             NSTimeZone.default = TimeZone(identifier: "Europe/London")!
             store.refreshDayContextIfNeeded()
+            #expect(store.reminderHour == 13)
             setNow("2026-10-07", hour: 0, minute: 30)
             store.refreshDayContextIfNeeded()
             #expect(store.today == day("2026-10-06"))
 
             store.markTodayAsTaken()
 
-            #expect(store.checkInLateness(on: day("2026-10-06")) == CheckInLateness(hours: 11, timeZoneChanged: true))
-            // The next day, in one zone, is not marked.
-            setNow("2026-10-07", hour: 9)
+            #expect(store.checkInLateness(on: day("2026-10-06")) == CheckInLateness(hours: 11, timeZoneChanged: false))
+            setNow("2026-10-07", hour: 14)
             store.refreshDayContextIfNeeded()
             store.markTodayAsTaken()
             #expect(store.checkInLateness(on: day("2026-10-07")) == CheckInLateness(hours: 1, timeZoneChanged: false))

@@ -193,6 +193,10 @@ struct ReminderSchedulePlanner {
         /// A grandfathered install's early gift while it governs (ADR 0008):
         /// its required day replaces the long-past trial expiry.
         var earlyGift: EarlyGift? = nil
+        /// A paid plan that won't renew or already ended
+        /// (`SubscriptionManager.planEnd`). Under hard-paywall terms its
+        /// reminders stop there, as they do at a trial's end.
+        var planEnd: PlanEnd? = nil
 
         var clock: ReminderClock {
             ReminderClock(
@@ -275,6 +279,25 @@ struct ReminderSchedulePlanner {
         let fireDate: Date
     }
 
+    /// The end of a paid plan she set not to renew. Informational, never
+    /// Plus-gated, and only under hard-paywall terms.
+    struct PlanEndNoticeIntent: Hashable {
+        enum Kind: String, CaseIterable {
+            /// Two calendar days before the end day, 20:00 like the trial warnings.
+            case warning
+            /// The end day, at her reminder time once the plan is over.
+            case ended
+        }
+
+        let kind: Kind
+        let fireDate: Date
+        let endsAt: Date
+        /// The ended note names the lock too once she has chosen apps to block.
+        let cohort: TrialEndPaywallCohort
+        /// The reminder that stops, which the ended note names.
+        let reminder: ReminderTimeChange.Time
+    }
+
     enum Intent: Hashable {
         case due(DueReminderIntent)
         case supply(SupplyReminderIntent)
@@ -282,22 +305,23 @@ struct ReminderSchedulePlanner {
         case trialExpiryWarning(TrialExpiryWarningIntent)
         case winback(WinbackIntent)
         case earlyGiftNotice(EarlyGiftNoticeIntent)
+        case planEndNotice(PlanEndNoticeIntent)
 
-        /// Fire date of a reminder that needs app access; `nil` for the trial
-        /// and gift notices and win-backs, which belong to the paywall.
+        /// Fire date of a reminder that needs app access; `nil` for the trial,
+        /// gift and plan notices and win-backs, which belong to the paywall.
         var reminderFireDate: Date? {
             switch self {
             case .due(let due): due.fireDate
             case .supply(let supply): supply.fireDate
             case .cycleTransition(let notice): notice.fireDate
-            case .trialExpiryWarning, .winback, .earlyGiftNotice: nil
+            case .trialExpiryWarning, .winback, .earlyGiftNotice, .planEndNotice: nil
             }
         }
     }
 
     func planReminders(_ input: Input) -> [Intent] {
         let intents = planAccessibleReminders(input)
-        guard let accessEnd = hardPaywallAccessEnd(input) else { return intents }
+        guard let accessEnd = governingPlanEnd(input)?.endsAt ?? hardPaywallAccessEnd(input) else { return intents }
         return intents.filter { intent in
             guard let fireDate = intent.reminderFireDate else { return true }
             return fireDate < accessEnd
@@ -318,11 +342,13 @@ struct ReminderSchedulePlanner {
         let trialWarningIntents = planTrialExpiryWarnings(input)
         let winbackIntents = planWinbacks(input)
         let giftNoticeIntents = planEarlyGiftNotices(input)
+        let planEndIntents = planPlanEndNotices(input)
         let reservedAuxiliarySlots = (supplyIntent == nil ? 0 : 1)
             + (cycleTransitionIntent == nil ? 0 : 1)
             + trialWarningIntents.count
             + winbackIntents.count
             + giftNoticeIntents.count
+            + planEndIntents.count
         let dueReminderBudget = max(0, Self.maxPendingReminders - reservedAuxiliarySlots)
         guard dueReminderBudget > 0 else {
             var auxiliary: [Intent] = []
@@ -331,6 +357,7 @@ struct ReminderSchedulePlanner {
             auxiliary.append(contentsOf: trialWarningIntents.map(Intent.trialExpiryWarning))
             auxiliary.append(contentsOf: winbackIntents.map(Intent.winback))
             auxiliary.append(contentsOf: giftNoticeIntents.map(Intent.earlyGiftNotice))
+            auxiliary.append(contentsOf: planEndIntents.map(Intent.planEndNotice))
             return Array(auxiliary.prefix(Self.maxPendingReminders))
         }
 
@@ -436,6 +463,7 @@ struct ReminderSchedulePlanner {
         intents.append(contentsOf: trialWarningIntents.map(Intent.trialExpiryWarning))
         intents.append(contentsOf: winbackIntents.map(Intent.winback))
         intents.append(contentsOf: giftNoticeIntents.map(Intent.earlyGiftNotice))
+        intents.append(contentsOf: planEndIntents.map(Intent.planEndNotice))
         return Array(intents.prefix(Self.maxPendingReminders))
     }
 
@@ -470,6 +498,48 @@ struct ReminderSchedulePlanner {
             guard fireDate > input.now else { return nil }
             return EarlyGiftNoticeIntent(kind: kind, fireDate: fireDate)
         }
+    }
+
+    /// A paid plan that stops, when it outlasts the trial under hard-paywall
+    /// terms. A grandfathered install keeps its reminders, and a governing
+    /// early gift sets its own end. An install with no trial grant meets no
+    /// wall, so its reminders are left alone.
+    private func governingPlanEnd(_ input: Input) -> PlanEnd? {
+        guard input.trialEndTerms == .hardPaywall, input.earlyGift == nil, input.trialGrantDate != nil,
+              PlusEnding(planEnd: input.planEnd, trialExpiry: trialAccessEnd(input)) == .plan
+        else { return nil }
+        return input.planEnd
+    }
+
+    private func planPlanEndNotices(_ input: Input) -> [PlanEndNoticeIntent] {
+        guard let planEnd = governingPlanEnd(input) else { return [] }
+        return PlanEndNoticeIntent.Kind.allCases.compactMap { kind in
+            let fireDate: Date? = switch kind {
+            case .warning:
+                input.calendar.date(byAdding: .day, value: -2, to: planEnd.endsAt).map {
+                    reminderDate(on: $0, hour: 20, minute: 0, calendar: input.calendar)
+                }
+            case .ended:
+                endedNoticeDate(endsAt: planEnd.endsAt, input)
+            }
+            guard let fireDate, fireDate > input.now else { return nil }
+            return PlanEndNoticeIntent(
+                kind: kind,
+                fireDate: fireDate,
+                endsAt: planEnd.endsAt,
+                cohort: input.trialCohort,
+                reminder: input.clock.current
+            )
+        }
+    }
+
+    /// Her reminder time on the end day once the plan is over; otherwise the
+    /// end itself, never before 09:00.
+    private func endedNoticeDate(endsAt: Date, _ input: Input) -> Date {
+        let reminder = reminderDate(on: endsAt, hour: input.reminderHour, minute: input.reminderMinute, calendar: input.calendar)
+        guard reminder < endsAt else { return reminder }
+        let morning = reminderDate(on: endsAt, hour: 9, minute: 0, calendar: input.calendar)
+        return max(endsAt, morning)
     }
 
     /// When a Reverse Trial's Plus Access ends; `nil` for an entitled user or

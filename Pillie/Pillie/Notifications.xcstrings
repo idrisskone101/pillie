@@ -26132,6 +26132,1351 @@
           }
         }
       }
+    },
+    "notification.plan_end.warning.title": {
+      "comment": "Push when a paid Pillie Plus plan set not to renew is about to end or has ended. %@ is the weekday it ends, e.g. Friday.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Pillie Plus ends on %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ينتهي اشتراكك في Pillie Plus يوم %@"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার Pillie Plus %@ শেষ হচ্ছে"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El teu Pillie Plus s’acaba %@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus ti končí: %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit Pillie Plus slutter på %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Pillie Plus endet am %@"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Pillie Plus σου λήγει: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu Pillie Plus termina el %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus päättyy: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton Pillie Plus se termine %@"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારું Pillie Plus પૂરું થાય છે: %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका Pillie Plus %@ को ख़त्म हो रहा है"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoj Pillie Plus završava: %@"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Pillie Plus előfizetésed vége: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus kamu berakhir hari %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo Pillie Plus termina %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plusは%@に終了します"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನಿಮ್ಮ Pillie Plus ಮುಗಿಯುವ ದಿನ: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus가 %@에 종료돼요"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നിങ്ങളുടെ Pillie Plus അവസാനിക്കുന്ന ദിവസം: %@"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुमचा Pillie Plus संपण्याचा दिवस: %@"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus kamu tamat pada hari %@"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus slutter på %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je Pillie Plus eindigt op %@"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆପଣଙ୍କ Pillie Plus ଶେଷ ହେବାର ଦିନ: %@"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤੁਹਾਡਾ Pillie Plus %@ ਨੂੰ ਖ਼ਤਮ ਹੋ ਰਿਹਾ ਹੈ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twój Pillie Plus kończy się: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu Pillie Plus termina: %@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O teu Pillie Plus termina: %@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus se încheie %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus заканчивается: %@"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus ti končí: %@"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoj Pillie Plus se konča: %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ditt Pillie Plus slutar på %@"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உங்கள் Pillie Plus முடியும் நாள்: %@"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ Pillie Plus ముగిసే రోజు: %@"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus ของคุณจะสิ้นสุด%@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus aboneliğinin bitiş günü: %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus закінчується: %@"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کا Pillie Plus %@ کو ختم ہو رہا ہے"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus của bạn kết thúc vào %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的 Pillie Plus 将于%@结束"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的 Pillie Plus 將於%@結束"
+          }
+        }
+      }
+    },
+    "notification.plan_end.warning.body": {
+      "comment": "Push when a paid Pillie Plus plan set not to renew is about to end or has ended.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your daily reminders stop then. Tap to keep them."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تتوقف تذكيراتك اليومية حينها. انقري للاحتفاظ بها."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "তখন আপনার দৈনিক রিমাইন্ডার বন্ধ হয়ে যাবে। সেগুলো চালু রাখতে ট্যাপ করুন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Els recordatoris diaris s’aturen aleshores. Toca per mantenir-los."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denní připomínky pak skončí. Klepni, aby ti zůstaly."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dine daglige påmindelser stopper samtidig. Tryk for at beholde dem."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dann enden auch deine täglichen Erinnerungen. Tippe, um sie zu behalten."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Τότε σταματούν οι καθημερινές υπενθυμίσεις σου. Πάτα για να τις κρατήσεις."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus recordatorios diarios se detienen ese día. Toca para mantenerlos."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Päivittäiset muistutuksesi loppuvat silloin. Napauta, niin pidät ne."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tes rappels quotidiens s’arrêtent à ce moment-là. Touche pour les garder."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ત્યારે તમારાં રોજનાં રિમાઇન્ડર બંધ થઈ જશે. તેમને ચાલુ રાખવા ટૅપ કરો."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तब आपके रोज़ के रिमाइंडर रुक जाएँगे। उन्हें जारी रखने के लिए टैप करें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tada prestaju i tvoji dnevni podsjetnici. Dodirni da ih zadržiš."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akkor a napi emlékeztetőid is leállnak. Koppints, hogy megmaradjanak."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengingat harianmu ikut berhenti saat itu. Ketuk supaya tetap jalan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quel giorno si fermano i promemoria giornalieri. Tocca per tenerli."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "毎日のリマインダーもそのとき止まります。続けるにはタップしてください。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ಆಗ ನಿಮ್ಮ ದೈನಂದಿನ ಜ್ಞಾಪನೆಗಳು ನಿಲ್ಲುತ್ತವೆ. ಅವುಗಳನ್ನು ಉಳಿಸಿಕೊಳ್ಳಲು ಟ್ಯಾಪ್ ಮಾಡಿ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "그때 매일 알림도 멈춰요. 계속 받으려면 탭하세요."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "അന്ന് നിങ്ങളുടെ ദൈനംദിന റിമൈൻഡറുകൾ നിലയ്ക്കും. അവ നിലനിർത്താൻ ടാപ്പ് ചെയ്യൂ."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तेव्हा तुमचे रोजचे रिमाइंडर थांबतील. ते चालू ठेवण्यासाठी टॅप करा."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peringatan harian kamu berhenti pada masa itu. Ketik untuk mengekalkannya."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De daglige påminnelsene dine stopper samtidig. Trykk for å beholde dem."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dan stoppen ook je dagelijkse herinneringen. Tik om ze te houden."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ସେତେବେଳେ ଆପଣଙ୍କ ଦୈନିକ ରିମାଇଣ୍ଡର୍ ବନ୍ଦ ହୋଇଯିବ। ସେଗୁଡ଼ିକୁ ଜାରି ରଖିବାକୁ ଟ୍ୟାପ୍ କରନ୍ତୁ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਉਦੋਂ ਤੁਹਾਡੇ ਰੋਜ਼ਾਨਾ ਰਿਮਾਈਂਡਰ ਬੰਦ ਹੋ ਜਾਣਗੇ। ਇਨ੍ਹਾਂ ਨੂੰ ਜਾਰੀ ਰੱਖਣ ਲਈ ਟੈਪ ਕਰੋ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wtedy skończą się też codzienne przypomnienia. Stuknij, żeby je zachować."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seus lembretes diários param nesse dia. Toque para mantê-los."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os teus lembretes diários param nesse dia. Toca para os manteres."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atunci se opresc și mementourile zilnice. Atinge ca să le păstrezi."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тогда же прекратятся ежедневные напоминания. Коснись, чтобы их сохранить."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denné pripomienky sa vtedy skončia. Ťukni, aby ti zostali."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takrat se ustavijo tudi dnevni opomniki. Tapni, da jih obdržiš."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dina dagliga påminnelser stoppar samtidigt. Tryck för att behålla dem."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "அப்போது உங்கள் தினசரி நினைவூட்டல்கள் நின்றுவிடும். அவற்றைத் தொடரத் தட்டுங்கள்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "అప్పుడు మీ రోజువారీ రిమైండర్లు ఆగిపోతాయి. వాటిని కొనసాగించడానికి నొక్కండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การแจ้งเตือนประจำวันจะหยุดไปด้วย แตะเพื่อให้ยังได้รับการแจ้งเตือนต่อ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günlük hatırlatmaların da o gün duruyor. Onları korumak için dokun."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тоді ж припиняться щоденні нагадування. Торкнись, щоб їх зберегти."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تب آپ کی روزانہ کی یاد دہانیاں بند ہو جائیں گی۔ انہیں جاری رکھنے کے لیے ٹیپ کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lời nhắc hàng ngày của bạn cũng dừng khi đó. Chạm để giữ lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "届时你的每日提醒也会停止。点按即可继续接收。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "屆時你的每日提醒也會停止。點一下即可繼續接收。"
+          }
+        }
+      }
+    },
+    "notification.plan_end.ended.title": {
+      "comment": "Push when a paid Pillie Plus plan set not to renew is about to end or has ended.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Pillie Plus ended today"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتهى اشتراكك في Pillie Plus اليوم"
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আজ আপনার Pillie Plus শেষ হয়েছে"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El teu Pillie Plus s’ha acabat avui"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus ti dnes skončilo"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit Pillie Plus sluttede i dag"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Pillie Plus ist heute zu Ende gegangen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Pillie Plus σου έληξε σήμερα"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu Pillie Plus terminó hoy"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus päättyi tänään"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton Pillie Plus a pris fin aujourd’hui"
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારું Pillie Plus આજે પૂરું થયું"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका Pillie Plus आज ख़त्म हो गया"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoj Pillie Plus danas je završio"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ma lejárt a Pillie Plus előfizetésed"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus kamu berakhir hari ini"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo Pillie Plus è terminato oggi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plusは今日で終了しました"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನಿಮ್ಮ Pillie Plus ಇಂದು ಮುಗಿದಿದೆ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오늘 Pillie Plus가 끝났어요"
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നിങ്ങളുടെ Pillie Plus ഇന്ന് അവസാനിച്ചു"
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुमचा Pillie Plus आज संपला"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus kamu tamat hari ini"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus sluttet i dag"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je Pillie Plus is vandaag geëindigd"
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆପଣଙ୍କ Pillie Plus ଆଜି ଶେଷ ହେଲା"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤੁਹਾਡਾ Pillie Plus ਅੱਜ ਖ਼ਤਮ ਹੋ ਗਿਆ"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twój Pillie Plus skończył się dziś"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu Pillie Plus terminou hoje"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O teu Pillie Plus terminou hoje"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus s-a încheiat azi"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus закончился сегодня"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus sa ti dnes skončilo"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoj Pillie Plus se je danes končal"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ditt Pillie Plus tog slut i dag"
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உங்கள் Pillie Plus இன்று முடிந்தது"
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ Pillie Plus ఈరోజు ముగిసింది"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus ของคุณสิ้นสุดวันนี้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus aboneliğin bugün bitti"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сьогодні завершився Pillie Plus"
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کا Pillie Plus آج ختم ہو گیا"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus của bạn kết thúc hôm nay"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的 Pillie Plus 今天结束了"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的 Pillie Plus 今天結束了"
+          }
+        }
+      }
+    },
+    "notification.plan_end.ended.body": {
+      "comment": "Push when a paid Pillie Plus plan set not to renew is about to end or has ended. %@ is her reminder time, e.g. 9:00 PM.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your %@ reminder is off now. Tap to turn it back on."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تذكيرك في %@ متوقف الآن. انقري لإعادة تشغيله."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "আপনার %@-এর রিমাইন্ডার এখন বন্ধ। আবার চালু করতে ট্যাপ করুন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El recordatori de les %@ ara està desactivat. Toca per tornar-lo a activar."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Připomínka v %@ je teď vypnutá. Klepni a znovu ji zapneš."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din påmindelse kl. %@ er slået fra nu. Tryk for at slå den til igen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Erinnerung um %@ ist jetzt aus. Tippe, um sie wieder einzuschalten."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η υπενθύμισή σου στις %@ είναι πλέον ανενεργή. Πάτα για να την ενεργοποιήσεις ξανά."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu recordatorio de las %@ está desactivado. Toca para volver a activarlo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muistutuksesi klo %@ on nyt pois päältä. Napauta, niin se palaa päälle."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton rappel de %@ est désactivé. Touche pour le réactiver."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "તમારું %@નું રિમાઇન્ડર હવે બંધ છે. તેને ફરી ચાલુ કરવા ટૅપ કરો."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका %@ वाला रिमाइंडर अब बंद है। उसे फिर से चालू करने के लिए टैप करें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoj podsjetnik u %@ sada je isključen. Dodirni da ga ponovno uključiš."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostantól nincs emlékeztető %@-kor. Koppints, és kapcsold vissza."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pengingatmu pukul %@ sekarang mati. Ketuk untuk menyalakannya lagi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il tuo promemoria delle %@ ora è disattivato. Tocca per riattivarlo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@のリマインダーは現在オフです。タップすると再びオンにできます。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ನಿಮ್ಮ %@ ಜ್ಞಾಪನೆ ಈಗ ಆಫ್ ಆಗಿದೆ. ಮತ್ತೆ ಆನ್ ಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 알림이 지금 꺼져 있어요. 탭해서 다시 켜세요."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "നിങ്ങളുടെ %@-നുള്ള റിമൈൻഡർ ഇപ്പോൾ ഓഫാണ്. വീണ്ടും ഓണാക്കാൻ ടാപ്പ് ചെയ്യൂ."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तुमचा %@ चा रिमाइंडर आता बंद आहे. तो पुन्हा सुरू करण्यासाठी टॅप करा."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peringatan pukul %@ kamu kini dimatikan. Ketik untuk menghidupkannya semula."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Påminnelsen din kl. %@ er av nå. Trykk for å slå den på igjen."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je herinnering van %@ staat nu uit. Tik om hem weer aan te zetten."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ଆପଣଙ୍କ %@ର ରିମାଇଣ୍ଡର୍ ଏବେ ବନ୍ଦ ଅଛି। ପୁଣି ଚାଲୁ କରିବାକୁ ଟ୍ୟାପ୍ କରନ୍ତୁ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ਤੁਹਾਡਾ %@ ਵਾਲਾ ਰਿਮਾਈਂਡਰ ਹੁਣ ਬੰਦ ਹੈ। ਇਸਨੂੰ ਮੁੜ ਚਾਲੂ ਕਰਨ ਲਈ ਟੈਪ ਕਰੋ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przypomnienie o %@ jest teraz wyłączone. Stuknij, aby znów je włączyć."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seu lembrete das %@ está desligado. Toque para ligar de novo."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O teu lembrete das %@ está desligado. Toca para o voltares a ligar."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mementoul tău de la %@ e oprit acum. Atinge ca să-l pornești din nou."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Напоминание в %@ теперь выключено. Коснись, чтобы снова его включить."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pripomienka o %@ je teraz vypnutá. Ťukni a znova ju zapneš."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tvoj opomnik ob %@ je zdaj izklopljen. Tapni, da ga spet vklopiš."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Din påminnelse kl. %@ är avstängd nu. Tryck för att slå på den igen."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "உங்கள் %@ நினைவூட்டல் இப்போது ஆஃப் ஆகியுள்ளது. மீண்டும் இயக்கத் தட்டுங்கள்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "మీ %@ రిమైండర్ ఇప్పుడు ఆఫ్‌లో ఉంది. మళ్లీ ఆన్ చేయడానికి నొక్కండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "การแจ้งเตือนเวลา %@ ของคุณปิดอยู่ตอนนี้ แตะเพื่อเปิดกลับมาอีกครั้ง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saat %@ hatırlatman artık kapalı. Yeniden açmak için dokun."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нагадування о %@ тепер вимкнено. Торкнись, щоб знову його ввімкнути."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آپ کی %@ والی یاد دہانی اب بند ہے۔ اسے دوبارہ آن کرنے کے لیے ٹیپ کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lời nhắc lúc %@ của bạn hiện đã tắt. Chạm để bật lại."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你 %@ 的提醒现已关闭。点按即可重新开启。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你 %@ 的提醒現已關閉。點一下即可重新開啟。"
+          }
+        }
+      }
+    },
+    "notification.plan_end.ended.blocker.body": {
+      "comment": "Push when a paid Pillie Plus plan set not to renew is about to end or has ended, for someone who also set up the app lock.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus ended, so your reminder and app lock are off. Tap to turn both back on."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انتهى اشتراكك في Pillie Plus، لذا توقف تذكيرك وحظر التطبيقات. انقري لإعادة تشغيلهما."
+          }
+        },
+        "bn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus শেষ, তাই আপনার রিমাইন্ডার আর অ্যাপ ব্লকিং বন্ধ। দুটোই আবার চালু করতে ট্যাপ করুন।"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus s’ha acabat, i el recordatori i el bloqueig d’apps estan desactivats. Toca per tornar-los a activar."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus skončilo, takže připomínka i blokování aplikací jsou vypnuté. Klepni a zapneš obojí."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus er slut, så din påmindelse og appblokering er slået fra. Tryk for at slå begge til igen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus ist vorbei, also sind Erinnerung und App-Sperre aus. Tippe, um beides wieder einzuschalten."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Pillie Plus έληξε, οπότε η υπενθύμιση και ο αποκλεισμός εφαρμογών σταμάτησαν. Πάτα για να τα ενεργοποιήσεις ξανά."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus terminó, así que tu recordatorio y el bloqueo de apps están desactivados. Toca para reactivar ambos."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus päättyi, joten muistutus ja sovellusesto ovat pois päältä. Napauta, niin molemmat palaavat."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus est terminé, donc ton rappel et le blocage d’apps sont désactivés. Touche pour réactiver les deux."
+          }
+        },
+        "gu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus પૂરું થયું, એટલે તમારું રિમાઇન્ડર અને ઍપ બ્લૉકિંગ બંધ છે. બંને ફરી ચાલુ કરવા ટૅપ કરો."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus ख़त्म होने से आपका रिमाइंडर और ऐप ब्लॉकिंग बंद हैं। दोनों को फिर से चालू करने के लिए टैप करें।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus je završio pa su podsjetnik i blokiranje aplikacija isključeni. Dodirni da uključiš oboje."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lejárt a Pillie Plus előfizetésed, így az emlékeztető és az appblokkolás is kikapcsolt. Koppints, és kapcsold vissza őket."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus sudah berakhir, jadi pengingat dan blokir aplikasi mati. Ketuk untuk menyalakan keduanya lagi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus è terminato, quindi promemoria e blocco app sono disattivati. Tocca per riattivarli entrambi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plusが終了したため、リマインダーとアプリブロックはオフです。タップすると両方を再びオンにできます。"
+          }
+        },
+        "kn": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus ಮುಗಿದಿದ್ದರಿಂದ ನಿಮ್ಮ ಜ್ಞಾಪನೆ ಮತ್ತು ಆ್ಯಪ್ ನಿರ್ಬಂಧ ಆಫ್ ಆಗಿವೆ. ಎರಡನ್ನೂ ಮತ್ತೆ ಆನ್ ಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus가 끝나서 알림과 앱 차단이 꺼졌어요. 탭해서 둘 다 다시 켜세요."
+          }
+        },
+        "ml": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus അവസാനിച്ചതിനാൽ നിങ്ങളുടെ റിമൈൻഡറും ആപ്പ് ബ്ലോക്കിംഗും ഓഫാണ്. രണ്ടും വീണ്ടും ഓണാക്കാൻ ടാപ്പ് ചെയ്യൂ."
+          }
+        },
+        "mr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus संपल्यामुळे तुमचा रिमाइंडर आणि ॲप ब्लॉकिंग बंद आहेत. दोन्ही पुन्हा सुरू करण्यासाठी टॅप करा."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus telah tamat, jadi peringatan dan sekatan apl dimatikan. Ketik untuk menghidupkan kedua-duanya semula."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus er over, så påminnelsen og appblokkeringen er av. Trykk for å slå på begge igjen."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus is voorbij, dus je herinnering en appblokkering staan uit. Tik om ze weer aan te zetten."
+          }
+        },
+        "or": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus ଶେଷ ହେବାରୁ ଆପଣଙ୍କ ରିମାଇଣ୍ଡର୍ ଓ ଆପ୍ ବ୍ଲକିଂ ବନ୍ଦ ଅଛି। ଦୁଇଟିଯାକ ପୁଣି ଚାଲୁ କରିବାକୁ ଟ୍ୟାପ୍ କରନ୍ତୁ।"
+          }
+        },
+        "pa": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus ਖ਼ਤਮ ਹੋਣ ਕਰਕੇ ਤੁਹਾਡਾ ਰਿਮਾਈਂਡਰ ਅਤੇ ਐਪ ਬਲੌਕਿੰਗ ਬੰਦ ਹਨ। ਦੋਵੇਂ ਮੁੜ ਚਾਲੂ ਕਰਨ ਲਈ ਟੈਪ ਕਰੋ।"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus się skończył, więc przypomnienie i blokowanie aplikacji są wyłączone. Stuknij, aby włączyć oba."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Pillie Plus terminou, então o lembrete e o bloqueio de apps estão desligados. Toque para ligar os dois de novo."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Pillie Plus terminou, por isso o lembrete e o bloqueio de apps estão desligados. Toca para os voltares a ligar."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus s-a încheiat, așa că mementoul și blocarea aplicațiilor sunt oprite. Atinge ca să le pornești pe amândouă."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus закончился, поэтому напоминание и блокировка приложений выключены. Коснись, чтобы включить их снова."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus sa skončilo, takže pripomienka aj blokovanie aplikácií sú vypnuté. Ťukni a zapneš obe."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus se je končal, zato sta opomnik in blokiranje aplikacij izklopljena. Tapni, da vklopiš oboje."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus är över, så din påminnelse och appblockering är avstängda. Tryck för att slå på båda igen."
+          }
+        },
+        "ta": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus முடிந்ததால் உங்கள் நினைவூட்டலும் ஆப் தடுப்பும் ஆஃப் ஆகியுள்ளன. இரண்டையும் மீண்டும் இயக்கத் தட்டுங்கள்."
+          }
+        },
+        "te": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus ముగిసినందున మీ రిమైండర్, యాప్ బ్లాకింగ్ ఆఫ్ అయ్యాయి. రెండింటినీ మళ్లీ ఆన్ చేయడానికి నొక్కండి."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus สิ้นสุดแล้ว การแจ้งเตือนและการบล็อกแอปจึงปิดอยู่ แตะเพื่อเปิดทั้งสองอย่างอีกครั้ง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus bitti, bu yüzden hatırlatman ve uygulama engelleme kapalı. İkisini de yeniden açmak için dokun."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus завершився, тож нагадування й блокування застосунків вимкнено. Торкнись, щоб увімкнути обидва."
+          }
+        },
+        "ur": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus ختم ہونے سے آپ کی یاد دہانی اور ایپ بلاکنگ بند ہیں۔ دونوں دوبارہ آن کرنے کے لیے ٹیپ کریں۔"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus đã kết thúc nên lời nhắc và chặn ứng dụng đều đã tắt. Chạm để bật lại cả hai."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus 已结束，你的提醒和应用屏蔽都已关闭。点按即可全部重新开启。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pillie Plus 已結束，你的提醒和 App 封鎖都已關閉。點一下即可全部重新開啟。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

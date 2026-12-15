@@ -6,6 +6,8 @@ import Foundation
 enum SettingsPendingDestination {
     case reminderSound
     case missedDose
+    /// Apple's subscription sheet, from the plan-end warning.
+    case manageSubscription
 
     private(set) static var pending: SettingsPendingDestination?
 
