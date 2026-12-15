@@ -19,12 +19,9 @@ shot home-card-with-the-can
 # The Garden group sits above More, near the foot of the page.
 tap --label Settings
 wait id settingsLanguageRow 10
-# Two swipes: with the missed dose notice on, the HELP group makes the page longer, and a
-# third swipe would carry the Garden group up under the large title.
-swipe --start-x 200 --start-y 650 --end-x 200 --end-y 250 --duration 0.6
-swipe --start-x 200 --start-y 650 --end-x 200 --end-y 250 --duration 0.6
-sleep 1
-wait id settingsGardenWatersItselfToggle 10
+# A counted number of swipes put the group under the large title each time the page above it
+# changed length, so the runner scrolls until the switch sits in the middle of the screen.
+reveal id settingsGardenWatersItselfToggle
 expect id settingsGardenShowToggle
 expect text "A check-in waters the garden for you."
 expect text "Off hides it from Home and the tabs. Seeds keep adding up."
