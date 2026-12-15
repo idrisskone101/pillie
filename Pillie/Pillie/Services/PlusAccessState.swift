@@ -15,6 +15,8 @@ struct PlusAccessState: Equatable {
     var hasEntitlement: Bool
     /// The persisted Reverse Trial grant moment, if one was ever granted.
     var trialGrantDate: Date?
+    /// The time zone the trial was granted in, when it was recorded.
+    var trialGrantZone: String? = nil
     /// Pack rhythm the clock walks: a ledger-backed trial's saved snapshot,
     /// every calendar day on an install from ENG-242 on.
     var schedule: ActiveDaySchedule = .everyCalendarDay
@@ -28,6 +30,7 @@ struct PlusAccessState: Equatable {
         trialGrantDate.map {
             ReverseTrialClock(
                 grantDate: $0,
+                grantZone: trialGrantZone,
                 schedule: schedule,
                 lived: trialLivedDays,
                 fullDays: trialLength.fullDays

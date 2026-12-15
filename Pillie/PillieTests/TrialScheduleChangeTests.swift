@@ -287,6 +287,36 @@ final class TrialScheduleChangeTests: XCTestCase {
         )
     }
 
+    func testAGrantKeepsItsDateWhenThePhoneChangesZone() {
+        // Granted at 11 PM on 1 July in Toronto, already 2 July in London. After the
+        // flight the trial still ends as 16 July begins.
+        NSTimeZone.default = TimeZone(identifier: "America/Toronto")!
+        let manager = SubscriptionManager.shared
+        let store = InMemoryTrialGrantStore()
+        manager.setTrialGrantStoreForTesting(store)
+        XCTAssertNil(manager.trialGrantZone)
+
+        XCTAssertTrue(manager.grantReverseTrial(now: local(7, 1, 23)))
+        XCTAssertEqual(store.loadGrantZone(), "America/Toronto")
+
+        NSTimeZone.default = TimeZone(identifier: "Europe/London")!
+        XCTAssertEqual(
+            PlusAccessMirror.validUntil(state: manager.plusAccessState, calendar: .current),
+            local(7, 16, 0)
+        )
+    }
+
+    func testAGrantFromBeforeTheZoneWasKeptTakesTheZoneItIsReadIn() {
+        NSTimeZone.default = TimeZone(identifier: "America/Toronto")!
+        let store = InMemoryTrialGrantStore()
+        store.saveGrantDate(local(7, 1, 23))
+
+        SubscriptionManager.shared.setTrialGrantStoreForTesting(store)
+
+        XCTAssertEqual(store.loadGrantZone(), "America/Toronto")
+        XCTAssertEqual(SubscriptionManager.shared.trialGrantZone, "America/Toronto")
+    }
+
     // MARK: - Helpers
 
     @discardableResult
