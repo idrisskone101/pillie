@@ -57,6 +57,14 @@ struct HonestPaywallScreen: View {
         return snapshot
     }
 
+    private var letsOutOnPlus: Bool {
+        board.chrome.letsOutOnPlus(
+            hasEntitlement: subscriptionManager.hasEntitlement,
+            isBusy: isPurchasing || isRestoring,
+            showsSuccess: success != nil
+        )
+    }
+
     var body: some View {
         ZStack {
             // Behind every layer, so the pink holds still while one fades into the next.
@@ -87,13 +95,8 @@ struct HonestPaywallScreen: View {
             guard open != nil, isReadyForWinbackOpen else { return }
             consumeWinbackOpen()
         }
-        .onChange(of: subscriptionManager.hasEntitlement) { _, hasEntitlement in
-            guard board.chrome.letsOutOnPlus(
-                hasEntitlement: hasEntitlement,
-                isBusy: isPurchasing || isRestoring,
-                showsSuccess: success != nil
-            ) else { return }
-            presentSuccess(.restored)
+        .onChange(of: letsOutOnPlus) { _, letsOut in
+            if letsOut { presentSuccess(.restored) }
         }
         .paywallAlert($activeAlert, surface: surface, onRetryRestore: restorePurchases)
         .task(id: success) {
