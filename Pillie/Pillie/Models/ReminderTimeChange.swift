@@ -24,14 +24,20 @@ struct ReminderTimeChange: Codable, Equatable {
     let previous: Time
     /// The time `firstNewDay` opens at. When the live dose was late at the change,
     /// it is the later of the two times, so that dose's window cannot close early.
+    /// When the new time had already passed that day, it is the time the day was
+    /// going to open at.
     let transition: Time
+    /// The time `firstNewDay` was going to open at before any edit made during this
+    /// live day. Absent on changes saved before this was recorded.
+    var scheduled: Time?
 
     /// The same change with `firstNewDay` kept on its date after a time zone change.
     func moved(writtenIn identifier: String?) -> ReminderTimeChange {
         ReminderTimeChange(
             firstNewDay: StoredDay.day(of: firstNewDay, writtenIn: identifier),
             previous: previous,
-            transition: transition
+            transition: transition,
+            scheduled: scheduled
         )
     }
 
@@ -49,16 +55,21 @@ struct ReminderTimeChange: Codable, Equatable {
         guard let firstNewDay = calendar.date(byAdding: .day, value: 1, to: liveDay) else { return nil }
         let livedTime = before.time(on: liveDay)
         // Before today's reminder the live day is yesterday, so the first new day is
-        // today. A new time today has already passed would open it in the past, late
-        // at once and with no reminder. That day keeps the time it was going to open at.
-        let opensInThePast = DoseWindow.reminder(
-            for: firstNewDay, hour: new.hour, minute: new.minute, calendar: calendar
-        ).map { $0 <= now } ?? false
-        let opening = opensInThePast ? before.time(on: firstNewDay) : new
+        // today. A new time that today has already passed would open it in the past,
+        // late at once and with no reminder. That day keeps the time it was going to
+        // open at before these edits, or failing that the time it opens at now.
+        func isPast(_ time: Time) -> Bool {
+            DoseWindow.reminder(for: firstNewDay, hour: time.hour, minute: time.minute, calendar: calendar)
+                .map { $0 <= now } ?? false
+        }
+        let standing = before.time(on: firstNewDay)
+        let scheduled = (pending?.firstNewDay == firstNewDay ? pending?.scheduled : nil) ?? standing
+        let opening = !isPast(new) ? new : isPast(scheduled) ? standing : scheduled
         return ReminderTimeChange(
             firstNewDay: firstNewDay,
             previous: livedTime,
-            transition: liveDoseIsLate(liveDay, before) ? max(livedTime, opening) : opening
+            transition: liveDoseIsLate(liveDay, before) ? max(livedTime, opening) : opening,
+            scheduled: scheduled
         )
     }
 }

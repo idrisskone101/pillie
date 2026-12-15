@@ -140,6 +140,41 @@ final class ReminderTimeChangeTests: XCTestCase {
         XCTAssertEqual(store.doseStanding(on: day("2026-05-10")), .upcoming)
     }
 
+    /// Stepping down through times still ahead to one already passed: 10 PM, then 6 PM,
+    /// then 10 AM, all at 3 PM. Pill 10 opens at 10 PM, the time it had before the edits,
+    /// not at 6 PM, a time she only passed through.
+    func testSteppingDownToAPassedTimeKeepsTheTimeBeforeTheEdits() throws {
+        let store = try makeStore(now: at("2026-05-10", 15), reminderHour: 22)
+        store.markTodayAsTaken()
+
+        ScheduleCriticalSettingChange.saveSettingsReminderTime(store: store, hour: 18, minute: 0)
+        ScheduleCriticalSettingChange.saveSettingsReminderTime(store: store, hour: 10, minute: 0)
+        setNow(at("2026-05-10", 18, 1), store)
+
+        XCTAssertEqual(store.today, day("2026-05-09"))
+
+        setNow(at("2026-05-10", 22, 1), store)
+
+        XCTAssertEqual(store.today, day("2026-05-10"))
+    }
+
+    /// The reminder for a day that kept its old time fires at that time.
+    func testTheReminderForADayThatKeptItsTimeFiresThen() throws {
+        let store = try makeStore(now: at("2026-05-10", 15), reminderHour: 22)
+        store.markTodayAsTaken()
+        ScheduleCriticalSettingChange.saveSettingsReminderTime(store: store, hour: 10, minute: 0)
+
+        let requests = KeptNotificationManager.make(hasBlockerSetup: false)
+            .managedRequestSummariesForTesting(store: store, now: at("2026-05-10", 15))
+        func base(_ iso: String) -> Int? {
+            requests.first { $0.dueDayEpoch == Int(day(iso).timeIntervalSince1970) && $0.requestKind == "base" }?
+                .dateComponents.hour
+        }
+
+        XCTAssertEqual(base("2026-05-10"), 22)
+        XCTAssertEqual(base("2026-05-11"), 10)
+    }
+
     /// The reminder for the day after a late dose fires at the time its window opens.
     func testTheReminderAfterALateDoseFiresWhenItsWindowOpens() throws {
         let store = try makeStore(now: at("2026-05-10", 21), reminderHour: 22)
