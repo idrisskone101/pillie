@@ -407,6 +407,14 @@ final class AnalyticsManager: AnalyticsTracking {
 
   func track(
     _ event: AnalyticsEvent,
+    reviewMoment: ReviewAsk.Moment,
+    isPlus: Bool?
+  ) {
+    capture(event, payload: AnalyticsPayload(.isPlus(isPlus), .reviewMoment(reviewMoment)))
+  }
+
+  func track(
+    _ event: AnalyticsEvent,
     blockerSetupSurface: AnalyticsBlockerSetupSurface,
     result: AnalyticsResult?,
     hasBlockingSelection: Bool?,
@@ -918,6 +926,13 @@ protocol AnalyticsTracking {
     isPlus: Bool?
   )
 
+  /// Apple's review prompt asked at one of the review ask's moments (ADR 0010).
+  func track(
+    _ event: AnalyticsEvent,
+    reviewMoment: ReviewAsk.Moment,
+    isPlus: Bool?
+  )
+
   /// The Trial-End extend offer card (ENG-172). Always `source: trial_end`;
   /// `extendOffering` is the RevenueCat offering that served the card (ENG-325).
   func track(
@@ -1029,6 +1044,14 @@ extension AnalyticsTracking {
   func track(
     _ event: AnalyticsEvent,
     streakChange: StreakChangeReport.Change,
+    isPlus: Bool?
+  ) {
+    trackLegacy(event, isPlus: isPlus)
+  }
+
+  func track(
+    _ event: AnalyticsEvent,
+    reviewMoment: ReviewAsk.Moment,
     isPlus: Bool?
   ) {
     trackLegacy(event, isPlus: isPlus)
@@ -1420,10 +1443,11 @@ enum AnalyticsEvent: String, CaseIterable {
   case plusUpsellViewed = "plus_upsell_viewed"
   case plusUpsellDismissed = "plus_upsell_dismissed"
   case plusUpsellUpgradeTapped = "plus_upsell_upgrade_tapped"
-  case reviewPromptShown = "review_prompt_shown"
-  case reviewPromptPositiveTapped = "review_prompt_positive_tapped"
-  case reviewPromptNegativeTapped = "review_prompt_negative_tapped"
-  case reviewPromptDismissed = "review_prompt_dismissed"
+  /// Pillie called Apple's review prompt on its own. `moment` carries which one
+  /// (gift_claimed | early_streak | first_seed). Apple decides whether it shows.
+  case reviewRequested = "review_requested"
+  /// The Rate Pillie link, from `settings` or `whats_new`.
+  case ratePillieTapped = "rate_pillie_tapped"
   case openLineSuggestionTapped = "open_line_suggestion_tapped"
   case openLineIssueReportTapped = "open_line_issue_report_tapped"
   /// The blocking rehearsal on the onboarding blocking step. `step` carries the
@@ -1482,6 +1506,7 @@ enum AnalyticsSource: String {
   /// The trial-end wall opened from a win-back push tap (ENG-173).
   case winback
   case earlyGift = "early_gift"
+  case whatsNew = "whats_new"
 }
 
 /// How a win-back push (ENG-173) rides an event.
@@ -1687,6 +1712,7 @@ enum AnalyticsField {
   case todayAnswer(TodayPillPick.Answer?)
   case reminderPassed(Bool?)
   case streakChange(StreakChangeReport.Change?)
+  case reviewMoment(ReviewAsk.Moment?)
   case extendSource(TrialEndExtendTrigger?)
   case extendOffering(String?)
   case winback(AnalyticsWinback?)
@@ -1753,6 +1779,7 @@ enum AnalyticsField {
       set("from", change?.from)
       set("to", change?.to)
       set("reason", change?.reason.rawValue)
+    case .reviewMoment(let moment): set("moment", moment?.rawValue)
     case .extendSource(let trigger): set("extend_source", trigger?.rawValue)
     case .extendOffering(let offering): set("offering_id", offering)
     case .winback(let winback):

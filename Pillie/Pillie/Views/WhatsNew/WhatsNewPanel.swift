@@ -16,6 +16,7 @@ struct WhatsNewPanel: View {
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.openURL) private var openURL
     @State private var appeared = false
     @State private var scrolls = false
     @State private var sheetHeight: CGFloat = 360
@@ -57,6 +58,8 @@ struct WhatsNewPanel: View {
                     }
                     // Scrolled words stop at the status bar instead of sliding behind the clock.
                     .clipped()
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("whatsNewScrolls")
                     .onAppear { scrolls = true }
                 }
             }
@@ -73,10 +76,10 @@ struct WhatsNewPanel: View {
     private func page(width: CGFloat, compact: Bool) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             intro(compact: compact)
-                .padding(.top, 14)
+                .padding(.top, 8)
                 .modifier(FadeInUp(appeared: appeared, delay: 0))
             blocks(width: width, compact: compact)
-                .padding(.top, 18)
+                .padding(.top, 16)
         }
         .padding(.horizontal, PillieTheme.screenHorizontalPadding)
         // Four tiles and a note fit an iPhone 17 Pro without scrolling at this, not at 22.
@@ -187,7 +190,7 @@ struct WhatsNewPanel: View {
                 intro(compact: false)
                     .modifier(FadeInUp(appeared: appeared, delay: 0))
                 notesTile(order: 0)
-                closeButton
+                closeControls
             }
             .padding(.horizontal, PillieTheme.screenHorizontalPadding)
             .padding(.top, 30)
@@ -222,12 +225,34 @@ struct WhatsNewPanel: View {
         .accessibilityAddTraits(.isHeader)
     }
 
+    /// Trimmed for the Rate Pillie link; the page's top paddings gave up 8 pt for the gap above it, so
+    /// four tiles and a note still fit without scrolling.
     private var footer: some View {
-        closeButton
+        closeControls
             .padding(.horizontal, PillieTheme.screenHorizontalPadding)
-            .padding(.top, 12)
-            .padding(.bottom, 30)
+            .padding(.top, 6)
+            .padding(.bottom, 12)
             .background(PillieTheme.bg)
+    }
+
+    /// Continue or Done, and the quiet Rate Pillie link under it, with room to breathe between.
+    private var closeControls: some View {
+        VStack(spacing: 8) {
+            closeButton
+            Button {
+                ProductAnalyticsTelemetry.live.ratePillieTapped(source: .whatsNew)
+                openURL(PillieAppStore.writeReviewURL)
+            } label: {
+                Text(string("global.action.rate_pillie"))
+                    .font(.pillie(14, weight: .semibold))
+                    .foregroundStyle(PillieTheme.textMuted)
+                    .padding(.vertical, 4)
+                    .padding(.horizontal, 20)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("whatsNewRatePillie")
+        }
     }
 
     private var closeButton: some View {

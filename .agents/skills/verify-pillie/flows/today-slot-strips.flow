@@ -18,22 +18,6 @@ openurl "pillie://debug/plus-home?lang=ja"
 wait label "アプリブロックが未設定です" 15
 shot blocking-setup-ja
 
-# Review prompt, once the blocking strip above it is closed.
-openurl "pillie://debug/review-prompt?lang=en"
-wait id homeBlockingStatusCard 15
-tap --id homeBlockingStatusCardDismiss
-gone id homeBlockingStatusCard 10
-wait id homeReviewPromptCard 15
-expect id homeReviewPromptCardPositive
-expect id homeReviewPromptCardNegative
-shot review-en
-openurl "pillie://debug/fixed-now?at=off&lang=de"
-wait text "Magst du Pillie?" 15
-shot review-de
-openurl "pillie://debug/fixed-now?at=off&lang=ja"
-wait id homeReviewPromptCard 15
-shot review-ja
-
 # Plus setup wins over blocking setup during the trial.
 openurl "pillie://debug/trial-activation-hub?state=unconfigured&lang=en"
 wait id plusSetupStrip 15

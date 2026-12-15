@@ -32,7 +32,7 @@ In a flow: `openurl pillie://debug/<path>?lang=en`. The runner accepts the iOS "
 | `/honest-paywall?board=duringTrial\|settingsFree\|trialEndedReturningHard\|trialEndedReturningLegacy` | One paywall board |
 | `/update-trial-announcement` | Onboarded free user; the next launch shows the trial announcement |
 | `/whats-new?version=3.0\|off&seen=clear\|<v>&release=<name>&button=done` | What's New: run as that app version (relaunch), set the last seen version, or put a panel up now (`launch`, `two`, `single-notes`, `single`, `notes`, `five`, `six`, `plus`). See `features/whats-new.md`. |
-| `/review-prompt` | Home with the review prompt card eligible |
+| `/review-ask?streak=N&plus=1&asked=early_streak:13,first_seed:3&thanked=1` | Arms the review ask in a Debug build until relaunch and rewrites its ledger: which moments asked how many days ago, and whether the gift's thank-you closed. `streak=N` also lands on Home as an onboarded pill user with N days taken and today due (free unless `plus=1`). The invisible `#reviewAskDebug` marker names what the last calm moment did. See `features/today.md`. |
 | `/intervention-seed?count=N` | N fake shield intercepts (the shield itself never shows on a simulator) |
 | `/routine-day?method=patch\|ring&day=N` | Onboarded Plus user on a fresh 21 + 7 patch or ring routine at cycle day N (1 to 28), earlier tasks logged, no start-day grace. Pair with `/fixed-now` to cross days. |
 | `/pill-pack?active=N&break=N&kind=sugar\|none&day=N` | Onboarded Plus pill user on any pill pack (a preset when it matches one, else custom), at cycle day `day` with earlier days backfilled as taken. `kind=none` makes the break pill-free. Pair with `/fixed-now` for stable dates. |
@@ -59,7 +59,7 @@ Home `#developerMenuAvatarButton`, or Settings `#settingsDeveloperMenuRow`, open
 - Pack: `missedRecentDays`, `packComplete`, `marketingCalendar`
 - Trial, new user: `trialActive`, `trialEveOfBreak`, `trialMidBreak`, `trialLastDay`, `trialExpiredNewUserBlocker`, `trialExpiredNewUserReminder`, `trialExpiredNewUserSuccess`, `trialExpiredNewUserRollback`, `trialExpiredNewUserReturning`
 - Trial, grandfathered: `trialExpiredGrandfatherBlocker`, `trialExpiredGrandfatherReminder`, `trialExpiredGrandfatherReturning`
-- Other: `plusSubscriber`, `existingUserTrialAnnouncement`, `reviewPrompt`, `clearTrial`
+- Other: `plusSubscriber`, `existingUserTrialAnnouncement`, `reviewAsk`, `clearTrial`
 
 ## Defaults before launch
 

@@ -43,17 +43,6 @@ struct HomeSlot: View {
                 }
             )
             .onAppear { ProductAnalyticsTelemetry.live.homeBlockingCardViewed() }
-        case .reviewPrompt(let content):
-            ReviewPromptCard(
-                content: content,
-                onPositive: { onAction(.reviewPositive) },
-                onNegative: { onAction(.reviewNegative) },
-                onDismiss: {
-                    ProductAnalyticsTelemetry.live.reviewPromptDismissed()
-                    onAction(.reviewDismiss)
-                }
-            )
-            .onAppear { onAction(.reviewShown) }
         }
     }
 }
