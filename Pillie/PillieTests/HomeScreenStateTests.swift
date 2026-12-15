@@ -17,9 +17,17 @@ struct HomeStripTests {
     private static let protectionOff = ProtectionOffCardContent(title: "Off", detail: "Saved", ctaTitle: "Turn Plus on")
     private static let review = ReviewPromptCardContent(headline: "Enjoying?", body: "So far?", positiveTitle: "Yes", negativeTitle: "No")
 
+    private static let travel = ReminderTravelNotice(
+        fromIdentifier: "Asia/Tokyo",
+        previous: ReminderTimeChange.Time(hour: 8, minute: 0),
+        current: ReminderTimeChange.Time(hour: 15, minute: 0),
+        at: Date(timeIntervalSince1970: 0)
+    )
+
     /// The ticket's order, top wins (ENG-264).
     private static let order: [HomeStrip] = [
         .remindersOff,
+        .reminderTravel(travel),
         .plusSetup(setup),
         .blockingSetup(blocking),
         .protectionOff(protectionOff),
@@ -29,6 +37,7 @@ struct HomeStripTests {
     private static func first(applying strips: [HomeStrip]) -> HomeStrip? {
         HomeStrip.first(
             remindersOff: strips.contains(.remindersOff),
+            reminderTravel: strips.contains(.reminderTravel(travel)) ? travel : nil,
             plusSetup: strips.contains(.plusSetup(setup)) ? setup : nil,
             blockingSetup: strips.contains(.blockingSetup(blocking)) ? blocking : nil,
             protectionOff: strips.contains(.protectionOff(protectionOff)) ? protectionOff : nil,

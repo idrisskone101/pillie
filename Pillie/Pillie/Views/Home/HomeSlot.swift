@@ -14,6 +14,12 @@ struct HomeSlot: View {
         switch strip {
         case .remindersOff:
             RemindersOffStrip()
+        case .reminderTravel(let notice):
+            ReminderTravelStrip(
+                notice: notice,
+                onOpen: { onAction(.openReminderTravel) },
+                onDismiss: { onAction(.reminderTravelDismiss) }
+            )
         case .earlyGift(let content):
             EarlyGiftStrip(content: content) {
                 ProductAnalyticsTelemetry.live.earlyGiftRowTapped()

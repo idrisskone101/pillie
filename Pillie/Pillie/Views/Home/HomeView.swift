@@ -44,6 +44,7 @@ struct HomeView: View {
     @State private var showTrialStatusSheet = false
     @State private var showTrialKeepPlusPaywall = false
     @State private var showPlusSetup = false
+    @State private var reminderTravelSheet: ReminderTravelNotice?
     @State private var showEarlyGift = false
     @State private var trialEndPaywallPresentation = TrialEndPaywallPresentationState()
     #if DEBUG
@@ -369,6 +370,7 @@ struct HomeView: View {
             streak: store.currentStreak,
             strip: HomeStrip.first(
                 remindersOff: store.firstReminderHandoff == .remindersOff,
+                reminderTravel: store.reminderTravelNotice.flatMap { $0.isFresh(at: PillieClock.now) ? $0 : nil },
                 earlyGift: earlyGiftContent,
                 plusSetup: plusSetupProgress.showsStrip(
                     inTrial: trialPresentation != nil,
@@ -592,6 +594,20 @@ struct HomeView: View {
                 onFinish: { showEarlyGift = false }
             )
         }
+        .sheet(item: $reminderTravelSheet) { notice in
+            ReminderTravelSheet(notice: notice, showsHoursApart: store.pack.method == .pill) { earlier in
+                reminderTravelSheet = nil
+                withAnimation(unifiedStateTransition) {
+                    if let earlier {
+                        ScheduleCriticalSettingChange.saveSettingsReminderTime(
+                            store: store, hour: earlier.hour, minute: earlier.minute
+                        )
+                    }
+                    store.dismissReminderTravelNotice()
+                }
+            }
+            .presentationDragIndicator(.hidden)
+        }
         .sheet(isPresented: $showPlusSetup) {
             PlusSetupSheet(opening: .opening(for: plusSetupProgress))
                 .presentationDragIndicator(.hidden)
@@ -726,6 +742,12 @@ struct HomeView: View {
 
     private func handleStripAction(_ action: HomeStrip.Action) {
         switch action {
+        case .openReminderTravel:
+            reminderTravelSheet = store.reminderTravelNotice
+        case .reminderTravelDismiss:
+            withAnimation(unifiedStateTransition) {
+                store.dismissReminderTravelNotice()
+            }
         case .openEarlyGift:
             showEarlyGift = true
         case .openPlusSetup:
