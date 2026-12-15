@@ -12,6 +12,8 @@ enum HonestPaywallBoardResolver {
         trialStats: TrialEndOwnStats?,
         plants: GrowingPlants? = nil,
         gardenIsOn: Bool = GardenSwitch.isOn,
+        concept: PaywallConcept = .control,
+        method: ContraceptiveMethod,
         calendar: Calendar,
         now: Date,
         locale: Locale,
@@ -31,6 +33,8 @@ enum HonestPaywallBoardResolver {
         )
         // Legacy terms keep today's story: the garden is named only where Plus is the way back to it.
         let plants = terms == .hardPaywall ? plants : nil
+        let takesConcept = terms == .hardPaywall
+        let concept = takesConcept ? concept : .control
 
         if let clock = access.trialClock, clock.isActive(calendar: calendar, now: now) {
             return HonestPaywallBoard(
@@ -39,8 +43,10 @@ enum HonestPaywallBoardResolver {
                     displayedDaysRemaining: clock.displayedDaysRemaining(calendar: calendar, now: now),
                     plants: plants,
                     gardenIsOn: gardenIsOn && terms == .hardPaywall,
+                    concept: concept,
                     locale: locale
-                ))
+                )),
+                takesConcept: takesConcept
             )
         }
 
@@ -52,8 +58,11 @@ enum HonestPaywallBoardResolver {
                     terms: terms,
                     plants: plants,
                     gardenIsOn: gardenIsOn,
+                    concept: concept,
+                    method: method,
                     locale: locale
-                ))
+                )),
+                takesConcept: takesConcept
             )
         }
 

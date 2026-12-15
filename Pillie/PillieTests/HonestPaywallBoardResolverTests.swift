@@ -32,6 +32,8 @@ struct HonestPaywallBoardResolverTests {
         entry: PaywallEntryPoint,
         trialStats: TrialEndOwnStats? = nil,
         plants: GrowingPlants? = nil,
+        concept: PaywallConcept = .control,
+        method: ContraceptiveMethod = .pill,
         now: Date,
         termsCohort: TrialTermsCohort? = nil
     ) -> HonestPaywallBoard? {
@@ -41,6 +43,8 @@ struct HonestPaywallBoardResolverTests {
             trialStats: trialStats,
             plants: plants,
             gardenIsOn: true,
+            concept: concept,
+            method: method,
             calendar: calendar,
             now: now,
             locale: english,
@@ -252,6 +256,64 @@ struct HonestPaywallBoardResolverTests {
         }
         #expect(board(.sown(6))?.moment == .trialEnded(.legacy))
         #expect(board(.sown(6)) == board(nil))
+    }
+
+    private func review(_ board: HonestPaywallBoard?) -> PaywallReview? {
+        switch board?.story {
+        case .duringTrial(let story): story.review
+        case .trialEnded(let story): story.review
+        case .settingsFree, nil: nil
+        }
+    }
+
+    @Test(arguments: [PaywallEntryPoint.trialStatus, .trialEndAutoPresent])
+    func `The reviews concept adds only a review to a hard-terms board`(entry: PaywallEntryPoint) {
+        func board(_ concept: PaywallConcept) -> HonestPaywallBoard? {
+            resolve(
+                grant: date(2026, 8, 14, 0),
+                entry: entry,
+                concept: concept,
+                now: entry == .trialStatus ? date(2026, 8, 20) : date(2026, 8, 29),
+                termsCohort: .postCutover
+            )
+        }
+        #expect(board(.control)?.takesConcept == true)
+        #expect(board(.reviews)?.takesConcept == true)
+        #expect(review(board(.control)) == nil)
+        #expect(review(board(.reviews)) != nil)
+        #expect(board(.reviews)?.moment == board(.control)?.moment)
+    }
+
+    @Test func `The trial-end review follows her method`() {
+        func quote(_ method: ContraceptiveMethod) -> String? {
+            review(resolve(
+                grant: date(2026, 8, 14, 0),
+                entry: .trialEndAutoPresent,
+                concept: .reviews,
+                method: method,
+                now: date(2026, 8, 29),
+                termsCohort: .postCutover
+            ))?.quote
+        }
+        #expect(quote(.pill)?.contains("my pill") == true)
+        #expect(quote(.patch)?.contains("my pill") == false)
+        #expect(quote(.ring)?.contains("my pill") == false)
+    }
+
+    @Test(arguments: [PaywallEntryPoint.trialStatus, .trialEndAutoPresent, .settingsSubscription])
+    func `The reviews concept leaves legacy and settings boards alone`(entry: PaywallEntryPoint) {
+        func board(_ concept: PaywallConcept) -> HonestPaywallBoard? {
+            resolve(
+                grant: entry == .settingsSubscription ? nil : date(2026, 7, 10, 9),
+                entry: entry,
+                concept: concept,
+                now: entry == .trialEndAutoPresent ? date(2026, 8, 29) : date(2026, 7, 20),
+                termsCohort: entry == .settingsSubscription ? .postCutover : .preCutover
+            )
+        }
+        #expect(board(.reviews) != nil)
+        #expect(board(.reviews) == board(.control))
+        #expect(board(.reviews)?.takesConcept == false)
     }
 
     @Test func `Free user resolves to the Get Plus story`() {

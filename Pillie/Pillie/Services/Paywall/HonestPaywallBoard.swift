@@ -8,6 +8,8 @@ import Foundation
 struct HonestPaywallBoard: Equatable {
     let moment: HonestPaywallMoment
     let story: ClassicPaywallStory
+    /// The paywall_concept_v1 test can change this board, so viewing it counts as exposure.
+    var takesConcept = false
 
     var chrome: HonestPaywallChrome { moment.chrome }
     var ctaVerb: PaywallCTAVerb { moment.ctaVerb }

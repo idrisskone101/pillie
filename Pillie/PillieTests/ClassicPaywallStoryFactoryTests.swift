@@ -206,6 +206,43 @@ struct ClassicPaywallStoryFactoryTests {
         #expect(story.body == .aside("pick up where you left off"))
     }
 
+    @Test(arguments: [
+        (ContraceptiveMethod.pill, "paywall.review.reminders"),
+        (.patch, "paywall.review.trial"),
+        (.ring, "paywall.review.trial"),
+    ])
+    func `The hard wall quotes a review that fits her method`(method: ContraceptiveMethod, quoteKey: String) {
+        for stats in [TrialEndOwnStats.none, record] {
+            let story = ClassicPaywallStoryFactory.trialEnded(
+                stats: stats, terms: .hardPaywall, concept: .reviews, method: method, locale: english
+            )
+            #expect(story.review == PaywallReview(quote: commerce(quoteKey), source: "5-star review on the App Store"))
+        }
+    }
+
+    @Test func `During trial the review is the trial one`() {
+        let story = ClassicPaywallStoryFactory.duringTrial(displayedDaysRemaining: 6, concept: .reviews, locale: english)
+        #expect(story.review == PaywallReview(
+            quote: "Within just 10 days of my free trial, I was already convinced that I would be getting a membership.",
+            source: "5-star review on the App Store"
+        ))
+    }
+
+    @Test func `Control and legacy terms show no review`() {
+        let trial = ClassicPaywallStoryFactory.duringTrial(displayedDaysRemaining: 6, concept: .control, locale: english)
+        #expect(trial.review == nil)
+        for stats in [TrialEndOwnStats.none, record] {
+            let control = ClassicPaywallStoryFactory.trialEnded(
+                stats: stats, terms: .hardPaywall, concept: .control, locale: english
+            )
+            let legacy = ClassicPaywallStoryFactory.trialEnded(
+                stats: stats, terms: .legacy, concept: .reviews, locale: english
+            )
+            #expect(control.review == nil)
+            #expect(legacy.review == nil)
+        }
+    }
+
     @Test func `German reads the restored classic translation`() {
         let story = ClassicPaywallStoryFactory.trialEnded(
             stats: .none,

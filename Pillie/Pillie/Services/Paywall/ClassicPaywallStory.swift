@@ -19,6 +19,7 @@ struct ClassicPaywallTrialActiveStory: Equatable {
     let daysRemaining: Int
     let daysStampText: String
     let plusList: ClassicPaywallPlusList
+    let review: PaywallReview?
 }
 
 enum ClassicPaywallTrialEndedBody: Equatable {
@@ -38,6 +39,7 @@ struct ClassicPaywallTrialEndedStory: Equatable {
     let subtitle: String
     let body: ClassicPaywallTrialEndedBody
     let plusList: ClassicPaywallPlusList
+    let review: PaywallReview?
 }
 
 struct ClassicPaywallSettingsStory: Equatable {
@@ -55,6 +57,12 @@ enum ClassicPaywallPlusList: Equatable {
     /// The full "Included in Plus" list. Legacy terms keep free daily
     /// reminders, so the highlight rows would be untrue there.
     case included
+}
+
+/// A real App Store review. It never names the reviewer.
+struct PaywallReview: Equatable {
+    let quote: String
+    let source: String
 }
 
 struct ClassicPaywallStatTile: Equatable {
