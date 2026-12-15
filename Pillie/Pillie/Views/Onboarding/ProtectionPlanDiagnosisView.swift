@@ -187,11 +187,8 @@ struct ProtectionPlanDiagnosisView: View {
     /// Awaits the offerings fetch (coalesced with the onAppear prefetch by
     /// RevenueCat), but never longer than `maxSeconds`.
     private func waitForOfferings(maxSeconds: Double) async {
-        await withTaskGroup(of: Void.self) { group in
-            group.addTask { _ = try? await SubscriptionManager.shared.fetchOfferings() }
-            group.addTask { try? await Task.sleep(for: .seconds(maxSeconds)) }
-            _ = await group.next()   // return as soon as offerings load OR the cap elapses
-            group.cancelAll()
+        await FirstToFinish.wait(cap: .seconds(maxSeconds)) {
+            _ = try? await SubscriptionManager.shared.fetchOfferings()
         }
     }
 

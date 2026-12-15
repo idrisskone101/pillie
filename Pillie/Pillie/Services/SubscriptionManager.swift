@@ -543,6 +543,10 @@ final class SubscriptionManager: NSObject {
     func restore() async -> RestoreOutcome {
         #if DEBUG
         if let debugRestoreOutcome {
+            // A real restore is a network round trip. An answer in the same
+            // moment as the tap lands while the Try again alert is still
+            // leaving, and that alert's dismissal then clears the new one.
+            try? await Task.sleep(for: .milliseconds(600))
             if case .restored = debugRestoreOutcome {
                 setPlusForTesting(true)
             }

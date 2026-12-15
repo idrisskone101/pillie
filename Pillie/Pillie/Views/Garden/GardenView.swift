@@ -305,10 +305,11 @@ struct GardenView: View {
         shelfOffer = garden.shelfOffer(streak: store.currentStreak)
     }
 
-    /// The new shelf stays covered until the sheet has gone, then fades in.
+    /// Buys only against the offer the sheet showed, so a second tap while the sheet leaves
+    /// buys nothing. The new shelf stays covered until the sheet has gone, then fades in.
     private func openShelf() {
         let shelf = garden.shelves + 1
-        guard gardenStore.buyNextShelf() else { return }
+        guard shelfOffer?.shelf == shelf, gardenStore.buyNextShelf() else { return }
         openingShelf = shelf
         scene.feedback.shelfOpened()
         shelfOffer = nil
