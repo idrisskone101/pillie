@@ -3,6 +3,8 @@
 # itself opens the page again. A question a tap brought back goes with today's check-in.
 launch
 openurl pillie://debug/plus-home?lang=en
+# Pinned so today's own late chip never takes the line slot.
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
 wait id tabBarToday 15
 
 # "Missed it" on pill 9 leaves its line, and checking in today's pill takes it away.
@@ -50,4 +52,5 @@ expect-not text "Did you take pill 7"
 expect text "Did you take pill 9"
 sleep 1
 shot tapped-question-gone-after-check-in
+openurl pillie://debug/fixed-now?at=off
 openurl pillie://debug/missed-dose?switch=on
