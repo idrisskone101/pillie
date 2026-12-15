@@ -183,3 +183,60 @@ struct PlanEndPlannerTests {
         #expect(PlanEndNoticeTap.kind(from: [NotificationManager.PayloadKey.requestKind: "winback"]) == nil)
     }
 }
+
+struct PlanEndWallTests {
+    private let english = Locale(identifier: "en")
+    private let record = TrialEndOwnStats(blocksIntercepted: 3, dosesTaken: 11, dosesDue: 15, currentStreak: 3)
+
+    private var calendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "America/Toronto")!
+        return calendar
+    }
+
+    private func date(_ year: Int, _ month: Int, _ day: Int) -> Date {
+        calendar.date(from: DateComponents(year: year, month: month, day: day, hour: 12))!
+    }
+
+    @Test func `An ended plan retitles both hard walls and keeps the rest`() {
+        let trial = ClassicPaywallStoryFactory.trialEnded(stats: .none, terms: .hardPaywall, locale: english)
+        let plan = ClassicPaywallStoryFactory.trialEnded(stats: .none, terms: .hardPaywall, ending: .plan, locale: english)
+        let ownTrial = ClassicPaywallStoryFactory.trialEnded(stats: record, terms: .hardPaywall, locale: english)
+        let ownPlan = ClassicPaywallStoryFactory.trialEnded(stats: record, terms: .hardPaywall, ending: .plan, locale: english)
+
+        #expect(trial.title == "Your trial has ended.")
+        #expect(plan.title == "Your Pillie Plus has ended.")
+        #expect(ownTrial.title == "Your Pillie Plus trial is over.")
+        #expect(ownPlan.title == "Your Pillie Plus has ended.")
+        #expect(plan.subtitle == trial.subtitle)
+        #expect(plan.body == trial.body)
+        #expect(plan.plusList == trial.plusList)
+        #expect(ownPlan.subtitle == ownTrial.subtitle)
+        #expect(ownPlan.body == ownTrial.body)
+    }
+
+    @Test func `Legacy returning wall keeps its welcome back`() {
+        let story = ClassicPaywallStoryFactory.trialEnded(stats: .none, terms: .legacy, ending: .plan, locale: english)
+        #expect(story.title == "Welcome back.")
+    }
+
+    @Test func `The wall reads the plan end from her access`() {
+        func title(planEnd: PlanEnd?) -> String? {
+            let board = HonestPaywallBoardResolver.resolve(
+                access: PlusAccessState(hasEntitlement: false, trialGrantDate: date(2026, 8, 14), planEnd: planEnd),
+                entry: .trialEndAutoPresent,
+                trialStats: nil,
+                calendar: calendar,
+                now: date(2026, 12, 15),
+                locale: english,
+                hardPaywallEnabled: true,
+                termsCohort: .postCutover
+            )
+            guard case .trialEnded(let story) = board?.story else { return nil }
+            return story.title
+        }
+
+        #expect(title(planEnd: PlanEnd(endsAt: date(2026, 12, 14))) == "Your Pillie Plus has ended.")
+        #expect(title(planEnd: nil) == "Your trial has ended.")
+    }
+}

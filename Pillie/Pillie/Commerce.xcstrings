@@ -74170,6 +74170,17 @@
           }
         }
       }
+    },
+    "paywall.classic.paywall.story.plan_ended.title": {
+      "comment": "Wall title once a paid Pillie Plus plan has ended (the trial ended earlier)",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Pillie Plus has ended."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
