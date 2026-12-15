@@ -1215,5 +1215,19 @@ struct GardenTests {
         #expect(Self.stages(garden) == [.grown, .grown, .leaves])
         #expect(garden.seeds == 2)
     }
+
+    @Test("The review ask's first seed: a living plant from a day before today")
+    func reviewAskFirstSeed() {
+        var garden = Garden()
+        Self.live("TT", &garden)
+        garden.plant(.daisy, in: 0)
+        #expect(garden.hasLivingPlant(plantedBefore: Self.day(2)) == false)
+        Self.live("TTT", &garden)
+        #expect(garden.hasLivingPlant(plantedBefore: Self.day(3)))
+
+        var dead = Self.daisy(after: Self.fortnight)
+        Self.live(Self.fortnight + "MMMMR", &dead)
+        #expect(dead.hasLivingPlant(plantedBefore: Self.day(19)) == false)
+    }
 }
 #endif
