@@ -528,6 +528,23 @@ struct PillieApp: App {
             UserDefaults.standard.removeObject(forKey: EarlyGiftContent.offerShownStorageKey)
             SubscriptionManager.shared.debugOverrideTrialGrantDate(nil)
             SubscriptionManager.shared.debugSetEarlyGift(start: nil, code: nil)
+            SubscriptionManager.shared.debugSetPlanEnd(nil)
+            reconcileScreenTimeState()
+        case "/plan-end":
+            // QA shortcut: a paid plan that ends `days` from now (default 0).
+            // Ahead, she is a subscriber who turned renewal off; at or past it,
+            // her Plus is gone and the wall names the plan. `tap=warning` runs
+            // the warning's tap, since the simulator cannot tap a banner.
+            // Lasts until relaunch: RevenueCat leaves a QA entitlement alone.
+            let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+            func value(_ name: String) -> String? { query.first { $0.name == name }?.value }
+            let days = value("days").flatMap(Int.init) ?? 0
+            let endsAt = Calendar.current.date(byAdding: .day, value: days, to: Date()) ?? Date()
+            SubscriptionManager.shared.debugSetPlanEnd(PlanEnd(endsAt: endsAt))
+            DebugQA.apply(days > 0 ? .plusSubscriber : .trialExpiredNewUserReturning, store: store)
+            if let tap = value("tap").flatMap(PlanEndNoticeTap.Kind.init(rawValue:)) {
+                PlanEndNoticeTap.open(tap)
+            }
             reconcileScreenTimeState()
         case "/fixed-now":
             // QA control: pin the dose clock. `at` is unix seconds or ISO 8601;
@@ -1141,9 +1158,14 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         recordTrialWarningDeliveryIfNeeded(userInfo: response.notification.request.content.userInfo)
         recordSmartReminderFireIfNeeded(request: response.notification.request)
         recordSmartReminderOutcomeIfNeeded(response: response)
-        if response.actionIdentifier == UNNotificationDefaultActionIdentifier,
-           let winback = WinbackPayload.push(from: response.notification.request.content.userInfo) {
-            WinbackRouter.shared.open(slot: winback.slot, variant: winback.variant)
+        if response.actionIdentifier == UNNotificationDefaultActionIdentifier {
+            let userInfo = response.notification.request.content.userInfo
+            if let winback = WinbackPayload.push(from: userInfo) {
+                WinbackRouter.shared.open(slot: winback.slot, variant: winback.variant)
+            }
+            if let planEnd = PlanEndNoticeTap.kind(from: userInfo) {
+                PlanEndNoticeTap.open(planEnd)
+            }
         }
 
         guard let store = Self.store else {

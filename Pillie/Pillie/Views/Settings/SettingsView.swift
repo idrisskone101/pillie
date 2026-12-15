@@ -571,6 +571,11 @@ struct SettingsView: View {
             openMissedDosePage(missedDoseEntryPoint.pageLabel, from: MissedDosePageOrigin(
                 spot: missedDoseRowSpot, cornerRadius: PillieTheme.cardRadius, fill: PillieTheme.cardWhite
             ))
+        case .manageSubscription:
+            // Once the plan is over the wall takes her instead.
+            guard SubscriptionManager.shared.hasEntitlement else { return }
+            path = []
+            showManageSubscription = true
         case nil:
             return
         }

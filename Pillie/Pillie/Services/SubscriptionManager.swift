@@ -90,6 +90,20 @@ final class SubscriptionManager: NSObject {
 
     private static let earlyGiftCodeStorageKey = "earlyGiftCode"
 
+    /// When her paid plan stops, from RevenueCat's last answer. Kept across
+    /// launches so reminders planned before RevenueCat answers stop on the
+    /// right day. Set through `apply(entitled:planEnd:)`, which replans.
+    private(set) var planEnd: PlanEnd? = (
+        UserDefaults.standard.object(forKey: SubscriptionManager.planEndStorageKey) as? Date
+    ).map(PlanEnd.init(endsAt:)) {
+        didSet {
+            guard oldValue != planEnd else { return }
+            UserDefaults.standard.set(planEnd?.endsAt, forKey: Self.planEndStorageKey)
+        }
+    }
+
+    private static let planEndStorageKey = "planEndsAt"
+
     /// The terms this user's trial ends on. Only legacy (grandfathered) terms
     /// keep daily reminders free; an unknown cohort reads as hard paywall so no
     /// surface promises free reminders the app won't keep. Stored, not computed:
@@ -251,7 +265,8 @@ final class SubscriptionManager: NSObject {
             trialGrantZone: trialGrantZone,
             schedule: ledger?.schedule ?? .everyCalendarDay,
             trialLivedDays: ledger?.lived,
-            trialLength: trialLength
+            trialLength: trialLength,
+            planEnd: planEnd
         )
     }
 
@@ -301,13 +316,26 @@ final class SubscriptionManager: NSObject {
     /// itself does not move — a mid-trial purchase keeps `hasPlusAccess` true,
     /// but reminders must still replan so the pending day-10/13 trial expiry
     /// warnings cancel (#168).
-    private func setEntitlement(_ newValue: Bool) {
+    @discardableResult
+    private func setEntitlement(_ newValue: Bool) -> Bool {
         let rawFlipped = hasEntitlement != newValue
         let accessBefore = hasPlusAccess
         hasEntitlement = newValue
         hasResolvedEntitlement = true
         refreshPlusAccess()
         if rawFlipped, hasPlusAccess == accessBefore {
+            onEntitlementChange?(hasPlusAccess)
+        }
+        return rawFlipped
+    }
+
+    /// One RevenueCat answer: the entitlement and when the plan ends. Replans
+    /// once, also when only the plan end moved while the entitlement stayed
+    /// on: she turned renewal off, or back on.
+    private func apply(entitled: Bool, planEnd newPlanEnd: PlanEnd?) {
+        let planEndMoved = planEnd != newPlanEnd
+        planEnd = newPlanEnd
+        if !setEntitlement(entitled), planEndMoved {
             onEntitlementChange?(hasPlusAccess)
         }
     }
@@ -415,9 +443,7 @@ final class SubscriptionManager: NSObject {
         // RevenueCat refreshes this cache below, but returning subscribers should
         // not be reported as free during that network round trip.
         if let cachedCustomerInfo = Purchases.shared.cachedCustomerInfo {
-            setEntitlement(
-                cachedCustomerInfo.entitlements[Self.entitlementID]?.isActive == true
-            )
+            apply(cachedCustomerInfo)
         }
 
         let sink = PurchasesAttributionSink()
@@ -512,7 +538,8 @@ final class SubscriptionManager: NSObject {
         let entitlement = result.customerInfo.entitlements[Self.entitlementID]
         try applyPurchaseResult(
             userCancelled: result.userCancelled,
-            isPlusEntitlementActive: entitlement?.isActive == true
+            isPlusEntitlementActive: entitlement?.isActive == true,
+            planEnd: PlanEnd(result.customerInfo)
         )
 
         let outcome = PurchaseOutcome(
@@ -588,7 +615,8 @@ final class SubscriptionManager: NSObject {
             try requireConfiguredPurchases()
             let customerInfo = try await Purchases.shared.restorePurchases()
             return applyRestoreResult(
-                isPlusEntitlementActive: customerInfo.entitlements[Self.entitlementID]?.isActive == true
+                isPlusEntitlementActive: customerInfo.entitlements[Self.entitlementID]?.isActive == true,
+                planEnd: PlanEnd(customerInfo)
             )
         } catch {
             return .failed(RestoreFailure(error: error))
@@ -599,8 +627,8 @@ final class SubscriptionManager: NSObject {
     /// `pillie_plus`, the extend annuals included (`extendAnnualProductIDs`).
     /// The client restores that entitlement and does not branch on product id
     /// or duration.
-    func applyRestoreResult(isPlusEntitlementActive: Bool) -> RestoreOutcome {
-        setEntitlement(isPlusEntitlementActive)
+    func applyRestoreResult(isPlusEntitlementActive: Bool, planEnd: PlanEnd? = nil) -> RestoreOutcome {
+        apply(entitled: isPlusEntitlementActive, planEnd: planEnd)
         return isPlusEntitlementActive ? .restored : .noActivePurchase
     }
 
@@ -674,7 +702,19 @@ final class SubscriptionManager: NSObject {
         }
         #endif
         guard let customerInfo = try? await Purchases.shared.customerInfo() else { return }
-        setEntitlement(customerInfo.entitlements[Self.entitlementID]?.isActive == true)
+        apply(customerInfo)
+    }
+
+    /// A RevenueCat answer outside a purchase or restore.
+    private func apply(_ customerInfo: CustomerInfo) {
+        #if DEBUG
+        // A QA scenario keeps its entitlement and plan end until relaunch.
+        guard debugEntitlementOverride == nil else { return }
+        #endif
+        apply(
+            entitled: customerInfo.entitlements[Self.entitlementID]?.isActive == true,
+            planEnd: PlanEnd(customerInfo)
+        )
     }
 
     /// Back from an offer code redemption in the App Store. RevenueCat asks for
@@ -691,7 +731,7 @@ final class SubscriptionManager: NSObject {
             await refreshStatus()
             return
         }
-        setEntitlement(customerInfo.entitlements[Self.entitlementID]?.isActive == true)
+        apply(customerInfo)
     }
 
     /// Resolves both pieces of launch commerce state used by the hard-wall gate.
@@ -770,6 +810,12 @@ final class SubscriptionManager: NSObject {
         debugEntitlementOverride = isPlus
         setEntitlement(isPlus)
         hasResolvedHardPaywallConfiguration = true
+    }
+
+    /// Simulator QA (`/plan-end`). RevenueCat leaves it alone while a QA
+    /// entitlement is set, so pair it with `setPlusForTesting`.
+    func debugSetPlanEnd(_ planEnd: PlanEnd?) {
+        apply(entitled: hasEntitlement, planEnd: planEnd)
     }
 
     /// Simulator QA: pin the dashboard kill switch so `fetchOfferings()` cannot
@@ -852,17 +898,15 @@ final class SubscriptionManager: NSObject {
     }
     #endif
 
-    func applyPurchaseResult(userCancelled: Bool, isPlusEntitlementActive: Bool) throws {
+    func applyPurchaseResult(userCancelled: Bool, isPlusEntitlementActive: Bool, planEnd: PlanEnd? = nil) throws {
         if userCancelled {
             throw SubscriptionPurchaseError.userCancelled
         }
 
+        apply(entitled: isPlusEntitlementActive, planEnd: planEnd)
         guard isPlusEntitlementActive else {
-            setEntitlement(false)
             throw SubscriptionPurchaseError.missingPlusEntitlement
         }
-
-        setEntitlement(true)
     }
 }
 
@@ -952,7 +996,7 @@ extension SubscriptionManager: PurchasesDelegate {
         let willRenew = entitlement?.willRenew == true
         let isTrial = entitlement?.periodType == .trial
         Task { @MainActor in
-            self.setEntitlement(active)
+            self.apply(customerInfo)
             NotificationManager.shared.reconcileTrialEndExtendReminder(
                 isActive: active,
                 productID: productID,
@@ -960,5 +1004,18 @@ extension SubscriptionManager: PurchasesDelegate {
                 isTrial: isTrial
             )
         }
+    }
+}
+
+extension PlanEnd {
+    /// The plan end in a RevenueCat answer: `entitlements` holds inactive
+    /// entitlements too, so a plan that already ended keeps its date.
+    init?(_ customerInfo: CustomerInfo) {
+        guard let entitlement = customerInfo.entitlements[SubscriptionManager.entitlementID] else { return nil }
+        self.init(
+            isActive: entitlement.isActive,
+            willRenew: entitlement.willRenew,
+            expirationDate: entitlement.expirationDate
+        )
     }
 }
