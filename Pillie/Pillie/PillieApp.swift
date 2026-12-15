@@ -553,7 +553,7 @@ struct PillieApp: App {
                 .queryItems?
                 .first(where: { $0.name == "id" })?
                 .value
-            guard let zone = raw == "off" ? TimeZone.autoupdatingCurrent : raw.flatMap(TimeZone.init(identifier:)) else {
+            guard let zone = raw == "off" ? NSTimeZone.system : raw.flatMap(TimeZone.init(identifier:)) else {
                 return
             }
             NSTimeZone.default = zone

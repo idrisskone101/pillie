@@ -229,8 +229,11 @@ final class NotificationManager {
     // MARK: - Action Handling
 
     func handleMarkTakenAction(store: PillStore, response: UNNotificationResponse) {
-        let dueDate = dueDateFromPayload(userInfo: response.notification.request.content.userInfo)
-            ?? store.today
+        store.refreshDayContextIfNeeded()
+        let dueDate = dueDateFromPayload(
+            userInfo: response.notification.request.content.userInfo,
+            reminder: ReminderTimeChange.Time(hour: store.reminderHour, minute: store.reminderMinute)
+        ) ?? store.today
         completeReminder(store: store, dueDate: dueDate)
     }
 
@@ -1026,10 +1029,14 @@ final class NotificationManager {
         return Date(timeIntervalSince1970: fireEpoch)
     }
 
-    /// The day a reminder was for, on the same date after a time zone change.
-    func dueDateFromPayload(userInfo: [AnyHashable: Any]) -> Date? {
-        storedDueDate(userInfo: userInfo).map {
-            StoredDay.day(of: $0, writtenIn: userInfo[PayloadKey.dueDayTimeZone] as? String)
+    /// The day a reminder was for. One planned before a time zone change names its day
+    /// in the zone she left; it lands on the date that day's reminder, now at
+    /// `reminder`, falls on here.
+    func dueDateFromPayload(userInfo: [AnyHashable: Any], reminder: ReminderTimeChange.Time) -> Date? {
+        storedDueDate(userInfo: userInfo).map { stored in
+            let zone = userInfo[PayloadKey.dueDayTimeZone] as? String
+            return ReminderTravel.arriving(at: reminder, from: zone, at: PillieClock.now)?.day(of: stored)
+                ?? StoredDay.day(of: stored, writtenIn: zone)
         }
     }
 

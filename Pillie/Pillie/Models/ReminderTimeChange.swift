@@ -14,8 +14,10 @@ struct ReminderTimeChange: Codable, Equatable {
         let hour: Int
         let minute: Int
 
+        var minuteOfDay: Int { hour * 60 + minute }
+
         static func < (lhs: Time, rhs: Time) -> Bool {
-            (lhs.hour, lhs.minute) < (rhs.hour, rhs.minute)
+            lhs.minuteOfDay < rhs.minuteOfDay
         }
     }
 

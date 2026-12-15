@@ -63,9 +63,11 @@ struct ReminderTravelSheet: View {
             }
 
             VStack(alignment: .leading, spacing: 10) {
-                Text(PillieLocalization.string("home.travel.sheet.later_off", locale: locale))
-                    .font(.pillie(14))
-                    .foregroundStyle(PillieTheme.textMuted)
+                if notice.earlierOption != nil {
+                    Text(PillieLocalization.string("home.travel.sheet.later_off", locale: locale))
+                        .font(.pillie(14))
+                        .foregroundStyle(PillieTheme.textMuted)
+                }
                 Text(PillieLocalization.string("home.travel.sheet.instructions", locale: locale))
                     .font(.pillie(14, weight: .semibold))
                     .foregroundStyle(PillieTheme.textPrimary)

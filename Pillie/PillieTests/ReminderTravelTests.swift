@@ -118,6 +118,29 @@ struct ReminderTravelTests {
         }
     }
 
+    /// The 10th's reminder rang in Tokyo before boarding. She taps Complete on it after
+    /// landing in Los Angeles, where that pill's day is the 9th.
+    @Test func aReminderFromBeforeTheFlightChecksInItsOwnPill() throws {
+        try inZone("Asia/Tokyo") {
+            let store = try fixture(now: at("2026-12-10", 8, 1), through: Array(firstTen.prefix(9)), reminderHour: 8).store
+            let payload: [AnyHashable: Any] = [
+                NotificationManager.PayloadKey.dueDayEpoch: Int(day("2026-12-10").timeIntervalSince1970),
+                NotificationManager.PayloadKey.dueDayTimeZone: "Asia/Tokyo"
+            ]
+
+            land(in: "America/Los_Angeles", store)
+            let manager = KeptNotificationManager.make(hasBlockerSetup: false)
+            let dueDate = try #require(manager.dueDateFromPayload(
+                userInfo: payload,
+                reminder: Time(hour: store.reminderHour, minute: store.reminderMinute)
+            ))
+            manager.completeReminder(store: store, dueDate: dueDate)
+
+            #expect(dueDate == day("2026-12-09"))
+            #expect(store.isTodayTaken)
+        }
+    }
+
     /// She checks in at 8:30 PM on 9 Dec in Los Angeles and lands in Tokyo, where it is already
     /// the afternoon of the 10th. That pill is the 10th's there, and nothing is late.
     @Test func aFlightEastDoesNotLeaveADoseLateOnLanding() throws {
@@ -180,13 +203,13 @@ struct ReminderTravelTests {
         }
     }
 
-    /// Toronto to Vancouver: 8:00 AM becomes 5:00 AM. 8:00 AM there would be 27 hours
+    /// Toronto to Los Angeles: 8:00 AM becomes 5:00 AM. 8:00 AM there would be 27 hours
     /// after the last reminder, so it is not offered.
     @Test func aLaterTimeIsNeverOffered() throws {
         try inZone("America/Toronto") {
             let store = try fixture(now: at("2026-12-10", 8, 30), through: firstTen, reminderHour: 8).store
 
-            land(in: "America/Vancouver", store)
+            land(in: "America/Los_Angeles", store)
 
             let notice = try #require(store.reminderTravelNotice)
             #expect(notice.current == Time(hour: 5, minute: 0))

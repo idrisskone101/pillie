@@ -302,6 +302,10 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   pill 9 hollow and tappable straight to the page (`log=…X…`), then nine
   pills in a row where no note asks: a tap on pill 8 brings its own question
   back and "Took it" fills it, through to History. Ends with the switch off.
+- `flows/time-zone-strip.flow` — after a time zone change the reminder keeps
+  its moment: the strip above the pack names the new time, the sheet offers her
+  old time only when it is earlier (with the hours apart), and always ends with
+  the instructions line. Moves with `pillie://debug/time-zone?id=…`.
 - `flows/missed-dose-line-leaves.flow` — the line "Missed it" leaves goes once
   today's pill is checked in, a tapped hollow pill's "Missed it" leaves no
   line, and a question a tap brought back goes with today's check-in.

@@ -24,21 +24,38 @@ struct ReminderTravel: Equatable {
         at now: Date,
         calendar: Calendar = .current
     ) -> ReminderTravel? {
-        guard let identifier,
-              identifier != calendar.timeZone.identifier,
-              let zone = TimeZone(identifier: identifier) else { return nil }
-        let minutes = (calendar.timeZone.secondsFromGMT(for: now) - zone.secondsFromGMT(for: now)) / 60
-        let moved = time.hour * 60 + time.minute + minutes
-        return ReminderTravel(
-            fromIdentifier: identifier,
-            dayShift: Int((Double(moved) / 1440).rounded(.down)),
-            minutes: minutes
-        )
+        guard let identifier, let minutes = minutes(from: identifier, at: now, calendar: calendar) else { return nil }
+        return ReminderTravel(fromIdentifier: identifier, minutes: minutes, minuteOfDayThere: time.minuteOfDay)
+    }
+
+    /// The same move, read from this side: the reminder is at `time` here. It places a
+    /// day that a reminder planned before the flight carries.
+    static func arriving(
+        at time: ReminderTimeChange.Time,
+        from identifier: String?,
+        at now: Date,
+        calendar: Calendar = .current
+    ) -> ReminderTravel? {
+        guard let identifier, let minutes = minutes(from: identifier, at: now, calendar: calendar) else { return nil }
+        let there = ((time.minuteOfDay - minutes) % 1440 + 1440) % 1440
+        return ReminderTravel(fromIdentifier: identifier, minutes: minutes, minuteOfDayThere: there)
+    }
+
+    private init(fromIdentifier: String, minutes: Int, minuteOfDayThere: Int) {
+        self.fromIdentifier = fromIdentifier
+        self.minutes = minutes
+        dayShift = Int((Double(minuteOfDayThere + minutes) / 1440).rounded(.down))
+    }
+
+    /// Minutes the clock here is ahead of the clock in the zone `identifier`.
+    private static func minutes(from identifier: String, at now: Date, calendar: Calendar) -> Int? {
+        guard identifier != calendar.timeZone.identifier, let zone = TimeZone(identifier: identifier) else { return nil }
+        return (calendar.timeZone.secondsFromGMT(for: now) - zone.secondsFromGMT(for: now)) / 60
     }
 
     /// `time` in the zone she left, as the clock here reads the same moment.
     func time(_ time: ReminderTimeChange.Time) -> ReminderTimeChange.Time {
-        let moved = ((time.hour * 60 + time.minute + minutes) % 1440 + 1440) % 1440
+        let moved = ((time.minuteOfDay + minutes) % 1440 + 1440) % 1440
         return ReminderTimeChange.Time(hour: moved / 60, minute: moved % 60)
     }
 
@@ -106,7 +123,7 @@ struct ReminderTravelNotice: Codable, Equatable {
     /// Whole hours from one reminder to the next if she moves to `earlierOption`.
     var hoursApartAfterMovingEarlier: Int? {
         guard let earlier = earlierOption else { return nil }
-        let minutes = 1440 - ((current.hour * 60 + current.minute) - (earlier.hour * 60 + earlier.minute))
+        let minutes = 1440 - (current.minuteOfDay - earlier.minuteOfDay)
         return minutes % 60 == 0 ? minutes / 60 : nil
     }
 }
