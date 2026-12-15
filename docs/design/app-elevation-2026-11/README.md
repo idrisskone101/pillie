@@ -33,7 +33,7 @@ Decided Nov 29, 2026. The month card carries the same small grabber as the week 
 Decided Nov 29, 2026. Glass is for small things that float over the screen and that you touch. Everything you read stays solid.
 
 - **Tab capsule: dark glass.** What is under it shows through blurred, it has a thin light along its top edge, and the coral pill inside is solid and glossy.
-- **The tab capsule is calmer (December 14, 2026).** Idriss asked for the older flat capsule back, with a little glass left in it. It is the system glass under ink at 86%, with no drawn sheen, rim or edge light, and a flat coral pill with no gloss or shadow. The capsule keeps its size, its icons, its shadow and its motion. The held pill has no glass over it. The glass board below still draws the stronger glass.
+- **The tab capsule is calmer (December 14, 2026).** Idriss asked for the older flat capsule back, with a little glass left in it. It is the system glass under a near-black tint (#1C1917 at 88%), with no drawn sheen, rim or edge light, and a flat coral pill with no gloss or shadow. The capsule keeps its size, its icons, its shadow and its motion. The held pill has no glass over it. The glass board below still draws the stronger glass.
 - **Menu button on the pack card, and back and close buttons: clear glass.** Back and close stay pinned at the top with the title while the page fades out under them.
 - **Not glass:** cards, rows, the time tag, the Take button, the shake screen's streak tile.
 - **The time ruler in Settings has no thumb.** You drag the ruler itself under the pointer. The white circle was removed from the design.

@@ -236,7 +236,7 @@ final class TabCapsuleView: UIView {
         glass = nil
         plateView.backgroundColor = style.reduceTransparency ? TabCapsuleArt.ink : .clear
         guard !style.reduceTransparency else { return }
-        let tint = TabCapsuleArt.ink.withAlphaComponent(TabCapsuleArt.tintAlpha)
+        let tint = TabCapsuleArt.glassTint
         let view: UIVisualEffectView
         if #available(iOS 26.0, *) {
             let effect = UIGlassEffect(style: .regular)
@@ -417,8 +417,9 @@ final class TabCapsuleView: UIView {
 private enum TabCapsuleArt {
     static let ink = UIColor(PillieTheme.textPrimary)
     static let coral = UIColor(PillieTheme.coral)
-    /// Between the glass board's 80% and the flat capsule's 92%: a little of the page comes through.
-    static let tintAlpha: CGFloat = 0.86
+    /// Darker and less brown than ink, at 88%: a little of the page comes through.
+    /// Over the cream page it reads about #373432.
+    static let glassTint = UIColor(red: 0x1C / 255, green: 0x19 / 255, blue: 0x17 / 255, alpha: 0.88)
 
     /// Clear room around the pill bitmap, so its edge stays antialiased when it grows under a finger.
     static let pillOutset: CGFloat = 2
