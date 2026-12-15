@@ -1,0 +1,281 @@
+{
+  "_comment": "Paywall rows and extend offer stamp copy for the pink-top paywall redesign: the garden row on the classic paywall's Plus rows (trial active without plants, trial ended with and without plants) and the handwriting beside the extend offer's free-days tile. Written into Commerce.xcstrings by apply-paywall-rows-copy.py. Order of each locale's list follows `keys`.",
+  "keys": [
+    "paywall.classic.paywall.story.trial_active.chip.garden.empty",
+    "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden",
+    "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty",
+    "trial.end.extend.stamp"
+  ],
+  "comments": {
+    "paywall.classic.paywall.story.trial_active.chip.garden.empty": "Trial-active row when the garden is on and holds no living plant yet. No full stop, like chip.garden [paywall_design_v1 classic arm]",
+    "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "Expired-trial row when the garden has living plants: the paused garden grows again with Plus. No full stop, like chip.history [paywall_design_v1 classic arm]",
+    "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "Expired-trial row when the garden is on and holds no living plant: the locked garden opens again with Plus. No full stop [paywall_design_v1 classic arm]",
+    "trial.end.extend.stamp": "Extend offer: handwriting beside a tile that shows the number of free days (7). Reads right after the number, lowercase like paywall.story.trial_active.stamp"
+  },
+  "locales": {
+    "en": [
+      "Your garden stays open",
+      "Your garden grows again",
+      "Your garden opens again",
+      "free days on Pillie Plus"
+    ],
+    "ar": [
+      "حديقتك تبقى مفتوحة",
+      "حديقتك تنمو من جديد",
+      "حديقتك تفتح من جديد",
+      "أيام مجانية في Pillie Plus"
+    ],
+    "bn": [
+      "আপনার বাগান খোলা থাকে",
+      "আপনার বাগান আবার বেড়ে ওঠে",
+      "আপনার বাগান আবার খোলে",
+      "দিন ফ্রি Pillie Plus-এ"
+    ],
+    "ca": [
+      "El teu jardí continua obert",
+      "El teu jardí torna a créixer",
+      "El teu jardí torna a obrir",
+      "dies gratis de Pillie Plus"
+    ],
+    "cs": [
+      "Tvoje zahrada zůstane otevřená",
+      "Tvoje zahrada zase roste",
+      "Tvoje zahrada se zase otevře",
+      "dní Pillie Plus zdarma"
+    ],
+    "da": [
+      "Din have forbliver åben",
+      "Din have gror igen",
+      "Din have åbner igen",
+      "gratis dage med Pillie Plus"
+    ],
+    "de": [
+      "Dein Garten bleibt offen",
+      "Dein Garten wächst wieder",
+      "Dein Garten öffnet wieder",
+      "Gratistage mit Pillie Plus"
+    ],
+    "el": [
+      "Ο κήπος σου μένει ανοιχτός",
+      "Ο κήπος σου μεγαλώνει ξανά",
+      "Ο κήπος σου ανοίγει ξανά",
+      "δωρεάν μέρες στο Pillie Plus"
+    ],
+    "es": [
+      "Tu jardín sigue abierto",
+      "Tu jardín vuelve a crecer",
+      "Tu jardín vuelve a abrir",
+      "días gratis de Pillie Plus"
+    ],
+    "fi": [
+      "Puutarhasi pysyy auki",
+      "Puutarhasi kasvaa taas",
+      "Puutarhasi aukeaa taas",
+      "ilmaista päivää Pillie Plusia"
+    ],
+    "fr": [
+      "Ton jardin reste ouvert",
+      "Ton jardin pousse à nouveau",
+      "Ton jardin rouvre",
+      "jours gratuits sur Pillie Plus"
+    ],
+    "gu": [
+      "તમારો બગીચો ખુલ્લો રહે છે",
+      "તમારો બગીચો ફરી વધે છે",
+      "તમારો બગીચો ફરી ખૂલે છે",
+      "મફત દિવસ Pillie Plus પર"
+    ],
+    "hi": [
+      "आपका बगीचा खुला रहता है",
+      "आपका बगीचा फिर से बढ़ता है",
+      "आपका बगीचा फिर से खुलता है",
+      "Pillie Plus के मुफ़्त दिन"
+    ],
+    "hr": [
+      "Tvoj vrt ostaje otvoren",
+      "Tvoj vrt ponovno raste",
+      "Tvoj vrt se ponovno otvara",
+      "besplatnih dana Pillie Plusa"
+    ],
+    "hu": [
+      "A kerted nyitva marad",
+      "A kerted újra nő",
+      "A kerted újra kinyit",
+      "ingyenes nap a Pillie Plusból"
+    ],
+    "id": [
+      "Tamanmu tetap terbuka",
+      "Tamanmu tumbuh lagi",
+      "Tamanmu buka lagi",
+      "hari gratis di Pillie Plus"
+    ],
+    "it": [
+      "Il tuo giardino resta aperto",
+      "Il tuo giardino torna a crescere",
+      "Il tuo giardino riapre",
+      "giorni gratis su Pillie Plus"
+    ],
+    "ja": [
+      "ガーデンは開いたままです",
+      "ガーデンがまた育ちます",
+      "ガーデンがまた開きます",
+      "Pillie Plusの無料日数"
+    ],
+    "kn": [
+      "ನಿಮ್ಮ ತೋಟ ತೆರೆದೇ ಇರುತ್ತದೆ",
+      "ನಿಮ್ಮ ತೋಟ ಮತ್ತೆ ಬೆಳೆಯುತ್ತದೆ",
+      "ನಿಮ್ಮ ತೋಟ ಮತ್ತೆ ತೆರೆಯುತ್ತದೆ",
+      "Pillie Plus ನಲ್ಲಿ ಉಚಿತ ದಿನಗಳು"
+    ],
+    "ko": [
+      "정원은 계속 열려 있어요",
+      "정원이 다시 자라요",
+      "정원이 다시 열려요",
+      "Pillie Plus 무료 일수"
+    ],
+    "ml": [
+      "നിങ്ങളുടെ പൂന്തോട്ടം തുറന്നുതന്നെയിരിക്കും",
+      "നിങ്ങളുടെ പൂന്തോട്ടം വീണ്ടും വളരും",
+      "നിങ്ങളുടെ പൂന്തോട്ടം വീണ്ടും തുറക്കും",
+      "Pillie Plus-ൽ സൗജന്യ ദിനങ്ങൾ"
+    ],
+    "mr": [
+      "तुमची बाग उघडी राहते",
+      "तुमची बाग पुन्हा वाढते",
+      "तुमची बाग पुन्हा उघडते",
+      "Pillie Plus चे मोफत दिवस"
+    ],
+    "ms": [
+      "Taman kamu kekal dibuka",
+      "Taman kamu membesar semula",
+      "Taman kamu dibuka semula",
+      "hari percuma dalam Pillie Plus"
+    ],
+    "nb": [
+      "Hagen din forblir åpen",
+      "Hagen din gror igjen",
+      "Hagen din åpner igjen",
+      "gratisdager med Pillie Plus"
+    ],
+    "nl": [
+      "Je tuin blijft open",
+      "Je tuin groeit weer",
+      "Je tuin gaat weer open",
+      "gratis dagen met Pillie Plus"
+    ],
+    "or": [
+      "ଆପଣଙ୍କ ବଗିଚା ଖୋଲା ରହେ",
+      "ଆପଣଙ୍କ ବଗିଚା ପୁଣି ବଢ଼େ",
+      "ଆପଣଙ୍କ ବଗିଚା ପୁଣି ଖୋଲେ",
+      "ଦିନ ମାଗଣା Pillie Plus ରେ"
+    ],
+    "pa": [
+      "ਤੁਹਾਡਾ ਬਗੀਚਾ ਖੁੱਲ੍ਹਾ ਰਹਿੰਦਾ ਹੈ",
+      "ਤੁਹਾਡਾ ਬਗੀਚਾ ਮੁੜ ਵਧਦਾ ਹੈ",
+      "ਤੁਹਾਡਾ ਬਗੀਚਾ ਮੁੜ ਖੁੱਲ੍ਹਦਾ ਹੈ",
+      "ਮੁਫ਼ਤ ਦਿਨ Pillie Plus ’ਤੇ"
+    ],
+    "pl": [
+      "Twój ogród pozostaje otwarty",
+      "Twój ogród znów rośnie",
+      "Twój ogród znów się otwiera",
+      "darmowych dni Pillie Plus"
+    ],
+    "pt-BR": [
+      "Seu jardim continua aberto",
+      "Seu jardim volta a crescer",
+      "Seu jardim abre de novo",
+      "dias grátis no Pillie Plus"
+    ],
+    "pt-PT": [
+      "O teu jardim continua aberto",
+      "O teu jardim volta a crescer",
+      "O teu jardim volta a abrir",
+      "dias grátis no Pillie Plus"
+    ],
+    "ro": [
+      "Grădina ta rămâne deschisă",
+      "Grădina ta crește din nou",
+      "Grădina ta se deschide din nou",
+      "zile gratuite de Pillie Plus"
+    ],
+    "ru": [
+      "Твой сад остаётся открытым",
+      "Твой сад снова растёт",
+      "Твой сад снова открывается",
+      "бесплатных дней в Pillie Plus"
+    ],
+    "sk": [
+      "Tvoja záhrada ostane otvorená",
+      "Tvoja záhrada zase rastie",
+      "Tvoja záhrada sa znova otvorí",
+      "dní Pillie Plus zadarmo"
+    ],
+    "sl": [
+      "Tvoj vrt ostane odprt",
+      "Tvoj vrt spet raste",
+      "Tvoj vrt se spet odpre",
+      "brezplačnih dni Pillie Plus"
+    ],
+    "sv": [
+      "Din trädgård förblir öppen",
+      "Din trädgård växer igen",
+      "Din trädgård öppnar igen",
+      "gratisdagar med Pillie Plus"
+    ],
+    "ta": [
+      "உங்கள் தோட்டம் திறந்தே இருக்கும்",
+      "உங்கள் தோட்டம் மீண்டும் வளரும்",
+      "உங்கள் தோட்டம் மீண்டும் திறக்கும்",
+      "Pillie Plus-இல் இலவச நாட்கள்"
+    ],
+    "te": [
+      "మీ తోట తెరిచే ఉంటుంది",
+      "మీ తోట మళ్లీ పెరుగుతుంది",
+      "మీ తోట మళ్లీ తెరుచుకుంటుంది",
+      "Pillie Plusలో ఉచిత రోజులు"
+    ],
+    "th": [
+      "สวนของคุณยังเปิดอยู่",
+      "สวนของคุณกลับมาโตอีกครั้ง",
+      "สวนของคุณกลับมาเปิดอีกครั้ง",
+      "วันฟรีใน Pillie Plus"
+    ],
+    "tr": [
+      "Bahçen açık kalır",
+      "Bahçen yeniden büyür",
+      "Bahçen yeniden açılır",
+      "Pillie Plus’ta ücretsiz gün"
+    ],
+    "uk": [
+      "Твій сад лишається відкритим",
+      "Твій сад знову росте",
+      "Твій сад знову відкривається",
+      "безкоштовних днів у Pillie Plus"
+    ],
+    "ur": [
+      "آپ کا باغ کھلا رہتا ہے",
+      "آپ کا باغ دوبارہ بڑھتا ہے",
+      "آپ کا باغ دوبارہ کھلتا ہے",
+      "Pillie Plus کے مفت دن"
+    ],
+    "vi": [
+      "Khu vườn của bạn vẫn mở",
+      "Khu vườn của bạn lớn trở lại",
+      "Khu vườn của bạn mở lại",
+      "ngày miễn phí với Pillie Plus"
+    ],
+    "zh-Hans": [
+      "你的花园会继续开放",
+      "你的花园会重新生长",
+      "你的花园会重新开放",
+      "Pillie Plus 免费天数"
+    ],
+    "zh-Hant": [
+      "你的花園會繼續開放",
+      "你的花園會重新生長",
+      "你的花園會重新開放",
+      "Pillie Plus 免費天數"
+    ]
+  }
+}
