@@ -95,6 +95,7 @@ struct HomePackCard: View {
                     newPackDueDayNotStarted: store.newPackDueDayNotStarted
                 )
                 let chip = MissedDoseChip.pill(line)
+                let takenAt = store.takenAt(on: today)
                 let shown = progress.covering(missedPills: asksAboutPills || line?.coversMissedPills == true)
                 VStack(alignment: .leading, spacing: 16) {
                     HomePackHeader(
@@ -102,7 +103,8 @@ struct HomePackCard: View {
                         line: chip.map(HomePackHeader.Line.chip) ?? shown.line(
                             dueTag: newPackTag(question) ?? dueTag,
                             reminderTime: lineTime,
-                            takenTime: store.takenAt(on: today).map(takenTime),
+                            takenTime: takenAt.map(takenTime),
+                            takenYesterday: takenAt.map(shown.wasYesterday) ?? false,
                             locale: locale
                         ),
                         onExplainLate: lateExplainer(shown, pack: pack).map { built in { explainer = built } },

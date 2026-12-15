@@ -148,7 +148,7 @@ struct HomePackProgressTests {
     // MARK: Header line
 
     private func line(_ progress: HomePackProgress) -> HomePackHeader.Line {
-        progress.line(dueTag: .due, reminderTime: reminderTime, takenTime: "8:02 AM", locale: english)
+        progress.line(dueTag: .due, reminderTime: reminderTime, takenTime: "8:02 AM", takenYesterday: false, locale: english)
     }
 
     @Test func `A pill to take shows the time tag, late shows the Late line`() {
@@ -175,6 +175,27 @@ struct HomePackProgressTests {
             == "Break starts tomorrow")
         #expect(progress(twentyOneSeven, elapsed: 27, taken: true).nextNote(reminderTime: reminderTime, locale: english)
             == "Next one tomorrow at 9:00 PM")
+    }
+
+    @Test func `After midnight the taken card counts from the calendar day`() {
+        // Reminder 9 PM, Monday's pill checked in at 11 PM. At 12:30 AM on Tuesday Monday is
+        // still the live day, but the check-in was yesterday and the next pill is today.
+        let afterMidnight = calendar.date(byAdding: .minute, value: 24 * 60 + 30, to: calendar.startOfDay(for: monday))!
+        let takenAt = calendar.date(byAdding: .hour, value: 23, to: calendar.startOfDay(for: monday))!
+        let late = progress(twentyOneSeven, elapsed: 11, taken: true, now: afterMidnight)
+
+        #expect(late.wasYesterday(takenAt))
+        #expect(!late.wasYesterday(afterMidnight))
+        #expect(late.subtitle(reminderTime: reminderTime, takenTime: "11:00 PM", takenYesterday: true, locale: english)
+            == "Taken yesterday at 11:00 PM")
+        #expect(late.line(
+            dueTag: .due, reminderTime: reminderTime, takenTime: "11:00 PM",
+            takenYesterday: late.wasYesterday(takenAt), locale: english
+        ) == .subtitle("Taken yesterday at 11:00 PM", emphasized: true))
+        #expect(late.nextNote(reminderTime: reminderTime, locale: english) == "Next one today at 9:00 PM")
+        #expect(progress(twentyOneFour, elapsed: 20, taken: true, now: afterMidnight)
+            .nextNote(reminderTime: reminderTime, locale: english) == "Break starts today")
+        #expect(!progress(twentyOneSeven, elapsed: 11, taken: true).wasYesterday(takenAt))
     }
 
     @Test func `Only coral going amber drifts`() {

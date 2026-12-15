@@ -521,3 +521,4 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
 - `flows/reminders-new-pack-nudge.flow` - pins 2027, moves one day past pill
   28 and dumps the pending requests to `app.log` at the defaults, at one
   day, and with the reminder off.
+- `flows/today-after-midnight.flow` — after midnight and before the reminder, the taken card's note reads "Next one today at 8:00 AM".
