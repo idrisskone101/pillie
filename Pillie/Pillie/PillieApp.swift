@@ -359,6 +359,7 @@ struct PillieApp: App {
         applyDebugLanguage(from: url)
         applyDebugTrialDayRule(from: url)
         applyDebugBlockingPicks(from: url)
+        applyDebugPaywallConcept(from: url)
         BlockingRehearsalDebugSeed.arm(with: url)
         // After the link runs, so a grant the link writes takes the length.
         defer { applyDebugTrialLength(from: url) }
@@ -951,6 +952,21 @@ struct PillieApp: App {
         }
         guard let rule else { return }
         SubscriptionManager.shared.debugSetTrialDayRule(rule)
+    }
+
+    /// `paywallConcept=reviews|control` pins the paywall_concept_v1 flag value
+    /// for every paywall opened from here on. `paywallConcept=none` drops the
+    /// pin so the flag decides.
+    private func applyDebugPaywallConcept(from url: URL) {
+        guard let value = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+            .queryItems?
+            .first(where: { $0.name == "paywallConcept" })?
+            .value
+        else { return }
+        UserDefaults.standard.set(
+            PaywallConcept(rawValue: value)?.rawValue,
+            forKey: PaywallConceptEnrollment.debugOverrideKey
+        )
     }
 
     /// `trialLength=seven_days|control` pins the trial_length_v1 flag value:

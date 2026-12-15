@@ -13,6 +13,7 @@ struct HonestPaywallScreen: View {
 
     let board: HonestPaywallBoard
     let surface: AnalyticsPaywallSurface
+    let assignment: PaywallConceptAssignment
     let onDismiss: () -> Void
     var trialStats: TrialEndOwnStats? = nil
 
@@ -73,6 +74,8 @@ struct HonestPaywallScreen: View {
         }
         .interactiveDismissDisabled(!board.chrome.allowsInteractiveDismiss)
         .onAppear {
+            // First, so paywall_viewed already carries the arm.
+            if board.takesConcept { PaywallConceptEnrollment.expose(assignment) }
             trackViewed()
         }
         .task {

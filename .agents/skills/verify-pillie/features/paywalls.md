@@ -60,6 +60,16 @@ the other three rows. Scrolled content fades out below the status bar
   `restore_succeeded`, `restore_completed` with `reason`, `restore_failed`
   with `error_category`, all with `surface`. `Views/Paywall/PaywallAlert.swift`,
   `Services/RestoreOutcome.swift`.
+- `paywall-concept` (paywall_concept_v1) — the PostHog flag `paywall-concept`
+  adds one block to the classic paywall and changes nothing else. `reviews`
+  puts an App Store review card (`#paywallReviewCard`) last above the plans.
+  The trial-end wall quotes the reminders review on the pill and the trial
+  review on the patch and ring; the during-trial board always quotes the trial
+  one. Only hard-terms boards take a concept (`HonestPaywallBoard.takesConcept`),
+  and only they report exposure. No flag, or an unknown variant, is the control
+  paywall with no exposure.
+  `Services/Experiments/PaywallConceptExperiment.swift`,
+  `Views/Paywall/PaywallReviewCard.swift`.
 - `flows/paywall-wall-plus-elsewhere.flow` — the hard wall has no close button, so when Plus
   turns on without its own purchase or restore it shows "Plus is on" and lets her out.
 - `paywall-checkout-stack` (ENG-155) — three side-by-side plan cards: Month
@@ -127,6 +137,11 @@ the other three rows. Scrolled content fades out below the status bar
 
 ## Driving it with flows
 
+- `flows/paywall-concept-reviews.flow` (paywall_concept_v1) —
+  `?paywallConcept=control|reviews` pins the arm. The hard trial-end wall with
+  and without the review card, the during-trial board with the trial review, and
+  the legacy wall unchanged. `app.log` has `$feature_flag_called` for the three
+  hard-terms views and none for the legacy one.
 - `flows/trial-length-seven-days.flow` (trial_length_v1) — `?trialLength=seven_days`
   pins the 7-day arm. Proves the onboarding grant's trial line ("next 7 days"),
   the Today indicator and `TrialStatusSheet` three days in ("5 days left",

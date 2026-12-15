@@ -30,6 +30,7 @@ struct ClassicPaywallMomentHeader: View {
                 .padding(.top, 16)
 
             plusList(story.plusList)
+            reviewCard(story.review)
         }
     }
 
@@ -66,6 +67,7 @@ struct ClassicPaywallMomentHeader: View {
                 handwrittenAside(line)
                     .padding(.top, 6)
             }
+            reviewCard(story.review)
         }
     }
 
@@ -86,6 +88,14 @@ struct ClassicPaywallMomentHeader: View {
             }
         }
         .padding(.top, 16)
+    }
+
+    @ViewBuilder
+    private func reviewCard(_ review: PaywallReview?) -> some View {
+        if let review {
+            PaywallReviewCard(review: review)
+                .padding(.top, 16)
+        }
     }
 
     private func comparisonRow(free: ClassicPaywallComparisonCard, plus: ClassicPaywallComparisonCard) -> some View {
