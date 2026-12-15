@@ -163,6 +163,7 @@ struct TrialEndExtendTimeline: Equatable {
     /// (`ReminderSchedulePlanner.trialNoticeSlots`).
     static let reminderDaysBeforeCharge = 2
     static let reminderHour = 20
+    static let cancelDaysBeforeCharge = 2
 
     let start: Date
     let reminder: Date?

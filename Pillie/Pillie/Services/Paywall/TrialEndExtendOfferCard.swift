@@ -110,9 +110,10 @@ struct TrialEndExtendOfferCard: Equatable {
 extension TrialEndExtendTimeline {
     /// Apple asks for a cancel at least 24 hours before the charge, and the charge
     /// lands at the start time on the charge day. The day before it is only safe
-    /// until that time, so the last whole day to cancel is two days before.
+    /// until that time, so the last whole day to cancel is two days before. It is
+    /// never before the day the free days started.
     func lastDayToCancel(calendar: Calendar) -> Date {
-        calendar.date(byAdding: .day, value: -2, to: charge) ?? charge
+        max(start, calendar.date(byAdding: .day, value: -Self.cancelDaysBeforeCharge, to: charge) ?? charge)
     }
 }
 

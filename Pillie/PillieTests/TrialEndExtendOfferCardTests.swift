@@ -74,6 +74,19 @@ struct TrialEndExtendOfferCardTests {
         ))
     }
 
+    /// Apple wants the cancel 24 hours before the charge, so the last whole day is two
+    /// days before it, and never a day before the free days began.
+    @Test func `The last day to cancel is a whole day before Apple's cutoff`() {
+        let start = offer().timeline.start
+        func lastDay(freeDays: Int) -> Date {
+            offer(freeDays: freeDays).timeline.lastDayToCancel(calendar: newYork)
+        }
+
+        #expect(lastDay(freeDays: 7) == newYork.date(byAdding: .day, value: 5, to: start))
+        #expect(lastDay(freeDays: 2) == start)
+        #expect(lastDay(freeDays: 1) == start)
+    }
+
     @Test func `Restore that found nothing adds the chip`() {
         #expect(card(offer(.restoreEmpty)).restoreNote == "No purchase found on this Apple Account")
     }
