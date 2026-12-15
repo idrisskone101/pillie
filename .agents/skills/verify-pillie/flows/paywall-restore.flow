@@ -49,8 +49,8 @@ shot trial-end-restored
 openurl pillie://debug/trial-clear
 launch
 wait text Today 15
-openurl pillie://debug/review-prompt?lang=en   # free user, Plus off, onboarding done
-wait id homeUndoButton 10     # the seeded streak logged today
+openurl "pillie://debug/review-ask?streak=6&lang=en"   # free user, Plus off, onboarding done
+wait id homeTakeButton 10     # six days taken, today still due
 expect-not text "Keep Pillie Plus"
 openurl pillie://debug/restore-outcome?result=error
 tap --label Settings --element-type Button

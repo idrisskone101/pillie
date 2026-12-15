@@ -125,6 +125,11 @@ struct Garden: Codable, Equatable {
 
     var hasEmptyPot: Bool { (0..<potCount).contains { plants[$0] == nil } }
 
+    /// A plant still alive that was planted before `day`. The review ask's first seed moment.
+    func hasLivingPlant(plantedBefore day: DayStamp) -> Bool {
+        plants.values.contains { !$0.isDead && $0.plantedOn < day }
+    }
+
     /// Where a living plant stands with the water in the can. Nil with an empty can, an empty pot
     /// or a dead plant: there is nothing to pour and nothing to say.
     func thirst(of pot: Int) -> GardenThirst? {

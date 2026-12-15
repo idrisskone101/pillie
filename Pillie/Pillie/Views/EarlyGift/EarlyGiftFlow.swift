@@ -21,6 +21,7 @@ struct EarlyGiftFlow: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
+    @Environment(\.reviewAsk) private var reviewAsk
     @State private var claim = EarlyGiftClaim.idle
     @State private var showsOfferCodeSheet = false
     /// Apple's in-app sheet stood in for the App Store link once: show the code.
@@ -33,8 +34,11 @@ struct EarlyGiftFlow: View {
     var body: some View {
         ZStack {
             if claim == .claimed {
-                EarlyGiftThanksView(content: .make(locale: locale), onDone: onFinish)
-                    .transition(.opacity)
+                EarlyGiftThanksView(content: .make(locale: locale)) {
+                    reviewAsk(.giftThanked)
+                    onFinish()
+                }
+                .transition(.opacity)
             } else {
                 EarlyGiftScreen(
                     content: .make(mode: mode, locale: locale),

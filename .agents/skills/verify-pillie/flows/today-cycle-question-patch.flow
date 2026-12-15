@@ -40,12 +40,6 @@ expect text "6 days"
 expect-not id missedDoseNote
 shot 5b-patch-yes-on-monday
 
-# The first check-in earns a streak, which brings the review ask into Home's
-# slot. Clear it so the rest of the run shoots the card alone.
-wait id homeReviewPromptCard 15
-tap --id homeReviewPromptCardDismiss
-gone id homeReviewPromptCard 10
-
 # 5C: the same question on a fresh seed. "Not on Monday" opens the missed dose
 # page on this task, named and dated.
 openurl pillie://debug/fixed-now?at=2026-09-28T16:00:00Z

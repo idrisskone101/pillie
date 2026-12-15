@@ -920,14 +920,9 @@ struct PillieApp: App {
                     NotificationCenter.default.post(name: .pillieDebugPresentWhatsNew, object: presentation)
                 }
             }
-        case "/review-prompt":
-            // QA shortcut (#133): land on Home with an unbroken Streak past the pill
-            // threshold so the Review Prompt's Sentiment Gate card surfaces and the
-            // positive tap → Native Review Request can be verified in the simulator.
-            SubscriptionManager.shared.setPlusForTesting(false)
-            UserDefaults.standard.set(true, forKey: OnboardingFlow.selectedFreePlanStorageKey)
-            UserDefaults.standard.set(OnboardingFlow.Step.complete.rawValue, forKey: OnboardingFlow.stepStorageKey)
-            store.seedReviewPromptEligibleStreak()
+        case "/review-ask":
+            ReviewAskDebug.apply(url, store: store)
+            reconcileScreenTimeState()
         default:
             return
         }

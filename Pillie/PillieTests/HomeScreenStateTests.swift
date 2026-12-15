@@ -15,7 +15,6 @@ struct HomeStripTests {
     private static let setup = PlusSetupProgress(completed: [])
     private static let blocking = BlockingStatusCardContent(title: "Not set up", ctaTitle: "Set it up", isLocked: false)
     private static let protectionOff = ProtectionOffCardContent(title: "Off", detail: "Saved", ctaTitle: "Turn Plus on")
-    private static let review = ReviewPromptCardContent(headline: "Enjoying?", body: "So far?", positiveTitle: "Yes", negativeTitle: "No")
 
     /// The ticket's order, top wins (ENG-264).
     private static let order: [HomeStrip] = [
@@ -23,7 +22,6 @@ struct HomeStripTests {
         .plusSetup(setup),
         .blockingSetup(blocking),
         .protectionOff(protectionOff),
-        .reviewPrompt(review),
     ]
 
     private static func first(applying strips: [HomeStrip]) -> HomeStrip? {
@@ -31,8 +29,7 @@ struct HomeStripTests {
             remindersOff: strips.contains(.remindersOff),
             plusSetup: strips.contains(.plusSetup(setup)) ? setup : nil,
             blockingSetup: strips.contains(.blockingSetup(blocking)) ? blocking : nil,
-            protectionOff: strips.contains(.protectionOff(protectionOff)) ? protectionOff : nil,
-            reviewPrompt: strips.contains(.reviewPrompt(review)) ? review : nil
+            protectionOff: strips.contains(.protectionOff(protectionOff)) ? protectionOff : nil
         )
     }
 
@@ -55,17 +52,6 @@ struct HomeStripTests {
 
     @Test func `with every strip applying, reminders off wins`() {
         #expect(Self.first(applying: Self.order) == .remindersOff)
-    }
-
-    @Test func `the review prompt is not read while a higher strip shows`() {
-        var asked = false
-        let strip = HomeStrip.first(
-            remindersOff: false, plusSetup: nil, blockingSetup: nil,
-            protectionOff: Self.protectionOff,
-            reviewPrompt: { asked = true; return nil }()
-        )
-        #expect(strip == .protectionOff(Self.protectionOff))
-        #expect(asked == false)
     }
 }
 

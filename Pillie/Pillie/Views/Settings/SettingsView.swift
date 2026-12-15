@@ -376,6 +376,12 @@ struct SettingsView: View {
                     }
                     .accessibilityIdentifier("settingsWhatsNewRow")
                 }
+                SettingsRowDivider()
+                SettingsNavigationRow(glyph: .heart, title: string("global.action.rate_pillie")) {
+                    ProductAnalyticsTelemetry.live.ratePillieTapped(source: .settings)
+                    openURL(PillieAppStore.writeReviewURL)
+                }
+                .accessibilityIdentifier("settingsRatePillieRow")
                 if !MissedDoseSwitch.isOn {
                     SettingsRowDivider()
                     contactRows

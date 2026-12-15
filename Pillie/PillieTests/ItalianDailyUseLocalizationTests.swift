@@ -501,29 +501,8 @@ final class ItalianDailyUseLocalizationTests: XCTestCase {
         )
     }
 
-    func testHomeRecommendationCardsUseItalianRuntimeCopy() throws {
-        let italian = Locale(identifier: "it_IT")
-        let review = try XCTUnwrap(
-            ReviewPromptCardContent.make(decision: .show, locale: italian)
-        )
-        XCTAssertEqual(review.headline, "Ti piace Pillie?")
-        XCTAssertEqual(review.body, "Come sta andando finora?")
-        XCTAssertEqual(review.positiveTitle, "Sì, mi piace")
-        XCTAssertEqual(review.negativeTitle, "Non proprio")
-    }
-
     func testSupportMailComposerKeepsRoutingSubjectsStableAndLocalizesBody() throws {
         let italian = Locale(identifier: "it_IT")
-        XCTAssertEqual(
-            FeedbackEscapeHatch.localizedSubject(locale: italian),
-            "Pillie feedback"
-        )
-        let feedbackURL = try XCTUnwrap(FeedbackEscapeHatch.mailURL(locale: italian))
-        let feedbackItems = try XCTUnwrap(
-            URLComponents(url: feedbackURL, resolvingAgainstBaseURL: false)?.queryItems
-        )
-        XCTAssertEqual(feedbackItems.first { $0.name == "subject" }?.value, "Pillie feedback")
-
         XCTAssertEqual(
             OpenLine.Intent.suggestion.localizedSubject(locale: italian),
             "Pillie — Suggestion"

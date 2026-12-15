@@ -854,38 +854,6 @@
     {
       "issue": "ENG-70",
       "table": "Localizable",
-      "key": "today.review_prompt.title",
-      "en": "Enjoying Pillie?",
-      "de": "Magst du Pillie?",
-      "it": "Ti piace Pillie?"
-    },
-    {
-      "issue": "ENG-70",
-      "table": "Localizable",
-      "key": "today.review_prompt.body",
-      "en": "How’s it going for you so far?",
-      "de": "Wie läuft’s für dich bisher?",
-      "it": "Come sta andando finora?"
-    },
-    {
-      "issue": "ENG-70",
-      "table": "Localizable",
-      "key": "today.review_prompt.negative",
-      "en": "Not really",
-      "de": "Nicht wirklich",
-      "it": "Non proprio"
-    },
-    {
-      "issue": "ENG-70",
-      "table": "Localizable",
-      "key": "today.review_prompt.positive",
-      "en": "Yes, I’m enjoying it",
-      "de": "Ja, es gefällt mir",
-      "it": "Sì, mi piace"
-    },
-    {
-      "issue": "ENG-70",
-      "table": "Localizable",
       "key": "today.protection.ended.detail",
       "create": true,
       "comment": "Today card after plus access ends",
@@ -6156,6 +6124,16 @@
       "en": "free days on Pillie Plus",
       "de": "Gratistage mit Pillie Plus",
       "it": "giorni gratis su Pillie Plus"
+    },
+    {
+      "issue": "rate-pillie",
+      "table": "Localizable",
+      "key": "global.action.rate_pillie",
+      "create": true,
+      "comment": "Settings row in More and a quiet link under the What's New panel's Done or Continue button. Opens the App Store to write a review. Keep \"Pillie\" untranslated.",
+      "en": "Rate Pillie",
+      "de": "Pillie bewerten",
+      "it": "Valuta Pillie"
     },
     {
       "issue": "plan-end",
