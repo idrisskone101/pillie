@@ -4,6 +4,7 @@
 # annual.extend. The card must not reach across offerings for it, so a
 # cancelled sheet, a forced trigger and an empty restore all stay on the plans.
 launch
+openurl pillie://debug/garden?switch=on&reset=1  # a saved garden sample swaps the hard subtitle
 openurl pillie://debug/plus-home?lang=en
 wait text Today 15
 log start

@@ -117,13 +117,26 @@ struct PaywallSuccessContentTests {
         #expect(first.perksLabel == "Included in Plus")
     }
 
-    @Test func `Perks read in the board's order`() {
-        #expect(content().perks == ["App blocking", "Follow-up reminders", "Shake to check in", "Reminder messages", "Reminder sound"])
+    @Test func `Perks read in the board's order, the garden last while its switch is on`() {
+        let base = [
+            PlusHighlightRow(highlight: .followUps, label: "Follow-up reminders"),
+            PlusHighlightRow(highlight: .appBlocking, label: "App blocking"),
+            PlusHighlightRow(highlight: .history, label: "History"),
+        ]
+        #expect(content(gardenIsOn: false).perks == base)
+        #expect(content(gardenIsOn: true).perks == base + [PlusHighlightRow(highlight: .garden, label: "Garden")])
     }
 
-    @Test func `Garden joins the perks last, only while its switch is on`() {
-        #expect(content(gardenIsOn: false).perks == ["App blocking", "Follow-up reminders", "Shake to check in", "Reminder messages", "Reminder sound"])
-        #expect(content(gardenIsOn: true).perks == ["App blocking", "Follow-up reminders", "Shake to check in", "Reminder messages", "Reminder sound", "Garden"])
+    @Test func `The included list adds the garden last, only while its switch is on`() {
+        let base = [
+            "paywall.feature.app_blocking",
+            "paywall.feature.smart_reminders",
+            "paywall.feature.shake",
+            "paywall.feature.custom_messages",
+            "paywall.feature.reminder_sound.compact",
+        ]
+        #expect(PilliePlusPerks.commerceKeys(gardenIsOn: false) == base)
+        #expect(PilliePlusPerks.commerceKeys(gardenIsOn: true) == base + ["paywall.feature.garden.compact"])
     }
 
     @Test func `Settings closes with Done and the trial wall goes back to today`() {

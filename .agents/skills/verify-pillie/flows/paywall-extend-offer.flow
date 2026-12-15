@@ -7,6 +7,7 @@
 # Keychain phase. Never tap a purchase CTA without /purchase-outcome armed.
 launch
 openurl pillie://debug/trial-clear?lang=en
+openurl pillie://debug/garden?switch=on&reset=1  # a saved garden sample swaps the hard subtitle
 launch
 wait text Today 15
 log start
@@ -23,6 +24,9 @@ expect text "$29.99 a year"
 expect text "Charged after your 7 free days."
 expect text "We remind you"
 expect text "Start my free week"
+expect text "free days on Pillie Plus"
+expect id extendOfferPrice
+expect-not id paywallPurchaseButton
 sleep 1
 shot control-cancel
 
@@ -105,6 +109,7 @@ openurl pillie://debug/trial-end-extend?arm=v2&trigger=restore&notifications=on&
 wait text "Gratiswoche starten" 20
 expect text "$39.99 pro Jahr"
 expect text "Abbuchung nach deinen 7 Gratistagen."
+expect text "Gratistage mit Pillie Plus"
 sleep 1
 shot de
 

@@ -59,7 +59,8 @@ struct HonestPaywallScreen: View {
 
     var body: some View {
         ZStack {
-            PillieTheme.bg.ignoresSafeArea()
+            // Behind every layer, so the pink holds still while one fades into the next.
+            PaywallPinkTop()
             screenContent
         }
         .interactiveDismissDisabled(!board.chrome.allowsInteractiveDismiss)
@@ -88,7 +89,7 @@ struct HonestPaywallScreen: View {
         }
         .paywallAlert($activeAlert, surface: surface, onRetryRestore: restorePurchases)
         .task(id: success) {
-            // Fires as the success sheet starts to rise, not on StoreKit's return.
+            // Fires as the success screen starts to arrive, not on StoreKit's return.
             guard success != nil else { return }
             try? await Task.sleep(
                 for: accessibilityReduceMotion ? PaywallSuccessMotion.reducedHapticDelay : PaywallSuccessMotion.hapticDelay
@@ -103,7 +104,7 @@ struct HonestPaywallScreen: View {
             paywallLayout
 
             if let extendOffer {
-                TrialEndExtendOfferSheet(
+                TrialEndExtendOfferScreen(
                     card: TrialEndExtendOfferCard.make(
                         offer: extendOffer,
                         remindersAllowed: notificationPermission.remindersAllowed,
@@ -118,8 +119,8 @@ struct HonestPaywallScreen: View {
             }
 
             if let success {
-                PaywallSuccessSheet(content: success, onDone: onDismiss)
-                    .transition(PaywallSuccessSheet.transition(reduceMotion: accessibilityReduceMotion))
+                PaywallSuccessScreen(content: success, onDone: onDismiss)
+                    .transition(.opacity)
             }
         }
     }
@@ -246,7 +247,7 @@ struct HonestPaywallScreen: View {
 
     // MARK: - Extend offer (ENG-172)
 
-    /// Read ahead of any cancel, so the card can rise the moment StoreKit
+    /// Read ahead of any cancel, so the offer can show the moment StoreKit
     /// returns instead of waiting on an eligibility round trip. Only the
     /// offering this person was assigned is read (ENG-325).
     private func prefetchExtendCandidate() async {
@@ -351,8 +352,8 @@ struct HonestPaywallScreen: View {
         extendOfferStore.record(.decline)
         trackExtend(offer, telemetry.trialEndExtendOfferDismissed)
         showsExtendOffer = false
-        // Drop the card once it has fallen off screen, so VoiceOver cannot
-        // reach it below the plans.
+        // Drop the offer once it has faded out, so VoiceOver cannot reach it
+        // over the plans.
         Task {
             try? await Task.sleep(for: .milliseconds(400))
             extendOffer = nil
@@ -360,7 +361,7 @@ struct HonestPaywallScreen: View {
     }
 
     /// The timeline is rebuilt from the purchase moment: Apple starts the free
-    /// week when she confirms, which can be a day after the card rose.
+    /// week when she confirms, which can be a day after the offer came up.
     private func scheduleExtendReminder(for offer: TrialEndExtendOffer) {
         guard let timeline = TrialEndExtendTimeline(
             start: Date(),
@@ -381,8 +382,8 @@ struct HonestPaywallScreen: View {
     }
 
     #if DEBUG
-    /// `pillie://debug/trial-end-extend?trigger=cancel|restore`: rise straight
-    /// into the card, through the same gates as a real cancel or empty restore.
+    /// `pillie://debug/trial-end-extend?trigger=cancel|restore`: open straight
+    /// into the offer, through the same gates as a real cancel or empty restore.
     private func presentDebugExtendOfferIfRequested() {
         let defaults = UserDefaults.standard
         guard let raw = defaults.string(forKey: Self.debugExtendTriggerKey) else { return }
@@ -422,7 +423,7 @@ struct HonestPaywallScreen: View {
             calendar: .current,
             locale: locale
         )
-        withAnimation(PaywallSuccessSheet.entrance(reduceMotion: accessibilityReduceMotion)) {
+        withAnimation(PaywallSuccessMotion.entrance(reduceMotion: accessibilityReduceMotion)) {
             success = content
         }
     }

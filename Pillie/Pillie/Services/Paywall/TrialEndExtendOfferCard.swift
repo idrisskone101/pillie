@@ -16,6 +16,9 @@ struct TrialEndExtendOfferCard: Equatable {
     let restoreNote: String?
     let title: String
     let subtitle: String
+    let freeDays: String
+    /// Finishes the sentence the free days start.
+    let stamp: String
     let stops: [Stop]
     let cta: String
 
@@ -32,9 +35,8 @@ struct TrialEndExtendOfferCard: Equatable {
         case reminder
         /// Notifications are off, so this row names the last day to cancel.
         case lastDayToCancel
-        /// The headline is the yearly price; the sheet sets `price` itself
-        /// largest, wherever the locale puts it in the headline.
-        case charge(price: String)
+        /// The headline is the yearly price.
+        case charge
     }
 
     static func make(
@@ -74,6 +76,8 @@ struct TrialEndExtendOfferCard: Equatable {
                 locale: locale,
                 arguments: dates.monthDay(lastDay)
             ),
+            freeDays: offer.product.freeDays.formatted(.number.locale(locale)),
+            stamp: commerce("trial.end.extend.stamp", locale),
             stops: [
                 Stop(
                     kind: .today,
@@ -83,7 +87,7 @@ struct TrialEndExtendOfferCard: Equatable {
                 ),
                 middle,
                 Stop(
-                    kind: .charge(price: offer.product.priceDisplay),
+                    kind: .charge,
                     date: dates.weekdayMonthDay(timeline.charge),
                     headline: PillieLocalization.formatted(
                         "trial.end.extend.charge.price",
