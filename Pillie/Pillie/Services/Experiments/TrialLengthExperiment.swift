@@ -7,7 +7,7 @@ import Foundation
 
 enum TrialLengthExperiment {
     static let name = "trial_length_v1"
-    static let flagKey = "trial-length"
+    static let flag = ExperimentFlag(key: "trial-length", property: "exp_trial_length")
 
     /// Only a calendar-day install (ENG-242) can enroll: an active-day install
     /// keeps "14 active days". No flag yet, an inactive flag, or an unknown
@@ -64,43 +64,17 @@ struct TrialLengthAssignment: Equatable {
 /// Reads the length for the onboarding grant and reports its exposure. The
 /// grant stores the length beside it, so this is read once per install.
 enum TrialLengthEnrollment {
-    #if DEBUG
-    /// QA pin from `?trialLength=` on a debug link. It stands in for the flag
-    /// value, so an active-day install still stays at 14 days.
-    static let debugOverrideKey = "debug_trial_length"
-    #endif
-
     static func current() -> TrialLengthAssignment {
-        let analytics = AnalyticsManager.shared
-        guard analytics.isAnalyticsEnabled else {
-            return TrialLengthAssignment(length: .fourteenDays, isFromFlag: false)
-        }
-        var flagValue = analytics.featureFlag(TrialLengthExperiment.flagKey)
-        #if DEBUG
-        if let pinned = UserDefaults.standard.string(forKey: debugOverrideKey) {
-            flagValue = pinned
-        }
-        #endif
-        return TrialLengthExperiment.assignment(
+        TrialLengthExperiment.assignment(
             dayRule: SubscriptionManager.shared.trialDayRule,
-            flagValue: flagValue
+            flagValue: TrialLengthExperiment.flag.value()
         )
     }
 
-    /// Call once, after the grant that stored this length was written. Only an
-    /// experiment arm is reported, so an install the flag never reached stays
-    /// out of the test.
+    /// Call once, after the grant that stored this length was written.
     static func expose(_ assignment: TrialLengthAssignment) {
         guard assignment.isFromFlag else { return }
-        let variant = assignment.length.rawValue
-        let arm: [String: AnalyticsPropertyValue] = ["exp_trial_length": .string(variant)]
-        let analytics = AnalyticsManager.shared
-        analytics.captureFeatureFlagCalled(
-            TrialLengthExperiment.flagKey,
-            response: variant,
-            personProperties: arm
-        )
-        analytics.registerSuperProperties(arm)
+        TrialLengthExperiment.flag.expose(assignment.length.rawValue)
         SubscriptionManager.shared.recordTrialLength(assignment.length)
     }
 }

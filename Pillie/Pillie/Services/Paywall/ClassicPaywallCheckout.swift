@@ -17,16 +17,23 @@ struct ClassicPaywallCheckout: Equatable {
 struct ClassicPaywallStackTile: Equatable {
     let intent: PaywallPurchaseIntent
     let title: String
-    let primaryLine: String
+    let primaryLine: PrimaryLine
     let trailingPrice: String?
-    let savingsBadge: ClassicPaywallSavingsBadge?
+    let badge: String?
     let isSelected: Bool
     let accessibilityLabel: String
-}
 
-struct ClassicPaywallSavingsBadge: Equatable {
-    let percent: Int
-    let label: String
+    enum PrimaryLine: Equatable {
+        case note(String)
+        /// The price she pays, so it reads as one.
+        case price(String)
+
+        var text: String {
+            switch self {
+            case .note(let text), .price(let text): text
+            }
+        }
+    }
 }
 
 struct ClassicPaywallFooter: Equatable {

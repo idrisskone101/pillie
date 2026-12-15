@@ -359,6 +359,7 @@ struct PillieApp: App {
         applyDebugLanguage(from: url)
         applyDebugTrialDayRule(from: url)
         applyDebugBlockingPicks(from: url)
+        applyDebugPaywallConcept(from: url)
         BlockingRehearsalDebugSeed.arm(with: url)
         // After the link runs, so a grant the link writes takes the length.
         defer { applyDebugTrialLength(from: url) }
@@ -977,6 +978,21 @@ struct PillieApp: App {
         SubscriptionManager.shared.debugSetTrialDayRule(rule)
     }
 
+    /// `paywallConcept=<arm>` pins the paywall_concept_v1 flag value
+    /// for every paywall opened from here on. `paywallConcept=none` drops the
+    /// pin so the flag decides.
+    private func applyDebugPaywallConcept(from url: URL) {
+        guard let value = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+            .queryItems?
+            .first(where: { $0.name == "paywallConcept" })?
+            .value
+        else { return }
+        UserDefaults.standard.set(
+            PaywallConcept(rawValue: value)?.rawValue,
+            forKey: PaywallConceptExperiment.flag.debugPinKey
+        )
+    }
+
     /// `trialLength=seven_days|control` pins the trial_length_v1 flag value:
     /// the onboarding grant takes it, and a running trial's stored length
     /// follows. An active-day install stays at 14 days, as in production.
@@ -988,10 +1004,10 @@ struct PillieApp: App {
             .value
         else { return }
         guard let length = TrialLength(rawValue: value) else {
-            UserDefaults.standard.removeObject(forKey: TrialLengthEnrollment.debugOverrideKey)
+            UserDefaults.standard.removeObject(forKey: TrialLengthExperiment.flag.debugPinKey)
             return
         }
-        UserDefaults.standard.set(length.rawValue, forKey: TrialLengthEnrollment.debugOverrideKey)
+        UserDefaults.standard.set(length.rawValue, forKey: TrialLengthExperiment.flag.debugPinKey)
         SubscriptionManager.shared.debugSetTrialLength(TrialLengthEnrollment.current().length)
         reconcileScreenTimeState()
     }

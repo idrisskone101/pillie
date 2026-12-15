@@ -8,9 +8,18 @@ import Foundation
 struct HonestPaywallBoard: Equatable {
     let moment: HonestPaywallMoment
     let story: ClassicPaywallStory
+    /// The paywall_concept_v1 arm this board shows. Nil on a board the test leaves alone.
+    var exposure: PaywallConceptAssignment? = nil
 
     var chrome: HonestPaywallChrome { moment.chrome }
     var ctaVerb: PaywallCTAVerb { moment.ctaVerb }
+    /// The assignment to report with these prices. The `lifetime` arm is the
+    /// control paywall until an offering brings a Lifetime plan.
+    func exposure(with offerings: PaywallOfferingsSnapshot?) -> PaywallConceptAssignment? {
+        concept == .lifetime && offerings?.lifetimeDisplay == nil ? nil : exposure
+    }
+
+    var concept: PaywallConcept { exposure?.concept ?? .control }
 
     var isTrialEnd: Bool {
         switch moment {

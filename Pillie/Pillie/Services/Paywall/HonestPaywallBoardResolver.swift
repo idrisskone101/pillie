@@ -10,8 +10,9 @@ enum HonestPaywallBoardResolver {
         access: PlusAccessState,
         entry: PaywallEntryPoint,
         trialStats: TrialEndOwnStats?,
-        plants: GrowingPlants? = nil,
-        gardenIsOn: Bool = GardenSwitch.isOn,
+        garden: PaywallGardenSnapshot,
+        assignment: PaywallConceptAssignment = .outsideTest,
+        method: ContraceptiveMethod,
         calendar: Calendar,
         now: Date,
         locale: Locale,
@@ -30,17 +31,21 @@ enum HonestPaywallBoardResolver {
             earlyGift: earlyGift
         )
         // Legacy terms keep today's story: the garden is named only where Plus is the way back to it.
-        let plants = terms == .hardPaywall ? plants : nil
+        let garden = terms == .hardPaywall ? garden : .off
+        let exposure = terms == .hardPaywall ? assignment.offered(in: locale, garden: garden) : nil
+        let concept = exposure?.concept ?? .control
 
         if let clock = access.trialClock, clock.isActive(calendar: calendar, now: now) {
             return HonestPaywallBoard(
                 moment: .duringTrial,
                 story: .duringTrial(ClassicPaywallStoryFactory.duringTrial(
                     displayedDaysRemaining: clock.displayedDaysRemaining(calendar: calendar, now: now),
-                    plants: plants,
-                    gardenIsOn: gardenIsOn && terms == .hardPaywall,
+                    garden: garden,
+                    concept: concept,
+                    method: method,
                     locale: locale
-                ))
+                )),
+                exposure: exposure
             )
         }
 
@@ -51,10 +56,12 @@ enum HonestPaywallBoardResolver {
                     stats: trialStats ?? .none,
                     terms: terms,
                     ending: access.ending(calendar: calendar),
-                    plants: plants,
-                    gardenIsOn: gardenIsOn,
+                    garden: garden,
+                    concept: concept,
+                    method: method,
                     locale: locale
-                ))
+                )),
+                exposure: exposure
             )
         }
 

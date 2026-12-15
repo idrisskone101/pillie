@@ -18,26 +18,34 @@ struct ClassicPaywallTrialActiveStory: Equatable {
     let subtitle: String
     let daysRemaining: Int
     let daysStampText: String
+    /// Her garden, under the days left.
+    let garden: PaywallGardenRecord?
     let plusList: ClassicPaywallPlusList
+    let reviews: PaywallReviews?
 }
 
 enum ClassicPaywallTrialEndedBody: Equatable {
     case stats(
         dose: ClassicPaywallStatTile?,
         streak: ClassicPaywallStatTile?,
-        plants: ClassicPaywallStatTile?,
-        lossLine: String
+        plants: ClassicPaywallStatTile?
     )
+    /// Her garden in the stat tiles' place.
+    case garden(PaywallGardenRecord)
     case comparison(free: ClassicPaywallComparisonCard, plus: ClassicPaywallComparisonCard)
-    /// Nothing on record: a handwritten line under the Plus list.
-    case aside(String)
+    /// Nothing on record: the Plus list alone.
+    case plusListOnly
 }
 
 struct ClassicPaywallTrialEndedStory: Equatable {
     let title: String
     let subtitle: String
     let body: ClassicPaywallTrialEndedBody
+    /// The handwritten line. The reviews take its place: with both, the buy
+    /// button leaves the screen.
+    let aside: String?
     let plusList: ClassicPaywallPlusList
+    let reviews: PaywallReviews?
 }
 
 struct ClassicPaywallSettingsStory: Equatable {
@@ -55,6 +63,22 @@ enum ClassicPaywallPlusList: Equatable {
     /// The full "Included in Plus" list. Legacy terms keep free daily
     /// reminders, so the highlight rows would be untrue there.
     case included
+}
+
+/// Real App Store reviews. They never name the reviewer.
+struct PaywallReviews: Equatable {
+    let header: String
+    /// One review's stars and source, for VoiceOver.
+    let cardSource: String
+    let quotes: [String]
+}
+
+struct PaywallGardenRecord: Equatable {
+    let count: String
+    /// What `count` counts: "plants growing".
+    let label: String
+    let streak: String?
+    let plants: [GardenPlant]
 }
 
 struct ClassicPaywallStatTile: Equatable {

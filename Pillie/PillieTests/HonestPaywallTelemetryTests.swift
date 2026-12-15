@@ -60,6 +60,7 @@ struct HonestPaywallTelemetryTests {
             moment: .duringTrial,
             story: .duringTrial(ClassicPaywallStoryFactory.duringTrial(
                 displayedDaysRemaining: 4,
+                method: .pill,
                 locale: english
             ))
         )
@@ -77,6 +78,7 @@ struct HonestPaywallTelemetryTests {
             story: .trialEnded(ClassicPaywallStoryFactory.trialEnded(
                 stats: .none,
                 terms: .hardPaywall,
+                method: .pill,
                 locale: english
             ))
         )
@@ -90,6 +92,7 @@ struct HonestPaywallTelemetryTests {
             story: .trialEnded(ClassicPaywallStoryFactory.trialEnded(
                 stats: .none,
                 terms: terms,
+                method: .pill,
                 locale: english
             ))
         )

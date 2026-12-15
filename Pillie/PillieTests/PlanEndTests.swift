@@ -207,10 +207,10 @@ struct PlanEndWallTests {
     }
 
     @Test func `An ended plan retitles both hard walls and keeps the rest`() {
-        let trial = ClassicPaywallStoryFactory.trialEnded(stats: .none, terms: .hardPaywall, locale: english)
-        let plan = ClassicPaywallStoryFactory.trialEnded(stats: .none, terms: .hardPaywall, ending: .plan, locale: english)
-        let ownTrial = ClassicPaywallStoryFactory.trialEnded(stats: record, terms: .hardPaywall, locale: english)
-        let ownPlan = ClassicPaywallStoryFactory.trialEnded(stats: record, terms: .hardPaywall, ending: .plan, locale: english)
+        let trial = ClassicPaywallStoryFactory.trialEnded(stats: .none, terms: .hardPaywall, method: .pill, locale: english)
+        let plan = ClassicPaywallStoryFactory.trialEnded(stats: .none, terms: .hardPaywall, ending: .plan, method: .pill, locale: english)
+        let ownTrial = ClassicPaywallStoryFactory.trialEnded(stats: record, terms: .hardPaywall, method: .pill, locale: english)
+        let ownPlan = ClassicPaywallStoryFactory.trialEnded(stats: record, terms: .hardPaywall, ending: .plan, method: .pill, locale: english)
 
         #expect(trial.title == "Your trial has ended.")
         #expect(plan.title == "Your Pillie Plus has ended.")
@@ -224,7 +224,7 @@ struct PlanEndWallTests {
     }
 
     @Test func `Legacy returning wall keeps its welcome back`() {
-        let story = ClassicPaywallStoryFactory.trialEnded(stats: .none, terms: .legacy, ending: .plan, locale: english)
+        let story = ClassicPaywallStoryFactory.trialEnded(stats: .none, terms: .legacy, ending: .plan, method: .pill, locale: english)
         #expect(story.title == "Welcome back.")
     }
 
@@ -234,6 +234,8 @@ struct PlanEndWallTests {
                 access: PlusAccessState(hasEntitlement: false, trialGrantDate: date(2026, 8, 14), planEnd: planEnd),
                 entry: .trialEndAutoPresent,
                 trialStats: nil,
+                garden: .off,
+                method: .pill,
                 calendar: calendar,
                 now: date(2026, 12, 15),
                 locale: english,

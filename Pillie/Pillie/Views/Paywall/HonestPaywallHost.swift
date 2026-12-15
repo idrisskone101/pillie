@@ -7,6 +7,7 @@ import SwiftUI
 
 struct HonestPaywallHost: View {
     @Environment(\.locale) private var locale
+    @Environment(PillStore.self) private var store
     /// Nil while the garden switch is off, and from the launch What's New panel, which sits above the tabs.
     @Environment(GardenStore.self) private var gardenStore: GardenStore?
 
@@ -18,6 +19,9 @@ struct HonestPaywallHost: View {
     /// The board this presentation opened on. A purchase turns Plus on, which
     /// resolves to no board, and the success screen must outlive that.
     @State private var opened: HonestPaywallBoard?
+
+    /// Read once, so the arm reported is the one on screen.
+    @State private var assignment = PaywallConceptEnrollment.current()
 
     private let subscriptionManager = SubscriptionManager.shared
 
@@ -46,7 +50,9 @@ struct HonestPaywallHost: View {
             access: subscriptionManager.plusAccessState,
             entry: entry,
             trialStats: trialStats,
-            plants: gardenStore.flatMap { GrowingPlants(garden: $0.garden) },
+            garden: PaywallGardenSnapshot(garden: gardenStore?.garden, streak: store.currentStreak),
+            assignment: assignment,
+            method: store.currentMethod,
             calendar: .current,
             now: Date(),
             locale: locale,

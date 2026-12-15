@@ -38,7 +38,7 @@ struct HonestPaywallScreen: View {
     private let winbackRouter = WinbackRouter.shared
 
     private var offeringsSnapshot: PaywallOfferingsSnapshot? {
-        var snapshot = offerings.flatMap(PaywallOfferingsSnapshot.parse)
+        var snapshot = PaywallOfferingsSnapshot.parse(offerings?.current, sellsLifetime: board.concept == .lifetime)
         #if DEBUG
         if UserDefaults.standard.bool(forKey: Self.debugUSStorePricesKey) {
             snapshot = .fixture(
@@ -57,6 +57,10 @@ struct HonestPaywallScreen: View {
         return snapshot
     }
 
+    private var exposure: PaywallConceptAssignment? {
+        board.exposure(with: offeringsSnapshot)
+    }
+
     private var letsOutOnPlus: Bool {
         board.chrome.letsOutOnPlus(
             hasEntitlement: subscriptionManager.hasEntitlement,
@@ -73,7 +77,12 @@ struct HonestPaywallScreen: View {
         }
         .interactiveDismissDisabled(!board.chrome.allowsInteractiveDismiss)
         .onAppear {
+            // First, so paywall_viewed already carries the arm.
+            PaywallConceptEnrollment.expose(exposure)
             trackViewed()
+        }
+        .onChange(of: exposure) { _, exposure in
+            PaywallConceptEnrollment.expose(exposure)
         }
         .task {
             subscriptionManager.configure()
@@ -144,6 +153,7 @@ struct HonestPaywallScreen: View {
                 verb: board.ctaVerb,
                 offerings: offeringsSnapshot,
                 selection: selection,
+                concept: board.concept,
                 locale: locale
             ),
             isPurchasing: isPurchasing && !showsExtendOffer,

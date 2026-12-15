@@ -549,16 +549,17 @@ final class AnalyticsManager: AnalyticsTracking {
   }
 
   /// PostHog's experiment exposure event, sent by hand so it fires only when the
-  /// experiment's surface shows. `personProperties` ride it as `$set`.
+  /// experiment's surface shows. `personProperties` ride it as `$set`; `traits`
+  /// stay on the event.
   func captureFeatureFlagCalled(
     _ key: String,
     response: String,
-    personProperties: [String: AnalyticsPropertyValue]
+    personProperties: [String: AnalyticsPropertyValue],
+    traits: [String: AnalyticsPropertyValue] = [:]
   ) {
-    let properties: [String: AnalyticsPropertyValue] = [
-      "$feature_flag": .string(key),
-      "$feature_flag_response": .string(response),
-    ]
+    var properties = traits
+    properties["$feature_flag"] = .string(key)
+    properties["$feature_flag_response"] = .string(response)
     debugLog("$feature_flag_called", properties.merging(personProperties) { $1 })
     guard isConfigured, isAnalyticsEnabled else { return }
     client.capture(

@@ -23,13 +23,26 @@ struct ClassicPaywallMomentHeader: View {
 
     @ViewBuilder
     private func trialActiveHeader(_ story: ClassicPaywallTrialActiveStory) -> some View {
+        // With the garden the days left shrink, so the purchase footer stays on screen.
+        let gap: CGFloat = story.garden == nil ? 16 : 12
         VStack(alignment: .leading, spacing: 0) {
             titleBlock(title: story.title, subtitle: story.subtitle)
 
-            PaywallDaysStamp(days: "\(story.daysRemaining)", stamp: story.daysStampText, alignment: .bottom)
-                .padding(.top, 16)
+            PaywallDaysStamp(
+                days: "\(story.daysRemaining)",
+                stamp: story.daysStampText,
+                alignment: .bottom,
+                isCompact: story.garden != nil
+            )
+            .padding(.top, gap)
 
-            plusList(story.plusList)
+            if let garden = story.garden {
+                PaywallGardenCard(record: garden, isCompact: true)
+                    .padding(.top, gap)
+            }
+
+            plusList(story.plusList, gap: gap)
+            reviewRow(story.reviews)
         }
     }
 
@@ -39,7 +52,7 @@ struct ClassicPaywallMomentHeader: View {
             titleBlock(title: story.title, subtitle: story.subtitle)
 
             switch story.body {
-            case .stats(let doseTile, let streakTile, let plantsTile, let lossLine):
+            case .stats(let doseTile, let streakTile, let plantsTile):
                 if doseTile != nil || streakTile != nil {
                     HStack(alignment: .top, spacing: 10) {
                         if let doseTile {
@@ -56,16 +69,22 @@ struct ClassicPaywallMomentHeader: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, 16)
                 }
-                handwrittenAside(lossLine)
+                handwrittenAside(story.aside)
+                plusList(story.plusList)
+            case .garden(let record):
+                PaywallGardenCard(record: record)
+                    .padding(.top, 16)
+                handwrittenAside(story.aside)
                 plusList(story.plusList)
             case .comparison(let freeCard, let plusCard):
                 comparisonRow(free: freeCard, plus: plusCard)
                 plusList(story.plusList)
-            case .aside(let line):
+            case .plusListOnly:
                 plusList(story.plusList)
-                handwrittenAside(line)
+                handwrittenAside(story.aside)
                     .padding(.top, 6)
             }
+            reviewRow(story.reviews)
         }
     }
 
@@ -78,14 +97,22 @@ struct ClassicPaywallMomentHeader: View {
         }
     }
 
-    private func plusList(_ list: ClassicPaywallPlusList) -> some View {
+    private func plusList(_ list: ClassicPaywallPlusList, gap: CGFloat = 16) -> some View {
         Group {
             switch list {
             case .highlights(let rows): PlusHighlightRows(rows: rows)
             case .included: PaywallPlusIncludes()
             }
         }
-        .padding(.top, 16)
+        .padding(.top, gap)
+    }
+
+    @ViewBuilder
+    private func reviewRow(_ reviews: PaywallReviews?) -> some View {
+        if let reviews {
+            PaywallReviewRow(reviews: reviews)
+                .padding(.top, 16)
+        }
     }
 
     private func comparisonRow(free: ClassicPaywallComparisonCard, plus: ClassicPaywallComparisonCard) -> some View {
@@ -97,8 +124,8 @@ struct ClassicPaywallMomentHeader: View {
     }
 
     @ViewBuilder
-    private func handwrittenAside(_ line: String) -> some View {
-        if !line.isEmpty {
+    private func handwrittenAside(_ line: String?) -> some View {
+        if let line {
             Text(line)
                 .font(.pillieHandwriting(size: 26, for: line))
                 .foregroundStyle(PillieTheme.dark)

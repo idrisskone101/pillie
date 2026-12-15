@@ -11,18 +11,15 @@ struct PaywallOfferingsSnapshot: Equatable {
     let monthlyPrice: Decimal
     let lifetimePrice: Decimal?
     let annualDisplay: String
+    let annualDailyDisplay: String?
     let monthlyDisplay: String
     let lifetimeDisplay: String?
     let currencyCode: String?
 
-    /// Lifetime stays in App Store Connect and the RevenueCat offering so it can
-    /// be tested again, but neither paywall design sells it for now.
-    static let sellsLifetime = false
-
-    static func parse(_ offerings: Offerings?) -> PaywallOfferingsSnapshot? {
-        guard let offering = offerings?.current else { return nil }
-
-        guard let annualPackage = PilliePlusPackageResolver.resolve(
+    /// Lifetime stays in App Store Connect and the RevenueCat offering. Only
+    /// the `lifetime` arm of paywall_concept_v1 sells it.
+    static func parse(_ offering: Offering?, sellsLifetime: Bool) -> PaywallOfferingsSnapshot? {
+        guard let offering, let annualPackage = PilliePlusPackageResolver.resolve(
             plan: .annual,
             preferredPackage: offering.annual,
             availablePackages: offering.availablePackages,
@@ -46,11 +43,16 @@ struct PaywallOfferingsSnapshot: Equatable {
             productIdentifier: \Package.storeProduct.productIdentifier
         )
 
+        let comparison = PaywallPriceComparison(
+            annualPrice: annualProduct.price, monthlyPrice: monthlyProduct.price
+        )
+
         return PaywallOfferingsSnapshot(
             annualPrice: annualProduct.price,
             monthlyPrice: monthlyProduct.price,
             lifetimePrice: lifetimePackage?.storeProduct.price,
             annualDisplay: annualProduct.localizedPriceString,
+            annualDailyDisplay: annualProduct.priceFormatter.flatMap(comparison.dailyEquivalentString),
             monthlyDisplay: monthlyProduct.localizedPriceString,
             lifetimeDisplay: lifetimePackage?.storeProduct.localizedPriceString,
             currencyCode: annualProduct.currencyCode
@@ -64,6 +66,7 @@ struct PaywallOfferingsSnapshot: Equatable {
             monthlyPrice: monthlyPrice,
             lifetimePrice: lifetimePrice,
             annualDisplay: annualDisplay,
+            annualDailyDisplay: annualDailyDisplay,
             monthlyDisplay: monthlyDisplay,
             lifetimeDisplay: display,
             currencyCode: currencyCode
@@ -79,11 +82,16 @@ struct PaywallOfferingsSnapshot: Equatable {
         monthly: Decimal,
         lifetime: Decimal?
     ) -> PaywallOfferingsSnapshot {
-        PaywallOfferingsSnapshot(
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .currency
+        formatter.locale = Locale(identifier: "en_US")
+        return PaywallOfferingsSnapshot(
             annualPrice: annual,
             monthlyPrice: monthly,
             lifetimePrice: lifetime,
             annualDisplay: annualDisplay,
+            annualDailyDisplay: PaywallPriceComparison(annualPrice: annual, monthlyPrice: monthly)
+                .dailyEquivalentString(using: formatter),
             monthlyDisplay: monthlyDisplay,
             lifetimeDisplay: lifetimeDisplay,
             currencyCode: "USD"

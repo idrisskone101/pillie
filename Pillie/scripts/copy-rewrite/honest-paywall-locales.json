@@ -90,7 +90,18 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "Ton jardin pousse à nouveau",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "Ton jardin rouvre",
     "trial.end.extend.stamp": "jours gratuits sur Pillie Plus",
-    "paywall.classic.paywall.story.plan_ended.title": "Ton Pillie Plus est terminé."
+    "paywall.classic.paywall.story.plan_ended.title": "Ton Pillie Plus est terminé.",
+    "paywall.review.sources": "Avis 5 étoiles sur l’App Store",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "Série de %lld jour",
+      "many": "Série de %lld jours",
+      "other": "Série de %lld jours"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/an",
+    "paywall.classic.paywall.stack.year.per_day_badge": "%@ par jour",
+    "paywall.review.simple": "L’app est simple mais bien conçue",
+    "paywall.review.easy": "Elle est simple, mignonne et très facile à utiliser.",
+    "paywall.review.love": "Je l’adore !"
   },
   "es": {
     "paywall.cta.keep_plus.billed_yearly": "Sigue con Plus por %@ al año",
@@ -183,7 +194,18 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "Tu jardín vuelve a crecer",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "Tu jardín vuelve a abrir",
     "trial.end.extend.stamp": "días gratis de Pillie Plus",
-    "paywall.classic.paywall.story.plan_ended.title": "Tu Pillie Plus ha terminado."
+    "paywall.classic.paywall.story.plan_ended.title": "Tu Pillie Plus ha terminado.",
+    "paywall.review.sources": "Reseñas de 5 estrellas en el App Store",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld día seguido",
+      "many": "%lld días seguidos",
+      "other": "%lld días seguidos"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/año",
+    "paywall.classic.paywall.stack.year.per_day_badge": "%@ al día",
+    "paywall.review.simple": "La app es sencilla, pero está bien diseñada",
+    "paywall.review.easy": "Es sencilla, bonita y muy fácil de usar.",
+    "paywall.review.love": "¡Me encanta!"
   },
   "pt-BR": {
     "paywall.cta.keep_plus.billed_yearly": "Manter o Plus por %@ ao ano",
@@ -276,7 +298,18 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "Seu jardim volta a crescer",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "Seu jardim abre de novo",
     "trial.end.extend.stamp": "dias grátis no Pillie Plus",
-    "paywall.classic.paywall.story.plan_ended.title": "Seu Pillie Plus terminou."
+    "paywall.classic.paywall.story.plan_ended.title": "Seu Pillie Plus terminou.",
+    "paywall.review.sources": "Avaliações de 5 estrelas na App Store",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld dia seguido",
+      "many": "%lld dias seguidos",
+      "other": "%lld dias seguidos"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/ano",
+    "paywall.classic.paywall.stack.year.per_day_badge": "%@ por dia",
+    "paywall.review.simple": "O app é simples, mas bem projetado",
+    "paywall.review.easy": "É simples, fofo e muito fácil de usar.",
+    "paywall.review.love": "Eu amo!"
   },
   "pt-PT": {
     "paywall.cta.keep_plus.billed_yearly": "Manter o Plus por %@ por ano",
@@ -369,7 +402,18 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "O teu jardim volta a crescer",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "O teu jardim volta a abrir",
     "trial.end.extend.stamp": "dias grátis no Pillie Plus",
-    "paywall.classic.paywall.story.plan_ended.title": "O teu Pillie Plus terminou."
+    "paywall.classic.paywall.story.plan_ended.title": "O teu Pillie Plus terminou.",
+    "paywall.review.sources": "Avaliações de 5 estrelas na App Store",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld dia seguido",
+      "many": "%lld dias seguidos",
+      "other": "%lld dias seguidos"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/ano",
+    "paywall.classic.paywall.stack.year.per_day_badge": "%@ por dia",
+    "paywall.review.simple": "A app é simples, mas bem concebida",
+    "paywall.review.easy": "É simples, gira e muito fácil de usar.",
+    "paywall.review.love": "Adoro!"
   },
   "nl": {
     "paywall.cta.keep_plus.billed_yearly": "Plus houden voor %@ per jaar",
@@ -459,7 +503,17 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "Je tuin groeit weer",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "Je tuin gaat weer open",
     "trial.end.extend.stamp": "gratis dagen met Pillie Plus",
-    "paywall.classic.paywall.story.plan_ended.title": "Je Pillie Plus is voorbij."
+    "paywall.classic.paywall.story.plan_ended.title": "Je Pillie Plus is voorbij.",
+    "paywall.review.sources": "5-sterrenreviews in de App Store",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld dag achter elkaar",
+      "other": "%lld dagen achter elkaar"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/jaar",
+    "paywall.classic.paywall.stack.year.per_day_badge": "%@ per dag",
+    "paywall.review.simple": "De app is eenvoudig en toch goed ontworpen",
+    "paywall.review.easy": "Hij is simpel, schattig en heel makkelijk te gebruiken.",
+    "paywall.review.love": "Ik vind hem geweldig!"
   },
   "ca": {
     "paywall.cta.keep_plus.billed_yearly": "Conserva el Plus per %@ l’any",
@@ -552,7 +606,18 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "El teu jardí torna a créixer",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "El teu jardí torna a obrir",
     "trial.end.extend.stamp": "dies gratis de Pillie Plus",
-    "paywall.classic.paywall.story.plan_ended.title": "El teu Pillie Plus s’ha acabat."
+    "paywall.classic.paywall.story.plan_ended.title": "El teu Pillie Plus s’ha acabat.",
+    "paywall.review.sources": "Ressenyes de 5 estrelles a l’App Store",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld dia seguit",
+      "many": "%lld dies seguits",
+      "other": "%lld dies seguits"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/any",
+    "paywall.classic.paywall.stack.year.per_day_badge": "%@ al dia",
+    "paywall.review.simple": "L’app és senzilla però ben dissenyada",
+    "paywall.review.easy": "És senzilla, bufona i molt fàcil de fer servir.",
+    "paywall.review.love": "M’encanta!"
   },
   "da": {
     "paywall.cta.keep_plus.billed_yearly": "Behold Plus for %@ om året",
@@ -642,7 +707,17 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "Din have gror igen",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "Din have åbner igen",
     "trial.end.extend.stamp": "gratis dage med Pillie Plus",
-    "paywall.classic.paywall.story.plan_ended.title": "Dit Pillie Plus er slut."
+    "paywall.classic.paywall.story.plan_ended.title": "Dit Pillie Plus er slut.",
+    "paywall.review.sources": "5-stjernede anmeldelser i App Store",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld dag i træk",
+      "other": "%lld dage i træk"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/år",
+    "paywall.classic.paywall.stack.year.per_day_badge": "%@ om dagen",
+    "paywall.review.simple": "Appen er enkel, men veldesignet",
+    "paywall.review.easy": "Den er enkel, sød og meget nem at bruge.",
+    "paywall.review.love": "Jeg elsker den!"
   },
   "sv": {
     "paywall.cta.keep_plus.billed_yearly": "Behåll Plus för %@ per år",
@@ -732,7 +807,17 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "Din trädgård växer igen",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "Din trädgård öppnar igen",
     "trial.end.extend.stamp": "gratisdagar med Pillie Plus",
-    "paywall.classic.paywall.story.plan_ended.title": "Ditt Pillie Plus är slut."
+    "paywall.classic.paywall.story.plan_ended.title": "Ditt Pillie Plus är slut.",
+    "paywall.review.sources": "5-stjärniga omdömen i App Store",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld dag i rad",
+      "other": "%lld dagar i rad"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/år",
+    "paywall.classic.paywall.stack.year.per_day_badge": "%@ om dagen",
+    "paywall.review.simple": "Appen är enkel men väldesignad",
+    "paywall.review.easy": "Den är enkel, söt och väldigt lätt att använda.",
+    "paywall.review.love": "Jag älskar den!"
   },
   "nb": {
     "paywall.cta.keep_plus.billed_yearly": "Behold Plus for %@ i året",
@@ -822,7 +907,17 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "Hagen din gror igjen",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "Hagen din åpner igjen",
     "trial.end.extend.stamp": "gratisdager med Pillie Plus",
-    "paywall.classic.paywall.story.plan_ended.title": "Pillie Plus er over."
+    "paywall.classic.paywall.story.plan_ended.title": "Pillie Plus er over.",
+    "paywall.review.sources": "Femstjerners anmeldelser i App Store",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld dag på rad",
+      "other": "%lld dager på rad"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/år",
+    "paywall.classic.paywall.stack.year.per_day_badge": "%@ om dagen",
+    "paywall.review.simple": "Appen er enkel, men godt utformet",
+    "paywall.review.easy": "Den er enkel, søt og veldig lett å bruke.",
+    "paywall.review.love": "Jeg elsker den!"
   },
   "fi": {
     "paywall.cta.keep_plus.billed_yearly": "Pidä Plus hintaan %@ vuodessa",
@@ -912,7 +1007,17 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "Puutarhasi kasvaa taas",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "Puutarhasi aukeaa taas",
     "trial.end.extend.stamp": "ilmaista päivää Pillie Plusia",
-    "paywall.classic.paywall.story.plan_ended.title": "Pillie Plus on päättynyt."
+    "paywall.classic.paywall.story.plan_ended.title": "Pillie Plus on päättynyt.",
+    "paywall.review.sources": "5 tähden arvioita App Storessa",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld päivä putkeen",
+      "other": "%lld päivää putkeen"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/vuosi",
+    "paywall.classic.paywall.stack.year.per_day_badge": "%@ päivässä",
+    "paywall.review.simple": "Sovellus on yksinkertainen mutta hyvin suunniteltu",
+    "paywall.review.easy": "Se on yksinkertainen, söpö ja todella helppokäyttöinen.",
+    "paywall.review.love": "Rakastan sitä!"
   },
   "pl": {
     "paywall.cta.keep_plus.billed_yearly": "Zachowaj Plus za %@ rocznie",
@@ -993,7 +1098,19 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "Twój ogród znów rośnie",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "Twój ogród znów się otwiera",
     "trial.end.extend.stamp": "darmowych dni Pillie Plus",
-    "paywall.classic.paywall.story.plan_ended.title": "Twój Pillie Plus się skończył."
+    "paywall.classic.paywall.story.plan_ended.title": "Twój Pillie Plus się skończył.",
+    "paywall.review.sources": "Oceny 5 gwiazdek w App Store",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld dzień z rzędu",
+      "few": "%lld dni z rzędu",
+      "many": "%lld dni z rzędu",
+      "other": "%lld dnia z rzędu"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/rok",
+    "paywall.classic.paywall.stack.year.per_day_badge": "%@ dziennie",
+    "paywall.review.simple": "Aplikacja jest prosta, a zarazem dobrze zaprojektowana",
+    "paywall.review.easy": "Jest prosta, urocza i bardzo łatwa w użyciu.",
+    "paywall.review.love": "Uwielbiam ją!"
   },
   "cs": {
     "paywall.cta.keep_plus.billed_yearly": "Nechat si Plus za %@ ročně",
@@ -1074,7 +1191,19 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "Tvoje zahrada zase roste",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "Tvoje zahrada se zase otevře",
     "trial.end.extend.stamp": "dní Pillie Plus zdarma",
-    "paywall.classic.paywall.story.plan_ended.title": "Pillie Plus ti skončilo."
+    "paywall.classic.paywall.story.plan_ended.title": "Pillie Plus ti skončilo.",
+    "paywall.review.sources": "Hodnocení s 5 hvězdičkami v App Storu",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld den v řadě",
+      "few": "%lld dny v řadě",
+      "many": "%lld dne v řadě",
+      "other": "%lld dní v řadě"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/rok",
+    "paywall.classic.paywall.stack.year.per_day_badge": "%@ denně",
+    "paywall.review.simple": "Aplikace je jednoduchá, a přitom dobře navržená",
+    "paywall.review.easy": "Je jednoduchá, roztomilá a moc snadno se používá.",
+    "paywall.review.love": "Miluju ji!"
   },
   "sk": {
     "paywall.cta.keep_plus.billed_yearly": "Nechať si Plus za %@ ročne",
@@ -1155,7 +1284,19 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "Tvoja záhrada zase rastie",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "Tvoja záhrada sa znova otvorí",
     "trial.end.extend.stamp": "dní Pillie Plus zadarmo",
-    "paywall.classic.paywall.story.plan_ended.title": "Pillie Plus sa ti skončilo."
+    "paywall.classic.paywall.story.plan_ended.title": "Pillie Plus sa ti skončilo.",
+    "paywall.review.sources": "Hodnotenia s 5 hviezdičkami v App Store",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld deň v rade",
+      "few": "%lld dni v rade",
+      "many": "%lld dňa v rade",
+      "other": "%lld dní v rade"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/rok",
+    "paywall.classic.paywall.stack.year.per_day_badge": "%@ denne",
+    "paywall.review.simple": "Aplikácia je jednoduchá, a pritom dobre navrhnutá",
+    "paywall.review.easy": "Je jednoduchá, roztomilá a veľmi ľahko sa používa.",
+    "paywall.review.love": "Milujem ju!"
   },
   "hr": {
     "paywall.cta.keep_plus.billed_yearly": "Zadrži Plus za %@ godišnje",
@@ -1236,7 +1377,18 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "Tvoj vrt ponovno raste",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "Tvoj vrt se ponovno otvara",
     "trial.end.extend.stamp": "besplatnih dana Pillie Plusa",
-    "paywall.classic.paywall.story.plan_ended.title": "Tvoj Pillie Plus je završio."
+    "paywall.classic.paywall.story.plan_ended.title": "Tvoj Pillie Plus je završio.",
+    "paywall.review.sources": "Recenzije s 5 zvjezdica u App Storeu",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld dan u nizu",
+      "few": "%lld dana u nizu",
+      "other": "%lld dana u nizu"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/god.",
+    "paywall.classic.paywall.stack.year.per_day_badge": "%@ dnevno",
+    "paywall.review.simple": "Aplikacija je jednostavna, a opet dobro dizajnirana",
+    "paywall.review.easy": "Jednostavna je, slatka i vrlo laka za korištenje.",
+    "paywall.review.love": "Obožavam je!"
   },
   "sl": {
     "paywall.cta.keep_plus.billed_yearly": "Obdrži Plus za %@ na leto",
@@ -1317,7 +1469,19 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "Tvoj vrt spet raste",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "Tvoj vrt se spet odpre",
     "trial.end.extend.stamp": "brezplačnih dni Pillie Plus",
-    "paywall.classic.paywall.story.plan_ended.title": "Tvoj Pillie Plus se je končal."
+    "paywall.classic.paywall.story.plan_ended.title": "Tvoj Pillie Plus se je končal.",
+    "paywall.review.sources": "Ocene s 5 zvezdicami v App Storu",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld dan v nizu",
+      "two": "%lld dneva v nizu",
+      "few": "%lld dnevi v nizu",
+      "other": "%lld dni v nizu"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/leto",
+    "paywall.classic.paywall.stack.year.per_day_badge": "%@ na dan",
+    "paywall.review.simple": "Aplikacija je preprosta, a dobro zasnovana",
+    "paywall.review.easy": "Je preprosta, ljubka in zelo enostavna za uporabo.",
+    "paywall.review.love": "Obožujem jo!"
   },
   "hu": {
     "paywall.cta.keep_plus.billed_yearly": "Plus megtartása évi %@ áron",
@@ -1398,7 +1562,17 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "A kerted újra nő",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "A kerted újra kinyit",
     "trial.end.extend.stamp": "ingyenes nap a Pillie Plusból",
-    "paywall.classic.paywall.story.plan_ended.title": "Lejárt a Pillie Plus előfizetésed."
+    "paywall.classic.paywall.story.plan_ended.title": "Lejárt a Pillie Plus előfizetésed.",
+    "paywall.review.sources": "5 csillagos értékelések az App Store-ban",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld napos sorozat",
+      "other": "%lld napos sorozat"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/év",
+    "paywall.classic.paywall.stack.year.per_day_badge": "Napi %@",
+    "paywall.review.simple": "Az app egyszerű, mégis jól megtervezett",
+    "paywall.review.easy": "Egyszerű, aranyos és nagyon könnyű használni.",
+    "paywall.review.love": "Imádom!"
   },
   "ro": {
     "paywall.cta.keep_plus.billed_yearly": "Păstrează Plus la %@ pe an",
@@ -1491,7 +1665,18 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "Grădina ta crește din nou",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "Grădina ta se deschide din nou",
     "trial.end.extend.stamp": "zile gratuite de Pillie Plus",
-    "paywall.classic.paywall.story.plan_ended.title": "Pillie Plus s-a încheiat."
+    "paywall.classic.paywall.story.plan_ended.title": "Pillie Plus s-a încheiat.",
+    "paywall.review.sources": "Recenzii de 5 stele în App Store",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld zi la rând",
+      "few": "%lld zile la rând",
+      "other": "%lld de zile la rând"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/an",
+    "paywall.classic.paywall.stack.year.per_day_badge": "%@ pe zi",
+    "paywall.review.simple": "Aplicația e simplă, dar bine concepută",
+    "paywall.review.easy": "E simplă, drăguță și foarte ușor de folosit.",
+    "paywall.review.love": "O ador!"
   },
   "el": {
     "paywall.cta.keep_plus.billed_yearly": "Κράτα το Plus με %@ τον χρόνο",
@@ -1581,7 +1766,17 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "Ο κήπος σου μεγαλώνει ξανά",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "Ο κήπος σου ανοίγει ξανά",
     "trial.end.extend.stamp": "δωρεάν μέρες στο Pillie Plus",
-    "paywall.classic.paywall.story.plan_ended.title": "Το Pillie Plus σου έληξε."
+    "paywall.classic.paywall.story.plan_ended.title": "Το Pillie Plus σου έληξε.",
+    "paywall.review.sources": "Κριτικές 5 αστέρων στο App Store",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld μέρα σερί",
+      "other": "%lld μέρες σερί"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/χρόνο",
+    "paywall.classic.paywall.stack.year.per_day_badge": "%@ τη μέρα",
+    "paywall.review.simple": "Η εφαρμογή είναι απλή αλλά καλοσχεδιασμένη",
+    "paywall.review.easy": "Είναι απλή, χαριτωμένη και πολύ εύκολη στη χρήση.",
+    "paywall.review.love": "Τη λατρεύω!"
   },
   "tr": {
     "paywall.cta.keep_plus.billed_yearly": "Yılda %@ ile Plus’ı koru",
@@ -1662,7 +1857,17 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "Bahçen yeniden büyür",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "Bahçen yeniden açılır",
     "trial.end.extend.stamp": "Pillie Plus’ta ücretsiz gün",
-    "paywall.classic.paywall.story.plan_ended.title": "Pillie Plus aboneliğin sona erdi."
+    "paywall.classic.paywall.story.plan_ended.title": "Pillie Plus aboneliğin sona erdi.",
+    "paywall.review.sources": "App Store’da 5 yıldızlı değerlendirmeler",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld günlük seri",
+      "other": "%lld günlük seri"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/yıl",
+    "paywall.classic.paywall.stack.year.per_day_badge": "Günde %@",
+    "paywall.review.simple": "Uygulama sade ama iyi tasarlanmış",
+    "paywall.review.easy": "Sade, sevimli ve kullanımı çok kolay.",
+    "paywall.review.love": "Bayıldım!"
   },
   "ru": {
     "paywall.cta.keep_plus.billed_yearly": "Оставить Plus за %@ в год",
@@ -1743,7 +1948,19 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "Твой сад снова растёт",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "Твой сад снова открывается",
     "trial.end.extend.stamp": "бесплатных дней в Pillie Plus",
-    "paywall.classic.paywall.story.plan_ended.title": "Pillie Plus закончился."
+    "paywall.classic.paywall.story.plan_ended.title": "Pillie Plus закончился.",
+    "paywall.review.sources": "Отзывы на 5 звёзд в App Store",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld день подряд",
+      "few": "%lld дня подряд",
+      "many": "%lld дней подряд",
+      "other": "%lld дня подряд"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/год",
+    "paywall.classic.paywall.stack.year.per_day_badge": "%@ в день",
+    "paywall.review.simple": "Приложение простое, но хорошо продуманное",
+    "paywall.review.easy": "Оно простое, милое и очень удобное.",
+    "paywall.review.love": "Обожаю его!"
   },
   "uk": {
     "paywall.cta.keep_plus.billed_yearly": "Залишити Plus за %@ на рік",
@@ -1824,7 +2041,19 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "Твій сад знову росте",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "Твій сад знову відкривається",
     "trial.end.extend.stamp": "безкоштовних днів у Pillie Plus",
-    "paywall.classic.paywall.story.plan_ended.title": "Pillie Plus закінчився."
+    "paywall.classic.paywall.story.plan_ended.title": "Pillie Plus закінчився.",
+    "paywall.review.sources": "Відгуки на 5 зірок в App Store",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld день поспіль",
+      "few": "%lld дні поспіль",
+      "many": "%lld днів поспіль",
+      "other": "%lld дня поспіль"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/рік",
+    "paywall.classic.paywall.stack.year.per_day_badge": "%@ на день",
+    "paywall.review.simple": "Застосунок простий, але добре продуманий",
+    "paywall.review.easy": "Він простий, милий і дуже зручний.",
+    "paywall.review.love": "Обожнюю його!"
   },
   "ar": {
     "paywall.cta.keep_plus.billed_yearly": "احتفظي بـ Plus مقابل %@ سنويًا",
@@ -1926,7 +2155,21 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "حديقتك تنمو من جديد",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "حديقتك تفتح من جديد",
     "trial.end.extend.stamp": "أيام مجانية في Pillie Plus",
-    "paywall.classic.paywall.story.plan_ended.title": "انتهى اشتراكك في Pillie Plus."
+    "paywall.classic.paywall.story.plan_ended.title": "انتهى اشتراكك في Pillie Plus.",
+    "paywall.review.sources": "تقييمات 5 نجوم على App Store",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "zero": "سلسلة من %lld يوم",
+      "one": "سلسلة من يوم واحد",
+      "two": "سلسلة من يومين",
+      "few": "سلسلة من %lld أيام",
+      "many": "سلسلة من %lld يومًا",
+      "other": "سلسلة من %lld يوم"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@ سنويًا",
+    "paywall.classic.paywall.stack.year.per_day_badge": "%@ في اليوم",
+    "paywall.review.simple": "التطبيق بسيط ومصمم بعناية",
+    "paywall.review.easy": "بسيط ولطيف وسهل الاستخدام جدًا.",
+    "paywall.review.love": "أحبه!"
   },
   "hi": {
     "paywall.cta.keep_plus.billed_yearly": "हर साल %@ में Plus जारी रखें",
@@ -2016,7 +2259,17 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "आपका बगीचा फिर से बढ़ता है",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "आपका बगीचा फिर से खुलता है",
     "trial.end.extend.stamp": "Pillie Plus के मुफ़्त दिन",
-    "paywall.classic.paywall.story.plan_ended.title": "आपका Pillie Plus ख़त्म हो गया है।"
+    "paywall.classic.paywall.story.plan_ended.title": "आपका Pillie Plus ख़त्म हो गया है।",
+    "paywall.review.sources": "App Store पर 5-स्टार रिव्यूज़",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld दिन का सिलसिला",
+      "other": "%lld दिनों का सिलसिला"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/साल",
+    "paywall.classic.paywall.stack.year.per_day_badge": "हर दिन %@",
+    "paywall.review.simple": "ऐप सरल है, फिर भी अच्छी तरह डिज़ाइन किया गया है",
+    "paywall.review.easy": "यह सरल, प्यारा और इस्तेमाल में बहुत आसान है।",
+    "paywall.review.love": "मुझे यह बहुत पसंद है!"
   },
   "bn": {
     "paywall.cta.keep_plus.billed_yearly": "বছরে %@-এ Plus রাখুন",
@@ -2097,7 +2350,17 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "আপনার বাগান আবার বেড়ে ওঠে",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "আপনার বাগান আবার খোলে",
     "trial.end.extend.stamp": "দিন ফ্রি Pillie Plus-এ",
-    "paywall.classic.paywall.story.plan_ended.title": "আপনার Pillie Plus শেষ হয়েছে।"
+    "paywall.classic.paywall.story.plan_ended.title": "আপনার Pillie Plus শেষ হয়েছে।",
+    "paywall.review.sources": "App Store-এ 5-স্টার রিভিউগুলো",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld দিনের স্ট্রিক",
+      "other": "%lld দিনের স্ট্রিক"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/বছর",
+    "paywall.classic.paywall.stack.year.per_day_badge": "দিনে %@",
+    "paywall.review.simple": "অ্যাপটি সহজ, তবু সুন্দরভাবে ডিজাইন করা",
+    "paywall.review.easy": "এটি সহজ, মিষ্টি আর ব্যবহার করা খুবই সহজ।",
+    "paywall.review.love": "আমার দারুণ লাগে!"
   },
   "ur": {
     "paywall.cta.keep_plus.billed_yearly": "ہر سال %@ میں Plus جاری رکھیں",
@@ -2187,7 +2450,17 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "آپ کا باغ دوبارہ بڑھتا ہے",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "آپ کا باغ دوبارہ کھلتا ہے",
     "trial.end.extend.stamp": "Pillie Plus کے مفت دن",
-    "paywall.classic.paywall.story.plan_ended.title": "آپ کا Pillie Plus ختم ہو گیا ہے۔"
+    "paywall.classic.paywall.story.plan_ended.title": "آپ کا Pillie Plus ختم ہو گیا ہے۔",
+    "paywall.review.sources": "App Store پر 5 اسٹار ریویوز",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld دن کا سلسلہ",
+      "other": "%lld دنوں کا سلسلہ"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/سال",
+    "paywall.classic.paywall.stack.year.per_day_badge": "روزانہ %@",
+    "paywall.review.simple": "ایپ سادہ ہے، پھر بھی اچھی طرح ڈیزائن کی گئی ہے",
+    "paywall.review.easy": "یہ سادہ، پیاری اور استعمال میں بہت آسان ہے۔",
+    "paywall.review.love": "مجھے یہ بہت پسند ہے!"
   },
   "mr": {
     "paywall.cta.keep_plus.billed_yearly": "दरवर्षी %@ मध्ये Plus सुरू ठेवा",
@@ -2277,7 +2550,17 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "तुमची बाग पुन्हा वाढते",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "तुमची बाग पुन्हा उघडते",
     "trial.end.extend.stamp": "Pillie Plus चे मोफत दिवस",
-    "paywall.classic.paywall.story.plan_ended.title": "तुमचा Pillie Plus संपला आहे."
+    "paywall.classic.paywall.story.plan_ended.title": "तुमचा Pillie Plus संपला आहे.",
+    "paywall.review.sources": "App Store वरील 5-स्टार रिव्ह्यू",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld दिवसाची मालिका",
+      "other": "%lld दिवसांची सलग मालिका"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/वर्ष",
+    "paywall.classic.paywall.stack.year.per_day_badge": "दररोज %@",
+    "paywall.review.simple": "अ‍ॅप साधं आहे, तरीही छान डिझाइन केलेलं आहे",
+    "paywall.review.easy": "ते साधं, गोंडस आणि वापरायला खूप सोपं आहे.",
+    "paywall.review.love": "मला ते खूप आवडतं!"
   },
   "ta": {
     "paywall.cta.keep_plus.billed_yearly": "ஆண்டுக்கு %@-க்கு Plus-ஐத் தொடருங்கள்",
@@ -2367,7 +2650,17 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "உங்கள் தோட்டம் மீண்டும் வளரும்",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "உங்கள் தோட்டம் மீண்டும் திறக்கும்",
     "trial.end.extend.stamp": "Pillie Plus-இல் இலவச நாட்கள்",
-    "paywall.classic.paywall.story.plan_ended.title": "உங்கள் Pillie Plus முடிந்தது."
+    "paywall.classic.paywall.story.plan_ended.title": "உங்கள் Pillie Plus முடிந்தது.",
+    "paywall.review.sources": "App Store-இல் 5 நட்சத்திர விமர்சனங்கள்",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld நாள் தொடர்ச்சி",
+      "other": "%lld நாள் தொடர்ச்சி"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/ஆண்டு",
+    "paywall.classic.paywall.stack.year.per_day_badge": "நாளுக்கு %@",
+    "paywall.review.simple": "ஆப் எளிமையானது, ஆனாலும் நன்றாக வடிவமைக்கப்பட்டுள்ளது",
+    "paywall.review.easy": "இது எளிமையானது, அழகானது, பயன்படுத்த மிகவும் சுலபம்.",
+    "paywall.review.love": "எனக்கு இது மிகவும் பிடிக்கும்!"
   },
   "id": {
     "paywall.cta.keep_plus.billed_yearly": "Pertahankan Plus %@ per tahun",
@@ -2448,7 +2741,16 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "Tamanmu tumbuh lagi",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "Tamanmu buka lagi",
     "trial.end.extend.stamp": "hari gratis di Pillie Plus",
-    "paywall.classic.paywall.story.plan_ended.title": "Pillie Plus kamu sudah berakhir."
+    "paywall.classic.paywall.story.plan_ended.title": "Pillie Plus kamu sudah berakhir.",
+    "paywall.review.sources": "Ulasan bintang 5 di App Store",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "other": "%lld hari beruntun"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/tahun",
+    "paywall.classic.paywall.stack.year.per_day_badge": "%@ per hari",
+    "paywall.review.simple": "Aplikasinya sederhana tetapi dirancang dengan baik",
+    "paywall.review.easy": "Sederhana, imut, dan sangat mudah digunakan.",
+    "paywall.review.love": "Aku suka banget!"
   },
   "ms": {
     "paywall.cta.keep_plus.billed_yearly": "Kekalkan Plus pada %@ setahun",
@@ -2529,7 +2831,16 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "Taman kamu membesar semula",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "Taman kamu dibuka semula",
     "trial.end.extend.stamp": "hari percuma dalam Pillie Plus",
-    "paywall.classic.paywall.story.plan_ended.title": "Pillie Plus kamu sudah tamat."
+    "paywall.classic.paywall.story.plan_ended.title": "Pillie Plus kamu sudah tamat.",
+    "paywall.review.sources": "Ulasan 5 bintang di App Store",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "other": "%lld hari berturut-turut"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/tahun",
+    "paywall.classic.paywall.stack.year.per_day_badge": "%@ sehari",
+    "paywall.review.simple": "Aplikasi ini ringkas tetapi direka dengan baik",
+    "paywall.review.easy": "Ringkas, comel dan sangat mudah digunakan.",
+    "paywall.review.love": "Saya sukakannya!"
   },
   "vi": {
     "paywall.cta.keep_plus.billed_yearly": "Giữ Plus với %@ mỗi năm",
@@ -2610,7 +2921,16 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "Khu vườn của bạn lớn trở lại",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "Khu vườn của bạn mở lại",
     "trial.end.extend.stamp": "ngày miễn phí với Pillie Plus",
-    "paywall.classic.paywall.story.plan_ended.title": "Pillie Plus của bạn đã kết thúc."
+    "paywall.classic.paywall.story.plan_ended.title": "Pillie Plus của bạn đã kết thúc.",
+    "paywall.review.sources": "Đánh giá 5 sao trên App Store",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "other": "%lld ngày liên tiếp"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/năm",
+    "paywall.classic.paywall.stack.year.per_day_badge": "%@ mỗi ngày",
+    "paywall.review.simple": "Ứng dụng đơn giản nhưng được thiết kế tốt",
+    "paywall.review.easy": "Đơn giản, dễ thương và rất dễ dùng.",
+    "paywall.review.love": "Tôi rất thích!"
   },
   "th": {
     "paywall.cta.keep_plus.billed_yearly": "ใช้ Plus ต่อในราคา %@ ต่อปี",
@@ -2691,7 +3011,16 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "สวนของคุณกลับมาโตอีกครั้ง",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "สวนของคุณกลับมาเปิดอีกครั้ง",
     "trial.end.extend.stamp": "วันฟรีใน Pillie Plus",
-    "paywall.classic.paywall.story.plan_ended.title": "Pillie Plus ของคุณสิ้นสุดแล้ว"
+    "paywall.classic.paywall.story.plan_ended.title": "Pillie Plus ของคุณสิ้นสุดแล้ว",
+    "paywall.review.sources": "รีวิว 5 ดาวบน App Store",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "other": "%lld วันติดกัน"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/ปี",
+    "paywall.classic.paywall.stack.year.per_day_badge": "วันละ %@",
+    "paywall.review.simple": "แอปเรียบง่ายแต่ออกแบบมาดี",
+    "paywall.review.easy": "เรียบง่าย น่ารัก และใช้งานง่ายมาก",
+    "paywall.review.love": "ชอบมากเลย!"
   },
   "ja": {
     "paywall.cta.keep_plus.billed_yearly": "年額%@でPlusを続ける",
@@ -2772,7 +3101,16 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "ガーデンがまた育ちます",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "ガーデンがまた開きます",
     "trial.end.extend.stamp": "Pillie Plusの無料日数",
-    "paywall.classic.paywall.story.plan_ended.title": "Pillie Plusは終了しました。"
+    "paywall.classic.paywall.story.plan_ended.title": "Pillie Plusは終了しました。",
+    "paywall.review.sources": "App Storeの5つ星レビュー",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "other": "%lld日連続"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/年",
+    "paywall.classic.paywall.stack.year.per_day_badge": "1日あたり%@",
+    "paywall.review.simple": "シンプルなのに、よくデザインされたアプリです",
+    "paywall.review.easy": "シンプルでかわいくて、とても使いやすいです。",
+    "paywall.review.love": "大好きです！"
   },
   "ko": {
     "paywall.cta.keep_plus.billed_yearly": "연 %@에 Plus 유지하기",
@@ -2853,7 +3191,16 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "정원이 다시 자라요",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "정원이 다시 열려요",
     "trial.end.extend.stamp": "Pillie Plus 무료 일수",
-    "paywall.classic.paywall.story.plan_ended.title": "Pillie Plus가 끝났어요."
+    "paywall.classic.paywall.story.plan_ended.title": "Pillie Plus가 끝났어요.",
+    "paywall.review.sources": "App Store 별점 5점 리뷰",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "other": "%lld일 연속"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/년",
+    "paywall.classic.paywall.stack.year.per_day_badge": "하루 %@",
+    "paywall.review.simple": "앱이 심플하면서도 잘 디자인되어 있어요",
+    "paywall.review.easy": "심플하고 귀엽고 사용하기 정말 쉬워요.",
+    "paywall.review.love": "정말 좋아요!"
   },
   "zh-Hans": {
     "paywall.cta.keep_plus.billed_yearly": "每年 %@ 继续使用 Plus",
@@ -2934,7 +3281,16 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "你的花园会重新生长",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "你的花园会重新开放",
     "trial.end.extend.stamp": "Pillie Plus 免费天数",
-    "paywall.classic.paywall.story.plan_ended.title": "你的 Pillie Plus 已结束。"
+    "paywall.classic.paywall.story.plan_ended.title": "你的 Pillie Plus 已结束。",
+    "paywall.review.sources": "App Store 五星好评",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "other": "连续 %lld 天"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/年",
+    "paywall.classic.paywall.stack.year.per_day_badge": "每天 %@",
+    "paywall.review.simple": "这款 App 简单却设计精良",
+    "paywall.review.easy": "简单、可爱，而且非常好用。",
+    "paywall.review.love": "我太喜欢了！"
   },
   "zh-Hant": {
     "paywall.cta.keep_plus.billed_yearly": "每年 %@ 繼續使用 Plus",
@@ -3015,7 +3371,16 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "你的花園會重新生長",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "你的花園會重新開放",
     "trial.end.extend.stamp": "Pillie Plus 免費天數",
-    "paywall.classic.paywall.story.plan_ended.title": "你的 Pillie Plus 已結束。"
+    "paywall.classic.paywall.story.plan_ended.title": "你的 Pillie Plus 已結束。",
+    "paywall.review.sources": "App Store 五星評價",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "other": "連續 %lld 天"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/年",
+    "paywall.classic.paywall.stack.year.per_day_badge": "每天 %@",
+    "paywall.review.simple": "這款 App 簡單卻設計精良",
+    "paywall.review.easy": "簡單、可愛，而且非常好用。",
+    "paywall.review.love": "我好喜歡！"
   },
   "gu": {
     "paywall.cta.keep_plus.billed_yearly": "દર વર્ષે %@માં Plus રાખો",
@@ -3105,7 +3470,17 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "તમારો બગીચો ફરી વધે છે",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "તમારો બગીચો ફરી ખૂલે છે",
     "trial.end.extend.stamp": "મફત દિવસ Pillie Plus પર",
-    "paywall.classic.paywall.story.plan_ended.title": "તમારું Pillie Plus પૂરું થઈ ગયું છે."
+    "paywall.classic.paywall.story.plan_ended.title": "તમારું Pillie Plus પૂરું થઈ ગયું છે.",
+    "paywall.review.sources": "App Store પર 5-સ્ટાર રિવ્યૂઝ",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld દિવસની સ્ટ્રીક",
+      "other": "%lld દિવસની સ્ટ્રીક"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/વર્ષ",
+    "paywall.classic.paywall.stack.year.per_day_badge": "રોજના %@",
+    "paywall.review.simple": "એપ સરળ છતાં સારી રીતે ડિઝાઇન કરેલી છે",
+    "paywall.review.easy": "તે સરળ, ક્યૂટ અને વાપરવામાં ખૂબ સહેલી છે.",
+    "paywall.review.love": "મને તે ખૂબ ગમે છે!"
   },
   "kn": {
     "paywall.cta.keep_plus.billed_yearly": "ವರ್ಷಕ್ಕೆ %@ ಗೆ Plus ಮುಂದುವರಿಸಿ",
@@ -3195,7 +3570,17 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "ನಿಮ್ಮ ತೋಟ ಮತ್ತೆ ಬೆಳೆಯುತ್ತದೆ",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "ನಿಮ್ಮ ತೋಟ ಮತ್ತೆ ತೆರೆಯುತ್ತದೆ",
     "trial.end.extend.stamp": "Pillie Plus ನಲ್ಲಿ ಉಚಿತ ದಿನಗಳು",
-    "paywall.classic.paywall.story.plan_ended.title": "ನಿಮ್ಮ Pillie Plus ಮುಗಿದಿದೆ."
+    "paywall.classic.paywall.story.plan_ended.title": "ನಿಮ್ಮ Pillie Plus ಮುಗಿದಿದೆ.",
+    "paywall.review.sources": "App Store ನಲ್ಲಿ 5-ಸ್ಟಾರ್ ವಿಮರ್ಶೆಗಳು",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld ದಿನದ ಸರಣಿ",
+      "other": "%lld ದಿನಗಳ ಸರಣಿ"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/ವರ್ಷ",
+    "paywall.classic.paywall.stack.year.per_day_badge": "ದಿನಕ್ಕೆ %@",
+    "paywall.review.simple": "ಆ್ಯಪ್ ಸರಳವಾಗಿದ್ದರೂ ಚೆನ್ನಾಗಿ ವಿನ್ಯಾಸಗೊಂಡಿದೆ",
+    "paywall.review.easy": "ಇದು ಸರಳ, ಮುದ್ದಾಗಿದೆ ಮತ್ತು ಬಳಸಲು ತುಂಬಾ ಸುಲಭ.",
+    "paywall.review.love": "ನನಗೆ ಇದು ತುಂಬಾ ಇಷ್ಟ!"
   },
   "ml": {
     "paywall.cta.keep_plus.billed_yearly": "പ്രതിവർഷം %@-ന് Plus തുടരൂ",
@@ -3285,7 +3670,17 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "നിങ്ങളുടെ പൂന്തോട്ടം വീണ്ടും വളരും",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "നിങ്ങളുടെ പൂന്തോട്ടം വീണ്ടും തുറക്കും",
     "trial.end.extend.stamp": "Pillie Plus-ൽ സൗജന്യ ദിനങ്ങൾ",
-    "paywall.classic.paywall.story.plan_ended.title": "നിങ്ങളുടെ Pillie Plus അവസാനിച്ചു."
+    "paywall.classic.paywall.story.plan_ended.title": "നിങ്ങളുടെ Pillie Plus അവസാനിച്ചു.",
+    "paywall.review.sources": "App Store-ൽ 5-സ്റ്റാർ റിവ്യൂകൾ",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld ദിവസത്തെ സ്ട്രീക്ക്",
+      "other": "%lld ദിവസത്തെ സ്ട്രീക്ക്"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/വർഷം",
+    "paywall.classic.paywall.stack.year.per_day_badge": "ദിവസം %@",
+    "paywall.review.simple": "ആപ്പ് ലളിതമാണ്, എങ്കിലും നന്നായി ഡിസൈൻ ചെയ്തതാണ്",
+    "paywall.review.easy": "ഇത് ലളിതവും ഭംഗിയുള്ളതും ഉപയോഗിക്കാൻ വളരെ എളുപ്പവുമാണ്.",
+    "paywall.review.love": "എനിക്കിത് ഒരുപാട് ഇഷ്ടമാണ്!"
   },
   "or": {
     "paywall.cta.keep_plus.billed_yearly": "ବାର୍ଷିକ %@ ରେ Plus ରଖନ୍ତୁ",
@@ -3366,7 +3761,17 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "ଆପଣଙ୍କ ବଗିଚା ପୁଣି ବଢ଼େ",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "ଆପଣଙ୍କ ବଗିଚା ପୁଣି ଖୋଲେ",
     "trial.end.extend.stamp": "ଦିନ ମାଗଣା Pillie Plus ରେ",
-    "paywall.classic.paywall.story.plan_ended.title": "ଆପଣଙ୍କ Pillie Plus ଶେଷ ହୋଇଛି।"
+    "paywall.classic.paywall.story.plan_ended.title": "ଆପଣଙ୍କ Pillie Plus ଶେଷ ହୋଇଛି।",
+    "paywall.review.sources": "App Store ରେ 5-ଷ୍ଟାର୍ ରିଭ୍ୟୁଗୁଡ଼ିକ",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld ଦିନର ଧାରା",
+      "other": "%lld ଦିନର ଧାରା"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/ବର୍ଷ",
+    "paywall.classic.paywall.stack.year.per_day_badge": "ଦିନକୁ %@",
+    "paywall.review.simple": "ଆପ୍‌ଟି ସରଳ, ତଥାପି ଭଲ ଭାବରେ ଡିଜାଇନ୍ ହୋଇଛି",
+    "paywall.review.easy": "ଏହା ସରଳ, ସୁନ୍ଦର ଏବଂ ବ୍ୟବହାର କରିବା ବହୁତ ସହଜ।",
+    "paywall.review.love": "ମୋତେ ଏହା ବହୁତ ଭଲ ଲାଗେ!"
   },
   "pa": {
     "paywall.cta.keep_plus.billed_yearly": "ਹਰ ਸਾਲ %@ ਵਿੱਚ Plus ਰੱਖੋ",
@@ -3456,7 +3861,17 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "ਤੁਹਾਡਾ ਬਗੀਚਾ ਮੁੜ ਵਧਦਾ ਹੈ",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "ਤੁਹਾਡਾ ਬਗੀਚਾ ਮੁੜ ਖੁੱਲ੍ਹਦਾ ਹੈ",
     "trial.end.extend.stamp": "ਮੁਫ਼ਤ ਦਿਨ Pillie Plus ’ਤੇ",
-    "paywall.classic.paywall.story.plan_ended.title": "ਤੁਹਾਡਾ Pillie Plus ਖ਼ਤਮ ਹੋ ਗਿਆ ਹੈ।"
+    "paywall.classic.paywall.story.plan_ended.title": "ਤੁਹਾਡਾ Pillie Plus ਖ਼ਤਮ ਹੋ ਗਿਆ ਹੈ।",
+    "paywall.review.sources": "App Store ’ਤੇ 5-ਸਟਾਰ ਰਿਵਿਊਜ਼",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld ਦਿਨ ਦੀ ਸਟ੍ਰੀਕ",
+      "other": "%lld ਦਿਨਾਂ ਦੀ ਸਟ੍ਰੀਕ"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/ਸਾਲ",
+    "paywall.classic.paywall.stack.year.per_day_badge": "ਹਰ ਦਿਨ %@",
+    "paywall.review.simple": "ਐਪ ਸਧਾਰਨ ਹੈ, ਫਿਰ ਵੀ ਚੰਗੀ ਤਰ੍ਹਾਂ ਡਿਜ਼ਾਈਨ ਕੀਤੀ ਗਈ ਹੈ",
+    "paywall.review.easy": "ਇਹ ਸਧਾਰਨ, ਪਿਆਰੀ ਅਤੇ ਵਰਤਣ ਵਿੱਚ ਬਹੁਤ ਸੌਖੀ ਹੈ।",
+    "paywall.review.love": "ਮੈਨੂੰ ਇਹ ਬਹੁਤ ਪਸੰਦ ਹੈ!"
   },
   "te": {
     "paywall.cta.keep_plus.billed_yearly": "సంవత్సరానికి %@కు Plus కొనసాగించండి",
@@ -3546,6 +3961,16 @@
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden": "మీ తోట మళ్లీ పెరుగుతుంది",
     "paywall.classic.paywall.story.trial_ended.returning.hard.chip.garden.empty": "మీ తోట మళ్లీ తెరుచుకుంటుంది",
     "trial.end.extend.stamp": "Pillie Plusలో ఉచిత రోజులు",
-    "paywall.classic.paywall.story.plan_ended.title": "మీ Pillie Plus ముగిసింది."
+    "paywall.classic.paywall.story.plan_ended.title": "మీ Pillie Plus ముగిసింది.",
+    "paywall.review.sources": "App Storeలో 5-స్టార్ రివ్యూలు",
+    "paywall.classic.paywall.story.trial_ended.garden.streak": {
+      "one": "%lld రోజు స్ట్రీక్",
+      "other": "%lld రోజుల స్ట్రీక్"
+    },
+    "paywall.classic.paywall.stack.year.billed_line": "%@/సంవత్సరం",
+    "paywall.classic.paywall.stack.year.per_day_badge": "రోజుకు %@",
+    "paywall.review.simple": "యాప్ సింపుల్‌గా ఉన్నా చక్కగా డిజైన్ చేయబడింది",
+    "paywall.review.easy": "ఇది సింపుల్‌గా, క్యూట్‌గా ఉంది, వాడటం చాలా సులభం.",
+    "paywall.review.love": "నాకు ఇది చాలా ఇష్టం!"
   }
 }
