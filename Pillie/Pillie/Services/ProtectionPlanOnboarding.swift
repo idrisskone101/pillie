@@ -220,24 +220,16 @@ final class ProtectionPlanOnboardingModel {
     var canGoBack: Bool { state.canGoBack }
     var hasFinishedIntro: Bool { state.hasFinishedIntro }
 
-    func recordReason(_ reason: OnboardingReason?) {
-        state.recordReason(reason)
+    /// Keeps her answer and sends it to PostHog, whatever ATT says.
+    func commit(_ answer: OnboardingAnswer) {
+        switch answer {
+        case .reason(let reason): state.recordReason(reason)
+        case .pulls(let choices): state.recordDistractionChoices(choices)
+        case .reminderReaction(let reaction): state.recordReminderReaction(reaction)
+        case .help(let help): state.recordHelp(help)
+        }
         persist()
-    }
-
-    func recordDistractionChoices(_ choices: Set<DistractionChoice>) {
-        state.recordDistractionChoices(choices)
-        persist()
-    }
-
-    func recordReminderReaction(_ reaction: ReminderReaction?) {
-        state.recordReminderReaction(reaction)
-        persist()
-    }
-
-    func recordHelp(_ help: OnboardingHelp?) {
-        state.recordHelp(help)
-        persist()
+        ProductAnalyticsTelemetry.live.onboardingQuestionAnswered(answer)
     }
 
     func recordDraftBlockedApps(_ choices: Set<DraftBlockedAppChoice>) {

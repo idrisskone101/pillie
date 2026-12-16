@@ -120,8 +120,7 @@ struct ContentView: View {
 	            onBack: { goBack(from: .reason) },
 	            onAnswer: { picked in
 	              guard let reason = picked.first else { return }
-	              protectionPlanModel.recordReason(reason)
-	              ProductAnalyticsTelemetry.live.onboardingQuestionAnswered(.reason(reason))
+	              protectionPlanModel.commit(.reason(reason))
 	              advanceAfterChoice(from: .reason)
 	            }
 	          )
@@ -138,9 +137,8 @@ struct ContentView: View {
 	            picked: protectionPlanModel.distractionChoices,
 	            onBack: { goBack(from: .painPoints) },
 	            onAnswer: { picked in
-	              protectionPlanModel.recordDistractionChoices(picked)
+	              protectionPlanModel.commit(.pulls(picked))
 	              ProductAnalyticsTelemetry.live.onboardingDistractionChoicesCompleted()
-	              ProductAnalyticsTelemetry.live.onboardingQuestionAnswered(.pulls(picked))
 	              continueSetupStep(from: .painPoints)
 	            }
 	          )
@@ -158,8 +156,7 @@ struct ContentView: View {
 	            onBack: { goBack(from: .reminderReaction) },
 	            onAnswer: { picked in
 	              guard let reaction = picked.first else { return }
-	              protectionPlanModel.recordReminderReaction(reaction)
-	              ProductAnalyticsTelemetry.live.onboardingQuestionAnswered(.reminderReaction(reaction))
+	              protectionPlanModel.commit(.reminderReaction(reaction))
 	              advanceAfterChoice(from: .reminderReaction)
 	            }
 	          )
@@ -177,8 +174,7 @@ struct ContentView: View {
 	            onBack: { goBack(from: .helpPick) },
 	            onAnswer: { picked in
 	              guard let help = picked.first else { return }
-	              protectionPlanModel.recordHelp(help)
-	              ProductAnalyticsTelemetry.live.onboardingQuestionAnswered(.help(help))
+	              protectionPlanModel.commit(.help(help))
 	              advanceAfterChoice(from: .helpPick)
 	            }
 	          )
