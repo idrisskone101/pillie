@@ -210,7 +210,7 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
 - `onboarding-taken-at-setup`: only a check-in in the app (Home, shake to take,
   the reminder's Complete) can read "Taken N h late". "Yes, I took it" in
   onboarding or in Settings' pack setup marks the dose taken with no check-in
-  time, so Home shows pill 12 taken with no `#missedDoseChip`. A check-in on the
+  time, so Home shows pill 12 "Taken today" with no time and no `#missedDoseChip`. A check-in on the
   first day of a pack set up after that day's reminder has no lateness either,
   as the amber state already skips that day.
 

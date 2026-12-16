@@ -1,5 +1,5 @@
 # Setup is not a check-in. She installs at 6:03 PM Toronto, picks pill 12 with "Yes, I took
-# it" and an 8 AM reminder. Home reads pill 12 taken with no "Taken 10 h late" chip, because
+# it" and an 8 AM reminder. Home reads "Taken today" (no setup time, no "Taken 10 h late" chip), because
 # only a check-in in the app can read late. Then a check-in on a pack set up after that
 # morning's reminder (the "Not yet" path) reads on time too, as the amber state already did.
 fresh
@@ -31,6 +31,8 @@ wait text "Pill 12 of 28" 15
 sleep 1
 expect-not id missedDoseChip
 expect-not id homePackLateInfo
+expect text "Taken today"
+expect-not text "Taken today at"
 shot home-taken-at-setup
 
 # "Not yet" on a fresh setup after the reminder, then a real check-in on Home.
