@@ -56,7 +56,12 @@ enum OnboardingFlow {
         // which ended with control kept. The raw value stays so a persisted 22 is
         // never reinterpreted; `visibleStep` resumes it at app-blocking setup.
         case onboardingPaywall = 22
+        // Retired with `missFrequency`, `goal` and `riskWindow` when the
+        // questions below replaced them; `visibleStep` resumes each one.
         case missFeeling = 23
+        case reason = 24
+        case reminderReaction = 25
+        case helpPick = 26
 
         var analyticsStep: AnalyticsStep? {
             switch self {
@@ -84,6 +89,9 @@ enum OnboardingFlow {
             case .trialGranted: return .trialGranted
             case .onboardingPaywall: return nil
             case .missFeeling: return .missFeeling
+            case .reason: return .reason
+            case .reminderReaction: return .reminderReaction
+            case .helpPick: return .helpPick
             }
         }
     }
@@ -105,17 +113,13 @@ enum OnboardingFlow {
     static let completedStep: Step = .complete
     static let displayOrder: [Step] = [
         .welcome,
-        .productDemo,
-        .plusBlockingDemo,
-        .analyticsConsent,
-        .missFrequency,
+        .reason,
         .painPoints,
-        .missFeeling,
-        .goal,
+        .reminderReaction,
+        .helpPick,
         .method,
         .schedule,
         .reminderTime,
-        .riskWindow,
         .reminderPlan,
         .appBlocking,
         .acquisitionSource,
@@ -123,9 +127,11 @@ enum OnboardingFlow {
         .complete,
     ]
 
-    static var firstQuestion: Step {
-        displayOrder[displayOrder.firstIndex(of: .analyticsConsent)! + 1]
-    }
+    static let firstQuestion: Step = .reason
+
+    private static let stepsResumingOnFirstQuestion: Set<Step> = [
+        .reviewPrompt, .productDemo, .plusBlockingDemo, .missFrequency, .missFeeling, .goal,
+    ]
 
     /// Steps an older build showed before the method question.
     private static let stepsMovedPastSetup: Set<Step> = [.riskWindow, .acquisitionSource]
@@ -186,10 +192,15 @@ enum OnboardingFlow {
             return .schedule
         }
 
-        // The review request and the two legacy demo steps were retired. Anyone
-        // persisted on them resumes on the first question.
-        if step == .reviewPrompt || step == .productDemo || step == .plusBlockingDemo {
+        // The review request, the two legacy demo steps and the old questions
+        // were retired. Anyone persisted on them resumes on the first question.
+        if stepsResumingOnFirstQuestion.contains(step) {
             return firstQuestion
+        }
+
+        // The old "When do you usually take it?" question sat after reminder time.
+        if step == .riskWindow {
+            return .reminderPlan
         }
 
         // The "which apps to block" draft question sat before the method question.

@@ -160,14 +160,14 @@ final class ProtectionPlanDiagnosisTests: XCTestCase {
         protectedApps: [DistractionApp] = [.tiktok, .instagram, .x],
         method: ContraceptiveMethod,
         time: String = "8:00 AM",
-        riskWindow: RiskWindow? = .rightAfterAlarm
+        help: OnboardingHelp? = nil
     ) -> ProtectionPlanDiagnosis {
         ProtectionPlanDiagnosis(
             primaryDistraction: primary,
             protectedApps: protectedApps,
             method: method,
             dueActionTimeText: time,
-            riskWindow: riskWindow
+            help: help
         )
     }
 
@@ -231,14 +231,9 @@ final class ProtectionPlanDiagnosisTests: XCTestCase {
 
     // MARK: - Detected signals (analyze chips) + strategy points (verified card)
 
-    func testDetectedSignalsReflectPrimaryDistractionTimeAndRiskWindow() {
-        let plan = diagnosis(primary: .app(.tiktok), method: .pill, time: "8:00 AM", riskWindow: .rightAfterAlarm)
-        XCTAssertEqual(plan.detectedSignals, ["TikTok", "8:00 AM", "Right after the reminder"])
-    }
-
-    func testDetectedSignalsOmitRiskWindowWhenUnanswered() {
-        let plan = diagnosis(primary: .app(.tiktok), method: .pill, time: "8:00 AM", riskWindow: nil)
-        XCTAssertEqual(plan.detectedSignals, ["TikTok", "8:00 AM"])
+    func testDetectedSignalsReflectPrimaryDistractionAndTime() {
+        let plan = diagnosis(primary: .app(.tiktok), method: .pill, time: "8:00 AM", help: .garden)
+        XCTAssertEqual(plan.detectedSignals, ["TikTok", "8:00 AM"], "Her help pick leads the plan, not the chips.")
     }
 
     func testDetectedSignalsDrawFromHabitAnswers() {
@@ -249,20 +244,13 @@ final class ProtectionPlanDiagnosisTests: XCTestCase {
             protectedApps: [.tiktok],
             method: .pill,
             dueActionTimeText: "9:30 PM",
-            riskWindow: .withinFiveMinutes,
+            help: nil,
             distractionChoices: [.tiktok, .snooze, .forget]
         )
         let chips = plan.detectedSignals
-        XCTAssertEqual(
-            chips,
-            [
-                "TikTok",
-                "9:30 PM",
-                "A few minutes later",
-                "I swipe reminders away.",
-                "I just forget.",
-            ]
-        )
+        XCTAssertEqual(Array(chips.prefix(2)), ["TikTok", "9:30 PM"])
+        // The habit chips come from a Set, so only their membership is stable.
+        XCTAssertEqual(Set(chips.dropFirst(2)), ["I swipe reminders away", "It just slips my mind"])
         XCTAssertLessThanOrEqual(chips.count, 6, "Chips are capped so the scan stays readable.")
         XCTAssertEqual(Set(chips).count, chips.count, "Chips must be de-duplicated.")
     }
@@ -273,7 +261,7 @@ final class ProtectionPlanDiagnosisTests: XCTestCase {
             protectedApps: [],
             method: .pill,
             dueActionTimeText: "8:00 AM",
-            riskWindow: nil,
+            help: nil,
             distractionChoices: []
         )
         XCTAssertEqual(plan.detectedSignals, ["Distracting apps", "8:00 AM"])
@@ -297,12 +285,31 @@ final class ProtectionPlanDiagnosisTests: XCTestCase {
         }
     }
 
-    func testStrategyRiskPointReflectsTheRiskWindowAnswer() {
-        let points = diagnosis(method: .pill, riskWindow: .rightAfterAlarm).strategyPoints
-        XCTAssertEqual(
-            points[1],
-            "The apps you pick pause after a reminder. They come back when you check in."
-        )
+    func testEachHelpPickLeadsThePlanWithItsOwnLine() {
+        let leads: [(OnboardingHelp, String)] = [
+            (.keepRinging, "onboarding.plan.lead.keep_ringing"),
+            (.streak, "onboarding.plan.lead.streak"),
+            (.garden, "onboarding.plan.lead.garden"),
+            (.remindersOnly, "onboarding.plan.lead.reminders_only"),
+        ]
+        let unanswered = diagnosis(method: .pill).strategyPoints
+        for (help, key) in leads {
+            let points = diagnosis(method: .pill, help: help).strategyPoints
+            XCTAssertEqual(points.first, PillieLocalization.string(key), "\(help)")
+            XCTAssertNotEqual(points.first, key, "\(help)'s lead must be in the string catalog.")
+            XCTAssertEqual(Array(points.dropFirst()), unanswered, "\(help) adds its lead and keeps the rest.")
+        }
+    }
+
+    func testPausingAppsLeadsWithTheAppLineOnce() {
+        let appLine = "The apps you pick pause after a reminder. They come back when you check in."
+        let points = diagnosis(method: .pill, help: .pauseApps).strategyPoints
+        XCTAssertEqual(points, [
+            appLine,
+            "Based on the routine you picked.",
+            diagnosis(method: .pill).disclaimer,
+        ])
+        XCTAssertEqual(points.filter { $0 == appLine }.count, 1)
     }
 
     func testDiagnosisCopyUsesNoEmDashes() {

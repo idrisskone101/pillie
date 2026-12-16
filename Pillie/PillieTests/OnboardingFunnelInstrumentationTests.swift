@@ -40,7 +40,7 @@ final class OnboardingFunnelInstrumentationTests: XCTestCase {
 
     let viewed = recorder.events.first { $0.event == .onboardingStepViewed }
     XCTAssertEqual(viewed?.step, .painPoints)
-    XCTAssertEqual(viewed?.stepIndex, 5)
+    XCTAssertEqual(viewed?.stepIndex, 2)
   }
 
   func testStepCompletedCarriesDisplayOrderIndexOfCompletedStep() {
@@ -48,12 +48,12 @@ final class OnboardingFunnelInstrumentationTests: XCTestCase {
     let telemetry = OnboardingTelemetry(analytics: recorder, isPlus: { false })
 
     telemetry.stepCompleted(
-      from: OnboardingFlow.Step.missFrequency.rawValue,
+      from: OnboardingFlow.Step.reason.rawValue,
       to: OnboardingFlow.Step.painPoints.rawValue)
 
     let completed = recorder.events.first { $0.event == .onboardingStepCompleted }
-    XCTAssertEqual(completed?.step, .missFrequency)
-    XCTAssertEqual(completed?.stepIndex, 4)
+    XCTAssertEqual(completed?.step, .reason)
+    XCTAssertEqual(completed?.stepIndex, 1)
   }
 
   // MARK: - onboarding_started once-per-install latch

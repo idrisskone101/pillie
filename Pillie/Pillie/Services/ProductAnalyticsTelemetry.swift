@@ -110,16 +110,16 @@ struct ProductAnalyticsTelemetry {
     )
   }
 
-  /// Distraction Choices answered. The selected choices are sensitive and
-  /// high-cardinality, so only the funnel step is sent — never the choices.
+  /// Distraction Choices answered, as the funnel step. Her picks ride
+  /// `onboardingQuestionAnswered`.
   func onboardingDistractionChoicesCompleted() {
     track(.onboardingStepCompleted, source: .onboarding, step: .distractionChoices)
   }
 
-  /// Delay Consequence answered. The emotional answer is sensitive, so only the
-  /// funnel step is sent — never the answer value.
-  func onboardingDelayConsequenceCompleted() {
-    track(.onboardingStepCompleted, source: .onboarding, step: .delayConsequence)
+  /// Every onboarding answer, whatever ATT says: `onboarding_question_answered`
+  /// with the question's `step` and her `answer`, also `$set` on the person.
+  func onboardingQuestionAnswered(_ answer: OnboardingAnswer) {
+    analytics.track(.onboardingQuestionAnswered, onboardingAnswer: answer, isPlus: isPlus())
   }
 
   func blockingRehearsal(_ event: AnalyticsEvent, step: AnalyticsStep, shakeCount: Int? = nil) {

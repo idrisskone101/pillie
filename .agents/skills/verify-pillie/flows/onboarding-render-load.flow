@@ -1,34 +1,34 @@
-# Render-server load on the questions: painPoints <-> missFeeling six times, then
+# Render-server load on the questions: painPoints <-> reminderReaction six times, then
 # the settled screen. Pillie/scripts/render-server-load.sh samples the simulator's
 # backboardd from the "render-start" note for 20 s.
 fresh
 defaults onboardingStep -int 5
 launch
-wait text "What’s in the way?" 15
+wait text "What pulls you away?" 15
 tap --id painPoints.tiktok
 tap --id painPoints.busy
 sleep 1
 note render-start
 tap --id protectionPlanPrimaryCTA
-wait text "How does forgetting feel?"
+wait text "Your reminder rings. Then what?"
 tap --label Back --element-type Button
-wait text "What’s in the way?"
+wait text "What pulls you away?"
 tap --id protectionPlanPrimaryCTA
-wait text "How does forgetting feel?"
+wait text "Your reminder rings. Then what?"
 tap --label Back --element-type Button
-wait text "What’s in the way?"
+wait text "What pulls you away?"
 tap --id protectionPlanPrimaryCTA
-wait text "How does forgetting feel?"
+wait text "Your reminder rings. Then what?"
 tap --label Back --element-type Button
-wait text "What’s in the way?"
+wait text "What pulls you away?"
 tap --id protectionPlanPrimaryCTA
-wait text "How does forgetting feel?"
+wait text "Your reminder rings. Then what?"
 tap --label Back --element-type Button
-wait text "What’s in the way?"
+wait text "What pulls you away?"
 tap --id protectionPlanPrimaryCTA
-wait text "How does forgetting feel?"
+wait text "Your reminder rings. Then what?"
 tap --label Back --element-type Button
-wait text "What’s in the way?"
+wait text "What pulls you away?"
 tap --id protectionPlanPrimaryCTA
-wait text "How does forgetting feel?"
+wait text "Your reminder rings. Then what?"
 sleep 6

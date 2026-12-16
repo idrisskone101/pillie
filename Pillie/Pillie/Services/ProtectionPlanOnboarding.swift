@@ -56,33 +56,32 @@ enum ProtectionPlanStep: Int, CaseIterable {
 /// far. A value type with pure mutating transitions — the deep, testable core.
 struct ProtectionPlanOnboardingState: Equatable {
     private(set) var currentStep: ProtectionPlanStep
-    /// Committed Distraction Choices (multi-select, includes Other). Empty until
-    /// the user commits the answer on the Distraction Choices screen.
+    /// Why she came to Pillie, or `nil` until answered.
+    private(set) var reason: OnboardingReason?
+    /// Committed Distraction Choices ("What pulls you away?", multi-select). Empty
+    /// until the user commits the answer.
     private(set) var distractionChoices: Set<DistractionChoice>
-    /// Committed Delay Consequence (single-select), or `nil` until answered.
-    private(set) var delayConsequence: DelayConsequence?
-    /// Committed Risk Window (single-select), or `nil` until answered. Copy /
-    /// personalization only in v1 — never used to change the blocking schedule.
-    private(set) var riskWindow: RiskWindow?
-    /// Committed answer to how remembering late feels, or `nil` until answered.
-    private(set) var missFeeling: MissFeeling?
+    /// What she does when her reminder rings, or `nil` until answered.
+    private(set) var reminderReaction: ReminderReaction?
+    /// The Pillie feature she wants most, or `nil` until answered.
+    private(set) var help: OnboardingHelp?
     /// Committed Draft Blocked App Choices (multi-select, grouped, includes Other).
     /// A draft intent only — kept separate from the real Screen Time selection.
     private(set) var draftBlockedApps: Set<DraftBlockedAppChoice>
 
     init(
         currentStep: ProtectionPlanStep = .first,
+        reason: OnboardingReason? = nil,
         distractionChoices: Set<DistractionChoice> = [],
-        delayConsequence: DelayConsequence? = nil,
-        riskWindow: RiskWindow? = nil,
-        missFeeling: MissFeeling? = nil,
+        reminderReaction: ReminderReaction? = nil,
+        help: OnboardingHelp? = nil,
         draftBlockedApps: Set<DraftBlockedAppChoice> = []
     ) {
         self.currentStep = currentStep
+        self.reason = reason
         self.distractionChoices = distractionChoices
-        self.delayConsequence = delayConsequence
-        self.riskWindow = riskWindow
-        self.missFeeling = missFeeling
+        self.reminderReaction = reminderReaction
+        self.help = help
         self.draftBlockedApps = draftBlockedApps
     }
 
@@ -99,24 +98,22 @@ struct ProtectionPlanOnboardingState: Equatable {
         currentStep.rawValue > ProtectionPlanStep.earlyValueProof.rawValue
     }
 
+    mutating func recordReason(_ reason: OnboardingReason?) {
+        self.reason = reason
+    }
+
     /// Commits the multi-select Distraction Choices answer, replacing any prior
     /// selection.
     mutating func recordDistractionChoices(_ choices: Set<DistractionChoice>) {
         distractionChoices = choices
     }
 
-    /// Commits the single-select Delay Consequence answer.
-    mutating func recordDelayConsequence(_ consequence: DelayConsequence?) {
-        delayConsequence = consequence
+    mutating func recordReminderReaction(_ reaction: ReminderReaction?) {
+        reminderReaction = reaction
     }
 
-    /// Commits the single-select Risk Window answer.
-    mutating func recordRiskWindow(_ window: RiskWindow?) {
-        riskWindow = window
-    }
-
-    mutating func recordMissFeeling(_ feeling: MissFeeling?) {
-        missFeeling = feeling
+    mutating func recordHelp(_ help: OnboardingHelp?) {
+        self.help = help
     }
 
     /// Commits the multi-select Draft Blocked App Choices answer, replacing any
@@ -143,10 +140,10 @@ struct ProtectionPlanOnboardingState: Equatable {
 enum ProtectionPlanOnboardingStore {
     enum Keys {
         static let step = "protectionPlanOnboardingStep"
+        static let reason = "protectionPlanOnboardingReason"
         static let distractionChoices = "protectionPlanOnboardingDistractionChoices"
-        static let delayConsequence = "protectionPlanOnboardingDelayConsequence"
-        static let riskWindow = "protectionPlanOnboardingRiskWindow"
-        static let missFeeling = "protectionPlanOnboardingMissFeeling"
+        static let reminderReaction = "protectionPlanOnboardingReminderReaction"
+        static let help = "protectionPlanOnboardingHelp"
         static let draftBlockedApps = "protectionPlanOnboardingDraftBlockedApps"
     }
 
@@ -163,22 +160,22 @@ enum ProtectionPlanOnboardingStore {
             (defaults.stringArray(forKey: Keys.distractionChoices) ?? [])
                 .compactMap(DistractionChoice.init(rawValue:))
         )
-        let delayConsequence = defaults.string(forKey: Keys.delayConsequence)
-            .flatMap(DelayConsequence.init(rawValue:))
-        let riskWindow = defaults.string(forKey: Keys.riskWindow)
-            .flatMap(RiskWindow.init(rawValue:))
-        let missFeeling = defaults.string(forKey: Keys.missFeeling)
-            .flatMap(MissFeeling.init(rawValue:))
+        let reason = defaults.string(forKey: Keys.reason)
+            .flatMap(OnboardingReason.init(rawValue:))
+        let reminderReaction = defaults.string(forKey: Keys.reminderReaction)
+            .flatMap(ReminderReaction.init(rawValue:))
+        let help = defaults.string(forKey: Keys.help)
+            .flatMap(OnboardingHelp.init(rawValue:))
         let draftBlockedApps = Set(
             (defaults.stringArray(forKey: Keys.draftBlockedApps) ?? [])
                 .compactMap(DraftBlockedAppChoice.init(rawValue:))
         )
         return ProtectionPlanOnboardingState(
             currentStep: step,
+            reason: reason,
             distractionChoices: distractionChoices,
-            delayConsequence: delayConsequence,
-            riskWindow: riskWindow,
-            missFeeling: missFeeling,
+            reminderReaction: reminderReaction,
+            help: help,
             draftBlockedApps: draftBlockedApps
         )
     }
@@ -186,21 +183,10 @@ enum ProtectionPlanOnboardingStore {
     static func save(_ state: ProtectionPlanOnboardingState, to defaults: UserDefaults) {
         defaults.set(state.currentStep.rawValue, forKey: Keys.step)
         defaults.set(state.distractionChoices.map(\.rawValue), forKey: Keys.distractionChoices)
-        if let delayConsequence = state.delayConsequence {
-            defaults.set(delayConsequence.rawValue, forKey: Keys.delayConsequence)
-        } else {
-            defaults.removeObject(forKey: Keys.delayConsequence)
-        }
-        if let riskWindow = state.riskWindow {
-            defaults.set(riskWindow.rawValue, forKey: Keys.riskWindow)
-        } else {
-            defaults.removeObject(forKey: Keys.riskWindow)
-        }
-        if let missFeeling = state.missFeeling {
-            defaults.set(missFeeling.rawValue, forKey: Keys.missFeeling)
-        } else {
-            defaults.removeObject(forKey: Keys.missFeeling)
-        }
+        // A nil answer writes nil, which removes the key.
+        defaults.set(state.reason?.rawValue, forKey: Keys.reason)
+        defaults.set(state.reminderReaction?.rawValue, forKey: Keys.reminderReaction)
+        defaults.set(state.help?.rawValue, forKey: Keys.help)
         defaults.set(state.draftBlockedApps.map(\.rawValue), forKey: Keys.draftBlockedApps)
     }
 }
@@ -226,31 +212,31 @@ final class ProtectionPlanOnboardingModel {
     }
 
     var currentStep: ProtectionPlanStep { state.currentStep }
+    var reason: OnboardingReason? { state.reason }
     var distractionChoices: Set<DistractionChoice> { state.distractionChoices }
-    var delayConsequence: DelayConsequence? { state.delayConsequence }
-    var riskWindow: RiskWindow? { state.riskWindow }
-    var missFeeling: MissFeeling? { state.missFeeling }
+    var reminderReaction: ReminderReaction? { state.reminderReaction }
+    var help: OnboardingHelp? { state.help }
     var draftBlockedApps: Set<DraftBlockedAppChoice> { state.draftBlockedApps }
     var canGoBack: Bool { state.canGoBack }
     var hasFinishedIntro: Bool { state.hasFinishedIntro }
+
+    func recordReason(_ reason: OnboardingReason?) {
+        state.recordReason(reason)
+        persist()
+    }
 
     func recordDistractionChoices(_ choices: Set<DistractionChoice>) {
         state.recordDistractionChoices(choices)
         persist()
     }
 
-    func recordDelayConsequence(_ consequence: DelayConsequence?) {
-        state.recordDelayConsequence(consequence)
+    func recordReminderReaction(_ reaction: ReminderReaction?) {
+        state.recordReminderReaction(reaction)
         persist()
     }
 
-    func recordRiskWindow(_ window: RiskWindow?) {
-        state.recordRiskWindow(window)
-        persist()
-    }
-
-    func recordMissFeeling(_ feeling: MissFeeling?) {
-        state.recordMissFeeling(feeling)
+    func recordHelp(_ help: OnboardingHelp?) {
+        state.recordHelp(help)
         persist()
     }
 

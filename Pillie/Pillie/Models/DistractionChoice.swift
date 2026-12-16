@@ -46,6 +46,14 @@ enum DistractionChoice: String, CaseIterable, Hashable, Identifiable {
         return PillieLocalization.string(key, locale: locale)
     }
 
+    /// The card on "What pulls you away?". Messages reads as "The group chat"
+    /// there; everywhere else it names the app.
+    func localizedQuestionTitle(locale: Locale = PillieLocalization.appLocale) -> String {
+        self == .messages
+            ? PillieLocalization.string("onboarding.personalise.choice.group_chat", locale: locale)
+            : localizedTitle(locale: locale)
+    }
+
     var symbolName: String {
         switch self {
         case .tiktok: return "music.note"

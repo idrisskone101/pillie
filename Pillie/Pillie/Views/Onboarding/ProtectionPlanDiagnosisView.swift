@@ -90,7 +90,7 @@ struct ProtectionPlanDiagnosisView: View {
             ),
             method: store.contraceptiveMethod,
             dueActionTimeText: timeText,
-            riskWindow: model.riskWindow,
+            help: model.help,
             distractionChoices: model.distractionChoices,
             locale: locale
         )
@@ -366,7 +366,7 @@ struct ProtectionPlanDiagnosisView: View {
                 .textCase(.uppercase)
                 .foregroundStyle(PillieTheme.textMuted.opacity(0.7))
 
-            ForEach(Array(plan.strategyPoints.enumerated()), id: \.offset) { _, point in
+            ForEach(Array(plan.strategyPoints.enumerated()), id: \.offset) { index, point in
                 HStack(alignment: .center, spacing: 13) {
                     PillieIcon(.check, tone: .ink, size: 16)
                         .frame(width: 30, height: 30)
@@ -376,6 +376,7 @@ struct ProtectionPlanDiagnosisView: View {
                         .font(.pillie(16, weight: .semibold))
                         .foregroundStyle(PillieTheme.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("reminderPlanPoint.\(index)")
                 }
             }
         }

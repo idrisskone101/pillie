@@ -436,7 +436,7 @@ struct PillieApp: App {
             AppBlockingManager.shared.updateAuthorizationStatus()
         case "/onboarding-question":
             // QA control: land on one onboarding step by its case name, e.g.
-            // `?step=missFeeling`.
+            // `?step=helpPick`.
             let name = URLComponents(url: url, resolvingAgainstBaseURL: false)?
                 .queryItems?.first(where: { $0.name == "step" })?.value
             if let step = OnboardingFlow.Step.allCases.first(where: { "\($0)" == name }) {

@@ -2,31 +2,21 @@
 //  OnboardingQuestions.swift
 //  Pillie
 //
-//  The seven onboarding questions, each built from the string catalog for one
+//  The onboarding questions, each built from the string catalog for one
 //  locale. Their order lives in `OnboardingFlow.displayOrder`.
 //
 
 import Foundation
 
-extension OnboardingQuestion where ID == MissFrequency {
-    static func missFrequency(locale: Locale = PillieLocalization.appLocale) -> Self {
-        func choice(_ id: MissFrequency, _ key: String) -> OnboardingChoice<MissFrequency> {
-            OnboardingChoice(
-                id: id,
-                title: PillieLocalization.string("onboarding.frequency.\(key).title", locale: locale),
-                subtitle: PillieLocalization.string("onboarding.frequency.\(key).subtitle", locale: locale)
-            )
-        }
-        return OnboardingQuestion(
-            key: "missFrequency",
-            title: PillieLocalization.string("onboarding.frequency.title", locale: locale),
-            subtitle: PillieLocalization.string("onboarding.frequency.subtitle", locale: locale),
-            choices: [
-                choice(.rarely, "rarely"),
-                choice(.sometimes, "sometimes"),
-                choice(.often, "often"),
-                choice(.almostDaily, "daily"),
-            ]
+extension OnboardingQuestion where ID == OnboardingReason {
+    static func reason(locale: Locale = PillieLocalization.appLocale) -> Self {
+        OnboardingQuestion(
+            key: "reason",
+            title: PillieLocalization.string("onboarding.questions.why.title", locale: locale),
+            subtitle: PillieLocalization.string("onboarding.questions.why.subtitle", locale: locale),
+            choices: OnboardingReason.allCases.map {
+                OnboardingChoice(id: $0, title: $0.localizedTitle(locale: locale))
+            }
         )
     }
 }
@@ -37,38 +27,37 @@ extension OnboardingQuestion where ID == DistractionChoice {
             key: "painPoints",
             title: PillieLocalization.string("onboarding.personalise.pain.title", locale: locale),
             subtitle: PillieLocalization.string("onboarding.personalise.pain.subtitle", locale: locale),
-            choices: DistractionChoice.allCases.map {
-                OnboardingChoice(id: $0, title: $0.localizedTitle(locale: locale))
+            choices: DistractionChoice.allCases.filter { !$0.isOther }.map {
+                OnboardingChoice(id: $0, title: $0.localizedQuestionTitle(locale: locale))
             },
             answering: .pickSeveral(
                 continueTitle: PillieLocalization.string("global.action.continue", locale: locale)
-            ),
-            footer: PillieLocalization.string("onboarding.personalise.distraction.subtitle", locale: locale)
+            )
         )
     }
 }
 
-extension OnboardingQuestion where ID == MissFeeling {
-    static func missFeeling(locale: Locale = PillieLocalization.appLocale) -> Self {
+extension OnboardingQuestion where ID == ReminderReaction {
+    static func reminderReaction(locale: Locale = PillieLocalization.appLocale) -> Self {
         OnboardingQuestion(
-            key: "missFeeling",
-            title: PillieLocalization.string("onboarding.miss_feeling.title", locale: locale),
-            subtitle: PillieLocalization.string("onboarding.miss_feeling.subtitle", locale: locale),
-            choices: MissFeeling.allCases.map {
+            key: "reminderReaction",
+            title: PillieLocalization.string("onboarding.questions.reaction.title", locale: locale),
+            subtitle: PillieLocalization.string("onboarding.questions.reaction.subtitle", locale: locale),
+            choices: ReminderReaction.allCases.map {
                 OnboardingChoice(id: $0, title: $0.localizedTitle(locale: locale))
             }
         )
     }
 }
 
-extension OnboardingQuestion where ID == DelayConsequence {
-    static func goal(locale: Locale = PillieLocalization.appLocale) -> Self {
+extension OnboardingQuestion where ID == OnboardingHelp {
+    static func helpPick(locale: Locale = PillieLocalization.appLocale) -> Self {
         OnboardingQuestion(
-            key: "goal",
-            title: PillieLocalization.string("onboarding.personalise.outcome.title", locale: locale),
-            subtitle: PillieLocalization.string("onboarding.personalise.outcome.subtitle", locale: locale),
-            choices: DelayConsequence.allCases.map {
-                OnboardingChoice(id: $0, title: $0.localizedDesiredOutcomeTitle(locale: locale))
+            key: "helpPick",
+            title: PillieLocalization.string("onboarding.questions.help.title", locale: locale),
+            subtitle: PillieLocalization.string("onboarding.questions.help.subtitle", locale: locale),
+            choices: OnboardingHelp.allCases.map {
+                OnboardingChoice(id: $0, title: $0.localizedTitle(locale: locale))
             }
         )
     }
@@ -87,19 +76,6 @@ extension OnboardingQuestion where ID == ContraceptiveMethod {
                     subtitle: $0.localizedCardDetail(locale: locale),
                     icon: .init(imageName: $0.iconImageName, size: $0.iconImageSize)
                 )
-            }
-        )
-    }
-}
-
-extension OnboardingQuestion where ID == RiskWindow {
-    static func riskWindow(locale: Locale = PillieLocalization.appLocale) -> Self {
-        OnboardingQuestion(
-            key: "riskWindow",
-            title: PillieLocalization.string("onboarding.risk_window.title", locale: locale),
-            subtitle: PillieLocalization.string("onboarding.risk_window.subtitle", locale: locale),
-            choices: RiskWindow.allCases.map {
-                OnboardingChoice(id: $0, title: $0.localizedTitle(locale: locale))
             }
         )
     }

@@ -228,7 +228,8 @@ enum ProtectionPlanProgressIndex {
         let section: ProtectionPlanProgress.Section = switch step {
         case .welcome, .analyticsConsent, .productDemo, .plusBlockingDemo:
             .seeHowPillieWorks
-        case .reviewPrompt, .missFrequency, .painPoints, .missFeeling, .goal:
+        case .reviewPrompt, .missFrequency, .painPoints, .missFeeling, .goal,
+             .reason, .reminderReaction, .helpPick:
             .personalizeYourPlan
         case .draftBlockedApps, .method, .schedule, .reminderTime, .riskWindow,
              .reminderPlan, .paywall, .freePlanConfirmation, .appBlocking,
