@@ -1508,6 +1508,7 @@ enum AnalyticsSource: String {
   case winback
   case earlyGift = "early_gift"
   case whatsNew = "whats_new"
+  case appReview = "app_review"
 }
 
 /// How a win-back push (ENG-173) rides an event.
@@ -1531,6 +1532,8 @@ enum AnalyticsPaywallSurface: String, CaseIterable {
   case onboardingVerification = "onboarding_verification"
   /// The Garden tab with no Pillie Plus (ENG-304).
   case garden = "garden"
+  /// The paywalls opened from App Review's link, never by a customer.
+  case appReview = "app_review"
 }
 
 /// What opened the blocked-apps editor after onboarding. Sent as `surface`,

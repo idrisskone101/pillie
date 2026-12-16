@@ -16,6 +16,11 @@ struct IncomingLinkTests {
     }
     #endif
 
+    @Test func theAppReviewLinkOpensThePaywalls() {
+        #expect(IncomingLink(URL(string: "pillie://review/paywalls")!) == .paywallReview)
+        #expect(IncomingLink(URL(string: "pillie://review/anything")!) == .unknown)
+    }
+
     @Test func anythingElseIsUnknown() {
         #expect(IncomingLink(URL(string: "pillie://settings")!) == .unknown)
         #expect(IncomingLink(URL(string: "pillie://record")!) == .unknown)

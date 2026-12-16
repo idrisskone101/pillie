@@ -1,0 +1,91 @@
+# pillie://review/paywalls, the App Review link: one row per paywall_concept_v1 arm and one
+# per free week price. Release builds outside the App Store answer it too. Never tap a
+# purchase CTA without /purchase-outcome armed.
+launch
+openurl pillie://debug/trial-clear?paywallConcept=none&lang=en
+launch
+openurl "pillie://debug/plus-home?lang=en"
+wait text Today 15
+openurl "pillie://debug/paywall-prices?store=us"
+openurl "pillie://debug/paywall-lifetime?price=clear"
+
+openurl pillie://review/paywalls
+wait id paywallReview.control 15
+sleep 1
+shot list
+
+tap --id paywallReview.control
+wait text "$29.99 billed yearly" 20
+expect-not id paywallReviews
+expect-not id paywallTile.lifetime
+sleep 2
+shot control
+tap --id paywallReviewClose
+
+wait id paywallReview.reviews 10
+sleep 1
+tap --id paywallReview.reviews
+wait id paywallReviews 20
+sleep 2
+shot reviews
+tap --id paywallReviewClose
+
+wait id paywallReview.garden 10
+sleep 1
+tap --id paywallReview.garden
+wait text "$29.99 billed yearly" 20
+sleep 2
+shot garden
+tap --id paywallReviewClose
+
+wait id paywallReview.priceByDay 10
+sleep 1
+tap --id paywallReview.priceByDay
+wait text "$29.99 billed yearly" 20
+sleep 2
+shot price-by-day
+tap --id paywallReviewClose
+
+# The Test Store has no lifetime package, so a price stands one in, for this row only.
+openurl "pillie://debug/paywall-lifetime?price=%2469.99"
+wait id paywallReview.lifetime 10
+sleep 1
+tap --id paywallReview.lifetime
+wait id paywallTile.lifetime 20
+sleep 2
+shot lifetime
+tap --id paywallReviewClose
+openurl "pillie://debug/paywall-lifetime?price=clear"
+
+# The free week card, from a real cancel, twice: the preview never spends the one-time card.
+openurl pillie://debug/purchase-outcome?result=cancelled
+wait id paywallReview.freeWeek 10
+sleep 1
+tap --id paywallReview.freeWeek
+wait id paywallPurchaseButton 20
+sleep 3
+tap --id paywallPurchaseButton
+wait id extendOfferTitle 10
+expect text "$29.99 a year"
+sleep 1
+shot free-week
+tap --id paywallReviewClose
+
+wait id paywallReview.freeWeekV2 10
+sleep 1
+tap --id paywallReview.freeWeekV2
+wait id paywallPurchaseButton 20
+sleep 3
+tap --id paywallPurchaseButton
+wait id extendOfferTitle 10
+expect text "$39.99 a year"
+sleep 1
+shot free-week-v2
+tap --id paywallReviewClose
+
+wait id paywallReviewDone 10
+sleep 1
+tap --id paywallReviewDone
+wait text Today 10
+openurl pillie://debug/purchase-outcome?result=clear
+openurl "pillie://debug/paywall-prices?store=clear"

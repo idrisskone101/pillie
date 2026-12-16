@@ -16,6 +16,14 @@ enum TrialEndExtendDebugArm: String {
     case control = "default"
     case priceTestV2 = "v2"
 
+    init?(productID: String) {
+        switch productID {
+        case "com.idrisskone.pillie.plus.annual.extend": self = .control
+        case "com.idrisskone.pillie.plus.annual.extend.v2": self = .priceTestV2
+        default: return nil
+        }
+    }
+
     var offering: Offering {
         let offeringID: String
         let productID: String

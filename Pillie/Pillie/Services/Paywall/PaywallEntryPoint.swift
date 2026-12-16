@@ -27,6 +27,7 @@ extension AnalyticsPaywallSurface {
         // gate it guards resolves into the trial-end wall.
         case .onboardingVerification: .trialEndAutoPresent
         case .garden: .plusUpsell
+        case .appReview: .trialEndAutoPresent
         }
     }
 }

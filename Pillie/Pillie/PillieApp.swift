@@ -26,6 +26,7 @@ struct PillieApp: App {
     /// The missed dose page covers the whole app, so it opens from here. Cards ask for it
     /// through `\.openMissedDosePage`, and debug links set it straight.
     @State private var missedDosePageRequest: MissedDosePageRequest?
+    @State private var showsPaywallReview = false
     #if DEBUG
     @State private var showsPackCardGallery = false
     /// `pillie://debug/pack-card?card=a2-late` shows that one card.
@@ -166,6 +167,10 @@ struct PillieApp: App {
                     open(IncomingLink(url))
                 }
                 .missedDosePage($missedDosePageRequest)
+                .fullScreenCover(isPresented: $showsPaywallReview) {
+                    PaywallReviewPage()
+                        .environment(store)
+                }
                 #if DEBUG
                 .fullScreenCover(isPresented: $showsPackCardGallery) {
                     PackCardGalleryView(only: packCardGalleryCard)
@@ -336,6 +341,11 @@ struct PillieApp: App {
                     hasPlus: SubscriptionManager.shared.hasPlusAccess
                 )
             )
+        case .paywallReview:
+            Task {
+                guard await PaywallReviewAccess.isOpen() else { return }
+                showsPaywallReview = true
+            }
         #if DEBUG
         case .debug(let url):
             handleDebugDeepLink(url)
