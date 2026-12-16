@@ -884,6 +884,8 @@ struct ProductAnalyticsTelemetry {
       return .upsell
     case .onboardingVerification:
       return .onboarding
+    case .appReview:
+      return .appReview
     }
   }
 

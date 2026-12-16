@@ -266,7 +266,8 @@ final class ProductAnalyticsTelemetryPaywallTests: XCTestCase {
                 .trialEnd,
                 .plusUpsell,
                 .onboardingVerification,
-                .garden
+                .garden,
+                .appReview
             ].map(\.rawValue)
         )
     }
@@ -399,7 +400,8 @@ final class ProductAnalyticsTelemetryPaywallTests: XCTestCase {
             .trialEnd,
             .upsell,
             .onboarding,
-            .upsell
+            .upsell,
+            .appReview
         ])
         XCTAssertEqual(recorder.surfaceEvents.map { $0.isPlus }, Array(repeating: true, count: surfaces.count))
     }

@@ -15,6 +15,9 @@ struct HonestPaywallScreen: View {
     let surface: AnalyticsPaywallSurface
     let onDismiss: () -> Void
     var trialStats: TrialEndOwnStats? = nil
+    var extendOfferStore: TrialEndExtendOfferStoring = KeychainTrialEndExtendOfferStore()
+    /// App Review's link only: the free week card sells this plan, whatever the offering holds.
+    var reviewExtendPackage: Package? = nil
 
     @State private var selection: PaywallPurchaseIntent = .subscribe(.year)
     @State private var offerings: Offerings?
@@ -33,7 +36,6 @@ struct HonestPaywallScreen: View {
     private let subscriptionManager = SubscriptionManager.shared
     private let telemetry = ProductAnalyticsTelemetry.live
     private let plusFeedback = PlusPaywallInteractionFeedback(performanceTier: PerformanceTier.current)
-    private let extendOfferStore: TrialEndExtendOfferStoring = KeychainTrialEndExtendOfferStore()
     private let notificationPermission = NotificationPermission.shared
     private let winbackRouter = WinbackRouter.shared
 
@@ -62,7 +64,8 @@ struct HonestPaywallScreen: View {
     }
 
     private var letsOutOnPlus: Bool {
-        board.chrome.letsOutOnPlus(
+        // App Review may already hold Plus from an earlier test purchase, and leaves by its own bar.
+        surface != .appReview && board.chrome.letsOutOnPlus(
             hasEntitlement: subscriptionManager.hasEntitlement,
             isBusy: isPurchasing || isRestoring,
             showsSuccess: success != nil
@@ -274,7 +277,7 @@ struct HonestPaywallScreen: View {
     private func prefetchExtendCandidate() async {
         guard board.isTrialEnd,
               extendOfferStore.loadPhase().offers,
-              let package = PaywallPurchaseBridge.extendPackage(current: extendOffering),
+              let package = reviewExtendPackage ?? PaywallPurchaseBridge.extendPackage(current: extendOffering),
               let product = TrialEndExtendProduct(package: package),
               product.freeDays == TrialEndExtendOfferCard.supportedFreeDays
         else { return }
@@ -293,6 +296,8 @@ struct HonestPaywallScreen: View {
     }
 
     private func extendEligibility(for package: Package) async -> TrialEndExtendEligibility {
+        // A sandbox account that already bought Plus would hide the card from App Review.
+        if reviewExtendPackage != nil { return .eligible }
         #if DEBUG
         // The arm fixture is not a store product, so RevenueCat cannot check it.
         if UserDefaults.standard.string(forKey: Self.debugExtendArmKey) != nil { return .eligible }
@@ -418,7 +423,7 @@ struct HonestPaywallScreen: View {
     /// A tapped win-back push lands here once the wall is loaded, so the view
     /// is reported as one the push opened.
     private func consumeWinbackOpen() {
-        guard board.isTrialEnd, let open = winbackRouter.takePendingOpen() else { return }
+        guard surface != .appReview, board.isTrialEnd, let open = winbackRouter.takePendingOpen() else { return }
         if case .trialEnd(let content) = telemetryMode {
             telemetry.trialEndPaywallViewed(
                 fromWinback: open,
@@ -464,7 +469,8 @@ struct HonestPaywallScreen: View {
     private var telemetryMode: HonestPaywallTelemetryMode {
         HonestPaywallTelemetry.mode(
             board: board,
-            trialEndContent: trialEndTelemetryContent
+            // App Review's link is never part of the trial-end funnel.
+            trialEndContent: surface == .appReview ? nil : trialEndTelemetryContent
         )
     }
 

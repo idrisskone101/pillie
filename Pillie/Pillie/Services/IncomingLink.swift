@@ -10,6 +10,8 @@ nonisolated enum IncomingLink: Equatable {
     /// A file opened in Pillie from Files, Messages, or a share sheet. With
     /// `LSSupportsOpeningDocumentsInPlace` off, it is Pillie's own copy.
     case soundFile(URL)
+    /// `pillie://review/paywalls`: the paywalls under test, for App Review.
+    case paywallReview
     #if DEBUG
     /// `pillie://debug/...`: QA shortcuts.
     case debug(URL)
@@ -26,6 +28,8 @@ nonisolated enum IncomingLink: Equatable {
             return
         }
         switch url.host?.lowercased() {
+        case "review" where url.path == "/paywalls":
+            self = .paywallReview
         #if DEBUG
         case "debug":
             self = .debug(url)
