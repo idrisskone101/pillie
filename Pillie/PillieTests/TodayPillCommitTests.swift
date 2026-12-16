@@ -106,6 +106,41 @@ final class TodayPillCommitTests: XCTestCase {
         XCTAssertEqual(harness.store.currentStreak, 1)
     }
 
+    /// Set up at 8:03 PM on an 8 AM reminder, she says she took today's pill. Setup is no
+    /// check-in, so Home never reads "Taken 12 h late".
+    func testTakenAtSetupHoursAfterTheReminderIsNeverLate() throws {
+        let now = InMemoryStoreFactory.localDate("2026-09-27", hour: 20, minute: 3)
+        let harness = try makeHarness(now: now, reminderHour: 8)
+
+        harness.commit(pick(11, .taken))
+
+        let store = harness.store
+        XCTAssertTrue(store.isTodayTaken)
+        XCTAssertNotNil(store.takenAt(on: store.today))
+        XCTAssertNil(store.checkIn(on: store.today))
+        XCTAssertNil(MissedDoseLateLine.resolve(
+            standing: store.doseStanding(on: store.today),
+            checkIn: store.checkIn(on: store.today),
+            reminder: store.reminderClock.reminder(on: store.today),
+            grace: .threeHours,
+            now: now
+        ))
+    }
+
+    /// Set up at 8:03 PM on an 8 AM reminder with "Not yet", then checked in on Home. That
+    /// morning's reminder came before Pillie did, so the check-in has no reminder to be late from.
+    func testACheckInOnTheDaySetUpAfterTheReminderIsNeverLate() throws {
+        let now = InMemoryStoreFactory.localDate("2026-09-27", hour: 20, minute: 3)
+        let harness = try makeHarness(now: now, reminderHour: 8)
+        harness.commit(pick(11, .notYet))
+
+        PillieClock.setFixedNowForTesting(InMemoryStoreFactory.localDate("2026-09-27", hour: 20, minute: 10))
+        harness.store.markTodayAsTaken()
+
+        let checkIn = try XCTUnwrap(harness.store.checkIn(on: harness.store.today))
+        XCTAssertNil(checkIn.lateness)
+    }
+
     func testNotYetBeforeAnEveningReminderMakesTonightsWindowTheTappedPill() throws {
         let now = InMemoryStoreFactory.localDate("2026-09-27", hour: 12, minute: 24)
         let harness = try makeHarness(now: now, reminderHour: 20)
