@@ -29,7 +29,7 @@ shot break-week
 
 openurl pillie://debug/garden?log=TTTTTTTTTTTTTTMMRRMR
 wait label "Daisy, In bloom, Dried out" 10
-wait text "One more missed day and they die" 10
+wait text "One more and they die" 10
 shot break-inside-missed-days
 
 openurl pillie://debug/garden?log=TTTTTTTTTMMT

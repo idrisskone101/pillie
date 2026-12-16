@@ -35,7 +35,7 @@ final class ItalianLocalizationContractTests: XCTestCase {
 
         XCTAssertEqual(
             ProtectionPlanWelcomeContent.localized(locale: italian).title,
-            "La nuova sveglia della tua pillola. Senza tasto snooze."
+            "La nuova sveglia della tua pillola."
         )
         XCTAssertEqual(
             OnboardingQuestion.method(locale: italian).title,
@@ -176,7 +176,7 @@ final class ItalianLocalizationContractTests: XCTestCase {
         XCTAssertEqual(
             ProtectionPlanRoutineSummary(method: .pill, locale: italian)
                 .accessibilityHeadings,
-            ["Il tuo piano, pronto a partire"]
+            ["Il tuo piano è pronto"]
         )
         XCTAssertEqual(diagnosis.handNote, "Tutto pronto!")
     }

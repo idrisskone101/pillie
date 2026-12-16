@@ -20,7 +20,7 @@ shot two-missed-days
 
 openurl "pillie://debug/garden?days=12&missed=3"
 wait label "Daisy, In bloom, Dried out" 10
-expect text "One more missed day and they die"
+expect text "One more and they die"
 sleep 2
 shot three-missed-days
 

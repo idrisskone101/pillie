@@ -55,7 +55,7 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   check badge, and under the pack "Next one tomorrow at 8:00 AM"
   (`#homeNextNote`; "Break starts tomorrow" before a week with no pills) with
   Undo (`#homeUndoButton`); a sugar pill day stays coral with "Pill 24 of 28 ·
-  new pack Sunday"; a break day is lavender with "Nothing to take today · new pack
+  new pack Sunday"; a break day is lavender with "Nothing to take · new pack
   Sunday" and no button. Coral going amber drifts over 400 ms; other colour
   changes take 250 ms. On new pack day the card shows the next pack
   sealed with pill 1 ringed, and "Take pill 1" starts it and takes the pill.

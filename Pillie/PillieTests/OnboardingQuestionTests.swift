@@ -142,7 +142,7 @@ struct OnboardingQuestionTests {
     @Test func missFeelingReassuresWithMildAnswersFirst() {
         let question = OnboardingQuestion.missFeeling(locale: english)
         #expect(question.title == "How does forgetting feel?")
-        #expect(question.subtitle == "It happens to everyone. No wrong answers here.")
+        #expect(question.subtitle == "It happens to everyone.")
         #expect(question.answering == .tapAndGo)
         #expect(question.choices.map(\.id) == MissFeeling.allCases)
         #expect(question.choices.map(\.title) == [

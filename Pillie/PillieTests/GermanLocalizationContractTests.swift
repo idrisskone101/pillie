@@ -24,12 +24,12 @@ final class GermanLocalizationContractTests: XCTestCase {
 
     func testRequiredSetupAndReminderKeysResolveInGermanWithoutEnglishFallback() {
         let expectedByKey = [
-            "onboarding.welcome.title": "Der neue Wecker für deine Pille. Ohne Schlummertaste.",
+            "onboarding.welcome.title": "Der neue Wecker für deine Pille.",
             "onboarding.method.title": "Welche Methode nutzt du?",
             "onboarding.regimen.21_7": "21 aktive Tage, 7 Pausentage",
             "onboarding.cycle_position.title": "Wo stehst du in deiner Routine?",
             "onboarding.reminder_time.title": "Wähl deine Zeit.",
-            "onboarding.plan.title": "Dein Plan, startklar",
+            "onboarding.plan.title": "Dein Plan steht",
             "onboarding.blocking_setup.title": "Welche Apps fressen deine Zeit?",
             "onboarding.ready.title": "Und du bist dabei.",
             "notification.reminder.pill.title": "Pillenzeit",

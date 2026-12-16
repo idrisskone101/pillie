@@ -23,7 +23,7 @@ inventory = import_module("copy-inventory")
 PROPER_NOUNS = {
     "Pillie", "Plus", "Apple", "iPhone", "Screen", "Time", "App", "Store", "Lock",
     "Instagram", "TikTok", "YouTube", "Reddit", "Messages", "Settings", "Today",
-    "History", "Continue", "I",
+    "History", "Continue", "Seeds", "I",
 }
 
 GLOSSARY = [

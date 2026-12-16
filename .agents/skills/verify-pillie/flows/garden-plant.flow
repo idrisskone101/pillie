@@ -87,7 +87,7 @@ shot no-seeds
 openurl "pillie://debug/garden?full=1&seeds=31&menu=1"
 wait text "Every pot is full" 10
 expect text "No empty pot"
-expect text "Thirty pots is the whole wall. Clear one to plant something new."
+expect text "Thirty pots is the whole wall. Clear a pot to plant again."
 sleep 2
 shot every-pot-full
 

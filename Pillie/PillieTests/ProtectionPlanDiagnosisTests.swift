@@ -173,7 +173,7 @@ final class ProtectionPlanDiagnosisTests: XCTestCase {
 
     func testDiagnosisHeadlineUsesTheMethodWord() {
         for method in ContraceptiveMethod.allCases {
-            XCTAssertEqual(diagnosis(method: method).headline, "Your plan, ready to go")
+            XCTAssertEqual(diagnosis(method: method).headline, "Your plan’s ready")
         }
     }
 

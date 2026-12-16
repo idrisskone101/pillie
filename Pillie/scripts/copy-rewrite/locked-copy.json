@@ -1339,9 +1339,9 @@
       "issue": "ENG-73",
       "table": "Localizable",
       "key": "onboarding.welcome.title",
-      "en": "Your pill’s new alarm clock. No snooze button.",
-      "de": "Der neue Wecker für deine Pille. Ohne Schlummertaste.",
-      "it": "La nuova sveglia della tua pillola. Senza tasto snooze."
+      "en": "Your pill’s new alarm clock.",
+      "de": "Der neue Wecker für deine Pille.",
+      "it": "La nuova sveglia della tua pillola."
     },
     {
       "issue": "ENG-73",
@@ -3962,9 +3962,9 @@
       "key": "onboarding.blocking_rehearsal.ask.title",
       "create": true,
       "comment": "Blocking rehearsal ask title after the demo check-in; placeholder is the featured app name; breaks after the first sentence [standard]",
-      "en": "Checked in. %@ is all yours again.",
-      "de": "Abgehakt. %@ gehört wieder dir.",
-      "it": "Confermato. Via libera a %@."
+      "en": "Checked in. %@ is open.",
+      "de": "Abgehakt. %@ ist offen.",
+      "it": "Confermato. Ora puoi aprire %@."
     },
     {
       "issue": "blocking-rehearsal",
@@ -5845,17 +5845,17 @@
       "create": true,
       "comment": "Garden demo title once the sample garden has grown; %lld is how many days of check-ins grew it (60) [standard]",
       "en": {
-        "one": "%lld day of check-ins. Look at that.",
-        "other": "%lld days of check-ins. Look at that."
+        "one": "%lld day of check-ins.",
+        "other": "%lld days of check-ins."
       },
       "de": {
-        "one": "%lld Tag voller Häkchen. Schau dir das an.",
-        "other": "%lld Tage voller Häkchen. Schau dir das an."
+        "one": "%lld Tag voller Häkchen.",
+        "other": "%lld Tage voller Häkchen."
       },
       "it": {
-        "one": "%lld giorno di conferme. Guarda qua.",
-        "many": "%lld giorni di conferme. Guarda qua.",
-        "other": "%lld giorni di conferme. Guarda qua."
+        "one": "%lld giorno di conferme.",
+        "many": "%lld giorni di conferme.",
+        "other": "%lld giorni di conferme."
       }
     },
     {

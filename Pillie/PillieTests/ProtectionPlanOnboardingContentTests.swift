@@ -43,7 +43,7 @@ final class ProtectionPlanOnboardingContentTests: XCTestCase {
     func testDiagnosisContentUsesAnalyzeThenVerifyCopyNotAClinicalReadout() {
         let content = ProtectionPlanDiagnosisContent.localized(locale: english)
         XCTAssertEqual(content.eyebrow, "Next")
-        XCTAssertEqual(content.analyzingTitle, "Your plan, ready to go")
+        XCTAssertEqual(content.analyzingTitle, "Your plan’s ready")
         XCTAssertEqual(content.analyzingSubtitle, "Built around your routine.")
         XCTAssertEqual(content.protectedAppsHeader, "Apps to pause")
         XCTAssertEqual(content.primaryCTA, "Continue")

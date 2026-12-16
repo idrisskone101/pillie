@@ -68,7 +68,7 @@ struct BlockingRehearsalContentTests {
     @Test func `Before Apple has been asked, the ask has one button and no way to skip`() {
         let chrome = chrome(.ask, isAuthorized: false)
         #expect(chrome.header == "Set it up")
-        #expect(chrome.title == "Checked in.\nTikTok is all yours again.")
+        #expect(chrome.title == "Checked in.\nTikTok is open.")
         #expect(chrome.body == "This is how every reminder works. Pick what has to wait for you.")
         #expect(chrome.footnotes == [
             .trial(content.trialLine),
@@ -80,7 +80,7 @@ struct BlockingRehearsalContentTests {
 
     @Test func `Once Screen Time is allowed, the ask drops the Apple line and offers reminders only`() {
         let chrome = chrome(.ask, isAuthorized: true)
-        #expect(chrome.title == "Checked in.\nTikTok is all yours again.")
+        #expect(chrome.title == "Checked in.\nTikTok is open.")
         #expect(chrome.footnotes == [.trial(content.trialLine)])
         #expect(chrome.primary == .init(title: "Choose what to pause", event: .chooseTapped, showsArrow: true))
         #expect(chrome.quietTitle == "Just reminders, thanks")

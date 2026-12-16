@@ -70,7 +70,7 @@ struct HomePackProgressTests {
     }
 
     @Test func `A pill-free break day names the next pack's weekday`() {
-        #expect(header(progress(twentyOneFour, elapsed: 22)) == ["Break day 2 of 4", "Nothing to take today · new pack Thursday"])
+        #expect(header(progress(twentyOneFour, elapsed: 22)) == ["Break day 2 of 4", "Nothing to take · new pack Thursday"])
     }
 
     @Test func `A sugar pill day counts the sugar pills and names the next pack's weekday`() {
@@ -163,7 +163,7 @@ struct HomePackProgressTests {
         #expect(line(progress(twentyOneSeven, elapsed: 11, taken: true)) == .subtitle("Taken today at 8:02 AM", emphasized: true))
         #expect(line(progress(twentyOneSeven, elapsed: 11, missed: [10])) == .subtitle("Pill 11 not checked in yesterday", emphasized: false))
         #expect(line(progress(twentyOneSeven, elapsed: 23)) == .subtitle("Pill 24 of 28 · new pack Saturday", emphasized: false))
-        #expect(line(progress(twentyOneFour, elapsed: 22)) == .subtitle("Nothing to take today · new pack Thursday", emphasized: false))
+        #expect(line(progress(twentyOneFour, elapsed: 22)) == .subtitle("Nothing to take · new pack Thursday", emphasized: false))
     }
 
     @Test func `The taken card's note names tomorrow's pill, or the week off starting`() {
