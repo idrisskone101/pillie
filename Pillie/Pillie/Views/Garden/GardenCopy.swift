@@ -49,7 +49,7 @@ enum GardenCopy {
         return GardenCopy.text(key, locale: locale)
     }
 
-    /// The hint row's two halves: "Can is full" and "6 plants to go", or "Watered at 8:02 AM" and "with your check-in".
+    /// The hint row's two halves: "Can’s full" and "6 plants still to go", or "Watered at 8:02 AM" and "with your check-in".
     static func line(_ hint: GardenHint, locale: Locale) -> (status: String, hint: String) {
         if case .onSale(let base, let missedDays) = hint {
             let own = line(base, locale: locale)
@@ -78,7 +78,7 @@ enum GardenCopy {
         return (status, detail)
     }
 
-    /// The row on the pill taken screen: "1 seed earned" and "The watering can is full".
+    /// The row on the pill taken screen: "1 seed earned" and "The can is full and ready to pour".
     static func pillRow(_ row: GardenPillRow, locale: Locale) -> (title: String, subtitle: String) {
         let subtitle = if case .nothingPlanted(let seeds, let price) = row.news {
             formatted(row.subtitleKey, locale: locale, arguments: Int64(seeds), Int64(price))
@@ -160,7 +160,7 @@ enum GardenCopy {
         }
     }
 
-    /// The Home card as VoiceOver reads it: "Garden, Can is full, 6 plants to go, 13 seeds".
+    /// The Home card as VoiceOver reads it: "Garden, Can’s full, 6 plants still to go, 13 seeds".
     static func homeCard(_ row: HomeGardenRow, seeds: Int, locale: Locale) -> String {
         let words = line(row.hint, locale: locale)
         return [text("garden.navigation.title", locale: locale), words.status, words.hint, GardenCopy.seeds(seeds, locale: locale)].joined(separator: ", ")

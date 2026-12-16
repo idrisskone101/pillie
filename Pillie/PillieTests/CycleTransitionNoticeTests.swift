@@ -221,13 +221,13 @@ final class CycleTransitionNoticeTests: XCTestCase {
         let resume = day(2026, 6, 23)
 
         for method in ContraceptiveMethod.allCases {
-            XCTAssertEqual(CycleTransitionCopy.title(for: method), "Your break starts today")
+            XCTAssertEqual(CycleTransitionCopy.title(for: method), "Break week, starting now")
         }
 
         let expectedBodies: [ContraceptiveMethod: String] = [
-            .pill: "No pill reminders during your break days. They start again with your next pack.",
-            .patch: "No patch reminders during your patch-free days. They start again with your next patch.",
-            .ring: "No ring reminders during your ring-free days. They start again when it’s time to insert your ring."
+            .pill: "No pill reminders on break days. See you when your next pack starts.",
+            .patch: "No patch reminders on patch-free days. See you when your next patch goes on.",
+            .ring: "No ring reminders on ring-free days. See you when it’s time to insert your ring."
         ]
         for method in ContraceptiveMethod.allCases {
             let body = CycleTransitionCopy.body(for: method, resumeDate: resume, calendar: calendar)

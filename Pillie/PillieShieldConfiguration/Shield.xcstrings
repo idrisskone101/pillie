@@ -545,265 +545,265 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This app will be right here."
+            "value": "This app isn’t going anywhere."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Questa app ti aspetta qui."
+            "value": "Questa app non scappa."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Diese App wartet genau hier."
+            "value": "Diese App läuft dir nicht weg."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cette app t’attend juste ici."
+            "value": "Cette app ne va pas s’envoler."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta app te espera aquí mismo."
+            "value": "Esta app no se va a mover de aquí."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este app vai estar bem aqui."
+            "value": "Este app não vai a lugar nenhum."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deze app wacht hier op je."
+            "value": "Deze app gaat nergens heen."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Den här appen väntar precis här."
+            "value": "Den här appen springer ingenstans."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Denne app venter lige her."
+            "value": "Denne app går ingen steder."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Denne appen venter akkurat her."
+            "value": "Denne appen går ingen steder."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tämä sovellus odottaa tässä."
+            "value": "Tämä sovellus ei karkaa mihinkään."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta app fica aqui à tua espera."
+            "value": "Esta app não vai a lado nenhum."
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aquesta app t’esperarà aquí."
+            "value": "Aquesta app no se’n va enlloc."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ta aplikacja tu poczeka."
+            "value": "Ta aplikacja nigdzie nie ucieknie."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tato aplikace tu počká."
+            "value": "Tahle aplikace ti neuteče."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Это приложение подождёт здесь."
+            "value": "Это приложение никуда не денется."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Цей застосунок почекає тут."
+            "value": "Цей застосунок нікуди не дінеться."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このアプリはここで待っています。"
+            "value": "このアプリは逃げませんよ。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 앱은 바로 여기서 기다릴게요."
+            "value": "이 앱은 어디 안 가요."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apl ini akan ada di sini."
+            "value": "Apl ini takkan ke mana-mana."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aplicația asta te așteaptă chiar aici."
+            "value": "Aplicația asta nu pleacă nicăieri."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Táto aplikácia tu na teba počká."
+            "value": "Táto aplikácia nikam neutečie."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "แอปนี้จะรออยู่ตรงนี้"
+            "value": "แอปนี้ไม่หนีไปไหนหรอก"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这个应用就在这里等你。"
+            "value": "这个应用又不会跑掉。"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "यह ऐप यहीं रहेगा।"
+            "value": "यह ऐप कहीं नहीं जा रहा।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ova aplikacija te čeka ovdje."
+            "value": "Ova aplikacija ne bježi nikamo."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ez az app itt megvár."
+            "value": "Ez az app nem szalad el."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu uygulama tam burada olacak."
+            "value": "Bu uygulama hiçbir yere gitmiyor."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "இந்த ஆப் இங்கேயே இருக்கும்."
+            "value": "இந்த ஆப் எங்கும் போகாது."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aplikasi ini tetap di sini."
+            "value": "Aplikasi ini tidak akan ke mana-mana."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "سيبقى هذا التطبيق هنا بانتظارك."
+            "value": "هذا التطبيق لن يذهب إلى أي مكان."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ứng dụng này sẽ ở ngay đây."
+            "value": "Ứng dụng này không đi đâu mất đâu."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "এই অ্যাপটি এখানেই থাকবে।"
+            "value": "এই অ্যাপটি কোথাও যাচ্ছে না।"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "یہ ایپ یہیں رہے گی۔"
+            "value": "یہ ایپ کہیں نہیں جا رہی۔"
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ta aplikacija te počaka tukaj."
+            "value": "Ta aplikacija ne gre nikamor."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Αυτή η εφαρμογή θα είναι εδώ."
+            "value": "Αυτή η εφαρμογή δεν πάει πουθενά."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "ఈ యాప్ ఇక్కడే ఉంటుంది."
+            "value": "ఈ యాప్ ఎక్కడికీ పోదు."
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "這個 App 就在這裡等你。"
+            "value": "這個 App 又不會跑掉。"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "આ ઍપ અહીં જ રહેશે."
+            "value": "આ ઍપ ક્યાંય જતી નથી."
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ಈ ಆ್ಯಪ್ ಇಲ್ಲೇ ಇರುತ್ತದೆ."
+            "value": "ಈ ಆ್ಯಪ್ ಎಲ್ಲಿಗೂ ಹೋಗುವುದಿಲ್ಲ."
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "ഈ ആപ്പ് ഇവിടെത്തന്നെ ഉണ്ടാകും."
+            "value": "ഈ ആപ്പ് എങ്ങോട്ടും പോകില്ല."
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "हे ॲप इथेच असेल."
+            "value": "हे ॲप कुठेही जात नाही."
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "ଏହି ଆପ୍ ଏଇଠି ରହିବ।"
+            "value": "ଏହି ଆପ୍ କୁଆଡ଼େ ଯାଉନାହିଁ।"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਇਹ ਐਪ ਇੱਥੇ ਹੀ ਰਹੇਗੀ।"
+            "value": "ਇਹ ਐਪ ਕਿਤੇ ਨਹੀਂ ਜਾ ਰਹੀ।"
           }
         }
       }
@@ -814,265 +814,265 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ will be right here."
+            "value": "%@ isn’t going anywhere."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ti aspetta qui."
+            "value": "%@ non scappa."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ wartet genau hier."
+            "value": "%@ läuft dir nicht weg."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ t’attend juste ici."
+            "value": "%@ ne va pas s’envoler."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ te espera aquí mismo."
+            "value": "%@ no se va a mover de aquí."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ vai estar bem aqui."
+            "value": "%@ não vai a lugar nenhum."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ wacht hier op je."
+            "value": "%@ gaat nergens heen."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ väntar precis här."
+            "value": "%@ springer ingenstans."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ venter lige her."
+            "value": "%@ går ingen steder."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ venter akkurat her."
+            "value": "%@ går ingen steder."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ odottaa tässä."
+            "value": "%@ ei karkaa mihinkään."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ fica aqui à tua espera."
+            "value": "%@ não vai a lado nenhum."
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ t’esperarà aquí."
+            "value": "%@ no se’n va enlloc."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ tu poczeka."
+            "value": "%@ nigdzie nie ucieknie."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ tu počká."
+            "value": "%@ ti neuteče."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ подождёт здесь."
+            "value": "%@ никуда не денется."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ почекає тут."
+            "value": "%@ нікуди не дінеться."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@はここで待っています。"
+            "value": "%@は逃げませんよ。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@, 바로 여기서 기다릴게요."
+            "value": "%@ 앱은 어디 안 가요."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ akan ada di sini."
+            "value": "%@ takkan ke mana-mana."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ te așteaptă chiar aici."
+            "value": "%@ nu pleacă nicăieri."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ tu na teba počká."
+            "value": "%@ nikam neutečie."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ จะรออยู่ตรงนี้"
+            "value": "%@ ไม่หนีไปไหนหรอก"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ 就在这里等你。"
+            "value": "%@ 又不会跑掉。"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ यहीं रहेगा।"
+            "value": "%@ कहीं नहीं जा रहा।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ te čeka ovdje."
+            "value": "%@ ne bježi nikamo."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ itt megvár."
+            "value": "%@ nem szalad el."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ tam burada olacak."
+            "value": "%@ hiçbir yere gitmiyor."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ இங்கேயே இருக்கும்."
+            "value": "%@ எங்கும் போகாது."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ tetap di sini."
+            "value": "%@ tidak akan ke mana-mana."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "سيبقى %@ هنا بانتظارك."
+            "value": "%@ لن يذهب إلى أي مكان."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ sẽ ở ngay đây."
+            "value": "%@ không đi đâu mất đâu."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ এখানেই থাকবে।"
+            "value": "%@ কোথাও যাচ্ছে না।"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "‏%@ یہیں رہے گی۔"
+            "value": "‏%@ کہیں نہیں جا رہی۔"
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ te počaka tukaj."
+            "value": "%@ ne gre nikamor."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Το %@ θα είναι εδώ."
+            "value": "Το %@ δεν πάει πουθενά."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ఇక్కడే ఉంటుంది."
+            "value": "%@ ఎక్కడికీ పోదు."
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ 就在這裡等你。"
+            "value": "%@ 又不會跑掉。"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ અહીં જ રહેશે."
+            "value": "%@ ક્યાંય જતું નથી."
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ಇಲ್ಲೇ ಇರುತ್ತದೆ."
+            "value": "%@ ಎಲ್ಲಿಗೂ ಹೋಗುವುದಿಲ್ಲ."
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ഇവിടെത്തന്നെ ഉണ്ടാകും."
+            "value": "%@ എങ്ങോട്ടും പോകില്ല."
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ इथेच असेल."
+            "value": "%@ कुठेही जात नाही."
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ଏଇଠି ରହିବ।"
+            "value": "%@ କୁଆଡ଼େ ଯାଉନାହିଁ।"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ਇੱਥੇ ਹੀ ਰਹੇਗੀ।"
+            "value": "%@ ਕਿਤੇ ਨਹੀਂ ਜਾ ਰਹੀ।"
           }
         }
       }
@@ -1083,265 +1083,265 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check in, then scroll away."
+            "value": "Check in first. Then scroll all you want."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Conferma, poi scorri pure."
+            "value": "Prima conferma. Poi scorri pure."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hak ab, dann scroll weiter."
+            "value": "Erst abhaken. Dann scroll los."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Valide, puis scrolle tranquille."
+            "value": "Valide d’abord. Puis scrolle à volonté."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Marca lo de hoy y sigue deslizando."
+            "value": "Primero marca. Luego, a deslizar."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registre e continue rolando."
+            "value": "Registre e depois role à vontade."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vink af en scrol lekker verder."
+            "value": "Eerst afvinken. Dan scrol je zoveel je wilt."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bocka av och scrolla vidare."
+            "value": "Bocka av först. Sen kan du scrolla hur mycket du vill."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kryds af, og scroll videre."
+            "value": "Kryds af først. Så kan du scrolle løs."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kryss av, og scroll videre."
+            "value": "Kryss av først. Så kan du scrolle så mye du vil."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kuittaa ja jatka selaamista."
+            "value": "Kuittaa ensin. Sitten saat selata niin paljon kuin haluat."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Regista e continua a fazer scroll."
+            "value": "Regista e depois faz scroll à vontade."
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Confirma i segueix fent scroll."
+            "value": "Confirma i després, scroll a dojo."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odhacz dzień i scrolluj dalej."
+            "value": "Najpierw odhacz dzień. Potem scrolluj, ile chcesz."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odškrtni a scrolluj dál."
+            "value": "Nejdřív odškrtni. Pak scrolluj, kolik chceš."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Отметься и листай дальше."
+            "value": "Сначала отметься, потом листай сколько хочешь."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Відміться й гортай далі."
+            "value": "Спершу відміться, потім гортай скільки хочеш."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "記録したら、続きをどうぞ。"
+            "value": "まず記録。あとは好きなだけどうぞ。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "체크하고 마음껏 스크롤하세요."
+            "value": "먼저 체크하고, 그다음엔 마음껏 스크롤하세요."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sahkan dulu, kemudian teruskan skrol."
+            "value": "Sahkan dulu. Lepas itu, skrol sepuas hati."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bifează ziua, apoi dă scroll în voie."
+            "value": "Întâi bifează. Apoi dă scroll cât vrei."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odškrtni a scrolluj ďalej."
+            "value": "Najprv odškrtni. Potom scrolluj, koľko chceš."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เช็กอินก่อน แล้วค่อยเลื่อนต่อ"
+            "value": "เช็กอินก่อน แล้วเลื่อนได้ตามใจเลย"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打卡后，继续刷吧。"
+            "value": "先打卡，然后随便刷。"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "दर्ज करें, फिर स्क्रॉल करें।"
+            "value": "पहले दर्ज करें। फिर जी भर के स्क्रॉल करें।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Javi se pa skrolaj dalje."
+            "value": "Prvo se javi. Onda skrolaj koliko želiš."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pipáld ki, aztán görgess tovább."
+            "value": "Előbb pipáld ki. Aztán görgess, amennyit csak akarsz."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İşaretle, sonra kaydırmaya devam et."
+            "value": "Önce işaretle. Sonra istediğin kadar kaydır."
           }
         },
         "ta": {
           "stringUnit": {
             "state": "translated",
-            "value": "பதிவு செய்யுங்கள், பிறகு ஸ்க்ரோல் செய்யுங்கள்."
+            "value": "முதலில் பதிவு செய்யுங்கள். பிறகு இஷ்டம்போல் ஸ்க்ரோல் செய்யுங்கள்."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check-in dulu, lalu lanjut scroll."
+            "value": "Check-in dulu. Habis itu, scroll sepuasnya."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "سجّلي، ثم تصفّحي براحتك."
+            "value": "سجّلي أولًا. ثم تصفّحي كما تشائين."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Điểm danh rồi lướt tiếp nhé."
+            "value": "Điểm danh trước. Rồi lướt thoải mái."
           }
         },
         "bn": {
           "stringUnit": {
             "state": "translated",
-            "value": "টিক দিন, তারপর স্ক্রল করুন।"
+            "value": "আগে টিক দিন। তারপর মন ভরে স্ক্রল করুন।"
           }
         },
         "ur": {
           "stringUnit": {
             "state": "translated",
-            "value": "درج کریں، پھر اسکرول کریں۔"
+            "value": "پہلے درج کریں۔ پھر جتنا چاہیں اسکرول کریں۔"
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odkljukaj, nato drsaj naprej."
+            "value": "Najprej odkljukaj. Potem drsaj, kolikor želiš."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Σημείωσέ το και συνέχισε το σκρολ."
+            "value": "Πρώτα σημείωσέ το. Μετά σκρόλαρε όσο θες."
           }
         },
         "te": {
           "stringUnit": {
             "state": "translated",
-            "value": "నమోదు చేయండి, తర్వాత స్క్రోల్ చేయండి."
+            "value": "ముందు నమోదు చేయండి. తర్వాత కావలసినంత స్క్రోల్ చేయండి."
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "打卡後，繼續滑吧。"
+            "value": "先打卡，然後盡情滑。"
           }
         },
         "gu": {
           "stringUnit": {
             "state": "translated",
-            "value": "નોંધ કરો, પછી સ્ક્રોલ કરો."
+            "value": "પહેલાં નોંધ કરો. પછી મન ભરીને સ્ક્રોલ કરો."
           }
         },
         "kn": {
           "stringUnit": {
             "state": "translated",
-            "value": "ದಾಖಲಿಸಿ, ನಂತರ ಸ್ಕ್ರೋಲ್ ಮಾಡಿ."
+            "value": "ಮೊದಲು ದಾಖಲಿಸಿ. ನಂತರ ಬೇಕಾದಷ್ಟು ಸ್ಕ್ರೋಲ್ ಮಾಡಿ."
           }
         },
         "ml": {
           "stringUnit": {
             "state": "translated",
-            "value": "രേഖപ്പെടുത്തൂ, പിന്നെ സ്ക്രോൾ ചെയ്യൂ."
+            "value": "ആദ്യം രേഖപ്പെടുത്തൂ. പിന്നെ ഇഷ്ടം പോലെ സ്ക്രോൾ ചെയ്യൂ."
           }
         },
         "mr": {
           "stringUnit": {
             "state": "translated",
-            "value": "नोंद करा, मग स्क्रोल करा."
+            "value": "आधी नोंद करा. मग हवे तितके स्क्रोल करा."
           }
         },
         "or": {
           "stringUnit": {
             "state": "translated",
-            "value": "ଦର୍ଜ କରନ୍ତୁ, ତା’ପରେ ସ୍କ୍ରୋଲ୍ କରନ୍ତୁ।"
+            "value": "ଆଗେ ଦର୍ଜ କରନ୍ତୁ। ତା’ପରେ ମନ ଭରି ସ୍କ୍ରୋଲ୍ କରନ୍ତୁ।"
           }
         },
         "pa": {
           "stringUnit": {
             "state": "translated",
-            "value": "ਦਰਜ ਕਰੋ, ਫਿਰ ਸਕ੍ਰੋਲ ਕਰੋ।"
+            "value": "ਪਹਿਲਾਂ ਦਰਜ ਕਰੋ। ਫਿਰ ਜੀਅ ਭਰ ਕੇ ਸਕ੍ਰੋਲ ਕਰੋ।"
           }
         }
       }

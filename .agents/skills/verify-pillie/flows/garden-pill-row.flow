@@ -22,7 +22,7 @@ tap --id tabBarToday
 tap --id homeTakeButton
 wait id shakeConfirmStage 10
 tap --id shakeTapToConfirmFallback
-wait label "1 seed earned, The watering can is full" 10
+wait label "1 seed earned, The can is full and ready to pour" 10
 shot ordinary-day
 wait text "Taken today" 15
 
@@ -34,7 +34,7 @@ tap --id tabBarToday
 tap --id homeTakeButton
 wait id shakeConfirmStage 10
 tap --id shakeTapToConfirmFallback
-wait label "4 seeds earned, A week in a row. The can is full." 10
+wait label "4 seeds earned. Nice., A week in a row. The can is full." 10
 shot seventh-day
 wait text "Taken today" 15
 
@@ -46,7 +46,7 @@ tap --id tabBarToday
 tap --id homeTakeButton
 wait id shakeConfirmStage 10
 tap --id shakeTapToConfirmFallback
-wait label "4 seeds earned, A new shelf is open" 10
+wait label "4 seeds earned. Nice., A new shelf is open. More room to grow." 10
 shot shelf-opened
 wait text "Taken today" 15
 
@@ -82,7 +82,7 @@ tap --id tabBarToday
 tap --id homeTakeButton
 wait id shakeConfirmStage 10
 tap --id shakeTapToConfirmFallback
-wait label "1 seed earned, You have 6. A daisy costs 5." 10
+wait label "1 seed earned, You’ve got 6. A daisy costs 5." 10
 shot nothing-planted
 wait text "Taken today" 15
 
@@ -128,7 +128,7 @@ tap --id tabBarToday
 tap --id homeTakeButton
 wait id shakeConfirmStage 10
 tap --id shakeTapToConfirmFallback
-wait label "1 seed earned, You have 6. A daisy costs 5." 10
+wait label "1 seed earned, You’ve got 6. A daisy costs 5." 10
 shot real-garden
 wait text "Taken today" 15
 

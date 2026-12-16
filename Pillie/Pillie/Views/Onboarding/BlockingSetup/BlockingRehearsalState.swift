@@ -413,7 +413,7 @@ enum BlockingRehearsalEvent: Equatable {
     /// Back from the sample garden, to the screen she left it from, or off the
     /// step when the garden led.
     case gardenBackTapped
-    /// "Start my garden": out of the step the way she chose before the garden.
+    /// "Grow my garden": out of the step the way she chose before the garden.
     case gardenFinished
     case continueTapped
     case remindersOnlyTapped

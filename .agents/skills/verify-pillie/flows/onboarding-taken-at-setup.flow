@@ -8,7 +8,7 @@ wait text "Get started" 15
 openurl pillie://debug/missed-dose?switch=on
 openurl pillie://debug/fixed-now?at=2026-12-15T23:03:00Z
 openurl pillie://debug/onboarding-question?step=method&lang=en
-wait text "Pick your method." 15
+wait text "What’s your method?" 15
 tap --id method.pill
 
 wait text "Tap the pill you’re on today."
@@ -19,7 +19,7 @@ wait id todayPillLogged
 shot today-pill-taken
 tap --id protectionPlanPrimaryCTA
 
-wait text "Pick a time."
+wait text "Pick your time."
 tap --label Morning
 shot reminder-morning
 tap --id protectionPlanPrimaryCTA
@@ -42,14 +42,14 @@ wait text "Get started" 15
 openurl pillie://debug/missed-dose?switch=on
 openurl pillie://debug/fixed-now?at=2026-12-15T23:03:00Z
 openurl pillie://debug/onboarding-question?step=method&lang=en
-wait text "Pick your method." 15
+wait text "What’s your method?" 15
 tap --id method.pill
 wait text "Tap the pill you’re on today."
 tap --id packTile.12
 wait id todayPillQuestion
 tap --id todayPillNotYet
 tap --id protectionPlanPrimaryCTA
-wait text "Pick a time."
+wait text "Pick your time."
 tap --label Morning
 tap --id protectionPlanPrimaryCTA
 tap --label Allow  # iOS notification permission alert

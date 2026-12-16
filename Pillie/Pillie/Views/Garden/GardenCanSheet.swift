@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// "Buy a watering can?" (board section 15): the one question before cans are bought. A buy
+/// "Grab a watering can?" (board section 15): the one question before cans are bought. A buy
 /// button closes it and the screen buys once it is gone, so the plants lift in view. As tall as
 /// what it holds, and it scrolls when larger text outgrows the screen.
 struct GardenCanSheet: View {

@@ -47,7 +47,7 @@ sleep 1
 shot a4-ask
 
 # The ask once Screen Time is allowed and nothing is picked: Apple will not ask
-# again, so the Apple line goes and "Use reminders only" is the way out.
+# again, so the Apple line goes and "Just reminders, thanks" is the way out.
 openurl "pillie://debug/plus-app-blocking-setup?stage=ask&terms=hard&lang=en"
 wait id blockingRehearsalRemindersOnly 15
 expect id blockingRehearsalCheckedInPill
@@ -63,7 +63,7 @@ expect id appBlockingTrialLine
 sleep 1
 shot a6-picks
 
-# A7, after Apple's "Don't Allow": the drawn alert, Try again, Use reminders only.
+# A7, after Apple's "Don't Allow": the drawn alert, Try again, Just reminders, thanks.
 openurl "pillie://debug/plus-app-blocking-setup?stage=refused&reason=cancelled&terms=hard&lang=en"
 wait id blockingRehearsalPromptPreview 15
 expect id blockingRehearsalRemindersOnly

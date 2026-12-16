@@ -44,7 +44,7 @@ final class CustomReminderCopyTests: XCTestCase {
             CustomReminderMessages(
                 dueTitle: "Time to check in",
                 dueBody: "It’s time to check in.",
-                retryTitle: "Still to do today",
+                retryTitle: "Knock knock",
                 retryBody: "You haven’t checked in yet today.",
             )
         )
@@ -325,9 +325,9 @@ final class CustomReminderCopyTests: XCTestCase {
     }
 
     private let toneDefaults = CustomReminderMessages(
-        dueTitle: "Time for your pill",
+        dueTitle: "Pill o’clock",
         dueBody: "Take it, then tap here to check in.",
-        retryTitle: "Still to do today",
+        retryTitle: "Knock knock",
         retryBody: "You haven’t checked in yet.",
     )
     private let english = Locale(identifier: "en")

@@ -15,7 +15,7 @@ wait text "Your reminder rings. Then what?"
 tap --id reminderReaction.rightAway
 wait text "How can Pillie help you?"
 tap --id helpPick.keepRinging
-wait text "Pick your method."
+wait text "What’s your method?"
 tap --id method.pill
 wait text "Tap the pill you’re on today."
 tap --id packTile.1
@@ -23,7 +23,7 @@ wait id todayPillQuestion
 tap --id todayPillNotYet
 shot not-yet
 tap --id protectionPlanPrimaryCTA
-wait text "Pick a time."
+wait text "Pick your time."
 tap --label Morning
 shot reminder-time
 log start
@@ -36,7 +36,7 @@ wait id blockingRehearsalBanner 15
 openurl "pillie://debug/plus-app-blocking-setup?selected=3&garden=seen&lang=en"
 wait id blockingRehearsalChangePicks 15
 tap --id blockingRehearsalPrimary
-wait text "Where did you find Pillie?"
+wait text "How’d you find Pillie?"
 tap --id acquisitionSource.tiktok
 wait id protectionPlanReadyStartButton
 tap --id protectionPlanReadyStartButton

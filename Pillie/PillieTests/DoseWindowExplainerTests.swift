@@ -79,7 +79,7 @@ struct DoseWindowExplainerTests {
         #expect(explainer.title(locale: english) == "Each pill gets 24 hours.")
         #expect(
             explainer.body(locale: english)
-                == "The clock starts at your \(time(20)) reminder and runs to the next one. Midnight doesn't reset it."
+                == "The clock starts at your \(time(20)) reminder and runs to the next one. Midnight doesn’t reset it."
         )
         #expect(explainer.midnightCaption(locale: english) == "Still pill 11")
     }

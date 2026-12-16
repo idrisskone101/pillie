@@ -9,7 +9,7 @@ final class GermanLocalizationContractTests: XCTestCase {
             "onboarding.personalise.pain.title": "Was kommt dazwischen?",
             "onboarding.personalise.choice.snooze": "Ich wische Erinnerungen weg.",
             "onboarding.personalise.choice.busy": "Ich hab dann keine Zeit.",
-            "onboarding.personalise.choice.forget": "Ich vergesse es einfach.",
+            "onboarding.personalise.choice.forget": "Es rutscht mir einfach durch.",
             "onboarding.personalise.outcome.interruptions": "Weniger Unterbrechungen",
         ]
 
@@ -24,15 +24,15 @@ final class GermanLocalizationContractTests: XCTestCase {
 
     func testRequiredSetupAndReminderKeysResolveInGermanWithoutEnglishFallback() {
         let expectedByKey = [
-            "onboarding.welcome.title": "Der Wecker für deine Pille.",
-            "onboarding.method.title": "Wähle deine Methode.",
+            "onboarding.welcome.title": "Der neue Wecker für deine Pille.",
+            "onboarding.method.title": "Welche Methode nutzt du?",
             "onboarding.regimen.21_7": "21 aktive Tage, 7 Pausentage",
             "onboarding.cycle_position.title": "Wo stehst du in deiner Routine?",
-            "onboarding.reminder_time.title": "Wähle eine Zeit.",
-            "onboarding.plan.title": "Dein Erinnerungsplan",
-            "onboarding.blocking_setup.title": "Wähle Apps zum Pausieren",
-            "onboarding.ready.title": "Alles bereit.",
-            "notification.reminder.pill.title": "Zeit für deine Pille",
+            "onboarding.reminder_time.title": "Wähl deine Zeit.",
+            "onboarding.plan.title": "Dein Plan steht",
+            "onboarding.blocking_setup.title": "Welche Apps fressen deine Zeit?",
+            "onboarding.ready.title": "Und du bist dabei.",
+            "notification.reminder.pill.title": "Pillenzeit",
             "notification.reminder.patch.title": "Zeit für dein Pflaster",
             "notification.reminder.ring.title": "Zeit für deinen Ring",
             "notification.action.complete": "Abhaken",
@@ -113,7 +113,7 @@ final class GermanLocalizationContractTests: XCTestCase {
         )
         XCTAssertEqual(
             actions.map { $0.localizedReminderTitle(locale: german) },
-            ["Zeit für deine Pille", "Zeit für dein Pflaster", "Zeit für deinen Ring"]
+            ["Pillenzeit", "Zeit für dein Pflaster", "Zeit für deinen Ring"]
         )
         XCTAssertEqual(
             NotificationManager.shared.reminderCategoryActionTitlesForTesting(locale: german),
@@ -229,7 +229,7 @@ final class GermanLocalizationContractTests: XCTestCase {
             CustomReminderMessages(
                 dueTitle: "Eine sanfte Erinnerung",
                 dueBody: "Eine sanfte Erinnerung an deine Routine.",
-                retryTitle: "Heute noch zu erledigen",
+                retryTitle: "Klopf, klopf",
                 retryBody: "Wenn du so weit bist, denk daran, heute abzuhaken.",
             )
         )
@@ -360,7 +360,7 @@ final class GermanLocalizationContractTests: XCTestCase {
         )
         XCTAssertEqual(
             actions[0].localizedFollowUpBody(locale: german),
-            "Du hast noch nicht abgehakt. Tippe hier, wenn du fertig bist."
+            "Dein Häkchen wartet noch. Tippe hier, wenn du fertig bist."
         )
         XCTAssertEqual(
             PillieLocalization.string(

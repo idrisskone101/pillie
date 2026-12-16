@@ -2,7 +2,7 @@
 # garden in front of the blocking practice run, and its line leads the plan.
 # The real path from a fresh install: the four questions, method, today's pill,
 # reminder time, the plan, then the garden first. Back from that garden is the
-# plan; "Start my garden" opens the practice run with her app (TikTok), and at
+# plan; "Grow my garden" opens the practice run with her app (TikTok), and at
 # the end of the step the garden does not play again. app.log holds
 # onboarding_question_answered with step and answer for each question.
 
@@ -25,7 +25,7 @@ wait text "How can Pillie help you?"
 shot help-pick
 tap --id helpPick.garden
 
-wait text "Pick your method."
+wait text "What’s your method?"
 tap --id method.pill
 wait text "Tap the pill you’re on today."
 tap --id packTile.12
@@ -33,7 +33,7 @@ wait id todayPillQuestion
 tap --id todayPillYes
 wait id todayPillLogged
 tap --id protectionPlanPrimaryCTA
-wait text "Pick a time."
+wait text "Pick your time."
 tap --label Evening
 tap --id protectionPlanPrimaryCTA
 tap --label Allow  # iOS notification permission alert
@@ -60,11 +60,11 @@ wait id protectionPlanPrimaryCTA 15
 tap --id protectionPlanPrimaryCTA
 wait text "Show me" 15
 
-# Show me, Skip, then "Start my garden" opens the practice run with her app.
+# Show me, Skip, then "Grow my garden" opens the practice run with her app.
 tap --id blockingRehearsalPrimary
 wait text Skip 5
 tap --id blockingRehearsalPrimary
-wait text "Start my garden" 5
+wait text "Grow my garden" 5
 sleep 1
 shot garden-grown
 tap --id blockingRehearsalPrimary
@@ -82,6 +82,6 @@ shot ask
 
 # Leaving the step goes straight on: the garden was already seen.
 tap --id blockingRehearsalRemindersOnly
-wait text "Where did you find Pillie?" 15
+wait text "How’d you find Pillie?" 15
 shot after-step
 log stop

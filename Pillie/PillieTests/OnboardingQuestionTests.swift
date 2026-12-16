@@ -145,7 +145,7 @@ struct OnboardingQuestionTests {
 
     @Test func methodOffersEveryMethodWithItsIconAndDescriptor() {
         let question = OnboardingQuestion.method(locale: english)
-        #expect(question.title == "Pick your method.")
+        #expect(question.title == "What’s your method?")
         #expect(question.choices.map(\.id) == [.pill, .patch, .ring])
         #expect(question.choices.map(\.icon?.imageName) == ["MethodIconPill", "MethodIconPatch", "MethodIconRing"])
         #expect(question.choices.map(\.subtitle) == [
@@ -155,7 +155,7 @@ struct OnboardingQuestionTests {
 
     @Test func acquisitionSourceKeepsNotNowAndItsCardIdentifiers() {
         let question = OnboardingQuestion.acquisitionSource(locale: english)
-        #expect(question.title == "Where did you find Pillie?")
+        #expect(question.title == "How’d you find Pillie?")
         #expect(question.skipTitle == "Not now")
         #expect(question.answering == .tapAndGo)
         #expect(question.choices.map { question.cardIdentifier($0.id) } == [

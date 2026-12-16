@@ -4,11 +4,11 @@
 # about five seconds, the title counting the days and the shelves opening on
 # their streak days, then the grown wall carries the trial line and "Start my
 # garden", which saves the picks and goes on to the last question. Back returns
-# to the picks. A second pass taps Skip mid-play. "Use reminders only" on the
+# to the picks. A second pass taps Skip mid-play. "Just reminders, thanks" on the
 # refused screen goes through the garden too, and Back returns to that refusal.
 # app.log holds blocking_rehearsal_stage_viewed with step=rehearsal_garden, and
 # blocking_rehearsal_reminders_only with step=rehearsal_refused only after the
-# second "Start my garden".
+# second "Grow my garden".
 #
 # The handover is recorded: the header and, from picks, the dark button stay put
 # while Continue turns into Show me, and the words, wall and note fade up over
@@ -17,7 +17,7 @@
 # axe lists every crossfaded title and footnote whatever SwiftUI's
 # accessibilityHidden says (features/history.md), and all three screens' words
 # are laid out at once. So the steps wait on the primary button's title, which
-# is the only thing that really changes: "Show me", then "Skip", then "Start my garden".
+# is the only thing that really changes: "Show me", then "Skip", then "Grow my garden".
 launch
 log start
 
@@ -31,7 +31,7 @@ record start
 tap --id blockingRehearsalPrimary
 wait text "Show me" 10
 expect id gardenDemoWall
-expect text "You planted a seed."
+expect text "You planted your first seed."
 expect text "Sample garden"
 sleep 1.5
 record stop
@@ -43,7 +43,7 @@ tap --id blockingRehearsalPrimary
 wait text Skip 5
 sleep 2
 shot playing
-wait text "Start my garden" 10
+wait text "Grow my garden" 10
 expect text "60 days of check-ins."
 expect text "Yours starts today, with one shelf and 5 seeds."
 expect text "Part of Pillie Plus, free for your next 14 days."
@@ -60,16 +60,16 @@ shot picks-after-back
 tap --id blockingRehearsalPrimary
 wait text "Show me" 10
 
-# Skip jumps to the grown wall mid-play, and "Start my garden" goes on.
+# Skip jumps to the grown wall mid-play, and "Grow my garden" goes on.
 tap --id blockingRehearsalPrimary
 wait text Skip 5
 sleep 1
 tap --id blockingRehearsalPrimary
-wait text "Start my garden" 5
+wait text "Grow my garden" 5
 sleep 1
 shot skipped
 tap --id blockingRehearsalPrimary
-wait text "Where did you find Pillie?" 15
+wait text "How’d you find Pillie?" 15
 shot after-garden
 
 # German, on the seed and grown.
@@ -78,7 +78,7 @@ wait text "Zeig es mir" 10
 sleep 2
 shot seed-de
 openurl "pillie://debug/plus-app-blocking-setup?stage=garden&garden=grown&terms=hard&lang=de"
-wait text "Meinen Garten starten" 10
+wait text "Meinen Garten wachsen lassen" 10
 sleep 1
 shot grown-de
 
@@ -96,10 +96,10 @@ wait text "Show me" 10
 tap --id blockingRehearsalPrimary
 wait text Skip 5
 tap --id blockingRehearsalPrimary
-wait text "Start my garden" 5
+wait text "Grow my garden" 5
 sleep 0.5
 tap --id blockingRehearsalPrimary
-wait text "Where did you find Pillie?" 15
+wait text "How’d you find Pillie?" 15
 shot reminders-only-after-garden
 openurl "pillie://debug/screen-time-refused?reason=none&lang=en"
 

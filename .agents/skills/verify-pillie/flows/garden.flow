@@ -5,7 +5,7 @@ openurl pillie://debug/plus-home?lang=en
 wait text Today 15
 openurl pillie://debug/garden?days=9
 wait id gardenCan 10
-wait text "Can is full" 10
+wait text "Can’s full" 10
 sleep 2
 shot day-nine-can-full
 

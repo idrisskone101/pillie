@@ -15,7 +15,7 @@ final class ItalianCommerceRuntimeLocalizationTests: XCTestCase {
             calendar: Calendar(identifier: .gregorian),
             locale: italian
         )
-        XCTAssertEqual(success.title, "Pillie Plus è attivo.")
+        XCTAssertEqual(success.title, "Pillie Plus è attivo. Benvenuta.")
         XCTAssertEqual(success.perksLabel, "Inclusi in Plus")
         XCTAssertEqual(success.receipt, "Pagato una volta. Non si rinnova.")
 

@@ -106,14 +106,14 @@ struct PaywallSuccessContentTests {
     @Test func `A returning person is welcomed back`() {
         let returning = content(isReturning: true)
 
-        #expect(returning.title == "Pillie Plus is on again.")
+        #expect(returning.title == "Pillie Plus is back on. Hi again.")
         #expect(returning.perksLabel == "Back on now")
     }
 
     @Test func `A first purchase drops the again`() {
         let first = content(isReturning: false)
 
-        #expect(first.title == "Pillie Plus is on.")
+        #expect(first.title == "Pillie Plus is on. Welcome in.")
         #expect(first.perksLabel == "Included in Plus")
     }
 

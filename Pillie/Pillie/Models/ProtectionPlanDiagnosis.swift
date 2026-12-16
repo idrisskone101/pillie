@@ -194,7 +194,7 @@ enum DistractionApp: String, CaseIterable, Equatable {
 
 /// The single most specific distraction surfaced in the Draft Pill Protection Plan,
 /// or a safe generic fallback when the user only gave broad / non-app answers
-/// (categories, "I just forget", Other, or nothing).
+/// (categories, "It just slips my mind", Other, or nothing).
 enum PrimaryDistraction: Equatable {
     case app(DistractionApp)
     case generic

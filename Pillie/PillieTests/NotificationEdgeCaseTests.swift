@@ -236,7 +236,7 @@ final class NotificationEdgeCaseTests: XCTestCase {
     func testPrimaryDueReminderCopyIsWarmAndDiscreetForEachDueAction() throws {
         let now = InMemoryStoreFactory.fixedDate("2026-05-26", hour: 7)
         let cases: [(method: ContraceptiveMethod, startOffsetDays: Int, expectedAction: PillDay.ActionType, expectedTitle: String, expectedBody: String)] = [
-            (.pill, 0, .pillActive, "Time for your pill", "Take it, then tap here to check in."),
+            (.pill, 0, .pillActive, "Pill o’clock", "Take it, then tap here to check in."),
             (.patch, 0, .patchChange, "Time for your patch", "Apply your patch, then tap here to check in."),
             (.patch, -7, .patchChange, "Time for your patch", "Change your patch, then tap here to check in."),
             (.patch, -21, .patchRemove, "Time for your patch", "Remove your patch, then tap here to check in."),
@@ -283,8 +283,8 @@ final class NotificationEdgeCaseTests: XCTestCase {
         let primary = try XCTUnwrap(summaries.first { $0.requestKind == "base" })
         let retry = try XCTUnwrap(summaries.first { $0.requestKind == "retry" })
 
-        XCTAssertEqual(retry.title, "Still to do today")
-        XCTAssertEqual(retry.body, "You haven’t checked in yet. Tap here when you’re done.")
+        XCTAssertEqual(retry.title, "Knock knock")
+        XCTAssertEqual(retry.body, "Your check-in’s still waiting. Tap here when you’re done.")
         XCTAssertNotEqual(retry.title, primary.title)
         XCTAssertNotEqual(retry.body, primary.body)
         XCTAssertEqual(retry.categoryIdentifier, primary.categoryIdentifier)

@@ -34,5 +34,5 @@ shot add
 
 tap --id reminderSoundSource_record
 wait id reminderSoundRecordButton               # ReminderSoundRecordScreen.swift
-wait text "Say what gets you to take it."
+wait text "Say whatever gets you to take it."
 shot record

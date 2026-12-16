@@ -51,7 +51,7 @@ tap --id gardenPot4
 wait label "Seeds, 3" 10
 wait label "Daffodil, Seed" 10
 expect text "Planted"
-expect text "It comes up with the next watering"
+expect text "It pops up with the next watering"
 expect id gardenSeedsSpent
 expect-not id gardenCancelCarry
 shot planted
@@ -74,7 +74,7 @@ wait id seedMenu 10
 wait id seedTile.sunflower 10
 tap --id seedTile.sunflower
 wait text "7 more seeds" 10
-expect text "Costs 20. You have 13."
+expect text "Costs 20. You’ve got 13."
 sleep 2
 shot not-enough-seeds
 
@@ -87,7 +87,7 @@ shot no-seeds
 openurl "pillie://debug/garden?full=1&seeds=31&menu=1"
 wait text "Every pot is full" 10
 expect text "No empty pot"
-expect text "Thirty pots is the whole wall. Clear a pot to plant something new."
+expect text "Thirty pots is the whole wall. Clear a pot to plant again."
 sleep 2
 shot every-pot-full
 

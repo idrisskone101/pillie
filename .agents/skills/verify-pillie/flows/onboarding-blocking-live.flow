@@ -10,12 +10,12 @@
 # No beat plays itself; onboarding-walkthrough proves each one waits.
 #
 # Pass 2 walks the refusal. The simulator approves Screen Time on its own, so
-# screen-time-refused forces Apple's "Don't Allow". "Use reminders only" opens the
-# sample garden first: "Show me", its time-lapse and "Start my garden". app.log must
+# screen-time-refused forces Apple's "Don't Allow". "Just reminders, thanks" opens the
+# sample garden first: "Show me", its time-lapse and "Grow my garden". app.log must
 # hold screen_time_permission_requested and _completed twice,
 # blocking_rehearsal_ask_again, blocking_rehearsal_stage_viewed with
 # step=rehearsal_garden, then blocking_rehearsal_reminders_only with
-# step=rehearsal_refused, and blocker_setup_skipped. "Start my garden" then
+# step=rehearsal_refused, and blocker_setup_skipped. "Grow my garden" then
 # asks where she found Pillie; "Not now" skips it and finishes onboarding on
 # Today, with no ready screen.
 #
@@ -63,10 +63,10 @@ wait id blockingRehearsalPromptPreview 15
 tap --id blockingRehearsalRemindersOnly
 wait text "Show me" 10
 tap --id blockingRehearsalPrimary
-wait text "Start my garden" 10
+wait text "Grow my garden" 10
 sleep 0.5
 tap --id blockingRehearsalPrimary
-wait text "Where did you find Pillie?" 15
+wait text "How’d you find Pillie?" 15
 shot reminders-only-last-question
 tap --id protectionPlanSecondaryCTA
 wait text Today 20
@@ -79,7 +79,7 @@ wait id blockingRehearsalRemindersOnly 15
 expect-not text "Apple asks for Screen Time access first"
 shot ask-after-allow
 tap --id blockingRehearsalRemindersOnly
-wait text "Where did you find Pillie?" 15
+wait text "How’d you find Pillie?" 15
 tap --id protectionPlanSecondaryCTA
 wait text Today 20
 

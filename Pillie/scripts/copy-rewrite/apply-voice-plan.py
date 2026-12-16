@@ -2,6 +2,8 @@
 """Apply the voice rewrite in voice-plan/ to every catalog, test, and flow.
 
 voice-plan/<lang>.json maps "Table:key" to the new value for that locale.
+A later rewrite of a few lines lives in its own folder, passed with --plan-dir;
+that plan only names the keys it changes.
 Table is Localizable, Commerce, Notifications, Shield, or InfoPlist.
 A plural string's value is a map of CLDR categories to forms, e.g.
 {"one": "%lld day", "other": "%lld days"}; "other" is required.
@@ -9,6 +11,7 @@ A plural string's value is a map of CLDR categories to forms, e.g.
     python3 Pillie/scripts/copy-rewrite/apply-voice-plan.py check    # validate plans, write nothing
     python3 Pillie/scripts/copy-rewrite/apply-voice-plan.py apply    # write catalogs, locked copy, tests, flows
     python3 Pillie/scripts/copy-rewrite/apply-voice-plan.py prune    # delete keys no Swift code reads
+    python3 Pillie/scripts/copy-rewrite/apply-voice-plan.py apply --plan-dir Pillie/scripts/copy-rewrite/playful-plan
 
 `apply` and `prune` are safe to rerun. A second run changes nothing.
 """
@@ -63,8 +66,8 @@ def write_json(path: Path, data: dict) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
 
 
-def load_plans() -> dict[str, dict[str, Value]]:
-    plans = {path.stem: read_json(path) for path in sorted(PLAN_DIR.glob("*.json"))}
+def load_plans(plan_dir: Path) -> dict[str, dict[str, Value]]:
+    plans = {path.stem: read_json(path) for path in sorted(plan_dir.glob("*.json"))}
     unknown = sorted(set(plans) - set(APP_LANGUAGE_CODES))
     if unknown:
         raise SystemExit(f"plan files for unknown locales: {unknown}")
@@ -176,14 +179,15 @@ def forms(value: Value) -> list[tuple[str, str]]:
     return [("", value)]
 
 
-def check(plans: dict[str, dict[str, Value]], catalogs: Catalogs) -> list[str]:
+def check(plans: dict[str, dict[str, Value]], catalogs: Catalogs, partial: bool = False) -> list[str]:
     errors = []
     known = catalogs.keys()
     english = {ref: plans.get("en", {}).get(ref) or catalogs.get(ref, "en") or "" for ref in known}
     live = {f"{r['table']}:{r['key']}" for r in inventory.rows() if r["swift_ref"] != "none"}
+    plan_refs = set(plans.get("en", {})) if partial else live
     for lang, plan in plans.items():
         if lang != "en":
-            errors += [f"{lang} {ref}: missing from plan" for ref in sorted(live - set(plan))]
+            errors += [f"{lang} {ref}: missing from plan" for ref in sorted(plan_refs - set(plan))]
         for ref, value in plan.items():
             if ref not in known:
                 errors.append(f"{lang} {ref}: no such key")
@@ -292,16 +296,17 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["check", "apply", "prune"])
     parser.add_argument("--only", help="comma-separated locales to load, plus en")
+    parser.add_argument("--plan-dir", type=Path, help="apply a partial plan that names only the keys it changes")
     args = parser.parse_args()
     catalogs = Catalogs()
     if args.command == "prune":
         prune(catalogs)
         return 0
-    plans = load_plans()
+    plans = load_plans(args.plan_dir or PLAN_DIR)
     if args.only:
         keep = {"en", *args.only.split(",")}
         plans = {lang: plan for lang, plan in plans.items() if lang in keep}
-    errors = check(plans, catalogs)
+    errors = check(plans, catalogs, partial=args.plan_dir is not None)
     if errors:
         print("\n".join(errors))
         return 1

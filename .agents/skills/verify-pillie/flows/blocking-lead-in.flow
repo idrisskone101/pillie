@@ -57,7 +57,7 @@ openurl "pillie://debug/trial-activation-hub?state=unconfigured&lang=en"
 wait id plusSetupStrip 15
 openurl pillie://debug/screen-time-unasked
 tap --id plusSetupStrip
-wait text "Let your apps wait for you" 10
+wait text "Your apps can wait" 10
 tap --id plusSetupPrimary
 wait id blockedAppsLeadIn
 shot plus-setup-lead-in

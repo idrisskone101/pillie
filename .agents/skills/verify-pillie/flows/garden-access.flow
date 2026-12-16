@@ -9,7 +9,7 @@ wait text Today 15
 
 openurl "pillie://debug/garden?shelves=4&planted=10&seeds=30"
 wait id gardenPot19 10
-wait text "Can is full" 10
+wait text "Can’s full" 10
 expect label "Empty pot"
 sleep 2
 shot wall

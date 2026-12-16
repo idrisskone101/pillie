@@ -22,8 +22,8 @@ final class ReminderLanguageTests: XCTestCase {
     func testCopyWithoutALocaleFollowsTheLanguagePickedInPillie() {
         UserDefaults.standard.set(AppLanguage.german.rawValue, forKey: AppLanguage.storageKey)
 
-        XCTAssertEqual(PillieLocalization.string("notification.reminder.pill.title"), "Zeit für deine Pille")
-        XCTAssertEqual(PillieLocalization.string("notification.followup.title"), "Heute noch zu erledigen")
+        XCTAssertEqual(PillieLocalization.string("notification.reminder.pill.title"), "Pillenzeit")
+        XCTAssertEqual(PillieLocalization.string("notification.followup.title"), "Klopf, klopf")
     }
 
     func testSystemLanguageFallsBackToThePhone() {
@@ -35,13 +35,13 @@ final class ReminderLanguageTests: XCTestCase {
     func testOnlyPendingRemindersWhoseWordsChangedAreRewritten() {
         typealias Wording = NotificationManager.ReminderWording
         let existing = [
-            "a": Wording(title: "Time for your pill", body: "Take today’s pill."),
-            "b": Wording(title: "Still to do today", body: "Check in when you can."),
+            "a": Wording(title: "Pill o’clock", body: "Take today’s pill."),
+            "b": Wording(title: "Knock knock", body: "Check in when you can."),
             "stale": Wording(title: "Old", body: "Old"),
         ]
         let new = [
-            "a": Wording(title: "Zeit für deine Pille", body: "Nimm die heutige Pille."),
-            "b": Wording(title: "Still to do today", body: "Check in when you can."),
+            "a": Wording(title: "Pillenzeit", body: "Nimm die heutige Pille."),
+            "b": Wording(title: "Knock knock", body: "Check in when you can."),
             "added": Wording(title: "New", body: "New"),
         ]
 

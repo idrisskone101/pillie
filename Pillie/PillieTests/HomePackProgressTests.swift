@@ -61,7 +61,7 @@ struct HomePackProgressTests {
         let finished = progress(twentyOneSeven, elapsed: 28, taken: true)
 
         #expect(finished.status == .finished)
-        #expect(header(finished) == ["Pack finished", "Every pill is out"])
+        #expect(header(finished) == ["Pack finished", "Every last pill. Pack cleared."])
     }
 
     @Test func `A logged pill reads taken today`() {
@@ -103,21 +103,21 @@ struct HomePackProgressTests {
         let late = progress(twentyOneSeven, elapsed: 11, lateUntil: deadline, now: mondayEvening)
 
         #expect(late.status == .late(endsTomorrow: true))
-        #expect(header(late) == ["Pill 12 of 28", "Still time until 9:00 PM tomorrow"])
+        #expect(header(late) == ["Pill 12 of 28", "Still time, until 9:00 PM tomorrow"])
     }
 
     @Test func `A late pill says today once midnight has passed`() {
         let pastMidnight = calendar.date(from: DateComponents(year: 2026, month: 9, day: 29, hour: 1))!
         let late = progress(twentyOneSeven, elapsed: 11, lateUntil: deadline, now: pastMidnight)
 
-        #expect(header(late) == ["Pill 12 of 28", "Still time until 9:00 PM today"])
+        #expect(header(late) == ["Pill 12 of 28", "Still time, until 9:00 PM today"])
     }
 
     @Test func `Late overrides the first and last pill lines`() {
         #expect(header(progress(twentyOneSeven, elapsed: 0, lateUntil: deadline, now: mondayEvening))
-            == ["Pill 1 of 28", "Still time until 9:00 PM tomorrow"])
+            == ["Pill 1 of 28", "Still time, until 9:00 PM tomorrow"])
         #expect(header(progress(twentyOneSeven, elapsed: 20, lateUntil: deadline, now: mondayEvening))
-            == ["Pill 21 of 28", "Still time until 9:00 PM tomorrow"])
+            == ["Pill 21 of 28", "Still time, until 9:00 PM tomorrow"])
     }
 
     @Test func `A pill missed yesterday names it under the live day's title`() {
@@ -156,7 +156,7 @@ struct HomePackProgressTests {
         #expect(line(progress(twentyOneSeven, elapsed: 0)) == .tag(.due, time: reminderTime))
         #expect(line(progress(twentyOneSeven, elapsed: 20)) == .tag(.due, time: reminderTime))
         #expect(line(progress(twentyOneSeven, elapsed: 11, lateUntil: deadline, now: mondayEvening))
-            == .late("Still time until 9:00 PM tomorrow"))
+            == .late("Still time, until 9:00 PM tomorrow"))
     }
 
     @Test func `Taken is the one emphasised line`() {

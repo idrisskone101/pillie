@@ -105,7 +105,7 @@ struct BlockingRehearsalPhoneCard: View {
                 }
             }
             guard stage == .reminder else { return }
-            // The card rises in, then holds on "This is a practice run." long
+            // The card rises in, then holds on "Just a practice run." long
             // enough to read before the reminder rings.
             try await Task.sleep(for: .milliseconds(2000))
             withAnimation(reduceMotion ? .easeOut(duration: 0.3) : .spring(response: 0.5, dampingFraction: 0.72)) {

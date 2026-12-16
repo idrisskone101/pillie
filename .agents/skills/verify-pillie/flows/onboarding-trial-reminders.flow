@@ -8,7 +8,7 @@
 # every trial notice carries the hard-paywall pick-a-plan body and `_hard_` id;
 # none may say daily reminders stay free (ENG-161).
 # "Yes" logs a 1-day streak, so the next base reminder reads "Take today’s pill to
-# keep your 1-day streak going." with a `_streak1_` id; later days keep the plain
+# keep it going." with a `_streak1_` id; later days keep the plain
 # body (ENG-168).
 #
 # Not covered here: the blocking-cohort copy. It needs a real FamilyControls
@@ -37,7 +37,7 @@ tap --id reminderReaction.rightAway
 wait text "How can Pillie help you?"
 tap --id helpPick.keepRinging
 
-wait text "Pick your method."
+wait text "What’s your method?"
 tap --id method.pill
 
 wait text "Tap the pill you’re on today."
@@ -47,7 +47,7 @@ tap --id todayPillYes
 wait id todayPillLogged
 tap --id protectionPlanPrimaryCTA
 
-wait text "Pick a time."
+wait text "Pick your time."
 tap --label Evening
 wait text "Pill 12 · taken"
 tap --id protectionPlanPrimaryCTA

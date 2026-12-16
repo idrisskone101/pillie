@@ -19,7 +19,7 @@ shot due
 openurl "pillie://debug/pack-card?card=a2-late&lang=en"
 wait id pack-card-a2-late 10
 expect id homePackLateTag
-expect text "Still time until 8:00 AM tomorrow"
+expect text "Still time, until 8:00 AM tomorrow"
 shot late
 openurl "pillie://debug/pack-card?card=a2-missed&lang=en"
 wait id pack-card-a2-missed 10

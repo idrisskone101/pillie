@@ -15,7 +15,7 @@ wait text Today 15
 openurl "pillie://debug/garden?shelves=4&planted=20"
 wait id gardenPot19 10
 wait label "Tomato, Leaves" 10
-expect text "Can is full"
+expect text "Can’s full"
 sleep 2
 
 record start
@@ -31,7 +31,7 @@ touch -x 250 -y 570 --down
 touch -x 225 -y 570 --down
 touch -x 185 -y 570 --down
 touch -x 185 -y 570 --up
-wait text "Cut. It grows back with the next watering." 3
+wait text "Cut. It grows back after the next watering." 3
 shot stem-cut-up-close
 expect text "Shelf 2"
 record stop
@@ -119,7 +119,7 @@ wait id gardenPot19 10
 sleep 2
 record start
 swipe --start-x 201 --start-y 707 --end-x 232 --end-y 480 --duration 0.8
-wait text "Cut. It grows back with the next watering." 3
+wait text "Cut. It grows back after the next watering." 3
 expect id gardenStatus
 sleep 1
 record stop

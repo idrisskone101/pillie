@@ -12,8 +12,8 @@ wait id gardenCan 15
 tap --id tabBarToday
 wait id homeGardenCard 10
 expect id homeTakeButton
-expect text "Can is empty"
-expect text "Today’s check-in fills it"
+expect text "Can’s empty"
+expect text "Today’s check-in fills it up"
 expect-not text "Water"
 shot before-the-pill
 gesture scroll-down
@@ -23,8 +23,8 @@ shot before-the-pill-scrolled
 openurl "pillie://debug/garden?days=12"
 wait id gardenWaterAll 10
 tap --id tabBarToday
-wait text "Can is full" 10
-expect text "plants to go"
+wait text "Can’s full" 10
+expect text "plants still to go"
 expect text "Water"
 gesture scroll-down
 sleep 1
@@ -33,7 +33,7 @@ shot can-full
 openurl "pillie://debug/garden?days=12&water=poured"
 wait text "All watered" 10
 tap --id tabBarToday
-wait text "The can fills with tomorrow’s check-in" 10
+wait text "Tomorrow’s check-in fills the can" 10
 expect text "Open"
 gesture scroll-down
 sleep 1
@@ -69,7 +69,7 @@ shot dead-wall
 openurl "pillie://debug/garden?log="
 wait label "Empty pot" 10
 tap --id tabBarToday
-wait text "You have 5 seeds" 10
+wait text "You’ve got 5 seeds" 10
 expect text "Open"
 gesture scroll-down
 sleep 1
