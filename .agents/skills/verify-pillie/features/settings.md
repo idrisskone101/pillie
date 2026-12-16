@@ -105,7 +105,7 @@ navigation bar is hidden; the left-edge swipe still goes back.
   to you" with the file's own name when it reads like one ("Owl voice memo"
   from `..Owl  voice..memo.caf`), otherwise "A friend's sound". Nothing is kept
   until Save; the row reads "<n> sec · sent to you". A file the import refuses
-  shows "That sound didn't work" and the reason (`#reminderSoundImportError`)
+  shows "That sound didn’t work" and the reason (`#reminderSoundImportError`)
   with Close. Without Plus the Reminder sound upsell opens; during onboarding
   the file is dropped. Pillie's copy of the file is deleted either way. On a
   simulator, `/sound-shared` sends one.
@@ -149,7 +149,7 @@ navigation bar is hidden; the left-edge swipe still goes back.
   Plus accounts; a free account gets a `PlusUpsellSheet`. The row is a plain
   row with the two-by-two grid icon and never shows app icons (feedback F10):
   with picks its value is the count ("4 apps and 2 categories"), or "Off" when
-  blocking is switched off; with none it reads "No apps selected", on two lines
+  blocking is switched off; with none it reads "No apps picked yet", on two lines
   when it is long (Japanese). The sheet's card shows the paused-app icon row
   (`PausedAppsRow.swift`: real icons from iOS, scaled past the tile edge so no
   backing shows around them; grey tiles on the simulator, or a stand-in icon
@@ -193,8 +193,8 @@ navigation bar is hidden; the left-edge swipe still goes back.
   (`GardenStore.setHidden`), drops the Garden tab and the Home card, and
   leaves the Settings pane where it was (`TabPaneContainer` removes only the
   Garden pane). Back on, the Garden wall's toast (`#gardenToast`) says "Just
-  as you left it. 3 seeds were saved." the first time it is on screen, or
-  "Just as you left it." when no seed came. Both are the person's switches,
+  where you left it. 3 seeds saved." the first time it is on screen, or
+  "Right where you left it." when no seed came. Both are the person's switches,
   apart from the developer switch `GardenSwitch`.
 - `settings-developer` (Debug builds only) — "Jump to a QA state" row
   (`#settingsDeveloperMenuRow`) opens the developer menu. See `features/developer-menu.md`.

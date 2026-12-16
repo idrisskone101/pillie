@@ -48,7 +48,7 @@ struct BlockingRehearsalGardenTests {
         #expect(!state.isRequesting)
     }
 
-    @Test func `Start my garden after picks marks it seen, saves her picks and goes on`() {
+    @Test func `Grow my garden after picks marks it seen, saves her picks and goes on`() {
         var state = onPicks()
         _ = state.handle(.continueTapped)
         #expect(state.handle(.gardenFinished) == [.persistGardenSeen, .saveAndContinue])

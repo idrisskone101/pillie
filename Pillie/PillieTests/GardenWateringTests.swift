@@ -43,7 +43,7 @@ struct GardenWateringTests {
         #expect(hint.can == .full)
     }
 
-    @Test("Four of ten poured by hand: 6 plants to go, and Water the rest")
+    @Test("Four of ten poured by hand: 6 plants still to go, and Water the rest")
     func plantsToGo() {
         var garden = Self.garden(plants: 10)
         for pot in 0..<4 { garden.pour(pot) }
@@ -85,7 +85,7 @@ struct GardenWateringTests {
         #expect(hint.action == nil)
     }
 
-    @Test("An empty can lifted anyway still reads Can is empty")
+    @Test("An empty can lifted anyway still reads Can’s empty")
     func emptyCanLifted() {
         var garden = Garden()
         garden.settle([GardenDay(day: Self.today, kind: .rest, streak: 0)], today: Self.today)

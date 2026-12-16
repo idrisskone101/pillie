@@ -23,7 +23,7 @@ shot your-sounds
 
 openurl pillie://debug/sound-shared?preset=owl&kind=text
 wait id reminderSoundImportError 20            # ReminderSoundIncomingScreen.swift
-expect text "That sound didn't work"
+expect text "That sound didn’t work"
 shot error
 
 tap --id settingsSubScreenClose

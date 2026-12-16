@@ -12,7 +12,7 @@ wait id homeTakeButton 15
 openurl pillie://debug/garden?days=9
 wait id gardenCan 10
 tap --id tabBarToday
-wait text "plants to go" 10
+wait text "plants still to go" 10
 expect text "Water"
 shot home-card-with-the-can
 
@@ -24,7 +24,7 @@ wait id settingsLanguageRow 10
 reveal id settingsGardenWatersItselfToggle
 expect id settingsGardenShowToggle
 expect text "A check-in waters the garden for you."
-expect text "Off hides it from Home and the tabs. Seeds keep adding up."
+expect text "Off hides it from Home and the tabs. Your seeds keep adding up."
 shot garden-group
 
 tap --id settingsGardenWatersItselfToggle
@@ -34,7 +34,7 @@ expect-not id gardenCan
 shot waters-itself-no-can
 tap --id tabBarToday
 wait text "Watered" 10
-expect-not text "plants to go"
+expect-not text "plants still to go"
 shot waters-itself-home-card
 
 # Back to pouring: the can is in the tray again.
@@ -83,7 +83,7 @@ shot shown-card-back
 
 tap --id tabBarGarden
 wait id gardenToast 5
-expect text "Just as you left it. 1 seed was saved."
+expect text "Right where you left it. 1 seed saved."
 expect label "Seeds, 6"
 shot shown-toast
 

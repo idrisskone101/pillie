@@ -31,7 +31,7 @@ wait text "What would help most?"
 sleep 2
 tap --id goal.dontCare
 
-wait text "Pick your method."
+wait text "What’s your method?"
 sleep 2
 tap --id method.ring
 wait id routineDial
@@ -43,7 +43,7 @@ sleep 1
 swipe --start-x 307 --start-y 434 --end-x 201 --end-y 540 --duration 1
 sleep 1
 tap --label Back --element-type Button
-wait text "Pick your method."
+wait text "What’s your method?"
 sleep 2
 tap --id method.patch
 wait id routineDial
@@ -55,7 +55,7 @@ sleep 1
 swipe --start-x 297 --start-y 482 --end-x 201 --end-y 578 --duration 1
 sleep 1
 tap --label Back --element-type Button
-wait text "Pick your method."
+wait text "What’s your method?"
 sleep 2
 tap --id method.ring
 wait id routineDial

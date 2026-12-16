@@ -91,9 +91,9 @@ a garden that began with a streak that opened shelves (`Garden.headStart`: marke
 settle, read as the best streak so it counts the days since, and cleared with the new-shelf mark
 when the pane is left); "Nothing to water, Plant a
 seed first" while the can is full; "You have 5 seeds, A daisy costs 5. Tap Seeds." with seeds for
-a daisy; or "Resting, Seeds planted today wait for water" on a day with nothing to take. With
+a daisy; or "Resting, Seeds planted today wait for their first water" on a day with nothing to take. With
 fewer than 5 seeds, in a frozen garden, or while she holds an empty can, it reads as before
-("Can is empty", or a break day). On a worn patch or ring
+("Can’s empty", or a break day). On a worn patch or ring
 day a full can reads "Can is full, Patch on, day 3 of 7" or "Ring in, day 10 of 21" with Water
 all (`GardenHint.Wear`, from today's schedule: a patch counts its own week, a ring the 21 days).
 `PillieTests/GardenFirstDaysTests.swift` lists every hint the row can show, each built from a
@@ -145,7 +145,7 @@ line under the shelf's name reads "Cut at the soil to remove a plant", or "Cut a
 clear the pot" when a plant on that shelf is dead. VoiceOver removes a plant with the
 "Remove plant" action on `#gardenPotN` or a close-up label.
 
-- The toast under the header is `#gardenToast`: "Cut. It grows back with the next watering."
+- The toast under the header is `#gardenToast`: "Cut. It grows back after the next watering."
   or "Pot cleared". It goes after about 3 s, so `wait text` for it straight after the cut.
 - The sheet: "Remove this plant?", `#gardenRemoveConfirm` (Remove) and `#gardenRemoveKeep`
   (Keep it).
@@ -233,17 +233,17 @@ status row's words):
 | A first visit | `pillie://debug/garden?days=0` | Seeds, 5 | Five, every one "Empty pot" | You have 5 seeds, A daisy costs 5. Tap Seeds. The can reads Empty |
 | Updating with an 86-day streak | `pillie://debug/garden?days=0&streak=86` | Seeds, 5 | Twenty-five, every one "Empty pot", no `#gardenNewShelf` | 5 shelves open, Your 86 days count |
 | A full can and nothing planted | `pillie://debug/garden?days=1&bare=1` | Seeds, 6 | Five, every one "Empty pot" | Nothing to water, Plant a seed first |
-| A first visit on a break day | `pillie://debug/garden?days=0&break=3` | Seeds, 5 | Five, every one "Empty pot" | Resting, Seeds planted today wait for water. The can reads Resting |
+| A first visit on a break day | `pillie://debug/garden?days=0&break=3` | Seeds, 5 | Five, every one "Empty pot" | Resting, Seeds planted today wait for their first water. The can reads Resting |
 | A worn patch day | `pillie://debug/garden?days=9&patch=3` | Seeds, 2 | As nine days | Can is full, Patch on, day 3 of 7, Water all |
 | A worn ring day | `pillie://debug/garden?days=9&ring=10` | Seeds, 2 | As nine days | Can is full, Ring in, day 10 of 21, Water all |
 | A streak of nine days | `pillie://debug/garden?days=9` | Seeds, 2 | Ten. `#gardenPot0` "Daisy, In bloom", `#gardenPot2` "Daisy, Leaves", `#gardenPot3` "Empty pot" | Can is full |
 | One missed day | `pillie://debug/garden?days=12&missed=1` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Thirsty" | Thirsty, 1 missed day |
 | Two missed days in a row | `pillie://debug/garden?days=12&missed=2` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Wilting", `#gardenPot3` "Daisy, Sprout, Wilting" | Wilting, 2 missed days |
-| Three missed days in a row | `pillie://debug/garden?days=12&missed=3` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Dried out" | Dried out, One more and they die |
-| A break week | `pillie://debug/garden?days=21&rest=7` | Seeds, 0 | Fifteen. `#gardenPot5` "Daisy, Bud", `#gardenPot6` "Daisy, Sprout" | Can is empty (no `break`, so today has a pill to take) |
+| Three missed days in a row | `pillie://debug/garden?days=12&missed=3` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Dried out" | Dried out, One more missed day and they die |
+| A break week | `pillie://debug/garden?days=21&rest=7` | Seeds, 0 | Fifteen. `#gardenPot5` "Daisy, Bud", `#gardenPot6` "Daisy, Sprout" | Can’s empty (no `break`, so today has a pill to take) |
 | Day 3 of a break week | `pillie://debug/garden?days=21&rest=3&break=3` | Seeds, 0 | As a break week | Resting, Break day 3 of 7. Nothing dries. The can reads Resting |
 | A break after missed days | `pillie://debug/garden?log=TTTTTTTTTTTTTTMMRR&break=2` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Wilting" | Resting, Break day 2 of 7 |
-| A break in the middle of missed days | `pillie://debug/garden?log=TTTTTTTTTTTTTTMMRRMR` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Dried out", three missed days, not dead | Dried out, One more and they die |
+| A break in the middle of missed days | `pillie://debug/garden?log=TTTTTTTTTTTTTTMMRRMR` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Dried out", three missed days, not dead | Dried out, One more missed day and they die |
 | The first day back, pill taken | `pillie://debug/garden?log=TTTTTTTTTMMT` | Seeds, 3 | `#gardenPot0` "Daisy, In bloom, Wilting" | Can is full, 2 missed days, and `#gardenBuyCan` |
 | A dead wall | `pillie://debug/garden?days=12&missed=4&note=0` | Seeds, 0 | `#gardenPot0` "Daisy, In bloom, Dead" | Water no longer helps, Cut them at the soil and replant |
 | A dead wall, the note owed | `pillie://debug/garden?days=12&missed=4&note=1` | Seeds, 0 | As a dead wall | The sheet `#gardenDriedOutNote` over it |
@@ -349,7 +349,7 @@ tracking as rest, so it cannot see the whole run. Cans keep the streak when
 - Once cans cover every missed day behind today, none of it lived frozen, the can is empty and
   every living plant is fresh, the row reads "Watered" and "What you missed is covered".
 - `#gardenBuyCan` opens the sheet (`GardenCanSheet`, content from the pure `GardenCanPitch`):
-  title `#gardenCanSheet` ("Buy a watering can?" or "Not enough seeds"), the primary button
+  title `#gardenCanSheet` ("Grab a watering can?" or "Not enough seeds yet"), the primary button
   `#gardenCanBuy`, the outlined one-can button `#gardenCanBuyOne` when two cans are on offer,
   and `#gardenCanLater` (Not now, or Close). `GardenCanPitch` takes the streak now and the
   streak with every offered day covered as plain numbers. When the second is longer, one
@@ -391,7 +391,7 @@ board, which missed it too, to show the sheet that keeps the streak.
 ## After the pill (ENG-298)
 
 On the pill taken screen (`ShakeConfirmView`), once the week shows, one white row under it says
-what this pill does for the garden (board section 2): "1 seed earned" or "4 seeds earned", then
+what this pill does for the garden (board section 2): "1 seed earned" or "4 seeds earned. Nice.", then
 one line, the first that holds: a new shelf is open, a can for the missed days is on sale today,
 "You have 6. A daisy costs 5." when no plant is alive, the garden was watered (it waters itself),
 the plants are thirsty, a week in a row, or the can is full. Home works it out once as the screen
@@ -407,14 +407,14 @@ row, and the ending still confirms itself after 2.3 s.
 
 | Case | Link | Row |
 | --- | --- | --- |
-| An ordinary day | `pillie://debug/garden?days=9&rest=1` | 1 seed earned, The watering can is full |
+| An ordinary day | `pillie://debug/garden?days=9&rest=1` | 1 seed earned, The can is full and ready to pour |
 | Every seventh day | `pillie://debug/garden?days=20&rest=1` | 4 seeds earned, A week in a row. The can is full. |
 | A shelf the streak opens | `pillie://debug/garden?log=TTTTTTR` | 4 seeds earned, A new shelf is open |
 | After missed days | `pillie://debug/garden?log=TTTMMR` | 1 seed earned, A can for the days you missed is on sale today |
 | After a dead wall | `pillie://debug/garden?days=12&missed=4` | 1 seed earned, You have 1. A daisy costs 5. |
 | Waters itself | `pillie://debug/garden?days=9&rest=1&itself=1` | 1 seed earned, Your garden was watered |
 | Nothing planted | `pillie://debug/garden?days=0` | 1 seed earned, You have 6. A daisy costs 5. |
-| Thirsty | `pillie://debug/garden?log=TTTTTTTTTTMMTR` | 1 seed earned, The can is full. Your plants are thirsty. |
+| Thirsty | `pillie://debug/garden?log=TTTTTTTTTTMMTR` | 1 seed earned, The can is full, and your plants are thirsty. |
 | Hidden | `pillie://debug/garden?days=9&rest=1&hidden=1` | None |
 | Already on track | `pillie://debug/garden?days=9` | None |
 
@@ -431,7 +431,7 @@ reads "Watering" and "Shelf 2 of 4", the can reads "Pouring", and it cannot be l
 
 `GardenHint` picks the hint row from the garden and what the screen is doing: a full can
 ("Drag it to pour", Water all), the can lifted ("Hold it over a plant"), some plants poured
-("6 plants to go", Water the rest), rain, all watered, an empty can, missed days, a dead
+("6 plants still to go", Water the rest), rain, all watered, an empty can, missed days, a dead
 wall, a break day, and a garden
 that waters itself ("Watered at 8:02 AM" and "with your check-in", or not watered yet before
 the pill). `PillieTests/GardenWateringTests.swift` proves every case and the rain's timing on Linux.
@@ -443,8 +443,8 @@ shows. `Garden.missedDays` counts the missed days behind today since the last da
 that no can covered; breaks and frozen days pause it. `GardenHint` reads it:
 
 - An empty can with a living plant drier than fresh: the driest plant's word ("Thirsty",
-  "Wilting", "Dried out") and "1 missed day", "2 missed days" or "One more and they die". On
-  the first day back before the pill the count is 0 and the hint is "Today’s check-in fills it"
+  "Wilting", "Dried out") and "1 missed day", "2 missed days" or "One more missed day and they die". On
+  the first day back before the pill the count is 0 and the hint is "Today’s check-in fills it up"
   ("Today’s check-in waters it" for a garden that waters itself). The hint row's dot is amber
   (`#D08A56`) instead of green.
 - A dead plant, and either no living plant or an empty can: "Water no longer helps" and "Cut

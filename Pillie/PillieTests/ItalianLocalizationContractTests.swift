@@ -35,11 +35,11 @@ final class ItalianLocalizationContractTests: XCTestCase {
 
         XCTAssertEqual(
             ProtectionPlanWelcomeContent.localized(locale: italian).title,
-            "La sveglia per la tua pillola."
+            "La nuova sveglia della tua pillola. Senza tasto snooze."
         )
         XCTAssertEqual(
             OnboardingQuestion.method(locale: italian).title,
-            "Scegli il metodo."
+            "Qual è il tuo metodo?"
         )
         XCTAssertEqual(
             ContraceptiveMethod.allCases.map { $0.localizedTitle(locale: italian) },
@@ -127,7 +127,7 @@ final class ItalianLocalizationContractTests: XCTestCase {
                 "onboarding.personalise.outcome.confidence",
                 locale: Locale(identifier: "it_IT")
             ),
-            "La certezza di averlo fatto"
+            "Sapere che è fatto"
         )
     }
 
@@ -137,7 +137,7 @@ final class ItalianLocalizationContractTests: XCTestCase {
 
         XCTAssertEqual(
             content.analyzingAccessibilityLabel(signals: ["Messaggi", "21:05"]),
-            "Il tuo piano promemoria. In base alle tue risposte: Messaggi, 21:05."
+            "Il tuo piano, pronto a partire. In base alle tue risposte: Messaggi, 21:05."
         )
         XCTAssertEqual(
             DistractionApp.messages.localizedDisplayName(locale: italian),
@@ -176,7 +176,7 @@ final class ItalianLocalizationContractTests: XCTestCase {
         XCTAssertEqual(
             ProtectionPlanRoutineSummary(method: .pill, locale: italian)
                 .accessibilityHeadings,
-            ["Il tuo piano promemoria"]
+            ["Il tuo piano, pronto a partire"]
         )
         XCTAssertEqual(diagnosis.handNote, "Tutto pronto!")
     }
@@ -235,7 +235,7 @@ final class ItalianLocalizationContractTests: XCTestCase {
             content.appleLine,
             "Prima Apple chiede l’accesso a Tempo di utilizzo. Tocca Continua."
         )
-        XCTAssertEqual(content.picksTitle, "Ti aspetteranno.")
+        XCTAssertEqual(content.picksTitle, "Ti aspettano. Promesso.")
         XCTAssertEqual(content.refusedTitle, "Mettere in pausa le app richiede Tempo di utilizzo.")
         XCTAssertEqual(
             content.conflictBody,
@@ -245,10 +245,10 @@ final class ItalianLocalizationContractTests: XCTestCase {
             content.privacyLine,
             "Pillie vede solo quante ne hai scelte. Le app restano private su questo dispositivo."
         )
-        XCTAssertEqual(content.remindersOnly, "Usa solo i promemoria")
+        XCTAssertEqual(content.remindersOnly, "Solo promemoria, grazie")
         XCTAssertEqual(
             BlockingSetupLockedContent.localized(locale: italian).title,
-            "Scegli le app da mettere in pausa"
+            "Quali app ti rubano tempo?"
         )
     }
 
@@ -281,11 +281,11 @@ final class ItalianLocalizationContractTests: XCTestCase {
 
         XCTAssertEqual(
             actions.map { $0.localizedReminderTitle(locale: italian) },
-            ["È ora della pillola", "È ora del cerotto", "È ora dell’anello"]
+            ["L’ora della pillola", "È ora del cerotto", "È ora dell’anello"]
         )
         XCTAssertEqual(
             actions.map { $0.localizedFollowUpTitle(locale: italian) },
-            Array(repeating: "Ancora da fare oggi", count: 3)
+            Array(repeating: "Toc toc", count: 3)
         )
         XCTAssertEqual(
             NotificationManager.shared.reminderCategoryActionTitlesForTesting(locale: italian),

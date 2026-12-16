@@ -13,7 +13,7 @@ wait id earlyGift 15
 shot offer-before-claim
 wait id earlyGiftThanks 15
 expect text "all yours, for good"
-expect text "Pillie Plus is yours for life."
+expect text "Pillie Plus is yours. For life."
 expect text "Pillie Plus · Lifetime · Early member"
 sleep 1
 shot thanks

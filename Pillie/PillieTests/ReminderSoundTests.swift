@@ -196,14 +196,14 @@ struct ReminderSoundTests {
     @Test func aNewSoundRewritesThePendingReminder() {
         typealias Wording = NotificationManager.ReminderWording
         let existing = [
-            "a": Wording(title: "Time for your pill", body: "Take today’s pill.", sound: "soft_chime.caf"),
-            "b": Wording(title: "Time for your pill", body: "Take today’s pill.", sound: "honk.caf"),
-            "c": Wording(title: "Time for your pill", body: "Take today’s pill."),
+            "a": Wording(title: "Pill o’clock", body: "Take today’s pill.", sound: "soft_chime.caf"),
+            "b": Wording(title: "Pill o’clock", body: "Take today’s pill.", sound: "honk.caf"),
+            "c": Wording(title: "Pill o’clock", body: "Take today’s pill."),
         ]
         let new = [
-            "a": Wording(title: "Time for your pill", body: "Take today’s pill.", sound: "honk.caf"),
-            "b": Wording(title: "Time for your pill", body: "Take today’s pill.", sound: "honk.caf"),
-            "c": Wording(title: "Time for your pill", body: "Take today’s pill.", sound: "owl.caf"),
+            "a": Wording(title: "Pill o’clock", body: "Take today’s pill.", sound: "honk.caf"),
+            "b": Wording(title: "Pill o’clock", body: "Take today’s pill.", sound: "honk.caf"),
+            "c": Wording(title: "Pill o’clock", body: "Take today’s pill.", sound: "owl.caf"),
         ]
 
         #expect(NotificationManager.rewordedReminderIDs(existing: existing, new: new) == ["a", "c"])

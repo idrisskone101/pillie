@@ -48,14 +48,14 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   has Change pack type (`#homePackChangeType`, the onboarding pack sheet) and
   Start new. The other states (ENG-265, board "A2 · States and modules"):
   late is amber with an amber "Late" tag (`#homePackLateTag`) beside the title
-  and "Still time until 8:00 AM tomorrow" with an ink i (`#homePackLateInfo`)
+  and "Still time, until 8:00 AM tomorrow" with an ink i (`#homePackLateInfo`)
   that opens the 24 hour sheet; missed yesterday stays coral with "Pill 16 not
   checked in yesterday" and a faded, dashed pill that is not a button
   (ENG-257); taken is sage with "Taken today at 8:02 AM", a green ring and a
   check badge, and under the pack "Next one tomorrow at 8:00 AM"
   (`#homeNextNote`; "Break starts tomorrow" before a week with no pills) with
   Undo (`#homeUndoButton`); a sugar pill day stays coral with "Pill 24 of 28 ·
-  new pack Sunday"; a break day is lavender with "Nothing to take · new pack
+  new pack Sunday"; a break day is lavender with "Nothing to take today · new pack
   Sunday" and no button. Coral going amber drifts over 400 ms; other colour
   changes take 250 ms. On new pack day the card shows the next pack
   sealed with pill 1 ringed, and "Take pill 1" starts it and takes the pill.
@@ -349,7 +349,7 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   the largest text size.
 - `flows/today-late-missed.flow` — pins the clock to midday, then
   `/trial-eve-of-break` leaves pill 21 untaken past its reminder: the tile is
-  late, the "Late" tag shows and the line reads "Still time until 8:00 AM
+  late, the "Late" tag shows and the line reads "Still time, until 8:00 AM
   tomorrow". One live day later (`/fixed-now`) pill 21 is missed ("Pill 21
   not checked in yesterday"). Tapping its tile `#packTile.21` does nothing:
   a missed day stays missed on Home (ENG-257); History corrects it.
@@ -472,7 +472,7 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
 - `flows/today-garden-card.flow` — the garden card under the pack (ENG-297, board sections 1, 3
   and 4), shown while the garden is neither hidden nor locked. The
   card is one button, `#homeGardenCard`, that opens the Garden tab; its label holds the title,
-  the seeds and the row ("Can is full", "3 plants to go", "Water"). The row is the tray's hint
+  the seeds and the row ("Can’s full", "3 plants still to go", "Water"). The row is the tray's hint
   as Home says it (`HomeGardenRow`): before the pill, can full, all watered, missed days,
   resting, the dead wall, nothing planted ("You have 5 seeds", Open), waters itself. A hidden garden has no card. The
   shelves are one picture (`HomeGardenPicture`), drawn again only when the garden changes and

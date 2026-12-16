@@ -353,7 +353,7 @@ struct BlockingRehearsalStateTests {
         #expect(state.refusal == .heldByAnotherApp)
     }
 
-    @Test func `Use reminders only leaves the step`() {
+    @Test func `Just reminders, thanks leaves the step`() {
         var state = refused()
         #expect(
             state.handle(.remindersOnlyTapped)

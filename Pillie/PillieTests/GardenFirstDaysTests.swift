@@ -111,7 +111,7 @@ struct GardenFirstDaysTests {
         #expect(try Self.hint(query) == .canEmpty)
     }
 
-    @Test("An empty can lifted over empty pots reads Can is empty, and a full one still waits")
+    @Test("An empty can lifted over empty pots reads Can’s empty, and a full one still waits")
     func canLiftedOverEmptyPots() throws {
         #expect(GardenHint(try Self.garden("days=0"), rest: nil, canIsLifted: true) == .canEmpty)
         #expect(GardenHint(try Self.garden("days=1&bare=1"), rest: nil, canIsLifted: true) == .nothingPlanted(.canWaits, can: .full))

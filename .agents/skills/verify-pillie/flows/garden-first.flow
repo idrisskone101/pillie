@@ -39,7 +39,7 @@ tap --id shakeTapToConfirmFallback
 wait id homeUndoButton 15
 tap --label Garden
 wait label "Seeds, 1" 10
-wait text "Can is full" 10
+wait text "Can’s full" 10
 expect text "Drag it to pour"
 tap --id gardenWaterAll
 wait label "Daisy, Sprout" 10
@@ -58,7 +58,7 @@ shot head-start
 
 openurl "pillie://debug/garden?days=1&bare=1"
 wait label "Seeds, 6" 10
-wait text "Nothing to water" 10
+wait text "Nothing to water right now" 10
 expect text "Plant a seed first"
 expect label "Empty pot"
 expect-not id gardenWaterAll
@@ -68,20 +68,20 @@ shot full-can-empty-pots
 openurl "pillie://debug/garden?days=0&break=3"
 wait label "Seeds, 5" 10
 wait text "Resting" 10
-expect text "Seeds planted today wait for water"
+expect text "Seeds planted today wait for their first water"
 sleep 2
 shot first-visit-on-a-break
 
 openurl "pillie://debug/garden?days=9&patch=3"
 wait label "Daisy, In bloom" 10
-wait text "Can is full" 10
+wait text "Can’s full" 10
 expect text "Patch on, day 3 of 7"
 expect id gardenWaterAll
 sleep 2
 shot patch-day
 
 openurl "pillie://debug/garden?days=9&ring=10"
-wait text "Can is full" 10
+wait text "Can’s full" 10
 expect text "day 10 of 21"
 expect id gardenWaterAll
 sleep 2
@@ -105,7 +105,7 @@ gone id seedMenu 10
 tap --id gardenPot2
 wait label "Daisy, Seed" 10
 wait text "Patch on, day 3 of 7" 10
-expect text "Can is full"
+expect text "Can’s full"
 expect id gardenWaterAll
 sleep 1
 shot real-patch-day

@@ -23,14 +23,14 @@ wait text "Shake to check in" 10
 tap --id shakeTapToConfirmFallback
 wait id homeUndoButton 15
 tap --label Garden
-wait text "Can is full" 10
+wait text "Can’s full" 10
 expect label "Daisy, Seed"
 sleep 1
 shot can-full-not-poured
 
 openurl pillie://debug/fixed-now?at=2026-09-16T15:00:00Z
 wait label "Daisy, Sprout" 15
-wait text "Can is empty" 10
+wait text "Can’s empty" 10
 expect label "Seeds, 1"
 sleep 1
 shot soaked-in-overnight

@@ -19,7 +19,7 @@ sleep 2
 shot offer
 tap --id gardenBuyCan
 wait id gardenCanSheet 10
-expect text "Buy a watering can?"
+expect text "Grab a watering can?"
 expect text "your 11 days hold"
 expect id gardenCanLater
 sleep 1
@@ -59,11 +59,11 @@ gone id gardenCanSheet 10
 openurl "pillie://debug/garden?days=12&missed=2&seeds=6"
 wait label "Daisy, In bloom, Wilting" 10
 tap --id gardenBuyCan
-wait text "Not enough seeds" 10
+wait text "Not enough seeds yet" 10
 expect text "4 more seeds"
 sleep 1
 shot sheet-short
 tap --id gardenCanLater
-gone text "Not enough seeds" 10
+gone text "Not enough seeds yet" 10
 
 openurl pillie://debug/plus-home?lang=en

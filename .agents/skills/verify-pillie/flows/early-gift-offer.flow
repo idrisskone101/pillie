@@ -10,7 +10,7 @@ openurl pillie://debug/whats-new?version=3.0&seen=clear
 openurl pillie://debug/early-gift?day=0&lang=en
 launch
 wait id earlyGift 20
-expect text "Thank you for being here from the start."
+expect text "You were here first. Thank you."
 expect text "a little gift, for being early"
 expect id earlyGiftTicket
 expect text "Pillie Plus Lifetime"
@@ -30,7 +30,7 @@ note What is New waits for the gift screen to close
 tap --id whatsNewClose
 gone id whatsNewClose
 wait id homeEarlyGiftStrip 10
-expect text "Your gift is waiting"
+expect text "Psst, your gift is waiting"
 expect text "Lifetime Pillie Plus, free"
 shot home-row
 

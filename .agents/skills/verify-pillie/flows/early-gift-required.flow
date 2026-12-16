@@ -8,7 +8,7 @@ launch
 openurl pillie://debug/early-gift?day=31&lang=en
 launch
 wait id earlyGift 20
-expect text "Thank you for being here from the start."
+expect text "You were here first. Thank you."
 expect id earlyGiftClaim
 expect id earlyGiftRestore
 expect-not id earlyGiftLater

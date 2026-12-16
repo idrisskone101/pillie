@@ -8,7 +8,7 @@ struct BlockingSetupLockedContentTests {
 
     @Test func `The locked step explains the lock and leaves through the free plan`() {
         let content = BlockingSetupLockedContent.localized(locale: english)
-        #expect(content.title == "Pick the apps to pause")
+        #expect(content.title == "Which apps eat your time?")
         #expect(content.subtitle == "App blocking is a Pillie Plus feature you can set up after upgrading.")
         #expect(content.cardTitle == "App blocking is a Pillie Plus feature you can set up after upgrading.")
         #expect(content.detail == "Daily reminders, check-ins, and history are free.")

@@ -9,7 +9,7 @@ wait text Today 15
 openurl "pillie://debug/garden?shelves=4&planted=10"
 wait id gardenPot19 10
 wait label "Daisy, Seed" 10
-expect text "Can is full"
+expect text "Can’s full"
 expect text "Drag it to pour"
 expect id gardenWaterAll
 expect label "Water all"
@@ -20,7 +20,7 @@ shot can-full
 # it: the finger goes straight to the pot, and the shelf above takes none of the water.
 drag gardenCan gardenPot0 0 0 4
 wait label "Daisy, Sprout" 10
-wait text "9 plants to go" 10
+wait text "9 plants still to go" 10
 expect label "Water the rest"
 sleep 1
 shot poured-by-hand
@@ -28,7 +28,7 @@ shot poured-by-hand
 # The next shelf up, finger on the face of the pot. Pot 5 sits over pot 0, which has drunk:
 # a can carried up past a thirsty pot on the lowest shelf waters that one too on the way.
 drag gardenCan gardenPot5 0 20 4
-wait text "8 plants to go" 10
+wait text "8 plants still to go" 10
 sleep 3
 shot poured-second-shelf
 
@@ -46,12 +46,12 @@ touch -x 160 -y 660 --down
 touch -x 201 -y 600 --down
 sleep 3
 touch -x 201 -y 600 --up
-wait text "7 plants to go" 10
+wait text "7 plants still to go" 10
 sleep 1
 shot closer-poured
 tap --id gardenCloserBack
 gone id gardenCloserTitle 10
-wait text "7 plants to go" 10
+wait text "7 plants still to go" 10
 sleep 2
 shot wall-three-watered
 

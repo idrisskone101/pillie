@@ -58,7 +58,7 @@ def findings(text: str) -> list[str]:
             out.append(f"glossary: {message}")
     if "—" in text or re.search(r"(?<!\d)–|–(?!\d)", text):
         out.append("no em or en dash in prose (ranges like 23–28 are fine)")
-    if any(title_case(part) for part in text.split(" · ")):
+    if any(title_case(part) for part in re.split(r" · |(?<=[.!?]) ", text)):
         out.append("sentence case, not Title Case")
     letters = re.sub(r"%\S+|[^A-Za-z]", "", text)
     if len(letters) >= 3 and letters.isupper():

@@ -79,7 +79,7 @@ shot ring-free-week
 
 # The plan card reads the pick's cycle day, since the store is written only at step 8.
 tap --id protectionPlanPrimaryCTA
-wait text "Pick a time."
+wait text "Pick your time."
 gone id routineDial
 expect text "25"
 shot reminder-time

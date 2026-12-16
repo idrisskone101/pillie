@@ -13,11 +13,11 @@ wait text "14 days left" 10
 shot plus-setup-strip
 
 tap --id plusSetupStrip
-wait text "Let your apps wait for you" 10
+wait text "Your apps can wait" 10
 shot plus-setup-blocking
 
 tap --id plusSetupSkip
-wait text "Reminders in your words" 10
+wait text "Reminders that sound like you" 10
 shot plus-setup-messages
 
 tap --id plusSetupSkip

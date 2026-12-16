@@ -40,7 +40,7 @@ final class ProtectionPlanQuestionAnswersTests: XCTestCase {
             titles,
             [
                 "TikTok", "Instagram", "YouTube", "Messages",
-                "I swipe reminders away.", "I’m busy then.", "I just forget.", "Other"
+                "I swipe reminders away.", "I’m busy then.", "It just slips my mind.", "Other"
             ]
         )
         XCTAssertTrue(DistractionChoice.allCases.contains(.other))

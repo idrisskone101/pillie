@@ -27,7 +27,7 @@ shot tone-gentle
 
 tap --id reminder-edit-daily
 wait id reminder-field-daily-title              # CustomReminderWordsEditor.swift
-wait text "First nudge each day"
+wait text "First reminder each day"
 expect id reminder-words-cancel
 expect id reminder-words-reset
 shot words-editor                               # banner and card sit above the keyboard
@@ -38,7 +38,7 @@ wait label "Select All"
 tap --label "Select All"
 wait label Cut
 tap --label Cut
-wait label "Time for your pill, A gentle reminder for your routine."   # live preview: a blank title fires the default
+wait label "Pill o’clock, A gentle reminder for your routine."   # live preview: a blank title fires the default
 shot words-blank-live
 tap --id reminder-words-cancel
 gone id reminder-field-daily-title
@@ -53,7 +53,7 @@ wait label "Select All"
 tap --label "Select All"
 wait label Cut
 tap --label Cut
-wait text "Time for your pill"
+wait text "Pill o’clock"
 tap --id reminder-words-reset
 wait label "A gentle reminder, A gentle reminder for your routine."
 shot words-reset
@@ -67,7 +67,7 @@ tap --label Cut
 tap --id reminder-words-done
 gone id reminder-field-daily-title
 wait text "Your own words."
-wait text "Time for your pill"
+wait text "Pill o’clock"
 wait text "A gentle reminder for your routine."
 shot own-words
 

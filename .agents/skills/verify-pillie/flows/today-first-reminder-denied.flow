@@ -19,7 +19,7 @@ wait text "How does forgetting feel?"
 tap --id missFeeling.notMuch
 wait text "What would help most?"
 tap --id goal.dontCare
-wait text "Pick your method."
+wait text "What’s your method?"
 tap --id method.pill
 wait text "Tap the pill you’re on today."
 tap --id packTile.1
@@ -27,7 +27,7 @@ wait id todayPillQuestion
 tap --id todayPillNotYet
 shot not-yet
 tap --id protectionPlanPrimaryCTA
-wait text "Pick a time."
+wait text "Pick your time."
 tap --label Evening
 shot reminder-time
 tap --id protectionPlanPrimaryCTA
@@ -40,7 +40,7 @@ wait id blockingRehearsalBanner 15
 openurl "pillie://debug/plus-app-blocking-setup?selected=3&garden=seen&lang=en"
 wait id blockingRehearsalChangePicks 15
 tap --id blockingRehearsalPrimary
-wait text "Where did you find Pillie?"
+wait text "How’d you find Pillie?"
 tap --id acquisitionSource.tiktok
 wait id protectionPlanReadyStartButton
 tap --id protectionPlanReadyStartButton
@@ -54,7 +54,7 @@ expect text "Due 8:00 PM"  # notifications refused: the tag never says First rem
 expect id remindersOffTurnOn
 expect text "No nudge at 8:00 PM"
 openurl "pillie://debug/fixed-now?at=2026-09-15T12:30:00Z&lang=de"
-wait text "Kein Hinweis um" 15
+wait text "Keine Erinnerung um" 15
 shot reminders-off-de
 openurl "pillie://debug/fixed-now?at=2026-09-15T12:30:00Z&lang=ja"
 wait text "の通知はありません" 15

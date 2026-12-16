@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// "Your gift is waiting" in Home's slot while a grandfathered install's gift
+/// "Psst, your gift is waiting" in Home's slot while a grandfathered install's gift
 /// is unclaimed (ADR 0008). Open brings the gift screen back.
 struct EarlyGiftStrip: View {
     let content: EarlyGiftHomeContent

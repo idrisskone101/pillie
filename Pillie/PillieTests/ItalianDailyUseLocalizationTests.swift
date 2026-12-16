@@ -279,7 +279,7 @@ final class ItalianDailyUseLocalizationTests: XCTestCase {
         )
         XCTAssertEqual(
             PillieLocalization.string("settings.followup.body", locale: italian),
-            "Altri promemoria finché non confermi oggi."
+            "Pillie continua a ricordartelo finché non confermi."
         )
         XCTAssertEqual(
             PillieLocalization.string("settings.support.suggestion", locale: italian),
@@ -323,7 +323,7 @@ final class ItalianDailyUseLocalizationTests: XCTestCase {
             CustomReminderMessages(
                 dueTitle: "Un promemoria delicato",
                 dueBody: "Un promemoria delicato per la tua routine.",
-                retryTitle: "Ancora da fare oggi",
+                retryTitle: "Toc toc",
                 retryBody: "Quando vuoi, ricordati di confermare oggi.",
             )
         )
@@ -332,7 +332,7 @@ final class ItalianDailyUseLocalizationTests: XCTestCase {
             CustomReminderMessages(
                 dueTitle: "Ora di confermare",
                 dueBody: "È ora di confermare.",
-                retryTitle: "Ancora da fare oggi",
+                retryTitle: "Toc toc",
                 retryBody: "Oggi non hai ancora confermato.",
             )
         )
@@ -341,7 +341,7 @@ final class ItalianDailyUseLocalizationTests: XCTestCase {
             CustomReminderMessages(
                 dueTitle: "Stai creando un’abitudine",
                 dueBody: "Una conferma veloce per la routine di oggi.",
-                retryTitle: "Ancora da fare oggi",
+                retryTitle: "Toc toc",
                 retryBody: "Puoi confermare quando vuoi.",
             )
         )
@@ -350,7 +350,7 @@ final class ItalianDailyUseLocalizationTests: XCTestCase {
             CustomReminderMessages(
                 dueTitle: "È il momento della conferma",
                 dueBody: "Promemoria Pillie",
-                retryTitle: "Ancora da fare oggi",
+                retryTitle: "Toc toc",
                 retryBody: "La tua conferma su Pillie ti aspetta.",
             )
         )
@@ -420,7 +420,7 @@ final class ItalianDailyUseLocalizationTests: XCTestCase {
         XCTAssertEqual(commerce("paywall.feature.shake"), "Scuoti per confermare")
         XCTAssertEqual(commerce("paywall.plan.cancel_anytime_short"), "Disdici quando vuoi")
         XCTAssertEqual(commerce("trial.end.kicker"), "I tuoi 14 giorni")
-        XCTAssertEqual(commerce("trial.end.welcome_back"), "Pillie Plus è di nuovo attivo.")
+        XCTAssertEqual(commerce("trial.end.welcome_back"), "Pillie Plus è di nuovo attivo. Bentornata.")
         XCTAssertEqual(commerce("trial.status.active_short"), "Prova attiva")
 
         XCTAssertEqual(

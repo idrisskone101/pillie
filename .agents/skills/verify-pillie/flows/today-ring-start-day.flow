@@ -14,7 +14,7 @@ wait id routineDialQuestion
 tap --id routineDialNotYet
 wait id routineDialStatus
 tap --id protectionPlanPrimaryCTA
-wait text "Pick a time."
+wait text "Pick your time."
 tap --label Evening
 tap --id protectionPlanPrimaryCTA
 tap --label Allow
@@ -26,7 +26,7 @@ wait id blockingRehearsalBanner 15
 openurl "pillie://debug/plus-app-blocking-setup?selected=3&garden=seen&lang=en"
 wait id blockingRehearsalChangePicks 15
 tap --id blockingRehearsalPrimary
-wait text "Where did you find Pillie?"
+wait text "How’d you find Pillie?"
 tap --id acquisitionSource.tiktok
 wait id protectionPlanReadyStartButton
 tap --id protectionPlanReadyStartButton

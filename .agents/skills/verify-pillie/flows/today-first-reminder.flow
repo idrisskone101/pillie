@@ -17,7 +17,7 @@ wait text "How does forgetting feel?"
 tap --id missFeeling.notMuch
 wait text "What would help most?"
 tap --id goal.dontCare
-wait text "Pick your method."
+wait text "What’s your method?"
 tap --id method.pill
 wait text "Tap the pill you’re on today."
 tap --id packTile.1
@@ -25,7 +25,7 @@ wait id todayPillQuestion
 tap --id todayPillNotYet
 shot not-yet
 tap --id protectionPlanPrimaryCTA
-wait text "Pick a time."
+wait text "Pick your time."
 tap --label Evening
 shot reminder-time
 tap --id protectionPlanPrimaryCTA
@@ -38,7 +38,7 @@ wait id blockingRehearsalBanner 15
 openurl "pillie://debug/plus-app-blocking-setup?selected=3&garden=seen&lang=en"
 wait id blockingRehearsalChangePicks 15
 tap --id blockingRehearsalPrimary
-wait text "Where did you find Pillie?"
+wait text "How’d you find Pillie?"
 tap --id acquisitionSource.tiktok
 wait id protectionPlanReadyStartButton
 tap --id protectionPlanReadyStartButton

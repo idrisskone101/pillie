@@ -58,7 +58,7 @@ shot goal
 tap --id goal.dontCare
 
 # method: no card is preselected on a first visit.
-wait text "Pick your method."
+wait text "What’s your method?"
 expect-not id protectionPlanPrimaryCTA
 shot method
 tap --id method.pill
@@ -82,7 +82,7 @@ tap --id protectionPlanPrimaryCTA
 # authorization (OnboardingReminderCommit.swift; ProtectionPlanReminderTimeView
 # .swift:178-187) — a real iOS system alert follows, unlike the FamilyControls
 # request later, which is simulator-auto-approved. Confirm the button text live.
-wait text "Pick a time."
+wait text "Pick your time."
 tap --label Evening
 wait text "Pill 12 · taken"
 shot reminder-time
@@ -130,7 +130,7 @@ tap --id blockingRehearsalTapInstead
 
 # The ask, with the trial line of a fresh reverse trial. The simulator reports
 # Screen Time as already allowed, so this is the ask after Allow: no Apple line,
-# and "Use reminders only" is offered. onboarding-blocking-stages shoots the
+# and "Just reminders, thanks" is offered. onboarding-blocking-stages shoots the
 # first-time ask.
 wait id blockingRehearsalCheckedInPill 15
 expect id appBlockingTrialLine
@@ -146,28 +146,28 @@ shot rehearsal-picks
 tap --id blockingRehearsalPrimary
 
 # Picks' "Continue" opens the sample garden on the seed, and "Show me" plays 60
-# days of check-ins to the grown wall. "Start my garden" saves the picks and
+# days of check-ins to the grown wall. "Grow my garden" saves the picks and
 # goes on. onboarding-garden-demo drives Back, Skip and reminders only.
 wait text "Show me" 10
 expect id gardenDemoWall
-expect text "You planted a seed."
+expect text "You planted your first seed."
 sleep 2
 shot rehearsal-garden
 tap --id blockingRehearsalPrimary
-wait text "Start my garden" 10
+wait text "Grow my garden" 10
 sleep 1
 shot rehearsal-garden-grown
 tap --id blockingRehearsalPrimary
 
 # acquisitionSource, the last question, after app blocking. Tap and go, with
 # "Not now" (protectionPlanSecondaryCTA) as the skip.
-wait text "Where did you find Pillie?"
+wait text "How’d you find Pillie?"
 expect id protectionPlanSecondaryCTA
 shot acquisition-source
 tap --id acquisitionSource.tiktok
 
 # protectionPlanReady — ProtectionPlanReadyView. protectionPlanReadyStartButton
-# (ProtectionPlanReadyView.swift:217), label "Go to Today" (onboarding.ready.cta).
+# (ProtectionPlanReadyView.swift:217), label "Let’s go" (onboarding.ready.cta).
 wait id protectionPlanReadyStartButton
 shot protection-plan-ready
 tap --id protectionPlanReadyStartButton

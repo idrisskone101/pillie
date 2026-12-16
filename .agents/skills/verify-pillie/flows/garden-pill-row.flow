@@ -22,7 +22,7 @@ tap --id tabBarToday
 tap --id homeTakeButton
 wait id shakeConfirmStage 10
 tap --id shakeTapToConfirmFallback
-wait label "1 seed earned, The watering can is full" 10
+wait label "1 seed earned, The can is full and ready to pour" 10
 shot ordinary-day
 wait text "Taken today" 15
 

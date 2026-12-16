@@ -62,6 +62,6 @@ struct AppBlockingScreenTests {
         #expect(AppBlockingCardWords.detail(reminderTime: "8:00 AM", isOn: true, locale: english)
             == "They pause at 8:00 AM and open again once you’ve checked in.")
         #expect(AppBlockingCardWords.detail(reminderTime: "8:00 AM", isOn: false, locale: english)
-            == "Nothing pauses at 8:00 AM. Your picks are kept for when you turn it back on.")
+            == "Nothing pauses at 8:00 AM. Your picks are saved for when you turn it back on.")
     }
 }

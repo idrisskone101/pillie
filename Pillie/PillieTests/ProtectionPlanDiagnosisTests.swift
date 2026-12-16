@@ -173,23 +173,23 @@ final class ProtectionPlanDiagnosisTests: XCTestCase {
 
     func testDiagnosisHeadlineUsesTheMethodWord() {
         for method in ContraceptiveMethod.allCases {
-            XCTAssertEqual(diagnosis(method: method).headline, "Your reminder plan")
+            XCTAssertEqual(diagnosis(method: method).headline, "Your plan, ready to go")
         }
     }
 
     func testDiagnosisLeadLineNamesThePrimaryDistractionAndDueActionTime() {
         let lead = diagnosis(primary: .app(.tiktok), method: .pill, time: "8:00 AM").leadLine
-        XCTAssertEqual(lead, "Based on the routine you picked.")
+        XCTAssertEqual(lead, "Built around your routine.")
     }
 
     func testDiagnosisLeadLineIsMethodAwareForPatchAndRing() {
-        XCTAssertEqual(diagnosis(method: .patch).leadLine, "Based on the routine you picked.")
-        XCTAssertEqual(diagnosis(method: .ring).leadLine, "Based on the routine you picked.")
+        XCTAssertEqual(diagnosis(method: .patch).leadLine, "Built around your routine.")
+        XCTAssertEqual(diagnosis(method: .ring).leadLine, "Built around your routine.")
     }
 
     func testDiagnosisGenericLeadLineAvoidsNamingAnApp() {
         let lead = diagnosis(primary: .generic, protectedApps: [], method: .pill).leadLine
-        XCTAssertEqual(lead, "Based on the routine you picked.")
+        XCTAssertEqual(lead, "Built around your routine.")
         XCTAssertFalse(lead.contains("TikTok"))
     }
 
@@ -260,7 +260,7 @@ final class ProtectionPlanDiagnosisTests: XCTestCase {
                 "9:30 PM",
                 "A few minutes later",
                 "I swipe reminders away.",
-                "I just forget.",
+                "It just slips my mind.",
             ]
         )
         XCTAssertLessThanOrEqual(chips.count, 6, "Chips are capped so the scan stays readable.")
@@ -287,7 +287,7 @@ final class ProtectionPlanDiagnosisTests: XCTestCase {
             time: "9:30 PM"
         ).strategyPoints
         XCTAssertEqual(points.count, 3)
-        XCTAssertEqual(points[0], "Based on the routine you picked.")
+        XCTAssertEqual(points[0], "Built around your routine.")
         XCTAssertEqual(
             points[1],
             "The apps you pick pause after a reminder. They come back when you check in."
@@ -322,7 +322,7 @@ final class ProtectionPlanDiagnosisTests: XCTestCase {
 
     func testStrategyLockPointUsesGenericPhrasingWhenNoNamedApp() {
         let points = diagnosis(primary: .generic, protectedApps: [], method: .pill).strategyPoints
-        XCTAssertEqual(points[0], "Based on the routine you picked.")
+        XCTAssertEqual(points[0], "Built around your routine.")
     }
 
     // MARK: - Safe-copy boundary (slice 6)

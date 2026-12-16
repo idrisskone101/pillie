@@ -75,9 +75,9 @@
       "issue": "ENG-58",
       "table": "Notifications",
       "key": "notification.reminder.pill.title",
-      "en": "Time for your pill",
-      "de": "Zeit für deine Pille",
-      "it": "È ora della pillola"
+      "en": "Pill o’clock",
+      "de": "Pillenzeit",
+      "it": "L’ora della pillola"
     },
     {
       "issue": "ENG-58",
@@ -108,9 +108,9 @@
       "issue": "ENG-58",
       "table": "Notifications",
       "key": "notification.followup.body",
-      "en": "You haven’t checked in yet. Tap here when you’re done.",
-      "de": "Du hast noch nicht abgehakt. Tippe hier, wenn du fertig bist.",
-      "it": "Non hai ancora confermato. Tocca qui quando hai fatto.",
+      "en": "Your check-in’s still waiting. Tap here when you’re done.",
+      "de": "Dein Häkchen wartet noch. Tippe hier, wenn du fertig bist.",
+      "it": "La tua conferma ti aspetta ancora. Tocca qui quando hai fatto.",
       "create": true
     },
     {
@@ -413,9 +413,9 @@
       "issue": "ENG-64",
       "table": "Localizable",
       "key": "settings.break_notice.body",
-      "en": "A reminder when your break week starts, so you know why reminders pause.",
-      "de": "Eine Erinnerung, wenn deine Pausenwoche beginnt, damit du weißt, warum die Erinnerungen pausieren.",
-      "it": "Un promemoria quando inizia la settimana di pausa, così sai perché i promemoria si fermano."
+      "en": "A heads-up when your break week starts, so the quiet isn’t a surprise.",
+      "de": "Eine kurze Info, wenn deine Pausenwoche beginnt, damit dich die Ruhe nicht überrascht.",
+      "it": "Un avviso quando inizia la settimana di pausa, così il silenzio non ti sorprende."
     },
     {
       "issue": "ENG-64",
@@ -551,8 +551,8 @@
       "key": "paywall.upsell.smart_reminders.body",
       "create": true,
       "comment": "Smart Reminders plus-gate body. Not the blocking body.",
-      "en": "Pillie keeps reminding you until you check in. You pick how often and how many times.",
-      "de": "Pillie erinnert dich weiter, bis du abhakst. Du wählst den Abstand und die Anzahl.",
+      "en": "Pillie keeps reminding you until you check in. You choose how often and how many times.",
+      "de": "Pillie erinnert dich weiter, bis du abhakst. Du bestimmst, wie oft und wie viele Male.",
       "it": "Pillie continua a ricordartelo finché non confermi. Scegli tu ogni quanto e quante volte."
     },
     {
@@ -1025,9 +1025,9 @@
       "issue": "ENG-71",
       "table": "Commerce",
       "key": "trial.end.welcome_back",
-      "en": "Pillie Plus is on again.",
-      "de": "Pillie Plus ist wieder an.",
-      "it": "Pillie Plus è di nuovo attivo."
+      "en": "Pillie Plus is back on. Hi again.",
+      "de": "Pillie Plus ist wieder an. Schön, dass du zurück bist.",
+      "it": "Pillie Plus è di nuovo attivo. Bentornata."
     },
     {
       "issue": "ENG-71",
@@ -1339,17 +1339,17 @@
       "issue": "ENG-73",
       "table": "Localizable",
       "key": "onboarding.welcome.title",
-      "en": "The alarm clock for your pill.",
-      "de": "Der Wecker für deine Pille.",
-      "it": "La sveglia per la tua pillola."
+      "en": "Your pill’s new alarm clock. No snooze button.",
+      "de": "Der neue Wecker für deine Pille. Ohne Schlummertaste.",
+      "it": "La nuova sveglia della tua pillola. Senza tasto snooze."
     },
     {
       "issue": "ENG-73",
       "table": "Localizable",
       "key": "onboarding.welcome.subtitle",
-      "en": "Swipe the reminder away and your apps stay paused until you check in.",
-      "de": "Wischst du die Erinnerung weg, bleiben deine Apps pausiert, bis du abhakst.",
-      "it": "Se scarti il promemoria, le app restano in pausa finché non confermi."
+      "en": "Swiping it away won’t help. Your apps stay paused until you check in.",
+      "de": "Wegwischen bringt nichts. Deine Apps bleiben pausiert, bis du abhakst.",
+      "it": "Scartarlo non serve. Le tue app restano in pausa finché non confermi."
     },
     {
       "issue": "ENG-73",
@@ -1379,7 +1379,7 @@
       "issue": "ENG-73",
       "table": "Localizable",
       "key": "onboarding.personalise.pain.subtitle",
-      "en": "Choose the answer that feels closest.",
+      "en": "Pick the answer that feels closest.",
       "de": "Nimm die Antwort, die sich am nächsten anfühlt.",
       "it": "Scegli la risposta che ti assomiglia di più."
     },
@@ -1403,17 +1403,17 @@
       "issue": "ENG-73",
       "table": "Localizable",
       "key": "onboarding.personalise.choice.forget",
-      "en": "I just forget.",
-      "de": "Ich vergesse es einfach.",
-      "it": "Semplicemente dimentico."
+      "en": "It just slips my mind.",
+      "de": "Es rutscht mir einfach durch.",
+      "it": "Mi passa di mente."
     },
     {
       "issue": "ENG-73",
       "table": "Localizable",
       "key": "onboarding.personalise.outcome.subtitle",
-      "en": "Choose what you want from Pillie.",
-      "de": "Suche dir aus, was du dir von Pillie wünschst.",
-      "it": "Scegli cosa vuoi da Pillie."
+      "en": "What do you want Pillie to do for you?",
+      "de": "Was soll Pillie für dich tun?",
+      "it": "Cosa vuoi che Pillie faccia per te?"
     },
     {
       "issue": "ENG-73",
@@ -1547,9 +1547,9 @@
       "issue": "ENG-73",
       "table": "Localizable",
       "key": "onboarding.blocking_setup.title",
-      "en": "Pick the apps to pause",
-      "de": "Wähle Apps zum Pausieren",
-      "it": "Scegli le app da mettere in pausa"
+      "en": "Which apps eat your time?",
+      "de": "Welche Apps fressen deine Zeit?",
+      "it": "Quali app ti rubano tempo?"
     },
     {
       "issue": "ENG-73",
@@ -1795,7 +1795,7 @@
       "key": "onboarding.today_pill.subtitle",
       "create": true,
       "comment": "Onboarding step 7 subtitle under the pack drawing [standard]",
-      "en": "Your pack, just as it looks in your hand.",
+      "en": "Your pack, just like it looks in your hand.",
       "de": "Deine Packung, genau so, wie sie in deiner Hand aussieht.",
       "it": "La tua confezione, proprio come la vedi in mano."
     },
@@ -1835,9 +1835,9 @@
       "key": "onboarding.today_pill.logged",
       "create": true,
       "comment": "Onboarding step 7 confirmation after answering yes [standard]",
-      "en": "Checked in. Day 1 of your streak.",
-      "de": "Abgehakt. Tag 1 deiner Serie.",
-      "it": "Confermato. Giorno 1 della tua serie."
+      "en": "Checked in. That’s day 1 of your streak.",
+      "de": "Abgehakt. Das ist Tag 1 deiner Serie.",
+      "it": "Confermato. È il giorno 1 della tua serie."
     },
     {
       "issue": "ENG-138",
@@ -2461,7 +2461,7 @@
       "issue": "ENG-159",
       "table": "Localizable",
       "key": "settings.custom_messages.tone.encouraging_body",
-      "en": "Cheers you on as the habit takes hold.",
+      "en": "Cheers you on while the habit takes hold.",
       "de": "Feuert dich an, während die Gewohnheit wächst.",
       "it": "Fa il tifo per te mentre l’abitudine si consolida."
     },
@@ -2509,9 +2509,9 @@
       "issue": "ENG-160",
       "table": "Localizable",
       "key": "settings.custom_messages.daily_subtitle",
-      "en": "First nudge each day",
-      "de": "Der erste Stups jeden Tag",
-      "it": "Il primo avviso di ogni giorno"
+      "en": "First reminder each day",
+      "de": "Die erste Erinnerung jeden Tag",
+      "it": "Il primo promemoria di ogni giorno"
     },
     {
       "issue": "ENG-160",
@@ -2962,7 +2962,7 @@
       "key": "home.window.body",
       "create": true,
       "comment": "Dose window explainer body; %@ is the reminder clock time",
-      "en": "The clock starts at your %@ reminder and runs to the next one. Midnight doesn't reset it.",
+      "en": "The clock starts at your %@ reminder and runs to the next one. Midnight doesn’t reset it.",
       "de": "Die Uhr startet mit deiner Erinnerung um %@ und läuft bis zur nächsten. Mitternacht setzt sie nicht zurück.",
       "it": "Il conto parte dal tuo promemoria delle %@ e arriva al successivo. La mezzanotte non lo azzera."
     },
@@ -3232,9 +3232,9 @@
       "key": "paywall.success.title.first",
       "create": true,
       "comment": "Purchase success title on a first purchase (Keep Plus during the trial, Get Plus from Settings) [paywall]. The trial-end and restore title is trial.end.welcome_back.",
-      "en": "Pillie Plus is on.",
-      "de": "Pillie Plus ist an.",
-      "it": "Pillie Plus è attivo."
+      "en": "Pillie Plus is on. Welcome in.",
+      "de": "Pillie Plus ist an. Willkommen an Bord.",
+      "it": "Pillie Plus è attivo. Benvenuta."
     },
     {
       "issue": "ENG-172",
@@ -3402,9 +3402,9 @@
       "key": "notification.winback.slot1.title",
       "create": true,
       "comment": "ENG-173 win-back push after a hard-paywall trial ends",
-      "en": "Your Pillie trial ended today",
-      "de": "Deine Pillie-Testphase ist heute vorbei",
-      "it": "La tua prova di Pillie è finita oggi"
+      "en": "Your trial wrapped up today",
+      "de": "Deine Testphase ist heute ausgelaufen",
+      "it": "La tua prova si è conclusa oggi"
     },
     {
       "issue": "ENG-173",
@@ -3412,9 +3412,9 @@
       "key": "notification.winback.slot1.body",
       "create": true,
       "comment": "ENG-173 win-back push after a hard-paywall trial ends",
-      "en": "Your %@ reminder is off now. Tap to turn it back on.",
-      "de": "Deine Erinnerung um %@ ist jetzt aus. Tippe, um sie wieder einzuschalten.",
-      "it": "Il tuo promemoria delle %@ ora è disattivato. Tocca per riattivarlo."
+      "en": "Your %@ reminder is off now. One tap brings it back.",
+      "de": "Deine Erinnerung um %@ ist jetzt aus. Ein Tippen, und sie ist zurück.",
+      "it": "Il tuo promemoria delle %@ ora è disattivato. Basta un tocco per riattivarlo."
     },
     {
       "issue": "ENG-173",
@@ -3502,7 +3502,7 @@
       "key": "notification.winback.slot2.blocker.body",
       "create": true,
       "comment": "ENG-173 win-back push after a hard-paywall trial ends",
-      "en": "At %@ they’d stay locked until you log. Tap to turn the lock back on.",
+      "en": "At %@ they’d stay locked until you check in. Tap to turn the lock back on.",
       "de": "Sonst wären sie ab %@ gesperrt, bis du abhakst. Tippe, um die App-Sperre wieder einzuschalten.",
       "it": "Alle %@ resterebbero bloccate finché non confermi. Tocca per riattivare il blocco app."
     },
@@ -3522,9 +3522,9 @@
       "key": "notification.winback.slot4.new.body",
       "create": true,
       "comment": "ENG-173 win-back push after a hard-paywall trial ends",
-      "en": "Thanks for giving Pillie a try. This is our last notification. Pillie’s here if you want it.",
-      "de": "Danke, dass du Pillie ausprobiert hast. Das ist unsere letzte Mitteilung. Pillie ist da, wenn du magst.",
-      "it": "Grazie per aver provato Pillie. Questa è la nostra ultima notifica. Pillie è qui quando vuoi."
+      "en": "Thanks for giving Pillie a try. This is our last note. Pillie’s here whenever you want it.",
+      "de": "Danke, dass du Pillie ausprobiert hast. Das ist unsere letzte Nachricht. Pillie ist da, wann immer du magst.",
+      "it": "Grazie per aver provato Pillie. È il nostro ultimo messaggio. Pillie è qui quando vuoi."
     },
     {
       "issue": "honest-paywall",
@@ -3862,8 +3862,8 @@
       "key": "onboarding.blocking_rehearsal.reminder.title",
       "create": true,
       "comment": "Blocking rehearsal beat 1 title; placeholder is her reminder time, e.g. 8:00 PM or 20:00 [standard]",
-      "en": "Your %@ reminder just rang.",
-      "de": "Deine Erinnerung um %@ hat gerade geklingelt.",
+      "en": "Your %@ reminder just went off.",
+      "de": "Deine Erinnerung um %@ ist gerade losgegangen.",
       "it": "Il tuo promemoria delle %@ è appena suonato."
     },
     {
@@ -3872,9 +3872,9 @@
       "key": "onboarding.blocking_rehearsal.reminder.body",
       "create": true,
       "comment": "Blocking rehearsal beat 1 body; placeholder is the featured app name, e.g. TikTok [standard]",
-      "en": "Try opening %@ anyway.",
-      "de": "Versuch trotzdem, %@ zu öffnen.",
-      "it": "Prova ad aprire %@ lo stesso."
+      "en": "Go on, try opening %@.",
+      "de": "Na los, versuch mal, %@ zu öffnen.",
+      "it": "Dai, prova ad aprire %@."
     },
     {
       "issue": "blocking-rehearsal",
@@ -3892,9 +3892,9 @@
       "key": "onboarding.blocking_rehearsal.paused.body",
       "create": true,
       "comment": "Blocking rehearsal beat 2 body under the paused title [standard]",
-      "en": "Everything else you pick pauses too. The rest of your phone works as usual.",
-      "de": "Alles andere, was du auswählst, auch. Der Rest deines Handys funktioniert wie gewohnt.",
-      "it": "Lo sarà anche ogni altra cosa che scegli. Il resto del telefono funziona come sempre."
+      "en": "Everything you pick pauses too. The rest of your phone carries on like normal.",
+      "de": "Alles, was du auswählst, pausiert auch. Der Rest deines Handys läuft ganz normal weiter.",
+      "it": "Va in pausa anche tutto quello che scegli. Il resto del telefono funziona come sempre."
     },
     {
       "issue": "blocking-rehearsal",
@@ -3922,9 +3922,9 @@
       "key": "onboarding.blocking_rehearsal.pause_card.body",
       "create": true,
       "comment": "Blocking rehearsal beat 2 pause-card first line; same wording as shield.subtitle in Shield.xcstrings [standard]",
-      "en": "Check in, then scroll away.",
-      "de": "Hak ab, dann scroll weiter.",
-      "it": "Conferma, poi scorri pure."
+      "en": "Check in first. Then scroll all you want.",
+      "de": "Erst abhaken. Dann scrollen, so viel du willst.",
+      "it": "Prima conferma. Poi scorri quanto vuoi."
     },
     {
       "issue": "blocking-rehearsal",
@@ -3932,9 +3932,9 @@
       "key": "onboarding.blocking_rehearsal.pause_card.waiting",
       "create": true,
       "comment": "Blocking rehearsal beat 2 pause-card second line; %@ is the featured app name; same wording as shield.secondary.named in Shield.xcstrings [standard]",
-      "en": "%@ will be right here.",
-      "de": "%@ wartet genau hier.",
-      "it": "%@ ti aspetta qui."
+      "en": "%@ isn’t going anywhere.",
+      "de": "%@ läuft dir nicht weg.",
+      "it": "%@ non scappa."
     },
     {
       "issue": "blocking-rehearsal",
@@ -3942,9 +3942,9 @@
       "key": "onboarding.blocking_rehearsal.shake.eyebrow",
       "create": true,
       "comment": "Blocking rehearsal beat 3 eyebrow above Shake to check in; uppercased in SwiftUI [standard]",
-      "en": "This is a practice run.",
-      "de": "Das ist ein Probelauf.",
-      "it": "Questa è una prova."
+      "en": "Just a practice run.",
+      "de": "Nur ein Probelauf.",
+      "it": "Solo una prova."
     },
     {
       "issue": "blocking-rehearsal",
@@ -3962,9 +3962,9 @@
       "key": "onboarding.blocking_rehearsal.ask.title",
       "create": true,
       "comment": "Blocking rehearsal ask title after the demo check-in; placeholder is the featured app name; breaks after the first sentence [standard]",
-      "en": "Checked in. %@ is open.",
-      "de": "Abgehakt. %@ ist offen.",
-      "it": "Confermato. Ora puoi aprire %@."
+      "en": "Checked in. %@ is all yours again.",
+      "de": "Abgehakt. %@ gehört wieder dir.",
+      "it": "Confermato. Via libera a %@."
     },
     {
       "issue": "blocking-rehearsal",
@@ -3972,8 +3972,8 @@
       "key": "onboarding.blocking_rehearsal.ask.body",
       "create": true,
       "comment": "Blocking rehearsal ask body [standard]",
-      "en": "Every reminder works like this. Choose what should wait for you.",
-      "de": "So läuft jede Erinnerung. Wähle, was auf dich warten soll.",
+      "en": "This is how every reminder works. Pick what has to wait for you.",
+      "de": "So läuft jede Erinnerung. Wähl aus, was auf dich warten muss.",
       "it": "Ogni promemoria funziona così. Scegli cosa deve aspettarti."
     },
     {
@@ -4012,9 +4012,9 @@
       "key": "onboarding.blocking_rehearsal.picks.title",
       "create": true,
       "comment": "Blocking rehearsal title once apps are picked [standard]",
-      "en": "They’ll wait for you.",
-      "de": "Sie warten auf dich.",
-      "it": "Ti aspetteranno."
+      "en": "They’ll wait. Promise.",
+      "de": "Sie warten. Versprochen.",
+      "it": "Ti aspettano. Promesso."
     },
     {
       "issue": "blocking-rehearsal",
@@ -4052,9 +4052,9 @@
       "key": "onboarding.blocking_rehearsal.picks.pause_body",
       "create": true,
       "comment": "Blocking rehearsal picks card, first rhythm row body under the reminder time [standard]",
-      "en": "Your reminder rings and these pause.",
-      "de": "Deine Erinnerung klingelt, und diese hier pausieren.",
-      "it": "Il promemoria suona e queste vanno in pausa."
+      "en": "Reminder rings, these take a break.",
+      "de": "Erinnerung klingelt, die hier machen Pause.",
+      "it": "Suona il promemoria, queste si prendono una pausa."
     },
     {
       "issue": "blocking-rehearsal",
@@ -4072,9 +4072,9 @@
       "key": "onboarding.blocking_rehearsal.picks.resume_body",
       "create": true,
       "comment": "Blocking rehearsal picks card, second rhythm row body [standard]",
-      "en": "They open again straight away.",
-      "de": "Sie sind sofort wieder offen.",
-      "it": "Si riaprono subito."
+      "en": "They’re back instantly.",
+      "de": "Sie sind sofort zurück.",
+      "it": "Tornano subito."
     },
     {
       "issue": "blocking-rehearsal",
@@ -4112,9 +4112,9 @@
       "key": "onboarding.blocking_rehearsal.refused.reminders_only",
       "create": true,
       "comment": "Blocking rehearsal quiet button that skips app blocking setup [standard]",
-      "en": "Use reminders only",
-      "de": "Nur Erinnerungen nutzen",
-      "it": "Usa solo i promemoria"
+      "en": "Just reminders, thanks",
+      "de": "Nur Erinnerungen, danke",
+      "it": "Solo promemoria, grazie"
     },
     {
       "issue": "blocking-rehearsal",
@@ -4382,9 +4382,9 @@
       "key": "home.pack.late.until_tomorrow",
       "create": true,
       "comment": "Home pack card, amber Late state: line under the title. %@ is the clock time the late pill can still be taken until, tomorrow, e.g. 8:00 AM. A separate \"Late\" tag sits beside it, so do not repeat \"Late\". Calm, never scolding.",
-      "en": "Still time until %@ tomorrow",
-      "de": "Noch Zeit bis morgen um %@",
-      "it": "C’è ancora tempo fino alle %@ di domani"
+      "en": "Still time, until %@ tomorrow",
+      "de": "Noch Zeit, bis morgen um %@",
+      "it": "C’è ancora tempo, fino alle %@ di domani"
     },
     {
       "issue": "ENG-265",
@@ -4392,9 +4392,9 @@
       "key": "home.pack.late.until_today",
       "create": true,
       "comment": "Home pack card, amber Late state after midnight: line under the title when the 24 hour window ends later the same day. %@ is that clock time, e.g. 8:00 AM. A separate \"Late\" tag sits beside it, so do not repeat \"Late\". Calm, never scolding.",
-      "en": "Still time until %@ today",
-      "de": "Noch Zeit bis heute um %@",
-      "it": "C’è ancora tempo fino alle %@ di oggi"
+      "en": "Still time, until %@ today",
+      "de": "Noch Zeit, bis heute um %@",
+      "it": "C’è ancora tempo, fino alle %@ di oggi"
     },
     {
       "issue": "ENG-265",
@@ -4600,8 +4600,8 @@
       "key": "today.reminders_off.detail",
       "create": true,
       "comment": "Home strip line under \"Reminders are off\": no reminder comes at the reminder time. %@ is the time, like 8:00 AM [standard]",
-      "en": "No nudge at %@",
-      "de": "Kein Hinweis um %@",
+      "en": "No reminder at %@",
+      "de": "Keine Erinnerung um %@",
       "it": "Nessun promemoria alle %@"
     },
     {
@@ -5109,8 +5109,8 @@
       "key": "reminder_sound.add.card.detail",
       "create": true,
       "comment": "Line under Add your own sound on the picker card [standard]",
-      "en": "Record it, or pick a video or file",
-      "de": "Nimm ihn auf oder wähle ein Video oder eine Datei",
+      "en": "Record it, or pick a video or a file",
+      "de": "Nimm ihn auf oder wähl ein Video oder eine Datei",
       "it": "Registralo tu o scegli un video o un file"
     },
     {
@@ -5229,9 +5229,9 @@
       "key": "reminder_sound.record.prompt",
       "create": true,
       "comment": "Record screen prompt: say the words that get you to take your pill [standard]",
-      "en": "Say what gets you to take it.",
-      "de": "Sag, was dich zum Einnehmen bringt.",
-      "it": "Di’ cosa ti convince a prenderla."
+      "en": "Say whatever gets you to take it.",
+      "de": "Sag einfach, was dich zum Einnehmen bringt.",
+      "it": "Di’ qualsiasi cosa ti convinca a prenderla."
     },
     {
       "issue": "reminder-sound",
@@ -5418,8 +5418,8 @@
       "key": "reminder_sound.trim.save_failed",
       "create": true,
       "comment": "Error when saving the new sound failed [standard]",
-      "en": "That didn't save. Try again.",
-      "de": "Das hat nicht gespeichert. Versuch es noch mal.",
+      "en": "That didn’t save. Try again.",
+      "de": "Das wurde nicht gespeichert. Versuch es noch mal.",
       "it": "Non si è salvato. Riprova."
     },
     {
@@ -5685,9 +5685,9 @@
       "key": "reminder_sound.shared.failed.title",
       "create": true,
       "comment": "Title when a sound file someone sent cannot be used; the reason shows below [standard]",
-      "en": "That sound didn't work",
+      "en": "That sound didn’t work",
       "de": "Dieser Ton hat nicht geklappt",
-      "it": "Questo suono non funziona"
+      "it": "Questo suono non ha funzionato"
     },
     {
       "issue": "reminder-sound",
@@ -5814,9 +5814,9 @@
       "key": "paywall.upsell.garden.body",
       "create": true,
       "comment": "Garden plus-gate body",
-      "en": "Your watering can fills each day you stay on track. With Plus you plant seeds and watch them grow.",
-      "de": "Deine Gießkanne füllt sich an jedem Tag, an dem du dranbleibst. Mit Plus pflanzt du Samen und siehst ihnen beim Wachsen zu.",
-      "it": "Il tuo annaffiatoio si riempie ogni giorno in cui resti in regola. Con Plus pianti i semi e li guardi crescere."
+      "en": "Your watering can fills each day you check in. With Plus you plant seeds and watch them grow.",
+      "de": "Deine Gießkanne füllt sich an jedem Tag, an dem du abhakst. Mit Plus pflanzt du Samen und siehst ihnen beim Wachsen zu.",
+      "it": "Il tuo annaffiatoio si riempie ogni giorno in cui confermi. Con Plus pianti i semi e li guardi crescere."
     },
     {
       "issue": "garden-plus",
@@ -5834,9 +5834,9 @@
       "key": "onboarding.garden_demo.eyebrow",
       "create": true,
       "comment": "Garden demo in onboarding: header over the sample garden [standard]",
-      "en": "Every check-in grows a garden",
-      "de": "Jedes Häkchen lässt einen Garten wachsen",
-      "it": "Ogni conferma fa crescere un giardino"
+      "en": "Check in, grow a garden",
+      "de": "Hak ab und lass einen Garten wachsen",
+      "it": "Conferma e fai crescere un giardino"
     },
     {
       "issue": "garden-demo",
@@ -5845,17 +5845,17 @@
       "create": true,
       "comment": "Garden demo title once the sample garden has grown; %lld is how many days of check-ins grew it (60) [standard]",
       "en": {
-        "one": "%lld day of check-ins.",
-        "other": "%lld days of check-ins."
+        "one": "%lld day of check-ins. Look at that.",
+        "other": "%lld days of check-ins. Look at that."
       },
       "de": {
-        "one": "%lld Tag voller Häkchen.",
-        "other": "%lld Tage voller Häkchen."
+        "one": "%lld Tag voller Häkchen. Schau dir das an.",
+        "other": "%lld Tage voller Häkchen. Schau dir das an."
       },
       "it": {
-        "one": "%lld giorno di conferme.",
-        "many": "%lld giorni di conferme.",
-        "other": "%lld giorni di conferme."
+        "one": "%lld giorno di conferme. Guarda qua.",
+        "many": "%lld giorni di conferme. Guarda qua.",
+        "other": "%lld giorni di conferme. Guarda qua."
       }
     },
     {
@@ -5894,9 +5894,9 @@
       "key": "onboarding.garden_demo.yours.cta",
       "create": true,
       "comment": "Garden demo button on the grown garden: starts her garden and goes on with onboarding [standard]",
-      "en": "Start my garden",
-      "de": "Meinen Garten starten",
-      "it": "Inizia il mio giardino"
+      "en": "Grow my garden",
+      "de": "Meinen Garten wachsen lassen",
+      "it": "Fai crescere il mio giardino"
     },
     {
       "issue": "garden-demo",
@@ -5904,9 +5904,9 @@
       "key": "onboarding.garden_demo.seed.title",
       "create": true,
       "comment": "Garden demo title, one line: her check-ins plant seeds, and this one planted the first in her first pot. Short in every language [standard]",
-      "en": "You planted a seed.",
-      "de": "Du hast einen Samen gepflanzt.",
-      "it": "Hai piantato un seme."
+      "en": "You planted your first seed.",
+      "de": "Du hast deinen ersten Samen gepflanzt.",
+      "it": "Hai piantato il tuo primo seme."
     },
     {
       "issue": "garden-demo",
@@ -5915,17 +5915,17 @@
       "create": true,
       "comment": "Garden demo line under the seed title; %lld is how many days of check-ins the sample shows (60) [standard]",
       "en": {
-        "one": "See what %lld day of check-ins grows.",
-        "other": "See what %lld days of check-ins grow."
+        "one": "Here’s what %lld day of check-ins grows.",
+        "other": "Here’s what %lld days of check-ins grow."
       },
       "de": {
-        "one": "Sieh, was aus %lld Tag voller Häkchen wächst.",
-        "other": "Sieh, was aus %lld Tagen voller Häkchen wächst."
+        "one": "Das wächst aus %lld Tag voller Häkchen.",
+        "other": "Das wächst aus %lld Tagen voller Häkchen."
       },
       "it": {
-        "many": "Guarda cosa fanno crescere %lld giorni di conferme.",
-        "one": "Guarda cosa fa crescere %lld giorno di conferme.",
-        "other": "Guarda cosa fanno crescere %lld giorni di conferme."
+        "many": "Ecco cosa fanno crescere %lld giorni di conferme.",
+        "one": "Ecco cosa fa crescere %lld giorno di conferme.",
+        "other": "Ecco cosa fanno crescere %lld giorni di conferme."
       }
     },
     {
@@ -5954,9 +5954,9 @@
       "key": "onboarding.garden_demo.playing.body",
       "create": true,
       "comment": "Garden demo line while the sample garden grows by itself [standard]",
-      "en": "Keep checking in. It keeps growing.",
-      "de": "Bleib dran. Dein Garten wächst weiter.",
-      "it": "Continua a confermare. Il giardino continua a crescere."
+      "en": "Keep checking in and watch it grow.",
+      "de": "Hak weiter ab und sieh ihm beim Wachsen zu.",
+      "it": "Continua a confermare e guardalo crescere."
     },
     {
       "issue": "garden-demo",
@@ -6171,9 +6171,9 @@
       "key": "notification.plan_end.ended.body",
       "create": true,
       "comment": "Push when a paid Pillie Plus plan set not to renew is about to end or has ended. %@ is her reminder time, e.g. 9:00 PM.",
-      "en": "Your %@ reminder is off now. Tap to turn it back on.",
-      "de": "Deine Erinnerung um %@ ist jetzt aus. Tippe, um sie wieder einzuschalten.",
-      "it": "Il tuo promemoria delle %@ ora è disattivato. Tocca per riattivarlo."
+      "en": "Your %@ reminder is off now. One tap brings it back.",
+      "de": "Deine Erinnerung um %@ ist jetzt aus. Ein Tippen, und sie ist zurück.",
+      "it": "Il tuo promemoria delle %@ ora è disattivato. Basta un tocco per riattivarlo."
     },
     {
       "issue": "plan-end",

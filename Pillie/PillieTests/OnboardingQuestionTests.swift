@@ -89,7 +89,7 @@ struct OnboardingQuestionTests {
         let question = OnboardingQuestion.painPoints(locale: english)
         #expect(question.title == "What’s in the way?")
         #expect(question.answering == .pickSeveral(continueTitle: "Continue"))
-        #expect(question.footer == "Pick the kinds of apps, or specific ones, that usually pull you away.")
+        #expect(question.footer == "Pick the apps, or kinds of apps, that always pull you in.")
         #expect(question.choices.map(\.id) == DistractionChoice.allCases)
         #expect(question.choices.first?.title == "TikTok")
     }
@@ -97,17 +97,17 @@ struct OnboardingQuestionTests {
     @Test func goalAsksWhatWouldHelpMostWithTheSixOutcomes() {
         let question = OnboardingQuestion.goal(locale: english)
         #expect(question.title == "What would help most?")
-        #expect(question.subtitle == "Choose what you want from Pillie.")
+        #expect(question.subtitle == "What do you want Pillie to do for you?")
         #expect(question.answering == .tapAndGo)
         #expect(question.choices.map(\.title) == [
             "Less stress", "Fewer interruptions", "More reassurance",
-            "Peace of mind", "Confidence it’s done", "A simpler routine",
+            "Peace of mind", "Knowing it’s done", "A simpler routine",
         ])
     }
 
     @Test func methodOffersEveryMethodWithItsIconAndDescriptor() {
         let question = OnboardingQuestion.method(locale: english)
-        #expect(question.title == "Pick your method.")
+        #expect(question.title == "What’s your method?")
         #expect(question.choices.map(\.id) == [.pill, .patch, .ring])
         #expect(question.choices.map(\.icon?.imageName) == ["MethodIconPill", "MethodIconPatch", "MethodIconRing"])
         #expect(question.choices.map(\.subtitle) == [
@@ -118,7 +118,7 @@ struct OnboardingQuestionTests {
     @Test func riskWindowIsItsOwnTapAndGoQuestion() {
         let question = OnboardingQuestion.riskWindow(locale: english)
         #expect(question.title == "When do you usually take it?")
-        #expect(question.subtitle == "Just a rough sense. You can change this later.")
+        #expect(question.subtitle == "Just a rough idea. You can change it later.")
         #expect(question.choices.map(\.title) == [
             "Right after the reminder", "A few minutes later", "Later in the day", "It varies",
         ])
@@ -127,7 +127,7 @@ struct OnboardingQuestionTests {
 
     @Test func acquisitionSourceKeepsNotNowAndItsCardIdentifiers() {
         let question = OnboardingQuestion.acquisitionSource(locale: english)
-        #expect(question.title == "Where did you find Pillie?")
+        #expect(question.title == "How’d you find Pillie?")
         #expect(question.skipTitle == "Not now")
         #expect(question.answering == .tapAndGo)
         #expect(question.choices.map { question.cardIdentifier($0.id) } == [
@@ -142,7 +142,7 @@ struct OnboardingQuestionTests {
     @Test func missFeelingReassuresWithMildAnswersFirst() {
         let question = OnboardingQuestion.missFeeling(locale: english)
         #expect(question.title == "How does forgetting feel?")
-        #expect(question.subtitle == "It happens. There’s no wrong answer.")
+        #expect(question.subtitle == "It happens to everyone. No wrong answers here.")
         #expect(question.answering == .tapAndGo)
         #expect(question.choices.map(\.id) == MissFeeling.allCases)
         #expect(question.choices.map(\.title) == [

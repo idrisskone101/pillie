@@ -177,7 +177,7 @@ struct PlanEndPlannerTests {
         #expect(PlanEndNoticeCopy.title(for: warning, calendar: calendar, locale: english) == "Your Pillie Plus ends on Saturday")
         #expect(PlanEndNoticeCopy.body(for: warning, locale: english) == "Your daily reminders stop then. Tap to keep them.")
         #expect(PlanEndNoticeCopy.title(for: reminderOnly, calendar: calendar, locale: english) == "Your Pillie Plus ended today")
-        #expect(PlanEndNoticeCopy.body(for: reminderOnly, locale: english) == "Your \(time) reminder is off now. Tap to turn it back on.")
+        #expect(PlanEndNoticeCopy.body(for: reminderOnly, locale: english) == "Your \(time) reminder is off now. One tap brings it back.")
         #expect(
             PlanEndNoticeCopy.body(for: blocker, locale: english)
                 == "Pillie Plus ended, so your reminder and app lock are off. Tap to turn both back on."

@@ -8,7 +8,7 @@ openurl pillie://debug/trial-end-paywall?success=annual&lang=en
 wait id paywallSuccessTitle 25
 sleep 1.5
 record stop
-wait text "Pillie Plus is on again." 5
+wait text "Pillie Plus is back on. Hi again." 5
 expect text "a year, renews"
 expect text "Back on now"
 expect text "Follow-up reminders"
@@ -45,7 +45,7 @@ launch
 wait text Today 15
 openurl pillie://debug/honest-paywall?board=duringTrial&success=lifetime&lang=en
 wait text "Paid once." 25
-expect text "Pillie Plus is on."
+expect text "Pillie Plus is on. Welcome in."
 expect text "Included in Plus"
 expect label Garden
 expect-not id paywallPlusRows

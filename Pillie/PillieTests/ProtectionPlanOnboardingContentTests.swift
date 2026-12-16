@@ -43,8 +43,8 @@ final class ProtectionPlanOnboardingContentTests: XCTestCase {
     func testDiagnosisContentUsesAnalyzeThenVerifyCopyNotAClinicalReadout() {
         let content = ProtectionPlanDiagnosisContent.localized(locale: english)
         XCTAssertEqual(content.eyebrow, "Next")
-        XCTAssertEqual(content.analyzingTitle, "Your reminder plan")
-        XCTAssertEqual(content.analyzingSubtitle, "Based on the routine you picked.")
+        XCTAssertEqual(content.analyzingTitle, "Your plan, ready to go")
+        XCTAssertEqual(content.analyzingSubtitle, "Built around your routine.")
         XCTAssertEqual(content.protectedAppsHeader, "Apps to pause")
         XCTAssertEqual(content.primaryCTA, "Continue")
         // The word "diagnosis" must never reach the user — the screen reveals a plan.
@@ -94,14 +94,14 @@ final class ProtectionPlanOnboardingContentTests: XCTestCase {
         XCTAssertEqual(content.eyebrow, "So funktioniert’s")
         XCTAssertEqual(
             content.headline,
-            "Deine Apps sind wieder offen, sobald du abhakst."
+            "Deine Apps sind in der Sekunde wieder offen, in der du abhakst."
         )
         XCTAssertEqual(
             content.steps.map { [$0.phase, $0.title, $0.detail] },
             [
-                ["Erinnerung", "Deine Erinnerung klingelt", "Eine sanfte Erinnerung zur gewählten Zeit."],
-                ["App-Sperre", "Ablenkende Apps pausieren", "Die Apps, die du gewählt hast, bleiben pausiert, bis du abhakst."],
-                ["Abhaken", "Zum Abhaken tippen", "Deine Apps sind sofort wieder offen."],
+                ["Erinnerung", "Deine Erinnerung klingelt", "Eine sanfte Erinnerung zu der Zeit, die du gewählt hast."],
+                ["App-Sperre", "Apps pausieren, die dich ablenken", "Die Apps, die du gewählt hast, bleiben pausiert, bis du abhakst."],
+                ["Abhaken", "Zum Abhaken tippen", "Deine Apps sind sofort zurück."],
             ]
         )
         XCTAssertEqual(content.lockedLabel, "Pausiert")
@@ -119,7 +119,7 @@ final class ProtectionPlanOnboardingContentTests: XCTestCase {
         XCTAssertEqual(content.footer, "Teil deines Pillie-Erinnerungsplans.")
         XCTAssertEqual(
             content.unlockedConfirmation,
-            "Erledigt. Deine Apps sind wieder offen."
+            "Erledigt. Deine Apps gehören wieder dir."
         )
         XCTAssertEqual(
             content.replayAccessibilityHint,

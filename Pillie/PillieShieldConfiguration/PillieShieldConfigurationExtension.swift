@@ -39,7 +39,7 @@ final class PillieShieldConfigurationExtension: ShieldConfigurationDataSource {
         makeShieldConfiguration(blocked: webDomain.domain)
     }
 
-    /// "Instagram will be right here." when the system gives a name, else "This app will be right here."
+    /// "Instagram isn’t going anywhere." when the system gives a name, else "This app isn’t going anywhere."
     private nonisolated func waitingLine(blocked name: String?) -> String {
         guard let name = name?.trimmingCharacters(in: .whitespacesAndNewlines), !name.isEmpty else {
             return localized("shield.secondary")
