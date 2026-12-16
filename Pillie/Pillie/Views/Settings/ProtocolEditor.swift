@@ -293,7 +293,7 @@ struct ProtocolEditor: View {
         )
         StreakChangeReport.record(store, reason: .packChange)
         if draft.logsToday {
-            store.markTodayAsTaken()
+            store.markTodayAsTakenAtSetup()
             StreakChangeReport.record(store, reason: .logged)
         }
         ProductAnalyticsTelemetry.live.protocolChangeSaved()

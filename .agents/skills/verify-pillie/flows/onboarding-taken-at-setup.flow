@@ -1,0 +1,67 @@
+# Setup is not a check-in. She installs at 6:03 PM Toronto, picks pill 12 with "Yes, I took
+# it" and an 8 AM reminder. Home reads pill 12 taken with no "Taken 10 h late" chip, because
+# only a check-in in the app can read late. Then a check-in on a pack set up after that
+# morning's reminder (the "Not yet" path) reads on time too, as the amber state already did.
+fresh
+launch
+wait text "Get started" 15
+openurl pillie://debug/missed-dose?switch=on
+openurl pillie://debug/fixed-now?at=2026-12-15T23:03:00Z
+openurl pillie://debug/onboarding-question?step=method&lang=en
+wait text "Pick your method." 15
+tap --id method.pill
+
+wait text "Tap the pill you’re on today."
+tap --id packTile.12
+wait id todayPillQuestion
+tap --id todayPillYes
+wait id todayPillLogged
+shot today-pill-taken
+tap --id protectionPlanPrimaryCTA
+
+wait text "Pick a time."
+tap --label Morning
+shot reminder-morning
+tap --id protectionPlanPrimaryCTA
+tap --label Allow  # iOS notification permission alert
+
+wait text "When do you usually take it?" 15
+openurl pillie://debug/plus-home?lang=en
+wait text "Pill 12 of 28" 15
+sleep 1
+expect-not id missedDoseChip
+expect-not id homePackLateInfo
+shot home-taken-at-setup
+
+# "Not yet" on a fresh setup after the reminder, then a real check-in on Home.
+fresh
+launch
+wait text "Get started" 15
+openurl pillie://debug/missed-dose?switch=on
+openurl pillie://debug/fixed-now?at=2026-12-15T23:03:00Z
+openurl pillie://debug/onboarding-question?step=method&lang=en
+wait text "Pick your method." 15
+tap --id method.pill
+wait text "Tap the pill you’re on today."
+tap --id packTile.12
+wait id todayPillQuestion
+tap --id todayPillNotYet
+tap --id protectionPlanPrimaryCTA
+wait text "Pick a time."
+tap --label Morning
+tap --id protectionPlanPrimaryCTA
+tap --label Allow  # iOS notification permission alert
+wait text "When do you usually take it?" 15
+openurl pillie://debug/plus-home?lang=en
+wait text "Pill 12 of 28" 15
+expect-not id missedDoseChip
+shot home-not-yet
+tap --id homeTakeButton
+wait id shakeTapToConfirmFallback 15
+tap --id shakeTapToConfirmFallback
+wait text "Undo" 15
+sleep 2
+expect-not id missedDoseChip
+shot home-checked-in-after-setup
+
+openurl pillie://debug/fixed-now?at=off

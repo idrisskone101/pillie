@@ -207,6 +207,12 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   "Over 3 hours late" / "Checked in 3 hours late". No line on a day the time zone changed, or when the
   check-in came from before ENG-313. Every pill, patch and ring task follows
   the rule. With the switch off, late starts at the reminder as it does today.
+- `onboarding-taken-at-setup`: only a check-in in the app (Home, shake to take,
+  the reminder's Complete) can read "Taken N h late". "Yes, I took it" in
+  onboarding or in Settings' pack setup marks the dose taken with no check-in
+  time, so Home shows pill 12 taken with no `#missedDoseChip`. A check-in on the
+  first day of a pack set up after that day's reminder has no lateness either,
+  as the amber state already skips that day.
 
 ## How to get to it (user POV)
 
@@ -359,6 +365,10 @@ The state is one value, `HomeScreenState` (`Views/Home/HomeScreenTypes.swift`).
   "Over 3 hours late". The line opens the page as "Your pill". A check-in at
   3 h turns the card sage and keeps "Checked in 3 hours late"; past midnight
   the line is gone. Ends with the switch and the clock off.
+- `flows/onboarding-taken-at-setup.flow` — onboarding at 6:03 PM Toronto on
+  an 8 AM reminder: pill 12 with "Yes, I took it" lands on Home taken with no
+  `#missedDoseChip`. A second install answers "Not yet", then checks in on
+  Home, and still no chip. Ends with the clock off.
 - `flows/today-blocking-card-return.flow` — on a Plus patch routine, the X
   hides the blocking card, a late change one live day on (`/fixed-now`)
   brings it back, and after a second X a missed change and a later late

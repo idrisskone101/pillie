@@ -359,6 +359,7 @@ struct CycleTaskAnswerTests {
 
             #expect(store.statusForDate(day("2026-10-08")) == .taken)
             #expect(store.missedDoseAnswer(on: day("2026-10-08")) == .saidTaken)
+            #expect(store.checkIn(on: day("2026-10-08")) == nil)
             #expect(store.scheduleSnapshot(for: day("2026-10-09"))?.isLapsedWear == false)
             #expect(store.scheduleSnapshot(for: day("2026-10-09"))?.isWornDay == true)
         }

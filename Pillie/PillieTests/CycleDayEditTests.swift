@@ -124,6 +124,19 @@ final class CycleDayEditTests: XCTestCase {
         XCTAssertEqual(store.checkInLateness(on: day("2026-10-01"))?.hours, 0)
     }
 
+    /// Taken at setup, then the cycle day is fixed in Settings: still no check-in time to be late from.
+    func testChangingTheCycleDayAfterSetupInventsNoCheckIn() throws {
+        let store = try makeStore(now: "2026-10-01", hour: 20, startDate: "2026-09-24")
+        store.markTodayAsTakenAtSetup()
+        XCTAssertNil(store.checkIn(on: day("2026-10-01")))
+
+        setNow("2026-10-01", hour: 21, store: store)
+        store.updateCycleDay(store.currentDayIndex + 3)
+
+        XCTAssertTrue(store.isTodayTaken)
+        XCTAssertNil(store.checkIn(on: day("2026-10-01")))
+    }
+
     func testSavingTheSameCycleDayKeepsTheStreak() throws {
         let store = try makeStore(now: "2026-10-01", hour: 12, startDate: "2026-09-24")
         log(store, from: "2026-09-24", through: "2026-09-30")
