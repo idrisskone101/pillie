@@ -103,24 +103,25 @@ struct ContentView: View {
           ) {
 	        case .welcome, .analyticsConsent, .productDemo, .plusBlockingDemo:
 	          // Retired. The intro shell owns raw steps 0 and 1, and `visibleStep`
-	          // resumes the two legacy demo steps on `.painPoints`, so these arms
+	          // resumes the two legacy demo steps on the first question, so these arms
 	          // only keep the switch exhaustive.
 	          Color.clear
 
-	        case .reviewPrompt:
-	          // Retired step: `visibleStep` migrates it forward to `.painPoints`, so
-	          // this arm only exists to keep the switch exhaustive and is never shown.
+	        case .reviewPrompt, .missFrequency, .missFeeling, .goal, .riskWindow:
+	          // Retired steps: `visibleStep` migrates them forward, so this arm only
+	          // exists to keep the switch exhaustive and is never shown.
 	          Color.clear
 
-	        case .missFrequency:
+	        case .reason:
 	          OnboardingQuestionView(
-	            question: .missFrequency(),
-	            progress: ProtectionPlanProgressIndex.progress(for: .missFrequency),
-	            picked: store.missFrequency.map { [$0] } ?? [],
-	            onBack: { goBack(from: .missFrequency) },
+	            question: .reason(),
+	            progress: ProtectionPlanProgressIndex.progress(for: .reason),
+	            picked: protectionPlanModel.reason.map { [$0] } ?? [],
+	            onBack: { goBack(from: .reason) },
 	            onAnswer: { picked in
-	              store.missFrequency = picked.first
-	              advanceAfterChoice(from: .missFrequency)
+	              guard let reason = picked.first else { return }
+	              protectionPlanModel.commit(.reason(reason))
+	              advanceAfterChoice(from: .reason)
 	            }
 	          )
           .transition(
@@ -136,7 +137,7 @@ struct ContentView: View {
 	            picked: protectionPlanModel.distractionChoices,
 	            onBack: { goBack(from: .painPoints) },
 	            onAnswer: { picked in
-	              protectionPlanModel.recordDistractionChoices(picked)
+	              protectionPlanModel.commit(.pulls(picked))
 	              ProductAnalyticsTelemetry.live.onboardingDistractionChoicesCompleted()
 	              continueSetupStep(from: .painPoints)
 	            }
@@ -147,15 +148,16 @@ struct ContentView: View {
               removal: .move(edge: .trailing)
             ))
 
-	        case .missFeeling:
+	        case .reminderReaction:
 	          OnboardingQuestionView(
-	            question: .missFeeling(),
-	            progress: ProtectionPlanProgressIndex.progress(for: .missFeeling),
-	            picked: protectionPlanModel.missFeeling.map { [$0] } ?? [],
-	            onBack: { goBack(from: .missFeeling) },
+	            question: .reminderReaction(),
+	            progress: ProtectionPlanProgressIndex.progress(for: .reminderReaction),
+	            picked: protectionPlanModel.reminderReaction.map { [$0] } ?? [],
+	            onBack: { goBack(from: .reminderReaction) },
 	            onAnswer: { picked in
-	              protectionPlanModel.recordMissFeeling(picked.first)
-	              advanceAfterChoice(from: .missFeeling)
+	              guard let reaction = picked.first else { return }
+	              protectionPlanModel.commit(.reminderReaction(reaction))
+	              advanceAfterChoice(from: .reminderReaction)
 	            }
 	          )
           .transition(
@@ -164,16 +166,16 @@ struct ContentView: View {
               removal: .move(edge: .trailing)
             ))
 
-	        case .goal:
+	        case .helpPick:
 	          OnboardingQuestionView(
-	            question: .goal(),
-	            progress: ProtectionPlanProgressIndex.progress(for: .goal),
-	            picked: protectionPlanModel.delayConsequence.map { [$0] } ?? [],
-	            onBack: { goBack(from: .goal) },
+	            question: .helpPick(),
+	            progress: ProtectionPlanProgressIndex.progress(for: .helpPick),
+	            picked: protectionPlanModel.help.map { [$0] } ?? [],
+	            onBack: { goBack(from: .helpPick) },
 	            onAnswer: { picked in
-	              protectionPlanModel.recordDelayConsequence(picked.first)
-	              ProductAnalyticsTelemetry.live.onboardingDelayConsequenceCompleted()
-	              advanceAfterChoice(from: .goal)
+	              guard let help = picked.first else { return }
+	              protectionPlanModel.commit(.help(help))
+	              advanceAfterChoice(from: .helpPick)
 	            }
 	          )
           .transition(
@@ -244,23 +246,6 @@ struct ContentView: View {
                 // animation. (Returning from app blocking keeps the flag set and skips it.)
                 protectionPlanModel.hasRevealedDiagnosisPlan = false
                 continueSetupStep(from: .reminderTime)
-	            }
-	          )
-          .transition(
-            .asymmetric(
-              insertion: .move(edge: .trailing),
-              removal: .move(edge: .trailing)
-            ))
-
-	        case .riskWindow:
-	          OnboardingQuestionView(
-	            question: .riskWindow(),
-	            progress: ProtectionPlanProgressIndex.progress(for: .riskWindow),
-	            picked: protectionPlanModel.riskWindow.map { [$0] } ?? [],
-	            onBack: { goBack(from: .riskWindow) },
-	            onAnswer: { picked in
-	              protectionPlanModel.recordRiskWindow(picked.first)
-	              advanceAfterChoice(from: .riskWindow)
 	            }
 	          )
           .transition(
@@ -840,6 +825,7 @@ struct ContentView: View {
         } else {
           BlockingRehearsalView(
             distractionChoices: protectionPlanModel.distractionChoices,
+            gardenLeads: protectionPlanModel.help?.leadsWithGarden ?? false,
             isCovered: isLoading,
             onBack: backFromAppBlocking,
             onContinue: continueFromAppBlocking,

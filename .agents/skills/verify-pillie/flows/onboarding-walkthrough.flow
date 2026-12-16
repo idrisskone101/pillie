@@ -3,7 +3,7 @@
 # dozen-plus onboarding states, each proved with a wait + shot.
 #
 # Welcome (ProtectionPlanWelcomeView) hands off to the first question,
-# missFrequency. The seven question screens are OnboardingQuestionView. A
+# reason. The question screens are OnboardingQuestionView. A
 # tap-and-go question has no Continue: one tap on a card (id
 # `<question>.<rawValue>`) picks it and moves on after a short hold, so the flow
 # waits on the next screen's title. painPoints picks several and keeps
@@ -32,30 +32,33 @@ wait id protectionPlanPrimaryCTA
 shot welcome
 tap --id protectionPlanPrimaryCTA
 
-# missFrequency, tap and go. Cards: missFrequency.<MissFrequency rawValue>.
-wait text "How often do you forget?"
+# reason, "So, what brings you here?", tap and go. Cards: reason.<OnboardingReason rawValue>.
+wait text "So, what brings you here?"
 expect-not id protectionPlanPrimaryCTA
-shot miss-frequency
-tap --id missFrequency.sometimes
+shot reason
+tap --id reason.forget
 
-# painPoints, pick several: checkbox cards, the helper line, and Continue once
-# anything is picked.
-wait text "What’s in the way?"
+# painPoints, pick several: seven checkbox cards (no Other), Continue once
+# anything is picked. Instagram becomes the practice run's featured app.
+wait text "What pulls you away?"
+expect-not id painPoints.other
+wait text "The group chat"
 shot pain-points
 tap --id painPoints.instagram
 tap --id painPoints.snooze
 shot pain-points-picked
 tap --id protectionPlanPrimaryCTA
 
-# missFeeling, the new question. Mild answers first.
-wait text "How does forgetting feel?"
-shot miss-feeling
-tap --id missFeeling.notMuch
+# reminderReaction, "Your reminder rings. Then what?", tap and go.
+wait text "Your reminder rings. Then what?"
+shot reminder-reaction
+tap --id reminderReaction.swipe
 
-# goal, "What would help most?" on its own screen again.
-wait text "What would help most?"
-shot goal
-tap --id goal.dontCare
+# helpPick, "How can Pillie help you?", tap and go. Pausing apps leads the plan
+# and keeps the practice run first.
+wait text "How can Pillie help you?"
+shot help-pick
+tap --id helpPick.pauseApps
 
 # method: no card is preselected on a first visit.
 wait text "Pick your method."
@@ -89,24 +92,22 @@ shot reminder-time
 tap --id protectionPlanPrimaryCTA
 tap --label Allow  # UNVERIFIED: iOS system notification-permission alert, not Pillie copy
 
-# riskWindow, tap and go, now right after the reminder time.
-wait text "When do you usually take it?" 15
-shot risk-window
-tap --id riskWindow.rightAfterAlarm
-
 # reminderPlan — ProtectionPlanDiagnosisView. The CTA is held back until the
 # analyze-then-reveal beat finishes (ProtectionPlanDiagnosisView.swift:100-119),
 # so wait on the id with a longer timeout, not the title (present during the
 # analyzing beat too). Its real CTA lands directly on appBlocking
 # (OnboardingFlow.nextStep(after: .reminderPlan)); trialGranted is not in
-# between; see the header comment.
+# between; see the header comment. Her "Pause my apps" pick leads the plan.
+wait id reminderPlanPoint.0 15
+expect text "The apps you pick pause after a reminder. They come back when you check in."
 wait id protectionPlanPrimaryCTA 15
 shot reminder-plan
 tap --id protectionPlanPrimaryCTA
 
 # appBlocking, beat 1: the reminder lands on the mini Home Screen and waits
-# until she taps the featured app (TikTok, the distraction picked above).
+# until she taps the featured app (Instagram, her first app picked above).
 wait id blockingRehearsalBanner 15
+expect text "Instagram"
 sleep 6  # past the 3.5 s the beat used to play itself after
 expect id blockingRehearsalFeaturedApp
 expect-not id blockingRehearsalPauseCard

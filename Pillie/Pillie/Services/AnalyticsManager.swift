@@ -404,6 +404,20 @@ final class AnalyticsManager: AnalyticsTracking {
 
     capture(event, payload: payload)
   }
+  func track(
+    _ event: AnalyticsEvent,
+    onboardingAnswer: OnboardingAnswer,
+    isPlus: Bool?
+  ) {
+    let payload = AnalyticsPayload(
+      .source(.onboarding),
+      .isPlus(isPlus),
+      .onboardingAnswer(onboardingAnswer)
+    )
+
+    capture(event, payload: payload, source: .onboarding)
+  }
+
 
   func track(
     _ event: AnalyticsEvent,
@@ -927,6 +941,12 @@ protocol AnalyticsTracking {
     isPlus: Bool?
   )
 
+  func track(
+    _ event: AnalyticsEvent,
+    onboardingAnswer: OnboardingAnswer,
+    isPlus: Bool?
+  )
+
   /// Apple's review prompt asked at one of the review ask's moments (ADR 0010).
   func track(
     _ event: AnalyticsEvent,
@@ -1048,6 +1068,14 @@ extension AnalyticsTracking {
     isPlus: Bool?
   ) {
     trackLegacy(event, isPlus: isPlus)
+  }
+
+  func track(
+    _ event: AnalyticsEvent,
+    onboardingAnswer: OnboardingAnswer,
+    isPlus: Bool?
+  ) {
+    trackLegacy(event, source: .onboarding, step: onboardingAnswer.step, isPlus: isPlus)
   }
 
   func track(
@@ -1433,6 +1461,9 @@ enum AnalyticsEvent: String, CaseIterable {
   /// Onboarding's "did you take today's?" answer. Carries `answer`
   /// (taken | not_yet) and `reminder_passed`.
   case onboardingTodayAnswer = "onboarding_today_answer"
+  /// One answer to an onboarding question. Carries the question's `step` and
+  /// `answer`, and `$set`s `onboarding_<step>` on the person.
+  case onboardingQuestionAnswered = "onboarding_question_answered"
   /// Today first showed the "First reminder" state with its "Took it" chip.
   /// Recorded once per install.
   case firstReminderStateShown = "first_reminder_state_shown"
@@ -1572,10 +1603,12 @@ enum AnalyticsStep: String {
   case reviewPrompt = "review_prompt"
   case painPoints = "pain_points"
   case distractionChoices = "distraction_choices"
-  case delayConsequence = "delay_consequence"
   case goal
   case missFrequency = "miss_frequency"
   case missFeeling = "miss_feeling"
+  case reason
+  case reminderReaction = "reminder_reaction"
+  case helpPick = "help_pick"
   case riskWindow = "risk_window"
   case draftBlockedApps = "draft_blocked_apps"
   case acquisitionSource = "acquisition_source"
@@ -1664,6 +1697,8 @@ struct AnalyticsPayload {
         field.write(into: &properties)
       case .gardenPerson(let person?):
         properties.merge(person.personProperties) { $1 }
+      case .onboardingAnswer(let answer?):
+        properties[answer.personProperty] = .string(answer.value)
       default:
         break
       }
@@ -1714,6 +1749,8 @@ enum AnalyticsField {
   case plusSetupAction(AnalyticsPlusSetupAction?)
   case completedCount(Int?)
   case todayAnswer(TodayPillPick.Answer?)
+  /// Writes `step` and `answer`; also `$set` on the person, see `AnalyticsPayload.personProperties`.
+  case onboardingAnswer(OnboardingAnswer?)
   case reminderPassed(Bool?)
   case streakChange(StreakChangeReport.Change?)
   case reviewMoment(ReviewAsk.Moment?)
@@ -1778,6 +1815,9 @@ enum AnalyticsField {
     case .completedCount(let count): set("completed_count", count)
     case .todayAnswer(let answer):
       set("answer", answer.map { $0 == .taken ? "taken" : "not_yet" })
+    case .onboardingAnswer(let answer):
+      set("step", answer?.step.rawValue)
+      set("answer", answer?.value)
     case .reminderPassed(let passed): set("reminder_passed", passed)
     case .streakChange(let change):
       set("from", change?.from)

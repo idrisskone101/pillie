@@ -24,7 +24,8 @@ struct ProtectionPlanDiagnosis: Equatable {
     let method: ContraceptiveMethod
     /// Pre-formatted Due Action Time, e.g. "8:00 AM".
     let dueActionTimeText: String
-    let riskWindow: RiskWindow?
+    /// What she wants most from Pillie. Its line leads the plan.
+    let help: OnboardingHelp?
     /// Extra committed answers, surfaced as "we read your answers" chips during the
     /// analyzing beat. They reflect the user's own selections — never invented.
     let distractionChoices: Set<DistractionChoice>
@@ -35,7 +36,7 @@ struct ProtectionPlanDiagnosis: Equatable {
         protectedApps: [DistractionApp],
         method: ContraceptiveMethod,
         dueActionTimeText: String,
-        riskWindow: RiskWindow?,
+        help: OnboardingHelp?,
         distractionChoices: Set<DistractionChoice> = [],
         locale: Locale = PillieLocalization.appLocale
     ) {
@@ -43,7 +44,7 @@ struct ProtectionPlanDiagnosis: Equatable {
         self.protectedApps = protectedApps
         self.method = method
         self.dueActionTimeText = dueActionTimeText
-        self.riskWindow = riskWindow
+        self.help = help
         self.distractionChoices = distractionChoices
         self.locale = locale
     }
@@ -103,11 +104,10 @@ struct ProtectionPlanDiagnosis: Equatable {
 
     /// The signals Pillie "detected" from the calibration, shown as chips during the
     /// analyzing beat. Drawn from the user's own answers — the primary distraction,
-    /// Due Action Time, risk window, and their specific habits — so the plan reads as
+    /// Due Action Time, and their specific habits — so the plan reads as
     /// built from what they told us. Deduped and capped so the scan stays readable.
     var detectedSignals: [String] {
         var raw: [String] = [mainRiskValue, windowValue]
-        if let riskWindow { raw.append(riskWindow.localizedTitle(locale: locale)) }
         raw.append(contentsOf: distractionChoices.map { $0.localizedTitle(locale: locale) })
 
         var seen = Set<String>()
@@ -118,15 +118,18 @@ struct ProtectionPlanDiagnosis: Equatable {
         return Array(unique.prefix(6))
     }
 
-    /// What the plan *does*, in Pillie's voice: warm and plain-spoken. The same three
-    /// lines for everyone, free of fake stats, specific app names (no trademark snags),
-    /// em dashes, and mechanism claims the app doesn't honor.
+    /// What the plan *does*, in Pillie's voice: warm and plain-spoken, free of fake
+    /// stats, specific app names (no trademark snags), em dashes, and mechanism claims
+    /// the app doesn't honor. Her pick from "How can Pillie help you?" leads, once.
     var strategyPoints: [String] {
-        [
+        let points = [
+            help?.planLead(locale: locale),
             PillieLocalization.string("onboarding.plan.subtitle", locale: locale),
             PillieLocalization.string("onboarding.blocking_setup.subtitle", locale: locale),
             PillieLocalization.string("onboarding.plan.disclaimer", locale: locale),
-        ]
+        ].compactMap { $0 }
+        var seen = Set<String>()
+        return points.filter { seen.insert($0).inserted }
     }
 
     /// Honest framing: this is an editable draft, not a committed configuration.

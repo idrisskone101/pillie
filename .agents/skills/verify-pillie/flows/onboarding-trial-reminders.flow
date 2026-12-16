@@ -24,18 +24,18 @@ wait id protectionPlanPrimaryCTA
 shot welcome
 tap --id protectionPlanPrimaryCTA
 
-wait text "How often do you forget?"
-tap --id missFrequency.rarely
+wait text "So, what brings you here?"
+tap --id reason.forget
 
-wait text "What’s in the way?"
+wait text "What pulls you away?"
 tap --id painPoints.tiktok
 tap --id protectionPlanPrimaryCTA
 
-wait text "How does forgetting feel?"
-tap --id missFeeling.notMuch
+wait text "Your reminder rings. Then what?"
+tap --id reminderReaction.rightAway
 
-wait text "What would help most?"
-tap --id goal.dontCare
+wait text "How can Pillie help you?"
+tap --id helpPick.keepRinging
 
 wait text "Pick your method."
 tap --id method.pill
@@ -53,8 +53,7 @@ wait text "Pill 12 · taken"
 tap --id protectionPlanPrimaryCTA
 tap --label Allow  # iOS notification permission alert
 
-wait text "When do you usually take it?" 15
-tap --id riskWindow.rightAfterAlarm
+wait id reminderPlanPoint.0 15
 wait id protectionPlanPrimaryCTA 15
 tap --id protectionPlanPrimaryCTA
 

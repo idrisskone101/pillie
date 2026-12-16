@@ -2,9 +2,9 @@
 //  ProtectionPlanQuestionAnswersTests.swift
 //  PillieTests
 //
-//  Covers the first plan-question slice (#75): the new Distraction Choice and
-//  Delay Consequence answer models plus the committed-answer behavior of the
-//  Protection Plan Onboarding value core — selection semantics, persistence, and
+//  Covers the onboarding question answers: the Distraction Choice model plus the
+//  committed reason, pulls, reminder reaction and help answers on the Protection
+//  Plan Onboarding value core — selection semantics, persistence, and
 //  back-navigation restore. Value types only, so there is no main-actor
 //  `@Observable` deinit hazard in the test host.
 //
@@ -40,7 +40,7 @@ final class ProtectionPlanQuestionAnswersTests: XCTestCase {
             titles,
             [
                 "TikTok", "Instagram", "YouTube", "Messages",
-                "I swipe reminders away.", "I’m busy then.", "I just forget.", "Other"
+                "I swipe reminders away", "My days are all over the place", "It just slips my mind", "Other"
             ]
         )
         XCTAssertTrue(DistractionChoice.allCases.contains(.other))
@@ -66,30 +66,14 @@ final class ProtectionPlanQuestionAnswersTests: XCTestCase {
         }
     }
 
-    // MARK: - DelayConsequence (single-select answer)
-
-    func testDelayConsequenceExposesEveryDesignOption() {
-        // Matches the Superdesign "Delay Consequence" draft, in order.
-        let titles = DelayConsequence.allCases.map(\.title)
-        XCTAssertEqual(
-            titles,
-            ["Stressful", "Annoying", "Scary", "I overthink it", "I have to double-check", "I don't care much"]
-        )
-    }
-
-    func testDelayConsequenceRawValuesRoundTripForPersistence() {
-        XCTAssertEqual(DelayConsequence.stressful.rawValue, "stressful")
-        for consequence in DelayConsequence.allCases {
-            XCTAssertEqual(DelayConsequence(rawValue: consequence.rawValue), consequence)
-        }
-    }
-
     // MARK: - Committed answers on the state core
 
-    func testNewStateHasNoCommittedDistractionOrDelayAnswers() {
+    func testNewStateHasNoCommittedAnswers() {
         let state = ProtectionPlanOnboardingState()
+        XCTAssertNil(state.reason)
         XCTAssertTrue(state.distractionChoices.isEmpty)
-        XCTAssertNil(state.delayConsequence)
+        XCTAssertNil(state.reminderReaction)
+        XCTAssertNil(state.help)
     }
 
     func testRecordingDistractionChoicesCommitsTheMultiSelectAnswer() {
@@ -105,32 +89,82 @@ final class ProtectionPlanQuestionAnswersTests: XCTestCase {
         XCTAssertEqual(state.distractionChoices, [.messages])
     }
 
-    func testRecordingDelayConsequenceCommitsTheSingleSelectAnswer() {
+    func testRecordingASingleSelectAnswerKeepsTheLatestPick() {
         var state = ProtectionPlanOnboardingState()
-        state.recordDelayConsequence(.scary)
-        XCTAssertEqual(state.delayConsequence, .scary)
+        state.recordReason(.forget)
+        state.recordReason(.oldApp)
+        state.recordReminderReaction(.swipe)
+        state.recordReminderReaction(.later)
+        state.recordHelp(.streak)
+        state.recordHelp(.garden)
 
-        state.recordDelayConsequence(.annoying)
-        XCTAssertEqual(state.delayConsequence, .annoying, "Delay Consequence is single-select; the latest answer wins.")
+        XCTAssertEqual(state.reason, .oldApp)
+        XCTAssertEqual(state.reminderReaction, .later)
+        XCTAssertEqual(state.help, .garden)
     }
 
     // MARK: - Persistence / interruption
 
     func testCommittedQuestionAnswersSurviveAppInterruption() {
         var state = ProtectionPlanOnboardingState()
-        state.recordDistractionChoices([.youtube, .busy, .other])
-        state.recordDelayConsequence(.overthink)
+        state.recordReason(.doubleCheck)
+        state.recordDistractionChoices([.youtube, .busy])
+        state.recordReminderReaction(.unnoticed)
+        state.recordHelp(.pauseApps)
         ProtectionPlanOnboardingStore.save(state, to: defaults)
 
         let resumed = ProtectionPlanOnboardingStore.load(from: defaults)
-        XCTAssertEqual(resumed.distractionChoices, [.youtube, .busy, .other])
-        XCTAssertEqual(resumed.delayConsequence, .overthink)
+        XCTAssertEqual(resumed.reason, .doubleCheck)
+        XCTAssertEqual(resumed.distractionChoices, [.youtube, .busy])
+        XCTAssertEqual(resumed.reminderReaction, .unnoticed)
+        XCTAssertEqual(resumed.help, .pauseApps)
+    }
+
+    func testAnswersArePersistedAsTheirRawValuesUnderStableKeys() {
+        ProtectionPlanOnboardingStore.save(
+            ProtectionPlanOnboardingState(reason: .new, reminderReaction: .noReminder, help: .keepRinging),
+            to: defaults
+        )
+
+        XCTAssertEqual(defaults.string(forKey: "protectionPlanOnboardingReason"), "new")
+        XCTAssertEqual(defaults.string(forKey: "protectionPlanOnboardingReminderReaction"), "noReminder")
+        XCTAssertEqual(defaults.string(forKey: "protectionPlanOnboardingHelp"), "keepRinging")
+    }
+
+    func testClearingAnAnswerRemovesItsPersistedValue() {
+        var state = ProtectionPlanOnboardingState(reason: .routine, reminderReaction: .rightAway, help: .remindersOnly)
+        ProtectionPlanOnboardingStore.save(state, to: defaults)
+        state.recordReason(nil)
+        state.recordReminderReaction(nil)
+        state.recordHelp(nil)
+        ProtectionPlanOnboardingStore.save(state, to: defaults)
+
+        XCTAssertNil(defaults.object(forKey: ProtectionPlanOnboardingStore.Keys.reason))
+        XCTAssertNil(defaults.object(forKey: ProtectionPlanOnboardingStore.Keys.reminderReaction))
+        XCTAssertNil(defaults.object(forKey: ProtectionPlanOnboardingStore.Keys.help))
+        let loaded = ProtectionPlanOnboardingStore.load(from: defaults)
+        XCTAssertNil(loaded.reason)
+        XCTAssertNil(loaded.reminderReaction)
+        XCTAssertNil(loaded.help)
+    }
+
+    func testUnknownPersistedAnswersLoadAsUnanswered() {
+        defaults.set("bored", forKey: ProtectionPlanOnboardingStore.Keys.reason)
+        defaults.set("panicked", forKey: ProtectionPlanOnboardingStore.Keys.reminderReaction)
+        defaults.set("confetti", forKey: ProtectionPlanOnboardingStore.Keys.help)
+
+        let loaded = ProtectionPlanOnboardingStore.load(from: defaults)
+        XCTAssertNil(loaded.reason)
+        XCTAssertNil(loaded.reminderReaction)
+        XCTAssertNil(loaded.help)
     }
 
     func testFreshDefaultsLoadWithNoCommittedQuestionAnswers() {
         let loaded = ProtectionPlanOnboardingStore.load(from: defaults)
+        XCTAssertNil(loaded.reason)
         XCTAssertTrue(loaded.distractionChoices.isEmpty)
-        XCTAssertNil(loaded.delayConsequence)
+        XCTAssertNil(loaded.reminderReaction)
+        XCTAssertNil(loaded.help)
     }
 
     // MARK: - Back navigation restores committed answers
@@ -140,45 +174,12 @@ final class ProtectionPlanQuestionAnswersTests: XCTestCase {
         // back: the committed answers must still be there to re-seed the screen.
         var state = ProtectionPlanOnboardingState(currentStep: .distractionChoices)
         state.recordDistractionChoices([.instagram, .snooze])
-        state.advance() // -> delayConsequence
-        state.recordDelayConsequence(.doubleCheck)
+        state.advance()
+        state.recordHelp(.streak)
 
         state.goBack() // back to distractionChoices
         XCTAssertEqual(state.currentStep, .distractionChoices)
         XCTAssertEqual(state.distractionChoices, [.instagram, .snooze])
-        XCTAssertEqual(state.delayConsequence, .doubleCheck, "Stepping back must not erase a committed answer.")
-    }
-
-    // MARK: - MissFeeling (single-select answer)
-
-    func testMissFeelingOffersSixAnswersMildFirst() {
-        XCTAssertEqual(
-            MissFeeling.allCases.map(\.rawValue),
-            ["notMuch", "annoying", "stressful", "doubleCheck", "onMyMind", "worry"]
-        )
-    }
-
-    func testMissFeelingSurvivesAppInterruption() {
-        var state = ProtectionPlanOnboardingState()
-        state.recordMissFeeling(.onMyMind)
-        ProtectionPlanOnboardingStore.save(state, to: defaults)
-
-        XCTAssertEqual(defaults.string(forKey: ProtectionPlanOnboardingStore.Keys.missFeeling), "onMyMind")
-        XCTAssertEqual(ProtectionPlanOnboardingStore.load(from: defaults).missFeeling, .onMyMind)
-    }
-
-    func testClearingMissFeelingRemovesThePersistedAnswer() {
-        var state = ProtectionPlanOnboardingState(missFeeling: .worry)
-        ProtectionPlanOnboardingStore.save(state, to: defaults)
-        state.recordMissFeeling(nil)
-        ProtectionPlanOnboardingStore.save(state, to: defaults)
-
-        XCTAssertNil(defaults.object(forKey: ProtectionPlanOnboardingStore.Keys.missFeeling))
-        XCTAssertNil(ProtectionPlanOnboardingStore.load(from: defaults).missFeeling)
-    }
-
-    func testUnknownPersistedMissFeelingLoadsAsUnanswered() {
-        defaults.set("panicked", forKey: ProtectionPlanOnboardingStore.Keys.missFeeling)
-        XCTAssertNil(ProtectionPlanOnboardingStore.load(from: defaults).missFeeling)
+        XCTAssertEqual(state.help, .streak, "Stepping back must not erase a committed answer.")
     }
 }

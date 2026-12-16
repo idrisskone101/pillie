@@ -4,18 +4,18 @@ launch -AppleLanguages "({{lang}})" -AppleLocale {{lang}}
 wait id protectionPlanPrimaryCTA 15
 shot onboarding-01-welcome
 tap --id protectionPlanPrimaryCTA
-wait id missFrequency.rarely 15
-shot onboarding-02-miss-frequency
-tap --id missFrequency.rarely
+wait id reason.forget 15
+shot onboarding-02-reason
+tap --id reason.forget
 wait id painPoints.tiktok 15
 shot onboarding-03-pain-points
 tap --id painPoints.tiktok
 tap --id protectionPlanPrimaryCTA
-wait id missFeeling.notMuch 15
-shot onboarding-04-miss-feeling
-tap --id missFeeling.notMuch
-wait id goal.dontCare 15
-shot onboarding-05-goal
+wait id reminderReaction.rightAway 15
+shot onboarding-04-reminder-reaction
+tap --id reminderReaction.rightAway
+wait id helpPick.garden 15
+shot onboarding-05-help-pick
 fresh
 defaults pillie.appLanguage -string {{lang}}
 defaults onboardingStep -int 9
@@ -41,9 +41,6 @@ wait id sun.max.fill
 shot onboarding-08-reminder-time
 tap --id protectionPlanPrimaryCTA
 tap --label Allow
-wait id riskWindow.rightAfterAlarm 15
-shot onboarding-08-risk-window
-tap --id riskWindow.rightAfterAlarm
 wait id protectionPlanBackButton 15
 wait id sparkles 15
 shot onboarding-09-reminder-plan
