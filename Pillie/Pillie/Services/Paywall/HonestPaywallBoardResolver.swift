@@ -9,67 +9,66 @@ enum HonestPaywallBoardResolver {
     static func resolve(
         access: PlusAccessState,
         entry: PaywallEntryPoint,
-        method: ContraceptiveMethod,
-        design: PaywallDesign,
         trialStats: TrialEndOwnStats?,
+        garden: PaywallGardenSnapshot,
+        assignment: PaywallConceptAssignment = .outsideTest,
+        method: ContraceptiveMethod,
         calendar: Calendar,
         now: Date,
         locale: Locale,
         hardPaywallEnabled: Bool,
-        termsCohort: TrialTermsCohort?
+        termsCohort: TrialTermsCohort?,
+        earlyGift: EarlyGift.Phase? = nil
     ) -> HonestPaywallBoard? {
         guard !access.hasEntitlement else { return nil }
 
+        let cohort = termsCohort
+            ?? access.trialGrantDate.map(HardPaywallPolicy.cohort(forTrialGrantedAt:))
+            ?? .postCutover
+        let terms = HardPaywallPolicy.terms(
+            for: cohort,
+            hardPaywallEnabled: hardPaywallEnabled,
+            earlyGift: earlyGift
+        )
+        // Legacy terms keep today's story: the garden is named only where Plus is the way back to it.
+        let garden = terms == .hardPaywall ? garden : .off
+        let exposure = terms == .hardPaywall ? assignment.offered(in: locale, garden: garden) : nil
+        let concept = exposure?.concept ?? .control
+
         if let clock = access.trialClock, clock.isActive(calendar: calendar, now: now) {
-            let displayedDaysRemaining = clock.displayedDaysRemaining(calendar: calendar, now: now)
-            let layout: HonestPaywallLayout = switch design {
-            case .s3:
-                .s3(HonestPaywallStoryFactory.duringTrial(
-                    displayedDaysRemaining: displayedDaysRemaining,
-                    endsTonight: clock.endsTonight(calendar: calendar, now: now),
+            return HonestPaywallBoard(
+                moment: .duringTrial,
+                story: .duringTrial(ClassicPaywallStoryFactory.duringTrial(
+                    displayedDaysRemaining: clock.displayedDaysRemaining(calendar: calendar, now: now),
+                    garden: garden,
+                    concept: concept,
+                    method: method,
                     locale: locale
-                ))
-            case .classic:
-                .classic(.duringTrial(ClassicPaywallStoryFactory.duringTrial(
-                    displayedDaysRemaining: displayedDaysRemaining,
-                    locale: locale
-                )))
-            }
-            return HonestPaywallBoard(moment: .duringTrial, layout: layout)
+                )),
+                exposure: exposure
+            )
         }
 
         if access.trialGrantDate != nil, Self.showsTrialEndedBoard(entry) {
-            let cohort = termsCohort
-                ?? access.trialGrantDate.map(HardPaywallPolicy.cohort(forTrialGrantedAt:))
-                ?? .postCutover
-            let terms = HardPaywallPolicy.terms(
-                for: cohort,
-                hardPaywallEnabled: hardPaywallEnabled
-            )
-            let layout: HonestPaywallLayout = switch design {
-            case .s3:
-                .s3(HonestPaywallStoryFactory.trialEnded(
-                    terms: terms,
-                    method: method,
-                    locale: locale
-                ))
-            case .classic:
-                .classic(.trialEnded(ClassicPaywallStoryFactory.trialEnded(
+            return HonestPaywallBoard(
+                moment: .trialEnded(terms),
+                story: .trialEnded(ClassicPaywallStoryFactory.trialEnded(
                     stats: trialStats ?? .none,
                     terms: terms,
+                    ending: access.ending(calendar: calendar),
+                    garden: garden,
+                    concept: concept,
+                    method: method,
                     locale: locale
-                )))
-            }
-            return HonestPaywallBoard(moment: .trialEnded(terms), layout: layout)
+                )),
+                exposure: exposure
+            )
         }
 
-        let layout: HonestPaywallLayout = switch design {
-        case .s3:
-            .s3(HonestPaywallStoryFactory.settingsFree(method: method, locale: locale))
-        case .classic:
-            .classic(.settingsFree(ClassicPaywallStoryFactory.settingsFree(locale: locale)))
-        }
-        return HonestPaywallBoard(moment: .settingsFree, layout: layout)
+        return HonestPaywallBoard(
+            moment: .settingsFree,
+            story: .settingsFree(ClassicPaywallStoryFactory.settingsFree(locale: locale))
+        )
     }
 
     private static func showsTrialEndedBoard(_ entry: PaywallEntryPoint) -> Bool {

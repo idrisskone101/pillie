@@ -22,7 +22,7 @@ struct NotificationAuthorizationSchedulingTests {
         let manager = NotificationManager(
             center: center,
             isRunningTests: false,
-            scheduleDeviceActivityBlock: { _, _ in }
+            blocking: StubReminderAppBlocking()
         )
         let fixture = try InMemoryStoreFactory.makeStore(
             now: InMemoryStoreFactory.fixedDate("2026-07-14", hour: 8)
@@ -42,7 +42,7 @@ struct NotificationAuthorizationSchedulingTests {
         let manager = NotificationManager(
             center: center,
             isRunningTests: false,
-            scheduleDeviceActivityBlock: { _, _ in }
+            blocking: StubReminderAppBlocking()
         )
         let fixture = try InMemoryStoreFactory.makeStore(
             now: InMemoryStoreFactory.fixedDate("2026-07-14", hour: 8)
@@ -62,7 +62,7 @@ struct NotificationAuthorizationSchedulingTests {
         let manager = NotificationManager(
             center: center,
             isRunningTests: false,
-            scheduleDeviceActivityBlock: { _, _ in }
+            blocking: StubReminderAppBlocking()
         )
         let fixture = try InMemoryStoreFactory.makeStore(
             now: InMemoryStoreFactory.fixedDate("2026-07-14", hour: 8)
@@ -71,7 +71,9 @@ struct NotificationAuthorizationSchedulingTests {
         manager.rescheduleFromStore(fixture.store)
 
         #expect(center.authorizationStatusRequestCount == 1)
-        #expect(center.pendingRequestFetchCount == 1)
+        // One rebuild reads the pending requests twice: once for what was already served,
+        // once to diff against the new plan.
+        #expect(center.pendingRequestFetchCount == 2)
         #expect(!center.addedRequests.isEmpty)
     }
 
@@ -81,7 +83,7 @@ struct NotificationAuthorizationSchedulingTests {
         let manager = NotificationManager(
             center: center,
             isRunningTests: false,
-            scheduleDeviceActivityBlock: { _, _ in }
+            blocking: StubReminderAppBlocking()
         )
         let fixture = try InMemoryStoreFactory.makeStore(
             now: InMemoryStoreFactory.fixedDate("2026-07-14", hour: 8)
@@ -102,12 +104,12 @@ struct NotificationAuthorizationSchedulingTests {
             authorizationStatus: .authorized,
             addError: schedulingError
         )
-        var reportedErrors: [any Error] = []
+        let telemetry = RecordingReminderSchedulingTelemetry()
         let manager = NotificationManager(
             center: center,
             isRunningTests: false,
-            scheduleDeviceActivityBlock: { _, _ in },
-            trackSchedulingError: { reportedErrors.append($0) }
+            blocking: StubReminderAppBlocking(),
+            telemetry: telemetry
         )
         let fixture = try InMemoryStoreFactory.makeStore(
             now: InMemoryStoreFactory.fixedDate("2026-07-14", hour: 8)
@@ -116,23 +118,23 @@ struct NotificationAuthorizationSchedulingTests {
         manager.rescheduleFromStore(fixture.store)
 
         #expect(center.addedRequests.count > 1)
-        #expect(reportedErrors.count == 1)
+        #expect(telemetry.errors.count == 1)
     }
 
     @Test
     func `Authorized scheduling reports one aggregate Smart Reminder retry count`() throws {
         let center = RecordingNotificationCenter(authorizationStatus: .authorized)
-        var scheduledRetryCounts: [Int] = []
+        let telemetry = RecordingReminderSchedulingTelemetry()
         let manager = NotificationManager(
             center: center,
             isRunningTests: false,
-            scheduleDeviceActivityBlock: { _, _ in },
-            hasPlusAccess: { true },
-            trackSmartReminderRetryScheduled: { scheduledRetryCounts.append($0) }
+            blocking: StubReminderAppBlocking(),
+            telemetry: telemetry,
+            hasPlusAccess: { true }
         )
-        let fixture = try InMemoryStoreFactory.makeStore(
-            now: InMemoryStoreFactory.fixedDate("2026-07-14", hour: 8)
-        )
+        // The manager plans against the wall clock and drops follow-ups already past, so the
+        // store has to live on the same day.
+        let fixture = try InMemoryStoreFactory.makeStore(now: Date())
 
         manager.rescheduleFromStore(fixture.store)
 
@@ -140,7 +142,7 @@ struct NotificationAuthorizationSchedulingTests {
             $0.content.userInfo["requestKind"] as? String == "retry"
         }.count
         #expect(addedRetryCount > 0)
-        #expect(scheduledRetryCounts == [addedRetryCount])
+        #expect(telemetry.retryCounts == [addedRetryCount])
     }
 }
 

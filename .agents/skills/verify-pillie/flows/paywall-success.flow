@@ -11,7 +11,12 @@ record stop
 wait text "Pillie Plus is on again." 5
 expect text "a year, renews"
 expect text "Back on now"
-expect text "Plus is on"
+expect text "Follow-up reminders"
+expect text "App blocking"
+expect label History
+expect label Garden
+expect-not text "Shake to check in"
+expect-not id paywallPurchaseButton
 expect text "Manage or cancel anytime in Settings"
 expect id paywallSuccessDone
 sleep 1.5
@@ -42,6 +47,8 @@ openurl pillie://debug/honest-paywall?board=duringTrial&success=lifetime&lang=en
 wait text "Paid once." 25
 expect text "Pillie Plus is on."
 expect text "Included in Plus"
+expect label Garden
+expect-not id paywallPlusRows
 expect-not text "Manage or cancel anytime in Settings"
 sleep 1.5
 shot during-trial-lifetime

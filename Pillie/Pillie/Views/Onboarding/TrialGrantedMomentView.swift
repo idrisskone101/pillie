@@ -15,114 +15,6 @@
 
 import SwiftUI
 
-/// Copy for the Trial Granted Moment. Entirely fixed — the screen personalizes
-/// nothing. Kept as a value type so the App Review disclosure line and the
-/// no-purchase-UI boundary are testable without driving the SwiftUI view.
-struct TrialGrantedMomentContent {
-    struct Perk {
-        let title: String
-        let symbolName: String
-    }
-
-    struct TimelineDay {
-        let label: String
-        let title: String
-        let detail: String
-        let symbolName: String
-        let circleBackground: Color
-        let symbolColor: Color
-    }
-
-    struct Today {
-        let label: String
-        let title: String
-        let perks: [Perk]
-    }
-
-    let badge: String
-    let title: String
-    let titleAccent: String
-    let subtitle: String
-    let today: Today
-    let laterDays: [TimelineDay]
-    /// The App Review pre-trial disclosures as one plain line: trial duration,
-    /// what turns off at expiry, and the post-trial price (ADR 0007).
-    let disclosure: String
-    let primaryCTA: String
-
-    var visibleCopy: [String] {
-        [badge, title, titleAccent, subtitle, today.label, today.title]
-            + today.perks.map(\.title)
-            + laterDays.flatMap { [$0.label, $0.title, $0.detail] }
-            + [disclosure, primaryCTA]
-    }
-
-    static var `default`: TrialGrantedMomentContent { localized() }
-
-    static func localized(
-        locale: Locale = PillieLocalization.appLocale,
-        trialEndTerms: TrialEndAccessTerms = .legacy
-    ) -> TrialGrantedMomentContent {
-        func commerce(_ key: String) -> String {
-            PillieLocalization.string(key, table: "Commerce", locale: locale)
-        }
-        let trialLength = SubscriptionManager.shared.trialLength
-        return TrialGrantedMomentContent(
-            badge: commerce(TrialLength.copyKey("trial.granted.badge")),
-            title: commerce(TrialLength.copyKey("trial.granted.headline")),
-            titleAccent: commerce("trial.granted.headline_accent"),
-            subtitle: commerce("trial.granted.subtitle"),
-            today: Today(
-                label: commerce("trial.timeline.today"),
-                title: commerce("trial.timeline.today_title"),
-                perks: [
-                    Perk(title: commerce("paywall.feature.app_blocking"), symbolName: "nosign"),
-                    Perk(
-                        title: commerce("paywall.feature.shake"),
-                        symbolName: "iphone.radiowaves.left.and.right"
-                    ),
-                    Perk(
-                        title: commerce("paywall.feature.smart_reminders"),
-                        symbolName: "bell.fill"
-                    ),
-                    Perk(
-                        title: commerce("paywall.feature.custom_messages"),
-                        symbolName: "text.bubble.fill"
-                    ),
-                ]
-            ),
-            laterDays: [
-                TimelineDay(
-                    label: commerce(trialLength.variantKey("trial.granted.warning.label")),
-                    title: commerce("trial.granted.warning.title"),
-                    detail: commerce("trial.granted.warning.detail"),
-                    symbolName: "bell.fill",
-                    circleBackground: PillieTheme.lavender,
-                    symbolColor: PillieTheme.textPrimary
-                ),
-                TimelineDay(
-                    label: commerce(trialLength.variantKey("trial.granted.choice.label")),
-                    title: commerce("trial.granted.choice.title"),
-                    detail: commerce(
-                        trialEndTerms == .hardPaywall
-                            ? "trial.granted.choice.detail.hard_paywall"
-                            : "trial.granted.choice.detail"
-                    ),
-                    symbolName: "leaf.fill",
-                    circleBackground: PillieTheme.sage,
-                    symbolColor: PillieTheme.verifiedGreen
-                ),
-            ],
-            disclosure: commerce(TrialLength.copyKey(
-                trialEndTerms == .hardPaywall
-                    ? "trial.granted.disclosure.hard_paywall"
-                    : "trial.granted.disclosure"
-            )),
-            primaryCTA: commerce("trial.granted.cta")
-        )
-    }
-}
-
 struct TrialGrantedMomentView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.locale) private var locale
@@ -130,19 +22,10 @@ struct TrialGrantedMomentView: View {
     @State private var blobPhase: CGFloat = 0
     private let performanceTier = PerformanceTier.current
     private let subscriptionManager = SubscriptionManager.shared
-    private var trialEndTerms: TrialEndAccessTerms {
-        let termsCohort = subscriptionManager.trialTermsCohort
-            ?? TrialInstallCohort.storedAssignment()
-            ?? HardPaywallPolicy.cohort(forTrialGrantedAt: Date())
-        return HardPaywallPolicy.terms(
-            for: termsCohort,
-            hardPaywallEnabled: subscriptionManager.hardPaywallEnabled
-        )
-    }
     private var content: TrialGrantedMomentContent {
         TrialGrantedMomentContent.localized(
             locale: locale,
-            trialEndTerms: trialEndTerms
+            trialEndTerms: subscriptionManager.trialEndTerms
         )
     }
 
@@ -221,12 +104,120 @@ struct TrialGrantedMomentView: View {
             Button(action: onContinue) {
                 HStack(spacing: 10) {
                     Text(content.primaryCTA)
-                    Image(systemName: "checkmark")
+                    PillieIcon(.check, size: 20)
                 }
             }
             .buttonStyle(.pillieDark)
             .accessibilityIdentifier("trialGrantedPrimaryCTA")
         }
+    }
+}
+
+/// Copy for the Trial Granted Moment. Entirely fixed — the screen personalizes
+/// nothing. Kept as a value type so the App Review disclosure line and the
+/// no-purchase-UI boundary are testable without driving the SwiftUI view.
+struct TrialGrantedMomentContent {
+    struct Perk {
+        let title: String
+        let icon: PillieIcon.Glyph
+    }
+
+    struct TimelineDay {
+        let label: String
+        let title: String
+        let detail: String
+        let icon: PillieIcon.Glyph
+        let circleBackground: Color
+        let symbolColor: Color
+    }
+
+    struct Today {
+        let label: String
+        let title: String
+        let perks: [Perk]
+    }
+
+    let badge: String
+    let title: String
+    let titleAccent: String
+    let subtitle: String
+    let today: Today
+    let laterDays: [TimelineDay]
+    /// The App Review pre-trial disclosures as one plain line: trial duration,
+    /// what turns off at expiry, and the post-trial price (ADR 0007).
+    let disclosure: String
+    let primaryCTA: String
+
+    var visibleCopy: [String] {
+        [badge, title, titleAccent, subtitle, today.label, today.title]
+            + today.perks.map(\.title)
+            + laterDays.flatMap { [$0.label, $0.title, $0.detail] }
+            + [disclosure, primaryCTA]
+    }
+
+    static var `default`: TrialGrantedMomentContent { localized() }
+
+    static func localized(
+        locale: Locale = PillieLocalization.appLocale,
+        trialEndTerms: TrialEndAccessTerms = .legacy
+    ) -> TrialGrantedMomentContent {
+        func commerce(_ key: String) -> String {
+            PillieLocalization.string(key, table: "Commerce", locale: locale)
+        }
+        let trialLength = SubscriptionManager.shared.trialLength
+        return TrialGrantedMomentContent(
+            badge: commerce(TrialLength.copyKey("trial.granted.badge")),
+            title: commerce(TrialLength.copyKey("trial.granted.headline")),
+            titleAccent: commerce("trial.granted.headline_accent"),
+            subtitle: commerce("trial.granted.subtitle"),
+            today: Today(
+                label: commerce("trial.timeline.today"),
+                title: commerce("trial.timeline.today_title"),
+                perks: [
+                    Perk(title: commerce("paywall.feature.app_blocking"), icon: .lock),
+                    Perk(
+                        title: commerce("paywall.feature.shake"),
+                        icon: .phoneShake
+                    ),
+                    Perk(
+                        title: commerce("paywall.feature.smart_reminders"),
+                        icon: .bell
+                    ),
+                    Perk(
+                        title: commerce("paywall.feature.custom_messages"),
+                        icon: .chat
+                    ),
+                ]
+            ),
+            laterDays: [
+                TimelineDay(
+                    label: commerce(trialLength.variantKey("trial.granted.warning.label")),
+                    title: commerce("trial.granted.warning.title"),
+                    detail: commerce("trial.granted.warning.detail"),
+                    icon: .bell,
+                    circleBackground: PillieTheme.lavender,
+                    symbolColor: PillieTheme.textPrimary
+                ),
+                TimelineDay(
+                    label: commerce(trialLength.variantKey("trial.granted.choice.label")),
+                    title: commerce("trial.granted.choice.title"),
+                    detail: commerce(
+                        trialEndTerms == .hardPaywall
+                            ? "trial.granted.choice.detail.hard_paywall"
+                            : "trial.granted.choice.detail"
+                    ),
+                    icon: .flag,
+                    circleBackground: PillieTheme.sage,
+                    symbolColor: PillieTheme.verifiedGreen
+                ),
+            ],
+            disclosure: commerce(TrialLength.copyKey(
+                trialEndTerms == .hardPaywall
+                    ? "trial.granted.disclosure.hard_paywall"
+                    : "trial.granted.disclosure"
+            )),
+            primaryCTA: commerce("trial.granted.cta")
+        )
     }
 }
 
@@ -241,11 +232,10 @@ private struct TrialGrantedHeadline: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 6) {
-                Image(systemName: "sparkles")
-                    .font(.system(size: 11, weight: .bold))
+                PillieIcon(.sparkle, size: 16)
                 Text(badge.uppercased())
                     .font(.pillie(10, weight: .black))
-                    .tracking(1.5)
+                    .pillieTracking(1.5)
             }
             .foregroundStyle(PillieTheme.textPrimary)
             .padding(.horizontal, 12)
@@ -257,7 +247,7 @@ private struct TrialGrantedHeadline: View {
              + Text(titleAccent)
                 .foregroundStyle(PillieTheme.coral))
             .font(.pillie(32, weight: .black))
-            .tracking(-0.5)
+            .pillieTracking(-0.5)
             .lineSpacing(1)
             .lineLimit(2)
             .minimumScaleFactor(0.85)
@@ -314,9 +304,7 @@ private struct TrialGrantedTodayHighlight: View {
                 Circle()
                     .fill(PillieTheme.coral)
                     .frame(width: 34, height: 34)
-                Image(systemName: "checkmark")
-                    .font(.system(size: 15, weight: .heavy))
-                    .foregroundStyle(PillieTheme.textPrimary)
+                PillieIcon(.check, tone: .ink, size: 16)
             }
             .background(
                 // The design's soft coral glow ring around today's marker.
@@ -329,7 +317,7 @@ private struct TrialGrantedTodayHighlight: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(today.label.uppercased())
                     .font(.pillie(10, weight: .black))
-                    .tracking(1.5)
+                    .pillieTracking(1.5)
                     .foregroundStyle(PillieTheme.patchChangeRose)
 
                 Text(today.title)
@@ -369,8 +357,7 @@ private struct TrialGrantedPerkChips: View {
 
     private func chip(_ perk: TrialGrantedMomentContent.Perk) -> some View {
         HStack(spacing: 5) {
-            Image(systemName: perk.symbolName)
-                .font(.system(size: 10, weight: .semibold))
+            PillieIcon(perk.icon, size: 16)
             Text(perk.title)
                 .font(.pillie(12, weight: .semibold))
                 .lineLimit(1)
@@ -394,8 +381,7 @@ private struct TrialGrantedTimelineRow: View {
                     Circle()
                         .fill(day.circleBackground)
                         .frame(width: 34, height: 34)
-                    Image(systemName: day.symbolName)
-                        .font(.system(size: 14, weight: .semibold))
+                    PillieIcon(day.icon, size: 16)
                         .foregroundStyle(day.symbolColor)
                 }
                 .accessibilityHidden(true)
@@ -411,7 +397,7 @@ private struct TrialGrantedTimelineRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(day.label.uppercased())
                     .font(.pillie(10, weight: .black))
-                    .tracking(1.5)
+                    .pillieTracking(1.5)
                     .foregroundStyle(PillieTheme.textMuted)
 
                 Text(day.title)

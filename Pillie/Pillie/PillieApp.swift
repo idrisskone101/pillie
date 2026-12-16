@@ -14,235 +14,6 @@ import BackgroundTasks
 import RevenueCat
 import os
 
-enum SubscriptionLaunchPolicy {
-    static func shouldConfigureRevenueCat(isRunningTests: Bool) -> Bool {
-        !isRunningTests
-    }
-
-    /// Hosted tests never read the simulator Keychain: a Reverse Trial granted
-    /// during manual QA would otherwise leak Plus Access into free-user tests.
-    static func trialGrantStore(isRunningTests: Bool) -> TrialGrantStoring {
-        isRunningTests ? InMemoryTrialGrantStore() : KeychainTrialGrantStore()
-    }
-}
-
-enum TrialAccessLifecycle {
-    enum Event {
-        case calendarDayChanged
-        case significantTimeChanged
-    }
-
-    static func handle(
-        _ event: Event,
-        refreshAccess: () -> Void,
-        reconcileProtection: () -> Void
-    ) {
-        switch event {
-        case .calendarDayChanged, .significantTimeChanged:
-            refreshAccess()
-            reconcileProtection()
-        }
-    }
-
-    @discardableResult
-    static func handleForeground(
-        isOnboardingActive: Bool,
-        refreshAccess: () -> Void,
-        reconcileProtection: () -> Void
-    ) -> Bool {
-        refreshAccess()
-        reconcileProtection()
-        return !isOnboardingActive
-    }
-}
-
-class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
-    static var store: PillStore?
-    #if DEBUG
-    private var memoryWarningObserver: NSObjectProtocol?
-    #endif
-
-    private static let bgTaskID = "com.idrisskone.pillie.screentime-reconcile"
-    private static var didReportBackgroundTaskScheduleFailure = false
-    private static var isRunningTests: Bool {
-        ProcessRuntime.isRunningTests
-    }
-
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
-        UNUserNotificationCenter.current().delegate = self
-
-        // Register BGAppRefreshTask as fallback for Screen Time reconciliation
-        if !Self.isRunningTests {
-            BGTaskScheduler.shared.register(forTaskWithIdentifier: Self.bgTaskID, using: nil) { task in
-                guard let refreshTask = task as? BGAppRefreshTask else { return }
-                self.handleScreenTimeReconcileTask(refreshTask)
-            }
-        }
-
-        #if DEBUG
-        memoryWarningObserver = NotificationCenter.default.addObserver(
-            forName: UIApplication.didReceiveMemoryWarningNotification,
-            object: nil,
-            queue: .main
-        ) { _ in
-            let uptime = String(format: "%.1f", ProcessInfo.processInfo.systemUptime)
-            print("Pillie DEBUG memory warning received at uptime \(uptime)s")
-        }
-        #endif
-
-        // Configure AppsFlyer attribution. Keys/delegate are set here so they are in
-        // place before the first didBecomeActive; configure() registers the observer
-        // that sends the launch. Skipped during XCTest (no network in tests; avoids
-        // the @MainActor deinit instability on the Xcode 27 beta).
-        if !Self.isRunningTests {
-            AppsFlyerManager.shared.configure()
-        }
-
-        return true
-    }
-
-    deinit {
-        #if DEBUG
-        if let memoryWarningObserver {
-            NotificationCenter.default.removeObserver(memoryWarningObserver)
-        }
-        #endif
-    }
-
-    // Show notifications even when the app is in the foreground
-    func userNotificationCenter(
-        _ center: UNUserNotificationCenter,
-        willPresent notification: UNNotification,
-        withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
-    ) {
-        recordTrialWarningDeliveryIfNeeded(userInfo: notification.request.content.userInfo)
-        recordSmartReminderFireIfNeeded(request: notification.request)
-        // Foreground fallback: shield when a reminder fires while the app is open
-        Self.store?.reconcileBlocking()
-        completionHandler([.banner, .sound])
-    }
-
-    /// Records `trial_expiry_warning_sent` with `day: 10 | 13 | 15` (15 is the
-    /// expiry-day notice) when a trial notice is delivered (foreground) or
-    /// handled (tapped), at most once per day value, so a banner later tapped
-    /// never double-counts (#168).
-    private func recordTrialWarningDeliveryIfNeeded(userInfo: [AnyHashable: Any]) {
-        let defaults = UserDefaults.standard
-        let sentDays = defaults.array(forKey: TrialExpiryWarningDelivery.sentDaysStorageKey) as? [Int] ?? []
-        guard let day = TrialExpiryWarningDelivery.day(fromUserInfo: userInfo, alreadySentDays: sentDays) else {
-            return
-        }
-        defaults.set(sentDays + [day], forKey: TrialExpiryWarningDelivery.sentDaysStorageKey)
-        ProductAnalyticsTelemetry.live.trialExpiryWarningSent(day: day)
-    }
-
-    private func recordSmartReminderFireIfNeeded(request: UNNotificationRequest) {
-        let defaults = UserDefaults.standard
-        let recordedIdentifiers = defaults.stringArray(
-            forKey: SmartReminderDelivery.firedRequestIdentifiersStorageKey
-        ) ?? []
-        let requestKind = request.content.userInfo[SmartReminderDelivery.requestKindKey] as? String
-        guard SmartReminderDelivery.shouldRecordFire(
-            requestIdentifier: request.identifier,
-            requestKind: requestKind,
-            alreadyRecordedRequestIdentifiers: recordedIdentifiers
-        ) else { return }
-
-        // Request ids contain only Pillie's own kind/day/timestamp tokens. Keep a
-        // small rolling dedupe window locally; the identifier is never captured.
-        defaults.set(
-            Array((recordedIdentifiers + [request.identifier]).suffix(64)),
-            forKey: SmartReminderDelivery.firedRequestIdentifiersStorageKey
-        )
-        ProductAnalyticsTelemetry.live.smartReminderRetryFired()
-    }
-
-    private func recordSmartReminderOutcomeIfNeeded(response: UNNotificationResponse) {
-        let requestKind = response.notification.request.content.userInfo[
-            SmartReminderDelivery.requestKindKey
-        ] as? String
-        guard let outcome = SmartReminderDelivery.outcome(
-            requestKind: requestKind,
-            actionIdentifier: response.actionIdentifier,
-            markTakenActionIdentifier: NotificationManager.shared.markTakenAction,
-            snoozeActionIdentifier: NotificationManager.shared.snoozeAction,
-            defaultActionIdentifier: UNNotificationDefaultActionIdentifier
-        ) else { return }
-        ProductAnalyticsTelemetry.live.smartReminderOutcome(outcome)
-    }
-
-    // Handle notification action buttons
-    func userNotificationCenter(
-        _ center: UNUserNotificationCenter,
-        didReceive response: UNNotificationResponse,
-        withCompletionHandler completionHandler: @escaping () -> Void
-    ) {
-        recordTrialWarningDeliveryIfNeeded(userInfo: response.notification.request.content.userInfo)
-        recordSmartReminderFireIfNeeded(request: response.notification.request)
-        recordSmartReminderOutcomeIfNeeded(response: response)
-        if response.actionIdentifier == UNNotificationDefaultActionIdentifier,
-           let winback = WinbackPayload.push(from: response.notification.request.content.userInfo) {
-            WinbackRouter.shared.open(slot: winback.slot, variant: winback.variant)
-        }
-
-        guard let store = Self.store else {
-            completionHandler()
-            return
-        }
-
-        switch response.actionIdentifier {
-        case NotificationManager.shared.markTakenAction:
-            NotificationManager.shared.handleMarkTakenAction(store: store, response: response)
-        case NotificationManager.shared.snoozeAction:
-            NotificationManager.shared.handleSnoozeAction(store: store, response: response)
-        case UNNotificationDefaultActionIdentifier:
-            // User tapped the notification banner — shield now if the dose is due
-            store.reconcileBlocking()
-        default:
-            break
-        }
-        completionHandler()
-    }
-
-    // MARK: - BGAppRefreshTask
-
-    private func handleScreenTimeReconcileTask(_ task: BGAppRefreshTask) {
-        guard let store = Self.store else {
-            task.setTaskCompleted(success: false)
-            return
-        }
-
-        store.syncTodayTakenToAppGroup()
-        AppBlockingManager.shared.reconcileBlockingState(
-            isTodayHandled: store.isTodayHandled,
-            liveDay: store.today,
-            reminderHour: store.reminderHour,
-            reminderMinute: store.reminderMinute,
-            method: store.pack.method
-        )
-        NotificationManager.shared.rescheduleFromStore(store)
-
-        task.setTaskCompleted(success: true)
-
-        // Re-schedule for next opportunity
-        Self.scheduleScreenTimeReconcileTask()
-    }
-
-    static func scheduleScreenTimeReconcileTask() {
-        guard !isRunningTests else { return }
-        let request = BGAppRefreshTaskRequest(identifier: bgTaskID)
-        request.earliestBeginDate = Date(timeIntervalSinceNow: 15 * 60) // 15 min
-        do {
-            try BGTaskScheduler.shared.submit(request)
-        } catch {
-            os_log(.error, "Pillie BGTask schedule error: %{public}@", error.localizedDescription)
-            guard !didReportBackgroundTaskScheduleFailure else { return }
-            didReportBackgroundTaskScheduleFailure = true
-            ProductAnalyticsTelemetry.live.backgroundTaskScheduleFailed(error)
-        }
-    }
-}
-
 @main
 struct PillieApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
@@ -252,9 +23,18 @@ struct PillieApp: App {
     @State private var store: PillStore
     @State private var languagePreference = AppLanguagePreference()
     @State private var showFirstInterventionConfirmation = false
+    /// The missed dose page covers the whole app, so it opens from here. Cards ask for it
+    /// through `\.openMissedDosePage`, and debug links set it straight.
+    @State private var missedDosePageRequest: MissedDosePageRequest?
     #if DEBUG
     @State private var showsPackCardGallery = false
+    /// `pillie://debug/pack-card?card=a2-late` shows that one card.
+    @State private var packCardGalleryCard: String?
+    @State private var iconGalleryRoute: PillieIconGalleryView.Route?
+    @State private var plantGalleryRoute: GardenPlantGalleryView.Route?
     @State private var showsCountdownCardGallery = false
+    /// `pillie://debug/countdown-card?card=patch-late` shows that one card.
+    @State private var countdownCardGalleryCard: String?
     #endif
     private static var isRunningTests: Bool {
         ProcessRuntime.isRunningTests
@@ -292,9 +72,14 @@ struct PillieApp: App {
         #endif
 
         if !Self.isRunningTests {
+            PillStore.recordFollowUpDefaults(hasExistingAppState: Self.hasExistingAppState(in: .standard))
             Self.recordInstallCohortIfNeeded()
             HistoryDiscoveryAnnouncement.seedForFreshInstallIfNeeded(
                 hasExistingAppState: Self.hasExistingAppState(in: .standard)
+            )
+            WhatsNewSeenVersion.seedForFreshInstallIfNeeded(
+                hasExistingAppState: Self.hasExistingAppState(in: .standard),
+                current: WhatsNewSeenVersion.current()
             )
         }
 
@@ -307,7 +92,15 @@ struct PillieApp: App {
             // Phase 5: switch to shared App Group container URL.
             config = ModelConfiguration(for: PillPack.self, PillDay.self)
         }
-        let container = try! ModelContainer(for: schema, configurations: [config])
+        let container: ModelContainer
+        do {
+            container = try ModelContainer(for: schema, configurations: [config])
+        } catch {
+            // Without the store there are no packs to show and no reminders to
+            // rebuild. Running on an empty store would look like lost data and
+            // could clear the reminders already scheduled, so stop with the cause.
+            fatalError("Pillie store failed to open: \(error)")
+        }
         self.container = container
 
         if !Self.isRunningTests {
@@ -345,7 +138,7 @@ struct PillieApp: App {
             }
             // For returning users, RevenueCat configuration synchronously applies
             // cached entitlement state first, so `is_plus` is resolved at capture.
-            ProductAnalyticsTelemetry.live.appLaunched()
+            ProductAnalyticsTelemetry.live.appLaunched(garden: GardenStore.launchPerson())
         }
     }
 
@@ -369,15 +162,27 @@ struct PillieApp: App {
                     AppDelegate.store = store
                     SubscriptionManager.shared.updateActiveDaySchedule(pack: store.activePack)
                 }
-                #if DEBUG
                 .onOpenURL { url in
-                    handleDebugDeepLink(url)
+                    open(IncomingLink(url))
                 }
+                .missedDosePage($missedDosePageRequest)
+                #if DEBUG
                 .fullScreenCover(isPresented: $showsPackCardGallery) {
-                    PackCardGalleryView()
+                    PackCardGalleryView(only: packCardGalleryCard)
                 }
                 .fullScreenCover(isPresented: $showsCountdownCardGallery) {
-                    CountdownCardGalleryView()
+                    CountdownCardGalleryView(only: countdownCardGalleryCard)
+                }
+                .fullScreenCover(item: $iconGalleryRoute) { route in
+                    NavigationStack {
+                        PillieIconGalleryView(route: route)
+                    }
+                }
+                .fullScreenCover(item: $plantGalleryRoute) { route in
+                    NavigationStack {
+                        GardenPlantGalleryView(route: route)
+                            .id(route.id)
+                    }
                 }
                 #endif
                 .onChange(of: languagePreference.selection) {
@@ -512,20 +317,33 @@ struct PillieApp: App {
 
     private static func reconcileScreenTimeState(_ store: PillStore) {
         AppBlockingManager.shared.updateAuthorizationStatus()
-        store.syncTodayTakenToAppGroup()
-        AppBlockingManager.shared.reconcileBlockingState(
-            isTodayHandled: store.isTodayHandled,
-            liveDay: store.today,
-            reminderHour: store.reminderHour,
-            reminderMinute: store.reminderMinute,
-            method: store.pack.method
-        )
+        store.reconcileBlocking()
     }
 
     private static var isOnboardingActive: Bool {
         OnboardingFlow.isOnboardingActive(
             rawStep: UserDefaults.standard.integer(forKey: OnboardingFlow.stepStorageKey)
         )
+    }
+
+    private func open(_ link: IncomingLink) {
+        switch link {
+        case .soundFile(let url):
+            IncomingSoundFile.receive(
+                url,
+                decision: .decide(
+                    isOnboarded: !Self.isOnboardingActive,
+                    hasPlus: SubscriptionManager.shared.hasPlusAccess
+                )
+            )
+        #if DEBUG
+        case .debug(let url):
+            handleDebugDeepLink(url)
+        #endif
+        case .unknown:
+            os.Logger(subsystem: "com.idrisskone.pillie", category: "links")
+                .info("Pillie ignored a link it does not open")
+        }
     }
 
     #if DEBUG
@@ -540,11 +358,27 @@ struct PillieApp: App {
         guard url.scheme == "pillie", url.host == "debug" else { return }
         applyDebugLanguage(from: url)
         applyDebugTrialDayRule(from: url)
+        applyDebugBlockingPicks(from: url)
+        applyDebugPaywallConcept(from: url)
         BlockingRehearsalDebugSeed.arm(with: url)
         // After the link runs, so a grant the link writes takes the length.
         defer { applyDebugTrialLength(from: url) }
 
         switch url.path {
+        case "/garden":
+            GardenStore.open(GardenDebugLink(url), today: DayStamp(store.today))
+        case "/garden-action":
+            GardenStore.act(url)
+        case "/missed-dose":
+            MissedDoseSwitch.open(url)
+        case "/missed-dose/pill":
+            PillQuestionDebugLink.apply(url, store: store)
+            reconcileScreenTimeState()
+        case "/missed-dose/new-pack":
+            NewPackQuestionDebugLink.apply(url, store: store)
+            reconcileScreenTimeState()
+        case "/missed-dose/page":
+            missedDosePageRequest = MissedDosePageDebugLink.request(url, now: PillieClock.now, calendar: .current)
         case "/posthog-smoke":
             ProductAnalyticsTelemetry.live.appLaunched(source: .home)
             ProductAnalyticsTelemetry.live.onboardingStarted(step: .welcome)
@@ -600,16 +434,14 @@ struct PillieApp: App {
             // resolves it: approved, or refused per `/screen-time-refused`.
             AppBlockingManager.shared.debugSimulatorNeverAsked = true
             AppBlockingManager.shared.updateAuthorizationStatus()
-        case "/onboarding-personalization-intent":
-            UserDefaults.standard.set(
-                OnboardingFlow.Step.painPoints.rawValue,
-                forKey: OnboardingFlow.stepStorageKey
-            )
-        case "/onboarding-personalization-timing":
-            UserDefaults.standard.set(
-                OnboardingFlow.Step.missFrequency.rawValue,
-                forKey: OnboardingFlow.stepStorageKey
-            )
+        case "/onboarding-question":
+            // QA control: land on one onboarding step by its case name, e.g.
+            // `?step=missFeeling`.
+            let name = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?.first(where: { $0.name == "step" })?.value
+            if let step = OnboardingFlow.Step.allCases.first(where: { "\($0)" == name }) {
+                UserDefaults.standard.set(step.rawValue, forKey: OnboardingFlow.stepStorageKey)
+            }
         case "/trial-granted-moment":
             // Legacy QA shortcut (#164): the retired step migrates to app-blocking
             // setup (#204), which writes the grant and fires `trial_granted` once.
@@ -694,7 +526,26 @@ struct PillieApp: App {
             UserDefaults.standard.removeObject(forKey: TrialExpiryWarningDelivery.sentDaysStorageKey)
             UserDefaults.standard.removeObject(forKey: TrialEndPaywallAutoPresentation.shownStorageKey)
             WinbackStorage.clear()
+            UserDefaults.standard.removeObject(forKey: EarlyGiftContent.offerShownStorageKey)
             SubscriptionManager.shared.debugOverrideTrialGrantDate(nil)
+            SubscriptionManager.shared.debugSetEarlyGift(start: nil, code: nil)
+            SubscriptionManager.shared.debugSetPlanEnd(nil)
+            reconcileScreenTimeState()
+        case "/plan-end":
+            // QA shortcut: a paid plan that ends `days` from now (default 0).
+            // Ahead, she is a subscriber who turned renewal off; at or past it,
+            // her Plus is gone and the wall names the plan. `tap=warning` runs
+            // the warning's tap, since the simulator cannot tap a banner.
+            // Lasts until relaunch: RevenueCat leaves a QA entitlement alone.
+            let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+            func value(_ name: String) -> String? { query.first { $0.name == name }?.value }
+            let days = value("days").flatMap(Int.init) ?? 0
+            let endsAt = Calendar.current.date(byAdding: .day, value: days, to: Date()) ?? Date()
+            SubscriptionManager.shared.debugSetPlanEnd(PlanEnd(endsAt: endsAt))
+            DebugQA.apply(days > 0 ? .plusSubscriber : .trialExpiredNewUserReturning, store: store)
+            if let tap = value("tap").flatMap(PlanEndNoticeTap.Kind.init(rawValue:)) {
+                PlanEndNoticeTap.open(tap)
+            }
             reconcileScreenTimeState()
         case "/fixed-now":
             // QA control: pin the dose clock. `at` is unix seconds or ISO 8601;
@@ -712,16 +563,69 @@ struct PillieApp: App {
                     .error("Pillie QA fixed-now ignored unreadable at=\(raw ?? "nil", privacy: .public)")
                 return
             }
-            store.refreshDayContextIfNeeded()
+            store.debugClockDidMove()
+        case "/time-zone":
+            // QA control: the phone lands in another time zone. `id` is a zone identifier
+            // such as America/Los_Angeles; `id=off` returns to the simulator's own zone.
+            let raw = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?
+                .first(where: { $0.name == "id" })?
+                .value
+            guard let zone = raw == "off" ? NSTimeZone.system : raw.flatMap(TimeZone.init(identifier:)) else {
+                return
+            }
+            NSTimeZone.default = zone
+            store.debugClockDidMove()
         case "/notification-complete":
             // QA control: run the reminder's Complete action for today while Home is open.
             NotificationManager.shared.completeReminder(store: store, dueDate: store.today)
+        case "/blocking-picks":
+            // QA control (ENG-255): only `picks=`, applied above for every
+            // link, so an open screen can change picks without moving.
+            break
         case "/plus-home":
             // QA shortcut: land on the onboarded main app as a Plus subscriber so the
             // Plus-gated Settings surfaces (e.g. Reminder Messages) are reachable.
             SubscriptionManager.shared.setPlusForTesting(true)
             UserDefaults.standard.set(false, forKey: OnboardingFlow.selectedFreePlanStorageKey)
             UserDefaults.standard.set(OnboardingFlow.Step.complete.rawValue, forKey: OnboardingFlow.stepStorageKey)
+        case "/sound-draft":
+            // QA shortcut: Settings > Reminder sound on "Pick the best part" with a
+            // bundled sound prepared through the real import, since a simulator
+            // has no microphone. `preset` is a PresetSound raw value.
+            let name = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?.first(where: { $0.name == "preset" })?.value
+            guard let preset = name.flatMap(PresetSound.init(rawValue:)) else {
+                os.Logger(subsystem: "com.idrisskone.pillie", category: "qa")
+                    .error("Pillie QA sound-draft ignored unknown preset \(name ?? "nil", privacy: .public)")
+                return
+            }
+            SubscriptionManager.shared.setPlusForTesting(true)
+            NotificationCenter.default.post(name: .pillieOpenTab, object: PillieTab.settings)
+            ReminderSoundDebugDraft.request(preset)
+        case "/sound-shared":
+            // QA shortcut: a sound file someone sent, opened in Pillie. It goes
+            // through the same router as a real one. `kind=text` sends a text
+            // file named like a voice memo, which the import refuses.
+            let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems
+            let name = items?.first(where: { $0.name == "preset" })?.value ?? PresetSound.owl.rawValue
+            let kind = items?.first(where: { $0.name == "kind" })?.value
+                .flatMap(ReminderSoundDebugShared.Kind.init(rawValue:)) ?? .audio
+            guard let preset = PresetSound(rawValue: name) else {
+                os.Logger(subsystem: "com.idrisskone.pillie", category: "qa")
+                    .error("Pillie QA sound-shared ignored unknown preset \(name, privacy: .public)")
+                return
+            }
+            SubscriptionManager.shared.setPlusForTesting(true)
+            Task {
+                do {
+                    let file = try ReminderSoundDebugShared.write(preset, kind: kind)
+                    open(IncomingLink(file))
+                } catch {
+                    os.Logger(subsystem: "com.idrisskone.pillie", category: "qa")
+                        .error("Pillie QA sound-shared could not write its file: \(error.localizedDescription, privacy: .public)")
+                }
+            }
         case "/request-notification-permission":
             // QA control (#168): surface the system notification prompt on
             // installs seeded past onboarding, where the real permission step
@@ -743,7 +647,7 @@ struct PillieApp: App {
                 for request in requests.sorted(by: { $0.identifier < $1.identifier }) {
                     let fireDate = (request.trigger as? UNCalendarNotificationTrigger)?.nextTriggerDate()
                     logger.debug(
-                        "Pillie QA pending: \(request.identifier, privacy: .public) fire=\(fireDate?.description ?? "-", privacy: .public) title=\(request.content.title, privacy: .public) body=\(request.content.body, privacy: .public)"
+                        "Pillie QA pending: \(request.identifier, privacy: .public) fire=\(fireDate?.description ?? "-", privacy: .public) category=\(request.content.categoryIdentifier, privacy: .public) title=\(request.content.title, privacy: .public) body=\(request.content.body, privacy: .public)"
                     )
                 }
             }
@@ -798,15 +702,6 @@ struct PillieApp: App {
             if let success = queryItems?.first(where: { $0.name == "success" })?.value {
                 UserDefaults.standard.set(success, forKey: HonestPaywallScreen.debugSuccessStateKey)
             }
-            // `design=classic|control` pins the paywall_design_v1 arm; `design=none`
-            // forgets it, so the flag decides again.
-            if let raw = queryItems?.first(where: { $0.name == "design" })?.value {
-                if let design = PaywallDesign(rawValue: raw) {
-                    PaywallDesignStore().save(design)
-                } else {
-                    UserDefaults.standard.removeObject(forKey: PaywallDesignStore.key)
-                }
-            }
         case "/trial-end-paywall":
             // QA shortcut (#169): Home with an expired trial, so the Trial-End
             // Paywall auto-presents. Reuses the developer-menu scenarios, which
@@ -832,6 +727,40 @@ struct PillieApp: App {
             if query("subscriber") == "1" {
                 SubscriptionManager.shared.setPlusForTesting(true)
             }
+        case "/trial-end-extend":
+            // QA shortcut (ENG-172): the hard Trial-End Paywall rises straight
+            // into the one-time extend offer, as after `trigger=cancel` (Apple
+            // sheet cancelled) or `trigger=restore` (restore found nothing).
+            // `notifications=off` shows the last-day row; `clear=1` resets
+            // the offer to unseen. `arm=default|v2` serves that price-test
+            // arm's `extend` package; `arm=none` goes back to the Test Store
+            // offering, which has none, so no card (ENG-325). The arm sticks
+            // across launches until `arm=none`.
+            let queryItems = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems
+            func query(_ name: String) -> String? {
+                queryItems?.first(where: { $0.name == name })?.value
+            }
+            if query("clear") == "1" {
+                KeychainTrialEndExtendOfferStore().clear()
+            }
+            if let arm = query("arm") {
+                if TrialEndExtendDebugArm(rawValue: arm) != nil {
+                    UserDefaults.standard.set(arm, forKey: HonestPaywallScreen.debugExtendArmKey)
+                } else {
+                    UserDefaults.standard.removeObject(forKey: HonestPaywallScreen.debugExtendArmKey)
+                }
+            }
+            switch query("notifications") {
+            case "on": NotificationPermission.shared.debugRemindersAllowedOverride = true
+            case "off": NotificationPermission.shared.debugRemindersAllowedOverride = false
+            default: NotificationPermission.shared.debugRemindersAllowedOverride = nil
+            }
+            // `trigger=none` raises nothing, so the real cancel or restore
+            // path raises the card.
+            if let trigger = query("trigger"), trigger == "cancel" || trigger == "restore" {
+                UserDefaults.standard.set(trigger, forKey: HonestPaywallScreen.debugExtendTriggerKey)
+            }
+            DebugQA.apply(.trialExpiredNewUserReminder, store: store)
         case "/winback-open":
             // QA control (ENG-173): the simulator cannot tap a banner, so run
             // the win-back tap for `slot=1|2|4`. `variant` defaults to the
@@ -872,6 +801,21 @@ struct PillieApp: App {
                 os.Logger(subsystem: "com.idrisskone.pillie", category: "qa")
                     .error("Pillie QA restore-outcome ignored unreadable result=\(result ?? "nil", privacy: .public)")
             }
+        case "/purchase-outcome":
+            // QA fault injection (ENG-325): `purchase(_:)` ends this way
+            // without RevenueCat and logs the product it was asked for.
+            // `cancelled` is Apple's sheet closed, `trial` a free-trial purchase
+            // that turns Plus on, `clear` goes back to RevenueCat.
+            let result = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?.first(where: { $0.name == "result" })?.value
+            switch result {
+            case "cancelled":
+                SubscriptionManager.shared.debugPurchaseOutcome = .cancelled
+            case "trial":
+                SubscriptionManager.shared.debugPurchaseOutcome = .trial
+            default:
+                SubscriptionManager.shared.debugPurchaseOutcome = nil
+            }
         case "/paywall-lifetime":
             // QA (ENG-155): show a Lifetime tile at this price; `clear` removes it.
             let price = URLComponents(url: url, resolvingAgainstBaseURL: false)?
@@ -881,10 +825,24 @@ struct PillieApp: App {
             } else {
                 UserDefaults.standard.removeObject(forKey: HonestPaywallScreen.debugLifetimeDisplayKey)
             }
+        case "/paywall-prices":
+            // QA: `store=us` shows Year and Month at the App Store's US prices
+            // in place of the Test Store's; anything else goes back.
+            let store = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?.first(where: { $0.name == "store" })?.value
+            UserDefaults.standard.set(store == "us", forKey: HonestPaywallScreen.debugUSStorePricesKey)
         case "/pack-card":
+            packCardGalleryCard = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?.first(where: { $0.name == "card" })?.value
             showsPackCardGallery = true
         case "/countdown-card":
+            countdownCardGalleryCard = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?.first(where: { $0.name == "card" })?.value
             showsCountdownCardGallery = true
+        case "/icons":
+            iconGalleryRoute = PillieIconGalleryView.Route(url: url)
+        case "/plants":
+            plantGalleryRoute = GardenPlantGalleryView.Route(url: url)
         case "/routine-day":
             let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
             guard
@@ -897,14 +855,87 @@ struct PillieApp: App {
             }
             DebugQA.applyRoutineDay(method.contraceptiveMethod, cycleDay: day, store: store)
             reconcileScreenTimeState()
-        case "/review-prompt":
-            // QA shortcut (#133): land on Home with an unbroken Streak past the pill
-            // threshold so the Review Prompt's Sentiment Gate card surfaces and the
-            // positive tap → Native Review Request can be verified in the simulator.
-            SubscriptionManager.shared.setPlusForTesting(false)
-            UserDefaults.standard.set(true, forKey: OnboardingFlow.selectedFreePlanStorageKey)
-            UserDefaults.standard.set(OnboardingFlow.Step.complete.rawValue, forKey: OnboardingFlow.stepStorageKey)
-            store.seedReviewPromptEligibleStreak()
+        case "/early-gift":
+            let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+            func value(_ name: String) -> String? { query.first { $0.name == name }?.value }
+            DebugQA.applyEarlyGift(
+                day: value("day").flatMap(Int.init) ?? 0,
+                hasCode: value("code") != "0",
+                claims: value("claimed") == "1",
+                keepsTrialGrant: value("grant") != "0",
+                store: store
+            )
+            reconcileScreenTimeState()
+        case "/pill-pack":
+            // QA shortcut: an onboarded Plus pill user on any pack, at cycle day `day`.
+            let query = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+            func value(_ name: String) -> Int? { query.first(where: { $0.name == name })?.value.flatMap(Int.init) }
+            guard let active = value("active") else {
+                os.Logger(subsystem: "com.idrisskone.pillie", category: "qa")
+                    .error("Pillie QA pill-pack ignored unreadable query \(url.query ?? "nil", privacy: .public)")
+                return
+            }
+            let breakKind: PackRegimen.BreakKind = query.first(where: { $0.name == "kind" })?.value == "none" ? .noPills : .sugarPills
+            DebugQA.applyPillPack(
+                PackRegimen(activeDays: active, breakDays: value("break") ?? 0, breakKind: breakKind),
+                cycleDay: value("day") ?? 1,
+                store: store
+            )
+            reconcileScreenTimeState()
+        case "/history-state":
+            let state = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?
+                .first(where: { $0.name == "state" })?
+                .value ?? "board"
+            SubscriptionManager.shared.setPlusForTesting(true)
+            DebugQA.applyHistoryState(state, store: store)
+        case "/history-fold":
+            // QA control (ENG-269): `p` holds the History fold at a progress between 0
+            // (the month open) and 1 (folded to the week), for motion frames. `rm=1`
+            // makes the fold behave as it does with Reduce Motion, `rm=0` undoes it.
+            let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+            var info: [String: Any] = [:]
+            if let progress = items.first(where: { $0.name == "p" })?.value.flatMap(Double.init) {
+                info["progress"] = progress
+            }
+            if let reduced = items.first(where: { $0.name == "rm" })?.value {
+                info["reduceMotion"] = reduced == "1"
+            }
+            NotificationCenter.default.post(name: .pillieHistoryFold, object: nil, userInfo: info)
+        case "/whats-new":
+            // QA control: `version=3.0|off` runs the app as that marketing
+            // version (relaunch to take effect at launch), `seen=clear|<v>`
+            // sets the last seen version, and `release=<name>` puts up that
+            // panel now (WhatsNewDebugFixtures). `button=done` opens it the
+            // way Settings does. Presenting from here never marks it seen.
+            let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+            func value(_ name: String) -> String? { items.first { $0.name == name }?.value }
+            if let version = value("version") {
+                if AppVersion(version) != nil {
+                    UserDefaults.standard.set(version, forKey: WhatsNewSeenVersion.debugAppVersionKey)
+                } else {
+                    UserDefaults.standard.removeObject(forKey: WhatsNewSeenVersion.debugAppVersionKey)
+                }
+            }
+            if let seen = value("seen") {
+                if let version = AppVersion(seen) {
+                    WhatsNewSeenVersion.markSeen(version)
+                } else {
+                    UserDefaults.standard.removeObject(forKey: WhatsNewSeenVersion.storageKey)
+                }
+            }
+            if let name = value("release"), let release = WhatsNewDebugFixtures.release(named: name) {
+                let presentation = WhatsNewPresentation(
+                    release: release,
+                    source: value("button") == "done" ? .settings : .preview
+                )
+                DispatchQueue.main.async {
+                    NotificationCenter.default.post(name: .pillieDebugPresentWhatsNew, object: presentation)
+                }
+            }
+        case "/review-ask":
+            ReviewAskDebug.apply(url, store: store)
+            reconcileScreenTimeState()
         default:
             return
         }
@@ -918,6 +949,18 @@ struct PillieApp: App {
               let language = AppLanguage(rawValue: lang)
         else { return }
         languagePreference.selection = language
+    }
+
+    /// `picks=4,2` stands in for 4 picked apps and 2 categories, which the simulator cannot pick.
+    private func applyDebugBlockingPicks(from url: URL) {
+        guard let value = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+            .queryItems?.first(where: { $0.name == "picks" })?.value else { return }
+        let counts = value.split(separator: ",").compactMap { Int($0) }
+        AppBlockingManager.shared.debugSelectionCountOverride = counts.first
+        AppBlockingManager.shared.debugCategoryCountOverride = counts.count > 1 ? counts[1] : 0
+        AppBlockingManager.shared.debugSampleIconSide = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+            .queryItems?.first(where: { $0.name == "icon" })?.value
+            .flatMap(Double.init).map { CGFloat($0) }
     }
 
     /// `trialDays=active|calendar` picks which ENG-242 trial rule the install follows.
@@ -935,6 +978,21 @@ struct PillieApp: App {
         SubscriptionManager.shared.debugSetTrialDayRule(rule)
     }
 
+    /// `paywallConcept=<arm>` pins the paywall_concept_v1 flag value
+    /// for every paywall opened from here on. `paywallConcept=none` drops the
+    /// pin so the flag decides.
+    private func applyDebugPaywallConcept(from url: URL) {
+        guard let value = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+            .queryItems?
+            .first(where: { $0.name == "paywallConcept" })?
+            .value
+        else { return }
+        UserDefaults.standard.set(
+            PaywallConcept(rawValue: value)?.rawValue,
+            forKey: PaywallConceptExperiment.flag.debugPinKey
+        )
+    }
+
     /// `trialLength=seven_days|control` pins the trial_length_v1 flag value:
     /// the onboarding grant takes it, and a running trial's stored length
     /// follows. An active-day install stays at 14 days, as in production.
@@ -946,12 +1004,245 @@ struct PillieApp: App {
             .value
         else { return }
         guard let length = TrialLength(rawValue: value) else {
-            UserDefaults.standard.removeObject(forKey: TrialLengthEnrollment.debugOverrideKey)
+            UserDefaults.standard.removeObject(forKey: TrialLengthExperiment.flag.debugPinKey)
             return
         }
-        UserDefaults.standard.set(length.rawValue, forKey: TrialLengthEnrollment.debugOverrideKey)
+        UserDefaults.standard.set(length.rawValue, forKey: TrialLengthExperiment.flag.debugPinKey)
         SubscriptionManager.shared.debugSetTrialLength(TrialLengthEnrollment.current().length)
         reconcileScreenTimeState()
     }
     #endif
+}
+
+enum SubscriptionLaunchPolicy {
+    static func shouldConfigureRevenueCat(isRunningTests: Bool) -> Bool {
+        !isRunningTests
+    }
+
+    /// Hosted tests never read the simulator Keychain: a Reverse Trial granted
+    /// during manual QA would otherwise leak Plus Access into free-user tests.
+    static func trialGrantStore(isRunningTests: Bool) -> TrialGrantStoring {
+        isRunningTests ? InMemoryTrialGrantStore() : KeychainTrialGrantStore()
+    }
+}
+
+enum TrialAccessLifecycle {
+    enum Event {
+        case calendarDayChanged
+        case significantTimeChanged
+    }
+
+    static func handle(
+        _ event: Event,
+        refreshAccess: () -> Void,
+        reconcileProtection: () -> Void
+    ) {
+        switch event {
+        case .calendarDayChanged, .significantTimeChanged:
+            refreshAccess()
+            reconcileProtection()
+        }
+    }
+
+    @discardableResult
+    static func handleForeground(
+        isOnboardingActive: Bool,
+        refreshAccess: () -> Void,
+        reconcileProtection: () -> Void
+    ) -> Bool {
+        refreshAccess()
+        reconcileProtection()
+        return !isOnboardingActive
+    }
+}
+
+class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
+    static var store: PillStore?
+    #if DEBUG
+    private var memoryWarningObserver: NSObjectProtocol?
+    #endif
+
+    private static let bgTaskID = "com.idrisskone.pillie.screentime-reconcile"
+    private static var didReportBackgroundTaskScheduleFailure = false
+    private static var isRunningTests: Bool {
+        ProcessRuntime.isRunningTests
+    }
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        UNUserNotificationCenter.current().delegate = self
+
+        // Register BGAppRefreshTask as fallback for Screen Time reconciliation
+        if !Self.isRunningTests {
+            // The handler reads the store, which lives on the main thread.
+            BGTaskScheduler.shared.register(forTaskWithIdentifier: Self.bgTaskID, using: .main) { task in
+                guard let refreshTask = task as? BGAppRefreshTask else { return }
+                self.handleScreenTimeReconcileTask(refreshTask)
+            }
+        }
+
+        #if DEBUG
+        memoryWarningObserver = NotificationCenter.default.addObserver(
+            forName: UIApplication.didReceiveMemoryWarningNotification,
+            object: nil,
+            queue: .main
+        ) { _ in
+            let uptime = String(format: "%.1f", ProcessInfo.processInfo.systemUptime)
+            print("Pillie DEBUG memory warning received at uptime \(uptime)s")
+        }
+        #endif
+
+        // Configure AppsFlyer attribution. Keys/delegate are set here so they are in
+        // place before the first didBecomeActive; configure() registers the observer
+        // that sends the launch. Skipped during XCTest (no network in tests; avoids
+        // the @MainActor deinit instability on the Xcode 27 beta).
+        if !Self.isRunningTests {
+            AppsFlyerManager.shared.configure()
+        }
+
+        // Reminder sound files a killed launch left behind. Only day-old
+        // items go, so a file being opened right now is safe.
+        if !Self.isRunningTests {
+            Task(priority: .utility) { await SoundFileSweep.run(now: .now) }
+        }
+
+        return true
+    }
+
+    deinit {
+        #if DEBUG
+        if let memoryWarningObserver {
+            NotificationCenter.default.removeObserver(memoryWarningObserver)
+        }
+        #endif
+    }
+
+    // Show notifications even when the app is in the foreground
+    func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        willPresent notification: UNNotification,
+        withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
+    ) {
+        recordTrialWarningDeliveryIfNeeded(userInfo: notification.request.content.userInfo)
+        recordSmartReminderFireIfNeeded(request: notification.request)
+        // Foreground fallback: shield when a reminder fires while the app is open
+        Self.store?.reconcileBlocking()
+        completionHandler([.banner, .sound])
+    }
+
+    /// Records `trial_expiry_warning_sent` with `day: 10 | 13 | 15` (15 is the
+    /// expiry-day notice) when a trial notice is delivered (foreground) or
+    /// handled (tapped), at most once per day value, so a banner later tapped
+    /// never double-counts (#168).
+    private func recordTrialWarningDeliveryIfNeeded(userInfo: [AnyHashable: Any]) {
+        let defaults = UserDefaults.standard
+        let sentDays = defaults.array(forKey: TrialExpiryWarningDelivery.sentDaysStorageKey) as? [Int] ?? []
+        guard let day = TrialExpiryWarningDelivery.day(fromUserInfo: userInfo, alreadySentDays: sentDays) else {
+            return
+        }
+        defaults.set(sentDays + [day], forKey: TrialExpiryWarningDelivery.sentDaysStorageKey)
+        ProductAnalyticsTelemetry.live.trialExpiryWarningSent(day: day)
+    }
+
+    private func recordSmartReminderFireIfNeeded(request: UNNotificationRequest) {
+        let defaults = UserDefaults.standard
+        let recordedIdentifiers = defaults.stringArray(
+            forKey: SmartReminderDelivery.firedRequestIdentifiersStorageKey
+        ) ?? []
+        let requestKind = request.content.userInfo[SmartReminderDelivery.requestKindKey] as? String
+        guard SmartReminderDelivery.shouldRecordFire(
+            requestIdentifier: request.identifier,
+            requestKind: requestKind,
+            alreadyRecordedRequestIdentifiers: recordedIdentifiers
+        ) else { return }
+
+        // Request ids contain only Pillie's own kind/day/timestamp tokens. Keep a
+        // small rolling dedupe window locally; the identifier is never captured.
+        defaults.set(
+            Array((recordedIdentifiers + [request.identifier]).suffix(64)),
+            forKey: SmartReminderDelivery.firedRequestIdentifiersStorageKey
+        )
+        ProductAnalyticsTelemetry.live.smartReminderRetryFired()
+    }
+
+    private func recordSmartReminderOutcomeIfNeeded(response: UNNotificationResponse) {
+        let requestKind = response.notification.request.content.userInfo[
+            SmartReminderDelivery.requestKindKey
+        ] as? String
+        guard let outcome = SmartReminderDelivery.outcome(
+            requestKind: requestKind,
+            actionIdentifier: response.actionIdentifier,
+            markTakenActionIdentifier: NotificationManager.shared.markTakenAction,
+            defaultActionIdentifier: UNNotificationDefaultActionIdentifier
+        ) else { return }
+        ProductAnalyticsTelemetry.live.smartReminderOutcome(outcome)
+    }
+
+    // Handle notification action buttons
+    func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        didReceive response: UNNotificationResponse,
+        withCompletionHandler completionHandler: @escaping () -> Void
+    ) {
+        recordTrialWarningDeliveryIfNeeded(userInfo: response.notification.request.content.userInfo)
+        recordSmartReminderFireIfNeeded(request: response.notification.request)
+        recordSmartReminderOutcomeIfNeeded(response: response)
+        if response.actionIdentifier == UNNotificationDefaultActionIdentifier {
+            let userInfo = response.notification.request.content.userInfo
+            if let winback = WinbackPayload.push(from: userInfo) {
+                WinbackRouter.shared.open(slot: winback.slot, variant: winback.variant)
+            }
+            if let planEnd = PlanEndNoticeTap.kind(from: userInfo) {
+                PlanEndNoticeTap.open(planEnd)
+            }
+        }
+
+        guard let store = Self.store else {
+            completionHandler()
+            return
+        }
+
+        switch response.actionIdentifier {
+        case NotificationManager.shared.markTakenAction:
+            NotificationManager.shared.handleMarkTakenAction(store: store, response: response)
+        case UNNotificationDefaultActionIdentifier:
+            // User tapped the notification banner — shield now if the dose is due
+            store.reconcileBlocking()
+        default:
+            break
+        }
+        completionHandler()
+    }
+
+    // MARK: - BGAppRefreshTask
+
+    private func handleScreenTimeReconcileTask(_ task: BGAppRefreshTask) {
+        guard let store = Self.store else {
+            task.setTaskCompleted(success: false)
+            return
+        }
+
+        // The app may have slept through a day change or a time zone move.
+        store.refreshDayContextIfNeeded()
+        store.reconcileBlocking()
+        NotificationManager.shared.rescheduleFromStore(store)
+
+        task.setTaskCompleted(success: true)
+
+        // Re-schedule for next opportunity
+        Self.scheduleScreenTimeReconcileTask()
+    }
+
+    static func scheduleScreenTimeReconcileTask() {
+        guard !isRunningTests else { return }
+        let request = BGAppRefreshTaskRequest(identifier: bgTaskID)
+        request.earliestBeginDate = Date(timeIntervalSinceNow: 15 * 60) // 15 min
+        do {
+            try BGTaskScheduler.shared.submit(request)
+        } catch {
+            os_log(.error, "Pillie BGTask schedule error: %{public}@", error.localizedDescription)
+            guard !didReportBackgroundTaskScheduleFailure else { return }
+            didReportBackgroundTaskScheduleFailure = true
+            ProductAnalyticsTelemetry.live.backgroundTaskScheduleFailed(error)
+        }
+    }
 }

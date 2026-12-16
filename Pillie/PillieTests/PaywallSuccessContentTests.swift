@@ -29,20 +29,18 @@ struct PaywallSuccessContentTests {
         isReturning: Bool = true,
         opensFromSettings: Bool = false,
         reminder: PaywallSuccessReminder? = nil,
-        blockingSetUp: Bool = true,
-        now: Date? = nil
+        now: Date? = nil,
+        gardenIsOn: Bool = false
     ) -> PaywallSuccessContent {
         .make(
             receipt: receipt,
             isReturning: isReturning,
             opensFromSettings: opensFromSettings,
             reminder: reminder,
-            blockingSetUp: blockingSetUp,
-            reminderHour: 20,
-            reminderMinute: 0,
             now: now ?? self.now,
             calendar: calendar,
-            locale: locale
+            locale: locale,
+            gardenIsOn: gardenIsOn
         )
     }
 
@@ -119,18 +117,31 @@ struct PaywallSuccessContentTests {
         #expect(first.perksLabel == "Included in Plus")
     }
 
-    @Test func `Perks read in the board's order`() {
-        #expect(content().perks == ["App blocking", "Follow-up reminders", "Shake to check in", "Reminder messages"])
+    @Test func `Perks read in the board's order, the garden last while its switch is on`() {
+        let base = [
+            PlusHighlightRow(highlight: .followUps, label: "Follow-up reminders"),
+            PlusHighlightRow(highlight: .appBlocking, label: "App blocking"),
+            PlusHighlightRow(highlight: .history, label: "History"),
+        ]
+        #expect(content(gardenIsOn: false).perks == base)
+        #expect(content(gardenIsOn: true).perks == base + [PlusHighlightRow(highlight: .garden, label: "Garden")])
+    }
+
+    @Test func `The included list adds the garden last, only while its switch is on`() {
+        let base = [
+            "paywall.feature.app_blocking",
+            "paywall.feature.smart_reminders",
+            "paywall.feature.shake",
+            "paywall.feature.custom_messages",
+            "paywall.feature.reminder_sound.compact",
+        ]
+        #expect(PilliePlusPerks.commerceKeys(gardenIsOn: false) == base)
+        #expect(PilliePlusPerks.commerceKeys(gardenIsOn: true) == base + ["paywall.feature.garden.compact"])
     }
 
     @Test func `Settings closes with Done and the trial wall goes back to today`() {
         #expect(content(opensFromSettings: true).button == "Done")
         #expect(content(opensFromSettings: false).button == "Back to today")
-    }
-
-    @Test func `The phone names the blocking time only when blocking is set up`() {
-        #expect(content(blockingSetUp: true).phoneLine == "At 8:00\u{202F}PM your chosen apps pause until you check in.")
-        #expect(content(blockingSetUp: false).phoneLine == "Pillie keeps reminding you until you check in.")
     }
 
     // MARK: Next reminder

@@ -39,9 +39,15 @@ enum TrialEndPaywallAutoPresentation {
         configurationResolved: Bool = true,
         alreadyShown: Bool,
         rollbackAlreadyShown: Bool = false,
+        earlyGift: EarlyGift.Phase? = nil,
+        earlyGiftIsDue: Bool = false,
         calendar: Calendar,
         now: Date
     ) -> Bool {
+        // The gift screen speaks for a gifted install, first as an offer and
+        // then as the wall. No paywall with prices comes up for it, and none
+        // comes up in the moment before the gift is handed out.
+        guard earlyGift == nil, !earlyGiftIsDue else { return false }
         let shouldShowForTerms = terms == .hardPaywall
             || !alreadyShown
             || (termsCohort == .postCutover && !rollbackAlreadyShown)

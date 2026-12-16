@@ -36,9 +36,9 @@ final class CoreEngagementAnalyticsTests: XCTestCase {
 
     func testCoreEngagementPropertiesUseOnlyApprovedLowCardinalityKeys() {
         let properties = AnalyticsPayload(
-            source: .home,
-            screen: .calendar,
-            isPlus: false
+            .source(.home),
+            .screen(.calendar),
+            .isPlus(false)
         ).properties
 
         XCTAssertEqual(Set(properties.keys), ["source", "screen", "is_plus"])

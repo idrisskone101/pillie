@@ -46,8 +46,7 @@ final class TodayPillCommitTests: XCTestCase {
         let telemetry = ProductAnalyticsTelemetry(
             analytics: recorder,
             isPlus: { false },
-            acquisitionSource: { nil },
-            trialTermsCohort: { nil }
+            attribution: StubAnalyticsAttribution()
         )
         retainedForProcessLifetime.append(contentsOf: [fixture, recorder, defaults, telemetry] as [Any])
         return Harness(store: fixture.store, recorder: recorder, defaults: defaults, telemetry: telemetry, now: now)
@@ -351,22 +350,14 @@ final class TodayPillCommitTests: XCTestCase {
         XCTAssertFalse(harness.store.isTodayTaken)
     }
 
-    /// The decision Home reads for its Review Prompt card.
-    private func reviewPrompt(_ harness: Harness) -> ReviewPromptEligibility.Decision {
-        harness.store.homeReviewPromptDecision(higherPriorityCardShowing: false, defaults: harness.defaults)
-    }
-
     /// Pill 12 is logged in onboarding on 27 Sep; Home's button logs pills 13 and 14 after the next two reminders.
-    func testAPillLoggedInOnboardingStillReachesTheReviewPromptAfterTwoCheckInsOnHome() throws {
+    func testAPillLoggedInOnboardingStillReachesTheReviewAskAfterTwoCheckInsOnHome() throws {
         let now = InMemoryStoreFactory.localDate("2026-09-27", hour: 21, minute: 5)
         let harness = try makeHarness(now: now, reminderHour: 20)
-        harness.store.reviewPromptPermanentlySuppressed = false
-        harness.store.reviewPromptLastSoftDismissal = nil
-        harness.store.reviewPromptSoftDismissalCount = 0
 
         harness.commit(pick(11, .taken))
 
-        XCTAssertEqual(reviewPrompt(harness), .suppressed(.ineligibleStreak))
+        XCTAssertFalse(harness.store.reviewAskStreakIsReady(defaults: harness.defaults))
 
         for iso in ["2026-09-28", "2026-09-29"] {
             PillieClock.setFixedNowForTesting(InMemoryStoreFactory.localDate(iso, hour: 21, minute: 5))
@@ -375,7 +366,7 @@ final class TodayPillCommitTests: XCTestCase {
         }
 
         XCTAssertEqual(harness.store.currentStreak, 3)
-        XCTAssertEqual(reviewPrompt(harness), .show)
+        XCTAssertTrue(harness.store.reviewAskStreakIsReady(defaults: harness.defaults))
     }
 }
 

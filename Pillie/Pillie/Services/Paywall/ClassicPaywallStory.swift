@@ -2,7 +2,7 @@
 //  ClassicPaywallStory.swift
 //  Pillie
 //
-//  The paywall_design_v1 `classic` arm: the story main showed before PR #383.
+//  What a paywall board says above its plans.
 //
 
 import Foundation
@@ -18,19 +18,34 @@ struct ClassicPaywallTrialActiveStory: Equatable {
     let subtitle: String
     let daysRemaining: Int
     let daysStampText: String
-    let benefitChips: [ClassicPaywallBenefitChip]
+    /// Her garden, under the days left.
+    let garden: PaywallGardenRecord?
+    let plusList: ClassicPaywallPlusList
+    let reviews: PaywallReviews?
 }
 
 enum ClassicPaywallTrialEndedBody: Equatable {
-    case stats(dose: ClassicPaywallStatTile?, streak: ClassicPaywallStatTile?, lossLine: String)
+    case stats(
+        dose: ClassicPaywallStatTile?,
+        streak: ClassicPaywallStatTile?,
+        plants: ClassicPaywallStatTile?
+    )
+    /// Her garden in the stat tiles' place.
+    case garden(PaywallGardenRecord)
     case comparison(free: ClassicPaywallComparisonCard, plus: ClassicPaywallComparisonCard)
-    case chips([ClassicPaywallBenefitChip], aside: String)
+    /// Nothing on record: the Plus list alone.
+    case plusListOnly
 }
 
 struct ClassicPaywallTrialEndedStory: Equatable {
     let title: String
     let subtitle: String
     let body: ClassicPaywallTrialEndedBody
+    /// The handwritten line. The reviews take its place: with both, the buy
+    /// button leaves the screen.
+    let aside: String?
+    let plusList: ClassicPaywallPlusList
+    let reviews: PaywallReviews?
 }
 
 struct ClassicPaywallSettingsStory: Equatable {
@@ -38,17 +53,32 @@ struct ClassicPaywallSettingsStory: Equatable {
     let subtitle: String
     let freeCard: ClassicPaywallComparisonCard
     let plusCard: ClassicPaywallComparisonCard
+    let plusList: ClassicPaywallPlusList
 }
 
-struct ClassicPaywallBenefitChip: Equatable {
+/// How a board says what Plus includes. Every board carries exactly one
+/// (App Store guideline 3.1.2(c)).
+enum ClassicPaywallPlusList: Equatable {
+    case highlights([PlusHighlightRow])
+    /// The full "Included in Plus" list. Legacy terms keep free daily
+    /// reminders, so the highlight rows would be untrue there.
+    case included
+}
+
+/// Real App Store reviews. They never name the reviewer.
+struct PaywallReviews: Equatable {
+    let header: String
+    /// One review's stars and source, for VoiceOver.
+    let cardSource: String
+    let quotes: [String]
+}
+
+struct PaywallGardenRecord: Equatable {
+    let count: String
+    /// What `count` counts: "plants growing".
     let label: String
-    let tint: ClassicPaywallChipTint
-}
-
-enum ClassicPaywallChipTint: Equatable {
-    case lavender
-    case sage
-    case coralSoft
+    let streak: String?
+    let plants: [GardenPlant]
 }
 
 struct ClassicPaywallStatTile: Equatable {

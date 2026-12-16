@@ -43,7 +43,7 @@ final class ReminderCheckInTests: XCTestCase {
     }
 
     private func checkIn(_ store: PillStore, onReminderFor iso: String) {
-        KeptNotificationManager.make(hasBlockerSetup: { false })
+        KeptNotificationManager.make(hasBlockerSetup: false)
             .completeReminder(store: store, dueDate: day(iso))
     }
 
@@ -95,5 +95,31 @@ final class ReminderCheckInTests: XCTestCase {
         checkIn(store, onReminderFor: "2026-10-05")
 
         XCTAssertEqual(store.statusForDate(day("2026-10-05")), .taken)
+    }
+
+    /// A follow-up's Complete on a dose already checked in keeps the time it was checked in.
+    func testASecondCompleteKeepsTheFirstCheckInTime() throws {
+        let store = try makeStore(now: "2026-10-06", hour: 9, minute: 5, startDate: "2026-10-01", reminderHour: 9)
+        checkIn(store, onReminderFor: "2026-10-06")
+        let first = store.checkIn(on: day("2026-10-06"))
+        XCTAssertEqual(first?.at, InMemoryStoreFactory.localDate("2026-10-06", hour: 9, minute: 5))
+
+        PillieClock.setFixedNowForTesting(InMemoryStoreFactory.localDate("2026-10-06", hour: 13))
+        checkIn(store, onReminderFor: "2026-10-06")
+
+        XCTAssertEqual(store.checkIn(on: day("2026-10-06")), first)
+        XCTAssertEqual(store.checkInLateness(on: day("2026-10-06"))?.hours, 0)
+    }
+
+    /// The app slept through the patch change day's deadline: Complete on that reminder
+    /// still logs the change late, without Home having refreshed the day first.
+    func testCompleteAfterTheDayRolledOverWhileAsleepLogsTheCatchUp() throws {
+        let store = try makeStore(now: "2026-05-08", hour: 10, method: .patch, startDate: "2026-05-01", reminderHour: 8)
+        XCTAssertNil(store.openCatchUp)
+
+        PillieClock.setFixedNowForTesting(InMemoryStoreFactory.localDate("2026-05-09", hour: 10))
+        checkIn(store, onReminderFor: "2026-05-08")
+
+        XCTAssertEqual(store.caughtUpAt(on: day("2026-05-08")), InMemoryStoreFactory.localDate("2026-05-09", hour: 10))
     }
 }

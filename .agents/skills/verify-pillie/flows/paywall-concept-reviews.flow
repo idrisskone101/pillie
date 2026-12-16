@@ -1,0 +1,66 @@
+# paywall_concept_v1, `reviews`: a row of App Store review cards between the
+# Plus rows and the plans, in the handwritten line's place (PaywallReviewRow).
+# Control and legacy boards have none. Never tap a purchase CTA.
+# The notes name the exposure line; grep `app.log` for it after the run.
+launch
+openurl "pillie://debug/trial-clear?paywallConcept=none&lang=en"
+openurl "pillie://debug/garden?switch=on&reset=1"
+launch
+openurl "pillie://debug/plus-home?lang=en"
+wait text Today 15
+log start
+
+# The trial-end hard wall, control then reviews.
+openurl "pillie://debug/trial-end-paywall?paywallConcept=control&lang=en"
+wait text "Your daily reminders and app blocking are off." 20
+note "app.log must hold exp_paywall_concept=control"
+expect-not id paywallReviews
+shot wall-control
+
+openurl "pillie://debug/trial-clear"
+launch
+wait text Today 15
+openurl "pillie://debug/trial-end-paywall?paywallConcept=reviews&lang=en"
+wait id paywallReviews 20
+note "app.log must hold exp_paywall_concept=reviews"
+expect text "5-star reviews on the App Store"
+expect text "keeping up with my pill"
+expect id paywallPlusRows
+expect id paywallTile.annual
+shot wall-reviews
+# A swipe snaps to the next card.
+swipe --start-x 330 --start-y 555 --end-x 60 --end-y 555 --duration 0.4
+sleep 1
+shot wall-reviews-next-card
+
+# The arm runs in English only: a German user gets the control wall and no exposure.
+openurl "pillie://debug/trial-clear"
+launch
+wait text Today 15
+openurl "pillie://debug/trial-end-paywall?lang=de"
+wait id paywallTile.annual 20
+expect-not id paywallReviews
+shot wall-german-control
+
+# The board opened during the trial leads with the shorter review.
+openurl "pillie://debug/trial-clear?lang=en"
+launch
+wait text Today 15
+openurl "pillie://debug/honest-paywall?board=duringTrial&lang=en"
+wait id paywallReviews 20
+expect text "simple, cute and very easy to use"
+shot trial-reviews
+tap --id paywallClose --element-type Button
+
+# Legacy terms keep their wall, with the pin still on.
+openurl "pillie://debug/trial-clear"
+launch
+wait text Today 15
+openurl "pillie://debug/trial-end-paywall?terms=soft&lang=en"
+wait text "Continue with free reminders" 20
+expect-not id paywallReviews
+shot legacy-wall
+log stop
+
+# Drop the pin. It lives in defaults and would reach the next flow's paywalls.
+openurl "pillie://debug/trial-clear?paywallConcept=none"

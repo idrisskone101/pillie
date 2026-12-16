@@ -5,21 +5,33 @@
 
 import SwiftUI
 
-/// One blister tile, drawn at the Paper tile library's 42pt side. The card scales it to fit.
+/// One blister tile, drawn at the Paper tile library's 42pt side, or the A2 card's
+/// 40pt round blister when the surface has a palette. The card scales it to fit.
 struct PackTile: View {
-    static let designSide: CGFloat = 42
+    static func designSide(a2: Bool) -> CGFloat { a2 ? 40 : 42 }
 
     let kind: PackDay.Kind
     let state: PackTileState
     let isCrunching: Bool
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.packCardSurface) private var surface
 
     private var face: Face {
         Face(kind: kind, state: state, isCrunching: isCrunching)
     }
 
+    private static var designSide: CGFloat { designSide(a2: false) }
+
     var body: some View {
+        if let palette = surface.palette {
+            PackTileA2(face: face, palette: palette, cutout: surface.fill, reduceMotion: reduceMotion)
+        } else {
+            classic
+        }
+    }
+
+    private var classic: some View {
         ZStack {
             ring
             ZStack {
@@ -143,7 +155,7 @@ struct PackTile: View {
 
 // MARK: - Face model
 
-private enum PillAsset: String {
+fileprivate enum PillAsset: String {
     case active = "PackTileActive"
     case sugar = "PackTilePlacebo"
     case popped = "PackTilePopped"
@@ -151,7 +163,7 @@ private enum PillAsset: String {
 }
 
 /// Everything a tile can draw. Pill-free days never show logged, late, or missed.
-private enum Face: Hashable {
+fileprivate enum Face: Hashable {
     case sealed(PillAsset)
     case popped
     case crunch
@@ -231,6 +243,8 @@ private struct ClockBadge: View {
 private enum BadgeGlyph: Shape {
     case check
     case clock
+    /// The taken badge's check: the board's 24 box cropped to the circle's outer edge (1 to 23).
+    case takenCheck
 
     func path(in rect: CGRect) -> Path {
         var path = Path()
@@ -244,7 +258,181 @@ private enum BadgeGlyph: Shape {
             path.move(to: CGPoint(x: 12, y: 7))
             path.addLine(to: CGPoint(x: 12, y: 12))
             path.addLine(to: CGPoint(x: 15, y: 14))
+        case .takenCheck:
+            path.move(to: CGPoint(x: 6.5, y: 11.5))
+            path.addLine(to: CGPoint(x: 9.5, y: 14.5))
+            path.addLine(to: CGPoint(x: 15.5, y: 8.5))
+            return path.applying(CGAffineTransform(scaleX: rect.width / 22, y: rect.height / 22))
         }
         return path.applying(CGAffineTransform(scaleX: rect.width / 24, y: rect.height / 24))
+    }
+}
+
+// MARK: - A2
+
+/// The A2 tile: a round blister cut from the same photos, with no white plate,
+/// so it sits on the card's colour (Paper "A2 · Touch, refined").
+private struct PackTileA2: View {
+    static let side: CGFloat = 40
+
+    let face: Face
+    let palette: PackCardPalette
+    /// The card colour, cut around the badges.
+    let cutout: Color
+    let reduceMotion: Bool
+
+    var body: some View {
+        ZStack {
+            ring
+            ZStack {
+                faceView
+                    .id(face)
+                    .transition(.opacity)
+            }
+            .transaction { transaction in
+                if !reduceMotion { transaction.animation = nil }
+            }
+            badge
+        }
+        .frame(width: Self.side, height: Self.side)
+    }
+
+    @ViewBuilder
+    private var ring: some View {
+        switch face {
+        case .today, .late:
+            Circle().strokeBorder(palette.todayRing, lineWidth: 2.5).padding(-3)
+        case .logged:
+            // The green ring closes around the landed pill (ENG-251).
+            Circle().strokeBorder(palette.takenRing, lineWidth: 2.5).padding(-3)
+                .transition(reduceMotion ? .opacity : .asymmetric(
+                    insertion: .scale(scale: ShakeMotion.ringFrom).combined(with: .opacity).animation(ShakeMotion.ringIn),
+                    removal: .opacity
+                ))
+        default:
+            EmptyView()
+        }
+    }
+
+    @ViewBuilder
+    private var faceView: some View {
+        switch face {
+        case .sealed(let asset), .today(let asset), .late(let asset):
+            blister(asset)
+        case .popped, .logged:
+            blister(.popped)
+        case .crunch:
+            Image(PillAsset.crunch.rawValue)
+                .resizable()
+                .interpolation(.high)
+                .frame(width: 54 * Self.side / 42, height: 54 * Self.side / 42)
+                .frame(width: Self.side, height: Self.side)
+                .clipShape(Circle())
+        case .missed(let asset):
+            blister(asset)
+                .overlay {
+                    Circle()
+                        .fill(palette.missedVeil)
+                        .overlay(Circle().strokeBorder(palette.missedRing, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3])))
+                        .padding(-2)
+                }
+        case .breakDay:
+            Circle().strokeBorder(palette.breakAhead, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
+        case .pastBreakDay:
+            Circle()
+                .fill(palette.breakPastFill)
+                .overlay(Circle().strokeBorder(palette.breakPastStroke, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3])))
+        case .todayBreak:
+            Circle()
+                .fill(.white)
+                .overlay(Circle().strokeBorder(palette.breakToday, lineWidth: 2))
+                .overlay(Circle().fill(palette.breakToday).frame(width: 8, height: 8))
+        }
+    }
+
+    private func blister(_ asset: PillAsset) -> some View {
+        PackBlisterPhoto(asset: asset, side: Self.side)
+    }
+
+    @ViewBuilder
+    private var badge: some View {
+        ZStack {
+            switch face {
+            case .today, .late:
+                TapBadge(cutout: cutout)
+                    .offset(x: 17, y: 17)
+                    .transition(.opacity)
+            case .logged:
+                // Scales up on its own spot (the anchor follows the offset), once the ring is closing.
+                TakenBadge(cutout: cutout)
+                    .offset(x: 20, y: -20)
+                    .transition(reduceMotion ? .opacity : .asymmetric(
+                        insertion: .scale(scale: 0.01, anchor: UnitPoint(x: 0.5 + 20 / 18, y: 0.5 - 20 / 18))
+                            .animation(PillieMotion.animation(for: .rewardSpring).delay(ShakeMotion.badgeAfterRing)),
+                        removal: .opacity
+                    ))
+            default:
+                EmptyView()
+            }
+        }
+    }
+}
+
+/// The A2 blister cut from its photo: the photos are 288 px with the blister 157 px across.
+private struct PackBlisterPhoto: View {
+    let asset: PillAsset
+    let side: CGFloat
+
+    var body: some View {
+        Image(asset.rawValue)
+            .resizable()
+            .interpolation(.high)
+            .frame(width: side / 0.545, height: side / 0.545)
+            .frame(width: side, height: side)
+            .clipShape(Circle())
+    }
+}
+
+/// Today's blister at any size, for the shake screen's travelling pill (ENG-266).
+struct PackTodayBlister: View {
+    let kind: PackDay.Kind
+    let isPopped: Bool
+    let side: CGFloat
+
+    var body: some View {
+        PackBlisterPhoto(asset: isPopped ? .popped : kind == .sugarPill ? .sugar : .active, side: side)
+    }
+}
+
+/// The check on today's taken pill: pale green with a sage line, cut out of the
+/// card by a 2 pt ring in the card's colour (ENG-257, "A2 · States and modules").
+private struct TakenBadge: View {
+    let cutout: Color
+
+    var body: some View {
+        Circle()
+            .fill(PillieTheme.IconTone.sage.fill)
+            .overlay(Circle().strokeBorder(PillieTheme.IconTone.sage.line, lineWidth: 1.5))
+            .overlay(
+                BadgeGlyph.takenCheck
+                    .stroke(PillieTheme.IconTone.sage.line, style: StrokeStyle(lineWidth: 1.5, lineCap: .round, lineJoin: .round))
+            )
+            .frame(width: 16.5, height: 16.5)
+            .padding(0.75)
+            .background(Circle().fill(cutout).padding(-2))
+    }
+}
+
+/// The hand on today's pill: the tap cue the board picked (tap B).
+private struct TapBadge: View {
+    let cutout: Color
+
+    var body: some View {
+        Circle()
+            .fill(PillieTheme.textPrimary)
+            .overlay(Circle().strokeBorder(cutout, lineWidth: 2))
+            .overlay(PillieIcon(.tapHand, tone: .white, size: 12))
+            .frame(width: 22, height: 22)
+            .dynamicTypeSize(.large)
     }
 }

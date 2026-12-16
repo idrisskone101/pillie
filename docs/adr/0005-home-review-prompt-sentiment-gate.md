@@ -1,5 +1,7 @@
 # Home Review Prompt — Two-Step Sentiment Gate
 
+> **Superseded by [ADR 0010](0010-review-ask-at-three-moments.md).** The card, the Sentiment Gate and the Feedback Escape Hatch are gone. Pillie asks Apple directly at three moments, 14 days apart. Read the decisions below as historical.
+
 Pillie will grow App Store ratings with a **Review Prompt** on Home: a two-step ask shown only after a user reaches **Review Prompt Eligibility**. Step one is a **Sentiment Gate** ("Enjoying Pillie?"); a positive response fires a **Native Review Request** (Apple's `requestReview`) and a negative response opens a **Feedback Escape Hatch** (a pre-filled Mail composer to `pillieapp@gmail.com`). It is shown to free and Plus users alike and never gates app use.
 
 ## Context

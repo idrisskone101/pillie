@@ -1,0 +1,825 @@
+{
+  "_comment": "Classic paywall story copy for a garden with living plants, beside trial_ended.returning.hard and trial_active.chip.*. Written into Commerce.xcstrings. Applied by apply-trial-garden-copy.py through apply-garden-missed-copy.py's `apply()`. Order of each locale's list follows `keys`. A plural entry is an object of the CLDR categories garden.hint.plants_to_go uses for that locale; a `_value`/`_substitutions` entry is a format with plural substitutions.",
+  "keys": [
+    "paywall.classic.paywall.story.trial_ended.garden.subtitle",
+    "paywall.classic.paywall.story.trial_ended.tile.plants",
+    "paywall.classic.paywall.story.trial_ended.garden.aside",
+    "paywall.classic.paywall.story.trial_active.chip.garden"
+  ],
+  "comments": {
+    "paywall.classic.paywall.story.trial_ended.garden.subtitle": "Expired-trial paywall subtitle when the garden has living plants. The garden pauses and is kept [paywall_design_v1 classic arm]",
+    "paywall.classic.paywall.story.trial_ended.tile.plants": "Expired-trial stat tile label under the count of living plants. The number is drawn above it, so no form holds a number; each form reads right after it. Lowercase like tile.doses [paywall_design_v1 classic arm]",
+    "paywall.classic.paywall.story.trial_ended.garden.aside": "Expired-trial aside in a handwriting font under the stat tiles, when the garden has living plants. Keep it short [paywall_design_v1 classic arm]",
+    "paywall.classic.paywall.story.trial_active.chip.garden": "Trial-active chip when the garden has plants. No full stop, like chip.reminders [paywall_design_v1 classic arm]"
+  },
+  "locales": {
+    "en": [
+      "Your daily reminders and app blocking are off, and your garden is paused. Pick a plan to pick up where you left off.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "plant growing",
+              "other": "plants growing"
+            }
+          }
+        }
+      },
+      "Nothing in your garden dries out while you’re away.",
+      "Your garden keeps growing"
+    ],
+    "ar": [
+      "تذكيراتك اليومية وحظر التطبيقات غير مفعّلة، وحديقتك متوقفة مؤقتًا. اختاري خطة لتكملي من حيث توقفتِ.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "zero": "نبتة تنمو",
+              "one": "نبتة تنمو",
+              "two": "نبتتان تنموان",
+              "few": "نباتات تنمو",
+              "many": "نبتة تنمو",
+              "other": "نبتة تنمو"
+            }
+          }
+        }
+      },
+      "لا شيء في حديقتك يجف أثناء غيابك.",
+      "حديقتك تواصل النمو"
+    ],
+    "bn": [
+      "আপনার দৈনিক রিমাইন্ডার আর অ্যাপ ব্লকিং বন্ধ, আর আপনার বাগান থেমে আছে। যেখানে ছেড়েছিলেন, সেখান থেকে শুরু করতে একটি প্ল্যান বেছে নিন।",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "টি গাছ বেড়ে উঠছে",
+              "other": "টি গাছ বেড়ে উঠছে"
+            }
+          }
+        }
+      },
+      "আপনি দূরে থাকলেও আপনার বাগানে কিছুই শুকায় না।",
+      "আপনার বাগান বেড়ে উঠতেই থাকে"
+    ],
+    "ca": [
+      "Els recordatoris diaris i el bloqueig d’apps estan desactivats, i el teu jardí està en pausa. Tria un pla per continuar on ho vas deixar.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "planta en creixement",
+              "many": "plantes en creixement",
+              "other": "plantes en creixement"
+            }
+          }
+        }
+      },
+      "Al teu jardí no s’asseca res mentre no hi ets.",
+      "El teu jardí continua creixent"
+    ],
+    "cs": [
+      "Denní připomínky a blokování aplikací jsou vypnuté a tvoje zahrada má pauzu. Vyber si plán a navaž tam, kde to skončilo.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "rostoucí rostlina",
+              "few": "rostoucí rostliny",
+              "many": "rostoucí rostliny",
+              "other": "rostoucích rostlin"
+            }
+          }
+        }
+      },
+      "Na tvé zahradě nic neusychá, když jsi pryč.",
+      "Tvoje zahrada dál roste"
+    ],
+    "da": [
+      "Dine daglige påmindelser og appblokering er slået fra, og din have er sat på pause. Vælg et abonnement for at fortsætte, hvor du slap.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "plante vokser",
+              "other": "planter vokser"
+            }
+          }
+        }
+      },
+      "Intet i din have tørrer ud, mens du er væk.",
+      "Din have bliver ved med at gro"
+    ],
+    "de": [
+      "Deine täglichen Erinnerungen und die App-Sperre sind aus, und dein Garten pausiert. Wähl einen Tarif, um da weiterzumachen, wo du aufgehört hast.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "Pflanze wächst",
+              "other": "Pflanzen wachsen"
+            }
+          }
+        }
+      },
+      "In deinem Garten trocknet nichts aus, solange du weg bist.",
+      "Dein Garten wächst weiter"
+    ],
+    "el": [
+      "Οι καθημερινές υπενθυμίσεις σου και ο αποκλεισμός εφαρμογών είναι ανενεργά και ο κήπος σου είναι σε παύση. Διάλεξε πρόγραμμα για να συνεχίσεις από εκεί που σταμάτησες.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "φυτό που μεγαλώνει",
+              "other": "φυτά που μεγαλώνουν"
+            }
+          }
+        }
+      },
+      "Τίποτα στον κήπο σου δεν ξεραίνεται όσο λείπεις.",
+      "Ο κήπος σου συνεχίζει να μεγαλώνει"
+    ],
+    "es": [
+      "Tus recordatorios diarios y el bloqueo de apps están desactivados, y tu jardín está en pausa. Elige un plan para seguir donde lo dejaste.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "planta en crecimiento",
+              "many": "plantas en crecimiento",
+              "other": "plantas en crecimiento"
+            }
+          }
+        }
+      },
+      "En tu jardín nada se seca mientras no estás.",
+      "Tu jardín sigue creciendo"
+    ],
+    "fi": [
+      "Päivittäiset muistutuksesi ja sovellusesto ovat pois päältä, ja puutarhasi on tauolla. Valitse tilaus ja jatka siitä, mihin jäit.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "kasvi kasvaa",
+              "other": "kasvia kasvaa"
+            }
+          }
+        }
+      },
+      "Puutarhassasi mikään ei kuivu poissa ollessasi.",
+      "Puutarhasi kasvaa yhä"
+    ],
+    "fr": [
+      "Tes rappels quotidiens et le blocage d’apps sont désactivés, et ton jardin est en pause. Choisis une formule pour reprendre là où tu en étais.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "plante qui pousse",
+              "many": "plantes qui poussent",
+              "other": "plantes qui poussent"
+            }
+          }
+        }
+      },
+      "Rien ne sèche dans ton jardin pendant ton absence.",
+      "Ton jardin continue de pousser"
+    ],
+    "gu": [
+      "તમારાં રોજનાં રિમાઇન્ડર અને ઍપ બ્લૉકિંગ બંધ છે, અને તમારો બગીચો થોભેલો છે. જ્યાંથી છોડ્યું હતું ત્યાંથી આગળ વધવા પ્લાન પસંદ કરો.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "છોડ વધી રહ્યો છે",
+              "other": "છોડ વધી રહ્યા છે"
+            }
+          }
+        }
+      },
+      "તમે દૂર હો ત્યારે તમારા બગીચામાં કંઈ સુકાતું નથી.",
+      "તમારો બગીચો વધતો રહે છે"
+    ],
+    "hi": [
+      "आपके रोज़ के रिमाइंडर और ऐप ब्लॉकिंग बंद हैं, और आपका बगीचा रुका हुआ है। जहाँ छोड़ा था, वहीं से शुरू करने के लिए कोई प्लान चुनें।",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "पौधा बढ़ रहा है",
+              "other": "पौधे बढ़ रहे हैं"
+            }
+          }
+        }
+      },
+      "आप दूर हों, तब भी आपके बगीचे में कुछ नहीं सूखता।",
+      "आपका बगीचा बढ़ता रहता है"
+    ],
+    "hr": [
+      "Tvoji dnevni podsjetnici i blokiranje aplikacija su isključeni, a tvoj vrt je pauziran. Odaberi plan i nastavi tamo gdje je stalo.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "biljka raste",
+              "few": "biljke rastu",
+              "other": "biljaka raste"
+            }
+          }
+        }
+      },
+      "U tvom vrtu se ništa ne suši dok te nema.",
+      "Tvoj vrt nastavlja rasti"
+    ],
+    "hu": [
+      "A napi emlékeztetőid és az appblokkolás ki vannak kapcsolva, a kerted pedig szünetel. Válassz csomagot, és folytasd ott, ahol abbahagytad.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "növekvő növény",
+              "other": "növekvő növény"
+            }
+          }
+        }
+      },
+      "A kertedben semmi sem szárad ki, amíg távol vagy.",
+      "A kerted tovább nő"
+    ],
+    "id": [
+      "Pengingat harianmu dan Blokir aplikasi sedang mati, dan tamanmu dijeda. Pilih paket untuk melanjutkan dari terakhir kali.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "other": "tanaman tumbuh"
+            }
+          }
+        }
+      },
+      "Tidak ada yang kering di tamanmu selama kamu pergi.",
+      "Tamanmu terus tumbuh"
+    ],
+    "it": [
+      "I promemoria giornalieri e il blocco app sono disattivati, e il tuo giardino è in pausa. Scegli un piano per riprendere da dove eri rimasta.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "pianta in crescita",
+              "many": "piante in crescita",
+              "other": "piante in crescita"
+            }
+          }
+        }
+      },
+      "Nel tuo giardino non si secca niente mentre sei via.",
+      "Il tuo giardino continua a crescere"
+    ],
+    "ja": [
+      "毎日のリマインダーとアプリブロックはオフになり、ガーデンはお休み中です。前回の続きから始めるには、プランを選んでください。",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "other": "株が成長中"
+            }
+          }
+        }
+      },
+      "離れている間も、ガーデンの植物が乾くことはありません。",
+      "ガーデンは育ち続けます"
+    ],
+    "kn": [
+      "ನಿಮ್ಮ ದೈನಂದಿನ ಜ್ಞಾಪನೆಗಳು ಮತ್ತು ಆ್ಯಪ್ ನಿರ್ಬಂಧ ಆಫ್ ಆಗಿವೆ, ಮತ್ತು ನಿಮ್ಮ ತೋಟ ವಿರಾಮದಲ್ಲಿದೆ. ನೀವು ನಿಲ್ಲಿಸಿದಲ್ಲಿಂದ ಮುಂದುವರಿಸಲು ಪ್ಲಾನ್ ಆರಿಸಿ.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "ಗಿಡ ಬೆಳೆಯುತ್ತಿದೆ",
+              "other": "ಗಿಡಗಳು ಬೆಳೆಯುತ್ತಿವೆ"
+            }
+          }
+        }
+      },
+      "ನೀವು ದೂರವಿರುವಾಗ ನಿಮ್ಮ ತೋಟದಲ್ಲಿ ಏನೂ ಒಣಗುವುದಿಲ್ಲ.",
+      "ನಿಮ್ಮ ತೋಟ ಬೆಳೆಯುತ್ತಲೇ ಇರುತ್ತದೆ"
+    ],
+    "ko": [
+      "매일 알림과 앱 차단이 꺼져 있고 정원은 잠시 멈춰 있어요. 하던 곳에서 이어가려면 플랜을 선택하세요.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "other": "그루가 자라는 중"
+            }
+          }
+        }
+      },
+      "자리를 비운 동안에도 정원은 아무것도 마르지 않아요.",
+      "정원은 계속 자라요"
+    ],
+    "ml": [
+      "നിങ്ങളുടെ ദൈനംദിന റിമൈൻഡറുകളും ആപ്പ് ബ്ലോക്കിംഗും ഓഫാണ്, നിങ്ങളുടെ പൂന്തോട്ടം നിർത്തിവെച്ചിരിക്കുകയാണ്. നിർത്തിയിടത്ത് നിന്ന് തുടരാൻ ഒരു പ്ലാൻ തിരഞ്ഞെടുക്കൂ.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "ചെടി വളരുന്നു",
+              "other": "ചെടികൾ വളരുന്നു"
+            }
+          }
+        }
+      },
+      "നിങ്ങൾ ഇല്ലാത്തപ്പോൾ പൂന്തോട്ടത്തിൽ ഒന്നും ഉണങ്ങില്ല.",
+      "നിങ്ങളുടെ പൂന്തോട്ടം വളർന്നുകൊണ്ടേയിരിക്കും"
+    ],
+    "mr": [
+      "तुमचे रोजचे रिमाइंडर आणि ॲप ब्लॉकिंग बंद आहेत, आणि तुमची बाग थांबलेली आहे. जिथे सोडले होते तिथून पुढे सुरू करण्यासाठी प्लॅन निवडा.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "रोप वाढत आहे",
+              "other": "रोपं वाढत आहेत"
+            }
+          }
+        }
+      },
+      "तुम्ही दूर असताना तुमच्या बागेत काहीही सुकत नाही.",
+      "तुमची बाग वाढत राहते"
+    ],
+    "ms": [
+      "Peringatan harian dan Sekatan apl kamu dimatikan, dan taman kamu dijeda. Pilih pelan untuk sambung dari tempat kamu berhenti.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "other": "pokok membesar"
+            }
+          }
+        }
+      },
+      "Tiada apa-apa di taman kamu yang kering semasa kamu tiada.",
+      "Taman kamu terus membesar"
+    ],
+    "nb": [
+      "De daglige påminnelsene dine og appblokkering er av, og hagen din er satt på pause. Velg et abonnement for å fortsette der du slapp.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "plante vokser",
+              "other": "planter vokser"
+            }
+          }
+        }
+      },
+      "Ingenting i hagen din tørker ut mens du er borte.",
+      "Hagen din fortsetter å gro"
+    ],
+    "nl": [
+      "Je dagelijkse herinneringen en appblokkering staan uit, en je tuin staat op pauze. Kies een abonnement om verder te gaan waar je gebleven was.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "plant groeit",
+              "other": "planten groeien"
+            }
+          }
+        }
+      },
+      "In je tuin droogt niets uit terwijl je weg bent.",
+      "Je tuin blijft groeien"
+    ],
+    "or": [
+      "ଆପଣଙ୍କ ଦୈନିକ ରିମାଇଣ୍ଡର୍ ଓ ଆପ୍ ବ୍ଲକିଂ ବନ୍ଦ ଅଛି, ଏବଂ ଆପଣଙ୍କ ବଗିଚା ଅଟକି ରହିଛି। ଯେଉଁଠି ଛାଡ଼ିଥିଲେ, ସେଠାରୁ ଆରମ୍ଭ କରିବାକୁ ଏକ ପ୍ଲାନ୍ ବାଛନ୍ତୁ।",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "ଟି ଗଛ ବଢୁଛି",
+              "other": "ଟି ଗଛ ବଢୁଛି"
+            }
+          }
+        }
+      },
+      "ଆପଣ ଦୂରରେ ଥିବା ବେଳେ ଆପଣଙ୍କ ବଗିଚାରେ କିଛି ଶୁଖେ ନାହିଁ।",
+      "ଆପଣଙ୍କ ବଗିଚା ବଢ଼ି ଚାଲିଛି"
+    ],
+    "pa": [
+      "ਤੁਹਾਡੇ ਰੋਜ਼ਾਨਾ ਰਿਮਾਈਂਡਰ ਅਤੇ ਐਪ ਬਲੌਕਿੰਗ ਬੰਦ ਹਨ, ਅਤੇ ਤੁਹਾਡਾ ਬਗੀਚਾ ਰੁਕਿਆ ਹੋਇਆ ਹੈ। ਜਿੱਥੇ ਛੱਡਿਆ ਸੀ, ਉੱਥੋਂ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਕੋਈ ਪਲਾਨ ਚੁਣੋ।",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "ਬੂਟਾ ਵਧ ਰਿਹਾ ਹੈ",
+              "other": "ਬੂਟੇ ਵਧ ਰਹੇ ਹਨ"
+            }
+          }
+        }
+      },
+      "ਜਦੋਂ ਤੁਸੀਂ ਦੂਰ ਹੋ, ਤੁਹਾਡੇ ਬਗੀਚੇ ਵਿੱਚ ਕੁਝ ਨਹੀਂ ਸੁੱਕਦਾ।",
+      "ਤੁਹਾਡਾ ਬਗੀਚਾ ਵਧਦਾ ਰਹਿੰਦਾ ਹੈ"
+    ],
+    "pl": [
+      "Codzienne przypomnienia i blokowanie aplikacji są wyłączone, a twój ogród jest wstrzymany. Wybierz plan, żeby kontynuować od tego samego miejsca.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "rosnąca roślina",
+              "few": "rosnące rośliny",
+              "many": "rosnących roślin",
+              "other": "rosnącej rośliny"
+            }
+          }
+        }
+      },
+      "W twoim ogrodzie nic nie usycha, gdy cię nie ma.",
+      "Twój ogród dalej rośnie"
+    ],
+    "pt-BR": [
+      "Seus lembretes diários e o bloqueio de apps estão desligados, e seu jardim está em pausa. Escolha um plano para continuar de onde parou.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "planta crescendo",
+              "many": "plantas crescendo",
+              "other": "plantas crescendo"
+            }
+          }
+        }
+      },
+      "Nada no seu jardim seca enquanto você está fora.",
+      "Seu jardim continua crescendo"
+    ],
+    "pt-PT": [
+      "Os teus lembretes diários e o bloqueio de apps estão desligados, e o teu jardim está em pausa. Escolhe um plano para continuares onde ficaste.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "planta a crescer",
+              "many": "plantas a crescer",
+              "other": "plantas a crescer"
+            }
+          }
+        }
+      },
+      "Nada no teu jardim seca enquanto estás fora.",
+      "O teu jardim continua a crescer"
+    ],
+    "ro": [
+      "Mementourile tale zilnice și blocarea aplicațiilor sunt oprite, iar grădina ta e în pauză. Alege un plan ca să continui de unde ai rămas.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "plantă care crește",
+              "few": "plante care cresc",
+              "other": "de plante care cresc"
+            }
+          }
+        }
+      },
+      "Nimic din grădina ta nu se usucă cât timp lipsești.",
+      "Grădina ta continuă să crească"
+    ],
+    "ru": [
+      "Ежедневные напоминания и блокировка приложений выключены, а твой сад на паузе. Выбери план, чтобы продолжить с того же места.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "растение растёт",
+              "few": "растения растут",
+              "many": "растений растут",
+              "other": "растения растут"
+            }
+          }
+        }
+      },
+      "В твоём саду ничего не сохнет, пока тебя нет.",
+      "Твой сад продолжает расти"
+    ],
+    "sk": [
+      "Denné pripomienky a blokovanie aplikácií sú vypnuté a tvoja záhrada má pauzu. Vyber si plán a nadviaž tam, kde to skončilo.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "rastúca rastlina",
+              "few": "rastúce rastliny",
+              "many": "rastúcej rastliny",
+              "other": "rastúcich rastlín"
+            }
+          }
+        }
+      },
+      "V tvojej záhrade nič nevysychá, keď si preč.",
+      "Tvoja záhrada ďalej rastie"
+    ],
+    "sl": [
+      "Tvoji dnevni opomniki in blokiranje aplikacij so izklopljeni, tvoj vrt pa je na premoru. Izberi paket in nadaljuj tam, kjer je ostalo.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "rastlina raste",
+              "two": "rastlini rasteta",
+              "few": "rastline rastejo",
+              "other": "rastlin raste"
+            }
+          }
+        }
+      },
+      "Na tvojem vrtu se nič ne posuši, ko te ni.",
+      "Tvoj vrt kar naprej raste"
+    ],
+    "sv": [
+      "Dina dagliga påminnelser och appblockering är avstängda, och din trädgård är pausad. Välj ett abonnemang för att fortsätta där du slutade.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "växt som gror",
+              "other": "växter som gror"
+            }
+          }
+        }
+      },
+      "Inget i din trädgård torkar ut medan du är borta.",
+      "Din trädgård fortsätter att växa"
+    ],
+    "ta": [
+      "உங்கள் தினசரி நினைவூட்டல்களும் ஆப் தடுப்பும் ஆஃப் ஆகியுள்ளன, உங்கள் தோட்டம் இடைநிறுத்தத்தில் உள்ளது. விட்ட இடத்திலிருந்து தொடர ஒரு திட்டத்தைத் தேர்ந்தெடுங்கள்.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "செடி வளர்கிறது",
+              "other": "செடிகள் வளர்கின்றன"
+            }
+          }
+        }
+      },
+      "நீங்கள் இல்லாதபோது உங்கள் தோட்டத்தில் எதுவும் காய்ந்துபோகாது.",
+      "உங்கள் தோட்டம் தொடர்ந்து வளர்கிறது"
+    ],
+    "te": [
+      "మీ రోజువారీ రిమైండర్లు, యాప్ బ్లాకింగ్ ఆఫ్‌లో ఉన్నాయి, మీ తోట విరామంలో ఉంది. మీరు ఆగిన చోటు నుంచి కొనసాగించడానికి ఒక ప్లాన్ ఎంచుకోండి.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "మొక్క పెరుగుతోంది",
+              "other": "మొక్కలు పెరుగుతున్నాయి"
+            }
+          }
+        }
+      },
+      "మీరు దూరంగా ఉన్నప్పుడు మీ తోటలో ఏదీ ఎండిపోదు.",
+      "మీ తోట పెరుగుతూనే ఉంటుంది"
+    ],
+    "th": [
+      "การแจ้งเตือนประจำวันและการบล็อกแอปปิดอยู่ และสวนของคุณหยุดพักไว้ เลือกแพ็กเกจเพื่อทำต่อจากที่ค้างไว้",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "other": "ต้นกำลังโต"
+            }
+          }
+        }
+      },
+      "ไม่มีอะไรในสวนของคุณแห้งระหว่างที่คุณไม่อยู่",
+      "สวนของคุณยังโตต่อไป"
+    ],
+    "tr": [
+      "Günlük hatırlatmaların ve uygulama engelleme kapalı, bahçen de duraklatıldı. Kaldığın yerden devam etmek için bir plan seç.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "bitki büyüyor",
+              "other": "bitki büyüyor"
+            }
+          }
+        }
+      },
+      "Sen yokken bahçende hiçbir şey kurumaz.",
+      "Bahçen büyümeye devam ediyor"
+    ],
+    "uk": [
+      "Щоденні нагадування й блокування застосунків вимкнено, а твій сад на паузі. Обери план, щоб продовжити з того ж місця.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "рослина росте",
+              "few": "рослини ростуть",
+              "many": "рослин ростуть",
+              "other": "рослини ростуть"
+            }
+          }
+        }
+      },
+      "У твоєму саду нічого не всихає, поки тебе немає.",
+      "Твій сад росте далі"
+    ],
+    "ur": [
+      "آپ کی روزانہ کی یاد دہانیاں اور ایپ بلاکنگ بند ہیں، اور آپ کا باغ رکا ہوا ہے۔ وہیں سے شروع کرنے کے لیے جہاں چھوڑا تھا، کوئی پلان چنیں۔",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "one": "پودا بڑھ رہا ہے",
+              "other": "پودے بڑھ رہے ہیں"
+            }
+          }
+        }
+      },
+      "آپ کی غیر موجودگی میں آپ کے باغ میں کچھ نہیں سوکھتا۔",
+      "آپ کا باغ بڑھتا رہتا ہے"
+    ],
+    "vi": [
+      "Lời nhắc hàng ngày và Chặn ứng dụng của bạn đang tắt, và khu vườn của bạn đang tạm dừng. Chọn một gói để tiếp tục từ chỗ bạn dừng.",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "other": "cây đang lớn"
+            }
+          }
+        }
+      },
+      "Trong vườn của bạn không có gì bị khô khi bạn đi vắng.",
+      "Khu vườn của bạn vẫn tiếp tục lớn"
+    ],
+    "zh-Hans": [
+      "你的每日提醒和应用屏蔽已关闭，花园也已暂停。选择一个方案，从上次的地方继续。",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "other": "株植物在生长"
+            }
+          }
+        }
+      },
+      "你不在时，花园里什么都不会干枯。",
+      "你的花园会继续生长"
+    ],
+    "zh-Hant": [
+      "你的每日提醒和 App 封鎖已關閉，花園也已暫停。選擇一個方案，從上次的地方接著繼續。",
+      {
+        "_value": "%#@plants@",
+        "_substitutions": {
+          "plants": {
+            "argNum": 1,
+            "formatSpecifier": "lld",
+            "plural": {
+              "other": "株植物在生長"
+            }
+          }
+        }
+      },
+      "你不在時，花園裡什麼都不會乾枯。",
+      "你的花園會繼續生長"
+    ]
+  }
+}

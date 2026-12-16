@@ -154,6 +154,55 @@ struct WinbackPlannerTests {
         }
     }
 
+    // MARK: - Garden
+
+    @Test func slotsOneAndFourNameTheGardenWithItsCount() {
+        for cohort in [TrialEndPaywallCohort.reminderOnly, .blockerConfigured] {
+            let intents = plan(reminderHour: 21, cohort: cohort, plants: .sown(6))
+            let keys = bodyKeys(intents)
+            #expect(keys.first == "notification.winback.slot1.garden.body", "\(cohort)")
+            #expect(keys.last == "notification.winback.slot4.garden.body", "\(cohort)")
+            #expect(intents.first?.plants?.count == 6, "\(cohort)")
+            #expect(intents.last?.plants?.count == 6, "\(cohort)")
+        }
+    }
+
+    @Test func slotTwoNeverNamesTheGarden() throws {
+        for cohort in [TrialEndPaywallCohort.reminderOnly, .blockerConfigured] {
+            for arm in [WinbackSlot2Arm.control, .challenger] {
+                let slot2 = try #require(
+                    plan(reminderHour: 21, cohort: cohort, plants: .sown(6), context: context(slot2Arm: arm))
+                        .first { $0.slot == .dayAfter }
+                )
+                #expect(slot2.plants == nil, "\(cohort) \(arm)")
+                #expect(!bodyKeys([slot2])[0].contains("garden"), "\(cohort) \(arm)")
+                #expect(
+                    slot2 == plan(reminderHour: 21, cohort: cohort, context: context(slot2Arm: arm)).first { $0.slot == .dayAfter },
+                    "\(cohort) \(arm)"
+                )
+            }
+        }
+    }
+
+    @Test func slotFourThanksNewcomersWithoutTheGarden() {
+        let slot4 = plan(reminderHour: 21, plants: .sown(6), context: context(daysLogged: 2)).last
+        #expect(slot4?.variant == .new)
+        #expect(slot4.map { bodyKeys([$0]) } == ["notification.winback.slot4.new.body"])
+    }
+
+    @Test func withoutPlantsEverySlotKeepsItsWords() {
+        #expect(bodyKeys(plan(reminderHour: 21)) == [
+            "notification.winback.slot1.body",
+            "notification.winback.slot2.body",
+            "notification.winback.slot4.body",
+        ])
+        #expect(bodyKeys(plan(reminderHour: 21, cohort: .blockerConfigured)) == [
+            "notification.winback.slot1.blocker.body",
+            "notification.winback.slot2.blocker.body",
+            "notification.winback.slot4.blocker.body",
+        ])
+    }
+
     // MARK: - Payload
 
     @Test func payloadRoundTripsThroughTheTapParser() {
@@ -185,6 +234,10 @@ struct WinbackPlannerTests {
         return calendar
     }()
 
+    private func bodyKeys(_ intents: [WinbackIntent]) -> [String] {
+        intents.map { WinbackCopy.bodyKey(slot: $0.slot, variant: $0.variant, namesPlants: $0.plants != nil) }
+    }
+
     private func context(
         daysLogged: Int = 5,
         lastAppOpen: Date? = nil,
@@ -199,6 +252,7 @@ struct WinbackPlannerTests {
         reminderHour: Int,
         reminderMinute: Int = 0,
         cohort: TrialEndPaywallCohort = .reminderOnly,
+        plants: GrowingPlants? = nil,
         context: WinbackContext? = nil
     ) -> [WinbackIntent] {
         WinbackPlanner.plan(
@@ -208,6 +262,7 @@ struct WinbackPlannerTests {
                 reminderHour: reminderHour,
                 reminderMinute: reminderMinute,
                 cohort: cohort,
+                plants: plants,
                 context: context ?? self.context(),
                 calendar: Self.calendar
             )
@@ -268,6 +323,24 @@ struct WinbackReminderPlannerTests {
         #expect(intents.compactMap(\.winbackSlot) == [.lastNote])
     }
 
+    @Test func theGardenReachesTheWarningsAndTheWinbacks() throws {
+        defer { InMemoryStoreFactory.resetClockAndDefaults() }
+        let now = InMemoryStoreFactory.fixedDate("2026-05-26", hour: 9)
+        let fixture = try InMemoryStoreFactory.makeStore(now: now, startDate: now)
+
+        let intents = plan(fixture.store, now: now, terms: .hardPaywall, winback: winbackContext, growingPlants: .sown(6))
+
+        #expect(intents.compactMap(\.trialWarningBodyKey) == [
+            "notification.trial_expiry.day10.hard.garden.body",
+            "notification.trial_expiry.day13.hard.garden.body",
+        ])
+        #expect(intents.compactMap(\.winbackBodyKey) == [
+            "notification.winback.slot1.garden.body",
+            "notification.winback.slot2.body",
+            "notification.winback.slot4.garden.body",
+        ])
+    }
+
     private var winbackContext: WinbackContext {
         WinbackContext(daysLogged: 4, lastAppOpen: nil, slot2Arm: .control)
     }
@@ -278,7 +351,8 @@ struct WinbackReminderPlannerTests {
         grant: Date? = nil,
         terms: TrialEndAccessTerms,
         hasEntitlement: Bool = false,
-        winback: WinbackContext?
+        winback: WinbackContext?,
+        growingPlants: GrowingPlants? = nil
     ) -> [ReminderSchedulePlanner.Intent] {
         let candidateDueActions = DoseScheduleEngine.nextDueActions(
             from: now,
@@ -298,13 +372,13 @@ struct WinbackReminderPlannerTests {
                 patchRestockReminderThresholdPatches: store.patchRestockReminderThresholdPatches,
                 candidateDueActions: candidateDueActions,
                 statusByEpochDay: store.statusesByEpochDay(for: candidateDueActions.map(\.date)),
-                snoozeOverride: nil,
                 smartRemindersEnabled: true,
                 cycleTransitionEnabled: true,
                 trialGrantDate: grant ?? now,
                 hasEntitlement: hasEntitlement,
                 trialEndTerms: terms,
                 winback: winback,
+                growingPlants: growingPlants,
                 servedBaseFireDateByDueDayEpoch: [:],
                 calendar: .current
             )
@@ -414,7 +488,7 @@ struct WinbackTelemetryTests {
         let telemetry = ProductAnalyticsTelemetry(
             analytics: analytics,
             isPlus: { false },
-            recentWinbackOpen: { recentOpen }
+            attribution: StubAnalyticsAttribution(recentWinbackOpen: recentOpen)
         )
         return (telemetry, client)
     }
@@ -452,6 +526,16 @@ private extension ReminderSchedulePlanner.Intent {
     var winbackSlot: WinbackSlot? {
         if case .winback(let winback) = self { return winback.slot }
         return nil
+    }
+
+    var trialWarningBodyKey: String? {
+        guard case .trialExpiryWarning(let warning) = self else { return nil }
+        return TrialExpiryWarningCopy.bodyKey(day: warning.day, cohort: warning.cohort, terms: warning.terms, plants: warning.plants)
+    }
+
+    var winbackBodyKey: String? {
+        guard case .winback(let winback) = self else { return nil }
+        return WinbackCopy.bodyKey(slot: winback.slot, variant: winback.variant, namesPlants: winback.plants != nil)
     }
 }
 

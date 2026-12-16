@@ -37,6 +37,39 @@ struct ReverseTrialCalendarDayTests {
         #expect(!state.hasPlusAccess(calendar: calendar, now: date(7, 16)))
     }
 
+    /// Granted at 11 PM on 1 July in Toronto, which is already 2 July in London. Flying
+    /// there must not push the last day back: the trial still ends as 16 July begins.
+    @Test func travelEastKeepsTheGrantDate() {
+        var london = Calendar(identifier: .gregorian)
+        london.timeZone = TimeZone(identifier: "Europe/London")!
+        let lateGrant = date(7, 1, 23)
+        let anchored = PlusAccessState(
+            hasEntitlement: false, trialGrantDate: lateGrant, trialGrantZone: "America/Toronto"
+        ).trialClock!
+        let unanchored = PlusAccessState(hasEntitlement: false, trialGrantDate: lateGrant).trialClock!
+        let sixteenthInLondon = london.date(from: DateComponents(year: 2026, month: 7, day: 16))!
+
+        #expect(anchored.expiryMoment(calendar: london) == sixteenthInLondon)
+        #expect(unanchored.expiryMoment(calendar: london) == london.date(byAdding: .day, value: 1, to: sixteenthInLondon))
+        #expect(anchored.expiryMoment(calendar: calendar) == date(7, 16))
+        #expect(anchored.daysRemaining(calendar: london, now: lateGrant) == 14)
+    }
+
+    /// Granted at 2 AM on 2 July in London, which is still 1 July in Toronto. Flying
+    /// there must not take a day away: the trial still ends as 17 July begins.
+    @Test func travelWestKeepsTheGrantDate() {
+        var london = Calendar(identifier: .gregorian)
+        london.timeZone = TimeZone(identifier: "Europe/London")!
+        let earlyGrant = london.date(from: DateComponents(year: 2026, month: 7, day: 2, hour: 2))!
+        let anchored = PlusAccessState(
+            hasEntitlement: false, trialGrantDate: earlyGrant, trialGrantZone: "Europe/London"
+        ).trialClock!
+
+        #expect(anchored.expiryMoment(calendar: calendar) == date(7, 17))
+        #expect(PlusAccessState(hasEntitlement: false, trialGrantDate: earlyGrant).trialClock!
+            .expiryMoment(calendar: calendar) == date(7, 16))
+    }
+
     @Test func newGrantShowsFourteenDaysOnGrantDay() {
         let clock = PlusAccessState(hasEntitlement: false, trialGrantDate: grant).trialClock!
 
@@ -60,7 +93,7 @@ struct ReverseTrialCalendarDayTests {
             lived: nil,
             timeZoneIdentifier: calendar.timeZone.identifier
         )
-        .adopting(.everyCalendarDay, grantDate: grant, calendar: calendar, now: date(7, 5, 12))
+        .adopting(.everyCalendarDay, grantDay: calendar.startOfDay(for: grant), calendar: calendar, now: date(7, 5, 12))
         let clock = ReverseTrialClock(grantDate: grant, schedule: ledger.schedule, lived: ledger.lived)
 
         #expect(ledger.lived == TrialLivedDays(since: date(7, 5), activeDays: 0))

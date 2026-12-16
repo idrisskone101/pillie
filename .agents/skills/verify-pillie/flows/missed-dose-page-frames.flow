@@ -1,0 +1,43 @@
+# Frames on the ways into the missed dose page: the pack menu's row, the card's "Missed it",
+# and the Settings row, each opened and closed. The frame watch writes a line a second to
+# app.log; `Pillie/scripts/frame-watch.py` sums it. The MP4 is for judging the motion.
+launch -PillieFrameWatch 1
+openurl pillie://debug/plus-home?lang=en
+openurl pillie://debug/trial-grant?lang=en
+openurl pillie://debug/missed-dose?switch=on
+wait id tabBarToday 15
+openurl "pillie://debug/missed-dose/pill?log=TTTTTTTTM"
+wait id missedDoseNote 10
+sleep 2
+
+record start
+log start
+tap --id homePackOptions
+wait id homePackWhereToCheck 10
+tap --id homePackWhereToCheck
+wait id missedDoseClose 10
+sleep 1
+tap --id missedDoseClose
+gone id missedDoseClose 10
+sleep 1
+tap --id missedDoseNoteNo
+wait id missedDoseClose 10
+sleep 1
+tap --id missedDoseClose
+gone id missedDoseClose 10
+sleep 1
+tap --label Settings
+wait id settingsMissedDoseRow 15
+gesture scroll-down
+gesture scroll-down
+gesture scroll-down
+sleep 1
+tap --id settingsMissedDoseRow
+wait id missedDoseClose 10
+sleep 1
+tap --id missedDoseClose
+gone id missedDoseClose 10
+sleep 1
+log stop
+record stop
+shot after

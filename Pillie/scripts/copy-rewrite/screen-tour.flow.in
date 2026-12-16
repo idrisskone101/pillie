@@ -4,24 +4,25 @@ launch -AppleLanguages "({{lang}})" -AppleLocale {{lang}}
 wait id protectionPlanPrimaryCTA 15
 shot onboarding-01-welcome
 tap --id protectionPlanPrimaryCTA
-openurl "pillie://debug/onboarding-personalization-intent?lang={{lang}}"
-sleep 1
+wait id missFrequency.rarely 15
+shot onboarding-02-miss-frequency
+tap --id missFrequency.rarely
+wait id painPoints.tiktok 15
 shot onboarding-03-pain-points
-openurl "pillie://debug/onboarding-personalization-timing?lang={{lang}}"
-sleep 1
-shot onboarding-04-miss-frequency
+tap --id painPoints.tiktok
+tap --id protectionPlanPrimaryCTA
+wait id missFeeling.notMuch 15
+shot onboarding-04-miss-feeling
+tap --id missFeeling.notMuch
+wait id goal.dontCare 15
+shot onboarding-05-goal
 fresh
 defaults pillie.appLanguage -string {{lang}}
-defaults onboardingStep -int 8
+defaults onboardingStep -int 9
 launch -AppleLanguages "({{lang}})"  # no -AppleLocale here: it turns the notification alert below away from English
-wait id acquisitionSource.tiktok 15
-shot onboarding-05-acquisition-source
-tap --id acquisitionSource.tiktok
-tap --id protectionPlanPrimaryCTA
-gone id acquisitionSource.tiktok
-wait id pills.fill
+wait id method.pill 15
 shot onboarding-06-method
-tap --id protectionPlanPrimaryCTA
+tap --id method.pill
 wait id packTile.12
 shot onboarding-07-today-pill
 tap --id todayPillChangeButton
@@ -40,6 +41,9 @@ wait id sun.max.fill
 shot onboarding-08-reminder-time
 tap --id protectionPlanPrimaryCTA
 tap --label Allow
+wait id riskWindow.rightAfterAlarm 15
+shot onboarding-08-risk-window
+tap --id riskWindow.rightAfterAlarm
 wait id protectionPlanBackButton 15
 wait id sparkles 15
 shot onboarding-09-reminder-plan
@@ -73,6 +77,9 @@ wait id blockingRehearsalChangePicks 15
 sleep 1
 shot onboarding-11-rehearsal-picks
 tap --id blockingRehearsalPrimary
+wait id acquisitionSource.tiktok 15
+shot onboarding-11-acquisition-source
+tap --id acquisitionSource.tiktok
 wait id protectionPlanReadyStartButton 15
 shot onboarding-12-ready
 tap --id protectionPlanReadyStartButton
@@ -149,16 +156,7 @@ tap --id trialIndicator
 wait id trialKeepPlus
 shot trial-activation-hub
 
-defaults homeBlockingStatusCardDismissed -bool true
-launch -AppleLanguages "({{lang}})" -AppleLocale {{lang}}
-wait id developerMenuAvatarButton 15
-openurl "pillie://debug/review-prompt?lang={{lang}}"
-wait id homeReviewPromptCard 15
-gesture scroll-down
-shot home-review-prompt
-
 # Prices come from StoreKit, not the string catalogs, so "$4.99" marks a paywall in every locale.
-defaults homeBlockingStatusCardDismissed -bool false
 launch -AppleLanguages "({{lang}})" -AppleLocale {{lang}}
 wait id developerMenuAvatarButton 15
 openurl "pillie://debug/honest-paywall?board=duringTrial&lang={{lang}}"
@@ -187,7 +185,7 @@ wait text "$4.99" 10
 shot paywall-trial-ended-returning-hard
 openurl "pillie://debug/plus-home?lang={{lang}}"
 gone text "$4.99"
-openurl "pillie://debug/review-prompt?lang={{lang}}"
+openurl "pillie://debug/review-ask?streak=6&lang={{lang}}"
 openurl "pillie://debug/intervention-seed?count=6"
 openurl "pillie://debug/trial-end-paywall?cohort=blocker&terms=hard&lang={{lang}}"
 wait text "$4.99" 15

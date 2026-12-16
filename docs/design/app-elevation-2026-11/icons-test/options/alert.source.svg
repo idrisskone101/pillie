@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="warning scary" data-waive-angle="a warning triangle has no edges on the 45 degree grid" data-waive-gap="the mark needs a real stem to read as an exclamation and the triangle cannot grow">
+  <path d="M17.049 12.088L20.349 18.029C21.127 19.429 21.517 20.13 21.261 20.565C21.004 21 20.203 21 18.601 21L5.399 21C3.797 21 2.996 21 2.739 20.565C2.483 20.13 2.873 19.429 3.651 18.029L10.252 6.147C11.076 4.663 11.488 3.922 12 3.921C12.512 3.922 12.924 4.663 13.748 6.147Z"/>
+  <path d="M12 10.5v2.5" data-role="detail"/>
+  <path d="M12 17h.01" data-role="detail"/>
+  <path d="M17.049 12.088L20.349 18.029C21.127 19.429 21.517 20.13 21.261 20.565C21.004 21 20.203 21 18.601 21L5.399 21C3.797 21 2.996 21 2.739 20.565C2.483 20.13 2.873 19.429 3.651 18.029L10.252 6.147C11.076 4.663 11.488 3.922 12 3.921C12.512 3.922 12.924 4.663 13.748 6.147Z" data-role="silhouette"/>
+</svg>

@@ -60,9 +60,39 @@ struct ClassicPaywallCheckoutBuilderTests {
             selection: .subscribe(.year),
             locale: english
         )
-        #expect(checkout.tiles[0].primaryLine == "$3.33/mo · billed $39.99/year")
-        #expect(checkout.tiles[0].savingsBadge == ClassicPaywallSavingsBadge(percent: 33, label: "Save 33%"))
+        #expect(checkout.tiles[0].primaryLine == .note("$3.33/mo · billed $39.99/year"))
+        #expect(checkout.tiles[0].badge == "Save 33%")
         #expect(checkout.tiles[0].accessibilityLabel == "Year, $3.33/mo · billed $39.99/year, Save 33%")
+    }
+
+    @Test func `The price-by-day arm leads with the yearly price and badges the day`() {
+        func tiles(_ concept: PaywallConcept) -> [ClassicPaywallStackTile] {
+            ClassicPaywallCheckoutBuilder.build(
+                verb: .keep,
+                offerings: noLifetime,
+                selection: .subscribe(.year),
+                concept: concept,
+                locale: english
+            ).tiles
+        }
+        let year = tiles(.priceByDay)[0]
+        #expect(year.primaryLine == .price("$39.99/year"))
+        #expect(year.badge == "11¢ a day")
+        #expect(year.accessibilityLabel == "Year, $39.99/year, 11¢ a day")
+        #expect(tiles(.priceByDay)[1] == tiles(.control)[1])
+    }
+
+    @Test func `The price-by-day arm without a yearly price is the control row`() {
+        let free = PaywallOfferingsSnapshot.fixture(
+            annualDisplay: "$0.00", monthlyDisplay: "$4.99", lifetimeDisplay: nil,
+            annual: 0, monthly: 4.99, lifetime: nil
+        )
+        func checkout(_ concept: PaywallConcept) -> ClassicPaywallCheckout {
+            ClassicPaywallCheckoutBuilder.build(
+                verb: .keep, offerings: free, selection: .subscribe(.year), concept: concept, locale: english
+            )
+        }
+        #expect(checkout(.priceByDay) == checkout(.control))
     }
 
     @Test func `Stack lists Year, Month, Lifetime when offerings expose a lifetime price`() {
@@ -75,9 +105,9 @@ struct ClassicPaywallCheckoutBuilderTests {
         #expect(checkout.tiles.map(\.intent) == [.subscribe(.year), .subscribe(.month), .lifetime])
         #expect(checkout.tiles.map(\.title) == ["Year", "Month", "Lifetime"])
         let lifetime = checkout.tiles[2]
-        #expect(lifetime.primaryLine == "Pay once, keep Plus for good")
+        #expect(lifetime.primaryLine == .note("Pay once, keep Plus for good"))
         #expect(lifetime.trailingPrice == "$89.99")
-        #expect(lifetime.savingsBadge == nil)
+        #expect(lifetime.badge == nil)
     }
 
     @Test func `Stack drops the Lifetime tile when offerings have no lifetime price`() {

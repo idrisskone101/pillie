@@ -8,31 +8,35 @@ import SwiftUI
 struct HonestPaywallHost: View {
     @Environment(\.locale) private var locale
     @Environment(PillStore.self) private var store
+    /// Nil while the garden switch is off, and from the launch What's New panel, which sits above the tabs.
+    @Environment(GardenStore.self) private var gardenStore: GardenStore?
 
     let entry: PaywallEntryPoint
     let surface: AnalyticsPaywallSurface
     var trialStats: TrialEndOwnStats? = nil
     let onDismiss: () -> Void
 
-    /// The board and arm this presentation opened on. A purchase turns Plus on,
-    /// which resolves to no board, and the success screen must outlive that.
-    @State private var opened: OpenedPaywall?
+    /// The board this presentation opened on. A purchase turns Plus on, which
+    /// resolves to no board, and the success screen must outlive that.
+    @State private var opened: HonestPaywallBoard?
+
+    /// Read once, so the arm reported is the one on screen.
+    @State private var assignment = PaywallConceptEnrollment.current()
 
     private let subscriptionManager = SubscriptionManager.shared
 
     var body: some View {
         Group {
-            if let presentation = opened ?? resolved {
+            if let board = opened ?? resolved {
                 HonestPaywallScreen(
-                    board: presentation.board,
+                    board: board,
                     surface: surface,
                     onDismiss: onDismiss,
                     trialStats: trialStats
                 )
                 .onAppear {
                     guard opened == nil else { return }
-                    opened = presentation
-                    PaywallDesignEnrollment.expose(presentation.design)
+                    opened = board
                 }
             } else {
                 Color.clear
@@ -41,24 +45,20 @@ struct HonestPaywallHost: View {
         }
     }
 
-    private var resolved: OpenedPaywall? {
-        let design = PaywallDesignEnrollment.current()
-        return HonestPaywallBoardResolver.resolve(
+    private var resolved: HonestPaywallBoard? {
+        HonestPaywallBoardResolver.resolve(
             access: subscriptionManager.plusAccessState,
             entry: entry,
-            method: store.pack.method,
-            design: design.design,
             trialStats: trialStats,
+            garden: PaywallGardenSnapshot(garden: gardenStore?.garden, streak: store.currentStreak),
+            assignment: assignment,
+            method: store.currentMethod,
             calendar: .current,
             now: Date(),
             locale: locale,
             hardPaywallEnabled: subscriptionManager.hardPaywallEnabled,
-            termsCohort: subscriptionManager.trialTermsCohort
-        ).map { OpenedPaywall(board: $0, design: design) }
+            termsCohort: subscriptionManager.trialTermsCohort,
+            earlyGift: subscriptionManager.earlyGiftPhase()
+        )
     }
-}
-
-private struct OpenedPaywall: Equatable {
-    let board: HonestPaywallBoard
-    let design: PaywallDesignAssignment
 }

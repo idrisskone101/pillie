@@ -8,10 +8,6 @@ import Foundation
 import UIKit
 #endif
 
-protocol InteractionFeedbackPerforming: AnyObject {
-    func perform(_ intent: InteractionFeedback.Intent)
-}
-
 struct InteractionFeedback {
     enum Intent: Equatable {
         case tabChange
@@ -33,6 +29,10 @@ struct InteractionFeedback {
     func perform(_ intent: Intent) {
         performer.perform(intent)
     }
+}
+
+protocol InteractionFeedbackPerforming: AnyObject {
+    func perform(_ intent: InteractionFeedback.Intent)
 }
 
 final class UIKitInteractionFeedbackPerformer: InteractionFeedbackPerforming {

@@ -1,2 +1,3 @@
+"NSMicrophoneUsageDescription" = "Pillie nutzt das Mikrofon nur, während du einen Erinnerungston aufnimmst. Die Aufnahme bleibt auf deinem iPhone.";
 "NSMotionUsageDescription" = "Pillie nutzt Bewegungsdaten, um zu merken, wenn du dein Handy zum Abhaken schüttelst.";
 "NSUserTrackingUsageDescription" = "Erlaube das Tracking, damit wir nachvollziehen können, über welche Kanäle du Pillie gefunden hast, und die App verbessern können. Wir verkaufen deine personenbezogenen Daten niemals.";

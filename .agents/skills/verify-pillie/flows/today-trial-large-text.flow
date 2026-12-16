@@ -1,0 +1,14 @@
+# The trial status sheet at accessibility-large text: taller than the screen,
+# so it scrolls. The title is whole at the top and Done is reachable.
+launch -UIPreferredContentSizeCategoryName UICTContentSizeCategoryAccessibilityL
+openurl "pillie://debug/trial-eve-of-break?lang=en"
+wait id trialIndicator 15
+tap --id trialIndicator
+wait text "What happens next" 10
+shot sheet-top
+gesture scroll-down
+gesture scroll-down
+wait label "Done" 10
+shot sheet-bottom
+tap --label "Done"
+gone text "What happens next" 10

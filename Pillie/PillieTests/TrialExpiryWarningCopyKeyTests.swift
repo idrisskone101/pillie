@@ -66,4 +66,32 @@ struct TrialExpiryWarningCopyKeyTests {
             }
         }
     }
+
+    @Test
+    func `Hard-paywall warnings name a garden with living plants on days 10 and 13`() {
+        for cohort in [TrialEndPaywallCohort.blockerConfigured, .reminderOnly] {
+            #expect(TrialExpiryWarningCopy.bodyKey(day: 10, cohort: cohort, terms: .hardPaywall, plants: .sown(6))
+                == "notification.trial_expiry.day10.hard.garden.body")
+            #expect(TrialExpiryWarningCopy.bodyKey(day: 13, cohort: cohort, terms: .hardPaywall, plants: .sown(1))
+                == "notification.trial_expiry.day13.hard.garden.body")
+        }
+    }
+
+    @Test
+    func `The expiry-day notice never names the garden`() {
+        #expect(TrialExpiryWarningCopy.bodyKey(day: 15, cohort: .reminderOnly, terms: .hardPaywall, plants: .sown(6))
+            == "notification.trial_expiry.day15.hard.body")
+    }
+
+    @Test
+    func `Without plants, or on legacy terms, the warnings keep their words`() {
+        for day in [10, 13] {
+            #expect(TrialExpiryWarningCopy.bodyKey(day: day, cohort: .reminderOnly, terms: .hardPaywall, plants: nil)
+                == "notification.trial_expiry.day\(day).hard.body")
+            #expect(TrialExpiryWarningCopy.bodyKey(day: day, cohort: .reminderOnly, terms: .legacy, plants: .sown(6))
+                == "notification.trial_expiry.day\(day).reminders.body")
+            #expect(TrialExpiryWarningCopy.bodyKey(day: day, cohort: .blockerConfigured, terms: .legacy, plants: .sown(6))
+                == "notification.trial_expiry.day\(day).body")
+        }
+    }
 }

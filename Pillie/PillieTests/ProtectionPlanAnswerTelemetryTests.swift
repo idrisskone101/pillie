@@ -20,22 +20,22 @@ import XCTest
 final class ProtectionPlanAnswerTelemetryTests: XCTestCase {
     // The exact payloads the two completion methods emit (source: .onboarding,
     // the step, and the coarse is_plus flag). If these methods ever try to attach
-    // a raw answer they would have to add a field to AnalyticsPayload, which has
-    // no free-text slot — so the boundary is structural.
+    // a raw answer they would have to add a case to AnalyticsField, which has
+    // no free-text case — so the boundary is structural.
     private func distractionPayload(isPlus: Bool = false) -> AnalyticsPayload {
-        AnalyticsPayload(source: .onboarding, step: .distractionChoices, isPlus: isPlus)
+        AnalyticsPayload(.source(.onboarding), .step(.distractionChoices), .isPlus(isPlus))
     }
 
     private func delayPayload(isPlus: Bool = false) -> AnalyticsPayload {
-        AnalyticsPayload(source: .onboarding, step: .delayConsequence, isPlus: isPlus)
+        AnalyticsPayload(.source(.onboarding), .step(.delayConsequence), .isPlus(isPlus))
     }
 
     private func riskWindowPayload(isPlus: Bool = false) -> AnalyticsPayload {
-        AnalyticsPayload(source: .onboarding, step: .riskWindow, isPlus: isPlus)
+        AnalyticsPayload(.source(.onboarding), .step(.riskWindow), .isPlus(isPlus))
     }
 
     private func draftBlockedAppsPayload(isPlus: Bool = false) -> AnalyticsPayload {
-        AnalyticsPayload(source: .onboarding, step: .draftBlockedApps, isPlus: isPlus)
+        AnalyticsPayload(.source(.onboarding), .step(.draftBlockedApps), .isPlus(isPlus))
     }
 
     func testAnswerStepsHaveStableLowCardinalityLabels() {

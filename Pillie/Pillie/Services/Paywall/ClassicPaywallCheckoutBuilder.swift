@@ -2,8 +2,7 @@
 //  ClassicPaywallCheckoutBuilder.swift
 //  Pillie
 //
-//  Ported from PaywallCheckoutBuilder at 2c8062a. Keys that changed since
-//  then live under `paywall.classic.`.
+//  Most of its copy lives under `paywall.classic.` in Commerce.xcstrings.
 //
 
 import Foundation
@@ -13,54 +12,20 @@ enum ClassicPaywallCheckoutBuilder {
         verb: PaywallCTAVerb,
         offerings: PaywallOfferingsSnapshot?,
         selection: PaywallPurchaseIntent,
+        concept: PaywallConcept = .control,
         locale: Locale
     ) -> ClassicPaywallCheckout {
         guard let offerings else {
             return placeholder(selection: selection, locale: locale)
         }
 
-        let comparison = PaywallPriceComparison(
-            annualPrice: offerings.annualPrice,
-            monthlyPrice: offerings.monthlyPrice
-        )
-        let monthlyEquivalentDisplay = monthlyEquivalentDisplay(
-            comparison: comparison,
-            currencyCode: offerings.currencyCode,
-            locale: locale
-        )
-        let savingsBadge = comparison.savingsPercent.map { percent in
-            ClassicPaywallSavingsBadge(
-                percent: percent,
-                label: PillieLocalization.formatted(
-                    "paywall.stack.save_badge",
-                    table: "Commerce",
-                    locale: locale,
-                    arguments: Int64(percent)
-                )
-            )
-        }
-
         var offers: [ClassicTileContent] = [
-            ClassicTileContent(
-                intent: .subscribe(.year),
-                title: commerce("paywall.stack.year.title", locale),
-                primaryLine: PillieLocalization.formatted(
-                    "paywall.classic.paywall.stack.year.primary_line",
-                    table: "Commerce",
-                    locale: locale,
-                    arguments: monthlyEquivalentDisplay ?? "-",
-                    offerings.annualDisplay
-                ),
-                trailingPrice: nil,
-                savingsBadge: savingsBadge,
-                ctaPrice: offerings.annualDisplay
-            ),
+            year(offerings, concept: concept, locale: locale),
             ClassicTileContent(
                 intent: .subscribe(.month),
                 title: commerce("paywall.stack.month.title", locale),
-                primaryLine: commerce("paywall.classic.paywall.stack.month.primary_line", locale),
+                primaryLine: .note(commerce("paywall.classic.paywall.stack.month.primary_line", locale)),
                 trailingPrice: offerings.monthlyDisplay,
-                savingsBadge: nil,
                 ctaPrice: offerings.monthlyDisplay
             )
         ]
@@ -68,9 +33,8 @@ enum ClassicPaywallCheckoutBuilder {
             offers.append(ClassicTileContent(
                 intent: .lifetime,
                 title: commerce("paywall.stack.lifetime.title", locale),
-                primaryLine: commerce("paywall.classic.paywall.stack.lifetime.primary_line", locale),
+                primaryLine: .note(commerce("paywall.classic.paywall.stack.lifetime.primary_line", locale)),
                 trailingPrice: lifetimeDisplay,
-                savingsBadge: nil,
                 ctaPrice: lifetimeDisplay
             ))
         }
@@ -92,6 +56,50 @@ enum ClassicPaywallCheckoutBuilder {
         )
     }
 
+    private static func year(
+        _ offerings: PaywallOfferingsSnapshot,
+        concept: PaywallConcept,
+        locale: Locale
+    ) -> ClassicTileContent {
+        func formatted(_ key: String, _ arguments: CVarArg...) -> String {
+            String(format: commerce(key, locale), locale: locale, arguments: arguments)
+        }
+
+        // App Store guideline 3.1.2: the yearly price leads, and the price of a
+        // day in the badge is the row's only worked-out price.
+        if concept == .priceByDay, let daily = offerings.annualDailyDisplay {
+            return ClassicTileContent(
+                intent: .subscribe(.year),
+                title: commerce("paywall.stack.year.title", locale),
+                primaryLine: .price(formatted("paywall.classic.paywall.stack.year.billed_line", offerings.annualDisplay)),
+                trailingPrice: nil,
+                badge: formatted("paywall.classic.paywall.stack.year.per_day_badge", daily),
+                ctaPrice: offerings.annualDisplay
+            )
+        }
+
+        let comparison = PaywallPriceComparison(
+            annualPrice: offerings.annualPrice,
+            monthlyPrice: offerings.monthlyPrice
+        )
+        return ClassicTileContent(
+            intent: .subscribe(.year),
+            title: commerce("paywall.stack.year.title", locale),
+            primaryLine: .note(formatted(
+                "paywall.classic.paywall.stack.year.primary_line",
+                monthlyEquivalentDisplay(
+                    comparison: comparison,
+                    currencyCode: offerings.currencyCode,
+                    locale: locale
+                ) ?? "-",
+                offerings.annualDisplay
+            )),
+            trailingPrice: nil,
+            badge: comparison.savingsPercent.map { formatted("paywall.stack.save_badge", Int64($0)) },
+            ctaPrice: offerings.annualDisplay
+        )
+    }
+
     private static func placeholder(
         selection: PaywallPurchaseIntent,
         locale: Locale
@@ -101,18 +109,16 @@ enum ClassicPaywallCheckoutBuilder {
             ClassicTileContent(
                 intent: .subscribe(.year),
                 title: commerce("paywall.stack.year.title", locale),
-                primaryLine: dash,
+                primaryLine: .note(dash),
                 trailingPrice: nil,
-                savingsBadge: nil,
                 ctaPrice: dash,
                 accessibilityLabel: dash
             ),
             ClassicTileContent(
                 intent: .subscribe(.month),
                 title: commerce("paywall.stack.month.title", locale),
-                primaryLine: commerce("paywall.classic.paywall.stack.month.primary_line", locale),
+                primaryLine: .note(commerce("paywall.classic.paywall.stack.month.primary_line", locale)),
                 trailingPrice: dash,
-                savingsBadge: nil,
                 ctaPrice: dash,
                 accessibilityLabel: dash
             )
@@ -185,9 +191,9 @@ enum ClassicPaywallCheckoutBuilder {
 private struct ClassicTileContent {
     let intent: PaywallPurchaseIntent
     let title: String
-    let primaryLine: String
+    let primaryLine: ClassicPaywallStackTile.PrimaryLine
     let trailingPrice: String?
-    let savingsBadge: ClassicPaywallSavingsBadge?
+    var badge: String?
     let ctaPrice: String
     var accessibilityLabel: String?
 
@@ -197,10 +203,10 @@ private struct ClassicTileContent {
             title: title,
             primaryLine: primaryLine,
             trailingPrice: trailingPrice,
-            savingsBadge: savingsBadge,
+            badge: badge,
             isSelected: isSelected,
             accessibilityLabel: accessibilityLabel
-                ?? [title, primaryLine, savingsBadge?.label ?? trailingPrice]
+                ?? [title, primaryLine.text, badge ?? trailingPrice]
                     .compactMap { $0 }
                     .joined(separator: ", ")
         )

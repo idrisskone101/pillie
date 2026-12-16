@@ -7,10 +7,19 @@ import Foundation
 
 struct HonestPaywallBoard: Equatable {
     let moment: HonestPaywallMoment
-    let layout: HonestPaywallLayout
+    let story: ClassicPaywallStory
+    /// The paywall_concept_v1 arm this board shows. Nil on a board the test leaves alone.
+    var exposure: PaywallConceptAssignment? = nil
 
     var chrome: HonestPaywallChrome { moment.chrome }
     var ctaVerb: PaywallCTAVerb { moment.ctaVerb }
+    /// The assignment to report with these prices. The `lifetime` arm is the
+    /// control paywall until an offering brings a Lifetime plan.
+    func exposure(with offerings: PaywallOfferingsSnapshot?) -> PaywallConceptAssignment? {
+        concept == .lifetime && offerings?.lifetimeDisplay == nil ? nil : exposure
+    }
+
+    var concept: PaywallConcept { exposure?.concept ?? .control }
 
     var isTrialEnd: Bool {
         switch moment {
@@ -18,12 +27,6 @@ struct HonestPaywallBoard: Equatable {
         case .duringTrial, .settingsFree: false
         }
     }
-}
-
-/// What the board renders, by paywall_design_v1 arm.
-enum HonestPaywallLayout: Equatable {
-    case s3(HonestPaywallStory)
-    case classic(ClassicPaywallStory)
 }
 
 enum HonestPaywallMoment: Equatable {
@@ -66,20 +69,16 @@ struct HonestPaywallChrome: Equatable {
     let showsClose: Bool
     let allowsInteractiveDismiss: Bool
     let showsContinueFree: Bool
+
+    /// Plus can turn on without this screen's own purchase or restore: Ask to Buy approved
+    /// later, a resubscribe in the App Store, Family Sharing, a stale launch state corrected.
+    /// A wall with no way out then has to show its own, or a paying user stays behind it.
+    func letsOutOnPlus(hasEntitlement: Bool, isBusy: Bool, showsSuccess: Bool) -> Bool {
+        hasEntitlement && !showsClose && !isBusy && !showsSuccess
+    }
 }
 
 enum PaywallCTAVerb: Equatable {
     case keep
     case get
-}
-
-struct HonestPaywallStory: Equatable {
-    let title: String
-    let subtitle: String
-    let review: PaywallReview
-}
-
-struct PaywallReview: Equatable {
-    let quote: String
-    let source: String
 }

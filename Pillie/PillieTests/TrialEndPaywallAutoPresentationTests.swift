@@ -24,6 +24,40 @@ final class TrialEndPaywallAutoPresentationTests: XCTestCase {
         ))
     }
 
+    /// A grandfathered install whose trial ran out while the app was closed: the free
+    /// Lifetime gift is handed out once the splash clears, so no priced paywall comes first.
+    func testADueEarlyGiftHoldsThePaywallBack() {
+        let now = Date()
+        let grantDate = Calendar.current.date(byAdding: .day, value: -16, to: now)!
+        func presents(earlyGiftIsDue: Bool) -> Bool {
+            TrialEndPaywallAutoPresentation.shouldPresent(
+                state: PlusAccessState(hasEntitlement: false, trialGrantDate: grantDate),
+                terms: .legacy,
+                termsCohort: .preCutover,
+                entitlementResolved: true,
+                configurationResolved: true,
+                alreadyShown: false,
+                earlyGiftIsDue: earlyGiftIsDue,
+                calendar: .current,
+                now: now
+            )
+        }
+
+        XCTAssertFalse(presents(earlyGiftIsDue: true))
+        XCTAssertTrue(presents(earlyGiftIsDue: false))
+    }
+
+    func testAWallWithNoCloseLetsOutOncePlusTurnsOnElsewhere() {
+        let wall = HonestPaywallMoment.trialEnded(.hardPaywall).chrome
+        XCTAssertTrue(wall.letsOutOnPlus(hasEntitlement: true, isBusy: false, showsSuccess: false))
+        XCTAssertFalse(wall.letsOutOnPlus(hasEntitlement: false, isBusy: false, showsSuccess: false))
+        // Its own purchase or restore shows its own success screen.
+        XCTAssertFalse(wall.letsOutOnPlus(hasEntitlement: true, isBusy: true, showsSuccess: false))
+        XCTAssertFalse(wall.letsOutOnPlus(hasEntitlement: true, isBusy: false, showsSuccess: true))
+        // A paywall with a close button stays as it is.
+        XCTAssertFalse(HonestPaywallMoment.duringTrial.chrome.letsOutOnPlus(hasEntitlement: true, isBusy: false, showsSuccess: false))
+    }
+
     func testKillSwitchPresentsLegacySurfaceAfterHardWallWasShown() {
         let now = Date()
         let grantDate = Calendar.current.date(byAdding: .day, value: -16, to: now)!

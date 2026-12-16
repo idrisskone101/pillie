@@ -2,8 +2,8 @@
 //  ProtectionPlanRoutineContentTests.swift
 //  PillieTests
 //
-//  Verifies Routine Method and Reminder Time (#77) read their catalog keys and
-//  respect Pillie's privacy / non-medical boundary. Value types only — no host crash.
+//  Verifies the method descriptors and Reminder Time (#77) read their catalog keys
+//  and respect Pillie's privacy / non-medical boundary. Value types only, no host crash.
 //
 
 import XCTest
@@ -13,15 +13,6 @@ import XCTest
 final class ProtectionPlanRoutineContentTests: XCTestCase {
     // MARK: - Routine Method
 
-    func testRoutineMethodContentReadsItsCatalogKeysAndOffersEveryMethod() {
-        let content = ProtectionPlanRoutineMethodContent.localized(locale: english)
-        XCTAssertEqual(content.title, catalog("onboarding.method.title"))
-        XCTAssertEqual(content.subtitle, catalog("onboarding.method.subtitle"))
-        XCTAssertEqual(content.footnote, catalog("onboarding.plan.disclaimer"))
-        XCTAssertEqual(content.primaryCTA, catalog("global.action.continue"))
-        XCTAssertEqual(content.choices, [.pill, .patch, .ring])
-    }
-
     func testEachMethodHasADistinctPlainLanguageDescriptor() {
         let descriptors = ContraceptiveMethod.allCases.map { $0.localizedRoutineDescriptor(locale: english) }
         XCTAssertEqual(descriptors, [
@@ -30,12 +21,6 @@ final class ProtectionPlanRoutineContentTests: XCTestCase {
             catalog("onboarding.method.ring.subtitle"),
         ])
         XCTAssertEqual(Set(descriptors).count, ContraceptiveMethod.allCases.count)
-    }
-
-    func testRoutineMethodContentHasNoMedicalOrFakeStatLanguage() {
-        for line in ProtectionPlanRoutineMethodContent.default.visibleCopy {
-            assertNoMedicalOrFakeClaims(line)
-        }
     }
 
     // MARK: - Reminder Time

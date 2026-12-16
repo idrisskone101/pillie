@@ -17,7 +17,6 @@ final class ItalianLocalizationContractTests: XCTestCase {
             "notification.reminder.patch.title",
             "notification.reminder.ring.title",
             "notification.action.complete",
-            "notification.action.snooze",
         ]
 
         for key in requiredKeys {
@@ -39,7 +38,7 @@ final class ItalianLocalizationContractTests: XCTestCase {
             "La sveglia per la tua pillola."
         )
         XCTAssertEqual(
-            ProtectionPlanRoutineMethodContent.localized(locale: italian).title,
+            OnboardingQuestion.method(locale: italian).title,
             "Scegli il metodo."
         )
         XCTAssertEqual(
@@ -162,8 +161,6 @@ final class ItalianLocalizationContractTests: XCTestCase {
             dueActionTimeText: "21:05",
             riskWindow: nil,
             distractionChoices: [],
-            delayConsequence: nil,
-            missFrequency: nil,
             locale: italian
         )
         XCTAssertEqual(genericDiagnosis.mainRiskValue, "App che distraggono")
@@ -291,11 +288,8 @@ final class ItalianLocalizationContractTests: XCTestCase {
             Array(repeating: "Ancora da fare oggi", count: 3)
         )
         XCTAssertEqual(
-            NotificationManager.shared.reminderCategoryActionTitlesForTesting(
-                isPlus: true,
-                locale: italian
-            ),
-            ["Conferma", "Ricordamelo più tardi"]
+            NotificationManager.shared.reminderCategoryActionTitlesForTesting(locale: italian),
+            ["Conferma"]
         )
 
         XCTAssertEqual(

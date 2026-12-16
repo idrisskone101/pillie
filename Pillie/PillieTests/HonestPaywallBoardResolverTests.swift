@@ -30,21 +30,24 @@ struct HonestPaywallBoardResolverTests {
         grant: Date?,
         hasEntitlement: Bool = false,
         entry: PaywallEntryPoint,
-        method: ContraceptiveMethod = .pill,
-        design: PaywallDesign = .s3,
         trialStats: TrialEndOwnStats? = nil,
+        garden: PaywallGardenSnapshot = .sown(0),
+        concept: PaywallConcept = .control,
+        method: ContraceptiveMethod = .pill,
+        language: String = "en",
         now: Date,
         termsCohort: TrialTermsCohort? = nil
     ) -> HonestPaywallBoard? {
         HonestPaywallBoardResolver.resolve(
             access: PlusAccessState(hasEntitlement: hasEntitlement, trialGrantDate: grant),
             entry: entry,
-            method: method,
-            design: design,
             trialStats: trialStats,
+            garden: garden,
+            assignment: PaywallConceptAssignment(concept: concept, isFromFlag: true),
+            method: method,
             calendar: calendar,
             now: now,
-            locale: english,
+            locale: Locale(identifier: language),
             hardPaywallEnabled: true,
             termsCohort: termsCohort
         )
@@ -60,67 +63,10 @@ struct HonestPaywallBoardResolverTests {
         #expect(board == nil)
     }
 
-    @Test func `Grant-day paywall count matches the home badge at 14`() {
-        let grant = date(2026, 7, 1, 10)
-        let now = date(2026, 7, 1, 10)
-        let board = resolve(grant: grant, entry: .trialStatus, now: now)
-        let presentation = TrialStatusPresentation.make(
-            state: PlusAccessState(hasEntitlement: false, trialGrantDate: grant),
-            calendar: calendar,
-            now: now,
-            locale: english
-        )
-
-        #expect(board?.moment == .duringTrial)
-        #expect(board?.s3Story?.subtitle == "You have 14 days left. Pick a plan now and nothing turns off on day 14.")
-        #expect(presentation?.displayedDaysRemaining == 14)
-    }
-
-    @Test func `Mid-trial board counts the days left`() {
-        let board = resolve(
-            grant: date(2026, 7, 10, 9),
-            entry: .settingsSubscription,
-            now: date(2026, 7, 20)
-        )
-        #expect(board?.moment == .duringTrial)
-        #expect(board?.s3Story?.title == "Keep Plus after your trial ends.")
-        #expect(board?.s3Story?.subtitle == "You have 5 days left. Pick a plan now and nothing turns off on day 14.")
-    }
-
-    @Test func `Last trial day resolves to the ends-tonight story`() {
-        let board = resolve(
-            grant: date(2026, 7, 1, 10),
-            entry: .trialStatus,
-            now: date(2026, 7, 15, 20)
-        )
-        #expect(board?.moment == .duringTrial)
-        #expect(board?.s3Story?.subtitle == "Your trial ends tonight. Pick a plan now and nothing turns off tomorrow.")
-    }
-
-    @Test(arguments: [
-        (ContraceptiveMethod.pill, "Lock your apps until you take your pill."),
-        (.patch, "Lock your apps until you change your patch."),
-        (.ring, "Lock your apps until you change your ring."),
-    ])
-    func `Settings free user resolves to C3 for their method`(
-        method: ContraceptiveMethod,
-        title: String
-    ) {
-        let board = resolve(
-            grant: date(2026, 5, 1, 9),
-            entry: .settingsSubscription,
-            method: method,
-            now: date(2026, 7, 20)
-        )
-        #expect(board?.moment == .settingsFree)
-        #expect(board?.s3Story?.title == title)
-    }
-
-    @Test func `Trial end hard paywall uses locked chrome and the get-back story`() {
+    @Test func `Trial end hard paywall uses locked chrome and the returning story`() {
         let board = resolve(
             grant: date(2026, 8, 14, 0),
             entry: .trialEndAutoPresent,
-            method: .patch,
             now: date(2026, 8, 29),
             termsCohort: .postCutover
         )
@@ -131,11 +77,14 @@ struct HonestPaywallBoardResolverTests {
             allowsInteractiveDismiss: false,
             showsContinueFree: false
         ))
-        #expect(board?.s3Story?.title == "Get your reminders and app blocking back.")
-        #expect(board?.s3Story?.subtitle == "Pick a plan and they’re back before your next patch change. Your setup is saved.")
+        guard case .trialEnded(let story) = board?.story else {
+            Issue.record("Expected the trial-ended story")
+            return
+        }
+        #expect(story.title == "Your trial has ended.")
     }
 
-    @Test func `Trial end legacy cohort allows dismiss and sells Get Plus`() {
+    @Test func `Trial end legacy cohort allows dismiss and continue free`() {
         let board = resolve(
             grant: date(2026, 6, 21, 10),
             entry: .trialEndAutoPresent,
@@ -149,7 +98,6 @@ struct HonestPaywallBoardResolverTests {
             allowsInteractiveDismiss: true,
             showsContinueFree: true
         ))
-        #expect(board?.s3Story?.title == "Lock your apps until you take your pill.")
     }
 
     @Test func `Board CTA verb is keep during trial and get when free`() {
@@ -194,73 +142,39 @@ struct HonestPaywallBoardResolverTests {
         #expect(board?.chrome.showsClose == false)
     }
 
-    // MARK: - paywall_design_v1
-
-    @Test func `S3 arm resolves to the S3 layout`() {
+    @Test func `During the trial the board keeps the moment and counts days`() {
         let board = resolve(
             grant: date(2026, 7, 10, 9),
             entry: .trialStatus,
-            design: .s3,
-            now: date(2026, 7, 20)
-        )
-        #expect(board?.s3Story?.title == "Keep Plus after your trial ends.")
-        #expect(board?.classicStory == nil)
-    }
-
-    @Test func `Classic arm during the trial keeps the moment and counts days`() {
-        let board = resolve(
-            grant: date(2026, 7, 10, 9),
-            entry: .trialStatus,
-            design: .classic,
             now: date(2026, 7, 20)
         )
         #expect(board?.moment == .duringTrial)
         #expect(board?.ctaVerb == .keep)
-        #expect(board?.s3Story == nil)
-        guard case .duringTrial(let story) = board?.classicStory else {
-            Issue.record("Expected the classic during-trial story")
+        guard case .duringTrial(let story) = board?.story else {
+            Issue.record("Expected the during-trial story")
             return
         }
         #expect(story.title == "You still have Pillie Plus.")
         #expect(story.daysRemaining == 5)
     }
 
-    @Test func `Classic arm on the grant day shows 14 like the home badge`() {
+    @Test func `Grant-day paywall count matches the home badge at 14`() {
         let board = resolve(
             grant: date(2026, 7, 1, 10),
             entry: .trialStatus,
-            design: .classic,
             now: date(2026, 7, 1, 10)
         )
-        guard case .duringTrial(let story) = board?.classicStory else {
-            Issue.record("Expected the classic during-trial story")
+        guard case .duringTrial(let story) = board?.story else {
+            Issue.record("Expected the during-trial story")
             return
         }
         #expect(story.daysRemaining == 14)
     }
 
-    @Test func `Classic arm trial end hard wall uses the returning story and locked chrome`() {
-        let board = resolve(
-            grant: date(2026, 8, 14, 0),
-            entry: .trialEndAutoPresent,
-            design: .classic,
-            now: date(2026, 8, 29),
-            termsCohort: .postCutover
-        )
-        #expect(board?.moment == .trialEnded(.hardPaywall))
-        #expect(board?.chrome.showsClose == false)
-        guard case .trialEnded(let story) = board?.classicStory else {
-            Issue.record("Expected the classic trial-ended story")
-            return
-        }
-        #expect(story.title == "Your trial has ended.")
-    }
-
-    @Test func `Classic arm trial end passes her stats to the story`() {
+    @Test func `Trial end passes her stats to the story`() {
         let board = resolve(
             grant: date(2026, 6, 21, 10),
             entry: .trialEndAutoPresent,
-            design: .classic,
             trialStats: TrialEndOwnStats(
                 blocksIntercepted: 2,
                 dosesTaken: 12,
@@ -271,44 +185,225 @@ struct HonestPaywallBoardResolverTests {
             termsCohort: .preCutover
         )
         #expect(board?.moment == .trialEnded(.legacy))
-        guard case .trialEnded(let story) = board?.classicStory,
-              case .stats(let dose, let streak, let lossLine) = story.body
+        guard case .trialEnded(let story) = board?.story,
+              case .stats(let dose, let streak, let plants) = story.body
         else {
-            Issue.record("Expected the classic stats body")
+            Issue.record("Expected the stats body")
             return
         }
         #expect(story.title == "Your Pillie Plus trial is over.")
         #expect(dose?.value == "12")
         #expect(streak == nil)
-        #expect(lossLine == "12 so far. Keep it up.")
+        #expect(plants == nil)
+        #expect(story.aside == "12 so far. Keep it up.")
     }
 
-    @Test func `Classic arm free user resolves to the classic Get Plus story`() {
+    @Test func `The garden row is on a hard-paywall trial, not on a legacy one`() {
+        func labels(_ cohort: TrialTermsCohort) -> [String]? {
+            let board = resolve(
+                grant: date(2026, 7, 10, 9),
+                entry: .trialStatus,
+                garden: .sown(6),
+                now: date(2026, 7, 20),
+                termsCohort: cohort
+            )
+            guard case .duringTrial(let story) = board?.story,
+                  case .highlights(let rows) = story.plusList else { return nil }
+            return rows.map(\.label)
+        }
+        #expect(labels(.postCutover) == [
+            "Follow-up reminders stay on",
+            "App blocking stays on",
+            "Your history stays here",
+            "Your garden keeps growing",
+        ])
+        #expect(labels(.preCutover) == [
+            "Follow-up reminders stay on",
+            "App blocking stays on",
+            "Your history stays here",
+        ])
+    }
+
+    @Test func `Trial end on hard terms names her garden`() {
+        let board = resolve(
+            grant: date(2026, 8, 14, 0),
+            entry: .trialEndAutoPresent,
+            garden: .sown(6),
+            now: date(2026, 8, 29),
+            termsCohort: .postCutover
+        )
+        guard case .trialEnded(let story) = board?.story else {
+            Issue.record("Expected the trial-ended story")
+            return
+        }
+        #expect(story.subtitle == PillieLocalization.string(
+            "paywall.classic.paywall.story.trial_ended.garden.subtitle",
+            table: "Commerce",
+            locale: english
+        ))
+    }
+
+    @Test func `Trial end on legacy terms keeps today's story with a garden`() {
+        func board(_ garden: PaywallGardenSnapshot) -> HonestPaywallBoard? {
+            resolve(
+                grant: date(2026, 7, 10, 9),
+                entry: .trialEndAutoPresent,
+                trialStats: TrialEndOwnStats(blocksIntercepted: nil, dosesTaken: 12, dosesDue: 14, currentStreak: 4),
+                garden: garden,
+                now: date(2026, 8, 29),
+                termsCohort: .preCutover
+            )
+        }
+        #expect(board(.sown(6))?.moment == .trialEnded(.legacy))
+        #expect(board(.sown(6)) == board(.off))
+    }
+
+    private func reviews(_ board: HonestPaywallBoard?) -> PaywallReviews? {
+        switch board?.story {
+        case .duringTrial(let story): story.reviews
+        case .trialEnded(let story): story.reviews
+        case .settingsFree, nil: nil
+        }
+    }
+
+    @Test(arguments: [PaywallEntryPoint.trialStatus, .trialEndAutoPresent])
+    func `The reviews concept adds only reviews to a hard-terms board`(entry: PaywallEntryPoint) {
+        func board(_ concept: PaywallConcept) -> HonestPaywallBoard? {
+            resolve(
+                grant: date(2026, 8, 14, 0),
+                entry: entry,
+                concept: concept,
+                now: entry == .trialStatus ? date(2026, 8, 20) : date(2026, 8, 29),
+                termsCohort: .postCutover
+            )
+        }
+        #expect(board(.control)?.exposure?.concept == .control)
+        #expect(board(.reviews)?.exposure?.concept == .reviews)
+        #expect(reviews(board(.control)) == nil)
+        #expect(reviews(board(.reviews)) != nil)
+        #expect(board(.reviews)?.moment == board(.control)?.moment)
+    }
+
+    @Test func `The leading trial-end review follows her method`() {
+        func quote(_ method: ContraceptiveMethod) -> String? {
+            reviews(resolve(
+                grant: date(2026, 8, 14, 0),
+                entry: .trialEndAutoPresent,
+                concept: .reviews,
+                method: method,
+                now: date(2026, 8, 29),
+                termsCohort: .postCutover
+            ))?.quotes.first
+        }
+        #expect(quote(.pill)?.contains("my pill") == true)
+        #expect(quote(.patch)?.contains("my pill") == false)
+        #expect(quote(.ring)?.contains("my pill") == false)
+    }
+
+    @Test(
+        arguments: [PaywallEntryPoint.trialStatus, .trialEndAutoPresent, .settingsSubscription],
+        [PaywallConcept.reviews, .garden, .priceByDay, .lifetime]
+    )
+    func `No arm touches legacy and settings boards`(entry: PaywallEntryPoint, concept: PaywallConcept) {
+        func board(_ concept: PaywallConcept) -> HonestPaywallBoard? {
+            resolve(
+                grant: entry == .settingsSubscription ? nil : date(2026, 7, 10, 9),
+                entry: entry,
+                concept: concept,
+                now: entry == .trialEndAutoPresent ? date(2026, 8, 29) : date(2026, 7, 20),
+                termsCohort: entry == .settingsSubscription ? .postCutover : .preCutover
+            )
+        }
+        #expect(board(concept) != nil)
+        #expect(board(concept) == board(.control))
+        #expect(board(concept)?.exposure == nil)
+        #expect(board(concept)?.concept == .control)
+    }
+
+    @Test func `Free user resolves to the Get Plus story`() {
         let board = resolve(
             grant: nil,
             entry: .settingsSubscription,
-            method: .ring,
-            design: .classic,
             now: date(2026, 7, 20)
         )
         #expect(board?.moment == .settingsFree)
         #expect(board?.ctaVerb == .get)
-        guard case .settingsFree(let story) = board?.classicStory else {
-            Issue.record("Expected the classic settings story")
+        guard case .settingsFree(let story) = board?.story else {
+            Issue.record("Expected the settings story")
             return
         }
         #expect(story.title == "Daily reminders are free.")
     }
-}
 
-private extension HonestPaywallBoard {
-    var s3Story: HonestPaywallStory? {
-        guard case .s3(let story) = layout else { return nil }
-        return story
+    @Test(arguments: [
+        (PaywallConcept.reviews, "en", PaywallConcept.reviews, true),
+        (.reviews, "en-GB", .reviews, true),
+        (.reviews, "de", .control, false),
+        (.lifetime, "en", .lifetime, true),
+        (.lifetime, "de", .control, false),
+        (.priceByDay, "de", .priceByDay, true),
+        (.control, "de", .control, true),
+    ])
+    func `Reviews and Lifetime are tested in English only`(
+        assigned: PaywallConcept, language: String, shown: PaywallConcept, isExposed: Bool
+    ) {
+        func board(_ concept: PaywallConcept) -> HonestPaywallBoard? {
+            resolve(
+                grant: date(2026, 8, 14, 0),
+                entry: .trialEndAutoPresent,
+                concept: concept,
+                language: language,
+                now: date(2026, 8, 29),
+                termsCohort: .postCutover
+            )
+        }
+        #expect(board(assigned)?.exposure?.concept == shown)
+        #expect(board(assigned)?.exposure?.isFromFlag == isExposed)
+        #expect(board(assigned)?.story == board(shown)?.story)
     }
 
-    var classicStory: ClassicPaywallStory? {
-        guard case .classic(let story) = layout else { return nil }
-        return story
+    @Test(arguments: [PaywallEntryPoint.trialStatus, .trialEndAutoPresent])
+    func `The garden arm counts only where its card shows`(entry: PaywallEntryPoint) {
+        func board(_ concept: PaywallConcept, _ garden: PaywallGardenSnapshot) -> HonestPaywallBoard? {
+            resolve(
+                grant: date(2026, 8, 14, 0),
+                entry: entry,
+                garden: garden,
+                concept: concept,
+                language: "de",
+                now: entry == .trialStatus ? date(2026, 8, 20) : date(2026, 8, 29),
+                termsCohort: .postCutover
+            )
+        }
+        #expect(board(.garden, .sown(3))?.exposure?.concept == .garden)
+        #expect(board(.garden, .sown(3))?.exposure?.isFromFlag == true)
+        #expect(board(.garden, .sown(3))?.story != board(.control, .sown(3))?.story)
+        for nothingToShow in [PaywallGardenSnapshot.sown(0), .off] {
+            #expect(board(.garden, nothingToShow)?.exposure == .outsideTest)
+            #expect(board(.garden, nothingToShow)?.story == board(.control, nothingToShow)?.story)
+        }
+    }
+
+    @Test func `The lifetime arm counts once an offering brings Lifetime`() throws {
+        func offerings(lifetime: String?) -> PaywallOfferingsSnapshot {
+            .fixture(
+                annualDisplay: "$29.99", monthlyDisplay: "$4.99", lifetimeDisplay: lifetime,
+                annual: 29.99, monthly: 4.99, lifetime: nil
+            )
+        }
+        func board(_ concept: PaywallConcept) throws -> HonestPaywallBoard {
+            try #require(resolve(
+                grant: date(2026, 8, 14, 0),
+                entry: .trialEndAutoPresent,
+                concept: concept,
+                now: date(2026, 8, 29),
+                termsCohort: .postCutover
+            ))
+        }
+        let lifetime = try board(.lifetime)
+        #expect(lifetime.exposure(with: nil) == nil)
+        #expect(lifetime.exposure(with: offerings(lifetime: nil)) == nil)
+        #expect(lifetime.exposure(with: offerings(lifetime: "$69.99"))?.concept == .lifetime)
+        #expect(try board(.control).exposure(with: nil)?.concept == .control)
     }
 }

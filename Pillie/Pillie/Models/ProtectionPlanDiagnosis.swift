@@ -15,6 +15,132 @@
 
 import Foundation
 
+/// The Draft Pill Protection Plan copy, built from the derived plan + the user's
+/// method and Due Action Time. A pure value type — all strings are deterministic
+/// and method-aware (never leaking pill wording into a Patch or Ring plan).
+struct ProtectionPlanDiagnosis: Equatable {
+    let primaryDistraction: PrimaryDistraction
+    let protectedApps: [DistractionApp]
+    let method: ContraceptiveMethod
+    /// Pre-formatted Due Action Time, e.g. "8:00 AM".
+    let dueActionTimeText: String
+    let riskWindow: RiskWindow?
+    /// Extra committed answers, surfaced as "we read your answers" chips during the
+    /// analyzing beat. They reflect the user's own selections — never invented.
+    let distractionChoices: Set<DistractionChoice>
+    let locale: Locale
+
+    init(
+        primaryDistraction: PrimaryDistraction,
+        protectedApps: [DistractionApp],
+        method: ContraceptiveMethod,
+        dueActionTimeText: String,
+        riskWindow: RiskWindow?,
+        distractionChoices: Set<DistractionChoice> = [],
+        locale: Locale = PillieLocalization.appLocale
+    ) {
+        self.primaryDistraction = primaryDistraction
+        self.protectedApps = protectedApps
+        self.method = method
+        self.dueActionTimeText = dueActionTimeText
+        self.riskWindow = riskWindow
+        self.distractionChoices = distractionChoices
+        self.locale = locale
+    }
+
+    /// The capitalised method word used in the plan name.
+    private var planWord: String {
+        method.localizedTitle(locale: locale)
+    }
+
+    /// Lowercase method word for in-sentence headlines, e.g. "pill" in
+    /// "Your pill plan is ready." Stays method-aware (never leaks pill into patch/ring).
+    var methodWord: String { planWord.lowercased() }
+
+    var headline: String {
+        PillieLocalization.string("onboarding.plan.title", locale: locale)
+    }
+
+    /// The personalised one-liner under the headline. Names the app + Due Action Time
+    /// when a specific distraction was identified; frames apps broadly otherwise.
+    var leadLine: String {
+        PillieLocalization.string("onboarding.plan.subtitle", locale: locale)
+    }
+
+    /// "Main risk" card value.
+    var mainRiskValue: String {
+        primaryDistraction.isSpecific
+            ? primaryDistraction.localizedDisplayName(locale: locale)
+            : PillieLocalization.string("onboarding.plan.main_risk.generic", locale: locale)
+    }
+
+    /// "Window" card value — the Due Action Time.
+    var windowValue: String { dueActionTimeText }
+
+    /// "Protection" card value.
+    var protectionModeValue: String {
+        PillieLocalization.string("onboarding.plan.support", locale: locale)
+    }
+
+    /// The protected-apps summary line. Falls back to a broad phrase when no concrete
+    /// app was chosen, so the plan never reads as empty.
+    var protectedAppsLabel: String {
+        guard !protectedApps.isEmpty else {
+            return PillieLocalization.string("onboarding.blocking_setup.title", locale: locale)
+        }
+        return protectedApps
+            .map { $0.localizedDisplayName(locale: locale) }
+            .joined(separator: ", ")
+    }
+
+    /// A generic, method-aware description of the core lock mechanism that stands on
+    /// its own — independent of any specific apps the user named. Used by the plan's
+    /// app-lock card so the reveal still communicates "your distracting apps stay
+    /// locked until you check in" even when no app list was ever collected.
+    var lockMechanismSummary: String {
+        PillieLocalization.string("onboarding.blocking_setup.subtitle", locale: locale)
+    }
+
+    /// The signals Pillie "detected" from the calibration, shown as chips during the
+    /// analyzing beat. Drawn from the user's own answers — the primary distraction,
+    /// Due Action Time, risk window, and their specific habits — so the plan reads as
+    /// built from what they told us. Deduped and capped so the scan stays readable.
+    var detectedSignals: [String] {
+        var raw: [String] = [mainRiskValue, windowValue]
+        if let riskWindow { raw.append(riskWindow.localizedTitle(locale: locale)) }
+        raw.append(contentsOf: distractionChoices.map { $0.localizedTitle(locale: locale) })
+
+        var seen = Set<String>()
+        var unique: [String] = []
+        for chip in raw where seen.insert(chip).inserted {
+            unique.append(chip)
+        }
+        return Array(unique.prefix(6))
+    }
+
+    /// What the plan *does*, in Pillie's voice: warm and plain-spoken. The same three
+    /// lines for everyone, free of fake stats, specific app names (no trademark snags),
+    /// em dashes, and mechanism claims the app doesn't honor.
+    var strategyPoints: [String] {
+        [
+            PillieLocalization.string("onboarding.plan.subtitle", locale: locale),
+            PillieLocalization.string("onboarding.blocking_setup.subtitle", locale: locale),
+            PillieLocalization.string("onboarding.plan.disclaimer", locale: locale),
+        ]
+    }
+
+    /// Honest framing: this is an editable draft, not a committed configuration.
+    var disclaimer: String {
+        PillieLocalization.string("onboarding.plan.disclaimer", locale: locale)
+    }
+
+    /// Every user-visible string, for safe-copy assertions and accessibility.
+    var visibleCopy: [String] {
+        [headline, leadLine, mainRiskValue, windowValue, protectionModeValue, protectedAppsLabel, lockMechanismSummary, disclaimer]
+            + detectedSignals + strategyPoints
+    }
+}
+
 /// A canonical, named distracting app Pillie can surface by name in the plan. Both
 /// `DistractionChoice` and `DraftBlockedAppChoice` app answers map onto this single
 /// vocabulary so the derivation has one priority order to reason about.
@@ -48,17 +174,17 @@ enum DistractionApp: String, CaseIterable, Equatable {
         }
     }
 
-    /// A generic, App-Store-safe SF Symbol — never a brand mark, but chosen to evoke
-    /// each app's category and to stay visually distinct from its neighbours on the
+    /// A generic, App-Store-safe icon from the set, never a brand mark, chosen to
+    /// evoke each app's category and to stay distinct from its neighbours on the
     /// protected-apps row.
-    var symbolName: String {
+    var icon: PillieIcon.Glyph {
         switch self {
-        case .tiktok: return "music.note"                          // short-form sound
-        case .instagram: return "camera.fill"                      // photos
-        case .snapchat: return "camera.viewfinder"                 // snap / camera-first
-        case .youtube: return "play.rectangle.fill"               // video
-        case .x: return "text.bubble.fill"                         // posts
-        case .messages: return "bubble.left.and.bubble.right.fill" // conversation
+        case .tiktok: .music
+        case .instagram: .photo
+        case .snapchat: .camera
+        case .youtube: .play
+        case .x: .hash
+        case .messages: .chat
         }
     }
 }
@@ -161,7 +287,7 @@ enum ProtectionPlanDiagnosisEngine {
 /// The visual value stays compact enough for one line while VoiceOver retains the
 /// complete regimen or routine detail that the tile previously displayed.
 struct ProtectionPlanCycleStatContent: Equatable {
-    let symbolName: String
+    let icon: PillieIcon.Glyph
     let compactValue: String
     let accessibilityValue: String
     let label: String
@@ -181,227 +307,25 @@ struct ProtectionPlanCycleStatContent: Equatable {
         switch method {
         case .pill:
             return ProtectionPlanCycleStatContent(
-                symbolName: "pills.fill",
+                icon: method.icon,
                 compactValue: "\(activeDays)/\(breakDays)",
                 accessibilityValue: regimen.localizedScheduleSummary(locale: locale),
                 label: label
             )
         case .patch:
             return ProtectionPlanCycleStatContent(
-                symbolName: "bandage.fill",
+                icon: method.icon,
                 compactValue: method.localizedTitle(locale: locale),
                 accessibilityValue: method.localizedRoutineDescriptor(locale: locale),
                 label: label
             )
         case .ring:
             return ProtectionPlanCycleStatContent(
-                symbolName: "circle.circle",
+                icon: method.icon,
                 compactValue: method.localizedTitle(locale: locale),
                 accessibilityValue: method.localizedRoutineDescriptor(locale: locale),
                 label: label
             )
         }
-    }
-}
-
-/// The Draft Pill Protection Plan copy, built from the derived plan + the user's
-/// method and Due Action Time. A pure value type — all strings are deterministic
-/// and method-aware (never leaking pill wording into a Patch or Ring plan).
-struct ProtectionPlanDiagnosis: Equatable {
-    let primaryDistraction: PrimaryDistraction
-    let protectedApps: [DistractionApp]
-    let method: ContraceptiveMethod
-    /// Pre-formatted Due Action Time, e.g. "8:00 AM".
-    let dueActionTimeText: String
-    let riskWindow: RiskWindow?
-    /// Extra committed answers, surfaced as "we read your answers" chips during the
-    /// analyzing beat. They reflect the user's own selections — never invented.
-    let distractionChoices: Set<DistractionChoice>
-    let delayConsequence: DelayConsequence?
-    let missFrequency: MissFrequency?
-    let locale: Locale
-
-    init(
-        primaryDistraction: PrimaryDistraction,
-        protectedApps: [DistractionApp],
-        method: ContraceptiveMethod,
-        dueActionTimeText: String,
-        riskWindow: RiskWindow?,
-        distractionChoices: Set<DistractionChoice> = [],
-        delayConsequence: DelayConsequence? = nil,
-        missFrequency: MissFrequency? = nil,
-        locale: Locale = PillieLocalization.appLocale
-    ) {
-        self.primaryDistraction = primaryDistraction
-        self.protectedApps = protectedApps
-        self.method = method
-        self.dueActionTimeText = dueActionTimeText
-        self.riskWindow = riskWindow
-        self.distractionChoices = distractionChoices
-        self.delayConsequence = delayConsequence
-        self.missFrequency = missFrequency
-        self.locale = locale
-    }
-
-    private var language: MethodActionLanguage { MethodActionLanguage(method: method) }
-
-    /// The capitalised method word used in the plan name.
-    private var planWord: String {
-        method.localizedTitle(locale: locale)
-    }
-
-    /// Lowercase method word for in-sentence headlines, e.g. "pill" in
-    /// "Your pill plan is ready." Stays method-aware (never leaks pill into patch/ring).
-    var methodWord: String { planWord.lowercased() }
-
-    var headline: String {
-        PillieLocalization.string("onboarding.plan.title", locale: locale)
-    }
-
-    /// The personalised one-liner under the headline. Names the app + Due Action Time
-    /// when a specific distraction was identified; frames apps broadly otherwise.
-    var leadLine: String {
-        PillieLocalization.string("onboarding.plan.subtitle", locale: locale)
-    }
-
-    /// "Main risk" card value.
-    var mainRiskValue: String {
-        primaryDistraction.isSpecific
-            ? primaryDistraction.localizedDisplayName(locale: locale)
-            : PillieLocalization.string("onboarding.plan.main_risk.generic", locale: locale)
-    }
-
-    /// "Window" card value — the Due Action Time.
-    var windowValue: String { dueActionTimeText }
-
-    /// "Protection" card value.
-    var protectionModeValue: String {
-        PillieLocalization.string("onboarding.plan.support", locale: locale)
-    }
-
-    /// The protected-apps summary line. Falls back to a broad phrase when no concrete
-    /// app was chosen, so the plan never reads as empty.
-    var protectedAppsLabel: String {
-        guard !protectedApps.isEmpty else {
-            return PillieLocalization.string("onboarding.blocking_setup.title", locale: locale)
-        }
-        return protectedApps
-            .map { $0.localizedDisplayName(locale: locale) }
-            .joined(separator: ", ")
-    }
-
-    /// A generic, method-aware description of the core lock mechanism that stands on
-    /// its own — independent of any specific apps the user named. Used by the plan's
-    /// app-lock card so the reveal still communicates "your distracting apps stay
-    /// locked until you check in" even when no app list was ever collected.
-    var lockMechanismSummary: String {
-        PillieLocalization.string("onboarding.blocking_setup.subtitle", locale: locale)
-    }
-
-    /// The signals Pillie "detected" from the calibration, shown as chips during the
-    /// analyzing beat. Drawn from the user's own answers across the whole flow — the
-    /// primary distraction, Due Action Time, risk window, how often reminders slip,
-    /// how missing feels, and their specific habits — so the plan reads as built from
-    /// what they told us. Deduped and capped so the scan stays readable.
-    var detectedSignals: [String] {
-        var raw: [String] = [mainRiskValue, windowValue]
-        if let riskWindow { raw.append(riskWindow.localizedTitle(locale: locale)) }
-        raw.append(contentsOf: distractionChoices.map { $0.localizedTitle(locale: locale) })
-
-        var seen = Set<String>()
-        var unique: [String] = []
-        for chip in raw where seen.insert(chip).inserted {
-            unique.append(chip)
-        }
-        return Array(unique.prefix(6))
-    }
-
-    /// Short, friendly chips for the "I snooze it / I'm busy / I just forget" habits.
-    private var distractionHabitChips: [String] {
-        var chips: [String] = []
-        if distractionChoices.contains(.snooze) { chips.append("Snoozes reminders") }
-        if distractionChoices.contains(.busy) { chips.append("Busy mornings") }
-        if distractionChoices.contains(.forget) { chips.append("Easy to forget") }
-        return chips
-    }
-
-    /// A short, non-judgmental read of how often reminders slip.
-    private var missFrequencyChip: String? {
-        switch missFrequency {
-        case .rarely: return "Rarely slips"
-        case .sometimes: return "Occasional slips"
-        case .often: return "Weekly slips"
-        case .almostDaily: return "Needs daily backup"
-        case nil: return nil
-        }
-    }
-
-    /// A short, non-medical read of how missing feels (skips "I don't care much").
-    private var delayConsequenceChip: String? {
-        switch delayConsequence {
-        case .stressful: return "Late = stress"
-        case .annoying: return "Hates slipping"
-        case .scary: return "Wants peace of mind"
-        case .overthink: return "Overthinks gaps"
-        case .doubleCheck: return "Likes to be sure"
-        case .dontCare, nil: return nil
-        }
-    }
-
-    /// What the plan *does*, in Pillie's voice: warm and plain-spoken, like a friend
-    /// walking the journey with you. Personalized to the answers the user gave (their
-    /// Due Action Time, the risk window they described, and how missing feels), while
-    /// staying free of fake stats, specific app names (no trademark snags), em dashes,
-    /// and mechanism claims the app doesn't honor.
-    var strategyPoints: [String] {
-        [
-            PillieLocalization.string("onboarding.plan.subtitle", locale: locale),
-            PillieLocalization.string("onboarding.blocking_setup.subtitle", locale: locale),
-            PillieLocalization.string("onboarding.plan.disclaimer", locale: locale),
-        ]
-    }
-
-    /// The concrete "what happens" when it's time. Generic about which apps (never
-    /// naming a brand), warm, method-aware, and short (two lines max).
-    private var lockStrategyPoint: String {
-        "At \(dueActionTimeText), your distracting apps lock tight till you \(language.actionPhrase)."
-    }
-
-    /// Speaks back to the risk window the user told us about, like Pillie listened.
-    private var riskStrategyPoint: String {
-        switch riskWindow {
-        case .rightAfterAlarm: return "You're quick on the snooze, so Pillie jumps in the second it rings."
-        case .withinFiveMinutes: return "Those first few minutes are slippery, so Pillie's got them covered."
-        case .laterInDay: return "Your slips sneak in later, so Pillie keeps watch till you check in."
-        case .randomly: return "Slips can strike anytime, so Pillie stays on guard all day."
-        case nil: return "Pillie holds the line till you check in. No quiet skips."
-        }
-    }
-
-    /// The warm payoff, speaking to how missing feels (or how often it happens).
-    private var reassuranceStrategyPoint: String {
-        switch delayConsequence {
-        case .stressful: return "No more frantic scramble. One tap and you can breathe easy."
-        case .annoying: return "No more nagging guilt. Done once, off your mind."
-        case .scary: return "Pure peace of mind. You'll always know it's handled."
-        case .overthink: return "No more replaying it in your head. Pillie remembers for you."
-        case .doubleCheck: return "One record you can trust, so you never double-check again."
-        case .dontCare, .none:
-            switch missFrequency {
-            case .often, .almostDaily: return "We'll catch the slips before they pile up. Gently."
-            case .rarely, .sometimes, .none: return "Friendly nudges that slip right into your day."
-            }
-        }
-    }
-
-    /// Honest framing: this is an editable draft, not a committed configuration.
-    var disclaimer: String {
-        PillieLocalization.string("onboarding.plan.disclaimer", locale: locale)
-    }
-
-    /// Every user-visible string, for safe-copy assertions and accessibility.
-    var visibleCopy: [String] {
-        [headline, leadLine, mainRiskValue, windowValue, protectionModeValue, protectedAppsLabel, lockMechanismSummary, disclaimer]
-            + detectedSignals + strategyPoints
     }
 }

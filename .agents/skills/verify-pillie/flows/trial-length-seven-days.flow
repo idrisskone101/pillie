@@ -31,10 +31,10 @@ note "trialKeepPlus is on screen here but never tapped - it opens HonestPaywallH
 tap --label "Done"
 gone id trialKeepPlus 10
 
-# The hard trial-end wall for a blocker user. The honest paywall board names no
+# The hard trial-end wall for a blocker user. The paywall board names no
 # length; TrialEndPaywallContent's kicker and subtitle only feed its telemetry.
 openurl "pillie://debug/trial-end-paywall?cohort=blocker&trialLength=seven_days&lang=en"
-wait text "Get your reminders and app blocking back." 20
+wait text "Your daily reminders and app blocking are off." 20
 expect-not text "14 days"
 expect-not text "day 14"
 shot trial-end-wall

@@ -1,0 +1,34 @@
+# Frames opening the Reminder messages sheet three times (first open cold), then the words editor twice.
+fresh
+launch -PillieFrameWatch 1
+wait text "Get started" 15
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+tap --id tabBarSettings
+sleep 2
+log start
+tap --label "Reminder messages, Default"
+sleep 2.5
+swipe --start-x 200 --start-y 200 --end-x 200 --end-y 860 --duration 0.4
+sleep 2
+note second pass
+tap --label "Reminder messages, Default"
+sleep 2.5
+swipe --start-x 200 --start-y 200 --end-x 200 --end-y 860 --duration 0.4
+sleep 2
+tap --label "Reminder messages, Default"
+sleep 2.5
+tap --id reminder-tone-gentle
+sleep 1
+tap --id reminder-tone-direct
+sleep 1
+tap --id reminder-edit-daily
+sleep 2.5
+tap --id reminder-words-cancel
+sleep 2
+tap --id reminder-edit-daily
+sleep 2.5
+tap --id reminder-words-cancel
+sleep 2
+log stop
+shot after

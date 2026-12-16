@@ -2,8 +2,8 @@
 //  TrialEndExtendReminderTests.swift
 //  PillieTests
 //
-//  The extend offer is gone. The day-5 warning stays only for someone who
-//  already owns annual.extend and is still inside that free week.
+//  The day-5 warning stays only for someone inside an extend annual's free
+//  week, in either price-test arm (ENG-325).
 //
 
 import Foundation
@@ -12,7 +12,8 @@ import UserNotifications
 @testable import Pillie
 
 struct TrialEndExtendReminderTests {
-    private let extend = SubscriptionManager.extendAnnualProductID
+    private let extend = "com.idrisskone.pillie.plus.annual.extend"
+    private let extendV2 = "com.idrisskone.pillie.plus.annual.extend.v2"
     private let now = Date(timeIntervalSince1970: 1_800_000_000)
 
     @Test func `An extend free week keeps a reminder that has not come due`() {
@@ -30,6 +31,27 @@ struct TrialEndExtendReminderTests {
             willRenew: true,
             isTrial: true,
             fireDate: nil,
+            now: now
+        ))
+    }
+
+    @Test func `Both price-test arms keep their extend reminder`() {
+        for productID in [extend, extendV2] {
+            #expect(TrialEndExtendReminder.shouldKeep(
+                isActive: true,
+                productID: productID,
+                willRenew: true,
+                isTrial: true,
+                fireDate: now.addingTimeInterval(86_400),
+                now: now
+            ))
+        }
+        #expect(!TrialEndExtendReminder.shouldKeep(
+            isActive: true,
+            productID: "com.idrisskone.pillie.plus.annual.v2",
+            willRenew: true,
+            isTrial: true,
+            fireDate: now.addingTimeInterval(86_400),
             now: now
         ))
     }

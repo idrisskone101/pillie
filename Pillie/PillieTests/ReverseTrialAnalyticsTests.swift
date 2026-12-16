@@ -118,7 +118,7 @@ final class ReverseTrialAnalyticsTests: XCTestCase {
         XCTAssertEqual(client.events.first?.properties.count, 2)
         XCTAssertEqual(
             AnalyticsSmartReminderOutcome.allCases.map(\.rawValue),
-            ["opened", "completed", "snoozed"]
+            ["opened", "completed"]
         )
     }
 
@@ -146,27 +146,24 @@ final class ReverseTrialAnalyticsTests: XCTestCase {
                 requestKind: "retry",
                 actionIdentifier: "mark",
                 markTakenActionIdentifier: "mark",
-                snoozeActionIdentifier: "snooze",
                 defaultActionIdentifier: "open"
             ),
             .completed
         )
-        XCTAssertEqual(
+        // A Snooze tap on a reminder an older build left on the lock screen.
+        XCTAssertNil(
             SmartReminderDelivery.outcome(
                 requestKind: "retry",
-                actionIdentifier: "snooze",
+                actionIdentifier: "SNOOZE_ACTION",
                 markTakenActionIdentifier: "mark",
-                snoozeActionIdentifier: "snooze",
                 defaultActionIdentifier: "open"
-            ),
-            .snoozed
+            )
         )
         XCTAssertEqual(
             SmartReminderDelivery.outcome(
                 requestKind: "retry",
                 actionIdentifier: "open",
                 markTakenActionIdentifier: "mark",
-                snoozeActionIdentifier: "snooze",
                 defaultActionIdentifier: "open"
             ),
             .opened
@@ -176,7 +173,6 @@ final class ReverseTrialAnalyticsTests: XCTestCase {
                 requestKind: "base",
                 actionIdentifier: "mark",
                 markTakenActionIdentifier: "mark",
-                snoozeActionIdentifier: "snooze",
                 defaultActionIdentifier: "open"
             )
         )

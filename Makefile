@@ -9,7 +9,8 @@ SCALE ?= 33.33%
 TESTS ?=
 BRANCH ?=
 
-ifeq ($(shell command -v xcodebuildmcp >/dev/null 2>&1 && echo yes),yes)
+# The xcodebuildmcp wrappers take no build settings, so PILLIE_OPTIMIZE=1 builds with the shell scripts.
+ifeq ($(PILLIE_OPTIMIZE)$(shell command -v xcodebuildmcp >/dev/null 2>&1 && echo yes),yes)
 BUILD_CMD := $(SCRIPTS)/mcp-build-and-run.sh
 TEST_CMD := $(SCRIPTS)/mcp-test-focused.sh
 else
@@ -32,11 +33,11 @@ FLOWS_DIR := $(ROOT)/.agents/skills/verify-pillie/flows
 # FLOW=today-home, FLOW="today-home history-calendar", FLOW=path/to/x.flow, or FLOW=all.
 flow_files = $(if $(filter all,$(FLOW)),$(sort $(wildcard $(FLOWS_DIR)/*.flow)),$(foreach f,$(FLOW),$(if $(wildcard $(f)),$(f),$(FLOWS_DIR)/$(f).flow)))
 
-.PHONY: help diagnose build run build-and-run test screenshot console \
+.PHONY: pr-proof pr-proof-selftest help diagnose build run build-and-run test screenshot console \
 	worktree agent-verify udid qa measure-frames flow ns-mac-flow \
 	ns-mac-status ns-mac-start ns-mac-stop ns-mac-done ns-mac-sync ns-mac-diagnose \
 	ns-mac-exec ns-mac-verify ns-mac-screenshot ns-mac-qa ns-mac-check-sync \
-	ns-mac-ensure-tools ensure-qa-tools swift-taste swift-taste-selftest verify-flows sim-qa-selftest
+	ns-mac-ensure-tools ensure-qa-tools swift-taste swift-taste-selftest verify-flows sim-qa-selftest icons icons-check
 
 help:
 	@printf "%s\n" \
@@ -67,6 +68,8 @@ help:
 		"  make ns-mac-exec CMD='make x' Run a command on the Namespace Mac" \
 		"  make ns-mac-flow FLOW=today-home Run flows on the Namespace Mac, pull the results" \
 		"  make verify-flows             Check flows and feature docs against source" \
+		"  make icons                    Rebuild the custom icon set into the asset catalog" \
+		"  make icons-check              Fail if the icon assets differ from the design sources" \
 		"  make ensure-qa-tools          Install axe and ImageMagick if missing" \
 		"  make ns-mac-ensure-tools      Same, on the Namespace Mac" \
 		"  make swift-taste              Linux Swift structure gate (allowlist)" \
@@ -185,11 +188,24 @@ ns-mac-screenshot:
 verify-flows:
 	@python3 $(SCRIPTS)/check-verify-flows.py
 
+icons:
+	@python3 $(SCRIPTS)/pillie-icons/build_icons.py
+
+icons-check:
+	@python3 $(SCRIPTS)/pillie-icons/build_icons.py --check
+
 swift-taste:
 	@$(SCRIPTS)/check-swift-taste.sh
 
 swift-taste-selftest:
 	@$(SCRIPTS)/check-swift-taste-selftest.sh
+
+# make pr-proof BODY=/path/to/pr-body.md [BASE=origin/redesign]
+pr-proof:
+	@python3 $(SCRIPTS)/check-pr-proof.py --base "$(or $(BASE),origin/redesign)" --body-file "$(BODY)"
+
+pr-proof-selftest:
+	@$(SCRIPTS)/check-pr-proof-selftest.sh
 
 sim-qa-selftest:
 	@$(SCRIPTS)/sim-qa-selftest.sh

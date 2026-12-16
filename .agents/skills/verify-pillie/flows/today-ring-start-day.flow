@@ -1,9 +1,11 @@
 # A new ring routine answered "Not yet", with an evening reminder, before that
 # reminder: the card says put the ring in today, so Home must let the insert be
-# logged now. Before the first reminder that is the "Took it" chip (ENG-140), and
-# logging it starts the streak at 1.
+# logged now. Before the first reminder the tag reads "First reminder" (ENG-256),
+# the card's button logs it, and logging it starts the streak at 1.
 fresh
 defaults onboardingStep -int 10
+# A stored onboarding step reads as an existing install, which is shown the version 3 panel.
+defaults whatsNewLastSeenVersion -string 3.0
 defaults pillie_contraceptive_method -string ring
 launch
 openurl pillie://debug/fixed-now?at=2026-09-28T16:00:00Z
@@ -16,21 +18,26 @@ wait text "Pick a time."
 tap --label Evening
 tap --id protectionPlanPrimaryCTA
 tap --label Allow
+wait text "When do you usually take it?" 15
+tap --id riskWindow.rightAfterAlarm
 wait id protectionPlanPrimaryCTA 15
 tap --id protectionPlanPrimaryCTA
 wait id blockingRehearsalBanner 15
-openurl "pillie://debug/plus-app-blocking-setup?selected=3&lang=en"
+openurl "pillie://debug/plus-app-blocking-setup?selected=3&garden=seen&lang=en"
 wait id blockingRehearsalChangePicks 15
 tap --id blockingRehearsalPrimary
+wait text "Where did you find Pillie?"
+tap --id acquisitionSource.tiktok
 wait id protectionPlanReadyStartButton
 tap --id protectionPlanReadyStartButton
-wait text "Insert your ring" 15
-wait id firstReminderTookIt 10
+wait text "Insert a new ring" 15
+expect text "First reminder"
+wait id homeTakeButton 10
 shot start-day-due
-tap --id firstReminderTookIt
+tap --id homeTakeButton
 wait id shakeTapToConfirmFallback 10
 tap --id shakeTapToConfirmFallback
-wait text "Ring inserted at" 10
+wait id shakeWeekRow 10
 wait text "In today" 15
 shot start-day-logged
 openurl pillie://debug/fixed-now?at=off

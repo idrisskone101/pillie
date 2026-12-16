@@ -6,10 +6,6 @@
 import Foundation
 import os
 
-protocol OnboardingDraftPick: Codable, Equatable {
-    static var storageKey: String { get }
-}
-
 struct OnboardingDraft<Pick: OnboardingDraftPick>: Codable, Equatable {
     let pick: Pick
     let pickedAt: Date
@@ -40,6 +36,10 @@ struct OnboardingDraft<Pick: OnboardingDraftPick>: Codable, Equatable {
     static func clear(from defaults: UserDefaults = .standard) {
         defaults.removeObject(forKey: Pick.storageKey)
     }
+}
+
+protocol OnboardingDraftPick: Codable, Equatable {
+    static var storageKey: String { get }
 }
 
 extension OnboardingDraftPick {

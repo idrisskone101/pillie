@@ -248,7 +248,6 @@ These flows must not be marked fully passed from simulator-only evidence:
 
 - Actual local notification delivery at the configured time.
 - Notification action handling from lock screen or notification banner.
-- Snooze behavior from delivered notification.
 - Screen Time authorization sheet behavior.
 - FamilyActivityPicker selecting real apps.
 - DeviceActivity schedule starting at due time.

@@ -80,7 +80,7 @@ final class TrialScheduleChangeTests: XCTestCase {
                 state: manager.plusAccessState,
                 calendar: .current,
                 now: local(10, 5, 12)
-            )?.daysRemaining,
+            )?.countdown.daysRemaining,
             10
         )
         XCTAssertEqual(
@@ -114,7 +114,7 @@ final class TrialScheduleChangeTests: XCTestCase {
                 state: manager.plusAccessState,
                 calendar: .current,
                 now: local(10, 5, 12)
-            )?.daysRemaining,
+            )?.countdown.daysRemaining,
             14
         )
         XCTAssertEqual(
@@ -148,7 +148,7 @@ final class TrialScheduleChangeTests: XCTestCase {
                 state: manager.plusAccessState,
                 calendar: .current,
                 now: switchMoment
-            )?.daysRemaining,
+            )?.countdown.daysRemaining,
             7
         )
     }
@@ -171,7 +171,7 @@ final class TrialScheduleChangeTests: XCTestCase {
                 state: manager.plusAccessState,
                 calendar: .current,
                 now: switchMoment
-            )?.daysRemaining,
+            )?.countdown.daysRemaining,
             2
         )
     }
@@ -211,7 +211,7 @@ final class TrialScheduleChangeTests: XCTestCase {
         Self.retainedFixtures.append(fixture)
         manager.updateActiveDaySchedule(pack: fixture.store.activePack, now: switchMoment)
 
-        let requests = KeptNotificationManager.make(hasBlockerSetup: { false })
+        let requests = KeptNotificationManager.make(hasBlockerSetup: false)
             .managedRequestSummariesForTesting(store: fixture.store, now: switchMoment)
 
         let baseDays = requests
@@ -287,6 +287,36 @@ final class TrialScheduleChangeTests: XCTestCase {
         )
     }
 
+    func testAGrantKeepsItsDateWhenThePhoneChangesZone() {
+        // Granted at 11 PM on 1 July in Toronto, already 2 July in London. After the
+        // flight the trial still ends as 16 July begins.
+        NSTimeZone.default = TimeZone(identifier: "America/Toronto")!
+        let manager = SubscriptionManager.shared
+        let store = InMemoryTrialGrantStore()
+        manager.setTrialGrantStoreForTesting(store)
+        XCTAssertNil(manager.trialGrantZone)
+
+        XCTAssertTrue(manager.grantReverseTrial(now: local(7, 1, 23)))
+        XCTAssertEqual(store.loadGrantZone(), "America/Toronto")
+
+        NSTimeZone.default = TimeZone(identifier: "Europe/London")!
+        XCTAssertEqual(
+            PlusAccessMirror.validUntil(state: manager.plusAccessState, calendar: .current),
+            local(7, 16, 0)
+        )
+    }
+
+    func testAGrantFromBeforeTheZoneWasKeptTakesTheZoneItIsReadIn() {
+        NSTimeZone.default = TimeZone(identifier: "America/Toronto")!
+        let store = InMemoryTrialGrantStore()
+        store.saveGrantDate(local(7, 1, 23))
+
+        SubscriptionManager.shared.setTrialGrantStoreForTesting(store)
+
+        XCTAssertEqual(store.loadGrantZone(), "America/Toronto")
+        XCTAssertEqual(SubscriptionManager.shared.trialGrantZone, "America/Toronto")
+    }
+
     // MARK: - Helpers
 
     @discardableResult
@@ -305,8 +335,7 @@ final class TrialScheduleChangeTests: XCTestCase {
             method: .pill,
             pillRegimen: regimen,
             startDate: startDate,
-            packNumber: 1,
-            isCurrent: true
+            packNumber: 1
         )
         Self.retainedPacks.append(pack)
         return pack

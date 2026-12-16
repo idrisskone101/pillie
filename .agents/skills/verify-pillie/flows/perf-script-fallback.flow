@@ -1,0 +1,8 @@
+# perf.flow in Russian (ENG-250): every Allo call site goes through
+# ScriptFontCascade, so launch, tab switching and calendar paging pay for the
+# cascaded fonts. Compare with perf.flow (English, plain Allo) on the same build.
+launch -AppleLanguages "(ru)" -AppleLocale ru
+openurl pillie://debug/plus-home?lang=ru
+wait id developerMenuAvatarButton 15
+perf-launch 5
+frames all

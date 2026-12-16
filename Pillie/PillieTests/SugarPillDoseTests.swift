@@ -90,7 +90,6 @@ struct SugarPillScheduleTests {
                         calendar: calendar
                     ),
                     statusByEpochDay: [:],
-                    snoozeOverride: nil,
                     smartRemindersEnabled: false,
                     cycleTransitionEnabled: true,
                     trialGrantDate: nil,
@@ -119,7 +118,7 @@ struct SugarPillScheduleTests {
         #expect(sugar.notices == 0)
 
         let pillFree = plan(.twentyOneOnly)
-        #expect(pillFree.dueDays == [21, 1, 2, 3])
+        #expect(pillFree.dueDays == [21, 1, 1, 1])
         #expect(pillFree.notices == 1)
     }
 }

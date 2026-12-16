@@ -5,7 +5,12 @@
 #   Pillie/scripts/measure-frames.sh calendar
 #   WORKLOAD=tabs Pillie/scripts/measure-frames.sh
 #
-# Workloads: tabs | calendar | idle | all
+# Workloads: tabs | calendar | week | fold | idle | all, and homescroll (not in all): Home
+# scrolled down and up at the largest standard text size, so the pill card's
+# Take button rides above the tab capsule (ENG-263). And shake (not in all): the
+# Home card grows into the shake screen, back on Cancel, and back with the sage
+# wash after a check-in (ENG-266). It needs a pill due on Home. And gardenscroll (not in
+# all): the full garden wall of thirty scrolled up and down (ENG-287).
 # Writes /tmp/pillie_frames.json (override with PILLIE_FRAME_JSON).
 
 set -euo pipefail
@@ -28,13 +33,13 @@ usage() {
 }
 
 case "$WORKLOAD" in
-  tabs|calendar|idle|all) ;;
+  tabs|calendar|week|fold|idle|all|homescroll|gardenscroll|shake) ;;
   -h|--help)
     usage
     exit 0
     ;;
   *)
-    echo "Unknown workload: $WORKLOAD (tabs|calendar|idle|all)" >&2
+    echo "Unknown workload: $WORKLOAD (tabs|calendar|week|fold|idle|all|homescroll|gardenscroll|shake)" >&2
     usage >&2
     exit 2
     ;;
@@ -105,11 +110,21 @@ rm -f "$COMBINED"
 
 declare -a names=()
 if [[ "$WORKLOAD" == "all" ]]; then
-  names=(idle tabs calendar)
+  names=(idle tabs calendar week fold)
 elif [[ "$WORKLOAD" == "tabs" ]]; then
   names=(tabs)
 elif [[ "$WORKLOAD" == "calendar" ]]; then
   names=(calendar)
+elif [[ "$WORKLOAD" == "week" ]]; then
+  names=(week)
+elif [[ "$WORKLOAD" == "fold" ]]; then
+  names=(fold)
+elif [[ "$WORKLOAD" == "homescroll" ]]; then
+  names=(homescroll)
+elif [[ "$WORKLOAD" == "gardenscroll" ]]; then
+  names=(gardenscroll)
+elif [[ "$WORKLOAD" == "shake" ]]; then
+  names=(shake)
 else
   names=(idle)
 fi
@@ -122,8 +137,23 @@ for name in "${names[@]}"; do
     calendar)
       run_one calendar 50 -PillieCalendarSwipeLoop 1
       ;;
+    week)
+      run_one week 50 -PillieFoldLoop 1 -PillieWeekSwipeLoop 1
+      ;;
+    fold)
+      run_one fold 50 -PillieFoldLoop 1
+      ;;
     idle)
       run_one idle 20 -PillieIdleFrameProbe 1
+      ;;
+    homescroll)
+      run_one homescroll 30 -PillieHomeScrollLoop 1 -UIPreferredContentSizeCategoryName UICTContentSizeCategoryXXXL
+      ;;
+    gardenscroll)
+      run_one gardenscroll 45 -PillieGardenScrollLoop 1 -pillieDebugGardenOn 1
+      ;;
+    shake)
+      run_one shake 45 -PillieShakeLoop 1
       ;;
   esac
   cat "$LOG.$name" >>"$COMBINED"

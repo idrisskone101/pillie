@@ -103,18 +103,26 @@ enum HardPaywallPolicy {
     ) -> TrialEndAccessTerms {
         terms(
             for: cohort(forTrialGrantedAt: grantDate),
-            hardPaywallEnabled: hardPaywallEnabled
+            hardPaywallEnabled: hardPaywallEnabled,
+            earlyGift: nil
         )
     }
 
+    /// The one authority for trial-end terms. A grandfathered install keeps
+    /// legacy terms until its early gift is required; the kill switch rolls
+    /// every cohort, the gift included, back to legacy.
     static func terms(
         for cohort: TrialTermsCohort,
-        hardPaywallEnabled: Bool
+        hardPaywallEnabled: Bool,
+        earlyGift: EarlyGift.Phase?
     ) -> TrialEndAccessTerms {
-        guard hardPaywallEnabled, cohort == .postCutover else {
-            return .legacy
+        guard hardPaywallEnabled else { return .legacy }
+        switch cohort {
+        case .postCutover:
+            return .hardPaywall
+        case .preCutover:
+            return earlyGift == .required ? .hardPaywall : .legacy
         }
-        return .hardPaywall
     }
 }
 
@@ -218,7 +226,8 @@ struct TrialEndPaywallContent: Equatable {
         now: Date,
         locale: Locale = PillieLocalization.appLocale,
         hardPaywallEnabled: Bool = false,
-        termsCohort: TrialTermsCohort? = nil
+        termsCohort: TrialTermsCohort? = nil,
+        earlyGift: EarlyGift.Phase? = nil
     ) -> TrialEndPaywallContent? {
         guard !state.hasEntitlement, let clock = state.trialClock,
               !clock.isActive(calendar: calendar, now: now) else {
@@ -228,7 +237,8 @@ struct TrialEndPaywallContent: Equatable {
             ?? HardPaywallPolicy.cohort(forTrialGrantedAt: clock.grantDate)
         let terms = HardPaywallPolicy.terms(
             for: assignedTermsCohort,
-            hardPaywallEnabled: hardPaywallEnabled
+            hardPaywallEnabled: hardPaywallEnabled,
+            earlyGift: earlyGift
         )
         let cohort: TrialEndPaywallCohort = blockerConfigSaved ? .blockerConfigured : .reminderOnly
         return localized(
@@ -357,7 +367,7 @@ struct TrialEndPaywallContent: Equatable {
         formatter.timeZone = calendar.timeZone
         formatter.locale = locale
         formatter.setLocalizedDateFormatFromTemplate("MMMd")
-        return "\(formatter.string(from: clock.grantDate)) – \(formatter.string(from: lastDay))"
+        return "\(formatter.string(from: clock.grantDay(calendar: calendar))) – \(formatter.string(from: lastDay))"
     }
 }
 

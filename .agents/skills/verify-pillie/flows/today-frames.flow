@@ -1,0 +1,74 @@
+# Frames on Home: tabs by tap and by drag, pack menu, pack type sheet, Take, shake cover, undo.
+fresh
+launch -PillieFrameWatch 1
+wait text "Get started" 15
+openurl "pillie://debug/plus-home?lang=en"
+openurl pillie://debug/trial-grant?lang=en
+wait id homeTakeButton 15
+sleep 2
+log start
+sleep 3
+tap --id tabBarHistory
+sleep 1.5
+tap --id tabBarSettings
+sleep 1.5
+tap --id tabBarToday
+sleep 1.5
+drag tabBarToday tabBarSettings 0 0 1.2
+sleep 1.5
+drag tabBarSettings tabBarToday 0 0 1.2
+sleep 1.5
+gesture scroll-down
+sleep 1
+gesture scroll-up
+sleep 1
+tap --id homePackOptions
+sleep 1.5
+tap --id homePackChangeType
+sleep 2
+swipe --start-x 200 --start-y 300 --end-x 200 --end-y 860 --duration 0.4
+sleep 2
+tap --id homeTakeButton
+sleep 2
+tap --id shakeConfirmStage
+sleep 1
+tap --id shakeConfirmStage
+sleep 1
+tap --id shakeTapToConfirmFallback
+sleep 5
+tap --id homeUndoButton
+sleep 2
+note second pass
+sleep 3
+tap --id tabBarHistory
+sleep 1.5
+tap --id tabBarSettings
+sleep 1.5
+tap --id tabBarToday
+sleep 1.5
+drag tabBarToday tabBarSettings 0 0 1.2
+sleep 1.5
+drag tabBarSettings tabBarToday 0 0 1.2
+sleep 1.5
+gesture scroll-down
+sleep 1
+gesture scroll-up
+sleep 1
+tap --id homePackOptions
+sleep 1.5
+tap --id homePackChangeType
+sleep 2
+swipe --start-x 200 --start-y 300 --end-x 200 --end-y 860 --duration 0.4
+sleep 2
+tap --id homeTakeButton
+sleep 2
+tap --id shakeConfirmStage
+sleep 1
+tap --id shakeConfirmStage
+sleep 1
+tap --id shakeTapToConfirmFallback
+sleep 5
+tap --id homeUndoButton
+sleep 2
+log stop
+shot after

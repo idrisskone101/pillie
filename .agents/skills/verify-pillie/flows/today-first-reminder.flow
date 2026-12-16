@@ -1,6 +1,6 @@
 # Day-0 hand-off (ENG-140): finish real onboarding on pill 1 with "Not yet" at 12:30 PM
-# with an 8 PM reminder, so Today's floating bar says "Your first reminder is tonight" and
-# carries a "Took it" chip (the default `split` log style), which takes the normal
+# with an 8 PM reminder. Since ENG-263 the card's tag reads "First reminder 8:00 PM" with
+# the bell, there is no "Took it" chip, and the card's Take button takes the normal
 # shake-confirm path.
 fresh
 launch
@@ -8,19 +8,17 @@ sleep 2
 openurl pillie://debug/fixed-now?at=2026-09-15T12:30:00Z
 wait id protectionPlanPrimaryCTA
 tap --id protectionPlanPrimaryCTA
+wait text "How often do you forget?"
+tap --id missFrequency.rarely
 wait text "What’s in the way?"
-tap --label TikTok
-tap --label "A simpler routine"
+tap --id painPoints.tiktok
 tap --id protectionPlanPrimaryCTA
-wait text "How often do you miss your pill?"
-tap --label Rarely
-tap --label "Right after the reminder"
-tap --id protectionPlanPrimaryCTA
-wait text "Where did you find Pillie?"
-tap --id acquisitionSource.tiktok
-tap --id protectionPlanPrimaryCTA
+wait text "How does forgetting feel?"
+tap --id missFeeling.notMuch
+wait text "What would help most?"
+tap --id goal.dontCare
 wait text "Pick your method."
-tap --id protectionPlanPrimaryCTA
+tap --id method.pill
 wait text "Tap the pill you’re on today."
 tap --id packTile.1
 wait id todayPillQuestion
@@ -32,21 +30,26 @@ tap --label Evening
 shot reminder-time
 tap --id protectionPlanPrimaryCTA
 tap --label Allow
+wait text "When do you usually take it?" 15
+tap --id riskWindow.rightAfterAlarm
 wait id protectionPlanPrimaryCTA 15
 tap --id protectionPlanPrimaryCTA
 wait id blockingRehearsalBanner 15
-openurl "pillie://debug/plus-app-blocking-setup?selected=3&lang=en"
+openurl "pillie://debug/plus-app-blocking-setup?selected=3&garden=seen&lang=en"
 wait id blockingRehearsalChangePicks 15
 tap --id blockingRehearsalPrimary
+wait text "Where did you find Pillie?"
+tap --id acquisitionSource.tiktok
 wait id protectionPlanReadyStartButton
 tap --id protectionPlanReadyStartButton
 sleep 2
-wait text "Your first reminder is tonight" 10
+wait id homePackDueTag 10  # ENG-256: the first reminder lives in the card's tag
+expect text "First reminder 8:00 PM"
 shot first-reminder-home
-tap --id firstReminderTookIt
+tap --id homeTakeButton
 wait id shakeTapToConfirmFallback 10
 tap --id shakeTapToConfirmFallback
-wait text "Checked in. Tap to undo." 15
-wait text "Your next one is" 10
+wait id homeUndoButton 15
+wait text "Taken today" 10  # the pack card; Home has no status card since ENG-259
 shot logged
 openurl pillie://debug/fixed-now?at=off

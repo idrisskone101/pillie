@@ -4,7 +4,7 @@
 //
 //  Value-type unit tests (no hosted @MainActor XCTest) for the Reverse Trial
 //  clock — the pure Date/Time Boundary seam behind Plus Access (PRD #159 /
-//  ADR 0007 / issue #160). Mirrors ReviewPromptEligibilityTests.
+//  ADR 0007 / issue #160).
 //
 
 import XCTest
@@ -191,8 +191,7 @@ final class ReverseTrialClockTests: XCTestCase {
             pillRegimen: .twentyOneSeven,
             startDate: grant,
             cycleDayAnchorIndex: 20,
-            packNumber: 1,
-            isCurrent: true
+            packNumber: 1
         )
         Self.retainedPacks.append(pack)
 

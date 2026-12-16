@@ -24,6 +24,7 @@ struct BlockingRehearsalContent: Equatable {
     let pausedBody: String
     let pauseCardTitle: String
     let pauseCardBody: String
+    let pauseCardWaiting: String
     let openPillie: String
 
     /// Said on the first beat before the reminder lands, and over the shake.
@@ -56,6 +57,12 @@ struct BlockingRehearsalContent: Equatable {
     let remindersOnly: String
 
     let trialLine: String
+
+    /// The sample garden's last screen, grown, which leads off the step.
+    let gardenTitle: String
+    let gardenBody: String
+    let gardenCTA: String
+    let gardenTrialLine: String
 
     /// The quiet button is the only way to leave without blocking. No beat has
     /// one. The ask has none while Screen Time is not
@@ -96,6 +103,14 @@ struct BlockingRehearsalContent: Equatable {
                 footnotes: isAuthorized ? trial : trial + [.apple(appleLine)],
                 primary: .init(title: chooseCTA, event: .chooseTapped, showsArrow: true),
                 quietTitle: isAuthorized ? remindersOnly : nil
+            )
+        case .garden:
+            return BlockingRehearsalChrome(
+                layout: .page, header: setupHeader, eyebrow: nil,
+                title: gardenTitle, body: gardenBody,
+                footnotes: hasEntitlement ? [] : [.trial(gardenTrialLine)],
+                primary: .init(title: gardenCTA, event: .gardenFinished, showsArrow: false),
+                quietTitle: nil
             )
         case .refused:
             return BlockingRehearsalChrome(
@@ -146,12 +161,9 @@ struct BlockingRehearsalContent: Equatable {
             bannerTime: justNow(locale: locale),
             pausedTitle: BlockingRehearsalCopyKey.pausedTitle.formatted(appName, locale: locale),
             pausedBody: BlockingRehearsalCopyKey.pausedBody.string(locale: locale),
-            pauseCardTitle: PillieLocalization.string(
-                "paywall.mockup.shield.title", table: "Commerce", locale: locale
-            ),
-            pauseCardBody: PillieLocalization.string(
-                "paywall.mockup.shield.subtitle", table: "Commerce", locale: locale
-            ),
+            pauseCardTitle: "\(BlockingRehearsalCopyKey.pauseCardTitle.string(locale: locale)) ✨",
+            pauseCardBody: BlockingRehearsalCopyKey.pauseCardBody.string(locale: locale),
+            pauseCardWaiting: BlockingRehearsalCopyKey.pauseCardWaiting.formatted(appName, locale: locale),
             openPillie: BlockingRehearsalCopyKey.pausedOpenPillie.string(locale: locale),
             practiceRun: BlockingRehearsalCopyKey.shakeEyebrow.string(locale: locale),
             shakeHeadline: PillieLocalization.string("today.action.shake", locale: locale),
@@ -181,20 +193,27 @@ struct BlockingRehearsalContent: Equatable {
             refusedCaption: BlockingRehearsalCopyKey.refusedCaption.string(locale: locale),
             retryCTA: PillieLocalization.string("global.action.retry", locale: locale),
             remindersOnly: BlockingRehearsalCopyKey.refusedRemindersOnly.string(locale: locale),
-            trialLine: trialLine(locale: locale, trialClock: trialClock, now: now)
+            trialLine: trialLine(locale: locale, trialClock: trialClock, now: now),
+            gardenTitle: GardenDemoCopyKey.grownTitle.formatted(GardenDemoSample.days, locale: locale),
+            gardenBody: GardenDemoCopyKey.grownBody.formatted(Garden.starterSeeds, locale: locale),
+            gardenCTA: GardenDemoCopyKey.grownCTA.string(locale: locale),
+            gardenTrialLine: trialLine(
+                "onboarding.garden_demo.trial_line", locale: locale, trialClock: trialClock, now: now
+            )
         )
     }
 
     /// `trialClock` is the Reverse Trial already granted, if any: a resumed or
     /// reinstalled setup promises the days it has left.
     static func trialLine(
+        _ key: String = "onboarding.blocking_setup.trial_line",
         locale: Locale = PillieLocalization.appLocale,
         trialClock: ReverseTrialClock? = nil,
         now: Date = Date()
     ) -> String {
         String(
             format: PillieLocalization.string(
-                TrialDayRule.copyKey("onboarding.blocking_setup.trial_line"),
+                TrialDayRule.copyKey(key),
                 table: "Commerce",
                 locale: locale
             ),
@@ -259,6 +278,9 @@ enum BlockingRehearsalCopyKey: String, CaseIterable {
     case pausedTitle = "onboarding.blocking_rehearsal.paused.title"
     case pausedBody = "onboarding.blocking_rehearsal.paused.body"
     case pausedOpenPillie = "onboarding.blocking_rehearsal.paused.open_pillie"
+    case pauseCardTitle = "onboarding.blocking_rehearsal.pause_card.title"
+    case pauseCardBody = "onboarding.blocking_rehearsal.pause_card.body"
+    case pauseCardWaiting = "onboarding.blocking_rehearsal.pause_card.waiting"
     case shakeEyebrow = "onboarding.blocking_rehearsal.shake.eyebrow"
     case askHeader = "onboarding.blocking_rehearsal.ask.header"
     case askTitle = "onboarding.blocking_rehearsal.ask.title"
@@ -284,7 +306,7 @@ enum BlockingRehearsalCopyKey: String, CaseIterable {
 
     var argumentCount: Int {
         switch self {
-        case .reminderTitle, .reminderBody, .pausedTitle, .askTitle, .askCheckedIn: 1
+        case .reminderTitle, .reminderBody, .pausedTitle, .pauseCardWaiting, .askTitle, .askCheckedIn: 1
         default: 0
         }
     }

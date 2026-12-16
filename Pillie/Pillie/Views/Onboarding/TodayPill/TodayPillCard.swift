@@ -48,11 +48,9 @@ struct TodayPillCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             PackCard(
-                regimen: selection.packRegimen,
+                layout: PackCardLayout(regimen: selection.packRegimen, todayIndex: selection.dayIndex, marks: marks),
                 dayOneWeekday: dayOneWeekday,
-                todayIndex: selection.dayIndex,
-                marks: marks,
-                onSelectDay: tap
+                taps: .everyDay(tap)
             ) {
                 TodayPillPackHeader(pack: selection.pack) { showsPackSheet = true }
             }
@@ -169,8 +167,7 @@ private struct TodayPillPackHeader: View {
                     Text(PillieLocalization.string("onboarding.today_pill.change"))
                         .font(.pillie(13, weight: .bold))
                         .lineLimit(1)
-                    Image(systemName: "chevron.down")
-                        .font(.system(size: 12, weight: .semibold))
+                    PillieIcon(.chevronDown, size: 16)
                 }
                 .foregroundStyle(PillieTheme.textPrimary)
                 .padding(.leading, 14)
@@ -206,8 +203,7 @@ private struct TodayPillQuestion: View {
 
             if showsLoggedRow {
                 HStack(spacing: 8) {
-                    Image(systemName: "checkmark")
-                        .font(.system(size: 16, weight: .bold))
+                    PillieIcon(.check, size: 16)
                         .foregroundStyle(PillieTheme.verifiedGreen)
                     Text(PillieLocalization.string("onboarding.today_pill.logged"))
                         .font(.pillie(15, weight: .semibold))

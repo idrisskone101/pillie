@@ -7,7 +7,8 @@
 //  medical claim. The warnings name when app blocking turns off, but only for
 //  users who set blocking up; everyone else gets a reminders-only body. Only
 //  legacy terms may say daily reminders stay free: hard-paywall users are told
-//  their daily reminders stop when the trial ends (ENG-167). Day 10 is 5 days before the local-day rollover
+//  their daily reminders stop when the trial ends (ENG-167), and their day-10
+//  and day-13 warnings name a garden with living plants (`GrowingPlants`). Day 10 is 5 days before the local-day rollover
 //  after day 14, day 13 is tomorrow night, and day 15 fires the morning the
 //  trial-end wall appears.
 //
@@ -23,16 +24,19 @@ enum TrialExpiryWarningCopy {
         PillieLocalization.string(titleKey(day: day), table: "Notifications", locale: locale)
     }
 
+    /// Lines without a placeholder ignore the plant count.
     static func body(
         day: Int,
         cohort: TrialEndPaywallCohort,
         terms: TrialEndAccessTerms,
+        plants: GrowingPlants? = nil,
         locale: Locale = PillieLocalization.appLocale
     ) -> String {
-        PillieLocalization.string(
-            bodyKey(day: day, cohort: cohort, terms: terms),
+        PillieLocalization.formatted(
+            bodyKey(day: day, cohort: cohort, terms: terms, plants: plants),
             table: "Notifications",
-            locale: locale
+            locale: locale,
+            arguments: plants?.count ?? 0
         )
     }
 
@@ -40,9 +44,16 @@ enum TrialExpiryWarningCopy {
         "\(keyPrefix(day: day)).title"
     }
 
-    static func bodyKey(day: Int, cohort: TrialEndPaywallCohort, terms: TrialEndAccessTerms) -> String {
+    static func bodyKey(
+        day: Int,
+        cohort: TrialEndPaywallCohort,
+        terms: TrialEndAccessTerms,
+        plants: GrowingPlants? = nil
+    ) -> String {
         if terms == .hardPaywall {
-            return "\(keyPrefix(day: day)).hard.body"
+            // Win-back slot 1 names the garden on the expiry day.
+            let garden = day < 15 && plants != nil ? ".garden" : ""
+            return "\(keyPrefix(day: day)).hard\(garden).body"
         }
         // The expiry-day notice reads the same for both cohorts.
         guard day < 15, cohort == .reminderOnly else { return "\(keyPrefix(day: day)).body" }

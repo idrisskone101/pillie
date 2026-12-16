@@ -2,7 +2,7 @@ name: Swift taste
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, redesign]
   push:
 
 permissions:

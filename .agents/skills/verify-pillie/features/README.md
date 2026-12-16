@@ -17,11 +17,13 @@ One file per user-facing area. Each names the flows that drive it and the state 
 ## Features
 
 - [Onboarding](./onboarding.md) is first launch through Home: every onboarding step and the app-blocking setup.
-- [Today](./today.md) is the home tab: status and pack cards, marking the pill taken, trial states, the review prompt.
+- [Today](./today.md) is the home tab: status and pack cards, marking the pill taken, trial states, the review ask.
+- [Garden](./garden.md) is the garden tab: shelves, watering, planting, and the garden's states.
 - [History](./history.md) is the calendar tab: month paging and correcting a past day.
 - [Settings](./settings.md) is every settings editor and the in-app language switch.
 - [Paywalls](./paywalls.md) is the four honest-paywall boards, Plus upsells, and the commerce verification states.
 - [Developer menu](./developer-menu.md) is the debug-only QA scenario sheet.
+- [What's New](./whats-new.md) is the release panel after an update and its Settings row.
 
 ## Harness flows
 

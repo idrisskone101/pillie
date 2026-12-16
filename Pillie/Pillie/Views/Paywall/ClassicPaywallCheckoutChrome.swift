@@ -8,23 +8,6 @@
 
 import SwiftUI
 
-enum ClassicPaywallCheckoutSection {
-    case stack
-    case footer
-}
-
-enum ClassicPaywallMetrics {
-    static let horizontalInset: CGFloat = 24
-    static let ctaHeight: CGFloat = 56
-    static let stackTileRadius: CGFloat = 24
-    static let stackTilePadding: CGFloat = 16
-}
-
-struct ClassicPaywallContinueFreeAction {
-    let title: String
-    let action: () -> Void
-}
-
 struct ClassicPaywallCheckoutChrome: View {
     @Environment(\.locale) private var locale
 
@@ -46,7 +29,7 @@ struct ClassicPaywallCheckoutChrome: View {
     }
 
     private var stackBlock: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: isTight ? 8 : 10) {
             ForEach(checkout.tiles, id: \.intent) { tile in
                 stackTile(tile)
             }
@@ -54,6 +37,9 @@ struct ClassicPaywallCheckoutChrome: View {
         .padding(.top, 16)
         .frame(maxWidth: .infinity)
     }
+
+    /// A third plan takes its height from the rows, or the buy button leaves the screen.
+    private var isTight: Bool { checkout.tiles.count > 2 }
 
     private var footerBlock: some View {
         VStack(spacing: 10) {
@@ -88,17 +74,15 @@ struct ClassicPaywallCheckoutChrome: View {
                         .font(.pillie(16, weight: .bold))
                         .foregroundStyle(PillieTheme.textPrimary)
 
-                    Text(tile.primaryLine)
-                        .font(.pillie(13, weight: .medium))
-                        .foregroundStyle(PillieTheme.textMuted)
+                    primaryLine(tile.primaryLine)
                         .multilineTextAlignment(.leading)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-                if let badge = tile.savingsBadge {
-                    Text(badge.label)
+                if let badge = tile.badge {
+                    Text(badge)
                         .font(.pillie(11, weight: .extraBold))
-                        .tracking(0.44)
+                        .pillieTracking(0.44)
                         .textCase(.uppercase)
                         .foregroundStyle(PillieTheme.dark)
                         .padding(.horizontal, 8)
@@ -110,7 +94,8 @@ struct ClassicPaywallCheckoutChrome: View {
                         .foregroundStyle(PillieTheme.textPrimary)
                 }
             }
-            .padding(ClassicPaywallMetrics.stackTilePadding)
+            .padding(.horizontal, ClassicPaywallMetrics.stackTilePadding)
+            .padding(.vertical, isTight ? 12 : ClassicPaywallMetrics.stackTilePadding)
             .background(PillieTheme.cardWhite, in: RoundedRectangle(cornerRadius: ClassicPaywallMetrics.stackTileRadius))
             .overlay {
                 RoundedRectangle(cornerRadius: ClassicPaywallMetrics.stackTileRadius)
@@ -128,6 +113,19 @@ struct ClassicPaywallCheckoutChrome: View {
         .accessibilityIdentifier("paywallTile.\(tile.intent.pilliePlusPlan.analyticsPlan.rawValue)")
     }
 
+    private func primaryLine(_ line: ClassicPaywallStackTile.PrimaryLine) -> Text {
+        switch line {
+        case .note(let text):
+            Text(text)
+                .font(.pillie(13, weight: .medium))
+                .foregroundStyle(PillieTheme.textMuted)
+        case .price(let text):
+            Text(text)
+                .font(.pillie(16, weight: .extraBold))
+                .foregroundStyle(PillieTheme.textPrimary)
+        }
+    }
+
     private func radioCircle(selected: Bool) -> some View {
         ZStack {
             Circle()
@@ -139,9 +137,7 @@ struct ClassicPaywallCheckoutChrome: View {
                     .fill(PillieTheme.dark)
                     .frame(width: 22, height: 22)
                     .overlay {
-                        Image(systemName: "checkmark")
-                            .font(.system(size: 11, weight: .bold))
-                            .foregroundStyle(.white)
+                        PillieIcon(.check, tone: .white, size: 16)
                     }
             }
         }
@@ -170,6 +166,7 @@ struct ClassicPaywallCheckoutChrome: View {
             .clipShape(Capsule())
         }
         .disabled(!checkout.isPurchaseEnabled || isPurchasing)
+        .accessibilityIdentifier("paywallPurchaseButton")
     }
 
     private var footerRow: some View {
@@ -219,4 +216,23 @@ struct ClassicPaywallCheckoutChrome: View {
             .frame(minHeight: 44)
             .contentShape(Rectangle())
     }
+}
+
+enum ClassicPaywallCheckoutSection {
+    case stack
+    case footer
+}
+
+enum ClassicPaywallMetrics {
+    static let horizontalInset: CGFloat = 24
+    static let ctaHeight: CGFloat = 56
+    static let closeSize: CGFloat = 32
+    static let titleTopInset: CGFloat = 8
+    static let stackTileRadius: CGFloat = 24
+    static let stackTilePadding: CGFloat = 16
+}
+
+struct ClassicPaywallContinueFreeAction {
+    let title: String
+    let action: () -> Void
 }

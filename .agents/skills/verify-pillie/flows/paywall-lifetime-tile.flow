@@ -11,12 +11,12 @@ openurl pillie://debug/paywall-lifetime?price=%2489.99
 openurl pillie://debug/honest-paywall?board=trialEndedReturningHard&lang=en
 # A relaunch presents the hard wall when the install already holds this state.
 launch
-wait text "Get your reminders and app blocking back." 20
+wait text "Your daily reminders and app blocking are off." 20
 wait id paywallTile.lifetime 10
 expect id paywallTile.annual
 expect id paywallTile.monthly
-expect text "a year"
-expect label "Cancel anytime in Settings"
+expect text "/year"
+expect text "Cancel anytime"
 expect id paywallReassurance
 expect id paywallRestoreButton
 shot hard-wall-year-three-tiles
@@ -29,13 +29,14 @@ tap --id paywallReassurance
 sleep 3
 expect-not text "No subscription found"
 expect-not text "Couldn’t restore your purchases"
-expect text "Get your reminders and app blocking back."
+expect text "Your daily reminders and app blocking are off."
 note no restore alert 3s after tapping Cancel anytime
 shot cancel-anytime-tap-no-restore
 
 tap --id paywallTile.lifetime
 wait text "One payment. No renewal." 10
-expect text "one-time"
+expect text "once"
+expect text "Pay once, keep Plus for good"
 shot lifetime-selected
 
 tap --id paywallRestoreButton
@@ -50,10 +51,9 @@ openurl pillie://debug/restore-outcome?result=clear
 openurl pillie://debug/trial-clear
 launch
 wait text Today 15
-openurl pillie://debug/review-prompt?lang=en   # free user, Plus off, onboarding done
-wait label "Checked in. Tap to undo." 10
-# Settings tab by its top edge; see paywall-restore.flow for why.
-tap -x 319 -y 800
+openurl "pillie://debug/review-ask?streak=6&lang=en"   # free user, Plus off, onboarding done
+wait id homeTakeButton 10
+tap --label Settings --element-type Button
 wait id settingsLanguageRow
 gesture scroll-down
 tap --label "Pillie Plus, Free"
@@ -61,7 +61,7 @@ wait id paywallTile.lifetime 10
 expect id paywallTile.annual
 expect id paywallTile.monthly
 shot settings-paywall-three-tiles
-tap --id xmark --element-type Button
+tap --id paywallClose --element-type Button
 gone id paywallTile.lifetime
 openurl pillie://debug/paywall-lifetime?price=clear
 log stop

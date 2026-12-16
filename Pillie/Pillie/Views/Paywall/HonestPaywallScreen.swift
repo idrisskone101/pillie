@@ -22,18 +22,34 @@ struct HonestPaywallScreen: View {
     @State private var isPurchasing = false
     @State private var isRestoring = false
     @State private var success: PaywallSuccessContent?
-    /// Set once offerings are in, so a win-back open that lands mid-load waits
-    /// for the end of `.task` instead.
+    @State private var extendCandidate: TrialEndExtendCandidate?
+    @State private var extendOffer: TrialEndExtendOffer?
+    @State private var showsExtendOffer = false
+    @State private var extendTelemetryMode: HonestPaywallTelemetryMode?
+    /// Set once offerings and the extend candidate are in, so a win-back open
+    /// that lands mid-load waits for the end of `.task` instead.
     @State private var isReadyForWinbackOpen = false
 
     private let subscriptionManager = SubscriptionManager.shared
     private let telemetry = ProductAnalyticsTelemetry.live
     private let plusFeedback = PlusPaywallInteractionFeedback(performanceTier: PerformanceTier.current)
+    private let extendOfferStore: TrialEndExtendOfferStoring = KeychainTrialEndExtendOfferStore()
+    private let notificationPermission = NotificationPermission.shared
     private let winbackRouter = WinbackRouter.shared
 
     private var offeringsSnapshot: PaywallOfferingsSnapshot? {
-        let snapshot = offerings.flatMap(PaywallOfferingsSnapshot.parse)
+        var snapshot = PaywallOfferingsSnapshot.parse(offerings?.current, sellsLifetime: board.concept == .lifetime)
         #if DEBUG
+        if UserDefaults.standard.bool(forKey: Self.debugUSStorePricesKey) {
+            snapshot = .fixture(
+                annualDisplay: "$29.99",
+                monthlyDisplay: "$4.99",
+                lifetimeDisplay: snapshot?.lifetimeDisplay,
+                annual: Decimal(string: "29.99")!,
+                monthly: Decimal(string: "4.99")!,
+                lifetime: snapshot?.lifetimePrice
+            )
+        }
         if let display = UserDefaults.standard.string(forKey: Self.debugLifetimeDisplayKey) {
             return snapshot?.withLifetimeDisplay(display)
         }
@@ -41,23 +57,45 @@ struct HonestPaywallScreen: View {
         return snapshot
     }
 
+    private var exposure: PaywallConceptAssignment? {
+        board.exposure(with: offeringsSnapshot)
+    }
+
+    private var letsOutOnPlus: Bool {
+        board.chrome.letsOutOnPlus(
+            hasEntitlement: subscriptionManager.hasEntitlement,
+            isBusy: isPurchasing || isRestoring,
+            showsSuccess: success != nil
+        )
+    }
+
     var body: some View {
         ZStack {
-            PillieTheme.bg.ignoresSafeArea()
+            // Behind every layer, so the pink holds still while one fades into the next.
+            PaywallPinkTop()
             screenContent
         }
         .interactiveDismissDisabled(!board.chrome.allowsInteractiveDismiss)
         .onAppear {
+            // First, so paywall_viewed already carries the arm.
+            PaywallConceptEnrollment.expose(exposure)
             trackViewed()
+        }
+        .onChange(of: exposure) { _, exposure in
+            PaywallConceptEnrollment.expose(exposure)
         }
         .task {
             subscriptionManager.configure()
             async let offeringsLoaded: Void = loadOfferings()
+            async let permissionLoaded: Void = notificationPermission.refresh()
             await subscriptionManager.refreshStatus()
             await offeringsLoaded
+            await prefetchExtendCandidate()
+            await permissionLoaded
             isReadyForWinbackOpen = true
             consumeWinbackOpen()
             #if DEBUG
+            presentDebugExtendOfferIfRequested()
             await presentDebugSuccessIfRequested()
             #endif
         }
@@ -66,64 +104,66 @@ struct HonestPaywallScreen: View {
             guard open != nil, isReadyForWinbackOpen else { return }
             consumeWinbackOpen()
         }
+        .onChange(of: letsOutOnPlus) { _, letsOut in
+            if letsOut { presentSuccess(.restored) }
+        }
         .paywallAlert($activeAlert, surface: surface, onRetryRestore: restorePurchases)
+        .task(id: success) {
+            // Fires as the success screen starts to arrive, not on StoreKit's return.
+            guard success != nil else { return }
+            try? await Task.sleep(
+                for: accessibilityReduceMotion ? PaywallSuccessMotion.reducedHapticDelay : PaywallSuccessMotion.hapticDelay
+            )
+            guard !Task.isCancelled else { return }
+            plusFeedback.successfulPaidOutcome(accessibilityReduceMotion: accessibilityReduceMotion)
+        }
     }
 
     private var screenContent: some View {
         ZStack {
             paywallLayout
 
+            if let extendOffer {
+                TrialEndExtendOfferScreen(
+                    card: TrialEndExtendOfferCard.make(
+                        offer: extendOffer,
+                        remindersAllowed: notificationPermission.remindersAllowed,
+                        calendar: .current,
+                        locale: locale
+                    ),
+                    isPresented: showsExtendOffer,
+                    isPurchasing: isPurchasing,
+                    onStart: startExtendTrial,
+                    onNotNow: declineExtendOffer
+                )
+            }
+
             if let success {
-                PaywallSuccessSheet(content: success, onDone: onDismiss)
-                    .transition(PaywallSuccessSheet.transition(reduceMotion: accessibilityReduceMotion))
+                PaywallSuccessScreen(content: success, onDone: onDismiss)
+                    .transition(.opacity)
             }
         }
     }
 
-    /// The paywall_design_v1 arm decides only this view; purchase, restore,
-    /// and success stay shared.
-    @ViewBuilder
     private var paywallLayout: some View {
-        let isAway = success != nil
-        let onContinueFree: (() -> Void)? = board.chrome.showsContinueFree ? { continueFree() } : nil
-        switch board.layout {
-        case .s3(let story):
-            HonestPaywallView(
-                scene: HonestPaywallSceneBuilder.build(
-                    board: board,
-                    story: story,
-                    offerings: offeringsSnapshot,
-                    selection: selection,
-                    locale: locale
-                ),
-                isPurchasing: isPurchasing,
-                onSelect: selectPlan,
-                onPurchase: purchase,
-                onRestore: restorePurchases,
-                onDismiss: onDismiss,
-                onContinueFree: onContinueFree,
-                isSheetAway: isAway,
-                phoneShield: success.map { .plusOn(line: $0.phoneLine) } ?? .paused
-            )
-        case .classic(let story):
-            ClassicPaywallView(
-                moment: board.moment,
-                story: story,
-                checkout: ClassicPaywallCheckoutBuilder.build(
-                    verb: board.ctaVerb,
-                    offerings: offeringsSnapshot,
-                    selection: selection,
-                    locale: locale
-                ),
-                isPurchasing: isPurchasing,
-                onSelect: selectPlan,
-                onPurchase: purchase,
-                onRestore: restorePurchases,
-                onDismiss: onDismiss,
-                onContinueFree: onContinueFree,
-                isAway: isAway
-            )
-        }
+        ClassicPaywallView(
+            moment: board.moment,
+            story: board.story,
+            checkout: ClassicPaywallCheckoutBuilder.build(
+                verb: board.ctaVerb,
+                offerings: offeringsSnapshot,
+                selection: selection,
+                concept: board.concept,
+                locale: locale
+            ),
+            isPurchasing: isPurchasing && !showsExtendOffer,
+            onSelect: selectPlan,
+            onPurchase: purchase,
+            onRestore: restorePurchases,
+            onDismiss: onDismiss,
+            onContinueFree: board.chrome.showsContinueFree ? { continueFree() } : nil,
+            isAway: showsExtendOffer || success != nil
+        )
     }
 
     private func selectPlan(_ intent: PaywallPurchaseIntent) {
@@ -172,6 +212,7 @@ struct HonestPaywallScreen: View {
                 plusFeedback.unsuccessfulPaidOutcome(accessibilityReduceMotion: accessibilityReduceMotion)
                 if error.honestPaywallIsCancelledPurchase {
                     trackPurchaseCancelled(plan: plan, mode: mode)
+                    presentExtendOffer(.sheetCancel, mode: mode)
                     await subscriptionManager.refreshStatus()
                 } else {
                     trackPurchaseFailed(plan: plan, mode: mode, error: error)
@@ -198,8 +239,10 @@ struct HonestPaywallScreen: View {
             case .restored:
                 presentSuccess(.restored)
             case .noActivePurchase:
-                withAnimation(response.motionProfile.animation) {
-                    activeAlert = .noSubscription
+                if !presentExtendOffer(.restoreEmpty, mode: mode) {
+                    withAnimation(response.motionProfile.animation) {
+                        activeAlert = .noSubscription
+                    }
                 }
             case .failed:
                 activeAlert = .restoreError
@@ -223,6 +266,153 @@ struct HonestPaywallScreen: View {
         }
     }
 
+    // MARK: - Extend offer (ENG-172)
+
+    /// Read ahead of any cancel, so the offer can show the moment StoreKit
+    /// returns instead of waiting on an eligibility round trip. Only the
+    /// offering this person was assigned is read (ENG-325).
+    private func prefetchExtendCandidate() async {
+        guard board.isTrialEnd,
+              extendOfferStore.loadPhase().offers,
+              let package = PaywallPurchaseBridge.extendPackage(current: extendOffering),
+              let product = TrialEndExtendProduct(package: package),
+              product.freeDays == TrialEndExtendOfferCard.supportedFreeDays
+        else { return }
+        let eligibility = await extendEligibility(for: package)
+        extendCandidate = TrialEndExtendCandidate(package: package, product: product, eligibility: eligibility)
+    }
+
+    private var extendOffering: Offering? {
+        #if DEBUG
+        if let raw = UserDefaults.standard.string(forKey: Self.debugExtendArmKey),
+           let arm = TrialEndExtendDebugArm(rawValue: raw) {
+            return arm.offering
+        }
+        #endif
+        return offerings?.current
+    }
+
+    private func extendEligibility(for package: Package) async -> TrialEndExtendEligibility {
+        #if DEBUG
+        // The arm fixture is not a store product, so RevenueCat cannot check it.
+        if UserDefaults.standard.string(forKey: Self.debugExtendArmKey) != nil { return .eligible }
+        #endif
+        return await subscriptionManager.extendOfferEligibility(for: package.storeProduct)
+    }
+
+    /// Shows the one-time card in place of the plans. Returns false when any
+    /// gate withholds it, so the caller keeps its usual outcome.
+    @discardableResult
+    private func presentExtendOffer(_ trigger: TrialEndExtendTrigger, mode: HonestPaywallTelemetryMode) -> Bool {
+        guard let extendCandidate,
+              let offer = TrialEndExtendOfferDecision.offer(
+                  trigger: trigger,
+                  isTrialEndBoard: board.isTrialEnd,
+                  phase: extendOfferStore.loadPhase(),
+                  eligibility: extendCandidate.eligibility,
+                  product: extendCandidate.product,
+                  now: Date(),
+                  calendar: .current
+              )
+        else { return false }
+        extendOfferStore.record(.present)
+        extendTelemetryMode = mode
+        extendOffer = offer
+        showsExtendOffer = true
+        if case .trialEnd(let content) = mode {
+            telemetry.trialEndExtendOfferShown(
+                trigger: trigger,
+                offering: offer.product.offeringID,
+                cohort: content.cohort,
+                terms: content.terms,
+                termsCohort: content.termsCohort
+            )
+        }
+        return true
+    }
+
+    private func startExtendTrial() {
+        guard let offer = extendOffer, let package = extendCandidate?.package else {
+            activeAlert = .purchaseError(CommercePresentation.offeringsUnavailableMessage(locale: locale))
+            return
+        }
+        let response = plusFeedback.openPaywallOrStartPurchase(
+            accessibilityReduceMotion: accessibilityReduceMotion
+        )
+        withAnimation(response.motionProfile.animation) { isPurchasing = true }
+
+        Task {
+            do {
+                let outcome = try await subscriptionManager.purchase(package)
+                extendOfferStore.record(.accept)
+                trackExtend(offer, telemetry.trialEndExtendOfferAccepted)
+                // The wall's convert funnel counts trial starts, so the free
+                // week has to land there too.
+                if let extendTelemetryMode {
+                    trackPurchaseCompleted(plan: .annual, mode: extendTelemetryMode, outcome: outcome)
+                }
+                scheduleExtendReminder(for: offer)
+                presentSuccess(.purchased(plan: .annual, product: package.storeProduct, outcome: outcome))
+            } catch {
+                plusFeedback.unsuccessfulPaidOutcome(accessibilityReduceMotion: accessibilityReduceMotion)
+                if error.honestPaywallIsCancelledPurchase {
+                    // Backing out of Apple's sheet for the free week counts as
+                    // a no, and a no is final.
+                    declineExtendOffer()
+                } else {
+                    telemetry.trackError(.purchase, error: error)
+                    activeAlert = .purchaseError(CommercePresentation.purchaseErrorMessage(error, locale: locale))
+                }
+            }
+            withAnimation(response.motionProfile.animation) { isPurchasing = false }
+        }
+    }
+
+    private func declineExtendOffer() {
+        guard let offer = extendOffer, showsExtendOffer else { return }
+        extendOfferStore.record(.decline)
+        trackExtend(offer, telemetry.trialEndExtendOfferDismissed)
+        showsExtendOffer = false
+        // Drop the offer once it has faded out, so VoiceOver cannot reach it
+        // over the plans.
+        Task {
+            try? await Task.sleep(for: .milliseconds(400))
+            extendOffer = nil
+        }
+    }
+
+    /// The timeline is rebuilt from the purchase moment: Apple starts the free
+    /// week when she confirms, which can be a day after the offer came up.
+    private func scheduleExtendReminder(for offer: TrialEndExtendOffer) {
+        guard let timeline = TrialEndExtendTimeline(
+            start: Date(),
+            freeDays: offer.product.freeDays,
+            calendar: .current
+        ) else { return }
+        NotificationManager.shared.scheduleTrialEndExtendReminder(
+            for: TrialEndExtendOffer(trigger: offer.trigger, product: offer.product, timeline: timeline)
+        )
+    }
+
+    private func trackExtend(
+        _ offer: TrialEndExtendOffer,
+        _ event: (TrialEndExtendTrigger, String, TrialEndPaywallCohort, TrialEndAccessTerms, TrialTermsCohort?) -> Void
+    ) {
+        guard case .trialEnd(let content) = extendTelemetryMode else { return }
+        event(offer.trigger, offer.product.offeringID, content.cohort, content.terms, content.termsCohort)
+    }
+
+    #if DEBUG
+    /// `pillie://debug/trial-end-extend?trigger=cancel|restore`: open straight
+    /// into the offer, through the same gates as a real cancel or empty restore.
+    private func presentDebugExtendOfferIfRequested() {
+        let defaults = UserDefaults.standard
+        guard let raw = defaults.string(forKey: Self.debugExtendTriggerKey) else { return }
+        defaults.removeObject(forKey: Self.debugExtendTriggerKey)
+        presentExtendOffer(raw == "restore" ? .restoreEmpty : .sheetCancel, mode: telemetryMode)
+    }
+    #endif
+
     // MARK: - Win-back open (ENG-173)
 
     /// A tapped win-back push lands here once the wall is loaded, so the view
@@ -241,23 +431,20 @@ struct HonestPaywallScreen: View {
 
     // MARK: - Success
 
-    /// Every purchase and restore lands here. The success haptic fires when the
-    /// phone's check badge lands, not on StoreKit's return.
+    /// Every purchase and restore lands here.
     private func presentSuccess(_ receipt: PaywallSuccessReceipt) {
         let now = Date()
+        showsExtendOffer = false
         let content = PaywallSuccessContent.make(
             receipt: receipt,
             isReturning: board.isTrialEnd || receipt == .restored,
             opensFromSettings: surface == .settingsSubscription,
             reminder: .live(store: store, now: now, calendar: .current),
-            blockingSetUp: AppBlockingManager.shared.hasAppsSelected,
-            reminderHour: store.reminderHour,
-            reminderMinute: store.reminderMinute,
             now: now,
             calendar: .current,
             locale: locale
         )
-        withAnimation(PaywallSuccessSheet.entrance(reduceMotion: accessibilityReduceMotion)) {
+        withAnimation(PaywallSuccessMotion.entrance(reduceMotion: accessibilityReduceMotion)) {
             success = content
         }
     }
@@ -290,7 +477,8 @@ struct HonestPaywallScreen: View {
             now: Date(),
             locale: locale,
             hardPaywallEnabled: subscriptionManager.hardPaywallEnabled,
-            termsCohort: subscriptionManager.trialTermsCohort
+            termsCohort: subscriptionManager.trialTermsCohort,
+            earlyGift: subscriptionManager.earlyGiftPhase()
         )
     }
 
@@ -439,6 +627,13 @@ struct HonestPaywallScreen: View {
             termsCohort: content.termsCohort
         )
     }
+}
+
+/// The extend plan the assigned offering serves, read before any cancel.
+private struct TrialEndExtendCandidate {
+    let package: Package
+    let product: TrialEndExtendProduct
+    let eligibility: TrialEndExtendEligibility
 }
 
 private extension Error {

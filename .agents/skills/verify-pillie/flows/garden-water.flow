@@ -1,0 +1,88 @@
+# Watering (ENG-288) beside board section 6: the can poured by hand over a pot on the lowest
+# shelf, on the next shelf and up close, each pot's drop turning to a tick, Water the
+# rest raining down four shelves, an empty can dragged anyway, and a garden that waters
+# itself with no can in the tray.
+launch
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+
+openurl "pillie://debug/garden?shelves=4&planted=10"
+wait id gardenPot19 10
+wait label "Daisy, Seed" 10
+expect text "Can is full"
+expect text "Drag it to pour"
+expect id gardenWaterAll
+expect label "Water all"
+sleep 2
+shot can-full
+
+# The water comes down on the finger. Pot 0 is on the lowest shelf with a planted shelf above
+# it: the finger goes straight to the pot, and the shelf above takes none of the water.
+drag gardenCan gardenPot0 0 0 4
+wait label "Daisy, Sprout" 10
+wait text "9 plants to go" 10
+expect label "Water the rest"
+sleep 1
+shot poured-by-hand
+
+# The next shelf up, finger on the face of the pot. Pot 5 sits over pot 0, which has drunk:
+# a can carried up past a thirsty pot on the lowest shelf waters that one too on the way.
+drag gardenCan gardenPot5 0 20 4
+wait text "8 plants to go" 10
+sleep 3
+shot poured-second-shelf
+
+# Up close, on the pot in the middle of the same shelf.
+tap --id gardenPot7
+wait id gardenCloserTitle 10
+wait text "Shelf 2" 10
+sleep 2
+shot closer-before
+# In points, because two elements carry the id `gardenCan` up close (the wall's tray stays in
+# the outline). The can stands at 80,778 up close and the middle pot's face is at 201,600.
+touch -x 80 -y 778 --down
+touch -x 120 -y 720 --down
+touch -x 160 -y 660 --down
+touch -x 201 -y 600 --down
+sleep 3
+touch -x 201 -y 600 --up
+wait text "7 plants to go" 10
+sleep 1
+shot closer-poured
+tap --id gardenCloserBack
+gone id gardenCloserTitle 10
+wait text "7 plants to go" 10
+sleep 2
+shot wall-three-watered
+
+tap --id gardenWaterAll
+wait text "of 4" 3
+shot raining
+wait text "All watered" 10
+expect label "Tomato, Leaves"
+expect label "Daisy, In bloom"
+expect-not id gardenWaterAll
+expect text "Tomorrow"
+sleep 3
+shot all-watered
+
+openurl "pillie://debug/garden?days=12&missed=2"
+wait text "2 missed days" 10
+wait label "Daisy, In bloom, Wilting" 10
+drag gardenCan gardenPot0 37 40 2
+expect text "2 missed days"
+expect label "Daisy, In bloom, Wilting"
+expect-not id gardenWaterAll
+sleep 1
+shot empty-can-dragged
+
+openurl pillie://debug/garden?itself=1
+wait id gardenShears 10
+expect-not id gardenCan
+expect id gardenSeeds
+expect text "Watered"
+expect-not id gardenWaterAll
+sleep 2
+shot waters-itself
+
+openurl pillie://debug/plus-home?lang=en

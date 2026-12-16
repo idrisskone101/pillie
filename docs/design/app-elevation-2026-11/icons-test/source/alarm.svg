@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" data-aliases="first reminder">
+  <circle cx="12" cy="13" r="8"/>
+  <path d="M5 3L2.5 5.5"/>
+  <path d="M19 3l2.5 2.5"/>
+  <path d="M12 9v4l2.5 2.5" data-role="detail"/>
+  <circle cx="12" cy="13" r="8" data-role="silhouette"/>
+</svg>

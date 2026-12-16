@@ -1,2 +1,3 @@
+"NSMicrophoneUsageDescription" = "Pillieがマイクを使うのは、リマインダーの音を録音しているあいだだけです。録音はiPhoneの中に残ります。";
 "NSMotionUsageDescription" = "Pillieはモーションセンサーを使って、記録するためにスマートフォンを振ったことを検知します。";
 "NSUserTrackingUsageDescription" = "トラッキングを許可すると、PillieはどこでPillieを知ったかを測定し、アプリの改善に役立てます。個人データを販売することはありません。";

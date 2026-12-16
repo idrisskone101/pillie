@@ -2,8 +2,8 @@
 //  ClassicPaywallView.swift
 //  Pillie
 //
-//  The paywall_design_v1 `classic` arm, ported from HonestPaywallView at
-//  2c8062a. HonestPaywallScreen owns everything but the layout.
+//  The paywall's layout. HonestPaywallScreen owns purchase, restore, the
+//  extend offer and success.
 //
 
 import SwiftUI
@@ -21,7 +21,7 @@ struct ClassicPaywallView: View {
     let onRestore: () -> Void
     let onDismiss: () -> Void
     let onContinueFree: (() -> Void)?
-    /// The purchase success sheet has taken the plans' place.
+    /// The extend offer or the success screen has taken the plans' place.
     var isAway = false
 
     var body: some View {
@@ -29,14 +29,12 @@ struct ClassicPaywallView: View {
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 0) {
                     if moment.chrome.showsClose {
-                        closeRow
+                        // Holds the close button's place; the button itself is pinned above.
+                        Color.clear.frame(height: ClassicPaywallMetrics.closeSize)
                     }
 
                     VStack(spacing: 0) {
                         ClassicPaywallMomentHeader(story: story)
-
-                        PaywallPlusIncludes()
-                            .padding(.top, 16)
 
                         checkoutChrome(section: .stack)
                     }
@@ -48,10 +46,16 @@ struct ClassicPaywallView: View {
                 }
                 .frame(minHeight: proxy.size.height, alignment: .top)
             }
+            .modifier(PaywallStatusBarFade())
+        }
+        // Pinned outside the scroll so it never rides up into the status bar.
+        .overlay(alignment: .top) {
+            if moment.chrome.showsClose {
+                closeRow
+            }
         }
         // Paper's footer sits 28pt from the physical bottom, including the home-indicator band.
         .ignoresSafeArea(edges: .bottom)
-        .background { coralWash }
         .opacity(isAway ? 0 : 1)
         .allowsHitTesting(!isAway)
         .accessibilityHidden(isAway)
@@ -61,34 +65,22 @@ struct ClassicPaywallView: View {
         )
     }
 
-    private var coralWash: some View {
-        let alignment: Alignment = if case .trialEnded = moment { .topLeading } else { .topTrailing }
-        return Circle()
-            .fill(PillieTheme.coral.opacity(0.28))
-            .frame(width: 240, height: 220)
-            .blur(radius: 60)
-            .offset(x: alignment == .topLeading ? -80 : 80, y: -40)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: alignment)
-            .ignoresSafeArea()
-            .accessibilityHidden(true)
-    }
-
     private var closeRow: some View {
         HStack {
             Spacer()
             Button(action: onDismiss) {
-                Image(systemName: "xmark")
-                    .font(.system(size: 10, weight: .semibold))
-                    .foregroundStyle(PillieTheme.textPrimary)
-                    .frame(width: 32, height: 32)
+                PillieIcon(.x, tone: .ink, size: 16)
+                    .frame(width: ClassicPaywallMetrics.closeSize, height: ClassicPaywallMetrics.closeSize)
                     .background(PillieTheme.sage, in: Circle())
             }
             .accessibilityLabel(PillieLocalization.string(
                 "global.action.close",
                 locale: locale
             ))
+            .accessibilityIdentifier("paywallClose")
+            .accessibilitySortPriority(1)
         }
-        .frame(height: 32)
+        .frame(height: ClassicPaywallMetrics.closeSize)
         .padding(.horizontal, ClassicPaywallMetrics.horizontalInset)
     }
 

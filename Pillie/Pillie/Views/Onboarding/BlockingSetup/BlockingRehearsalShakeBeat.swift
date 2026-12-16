@@ -71,7 +71,7 @@ struct BlockingRehearsalShakeBeat: View {
             }
             Text(chrome.title)
                 .font(.pillieHeadline())
-                .tracking(-0.64)
+                .pillieTracking(-0.64)
                 .foregroundStyle(PillieTheme.textPrimary)
                 .minimumScaleFactor(0.6)
                 .lineLimit(2)
@@ -131,8 +131,7 @@ struct BlockingRehearsalShakeBeat: View {
                 send(primary.event)
             } label: {
                 HStack(spacing: 10) {
-                    Image(systemName: "hand.tap")
-                        .font(.system(size: 18, weight: .semibold))
+                    PillieIcon(.tapHand, size: 20)
                     Text(primary.title)
                 }
             }

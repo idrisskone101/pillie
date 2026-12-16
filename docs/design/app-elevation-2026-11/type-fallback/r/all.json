@@ -1,0 +1,5247 @@
+{
+"spec/ru_today_0": {
+"h": 42,
+"fonts": [
+"Helvetica-Bold"
+],
+"w": 143,
+"lines": 1,
+"id": "spec/ru_today_0"
+},
+"spec/ru_today_1": {
+"h": 26,
+"fonts": [
+"Helvetica-Bold",
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND"
+],
+"w": 172,
+"lines": 1,
+"id": "spec/ru_today_1"
+},
+"spec/ru_today_2": {
+"h": 22,
+"fonts": [
+"Helvetica-Bold",
+"AlloVariable-Regular_opsz100000_wght2580000_ROND"
+],
+"w": 61,
+"lines": 1,
+"id": "spec/ru_today_2"
+},
+"spec/ru_today_3": {
+"h": 44,
+"fonts": [
+"Helvetica",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 310,
+"lines": 2,
+"id": "spec/ru_today_3"
+},
+"spec/ru_rounded_0": {
+"h": 42,
+"fonts": [
+".SFUIRounded-Heavy"
+],
+"w": 147,
+"lines": 1,
+"id": "spec/ru_rounded_0"
+},
+"spec/ru_rounded_1": {
+"h": 26,
+"fonts": [
+".SFUIRounded-Bold",
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND"
+],
+"w": 171,
+"lines": 1,
+"id": "spec/ru_rounded_1"
+},
+"spec/ru_rounded_2": {
+"h": 22,
+"fonts": [
+".SFUIRounded-Semibold",
+"AlloVariable-Regular_opsz100000_wght2580000_ROND"
+],
+"w": 60,
+"lines": 1,
+"id": "spec/ru_rounded_2"
+},
+"spec/ru_rounded_3": {
+"h": 44,
+"fonts": [
+".SFUIRounded-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 310,
+"lines": 2,
+"id": "spec/ru_rounded_3"
+},
+"spec/uk_today_0": {
+"h": 42,
+"fonts": [
+"Helvetica-Bold"
+],
+"w": 153,
+"lines": 1,
+"id": "spec/uk_today_0"
+},
+"spec/uk_today_1": {
+"h": 26,
+"fonts": [
+"Helvetica-Bold",
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND"
+],
+"w": 160,
+"lines": 1,
+"id": "spec/uk_today_1"
+},
+"spec/uk_today_2": {
+"h": 22,
+"fonts": [
+"Helvetica-Bold",
+"AlloVariable-Regular_opsz100000_wght2580000_ROND"
+],
+"w": 62,
+"lines": 1,
+"id": "spec/uk_today_2"
+},
+"spec/uk_today_3": {
+"h": 44,
+"fonts": [
+"Helvetica",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 310,
+"lines": 2,
+"id": "spec/uk_today_3"
+},
+"spec/uk_rounded_0": {
+"h": 42,
+"fonts": [
+".SFUIRounded-Heavy"
+],
+"w": 157,
+"lines": 1,
+"id": "spec/uk_rounded_0"
+},
+"spec/uk_rounded_1": {
+"h": 26,
+"fonts": [
+".SFUIRounded-Bold",
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND"
+],
+"w": 159,
+"lines": 1,
+"id": "spec/uk_rounded_1"
+},
+"spec/uk_rounded_2": {
+"h": 22,
+"fonts": [
+".SFUIRounded-Semibold",
+"AlloVariable-Regular_opsz100000_wght2580000_ROND"
+],
+"w": 62,
+"lines": 1,
+"id": "spec/uk_rounded_2"
+},
+"spec/uk_rounded_3": {
+"h": 44,
+"fonts": [
+".SFUIRounded-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 310,
+"lines": 2,
+"id": "spec/uk_rounded_3"
+},
+"spec/el_today_0": {
+"h": 42,
+"fonts": [
+"Helvetica-Bold"
+],
+"w": 123,
+"lines": 1,
+"id": "spec/el_today_0"
+},
+"spec/el_today_1": {
+"h": 26,
+"fonts": [
+"Helvetica-Bold",
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND"
+],
+"w": 134,
+"lines": 1,
+"id": "spec/el_today_1"
+},
+"spec/el_today_2": {
+"h": 22,
+"fonts": [
+"Helvetica-Bold",
+"AlloVariable-Regular_opsz100000_wght2580000_ROND"
+],
+"w": 93,
+"lines": 1,
+"id": "spec/el_today_2"
+},
+"spec/el_today_3": {
+"h": 44,
+"fonts": [
+"Helvetica",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 310,
+"lines": 2,
+"id": "spec/el_today_3"
+},
+"spec/el_rounded_0": {
+"h": 42,
+"fonts": [
+".SFUIRounded-Heavy"
+],
+"w": 132,
+"lines": 1,
+"id": "spec/el_rounded_0"
+},
+"spec/el_rounded_1": {
+"h": 26,
+"fonts": [
+".SFUIRounded-Bold",
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND"
+],
+"w": 142,
+"lines": 1,
+"id": "spec/el_rounded_1"
+},
+"spec/el_rounded_2": {
+"h": 22,
+"fonts": [
+".SFUIRounded-Semibold",
+"AlloVariable-Regular_opsz100000_wght2580000_ROND"
+],
+"w": 96,
+"lines": 1,
+"id": "spec/el_rounded_2"
+},
+"spec/el_rounded_3": {
+"h": 44,
+"fonts": [
+".SFUIRounded-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 310,
+"lines": 2,
+"id": "spec/el_rounded_3"
+},
+"spec/ar_today_0": {
+"h": 42,
+"fonts": [
+"GeezaPro-Bold"
+],
+"w": 69,
+"lines": 1,
+"id": "spec/ar_today_0"
+},
+"spec/ar_today_1": {
+"h": 26,
+"fonts": [
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND",
+"GeezaPro-Bold"
+],
+"w": 123,
+"lines": 1,
+"id": "spec/ar_today_1"
+},
+"spec/ar_today_2": {
+"h": 22,
+"fonts": [
+"GeezaPro-Bold",
+"AlloVariable-Regular_opsz100000_wght2580000_ROND"
+],
+"w": 100,
+"lines": 1,
+"id": "spec/ar_today_2"
+},
+"spec/ar_today_3": {
+"h": 22,
+"fonts": [
+"AlloVariable-Regular_opszF0000_wght_ROND",
+"GeezaPro"
+],
+"w": 189,
+"lines": 1,
+"id": "spec/ar_today_3"
+},
+"spec/ar_rounded_0": {
+"h": 42,
+"fonts": [
+".SFArabicRounded-Heavy"
+],
+"w": 72,
+"lines": 1,
+"id": "spec/ar_rounded_0"
+},
+"spec/ar_rounded_1": {
+"h": 26,
+"fonts": [
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND",
+".SFArabicRounded-Bold"
+],
+"w": 127,
+"lines": 1,
+"id": "spec/ar_rounded_1"
+},
+"spec/ar_rounded_2": {
+"h": 22,
+"fonts": [
+".SFArabicRounded-Semibold",
+"AlloVariable-Regular_opsz100000_wght2580000_ROND"
+],
+"w": 108,
+"lines": 1,
+"id": "spec/ar_rounded_2"
+},
+"spec/ar_rounded_3": {
+"h": 22,
+"fonts": [
+"AlloVariable-Regular_opszF0000_wght_ROND",
+".SFArabicRounded-Regular"
+],
+"w": 206,
+"lines": 1,
+"id": "spec/ar_rounded_3"
+},
+"spec/ur_today_0": {
+"h": 42,
+"fonts": [
+"NotoNastaliqUrdu-Bold"
+],
+"w": 42,
+"lines": 1,
+"id": "spec/ur_today_0"
+},
+"spec/ur_today_1": {
+"h": 26,
+"fonts": [
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND",
+"NotoNastaliqUrdu-Bold"
+],
+"w": 144,
+"lines": 1,
+"id": "spec/ur_today_1"
+},
+"spec/ur_today_2": {
+"h": 22,
+"fonts": [
+"NotoNastaliqUrdu-Bold",
+"AlloVariable-Regular_opsz100000_wght2580000_ROND"
+],
+"w": 93,
+"lines": 1,
+"id": "spec/ur_today_2"
+},
+"spec/ur_today_3": {
+"h": 22,
+"fonts": [
+"NotoNastaliqUrdu",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 196,
+"lines": 1,
+"id": "spec/ur_today_3"
+},
+"spec/ur_rounded_0": {
+"h": 42,
+"fonts": [
+".NotoNastaliqUrduUI-Bold"
+],
+"w": 35,
+"lines": 1,
+"id": "spec/ur_rounded_0"
+},
+"spec/ur_rounded_1": {
+"h": 26,
+"fonts": [
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND",
+".NotoNastaliqUrduUI-Bold"
+],
+"w": 131,
+"lines": 1,
+"id": "spec/ur_rounded_1"
+},
+"spec/ur_rounded_2": {
+"h": 22,
+"fonts": [
+".NotoNastaliqUrduUI-Bold",
+"AlloVariable-Regular_opsz100000_wght2580000_ROND"
+],
+"w": 89,
+"lines": 1,
+"id": "spec/ur_rounded_2"
+},
+"spec/ur_rounded_3": {
+"h": 22,
+"fonts": [
+".NotoNastaliqUrduUI",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 167,
+"lines": 1,
+"id": "spec/ur_rounded_3"
+},
+"spec/th_today_0": {
+"h": 42,
+"fonts": [
+"Thonburi-Bold"
+],
+"w": 60,
+"lines": 1,
+"id": "spec/th_today_0"
+},
+"spec/th_today_1": {
+"h": 26,
+"fonts": [
+"Thonburi-Bold",
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND"
+],
+"w": 182,
+"lines": 1,
+"id": "spec/th_today_1"
+},
+"spec/th_today_2": {
+"h": 22,
+"fonts": [
+"Thonburi-Bold",
+"AlloVariable-Regular_opsz100000_wght2580000_ROND"
+],
+"w": 80,
+"lines": 1,
+"id": "spec/th_today_2"
+},
+"spec/th_today_3": {
+"h": 22,
+"fonts": [
+"Thonburi"
+],
+"w": 237,
+"lines": 1,
+"id": "spec/th_today_3"
+},
+"spec/th_rounded_0": {
+"h": 42,
+"fonts": [
+".ThonburiUI-Bold"
+],
+"w": 60,
+"lines": 1,
+"id": "spec/th_rounded_0"
+},
+"spec/th_rounded_1": {
+"h": 26,
+"fonts": [
+".ThonburiUI-Bold",
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND"
+],
+"w": 181,
+"lines": 1,
+"id": "spec/th_rounded_1"
+},
+"spec/th_rounded_2": {
+"h": 22,
+"fonts": [
+".ThonburiUI-Bold",
+"AlloVariable-Regular_opsz100000_wght2580000_ROND"
+],
+"w": 80,
+"lines": 1,
+"id": "spec/th_rounded_2"
+},
+"spec/th_rounded_3": {
+"h": 22,
+"fonts": [
+".ThonburiUI-Regular"
+],
+"w": 238,
+"lines": 1,
+"id": "spec/th_rounded_3"
+},
+"spec/hi_today_0": {
+"h": 42,
+"fonts": [
+"KohinoorDevanagari-Semibold"
+],
+"w": 61,
+"lines": 1,
+"id": "spec/hi_today_0"
+},
+"spec/hi_today_1": {
+"h": 26,
+"fonts": [
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND",
+"KohinoorDevanagari-Semibold"
+],
+"w": 125,
+"lines": 1,
+"id": "spec/hi_today_1"
+},
+"spec/hi_today_2": {
+"h": 22,
+"fonts": [
+"KohinoorDevanagari-Semibold",
+"AlloVariable-Regular_opsz100000_wght2580000_ROND"
+],
+"w": 74,
+"lines": 1,
+"id": "spec/hi_today_2"
+},
+"spec/hi_today_3": {
+"h": 22,
+"fonts": [
+"KohinoorDevanagari-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 169,
+"lines": 1,
+"id": "spec/hi_today_3"
+},
+"spec/hi_rounded_0": {
+"h": 42,
+"fonts": [
+".SFDevanagari-Heavy"
+],
+"w": 61,
+"lines": 1,
+"id": "spec/hi_rounded_0"
+},
+"spec/hi_rounded_1": {
+"h": 26,
+"fonts": [
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND",
+".SFDevanagari-Bold"
+],
+"w": 125,
+"lines": 1,
+"id": "spec/hi_rounded_1"
+},
+"spec/hi_rounded_2": {
+"h": 22,
+"fonts": [
+".SFDevanagari-Semibold",
+"AlloVariable-Regular_opsz100000_wght2580000_ROND"
+],
+"w": 74,
+"lines": 1,
+"id": "spec/hi_rounded_2"
+},
+"spec/hi_rounded_3": {
+"h": 22,
+"fonts": [
+".SFDevanagari-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 175,
+"lines": 1,
+"id": "spec/hi_rounded_3"
+},
+"spec/mr_today_0": {
+"h": 42,
+"fonts": [
+"KohinoorDevanagari-Semibold"
+],
+"w": 61,
+"lines": 1,
+"id": "spec/mr_today_0"
+},
+"spec/mr_today_1": {
+"h": 26,
+"fonts": [
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND",
+"KohinoorDevanagari-Semibold"
+],
+"w": 128,
+"lines": 1,
+"id": "spec/mr_today_1"
+},
+"spec/mr_today_2": {
+"h": 22,
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+"KohinoorDevanagari-Semibold"
+],
+"w": 108,
+"lines": 1,
+"id": "spec/mr_today_2"
+},
+"spec/mr_today_3": {
+"h": 22,
+"fonts": [
+"KohinoorDevanagari-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 196,
+"lines": 1,
+"id": "spec/mr_today_3"
+},
+"spec/mr_rounded_0": {
+"h": 42,
+"fonts": [
+".SFDevanagari-Heavy"
+],
+"w": 61,
+"lines": 1,
+"id": "spec/mr_rounded_0"
+},
+"spec/mr_rounded_1": {
+"h": 26,
+"fonts": [
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND",
+".SFDevanagari-Bold"
+],
+"w": 130,
+"lines": 1,
+"id": "spec/mr_rounded_1"
+},
+"spec/mr_rounded_2": {
+"h": 22,
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+".SFDevanagari-Semibold"
+],
+"w": 108,
+"lines": 1,
+"id": "spec/mr_rounded_2"
+},
+"spec/mr_rounded_3": {
+"h": 22,
+"fonts": [
+".SFDevanagari-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 199,
+"lines": 1,
+"id": "spec/mr_rounded_3"
+},
+"spec/bn_today_0": {
+"h": 42,
+"fonts": [
+"KohinoorBangla-Semibold"
+],
+"w": 71,
+"lines": 1,
+"id": "spec/bn_today_0"
+},
+"spec/bn_today_1": {
+"h": 26,
+"fonts": [
+"KohinoorBangla-Semibold",
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND"
+],
+"w": 91,
+"lines": 1,
+"id": "spec/bn_today_1"
+},
+"spec/bn_today_2": {
+"h": 22,
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+"KohinoorBangla-Semibold"
+],
+"w": 84,
+"lines": 1,
+"id": "spec/bn_today_2"
+},
+"spec/bn_today_3": {
+"h": 22,
+"fonts": [
+"KohinoorBangla-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 211,
+"lines": 1,
+"id": "spec/bn_today_3"
+},
+"spec/bn_rounded_0": {
+"h": 42,
+"fonts": [
+".SFBangla-Heavy"
+],
+"w": 71,
+"lines": 1,
+"id": "spec/bn_rounded_0"
+},
+"spec/bn_rounded_1": {
+"h": 26,
+"fonts": [
+".SFBangla-Bold",
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND"
+],
+"w": 93,
+"lines": 1,
+"id": "spec/bn_rounded_1"
+},
+"spec/bn_rounded_2": {
+"h": 22,
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+".SFBangla-Semibold"
+],
+"w": 84,
+"lines": 1,
+"id": "spec/bn_rounded_2"
+},
+"spec/bn_rounded_3": {
+"h": 22,
+"fonts": [
+".SFBangla-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 225,
+"lines": 1,
+"id": "spec/bn_rounded_3"
+},
+"spec/gu_today_0": {
+"h": 42,
+"fonts": [
+"KohinoorGujarati-Bold"
+],
+"w": 65,
+"lines": 1,
+"id": "spec/gu_today_0"
+},
+"spec/gu_today_1": {
+"h": 26,
+"fonts": [
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND",
+"KohinoorGujarati-Bold"
+],
+"w": 139,
+"lines": 1,
+"id": "spec/gu_today_1"
+},
+"spec/gu_today_2": {
+"h": 22,
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+"KohinoorGujarati-Bold"
+],
+"w": 103,
+"lines": 1,
+"id": "spec/gu_today_2"
+},
+"spec/gu_today_3": {
+"h": 22,
+"fonts": [
+"KohinoorGujarati-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 227,
+"lines": 1,
+"id": "spec/gu_today_3"
+},
+"spec/gu_rounded_0": {
+"h": 42,
+"fonts": [
+".SFGujarati-Heavy"
+],
+"w": 67,
+"lines": 1,
+"id": "spec/gu_rounded_0"
+},
+"spec/gu_rounded_1": {
+"h": 26,
+"fonts": [
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND",
+".SFGujarati-Bold"
+],
+"w": 138,
+"lines": 1,
+"id": "spec/gu_rounded_1"
+},
+"spec/gu_rounded_2": {
+"h": 22,
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+".SFGujarati-Semibold"
+],
+"w": 103,
+"lines": 1,
+"id": "spec/gu_rounded_2"
+},
+"spec/gu_rounded_3": {
+"h": 22,
+"fonts": [
+".SFGujarati-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 238,
+"lines": 1,
+"id": "spec/gu_rounded_3"
+},
+"spec/pa_today_0": {
+"h": 42,
+"fonts": [
+"MuktaMahee-Bold"
+],
+"w": 48,
+"lines": 1,
+"id": "spec/pa_today_0"
+},
+"spec/pa_today_1": {
+"h": 26,
+"fonts": [
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND",
+"MuktaMahee-Bold"
+],
+"w": 121,
+"lines": 1,
+"id": "spec/pa_today_1"
+},
+"spec/pa_today_2": {
+"h": 22,
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+"MuktaMahee-Bold"
+],
+"w": 88,
+"lines": 1,
+"id": "spec/pa_today_2"
+},
+"spec/pa_today_3": {
+"h": 22,
+"fonts": [
+"MuktaMahee-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 215,
+"lines": 1,
+"id": "spec/pa_today_3"
+},
+"spec/pa_rounded_0": {
+"h": 42,
+"fonts": [
+".SFGurmukhi-Heavy"
+],
+"w": 51,
+"lines": 1,
+"id": "spec/pa_rounded_0"
+},
+"spec/pa_rounded_1": {
+"h": 26,
+"fonts": [
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND",
+".SFGurmukhi-Bold"
+],
+"w": 124,
+"lines": 1,
+"id": "spec/pa_rounded_1"
+},
+"spec/pa_rounded_2": {
+"h": 22,
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+".SFGurmukhi-Semibold"
+],
+"w": 89,
+"lines": 1,
+"id": "spec/pa_rounded_2"
+},
+"spec/pa_rounded_3": {
+"h": 22,
+"fonts": [
+".SFGurmukhi-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 233,
+"lines": 1,
+"id": "spec/pa_rounded_3"
+},
+"spec/or_today_0": {
+"h": 42,
+"fonts": [
+"NotoSansOriya-Bold"
+],
+"w": 57,
+"lines": 1,
+"id": "spec/or_today_0"
+},
+"spec/or_today_1": {
+"h": 26,
+"fonts": [
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND",
+"NotoSansOriya-Bold"
+],
+"w": 128,
+"lines": 1,
+"id": "spec/or_today_1"
+},
+"spec/or_today_2": {
+"h": 22,
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+"NotoSansOriya-Bold"
+],
+"w": 84,
+"lines": 1,
+"id": "spec/or_today_2"
+},
+"spec/or_today_3": {
+"h": 22,
+"fonts": [
+"NotoSansOriya",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 210,
+"lines": 1,
+"id": "spec/or_today_3"
+},
+"spec/or_rounded_0": {
+"h": 42,
+"fonts": [
+".SFOdia-Heavy"
+],
+"w": 67,
+"lines": 1,
+"id": "spec/or_rounded_0"
+},
+"spec/or_rounded_1": {
+"h": 26,
+"fonts": [
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND",
+".SFOdia-Bold"
+],
+"w": 143,
+"lines": 1,
+"id": "spec/or_rounded_1"
+},
+"spec/or_rounded_2": {
+"h": 22,
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+".SFOdia-Semibold"
+],
+"w": 87,
+"lines": 1,
+"id": "spec/or_rounded_2"
+},
+"spec/or_rounded_3": {
+"h": 22,
+"fonts": [
+".SFOdia-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 256,
+"lines": 1,
+"id": "spec/or_rounded_3"
+},
+"spec/ta_today_0": {
+"h": 42,
+"fonts": [
+"TamilSangamMN-Bold"
+],
+"w": 93,
+"lines": 1,
+"id": "spec/ta_today_0"
+},
+"spec/ta_today_1": {
+"h": 26,
+"fonts": [
+"TamilSangamMN-Bold",
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND"
+],
+"w": 149,
+"lines": 1,
+"id": "spec/ta_today_1"
+},
+"spec/ta_today_2": {
+"h": 22,
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+"TamilSangamMN-Bold"
+],
+"w": 98,
+"lines": 1,
+"id": "spec/ta_today_2"
+},
+"spec/ta_today_3": {
+"h": 44,
+"fonts": [
+"TamilSangamMN",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 310,
+"lines": 2,
+"id": "spec/ta_today_3"
+},
+"spec/ta_rounded_0": {
+"h": 42,
+"fonts": [
+".SFTamil-Heavy"
+],
+"w": 107,
+"lines": 1,
+"id": "spec/ta_rounded_0"
+},
+"spec/ta_rounded_1": {
+"h": 26,
+"fonts": [
+".SFTamil-Bold",
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND"
+],
+"w": 153,
+"lines": 1,
+"id": "spec/ta_rounded_1"
+},
+"spec/ta_rounded_2": {
+"h": 22,
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+".SFTamil-Semibold"
+],
+"w": 97,
+"lines": 1,
+"id": "spec/ta_rounded_2"
+},
+"spec/ta_rounded_3": {
+"h": 44,
+"fonts": [
+".SFTamil-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 310,
+"lines": 2,
+"id": "spec/ta_rounded_3"
+},
+"spec/te_today_0": {
+"h": 42,
+"fonts": [
+"KohinoorTelugu-Medium"
+],
+"w": 86,
+"lines": 1,
+"id": "spec/te_today_0"
+},
+"spec/te_today_1": {
+"h": 26,
+"fonts": [
+"KohinoorTelugu-Medium",
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND"
+],
+"w": 110,
+"lines": 1,
+"id": "spec/te_today_1"
+},
+"spec/te_today_2": {
+"h": 22,
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+"KohinoorTelugu-Medium"
+],
+"w": 73,
+"lines": 1,
+"id": "spec/te_today_2"
+},
+"spec/te_today_3": {
+"h": 44,
+"fonts": [
+"KohinoorTelugu-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 310,
+"lines": 2,
+"id": "spec/te_today_3"
+},
+"spec/te_rounded_0": {
+"h": 42,
+"fonts": [
+".SFTelugu-Heavy"
+],
+"w": 106,
+"lines": 1,
+"id": "spec/te_rounded_0"
+},
+"spec/te_rounded_1": {
+"h": 26,
+"fonts": [
+".SFTelugu-Bold",
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND"
+],
+"w": 113,
+"lines": 1,
+"id": "spec/te_rounded_1"
+},
+"spec/te_rounded_2": {
+"h": 22,
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+".SFTelugu-Semibold"
+],
+"w": 74,
+"lines": 1,
+"id": "spec/te_rounded_2"
+},
+"spec/te_rounded_3": {
+"h": 44,
+"fonts": [
+".SFTelugu-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 310,
+"lines": 2,
+"id": "spec/te_rounded_3"
+},
+"spec/kn_today_0": {
+"h": 42,
+"fonts": [
+"NotoSansKannada-Bold"
+],
+"w": 89,
+"lines": 1,
+"id": "spec/kn_today_0"
+},
+"spec/kn_today_1": {
+"h": 26,
+"fonts": [
+"NotoSansKannada-Bold",
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND"
+],
+"w": 116,
+"lines": 1,
+"id": "spec/kn_today_1"
+},
+"spec/kn_today_2": {
+"h": 22,
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+"NotoSansKannada-Bold"
+],
+"w": 78,
+"lines": 1,
+"id": "spec/kn_today_2"
+},
+"spec/kn_today_3": {
+"h": 44,
+"fonts": [
+"NotoSansKannada-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 310,
+"lines": 2,
+"id": "spec/kn_today_3"
+},
+"spec/kn_rounded_0": {
+"h": 42,
+"fonts": [
+".SFKannada-Heavy"
+],
+"w": 95,
+"lines": 1,
+"id": "spec/kn_rounded_0"
+},
+"spec/kn_rounded_1": {
+"h": 26,
+"fonts": [
+".SFKannada-Bold",
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND"
+],
+"w": 115,
+"lines": 1,
+"id": "spec/kn_rounded_1"
+},
+"spec/kn_rounded_2": {
+"h": 22,
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+".SFKannada-Semibold"
+],
+"w": 80,
+"lines": 1,
+"id": "spec/kn_rounded_2"
+},
+"spec/kn_rounded_3": {
+"h": 44,
+"fonts": [
+".SFKannada-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 310,
+"lines": 2,
+"id": "spec/kn_rounded_3"
+},
+"spec/ml_today_0": {
+"h": 42,
+"fonts": [
+"MalayalamSangamMN-Bold"
+],
+"w": 71,
+"lines": 1,
+"id": "spec/ml_today_0"
+},
+"spec/ml_today_1": {
+"h": 26,
+"fonts": [
+"MalayalamSangamMN-Bold",
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND"
+],
+"w": 121,
+"lines": 1,
+"id": "spec/ml_today_1"
+},
+"spec/ml_today_2": {
+"h": 22,
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+"MalayalamSangamMN-Bold"
+],
+"w": 86,
+"lines": 1,
+"id": "spec/ml_today_2"
+},
+"spec/ml_today_3": {
+"h": 44,
+"fonts": [
+"MalayalamSangamMN",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 310,
+"lines": 2,
+"id": "spec/ml_today_3"
+},
+"spec/ml_rounded_0": {
+"h": 42,
+"fonts": [
+".SFMalayalam-Heavy"
+],
+"w": 65,
+"lines": 1,
+"id": "spec/ml_rounded_0"
+},
+"spec/ml_rounded_1": {
+"h": 26,
+"fonts": [
+".SFMalayalam-Bold",
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND"
+],
+"w": 122,
+"lines": 1,
+"id": "spec/ml_rounded_1"
+},
+"spec/ml_rounded_2": {
+"h": 22,
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+".SFMalayalam-Semibold"
+],
+"w": 85,
+"lines": 1,
+"id": "spec/ml_rounded_2"
+},
+"spec/ml_rounded_3": {
+"h": 44,
+"fonts": [
+".SFMalayalam-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 310,
+"lines": 2,
+"id": "spec/ml_rounded_3"
+},
+"spec/ja_today_0": {
+"h": 42,
+"fonts": [
+"HiraginoSans-W8"
+],
+"w": 68,
+"lines": 1,
+"id": "spec/ja_today_0"
+},
+"spec/ja_today_1": {
+"h": 26,
+"fonts": [
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND",
+"HiraginoSans-W6"
+],
+"w": 164,
+"lines": 1,
+"id": "spec/ja_today_1"
+},
+"spec/ja_today_2": {
+"h": 22,
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+"HiraginoSans-W5"
+],
+"w": 84,
+"lines": 1,
+"id": "spec/ja_today_2"
+},
+"spec/ja_today_3": {
+"h": 22,
+"fonts": [
+"HiraginoSans-W3"
+],
+"w": 283,
+"lines": 1,
+"id": "spec/ja_today_3"
+},
+"spec/ja_rounded_0": {
+"h": 42,
+"fonts": [
+".HiraKakuInterface-W7"
+],
+"w": 64,
+"lines": 1,
+"id": "spec/ja_rounded_0"
+},
+"spec/ja_rounded_1": {
+"h": 26,
+"fonts": [
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND",
+".HiraKakuInterface-W6"
+],
+"w": 156,
+"lines": 1,
+"id": "spec/ja_rounded_1"
+},
+"spec/ja_rounded_2": {
+"h": 22,
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+".HiraKakuInterface-W6"
+],
+"w": 81,
+"lines": 1,
+"id": "spec/ja_rounded_2"
+},
+"spec/ja_rounded_3": {
+"h": 22,
+"fonts": [
+".HiraKakuInterface-W4"
+],
+"w": 267,
+"lines": 1,
+"id": "spec/ja_rounded_3"
+},
+"spec/ko_today_0": {
+"h": 42,
+"fonts": [
+"AppleSDGothicNeo-Bold"
+],
+"w": 59,
+"lines": 1,
+"id": "spec/ko_today_0"
+},
+"spec/ko_today_1": {
+"h": 26,
+"fonts": [
+"AppleSDGothicNeo-Bold",
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND"
+],
+"w": 91,
+"lines": 1,
+"id": "spec/ko_today_1"
+},
+"spec/ko_today_2": {
+"h": 22,
+"fonts": [
+"AppleSDGothicNeo-SemiBold",
+"AlloVariable-Regular_opsz100000_wght2580000_ROND"
+],
+"w": 99,
+"lines": 1,
+"id": "spec/ko_today_2"
+},
+"spec/ko_today_3": {
+"h": 22,
+"fonts": [
+"AppleSDGothicNeo-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 202,
+"lines": 1,
+"id": "spec/ko_today_3"
+},
+"spec/ko_rounded_0": {
+"h": 42,
+"fonts": [
+".AppleSDGothicNeoI-Bold"
+],
+"w": 59,
+"lines": 1,
+"id": "spec/ko_rounded_0"
+},
+"spec/ko_rounded_1": {
+"h": 26,
+"fonts": [
+".AppleSDGothicNeoI-Bold",
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND"
+],
+"w": 91,
+"lines": 1,
+"id": "spec/ko_rounded_1"
+},
+"spec/ko_rounded_2": {
+"h": 22,
+"fonts": [
+".AppleSDGothicNeoI-SemiBold",
+"AlloVariable-Regular_opsz100000_wght2580000_ROND"
+],
+"w": 99,
+"lines": 1,
+"id": "spec/ko_rounded_2"
+},
+"spec/ko_rounded_3": {
+"h": 22,
+"fonts": [
+".AppleSDGothicNeoI-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 202,
+"lines": 1,
+"id": "spec/ko_rounded_3"
+},
+"spec/zh-Hans_today_0": {
+"h": 42,
+"fonts": [
+"PingFangSC-Semibold"
+],
+"w": 68,
+"lines": 1,
+"id": "spec/zh-Hans_today_0"
+},
+"spec/zh-Hans_today_1": {
+"h": 26,
+"fonts": [
+"PingFangSC-Semibold",
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND"
+],
+"w": 161,
+"lines": 1,
+"id": "spec/zh-Hans_today_1"
+},
+"spec/zh-Hans_today_2": {
+"h": 22,
+"fonts": [
+"PingFangSC-Semibold",
+"AlloVariable-Regular_opsz100000_wght2580000_ROND"
+],
+"w": 82,
+"lines": 1,
+"id": "spec/zh-Hans_today_2"
+},
+"spec/zh-Hans_today_3": {
+"h": 22,
+"fonts": [
+"PingFangSC-Regular"
+],
+"w": 210,
+"lines": 1,
+"id": "spec/zh-Hans_today_3"
+},
+"spec/zh-Hans_rounded_0": {
+"h": 42,
+"fonts": [
+".PingFangUIDisplaySC-Heavy"
+],
+"w": 65,
+"lines": 1,
+"id": "spec/zh-Hans_rounded_0"
+},
+"spec/zh-Hans_rounded_1": {
+"h": 26,
+"fonts": [
+".PingFangUIDisplaySC-Bold",
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND"
+],
+"w": 157,
+"lines": 1,
+"id": "spec/zh-Hans_rounded_1"
+},
+"spec/zh-Hans_rounded_2": {
+"h": 22,
+"fonts": [
+".PingFangUITextSC-Semibold",
+"AlloVariable-Regular_opsz100000_wght2580000_ROND"
+],
+"w": 82,
+"lines": 1,
+"id": "spec/zh-Hans_rounded_2"
+},
+"spec/zh-Hans_rounded_3": {
+"h": 22,
+"fonts": [
+".PingFangUITextSC-Regular"
+],
+"w": 209,
+"lines": 1,
+"id": "spec/zh-Hans_rounded_3"
+},
+"spec/zh-Hant_today_0": {
+"h": 42,
+"fonts": [
+"PingFangTC-Semibold"
+],
+"w": 68,
+"lines": 1,
+"id": "spec/zh-Hant_today_0"
+},
+"spec/zh-Hant_today_1": {
+"h": 26,
+"fonts": [
+"PingFangTC-Semibold",
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND"
+],
+"w": 161,
+"lines": 1,
+"id": "spec/zh-Hant_today_1"
+},
+"spec/zh-Hant_today_2": {
+"h": 22,
+"fonts": [
+"PingFangTC-Semibold",
+"AlloVariable-Regular_opsz100000_wght2580000_ROND"
+],
+"w": 103,
+"lines": 1,
+"id": "spec/zh-Hant_today_2"
+},
+"spec/zh-Hant_today_3": {
+"h": 22,
+"fonts": [
+"AlloVariable-Regular_opszF0000_wght_ROND",
+"PingFangTC-Regular"
+],
+"w": 213,
+"lines": 1,
+"id": "spec/zh-Hant_today_3"
+},
+"spec/zh-Hant_rounded_0": {
+"h": 42,
+"fonts": [
+".PingFangUIDisplayTC-Heavy"
+],
+"w": 65,
+"lines": 1,
+"id": "spec/zh-Hant_rounded_0"
+},
+"spec/zh-Hant_rounded_1": {
+"h": 26,
+"fonts": [
+".PingFangUIDisplayTC-Bold",
+"AlloVariable-Regular_opsz140000_wght2BC0000_ROND"
+],
+"w": 157,
+"lines": 1,
+"id": "spec/zh-Hant_rounded_1"
+},
+"spec/zh-Hant_rounded_2": {
+"h": 22,
+"fonts": [
+".PingFangUITextTC-Semibold",
+"AlloVariable-Regular_opsz100000_wght2580000_ROND"
+],
+"w": 103,
+"lines": 1,
+"id": "spec/zh-Hant_rounded_2"
+},
+"spec/zh-Hant_rounded_3": {
+"h": 22,
+"fonts": [
+"AlloVariable-Regular_opszF0000_wght_ROND",
+".PingFangUITextTC-Regular"
+],
+"w": 211,
+"lines": 1,
+"id": "spec/zh-Hant_rounded_3"
+},
+"lad/ru_today_400": {
+"lines": 1,
+"id": "lad/ru_today_400",
+"w": 95,
+"fonts": [
+"Helvetica"
+],
+"h": 32
+},
+"lad/ru_today_500": {
+"lines": 1,
+"id": "lad/ru_today_500",
+"w": 95,
+"fonts": [
+"Helvetica"
+],
+"h": 32
+},
+"lad/ru_today_600": {
+"lines": 1,
+"id": "lad/ru_today_600",
+"w": 101,
+"fonts": [
+"Helvetica-Bold"
+],
+"h": 32
+},
+"lad/ru_today_700": {
+"lines": 1,
+"id": "lad/ru_today_700",
+"w": 101,
+"fonts": [
+"Helvetica-Bold"
+],
+"h": 32
+},
+"lad/ru_today_800": {
+"lines": 1,
+"id": "lad/ru_today_800",
+"w": 101,
+"fonts": [
+"Helvetica-Bold"
+],
+"h": 32
+},
+"lad/ru_rounded_400": {
+"lines": 1,
+"id": "lad/ru_rounded_400",
+"w": 93,
+"fonts": [
+".SFUIRounded-Regular"
+],
+"h": 32
+},
+"lad/ru_rounded_500": {
+"lines": 1,
+"id": "lad/ru_rounded_500",
+"w": 96,
+"fonts": [
+".SFUIRounded-Medium"
+],
+"h": 32
+},
+"lad/ru_rounded_600": {
+"lines": 1,
+"id": "lad/ru_rounded_600",
+"w": 98,
+"fonts": [
+".SFUIRounded-Semibold"
+],
+"h": 32
+},
+"lad/ru_rounded_700": {
+"lines": 1,
+"id": "lad/ru_rounded_700",
+"w": 100,
+"fonts": [
+".SFUIRounded-Bold"
+],
+"h": 32
+},
+"lad/ru_rounded_800": {
+"lines": 1,
+"id": "lad/ru_rounded_800",
+"w": 104,
+"fonts": [
+".SFUIRounded-Heavy"
+],
+"h": 32
+},
+"lad/el_today_400": {
+"lines": 1,
+"id": "lad/el_today_400",
+"w": 87,
+"fonts": [
+"Helvetica"
+],
+"h": 32
+},
+"lad/el_today_500": {
+"lines": 1,
+"id": "lad/el_today_500",
+"w": 87,
+"fonts": [
+"Helvetica"
+],
+"h": 32
+},
+"lad/el_today_600": {
+"lines": 1,
+"id": "lad/el_today_600",
+"w": 87,
+"fonts": [
+"Helvetica-Bold"
+],
+"h": 32
+},
+"lad/el_today_700": {
+"lines": 1,
+"id": "lad/el_today_700",
+"w": 87,
+"fonts": [
+"Helvetica-Bold"
+],
+"h": 32
+},
+"lad/el_today_800": {
+"lines": 1,
+"id": "lad/el_today_800",
+"w": 87,
+"fonts": [
+"Helvetica-Bold"
+],
+"h": 32
+},
+"lad/el_rounded_400": {
+"lines": 1,
+"id": "lad/el_rounded_400",
+"w": 83,
+"fonts": [
+".SFUIRounded-Regular"
+],
+"h": 32
+},
+"lad/el_rounded_500": {
+"lines": 1,
+"id": "lad/el_rounded_500",
+"w": 85,
+"fonts": [
+".SFUIRounded-Medium"
+],
+"h": 32
+},
+"lad/el_rounded_600": {
+"lines": 1,
+"id": "lad/el_rounded_600",
+"w": 87,
+"fonts": [
+".SFUIRounded-Semibold"
+],
+"h": 32
+},
+"lad/el_rounded_700": {
+"lines": 1,
+"id": "lad/el_rounded_700",
+"w": 90,
+"fonts": [
+".SFUIRounded-Bold"
+],
+"h": 32
+},
+"lad/el_rounded_800": {
+"lines": 1,
+"id": "lad/el_rounded_800",
+"w": 94,
+"fonts": [
+".SFUIRounded-Heavy"
+],
+"h": 32
+},
+"lad/ar_today_400": {
+"lines": 1,
+"id": "lad/ar_today_400",
+"w": 38,
+"fonts": [
+"GeezaPro"
+],
+"h": 32
+},
+"lad/ar_today_500": {
+"lines": 1,
+"id": "lad/ar_today_500",
+"w": 38,
+"fonts": [
+"GeezaPro"
+],
+"h": 32
+},
+"lad/ar_today_600": {
+"lines": 1,
+"id": "lad/ar_today_600",
+"w": 49,
+"fonts": [
+"GeezaPro-Bold"
+],
+"h": 32
+},
+"lad/ar_today_700": {
+"lines": 1,
+"id": "lad/ar_today_700",
+"w": 49,
+"fonts": [
+"GeezaPro-Bold"
+],
+"h": 32
+},
+"lad/ar_today_800": {
+"lines": 1,
+"id": "lad/ar_today_800",
+"w": 49,
+"fonts": [
+"GeezaPro-Bold"
+],
+"h": 32
+},
+"lad/ar_rounded_400": {
+"lines": 1,
+"id": "lad/ar_rounded_400",
+"w": 43,
+"fonts": [
+".SFArabicRounded-Regular"
+],
+"h": 32
+},
+"lad/ar_rounded_500": {
+"lines": 1,
+"id": "lad/ar_rounded_500",
+"w": 45,
+"fonts": [
+".SFArabicRounded-Medium"
+],
+"h": 32
+},
+"lad/ar_rounded_600": {
+"lines": 1,
+"id": "lad/ar_rounded_600",
+"w": 47,
+"fonts": [
+".SFArabicRounded-Semibold"
+],
+"h": 32
+},
+"lad/ar_rounded_700": {
+"lines": 1,
+"id": "lad/ar_rounded_700",
+"w": 49,
+"fonts": [
+".SFArabicRounded-Bold"
+],
+"h": 32
+},
+"lad/ar_rounded_800": {
+"lines": 1,
+"id": "lad/ar_rounded_800",
+"w": 51,
+"fonts": [
+".SFArabicRounded-Heavy"
+],
+"h": 32
+},
+"lad/hi_today_400": {
+"lines": 1,
+"id": "lad/hi_today_400",
+"w": 42,
+"fonts": [
+"KohinoorDevanagari-Regular"
+],
+"h": 32
+},
+"lad/hi_today_500": {
+"lines": 1,
+"id": "lad/hi_today_500",
+"w": 42,
+"fonts": [
+"KohinoorDevanagari-Regular"
+],
+"h": 32
+},
+"lad/hi_today_600": {
+"lines": 1,
+"id": "lad/hi_today_600",
+"w": 43,
+"fonts": [
+"KohinoorDevanagari-Semibold"
+],
+"h": 32
+},
+"lad/hi_today_700": {
+"lines": 1,
+"id": "lad/hi_today_700",
+"w": 43,
+"fonts": [
+"KohinoorDevanagari-Semibold"
+],
+"h": 32
+},
+"lad/hi_today_800": {
+"lines": 1,
+"id": "lad/hi_today_800",
+"w": 43,
+"fonts": [
+"KohinoorDevanagari-Semibold"
+],
+"h": 32
+},
+"lad/hi_rounded_400": {
+"lines": 1,
+"id": "lad/hi_rounded_400",
+"w": 40,
+"fonts": [
+".SFDevanagari-Regular"
+],
+"h": 32
+},
+"lad/hi_rounded_500": {
+"lines": 1,
+"id": "lad/hi_rounded_500",
+"w": 41,
+"fonts": [
+".SFDevanagari-Medium"
+],
+"h": 32
+},
+"lad/hi_rounded_600": {
+"lines": 1,
+"id": "lad/hi_rounded_600",
+"w": 42,
+"fonts": [
+".SFDevanagari-Semibold"
+],
+"h": 32
+},
+"lad/hi_rounded_700": {
+"lines": 1,
+"id": "lad/hi_rounded_700",
+"w": 43,
+"fonts": [
+".SFDevanagari-Bold"
+],
+"h": 32
+},
+"lad/hi_rounded_800": {
+"lines": 1,
+"id": "lad/hi_rounded_800",
+"w": 44,
+"fonts": [
+".SFDevanagari-Heavy"
+],
+"h": 32
+},
+"lad/ta_today_400": {
+"lines": 1,
+"id": "lad/ta_today_400",
+"w": 65,
+"fonts": [
+"TamilSangamMN"
+],
+"h": 32
+},
+"lad/ta_today_500": {
+"lines": 1,
+"id": "lad/ta_today_500",
+"w": 65,
+"fonts": [
+"TamilSangamMN"
+],
+"h": 32
+},
+"lad/ta_today_600": {
+"lines": 1,
+"id": "lad/ta_today_600",
+"w": 66,
+"fonts": [
+"TamilSangamMN-Bold"
+],
+"h": 32
+},
+"lad/ta_today_700": {
+"lines": 1,
+"id": "lad/ta_today_700",
+"w": 66,
+"fonts": [
+"TamilSangamMN-Bold"
+],
+"h": 32
+},
+"lad/ta_today_800": {
+"lines": 1,
+"id": "lad/ta_today_800",
+"w": 66,
+"fonts": [
+"TamilSangamMN-Bold"
+],
+"h": 32
+},
+"lad/ta_rounded_400": {
+"lines": 1,
+"id": "lad/ta_rounded_400",
+"w": 67,
+"fonts": [
+".SFTamil-Regular"
+],
+"h": 32
+},
+"lad/ta_rounded_500": {
+"lines": 1,
+"id": "lad/ta_rounded_500",
+"w": 69,
+"fonts": [
+".SFTamil-Medium"
+],
+"h": 32
+},
+"lad/ta_rounded_600": {
+"lines": 1,
+"id": "lad/ta_rounded_600",
+"w": 71,
+"fonts": [
+".SFTamil-Semibold"
+],
+"h": 32
+},
+"lad/ta_rounded_700": {
+"lines": 1,
+"id": "lad/ta_rounded_700",
+"w": 73,
+"fonts": [
+".SFTamil-Bold"
+],
+"h": 32
+},
+"lad/ta_rounded_800": {
+"lines": 1,
+"id": "lad/ta_rounded_800",
+"w": 76,
+"fonts": [
+".SFTamil-Heavy"
+],
+"h": 32
+},
+"lad/th_today_400": {
+"lines": 1,
+"id": "lad/th_today_400",
+"w": 43,
+"fonts": [
+"Thonburi"
+],
+"h": 32
+},
+"lad/th_today_500": {
+"lines": 1,
+"id": "lad/th_today_500",
+"w": 43,
+"fonts": [
+"Thonburi"
+],
+"h": 32
+},
+"lad/th_today_600": {
+"lines": 1,
+"id": "lad/th_today_600",
+"w": 43,
+"fonts": [
+"Thonburi-Bold"
+],
+"h": 32
+},
+"lad/th_today_700": {
+"lines": 1,
+"id": "lad/th_today_700",
+"w": 43,
+"fonts": [
+"Thonburi-Bold"
+],
+"h": 32
+},
+"lad/th_today_800": {
+"lines": 1,
+"id": "lad/th_today_800",
+"w": 43,
+"fonts": [
+"Thonburi-Bold"
+],
+"h": 32
+},
+"lad/th_rounded_400": {
+"lines": 1,
+"id": "lad/th_rounded_400",
+"w": 43,
+"fonts": [
+".ThonburiUI-Regular"
+],
+"h": 32
+},
+"lad/th_rounded_500": {
+"lines": 1,
+"id": "lad/th_rounded_500",
+"w": 43,
+"fonts": [
+".ThonburiUI-Bold"
+],
+"h": 32
+},
+"lad/th_rounded_600": {
+"lines": 1,
+"id": "lad/th_rounded_600",
+"w": 43,
+"fonts": [
+".ThonburiUI-Bold"
+],
+"h": 32
+},
+"lad/th_rounded_700": {
+"lines": 1,
+"id": "lad/th_rounded_700",
+"w": 43,
+"fonts": [
+".ThonburiUI-Bold"
+],
+"h": 32
+},
+"lad/th_rounded_800": {
+"lines": 1,
+"id": "lad/th_rounded_800",
+"w": 43,
+"fonts": [
+".ThonburiUI-Bold"
+],
+"h": 32
+},
+"lad/ja_today_400": {
+"lines": 1,
+"id": "lad/ja_today_400",
+"w": 48,
+"fonts": [
+"HiraginoSans-W3"
+],
+"h": 32
+},
+"lad/ja_today_500": {
+"lines": 1,
+"id": "lad/ja_today_500",
+"w": 48,
+"fonts": [
+"HiraginoSans-W4"
+],
+"h": 32
+},
+"lad/ja_today_600": {
+"lines": 1,
+"id": "lad/ja_today_600",
+"w": 48,
+"fonts": [
+"HiraginoSans-W5"
+],
+"h": 32
+},
+"lad/ja_today_700": {
+"lines": 1,
+"id": "lad/ja_today_700",
+"w": 48,
+"fonts": [
+"HiraginoSans-W6"
+],
+"h": 32
+},
+"lad/ja_today_800": {
+"lines": 1,
+"id": "lad/ja_today_800",
+"w": 48,
+"fonts": [
+"HiraginoSans-W8"
+],
+"h": 32
+},
+"lad/ja_rounded_400": {
+"lines": 1,
+"id": "lad/ja_rounded_400",
+"w": 45,
+"fonts": [
+".HiraKakuInterface-W4"
+],
+"h": 32
+},
+"lad/ja_rounded_500": {
+"lines": 1,
+"id": "lad/ja_rounded_500",
+"w": 45,
+"fonts": [
+".HiraKakuInterface-W5"
+],
+"h": 32
+},
+"lad/ja_rounded_600": {
+"lines": 1,
+"id": "lad/ja_rounded_600",
+"w": 45,
+"fonts": [
+".HiraKakuInterface-W6"
+],
+"h": 32
+},
+"lad/ja_rounded_700": {
+"lines": 1,
+"id": "lad/ja_rounded_700",
+"w": 45,
+"fonts": [
+".HiraKakuInterface-W6"
+],
+"h": 32
+},
+"lad/ja_rounded_800": {
+"lines": 1,
+"id": "lad/ja_rounded_800",
+"w": 45,
+"fonts": [
+".HiraKakuInterface-W7"
+],
+"h": 32
+},
+"lad/ko_today_400": {
+"lines": 1,
+"id": "lad/ko_today_400",
+"w": 42,
+"fonts": [
+"AppleSDGothicNeo-Regular"
+],
+"h": 32
+},
+"lad/ko_today_500": {
+"lines": 1,
+"id": "lad/ko_today_500",
+"w": 42,
+"fonts": [
+"AppleSDGothicNeo-Medium"
+],
+"h": 32
+},
+"lad/ko_today_600": {
+"lines": 1,
+"id": "lad/ko_today_600",
+"w": 42,
+"fonts": [
+"AppleSDGothicNeo-SemiBold"
+],
+"h": 32
+},
+"lad/ko_today_700": {
+"lines": 1,
+"id": "lad/ko_today_700",
+"w": 42,
+"fonts": [
+"AppleSDGothicNeo-Bold"
+],
+"h": 32
+},
+"lad/ko_today_800": {
+"lines": 1,
+"id": "lad/ko_today_800",
+"w": 42,
+"fonts": [
+"AppleSDGothicNeo-Bold"
+],
+"h": 32
+},
+"lad/ko_rounded_400": {
+"lines": 1,
+"id": "lad/ko_rounded_400",
+"w": 42,
+"fonts": [
+".AppleSDGothicNeoI-Regular"
+],
+"h": 32
+},
+"lad/ko_rounded_500": {
+"lines": 1,
+"id": "lad/ko_rounded_500",
+"w": 42,
+"fonts": [
+".AppleSDGothicNeoI-Medium"
+],
+"h": 32
+},
+"lad/ko_rounded_600": {
+"lines": 1,
+"id": "lad/ko_rounded_600",
+"w": 42,
+"fonts": [
+".AppleSDGothicNeoI-SemiBold"
+],
+"h": 32
+},
+"lad/ko_rounded_700": {
+"lines": 1,
+"id": "lad/ko_rounded_700",
+"w": 42,
+"fonts": [
+".AppleSDGothicNeoI-Bold"
+],
+"h": 32
+},
+"lad/ko_rounded_800": {
+"lines": 1,
+"id": "lad/ko_rounded_800",
+"w": 42,
+"fonts": [
+".AppleSDGothicNeoI-Bold"
+],
+"h": 32
+},
+"lad/zh-Hans_today_400": {
+"lines": 1,
+"id": "lad/zh-Hans_today_400",
+"w": 48,
+"fonts": [
+"PingFangSC-Regular"
+],
+"h": 32
+},
+"lad/zh-Hans_today_500": {
+"lines": 1,
+"id": "lad/zh-Hans_today_500",
+"w": 48,
+"fonts": [
+"PingFangSC-Medium"
+],
+"h": 32
+},
+"lad/zh-Hans_today_600": {
+"lines": 1,
+"id": "lad/zh-Hans_today_600",
+"w": 48,
+"fonts": [
+"PingFangSC-Semibold"
+],
+"h": 32
+},
+"lad/zh-Hans_today_700": {
+"lines": 1,
+"id": "lad/zh-Hans_today_700",
+"w": 48,
+"fonts": [
+"PingFangSC-Semibold"
+],
+"h": 32
+},
+"lad/zh-Hans_today_800": {
+"lines": 1,
+"id": "lad/zh-Hans_today_800",
+"w": 48,
+"fonts": [
+"PingFangSC-Semibold"
+],
+"h": 32
+},
+"lad/zh-Hans_rounded_400": {
+"lines": 1,
+"id": "lad/zh-Hans_rounded_400",
+"w": 46,
+"fonts": [
+".PingFangUIDisplaySC-Regular"
+],
+"h": 32
+},
+"lad/zh-Hans_rounded_500": {
+"lines": 1,
+"id": "lad/zh-Hans_rounded_500",
+"w": 46,
+"fonts": [
+".PingFangUIDisplaySC-Medium"
+],
+"h": 32
+},
+"lad/zh-Hans_rounded_600": {
+"lines": 1,
+"id": "lad/zh-Hans_rounded_600",
+"w": 46,
+"fonts": [
+".PingFangUIDisplaySC-Semibold"
+],
+"h": 32
+},
+"lad/zh-Hans_rounded_700": {
+"lines": 1,
+"id": "lad/zh-Hans_rounded_700",
+"w": 46,
+"fonts": [
+".PingFangUIDisplaySC-Bold"
+],
+"h": 32
+},
+"lad/zh-Hans_rounded_800": {
+"lines": 1,
+"id": "lad/zh-Hans_rounded_800",
+"w": 46,
+"fonts": [
+".PingFangUIDisplaySC-Heavy"
+],
+"h": 32
+},
+"dig/ru_rounded": {
+"lines": 1,
+"w": 95,
+"h": 34,
+"fonts": [
+".SFUIRounded-Bold",
+"AlloVariable-Regular_opsz1A0000_wght2BC0000_ROND"
+],
+"id": "dig/ru_rounded"
+},
+"dig/ru_roundedonly": {
+"lines": 1,
+"w": 100,
+"h": 34,
+"fonts": [
+".AppleSystemUIFontRounded-Bold"
+],
+"id": "dig/ru_roundedonly"
+},
+"dig/ar_rounded": {
+"lines": 1,
+"w": 175,
+"h": 34,
+"fonts": [
+".SFArabicRounded-Bold",
+"AlloVariable-Regular_opsz1A0000_wght2BC0000_ROND"
+],
+"id": "dig/ar_rounded"
+},
+"dig/ar_roundedonly": {
+"lines": 1,
+"w": 180,
+"h": 34,
+"fonts": [
+".SFArabicRounded-Bold",
+".AppleSystemUIFontRounded-Bold"
+],
+"id": "dig/ar_roundedonly"
+},
+"dig/hi_rounded": {
+"lines": 1,
+"w": 116,
+"h": 34,
+"fonts": [
+".SFDevanagari-Bold",
+"AlloVariable-Regular_opsz1A0000_wght2BC0000_ROND"
+],
+"id": "dig/hi_rounded"
+},
+"dig/hi_roundedonly": {
+"lines": 1,
+"w": 120,
+"h": 34,
+"fonts": [
+".SFDevanagari-Bold",
+".AppleSystemUIFontRounded-Bold"
+],
+"id": "dig/hi_roundedonly"
+},
+"dig/ja_rounded": {
+"lines": 1,
+"w": 129,
+"h": 34,
+"fonts": [
+"AlloVariable-Regular_opsz1A0000_wght2BC0000_ROND",
+".HiraKakuInterface-W6"
+],
+"id": "dig/ja_rounded"
+},
+"dig/ja_roundedonly": {
+"lines": 1,
+"w": 136,
+"h": 34,
+"fonts": [
+".AppleSystemUIFontRounded-Bold",
+".HiraKakuInterface-W6"
+],
+"id": "dig/ja_roundedonly"
+},
+"dig/ko_rounded": {
+"lines": 1,
+"w": 156,
+"h": 34,
+"fonts": [
+".AppleSDGothicNeoI-Bold",
+"AlloVariable-Regular_opsz1A0000_wght2BC0000_ROND"
+],
+"id": "dig/ko_rounded"
+},
+"dig/ko_roundedonly": {
+"lines": 1,
+"w": 161,
+"h": 34,
+"fonts": [
+".AppleSDGothicNeoI-Bold",
+".AppleSystemUIFontRounded-Bold"
+],
+"id": "dig/ko_roundedonly"
+},
+"dig/zh-Hant_rounded": {
+"lines": 1,
+"w": 160,
+"h": 34,
+"fonts": [
+".PingFangUIDisplayTC-Bold",
+"AlloVariable-Regular_opsz1A0000_wght2BC0000_ROND"
+],
+"id": "dig/zh-Hant_rounded"
+},
+"dig/zh-Hant_roundedonly": {
+"lines": 1,
+"w": 168,
+"h": 34,
+"fonts": [
+".PingFangUIDisplayTC-Bold",
+".AppleSystemUIFontRounded-Bold"
+],
+"id": "dig/zh-Hant_roundedonly"
+},
+"dig/clock_rounded": {
+"lines": 1,
+"w": 114,
+"h": 58,
+"fonts": [
+"AlloVariable-DisplayExtraBold"
+],
+"id": "dig/clock_rounded"
+},
+"dig/clockar_rounded": {
+"lines": 1,
+"w": 197,
+"h": 58,
+"fonts": [
+".SFArabicRounded-Heavy",
+"AlloVariable-DisplayExtraBold"
+],
+"id": "dig/clockar_rounded"
+},
+"dig/clock_roundedonly": {
+"lines": 1,
+"w": 128,
+"h": 58,
+"fonts": [
+".AppleSystemUIFontRounded-Heavy"
+],
+"id": "dig/clock_roundedonly"
+},
+"dig/clockar_roundedonly": {
+"lines": 1,
+"w": 211,
+"h": 58,
+"fonts": [
+".SFArabicRounded-Heavy",
+".AppleSystemUIFontRounded-Heavy"
+],
+"id": "dig/clockar_roundedonly"
+},
+"wm/ru_400": {
+"h": 22,
+"id": "wm/ru_400",
+"w": 67,
+"fonts": [
+".SFUIRounded-Regular"
+],
+"lines": 1
+},
+"wm/ru_500": {
+"h": 22,
+"id": "wm/ru_500",
+"w": 69,
+"fonts": [
+".SFUIRounded-Medium"
+],
+"lines": 1
+},
+"wm/ru_600": {
+"h": 22,
+"id": "wm/ru_600",
+"w": 70,
+"fonts": [
+".SFUIRounded-Semibold"
+],
+"lines": 1
+},
+"wm/ru_700": {
+"h": 22,
+"id": "wm/ru_700",
+"w": 72,
+"fonts": [
+".SFUIRounded-Bold"
+],
+"lines": 1
+},
+"wm/ru_800": {
+"h": 22,
+"id": "wm/ru_800",
+"w": 75,
+"fonts": [
+".SFUIRounded-Heavy"
+],
+"lines": 1
+},
+"wm/uk_400": {
+"h": 22,
+"id": "wm/uk_400",
+"w": 71,
+"fonts": [
+".SFUIRounded-Regular"
+],
+"lines": 1
+},
+"wm/uk_500": {
+"h": 22,
+"id": "wm/uk_500",
+"w": 73,
+"fonts": [
+".SFUIRounded-Medium"
+],
+"lines": 1
+},
+"wm/uk_600": {
+"h": 22,
+"id": "wm/uk_600",
+"w": 75,
+"fonts": [
+".SFUIRounded-Semibold"
+],
+"lines": 1
+},
+"wm/uk_700": {
+"h": 22,
+"id": "wm/uk_700",
+"w": 77,
+"fonts": [
+".SFUIRounded-Bold"
+],
+"lines": 1
+},
+"wm/uk_800": {
+"h": 22,
+"id": "wm/uk_800",
+"w": 80,
+"fonts": [
+".SFUIRounded-Heavy"
+],
+"lines": 1
+},
+"wm/el_400": {
+"h": 22,
+"id": "wm/el_400",
+"w": 60,
+"fonts": [
+".SFUIRounded-Regular"
+],
+"lines": 1
+},
+"wm/el_500": {
+"h": 22,
+"id": "wm/el_500",
+"w": 61,
+"fonts": [
+".SFUIRounded-Medium"
+],
+"lines": 1
+},
+"wm/el_600": {
+"h": 22,
+"id": "wm/el_600",
+"w": 63,
+"fonts": [
+".SFUIRounded-Semibold"
+],
+"lines": 1
+},
+"wm/el_700": {
+"h": 22,
+"id": "wm/el_700",
+"w": 65,
+"fonts": [
+".SFUIRounded-Bold"
+],
+"lines": 1
+},
+"wm/el_800": {
+"h": 22,
+"id": "wm/el_800",
+"w": 67,
+"fonts": [
+".SFUIRounded-Heavy"
+],
+"lines": 1
+},
+"wm/ar_400": {
+"h": 22,
+"id": "wm/ar_400",
+"w": 31,
+"fonts": [
+".SFArabicRounded-Regular"
+],
+"lines": 1
+},
+"wm/ar_500": {
+"h": 22,
+"id": "wm/ar_500",
+"w": 32,
+"fonts": [
+".SFArabicRounded-Medium"
+],
+"lines": 1
+},
+"wm/ar_600": {
+"h": 22,
+"id": "wm/ar_600",
+"w": 34,
+"fonts": [
+".SFArabicRounded-Semibold"
+],
+"lines": 1
+},
+"wm/ar_700": {
+"h": 22,
+"id": "wm/ar_700",
+"w": 35,
+"fonts": [
+".SFArabicRounded-Bold"
+],
+"lines": 1
+},
+"wm/ar_800": {
+"h": 22,
+"id": "wm/ar_800",
+"w": 36,
+"fonts": [
+".SFArabicRounded-Heavy"
+],
+"lines": 1
+},
+"wm/ur_400": {
+"h": 22,
+"id": "wm/ur_400",
+"w": 18,
+"fonts": [
+".NotoNastaliqUrduUI"
+],
+"lines": 1
+},
+"wm/ur_500": {
+"h": 22,
+"id": "wm/ur_500",
+"w": 18,
+"fonts": [
+".NotoNastaliqUrduUI-Bold"
+],
+"lines": 1
+},
+"wm/ur_600": {
+"h": 22,
+"id": "wm/ur_600",
+"w": 18,
+"fonts": [
+".NotoNastaliqUrduUI-Bold"
+],
+"lines": 1
+},
+"wm/ur_700": {
+"h": 22,
+"id": "wm/ur_700",
+"w": 18,
+"fonts": [
+".NotoNastaliqUrduUI-Bold"
+],
+"lines": 1
+},
+"wm/ur_800": {
+"h": 22,
+"id": "wm/ur_800",
+"w": 18,
+"fonts": [
+".NotoNastaliqUrduUI-Bold"
+],
+"lines": 1
+},
+"wm/th_400": {
+"h": 22,
+"id": "wm/th_400",
+"w": 30,
+"fonts": [
+".ThonburiUI-Regular"
+],
+"lines": 1
+},
+"wm/th_500": {
+"h": 22,
+"id": "wm/th_500",
+"w": 30,
+"fonts": [
+".ThonburiUI-Bold"
+],
+"lines": 1
+},
+"wm/th_600": {
+"h": 22,
+"id": "wm/th_600",
+"w": 30,
+"fonts": [
+".ThonburiUI-Bold"
+],
+"lines": 1
+},
+"wm/th_700": {
+"h": 22,
+"id": "wm/th_700",
+"w": 30,
+"fonts": [
+".ThonburiUI-Bold"
+],
+"lines": 1
+},
+"wm/th_800": {
+"h": 22,
+"id": "wm/th_800",
+"w": 30,
+"fonts": [
+".ThonburiUI-Bold"
+],
+"lines": 1
+},
+"wm/hi_400": {
+"h": 22,
+"id": "wm/hi_400",
+"w": 29,
+"fonts": [
+".SFDevanagari-Regular"
+],
+"lines": 1
+},
+"wm/hi_500": {
+"h": 22,
+"id": "wm/hi_500",
+"w": 30,
+"fonts": [
+".SFDevanagari-Medium"
+],
+"lines": 1
+},
+"wm/hi_600": {
+"h": 22,
+"id": "wm/hi_600",
+"w": 30,
+"fonts": [
+".SFDevanagari-Semibold"
+],
+"lines": 1
+},
+"wm/hi_700": {
+"h": 22,
+"id": "wm/hi_700",
+"w": 31,
+"fonts": [
+".SFDevanagari-Bold"
+],
+"lines": 1
+},
+"wm/hi_800": {
+"h": 22,
+"id": "wm/hi_800",
+"w": 32,
+"fonts": [
+".SFDevanagari-Heavy"
+],
+"lines": 1
+},
+"wm/mr_400": {
+"h": 22,
+"id": "wm/mr_400",
+"w": 29,
+"fonts": [
+".SFDevanagari-Regular"
+],
+"lines": 1
+},
+"wm/mr_500": {
+"h": 22,
+"id": "wm/mr_500",
+"w": 30,
+"fonts": [
+".SFDevanagari-Medium"
+],
+"lines": 1
+},
+"wm/mr_600": {
+"h": 22,
+"id": "wm/mr_600",
+"w": 30,
+"fonts": [
+".SFDevanagari-Semibold"
+],
+"lines": 1
+},
+"wm/mr_700": {
+"h": 22,
+"id": "wm/mr_700",
+"w": 31,
+"fonts": [
+".SFDevanagari-Bold"
+],
+"lines": 1
+},
+"wm/mr_800": {
+"h": 22,
+"id": "wm/mr_800",
+"w": 32,
+"fonts": [
+".SFDevanagari-Heavy"
+],
+"lines": 1
+},
+"wm/bn_400": {
+"h": 22,
+"id": "wm/bn_400",
+"w": 33,
+"fonts": [
+".SFBangla-Regular"
+],
+"lines": 1
+},
+"wm/bn_500": {
+"h": 22,
+"id": "wm/bn_500",
+"w": 34,
+"fonts": [
+".SFBangla-Medium"
+],
+"lines": 1
+},
+"wm/bn_600": {
+"h": 22,
+"id": "wm/bn_600",
+"w": 35,
+"fonts": [
+".SFBangla-Semibold"
+],
+"lines": 1
+},
+"wm/bn_700": {
+"h": 22,
+"id": "wm/bn_700",
+"w": 36,
+"fonts": [
+".SFBangla-Bold"
+],
+"lines": 1
+},
+"wm/bn_800": {
+"h": 22,
+"id": "wm/bn_800",
+"w": 37,
+"fonts": [
+".SFBangla-Heavy"
+],
+"lines": 1
+},
+"wm/gu_400": {
+"h": 22,
+"id": "wm/gu_400",
+"w": 32,
+"fonts": [
+".SFGujarati-Regular"
+],
+"lines": 1
+},
+"wm/gu_500": {
+"h": 22,
+"id": "wm/gu_500",
+"w": 32,
+"fonts": [
+".SFGujarati-Medium"
+],
+"lines": 1
+},
+"wm/gu_600": {
+"h": 22,
+"id": "wm/gu_600",
+"w": 33,
+"fonts": [
+".SFGujarati-Semibold"
+],
+"lines": 1
+},
+"wm/gu_700": {
+"h": 22,
+"id": "wm/gu_700",
+"w": 34,
+"fonts": [
+".SFGujarati-Bold"
+],
+"lines": 1
+},
+"wm/gu_800": {
+"h": 22,
+"id": "wm/gu_800",
+"w": 35,
+"fonts": [
+".SFGujarati-Heavy"
+],
+"lines": 1
+},
+"wm/pa_400": {
+"h": 22,
+"id": "wm/pa_400",
+"w": 25,
+"fonts": [
+".SFGurmukhi-Regular"
+],
+"lines": 1
+},
+"wm/pa_500": {
+"h": 22,
+"id": "wm/pa_500",
+"w": 25,
+"fonts": [
+".SFGurmukhi-Medium"
+],
+"lines": 1
+},
+"wm/pa_600": {
+"h": 22,
+"id": "wm/pa_600",
+"w": 26,
+"fonts": [
+".SFGurmukhi-Semibold"
+],
+"lines": 1
+},
+"wm/pa_700": {
+"h": 22,
+"id": "wm/pa_700",
+"w": 26,
+"fonts": [
+".SFGurmukhi-Bold"
+],
+"lines": 1
+},
+"wm/pa_800": {
+"h": 22,
+"id": "wm/pa_800",
+"w": 27,
+"fonts": [
+".SFGurmukhi-Heavy"
+],
+"lines": 1
+},
+"wm/or_400": {
+"h": 22,
+"id": "wm/or_400",
+"w": 32,
+"fonts": [
+".SFOdia-Regular"
+],
+"lines": 1
+},
+"wm/or_500": {
+"h": 22,
+"id": "wm/or_500",
+"w": 33,
+"fonts": [
+".SFOdia-Medium"
+],
+"lines": 1
+},
+"wm/or_600": {
+"h": 22,
+"id": "wm/or_600",
+"w": 33,
+"fonts": [
+".SFOdia-Semibold"
+],
+"lines": 1
+},
+"wm/or_700": {
+"h": 22,
+"id": "wm/or_700",
+"w": 34,
+"fonts": [
+".SFOdia-Bold"
+],
+"lines": 1
+},
+"wm/or_800": {
+"h": 22,
+"id": "wm/or_800",
+"w": 35,
+"fonts": [
+".SFOdia-Heavy"
+],
+"lines": 1
+},
+"wm/ta_400": {
+"h": 22,
+"id": "wm/ta_400",
+"w": 48,
+"fonts": [
+".SFTamil-Regular"
+],
+"lines": 1
+},
+"wm/ta_500": {
+"h": 22,
+"id": "wm/ta_500",
+"w": 49,
+"fonts": [
+".SFTamil-Medium"
+],
+"lines": 1
+},
+"wm/ta_600": {
+"h": 22,
+"id": "wm/ta_600",
+"w": 50,
+"fonts": [
+".SFTamil-Semibold"
+],
+"lines": 1
+},
+"wm/ta_700": {
+"h": 22,
+"id": "wm/ta_700",
+"w": 52,
+"fonts": [
+".SFTamil-Bold"
+],
+"lines": 1
+},
+"wm/ta_800": {
+"h": 22,
+"id": "wm/ta_800",
+"w": 54,
+"fonts": [
+".SFTamil-Heavy"
+],
+"lines": 1
+},
+"wm/te_400": {
+"h": 22,
+"id": "wm/te_400",
+"w": 53,
+"fonts": [
+".SFTelugu-Regular"
+],
+"lines": 1
+},
+"wm/te_500": {
+"h": 22,
+"id": "wm/te_500",
+"w": 53,
+"fonts": [
+".SFTelugu-Medium"
+],
+"lines": 1
+},
+"wm/te_600": {
+"h": 22,
+"id": "wm/te_600",
+"w": 54,
+"fonts": [
+".SFTelugu-Semibold"
+],
+"lines": 1
+},
+"wm/te_700": {
+"h": 22,
+"id": "wm/te_700",
+"w": 54,
+"fonts": [
+".SFTelugu-Bold"
+],
+"lines": 1
+},
+"wm/te_800": {
+"h": 22,
+"id": "wm/te_800",
+"w": 55,
+"fonts": [
+".SFTelugu-Heavy"
+],
+"lines": 1
+},
+"wm/kn_400": {
+"h": 22,
+"id": "wm/kn_400",
+"w": 46,
+"fonts": [
+".SFKannada-Regular"
+],
+"lines": 1
+},
+"wm/kn_500": {
+"h": 22,
+"id": "wm/kn_500",
+"w": 47,
+"fonts": [
+".SFKannada-Medium"
+],
+"lines": 1
+},
+"wm/kn_600": {
+"h": 22,
+"id": "wm/kn_600",
+"w": 47,
+"fonts": [
+".SFKannada-Semibold"
+],
+"lines": 1
+},
+"wm/kn_700": {
+"h": 22,
+"id": "wm/kn_700",
+"w": 48,
+"fonts": [
+".SFKannada-Bold"
+],
+"lines": 1
+},
+"wm/kn_800": {
+"h": 22,
+"id": "wm/kn_800",
+"w": 49,
+"fonts": [
+".SFKannada-Heavy"
+],
+"lines": 1
+},
+"wm/ml_400": {
+"h": 22,
+"id": "wm/ml_400",
+"w": 33,
+"fonts": [
+".SFMalayalam-Regular"
+],
+"lines": 1
+},
+"wm/ml_500": {
+"h": 22,
+"id": "wm/ml_500",
+"w": 33,
+"fonts": [
+".SFMalayalam-Medium"
+],
+"lines": 1
+},
+"wm/ml_600": {
+"h": 22,
+"id": "wm/ml_600",
+"w": 33,
+"fonts": [
+".SFMalayalam-Semibold"
+],
+"lines": 1
+},
+"wm/ml_700": {
+"h": 22,
+"id": "wm/ml_700",
+"w": 33,
+"fonts": [
+".SFMalayalam-Bold"
+],
+"lines": 1
+},
+"wm/ml_800": {
+"h": 22,
+"id": "wm/ml_800",
+"w": 33,
+"fonts": [
+".SFMalayalam-Heavy"
+],
+"lines": 1
+},
+"wm/ja_400": {
+"h": 22,
+"id": "wm/ja_400",
+"w": 32,
+"fonts": [
+".HiraKakuInterface-W4"
+],
+"lines": 1
+},
+"wm/ja_500": {
+"h": 22,
+"id": "wm/ja_500",
+"w": 32,
+"fonts": [
+".HiraKakuInterface-W5"
+],
+"lines": 1
+},
+"wm/ja_600": {
+"h": 22,
+"id": "wm/ja_600",
+"w": 32,
+"fonts": [
+".HiraKakuInterface-W6"
+],
+"lines": 1
+},
+"wm/ja_700": {
+"h": 22,
+"id": "wm/ja_700",
+"w": 32,
+"fonts": [
+".HiraKakuInterface-W6"
+],
+"lines": 1
+},
+"wm/ja_800": {
+"h": 22,
+"id": "wm/ja_800",
+"w": 32,
+"fonts": [
+".HiraKakuInterface-W7"
+],
+"lines": 1
+},
+"wm/ko_400": {
+"h": 22,
+"id": "wm/ko_400",
+"w": 30,
+"fonts": [
+".AppleSDGothicNeoI-Regular"
+],
+"lines": 1
+},
+"wm/ko_500": {
+"h": 22,
+"id": "wm/ko_500",
+"w": 30,
+"fonts": [
+".AppleSDGothicNeoI-Medium"
+],
+"lines": 1
+},
+"wm/ko_600": {
+"h": 22,
+"id": "wm/ko_600",
+"w": 30,
+"fonts": [
+".AppleSDGothicNeoI-SemiBold"
+],
+"lines": 1
+},
+"wm/ko_700": {
+"h": 22,
+"id": "wm/ko_700",
+"w": 30,
+"fonts": [
+".AppleSDGothicNeoI-Bold"
+],
+"lines": 1
+},
+"wm/ko_800": {
+"h": 22,
+"id": "wm/ko_800",
+"w": 30,
+"fonts": [
+".AppleSDGothicNeoI-Bold"
+],
+"lines": 1
+},
+"wm/zh-Hans_400": {
+"h": 22,
+"id": "wm/zh-Hans_400",
+"w": 34,
+"fonts": [
+".PingFangUITextSC-Regular"
+],
+"lines": 1
+},
+"wm/zh-Hans_500": {
+"h": 22,
+"id": "wm/zh-Hans_500",
+"w": 34,
+"fonts": [
+".PingFangUITextSC-Medium"
+],
+"lines": 1
+},
+"wm/zh-Hans_600": {
+"h": 22,
+"id": "wm/zh-Hans_600",
+"w": 34,
+"fonts": [
+".PingFangUITextSC-Semibold"
+],
+"lines": 1
+},
+"wm/zh-Hans_700": {
+"h": 22,
+"id": "wm/zh-Hans_700",
+"w": 34,
+"fonts": [
+".PingFangUITextSC-Bold"
+],
+"lines": 1
+},
+"wm/zh-Hans_800": {
+"h": 22,
+"id": "wm/zh-Hans_800",
+"w": 34,
+"fonts": [
+".PingFangUITextSC-Heavy"
+],
+"lines": 1
+},
+"wm/zh-Hant_400": {
+"h": 22,
+"id": "wm/zh-Hant_400",
+"w": 34,
+"fonts": [
+".PingFangUITextTC-Regular"
+],
+"lines": 1
+},
+"wm/zh-Hant_500": {
+"h": 22,
+"id": "wm/zh-Hant_500",
+"w": 34,
+"fonts": [
+".PingFangUITextTC-Medium"
+],
+"lines": 1
+},
+"wm/zh-Hant_600": {
+"h": 22,
+"id": "wm/zh-Hant_600",
+"w": 34,
+"fonts": [
+".PingFangUITextTC-Semibold"
+],
+"lines": 1
+},
+"wm/zh-Hant_700": {
+"h": 22,
+"id": "wm/zh-Hant_700",
+"w": 34,
+"fonts": [
+".PingFangUITextTC-Bold"
+],
+"lines": 1
+},
+"wm/zh-Hant_800": {
+"h": 22,
+"id": "wm/zh-Hant_800",
+"w": 34,
+"fonts": [
+".PingFangUITextTC-Heavy"
+],
+"lines": 1
+},
+"ru/hdate": {
+"w": 139,
+"fonts": [
+".SFUIRounded-Medium",
+"AlloVariable-Regular_opszF0000_wght1F40000_ROND"
+],
+"id": "ru/hdate",
+"lines": 1,
+"h": 18
+},
+"ru/htitle": {
+"w": 175,
+"fonts": [
+".SFUIRounded-Heavy"
+],
+"id": "ru/htitle",
+"lines": 1,
+"h": 48
+},
+"ru/hchip": {
+"w": 216,
+"fonts": [
+"AlloVariable-SemiBold",
+".SFUIRounded-Semibold"
+],
+"id": "ru/hchip",
+"lines": 1,
+"h": 18
+},
+"ru/hpack": {
+"w": 183,
+"fonts": [
+".SFUIRounded-Bold",
+"AlloVariable-Regular_opsz160000_wght2BC0000_ROND"
+],
+"id": "ru/hpack",
+"lines": 1,
+"h": 26
+},
+"ru/hdue": {
+"w": 61,
+"fonts": [
+".SFUIRounded-Bold",
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+],
+"id": "ru/hdue",
+"lines": 1,
+"h": 20
+},
+"ru/hbtn": {
+"w": 169,
+"fonts": [
+".SFUIRounded-Semibold",
+"AlloVariable-Regular_opsz110000_wght2580000_ROND"
+],
+"id": "ru/hbtn",
+"lines": 1,
+"h": 22
+},
+"ru/hblock": {
+"w": 284,
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+".SFUIRounded-Semibold",
+"AlloVariable-Regular_opsz100000_wght_ROND",
+".SFUIRounded-Regular"
+],
+"id": "ru/hblock",
+"lines": 2,
+"h": 44
+},
+"ru/hd0": {
+"w": 18,
+"fonts": [
+".SFUIRounded-Semibold"
+],
+"id": "ru/hd0",
+"lines": 1,
+"h": 14
+},
+"ru/hd1": {
+"w": 19,
+"fonts": [
+".SFUIRounded-Semibold"
+],
+"id": "ru/hd1",
+"lines": 1,
+"h": 14
+},
+"ru/hd2": {
+"w": 17,
+"fonts": [
+".SFUIRounded-Bold"
+],
+"id": "ru/hd2",
+"lines": 1,
+"h": 14
+},
+"ru/hd3": {
+"w": 18,
+"fonts": [
+".SFUIRounded-Semibold"
+],
+"id": "ru/hd3",
+"lines": 1,
+"h": 14
+},
+"ru/hd4": {
+"w": 17,
+"fonts": [
+".SFUIRounded-Semibold"
+],
+"id": "ru/hd4",
+"lines": 1,
+"h": 14
+},
+"ru/hd5": {
+"w": 17,
+"fonts": [
+".SFUIRounded-Semibold"
+],
+"id": "ru/hd5",
+"lines": 1,
+"h": 14
+},
+"ru/hd6": {
+"w": 18,
+"fonts": [
+".SFUIRounded-Semibold"
+],
+"id": "ru/hd6",
+"lines": 1,
+"h": 14
+},
+"ru/stitle": {
+"id": "ru/stitle",
+"w": 226,
+"h": 48,
+"fonts": [
+".SFUIRounded-Heavy"
+],
+"lines": 1
+},
+"ru/severy": {
+"id": "ru/severy",
+"w": 105,
+"h": 18,
+"fonts": [
+".SFUIRounded-Semibold",
+"AlloVariable-SemiBold"
+],
+"lines": 1
+},
+"ru/sclock": {
+"id": "ru/sclock",
+"w": 144,
+"h": 58,
+"fonts": [
+"AlloVariable-DisplayExtraBold"
+],
+"lines": 1
+},
+"ru/ssec0": {
+"id": "ru/ssec0",
+"w": 124,
+"h": 16,
+"fonts": [
+".SFUIRounded-Bold"
+],
+"lines": 1
+},
+"ru/ssec1": {
+"id": "ru/ssec1",
+"w": 161,
+"h": 16,
+"fonts": [
+".SFUIRounded-Bold",
+"AlloVariable-Regular_opszC0000_wght2BC0000_ROND"
+],
+"lines": 1
+},
+"ru/ssec2": {
+"id": "ru/ssec2",
+"w": 64,
+"h": 16,
+"fonts": [
+".SFUIRounded-Bold"
+],
+"lines": 1
+},
+"ru/ssec3": {
+"id": "ru/ssec3",
+"w": 226,
+"h": 16,
+"fonts": [
+".SFUIRounded-Bold",
+"AlloVariable-Regular_opszC0000_wght2BC0000_ROND"
+],
+"lines": 1
+},
+"ru/ssec4": {
+"id": "ru/ssec4",
+"w": 34,
+"h": 16,
+"fonts": [
+".SFUIRounded-Bold"
+],
+"lines": 1
+},
+"ru/srul0": {
+"id": "ru/srul0",
+"w": 8,
+"h": 16,
+"fonts": [
+"AlloVariable-Regular_opszC0000_wght2580000_ROND"
+],
+"lines": 1
+},
+"ru/srul1": {
+"id": "ru/srul1",
+"w": 7,
+"h": 16,
+"fonts": [
+"AlloVariable-Regular_opszC0000_wght2580000_ROND"
+],
+"lines": 1
+},
+"ru/srul2": {
+"id": "ru/srul2",
+"w": 8,
+"h": 16,
+"fonts": [
+"AlloVariable-Regular_opszC0000_wght2BC0000_ROND"
+],
+"lines": 1
+},
+"ru/srul3": {
+"id": "ru/srul3",
+"w": 8,
+"h": 16,
+"fonts": [
+"AlloVariable-Regular_opszC0000_wght2580000_ROND"
+],
+"lines": 1
+},
+"ru/srul4": {
+"id": "ru/srul4",
+"w": 13,
+"h": 16,
+"fonts": [
+"AlloVariable-Regular_opszC0000_wght2580000_ROND"
+],
+"lines": 1
+},
+"ru/sstep0": {
+"id": "ru/sstep0",
+"w": 52,
+"h": 20,
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+".SFUIRounded-Semibold"
+],
+"lines": 1
+},
+"ru/sstep1": {
+"id": "ru/sstep1",
+"w": 51,
+"h": 20,
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+".SFUIRounded-Semibold"
+],
+"lines": 1
+},
+"ru/sval0": {
+"id": "ru/sval0",
+"w": 114,
+"h": 18,
+"fonts": [
+".SFUIRounded-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"lines": 1
+},
+"ru/sval1": {
+"id": "ru/sval1",
+"w": 54,
+"h": 18,
+"fonts": [
+".SFUIRounded-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"lines": 1
+},
+"ru/sval2": {
+"id": "ru/sval2",
+"w": 58,
+"h": 18,
+"fonts": [
+".SFUIRounded-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"lines": 1
+},
+"ru/sval3": {
+"id": "ru/sval3",
+"w": 116,
+"h": 18,
+"fonts": [
+".SFUIRounded-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"lines": 1
+},
+"ru/sval4": {
+"id": "ru/sval4",
+"w": 98,
+"h": 18,
+"fonts": [
+".SFUIRounded-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"lines": 1
+},
+"ru/sapp0": {
+"id": "ru/sapp0",
+"w": 160,
+"h": 20,
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND",
+".SFUIRounded-Bold"
+],
+"lines": 1
+},
+"ru/sapp1": {
+"id": "ru/sapp1",
+"w": 154,
+"h": 18,
+"fonts": [
+".SFUIRounded-Regular",
+"AlloVariable-Regular"
+],
+"lines": 1
+},
+"ru/srow0": {
+"lines": 1,
+"h": 20,
+"id": "ru/srow0",
+"w": 170,
+"fonts": [
+".SFUIRounded-Bold",
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+]
+},
+"ru/srow1": {
+"lines": 2,
+"h": 40,
+"id": "ru/srow1",
+"w": 124,
+"fonts": [
+".SFUIRounded-Bold",
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+]
+},
+"ru/srow2": {
+"lines": 1,
+"h": 20,
+"id": "ru/srow2",
+"w": 109,
+"fonts": [
+".SFUIRounded-Bold",
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+]
+},
+"ru/srow3": {
+"lines": 1,
+"h": 20,
+"id": "ru/srow3",
+"w": 52,
+"fonts": [
+".SFUIRounded-Bold"
+]
+},
+"ru/srow4": {
+"lines": 1,
+"h": 20,
+"id": "ru/srow4",
+"w": 93,
+"fonts": [
+".SFUIRounded-Bold",
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+]
+},
+"ru/srow5": {
+"lines": 2,
+"h": 40,
+"id": "ru/srow5",
+"w": 210,
+"fonts": [
+".SFUIRounded-Bold",
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+]
+},
+"ru/srow6": {
+"lines": 1,
+"h": 20,
+"id": "ru/srow6",
+"w": 185,
+"fonts": [
+".SFUIRounded-Bold",
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+]
+},
+"ru/srow7": {
+"lines": 1,
+"h": 20,
+"id": "ru/srow7",
+"w": 73,
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+]
+},
+"ru/srow8": {
+"lines": 1,
+"h": 20,
+"id": "ru/srow8",
+"w": 42,
+"fonts": [
+".SFUIRounded-Bold"
+]
+},
+"ru/srow9": {
+"lines": 1,
+"h": 20,
+"id": "ru/srow9",
+"w": 150,
+"fonts": [
+".SFUIRounded-Bold",
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+]
+},
+"ru/srow10": {
+"lines": 1,
+"h": 20,
+"id": "ru/srow10",
+"w": 180,
+"fonts": [
+".SFUIRounded-Bold",
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+]
+},
+"ar/hdate": {
+"lines": 1,
+"w": 101,
+"h": 18,
+"id": "ar/hdate",
+"fonts": [
+".SFArabicRounded-Medium",
+"AlloVariable-Regular_opszF0000_wght1F40000_ROND"
+]
+},
+"ar/htitle": {
+"lines": 1,
+"w": 89,
+"h": 48,
+"id": "ar/htitle",
+"fonts": [
+".SFArabicRounded-Heavy"
+]
+},
+"ar/hchip": {
+"lines": 1,
+"w": 132,
+"h": 18,
+"id": "ar/hchip",
+"fonts": [
+".SFArabicRounded-Semibold",
+"AlloVariable-SemiBold"
+]
+},
+"ar/hpack": {
+"lines": 1,
+"w": 139,
+"h": 26,
+"id": "ar/hpack",
+"fonts": [
+"AlloVariable-Regular_opsz160000_wght2BC0000_ROND",
+".SFArabicRounded-Bold"
+]
+},
+"ar/hdue": {
+"lines": 1,
+"w": 110,
+"h": 20,
+"id": "ar/hdue",
+"fonts": [
+".SFArabicRounded-Bold",
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+]
+},
+"ar/hbtn": {
+"h": 22,
+"fonts": [
+"AlloVariable-Regular_opsz110000_wght2580000_ROND",
+".SFArabicRounded-Semibold"
+],
+"lines": 1,
+"w": 88,
+"id": "ar/hbtn"
+},
+"ar/hblock": {
+"h": 22,
+"fonts": [
+".SFArabicRounded-Regular",
+"AlloVariable-Regular_opsz100000_wght_ROND",
+".SFArabicRounded-Semibold",
+"AlloVariable-Regular_opsz100000_wght2580000_ROND"
+],
+"lines": 1,
+"w": 227,
+"id": "ar/hblock"
+},
+"ar/hd0": {
+"h": 14,
+"fonts": [
+".SFArabicRounded-Semibold"
+],
+"lines": 1,
+"w": 8,
+"id": "ar/hd0"
+},
+"ar/hd1": {
+"h": 14,
+"fonts": [
+".SFArabicRounded-Semibold"
+],
+"lines": 1,
+"w": 8,
+"id": "ar/hd1"
+},
+"ar/hd2": {
+"h": 14,
+"fonts": [
+".SFArabicRounded-Bold"
+],
+"lines": 1,
+"w": 11,
+"id": "ar/hd2"
+},
+"ar/hd3": {
+"h": 14,
+"fonts": [
+".SFArabicRounded-Semibold"
+],
+"lines": 1,
+"w": 5,
+"id": "ar/hd3"
+},
+"ar/hd4": {
+"h": 14,
+"fonts": [
+".SFArabicRounded-Semibold"
+],
+"lines": 1,
+"w": 8,
+"id": "ar/hd4"
+},
+"ar/hd5": {
+"h": 14,
+"fonts": [
+".SFArabicRounded-Semibold"
+],
+"lines": 1,
+"w": 8,
+"id": "ar/hd5"
+},
+"ar/hd6": {
+"h": 14,
+"fonts": [
+".SFArabicRounded-Semibold"
+],
+"lines": 1,
+"w": 13,
+"id": "ar/hd6"
+},
+"ar/stitle": {
+"fonts": [
+".SFArabicRounded-Heavy"
+],
+"lines": 1,
+"id": "ar/stitle",
+"w": 179,
+"h": 48
+},
+"ar/severy": {
+"fonts": [
+".SFArabicRounded-Semibold",
+"AlloVariable-SemiBold"
+],
+"lines": 1,
+"id": "ar/severy",
+"w": 81,
+"h": 18
+},
+"ar/sclock": {
+"fonts": [
+"AlloVariable-DisplayExtraBold"
+],
+"lines": 1,
+"id": "ar/sclock",
+"w": 114,
+"h": 58
+},
+"ar/smarker": {
+"fonts": [
+".SFArabicRounded-Bold"
+],
+"lines": 1,
+"id": "ar/smarker",
+"w": 26,
+"h": 24
+},
+"ar/ssec0": {
+"fonts": [
+".SFArabicRounded-Bold"
+],
+"lines": 1,
+"id": "ar/ssec0",
+"w": 34,
+"h": 16
+},
+"ar/ssec1": {
+"fonts": [
+".SFArabicRounded-Bold",
+"AlloVariable-Regular_opszC0000_wght2BC0000_ROND"
+],
+"lines": 1,
+"id": "ar/ssec1",
+"w": 86,
+"h": 16
+},
+"ar/ssec2": {
+"fonts": [
+".SFArabicRounded-Bold"
+],
+"lines": 1,
+"id": "ar/ssec2",
+"w": 35,
+"h": 16
+},
+"ar/ssec3": {
+"fonts": [
+".SFArabicRounded-Bold",
+"AlloVariable-Regular_opszC0000_wght2BC0000_ROND"
+],
+"lines": 1,
+"id": "ar/ssec3",
+"w": 76,
+"h": 16
+},
+"ar/ssec4": {
+"fonts": [
+".SFArabicRounded-Bold"
+],
+"lines": 1,
+"id": "ar/ssec4",
+"w": 32,
+"h": 16
+},
+"ar/srul0": {
+"fonts": [
+".SFArabicRounded-Semibold",
+"AlloVariable-Regular_opszC0000_wght2580000_ROND"
+],
+"lines": 1,
+"id": "ar/srul0",
+"w": 26,
+"h": 16
+},
+"ar/srul1": {
+"fonts": [
+".SFArabicRounded-Semibold",
+"AlloVariable-Regular_opszC0000_wght2580000_ROND"
+],
+"lines": 1,
+"id": "ar/srul1",
+"w": 25,
+"h": 16
+},
+"ar/srul2": {
+"fonts": [
+".SFArabicRounded-Bold",
+"AlloVariable-Regular_opszC0000_wght2BC0000_ROND"
+],
+"lines": 1,
+"id": "ar/srul2",
+"w": 26,
+"h": 16
+},
+"ar/srul3": {
+"fonts": [
+".SFArabicRounded-Semibold",
+"AlloVariable-Regular_opszC0000_wght2580000_ROND"
+],
+"lines": 1,
+"id": "ar/srul3",
+"w": 26,
+"h": 16
+},
+"ar/srul4": {
+"fonts": [
+".SFArabicRounded-Semibold",
+"AlloVariable-Regular_opszC0000_wght2580000_ROND"
+],
+"lines": 1,
+"id": "ar/srul4",
+"w": 31,
+"h": 16
+},
+"ar/sstep0": {
+"fonts": [
+".SFArabicRounded-Semibold",
+"AlloVariable-Regular_opsz100000_wght2580000_ROND"
+],
+"lines": 1,
+"id": "ar/sstep0",
+"w": 30,
+"h": 20
+},
+"ar/sstep1": {
+"fonts": [
+".SFArabicRounded-Semibold",
+"AlloVariable-Regular_opsz100000_wght2580000_ROND"
+],
+"lines": 1,
+"id": "ar/sstep1",
+"w": 48,
+"h": 20
+},
+"ar/sval0": {
+"fonts": [
+"AlloVariable-Regular_opszF0000_wght_ROND",
+".SFArabicRounded-Regular"
+],
+"lines": 1,
+"id": "ar/sval0",
+"w": 83,
+"h": 18
+},
+"ar/sval1": {
+"fonts": [
+"AlloVariable-Regular_opszF0000_wght_ROND",
+".SFArabicRounded-Regular"
+],
+"lines": 1,
+"id": "ar/sval1",
+"w": 45,
+"h": 18
+},
+"ar/sval2": {
+"fonts": [
+".SFArabicRounded-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"lines": 1,
+"id": "ar/sval2",
+"w": 58,
+"h": 18
+},
+"ar/sval3": {
+"fonts": [
+".SFArabicRounded-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"lines": 1,
+"id": "ar/sval3",
+"w": 58,
+"h": 18
+},
+"ar/sval4": {
+"fonts": [
+"AlloVariable-Regular_opszF0000_wght_ROND",
+".SFArabicRounded-Regular"
+],
+"lines": 1,
+"id": "ar/sval4",
+"w": 74,
+"h": 18
+},
+"ar/sapp0": {
+"fonts": [
+".SFArabicRounded-Bold",
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+],
+"lines": 1,
+"id": "ar/sapp0",
+"w": 109,
+"h": 20
+},
+"ar/sapp1": {
+"fonts": [
+".SFArabicRounded-Regular",
+"AlloVariable-Regular"
+],
+"lines": 1,
+"id": "ar/sapp1",
+"w": 64,
+"h": 18
+},
+"ar/srow0": {
+"id": "ar/srow0",
+"w": 88,
+"fonts": [
+".SFArabicRounded-Bold",
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+],
+"h": 20,
+"lines": 1
+},
+"ar/srow1": {
+"id": "ar/srow1",
+"w": 113,
+"fonts": [
+".SFArabicRounded-Bold",
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+],
+"h": 20,
+"lines": 1
+},
+"ar/srow2": {
+"id": "ar/srow2",
+"w": 71,
+"fonts": [
+".SFArabicRounded-Bold",
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+],
+"h": 20,
+"lines": 1
+},
+"ar/srow3": {
+"id": "ar/srow3",
+"w": 51,
+"fonts": [
+".SFArabicRounded-Bold"
+],
+"h": 20,
+"lines": 1
+},
+"ar/srow4": {
+"id": "ar/srow4",
+"w": 68,
+"fonts": [
+".SFArabicRounded-Bold",
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+],
+"h": 20,
+"lines": 1
+},
+"ar/srow5": {
+"id": "ar/srow5",
+"w": 149,
+"fonts": [
+".SFArabicRounded-Bold",
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+],
+"h": 20,
+"lines": 1
+},
+"ar/srow6": {
+"id": "ar/srow6",
+"w": 96,
+"fonts": [
+".SFArabicRounded-Bold",
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+],
+"h": 20,
+"lines": 1
+},
+"ar/srow7": {
+"id": "ar/srow7",
+"w": 73,
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+],
+"h": 20,
+"lines": 1
+},
+"ar/srow8": {
+"id": "ar/srow8",
+"w": 33,
+"fonts": [
+".SFArabicRounded-Bold"
+],
+"h": 20,
+"lines": 1
+},
+"ar/srow9": {
+"id": "ar/srow9",
+"w": 84,
+"fonts": [
+".SFArabicRounded-Bold",
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+],
+"h": 20,
+"lines": 1
+},
+"ar/srow10": {
+"id": "ar/srow10",
+"w": 111,
+"fonts": [
+".SFArabicRounded-Bold",
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+],
+"h": 20,
+"lines": 1
+},
+"hi/hdate": {
+"id": "hi/hdate",
+"h": 18,
+"w": 107,
+"lines": 1,
+"fonts": [
+".SFDevanagari-Medium",
+"AlloVariable-Regular_opszF0000_wght1F40000_ROND"
+]
+},
+"hi/htitle": {
+"id": "hi/htitle",
+"h": 48,
+"w": 76,
+"lines": 1,
+"fonts": [
+".SFDevanagari-Heavy"
+]
+},
+"hi/hchip": {
+"id": "hi/hchip",
+"h": 18,
+"w": 142,
+"lines": 1,
+"fonts": [
+"AlloVariable-SemiBold",
+".SFDevanagari-Semibold"
+]
+},
+"hi/hpack": {
+"id": "hi/hpack",
+"h": 26,
+"w": 136,
+"lines": 1,
+"fonts": [
+"AlloVariable-Regular_opsz160000_wght2BC0000_ROND",
+".SFDevanagari-Bold"
+]
+},
+"hi/hdue": {
+"id": "hi/hdue",
+"h": 20,
+"fonts": [
+".SFDevanagari-Bold",
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+],
+"lines": 1,
+"w": 75
+},
+"hi/hbtn": {
+"id": "hi/hbtn",
+"h": 22,
+"fonts": [
+".SFDevanagari-Semibold",
+"AlloVariable-Regular_opsz110000_wght2580000_ROND"
+],
+"lines": 1,
+"w": 69
+},
+"hi/hblock": {
+"id": "hi/hblock",
+"h": 22,
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+".SFDevanagari-Semibold",
+"AlloVariable-Regular_opsz100000_wght_ROND",
+".SFDevanagari-Regular"
+],
+"lines": 1,
+"w": 192
+},
+"hi/hd0": {
+"id": "hi/hd0",
+"h": 14,
+"fonts": [
+".SFDevanagari-Semibold"
+],
+"lines": 1,
+"w": 15
+},
+"hi/hd1": {
+"id": "hi/hd1",
+"h": 14,
+"fonts": [
+".SFDevanagari-Semibold"
+],
+"lines": 1,
+"w": 18
+},
+"hi/hd2": {
+"id": "hi/hd2",
+"h": 14,
+"fonts": [
+".SFDevanagari-Bold"
+],
+"lines": 1,
+"w": 23
+},
+"hi/hd3": {
+"id": "hi/hd3",
+"h": 14,
+"fonts": [
+".SFDevanagari-Semibold"
+],
+"lines": 1,
+"w": 15
+},
+"hi/hd4": {
+"id": "hi/hd4",
+"h": 14,
+"fonts": [
+".SFDevanagari-Semibold"
+],
+"lines": 1,
+"w": 15
+},
+"hi/hd5": {
+"id": "hi/hd5",
+"h": 14,
+"fonts": [
+".SFDevanagari-Semibold"
+],
+"lines": 1,
+"w": 18
+},
+"hi/hd6": {
+"id": "hi/hd6",
+"h": 14,
+"fonts": [
+".SFDevanagari-Semibold"
+],
+"lines": 1,
+"w": 18
+},
+"hi/stitle": {
+"w": 107,
+"id": "hi/stitle",
+"h": 48,
+"fonts": [
+".SFDevanagari-Heavy"
+],
+"lines": 1
+},
+"hi/severy": {
+"w": 38,
+"id": "hi/severy",
+"h": 18,
+"fonts": [
+".SFDevanagari-Semibold",
+"AlloVariable-SemiBold"
+],
+"lines": 1
+},
+"hi/sclock": {
+"w": 114,
+"id": "hi/sclock",
+"h": 58,
+"fonts": [
+"AlloVariable-DisplayExtraBold"
+],
+"lines": 1
+},
+"hi/smarker": {
+"w": 12,
+"id": "hi/smarker",
+"h": 24,
+"fonts": [
+".SFDevanagari-Bold"
+],
+"lines": 1
+},
+"hi/ssec0": {
+"w": 40,
+"id": "hi/ssec0",
+"h": 16,
+"fonts": [
+".SFDevanagari-Bold"
+],
+"lines": 1
+},
+"hi/ssec1": {
+"w": 98,
+"id": "hi/ssec1",
+"h": 16,
+"fonts": [
+".SFDevanagari-Bold",
+"AlloVariable-Regular_opszC0000_wght2BC0000_ROND"
+],
+"lines": 1
+},
+"hi/ssec2": {
+"w": 28,
+"id": "hi/ssec2",
+"h": 16,
+"fonts": [
+".SFDevanagari-Bold"
+],
+"lines": 1
+},
+"hi/ssec3": {
+"w": 56,
+"id": "hi/ssec3",
+"h": 16,
+"fonts": [
+".SFDevanagari-Bold",
+"AlloVariable-Regular_opszC0000_wght2BC0000_ROND"
+],
+"lines": 1
+},
+"hi/ssec4": {
+"w": 18,
+"id": "hi/ssec4",
+"h": 16,
+"fonts": [
+".SFDevanagari-Bold"
+],
+"lines": 1
+},
+"hi/srul0": {
+"w": 18,
+"id": "hi/srul0",
+"h": 16,
+"fonts": [
+".SFDevanagari-Semibold",
+"AlloVariable-Regular_opszC0000_wght2580000_ROND"
+],
+"lines": 1
+},
+"hi/srul1": {
+"w": 18,
+"id": "hi/srul1",
+"h": 16,
+"fonts": [
+".SFDevanagari-Semibold",
+"AlloVariable-Regular_opszC0000_wght2580000_ROND"
+],
+"lines": 1
+},
+"hi/srul2": {
+"id": "hi/srul2",
+"fonts": [
+".SFDevanagari-Bold",
+"AlloVariable-Regular_opszC0000_wght2BC0000_ROND"
+],
+"h": 16,
+"w": 18,
+"lines": 1
+},
+"hi/srul3": {
+"id": "hi/srul3",
+"fonts": [
+".SFDevanagari-Semibold",
+"AlloVariable-Regular_opszC0000_wght2580000_ROND"
+],
+"h": 16,
+"w": 18,
+"lines": 1
+},
+"hi/srul4": {
+"id": "hi/srul4",
+"fonts": [
+".SFDevanagari-Semibold",
+"AlloVariable-Regular_opszC0000_wght2580000_ROND"
+],
+"h": 16,
+"w": 24,
+"lines": 1
+},
+"hi/sstep0": {
+"id": "hi/sstep0",
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+".SFDevanagari-Semibold"
+],
+"h": 20,
+"w": 53,
+"lines": 1
+},
+"hi/sstep1": {
+"id": "hi/sstep1",
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+".SFDevanagari-Semibold"
+],
+"h": 20,
+"w": 35,
+"lines": 1
+},
+"hi/sval0": {
+"id": "hi/sval0",
+"fonts": [
+".SFDevanagari-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"h": 18,
+"w": 76,
+"lines": 1
+},
+"hi/sval1": {
+"id": "hi/sval1",
+"fonts": [
+".SFDevanagari-Regular",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"h": 18,
+"w": 39,
+"lines": 1
+},
+"hi/sval2": {
+"id": "hi/sval2",
+"fonts": [
+"AlloVariable-Regular_opszF0000_wght_ROND",
+".SFDevanagari-Regular"
+],
+"h": 18,
+"w": 66,
+"lines": 1
+},
+"hi/sval3": {
+"id": "hi/sval3",
+"fonts": [
+"AlloVariable-Regular_opszF0000_wght_ROND",
+".SFDevanagari-Regular"
+],
+"h": 18,
+"w": 67,
+"lines": 1
+},
+"hi/sval4": {
+"id": "hi/sval4",
+"fonts": [
+"AlloVariable-Regular_opszF0000_wght_ROND",
+".SFDevanagari-Regular"
+],
+"h": 18,
+"w": 108,
+"lines": 1
+},
+"hi/sapp0": {
+"id": "hi/sapp0",
+"h": 20,
+"lines": 1,
+"w": 81,
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND",
+".SFDevanagari-Bold"
+]
+},
+"hi/sapp1": {
+"id": "hi/sapp1",
+"h": 18,
+"lines": 1,
+"w": 108,
+"fonts": [
+".SFDevanagari-Regular",
+"AlloVariable-Regular"
+]
+},
+"hi/srow0": {
+"fonts": [
+".SFDevanagari-Bold",
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+],
+"id": "hi/srow0",
+"w": 87,
+"h": 20,
+"lines": 1
+},
+"hi/srow1": {
+"fonts": [
+".SFDevanagari-Bold",
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+],
+"id": "hi/srow1",
+"w": 84,
+"h": 20,
+"lines": 1
+},
+"hi/srow2": {
+"fonts": [
+".SFDevanagari-Bold",
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+],
+"id": "hi/srow2",
+"w": 100,
+"h": 20,
+"lines": 1
+},
+"hi/srow3": {
+"fonts": [
+".SFDevanagari-Bold"
+],
+"id": "hi/srow3",
+"w": 40,
+"h": 20,
+"lines": 1
+},
+"hi/srow4": {
+"fonts": [
+".SFDevanagari-Bold",
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+],
+"id": "hi/srow4",
+"w": 78,
+"h": 20,
+"lines": 1
+},
+"hi/srow5": {
+"fonts": [
+".SFDevanagari-Bold",
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+],
+"id": "hi/srow5",
+"w": 117,
+"h": 20,
+"lines": 1
+},
+"hi/srow6": {
+"fonts": [
+".SFDevanagari-Bold",
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+],
+"id": "hi/srow6",
+"w": 88,
+"h": 20,
+"lines": 1
+},
+"hi/srow7": {
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+],
+"id": "hi/srow7",
+"w": 73,
+"h": 20,
+"lines": 1
+},
+"hi/srow8": {
+"fonts": [
+".SFDevanagari-Bold"
+],
+"id": "hi/srow8",
+"w": 30,
+"h": 20,
+"lines": 1
+},
+"hi/srow9": {
+"fonts": [
+".SFDevanagari-Bold",
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+],
+"id": "hi/srow9",
+"w": 123,
+"h": 20,
+"lines": 1
+},
+"hi/srow10": {
+"fonts": [
+".SFDevanagari-Bold",
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+],
+"id": "hi/srow10",
+"w": 80,
+"h": 20,
+"lines": 1
+},
+"ja/hdate": {
+"fonts": [
+"AlloVariable-Regular_opszF0000_wght1F40000_ROND",
+".HiraKakuInterface-W5"
+],
+"w": 101,
+"id": "ja/hdate",
+"h": 18,
+"lines": 1
+},
+"ja/htitle": {
+"fonts": [
+".HiraKakuInterface-W7"
+],
+"w": 77,
+"id": "ja/htitle",
+"h": 48,
+"lines": 1
+},
+"ja/hchip": {
+"fonts": [
+"AlloVariable-SemiBold",
+".HiraKakuInterface-W6"
+],
+"w": 127,
+"id": "ja/hchip",
+"h": 18,
+"lines": 1
+},
+"ja/hpack": {
+"fonts": [
+"AlloVariable-Regular_opsz160000_wght2BC0000_ROND",
+".HiraKakuInterface-W6"
+],
+"w": 169,
+"id": "ja/hpack",
+"h": 26,
+"lines": 1
+},
+"ja/hdue": {
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND",
+".HiraKakuInterface-W6"
+],
+"w": 81,
+"id": "ja/hdue",
+"h": 20,
+"lines": 1
+},
+"ja/hbtn": {
+"fonts": [
+"AlloVariable-Regular_opsz110000_wght2580000_ROND",
+".HiraKakuInterface-W6"
+],
+"w": 96,
+"id": "ja/hbtn",
+"h": 22,
+"lines": 1
+},
+"ja/hblock": {
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+".HiraKakuInterface-W6",
+".HiraKakuInterface-W4"
+],
+"w": 250,
+"id": "ja/hblock",
+"h": 22,
+"lines": 1
+},
+"ja/hd0": {
+"fonts": [
+".HiraKakuInterface-W6"
+],
+"w": 11,
+"id": "ja/hd0",
+"h": 14,
+"lines": 1
+},
+"ja/hd1": {
+"fonts": [
+".HiraKakuInterface-W6"
+],
+"w": 11,
+"id": "ja/hd1",
+"h": 14,
+"lines": 1
+},
+"ja/hd2": {
+"fonts": [
+".HiraKakuInterface-W6"
+],
+"w": 11,
+"id": "ja/hd2",
+"h": 14,
+"lines": 1
+},
+"ja/hd3": {
+"fonts": [
+".HiraKakuInterface-W6"
+],
+"w": 11,
+"id": "ja/hd3",
+"h": 14,
+"lines": 1
+},
+"ja/hd4": {
+"fonts": [
+".HiraKakuInterface-W6"
+],
+"w": 11,
+"id": "ja/hd4",
+"h": 14,
+"lines": 1
+},
+"ja/hd5": {
+"fonts": [
+".HiraKakuInterface-W6"
+],
+"w": 11,
+"id": "ja/hd5",
+"h": 14,
+"lines": 1
+},
+"ja/hd6": {
+"fonts": [
+".HiraKakuInterface-W6"
+],
+"w": 11,
+"id": "ja/hd6",
+"h": 14,
+"lines": 1
+},
+"ja/stitle": {
+"fonts": [
+".HiraKakuInterface-W7"
+],
+"w": 77,
+"h": 48,
+"id": "ja/stitle",
+"lines": 1
+},
+"ja/severy": {
+"fonts": [
+".HiraKakuInterface-W6"
+],
+"w": 27,
+"h": 18,
+"id": "ja/severy",
+"lines": 1
+},
+"ja/sclock": {
+"fonts": [
+"AlloVariable-DisplayExtraBold"
+],
+"w": 110,
+"h": 58,
+"id": "ja/sclock",
+"lines": 1
+},
+"ja/ssec0": {
+"fonts": [
+".HiraKakuInterface-W6"
+],
+"w": 72,
+"h": 16,
+"id": "ja/ssec0",
+"lines": 1
+},
+"ja/ssec1": {
+"fonts": [
+".HiraKakuInterface-W6"
+],
+"w": 120,
+"h": 16,
+"id": "ja/ssec1",
+"lines": 1
+},
+"ja/ssec2": {
+"fonts": [
+".HiraKakuInterface-W6"
+],
+"w": 60,
+"h": 16,
+"id": "ja/ssec2",
+"lines": 1
+},
+"ja/ssec3": {
+"fonts": [
+".HiraKakuInterface-W6"
+],
+"w": 84,
+"h": 16,
+"id": "ja/ssec3",
+"lines": 1
+},
+"ja/ssec4": {
+"fonts": [
+".HiraKakuInterface-W6"
+],
+"w": 36,
+"h": 16,
+"id": "ja/ssec4",
+"lines": 1
+},
+"ja/srul0": {
+"fonts": [
+"AlloVariable-Regular_opszC0000_wght2580000_ROND",
+".HiraKakuInterface-W6"
+],
+"w": 19,
+"h": 16,
+"id": "ja/srul0",
+"lines": 1
+},
+"ja/srul1": {
+"fonts": [
+"AlloVariable-Regular_opszC0000_wght2580000_ROND",
+".HiraKakuInterface-W6"
+],
+"w": 19,
+"h": 16,
+"id": "ja/srul1",
+"lines": 1
+},
+"ja/srul2": {
+"fonts": [
+"AlloVariable-Regular_opszC0000_wght2BC0000_ROND",
+".HiraKakuInterface-W6"
+],
+"w": 19,
+"h": 16,
+"id": "ja/srul2",
+"lines": 1
+},
+"ja/srul3": {
+"fonts": [
+"AlloVariable-Regular_opszC0000_wght2580000_ROND",
+".HiraKakuInterface-W6"
+],
+"w": 19,
+"h": 16,
+"id": "ja/srul3",
+"lines": 1
+},
+"ja/srul4": {
+"fonts": [
+"AlloVariable-Regular_opszC0000_wght2580000_ROND",
+".HiraKakuInterface-W6"
+],
+"w": 25,
+"h": 16,
+"id": "ja/srul4",
+"lines": 1
+},
+"ja/sstep0": {
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+".HiraKakuInterface-W6"
+],
+"w": 32,
+"h": 20,
+"id": "ja/sstep0",
+"lines": 1
+},
+"ja/sstep1": {
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2580000_ROND",
+".HiraKakuInterface-W6"
+],
+"w": 25,
+"h": 20,
+"id": "ja/sstep1",
+"lines": 1
+},
+"ja/sval0": {
+"fonts": [
+".HiraKakuInterface-W4",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 83,
+"h": 18,
+"id": "ja/sval0",
+"lines": 1
+},
+"ja/sval1": {
+"fonts": [
+"AlloVariable-Regular_opszF0000_wght_ROND",
+".HiraKakuInterface-W4"
+],
+"w": 43,
+"h": 18,
+"id": "ja/sval1",
+"lines": 1
+},
+"ja/sval2": {
+"fonts": [
+"AlloVariable-Regular_opszF0000_wght_ROND",
+".HiraKakuInterface-W4"
+],
+"w": 38,
+"h": 18,
+"id": "ja/sval2",
+"lines": 1
+},
+"ja/sval3": {
+"fonts": [
+".HiraKakuInterface-W4",
+"AlloVariable-Regular_opszF0000_wght_ROND"
+],
+"w": 52,
+"h": 18,
+"id": "ja/sval3",
+"lines": 1
+},
+"ja/sval4": {
+"fonts": [
+"AlloVariable-Regular_opszF0000_wght_ROND",
+".HiraKakuInterface-W4"
+],
+"w": 118,
+"h": 18,
+"id": "ja/sval4",
+"lines": 1
+},
+"ja/sapp0": {
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND",
+".HiraKakuInterface-W6"
+],
+"w": 131,
+"h": 20,
+"id": "ja/sapp0",
+"lines": 1
+},
+"ja/sapp1": {
+"fonts": [
+".HiraKakuInterface-W4"
+],
+"w": 79,
+"h": 18,
+"id": "ja/sapp1",
+"lines": 1
+},
+"ja/srow0": {
+"w": 135,
+"h": 20,
+"id": "ja/srow0",
+"fonts": [
+".HiraKakuInterface-W6"
+],
+"lines": 1
+},
+"ja/srow1": {
+"w": 124,
+"h": 40,
+"id": "ja/srow1",
+"fonts": [
+".HiraKakuInterface-W6"
+],
+"lines": 2
+},
+"ja/srow2": {
+"w": 75,
+"h": 20,
+"id": "ja/srow2",
+"fonts": [
+".HiraKakuInterface-W6"
+],
+"lines": 1
+},
+"ja/srow3": {
+"w": 30,
+"h": 20,
+"id": "ja/srow3",
+"fonts": [
+".HiraKakuInterface-W6"
+],
+"lines": 1
+},
+"ja/srow4": {
+"w": 45,
+"h": 20,
+"id": "ja/srow4",
+"fonts": [
+".HiraKakuInterface-W6"
+],
+"lines": 1
+},
+"ja/srow5": {
+"w": 90,
+"h": 20,
+"id": "ja/srow5",
+"fonts": [
+".HiraKakuInterface-W6"
+],
+"lines": 1
+},
+"ja/srow6": {
+"w": 120,
+"h": 20,
+"id": "ja/srow6",
+"fonts": [
+".HiraKakuInterface-W6"
+],
+"lines": 1
+},
+"ja/srow7": {
+"w": 73,
+"h": 20,
+"id": "ja/srow7",
+"fonts": [
+"AlloVariable-Regular_opsz100000_wght2BC0000_ROND"
+],
+"lines": 1
+},
+"ja/srow8": {
+"w": 30,
+"h": 20,
+"id": "ja/srow8",
+"fonts": [
+".HiraKakuInterface-W6"
+],
+"lines": 1
+},
+"ja/srow9": {
+"w": 105,
+"h": 20,
+"id": "ja/srow9",
+"fonts": [
+".HiraKakuInterface-W6"
+],
+"lines": 1
+},
+"ja/srow10": {
+"w": 75,
+"h": 20,
+"id": "ja/srow10",
+"fonts": [
+".HiraKakuInterface-W6"
+],
+"lines": 1
+}
+}

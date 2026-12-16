@@ -1,2 +1,3 @@
+"NSMicrophoneUsageDescription" = "Pillie usa el micrófono solo mientras grabas un sonido de recordatorio. La grabación se queda en tu iPhone.";
 "NSMotionUsageDescription" = "Pillie usa el movimiento para saber cuándo agitas el teléfono para marcar lo de hoy.";
 "NSUserTrackingUsageDescription" = "Permite el rastreo para que Pillie sepa por qué canales llegaste y pueda mejorar la app. Nunca vendemos tus datos personales.";

@@ -50,14 +50,14 @@ _Avoid_: Pill time for every method, generic reminder time
 
 **Auto-Reminder Retry**:
 A same-day follow-up reminder for an untaken due action, scheduled at the user's selected retry interval. It is the automatic part of [[Smart Reminders]] and requires a Pillie Plus entitlement. It does not define the primary reminder time.
-_Avoid_: Reminder time, snooze interval, free-tier follow-up
+_Avoid_: Reminder time, free-tier follow-up
 
 **Due Action Window / Today**:
 The live day in Pillie is the 24-hour span from one Due Action Reminder to the next, not the civil calendar day that starts at midnight. A 9:00 PM reminder stays completable until the next 9:00 PM. Home, History, Settings cycle day, streak, blocking, and reminder catch-up all use this same `today`. After midnight and before the next reminder, yesterday remains today if that dose is still due. The day becomes missed only when the next reminder arrives still untaken.
 _Avoid_: Calendar today, midnight rollover, civil day as the check-in boundary
 
 **Smart Reminders**:
-The Pillie Plus feature covering every same-day re-fire of a Due Action Reminder after the first: the automatic Auto-Reminder Retry escalation and the user-initiated Snooze re-fire. Free users receive a single Due Action Reminder per due action with no retries and no Snooze action. Smart Reminders is a behavioral nudge enhancement; it does not change the primary reminder time and is not a medical or efficacy claim. The free-tier "Daily reminders" benefit refers only to the primary Due Action Reminder, not to Smart Reminders. User-facing copy calls this feature "Follow-up reminders" (see `docs/copy/voice.md`); Smart Reminders stays the internal domain term.
+The Pillie Plus feature covering every same-day re-fire of a Due Action Reminder after the first: the automatic Auto-Reminder Retry escalation. Free users receive a single Due Action Reminder per due action with no retries. Pillie has no Snooze: a reminder offers only the Complete action. Smart Reminders is a behavioral nudge enhancement; it does not change the primary reminder time and is not a medical or efficacy claim. The free-tier "Daily reminders" benefit refers only to the primary Due Action Reminder, not to Smart Reminders. User-facing copy calls this feature "Follow-up reminders" (see `docs/copy/voice.md`); Smart Reminders stays the internal domain term.
 _Avoid_: Daily reminders, smart notifications for free users, never-miss reminders, Last Call Reminder
 
 **Last Call Reminder**:
@@ -160,24 +160,12 @@ _Avoid_: Existing simulator state, production device state
 A schedule scenario that probes behavior around clock, calendar, and cycle boundaries. These flows are first-class QA stories because Pillie depends on accurate local date and time interpretation.
 _Avoid_: Exotic time case, optional edge case
 
-**Review Prompt**:
-Pillie's two-step in-app ask for an App Store rating, shown as a Home card to free and Plus users alike once they reach [[Review Prompt Eligibility]]. Step one is a [[Sentiment Gate]]; only a positive response advances to the [[Native Review Request]], and a negative response opens the [[Feedback Escape Hatch]]. It is never a hard gate on app use and is not a Pillie Plus perk. Distinct from the retired in-onboarding review request (the `reviewPrompt` onboarding step, now dead and never rendered) which asked for a rating before the user had any demonstrated success; this Home Review Prompt is its success-gated successor, which is the whole point of [[Review Prompt Eligibility]].
-_Avoid_: Review module, rating popup, feedback form, in-onboarding review step
-
-**Sentiment Gate**:
-Step one of the [[Review Prompt]]: a low-stakes Home card asking how the user feels about Pillie (a positive/negative choice, not stars). It exists to keep unhappy users out of Apple's public rating flow, so its only job is to branch to the [[Native Review Request]] or the [[Feedback Escape Hatch]]. It is itself a [[Read-Only Schedule Surface]] consumer — it shows because of schedule success but never edits schedule data.
-_Avoid_: Star picker, in-app rating, NPS survey
-
-**Native Review Request**:
-The positive-path outcome of the [[Sentiment Gate]]: a single call to Apple's StoreKit `requestReview`, which the system may or may not display and which is capped by Apple at three prompts per user per 365 days. Pillie treats firing it as best-effort and never assumes the system sheet appeared or that a rating was left.
-_Avoid_: Guaranteed prompt, App Store write-review deep link, unlimited rating ask
-
-**Feedback Escape Hatch**:
-The negative-path outcome of the [[Sentiment Gate]]: a pre-filled native Mail composer to Pillie support (`pillieapp@gmail.com`) that captures dissatisfaction privately instead of sending the user to the public App Store rating. Its purpose is to protect the star average and give unhappy users a place to be heard; the email body the user types is private and is never sent as [[Product Analytics Telemetry]] (only a coarse "negative chosen" funnel signal may be). A missing Mail account is tolerated, not blocked on. Distinct from the [[Open Line]], which is the always-available Settings channel the user reaches on their own initiative rather than via a prompt.
-_Avoid_: Public review, App Store redirect, server-side ticket system, logging feedback text, general contact button
+**Review Ask**:
+Pillie calling Apple's StoreKit `requestReview` directly, with no Pillie card or question in front of it (ADR 0010). It asks at most once for each [[Review Ask Moment]], with 14 days between automatic asks, and only after a calm trigger (a check-in on Home, or Done on the early gift's thank-you) once the screen has been at rest for 2 seconds. Apple decides whether its sheet appears and caps it at three times a year, so Pillie records that it asked, never that a rating was left. Free and Plus users alike; never a gate on app use, never during onboarding, never rewarded. Distinct from [[Rate Pillie]], which the user opens on purpose, and from the retired Home card ("Enjoying Pillie?", ADR 0005) that asked how the user felt first.
+_Avoid_: Review Prompt, Sentiment Gate, Enjoying card, rating popup, review gating, in-onboarding review step, reward for a review
 
 **Open Line**:
-Pillie's always-available two-way support channel: two warm-labeled rows in a Settings support section — one for sharing a feature idea, one for reporting something not working — each opening a pre-addressed email to Pillie support (`pillieapp@gmail.com`) with an intent-specific subject. Email is the channel precisely because it is two-way: Pillie has no backend, and the reply-able thread *is* the open line. The issue-report intent may pre-seed a device/app diagnostics footer (app version, iOS version, device model) but must never pre-seed routine details such as contraception method or cycle position; the idea intent seeds no body at all. What the user types is private and is never sent as [[Product Analytics Telemetry]] — only a coarse per-intent "row tapped" funnel signal may be. A device that cannot open the email composer gets a visible fallback that shows the support address to copy, never a silent no-op. Distinct from the [[Feedback Escape Hatch]], which is prompt-driven and reserved for the [[Sentiment Gate]]'s negative path.
+Pillie's always-available two-way support channel: two warm-labeled rows in a Settings support section — one for sharing a feature idea, one for reporting something not working — each opening a pre-addressed email to Pillie support (`pillieapp@gmail.com`) with an intent-specific subject. Email is the channel precisely because it is two-way: Pillie has no backend, and the reply-able thread *is* the open line. The issue-report intent may pre-seed a device/app diagnostics footer (app version, iOS version, device model) but must never pre-seed routine details such as contraception method or cycle position; the idea intent seeds no body at all. What the user types is private and is never sent as [[Product Analytics Telemetry]] — only a coarse per-intent "row tapped" funnel signal may be. A device that cannot open the email composer gets a visible fallback that shows the support address to copy, never a silent no-op. It is also the private place to complain: the [[Review Ask]] has no private branch.
 _Avoid_: Feedback Escape Hatch, feedback form, in-app ticket system, server-side inbox, shake to report, logging message text
 
 **Reverse Trial**:
@@ -196,9 +184,13 @@ _Avoid_: Config wipe, silent lapse, disabled account, error state
 The single gate every Pillie Plus feature checks: a user has Plus Access iff they hold a Plus entitlement or an active [[Reverse Trial]]. All Plus features — Plus App Blocking, [[Smart Reminders]], [[Custom Reminder Message]] — honor the same gate; there is no per-feature trial gating and no "blocker-only trial" tier.
 _Avoid_: Plus entitlement (when trial should also count), blocker-only trial, per-feature trial flags
 
-**Review Prompt Eligibility**:
-The on-device condition that makes a user "successful for a bit" enough to see the [[Review Prompt]], derived purely from an unbroken [[Streak]] crossing a method-aware threshold: pill `>= 3`, patch `>= 1`, ring `>= 2`. The thresholds target roughly the same "demonstrated success" tenure across methods despite different due-action cadences (pill daily, patch weekly, ring cyclic); ring is `>= 2` rather than `>= 1` specifically so the day-one insertion does not fire the prompt at setup. Because a streak inherently encodes calendar tenure, there is no separate days-since-install floor — the streak is the whole eligibility signal. Cooldown after dismissal and re-show policy are defined in [the Review Prompt ADR]. Eligibility math stays on-device; only coarse funnel signals may become [[Product Analytics Telemetry]].
-_Avoid_: Days-since-install floor, fixed cross-method threshold, adherence percentage sent to analytics, server-side targeting
+**Review Ask Moment**:
+One of three points when the [[Review Ask]] may ask, each once per install: the early gift claimed and its thank-you closed (`giftClaimed`), an unbroken [[Streak]] reaching the method's threshold, pill `>= 3`, patch `>= 1`, ring `>= 2` (`earlyStreak`), and a living plant planted before today (`firstSeed`). Readiness is read live when an ask is considered; a moment that comes due inside the 14-day gap waits for it to end. A streak of one made only of the onboarding check-in does not count. Answering the retired Home card counts as `earlyStreak` already asked, with no gap after it.
+_Avoid_: Review Prompt Eligibility, days-since-install floor, fixed cross-method threshold, streak value sent to analytics
+
+**Rate Pillie**:
+The user's own way to review Pillie: a row in Settings > More (after What's New) and a quiet link under the What's New panel's button, both opening the App Store's write-review page. It never counts against the [[Review Ask]]'s gap. Only `rate_pillie_tapped` with its `source` goes to [[Product Analytics Telemetry]].
+_Avoid_: Review prompt, rate-us popup
 
 ## Example Dialogue
 
@@ -240,11 +232,11 @@ Domain Expert: "No. The Due Action Reminder time and Auto-Reminder Retry cadence
 
 Dev: "We promised daily reminders stay free, so doesn't gating the auto-reminder settings break that promise?"
 
-Domain Expert: "No. The free 'Daily reminders' benefit is the single Due Action Reminder. Smart Reminders are the same-day follow-ups after it — the Auto-Reminder Retry escalation and the Snooze re-fire — and those are Pillie Plus only."
+Domain Expert: "No. The free 'Daily reminders' benefit is the single Due Action Reminder. Smart Reminders are the same-day follow-ups after it, the Auto-Reminder Retry escalation, and those are Pillie Plus only."
 
-Dev: "Can a free user still tap Snooze on a reminder?"
+Dev: "Can anyone snooze a reminder?"
 
-Domain Expert: "No. Snooze is part of Smart Reminders. Free users get one Due Action Reminder per due action with no Snooze action and no retries. Supply Reminders stay free."
+Domain Expert: "No. Pillie has no Snooze. Every reminder offers only the Complete action. Free users get one Due Action Reminder per due action with no retries. Supply Reminders stay free."
 
 Dev: "Can personalized setup copy say pill time after the user chose Patch?"
 
@@ -334,9 +326,9 @@ Dev: "Can we log what the user wrote in their custom reminder to see how people 
 
 Domain Expert: "No. The text is private routine content and must never be sent as Product Analytics Telemetry. You may capture coarse funnel and adoption signals only — upsell viewed or tapped, editor opened, and a boolean of whether a field is customized."
 
-Dev: "A user tapped 'Something Not Working?' in Settings — did they use the Feedback Escape Hatch?"
+Dev: "Should the Review Ask send unhappy users to the Open Line before Apple's sheet?"
 
-Domain Expert: "No. That is the Open Line, the always-available Settings channel the user reaches on their own initiative. The Feedback Escape Hatch is only the Sentiment Gate's negative path."
+Domain Expert: "No. That would be a custom review prompt, which Apple disallows. The Review Ask is Apple's sheet and nothing else. The Open Line stays in Settings for anyone who wants to write to us."
 
 Dev: "The issue-report email pre-fills diagnostics — can it include the user's method and cycle day so schedule bugs are easier to triage?"
 

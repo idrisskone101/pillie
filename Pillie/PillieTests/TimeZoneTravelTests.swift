@@ -105,12 +105,13 @@ final class TimeZoneTravelTests: XCTestCase {
             NotificationManager.PayloadKey.dueDayEpoch: Int(day("2026-10-06").timeIntervalSince1970),
             NotificationManager.PayloadKey.dueDayTimeZone: "Europe/London"
         ]
+        let rang = InMemoryStoreFactory.localDate("2026-10-06", hour: 8)
 
         fly(to: "America/Toronto")
         PillieClock.setFixedNowForTesting(InMemoryStoreFactory.localDate("2026-10-06", hour: 8, minute: 1))
         made.store.refreshDayContextIfNeeded()
-        let manager = KeptNotificationManager.make(hasBlockerSetup: { false })
-        let dueDate = try XCTUnwrap(manager.dueDateFromPayload(userInfo: payload))
+        let manager = KeptNotificationManager.make(hasBlockerSetup: false)
+        let dueDate = try XCTUnwrap(manager.dueDateFromPayload(userInfo: payload, deliveredAt: rang, store: made.store))
         manager.completeReminder(store: made.store, dueDate: dueDate)
 
         XCTAssertEqual(dueDate, day("2026-10-06"))

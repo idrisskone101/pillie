@@ -53,6 +53,17 @@ class PillStore {
             }
         }
     }
+    /// What Home says after the reminder moved with her to a new time zone. Nil once
+    /// she closes it or picks a time herself.
+    private(set) var reminderTravelNotice: ReminderTravelNotice? {
+        didSet {
+            if let data = reminderTravelNotice.flatMap({ try? JSONEncoder().encode($0) }) {
+                UserDefaults.standard.set(data, forKey: Self.reminderTravelNoticeKey)
+            } else {
+                UserDefaults.standard.removeObject(forKey: Self.reminderTravelNoticeKey)
+            }
+        }
+    }
     var autoReminderIntervalMinutes: Int {
         didSet {
             let normalized = Self.normalizedAutoReminderInterval(autoReminderIntervalMinutes)
@@ -75,6 +86,7 @@ class PillStore {
     }
     /// Whether the user has chosen their follow-up nudges themselves. The
     /// retry limit has a default, so its value alone can't say that.
+    let followUpDefaults: FollowUpDefaults
     var autoRemindersConfigured: Bool {
         didSet { UserDefaults.standard.set(autoRemindersConfigured, forKey: Self.autoRemindersConfiguredKey) }
     }
@@ -104,9 +116,30 @@ class PillStore {
     var cycleTransitionNoticeEnabled: Bool {
         didSet { UserDefaults.standard.set(cycleTransitionNoticeEnabled, forKey: Self.cycleTransitionNoticeEnabledKey) }
     }
+    var newPackNudge: ReminderSchedulePlanner.NewPackNudge {
+        didSet {
+            UserDefaults.standard.set(try? JSONEncoder().encode(newPackNudge), forKey: Self.newPackNudgeKey)
+        }
+    }
+    /// Whether the supply reminder is planned (Settings, Supply reminder). Defaults ON.
+    var supplyReminderEnabled: Bool {
+        didSet { UserDefaults.standard.set(supplyReminderEnabled, forKey: Self.supplyReminderEnabledKey) }
+    }
     var contraceptiveMethod: ContraceptiveMethod {
         didSet { UserDefaults.standard.set(contraceptiveMethod.rawValue, forKey: Self.contraceptiveMethodKey) }
     }
+
+    /// Whether a method was ever chosen. Until then `contraceptiveMethod` holds
+    /// the default, which onboarding must not show as her pick.
+    var hasChosenContraceptiveMethod: Bool {
+        UserDefaults.standard.string(forKey: Self.contraceptiveMethodKey) != nil
+    }
+
+    /// The method she is on now: the active pack's, or her chosen one before a pack exists.
+    var currentMethod: ContraceptiveMethod {
+        activePack?.method ?? contraceptiveMethod
+    }
+
     /// Raw custom Due Action Reminder title (Pillie+ perk). A Personalization Setting,
     /// not Tracking Data: it survives a contraception method change and a Tracking Data
     /// Reset, and is retained — but ignored — when Plus lapses (build-time gate lives in
@@ -127,27 +160,12 @@ class PillStore {
     var customRetryReminderBody: String {
         didSet { UserDefaults.standard.set(customRetryReminderBody, forKey: Self.customRetryReminderBodyKey) }
     }
-    /// Whether the Home Review Prompt's Sentiment Gate has been permanently answered
-    /// (PRD #132 / ADR 0005). A positive OR negative response sets this once and the card
-    /// never returns. Default off.
-    var reviewPromptPermanentlySuppressed: Bool {
-        didSet { UserDefaults.standard.set(reviewPromptPermanentlySuppressed, forKey: Self.reviewPromptPermanentlySuppressedKey) }
-    }
-    /// When the Review Prompt card was last soft-dismissed (the close control). Starts the
-    /// 90-day cooldown so the success-gated ask only re-shows after a long while (#132).
-    var reviewPromptLastSoftDismissal: Date? {
+    /// The reminder sound (Pillie+). A Personalization Setting like the custom
+    /// copy: kept but ignored when Plus lapses.
+    var reminderSound: ReminderSoundSettings {
         didSet {
-            if let date = reviewPromptLastSoftDismissal {
-                UserDefaults.standard.set(date, forKey: Self.reviewPromptLastSoftDismissalKey)
-            } else {
-                UserDefaults.standard.removeObject(forKey: Self.reviewPromptLastSoftDismissalKey)
-            }
+            UserDefaults.standard.set(try? JSONEncoder().encode(reminderSound), forKey: Self.reminderSoundKey)
         }
-    }
-    /// How many times the Review Prompt card has been soft-dismissed. The card is
-    /// permanently suppressed once this reaches the lifetime cap (#132).
-    var reviewPromptSoftDismissalCount: Int {
-        didSet { UserDefaults.standard.set(reviewPromptSoftDismissalCount, forKey: Self.reviewPromptSoftDismissalCountKey) }
     }
     var appActivatedDate: Date? {
         didSet {
@@ -167,6 +185,43 @@ class PillStore {
                 UserDefaults.standard.removeObject(forKey: Self.streakResetDateKey)
             }
         }
+    }
+
+    /// The run a same-method reset carried past `streakResetDate`: a new pack type or
+    /// pill number rewrites the records, not her streak.
+    struct StreakCarry: Codable, Equatable {
+        var days: Int
+        var tasks: Int
+    }
+
+    private(set) var streakCarry: StreakCarry? {
+        didSet {
+            if let streakCarry, let data = try? JSONEncoder().encode(streakCarry) {
+                UserDefaults.standard.set(data, forKey: Self.streakCarryKey)
+            } else {
+                UserDefaults.standard.removeObject(forKey: Self.streakCarryKey)
+            }
+        }
+    }
+
+    /// Starts the streak walk over on `anchor`. A same-method change keeps the run
+    /// that ended the day before; it must be read before the old records go.
+    private func restartStreak(on anchor: Date, carrying carry: StreakCarry?) {
+        streakResetDate = anchor
+        streakCarry = carry
+    }
+
+    /// The run up to the day before `anchor`, read from the records as they stand.
+    private func streakCarry(before anchor: Date) -> StreakCarry? {
+        guard let lastDay = Calendar.current.date(byAdding: .day, value: -1, to: startOfDaySafe(anchor)) else { return nil }
+        let carry = StreakCarry(days: streak(from: lastDay, countingFirstAsTaken: false), tasks: taskStreak(from: lastDay))
+        return carry.days > 0 || carry.tasks > 0 ? carry : nil
+    }
+
+    /// Clears a carried run along with the cutoff, for QA states that set their own.
+    func setStreakResetDateForTesting(_ date: Date?) {
+        streakResetDate = date
+        streakCarry = nil
     }
     var painPoints: Set<PainPoint> {
         didSet {
@@ -218,6 +273,13 @@ class PillStore {
     /// Memoization only. Observing a fill during layout aborts AttributeGraph.
     @ObservationIgnored
     private var snapshotCacheByPackID: [UUID: [Int: PillScheduleSnapshot]] = [:]
+    /// Bumped whenever a snapshot is invalidated, so memos built on snapshots know to rebuild.
+    @ObservationIgnored
+    private(set) var snapshotGeneration = 0
+    /// Memoization only: the pill question's log (ENG-318), read by several Home views per
+    /// update. Rebuilt when its key changes.
+    @ObservationIgnored
+    var pillQuestionLogMemo: (key: PillQuestionLogKey, log: [PillQuestionDay])?
     private var packTimeline: [PackTimelineEntry] = []
 
     /// Live day the cached read model was last computed against. Status is
@@ -234,21 +296,24 @@ class PillStore {
     private static let autoReminderIntervalKey = "pillie_auto_reminder_interval_minutes"
     private static let autoReminderRetryLimitKey = "pillie_auto_reminder_retry_limit"
     private static let autoRemindersConfiguredKey = "pillie_auto_reminders_configured"
+    private static let calmFollowUpDefaultsKey = "pillie_calm_follow_up_defaults"
     private static let refillReminderThresholdDaysKey = "pillie_refill_reminder_threshold_days"
     private static let patchRestockReminderThresholdPatchesKey = "pillie_patch_restock_threshold_patches"
     private static let contraceptiveMethodKey = "pillie_contraceptive_method"
     private static let cycleTransitionNoticeEnabledKey = "pillie_cycle_transition_notice_enabled"
+    private static let supplyReminderEnabledKey = "pillie_supply_reminder_enabled"
+    private static let newPackNudgeKey = "pillie_new_pack_nudge"
     private static let customDueReminderTitleKey = "pillie_custom_due_reminder_title"
     private static let customDueReminderBodyKey = "pillie_custom_due_reminder_body"
     private static let customRetryReminderTitleKey = "pillie_custom_retry_reminder_title"
     private static let customRetryReminderBodyKey = "pillie_custom_retry_reminder_body"
-    private static let reviewPromptPermanentlySuppressedKey = "pillie_review_prompt_permanently_suppressed"
-    private static let reviewPromptLastSoftDismissalKey = "pillie_review_prompt_last_soft_dismissal"
-    private static let reviewPromptSoftDismissalCountKey = "pillie_review_prompt_soft_dismissal_count"
+    private static let reminderSoundKey = "pillie_reminder_sound"
     private static let appActivatedDateKey = "pillie_app_activated_date"
     private static let streakResetDateKey = "pillie_streak_reset_date"
+    private static let streakCarryKey = "pillie_streak_carry"
     private static let storedDaysTimeZoneKey = "pillie_stored_days_time_zone"
     private static let reminderTimeChangeKey = "pillie_reminder_time_change"
+    private static let reminderTravelNoticeKey = "pillie_reminder_travel_notice"
     private static let painPointsKey = "pillie_pain_points"
     private static let personalGoalKey = "personalGoal"
     private static let missFrequencyKey = "missFrequency"
@@ -261,6 +326,24 @@ class PillStore {
 
     static let autoReminderIntervalOptions: [Int] = [5, 10, 15, 30]
     static let autoReminderRetryLimitOptions: [Int] = [0, 1, 2, 3, 5]
+
+    /// What follow-ups do until the user picks their own.
+    struct FollowUpDefaults: Equatable {
+        let intervalMinutes: Int
+        let retryLimit: Int
+
+        /// One follow-up, half an hour after the reminder.
+        static let calm = FollowUpDefaults(intervalMinutes: 30, retryLimit: 1)
+        /// Installs from before the calm defaults keep the cadence they had.
+        static let legacy = FollowUpDefaults(intervalMinutes: 10, retryLimit: 3)
+    }
+
+    /// Decides once, on the first launch of a build that has calm defaults,
+    /// which ones this install uses. Call it before the store is created.
+    static func recordFollowUpDefaults(hasExistingAppState: Bool, defaults: UserDefaults = .standard) {
+        guard defaults.object(forKey: calmFollowUpDefaultsKey) == nil else { return }
+        defaults.set(!hasExistingAppState, forKey: calmFollowUpDefaultsKey)
+    }
     static let refillReminderThresholdOptions: [Int] = [3, 5, 7]
     static let patchRestockReminderThresholdOptions: [Int] = [1, 2]
     // MARK: - Computed
@@ -311,6 +394,7 @@ class PillStore {
         let previous = ReminderTimeChange.Time(hour: reminderHour, minute: reminderMinute)
         let new = ReminderTimeChange.Time(hour: hour, minute: minute)
         guard new != previous else { return }
+        reminderTravelNotice = nil
         reminderTimeChange = ReminderTimeChange.moving(
             from: previous,
             to: new,
@@ -321,6 +405,10 @@ class PillStore {
         }
         reminderHour = hour
         reminderMinute = minute
+    }
+
+    func dismissReminderTravelNotice() {
+        reminderTravelNotice = nil
     }
 
     private func isLate(_ day: Date, under clock: ReminderClock) -> Bool {
@@ -392,48 +480,100 @@ class PillStore {
         }
     }
 
+    /// Missed days a bought watering can covered, mirrored from the saved garden. Only the
+    /// streak reads this: it bridges them, and nothing else about the day changes.
+    var canCoveredDays: Set<DayStamp> = []
+
     var currentStreak: Int {
-        streak(countingTodayAsTaken: false)
+        streak(from: today, countingFirstAsTaken: false)
     }
 
     var streakAfterCompletingToday: Int {
-        streak(countingTodayAsTaken: true)
+        streak(from: today, countingFirstAsTaken: true)
     }
 
-    private func streak(countingTodayAsTaken: Bool) -> Int {
-        guard let routine = activePack?.method else { return 0 }
+    /// The streak as it would stand with `days` covered by watering cans too, so the can sheet
+    /// can name the run a purchase keeps before anything is bought.
+    func streak(alsoCovering days: some Sequence<DayStamp>) -> Int {
+        streak(from: today, countingFirstAsTaken: false, covered: canCoveredDays.union(days))
+    }
 
-        let currentDay = today
-        let cal = Calendar.current
-        let resetCutoff = streakResetDate.map { cal.startOfDay(for: $0) }
-        var streak = 0
+    /// The streak once Home's button has logged `log`, with the last seven days it is
+    /// read from (the shake screen's ending). A late log leaves the missed task missed,
+    /// so the streak starts over on today's wearing day.
+    func shakeWeek(after log: TodayLog?) -> ShakeWeek {
+        let today = self.today
+        let isCatchUp = if case .catchUp = log { true } else { false }
+        let restartsToday = isCatchUp && scheduleSnapshot(for: today).map {
+            $0.isPassiveActive && $0.pack.elapsedCycleDays(on: today) < $0.pack.cycleLength
+        } == true
+        let walk = streakWalk(from: today, countingFirstAsTaken: !isCatchUp)
+        let carried = activePack == nil ? 0 : streakCarry?.days ?? 0
+        return ShakeWeek(
+            walk: walk,
+            today: today,
+            streak: restartsToday ? 1 : StreakWalk.streak(of: walk, carried: carried),
+            carried: carried,
+            restartsToday: restartsToday,
+            isLate: wasLoggedLate
+        )
+    }
 
-        for snapshot in dueSnapshotsBackwards(from: currentDay, routine: routine) {
-            // Stop counting if this due date is before the streak reset cutoff
-            if let cutoff = resetCutoff, snapshot.date < cutoff {
-                break
+    /// The days after `day` up to today, oldest first, each with its verdict and the run
+    /// ending on it. The garden settles from these, so it counts what the streak counts.
+    /// `takingToday` reads today as taken before it is logged, for the pill screen's forecast.
+    func gardenDays(after day: DayStamp?, takingToday: Bool = false) -> [GardenDay] {
+        GardenDay.days(
+            from: streakWalk(from: today, countingFirstAsTaken: takingToday),
+            carried: activePack == nil ? 0 : streakCarry?.days ?? 0,
+            after: day,
+            today: DayStamp(today),
+            saidMissed: { MissedDoseSwitch.isOn && self.missedDoseAnswer(on: $0) == .saidMissed }
+        )
+    }
+
+    /// The run ending on `currentDay`. A run that reaches `streakResetDate` unbroken
+    /// goes on with the run a same-method reset carried over.
+    private func streak(from currentDay: Date, countingFirstAsTaken: Bool, covered: Set<DayStamp>? = nil) -> Int {
+        guard activePack != nil else { return 0 }
+        return StreakWalk.streak(
+            of: streakWalk(from: currentDay, countingFirstAsTaken: countingFirstAsTaken, covered: covered),
+            carried: streakCarry?.days ?? 0
+        )
+    }
+
+    /// Every calendar day from `currentDay` back to where the routine began, each with its
+    /// verdict, with any bridgeable run of missed days a watering can covered read as such.
+    /// `covered` is `canCoveredDays` when nil.
+    private func streakWalk(from currentDay: Date, countingFirstAsTaken: Bool, covered: Set<DayStamp>? = nil) -> some Sequence<StreakWalkDay> {
+        let calendar = Calendar.current
+        let routine = activePack?.method
+        let start = calendar.startOfDay(for: currentDay)
+        let resetCutoff = streakResetDate.map { calendar.startOfDay(for: $0) }
+        let walk = sequence(first: start) { calendar.date(byAdding: .day, value: -1, to: $0) }
+            .lazy
+            .map { self.scheduleSnapshot(for: $0) }
+            .prefix { routine != nil && $0?.pack.method == routine }
+            .compactMap { $0 }
+            .map { snapshot in
+                StreakWalkDay(
+                    date: snapshot.date,
+                    verdict: StreakVerdict(
+                        snapshot,
+                        isFirstDay: snapshot.date == start,
+                        countingFirstAsTaken: countingFirstAsTaken
+                    ),
+                    isBeforeReset: resetCutoff.map { snapshot.date < $0 } ?? false
+                )
             }
+        return StreakWalk.bridged(walk, covered: covered ?? canCoveredDays, calendar: calendar)
+    }
 
-            if streak == 0,
-               cal.isDate(snapshot.date, inSameDayAs: currentDay),
-               snapshot.status == .upcoming {
-                if countingTodayAsTaken, snapshot.countsTowardAdherence {
-                    streak += 1
-                }
-                continue
-            }
-
-            // A user-declared skip neither extends nor ends the streak.
-            guard snapshot.countsTowardAdherence else { continue }
-
-            if snapshot.status == .taken {
-                streak += 1
-            } else {
-                break
-            }
-        }
-
-        return streak
+    /// Checked in after the day it was due had ended. A check-in after the reminder on
+    /// its own day is the ordinary case, so it stays a plain check.
+    private func wasLoggedLate(_ day: Date) -> Bool {
+        guard let takenAt = takenAt(on: day) else { return false }
+        return !Calendar.current.isDate(takenAt, inSameDayAs: day)
     }
 
     /// The dose record inside a date window (issue #169, the Trial-End
@@ -727,41 +867,6 @@ class PillStore {
         return statuses
     }
 
-    // MARK: - Home Review Prompt (#132)
-
-    /// Whether the Home Review Prompt's Sentiment Gate card shows this pass, or why it is
-    /// suppressed. `higherPriorityCardShowing` is supplied by Home (whether the Refill
-    /// or Blocking card would render) so the "one ask per visit" rule stays a pure,
-    /// tested branch rather than view logic. Streak basis is the active pack's method,
-    /// matching how `currentStreak` is counted.
-    func reviewPromptDecision(higherPriorityCardShowing: Bool) -> ReviewPromptEligibility.Decision {
-        ReviewPromptEligibility.evaluate(
-            for: ReviewPromptEligibility.State(
-                method: pack.method,
-                currentStreak: currentStreak,
-                permanentlySuppressed: reviewPromptPermanentlySuppressed,
-                lastSoftDismissal: reviewPromptLastSoftDismissal,
-                softDismissalCount: reviewPromptSoftDismissalCount,
-                higherPriorityCardShowing: higherPriorityCardShowing,
-                now: PillieClock.now
-            )
-        )
-    }
-
-    /// Records that the user answered the Sentiment Gate (positive or negative). Both
-    /// answers permanently suppress the prompt — a responder is never re-asked, even after
-    /// Apple's annual quota resets.
-    func recordReviewPromptAnswered() {
-        reviewPromptPermanentlySuppressed = true
-    }
-
-    /// Soft-dismisses the Review Prompt card (the close control): starts the 90-day
-    /// cooldown and counts the appearance toward the lifetime cap.
-    func softDismissReviewPrompt() {
-        reviewPromptLastSoftDismissal = PillieClock.now
-        reviewPromptSoftDismissalCount += 1
-    }
-
     // MARK: - Actions
 
     func markTodayAsTaken() {
@@ -777,9 +882,27 @@ class PillStore {
         scheduleNotificationResync()
     }
 
+    /// The time app blocking's daily schedule starts at: the next reminder's.
+    var blockingScheduleTime: ReminderTimeChange.Time {
+        reminderClock.nextTime(after: PillieClock.now)
+    }
+
+    /// What app blocking needs to know about the routine right now.
+    var blockingRoutine: AppBlockingManager.RoutineState {
+        AppBlockingManager.RoutineState(
+            isTodayHandled: isTodayHandled,
+            liveDay: today,
+            liveDayReminder: reminderClock.time(on: today),
+            scheduleTime: blockingScheduleTime,
+            method: pack.method,
+            blockingSchedule: blockingScheduleMirror
+        )
+    }
+
     func syncTodayTakenToAppGroup() {
         ScreenTimeSharedState.setTodayTaken(isTodayHandled, day: today)
-        ScreenTimeSharedState.setReminderTime(hour: reminderHour, minute: reminderMinute)
+        let scheduleTime = blockingScheduleTime
+        ScreenTimeSharedState.setReminderTime(hour: scheduleTime.hour, minute: scheduleTime.minute)
         ScreenTimeSharedState.setBlockingScheduleMirror(blockingScheduleMirror)
     }
 
@@ -787,14 +910,7 @@ class PillStore {
     /// while blocking is switched on. Every in-app shield decision goes through here.
     func reconcileBlocking() {
         syncTodayTakenToAppGroup()
-        let liveDayTime = reminderClock.time(on: today)
-        AppBlockingManager.shared.reconcileBlockingState(
-            isTodayHandled: isTodayHandled,
-            liveDay: today,
-            reminderHour: liveDayTime.hour,
-            reminderMinute: liveDayTime.minute,
-            method: pack.method
-        )
+        AppBlockingManager.shared.reconcileBlockingState(routine: blockingRoutine)
     }
 
     /// Schedule mutations cannot wait for the debounced notification rebuild:
@@ -806,6 +922,12 @@ class PillStore {
     }
 
     func markActionAsTaken(on date: Date) {
+        markActionAsTaken(on: date, keeping: nil)
+    }
+
+    /// `earlier` is the check-in this log puts back after its record was rebuilt, so the
+    /// day keeps the time it was really checked in.
+    private func markActionAsTaken(on date: Date, keeping earlier: DoseCheckIn?) {
         let day = startOfDaySafe(date)
         guard let snapshot = scheduleSnapshot(for: day),
               let due = snapshot.dueAction else { return }
@@ -814,12 +936,15 @@ class PillStore {
         let isToday = Calendar.current.isDate(day, inSameDayAs: liveDay)
         let wasTodayTaken = isTodayTaken
         defer { noteTodayTakenChange(from: wasTodayTaken) }
+        let checkIn = earlier ?? makeCheckIn(on: day)
 
         upsertDayRecord(
             in: targetPack,
             day: day,
             status: .taken,
-            actionType: due.type
+            actionType: due.type,
+            takenAt: isToday ? checkIn.at : nil,
+            checkIn: checkIn
         )
 
         pinRingInsertionAnchorIfNeeded(for: targetPack)
@@ -838,7 +963,8 @@ class PillStore {
                     in: newPack,
                     day: newDay,
                     status: .taken,
-                    actionType: .ringReinsert
+                    actionType: .ringReinsert,
+                    checkIn: checkIn
                 )
             }
         }
@@ -885,6 +1011,12 @@ class PillStore {
             status: status,
             actionType: due.type
         )
+        // Taken contradicts "Missed it". Missed leaves either answer, and a break day reads none.
+        if outcome == .taken,
+           let record = dayRecord(forPackID: targetPack.id, epochDay: epochDay(for: day)),
+           record.missedDoseAnswer == .saidMissed {
+            record.missedDoseAnswer = .none
+        }
         if outcome == .taken {
             pinRingInsertionAnchorIfNeeded(for: targetPack)
         }
@@ -969,7 +1101,8 @@ class PillStore {
             packStartedAt: snapshot.pack.startedAt,
             now: PillieClock.now,
             reminder: reminderClock.reminder(on: snapshot.date),
-            deadline: reminderClock.deadline(for: snapshot.date)
+            deadline: reminderClock.deadline(for: snapshot.date),
+            grace: LateGrace.current
         )
     }
 
@@ -1008,6 +1141,127 @@ class PillStore {
         return dayRecord(forPackID: snapshot.pack.id, epochDay: epochDay(for: day))?.caughtUpAt
     }
 
+    func takenAt(on date: Date) -> Date? {
+        let day = startOfDaySafe(date)
+        guard let snapshot = scheduleSnapshot(for: day) else { return nil }
+        return dayRecord(forPackID: snapshot.pack.id, epochDay: epochDay(for: day))?.takenAt
+    }
+
+    // MARK: - Missed dose answers
+
+    /// What she answered about `date`'s dose. `.none` on a day that cannot hold an answer.
+    func missedDoseAnswer(on date: Date) -> MissedDoseAnswer {
+        guard let snapshot = answerableSnapshot(on: date) else { return .none }
+        return dayRecord(forPackID: snapshot.pack.id, epochDay: epochDay(for: snapshot.date))?.missedDoseAnswer ?? .none
+    }
+
+    /// Saves her answer on the day's record. Refused for a sugar pill, a break, a day before
+    /// install, a day with nothing due and a day still ahead.
+    @discardableResult
+    func recordMissedDoseAnswer(_ answer: MissedDoseAnswer, on date: Date) -> Bool {
+        guard let snapshot = answerableSnapshot(on: date), let due = snapshot.dueAction else { return false }
+        let day = snapshot.date
+        let dayEpoch = epochDay(for: day)
+        if let record = existingDayRecord(in: snapshot.pack, day: day, epochDay: dayEpoch) {
+            record.missedDoseAnswer = answer
+        } else {
+            guard answer != .none else { return true }
+            // `.upcoming` pins nothing: the schedule still decides the day's status.
+            let record = PillDay(date: day, status: .upcoming, actionType: due.type, pack: snapshot.pack)
+            record.missedDoseAnswer = answer
+            modelContext.insert(record)
+            index(dayRecord: record, forPackID: snapshot.pack.id, epochDay: dayEpoch)
+        }
+        noteDayRecordChange(packID: snapshot.pack.id, epochDay: dayEpoch)
+        return true
+    }
+
+    /// `date`'s check-in and the reminder it answered. Nil with no check-in, after a
+    /// History correction, and on a day from before ENG-313.
+    func checkIn(on date: Date) -> DoseCheckIn? {
+        let day = startOfDaySafe(date)
+        guard let snapshot = scheduleSnapshot(for: day) else { return nil }
+        return dayRecord(forPackID: snapshot.pack.id, epochDay: epochDay(for: day))?.checkIn
+    }
+
+    /// How late `date`'s check-in came. Nil when unknown: no check-in, a History correction,
+    /// or a day from before ENG-313. Unknown is never on time and never late.
+    func checkInLateness(on date: Date) -> CheckInLateness? {
+        checkIn(on: date)?.lateness
+    }
+
+    /// When `date`'s dose was checked in, on its own day or later. Nil for a day never checked
+    /// in and for one only fixed in History, setup or a cycle-day edit, which leave no time.
+    func checkedInAt(on date: Date) -> Date? {
+        let day = startOfDaySafe(date)
+        guard let snapshot = scheduleSnapshot(for: day),
+              let record = dayRecord(forPackID: snapshot.pack.id, epochDay: epochDay(for: day)) else { return nil }
+        return record.checkIn?.at ?? record.takenAt
+    }
+
+    /// Whether anything was written for `date`. A pill day with no check-in reads missed from
+    /// the schedule with no record; a missed record is a History correction.
+    func hasDayRecord(on date: Date) -> Bool {
+        let day = startOfDaySafe(date)
+        guard let snapshot = scheduleSnapshot(for: day) else { return false }
+        return dayRecord(forPackID: snapshot.pack.id, epochDay: epochDay(for: day)) != nil
+    }
+
+    #if DEBUG
+    /// QA only: forget what `date` holds, as if nothing had been logged that day.
+    func forgetDayForTesting(_ date: Date) {
+        let day = startOfDaySafe(date)
+        guard let snapshot = scheduleSnapshot(for: day) else { return }
+        deleteDayRecord(in: snapshot.pack, day: day)
+        noteDayRecordChange(packID: snapshot.pack.id, epochDay: epochDay(for: day))
+    }
+    #endif
+
+    /// "Yes, on Monday" on a patch or ring task she never checked in (`CycleTaskQuestionRules`).
+    /// The task is done on the day it was due, so the wear days after it stop reading as
+    /// lapsed and count for the streak again, and a new patch or ring begins its cycle there
+    /// instead of on the day she answered. Refused for a day ahead and for a method with no
+    /// cycle tasks. Called by the Home ticket, not from here.
+    @discardableResult
+    func confirmCycleTaskDone(on dueDay: Date) -> Bool {
+        let day = startOfDaySafe(dueDay)
+        guard day <= today, let live = activePack, RoutineDialMethod(live.method) != nil,
+              DoseScheduleEngine.dueAction(on: day, pack: live)?.type.enforcesAdherence == true else { return false }
+        // Past this pack's end the schedule only wraps as a prediction: the day she names is
+        // the next cycle's first, so that cycle starts on it before the task is logged.
+        if live.elapsedCycleDays(on: day) >= live.cycleLength {
+            startNewPack(on: day)
+        }
+        markActionAsTaken(on: day)
+        guard statusForDate(day) == .taken else { return false }
+        recordMissedDoseAnswer(.saidTaken, on: day)
+        return true
+    }
+
+    /// A hormone dose day up to today, on or after install, that is not a break.
+    ///
+    /// The day the next pack was due is answerable too (ENG-320). It sits past this pack's
+    /// end, where the schedule only wraps as a prediction and the status reads `.noData`, so
+    /// without this it could hold no answer about a pack that was never started.
+    private func answerableSnapshot(on date: Date) -> PillScheduleSnapshot? {
+        let day = startOfDaySafe(date)
+        guard day <= today,
+              appActivatedDate.map({ day >= startOfDaySafe($0, fallback: day) }) ?? true,
+              let snapshot = scheduleSnapshot(for: day),
+              snapshot.dueAction?.type.enforcesAdherence == true,
+              let status = snapshot.status, status != .breakDay,
+              status != .noData
+                || isNewCycleDueDay(day, in: snapshot.pack)
+                || snapshot.pack.nextPackDueDay() == day else { return nil }
+        return snapshot
+    }
+
+    /// The day after the active cycle's last. Nothing was genuinely due on it, so the schedule
+    /// reads `.noData`, but the new patch or ring was due on it and her answer belongs there.
+    private func isNewCycleDueDay(_ day: Date, in pack: PillPack) -> Bool {
+        pack.id == activePack?.id && pack.elapsedCycleDays(on: day, calendar: .current) == pack.cycleLength
+    }
+
     func isOnLiveDay(_ instant: Date) -> Bool {
         reminderClock.liveDay(at: instant) == today
     }
@@ -1015,7 +1269,15 @@ class PillStore {
     /// Logs the missed task late. The day keeps `.missed`, written explicitly, so streak and adherence still count the miss.
     func logCatchUp() {
         guard let action = openCatchUp else { return }
-        upsertDayRecord(in: pack, day: action.date, status: .missed, actionType: action.type, caughtUpAt: PillieClock.now)
+        let checkIn = makeCheckIn(on: action.date)
+        upsertDayRecord(
+            in: pack,
+            day: action.date,
+            status: .missed,
+            actionType: action.type,
+            caughtUpAt: checkIn.at,
+            checkIn: checkIn
+        )
         protocolChangeVersion &+= 1
     }
 
@@ -1133,6 +1395,7 @@ class PillStore {
         let useTodayAsStartDate = preserveHistory && methodChanged
         reminderTimeChange = nil
         let anchor = anchorDay.map { startOfDaySafe($0) } ?? liveDoseDay
+        let carry = methodChanged ? nil : streakCarry(before: anchor)
         let startDate: Date = {
             if useTodayAsStartDate {
                 return anchor
@@ -1152,11 +1415,9 @@ class PillStore {
                 customRegimen: customRegimen,
                 startDate: startDate,
                 cycleDayAnchorIndex: cycleDayAnchorIndex,
-                packNumber: nextPackNumber,
-                isCurrent: true,
-                startedAt: PillieClock.now,
-                firstLiveDay: anchor
+                packNumber: nextPackNumber
             )
+            nextPack.markStarted(at: PillieClock.now, firstLiveDay: anchor)
             modelContext.insert(nextPack)
 
             // Same-method restart mid-cycle: the back-dated startDate makes this
@@ -1165,14 +1426,14 @@ class PillStore {
             // don't surface as missed, and keep the streak honest.
             if !useTodayAsStartDate && safeCycleDay > 1 {
                 backfillPriorDays(from: startDate, count: safeCycleDay - 1, pack: nextPack, calendar: Calendar.current)
-                streakResetDate = anchor
+                restartStreak(on: anchor, carrying: carry)
             }
         } else if let activePack {
             activePack.method = method
             activePack.setPillRegimen(method == .pill ? regimen : .twentyOneSeven, customRegimen: customRegimen)
             activePack.startDate = startDate
-            activePack.startedAt = PillieClock.now
-            activePack.firstLiveDay = anchor
+            activePack.markStarted(at: PillieClock.now, firstLiveDay: anchor)
+            activePack.scheduledStartDay = nil
             activePack.ringInsertionDate = nil
             activePack.cycleDayAnchorIndex = PillPack.normalizedCycleDayAnchorIndex(
                 cycleDayAnchorIndex,
@@ -1187,7 +1448,7 @@ class PillStore {
                 modelContext.delete(day)
             }
             backfillPriorDays(from: startDate, count: safeCycleDay - 1, pack: activePack, calendar: Calendar.current)
-            streakResetDate = anchor
+            restartStreak(on: anchor, carrying: carry)
             appActivatedDate = liveDoseDay
         } else {
             let nextPackNumber = (packs.map(\.packNumber).max() ?? 0) + 1
@@ -1197,15 +1458,13 @@ class PillStore {
                 customRegimen: customRegimen,
                 startDate: startDate,
                 cycleDayAnchorIndex: cycleDayAnchorIndex,
-                packNumber: nextPackNumber,
-                isCurrent: true,
-                startedAt: PillieClock.now,
-                firstLiveDay: anchor
+                packNumber: nextPackNumber
             )
+            nextPack.markStarted(at: PillieClock.now, firstLiveDay: anchor)
             modelContext.insert(nextPack)
 
             backfillPriorDays(from: startDate, count: safeCycleDay - 1, pack: nextPack, calendar: Calendar.current)
-            streakResetDate = anchor
+            restartStreak(on: anchor, carrying: carry)
             appActivatedDate = liveDoseDay
         }
 
@@ -1239,7 +1498,9 @@ class PillStore {
             customRegimen: customRegimen
         )
         let safeCycleDay = max(1, min(cycleDay, normalizedCycleLength))
-        let methodChanged = method != (activePack?.method ?? contraceptiveMethod)
+        let methodChanged = method != currentMethod
+        // A new pack type or pill number keeps her streak; a new method starts one.
+        let carry = methodChanged ? nil : streakCarry(before: anchorDay)
         reminderTimeChange = nil
 
         // 1. Delete all existing records
@@ -1257,31 +1518,22 @@ class PillStore {
             customRegimen: customRegimen,
             startDate: startDate,
             cycleDayAnchorIndex: 0,
-            packNumber: 1,
-            isCurrent: true,
-            startedAt: PillieClock.now,
-            firstLiveDay: anchor
+            packNumber: 1
         )
+        freshPack.markStarted(at: PillieClock.now, firstLiveDay: anchor)
         modelContext.insert(freshPack)
 
         // 4. Backfill current cycle days before today (days 1 through safeCycleDay-1)
         //    Prior action days → .taken; break days → .breakDay. Nothing is .missed.
-        //    A new method has no earlier days in Pillie: its calendar and streak
-        //    start on the anchor, and the days before it read as .noData.
-        if methodChanged {
-            streakResetDate = anchor
-            appActivatedDate = anchor
-        } else {
-            backfillPriorDays(from: startDate, count: safeCycleDay - 1, pack: freshPack, calendar: calendar)
-            if safeCycleDay > 1 {
-                streakResetDate = anchor
-            }
+        //    They sit before `firstLiveDay`, so History draws them in the pale
+        //    before-Pillie green, not as check-ins. The streak walk stops at the
+        //    anchor and goes on with the run carried from before the change.
+        backfillPriorDays(from: startDate, count: safeCycleDay - 1, pack: freshPack, calendar: calendar)
+        restartStreak(on: anchor, carrying: carry)
 
-            // 5. Set appActivatedDate to today so dates before our backfill
-            //    range show as .noData (not .missed). Explicit PillDay records
-            //    we created above always take precedence in the snapshot engine.
-            appActivatedDate = liveDoseDay
-        }
+        // 5. Dates before the backfill read as .noData (not .missed). Explicit
+        //    PillDay records created above take precedence in the snapshot engine.
+        appActivatedDate = methodChanged ? anchor : liveDoseDay
 
         // 6. Persist and rebuild
         contraceptiveMethod = method
@@ -1349,6 +1601,8 @@ class PillStore {
         // Remember whether today was already logged so a cycle-day adjustment
         // doesn't silently undo the day's check-in.
         let hadTakenToday = isTodayTaken
+        let todaysCheckIn = checkIn(on: liveDay)
+        let carry = streakCarry(before: liveDay)
 
         // 1. Adjust the pack so today = safeCycleDay.
         //    All methods (pill, patch, ring) recompute startDate so the
@@ -1375,8 +1629,8 @@ class PillStore {
         //    break days are .breakDay, and no day is marked .missed.
         backfillPriorDays(from: newStartDate, count: safeCycleDay - 1, pack: adjustedPack, calendar: calendar)
 
-        // 4. Reset streak so backfilled completed action records don't inflate it.
-        streakResetDate = liveDay
+        // 4. Count from today so the backfilled records don't inflate the streak; the run before it carries over.
+        restartStreak(on: liveDay, carrying: carry)
 
         // 5. Persist and rebuild
         persist()
@@ -1387,7 +1641,7 @@ class PillStore {
         if hadTakenToday,
            let snapshot = scheduleSnapshot(for: liveDay),
            snapshot.dueAction?.type.requiresUserAction == true {
-            markActionAsTaken(on: liveDay)
+            markActionAsTaken(on: liveDay, keeping: todaysCheckIn)
             persist()
         }
 
@@ -1418,7 +1672,9 @@ class PillStore {
         return firstCheckIn
     }
 
-    private func startNewPack(on startDay: Date) {
+    /// Starts the next pack on `startDay`, which may be a past day: the new pack keeps the day
+    /// it was due, so a pack started late reads late (ENG-313).
+    func startNewPack(on startDay: Date) {
         guard let currentPack = activePack else { return }
         insertNewPack(startingOn: startDay, after: currentPack)
 
@@ -1444,11 +1700,10 @@ class PillStore {
             customRegimen: currentPack.regimen,
             startDate: startDay,
             cycleDayAnchorIndex: 0,
-            packNumber: nextPackNumber,
-            isCurrent: true,
-            startedAt: PillieClock.now,
-            firstLiveDay: startDay
+            packNumber: nextPackNumber
         )
+        newPack.markStarted(at: PillieClock.now, firstLiveDay: startDay)
+        newPack.scheduledStartDay = currentPack.nextPackDueDay()
         modelContext.insert(newPack)
 
         // The new pack owns every day from startDay, so check-ins already logged
@@ -1475,16 +1730,30 @@ class PillStore {
                 method: .pill,
                 pillRegimen: .twentyOneSeven,
                 startDate: PillieClock.today,
-                packNumber: 1,
-                isCurrent: true
+                packNumber: 1
             )
             modelContext.insert(defaultPack)
             try? modelContext.save()
             resolvedPacks = [defaultPack]
         }
 
-        let storedDaysTimeZone = defaults.string(forKey: Self.storedDaysTimeZoneKey)
-        Self.moveStoredDays(context: modelContext, packs: resolvedPacks, writtenIn: storedDaysTimeZone)
+        // The phone changed time zone while Pillie was closed. The reminder keeps its
+        // moment, and the stored days move with it.
+        let storedReminder = ReminderTimeChange.Time(
+            hour: defaults.object(forKey: Self.reminderHourKey) as? Int ?? 8,
+            minute: defaults.object(forKey: Self.reminderMinuteKey) as? Int ?? 0
+        )
+        let travel = ReminderTravel.moving(
+            storedReminder,
+            from: defaults.string(forKey: Self.storedDaysTimeZoneKey),
+            at: PillieClock.now
+        )
+        let loadedReminder = travel?.time(storedReminder) ?? storedReminder
+        if let travel {
+            Self.moveStoredDays(context: modelContext, packs: resolvedPacks, by: travel)
+            defaults.set(loadedReminder.hour, forKey: Self.reminderHourKey)
+            defaults.set(loadedReminder.minute, forKey: Self.reminderMinuteKey)
+        }
         Self.sanitizePersistedDataIfNeeded(context: modelContext, packs: resolvedPacks)
         resolvedPacks = Self.fetchPacks(context: modelContext)
 
@@ -1497,18 +1766,25 @@ class PillStore {
         self.packs = resolvedPacks
 
         // Load settings from UserDefaults
-        let loadedReminderHour = defaults.object(forKey: Self.reminderHourKey) as? Int ?? 8
-        let loadedReminderMinute = defaults.object(forKey: Self.reminderMinuteKey) as? Int ?? 0
-        self.reminderHour = loadedReminderHour
-        self.reminderMinute = loadedReminderMinute
-        self.reminderTimeChange = defaults.data(forKey: Self.reminderTimeChangeKey)
+        self.reminderHour = loadedReminder.hour
+        self.reminderMinute = loadedReminder.minute
+        let storedChange = defaults.data(forKey: Self.reminderTimeChangeKey)
             .flatMap { try? JSONDecoder().decode(ReminderTimeChange.self, from: $0) }
-            .map { $0.moved(writtenIn: storedDaysTimeZone) }
+        self.reminderTimeChange = travel.flatMap { travel in storedChange?.moved(by: travel) } ?? storedChange
+        let storedNotice = defaults.data(forKey: Self.reminderTravelNoticeKey)
+            .flatMap { try? JSONDecoder().decode(ReminderTravelNotice.self, from: $0) }
+        self.reminderTravelNotice = travel.map { travel in
+            ReminderTravelNotice.after(
+                travel, from: storedReminder, to: loadedReminder, pending: storedNotice, at: PillieClock.now
+            )
+        } ?? storedNotice
+        let followUpDefaults: FollowUpDefaults = defaults.bool(forKey: Self.calmFollowUpDefaultsKey) ? .calm : .legacy
+        self.followUpDefaults = followUpDefaults
         self.autoReminderIntervalMinutes = Self.normalizedAutoReminderInterval(
-            defaults.object(forKey: Self.autoReminderIntervalKey) as? Int ?? 10
+            defaults.object(forKey: Self.autoReminderIntervalKey) as? Int ?? followUpDefaults.intervalMinutes
         )
         self.autoReminderRetryLimit = Self.normalizedAutoReminderRetryLimit(
-            defaults.object(forKey: Self.autoReminderRetryLimitKey) as? Int ?? 3
+            defaults.object(forKey: Self.autoReminderRetryLimitKey) as? Int ?? followUpDefaults.retryLimit
         )
         // Only a save writes the retry limit, so a stored one means the user
         // picked it before this flag existed.
@@ -1523,22 +1799,18 @@ class PillStore {
 
         // Default ON: the Cycle Transition Notice is a free clarity aid (#123).
         self.cycleTransitionNoticeEnabled = defaults.object(forKey: Self.cycleTransitionNoticeEnabledKey) as? Bool ?? true
+        self.supplyReminderEnabled = defaults.object(forKey: Self.supplyReminderEnabledKey) as? Bool ?? true
+        self.newPackNudge = defaults.data(forKey: Self.newPackNudgeKey)
+            .flatMap { try? JSONDecoder().decode(ReminderSchedulePlanner.NewPackNudge.self, from: $0) }
+            ?? ReminderSchedulePlanner.NewPackNudge()
 
         self.customDueReminderTitle = defaults.string(forKey: Self.customDueReminderTitleKey) ?? ""
         self.customDueReminderBody = defaults.string(forKey: Self.customDueReminderBodyKey) ?? ""
         self.customRetryReminderTitle = defaults.string(forKey: Self.customRetryReminderTitleKey) ?? ""
         self.customRetryReminderBody = defaults.string(forKey: Self.customRetryReminderBodyKey) ?? ""
-
-        // Default off: set once a user answers the Review Prompt's Sentiment Gate (#133).
-        self.reviewPromptPermanentlySuppressed = defaults.bool(forKey: Self.reviewPromptPermanentlySuppressedKey)
-        // Home Review Prompt soft-dismiss lifecycle (#132) — default "never dismissed".
-        if let storedReviewDismissal = defaults.object(forKey: Self.reviewPromptLastSoftDismissalKey) as? Date,
-           Self.isValidPersistedDate(storedReviewDismissal) {
-            self.reviewPromptLastSoftDismissal = storedReviewDismissal
-        } else {
-            self.reviewPromptLastSoftDismissal = nil
-        }
-        self.reviewPromptSoftDismissalCount = defaults.object(forKey: Self.reviewPromptSoftDismissalCountKey) as? Int ?? 0
+        self.reminderSound = defaults.data(forKey: Self.reminderSoundKey)
+            .flatMap { try? JSONDecoder().decode(ReminderSoundSettings.self, from: $0) }
+            ?? ReminderSoundSettings()
 
         let defaultMethod = resolvedPacks
             .sorted(by: { $0.packNumber < $1.packNumber })
@@ -1552,7 +1824,7 @@ class PillStore {
 
         if let storedActivation = defaults.object(forKey: Self.appActivatedDateKey) as? Date,
            Self.isValidPersistedDate(storedActivation) {
-            self.appActivatedDate = StoredDay.day(of: storedActivation, writtenIn: storedDaysTimeZone)
+            self.appActivatedDate = travel?.day(of: storedActivation) ?? Calendar.current.startOfDay(for: storedActivation)
         } else {
             self.appActivatedDate = nil
             defaults.removeObject(forKey: Self.appActivatedDateKey)
@@ -1560,11 +1832,15 @@ class PillStore {
 
         if let storedStreakReset = defaults.object(forKey: Self.streakResetDateKey) as? Date,
            Self.isValidPersistedDate(storedStreakReset) {
-            self.streakResetDate = StoredDay.day(of: storedStreakReset, writtenIn: storedDaysTimeZone)
+            self.streakResetDate = travel?.day(of: storedStreakReset) ?? Calendar.current.startOfDay(for: storedStreakReset)
         } else {
             self.streakResetDate = nil
             defaults.removeObject(forKey: Self.streakResetDateKey)
         }
+        self.streakCarry = (defaults.data(forKey: Self.streakCarryKey)).flatMap { try? JSONDecoder().decode(StreakCarry.self, from: $0) }
+        // So the first streak read here (StreakChangeReport, notification scheduling)
+        // already bridges what the saved garden covered.
+        self.canCoveredDays = GardenSwitch.isOn ? GardenStore.savedCoveredDays(defaults: defaults) : []
 
         if let rawPainPoints = defaults.stringArray(forKey: Self.painPointsKey) {
             self.painPoints = Set(rawPainPoints.compactMap { PainPoint(rawValue: $0) })
@@ -1605,9 +1881,28 @@ class PillStore {
             }
         )
 
+        if travel != nil { saveTravelledState() }
         lastKnownTimeZone = Calendar.current.timeZone
         defaults.set(Calendar.current.timeZone.identifier, forKey: Self.storedDaysTimeZoneKey)
         refreshDayContext(force: true)
+    }
+
+    /// `init` sets these without their `didSet`, so after a time zone change at launch it
+    /// writes them itself. Otherwise the next launch would read the days from before the trip
+    /// in the new zone.
+    private func saveTravelledState() {
+        let defaults = UserDefaults.standard
+        func save(_ value: (some Encodable)?, forKey key: String) {
+            if let data = value.flatMap({ try? JSONEncoder().encode($0) }) {
+                defaults.set(data, forKey: key)
+            } else {
+                defaults.removeObject(forKey: key)
+            }
+        }
+        save(reminderTimeChange, forKey: Self.reminderTimeChangeKey)
+        save(reminderTravelNotice, forKey: Self.reminderTravelNoticeKey)
+        defaults.set(appActivatedDate, forKey: Self.appActivatedDateKey)
+        defaults.set(streakResetDate, forKey: Self.streakResetDateKey)
     }
 
     deinit {
@@ -1631,7 +1926,7 @@ class PillStore {
         lastKnownTimeZone = timeZone
         let movedTimeZone = previousTimeZone.map { $0.identifier != timeZone.identifier } ?? false
         if movedTimeZone, let previousTimeZone {
-            moveStoredDays(writtenIn: previousTimeZone.identifier)
+            travel(from: previousTimeZone.identifier)
         }
         let wallClockDay = Calendar.current.startOfDay(for: PillieClock.now)
         if wallClockDay != civilDay { civilDay = wallClockDay }
@@ -1642,28 +1937,48 @@ class PillStore {
         protocolChangeVersion &+= 1
         syncTodayTakenToAppGroup()
         scheduleDoseWindowRefresh(after: liveDay)
+        // A foreground or a background refresh plans reminders again. A zone change while
+        // Pillie stays open has neither, and its follow-ups keep the old zone's offset.
+        if movedTimeZone {
+            scheduleNotificationResync(reason: "time-zone-change")
+        } else if blockingScheduleTime != reminderClock.time(on: liveDay) {
+            // The day a reminder time change lands on has just opened at its own time.
+            // App blocking's daily schedule moves on to the new time with the replan.
+            scheduleNotificationResync(reason: "reminder-time-change-landed")
+        }
     }
 
-    /// A time zone change while Pillie stays resident: the stored days and the
-    /// record index still hold the old zone's midnights.
-    private func moveStoredDays(writtenIn identifier: String) {
-        Self.moveStoredDays(context: modelContext, packs: packs, writtenIn: identifier)
-        appActivatedDate = appActivatedDate.map { StoredDay.day(of: $0, writtenIn: identifier) }
-        streakResetDate = streakResetDate.map { StoredDay.day(of: $0, writtenIn: identifier) }
-        reminderTimeChange = reminderTimeChange.map { $0.moved(writtenIn: identifier) }
+    /// A time zone change while Pillie stays resident. The reminder keeps its moment,
+    /// and the stored days and the record index move to the dates it falls on here.
+    private func travel(from identifier: String) {
+        let left = ReminderTimeChange.Time(hour: reminderHour, minute: reminderMinute)
+        guard let travel = ReminderTravel.moving(left, from: identifier, at: PillieClock.now) else { return }
+        let here = travel.time(left)
+        Self.moveStoredDays(context: modelContext, packs: packs, by: travel)
+        appActivatedDate = appActivatedDate.map { travel.day(of: $0) }
+        streakResetDate = streakResetDate.map { travel.day(of: $0) }
+        reminderTimeChange = reminderTimeChange.map { $0.moved(by: travel) }
         UserDefaults.standard.set(Calendar.current.timeZone.identifier, forKey: Self.storedDaysTimeZoneKey)
         refreshPacks()
+        reminderTravelNotice = ReminderTravelNotice.after(
+            travel, from: left, to: here, pending: reminderTravelNotice, at: PillieClock.now
+        )
+        if here != left {
+            reminderHour = here.hour
+            reminderMinute = here.minute
+        }
     }
 
     /// Every stored day is the midnight of its date in the zone it was written in.
-    /// After a time zone change, moves each one to the same date's midnight here.
-    private static func moveStoredDays(context: ModelContext, packs: [PillPack], writtenIn identifier: String?) {
-        guard let identifier, identifier != Calendar.current.timeZone.identifier else { return }
-        let move = { (stored: Date) in StoredDay.day(of: stored, writtenIn: identifier) }
+    /// After a time zone change, moves each one to the midnight of the date its
+    /// reminder falls on here.
+    private static func moveStoredDays(context: ModelContext, packs: [PillPack], by travel: ReminderTravel) {
+        let move = { (stored: Date) in travel.day(of: stored) }
         for pack in packs {
             pack.startDate = move(pack.startDate)
             pack.ringInsertionDate = pack.ringInsertionDate.map(move)
             pack.firstLiveDay = pack.firstLiveDay.map(move)
+            pack.scheduledStartDay = pack.scheduledStartDay.map(move)
         }
         for day in (try? context.fetch(FetchDescriptor<PillDay>())) ?? [] {
             day.date = move(day.date)
@@ -1675,62 +1990,55 @@ class PillStore {
         refreshDayContext(force: true)
     }
 
+    /// A check-in for `day` now, measured from the day's reminder.
+    private func makeCheckIn(on day: Date) -> DoseCheckIn {
+        DoseCheckIn(at: PillieClock.now, reminder: reminderClock.reminder(on: day), timeZoneChanged: false)
+    }
+
     private func scheduleDoseWindowRefresh(after liveDay: Date) {
         doseWindowTimer?.invalidate()
         doseWindowTimer = nil
-        guard let deadline = reminderClock.deadline(for: liveDay) else { return }
+        let now = PillieClock.now
+        guard let next = doseWindowMoments(on: liveDay).first(where: { $0 > now }) else { return }
         doseWindowTimer = Timer.scheduledTimer(
-            withTimeInterval: max(0, deadline.timeIntervalSince(PillieClock.now)),
+            withTimeInterval: next.timeIntervalSince(now),
             repeats: false
         ) { [weak self] _ in
-            self?.refreshDayContext(force: false)
+            guard let self else { return }
+            refreshDayContext(force: false)
+            // The grace ends inside the day, so the day itself did not change and
+            // refreshDayContext stopped early. The cards still have to redraw (ENG-319).
+            guard liveDoseDay == liveDay else { return }
+            protocolChangeVersion &+= 1
+            scheduleDoseWindowRefresh(after: liveDay)
         }
     }
+
+    /// The moments `liveDay`'s card changes on its own. The dose goes late, then its
+    /// window closes.
+    private func doseWindowMoments(on liveDay: Date) -> [Date] {
+        let grace = LateGrace.current
+        let late = grace.hours > 0
+            ? reminderClock.reminder(on: liveDay)?.addingTimeInterval(grace.interval)
+            : nil
+        return [late, reminderClock.deadline(for: liveDay)].compactMap { $0 }.sorted()
+    }
+
+    #if DEBUG
+    /// A pinned QA clock jumps where the window timer cannot fire. Nothing about the day
+    /// need have changed, so the cards are told to redraw and the timer takes its new moment.
+    func debugClockDidMove() {
+        refreshDayContext(force: false)
+        protocolChangeVersion &+= 1
+        scheduleDoseWindowRefresh(after: liveDoseDay)
+    }
+    #endif
 
     private func isDoseWindowOpen(for day: Date) -> Bool {
         reminderClock.isOpen(day: day, now: PillieClock.now)
     }
 
     #if DEBUG
-    /// Seeds a fresh pill pack whose recent due actions are all taken, producing an
-    /// unbroken Streak well past the pill threshold so the Home Review Prompt's Sentiment
-    /// Gate card (#133) surfaces for simulator QA. Replaces existing packs/days and clears
-    /// permanent suppression. DEBUG-only QA shortcut — never compiled into release.
-    func seedReviewPromptEligibleStreak(days: Int = 6) {
-        try? modelContext.delete(model: PillDay.self)
-        try? modelContext.delete(model: PillPack.self)
-
-        let calendar = Calendar.current
-        let today = calendar.startOfDay(for: PillieClock.now)
-        let startDate = calendar.date(byAdding: .day, value: -days, to: today) ?? today
-
-        let pack = PillPack(
-            method: .pill,
-            pillRegimen: .twentyOneSeven,
-            startDate: startDate,
-            packNumber: 1,
-            isCurrent: true
-        )
-        modelContext.insert(pack)
-        try? modelContext.save()
-        refreshPacks()
-        rebuildReadIndexes()
-
-        // Mark every due action from the pack start through today taken.
-        for dayOffset in stride(from: days, through: 0, by: -1) {
-            guard let date = calendar.date(byAdding: .day, value: -dayOffset, to: today) else { continue }
-            markActionAsTaken(on: date)
-        }
-
-        // Clear the full suppression lifecycle so the card reliably surfaces for QA.
-        reviewPromptPermanentlySuppressed = false
-        reviewPromptLastSoftDismissal = nil
-        reviewPromptSoftDismissalCount = 0
-        try? modelContext.save()
-        refreshPacks()
-        rebuildReadIndexes()
-    }
-
     /// Starts a fresh 21 + 7 patch or ring routine on `cycleDay` today, like onboarding, but as an
     /// established routine: no start-day grace, so an untaken task past its reminder reads late.
     func seedRoutineDay(method: ContraceptiveMethod, cycleDay: Int) {
@@ -1748,49 +2056,61 @@ class PillStore {
     /// pack, marketing calendar). Sets `appActivatedDate` to the pack start so
     /// unmarked past due days resolve as missed instead of no-data.
     func replacePack(with plan: DebugPackHistoryPlan) {
+        replacePacks(with: [plan])
+    }
+
+    /// Replaces every pack with the given plans, oldest first; the last one is live.
+    /// A plan's `firstLiveDaysAgo` marks the days before it as backfilled before Pillie.
+    func replacePacks(with plans: [DebugPackHistoryPlan]) {
         try? modelContext.delete(model: PillDay.self)
         try? modelContext.delete(model: PillPack.self)
 
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: PillieClock.now)
-        let startDate = calendar.date(
-            byAdding: .day,
-            value: -plan.startDaysAgo,
-            to: today
-        ) ?? today
+        var earliestStart = today
 
-        let pack = PillPack(
-            method: .pill,
-            pillRegimen: .twentyOneSeven,
-            startDate: startDate,
-            packNumber: 1,
-            isCurrent: true
-        )
-        modelContext.insert(pack)
-
-        for (offset, status) in plan.pastStatuses.enumerated() {
-            guard let date = calendar.date(
-                byAdding: .day,
-                value: offset,
-                to: startDate
-            ) else { continue }
-            let action: PillDay.ActionType = status == .breakDay ? .pillBreak : .pillActive
-            modelContext.insert(
-                PillDay(
-                    date: date,
-                    status: status,
-                    actionType: action,
-                    pack: pack
-                )
+        for (index, plan) in plans.enumerated() {
+            let startDate = calendar.date(byAdding: .day, value: -plan.startDaysAgo, to: today) ?? today
+            earliestStart = min(earliestStart, startDate)
+            let pack = PillPack(
+                method: .pill,
+                pillRegimen: .twentyOneSeven,
+                startDate: startDate,
+                packNumber: index + 1
             )
+            pack.isCurrent = index == plans.count - 1
+            pack.firstLiveDay = plan.firstLiveDaysAgo.flatMap {
+                calendar.date(byAdding: .day, value: -$0, to: today)
+            }
+            modelContext.insert(pack)
+
+            for (offset, status) in plan.pastStatuses.enumerated() {
+                guard let date = calendar.date(byAdding: .day, value: offset, to: startDate) else { continue }
+                let action: PillDay.ActionType = status == .breakDay ? .pillBreak : .pillActive
+                let day = PillDay(date: date, status: status, actionType: action, pack: pack)
+                // Logged in Pillie on the day, so History shows when: near the reminder, never the same minute twice running.
+                if status == .taken, pack.firstLiveDay.map({ date >= calendar.startOfDay(for: $0) }) ?? true {
+                    let drift = Self.debugCheckInDrift[offset % Self.debugCheckInDrift.count]
+                    day.takenAt = calendar.date(
+                        bySettingHour: reminderHour,
+                        minute: reminderMinute,
+                        second: 0,
+                        of: date
+                    ).flatMap { calendar.date(byAdding: .minute, value: drift, to: $0) }
+                }
+                modelContext.insert(day)
+            }
         }
 
-        appActivatedDate = startDate
+        appActivatedDate = earliestStart
         try? modelContext.save()
         refreshPacks()
         rebuildReadIndexes()
         protocolChangeVersion &+= 1
     }
+
+    /// Minutes either side of the reminder that seeded check-ins land on.
+    private static let debugCheckInDrift = [-7, 3, 12, -2, 5, 26, 1, -11, 8, 0, 14, -4, 2, 41]
     #endif
 
     // MARK: - Preview
@@ -1798,7 +2118,11 @@ class PillStore {
     static let previewContainer: ModelContainer = {
         let schema = Schema([PillPack.self, PillDay.self])
         let config = ModelConfiguration(isStoredInMemoryOnly: true)
-        return try! ModelContainer(for: schema, configurations: [config])
+        do {
+            return try ModelContainer(for: schema, configurations: [config])
+        } catch {
+            fatalError("Preview store failed to open: \(error)")
+        }
     }()
 
     static func previewStore() -> PillStore {
@@ -1817,8 +2141,7 @@ class PillStore {
             method: .pill,
             pillRegimen: .twentyOneSeven,
             startDate: startDate,
-            packNumber: 2,
-            isCurrent: true
+            packNumber: 2
         )
         context.insert(pack)
 
@@ -1912,6 +2235,7 @@ class PillStore {
         rebuildPackTimeline()
         rebuildDayRecordIndex()
         snapshotCacheByPackID.removeAll(keepingCapacity: true)
+        snapshotGeneration &+= 1
     }
 
     private func rebuildPackTimeline() {
@@ -1958,13 +2282,16 @@ class PillStore {
             })
     }
 
-    /// Every write sets `caughtUpAt`, so a log or a History correction clears an earlier catch-up.
+    /// Every write sets `caughtUpAt`, `takenAt` and `checkIn`, so a log or a History correction
+    /// clears an earlier catch-up or check-in time. The missed dose answer stays.
     private func upsertDayRecord(
         in pack: PillPack,
         day: Date,
         status: PillDay.Status,
         actionType: PillDay.ActionType,
-        caughtUpAt: Date? = nil
+        caughtUpAt: Date? = nil,
+        takenAt: Date? = nil,
+        checkIn: DoseCheckIn? = nil
     ) {
         let dayEpoch = epochDay(for: day)
         if let existing = existingDayRecord(in: pack, day: day, epochDay: dayEpoch) {
@@ -1972,6 +2299,8 @@ class PillStore {
             existing.status = status
             existing.actionType = actionType
             existing.caughtUpAt = caughtUpAt
+            existing.takenAt = takenAt
+            existing.checkIn = checkIn
             index(dayRecord: existing, forPackID: pack.id, epochDay: dayEpoch)
         } else {
             let newDay = PillDay(
@@ -1981,6 +2310,8 @@ class PillStore {
                 pack: pack
             )
             newDay.caughtUpAt = caughtUpAt
+            newDay.takenAt = takenAt
+            newDay.checkIn = checkIn
             modelContext.insert(newDay)
             index(dayRecord: newDay, forPackID: pack.id, epochDay: dayEpoch)
         }
@@ -2015,10 +2346,16 @@ class PillStore {
 
     private func invalidateAllSnapshotCaches() {
         snapshotCacheByPackID.removeAll(keepingCapacity: true)
+        snapshotGeneration &+= 1
     }
 
     private func invalidateSnapshotCache(forPackID packID: UUID, epochDay: Int) {
+        snapshotGeneration &+= 1
         guard var packCache = snapshotCacheByPackID[packID] else { return }
+        // A patch or ring task decides whether the wearing days after it are worn.
+        if packs.first(where: { $0.id == packID })?.method != .pill {
+            packCache.removeAll(keepingCapacity: true)
+        }
         packCache.removeValue(forKey: epochDay)
         snapshotCacheByPackID[packID] = packCache
     }
@@ -2098,7 +2435,7 @@ class PillStore {
             resolvedStatus = nil
         }
 
-        let snapshot = PillScheduleSnapshot(
+        var snapshot = PillScheduleSnapshot(
             date: day,
             pack: pack,
             cycleDayIndex: pack.cycleDayIndex(on: day, calendar: Calendar.current),
@@ -2106,9 +2443,35 @@ class PillStore {
             status: resolvedStatus,
             actionType: actionType
         )
+        if due?.type.isPassiveActive == true {
+            snapshot.isLapsedWear = isLapsedWear(on: day, cycleDay: snapshot.cycleDayIndex + 1, pack: pack)
+        }
 
         cache(snapshot: snapshot, forPackID: pack.id, epochDay: dayEpoch)
         return snapshot
+    }
+
+    /// Whether a wearing day follows a put-on that never happened as far as Pillie
+    /// knows: the task that put this patch or ring on was missed and not yet logged
+    /// late by this day, or she marked it as a break.
+    private func isLapsedWear(on day: Date, cycleDay: Int, pack: PillPack) -> Bool {
+        guard let method = RoutineDialMethod(pack.method),
+              let putOnDay = (1...cycleDay).last(where: { RoutineDialDay.day($0, method: method).task == .putOn }),
+              let taskDate = Calendar.current.date(byAdding: .day, value: putOnDay - cycleDay, to: day),
+              // A pack that began mid-cycle has no record of the put-on before it: assume it is on.
+              pack.elapsedCycleDays(on: taskDate) >= 0,
+              let task = scheduleSnapshot(for: taskDate, in: pack) else { return false }
+        switch task.status {
+        case .breakDay:
+            return true
+        case .missed:
+            guard let caughtUpAt = dayRecord(forPackID: pack.id, epochDay: epochDay(for: taskDate))?.caughtUpAt else {
+                return true
+            }
+            return day < reminderClock.liveDay(at: caughtUpAt)
+        case .taken, .upcoming, .noData, nil:
+            return false
+        }
     }
 
     /// The status a stored record pins, or nil when the schedule decides.
@@ -2146,6 +2509,27 @@ class PillStore {
         return type.isBreakType ? .breakDay : .missed
     }
 
+    /// The run of completed tasks, as `currentStreak` counted before wearing days
+    /// joined it. The Home Review Prompt's thresholds are written in tasks.
+    var completedTaskStreak: Int {
+        taskStreak(from: today)
+    }
+
+    private func taskStreak(from day: Date) -> Int {
+        guard let routine = activePack?.method else { return 0 }
+        let resetCutoff = streakResetDate.map { Calendar.current.startOfDay(for: $0) }
+        let carried = streakCarry?.tasks ?? 0
+        var streak = 0
+        for snapshot in dueSnapshotsBackwards(from: day, routine: routine) {
+            if let resetCutoff, snapshot.date < resetCutoff { return streak + carried }
+            if streak == 0, snapshot.date == startOfDaySafe(day), snapshot.status == .upcoming { continue }
+            guard snapshot.countsTowardAdherence else { continue }
+            guard snapshot.status == .taken else { return streak }
+            streak += 1
+        }
+        return streak + carried
+    }
+
     /// Adherence-enforcing days from `date` backwards, each read from the pack that owns
     /// it, so the walk crosses into earlier packs. It ends before the first pack or where
     /// a pack of another method takes over: a method switch starts a new routine.
@@ -2174,11 +2558,11 @@ class PillStore {
         }
     }
 
-    private func scheduleNotificationResync() {
+    private func scheduleNotificationResync(reason: String = "dose-toggle") {
         // Defer expensive reminder recomputation off the immediate tap frame.
         DispatchQueue.main.async { [weak self] in
             guard let self else { return }
-            NotificationManager.shared.requestReschedule(from: self, reason: "dose-toggle")
+            NotificationManager.shared.requestReschedule(from: self, reason: reason)
         }
     }
 
@@ -2196,11 +2580,11 @@ class PillStore {
     }
 
     private static func normalizedAutoReminderInterval(_ value: Int) -> Int {
-        autoReminderIntervalOptions.contains(value) ? value : 10
+        autoReminderIntervalOptions.contains(value) ? value : FollowUpDefaults.calm.intervalMinutes
     }
 
     private static func normalizedAutoReminderRetryLimit(_ value: Int) -> Int {
-        autoReminderRetryLimitOptions.contains(value) ? value : 3
+        autoReminderRetryLimitOptions.contains(value) ? value : FollowUpDefaults.calm.retryLimit
     }
 
     private static func normalizedRefillReminderThreshold(_ value: Int) -> Int {

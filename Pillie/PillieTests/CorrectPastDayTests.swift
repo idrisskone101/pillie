@@ -64,7 +64,7 @@ final class CorrectPastDayTests: XCTestCase {
         XCTAssertEqual(store.currentStreak, 0)
     }
 
-    func testCorrectPastDueDayToBreakExcludesAdherenceAndPreservesStreak() throws {
+    func testAHormonePillCannotBeCorrectedToABreak() throws {
         let today = InMemoryStoreFactory.fixedDate("2026-05-26")
         let startDate = InMemoryStoreFactory.fixedDate("2026-05-24")
         let first = InMemoryStoreFactory.fixedDate("2026-05-24")
@@ -74,19 +74,13 @@ final class CorrectPastDayTests: XCTestCase {
 
         store.markActionAsTaken(on: first)
         store.markActionAsTaken(on: second)
-        XCTAssertEqual(store.currentStreak, 2)
-
         let before = store.monthAdherence(for: second)
-        XCTAssertTrue(store.correctPastDay(on: second, to: .breakDay))
 
-        let snapshot = try XCTUnwrap(store.scheduleSnapshot(for: second))
-        XCTAssertEqual(snapshot.status, .breakDay)
-        XCTAssertFalse(snapshot.countsTowardAdherence)
-        XCTAssertEqual(store.currentStreak, 1)
+        XCTAssertFalse(store.correctPastDay(on: second, to: .breakDay), "a dose is taken or missed")
 
-        let after = store.monthAdherence(for: second)
-        XCTAssertEqual(after.completed, before.completed - 1)
-        XCTAssertEqual(after.due, before.due - 1)
+        XCTAssertEqual(store.scheduleSnapshot(for: second)?.status, .taken)
+        XCTAssertEqual(store.currentStreak, 2)
+        XCTAssertEqual(store.monthAdherence(for: second).completed, before.completed)
     }
 
     func testUnloggedBeforeActivationStaysMissedAndEditable() throws {
@@ -139,6 +133,23 @@ final class CorrectPastDayTests: XCTestCase {
         XCTAssertFalse(store.correctPastDay(on: reinsertDay, to: .unlogged))
         XCTAssertEqual(store.dayRecordsRevision, revision)
         XCTAssertEqual(store.packs.count, packCount)
+    }
+
+    func testCheckInStoresItsTimeAndACorrectionClearsIt() throws {
+        let today = InMemoryStoreFactory.fixedDate("2026-05-26")
+        let fixture = try InMemoryStoreFactory.makeStore(now: today, startDate: InMemoryStoreFactory.fixedDate("2026-05-20"))
+        let store = fixture.store
+        let yesterday = InMemoryStoreFactory.fixedDate("2026-05-25")
+
+        store.markActionAsTaken(on: store.today)
+        XCTAssertEqual(store.takenAt(on: store.today), PillieClock.now)
+
+        store.markActionAsTaken(on: yesterday)
+        XCTAssertNil(store.takenAt(on: yesterday), "a dose logged on a later day has no check-in time")
+
+        XCTAssertTrue(store.correctPastDay(on: yesterday, to: .unlogged))
+        XCTAssertTrue(store.correctPastDay(on: yesterday, to: .taken))
+        XCTAssertNil(store.takenAt(on: yesterday))
     }
 
     func testCorrectPastDayRejectsToday() throws {

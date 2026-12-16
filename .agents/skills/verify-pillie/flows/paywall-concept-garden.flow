@@ -1,0 +1,65 @@
+# paywall_concept_v1, `garden`: with a living plant, one card with the plants and
+# the streak (PaywallGardenCard) sits under the days left of a trial, and takes the
+# stat tiles' place once it ended. With no plant the board is control, unexposed.
+# Never tap a purchase CTA.
+# The notes name the exposure line; grep `app.log` for it after the run.
+launch
+openurl "pillie://debug/trial-clear?paywallConcept=none&lang=en"
+openurl "pillie://debug/garden?switch=on&reset=1"
+launch
+openurl "pillie://debug/plus-home?lang=en"
+wait text Today 15
+# A lived-in garden for the wall; the grant waits for the link below.
+openurl "pillie://debug/garden?days=9&plus=off"
+sleep 2
+tap --id tabBarToday
+wait text Today 15
+log start
+openurl "pillie://debug/trial-end-paywall?paywallConcept=garden&lang=en"
+wait id paywallGardenCard 20
+note "app.log must hold exp_paywall_concept=garden"
+expect text "3 plants growing"
+expect text "day streak"
+expect text "Nothing in your garden dries out"
+# The plants fade in once the engine has built them.
+sleep 1.5
+shot wall-garden
+
+# No plant: the stat tiles stay.
+openurl "pillie://debug/trial-clear?lang=en"
+openurl "pillie://debug/garden?switch=on&reset=1"
+launch
+wait text Today 15
+openurl "pillie://debug/trial-end-paywall?lang=en"
+wait text "Keep it up." 20
+expect-not id paywallGardenCard
+shot wall-no-plants
+
+# During the trial: the card under the days left, above the Plus rows.
+openurl "pillie://debug/trial-clear?lang=en"
+launch
+wait text Today 15
+openurl "pillie://debug/garden?days=9"
+sleep 2
+tap --id tabBarToday
+wait text Today 15
+openurl "pillie://debug/honest-paywall?board=duringTrial&lang=en"
+wait id paywallGardenCard 20
+expect text "days left on Pillie Plus"
+expect text "plants growing"
+expect text "Your garden keeps growing"
+sleep 1.5
+shot trial-garden
+tap --id paywallClose --element-type Button
+gone id paywallGardenCard
+openurl "pillie://debug/honest-paywall?board=duringTrial&lang=de"
+wait id paywallGardenCard 20
+sleep 1.5
+shot trial-garden-german
+tap --id paywallClose --element-type Button
+openurl "pillie://debug/plus-home?lang=en"
+wait text Today 15
+log stop
+
+# Drop the pin. It lives in defaults and would reach the next flow's paywalls.
+openurl "pillie://debug/trial-clear?paywallConcept=none"

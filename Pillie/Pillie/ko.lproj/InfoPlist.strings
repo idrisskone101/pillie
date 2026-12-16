@@ -1,2 +1,3 @@
+"NSMicrophoneUsageDescription" = "Pillie는 알림 소리를 녹음하는 동안에만 마이크를 사용해요. 녹음은 iPhone에만 남아요.";
 "NSMotionUsageDescription" = "Pillie는 체크하려고 휴대폰을 흔든 것을 알아채기 위해 모션을 사용해요.";
 "NSUserTrackingUsageDescription" = "추적을 허용하면 Pillie가 어떤 경로로 오셨는지 측정해 앱을 개선할 수 있어요. 개인 데이터는 절대 판매하지 않아요.";

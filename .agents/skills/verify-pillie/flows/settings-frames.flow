@@ -1,0 +1,161 @@
+# Frames on Settings: wheel, steppers, scroll, every editor opened and closed.
+fresh
+launch -PillieFrameWatch 1
+openurl "pillie://debug/fixed-now?at=2026-12-01T15:00:00Z"
+openurl "pillie://debug/pill-pack?active=21&break=7&day=1&lang=en"
+openurl pillie://debug/plus-home?lang=en
+wait text Today 15
+sleep 1
+log start
+tap --id tabBarSettings
+sleep 2
+swipe --start-x 335 --start-y 360 --end-x 205 --end-y 360 --duration 2 --delta 2
+sleep 1.5
+swipe --start-x 65 --start-y 360 --end-x 195 --end-y 360 --duration 2 --delta 2
+sleep 1.5
+tap --label "Follow up every, 15 min" --element-type Button
+sleep 1
+tap --label "Follow up every, 30 min" --element-type Button
+sleep 1
+tap --id settingsFollowUpToggle
+sleep 1.5
+tap --id settingsFollowUpToggle
+sleep 1.5
+tap --label "Reminder messages, Default"
+sleep 2
+tap --id reminder-tone-gentle
+sleep 1
+tap --id reminder-edit-daily
+sleep 2
+tap --id reminder-words-cancel
+sleep 2
+swipe --start-x 200 --start-y 200 --end-x 200 --end-y 860 --duration 0.4
+sleep 2
+gesture scroll-down
+sleep 1.5
+tap --label "Method, Pill, 21 + 7"
+sleep 2
+tap --id protocolEditorSwitch
+sleep 2
+swipe --start-x 200 --start-y 300 --end-x 200 --end-y 860 --duration 0.4
+sleep 2
+tap --id protocolEditorClose
+sleep 2
+tap --id settingsBreakNoticeToggle
+sleep 1
+tap --id settingsBreakNoticeToggle
+sleep 1
+tap --label "Cycle day, Day 1"
+sleep 2
+tap --id cycleDayTile.3
+sleep 1
+swipe --start-x 330 --start-y 600 --end-x 80 --end-y 600 --duration 0.3
+sleep 1.5
+swipe --start-x 200 --start-y 470 --end-x 200 --end-y 860 --duration 0.4
+sleep 2
+tap --label "Supply reminder, 5 days before"
+sleep 2
+tap --id supplyReminderToggle
+sleep 1.5
+tap --id supplyReminderToggle
+sleep 1.5
+tap --id settingsSubScreenClose
+sleep 2
+tap --id settingsAppBlockingRow
+sleep 2
+tap --id settingsSubScreenClose
+sleep 2
+gesture scroll-down
+sleep 1.5
+gesture scroll-down
+sleep 1.5
+tap --id settingsLanguageRow
+sleep 2
+gesture scroll-down
+sleep 1
+gesture scroll-up
+sleep 1
+tap --id settingsSubScreenBack
+sleep 2
+gesture scroll-up
+sleep 1
+gesture scroll-up
+sleep 1
+note second pass
+tap --id tabBarSettings
+sleep 2
+swipe --start-x 335 --start-y 360 --end-x 205 --end-y 360 --duration 2 --delta 2
+sleep 1.5
+swipe --start-x 65 --start-y 360 --end-x 195 --end-y 360 --duration 2 --delta 2
+sleep 1.5
+tap --label "Follow up every, 15 min" --element-type Button
+sleep 1
+tap --label "Follow up every, 30 min" --element-type Button
+sleep 1
+tap --id settingsFollowUpToggle
+sleep 1.5
+tap --id settingsFollowUpToggle
+sleep 1.5
+tap --label "Reminder messages, Default"
+sleep 2
+tap --id reminder-tone-gentle
+sleep 1
+tap --id reminder-edit-daily
+sleep 2
+tap --id reminder-words-cancel
+sleep 2
+swipe --start-x 200 --start-y 200 --end-x 200 --end-y 860 --duration 0.4
+sleep 2
+gesture scroll-down
+sleep 1.5
+tap --label "Method, Pill, 21 + 7"
+sleep 2
+tap --id protocolEditorSwitch
+sleep 2
+swipe --start-x 200 --start-y 300 --end-x 200 --end-y 860 --duration 0.4
+sleep 2
+tap --id protocolEditorClose
+sleep 2
+tap --id settingsBreakNoticeToggle
+sleep 1
+tap --id settingsBreakNoticeToggle
+sleep 1
+tap --label "Cycle day, Day 1"
+sleep 2
+tap --id cycleDayTile.3
+sleep 1
+swipe --start-x 330 --start-y 600 --end-x 80 --end-y 600 --duration 0.3
+sleep 1.5
+swipe --start-x 200 --start-y 470 --end-x 200 --end-y 860 --duration 0.4
+sleep 2
+tap --label "Supply reminder, 5 days before"
+sleep 2
+tap --id supplyReminderToggle
+sleep 1.5
+tap --id supplyReminderToggle
+sleep 1.5
+tap --id settingsSubScreenClose
+sleep 2
+tap --id settingsAppBlockingRow
+sleep 2
+tap --id settingsSubScreenClose
+sleep 2
+gesture scroll-down
+sleep 1.5
+gesture scroll-down
+sleep 1.5
+tap --id settingsLanguageRow
+sleep 2
+gesture scroll-down
+sleep 1
+gesture scroll-up
+sleep 1
+tap --id settingsSubScreenBack
+sleep 2
+gesture scroll-up
+sleep 1
+gesture scroll-up
+sleep 1
+log stop
+shot after
+openurl pillie://debug/fixed-now?at=off

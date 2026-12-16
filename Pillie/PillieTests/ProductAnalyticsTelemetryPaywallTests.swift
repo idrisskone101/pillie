@@ -140,7 +140,7 @@ final class ProductAnalyticsTelemetryPaywallTests: XCTestCase {
         let telemetry = ProductAnalyticsTelemetry(
             analytics: analytics,
             isPlus: { false },
-            trialTermsCohort: { .postCutover }
+            attribution: StubAnalyticsAttribution(trialTermsCohort: .postCutover)
         )
 
         analytics.configure()
@@ -170,7 +170,7 @@ final class ProductAnalyticsTelemetryPaywallTests: XCTestCase {
         let telemetry = ProductAnalyticsTelemetry(
             analytics: analytics,
             isPlus: { false },
-            trialTermsCohort: { .postCutover }
+            attribution: StubAnalyticsAttribution(trialTermsCohort: .postCutover)
         )
 
         analytics.configure()
@@ -210,7 +210,7 @@ final class ProductAnalyticsTelemetryPaywallTests: XCTestCase {
         let telemetry = ProductAnalyticsTelemetry(
             analytics: analytics,
             isPlus: { false },
-            trialTermsCohort: { .postCutover }
+            attribution: StubAnalyticsAttribution(trialTermsCohort: .postCutover)
         )
 
         analytics.configure()
@@ -242,7 +242,7 @@ final class ProductAnalyticsTelemetryPaywallTests: XCTestCase {
         let telemetry = ProductAnalyticsTelemetry(
             analytics: analytics,
             isPlus: { false },
-            trialTermsCohort: { .postCutover }
+            attribution: StubAnalyticsAttribution(trialTermsCohort: .postCutover)
         )
 
         analytics.configure()
@@ -265,7 +265,8 @@ final class ProductAnalyticsTelemetryPaywallTests: XCTestCase {
                 .homeBlockingCard,
                 .trialEnd,
                 .plusUpsell,
-                .onboardingVerification
+                .onboardingVerification,
+                .garden
             ].map(\.rawValue)
         )
     }
@@ -397,9 +398,10 @@ final class ProductAnalyticsTelemetryPaywallTests: XCTestCase {
             .home,
             .trialEnd,
             .upsell,
-            .onboarding
+            .onboarding,
+            .upsell
         ])
-        XCTAssertEqual(recorder.surfaceEvents.map { $0.isPlus }, Array(repeating: true, count: 7))
+        XCTAssertEqual(recorder.surfaceEvents.map { $0.isPlus }, Array(repeating: true, count: surfaces.count))
     }
 
     func testAppLaunchReadsResolvedPlusAccessAtCaptureTime() {
@@ -438,6 +440,7 @@ final class ProductAnalyticsSpy: ProductAnalyticsClient {
 
     private(set) var configurations: [ProductAnalyticsConfiguration] = []
     private(set) var events: [Event] = []
+    private(set) var superProperties: [String: AnalyticsPropertyValue] = [:]
 
     func configure(_ configuration: ProductAnalyticsConfiguration) {
         configurations.append(configuration)
@@ -449,6 +452,10 @@ final class ProductAnalyticsSpy: ProductAnalyticsClient {
         personProperties: [String: AnalyticsPropertyValue]
     ) {
         events.append(Event(name: event, properties: properties, personProperties: personProperties))
+    }
+
+    func registerSuperProperties(_ properties: [String: AnalyticsPropertyValue]) {
+        superProperties.merge(properties) { $1 }
     }
 
     func distinctId() -> String? { nil }

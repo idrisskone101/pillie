@@ -136,7 +136,7 @@ struct ProtectionPlanWelcomeView: View {
 
     private var reminderRow: some View {
         HStack(spacing: 14) {
-            iconTile(symbol: "alarm.fill", fill: PillieTheme.coral)
+            iconTile(.alarm, fill: PillieTheme.coral)
 
             VStack(alignment: .leading, spacing: 3) {
                 Text(content.reminderTitle)
@@ -165,9 +165,7 @@ struct ProtectionPlanWelcomeView: View {
     }
 
     private var connector: some View {
-        Image(systemName: "arrow.down")
-            .font(.system(size: 11, weight: .bold))
-            .foregroundStyle(.white)
+        PillieIcon(.arrowDown, tone: .white, size: 16)
             .frame(width: 24, height: 24)
             .background(PillieTheme.dark, in: Circle())
             .frame(maxWidth: .infinity)
@@ -186,11 +184,14 @@ struct ProtectionPlanWelcomeView: View {
                         )
                     )
                     .frame(width: 46, height: 46)
-                Image(systemName: isLocked ? "lock.fill" : "lock.open.fill")
-                    .font(.system(size: 19, weight: .bold))
-                    .foregroundStyle(.white)
-                    .contentTransition(.symbolEffect(.replace))
-                    .symbolEffect(.bounce, value: isLocked)
+                PillieLockGlyph(isLocked: isLocked, size: 24)
+                    .foregroundStyle(PillieTheme.IconTone.coral.line)
+                    .keyframeAnimator(initialValue: 1.0, trigger: animationsEnabled && isLocked) { glyph, scale in
+                        glyph.scaleEffect(scale)
+                    } keyframes: { _ in
+                        SpringKeyframe(1.16, duration: 0.14, spring: .snappy)
+                        SpringKeyframe(1.0, duration: 0.4, spring: .bouncy)
+                    }
             }
 
             VStack(alignment: .leading, spacing: 3) {
@@ -208,15 +209,13 @@ struct ProtectionPlanWelcomeView: View {
 
             Spacer(minLength: 8)
 
-            Image(systemName: isLocked ? "lock.fill" : "lock.open")
-                .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(isLocked ? PillieTheme.coral : PillieTheme.textMuted.opacity(0.5))
+            PillieLockGlyph(isLocked: isLocked, size: 16, bodyFill: isLocked ? PillieTheme.IconTone.coral.fill : .clear)
+                .foregroundStyle(isLocked ? PillieTheme.IconTone.coral.line : PillieTheme.textMuted.opacity(0.5))
                 .frame(width: 32, height: 32)
                 .background(
                     isLocked ? PillieTheme.coral.opacity(0.14) : PillieTheme.sage.opacity(0.4),
                     in: Circle()
                 )
-                .contentTransition(.symbolEffect(.replace))
         }
         .padding(10)
         .background(
@@ -229,10 +228,8 @@ struct ProtectionPlanWelcomeView: View {
         }
     }
 
-    private func iconTile(symbol: String, fill: Color) -> some View {
-        Image(systemName: symbol)
-            .font(.system(size: 21, weight: .semibold))
-            .foregroundStyle(.white)
+    private func iconTile(_ glyph: PillieIcon.Glyph, fill: Color) -> some View {
+        PillieIcon(glyph, tone: .ink, size: 24)
             .frame(width: 46, height: 46)
             .background(fill, in: RoundedRectangle(cornerRadius: 14))
     }

@@ -189,7 +189,7 @@ tree_clean() {
 }
 
 already_built() {
-  [[ "$FORCE_BUILD" != "1" && -d "$APP_PATH" && -f "$STAMP" && "$(cat "$STAMP")" == "$SHA" ]] && tree_clean
+  [[ "$FORCE_BUILD" != "1" && -d "$APP_PATH" && -f "$STAMP" && "$(cat "$STAMP")" == "$SHA${PILLIE_OPTIMIZE:+-O}" ]] && tree_clean
 }
 
 stale_asset() {
@@ -208,7 +208,7 @@ if [[ "$CAPTURE_ONLY" != "1" ]]; then
     fi
     quiet make -C "$REPO_ROOT" run
   else
-    BUILT="$SHA"
+    BUILT="$SHA${PILLIE_OPTIMIZE:+-O}"
     tree_clean || BUILT="$SHA-dirty"
     quiet make -C "$REPO_ROOT" build-and-run
     mkdir -p "$DERIVED_DATA"

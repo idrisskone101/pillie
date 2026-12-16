@@ -2,20 +2,28 @@
 import SwiftUI
 
 /// `pillie://debug/pack-card`: every pack type and tile state from the Paper board, plus one card to drive the cascade.
+/// `?card=a2-late` shows only that Home card, for a one-card screenshot.
 struct PackCardGalleryView: View {
+    var only: String?
+
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 20) {
-                    InteractivePackCard()
-                    ForEach(GalleryCard.all) { card in
+                    ForEach(HomeGalleryCard.all.filter { only == nil || $0.id == only }) { card in
+                        card.view
+                            .accessibilityElement(children: .contain)
+                            .accessibilityIdentifier("pack-card-\(card.id)")
+                    }
+                    if only == nil {
+                        InteractivePackCard()
+                    }
+                    ForEach(only == nil ? GalleryCard.all : []) { card in
                         PackCard(
-                            regimen: card.regimen,
-                            dayOneWeekday: 2,
-                            todayIndex: card.todayIndex,
-                            marks: card.marks
+                            layout: PackCardLayout(regimen: card.regimen, todayIndex: card.todayIndex, marks: card.marks),
+                            dayOneWeekday: 2
                         ) {
                             GalleryTitle(text: card.title)
                         }
@@ -51,11 +59,9 @@ private struct InteractivePackCard: View {
     var body: some View {
         VStack(spacing: 12) {
             PackCard(
-                regimen: PackRegimen(activeDays: 21, breakDays: 7),
+                layout: PackCardLayout(regimen: PackRegimen(activeDays: 21, breakDays: 7), todayIndex: todayIndex, marks: marks),
                 dayOneWeekday: 2,
-                todayIndex: todayIndex,
-                marks: marks,
-                onSelectDay: { index in
+                taps: .everyDay { index in
                     marks = [:]
                     todayIndex = index
                 }
@@ -159,5 +165,96 @@ private struct GalleryCard: Identifiable {
         ),
         GalleryCard(id: "21-7-finished", title: "21+7 · finished", regimen: twentyOneSeven, todayIndex: 28),
     ]
+}
+
+/// Home's A2 card in every state colour (ENG-263, ENG-265), with its header and footer
+/// resolved by `HomePackProgress` as Home does. "375" is the due card at an iPhone SE's
+/// width, for checking it on a 402 wide simulator.
+private struct HomeGalleryCard: Identifiable {
+    let id: String
+    let caption: String
+    let tone: HomeCardTone
+    let progress: HomePackProgress
+    var dueTag: HomeDueTag = .due
+    var take: HomeTakeAction? = .take(requiresShakeConfirm: false)
+    var width: CGFloat?
+
+    private static let twentyEight = PackRegimen(activeDays: 21, breakDays: 7)
+    private static let twentyOneOnly = PackRegimen(activeDays: 21, breakDays: 7, breakKind: .noPills)
+    /// The board's misses: pills 4 and 10.
+    private static let boardMisses: Set<Int> = [3, 9]
+    private static let reminderTime = SettingsPresentation.time(hour: 8, minute: 0)
+
+    private static func progress(
+        _ regimen: PackRegimen,
+        day: Int,
+        taken: Bool = false,
+        missed: Set<Int> = boardMisses,
+        late: Bool = false
+    ) -> HomePackProgress {
+        let now = Date()
+        return HomePackProgress(
+            regimen: regimen,
+            elapsedDays: day,
+            isTodayTaken: taken,
+            missedDays: missed,
+            lateUntil: late ? Calendar.current.date(byAdding: .day, value: 1, to: now) : nil,
+            moment: LiveMoment(today: now, now: now)
+        )
+    }
+
+    static let all: [HomeGalleryCard] = [
+        HomeGalleryCard(id: "a2-due", caption: "Due · pill 17 of 28", tone: .due, progress: progress(twentyEight, day: 16)),
+        HomeGalleryCard(id: "a2-due-375", caption: "Due · 375 wide", tone: .due, progress: progress(twentyEight, day: 16), width: 335),
+        HomeGalleryCard(id: "a2-late", caption: "Late", tone: .late, progress: progress(twentyEight, day: 16, late: true)),
+        HomeGalleryCard(id: "a2-missed", caption: "Missed yesterday", tone: .due, progress: progress(twentyEight, day: 16, missed: boardMisses.union([15]))),
+        HomeGalleryCard(id: "a2-taken", caption: "Taken", tone: .done, progress: progress(twentyEight, day: 16, taken: true), take: .undo),
+        HomeGalleryCard(id: "a2-sugar", caption: "Sugar pill day", tone: .due, progress: progress(twentyEight, day: 23)),
+        HomeGalleryCard(id: "a2-break", caption: "Break day", tone: .rest, progress: progress(twentyOneOnly, day: 23), take: nil),
+        HomeGalleryCard(id: "a2-last-taken", caption: "Taken · last pill before a week off", tone: .done, progress: progress(twentyOneOnly, day: 20, taken: true), take: .undo),
+        HomeGalleryCard(id: "a2-new-pack", caption: "New pack day · one tap", tone: .due, progress: progress(twentyEight, day: 0, missed: []), take: .startPackAndTake),
+        HomeGalleryCard(id: "a2-first-reminder", caption: "Day one · first reminder", tone: .due, progress: progress(twentyEight, day: 0, missed: []), dueTag: .firstReminder),
+        HomeGalleryCard(id: "a2-due-today", caption: "Day one · due today", tone: .due, progress: progress(twentyEight, day: 8, missed: []), dueTag: .dueToday),
+        HomeGalleryCard(id: "a2-21-only", caption: "21 then a week off", tone: .due, progress: progress(twentyOneOnly, day: 16)),
+        HomeGalleryCard(id: "a2-24-4", caption: "24 + 4", tone: .due, progress: progress(PackRegimen(activeDays: 24, breakDays: 4), day: 16)),
+        HomeGalleryCard(id: "a2-long", caption: "Long 84 + 7 · pill 38", tone: .due, progress: progress(PackRegimen(activeDays: 84, breakDays: 7, breakKind: .noPills), day: 37)),
+    ]
+
+    @ViewBuilder
+    var view: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            GalleryTitle(text: caption)
+            PackCard(layout: progress.layout, dayOneWeekday: 1) {
+                HomePackHeader(
+                    title: progress.title(locale: PillieLocalization.appLocale),
+                    line: progress.line(
+                        dueTag: dueTag,
+                        reminderTime: Self.reminderTime,
+                        takenTime: SettingsPresentation.time(hour: 8, minute: 2),
+                        takenYesterday: false,
+                        locale: PillieLocalization.appLocale
+                    ),
+                    onExplainLate: tone == .late ? {} : nil,
+                    onChangeType: {},
+                    onStartNew: {}
+                )
+            } footer: {
+                if let take {
+                    HomeTakeFooter(action: take, label: label(take), onTake: { _ in })
+                }
+            }
+            .environment(\.packCardSurface, tone.surface)
+            .frame(width: width)
+        }
+    }
+
+    private func label(_ take: HomeTakeAction) -> String {
+        if take == .undo { return progress.nextNote(reminderTime: Self.reminderTime, locale: PillieLocalization.appLocale) }
+        let day = progress.regimen.day(atIndex: min(progress.elapsedDays, progress.regimen.totalDays - 1))
+        if day.kind == .sugarPill {
+            return PillieLocalization.formatted("home.pack.take_sugar_pill", arguments: day.number - progress.regimen.activeDays)
+        }
+        return PillieLocalization.formatted("home.pack.take_pill", arguments: day.pillNumber ?? day.number)
+    }
 }
 #endif

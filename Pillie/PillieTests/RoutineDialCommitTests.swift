@@ -52,8 +52,7 @@ final class RoutineDialCommitTests: XCTestCase {
         let telemetry = ProductAnalyticsTelemetry(
             analytics: recorder,
             isPlus: { false },
-            acquisitionSource: { nil },
-            trialTermsCohort: { nil }
+            attribution: StubAnalyticsAttribution()
         )
         retainedForProcessLifetime.append(contentsOf: [fixture, recorder, defaults, telemetry] as [Any])
         return Harness(store: fixture.store, recorder: recorder, defaults: defaults, telemetry: telemetry, now: now)
@@ -224,17 +223,11 @@ final class RoutineDialCommitTests: XCTestCase {
         XCTAssertFalse(harness.store.isTodayTaken)
     }
 
-    // MARK: Review Prompt
+    // MARK: Review ask
 
-    /// The decision Home reads for its Review Prompt card.
-    private func reviewPrompt(_ harness: Harness) -> ReviewPromptEligibility.Decision {
-        harness.store.homeReviewPromptDecision(higherPriorityCardShowing: false, defaults: harness.defaults)
-    }
-
-    private func clearReviewPromptHistory(_ store: PillStore) {
-        store.reviewPromptPermanentlySuppressed = false
-        store.reviewPromptLastSoftDismissal = nil
-        store.reviewPromptSoftDismissalCount = 0
+    /// The streak condition of the review ask's early streak moment.
+    private func streakIsReady(_ harness: Harness) -> Bool {
+        harness.store.reviewAskStreakIsReady(defaults: harness.defaults)
     }
 
     /// Home's button on a later day, after that day's 8 PM reminder.
@@ -245,58 +238,54 @@ final class RoutineDialCommitTests: XCTestCase {
     }
 
     /// Day 8's change is logged in onboarding on 27 Sep; day 15 is 4 Oct.
-    func testAPatchChangeLoggedInOnboardingWaitsForTheNextChangeBeforeTheReviewPrompt() throws {
+    func testAPatchChangeLoggedInOnboardingWaitsForTheNextChangeBeforeTheReviewAsk() throws {
         let harness = try makeHarness(now: Self.afterReminder)
-        clearReviewPromptHistory(harness.store)
 
         harness.commit(pick(.patch, 8, .taken))
 
-        XCTAssertEqual(harness.store.currentStreak, 1)
-        XCTAssertEqual(reviewPrompt(harness), .suppressed(.ineligibleStreak))
+        XCTAssertEqual(harness.store.completedTaskStreak, 1)
+        XCTAssertFalse(streakIsReady(harness))
 
         logOnHome(harness, on: "2026-10-04")
 
-        XCTAssertEqual(harness.store.currentStreak, 2)
-        XCTAssertEqual(reviewPrompt(harness), .show)
+        XCTAssertEqual(harness.store.completedTaskStreak, 2)
+        XCTAssertTrue(streakIsReady(harness))
     }
 
-    func testAPatchChangeLoggedOnHomeAfterNotYetOpensTheReviewPrompt() throws {
+    func testAPatchChangeLoggedOnHomeAfterNotYetReachesTheReviewAsk() throws {
         let harness = try makeHarness(now: Self.afterReminder)
-        clearReviewPromptHistory(harness.store)
 
         harness.commit(pick(.patch, 8, .notYet))
         logOnHome(harness, on: "2026-09-27")
 
-        XCTAssertEqual(harness.store.currentStreak, 1)
-        XCTAssertEqual(reviewPrompt(harness), .show)
+        XCTAssertEqual(harness.store.completedTaskStreak, 1)
+        XCTAssertTrue(streakIsReady(harness))
     }
 
     /// Day 15 (4 Oct) is never logged, so the streak starts over with day 22's removal on 11 Oct.
-    func testAPatchRemovalLoggedOnHomeAfterAMissedChangeOpensTheReviewPrompt() throws {
+    func testAPatchRemovalLoggedOnHomeAfterAMissedChangeReachesTheReviewAsk() throws {
         let harness = try makeHarness(now: Self.afterReminder)
-        clearReviewPromptHistory(harness.store)
         harness.commit(pick(.patch, 8, .taken))
 
         logOnHome(harness, on: "2026-10-11")
 
         XCTAssertEqual(harness.store.statusForDate(InMemoryStoreFactory.localDate("2026-10-04", hour: 0)), .missed)
-        XCTAssertEqual(harness.store.currentStreak, 1)
-        XCTAssertEqual(reviewPrompt(harness), .show)
+        XCTAssertEqual(harness.store.completedTaskStreak, 1)
+        XCTAssertTrue(streakIsReady(harness))
     }
 
     /// The ring's day-1 insertion is logged in onboarding on 27 Sep; day 22 is 18 Oct.
-    func testARingInsertionLoggedInOnboardingReachesTheReviewPromptAtTheRemoval() throws {
+    func testARingInsertionLoggedInOnboardingReachesTheReviewAskAtTheRemoval() throws {
         let harness = try makeHarness(now: Self.afterReminder)
-        clearReviewPromptHistory(harness.store)
 
         harness.commit(pick(.ring, 1, .taken))
 
-        XCTAssertEqual(reviewPrompt(harness), .suppressed(.ineligibleStreak))
+        XCTAssertFalse(streakIsReady(harness))
 
         logOnHome(harness, on: "2026-10-18")
 
-        XCTAssertEqual(harness.store.currentStreak, 2)
-        XCTAssertEqual(reviewPrompt(harness), .show)
+        XCTAssertEqual(harness.store.completedTaskStreak, 2)
+        XCTAssertTrue(streakIsReady(harness))
     }
 }
 

@@ -1,0 +1,16 @@
+# History runs with a Monday week start (German) and right to left (Arabic).
+# Right to left comes from the system language, so Arabic launches with it.
+launch
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl pillie://debug/history-state?state=board&lang=de
+wait id developerMenuAvatarButton 15
+tap --label Verlauf
+wait text "November 2026" 10
+shot board-de-monday
+launch -AppleLanguages "(ar)" -AppleLocale ar
+openurl pillie://debug/fixed-now?at=2026-11-17T15:00:00Z
+openurl pillie://debug/history-state?state=board&lang=ar
+wait id developerMenuAvatarButton 15
+tap --label السجل
+wait id historyMonthTitle 10
+shot board-ar-rtl

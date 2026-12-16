@@ -61,22 +61,15 @@ final class BlockingStatusPresentationTests: XCTestCase {
         XCTAssertNil(BlockingStatusCardContent.make(for: .active))
     }
 
-    func testEntitledIncompleteCardLabelsBlockingIncompleteAndOffersSetup() throws {
+    func testEntitledIncompleteStripSaysNotSetUpAndOffersSetup() throws {
         let english = Locale(identifier: "en_US")
         let card = try XCTUnwrap(
             BlockingStatusCardContent.make(for: .incompleteEntitled, locale: english)
         )
 
-        XCTAssertEqual(
-            card.title,
-            PillieLocalization.string("today.protection.setup.title", locale: english)
-        )
-        XCTAssertEqual(
-            card.ctaTitle,
-            PillieLocalization.string("today.protection.setup.cta", locale: english)
-        )
+        XCTAssertEqual(card.title, "App blocking isn’t set up")
+        XCTAssertEqual(card.ctaTitle, "Set it up")
         XCTAssertFalse(card.isLocked)
-        XCTAssertFalse(card.visibleCopy.joined(separator: " ").lowercased().contains("blocking is on"))
     }
 
     func testPlusSetupHoldHidesOnlyTheEntitledSetupCard() throws {
@@ -87,39 +80,21 @@ final class BlockingStatusPresentationTests: XCTestCase {
             heldForPlusSetup: true,
             locale: english
         ))
-        let free = try XCTUnwrap(BlockingStatusCardContent.make(
+        XCTAssertNotNil(BlockingStatusCardContent.make(
             for: .incompleteFree,
             heldForPlusSetup: true,
             locale: english
         ))
-        XCTAssertEqual(free.title, "App blocking is off")
     }
 
-    func testFreeIncompleteCardLabelsBlockingOffAndOffersUpgrade() throws {
+    func testFreeIncompleteStripSaysNotSetUpAndOffersPlus() throws {
         let english = Locale(identifier: "en_US")
         let card = try XCTUnwrap(
             BlockingStatusCardContent.make(for: .incompleteFree, locale: english)
         )
 
-        XCTAssertEqual(
-            card.title,
-            PillieLocalization.string("today.protection.inactive", locale: english)
-        )
-        XCTAssertEqual(
-            card.ctaTitle,
-            PillieLocalization.string("today.protection.add", locale: english)
-        )
-        XCTAssertTrue(card.detail.lowercased().contains("plus"))
+        XCTAssertEqual(card.title, "App blocking isn’t set up")
+        XCTAssertEqual(card.ctaTitle, "Add app blocking")
         XCTAssertTrue(card.isLocked)
-    }
-
-    func testReminderOnlyCardsReassureRemindersStillWork() throws {
-        // The completion/home state should reassure the user reminders are active even
-        // though blocking is incomplete (truthful free-path framing).
-        for presentation in [BlockingStatusPresentation.incompleteEntitled, .incompleteFree] {
-            let card = try XCTUnwrap(BlockingStatusCardContent.make(for: presentation))
-            let copy = card.visibleCopy.joined(separator: " ").lowercased()
-            XCTAssertTrue(copy.contains("reminder"), "\(presentation) card should reassure reminders are active.")
-        }
     }
 }

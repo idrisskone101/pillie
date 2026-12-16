@@ -10,12 +10,14 @@ struct ProductAnalyticsTelemetry {
 
   enum MainTab {
     case today
+    case garden
     case history
     case settings
 
     var analyticsScreen: AnalyticsScreen {
       switch self {
       case .today: return .home
+      case .garden: return .garden
       case .history: return .calendar
       case .settings: return .settings
       }
@@ -24,43 +26,36 @@ struct ProductAnalyticsTelemetry {
 
   private let analytics: AnalyticsTracking
   private let isPlus: () -> Bool
-  private let acquisitionSource: () -> AcquisitionSource?
-  private let trialTermsCohort: () -> TrialTermsCohort?
-  private let recentWinbackOpen: () -> WinbackOpen?
+  private let attribution: any AnalyticsAttribution
 
   init(
     analytics: AnalyticsTracking = AnalyticsManager.shared,
     isPlus: @escaping () -> Bool = { SubscriptionManager.shared.hasPlusAccess },
-    acquisitionSource: @escaping () -> AcquisitionSource? = {
-      AcquisitionSource(
-        rawValue: UserDefaults.standard.string(forKey: PillStore.acquisitionSourceKey) ?? "")
-    },
-    trialTermsCohort: @escaping () -> TrialTermsCohort? = {
-      SubscriptionManager.shared.trialTermsCohort
-    },
-    // The test host shares the simulator's defaults, where a QA tap would
-    // otherwise leak into exact-payload assertions.
-    recentWinbackOpen: @escaping () -> WinbackOpen? = {
-      ProcessRuntime.isRunningTests ? nil : WinbackOpen.recent()
-    }
+    attribution: any AnalyticsAttribution = LiveAnalyticsAttribution()
   ) {
     self.analytics = analytics
     self.isPlus = isPlus
-    self.acquisitionSource = acquisitionSource
-    self.trialTermsCohort = trialTermsCohort
-    self.recentWinbackOpen = recentWinbackOpen
+    self.attribution = attribution
   }
 
   // The activation funnel can only be split by channel if `acquisition_source` rides
   // a guaranteed-fire event, not just the deep "how'd you hear" step that most installs
   // never reach. Attaching the persisted answer here `$set`s it on the person for every
   // user who has answered — including those who drop before completing onboarding (#140).
-  func appLaunched(source: AnalyticsSource? = nil) {
-    track(.appLaunched, source: source, acquisitionSource: acquisitionSource())
+  /// `garden` is the garden's person properties, nil with the garden switch off.
+  func appLaunched(source: AnalyticsSource? = nil, garden: GardenPersonState? = nil) {
+    analytics.track(
+      .appLaunched,
+      source: source,
+      acquisitionSource: attribution.acquisitionSource,
+      garden: nil,
+      gardenPerson: garden,
+      isPlus: isPlus()
+    )
   }
 
   func appBecameActive() {
-    track(.appBecameActive, acquisitionSource: acquisitionSource())
+    track(.appBecameActive, acquisitionSource: attribution.acquisitionSource)
   }
 
   func onboardingStarted(step: AnalyticsStep) {
@@ -290,7 +285,7 @@ struct ProductAnalyticsTelemetry {
       surface: nil,
       plan: nil,
       result: nil,
-      trialTermsCohort: trialTermsCohort(),
+      trialTermsCohort: attribution.trialTermsCohort,
       isPlus: isPlus()
     )
   }
@@ -596,6 +591,62 @@ struct ProductAnalyticsTelemetry {
       .continueFreeSelected, cohort: cohort, terms: terms, termsCohort: termsCohort)
   }
 
+  // The one-time extend offer (ENG-172), split by what raised it.
+
+  func trialEndExtendOfferShown(
+    trigger: TrialEndExtendTrigger,
+    offering: String,
+    cohort: TrialEndPaywallCohort,
+    terms: TrialEndAccessTerms,
+    termsCohort: TrialTermsCohort? = nil
+  ) {
+    trackTrialEndExtend(
+      .trialEndExtendOfferShown, trigger: trigger, offering: offering, cohort: cohort, terms: terms,
+      termsCohort: termsCohort)
+  }
+
+  func trialEndExtendOfferAccepted(
+    trigger: TrialEndExtendTrigger,
+    offering: String,
+    cohort: TrialEndPaywallCohort,
+    terms: TrialEndAccessTerms,
+    termsCohort: TrialTermsCohort? = nil
+  ) {
+    trackTrialEndExtend(
+      .trialEndExtendOfferAccepted, trigger: trigger, offering: offering, cohort: cohort, terms: terms,
+      termsCohort: termsCohort)
+  }
+
+  func trialEndExtendOfferDismissed(
+    trigger: TrialEndExtendTrigger,
+    offering: String,
+    cohort: TrialEndPaywallCohort,
+    terms: TrialEndAccessTerms,
+    termsCohort: TrialTermsCohort? = nil
+  ) {
+    trackTrialEndExtend(
+      .trialEndExtendOfferDismissed, trigger: trigger, offering: offering, cohort: cohort, terms: terms,
+      termsCohort: termsCohort)
+  }
+
+  private func trackTrialEndExtend(
+    _ event: AnalyticsEvent,
+    trigger: TrialEndExtendTrigger,
+    offering: String,
+    cohort: TrialEndPaywallCohort,
+    terms: TrialEndAccessTerms,
+    termsCohort: TrialTermsCohort?
+  ) {
+    analytics.track(
+      event,
+      extendSource: trigger,
+      extendOffering: offering,
+      trialTermsCohort: termsCohort ?? TrialTermsCohort(terms: terms),
+      trialEndCohort: cohort,
+      isPlus: isPlus()
+    )
+  }
+
   private func trackTrialEndPaywall(
     _ event: AnalyticsEvent,
     plan: AnalyticsPlan? = nil,
@@ -619,7 +670,7 @@ struct ProductAnalyticsTelemetry {
   }
 
   private func winbackAttribution() -> AnalyticsWinback? {
-    recentWinbackOpen().map(AnalyticsWinback.attributed)
+    attribution.recentWinbackOpen.map(AnalyticsWinback.attributed)
   }
 
   // MARK: - Win-back pushes (ENG-173)
@@ -661,7 +712,7 @@ struct ProductAnalyticsTelemetry {
       surface: surface,
       plan: nil,
       result: nil,
-      trialTermsCohort: trialTermsCohort(),
+      trialTermsCohort: attribution.trialTermsCohort,
       isPlus: isPlus()
     )
   }
@@ -769,7 +820,7 @@ struct ProductAnalyticsTelemetry {
       source: source(for: surface),
       surface: surface,
       restoreOutcome: outcome,
-      trialTermsCohort: trialTermsCohort(),
+      trialTermsCohort: attribution.trialTermsCohort,
       trialEndCohort: nil,
       isPlus: isPlus()
     )
@@ -816,7 +867,7 @@ struct ProductAnalyticsTelemetry {
       surface: surface,
       plan: plan,
       result: result,
-      trialTermsCohort: trialTermsCohort(),
+      trialTermsCohort: attribution.trialTermsCohort,
       isPlus: isPlus()
     )
   }
@@ -829,30 +880,30 @@ struct ProductAnalyticsTelemetry {
       return .settings
     case .trialEnd:
       return .trialEnd
-    case .plusUpsell:
+    case .plusUpsell, .garden:
       return .upsell
     case .onboardingVerification:
       return .onboarding
     }
   }
 
-  func plusUpsellViewed() {
-    trackPlusUpsell(.plusUpsellViewed)
+  func plusUpsellViewed(surface: AnalyticsPaywallSurface = .plusUpsell) {
+    trackPlusUpsell(.plusUpsellViewed, surface: surface)
   }
 
-  func plusUpsellDismissed() {
-    trackPlusUpsell(.plusUpsellDismissed)
+  func plusUpsellDismissed(surface: AnalyticsPaywallSurface = .plusUpsell) {
+    trackPlusUpsell(.plusUpsellDismissed, surface: surface)
   }
 
-  func plusUpsellUpgradeTapped() {
-    trackPlusUpsell(.plusUpsellUpgradeTapped)
+  func plusUpsellUpgradeTapped(surface: AnalyticsPaywallSurface = .plusUpsell) {
+    trackPlusUpsell(.plusUpsellUpgradeTapped, surface: surface)
   }
 
-  private func trackPlusUpsell(_ event: AnalyticsEvent) {
+  private func trackPlusUpsell(_ event: AnalyticsEvent, surface: AnalyticsPaywallSurface) {
     analytics.track(
       event,
-      source: .upsell,
-      surface: .plusUpsell,
+      source: source(for: surface),
+      surface: surface,
       plan: nil,
       result: nil,
       isPlus: isPlus()
@@ -979,6 +1030,19 @@ struct ProductAnalyticsTelemetry {
     analytics.track(.streakChanged, streakChange: change, isPlus: isPlus())
   }
 
+  /// Sent only by `GardenStore`, which works out each event once (ENG-301). `person` rides it
+  /// as `$set`.
+  func garden(_ event: GardenEvent, person: GardenPersonState?) {
+    analytics.track(
+      event.analyticsEvent,
+      source: event.analyticsSource,
+      acquisitionSource: nil,
+      garden: event,
+      gardenPerson: person,
+      isPlus: isPlus()
+    )
+  }
+
   func todayActionUndone() {
     track(.todayActionUndone, source: .home)
   }
@@ -991,29 +1055,49 @@ struct ProductAnalyticsTelemetry {
     track(.newPackOrCycleStarted, source: .home)
   }
 
-  // MARK: - Home Review Prompt (#132 / #133)
-  //
-  // The Sentiment Gate captures only its lifecycle — shown / positive / negative /
-  // dismissed. All four are flat and property-free: the contraception method, the
-  // Streak value, the appearance ordinal, and the feedback email text are never
-  // attached (PRD #132 / ADR 0001/0004). There is no payload field for any of them, so
-  // none can leak; the Native Review Request firing and Feedback Escape Hatch text are
-  // never reported beyond this coarse funnel signal.
+  static let earlyGiftRowViewedDayKey = "pillie_analytics_early_gift_row_viewed_day"
 
-  func reviewPromptShown() {
-    track(.reviewPromptShown, source: .home)
+  func earlyGiftViewed(_ mode: EarlyGiftContent.Mode) {
+    switch mode {
+    case .offer: track(.earlyGiftViewed, source: .earlyGift)
+    case .required: track(.earlyGiftWallViewed, source: .earlyGift)
+    }
   }
 
-  func reviewPromptPositiveTapped() {
-    track(.reviewPromptPositiveTapped, source: .home)
+  func earlyGiftClaimTapped() {
+    track(.earlyGiftClaimTapped, source: .earlyGift)
   }
 
-  func reviewPromptNegativeTapped() {
-    track(.reviewPromptNegativeTapped, source: .home)
+  func earlyGiftLaterTapped() {
+    track(.earlyGiftLaterTapped, source: .earlyGift)
   }
 
-  func reviewPromptDismissed() {
-    track(.reviewPromptDismissed, source: .home)
+  func earlyGiftClaimed() {
+    track(.earlyGiftClaimed, source: .earlyGift)
+  }
+
+  /// At most once per day the row is on Home, like the Plus setup strip.
+  func earlyGiftRowViewed(now: Date = PillieClock.now, defaults: UserDefaults = .standard) {
+    let day = Int(Calendar.current.startOfDay(for: now).timeIntervalSince1970)
+    guard defaults.object(forKey: Self.earlyGiftRowViewedDayKey) as? Int != day else { return }
+    defaults.set(day, forKey: Self.earlyGiftRowViewedDayKey)
+    track(.earlyGiftRowViewed, source: .home)
+  }
+
+  func earlyGiftRowTapped() {
+    track(.earlyGiftRowTapped, source: .home)
+  }
+
+  // MARK: - Reviews (ADR 0010)
+
+  /// Pillie called Apple's review prompt. Apple decides whether it shows, and never says.
+  func reviewRequested(_ moment: ReviewAsk.Moment) {
+    analytics.track(.reviewRequested, reviewMoment: moment, isPlus: isPlus())
+  }
+
+  /// `source` is `settings` or `whatsNew`.
+  func ratePillieTapped(source: AnalyticsSource) {
+    track(.ratePillieTapped, source: source)
   }
 
   // MARK: - Open Line (#152 / #153)

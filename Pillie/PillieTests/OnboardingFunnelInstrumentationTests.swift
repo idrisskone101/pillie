@@ -21,12 +21,12 @@ final class OnboardingFunnelInstrumentationTests: XCTestCase {
   // MARK: - step_index payload
 
   func testPayloadEmitsStepIndexAsIntWhenPresent() {
-    let payload = AnalyticsPayload(step: .painPoints, stepIndex: 4)
+    let payload = AnalyticsPayload(.step(.painPoints), .stepIndex(4))
     XCTAssertEqual(payload.properties["step_index"], .int(4))
   }
 
   func testPayloadOmitsStepIndexWhenAbsent() {
-    let payload = AnalyticsPayload(step: .painPoints)
+    let payload = AnalyticsPayload(.step(.painPoints))
     XCTAssertNil(payload.properties["step_index"])
   }
 
@@ -40,21 +40,19 @@ final class OnboardingFunnelInstrumentationTests: XCTestCase {
 
     let viewed = recorder.events.first { $0.event == .onboardingStepViewed }
     XCTAssertEqual(viewed?.step, .painPoints)
-    // painPoints is the 5th screen in displayOrder → 0-based index 4.
-    XCTAssertEqual(viewed?.stepIndex, 4)
+    XCTAssertEqual(viewed?.stepIndex, 5)
   }
 
   func testStepCompletedCarriesDisplayOrderIndexOfCompletedStep() {
     let recorder = FunnelRecorder()
     let telemetry = OnboardingTelemetry(analytics: recorder, isPlus: { false })
 
-    // Advancing combined intent → combined timing completes the first screen.
     telemetry.stepCompleted(
-      from: OnboardingFlow.Step.painPoints.rawValue,
-      to: OnboardingFlow.Step.missFrequency.rawValue)
+      from: OnboardingFlow.Step.missFrequency.rawValue,
+      to: OnboardingFlow.Step.painPoints.rawValue)
 
     let completed = recorder.events.first { $0.event == .onboardingStepCompleted }
-    XCTAssertEqual(completed?.step, .painPoints)
+    XCTAssertEqual(completed?.step, .missFrequency)
     XCTAssertEqual(completed?.stepIndex, 4)
   }
 
@@ -136,7 +134,7 @@ final class OnboardingFunnelInstrumentationTests: XCTestCase {
   func testAppLaunchedAttachesPersistedAcquisitionSourceWhenKnown() {
     let recorder = FunnelRecorder()
     let telemetry = ProductAnalyticsTelemetry(
-      analytics: recorder, isPlus: { false }, acquisitionSource: { .tiktok })
+      analytics: recorder, isPlus: { false }, attribution: StubAnalyticsAttribution(acquisitionSource: .tiktok))
 
     telemetry.appLaunched()
 
@@ -149,7 +147,7 @@ final class OnboardingFunnelInstrumentationTests: XCTestCase {
   func testAppBecameActiveAttachesPersistedAcquisitionSourceWhenKnown() {
     let recorder = FunnelRecorder()
     let telemetry = ProductAnalyticsTelemetry(
-      analytics: recorder, isPlus: { false }, acquisitionSource: { .reddit })
+      analytics: recorder, isPlus: { false }, attribution: StubAnalyticsAttribution(acquisitionSource: .reddit))
 
     telemetry.appBecameActive()
 
@@ -162,7 +160,7 @@ final class OnboardingFunnelInstrumentationTests: XCTestCase {
     // rather than a synthetic value (no empty `$set`).
     let recorder = FunnelRecorder()
     let telemetry = ProductAnalyticsTelemetry(
-      analytics: recorder, isPlus: { false }, acquisitionSource: { nil })
+      analytics: recorder, isPlus: { false }, attribution: StubAnalyticsAttribution())
 
     telemetry.appLaunched()
 
@@ -178,7 +176,7 @@ final class OnboardingFunnelInstrumentationTests: XCTestCase {
     let manager = makeManager(client: client, token: "phc_valid_token")
     manager.configure()
     let telemetry = ProductAnalyticsTelemetry(
-      analytics: manager, isPlus: { false }, acquisitionSource: { .tiktok })
+      analytics: manager, isPlus: { false }, attribution: StubAnalyticsAttribution(acquisitionSource: .tiktok))
 
     telemetry.appLaunched()
 
