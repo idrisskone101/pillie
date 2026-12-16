@@ -10,8 +10,8 @@ log start
 openurl "pillie://debug/garden?switch=on&reset=1"
 wait id gardenSeedChip 15
 wait label "Seeds, 5" 10
-wait text "You have 5 seeds" 10
-expect text "A daisy costs 5. Tap Seeds."
+wait text "You’ve got 5 seeds" 10
+expect text "A daisy costs 5. Tap Seeds to shop."
 shot new-garden
 
 tap --id tabBarToday
@@ -29,7 +29,7 @@ tap --id homeUndoButton
 wait text "Take pill" 10
 tap --label Garden
 wait label "Seeds, 5" 10
-wait text "You have 5 seeds" 10
+wait text "You’ve got 5 seeds" 10
 shot pill-undone
 
 tap --id tabBarToday
@@ -44,7 +44,7 @@ shot pill-logged-again
 
 # Two days on: September 16 went by unlogged.
 openurl pillie://debug/fixed-now?at=2026-09-17T15:00:00Z
-wait text "You have 6 seeds" 10
+wait text "You’ve got 6 seeds" 10
 expect label "Seeds, 6"
 shot a-day-missed
 

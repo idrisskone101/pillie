@@ -37,7 +37,7 @@ struct BlockingRehearsalContentTests {
         #expect(chrome.layout == .page)
         #expect(chrome.header == "Try it")
         #expect(plainSpaces(chrome.title) == "Your 8:00 PM reminder just went off.")
-        #expect(chrome.body == "Try opening TikTok anyway.")
+        #expect(chrome.body == "Go on, try opening TikTok.")
         #expect(chrome.footnotes == [])
         #expect(chrome.primary == nil)
         #expect(chrome.quietTitle == nil)
@@ -68,7 +68,7 @@ struct BlockingRehearsalContentTests {
     @Test func `Before Apple has been asked, the ask has one button and no way to skip`() {
         let chrome = chrome(.ask, isAuthorized: false)
         #expect(chrome.header == "Set it up")
-        #expect(chrome.title == "Checked in.\nTikTok is open.")
+        #expect(chrome.title == "Checked in.\nTikTok is all yours again.")
         #expect(chrome.body == "This is how every reminder works. Pick what has to wait for you.")
         #expect(chrome.footnotes == [
             .trial(content.trialLine),
@@ -80,7 +80,7 @@ struct BlockingRehearsalContentTests {
 
     @Test func `Once Screen Time is allowed, the ask drops the Apple line and offers reminders only`() {
         let chrome = chrome(.ask, isAuthorized: true)
-        #expect(chrome.title == "Checked in.\nTikTok is open.")
+        #expect(chrome.title == "Checked in.\nTikTok is all yours again.")
         #expect(chrome.footnotes == [.trial(content.trialLine)])
         #expect(chrome.primary == .init(title: "Choose what to pause", event: .chooseTapped, showsArrow: true))
         #expect(chrome.quietTitle == "Just reminders, thanks")
@@ -166,7 +166,7 @@ struct BlockingRehearsalContentTests {
         #expect(patch.bannerTitle == PillieLocalization.string("notification.reminder.patch.title", locale: english))
         #expect(patch.bannerBody == PillieLocalization.string("notification.reminder.patch.apply.body", locale: english))
         #expect(plainSpaces(patch.reminderTitle) == "Your 9:30 AM reminder just went off.")
-        #expect(patch.reminderBody == "Try opening YouTube anyway.")
+        #expect(patch.reminderBody == "Go on, try opening YouTube.")
     }
 
     @Test func `She checks in one minute after her reminder`() {
@@ -254,7 +254,7 @@ struct BlockingRehearsalContentTests {
 
     @Test func `The garden demo's words read with their numbers in English`() {
         #expect(GardenDemoCopyKey.seedTitle.string(locale: english) == "You planted your first seed.")
-        #expect(GardenDemoCopyKey.seedBody.formatted(60, locale: english) == "See what 60 days of check-ins grow.")
+        #expect(GardenDemoCopyKey.seedBody.formatted(60, locale: english) == "Here’s what 60 days of check-ins grow.")
         #expect(GardenDemoCopyKey.day.formatted(24, locale: english) == "Day 24.")
         #expect(GardenDemoCopyKey.grownTitle.formatted(60, locale: english) == "60 days of check-ins.")
         #expect(GardenDemoCopyKey.grownBody.formatted(1, locale: english) == "Yours starts today, with one shelf and 1 seed.")

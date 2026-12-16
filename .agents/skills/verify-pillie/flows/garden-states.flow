@@ -5,7 +5,7 @@ wait text Today 15
 
 openurl pillie://debug/garden?days=0
 wait label "Seeds, 5" 15
-wait text "You have 5 seeds" 10
+wait text "You’ve got 5 seeds" 10
 expect-not id gardenPot5
 shot first-visit
 

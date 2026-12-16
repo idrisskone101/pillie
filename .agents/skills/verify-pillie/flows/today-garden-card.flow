@@ -69,7 +69,7 @@ shot dead-wall
 openurl "pillie://debug/garden?log="
 wait label "Empty pot" 10
 tap --id tabBarToday
-wait text "You have 5 seeds" 10
+wait text "You’ve got 5 seeds" 10
 expect text "Open"
 gesture scroll-down
 sleep 1

@@ -12,8 +12,8 @@ wait id gardenSeedChip 15
 wait label "Seeds, 5" 10
 wait id gardenPot4 10
 expect-not id gardenPot5
-wait text "You have 5 seeds" 10
-expect text "A daisy costs 5. Tap Seeds."
+wait text "You’ve got 5 seeds" 10
+expect text "A daisy costs 5. Tap Seeds to shop."
 expect-not id gardenWaterAll
 sleep 2
 shot first-visit
@@ -50,7 +50,7 @@ shot first-seed-watered
 openurl "pillie://debug/garden?days=0&streak=86"
 wait label "Seeds, 5" 10
 wait text "5 shelves open" 10
-expect text "Your 86 days count"
+expect text "Your 86 days still count"
 expect id gardenPot24
 expect-not id gardenNewShelf
 sleep 2

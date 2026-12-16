@@ -20,7 +20,7 @@ shot offer
 tap --id gardenBuyCan
 wait id gardenCanSheet 10
 expect text "Grab a watering can?"
-expect text "your 11 days hold"
+expect text "your 11 days stay put"
 expect id gardenCanLater
 sleep 1
 shot sheet-one-day

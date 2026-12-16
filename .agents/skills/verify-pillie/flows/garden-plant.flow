@@ -74,7 +74,7 @@ wait id seedMenu 10
 wait id seedTile.sunflower 10
 tap --id seedTile.sunflower
 wait text "7 more seeds" 10
-expect text "Costs 20. You have 13."
+expect text "Costs 20. You’ve got 13."
 sleep 2
 shot not-enough-seeds
 
