@@ -2,9 +2,9 @@
 //  ProtectionPlanCalibrationAnswersTests.swift
 //  PillieTests
 //
-//  Covers the second plan-question slice (#76): the new Risk Window and Draft
-//  Blocked App Choice answer models, plus the committed-answer behavior of the
-//  Protection Plan Onboarding value core for those answers — selection semantics,
+//  Covers the second plan-question slice (#76): the Draft Blocked App Choice
+//  answer model, plus the committed-answer behavior of the Protection Plan
+//  Onboarding value core for that answer — selection semantics,
 //  persistence, and back-navigation restore. Value types only, so there is no
 //  main-actor `@Observable` deinit hazard in the test host.
 //
@@ -28,37 +28,6 @@ final class ProtectionPlanCalibrationAnswersTests: XCTestCase {
         defaults = nil
         suiteName = nil
         super.tearDown()
-    }
-
-    // MARK: - RiskWindow (single-select answer)
-
-    func testRiskWindowExposesEveryDraftOptionInOrder() {
-        // Matches the Superdesign "Risk Window" draft, in order.
-        let titles = RiskWindow.allCases.map(\.title)
-        XCTAssertEqual(
-            titles,
-            ["Right after the reminder", "A few minutes later", "Later in the day", "It varies"]
-        )
-    }
-
-    func testRiskWindowRawValuesRoundTripForPersistence() {
-        XCTAssertEqual(RiskWindow.rightAfterAlarm.rawValue, "rightAfterAlarm")
-        for window in RiskWindow.allCases {
-            XCTAssertEqual(RiskWindow(rawValue: window.rawValue), window)
-        }
-    }
-
-    /// Risk Window is copy/personalization only in v1: it must carry no scheduling
-    /// surface (no Date, time, or schedule API) so it cannot influence the blocking
-    /// schedule. The whole type is just a label + subtitle.
-    func testRiskWindowIsCopyOnlyWithNoSchedulingSurface() {
-        // A pure raw-String enum whose only data are display strings. If anyone ever
-        // adds a schedule/time property this won't compile against the assertion
-        // that the answer is fully reconstructable from its rawValue alone.
-        for window in RiskWindow.allCases {
-            XCTAssertEqual(RiskWindow(rawValue: window.rawValue), window)
-        }
-        XCTAssertEqual(RiskWindow.allCases.count, 4)
     }
 
     // MARK: - DraftBlockedAppChoice (multi-select, grouped answer)
@@ -113,17 +82,7 @@ final class ProtectionPlanCalibrationAnswersTests: XCTestCase {
 
     func testNewStateHasNoCommittedCalibrationAnswers() {
         let state = ProtectionPlanOnboardingState()
-        XCTAssertNil(state.riskWindow)
         XCTAssertTrue(state.draftBlockedApps.isEmpty)
-    }
-
-    func testRecordingRiskWindowCommitsTheSingleSelectAnswer() {
-        var state = ProtectionPlanOnboardingState()
-        state.recordRiskWindow(.rightAfterAlarm)
-        XCTAssertEqual(state.riskWindow, .rightAfterAlarm)
-
-        state.recordRiskWindow(.laterInDay)
-        XCTAssertEqual(state.riskWindow, .laterInDay, "Risk Window is single-select; the latest answer wins.")
     }
 
     func testRecordingDraftBlockedAppsCommitsTheMultiSelectAnswer() {
@@ -143,34 +102,30 @@ final class ProtectionPlanCalibrationAnswersTests: XCTestCase {
 
     func testCommittedCalibrationAnswersSurviveAppInterruption() {
         var state = ProtectionPlanOnboardingState()
-        state.recordRiskWindow(.withinFiveMinutes)
         state.recordDraftBlockedApps([.socialFeeds, .snapchat, .other])
         ProtectionPlanOnboardingStore.save(state, to: defaults)
 
         let resumed = ProtectionPlanOnboardingStore.load(from: defaults)
-        XCTAssertEqual(resumed.riskWindow, .withinFiveMinutes)
         XCTAssertEqual(resumed.draftBlockedApps, [.socialFeeds, .snapchat, .other])
     }
 
     func testFreshDefaultsLoadWithNoCalibrationAnswers() {
         let loaded = ProtectionPlanOnboardingStore.load(from: defaults)
-        XCTAssertNil(loaded.riskWindow)
         XCTAssertTrue(loaded.draftBlockedApps.isEmpty)
     }
 
     // MARK: - Back navigation restores committed answers
 
     func testCalibrationAnswersAreRestoredWhenSteppingBackAndForward() {
-        // The user commits Risk Window, moves on to Draft Blocked Apps, then steps
-        // back: both committed answers must still be there to re-seed the screens.
-        var state = ProtectionPlanOnboardingState(currentStep: .riskWindow)
-        state.recordRiskWindow(.randomly)
-        state.advance() // -> draftBlockedApps
+        // The user commits Draft Blocked Apps, then steps back: the committed answer
+        // must still be there to re-seed the screen.
+        var state = ProtectionPlanOnboardingState(currentStep: .draftBlockedApps)
         state.recordDraftBlockedApps([.instagram, .games])
 
-        state.goBack() // back to riskWindow
+        state.goBack()
         XCTAssertEqual(state.currentStep, .riskWindow)
-        XCTAssertEqual(state.riskWindow, .randomly)
+        state.advance()
+        XCTAssertEqual(state.currentStep, .draftBlockedApps)
         XCTAssertEqual(state.draftBlockedApps, [.instagram, .games], "Stepping back must not erase a committed answer.")
     }
 }

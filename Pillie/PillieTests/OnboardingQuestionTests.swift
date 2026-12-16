@@ -17,23 +17,23 @@ struct OnboardingQuestionTests {
     // MARK: - Tap and go
 
     @Test func aTapAndGoTapPicksTheCardAndAnswersWithIt() {
-        var selection = OnboardingChoiceSelection<MissFrequency>(picksSeveral: false)
+        var selection = OnboardingChoiceSelection<OnboardingReason>(picksSeveral: false)
 
-        #expect(selection.tap(.often) == .answered(.often))
-        #expect(selection.picked == [.often])
-        #expect(selection.answer == .often)
-        #expect(selection.stepsBack(.rarely))
-        #expect(!selection.stepsBack(.often))
+        #expect(selection.tap(.forget) == .answered(.forget))
+        #expect(selection.picked == [.forget])
+        #expect(selection.answer == .forget)
+        #expect(selection.stepsBack(.routine))
+        #expect(!selection.stepsBack(.forget))
     }
 
     @Test func tapsDuringTheHoldAreIgnored() {
-        var selection = OnboardingChoiceSelection<MissFrequency>(picksSeveral: false)
-        _ = selection.tap(.often)
+        var selection = OnboardingChoiceSelection<OnboardingReason>(picksSeveral: false)
+        _ = selection.tap(.forget)
 
-        #expect(selection.tap(.rarely) == .ignored)
-        #expect(selection.tap(.often) == .ignored)
-        #expect(selection.picked == [.often])
-        #expect(selection.answer == .often)
+        #expect(selection.tap(.routine) == .ignored)
+        #expect(selection.tap(.forget) == .ignored)
+        #expect(selection.picked == [.forget])
+        #expect(selection.answer == .forget)
     }
 
     @Test func comingBackShowsTheEarlierPickAndAnyTapAnswersAgain() {
@@ -75,34 +75,72 @@ struct OnboardingQuestionTests {
 
     // MARK: - The questions
 
-    @Test func missFrequencyKeepsItsFourLabelsOverTheStoredBuckets() {
-        let question = OnboardingQuestion.missFrequency(locale: english)
-        #expect(question.title == "How often do you forget?")
-        #expect(question.subtitle == "This helps Pillie decide how firm your reminders should be.")
+    @Test func reasonAsksWhySheCameWithOneTap() {
+        let question = OnboardingQuestion.reason(locale: english)
+        #expect(question.key == "reason")
+        #expect(question.title == PillieLocalization.string("onboarding.questions.why.title", locale: english))
+        #expect(question.subtitle == PillieLocalization.string("onboarding.questions.why.subtitle", locale: english))
         #expect(question.answering == .tapAndGo)
-        #expect(question.choices.map(\.id) == [.rarely, .sometimes, .often, .almostDaily])
-        #expect(question.choices.map(\.title) == ["Rarely", "A few times a month", "Weekly", "Several times a week"])
-        #expect(question.choices.allSatisfy { $0.subtitle?.isEmpty == false })
+        #expect(question.choices.map(\.id) == [.forget, .routine, .doubleCheck, .new, .oldApp])
+        #expect(question.choices.map(\.title) == [
+            "onboarding.questions.why.forget",
+            "onboarding.questions.why.routine",
+            "onboarding.questions.why.double_check",
+            "onboarding.questions.why.new",
+            "onboarding.questions.why.old_app",
+        ].map { PillieLocalization.string($0, locale: english) })
+        #expect(question.choices.map { question.cardIdentifier($0.id) } == [
+            "reason.forget", "reason.routine", "reason.doubleCheck", "reason.new", "reason.oldApp",
+        ])
     }
 
-    @Test func painPointsPicksSeveralWithItsHelperAndContinue() {
+    @Test func painPointsPicksSeveralAppsWithoutOtherAndCallsMessagesTheGroupChat() {
         let question = OnboardingQuestion.painPoints(locale: english)
-        #expect(question.title == "What’s in the way?")
+        #expect(question.key == "painPoints")
+        #expect(question.title == PillieLocalization.string("onboarding.personalise.pain.title", locale: english))
         #expect(question.answering == .pickSeveral(continueTitle: "Continue"))
-        #expect(question.footer == "Pick the apps, or kinds of apps, that always pull you in.")
-        #expect(question.choices.map(\.id) == DistractionChoice.allCases)
+        #expect(question.footer == nil)
+        #expect(question.choices.map(\.id) == [.tiktok, .instagram, .youtube, .messages, .snooze, .busy, .forget])
+        #expect(!question.choices.contains { $0.id == .other })
+
+        let messages = question.choices.first { $0.id == .messages }
+        #expect(messages?.title == PillieLocalization.string("onboarding.personalise.choice.group_chat", locale: english))
+        #expect(messages?.title != DistractionChoice.messages.localizedTitle(locale: english))
         #expect(question.choices.first?.title == "TikTok")
     }
 
-    @Test func goalAsksWhatWouldHelpMostWithTheSixOutcomes() {
-        let question = OnboardingQuestion.goal(locale: english)
-        #expect(question.title == "What would help most?")
-        #expect(question.subtitle == "What do you want Pillie to do for you?")
+    @Test func reminderReactionAsksWhatSheDoesWhenItRings() {
+        let question = OnboardingQuestion.reminderReaction(locale: english)
+        #expect(question.key == "reminderReaction")
+        #expect(question.title == PillieLocalization.string("onboarding.questions.reaction.title", locale: english))
         #expect(question.answering == .tapAndGo)
+        #expect(question.choices.map(\.id) == [.rightAway, .swipe, .later, .unnoticed, .noReminder])
         #expect(question.choices.map(\.title) == [
-            "Less stress", "Fewer interruptions", "More reassurance",
-            "Peace of mind", "Knowing it’s done", "A simpler routine",
-        ])
+            "onboarding.questions.reaction.right_away",
+            "onboarding.questions.reaction.swipe",
+            "onboarding.questions.reaction.later",
+            "onboarding.questions.reaction.unnoticed",
+            "onboarding.questions.reaction.none",
+        ].map { PillieLocalization.string($0, locale: english) })
+    }
+
+    @Test func helpPickOffersEveryWayPillieHelps() {
+        let question = OnboardingQuestion.helpPick(locale: english)
+        #expect(question.key == "helpPick")
+        #expect(question.title == PillieLocalization.string("onboarding.questions.help.title", locale: english))
+        #expect(question.answering == .tapAndGo)
+        #expect(question.choices.map(\.id) == [.keepRinging, .pauseApps, .streak, .garden, .remindersOnly])
+        #expect(question.choices.map(\.title) == [
+            "onboarding.questions.help.keep_ringing",
+            "onboarding.questions.help.pause_apps",
+            "onboarding.questions.help.streak",
+            "onboarding.questions.help.garden",
+            "onboarding.questions.help.reminders_only",
+        ].map { PillieLocalization.string($0, locale: english) })
+    }
+
+    @Test func onlyTheGardenPickLeadsWithTheGarden() {
+        #expect(OnboardingHelp.allCases.filter(\.leadsWithGarden) == [.garden])
     }
 
     @Test func methodOffersEveryMethodWithItsIconAndDescriptor() {
@@ -113,16 +151,6 @@ struct OnboardingQuestionTests {
         #expect(question.choices.map(\.subtitle) == [
             "One a day", "Weekly changes", "Three weeks in, one week out",
         ])
-    }
-
-    @Test func riskWindowIsItsOwnTapAndGoQuestion() {
-        let question = OnboardingQuestion.riskWindow(locale: english)
-        #expect(question.title == "When do you usually take it?")
-        #expect(question.subtitle == "Just a rough idea. You can change it later.")
-        #expect(question.choices.map(\.title) == [
-            "Right after the reminder", "A few minutes later", "Later in the day", "It varies",
-        ])
-        #expect(question.choices.allSatisfy { $0.subtitle == nil })
     }
 
     @Test func acquisitionSourceKeepsNotNowAndItsCardIdentifiers() {
@@ -139,29 +167,20 @@ struct OnboardingQuestionTests {
         ])
     }
 
-    @Test func missFeelingReassuresWithMildAnswersFirst() {
-        let question = OnboardingQuestion.missFeeling(locale: english)
-        #expect(question.title == "How does forgetting feel?")
-        #expect(question.subtitle == "It happens to everyone.")
-        #expect(question.answering == .tapAndGo)
-        #expect(question.choices.map(\.id) == MissFeeling.allCases)
-        #expect(question.choices.map(\.title) == [
-            "I don’t think about it much", "Mostly annoying", "A bit stressful",
-            "I double-check", "It stays on my mind", "I worry for a while",
-        ])
-        for line in question.visibleCopy {
-            let lowered = line.lowercased()
-            #expect(!["risk", "pregnan", "protect", "fail", "pack"].contains { lowered.contains($0) }, "\(line)")
-        }
+    /// Every line of the four new questions, as she reads them in one language.
+    private static func newQuestionsCopy(_ locale: Locale) -> [String] {
+        OnboardingQuestion.reason(locale: locale).visibleCopy
+            + OnboardingQuestion.painPoints(locale: locale).visibleCopy
+            + OnboardingQuestion.reminderReaction(locale: locale).visibleCopy
+            + OnboardingQuestion.helpPick(locale: locale).visibleCopy
     }
 
     @Test(arguments: AppLanguage.allCases.filter { $0 != .system })
-    func missFeelingIsTranslatedInEveryAppLanguage(_ language: AppLanguage) {
-        let copy = OnboardingQuestion.missFeeling(locale: language.resolvedLocale).visibleCopy
-        #expect(copy.count == 8)
-        #expect(copy.allSatisfy { !$0.hasPrefix("onboarding.") }, "\(language.rawValue): \(copy)")
+    func theNewQuestionsAreTranslatedInEveryAppLanguage(_ language: AppLanguage) {
+        let copy = Self.newQuestionsCopy(language.resolvedLocale)
+        #expect(copy.allSatisfy { !$0.hasPrefix("onboarding.") && !$0.hasPrefix("global.") }, "\(language.rawValue): \(copy)")
         if language != .english {
-            #expect(copy != OnboardingQuestion.missFeeling(locale: Locale(identifier: "en")).visibleCopy)
+            #expect(copy != Self.newQuestionsCopy(Locale(identifier: "en")))
         }
     }
 
@@ -169,8 +188,9 @@ struct OnboardingQuestionTests {
 
     @Test func cardSizePicksTheRightCaseForEachQuestion() {
         #expect(OnboardingCardSize(question: OnboardingQuestion.method(locale: english)) == .illustrated)
-        #expect(OnboardingCardSize(question: OnboardingQuestion.missFrequency(locale: english)) == .detailed)
-        #expect(OnboardingCardSize(question: OnboardingQuestion.goal(locale: english)) == .plain)
+        #expect(OnboardingCardSize(question: OnboardingQuestion.reason(locale: english)) == .plain)
+        #expect(OnboardingCardSize(question: OnboardingQuestion.reminderReaction(locale: english)) == .plain)
+        #expect(OnboardingCardSize(question: OnboardingQuestion.helpPick(locale: english)) == .plain)
         #expect(OnboardingCardSize(question: OnboardingQuestion.painPoints(locale: english)) == .compact)
     }
 
@@ -203,11 +223,8 @@ struct OnboardingQuestionTests {
 
     @Test func noQuestionMakesMedicalOrStatClaims() {
         let banned = ["doctor", "prescri", "diagnos", "guarantee", "clinically", "% of users", "fda", "%"]
-        let copy = OnboardingQuestion.missFrequency(locale: english).visibleCopy
-            + OnboardingQuestion.painPoints(locale: english).visibleCopy
-            + OnboardingQuestion.goal(locale: english).visibleCopy
+        let copy = Self.newQuestionsCopy(english)
             + OnboardingQuestion.method(locale: english).visibleCopy
-            + OnboardingQuestion.riskWindow(locale: english).visibleCopy
             + OnboardingQuestion.acquisitionSource(locale: english).visibleCopy
         for line in copy {
             #expect(!banned.contains { line.lowercased().contains($0) }, "\(line)")

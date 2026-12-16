@@ -7,15 +7,15 @@
 # patch @79,360 244x244 on iPhone 17 Pro).
 
 fresh
-defaults onboardingStep -int 7
+defaults onboardingStep -int 24
 defaults PillieFrameMonitor -bool true
 log start
 launch
-wait text "How often do you forget?" 15
+wait text "So, what brings you here?" 15
 sleep 2
-tap --id missFrequency.rarely
+tap --id reason.forget
 
-wait text "What’s in the way?"
+wait text "What pulls you away?"
 sleep 2
 tap --id painPoints.tiktok
 sleep 1
@@ -23,13 +23,13 @@ tap --id painPoints.busy
 sleep 1
 tap --id protectionPlanPrimaryCTA
 
-wait text "How does forgetting feel?"
+wait text "Your reminder rings. Then what?"
 sleep 2
-tap --id missFeeling.notMuch
+tap --id reminderReaction.rightAway
 
-wait text "What would help most?"
+wait text "How can Pillie help you?"
 sleep 2
-tap --id goal.dontCare
+tap --id helpPick.keepRinging
 
 wait text "What’s your method?"
 sleep 2

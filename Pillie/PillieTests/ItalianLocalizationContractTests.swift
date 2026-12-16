@@ -159,7 +159,7 @@ final class ItalianLocalizationContractTests: XCTestCase {
             protectedApps: [],
             method: .pill,
             dueActionTimeText: "21:05",
-            riskWindow: nil,
+            help: nil,
             distractionChoices: [],
             locale: italian
         )

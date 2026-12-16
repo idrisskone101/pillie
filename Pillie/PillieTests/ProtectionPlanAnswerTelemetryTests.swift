@@ -2,15 +2,14 @@
 //  ProtectionPlanAnswerTelemetryTests.swift
 //  PillieTests
 //
-//  Verifies the privacy boundary for the new plan-question answers (#75):
-//  completing Distraction Choices or Delay Consequence can only emit a safe,
-//  low-cardinality funnel event. No raw selected choices, emotional answer, or
-//  any high-cardinality text can leave the device.
+//  Verifies the funnel-step events for the plan-question answers (#75):
+//  completing Distraction Choices or Draft Blocked Apps emits a low-cardinality
+//  funnel event with no titles or counts. Her answers themselves ride
+//  `onboarding_question_answered` (see `OnboardingAnswerTests`).
 //
 //  Asserts on the value-type `AnalyticsPayload` that
-//  `ProductAnalyticsTelemetry.onboardingDistractionChoicesCompleted()` /
-//  `onboardingDelayConsequenceCompleted()` build — the schema itself has no slot
-//  for a raw answer. Value types only, so there is no hosted-XCTest deinit hazard.
+//  `ProductAnalyticsTelemetry.onboardingDistractionChoicesCompleted()` builds.
+//  Value types only, so there is no hosted-XCTest deinit hazard.
 //
 
 import XCTest
@@ -18,20 +17,10 @@ import XCTest
 @testable import Pillie
 
 final class ProtectionPlanAnswerTelemetryTests: XCTestCase {
-    // The exact payloads the two completion methods emit (source: .onboarding,
-    // the step, and the coarse is_plus flag). If these methods ever try to attach
-    // a raw answer they would have to add a case to AnalyticsField, which has
-    // no free-text case — so the boundary is structural.
+    // The exact payloads the funnel-step completions emit (source: .onboarding,
+    // the step, and the coarse is_plus flag).
     private func distractionPayload(isPlus: Bool = false) -> AnalyticsPayload {
         AnalyticsPayload(.source(.onboarding), .step(.distractionChoices), .isPlus(isPlus))
-    }
-
-    private func delayPayload(isPlus: Bool = false) -> AnalyticsPayload {
-        AnalyticsPayload(.source(.onboarding), .step(.delayConsequence), .isPlus(isPlus))
-    }
-
-    private func riskWindowPayload(isPlus: Bool = false) -> AnalyticsPayload {
-        AnalyticsPayload(.source(.onboarding), .step(.riskWindow), .isPlus(isPlus))
     }
 
     private func draftBlockedAppsPayload(isPlus: Bool = false) -> AnalyticsPayload {
@@ -40,18 +29,7 @@ final class ProtectionPlanAnswerTelemetryTests: XCTestCase {
 
     func testAnswerStepsHaveStableLowCardinalityLabels() {
         XCTAssertEqual(AnalyticsStep.distractionChoices.rawValue, "distraction_choices")
-        XCTAssertEqual(AnalyticsStep.delayConsequence.rawValue, "delay_consequence")
-        XCTAssertEqual(AnalyticsStep.riskWindow.rawValue, "risk_window")
         XCTAssertEqual(AnalyticsStep.draftBlockedApps.rawValue, "draft_blocked_apps")
-    }
-
-    func testRiskWindowAnswerEventCarriesOnlySafeProperties() {
-        let properties = riskWindowPayload().properties
-        XCTAssertEqual(properties["step"], .string("risk_window"))
-        XCTAssertEqual(properties["source"], .string("onboarding"))
-        XCTAssertEqual(properties["is_plus"], .bool(false))
-        assertOnlySafeKeys(properties)
-        assertNoRawText(in: properties, matchingAnyOf: RiskWindow.allCases.map(\.title))
     }
 
     func testDraftBlockedAppsAnswerEventNeverLeaksAppNamesOrCounts() {
@@ -83,15 +61,6 @@ final class ProtectionPlanAnswerTelemetryTests: XCTestCase {
         XCTAssertEqual(properties["is_plus"], .bool(false))
         assertOnlySafeKeys(properties)
         assertNoRawText(in: properties, matchingAnyOf: DistractionChoice.allCases.map(\.title))
-    }
-
-    func testDelayConsequenceAnswerEventCarriesOnlySafeProperties() {
-        let properties = delayPayload().properties
-        XCTAssertEqual(properties["step"], .string("delay_consequence"))
-        XCTAssertEqual(properties["source"], .string("onboarding"))
-        XCTAssertEqual(properties["is_plus"], .bool(false))
-        assertOnlySafeKeys(properties)
-        assertNoRawText(in: properties, matchingAnyOf: DelayConsequence.allCases.map(\.title))
     }
 
     // MARK: - Boundary helpers

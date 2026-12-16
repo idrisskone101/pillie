@@ -5,8 +5,8 @@ import XCTest
 final class OnboardingFlowTests: XCTestCase {
     func testOnboardingProgressUsesOneThreeSectionDenominatorAcrossTheFlow() {
         let progress = [
-            ProtectionPlanProgressIndex.progress(for: .productDemo),
-            ProtectionPlanProgressIndex.progress(for: .painPoints),
+            ProtectionPlanProgressIndex.progress(for: .welcome),
+            ProtectionPlanProgressIndex.progress(for: .reason),
             ProtectionPlanProgressIndex.progress(for: .method),
             ProtectionPlanProgressIndex.progress(for: .appBlocking),
         ]
@@ -18,13 +18,13 @@ final class OnboardingFlowTests: XCTestCase {
         XCTAssertEqual(
             OnboardingFlow.displayOrder,
             [
-                .welcome, .productDemo, .plusBlockingDemo, .analyticsConsent,
-                .missFrequency, .painPoints, .missFeeling, .goal,
-                .method, .schedule, .reminderTime, .riskWindow, .reminderPlan,
+                .welcome,
+                .reason, .painPoints, .reminderReaction, .helpPick,
+                .method, .schedule, .reminderTime, .reminderPlan,
                 .appBlocking, .acquisitionSource, .protectionPlanReady, .complete,
             ]
         )
-        XCTAssertEqual(OnboardingFlow.firstQuestion, .missFrequency)
+        XCTAssertEqual(OnboardingFlow.firstQuestion, .reason)
     }
 
     func testVisibleFlowAdvancesThroughSectionsWithoutMovingBackward() {
@@ -32,16 +32,16 @@ final class OnboardingFlowTests: XCTestCase {
             ProtectionPlanProgressIndex.progress(for: $0).index
         }
 
-        XCTAssertEqual(sections, [1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3])
+        XCTAssertEqual(sections, [2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3])
     }
 
     func testSectionProgressProvidesMeaningfulVoiceOverAnnouncements() {
         XCTAssertEqual(
-            ProtectionPlanProgressIndex.progress(for: .productDemo).accessibilityLabel,
+            ProtectionPlanProgressIndex.progress(for: .welcome).accessibilityLabel,
             PillieLocalization.string("accessibility.progress.intro", locale: .current)
         )
         XCTAssertEqual(
-            ProtectionPlanProgressIndex.progress(for: .painPoints).accessibilityLabel,
+            ProtectionPlanProgressIndex.progress(for: .reason).accessibilityLabel,
             PillieLocalization.string("accessibility.progress.personalize", locale: .current)
         )
         XCTAssertEqual(
@@ -52,7 +52,11 @@ final class OnboardingFlowTests: XCTestCase {
 
     func testRetiredConditionalStepsResolveWithoutChangingSections() throws {
         let migrations: [(OnboardingFlow.Step, OnboardingFlow.Step)] = [
-            (.reviewPrompt, .missFrequency),
+            (.reviewPrompt, .reason),
+            (.missFrequency, .reason),
+            (.missFeeling, .reason),
+            (.goal, .reason),
+            (.riskWindow, .reminderPlan),
             (.draftBlockedApps, .method),
             (.paywall, .appBlocking),
             (.freePlanConfirmation, .appBlocking),
@@ -97,12 +101,25 @@ final class OnboardingFlowTests: XCTestCase {
         )
     }
 
-    func testGoalAndRiskWindowAreLiveScreensAgainAndResumeOnThemselves() {
-        for step in [OnboardingFlow.Step.goal, .riskWindow, .missFeeling] {
-            XCTAssertEqual(
-                OnboardingFlow.visibleStep(for: step.rawValue, isPlus: false, selectedFreePlan: false),
-                step
-            )
+    func testRetiredQuestionsResumeWhereTheNewQuestionsTookTheirPlace() {
+        let resumes: [(OnboardingFlow.Step, OnboardingFlow.Step)] = [
+            (.missFrequency, .reason),
+            (.missFeeling, .reason),
+            (.goal, .reason),
+            (.productDemo, .reason),
+            (.plusBlockingDemo, .reason),
+            (.reviewPrompt, .reason),
+            (.riskWindow, .reminderPlan),
+        ]
+        for (retired, expected) in resumes {
+            XCTAssertFalse(OnboardingFlow.displayOrder.contains(retired), "\(retired) is retired.")
+            for isPlus in [true, false] {
+                XCTAssertEqual(
+                    OnboardingFlow.visibleStep(for: retired.rawValue, isPlus: isPlus, selectedFreePlan: false),
+                    expected,
+                    "\(retired) should resume on \(expected)."
+                )
+            }
         }
     }
 
@@ -114,21 +131,32 @@ final class OnboardingFlowTests: XCTestCase {
                 "\(step) persisted before method must not skip setup."
             )
             XCTAssertEqual(OnboardingFlow.resumeStep(for: step.rawValue, needsTodayPick: false), step)
-            XCTAssertEqual(
-                OnboardingFlow.visibleStep(
-                    for: step.rawValue,
-                    isPlus: false,
-                    selectedFreePlan: false,
-                    needsTodayPick: true
-                ),
-                step,
-                "Within a session \(step) follows setup, so it renders in place."
-            )
         }
+
+        let acquisitionSource = OnboardingFlow.Step.acquisitionSource
+        XCTAssertEqual(
+            OnboardingFlow.visibleStep(
+                for: acquisitionSource.rawValue,
+                isPlus: false,
+                selectedFreePlan: false,
+                needsTodayPick: true
+            ),
+            acquisitionSource,
+            "Within a session acquisitionSource follows setup, so it renders in place."
+        )
+        // With setup done, the retired question shows the plan it sat before.
+        XCTAssertEqual(
+            OnboardingFlow.visibleStep(
+                for: OnboardingFlow.Step.riskWindow.rawValue,
+                isPlus: false,
+                selectedFreePlan: false
+            ),
+            .reminderPlan
+        )
     }
 
     func testQuestionsBeforeMethodResumeInPlaceWithoutATodayPick() {
-        for step in [OnboardingFlow.Step.missFrequency, .painPoints, .missFeeling, .goal, .method, .appBlocking] {
+        for step in [OnboardingFlow.Step.reason, .painPoints, .reminderReaction, .helpPick, .method, .appBlocking] {
             XCTAssertEqual(OnboardingFlow.resumeStep(for: step.rawValue, needsTodayPick: true), step)
         }
         XCTAssertNil(OnboardingFlow.resumeStep(for: 999, needsTodayPick: true))
@@ -153,14 +181,16 @@ final class OnboardingFlowTests: XCTestCase {
         XCTAssertEqual(OnboardingFlow.Step.appBlocking.rawValue, 15)
         XCTAssertEqual(OnboardingFlow.Step.complete.rawValue, 16)
         XCTAssertEqual(OnboardingFlow.Step.missFeeling.rawValue, 23)
+        XCTAssertEqual(OnboardingFlow.Step.reason.rawValue, 24)
+        XCTAssertEqual(OnboardingFlow.Step.reminderReaction.rawValue, 25)
+        XCTAssertEqual(OnboardingFlow.Step.helpPick.rawValue, 26)
     }
 
-    func testDisplayOrderPlacesAnalyticsConsentImmediatelyBeforeFirstQuestion() {
-        XCTAssertEqual(
-            Array(OnboardingFlow.displayOrder.prefix(5)),
-            [.welcome, .productDemo, .plusBlockingDemo, .analyticsConsent, .missFrequency]
-        )
-        XCTAssertFalse(OnboardingFlow.displayOrder.contains(.reviewPrompt))
+    func testTheFirstQuestionFollowsWelcomeWithNoIntroScreensBetween() {
+        XCTAssertEqual(Array(OnboardingFlow.displayOrder.prefix(2)), [.welcome, .reason])
+        for retired in [OnboardingFlow.Step.analyticsConsent, .productDemo, .plusBlockingDemo, .reviewPrompt] {
+            XCTAssertFalse(OnboardingFlow.displayOrder.contains(retired), "\(retired) is retired.")
+        }
     }
 
     func testRetiredReviewPromptStepMigratesForwardToFirstQuestion() {
@@ -173,20 +203,20 @@ final class OnboardingFlowTests: XCTestCase {
                 isPlus: false,
                 selectedFreePlan: false
             ),
-            .missFrequency
+            .reason
         )
     }
 
     func testPersistedLegacyDemoStepsResumeOnTheFirstQuestion() {
         XCTAssertEqual(
             OnboardingFlow.visibleStep(for: 2, isPlus: false, selectedFreePlan: false),
-            .missFrequency
+            .reason
         )
         XCTAssertEqual(
             OnboardingFlow.visibleStep(for: 3, isPlus: true, selectedFreePlan: false),
-            .missFrequency
+            .reason
         )
-        XCTAssertEqual(OnboardingFlow.displayIndex(for: OnboardingFlow.Step.missFrequency.rawValue), 4)
+        XCTAssertEqual(OnboardingFlow.displayIndex(for: OnboardingFlow.Step.reason.rawValue), 1)
     }
 
     // MARK: - Calibration steps inserted by issue #76 (Risk Window + Draft Apps)
@@ -199,9 +229,10 @@ final class OnboardingFlowTests: XCTestCase {
         XCTAssertGreaterThan(OnboardingFlow.Step.riskWindow.rawValue, OnboardingFlow.Step.complete.rawValue)
     }
 
-    func testRiskWindowFollowsReminderTimeAndAcquisitionFollowsAppBlocking() {
-        XCTAssertEqual(OnboardingFlow.nextStep(after: .reminderTime), .riskWindow)
-        XCTAssertEqual(OnboardingFlow.nextStep(after: .riskWindow), .reminderPlan)
+    func testReminderPlanFollowsReminderTimeAndAcquisitionFollowsAppBlocking() {
+        XCTAssertEqual(OnboardingFlow.nextStep(after: .reminderTime), .reminderPlan)
+        XCTAssertEqual(OnboardingFlow.previousStep(before: .reminderPlan), .reminderTime)
+        XCTAssertNil(OnboardingFlow.nextStep(after: .riskWindow), "The retired question is off the path.")
         XCTAssertEqual(OnboardingFlow.nextStep(after: .appBlocking), .acquisitionSource)
         XCTAssertEqual(OnboardingFlow.nextStep(after: .acquisitionSource), .protectionPlanReady)
         XCTAssertEqual(OnboardingFlow.previousStep(before: .acquisitionSource), .appBlocking)
@@ -217,39 +248,51 @@ final class OnboardingFlowTests: XCTestCase {
         XCTAssertEqual(AnalyticsStep.missFeeling.rawValue, "miss_feeling")
     }
 
+    func testNewQuestionsMapToTheirOwnAnalyticsSteps() {
+        XCTAssertEqual(OnboardingFlow.Step.reason.analyticsStep, .reason)
+        XCTAssertEqual(OnboardingFlow.Step.reminderReaction.analyticsStep, .reminderReaction)
+        XCTAssertEqual(OnboardingFlow.Step.helpPick.analyticsStep, .helpPick)
+        XCTAssertEqual(AnalyticsStep.reason.rawValue, "reason")
+        XCTAssertEqual(AnalyticsStep.reminderReaction.rawValue, "reminder_reaction")
+        XCTAssertEqual(AnalyticsStep.helpPick.rawValue, "help_pick")
+    }
+
     func testInsertedCalibrationStepsCountAsActiveOnboarding() {
         // Appended raw values exceed `complete`, so onboarding-active must be
         // identity-based, not a raw-value magnitude comparison.
         XCTAssertTrue(OnboardingFlow.isOnboardingActive(rawStep: OnboardingFlow.Step.riskWindow.rawValue))
         XCTAssertTrue(OnboardingFlow.isOnboardingActive(rawStep: OnboardingFlow.Step.draftBlockedApps.rawValue))
         XCTAssertTrue(OnboardingFlow.isOnboardingActive(rawStep: OnboardingFlow.Step.missFeeling.rawValue))
+        for question in [OnboardingFlow.Step.reason, .reminderReaction, .helpPick] {
+            XCTAssertTrue(OnboardingFlow.isOnboardingActive(rawStep: question.rawValue), "\(question)")
+        }
     }
 
     func testAdvancingIntoCalibrationStepsDoesNotCompleteOnboarding() {
-        // Without identity-based completion, missFrequency(7) -> riskWindow(17) would
-        // look like "left the onboarding range and reached >= complete".
-        XCTAssertFalse(
-            OnboardingFlow.completedOnboarding(
-                from: OnboardingFlow.Step.missFrequency.rawValue,
-                to: OnboardingFlow.Step.riskWindow.rawValue
+        // Without identity-based completion, welcome(0) -> reason(24) would look like
+        // "left the onboarding range and reached >= complete".
+        let steps: [(OnboardingFlow.Step, OnboardingFlow.Step)] = [
+            (.welcome, .reason),
+            (.painPoints, .reminderReaction),
+            (.reminderReaction, .helpPick),
+        ]
+        for (from, to) in steps {
+            XCTAssertFalse(
+                OnboardingFlow.completedOnboarding(from: from.rawValue, to: to.rawValue),
+                "\(from) -> \(to) must not complete onboarding."
             )
-        )
-        XCTAssertFalse(
-            OnboardingFlow.completedOnboarding(
-                from: OnboardingFlow.Step.painPoints.rawValue,
-                to: OnboardingFlow.Step.missFeeling.rawValue
-            )
-        )
+        }
     }
 
     func testCalibrationChainTransitionsResolveForwardAndBackByDisplayOrder() throws {
         let forwardPairs: [(OnboardingFlow.Step, OnboardingFlow.Step)] = [
-            (.missFrequency, .painPoints),
-            (.painPoints, .missFeeling),
-            (.missFeeling, .goal),
-            (.goal, .method),
-            (.reminderTime, .riskWindow),
-            (.riskWindow, .reminderPlan),
+            (.welcome, .reason),
+            (.reason, .painPoints),
+            (.painPoints, .reminderReaction),
+            (.reminderReaction, .helpPick),
+            // Raw values run 26 -> 9 here, so only display order says forward.
+            (.helpPick, .method),
+            (.reminderTime, .reminderPlan),
             (.appBlocking, .acquisitionSource),
             (.acquisitionSource, .protectionPlanReady),
         ]
@@ -259,13 +302,15 @@ final class OnboardingFlowTests: XCTestCase {
             XCTAssertFalse(transition.completesOnboarding)
         }
 
-        let back = try XCTUnwrap(
-            OnboardingFlow.transition(
-                from: OnboardingFlow.Step.missFeeling.rawValue,
-                to: OnboardingFlow.Step.painPoints.rawValue
-            )
-        )
-        XCTAssertEqual(back.direction, .backward)
+        let backPairs: [(OnboardingFlow.Step, OnboardingFlow.Step)] = [
+            (.reminderReaction, .painPoints),
+            (.method, .helpPick),
+            (.reason, .welcome),
+        ]
+        for (from, to) in backPairs {
+            let back = try XCTUnwrap(OnboardingFlow.transition(from: from.rawValue, to: to.rawValue))
+            XCTAssertEqual(back.direction, .backward, "\(from) -> \(to) should be backward.")
+        }
     }
 
     func testDraftBlockedAppsIsRetiredAndResumesOnMethod() {
@@ -751,24 +796,24 @@ final class OnboardingFlowTests: XCTestCase {
         XCTAssertEqual(transition.completedAnalyticsStep, .protectionPlanReady)
     }
 
-    func testMovedAnalyticsConsentStillCountsAsForwardNavigation() throws {
-        let toAnalyticsConsent = try XCTUnwrap(
-            OnboardingFlow.transition(
-                from: OnboardingFlow.Step.plusBlockingDemo.rawValue,
-                to: OnboardingFlow.Step.analyticsConsent.rawValue
-            )
-        )
-        XCTAssertEqual(toAnalyticsConsent.direction, .forward)
-        XCTAssertEqual(toAnalyticsConsent.completedAnalyticsStep, .plusBlockingDemo)
-
+    func testLeavingEachQuestionReportsThatQuestionAsCompleted() throws {
         let toFirstQuestion = try XCTUnwrap(
             OnboardingFlow.transition(
-                from: OnboardingFlow.Step.analyticsConsent.rawValue,
-                to: OnboardingFlow.Step.missFrequency.rawValue
+                from: OnboardingFlow.Step.welcome.rawValue,
+                to: OnboardingFlow.Step.reason.rawValue
             )
         )
         XCTAssertEqual(toFirstQuestion.direction, .forward)
-        XCTAssertEqual(toFirstQuestion.completedAnalyticsStep, .analyticsConsent)
+        XCTAssertEqual(toFirstQuestion.completedAnalyticsStep, .welcome)
+
+        let toMethod = try XCTUnwrap(
+            OnboardingFlow.transition(
+                from: OnboardingFlow.Step.helpPick.rawValue,
+                to: OnboardingFlow.Step.method.rawValue
+            )
+        )
+        XCTAssertEqual(toMethod.direction, .forward)
+        XCTAssertEqual(toMethod.completedAnalyticsStep, .helpPick)
     }
 
     func testDisplayIndexReportsZeroBasedPositionWithinDisplayOrder() {
@@ -776,11 +821,13 @@ final class OnboardingFlowTests: XCTestCase {
         // canonical render/funnel sequence — not its frozen raw value. So it is
         // monotonic with real progression even though raw values have gaps.
         XCTAssertEqual(OnboardingFlow.displayIndex(for: OnboardingFlow.Step.welcome.rawValue), 0)
-        XCTAssertEqual(OnboardingFlow.displayIndex(for: OnboardingFlow.Step.missFrequency.rawValue), 4)
+        XCTAssertEqual(OnboardingFlow.displayIndex(for: OnboardingFlow.Step.reason.rawValue), 1)
+        XCTAssertEqual(OnboardingFlow.displayIndex(for: OnboardingFlow.Step.helpPick.rawValue), 4)
+        XCTAssertEqual(OnboardingFlow.displayIndex(for: OnboardingFlow.Step.method.rawValue), 5)
         // The retired Trial Granted Moment is no longer a funnel position (#204),
         // so the Screen Time branch follows the diagnosis directly.
         XCTAssertNil(OnboardingFlow.displayIndex(for: OnboardingFlow.Step.trialGranted.rawValue))
-        XCTAssertEqual(OnboardingFlow.displayIndex(for: OnboardingFlow.Step.appBlocking.rawValue), 13)
+        XCTAssertEqual(OnboardingFlow.displayIndex(for: OnboardingFlow.Step.appBlocking.rawValue), 9)
 
         // Every visible step's index matches its position in displayOrder exactly.
         for (position, step) in OnboardingFlow.displayOrder.enumerated() {
@@ -796,6 +843,12 @@ final class OnboardingFlowTests: XCTestCase {
         XCTAssertNil(OnboardingFlow.displayIndex(for: OnboardingFlow.Step.reviewPrompt.rawValue))
         XCTAssertNil(OnboardingFlow.displayIndex(for: OnboardingFlow.Step.draftBlockedApps.rawValue))
         XCTAssertNil(OnboardingFlow.displayIndex(for: OnboardingFlow.Step.mechanismProof.rawValue))
+        for retired in [
+            OnboardingFlow.Step.analyticsConsent, .productDemo, .plusBlockingDemo,
+            .missFrequency, .missFeeling, .goal, .riskWindow,
+        ] {
+            XCTAssertNil(OnboardingFlow.displayIndex(for: retired.rawValue), "\(retired) is retired.")
+        }
         // An out-of-range raw value (no such step) has no position either.
         XCTAssertNil(OnboardingFlow.displayIndex(for: 999))
     }

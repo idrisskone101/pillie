@@ -228,6 +228,12 @@ the other three rows. Scrolled content fades out below the status bar
   `app.log`. Shots: each arm's cancel card and its accepted success screen,
   Not now and the plans-only relaunch (declined is final), the restore card with its chip, the notifications-off card ("Last day
   to cancel"), and de, fi and ru for truncation.
+- `flows/paywall-review-link.flow` — `pillie://review/paywalls`, the link the App Review
+  notes give. `PaywallReviewPage` lists every `paywall_concept_v1` arm and the free week
+  card at both prices, each the real `HonestPaywallScreen` on a sample record. It works in
+  Release too, but not in a copy from the App Store (`PaywallReviewAccess`). The wall has no
+  close, so each row adds a bar with `#paywallReviewClose`. Nothing is reported as exposure,
+  and the one-time free week card is not spent. `Services/Paywall/PaywallReviewPreview.swift`.
 - `flows/paywall-no-extend-offer.flow` (ENG-325) — `arm=none` reads the real
   Test Store offerings: the current one has no `extend` package, so a
   cancelled sheet, a forced `trigger=cancel` and an empty restore all stay on

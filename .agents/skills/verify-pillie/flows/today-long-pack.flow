@@ -39,8 +39,7 @@ wait text "Pick your time."
 tap --label Evening
 tap --id protectionPlanPrimaryCTA
 tap --label Allow
-wait text "When do you usually take it?" 15
-tap --id riskWindow.rightAfterAlarm
+wait id reminderPlanPoint.0 15
 wait id protectionPlanPrimaryCTA 15
 tap --id protectionPlanPrimaryCTA
 wait id blockingRehearsalBanner 15

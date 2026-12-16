@@ -261,6 +261,27 @@ final class AnalyticsManagerTests: XCTestCase {
     XCTAssertEqual(acquisition.personProperties, ["acquisition_source": .string("reddit")])
   }
 
+  func testOnboardingAnswerReachesPostHogOnTheEventAndThePerson() throws {
+    let client = RecordingAnalyticsClient()
+    let manager = makeManager(client: client, token: "phc_test_token")
+    let telemetry = ProductAnalyticsTelemetry(analytics: manager, isPlus: { false })
+
+    manager.configure()
+    telemetry.onboardingQuestionAnswered(.help(.streak))
+
+    let capture = try XCTUnwrap(client.captures.last)
+    XCTAssertEqual(capture.event, "onboarding_question_answered")
+    XCTAssertEqual(
+      capture.properties,
+      [
+        "source": .string("onboarding"),
+        "step": .string("help_pick"),
+        "answer": .string("streak"),
+        "is_plus": .bool(false),
+      ])
+    XCTAssertEqual(capture.personProperties, ["onboarding_help_pick": .string("streak")])
+  }
+
   func testTrialStartedAndPurchaseCompletedAreDistinctEvents() {
     let recorder = RecordingAnalyticsTracker()
     let telemetry = ProductAnalyticsTelemetry(analytics: recorder, isPlus: { true })

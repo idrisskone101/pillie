@@ -28,6 +28,8 @@ struct BlockingRehearsalView: View {
     #endif
 
     let distractionChoices: Set<DistractionChoice>
+    /// She asked for a garden, so the sample garden plays first.
+    var gardenLeads = false
     /// The launch splash is still over the screen. The rehearsal opens when it
     /// clears, so a resumed first beat does not play where she cannot see it.
     var isCovered = false
@@ -91,7 +93,8 @@ struct BlockingRehearsalView: View {
             isAuthorized: blockingManager.isAuthorized,
             shakesToCheckIn: script.shakeClip.shakeCount,
             gardenOn: GardenSwitch.isOn,
-            gardenSeen: gardenSeen
+            gardenSeen: gardenSeen,
+            gardenLeads: gardenLeads
         )
         #if DEBUG
         var seeded = opening
@@ -435,6 +438,8 @@ struct BlockingRehearsalView: View {
             }
         case .useRemindersOnly:
             onRemindersOnly()
+        case .leaveBack:
+            onBack()
         case .report(let signal):
             telemetry.record(signal)
         }

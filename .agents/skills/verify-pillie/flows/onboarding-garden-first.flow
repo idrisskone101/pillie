@@ -1,0 +1,87 @@
+# "Let me grow a little garden" on "How can Pillie help you?" puts the sample
+# garden in front of the blocking practice run, and its line leads the plan.
+# The real path from a fresh install: the four questions, method, today's pill,
+# reminder time, the plan, then the garden first. Back from that garden is the
+# plan; "Grow my garden" opens the practice run with her app (TikTok), and at
+# the end of the step the garden does not play again. app.log holds
+# onboarding_question_answered with step and answer for each question.
+
+fresh
+launch
+log start
+sleep 2  # the welcome CTA ignores taps while the splash fades
+wait id protectionPlanPrimaryCTA
+tap --id protectionPlanPrimaryCTA
+
+wait text "So, what brings you here?"
+tap --id reason.routine
+wait text "What pulls you away?"
+tap --id painPoints.tiktok
+tap --id painPoints.busy
+tap --id protectionPlanPrimaryCTA
+wait text "Your reminder rings. Then what?"
+tap --id reminderReaction.later
+wait text "How can Pillie help you?"
+shot help-pick
+tap --id helpPick.garden
+
+wait text "What’s your method?"
+tap --id method.pill
+wait text "Tap the pill you’re on today."
+tap --id packTile.12
+wait id todayPillQuestion
+tap --id todayPillYes
+wait id todayPillLogged
+tap --id protectionPlanPrimaryCTA
+wait text "Pick your time."
+tap --label Evening
+tap --id protectionPlanPrimaryCTA
+tap --label Allow  # iOS notification permission alert
+
+# The plan leads with her garden pick.
+wait id reminderPlanPoint.0 15
+expect text "Every check-in grows your garden."
+wait id protectionPlanPrimaryCTA 15
+shot plan-garden-lead
+tap --id protectionPlanPrimaryCTA
+
+# The garden comes first, before any practice beat.
+wait text "Show me" 15
+expect id gardenDemoWall
+expect-not id blockingRehearsalBanner
+sleep 1
+shot garden-first
+
+# Back from a garden that leads is the plan.
+tap --label Back
+wait id reminderPlanPoint.0 15
+shot back-to-plan
+wait id protectionPlanPrimaryCTA 15
+tap --id protectionPlanPrimaryCTA
+wait text "Show me" 15
+
+# Show me, Skip, then "Grow my garden" opens the practice run with her app.
+tap --id blockingRehearsalPrimary
+wait text Skip 5
+tap --id blockingRehearsalPrimary
+wait text "Grow my garden" 5
+sleep 1
+shot garden-grown
+tap --id blockingRehearsalPrimary
+wait id blockingRehearsalBanner 15
+expect text "TikTok"
+expect-not id gardenDemoWall
+shot practice-after-garden
+tap --id blockingRehearsalFeaturedApp
+wait id blockingRehearsalOpenPillie 10
+tap --id blockingRehearsalOpenPillie
+wait id blockingRehearsalTapInstead 10
+tap --id blockingRehearsalTapInstead
+wait id blockingRehearsalCheckedInPill 15
+shot ask
+
+# Leaving the step goes straight on: the garden was already seen.
+tap --id blockingRehearsalRemindersOnly
+wait text "How’d you find Pillie?" 15
+shot after-step
+log stop

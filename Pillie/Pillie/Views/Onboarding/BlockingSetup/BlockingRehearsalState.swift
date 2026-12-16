@@ -95,8 +95,11 @@ struct BlockingRehearsalState: Equatable {
         case popped
     }
 
-    /// The two ways off the step that the sample garden stands in front of.
+    /// Where she goes past the sample garden: on into the practice run when the
+    /// garden leads, or one of the two ways off the step.
     private enum Exit: Equatable {
+        /// The garden leads (she asked for one), then the step opens as usual.
+        case practice
         /// Her picks are saved and onboarding goes on.
         case picks
         /// Reminders only, chosen on the refused screen (with its refusal) or on the ask (nil).
@@ -120,6 +123,7 @@ struct BlockingRehearsalState: Equatable {
     private var shakesToCheckIn = 1
     private var gardenOn = false
     private var gardenSeen = false
+    private var demoSeen = false
 
     /// The garden still stands in front of the way out.
     private var gardenWaits: Bool { gardenOn && !gardenSeen }
@@ -135,15 +139,16 @@ struct BlockingRehearsalState: Equatable {
             shakesToCheckIn = max(1, opening.shakesToCheckIn)
             gardenOn = opening.gardenOn
             gardenSeen = opening.gardenSeen
+            demoSeen = opening.demoSeen
             #if DEBUG
             if let seed = opening.debugSeed {
                 return jump(to: seed)
             }
             #endif
-            if opening.hasSelection {
-                return enter(.picks(requesting: false))
+            if opening.gardenLeads, gardenWaits {
+                return enter(.garden(before: .practice))
             }
-            return enter(opening.demoSeen ? .ask(requesting: false) : .reminder(.waiting))
+            return enter(openingPosition)
 
         case .beatControlTapped:
             return play(by: .herTap)
@@ -170,6 +175,7 @@ struct BlockingRehearsalState: Equatable {
             case .coralSpreads:
                 return enter(.shake(.shaking(0)))
             case .settleAfterPop:
+                demoSeen = true
                 return [.persistDemoSeen] + enter(restingPosition)
             }
 
@@ -179,6 +185,7 @@ struct BlockingRehearsalState: Equatable {
         case .gardenBackTapped:
             guard case .garden(let exit) = position else { return [] }
             switch exit {
+            case .practice: return [.leaveBack]
             case .picks: return enter(.picks(requesting: false))
             case .remindersOnly(let refusal?): return enter(.refused(refusal, requesting: false))
             case .remindersOnly(.none): return enter(.ask(requesting: false))
@@ -265,13 +272,22 @@ struct BlockingRehearsalState: Equatable {
     }
 
     /// Reminders only is reported here, as she leaves, so backing out of the garden reports nothing.
-    private func leave(by exit: Exit) -> [BlockingRehearsalEffect] {
+    private mutating func leave(by exit: Exit) -> [BlockingRehearsalEffect] {
         switch exit {
+        case .practice:
+            return enter(openingPosition)
         case .picks:
             return [.saveAndContinue]
         case .remindersOnly(let refusal):
             return [.report(.choseRemindersOnly(on: refusal == nil ? .ask : .refused)), .useRemindersOnly]
         }
+    }
+
+    /// Where the step opens: her picks if she has some, else the practice run,
+    /// or the ask once she has played it.
+    private var openingPosition: Position {
+        if hasSelection { return .picks(requesting: false) }
+        return demoSeen ? .ask(requesting: false) : .reminder(.waiting)
     }
 
     private var restingPosition: Position {
@@ -377,6 +393,8 @@ struct BlockingRehearsalOpening: Equatable {
     /// `GardenSwitch.isOn`.
     var gardenOn = false
     var gardenSeen = false
+    /// She asked for a garden, so the sample garden plays before the practice run.
+    var gardenLeads = false
     #if DEBUG
     var debugSeed: BlockingRehearsalDebugSeed?
     #endif
@@ -392,7 +410,8 @@ enum BlockingRehearsalEvent: Equatable {
     case timerFired(BlockingRehearsalTimer)
 
     case chooseTapped
-    /// Back from the sample garden, to the screen she left it from.
+    /// Back from the sample garden, to the screen she left it from, or off the
+    /// step when the garden led.
     case gardenBackTapped
     /// "Grow my garden": out of the step the way she chose before the garden.
     case gardenFinished
@@ -420,6 +439,8 @@ enum BlockingRehearsalEffect: Equatable {
     case presentPicker
     case saveAndContinue
     case useRemindersOnly
+    /// Back off the step, from a garden that led.
+    case leaveBack
     case report(BlockingRehearsalSignal)
 }
 

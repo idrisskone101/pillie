@@ -10,15 +10,15 @@ sleep 2
 openurl pillie://debug/fixed-now?at=2026-09-15T12:30:00Z
 wait id protectionPlanPrimaryCTA
 tap --id protectionPlanPrimaryCTA
-wait text "How often do you forget?"
-tap --id missFrequency.rarely
-wait text "What’s in the way?"
+wait text "So, what brings you here?"
+tap --id reason.forget
+wait text "What pulls you away?"
 tap --id painPoints.tiktok
 tap --id protectionPlanPrimaryCTA
-wait text "How does forgetting feel?"
-tap --id missFeeling.notMuch
-wait text "What would help most?"
-tap --id goal.dontCare
+wait text "Your reminder rings. Then what?"
+tap --id reminderReaction.rightAway
+wait text "How can Pillie help you?"
+tap --id helpPick.keepRinging
 wait text "What’s your method?"
 tap --id method.pill
 wait text "Tap the pill you’re on today."
@@ -32,8 +32,7 @@ tap --label Evening
 shot reminder-time
 tap --id protectionPlanPrimaryCTA
 tap --label "Don’t Allow"
-wait text "When do you usually take it?" 15
-tap --id riskWindow.rightAfterAlarm
+wait id reminderPlanPoint.0 15
 wait id protectionPlanPrimaryCTA 15
 tap --id protectionPlanPrimaryCTA
 wait id blockingRehearsalBanner 15
@@ -52,12 +51,12 @@ expect id homeTakeButton
 expect label "Take pill 1"
 expect text "Due 8:00 PM"  # notifications refused: the tag never says First reminder
 expect id remindersOffTurnOn
-expect text "No reminder at 8:00 PM"
+expect text "No nudge at 8:00 PM"
 openurl "pillie://debug/fixed-now?at=2026-09-15T12:30:00Z&lang=de"
-wait text "Keine Erinnerung um" 15
+wait text "Kein Hinweis um" 15
 shot reminders-off-de
 openurl "pillie://debug/fixed-now?at=2026-09-15T12:30:00Z&lang=ja"
-wait text "のリマインダーはありません" 15
+wait text "の通知はありません" 15
 shot reminders-off-ja
 openurl "pillie://debug/fixed-now?at=2026-09-15T12:30:00Z&lang=en"
 openurl pillie://debug/fixed-now?at=off

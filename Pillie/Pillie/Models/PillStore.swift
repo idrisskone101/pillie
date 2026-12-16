@@ -869,8 +869,20 @@ class PillStore {
 
     // MARK: - Actions
 
+    /// A check-in in the app: Home, shake to take or the reminder's Complete. Only a check-in
+    /// carries a time, so only a check-in can read late.
     func markTodayAsTaken() {
-        markActionAsTaken(on: today)
+        markToday(checkIn: makeCheckIn(on: today))
+    }
+
+    /// Onboarding and pack setup: today is taken, but she said so while setting up, so there
+    /// is no check-in time, as after a History fix. Home reads "Taken today" and never late.
+    func markTodayAsTakenAtSetup() {
+        markToday(checkIn: nil)
+    }
+
+    private func markToday(checkIn: DoseCheckIn?) {
+        markActionAsTaken(on: today, checkIn: checkIn)
         syncTodayTakenToAppGroup()
         AppBlockingManager.shared.removeBlocking()
         scheduleNotificationResync()
@@ -921,13 +933,13 @@ class PillStore {
         reconcileBlocking()
     }
 
+    /// A check-in in the app for `date`, timed now.
     func markActionAsTaken(on date: Date) {
-        markActionAsTaken(on: date, keeping: nil)
+        markActionAsTaken(on: date, checkIn: makeCheckIn(on: startOfDaySafe(date)))
     }
 
-    /// `earlier` is the check-in this log puts back after its record was rebuilt, so the
-    /// day keeps the time it was really checked in.
-    private func markActionAsTaken(on date: Date, keeping earlier: DoseCheckIn?) {
+    /// Nil `checkIn` marks the day taken with no check-in time, so it never reads late.
+    private func markActionAsTaken(on date: Date, checkIn: DoseCheckIn?) {
         let day = startOfDaySafe(date)
         guard let snapshot = scheduleSnapshot(for: day),
               let due = snapshot.dueAction else { return }
@@ -936,14 +948,13 @@ class PillStore {
         let isToday = Calendar.current.isDate(day, inSameDayAs: liveDay)
         let wasTodayTaken = isTodayTaken
         defer { noteTodayTakenChange(from: wasTodayTaken) }
-        let checkIn = earlier ?? makeCheckIn(on: day)
 
         upsertDayRecord(
             in: targetPack,
             day: day,
             status: .taken,
             actionType: due.type,
-            takenAt: isToday ? checkIn.at : nil,
+            takenAt: isToday ? checkIn?.at : nil,
             checkIn: checkIn
         )
 
@@ -1232,7 +1243,7 @@ class PillStore {
         if live.elapsedCycleDays(on: day) >= live.cycleLength {
             startNewPack(on: day)
         }
-        markActionAsTaken(on: day)
+        markActionAsTaken(on: day, checkIn: nil)
         guard statusForDate(day) == .taken else { return false }
         recordMissedDoseAnswer(.saidTaken, on: day)
         return true
@@ -1641,7 +1652,7 @@ class PillStore {
         if hadTakenToday,
            let snapshot = scheduleSnapshot(for: liveDay),
            snapshot.dueAction?.type.requiresUserAction == true {
-            markActionAsTaken(on: liveDay, keeping: todaysCheckIn)
+            markActionAsTaken(on: liveDay, checkIn: todaysCheckIn)
             persist()
         }
 
@@ -1990,9 +2001,17 @@ class PillStore {
         refreshDayContext(force: true)
     }
 
-    /// A check-in for `day` now, measured from the day's reminder.
+    /// A check-in for `day` now, measured from the day's reminder. A pack set up after that
+    /// reminder never had it, so its first day's check-in has no lateness, as it is never amber.
     private func makeCheckIn(on day: Date) -> DoseCheckIn {
-        DoseCheckIn(at: PillieClock.now, reminder: reminderClock.reminder(on: day), timeZoneChanged: false)
+        let reminder = reminderClock.reminder(on: day).flatMap { reminder in
+            DoseStanding.startedAfterReminder(
+                packStartedAt: scheduleSnapshot(for: day)?.pack.startedAt,
+                day: day,
+                reminder: reminder
+            ) ? nil : reminder
+        }
+        return DoseCheckIn(at: PillieClock.now, reminder: reminder, timeZoneChanged: false)
     }
 
     private func scheduleDoseWindowRefresh(after liveDay: Date) {

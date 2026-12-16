@@ -3,19 +3,21 @@ import Testing
 @testable import Pillie
 
 /// The sample garden in front of the blocking step's two ways out: her picks' Continue, and
-/// reminders only.
+/// reminders only. When she asked for a garden, it leads the step instead.
 struct BlockingRehearsalGardenTests {
     private func opened(
         demoSeen: Bool = false,
         hasSelection: Bool = false,
         isAuthorized: Bool = false,
         gardenOn: Bool = true,
-        gardenSeen: Bool = false
+        gardenSeen: Bool = false,
+        gardenLeads: Bool = false
     ) -> (BlockingRehearsalState, [BlockingRehearsalEffect]) {
         var state = BlockingRehearsalState()
         var opening = BlockingRehearsalOpening(demoSeen: demoSeen, hasSelection: hasSelection, isAuthorized: isAuthorized)
         opening.gardenOn = gardenOn
         opening.gardenSeen = gardenSeen
+        opening.gardenLeads = gardenLeads
         let effects = state.handle(.appeared(opening))
         return (state, effects)
     }
@@ -140,6 +142,46 @@ struct BlockingRehearsalGardenTests {
         var picks = onPicks()
         #expect(picks.handle(.gardenFinished) == [])
         #expect(picks.stage == .picks)
+    }
+
+    // MARK: - The garden leads
+
+    @Test func `When she asked for a garden, it opens the step before the practice run`() {
+        let (state, effects) = opened(gardenLeads: true)
+        #expect(effects == [.report(.viewed(.garden))])
+        #expect(state.stage == .garden)
+        #expect(!state.gardenFollowsPicks)
+    }
+
+    @Test func `Start my garden from a leading garden marks it seen and opens the practice run`() {
+        var (state, _) = opened(gardenLeads: true)
+        #expect(state.handle(.gardenFinished) == [.persistGardenSeen, .report(.viewed(.reminder))])
+        #expect(state.stage == .reminder)
+    }
+
+    @Test func `A leading garden opens onto her picks or the ask, and never plays twice`() {
+        var (picks, _) = opened(demoSeen: true, hasSelection: true, isAuthorized: true, gardenLeads: true)
+        #expect(picks.handle(.gardenFinished) == [.persistGardenSeen, .report(.viewed(.picks))])
+        #expect(picks.handle(.continueTapped) == [.saveAndContinue])
+
+        var (ask, _) = opened(demoSeen: true, gardenLeads: true)
+        #expect(ask.handle(.gardenFinished) == [.persistGardenSeen, .report(.viewed(.ask))])
+        #expect(ask.stage == .ask)
+    }
+
+    @Test func `Back from a leading garden leaves the step`() {
+        var (state, _) = opened(gardenLeads: true)
+        #expect(state.handle(.gardenBackTapped) == [.leaveBack])
+    }
+
+    @Test func `A garden already seen, or switched off, does not lead`() {
+        let (seen, seenEffects) = opened(gardenSeen: true, gardenLeads: true)
+        #expect(seenEffects == [.report(.viewed(.reminder))])
+        #expect(seen.stage == .reminder)
+
+        let (off, offEffects) = opened(gardenOn: false, gardenLeads: true)
+        #expect(offEffects == [.report(.viewed(.reminder))])
+        #expect(off.stage == .reminder)
     }
 
     @Test func `The garden is reported as its own analytics step`() {

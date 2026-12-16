@@ -641,6 +641,24 @@ final class SubscriptionManager: NSObject {
         return TrialEndExtendEligibility(status)
     }
 
+    /// An extend annual straight from the App Store, for App Review's paywall link: no offering
+    /// has to carry it. Nil when the store does not return it.
+    func reviewExtendPackage(productID: String) async -> Package? {
+        #if DEBUG
+        // Debug builds run on the RevenueCat Test Store, which has no extend annuals.
+        return TrialEndExtendDebugArm(productID: productID)?.offering.availablePackages.first
+        #else
+        guard isConfigured, let product = await Purchases.shared.products([productID]).first else { return nil }
+        return Package(
+            identifier: PaywallPurchaseBridge.extendPackageIdentifier,
+            packageType: .custom,
+            storeProduct: product,
+            offeringIdentifier: AnalyticsPaywallSurface.appReview.rawValue,
+            webCheckoutUrl: nil
+        )
+        #endif
+    }
+
     // MARK: - Fetch Offerings
 
     func fetchOfferings() async throws -> Offerings {

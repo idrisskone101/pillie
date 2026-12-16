@@ -1379,33 +1379,33 @@
       "issue": "ENG-73",
       "table": "Localizable",
       "key": "onboarding.personalise.pain.subtitle",
-      "en": "Pick the answer that feels closest.",
-      "de": "Nimm die Antwort, die sich am nächsten anfühlt.",
-      "it": "Scegli la risposta che ti assomiglia di più."
+      "en": "Pick all that apply. We won’t tell.",
+      "de": "Wähl alles, was passt. Wir verraten nichts.",
+      "it": "Scegli tutte quelle giuste. Resta tra noi."
     },
     {
       "issue": "ENG-73",
       "table": "Localizable",
       "key": "onboarding.personalise.choice.snooze",
-      "en": "I swipe reminders away.",
-      "de": "Ich wische Erinnerungen weg.",
-      "it": "Scorro via i promemoria."
+      "en": "I swipe reminders away",
+      "de": "Ich wische Erinnerungen weg",
+      "it": "Scorro via i promemoria"
     },
     {
       "issue": "ENG-73",
       "table": "Localizable",
       "key": "onboarding.personalise.choice.busy",
-      "en": "I’m busy then.",
-      "de": "Ich hab dann keine Zeit.",
-      "it": "Sono occupata quando arrivano."
+      "en": "My days are all over the place",
+      "de": "Meine Tage sind total chaotisch",
+      "it": "Le mie giornate sono un caos"
     },
     {
       "issue": "ENG-73",
       "table": "Localizable",
       "key": "onboarding.personalise.choice.forget",
-      "en": "It just slips my mind.",
-      "de": "Es rutscht mir einfach durch.",
-      "it": "Mi passa di mente."
+      "en": "It just slips my mind",
+      "de": "Es rutscht mir einfach durch",
+      "it": "Mi passa di mente"
     },
     {
       "issue": "ENG-73",
@@ -6274,6 +6274,276 @@
       "en": "I love it!",
       "de": "Ich liebe sie!",
       "it": "La adoro!"
+    },
+    {
+      "issue": "onboarding-questions",
+      "table": "Localizable",
+      "key": "onboarding.questions.why.title",
+      "create": true,
+      "comment": "Onboarding question 1 title: why she downloaded Pillie. Keep it short [standard]",
+      "en": "So, what brings you here?",
+      "de": "Und, was führt dich her?",
+      "it": "Allora, cosa ti porta qui?"
+    },
+    {
+      "issue": "onboarding-questions",
+      "table": "Localizable",
+      "key": "onboarding.questions.why.subtitle",
+      "create": true,
+      "comment": "Onboarding question 1 subtitle: pick one answer [standard]",
+      "en": "Pick the one that’s most you.",
+      "de": "Nimm die, die am meisten nach dir klingt.",
+      "it": "Scegli quella più da te."
+    },
+    {
+      "issue": "onboarding-questions",
+      "table": "Localizable",
+      "key": "onboarding.questions.why.forget",
+      "create": true,
+      "comment": "Onboarding question 1 answer card: she forgets her pill more than she would like. One line [standard]",
+      "en": "I forget more than I’d like",
+      "de": "Ich vergesse öfter, als mir lieb ist",
+      "it": "Dimentico più spesso di quanto vorrei"
+    },
+    {
+      "issue": "onboarding-questions",
+      "table": "Localizable",
+      "key": "onboarding.questions.why.routine",
+      "create": true,
+      "comment": "Onboarding question 1 answer card: she wants a routine that lasts. One line [standard]",
+      "en": "I want a routine that sticks",
+      "de": "Ich will eine Routine, die hält",
+      "it": "Voglio una routine che regga"
+    },
+    {
+      "issue": "onboarding-questions",
+      "table": "Localizable",
+      "key": "onboarding.questions.why.double_check",
+      "create": true,
+      "comment": "Onboarding question 1 answer card: she is tired of double-checking whether she took it. One line [standard]",
+      "en": "I’m so done double-checking",
+      "de": "Ich hab das Nachkontrollieren so satt",
+      "it": "Sono stufa di ricontrollare"
+    },
+    {
+      "issue": "onboarding-questions",
+      "table": "Localizable",
+      "key": "onboarding.questions.why.new",
+      "create": true,
+      "comment": "Onboarding question 1 answer card: she is new to birth control. One line [standard]",
+      "en": "I’m new to all this",
+      "de": "Das ist alles neu für mich",
+      "it": "Per me è tutto nuovo"
+    },
+    {
+      "issue": "onboarding-questions",
+      "table": "Localizable",
+      "key": "onboarding.questions.why.old_app",
+      "create": true,
+      "comment": "Onboarding question 1 answer card: her previous reminder app was not good enough. One line [standard]",
+      "en": "My old app wasn’t cutting it",
+      "de": "Meine alte App hat’s nicht gebracht",
+      "it": "La mia vecchia app non bastava"
+    },
+    {
+      "issue": "onboarding-questions",
+      "table": "Localizable",
+      "key": "onboarding.personalise.pain.title",
+      "create": true,
+      "comment": "Onboarding question 2 title: what pulls her away from her pill. Keep it short [standard]",
+      "en": "What pulls you away?",
+      "de": "Was lenkt dich ab?",
+      "it": "Cosa ti distrae?"
+    },
+    {
+      "issue": "onboarding-questions",
+      "table": "Localizable",
+      "key": "onboarding.personalise.choice.group_chat",
+      "create": true,
+      "comment": "Onboarding question 2 answer tile next to TikTok, Instagram and YouTube: messaging with friends. One line [standard]",
+      "en": "The group chat",
+      "de": "Der Gruppenchat",
+      "it": "La chat di gruppo"
+    },
+    {
+      "issue": "onboarding-questions",
+      "table": "Localizable",
+      "key": "onboarding.questions.reaction.title",
+      "create": true,
+      "comment": "Onboarding question 3 title: what she does when her pill reminder rings. Keep it short [standard]",
+      "en": "Your reminder rings. Then what?",
+      "de": "Es klingelt. Und dann?",
+      "it": "Suona il promemoria. E poi?"
+    },
+    {
+      "issue": "onboarding-questions",
+      "table": "Localizable",
+      "key": "onboarding.questions.reaction.subtitle",
+      "create": true,
+      "comment": "Onboarding question 3 subtitle: invites an honest answer, no judgment [standard]",
+      "en": "Be honest. We’ve all been there.",
+      "de": "Sei ehrlich. Kennen wir alle.",
+      "it": "Sii sincera. Capita a tutti."
+    },
+    {
+      "issue": "onboarding-questions",
+      "table": "Localizable",
+      "key": "onboarding.questions.reaction.right_away",
+      "create": true,
+      "comment": "Onboarding question 3 answer card: she does her step as soon as it rings. One line [standard]",
+      "en": "I do it right away",
+      "de": "Ich mach’s sofort",
+      "it": "Lo faccio subito"
+    },
+    {
+      "issue": "onboarding-questions",
+      "table": "Localizable",
+      "key": "onboarding.questions.reaction.swipe",
+      "create": true,
+      "comment": "Onboarding question 3 answer card: she swipes the reminder away. One line [standard]",
+      "en": "I swipe it away",
+      "de": "Ich wische sie weg",
+      "it": "Lo scorro via"
+    },
+    {
+      "issue": "onboarding-questions",
+      "table": "Localizable",
+      "key": "onboarding.questions.reaction.later",
+      "create": true,
+      "comment": "Onboarding question 3 answer card: she says she will do it in a moment, then never does. Quoted words are what she tells herself. One line [standard]",
+      "en": "“In a sec.” Then never.",
+      "de": "„Gleich.“ Und dann nie.",
+      "it": "«Tra un attimo». E poi niente."
+    },
+    {
+      "issue": "onboarding-questions",
+      "table": "Localizable",
+      "key": "onboarding.questions.reaction.unnoticed",
+      "create": true,
+      "comment": "Onboarding question 3 answer card: she does not even notice the reminder. One line [standard]",
+      "en": "I don’t even notice it",
+      "de": "Ich merk sie nicht mal",
+      "it": "Neanche lo noto"
+    },
+    {
+      "issue": "onboarding-questions",
+      "table": "Localizable",
+      "key": "onboarding.questions.reaction.none",
+      "create": true,
+      "comment": "Onboarding question 3 answer card: she has no reminder set up yet. One line [standard]",
+      "en": "I don’t have one yet",
+      "de": "Ich hab noch keine Erinnerung",
+      "it": "Non ne ho ancora uno"
+    },
+    {
+      "issue": "onboarding-questions",
+      "table": "Localizable",
+      "key": "onboarding.questions.help.title",
+      "create": true,
+      "comment": "Onboarding question 4 title: which Pillie feature she wants most. Keep it short [standard]",
+      "en": "How can Pillie help you?",
+      "de": "Wie kann Pillie dir helfen?",
+      "it": "Come può aiutarti Pillie?"
+    },
+    {
+      "issue": "onboarding-questions",
+      "table": "Localizable",
+      "key": "onboarding.questions.help.subtitle",
+      "create": true,
+      "comment": "Onboarding question 4 subtitle: pick one answer [standard]",
+      "en": "Pick the one you want most.",
+      "de": "Wähl das, was du dir am meisten wünschst.",
+      "it": "Scegli quello che vuoi di più."
+    },
+    {
+      "issue": "onboarding-questions",
+      "table": "Localizable",
+      "key": "onboarding.questions.help.keep_ringing",
+      "create": true,
+      "comment": "Onboarding question 4 answer card: follow-up reminders that repeat until she checks in. One line [standard]",
+      "en": "Keep ringing till I check in",
+      "de": "Klingeln, bis ich abhake",
+      "it": "Suona finché non confermo"
+    },
+    {
+      "issue": "onboarding-questions",
+      "table": "Localizable",
+      "key": "onboarding.questions.help.pause_apps",
+      "create": true,
+      "comment": "Onboarding question 4 answer card: App blocking, her chosen apps pause until she checks in. One line [standard]",
+      "en": "Pause my apps till I check in",
+      "de": "Meine Apps pausieren, bis ich abhake",
+      "it": "App in pausa finché non confermo"
+    },
+    {
+      "issue": "onboarding-questions",
+      "table": "Localizable",
+      "key": "onboarding.questions.help.streak",
+      "create": true,
+      "comment": "Onboarding question 4 answer card: a check-in streak to keep going. One line [standard]",
+      "en": "Give me a streak to chase",
+      "de": "Eine Serie, die mich anspornt",
+      "it": "Dammi una serie da portare avanti"
+    },
+    {
+      "issue": "onboarding-questions",
+      "table": "Localizable",
+      "key": "onboarding.questions.help.garden",
+      "create": true,
+      "comment": "Onboarding question 4 answer card: the garden that grows with each check-in. One line [standard]",
+      "en": "Let me grow a little garden",
+      "de": "Einen kleinen Garten ziehen",
+      "it": "Fammi crescere un piccolo giardino"
+    },
+    {
+      "issue": "onboarding-questions",
+      "table": "Localizable",
+      "key": "onboarding.questions.help.reminders_only",
+      "create": true,
+      "comment": "Onboarding question 4 answer card: plain reminders and nothing else. One line [standard]",
+      "en": "Just reminders, thanks",
+      "de": "Nur Erinnerungen, danke",
+      "it": "Solo promemoria, grazie"
+    },
+    {
+      "issue": "onboarding-questions",
+      "table": "Localizable",
+      "key": "onboarding.plan.lead.keep_ringing",
+      "create": true,
+      "comment": "First line of her plan after the questions, when she picked follow-up reminders [standard]",
+      "en": "Follow-up reminders keep coming till you check in.",
+      "de": "Folgeerinnerungen kommen, bis du abhakst.",
+      "it": "I promemoria ripetuti continuano finché non confermi."
+    },
+    {
+      "issue": "onboarding-questions",
+      "table": "Localizable",
+      "key": "onboarding.plan.lead.streak",
+      "create": true,
+      "comment": "First line of her plan after the questions, when she picked a streak [standard]",
+      "en": "Every check-in grows your streak.",
+      "de": "Jedes Häkchen lässt deine Serie wachsen.",
+      "it": "Ogni conferma fa crescere la tua serie."
+    },
+    {
+      "issue": "onboarding-questions",
+      "table": "Localizable",
+      "key": "onboarding.plan.lead.garden",
+      "create": true,
+      "comment": "First line of her plan after the questions, when she picked the garden [standard]",
+      "en": "Every check-in grows your garden.",
+      "de": "Jedes Häkchen lässt deinen Garten wachsen.",
+      "it": "Ogni conferma fa crescere il tuo giardino."
+    },
+    {
+      "issue": "onboarding-questions",
+      "table": "Localizable",
+      "key": "onboarding.plan.lead.reminders_only",
+      "create": true,
+      "comment": "First line of her plan after the questions, when she picked reminders only [standard]",
+      "en": "One reminder at your time. That’s it.",
+      "de": "Eine Erinnerung zu deiner Zeit. Das war’s.",
+      "it": "Un promemoria alla tua ora. Tutto qui."
     }
   ]
 }
