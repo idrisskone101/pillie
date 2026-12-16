@@ -107,7 +107,7 @@ final class TodayPillCommitTests: XCTestCase {
     }
 
     /// Set up at 8:03 PM on an 8 AM reminder, she says she took today's pill. Setup is no
-    /// check-in, so Home never reads "Taken 12 h late".
+    /// check-in, so Home reads "Taken today": no setup time and never "Taken 12 h late".
     func testTakenAtSetupHoursAfterTheReminderIsNeverLate() throws {
         let now = InMemoryStoreFactory.localDate("2026-09-27", hour: 20, minute: 3)
         let harness = try makeHarness(now: now, reminderHour: 8)
@@ -116,7 +116,7 @@ final class TodayPillCommitTests: XCTestCase {
 
         let store = harness.store
         XCTAssertTrue(store.isTodayTaken)
-        XCTAssertNotNil(store.takenAt(on: store.today))
+        XCTAssertNil(store.takenAt(on: store.today), "Home reads \"Taken today\", not the setup time")
         XCTAssertNil(store.checkIn(on: store.today))
         XCTAssertNil(MissedDoseLateLine.resolve(
             standing: store.doseStanding(on: store.today),

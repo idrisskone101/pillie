@@ -876,7 +876,7 @@ class PillStore {
     }
 
     /// Onboarding and pack setup: today is taken, but she said so while setting up, so there
-    /// is no check-in time to measure lateness from, as after a History fix.
+    /// is no check-in time, as after a History fix. Home reads "Taken today" and never late.
     func markTodayAsTakenAtSetup() {
         markToday(checkIn: nil)
     }
@@ -954,7 +954,7 @@ class PillStore {
             day: day,
             status: .taken,
             actionType: due.type,
-            takenAt: isToday ? checkIn?.at ?? PillieClock.now : nil,
+            takenAt: isToday ? checkIn?.at : nil,
             checkIn: checkIn
         )
 
